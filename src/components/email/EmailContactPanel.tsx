@@ -5,16 +5,20 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Building2, Clock, Download, FileText, Mail, MessageSquare, NotebookPen, Phone, Tag, User, Users, X } from 'lucide-react';
+import { Building2, Clock, Download, FileText, Globe, Instagram, Linkedin, Mail, MessageSquare, NotebookPen, Phone, RefreshCw, Tag, User, Users, X } from 'lucide-react';
 import type { EmailAttachment, EmailMessage, EmailThread } from '@/hooks/integrations/useGmail';
 import { useContactNotes } from '@/hooks/crm/useContactNotes';
+import { useEmailContactContext } from '@/hooks/crm/useEmailContactContext';
+import { CompanyLogo } from '@/components/contacts/CompanyLogo';
 import { formatEmailFileSize } from '@/lib/emailAttachments';
-import { format } from 'date-fns';
+import { companySocialLinks, normalizeExternalUrl } from '@/lib/emailCompanyLinks';
+import { format, isValid } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 type ContextAttachment = EmailAttachment & { gmail_message_id?: string };
 
 interface EmailContactPanelProps {
+  accountId?: string;
   thread: EmailThread;
   messages?: EmailMessage[];
   attachments?: ContextAttachment[];
@@ -45,13 +49,20 @@ function uniqueParticipants(messages: EmailMessage[]): string[] {
 }
 
 export function EmailContactPanel({
-  thread, messages = [], attachments = [], relatedThreads = [], labels = [], onClose, onCompose,
+  accountId, thread, messages = [], attachments = [], relatedThreads = [], labels = [], onClose, onCompose,
   onDownloadAttachment, onSelectRelated,
 }: EmailContactPanelProps) {
   const contact = thread.contact;
   const displayName = contact?.name || contact?.email || thread.last_from_name || thread.last_from_address || 'Não vinculado ao CRM';
   const displayEmail = contact?.email || thread.last_from_address || '';
   const participants = useMemo(() => uniqueParticipants(messages), [messages]);
+  const companyQuery = useEmailContactContext({ accountId, threadId: thread.id, contactId: thread.contact_id });
+  const companyContext = companyQuery.data;
+  const company = companyContext?.company ?? null;
+  const website = normalizeExternalUrl(company?.website);
+  const socialLinks = companySocialLinks(company?.socials);
+  const linkedin = socialLinks.find(link => link.platform === 'linkedin')?.url;
+  const instagram = socialLinks.find(link => link.platform === 'instagram')?.url;
   const displayLabels = thread.label_ids
     .filter(labelId => !SYSTEM_LABELS.has(labelId) && !labelId.startsWith('CATEGORY_'))
     .map(labelId => labels.find(label => label.gmail_label_id === labelId)?.name || labelId);
@@ -75,6 +86,19 @@ export function EmailContactPanel({
               <Mail className="mr-1.5 h-3.5 w-3.5" />E-mail
             </Button>
           </div>
+
+          <CompanyContextSection
+            company={company}
+            status={companyQuery.status}
+            isFetching={companyQuery.isFetching}
+            error={companyQuery.error}
+            linked={companyContext?.source.linked ?? false}
+            consultedAt={companyContext?.source.consultedAt ?? null}
+            website={website}
+            linkedin={linkedin}
+            instagram={instagram}
+            onRefresh={() => void companyQuery.refetch()}
+          />
 
           <Accordion type="multiple" value={accordionValue} onValueChange={setAccordionValue}>
             <PanelSection value="info" icon={User} title="Sobre">
@@ -136,6 +160,63 @@ export function EmailContactPanel({
       </ScrollArea>
     </div>
   );
+}
+
+function CompanyContextSection({
+  company, status, isFetching, error, linked, consultedAt, website, linkedin, instagram, onRefresh,
+}: {
+  company: NonNullable<ReturnType<typeof useEmailContactContext>['data']>['company'] | null;
+  status: string;
+  isFetching: boolean;
+  error: Error | null;
+  linked: boolean;
+  consultedAt: string | null;
+  website: string | null;
+  linkedin?: string;
+  instagram?: string;
+  onRefresh: () => void;
+}) {
+  if (status === 'disabled') return <div className="rounded-lg border border-border bg-card p-3 text-xs text-muted-foreground">Dados empresariais indisponíveis: integração CRM desativada ou contato não vinculado.</div>;
+  if (status === 'loading' && isFetching) return <div className="flex items-center gap-2 rounded-lg border border-border bg-card p-3 text-xs text-muted-foreground"><RefreshCw className="h-3.5 w-3.5 animate-spin" />Buscando dados da empresa no Singu CRM…</div>;
+  if (error && !company) return <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">Não foi possível atualizar os dados empresariais. As informações da conversa continuam disponíveis.<Button variant="ghost" size="sm" className="ml-1 h-6 px-1 text-xs" onClick={onRefresh}>Tentar novamente</Button></div>;
+  if (!company) return <div className="rounded-lg border border-border bg-card p-3 text-xs text-muted-foreground">Nenhuma empresa vinculada ao Singu CRM para este contato.</div>;
+  const relationshipLabels: Record<string, string> = { cliente: 'Cliente', fornecedor: 'Fornecedor', transportadora: 'Transportadora' };
+  return (
+    <section aria-label="Empresa vinculada" className="space-y-3 rounded-lg border border-border bg-card p-3">
+      <div className="flex items-start gap-2.5">
+        <CompanyLogo logoUrl={company.logoUrl} companyName={company.name} size="md" className="h-9 w-9 text-xs" />
+        <div className="min-w-0 flex-1"><p className="text-3xs font-medium uppercase text-muted-foreground">Empresa vinculada</p><p className="truncate text-sm font-semibold text-foreground">{company.name}</p>{company.legalName && company.legalName !== company.name && <p className="truncate text-3xs text-muted-foreground">{company.legalName}</p>}</div>
+        <Button type="button" variant="ghost" size="icon" className="h-7 w-7" aria-label="Atualizar dados da empresa" disabled={isFetching} onClick={onRefresh}><RefreshCw className={isFetching ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} /></Button>
+      </div>
+      {error && <p role="status" className="rounded bg-warning/10 px-2 py-1 text-3xs text-warning-foreground">Dados empresariais anteriores exibidos; a atualização falhou.</p>}
+      {company.relationships.length > 0 ? <div className="flex flex-wrap gap-1">{company.relationships.map(type => <Badge key={type} variant="secondary" className="text-3xs">{relationshipLabels[type] || type}</Badge>)}</div> : <p className="text-3xs text-muted-foreground">{company.relationshipsKnown ? 'Empresa não classificada.' : 'Classificação empresarial indisponível.'}</p>}
+      <div className="grid grid-cols-2 gap-1.5">
+        <CompanyLink href={website} icon={Globe} label="Site" />
+        <CompanyLink href={linkedin} icon={Linkedin} label="LinkedIn" known={company.socialsKnown} />
+        <CompanyLink href={instagram} icon={Instagram} label="Instagram" known={company.socialsKnown} />
+      </div>
+      <CompanyDescription company={company} website={website} />
+      <p className="text-3xs text-muted-foreground">{linked ? 'Vinculada ao Singu CRM.' : 'Dados consultados no Singu CRM.'}{formatContextTimestamp(company.updatedAt, 'dd/MM/yyyy') ? ` Atualizado no CRM em ${formatContextTimestamp(company.updatedAt, 'dd/MM/yyyy')}.` : formatContextTimestamp(consultedAt, 'dd/MM/yyyy HH:mm') ? ` Consultado em ${formatContextTimestamp(consultedAt, 'dd/MM/yyyy HH:mm')}.` : ''}</p>
+    </section>
+  );
+}
+
+function CompanyDescription({ company, website }: { company: NonNullable<NonNullable<ReturnType<typeof useEmailContactContext>['data']>['company']>; website: string | null }) {
+  const [expanded, setExpanded] = useState(false);
+  const longDescription = Boolean(company.about && company.about.length > 280);
+  const description = company.about && !expanded ? company.about.slice(0, 280) : company.about;
+  return <div className="space-y-1 border-t border-border pt-2"><p className="text-3xs font-medium uppercase text-muted-foreground">Sobre a empresa</p>{company.industry && <p className="text-xs text-foreground">{company.industry}</p>}{company.location && <p className="text-xs text-muted-foreground">{company.location}</p>}{description ? <><p className="whitespace-pre-wrap break-words text-xs text-foreground">{description}{longDescription && !expanded ? '…' : ''}</p>{longDescription && <Button type="button" variant="link" className="h-auto p-0 text-xs" onClick={() => setExpanded(value => !value)}>{expanded ? 'Ver menos' : 'Ver mais'}</Button>}</> : <p className="text-xs text-muted-foreground">{company.aboutKnown ? 'Descrição não informada.' : 'Descrição empresarial indisponível.'}</p>}{!website && <p className="text-3xs text-muted-foreground">Site não informado.</p>}</div>;
+}
+
+function formatContextTimestamp(value: string | null, pattern: string): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  return isValid(date) ? format(date, pattern, { locale: ptBR }) : null;
+}
+
+function CompanyLink({ href, icon: Icon, label, known = true }: { href?: string | null; icon: React.ComponentType<{ className?: string }>; label: string; known?: boolean }) {
+  if (!href) return <span className="flex h-8 items-center gap-1 rounded-md border border-border px-2 text-3xs text-muted-foreground" aria-label={`${label} ${known ? 'não informado' : 'indisponível'}`}><Icon className="h-3.5 w-3.5" />{label}</span>;
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="flex h-8 items-center gap-1 rounded-md border border-border px-2 text-3xs text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Abrir ${label} da empresa em nova janela`}><Icon className="h-3.5 w-3.5" />{label}</a>;
 }
 
 function ContactNotes({ contactId }: { contactId: string }) {
