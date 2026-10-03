@@ -19,6 +19,7 @@ type ContextAttachment = EmailAttachment & { gmail_message_id?: string };
 
 interface EmailContactPanelProps {
   accountId?: string;
+  accountEmail?: string;
   thread: EmailThread;
   messages?: EmailMessage[];
   attachments?: ContextAttachment[];
@@ -38,24 +39,30 @@ function getInitials(name?: string | null, email?: string): string {
 
 const SYSTEM_LABELS = new Set(['INBOX', 'UNREAD', 'SENT', 'IMPORTANT', 'DRAFT', 'TRASH', 'SPAM', 'STARRED']);
 
+const INITIAL_LIST_SIZE = 5;
+
 function uniqueParticipants(messages: EmailMessage[]): string[] {
   const participants = new Set<string>();
   messages.forEach(message => {
-    if (message.from_address) participants.add(message.from_address);
-    message.to_addresses.forEach(address => participants.add(address));
-    message.cc_addresses.forEach(address => participants.add(address));
+    [message.from_address, ...message.to_addresses, ...message.cc_addresses].forEach(address => {
+      const normalized = address?.trim().toLowerCase();
+      if (normalized) participants.add(normalized);
+    });
   });
   return Array.from(participants);
 }
 
 export function EmailContactPanel({
-  accountId, thread, messages = [], attachments = [], relatedThreads = [], labels = [], onClose, onCompose,
+  accountId, accountEmail, thread, messages = [], attachments = [], relatedThreads = [], labels = [], onClose, onCompose,
   onDownloadAttachment, onSelectRelated,
 }: EmailContactPanelProps) {
   const contact = thread.contact;
   const displayName = contact?.name || contact?.email || thread.last_from_name || thread.last_from_address || 'Não vinculado ao CRM';
   const displayEmail = contact?.email || thread.last_from_address || '';
   const participants = useMemo(() => uniqueParticipants(messages), [messages]);
+  const [showAllParticipants, setShowAllParticipants] = useState(false);
+  const [showAllAttachments, setShowAllAttachments] = useState(false);
+  const [showAllRelated, setShowAllRelated] = useState(false);
   const companyQuery = useEmailContactContext({ accountId, threadId: thread.id, contactId: thread.contact_id });
   const companyContext = companyQuery.data;
   const company = companyContext?.company ?? null;
@@ -66,6 +73,7 @@ export function EmailContactPanel({
   const displayLabels = thread.label_ids
     .filter(labelId => !SYSTEM_LABELS.has(labelId) && !labelId.startsWith('CATEGORY_'))
     .map(labelId => labels.find(label => label.gmail_label_id === labelId)?.name || labelId);
+  const tags = uniqueTags(thread.tags || [], contact?.tags || [], displayLabels);
   const [accordionValue, setAccordionValue] = useState<string[]>(['info', 'participants', 'files', 'tags']);
 
   return (
@@ -115,42 +123,44 @@ export function EmailContactPanel({
 
             <PanelSection value="participants" icon={Users} title={`Participantes (${participants.length || (displayEmail ? 1 : 0)})`}>
               <div className="space-y-2">
-                {(participants.length ? participants : displayEmail ? [displayEmail] : []).map(address => (
-                  <div key={address} className="flex items-center gap-2 rounded-lg bg-muted/50 px-2 py-2 text-xs"><Mail className="h-3.5 w-3.5 text-primary" /><span className="min-w-0 truncate">{address}</span></div>
+                {(participants.length ? participants : displayEmail ? [displayEmail] : []).slice(0, showAllParticipants ? undefined : INITIAL_LIST_SIZE).map(address => (
+                  <div key={address} className="flex items-center gap-2 rounded-lg bg-muted/50 px-2 py-2 text-xs"><Mail className="h-3.5 w-3.5 text-primary" /><span className="min-w-0 truncate">{address}</span>{address === accountEmail?.trim().toLowerCase() && <span className="ml-auto shrink-0 text-3xs text-muted-foreground">Você</span>}</div>
                 ))}
+                {participants.length > INITIAL_LIST_SIZE && <ListToggle expanded={showAllParticipants} remaining={participants.length - INITIAL_LIST_SIZE} onClick={() => setShowAllParticipants(value => !value)} />}
                 {!participants.length && !displayEmail && <p className="text-xs text-muted-foreground">Participantes ainda não disponíveis.</p>}
               </div>
             </PanelSection>
 
             <PanelSection value="files" icon={FileText} title={`Anexos (${attachments.length})`}>
               <div className="space-y-2">
-                {attachments.map(attachment => (
+                {attachments.slice(0, showAllAttachments ? undefined : INITIAL_LIST_SIZE).map(attachment => (
                   <div key={attachment.id} className="flex items-center gap-2 rounded-lg border border-border bg-card p-2">
                     <FileText className="h-4 w-4 shrink-0 text-primary" />
                     <div className="min-w-0 flex-1"><p className="truncate text-xs text-foreground">{attachment.filename || 'Anexo'}</p><p className="text-3xs text-muted-foreground">{formatEmailFileSize(attachment.size_bytes || 0)}</p></div>
                     <Button type="button" variant="ghost" size="icon" className="h-7 w-7" aria-label={`Baixar ${attachment.filename || 'anexo'}`} disabled={!attachment.gmail_message_id || !onDownloadAttachment} onClick={() => onDownloadAttachment?.(attachment)}><Download className="h-3.5 w-3.5" /></Button>
                   </div>
                 ))}
+                {attachments.length > INITIAL_LIST_SIZE && <ListToggle expanded={showAllAttachments} remaining={attachments.length - INITIAL_LIST_SIZE} onClick={() => setShowAllAttachments(value => !value)} />}
                 {!attachments.length && <p className="text-xs text-muted-foreground">Nenhum anexo nesta conversa.</p>}
               </div>
             </PanelSection>
 
             <PanelSection value="related" icon={MessageSquare} title={`Conversas relacionadas (${relatedThreads.length})`}>
               <div className="space-y-2">
-                {relatedThreads.map(related => (
-                  <button key={related.id} type="button" className="block w-full rounded-lg border border-border bg-card p-2 text-left hover:bg-accent" onClick={() => onSelectRelated?.(related)} disabled={!onSelectRelated}>
+                {relatedThreads.slice(0, showAllRelated ? undefined : INITIAL_LIST_SIZE).map(related => (
+                  <button key={related.id} type="button" className="block w-full rounded-lg border border-border bg-card p-2 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Abrir conversa relacionada: ${related.subject || 'sem assunto'}`} onClick={() => onSelectRelated?.(related)} disabled={!onSelectRelated}>
                     <p className="truncate text-xs font-medium text-foreground">{related.subject || '(Sem assunto)'}</p><p className="mt-1 truncate text-3xs text-muted-foreground">{related.snippet}</p>
                   </button>
                 ))}
+                {relatedThreads.length > INITIAL_LIST_SIZE && <ListToggle expanded={showAllRelated} remaining={relatedThreads.length - INITIAL_LIST_SIZE} onClick={() => setShowAllRelated(value => !value)} />}
                 {!relatedThreads.length && <p className="text-xs text-muted-foreground">Nenhuma outra conversa vinculada a este contato.</p>}
               </div>
             </PanelSection>
 
             <PanelSection value="tags" icon={Tag} title="Tags e marcadores">
               <div className="flex flex-wrap gap-1.5">
-                {[...(thread.tags || []), ...(contact?.tags || [])].map(tag => <Badge key={tag} variant="secondary" className="text-3xs">{tag}</Badge>)}
-                {displayLabels.map(label => <Badge key={label} variant="outline" className="text-3xs">{label}</Badge>)}
-                {!(thread.tags?.length || contact?.tags?.length || displayLabels.length) && <p className="text-xs text-muted-foreground">Nenhuma tag</p>}
+                {tags.map(tag => <Badge key={tag.key} variant={tag.source === 'Gmail' ? 'outline' : 'secondary'} className="gap-1 text-3xs" aria-label={`${tag.value}, origem ${tag.source}`}><span>{tag.value}</span><span className="text-[9px] text-muted-foreground">{tag.source}</span></Badge>)}
+                {!tags.length && <p className="text-xs text-muted-foreground">Nenhuma tag</p>}
               </div>
             </PanelSection>
 
@@ -160,6 +170,19 @@ export function EmailContactPanel({
       </ScrollArea>
     </div>
   );
+}
+
+function uniqueTags(threadTags: string[], contactTags: string[], gmailLabels: string[]) {
+  const tags = new Map<string, { key: string; value: string; source: 'Conversa' | 'Contato' | 'Gmail' }>();
+  const append = (values: string[], source: 'Conversa' | 'Contato' | 'Gmail') => values.forEach(raw => {
+    const value = raw.trim();
+    const key = value.toLocaleLowerCase('pt-BR');
+    if (key && !tags.has(key)) tags.set(key, { key, value, source });
+  });
+  append(threadTags, 'Conversa');
+  append(contactTags, 'Contato');
+  append(gmailLabels, 'Gmail');
+  return [...tags.values()];
 }
 
 function CompanyContextSection({
@@ -222,6 +245,7 @@ function CompanyLink({ href, icon: Icon, label, known = true }: { href?: string 
 function ContactNotes({ contactId }: { contactId: string }) {
   const { notes, addNote, isAdding, isLoading, error } = useContactNotes(contactId);
   const [content, setContent] = useState('');
+  const [showAllNotes, setShowAllNotes] = useState(false);
   const submit = async () => {
     const trimmed = content.trim();
     if (!trimmed) return;
@@ -233,7 +257,8 @@ function ContactNotes({ contactId }: { contactId: string }) {
       <div className="space-y-2">
         {isLoading && <p className="text-xs text-muted-foreground">Carregando notas…</p>}
         {error && <p role="alert" className="text-xs text-destructive">Não foi possível carregar as notas.</p>}
-        {notes.slice(0, 5).map(note => <div key={note.id} className="rounded-lg bg-muted/50 p-2 text-xs text-foreground">{note.content}</div>)}
+        {notes.slice(0, showAllNotes ? undefined : INITIAL_LIST_SIZE).map(note => <div key={note.id} className="rounded-lg bg-muted/50 p-2 text-xs text-foreground">{note.content}</div>)}
+        {notes.length > INITIAL_LIST_SIZE && <ListToggle expanded={showAllNotes} remaining={notes.length - INITIAL_LIST_SIZE} onClick={() => setShowAllNotes(value => !value)} />}
         {!isLoading && !error && notes.length === 0 && <p className="text-xs text-muted-foreground">Nenhuma nota para este contato.</p>}
         <div className="flex gap-1">
           <Input aria-label="Nova nota do contato" value={content} onChange={event => setContent(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') void submit(); }} placeholder="Adicionar nota…" className="h-8 border-input bg-input text-xs" />
@@ -242,6 +267,10 @@ function ContactNotes({ contactId }: { contactId: string }) {
       </div>
     </PanelSection>
   );
+}
+
+function ListToggle({ expanded, remaining, onClick }: { expanded: boolean; remaining: number; onClick: () => void }) {
+  return <Button type="button" variant="link" size="sm" className="h-auto px-0 text-xs" onClick={onClick}>{expanded ? 'Ver menos' : `Ver todos${remaining > 0 ? ` (+${remaining})` : ''}`}</Button>;
 }
 
 function PanelSection({ value, icon: Icon, title, children }: { value: string; icon: React.ComponentType<{ className?: string }>; title: string; children: React.ReactNode }) {

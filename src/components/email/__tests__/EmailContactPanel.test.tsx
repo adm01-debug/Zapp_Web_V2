@@ -269,6 +269,18 @@ describe('EmailContactPanel', () => {
     expect(onDownloadAttachment).toHaveBeenCalledWith(attachment);
   });
 
+  it('preserva conversas relacionadas além da amostra inicial', () => {
+    const relatedThreads = Array.from({ length: 6 }, (_, index) => ({
+      ...BASE_THREAD,
+      id: `related-${index}`,
+      subject: `Conversa relacionada ${index + 1}`,
+    }));
+    render(<EmailContactPanel accountId="acc1" thread={BASE_THREAD} relatedThreads={relatedThreads} onClose={vi.fn()} onSelectRelated={vi.fn()} />);
+    expect(screen.queryByText('Conversa relacionada 6')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver todos (+1)' }));
+    expect(screen.getByText('Conversa relacionada 6')).toBeDefined();
+  });
+
   it('exibe somente dados CRM que realmente existem', () => {
     render(<EmailContactPanel thread={{ ...BASE_THREAD, contact: { ...BASE_THREAD.contact!, company: 'ZBZ Brindes', job_title: 'Diretor', phone: '+55 11 99999-0000' } }} onClose={vi.fn()} />);
     expect(screen.getByText('ZBZ Brindes')).toBeDefined();
