@@ -257,7 +257,7 @@ function ContactNotes({ contactId }: { contactId: string }) {
       <div className="space-y-2">
         {isLoading && <p className="text-xs text-muted-foreground">Carregando notas…</p>}
         {error && <p role="alert" className="text-xs text-destructive">Não foi possível carregar as notas.</p>}
-        {notes.slice(0, showAllNotes ? undefined : INITIAL_LIST_SIZE).map(note => <div key={note.id} className="rounded-lg bg-muted/50 p-2 text-xs text-foreground">{note.content}</div>)}
+        {notes.slice(0, showAllNotes ? undefined : INITIAL_LIST_SIZE).map(note => <div key={note.id} className="rounded-lg bg-muted/50 p-2 text-xs text-foreground"><p className="whitespace-pre-wrap break-words">{note.content}</p><p className="mt-1 text-3xs text-muted-foreground">{note.author?.name || 'Autor não identificado'}{formatContextTimestamp(note.created_at, 'dd/MM/yyyy HH:mm') ? ` · ${formatContextTimestamp(note.created_at, 'dd/MM/yyyy HH:mm')}` : ''}</p></div>)}
         {notes.length > INITIAL_LIST_SIZE && <ListToggle expanded={showAllNotes} remaining={notes.length - INITIAL_LIST_SIZE} onClick={() => setShowAllNotes(value => !value)} />}
         {!isLoading && !error && notes.length === 0 && <p className="text-xs text-muted-foreground">Nenhuma nota para este contato.</p>}
         <div className="flex gap-1">
