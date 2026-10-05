@@ -202,6 +202,17 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
 
   // Subscribe to realtime changes
   useEffect(() => {
+    // Troca de recorte: o recorte novo não herda contagens do recorte anterior —
+    // chegadas na hora, deltas já aplicados, ids contabilizados e a base do
+    // snapshot são todos números produzidos sob o recorte velho. (No mount eles
+    // já estão zerados, então zerar de novo não muda nada.)
+    chegadasRef.current = [];
+    idsContabilizadosRef.current = new Set();
+    deltasAplicadosRef.current = { unread: 0, contatos: 0 };
+    snapshotMensagensRef.current = 0;
+    partidaSnapshotRef.current = 0;
+    minuteCountRef.current = 0;
+
     fetchInitialData();
 
     const channel = supabase
@@ -210,6 +221,11 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'messages' },
         (payload) => {
+          // Mesmo recorte da leitura inicial: com agente ativo só conta mensagem
+          // DELE. `messages` NÃO tem coluna de fila — o recorte de fila não
+          // alcança mensagens (só `contacts`), então com fila ativa e sem agente
+          // os eventos de `messages` passam sem filtro, como na leitura inicial.
+          if (agentId && payload.new.agent_id !== agentId) return;
           log.debug('New message received in dashboard');
           minuteCountRef.current++;
           chegadasRef.current = [...chegadasRef.current, Date.now()];
@@ -224,7 +240,11 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'contacts' },
-        () => {
+        (payload) => {
+          // Mesmo recorte da leitura inicial: `assigned_to` casa com o agente e
+          // `queue_id` com a fila — contato fora do recorte não entra no delta.
+          if (agentId && payload.new.assigned_to !== agentId) return;
+          if (queueId && payload.new.queue_id !== queueId) return;
           pending.hasUpdate = true;
           pending.newContactsTodayDelta += 1;
         }
@@ -233,6 +253,9 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'messages' },
         (payload) => {
+          // Recorte de agente: transição de leitura de mensagem de outro agente
+          // não decrementa (mesmo filtro do INSERT; fila não alcança `messages`).
+          if (agentId && payload.new.agent_id !== agentId) return;
           // Só a transição não-lida → lida de mensagem DO CONTATO decrementa, e só uma vez
           // por mensagem: reentrega do mesmo evento e mensagem do agente não contam.
           if (!payload.new.is_read || payload.old?.is_read) return;
@@ -331,7 +354,9 @@ export function useRealtimeDashboard(filters: RealtimeDashboardScope = {}) {
       clearInterval(metricsInterval);
       clearInterval(refreshInterval);
     };
-  }, [fetchInitialData]);
+  // `agentId`/`queueId` entram porque os handlers do canal leem o recorte; na
+  // prática `fetchInitialData` já muda de identidade quando qualquer um muda.
+  }, [fetchInitialData, agentId, queueId]);
 
   return state;
 }
