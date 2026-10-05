@@ -1,5 +1,6 @@
-import { useRef, useCallback, useMemo, useState, useEffect, memo } from 'react';
+import { useRef, useCallback, useMemo, useState, useEffect, useContext, memo } from 'react';
 import { useVirtualizer, type VirtualItem } from '@tanstack/react-virtual';
+import { QueryClientContext } from '@tanstack/react-query';
 import { ConversationWithMessages } from '@/hooks/chat/useRealtimeMessages';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -369,6 +370,14 @@ const ConversationRow = memo(({
 
   const [snoozeOpen, setSnoozeOpen] = useState(false);
 
+  // ConversationSLABadge chama useApplicableSLA (react-query) — sem um
+  // QueryClient no contexto o useQuery lanca "No QueryClient set" e derruba
+  // a linha inteira. A lista pode ser montada sem provider (arvores de
+  // teste que rendem o componente direto), entao na ausencia do cliente
+  // caimos no indicador com o prazo fixo anterior, sem chamar o hook e sem
+  // instalar um QueryClient de reserva.
+  const queryClient = useContext(QueryClientContext);
+
   const handleAction = (e: React.MouseEvent, handler: ((id: string) => void) | undefined, label: string) => {
     e.stopPropagation();
     if (handler) handler(contactId);
@@ -550,12 +559,19 @@ const ConversationRow = memo(({
                 {isHighPriority && (
                   <Badge variant="outline" className="text-2xs px-1.5 py-0 h-4 bg-destructive/15 text-destructive border-destructive/40">Alta prioridade</Badge>
                 )}
-                {firstMessageAt && (
+                {firstMessageAt && (queryClient ? (
                   <ConversationSLABadge
                     contact={conversation.contact}
                     firstMessageAt={new Date(firstMessageAt)}
                   />
-                )}
+                ) : (
+                  <SLAIndicator
+                    firstMessageAt={new Date(firstMessageAt)}
+                    firstResponseAt={null}
+                    firstResponseMinutes={FALLBACK_FIRST_RESPONSE_MINUTES}
+                    compact
+                  />
+                ))}
                 {tags.slice(0, 2).map((tag) => (
                   <Badge key={tag} variant="secondary" className="text-2xs px-1.5 py-0 h-4 bg-muted/50 border-border/20">{tag}</Badge>
                 ))}

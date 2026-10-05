@@ -18,6 +18,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode, ComponentProps } from 'react';
 import type { ConversationWithMessages } from '@/hooks/chat/useRealtimeMessages';
 import type { AgentLite } from '@/hooks/crm/useAgentsLite';
@@ -120,12 +121,29 @@ function renderList(
   conversations: ConversationWithMessages[],
   extraProps: Partial<ComponentProps<typeof VirtualizedRealtimeList>> = {}
 ) {
+  // Cliente novo por render: sem cache compartilhado entre testes e sem
+  // retry para não mascarar falha de query no jsdom.
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <VirtualizedRealtimeList
+        conversations={conversations}
+        selectedContactId={null}
+        onSelectConversation={vi.fn()}
+        {...extraProps}
+      />
+    </QueryClientProvider>
+  );
+}
+
+// Algumas árvores de teste montam a lista direto, sem provider de
+// react-query — o componente precisa tolerar a ausência do cliente.
+function renderListWithoutProvider(conversations: ConversationWithMessages[]) {
   return render(
     <VirtualizedRealtimeList
       conversations={conversations}
       selectedContactId={null}
       onSelectConversation={vi.fn()}
-      {...extraProps}
     />
   );
 }
@@ -279,6 +297,21 @@ describe('VirtualizedRealtimeList — prazo granular de SLA por conversa (R2-SLA
     expect(mocks.slaIndicator).toHaveBeenCalledWith(
       expect.objectContaining({ firstMessageAt: new Date('2026-09-24T11:00:00Z') })
     );
+  });
+
+  it('sem QueryClientProvider não lança e mantém o indicador com o prazo fixo de 5 min (regressão da recusa)', () => {
+    // Prova direta da falha "No QueryClient set" que derrubou a entrega
+    // anterior: a linha com SLA aberto renderiza mesmo sem provider,
+    // caindo no comportamento anterior (5 fixo) sem chamar o hook.
+    renderListWithoutProvider([conversationWithOpenSla()]);
+
+    expect(screen.getByTestId('conversation-item')).toBeInTheDocument();
+    expect(mocks.slaIndicator).toHaveBeenCalledTimes(1);
+    const props = mocks.slaIndicator.mock.calls[0][0];
+    expect(props.firstResponseMinutes).toBe(5);
+    expect(props.firstResponseAt).toBeNull();
+    expect(props.compact).toBe(true);
+    expect(mocks.useApplicableSLA).not.toHaveBeenCalled();
   });
 
   it('sem SLA aberto, não consulta o resolver nem renderiza o indicador', () => {
