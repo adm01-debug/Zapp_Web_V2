@@ -30,6 +30,8 @@ export interface InsightRaw {
   clicksTruncated: boolean;
   /** A consulta de cliques por campanha falhou (erro/RLS): o conjunto não é confiável. */
   clickError: boolean;
+  /** A leitura de campanhas concluídas atingiu o teto e pode não representar o total. */
+  campaignsTruncated: boolean;
 }
 
 // Janela e pisos de amostra dos insights heurísticos (E92 / IA-TALKX-001).
@@ -50,6 +52,8 @@ export const LOW_CLICK_MIN_CAMPAIGNS = 3;
  * como total (o insight de baixo clique abstém-se).
  */
 export const CLICK_SAMPLE_LIMIT = 5000;
+/** Teto defensivo de campanhas concluídas lidas para o cálculo de baixo clique. */
+export const CAMPAIGN_SAMPLE_LIMIT = 500;
 
 /**
  * Melhor hora por TAXA de resposta, com amostra mínima por hora.
@@ -235,13 +239,14 @@ export async function fetchInsightData(): Promise<InsightRaw> {
   // CHECK de talkx_campaigns, então a contagem anterior era sempre zero.
   const finishedRows = must<Array<{ id?: string | null; sent_count?: number | null }>>(
     await supabase
-      .from('talkx_campaigns').select('id, sent_count').eq('status', 'completed').gte('created_at', since90).limit(500),
+      .from('talkx_campaigns').select('id, sent_count').eq('status', 'completed').gte('created_at', since90).limit(CAMPAIGN_SAMPLE_LIMIT),
     'campanhas concluídas',
   );
   const finishedCampaigns = finishedRows.length;
+  const campaignsTruncated = finishedRows.length >= CAMPAIGN_SAMPLE_LIMIT;
   const lowClickCampaigns = clickError ? 0 : countLowClickCampaigns(finishedRows, clicksByCampaign);
 
-  return { bestHour, bestTemplate, inactiveContactPct, lowClickCampaigns, finishedCampaigns, avgClickRate, clicksTruncated, clickError };
+  return { bestHour, bestTemplate, inactiveContactPct, lowClickCampaigns, finishedCampaigns, avgClickRate, clicksTruncated, clickError, campaignsTruncated };
 }
 
 export function buildInsights(raw: InsightRaw): TalkXInsight[] {
@@ -284,9 +289,9 @@ export function buildInsights(raw: InsightRaw): TalkXInsight[] {
     });
   }
 
-  // Conjunto de cliques truncado (teto) ou indisponível (erro) NÃO é o total: sem
-  // conjunto íntegro, a conclusão de "baixo clique" não sai (recusa #135).
-  if (!raw.clickError && !raw.clicksTruncated && raw.avgClickRate < LOW_CLICK_MAX_RATE && raw.lowClickCampaigns >= LOW_CLICK_MIN_CAMPAIGNS) {
+  // Conjunto de cliques/campanhas truncado (teto) ou indisponível (erro) NÃO é o
+  // total: sem ambos os conjuntos íntegros, a conclusão de "baixo clique" não sai.
+  if (!raw.clickError && !raw.clicksTruncated && !raw.campaignsTruncated && raw.avgClickRate < LOW_CLICK_MAX_RATE && raw.lowClickCampaigns >= LOW_CLICK_MIN_CAMPAIGNS) {
     out.push({
       id: 'low-clicks', type: 'links', priority: 'low',
       title: 'Taxa de cliques abaixo do esperado',

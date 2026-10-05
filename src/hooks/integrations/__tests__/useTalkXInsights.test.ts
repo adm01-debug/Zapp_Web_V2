@@ -89,7 +89,7 @@ describe('buildInsights (rótulos correspondem ao cálculo)', () => {
   const base: InsightRaw = {
     bestHour: null, bestTemplate: null, inactiveContactPct: null,
     lowClickCampaigns: 0, finishedCampaigns: 0, avgClickRate: 0,
-    clicksTruncated: false, clickError: false,
+    clicksTruncated: false, clickError: false, campaignsTruncated: false,
   };
 
   it('insight de template expõe a amostra (replied de sent)', () => {
@@ -213,5 +213,16 @@ describe('fetchInsightData — robustez das consultas (recusa #135)', () => {
     expect(raw.lowClickCampaigns).toBe(3); // c1 2/100, c2 1/100, c3 0/100 — todos < 5%
     expect(buildInsights(raw).find((i) => i.id === 'low-clicks')).toBeDefined();
     expect(fromMock.mock.calls.some(([t]) => t === 'talkx_campaigns')).toBe(true);
+  });
+
+  it('5) teto de 500 campanhas concluídas não é tratado como conjunto íntegro', async () => {
+    const campaignsAtLimit = Array.from({ length: 500 }, (_, i) => ({ id: `c${i}`, sent_count: 100 }));
+    mockQueries({ ...baseOk, talkx_campaigns: [{ data: campaignsAtLimit, error: null }] });
+
+    const raw = await fetchInsightData();
+
+    expect(raw.finishedCampaigns).toBe(500);
+    expect(raw.lowClickCampaigns).toBe(500);
+    expect(buildInsights(raw).find((i) => i.id === 'low-clicks')).toBeUndefined();
   });
 });
