@@ -539,8 +539,10 @@ export interface GoogleOidcVerifyOptions {
   audience: string | undefined | null;
   /**
    * `email` exato do service account emissor (claim `email` do token).
-   * Quando configurado exige match; quando ausente exige `email_verified` e
-   * domínio `gserviceaccount.com`.
+   * Obrigatório: sem ele a verificação falha fechada (`missing_secret`) —
+   * um JWT Google válido com `aud` correta NÃO prova a origem, porque
+   * qualquer service account de qualquer projeto GCP emite token com
+   * audience arbitrária (a audience é a URL pública, conhecida).
    */
   expectedEmail?: string | null;
   /** URL do JWKS — padrão: endpoint oficial do Google. */
@@ -562,6 +564,9 @@ export async function verifyGoogleOidcToken(
 ): Promise<WebhookAuthVerdict> {
   const audience = options.audience || '';
   if (!audience) return { ok: false, reason: 'missing_audience' };
+
+  const expectedEmail = options.expectedEmail || '';
+  if (!expectedEmail) return { ok: false, reason: 'missing_secret' };
 
   const segments = token.split('.');
   if (segments.length !== 3) return { ok: false, reason: 'malformed_token' };
@@ -626,11 +631,9 @@ export async function verifyGoogleOidcToken(
   }
 
   const email = typeof claims.email === 'string' ? claims.email : '';
-  const expectedEmail = options.expectedEmail || '';
-  const emailOk = expectedEmail
-    ? timingSafeEqual(email, expectedEmail)
-    : email.endsWith('gserviceaccount.com');
-  if (!email || claims.email_verified !== true || !emailOk) {
+  // Match EXATO contra o service account esperado — nunca por sufixo/domínio:
+  // `*.gserviceaccount.com` inclui service accounts de projetos alheios.
+  if (!email || claims.email_verified !== true || !timingSafeEqual(email, expectedEmail)) {
     return { ok: false, reason: 'bad_email' };
   }
 

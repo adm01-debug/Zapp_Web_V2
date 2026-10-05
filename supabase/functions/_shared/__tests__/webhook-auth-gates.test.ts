@@ -204,7 +204,7 @@ Deno.test("verifyGoogleOidcToken: JWT RS256 válido (assinatura + iss + aud + ex
   const jwks = startJwksServer([{ ...rsaPublicJwk, kid: "kid-google-1", alg: "RS256", use: "sig" }]);
   try {
     const token = await mintJwt(validClaims());
-    const verdict = await verifyGoogleOidcToken(token, { audience: OIDC_AUD, jwksUrl: jwks.url });
+    const verdict = await verifyGoogleOidcToken(token, { audience: OIDC_AUD, expectedEmail: OIDC_EMAIL, jwksUrl: jwks.url });
     assertEquals(verdict.ok, true);
   } finally {
     await jwks.shutdown();
@@ -226,12 +226,15 @@ Deno.test("verifyGoogleOidcToken: nenhuma entrada adversária produz ok=true", a
       ["bad_email", await mintJwt(validClaims({ email_verified: false }))],
     ];
     for (const [reason, token] of casos) {
-      const verdict = await verifyGoogleOidcToken(token, { audience: OIDC_AUD, jwksUrl: jwks.url });
+      const verdict = await verifyGoogleOidcToken(token, { audience: OIDC_AUD, expectedEmail: OIDC_EMAIL, jwksUrl: jwks.url });
       assertEquals(verdict, { ok: false, reason }, `deveria recusar com ${reason}`);
     }
     // audience não configurada -> falha fechada mesmo com token perfeito
     const bom = await mintJwt(validClaims());
-    assertEquals(await verifyGoogleOidcToken(bom, { audience: undefined, jwksUrl: jwks.url }), { ok: false, reason: "missing_audience" });
+    assertEquals(await verifyGoogleOidcToken(bom, { audience: undefined, expectedEmail: OIDC_EMAIL, jwksUrl: jwks.url }), { ok: false, reason: "missing_audience" });
+    // expectedEmail não configurado -> falha fechada: JWT válido sozinho não
+    // prova a origem (qualquer service account emite token com aud arbitrária)
+    assertEquals(await verifyGoogleOidcToken(bom, { audience: OIDC_AUD, jwksUrl: jwks.url }), { ok: false, reason: "missing_secret" });
   } finally {
     await jwks.shutdown();
   }
@@ -262,7 +265,7 @@ const GMAIL_BODY = JSON.stringify({
 
 Deno.test("gmail-webhook: POST sem Authorization Bearer -> 401 antes de qualquer efeito (sem SUPABASE_URL)", async () => {
   await withEnv(
-    { GMAIL_OIDC_AUDIENCE: OIDC_AUD, SUPABASE_URL: undefined, SUPABASE_SERVICE_ROLE_KEY: undefined },
+    { GMAIL_OIDC_AUDIENCE: OIDC_AUD, GMAIL_OIDC_EMAIL: OIDC_EMAIL, SUPABASE_URL: undefined, SUPABASE_SERVICE_ROLE_KEY: undefined },
     async () => {
       const res = await handleGmailWebhook(post(GMAIL_URL, GMAIL_BODY));
       assertEquals(res.status, 401);
@@ -272,7 +275,7 @@ Deno.test("gmail-webhook: POST sem Authorization Bearer -> 401 antes de qualquer
 
 Deno.test("gmail-webhook: Bearer malformado (não-JWT) -> 401", async () => {
   await withEnv(
-    { GMAIL_OIDC_AUDIENCE: OIDC_AUD, SUPABASE_URL: undefined, SUPABASE_SERVICE_ROLE_KEY: undefined },
+    { GMAIL_OIDC_AUDIENCE: OIDC_AUD, GMAIL_OIDC_EMAIL: OIDC_EMAIL, SUPABASE_URL: undefined, SUPABASE_SERVICE_ROLE_KEY: undefined },
     async () => {
       const res = await handleGmailWebhook(post(GMAIL_URL, GMAIL_BODY, { authorization: "Bearer nao-e-jwt" }));
       assertEquals(res.status, 401);
@@ -286,6 +289,7 @@ Deno.test("gmail-webhook: JWT expirado (replay de token antigo) -> 401; JWT vál
     await withEnv(
       {
         GMAIL_OIDC_AUDIENCE: OIDC_AUD,
+        GMAIL_OIDC_EMAIL: OIDC_EMAIL,
         GMAIL_OIDC_JWKS_URL: jwks.url,
         SUPABASE_URL: "http://127.0.0.1:9", // inalcançável — a conta não existe, o handler responde 200 acknowledged
         SUPABASE_SERVICE_ROLE_KEY: "fake-service-role",
@@ -301,6 +305,47 @@ Deno.test("gmail-webhook: JWT expirado (replay de token antigo) -> 401; JWT vál
         const valido = await mintJwt(validClaims());
         const resOk = await handleGmailWebhook(post(GMAIL_URL, GMAIL_BODY, { authorization: `Bearer ${valido}` }));
         assertNotEquals(resOk.status, 401);
+      },
+    );
+  } finally {
+    await jwks.shutdown();
+  }
+});
+
+Deno.test("gmail-webhook: sem GMAIL_OIDC_EMAIL configurado -> 401 mesmo com JWT perfeito (falha fechada)", async () => {
+  // O gate falha fechado antes de consultar o JWKS: sem o e-mail exato do
+  // service account esperado, um JWT Google válido não prova a origem.
+  await withEnv(
+    {
+      GMAIL_OIDC_AUDIENCE: OIDC_AUD,
+      GMAIL_OIDC_EMAIL: undefined,
+      SUPABASE_URL: undefined,
+      SUPABASE_SERVICE_ROLE_KEY: undefined,
+    },
+    async () => {
+      const valido = await mintJwt(validClaims());
+      const res = await handleGmailWebhook(post(GMAIL_URL, GMAIL_BODY, { authorization: `Bearer ${valido}` }));
+      assertEquals(res.status, 401);
+    },
+  );
+});
+
+Deno.test("gmail-webhook: JWT válido de OUTRA service account (outro projeto GCP) -> 401", async () => {
+  const jwks = startJwksServer([{ ...rsaPublicJwk, kid: "kid-google-1", alg: "RS256", use: "sig" }]);
+  try {
+    await withEnv(
+      {
+        GMAIL_OIDC_AUDIENCE: OIDC_AUD,
+        GMAIL_OIDC_EMAIL: OIDC_EMAIL,
+        GMAIL_OIDC_JWKS_URL: jwks.url,
+        SUPABASE_URL: "http://127.0.0.1:9",
+        SUPABASE_SERVICE_ROLE_KEY: "fake-service-role",
+      },
+      async () => {
+        // Assinatura, iss, aud e exp válidos — só o e-mail é de outra SA.
+        const outraSa = await mintJwt(validClaims({ email: "outro@projeto.iam.gserviceaccount.com" }));
+        const res = await handleGmailWebhook(post(GMAIL_URL, GMAIL_BODY, { authorization: `Bearer ${outraSa}` }));
+        assertEquals(res.status, 401);
       },
     );
   } finally {

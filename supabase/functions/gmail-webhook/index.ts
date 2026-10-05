@@ -114,10 +114,12 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
     // R2-API-021: verificação OIDC BLOQUEANTE antes de qualquer efeito — o
     // Bearer do Pub/Sub é validado de verdade (assinatura RS256 contra o JWKS
     // do Google + iss/aud/exp/email) ANTES de criar o client com service role
-    // ou ler o corpo. Sem GMAIL_OIDC_AUDIENCE configurada a requisição é
-    // recusada (falha fechada). GMAIL_OIDC_EMAIL (opcional) prende o claim
-    // `email` ao service account esperado; GMAIL_OIDC_JWKS_URL só existe para
-    // teste/diagnóstico — em produção usa o endpoint oficial do Google.
+    // ou ler o corpo. GMAIL_OIDC_AUDIENCE e GMAIL_OIDC_EMAIL são OBRIGATÓRIOS:
+    // sem qualquer um deles a requisição é recusada (falha fechada). O e-mail
+    // exato é o que prova a origem — qualquer service account de outro projeto
+    // GCP emite JWT válido com aud arbitrária (a URL pública é conhecida).
+    // GMAIL_OIDC_JWKS_URL só existe para teste/diagnóstico — em produção usa
+    // o endpoint oficial do Google.
     const oidc = await verifyGmailOidcRequest(req.headers, {
       audience: Deno.env.get("GMAIL_OIDC_AUDIENCE"),
       expectedEmail: Deno.env.get("GMAIL_OIDC_EMAIL"),
