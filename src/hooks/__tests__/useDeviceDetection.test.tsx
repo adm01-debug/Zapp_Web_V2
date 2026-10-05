@@ -29,12 +29,18 @@ vi.mock('@/lib/logger', () => ({
 
 import { useDeviceDetection } from '@/hooks/ui/useDeviceDetection';
 
+// Sequência observável de efeitos (revogações e delete do dispositivo). Serve
+// para provar ORDEM (delete só depois de todas as revogações) e AUSÊNCIA
+// (fail-closed: nenhum delete quando uma revogação falha).
+let events: string[] = [];
+
 // Builder thenable que emula a cadeia do supabase-js. `thenResult` resolve o
-// `await builder` (select/eq/order encadeados) e `maybeSingleResult` resolve o
-// `.maybeSingle()`.
+// `await builder` (select/eq/order encadeados), `maybeSingleResult` resolve o
+// `.maybeSingle()` e `onDelete` é disparado quando `.delete()` é chamado.
 function makeBuilder(opts: {
   thenResult?: () => Promise<unknown>;
   maybeSingleResult?: () => Promise<unknown>;
+  onDelete?: () => void;
 } = {}) {
   const thenResult = opts.thenResult ?? (() => Promise.resolve({ data: [], error: null }));
   const maybeSingleResult = opts.maybeSingleResult ?? (() => Promise.resolve({ data: null, error: null }));
@@ -45,10 +51,33 @@ function makeBuilder(opts: {
   b.order = vi.fn(() => b);
   b.neq = vi.fn(() => b);
   b.update = vi.fn(() => b);
-  b.delete = vi.fn(() => b);
+  b.delete = vi.fn(() => {
+    opts.onDelete?.();
+    return b;
+  });
   b.maybeSingle = vi.fn(() => maybeSingleResult());
   b.then = (res: (v: unknown) => unknown, rej?: (e: unknown) => unknown) => thenResult().then(res, rej);
   return b;
+}
+
+// Grava no log de eventos cada revogação de sessão Auth disparada pelo hook
+// (resolvendo com sucesso).
+function mockInvokeRevokeSuccess() {
+  mockFunctionsInvoke.mockImplementation((_fn: string, opts?: { body?: Record<string, unknown> }) => {
+    const scope = opts?.body?.scope;
+    const target = opts?.body?.target_session_id;
+    events.push(scope === 'others' ? 'revoke:others' : `revoke:local:${target ?? ''}`);
+    return Promise.resolve({ data: { revoked: 1 }, error: null });
+  });
+}
+
+// Igual ao sucesso, mas a revogação FALHA (registra a tentativa e rejeita).
+function mockInvokeRevokeReject() {
+  mockFunctionsInvoke.mockImplementation((_fn: string, opts?: { body?: Record<string, unknown> }) => {
+    const target = opts?.body?.target_session_id;
+    events.push(`revoke:local:${target ?? ''}`);
+    return Promise.reject(new Error('revogação falhou'));
+  });
 }
 
 function setupDefaultMocks() {
@@ -65,24 +94,42 @@ function setupDefaultMocks() {
 }
 
 // Renderiza o hook, aguarda a carga inicial (que dispara checkDevice) e reseta o
-// mock de invoke para isolar as chamadas de revogação da mutação sob teste.
+// mock de invoke e o log de eventos para isolar as chamadas de revogação da
+// mutação sob teste.
 async function renderLoaded() {
   const rendered = renderHook(() => useDeviceDetection());
   await waitFor(() => expect(rendered.result.current.loading).toBe(false));
   mockFunctionsInvoke.mockReset();
-  mockFunctionsInvoke.mockResolvedValue({ data: { revoked: 1 }, error: null });
+  events = [];
+  mockInvokeRevokeSuccess();
   return rendered;
 }
 
 describe('useDeviceDetection', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    events = [];
     setupDefaultMocks();
   });
 
   it('initializes with loading=true', () => {
     const { result } = renderHook(() => useDeviceDetection());
     expect(result.current.loading).toBe(true);
+  });
+
+  it('returns empty devices initially', () => {
+    const { result } = renderHook(() => useDeviceDetection());
+    expect(result.current.devices).toEqual([]);
+  });
+
+  it('returns empty sessions initially', () => {
+    const { result } = renderHook(() => useDeviceDetection());
+    expect(result.current.sessions).toEqual([]);
+  });
+
+  it('currentDeviceId starts as null', () => {
+    const { result } = renderHook(() => useDeviceDetection());
+    expect(result.current.currentDeviceId).toBeNull();
   });
 
   it('exposes the mutation/read functions', () => {
@@ -137,11 +184,14 @@ describe('useDeviceDetection', () => {
 
   // ─── Critério 3: remover dispositivo revoga todas as sessões Auth antes de excluir ───
 
-  it('removeDevice revoga cada sessão Auth vinculada antes de excluir', async () => {
+  it('removeDevice revoga cada sessão Auth vinculada e só então exclui (delete por último)', async () => {
     const deviceSessions = [{ auth_session_id: 'auth-s1' }, { auth_session_id: 'auth-s2' }, { auth_session_id: null }];
     mockFrom.mockImplementation((table: string) => {
       if (table === 'user_sessions') {
         return makeBuilder({ thenResult: () => Promise.resolve({ data: deviceSessions, error: null }) });
+      }
+      if (table === 'user_devices') {
+        return makeBuilder({ onDelete: () => events.push('delete:dev-1') });
       }
       return makeBuilder();
     });
@@ -152,16 +202,10 @@ describe('useDeviceDetection', () => {
       await result.current.removeDevice('dev-1');
     });
 
-    // Só os auth_session_id não nulos são revogados (2), cada um com scope local.
-    expect(mockFunctionsInvoke).toHaveBeenCalledTimes(2);
-    expect(mockFunctionsInvoke).toHaveBeenCalledWith('revoke-auth-sessions', {
-      body: { scope: 'local', target_session_id: 'auth-s1' },
-    });
-    expect(mockFunctionsInvoke).toHaveBeenCalledWith('revoke-auth-sessions', {
-      body: { scope: 'local', target_session_id: 'auth-s2' },
-    });
-    // O delete do dispositivo foi disparado depois das revogações.
-    expect(mockFrom).toHaveBeenCalledWith('user_devices');
+    // Ordem provada pelo log de eventos: só os auth_session_id não nulos são
+    // revogados (2, scope local), e o delete do dispositivo só ocorre DEPOIS de
+    // todas as revogações — nunca antes, nunca entre elas.
+    expect(events).toEqual(['revoke:local:auth-s1', 'revoke:local:auth-s2', 'delete:dev-1']);
   });
 
   // ─── Critério 5: falha de revogação não remove dispositivo (fail-closed) ───
@@ -172,12 +216,15 @@ describe('useDeviceDetection', () => {
       if (table === 'user_sessions') {
         return makeBuilder({ thenResult: () => Promise.resolve({ data: deviceSessions, error: null }) });
       }
+      if (table === 'user_devices') {
+        return makeBuilder({ onDelete: () => events.push('delete:dev-1') });
+      }
       return makeBuilder();
     });
 
     const { result } = await renderLoaded();
     // A primeira revogação falha; as demais não chegam a acontecer.
-    mockFunctionsInvoke.mockRejectedValue(new Error('revogação falhou'));
+    mockInvokeRevokeReject();
 
     let threw = false;
     await act(async () => {
@@ -189,12 +236,9 @@ describe('useDeviceDetection', () => {
     });
 
     expect(threw).toBe(true);
-    // Apenas a primeira revogação foi tentada; a segunda nunca aconteceu e o
-    // dispositivo não foi excluído.
-    expect(mockFunctionsInvoke).toHaveBeenCalledTimes(1);
-    expect(mockFunctionsInvoke).toHaveBeenCalledWith('revoke-auth-sessions', {
-      body: { scope: 'local', target_session_id: 'auth-s1' },
-    });
+    // Apenas a primeira revogação foi tentada (registrada) e o delete do
+    // dispositivo NÃO entrou no log — o dispositivo não foi removido.
+    expect(events).toEqual(['revoke:local:auth-s1']);
   });
 
   // ─── Critério 5: falha de revogação não marca sessão encerrada ───
