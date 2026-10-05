@@ -1659,8 +1659,8 @@
           "Deno: supabase/functions/crm-integration/index.test.ts (13 testes)",
           "scripts/ci/crm-integration-contract.unit.mjs"
         ],
-        "validation_command": "python3 .tmp/matriz-validar.py docs/design/PLANO_EMAIL_SIDEBAR_CONTATO_50_ETAPAS_2026-10-03.md",
-        "validation_result": "FALHOU antes (seção ausente); OK depois (6 campos, 4 cenários, 14 caminhos conferidos)"
+        "validation_command": "python3 scripts/ci/matriz-oth013-validar.py docs/design/PLANO_EMAIL_SIDEBAR_CONTATO_50_ETAPAS_2026-10-03.md",
+        "validation_result": "FALHOU antes (cenário negado alegava prova inexistente); OK depois (6 campos, 4 cenários, 14 caminhos e estrutura JSON conferidos)"
       }
     },
     {
