@@ -1,5 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
+import { registrarGuardaDeWebSocket } from './websocketSpy';
+
+// Prova de regressão "zero WebSocket": o realtime-js captura o construtor de
+// `WebSocket` quando o módulo `@/integrations/supabase/client` é avaliado
+// (`_initializeOptions` → `WebSocketFactory.getWebSocketConstructor()`), então
+// o espião precisa estar instalado ANTES dos imports — daí `vi.hoisted`, não
+// uma chamada no escopo de módulo. O `vi.mock` do cliente Supabase continua
+// sendo o que IMPEDE a construção; a guarda é quem PROVA que nenhum socket foi
+// criado (falha se o mock acima for removido).
+await vi.hoisted(async () => {
+  (await import('./websocketSpy')).instalarEspiaoWebSocket();
+});
+registrarGuardaDeWebSocket();
 
 /**
  * O toque da chamada é o único alerta que cria o `AudioContext` na mão. Como a chamada
