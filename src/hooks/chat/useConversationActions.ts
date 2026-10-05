@@ -176,10 +176,14 @@ export function useConversationActions() {
 
   const transferContact = useCallback(async (
     contactId: string,
-    type: 'agent' | 'queue',
+    type: 'agent' | 'queue' | 'connection',
     targetId: string,
     note?: string,
   ) => {
+    if (type === 'connection') {
+      toast.error('Transferência por conexão ainda não é suportada');
+      return;
+    }
     const updateData: { assigned_to?: string; queue_id?: string } =
       type === 'agent' ? { assigned_to: targetId } : { queue_id: targetId };
     const { error } = await supabase.from('contacts').update(updateData).eq('id', contactId);

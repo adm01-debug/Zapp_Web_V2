@@ -199,6 +199,19 @@ describe('useConversationActions', () => {
   });
 
   describe('transferContact', () => {
+    it('recusa transferência por conexão sem tocar o banco', async () => {
+      const { result } = await withProfileReady();
+
+      await act(async () => {
+        await result.current.transferContact('contact-1', 'connection', 'conn-1');
+      });
+
+      expect(contactsUpdateCalls).toEqual([]);
+      expect(eventsInsertCalls).toEqual([]);
+      expect(toast.error).toHaveBeenCalledWith('Transferência por conexão ainda não é suportada');
+      expect(toast.success).not.toHaveBeenCalled();
+    });
+
     it('transfere para atendente: atualiza assigned_to e grava evento com to_agent_id', async () => {
       const { result } = await withProfileReady();
 
