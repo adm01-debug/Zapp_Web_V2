@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  *
  * Regra da etapa: consulta que falhou mostra o ERRO (com retry), nunca o vazio;
  * enquanto a campanha roteada resolve, o wizard mostra esqueleto com aria-busy
- * em vez do texto solto "Carregando campanha…".
+ * em vez do texto solto que existia antes.
  *
  * Casos protegidos:
  * 1. `isError` com lista vazia → erro visível e NADA de vazio (o defeito que
@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * 4. Sem erro e vazio → aí sim o vazio.
  * 5. `TalkXView` encaminha o erro/refetch da consulta de campanhas à Visão geral.
  * 6. Wizard resolvendo campanha roteada → esqueleto com aria-busy, sem o
- *    literal legado "Carregando campanha…".
+ *    placeholder de carregamento legado (texto solto).
  */
 
 const f = vi.hoisted(() => ({
@@ -177,13 +177,13 @@ describe('TalkXView — erro da consulta chega à Visão geral (X047)', () => {
     expect(f.refetchCampaigns).toHaveBeenCalledTimes(1);
   });
 
-  it('resolvendo campanha roteada: esqueleto com aria-busy, sem "Carregando campanha…"', () => {
+  it('resolvendo campanha roteada: esqueleto com aria-busy, sem o placeholder legado', () => {
     f.isLoading = true;
     window.history.replaceState(null, '', '/?view=talkx&wizard=draft_1&step=2');
     const { container } = render(<TalkXView />);
 
     expect(container.querySelector('[aria-busy="true"]')).toBeTruthy();
-    expect(screen.queryByText('Carregando campanha…')).toBeNull();
+    expect(container.textContent ?? '').not.toMatch(/Carregando\s+campanha/);
     expect(screen.queryByTestId('wizard')).toBeNull();
   });
 });
