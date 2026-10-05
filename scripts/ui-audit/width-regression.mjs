@@ -23,31 +23,27 @@
  * Gerar uma vez: npx playwright open --save-storage=.auth/state.json http://localhost:8080
  *
  * Exit 0 = nenhum overflow e nenhuma faixa morta. Exit 1 = problema detectado.
+ *
+ * O módulo não executa nada ao ser importado (o teste unitário importa as
+ * constantes/protótipo reais daqui); `main()` só roda quando o arquivo é executado.
  */
 
 import { existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
 import { avaliarLargura } from './width-check.mjs';
 
-let chromium;
-try {
-  ({ chromium } = await import('playwright'));
-} catch {
-  console.error('playwright nao instalado — este script e uma ferramenta local.');
-  console.error('  npm i -D playwright && npx playwright install chromium');
-  process.exit(1);
-}
-
-const BASE_URL = process.env.APP_URL || `http://localhost:${process.env.VITE_PORT || 8080}`;
+export const BASE_URL = process.env.APP_URL || `http://localhost:${process.env.VITE_PORT || 8080}`;
 
 // 1280x800 mantem a cobertura antiga; 1920x1080 e o viewport pedido pelo
 // aceite da etapa 28 para comparar conteudo e main.
-const VIEWPORTS = [
+export const VIEWPORTS = [
   { width: 1280, height: 800 },
   { width: 1920, height: 1080 },
 ];
 
 // Views to check — subset covering the layout-critical paths
-const VIEWS_TO_CHECK = [
+export const VIEWS_TO_CHECK = [
   '/#dashboard',
   '/#contacts',
   '/#queues',
@@ -63,7 +59,7 @@ const VIEWS_TO_CHECK = [
  * Mede uma view: overflow do documento e ocupacao do main pelo conteudo.
  * A decisao fica no predicado puro `avaliarLargura`.
  */
-async function medirLargura(page, url) {
+export async function medirLargura(page, url) {
   await page.goto(url, { waitUntil: 'networkidle', timeout: 15000 });
   // Wait for lazy views to render
   await page.waitForTimeout(500);
@@ -115,16 +111,25 @@ async function medirLargura(page, url) {
   return { ...medicao, resultado: avaliarLargura(medicao) };
 }
 
-const STORAGE_STATE = process.env.STORAGE_STATE;
-if (!STORAGE_STATE || !existsSync(STORAGE_STATE)) {
-  console.error('STORAGE_STATE ausente ou inexistente. As views exigem sessao;');
-  console.error('sem ela toda rota cai em /auth e a medicao nao vale nada.');
-  console.error('  npx playwright open --save-storage=.auth/state.json ' + BASE_URL);
-  console.error('  STORAGE_STATE=.auth/state.json node scripts/ui-audit/width-regression.mjs');
-  process.exit(1);
-}
+export async function main() {
+  let chromium;
+  try {
+    ({ chromium } = await import('playwright'));
+  } catch {
+    console.error('playwright nao instalado — este script e uma ferramenta local.');
+    console.error('  npm i -D playwright && npx playwright install chromium');
+    process.exit(1);
+  }
 
-async function main() {
+  const STORAGE_STATE = process.env.STORAGE_STATE;
+  if (!STORAGE_STATE || !existsSync(STORAGE_STATE)) {
+    console.error('STORAGE_STATE ausente ou inexistente. As views exigem sessao;');
+    console.error('sem ela toda rota cai em /auth e a medicao nao vale nada.');
+    console.error('  npx playwright open --save-storage=.auth/state.json ' + BASE_URL);
+    console.error('  STORAGE_STATE=.auth/state.json node scripts/ui-audit/width-regression.mjs');
+    process.exit(1);
+  }
+
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
   });
@@ -186,4 +191,7 @@ async function main() {
   }
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+// Só executa quando o arquivo é o entrypoint (importável pelo teste sem efeitos).
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(err => { console.error(err); process.exit(1); });
+}
