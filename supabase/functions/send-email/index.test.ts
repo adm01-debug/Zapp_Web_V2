@@ -31,6 +31,12 @@ Deno.test("R2-API-022: template usa fallback para nome ausente e cargo desconhec
   assert(p.html.includes("colega") && p.html.includes("Administrador"), "nome ausente deveria cair em 'colega'");
 });
 
+Deno.test("R2-API-022: nome com HTML é escapado antes de entrar no corpo", () => {
+  const p = buildInvitePayload({ email: "x@empresa.com", name: "<a href=x>", role: "agent" });
+  assert(!p.html.includes("<a href=x>"), `nome não pode aparecer cru no html: ${p.html}`);
+  assert(p.html.includes("&lt;a href=x&gt;"), `nome deveria aparecer escapado: ${p.html}`);
+});
+
 // ── handler ─────────────────────────────────────────────────────────────────
 type Route = { match: string; body: unknown; status?: number };
 
@@ -149,8 +155,10 @@ Deno.test("R2-API-022: conteúdo arbitrário (subject/html/cc) é rejeitado e n�
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([ROTA_AUTH, ROTA_STAFF]);
     try {
+      // email VÁLIDO + campos fora do contrato: o 422 tem que vir da rejeição
+      // dos extras pelo schema estrito, não da ausência de email.
       const res = await handleSendEmailRequest(makeRequest({
-        to: "x@empresa.com",
+        email: "x@empresa.com",
         subject: "Phishing",
         html: "<b>conteúdo arbitrário</b>",
         cc: ["outro@empresa.com"],

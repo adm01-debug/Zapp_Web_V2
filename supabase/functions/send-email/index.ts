@@ -10,11 +10,13 @@ import { z, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 // o e-mail do convidado, o nome (opcional) e o cargo; o remetente, o assunto e o corpo derivam
 // de um template FIXO do servidor. Antes de tocar em RESEND_API_KEY ou no payload, a chamada
 // autentica o JWT e exige papel admin/supervisor (RPC canônica `is_admin_or_supervisor`).
+// .strict(): campos fora do contrato (subject/html/text/cc/bcc/attachments/from/to/...)
+// são REJEITADOS com 422 — o .strip padrão do zod só descartaria em silêncio.
 const InviteAgentSchema = z.object({
   email: z.string().email("Invalid email").max(255),
   name: z.string().max(200).optional(),
   role: z.enum(["agent", "supervisor", "admin"]).optional().default("agent"),
-});
+}).strict();
 
 const ROLE_LABEL: Record<string, string> = {
   admin: "Administrador",
@@ -22,9 +24,22 @@ const ROLE_LABEL: Record<string, string> = {
   agent: "Atendente",
 };
 
+const HTML_ESCAPE: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+/** `name` vem do cliente e é interpolado no HTML — sem escape viraria markup injetado. */
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (ch) => HTML_ESCAPE[ch]);
+}
+
 /** Template de convite do servidor: destinatário e conteúdo vinculados ao fluxo autorizado. */
 export function buildInvitePayload(input: { email: string; name?: string; role?: string }) {
-  const name = input.name?.trim() || "colega";
+  const name = escapeHtml(input.name?.trim() || "colega");
   const role = input.role ?? "agent";
   const label = ROLE_LABEL[role] ?? "Atendente";
   return {
