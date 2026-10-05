@@ -307,6 +307,54 @@ Deno.test('batch releases a shared phone only when the link identity is proven',
   if (!(LINKED_PHONE in data)) throw new Error('proven shared phone lost its projection');
 });
 
+Deno.test('batch keeps a phone out when another link row for it is divergent', async () => {
+  const data = await resolveContactLookupBatch([LINKED_CONTACT_ID, FREE_CONTACT_ID], batchDeps({
+    listContacts: () => Promise.resolve({
+      data: [
+        { id: LINKED_CONTACT_ID, phone: '+55 (11) 98888-1111' },
+        { id: FREE_CONTACT_ID, phone: '+55 (11) 98888-1111' },
+      ],
+      error: null,
+    }),
+    listStableLinks: () => Promise.resolve({
+      data: [
+        { zapp_contact_id: LINKED_CONTACT_ID, normalized_phone: '5511900000000', external_contact_id: EXTERNAL_ID },
+        { zapp_contact_id: FREE_CONTACT_ID, normalized_phone: LINKED_PHONE, external_contact_id: OTHER_EXTERNAL_ID },
+      ],
+      error: null,
+    }),
+    listExternalPhones: () => Promise.resolve({
+      data: [{ contact_id: OTHER_EXTERNAL_ID, numero_e164: LINKED_PHONE }],
+      error: null,
+    }),
+  }));
+  if (LINKED_PHONE in data) throw new Error('phone proven for one link was released despite a divergent link row');
+});
+
+Deno.test('batch keeps a phone out when another link row for it has a null external_contact_id', async () => {
+  const data = await resolveContactLookupBatch([LINKED_CONTACT_ID, FREE_CONTACT_ID], batchDeps({
+    listContacts: () => Promise.resolve({
+      data: [
+        { id: LINKED_CONTACT_ID, phone: '+55 (11) 98888-1111' },
+        { id: FREE_CONTACT_ID, phone: '+55 (11) 98888-1111' },
+      ],
+      error: null,
+    }),
+    listStableLinks: () => Promise.resolve({
+      data: [
+        { zapp_contact_id: LINKED_CONTACT_ID, normalized_phone: LINKED_PHONE, external_contact_id: null },
+        { zapp_contact_id: FREE_CONTACT_ID, normalized_phone: LINKED_PHONE, external_contact_id: OTHER_EXTERNAL_ID },
+      ],
+      error: null,
+    }),
+    listExternalPhones: () => Promise.resolve({
+      data: [{ contact_id: OTHER_EXTERNAL_ID, numero_e164: LINKED_PHONE }],
+      error: null,
+    }),
+  }));
+  if (LINKED_PHONE in data) throw new Error('phone proven for one link was released despite a null external_contact_id link row');
+});
+
 Deno.test('derives the external participant without treating the active Gmail account as the contact', () => {
   const participant = externalParticipantEmail([
     { from_address: 'agent@example.com', to_addresses: ['other@example.com'], cc_addresses: [], direction: 'outbound' },

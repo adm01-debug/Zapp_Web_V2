@@ -249,6 +249,10 @@ interface ContactLookupBatchDependencies {
  * (fail closed); contato sem vínculo continua resolvendo por telefone,
  * desde que o telefone não apareça em nenhuma linha de vínculo — qualquer
  * presença em `crm_contact_links` exige vínculo válido e prova externa.
+ * Linha de vínculo inválida (`normalized_phone` divergente ou
+ * `external_contact_id` nulo/vazio) bloqueia o telefone inteiro, mesmo
+ * quando outro vínculo do lote prova o mesmo número: sem isso, o contato
+ * de vínculo inválido receberia os dados da pessoa provada.
  */
 export async function resolveContactLookupBatch(
   contactIds: string[],
@@ -260,6 +264,7 @@ export async function resolveContactLookupBatch(
   if (linksError) throw new Error(`CRM_LINK_READ:${linksError.code || 'unknown'}`);
   const linkedByContact = new Map((links || []).map((link) => [link.zapp_contact_id, link]));
   const linkedPhones = new Set<string>();
+  const invalidLinkPhones = new Set<string>();
   const unlinkedPhones = new Set<string>();
   const expectedByPhone = new Map<string, Set<string>>();
   for (const contact of contacts || []) {
@@ -271,15 +276,17 @@ export async function resolveContactLookupBatch(
       continue;
     }
     linkedPhones.add(phone);
-    if (link.normalized_phone && link.normalized_phone !== phone) continue;
-    if (link.external_contact_id) {
-      const expected = expectedByPhone.get(phone) ?? new Set<string>();
-      expected.add(link.external_contact_id);
-      expectedByPhone.set(phone, expected);
+    const divergent = Boolean(link.normalized_phone && link.normalized_phone !== phone);
+    if (divergent || !link.external_contact_id?.trim()) {
+      invalidLinkPhones.add(phone);
+      continue;
     }
+    const expected = expectedByPhone.get(phone) ?? new Set<string>();
+    expected.add(link.external_contact_id);
+    expectedByPhone.set(phone, expected);
   }
   for (const phone of linkedPhones) unlinkedPhones.delete(phone);
-  const phones = [...unlinkedPhones];
+  const phones = [...unlinkedPhones].filter((phone) => !invalidLinkPhones.has(phone));
   if (expectedByPhone.size > 0) {
     const proof = await withTimeout(deps.listExternalPhones([...expectedByPhone.keys()]));
     if (proof.error) {
@@ -295,7 +302,9 @@ export async function resolveContactLookupBatch(
       }
       for (const [phone, expected] of expectedByPhone) {
         const owners = ownersByPhone.get(phone) || [];
-        if (owners.length === 1 && expected.size === 1 && expected.has(owners[0])) phones.push(phone);
+        if (owners.length === 1 && expected.size === 1 && expected.has(owners[0]) && !invalidLinkPhones.has(phone)) {
+          phones.push(phone);
+        }
       }
     }
   }
