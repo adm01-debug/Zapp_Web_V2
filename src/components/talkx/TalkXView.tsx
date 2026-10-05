@@ -223,7 +223,11 @@ export default function TalkXView() {
       // X047 — enquanto a campanha roteada resolve, esqueleto com aria-busy
       // (antes: um texto solto, que parecia carga infinita ou tela vazia).
       return (
-        <div className="min-h-full w-full min-w-0 bg-background p-6" aria-busy="true" data-talkx-query="loading">
+        <div
+          className="min-h-full w-full min-w-0 bg-background p-6"
+          role="status" aria-live="polite" aria-busy="true" data-talkx-query="loading"
+        >
+          <span className="sr-only">Carregando conteúdo…</span>
           <TalkXSkeletonRows rows={4} />
         </div>
       );
