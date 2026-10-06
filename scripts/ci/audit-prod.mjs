@@ -39,7 +39,10 @@ const STATUS_COLETOR_VALIDOS = new Set([0, 1]);
 const RESUMO_LIMPO = /^No vulnerabilities found(?: \(checked \d+ packages?\))?\.?$/iu;
 const RESUMO_CONTADO = /^(\d+)\s+vulnerabilit(?:y|ies)\s*\(([^)]*)\)\.?$/iu;
 // Erro operacional do coletor: o bun escreve "error: ..." no proprio fluxo.
-const LINHA_ERRO = /^error\b/iu;
+// A forma reconhecida como erro operacional e' exatamente uma linha iniciada
+// por "error:". O  anterior casava antes do hifen e confundia cabecalhos de
+// pacote como error-ex@1.2.3 (dados validos do relatorio) com erro operacional.
+const LINHA_ERRO = /^error:/iu;
 
 export function parseAuditText(text) {
   const findings = [];

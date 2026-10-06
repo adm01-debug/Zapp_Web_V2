@@ -170,3 +170,31 @@ test("main aceita o relatorio real do bun 1.4.0 quando as contagens fecham", () 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// refazer 1 (R2-INF-009): um cabecalho de pacote que comeca por `error-` e dado
+// valido do relatorio. A regex anterior `/^error\b/` casava tambem antes do
+// hifen (`\b` entre `r` e `-`), entao `error-ex@1.2.3` era classificado como
+// erro operacional e derrubava o gate com exit 2 num relatorio completo.
+test("main aceita relatorio completo com pacote error-ex (nao confunde cabecalho com erro operacional)", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "audit-prod-"));
+  try {
+    writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { "react-dev-utils": "^12" } }));
+    writeFileSync(
+      path.join(dir, "error-ex.txt"),
+      [
+        "bun audit v1.4.0 (34cbb9a40)",
+        "",
+        "error-ex@1.2.3, 1.2.4",
+        "  react-dev-utils > error-ex",
+        "  moderate: error-ex: prototype pollution - https://github.com/advisories/GHSA-1",
+        "",
+        "1 vulnerability (1 moderate)",
+      ].join("\n"),
+    );
+    // O advisory e' `moderate`: com --level high nao bloqueia, mas o relatorio
+    // tem de ser reconhecido — com o falso positivo o exit seria 2.
+    assert.equal(main(["--level", "high", "--input", "error-ex.txt"], dir), 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
