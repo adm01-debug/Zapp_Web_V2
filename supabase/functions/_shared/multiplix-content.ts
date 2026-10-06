@@ -29,6 +29,9 @@ export type BlockType = (typeof BLOCK_TYPES)[number];
 export const MEDIA_KINDS = ["image", "document", "audio", "video"] as const;
 export type MediaKind = (typeof MEDIA_KINDS)[number];
 
+/** Bucket PRIVADO dos ativos de voz renderizados (F64/F65) — so sai URL assinada. */
+export const VOICE_ASSETS_BUCKET = "multiplix-voice";
+
 /** Linha de `multiplix_blocks` (subconjunto que a resolucao le). */
 export interface ContentBlockRow {
   id: string;

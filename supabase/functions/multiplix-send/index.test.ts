@@ -150,6 +150,14 @@ interface MockOpts {
   variablesSnapshot?: Record<string, string>;
   /** MX02: `multiplix_delivery_items.personalized_message` — snapshot DO ITEM */
   itemPersonalizedMessage?: string | null;
+  /** F65: `multiplix_delivery_items.voice_asset_id` — ativo de voz DO ITEM (personalizado) */
+  itemVoiceAssetId?: string | null;
+  /** F65: `multiplix_blocks.asset_id` — ativo de voz compartilhado (same_audio) */
+  blockAssetId?: string | null;
+  /** F65: `personalization_mode` do bloco ("same_audio" consome o asset_id do bloco) */
+  blockPersonalizationMode?: string | null;
+  /** F65: linhas de `multiplix_voice_assets` por id (caminho no bucket + invalidated_at) */
+  voiceAssets?: Record<string, { caminho: string | null; invalidated_at?: string | null }>;
   /** MX02/F70: a RPC que grava o snapshot falha (erro transitorio do banco) */
   snapshotRpcError?: boolean;
   /** cota diaria restante da conexao (F17); null desliga a checagem */
@@ -171,6 +179,8 @@ interface MockCtx {
   reschedules: Array<Record<string, unknown>>;
   /** MX02/F69: itens que estouraram o teto de tentativas (dead-letter do reschedule) */
   deadLettered: Array<Record<string, unknown>>;
+  /** F65: chamadas ao sign do Storage (`createSignedUrl`) — bucket, path e ttl pedidos */
+  signCalls: Array<{ bucket: string; path: string; ttl: number }>;
   dispatch: DispatchRow | null;
   remaining: Array<ReturnType<typeof recipientRow>>;
   recipientSelects: number;
@@ -183,6 +193,9 @@ interface MockCtx {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function tableBuilder(table: string, opts: MockOpts, ctx: MockCtx): any {
   let limit: number | null = null;
+  // F65: a busca do ativo de voz filtra por id (.eq) — o builder grava os filtros
+  // para a tabela devolver a linha CERTA (as demais ignoram, como antes).
+  const eqFilters: Array<[string, unknown]> = [];
   // F61: o worker grava o codigo cru do provedor na trilha de eventos. Sem capturar aqui,
   // o insert cairia no vazio e o teste passaria sem provar nada (teste decorativo).
   if (table === "multiplix_events") {
@@ -222,6 +235,9 @@ function tableBuilder(table: string, opts: MockOpts, ctx: MockCtx): any {
           // MX02: o snapshot da mensagem e do ITEM (um destinatario tem N itens),
           // nao do recipient — ler o do recipient perderia os blocos 2..N.
           personalized_message: opts.itemPersonalizedMessage ?? null,
+          // F65: o ativo de voz personalizado e do ITEM (um por destinatario) —
+          // same_audio lera o asset_id do BLOCO, compartilhado entre todos.
+          voice_asset_id: opts.itemVoiceAssetId ?? null,
           recipient: { ...alvo, variables_snapshot: opts.variablesSnapshot ?? alvo.variables_snapshot ?? null },
           // MX02: o conteudo do envio vem do BLOCO do item. O default espelha o
           // template do disparo do mock, para o cenario legado "bloco == template".
@@ -230,11 +246,21 @@ function tableBuilder(table: string, opts: MockOpts, ctx: MockCtx): any {
             block_order: 0,
             block_type: opts.blockType ?? "text",
             content: opts.blockContent ?? { text: opts.dispatch?.message_template ?? "Ola {{empresa}}" },
-            personalization_mode: null,
+            personalization_mode: opts.blockPersonalizationMode ?? null,
             content_version: 1,
-            asset_id: null,
+            asset_id: opts.blockAssetId ?? null,
           },
         },
+        error: null,
+      };
+    }
+    // F65: o ativo de voz e lido por id (select + eq + maybeSingle). Devolve a
+    // linha mockada para o id pedido; sem linha, null — o banco responderia vazio.
+    if (table === "multiplix_voice_assets") {
+      const idFilter = eqFilters.filter(([col]) => col === "id").pop()?.[1];
+      const row = idFilter === undefined ? null : (opts.voiceAssets?.[String(idFilter)] ?? null);
+      return {
+        data: row === null ? null : { id: String(idFilter), invalidated_at: null, ...row },
         error: null,
       };
     }
@@ -245,7 +271,9 @@ function tableBuilder(table: string, opts: MockOpts, ctx: MockCtx): any {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const b: Record<string, any> = {};
   const chain = () => b;
-  b.select = chain; b.eq = chain; b.in = chain; b.is = chain; b.or = chain;
+  b.select = chain; b.in = chain; b.is = chain; b.or = chain;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  b.eq = (col: string, val: unknown) => { eqFilters.push([col, val]); return b as any; };
   b.update = chain; b.insert = chain; b.order = chain; b.delete = chain;
   b.limit = (n: number) => { limit = n; ctx.limits.push(n); return b; };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -399,6 +427,24 @@ function mockDeps(opts: MockOpts, ctx: MockCtx): any {
       from(table: string) {
         return tableBuilder(table, opts, ctx);
       },
+      // F65: a URL enviada e ASSINADA pelo mecanismo privado (resolvePrivateBucketUrl
+      // -> storage.from(bucket).createSignedUrl). O stub devolve a forma real do
+      // Supabase e grava a chamada — o teste prova bucket e path pedidos.
+      storage: {
+        from(bucket: string) {
+          return {
+            createSignedUrl(path: string, ttl: number) {
+              ctx.signCalls.push({ bucket, path, ttl });
+              return Promise.resolve({
+                data: {
+                  signedUrl: `https://stub.supabase.co/storage/v1/object/sign/${bucket}/${path}?token=sig-teste`,
+                },
+                error: null,
+              });
+            },
+          };
+        },
+      },
     },
   };
 }
@@ -421,6 +467,7 @@ function newCtx(opts: MockOpts): MockCtx {
     remaining: [...(opts.recipients ?? [])],
     recipientSelects: 0,
     suppressionChecks: 0,
+    signCalls: [],
   };
 }
 
@@ -2289,4 +2336,124 @@ Deno.test("MX02/F69: abaixo do teto o item volta a fila com o backoff da tentati
     `backoff da 2a tentativa tinha de ser ~120s, veio ${delta}ms`,
   );
   assert(provider.posts.length === 0, `nenhum POST esperado, houve ${JSON.stringify(provider.posts.map((p) => p.url))}`);
+});
+
+// ---------------------------------------------------------------------------
+// t_4fe1 (F65) — bloco voice_ai com ativo JA renderizado ENVIA o audio: a URL
+// sai de multiplix_voice_assets.caminho, assinada pelo mecanismo privado
+// existente (resolvePrivateBucketUrl, bucket multiplix-voice), UMA vez — sem
+// reschedule e sem dead-letter. Antes o resolvedor devolvia url:null para todo
+// voice_ai e o item pronto girava na fila ate morrer.
+// ---------------------------------------------------------------------------
+
+Deno.test("F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter", async () => {
+  const supabaseUrlAnterior = Deno.env.get("SUPABASE_URL");
+  Deno.env.set("SUPABASE_URL", "https://stub.supabase.co");
+  try {
+    const opts: MockOpts = {
+      cronVaultResult: TEST_CRON_SECRET,
+      dispatch: dispatchRow({ status: "sending", total_recipients: 1 }),
+      recipients: [recipientRow(1, "5511955550030")],
+      blockType: "voice_ai",
+      blockContent: { voice: { script: "Roteiro da {{empresa}}", voice_id: "voz-1" } },
+      // Modo personalizado: o ativo e identificado pelo voice_asset_id do ITEM.
+      itemVoiceAssetId: "va-item-1",
+      voiceAssets: { "va-item-1": { caminho: "comercial/voz-item.ogg", invalidated_at: null } },
+    };
+    const { ctx, provider, body } = await runComClienteV2(opts);
+
+    const assinaturas = ctx.signCalls.filter((c) => c.bucket === "multiplix-voice");
+    assert(
+      assinaturas.length === 1,
+      `esperava 1 assinatura no bucket privado multiplix-voice, houve ${JSON.stringify(ctx.signCalls)}`,
+    );
+    assert(
+      assinaturas[0].path === "comercial/voz-item.ogg",
+      `o path assinado tem de ser o caminho do ativo: ${assinaturas[0].path}`,
+    );
+    const audios = provider.posts.filter((p) => p.url.includes("sendWhatsAppAudio"));
+    assert(audios.length === 1, `esperava 1 POST de audio, veio ${JSON.stringify(provider.posts.map((p) => p.url))}`);
+    assert(
+      String(audios[0].body.audio).includes("/object/sign/multiplix-voice/comercial/voz-item.ogg"),
+      `o audio enviado tem de ser a URL ASSINADA do ativo, saiu: ${String(audios[0].body.audio)}`,
+    );
+    assert(rpcs(ctx, "record_multiplix_item_sent").length === 1, "o envio concluido tem de ser registrado");
+    assert(body.sent === 1, `body.sent esperado 1, veio ${JSON.stringify(body)}`);
+    assert(
+      ctx.reschedules.length === 0,
+      `ativo pronto nao pode voltar a fila, reschedules=${JSON.stringify(ctx.reschedules)}`,
+    );
+    assert(ctx.deadLettered.length === 0, `ativo pronto nao pode dead-letter, deadLettered=${ctx.deadLettered.length}`);
+    assert(
+      ctx.completions.every((c) => c.p_status !== "failed"),
+      `nenhuma conclusao 'failed' esperada: ${JSON.stringify(ctx.completions)}`,
+    );
+  } finally {
+    if (supabaseUrlAnterior === undefined) Deno.env.delete("SUPABASE_URL");
+    else Deno.env.set("SUPABASE_URL", supabaseUrlAnterior);
+  }
+});
+
+Deno.test("F65: voice_ai same_audio usa o asset_id do BLOCO (nao do item) e envia o audio assinado", async () => {
+  const supabaseUrlAnterior = Deno.env.get("SUPABASE_URL");
+  Deno.env.set("SUPABASE_URL", "https://stub.supabase.co");
+  try {
+    const opts: MockOpts = {
+      cronVaultResult: TEST_CRON_SECRET,
+      dispatch: dispatchRow({ status: "sending", total_recipients: 1 }),
+      recipients: [recipientRow(1, "5511955550031")],
+      blockType: "voice_ai",
+      blockContent: { voice: { script: "Roteiro compartilhado", voice_id: "voz-1" } },
+      // same_audio: UM ativo para o disparo inteiro — o identificador mora no
+      // BLOCO (asset_id), nao no item (que aqui nem tem voice_asset_id).
+      blockPersonalizationMode: "same_audio",
+      blockAssetId: "va-shared-1",
+      voiceAssets: { "va-shared-1": { caminho: "comercial/voz-compartilhada.ogg", invalidated_at: null } },
+    };
+    const { ctx, provider, body } = await runComClienteV2(opts);
+
+    const assinaturas = ctx.signCalls.filter((c) => c.bucket === "multiplix-voice");
+    assert(
+      assinaturas.length === 1,
+      `esperava 1 assinatura no bucket privado multiplix-voice, houve ${JSON.stringify(ctx.signCalls)}`,
+    );
+    assert(
+      assinaturas[0].path === "comercial/voz-compartilhada.ogg",
+      `same_audio tem de assinar o caminho do ativo DO BLOCO: ${assinaturas[0].path}`,
+    );
+    const audios = provider.posts.filter((p) => p.url.includes("sendWhatsAppAudio"));
+    assert(audios.length === 1, `esperava 1 POST de audio, veio ${JSON.stringify(provider.posts.map((p) => p.url))}`);
+    assert(
+      String(audios[0].body.audio).includes("/object/sign/multiplix-voice/comercial/voz-compartilhada.ogg"),
+      `o audio enviado tem de ser a URL ASSINADA do ativo compartilhado: ${String(audios[0].body.audio)}`,
+    );
+    assert(body.sent === 1, `body.sent esperado 1, veio ${JSON.stringify(body)}`);
+    assert(ctx.reschedules.length === 0, `ativo pronto nao pode voltar a fila: ${JSON.stringify(ctx.reschedules)}`);
+    assert(ctx.deadLettered.length === 0, `ativo pronto nao pode dead-letter: deadLettered=${ctx.deadLettered.length}`);
+  } finally {
+    if (supabaseUrlAnterior === undefined) Deno.env.delete("SUPABASE_URL");
+    else Deno.env.set("SUPABASE_URL", supabaseUrlAnterior);
+  }
+});
+
+Deno.test("F65: voice_asset_id apontando ativo INVALIDADO segue pendente (multiplix_block_pending_media, zero POST)", async () => {
+  // A invalidacao (F45: roteiro mudou, ativo regerado) devolve o item a fila com
+  // o MESMO codigo do "sem ativo" — a ausencia REAL de ativo continua pendente.
+  const opts: MockOpts = {
+    cronVaultResult: TEST_CRON_SECRET,
+    dispatch: dispatchRow({ status: "sending", total_recipients: 1 }),
+    recipients: [recipientRow(1, "5511955550032")],
+    blockType: "voice_ai",
+    blockContent: { voice: { script: "Roteiro da {{empresa}}", voice_id: "voz-1" } },
+    itemVoiceAssetId: "va-item-1",
+    voiceAssets: { "va-item-1": { caminho: "comercial/voz-velha.ogg", invalidated_at: "2026-10-01T00:00:00Z" } },
+  };
+  const { ctx, provider } = await runComClienteV2(opts);
+  assert(provider.posts.length === 0, `nenhum POST esperado, houve ${JSON.stringify(provider.posts.map((p) => p.url))}`);
+  assert(ctx.reschedules.length === 1, `esperava 1 reschedule, houve ${ctx.reschedules.length}`);
+  assert(
+    String(ctx.reschedules[0].p_error_message).includes("multiplix_block_pending_media"),
+    `codigo nomeado esperado, veio: ${String(ctx.reschedules[0].p_error_message)}`,
+  );
+  assert(ctx.deadLettered.length === 0, `abaixo do teto nao pode dead-letter, deadLettered=${ctx.deadLettered.length}`);
 });

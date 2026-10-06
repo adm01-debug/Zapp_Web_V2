@@ -30,7 +30,14 @@ import {
 // MESMO modulo que a previa usa. Antes o worker usava `dispatch.message_template`
 // e `dispatch.media_url/media_type` (globais) e so o fileName vinha do bloco — o
 // operador revisava uma mensagem e saia outra.
-import { resolveBlockResolution, type BlockAsset, type ContentBlockRow, type ResolvedBlock } from "../_shared/multiplix-content.ts";
+import {
+  asString,
+  resolveBlockResolution,
+  VOICE_ASSETS_BUCKET,
+  type BlockAsset,
+  type ContentBlockRow,
+  type ResolvedBlock,
+} from "../_shared/multiplix-content.ts";
 
 // F37/F43: as duplicatas locais (`getGreeting`, `personalizeMultiplix`,
 // `randomBetween`, `sleep`, `prepareMedia`, `send`) foram removidas — todas vêm do
@@ -286,9 +293,9 @@ export async function handleMultiplixSend(
     const RELOAD_EVERY = 20;
     const workerId = `multiplix-send:${crypto.randomUUID()}`;
     let signedMedia: { sourceUrl: string; signedUrl: string; at: number } | null = null;
-    const mediaForSend = async (mediaUrl: string) => {
+    const mediaForSend = async (mediaUrl: string, buckets?: string[]) => {
       if (!signedMedia || signedMedia.sourceUrl !== mediaUrl || Date.now() - signedMedia.at > 240_000) {
-        signedMedia = { sourceUrl: mediaUrl, signedUrl: await resolvePrivateBucketUrl(supabase, mediaUrl, undefined, supabaseUrl), at: Date.now() };
+        signedMedia = { sourceUrl: mediaUrl, signedUrl: await resolvePrivateBucketUrl(supabase, mediaUrl, buckets, supabaseUrl), at: Date.now() };
       }
       return signedMedia.signedUrl;
     };
@@ -412,7 +419,7 @@ export async function handleMultiplixSend(
         // material do envio.
         const { data: itemDetail, error: itemDetailError } = await supabase
           .from("multiplix_delivery_items")
-          .select("id, recipient_id, block_id, attempt_count, status, personalized_message, " +
+          .select("id, recipient_id, block_id, attempt_count, status, personalized_message, voice_asset_id, " +
             "recipient:multiplix_recipients!inner(id, destino_e164, company_name_snapshot, variables_snapshot), " +
             "block:multiplix_blocks!inner(id, block_order, block_type, content, personalization_mode, content_version, asset_id)")
           .eq("id", item.item_id)
@@ -420,6 +427,7 @@ export async function handleMultiplixSend(
         if (itemDetailError) throw new Error(`multiplix_item_detail_failed: ${itemDetailError.message}`);
         const itemDetailRow = itemDetail as unknown as {
           personalized_message: string | null;
+          voice_asset_id: string | null;
           recipient: {
             id: string;
             destino_e164: string | null;
@@ -633,6 +641,38 @@ export async function handleMultiplixSend(
           });
         }, 30_000);
         try {
+          // t_4fe1 (F64/F65): bloco de voz com ativo JA renderizado nao e
+          // pendencia — o arquivo mora em `multiplix_voice_assets.caminho`
+          // (bucket privado multiplix-voice). O identificador vem do ITEM no modo
+          // personalizado (`voice_asset_id`) e do BLOCO em same_audio
+          // (`asset_id`). Ativo ausente ou invalidado segue pendente — F69.
+          if (voicePending) {
+            const voiceAssetId = resolvedBlock.asset?.shared === true
+              ? asString(block.asset_id)
+              : asString(itemDetailRow.voice_asset_id);
+            if (voiceAssetId !== null) {
+              const { data: voiceAssetRow, error: voiceAssetError } = await supabase
+                .from("multiplix_voice_assets")
+                .select("caminho, invalidated_at")
+                .eq("id", voiceAssetId)
+                .maybeSingle();
+              if (voiceAssetError) throw new Error(`multiplix_voice_asset_lookup_failed: ${voiceAssetError.message}`);
+              const caminho = voiceAssetRow && voiceAssetRow.invalidated_at === null
+                ? asString((voiceAssetRow as { caminho?: unknown }).caminho)
+                : null;
+              if (caminho !== null) {
+                // O locator `authenticated` e a forma estavel do objeto privado;
+                // a URL enviada sai assinada pelo mediaForSend/resolvePrivateBucketUrl
+                // — o MESMO mecanismo das demais midias privadas (TTL no envio).
+                mediaAsset = {
+                  ...(resolvedBlock.asset as BlockAsset),
+                  url: `${supabaseUrl}/storage/v1/object/authenticated/${VOICE_ASSETS_BUCKET}/` +
+                    caminho.split("/").map(encodeURIComponent).join("/"),
+                };
+                voicePending = false;
+              }
+            }
+          }
           // MX02/F69: item sem conteudo utilizavel volta a fila no backoff
           // pre-dispatch (nunca um POST com mensagem inventada pelo dispatch global).
           if (voicePending) {
@@ -738,9 +778,12 @@ export async function handleMultiplixSend(
             // F40/F56: prepareMedia segue sendo a autoridade do tipo REAL do arquivo
             // (magic bytes) — o `kind` do bloco e so a expectativa. O nome do arquivo
             // vem do bloco (`content.media.file_name` ou `fileName`), unica fonte dele.
-            const pronto = await prepareMedia(await mediaForSend(mediaAsset.url), {
-              fileName: mediaAsset.file_name ?? undefined,
-            });
+            const pronto = await prepareMedia(
+              // F65: o ativo de voz mora no bucket privado multiplix-voice — o
+              // sign precisa conhecer esse bucket (os demais seguem no default).
+              await mediaForSend(mediaAsset.url, mediaAsset.kind === "voice" ? [VOICE_ASSETS_BUCKET] : undefined),
+              { fileName: mediaAsset.file_name ?? undefined },
+            );
             if (!pronto.ok) {
               throw new Error(`multiplix_media_rejected: ${pronto.reason}: ${pronto.detail}`);
             }
