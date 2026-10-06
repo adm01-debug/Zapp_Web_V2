@@ -93,6 +93,30 @@ describe('SecurityOverview — medição válida (R2-AUTH-024)', () => {
     expect(screen.getByText('de 75')).toBeInTheDocument();
   });
 
+  it('conta perfeita (75/75) pinta de sucesso e enche a barra — escala segue o teto', async () => {
+    mfaState.current = { data: [verifiedFactor], isLoading: false, isError: false };
+    devicesState.devices = [
+      {
+        id: 'd1',
+        is_trusted: true,
+        device_name: 'Desktop',
+        browser: 'Chrome',
+        os: 'Windows',
+        ip_address: '127.0.0.1',
+        last_seen_at: new Date().toISOString(),
+      },
+    ];
+    devicesState.sessions = [{ id: 's1' }];
+
+    render(<SecurityOverview />);
+
+    // 75/75 é 100% do que a tela mede: verde e barra cheia, não "warning" a 75%.
+    const score = await screen.findByLabelText('Pontuação 75 de 75');
+    expect(score).toHaveTextContent('75');
+    expect(score).toHaveClass('text-success');
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
+  });
+
   it('sem fator (leitura concluída) mostra desativado — zero é diferente de erro', async () => {
     render(<SecurityOverview />);
 

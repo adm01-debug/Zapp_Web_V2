@@ -176,9 +176,13 @@ export function SecurityOverview() {
   const totalScore = measured ? scorableItems.reduce((sum, i) => sum + (i.score ?? 0), 0) : null;
   const scorePending = mfaLoading || devicesLoading;
 
-  const getScoreColor = (total: number) => {
-    if (total >= 80) return 'text-success';
-    if (total >= 60) return 'text-warning';
+  // A escala visual é do teto medido (maxScore), não de 100: 75/75 é 100%.
+  const scorePct =
+    totalScore === null || maxScore === 0 ? null : Math.round((totalScore / maxScore) * 100);
+
+  const getScoreColor = (pct: number) => {
+    if (pct >= 80) return 'text-success';
+    if (pct >= 60) return 'text-warning';
     return 'text-destructive';
   };
 
@@ -214,7 +218,7 @@ export function SecurityOverview() {
               </div>
               <div className="text-right">
                 <div
-                  className={`text-4xl font-bold ${totalScore === null ? 'text-muted-foreground' : getScoreColor(totalScore)}`}
+                  className={`text-4xl font-bold ${scorePct === null ? 'text-muted-foreground' : getScoreColor(scorePct)}`}
                   aria-label={totalScore === null ? 'Pontuação indisponível' : `Pontuação ${totalScore} de ${maxScore}`}
                 >
                   {totalScore === null ? '—' : totalScore}
@@ -223,8 +227,8 @@ export function SecurityOverview() {
               </div>
             </div>
             <div className="mt-4">
-              <Progress 
-                value={totalScore ?? 0} 
+              <Progress
+                value={scorePct ?? 0}
                 className="h-3"
               />
             </div>
