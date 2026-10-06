@@ -24,10 +24,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: (...args: unknown[]) => mockFrom(...args) },
 }));
 
-// Gráficos fora do escopo: sob teste está o estado da leitura, não o desenho do gráfico.
-vi.mock('@/components/admin/telemetry/TelemetryCharts', () => ({ TelemetryCharts: () => null }));
-
 import AdminTelemetriaPage from '@/pages/AdminTelemetriaPage';
+import { TelemetryTable } from '@/pages/admin-telemetria/TelemetryTable';
 import { telemetryViewState } from '@/pages/admin-telemetria/telemetryUtils';
 
 const FALHA = { message: 'permission denied for table query_telemetry', code: '42501' };
@@ -140,5 +138,18 @@ describe('estado da leitura da telemetria (R2-INF-040)', () => {
     expect(container.querySelector('[data-telemetria-leitura="stale"]')).toBeTruthy();
     expect(container.querySelector('[data-telemetria-leitura="dados"]')?.textContent).toContain('contacts');
     expect(screen.queryByText(/performando bem/)).toBeNull();
+  });
+
+  it('a tabela sozinha também não anuncia bom desempenho com leitura em erro', () => {
+    // Prova a precedência erro > vazio no componente compartilhado: mesmo que um dia outra tela
+    // monte a tabela sem o gate da página, a falha continua não sendo lida como sistema saudável.
+    const { container } = render(
+      <TelemetryTable rows={[]} isLoading={false} isError errorDetail={FALHA.message} />,
+    );
+
+    expect(container.querySelector('[data-telemetria-leitura="falha"]')).toBeTruthy();
+    expect(container.querySelector('[data-telemetria-leitura="vazio"]')).toBeNull();
+    expect(screen.queryByText(/performando bem/)).toBeNull();
+    expect(screen.getByRole('alert').textContent).toContain(FALHA.message);
   });
 });
