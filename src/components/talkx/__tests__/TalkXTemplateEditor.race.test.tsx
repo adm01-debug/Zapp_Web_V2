@@ -229,6 +229,27 @@ describe('R2-MOD-024 — mutação de origem estranha ao template ativo é recus
     expect(deleteVariant).not.toHaveBeenCalled();
   });
 
+  it('não exclui variante de A quando a contagem termina após a troca para B', async () => {
+    const pendingCount = deferred<number>();
+    fetchVariants.mockResolvedValue([variant('var-A', 'tpl-A', 'variante-A-conteudo')]);
+    countVariantRecipients.mockReturnValue(pendingCount.promise);
+
+    renderEditor();
+    fireEvent.click(variantsToggle());
+    await flush();
+
+    const textarea = screen.getAllByDisplayValue('variante-A-conteudo')[0];
+    const row = textarea.closest('div[class*="rounded-xl"]') as HTMLElement;
+    fireEvent.click(row.querySelector('button') as HTMLElement);
+    expect(countVariantRecipients).toHaveBeenCalledWith('var-A');
+
+    switchToB();
+    await act(async () => { pendingCount.resolve(0); await pendingCount.promise; });
+    await flush();
+
+    expect(deleteVariant).not.toHaveBeenCalled();
+  });
+
   it('restaurar versão de outro template não aplica os campos', async () => {
     fetchVersionHistory.mockResolvedValue([version('ver-A', 'tpl-A', 'Versao Estranha')]);
 
@@ -273,6 +294,28 @@ describe('R2-MOD-024 — variante do template ativo continua salvando e excluind
     await flush();
     expect(countVariantRecipients).toHaveBeenCalledWith('var-A');
     expect(deleteVariant).toHaveBeenCalledWith('var-A');
+  });
+
+  it('interrompe o rebalanceamento de A após trocar para B durante o primeiro save', async () => {
+    const pendingSave = deferred<void>();
+    fetchVariants.mockImplementation((id: string) => Promise.resolve(
+      id === 'tpl-A' ? [variant('var-A', 'tpl-A', 'variante do ativo')] : [],
+    ));
+    saveVariant.mockImplementationOnce(() => pendingSave.promise).mockResolvedValue(undefined);
+
+    renderEditor();
+    fireEvent.click(variantsToggle());
+    await flush();
+
+    fireEvent.click(screen.getAllByRole('button', { name: '+ Adicionar variante B' })[0]);
+    expect(saveVariant).toHaveBeenCalledTimes(1);
+    expect(saveVariant).toHaveBeenCalledWith('tpl-A', expect.objectContaining({ id: 'var-A', template_id: 'tpl-A' }));
+
+    switchToB();
+    await act(async () => { pendingSave.resolve(); await pendingSave.promise; });
+    await flush();
+
+    expect(saveVariant).toHaveBeenCalledTimes(1);
   });
 });
 

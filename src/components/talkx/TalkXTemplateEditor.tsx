@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import {
   X, Check, Copy, ChevronLeft, FileText, BarChart3, Image, Video, Music, Send, CheckCircle, XCircle, History, RotateCcw,
 } from 'lucide-react';
@@ -69,13 +69,11 @@ export function TalkXTemplateEditor({ templates, isLoading, editing, onClose }: 
   const [libSearch, setLibSearch] = useState('');
   const [libCat, setLibCat] = useState('all');
 
-  // R2-MOD-024 (refazer 2/2): fonte única que mantém `activeTemplateIdRef` alinhado
-  // após toda alteração de `activeTemplateId`. O único setter em tempo de execução
-  // deste componente fica em `loadTemplate`; criação e duplicação fecham o editor e
-  // uma montagem futura inicializa estado e ref pelo novo `editing`.
-  useEffect(() => {
-    activeTemplateIdRef.current = activeTemplateId;
-  }, [activeTemplateId]);
+  // Fonte única de troca: invalida callbacks antigos no mesmo tick, antes do render.
+  const activateTemplate = (templateId: string) => {
+    activeTemplateIdRef.current = templateId;
+    setActiveTemplateId(templateId);
+  };
 
   // Template ativo derivado de activeTemplateId (pode diferir de editing apos carga da biblioteca)
   const activeTemplate = templates.find((t) => t.id === activeTemplateId) ?? editing;
@@ -124,15 +122,14 @@ export function TalkXTemplateEditor({ templates, isLoading, editing, onClose }: 
   const loadTemplate = (t: TalkXTemplate) => {
     setVersions([]); setShowVersions(false);
     if (isDirty && !window.confirm('Tem alterações não salvas. Descartar?')) return;
-    // R2-MOD-024 (refazer 2/2): a partir daqui o template ativo é este; o
-    // `activeTemplateIdRef` é sincronizado pelo efeito único dependente de
-    // `activeTemplateId` (fonte única de sincronização, declarado acima).
+    // A ref muda antes do estado para fechar a janela entre o clique e o efeito.
+    activateTemplate(t.id);
     versionsTemplateIdRef.current = null;
     // R2-MOD-024: trocar de template zera o loading do historico. Sem isto, uma
     // resposta pendente de A descartada na troca para B prendia `loadingVersions`.
     setLoadingVersions(false);
+    setSavingVariant(false);
     setVariants([]); setShowVariants(false);
-    setActiveTemplateId(t.id);
     setExpectedUpdatedAt(t.updated_at);
     setVersions([]); setShowVersions(false);
     setEName(t.name); setEDesc(t.description ?? ''); setECat(t.category);
@@ -192,6 +189,79 @@ export function TalkXTemplateEditor({ templates, isLoading, editing, onClose }: 
     const vs = await fetchVariants(templateId);
     if (!isActiveOrigin(templateId)) return;
     setVariants(vs);
+  };
+
+  const removeVariant = async (variant: TemplateVariant) => {
+    const templateId = variant.template_id;
+    if (!isActiveOrigin(templateId)) return;
+
+    const recipientCount = await countVariantRecipients(variant.id);
+    if (!isActiveOrigin(templateId)) return;
+    if (recipientCount > 0 && !window.confirm(`Variante usada em ${recipientCount} envio(s). Excluir apaga atribuição A/B. Continuar?`)) return;
+    if (!isActiveOrigin(templateId)) return;
+
+    await deleteVariant(variant.id);
+    if (!isActiveOrigin(templateId)) return;
+    setVariants((current) => current.filter((item) => item.id !== variant.id));
+  };
+
+  const saveActiveVariant = async (variant: TemplateVariant) => {
+    const templateId = variant.template_id;
+    if (!isActiveOrigin(templateId)) return;
+    setSavingVariant(true);
+    try {
+      if (!isActiveOrigin(templateId)) return;
+      await saveVariant(templateId, variant);
+      if (!isActiveOrigin(templateId)) return;
+    } finally {
+      if (isActiveOrigin(templateId)) setSavingVariant(false);
+    }
+  };
+
+  const addVariant = async () => {
+    const templateId = activeTemplateIdRef.current;
+    if (!templateId || variants.some((variant) => variant.template_id !== templateId)) return;
+
+    const nextLabel = (['A', 'B', 'C'] as const).find((label) => !variants.find((variant) => variant.label === label));
+    if (!nextLabel) return;
+    const count = variants.length + 1;
+    const baseWeight = Math.floor(100 / count);
+    const extraWeight = 100 - baseWeight * count;
+
+    setSavingVariant(true);
+    try {
+      for (let index = 0; index < variants.length; index++) {
+        if (!isActiveOrigin(templateId)) return;
+        await saveVariant(templateId, {
+          ...variants[index],
+          weight: baseWeight + (index < extraWeight ? 1 : 0),
+        });
+        if (!isActiveOrigin(templateId)) return;
+      }
+
+      if (!isActiveOrigin(templateId)) return;
+      await saveVariant(templateId, {
+        template_id: templateId,
+        label: nextLabel,
+        content: eContent,
+        media_url: null,
+        media_type: null,
+        weight: baseWeight + (variants.length < extraWeight ? 1 : 0),
+      });
+      if (!isActiveOrigin(templateId)) return;
+      await loadVariants(templateId);
+      if (!isActiveOrigin(templateId)) return;
+    } catch {
+      if (!isActiveOrigin(templateId)) return;
+      try {
+        await loadVariants(templateId);
+      } catch {
+        // Mantém a lista local quando nem a recuperação da origem ativa responde.
+      }
+      if (!isActiveOrigin(templateId)) return;
+    } finally {
+      if (isActiveOrigin(templateId)) setSavingVariant(false);
+    }
   };
 
   /** E46: restaura campos de uma versao anterior */
@@ -473,23 +543,23 @@ export function TalkXTemplateEditor({ templates, isLoading, editing, onClose }: 
                     <span className="text-2xs font-bold text-primary flex items-center gap-1">
                       Variante {v.label} {'·'} <input type="number" min={1} max={100} value={v.weight}
                         onChange={(e) => setVariants(vs => vs.map(x => x.id === v.id ? {...x, weight: Math.max(1, Math.min(100, Number.parseInt(e.target.value)||1))} : x))}
-                        onBlur={async (e) => { const w = Math.max(1, Math.min(100, Number.parseInt(e.target.value)||1)); if (!isActiveOrigin(v.template_id)) return; setSavingVariant(true); try { await saveVariant(activeTemplateId!, {...v, weight: w}); } finally { setSavingVariant(false); } }}
+                        onBlur={(e) => void saveActiveVariant({ ...v, weight: Math.max(1, Math.min(100, Number.parseInt(e.target.value) || 1)) })}
                         className="w-9 text-center bg-transparent border-b border-primary/40 outline-none text-2xs font-bold text-primary" />%
                     </span>
                     <button type="button"
-                      onClick={async () => { if (!isActiveOrigin(v.template_id)) return; const rc = await countVariantRecipients(v.id); if (rc > 0 && !window.confirm('Variante usada em ' + rc + ' envio(s). Excluir apaga atribuição A/B. Continuar?')) return; await deleteVariant(v.id); setVariants(vs => vs.filter(x => x.id !== v.id)); }}
+                      onClick={() => void removeVariant(v)}
                       className="h-5 w-5 rounded flex items-center justify-center hover:bg-destructive/20 text-muted-foreground hover:text-destructive text-3xs">x</button>
                   </div>
                   <textarea value={v.content}
                     onChange={(e) => setVariants(vs => vs.map(x => x.id === v.id ? {...x, content: e.target.value.slice(0, 1024)} : x))}
-                    onBlur={async () => { if (!v.content.trim() || !isActiveOrigin(v.template_id)) return; setSavingVariant(true); try { await saveVariant(activeTemplateId!, v); } finally { setSavingVariant(false); } }}
+                    onBlur={() => { if (v.content.trim()) void saveActiveVariant(v); }}
                     className="w-full h-16 text-2xs bg-transparent border-0 resize-none outline-none text-foreground"
                     placeholder="Conteúdo da variante..." />
                 </div>
               ))}
               {variants.length < 3 && (
                 <button type="button" disabled={savingVariant || !activeTemplateId}
-                  onClick={async () => { const nextLabel = (['A', 'B', 'C'] as const).find(l => !variants.find(v => v.label === l))!; const n = variants.length + 1; const base = Math.floor(100 / n); const extra = 100 - base * n; setSavingVariant(true); try { for (let _i = 0; _i < variants.length; _i++) { await saveVariant(activeTemplateId!, { ...variants[_i], weight: base + (_i < extra ? 1 : 0) }); } await saveVariant(activeTemplateId!, { template_id: activeTemplateId!, label: nextLabel, content: eContent, media_url: null, media_type: null, weight: base + (variants.length < extra ? 1 : 0) }); await loadVariants(activeTemplateId!); } catch { if (activeTemplateId) { await loadVariants(activeTemplateId).catch(() => undefined); } } finally { setSavingVariant(false); } }}
+                  onClick={() => void addVariant()}
                   className="w-full h-7 rounded-lg border border-dashed border-primary/40 text-2xs text-primary hover:bg-primary/5 disabled:opacity-50">
                   + Adicionar variante {(['A','B','C']).find(l => !variants.find(v => v.label === l))}
                 </button>
@@ -526,14 +596,14 @@ export function TalkXTemplateEditor({ templates, isLoading, editing, onClose }: 
               {variants.map((v) => (
                 <div key={v.id} className="rounded-xl border border-border/60 bg-input/20 p-2 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-2xs font-bold text-primary flex items-center gap-1">Variante {v.label} · <input type="number" min={1} max={100} value={v.weight} onChange={(e) => setVariants(vs => vs.map(x => x.id === v.id ? {...x, weight: Math.max(1, Math.min(100, Number.parseInt(e.target.value)||1))} : x))} onBlur={async (e) => { const w = Math.max(1, Math.min(100, Number.parseInt(e.target.value)||1)); if (!isActiveOrigin(v.template_id)) return; setSavingVariant(true); try { await saveVariant(activeTemplateId!, {...v, weight: w}); } finally { setSavingVariant(false); } }} className="w-9 text-center bg-transparent border-b border-primary/40 outline-none text-2xs font-bold text-primary" />%</span>
-                    <button type="button" onClick={async () => { if (!isActiveOrigin(v.template_id)) return; const rc = await countVariantRecipients(v.id); if (rc > 0 && !window.confirm(`Variante usada em ${rc} envio(s). Excluir apaga atribuição A/B. Continuar?`)) return; await deleteVariant(v.id); setVariants(vs => vs.filter(x => x.id !== v.id)); }} className="h-5 w-5 rounded flex items-center justify-center hover:bg-destructive/20 text-muted-foreground hover:text-destructive text-3xs">×</button>
+                    <span className="text-2xs font-bold text-primary flex items-center gap-1">Variante {v.label} · <input type="number" min={1} max={100} value={v.weight} onChange={(e) => setVariants(vs => vs.map(x => x.id === v.id ? {...x, weight: Math.max(1, Math.min(100, Number.parseInt(e.target.value)||1))} : x))} onBlur={(e) => void saveActiveVariant({ ...v, weight: Math.max(1, Math.min(100, Number.parseInt(e.target.value) || 1)) })} className="w-9 text-center bg-transparent border-b border-primary/40 outline-none text-2xs font-bold text-primary" />%</span>
+                    <button type="button" onClick={() => void removeVariant(v)} className="h-5 w-5 rounded flex items-center justify-center hover:bg-destructive/20 text-muted-foreground hover:text-destructive text-3xs">×</button>
                   </div>
-                  <textarea value={v.content} onChange={(e) => setVariants(vs => vs.map(x => x.id === v.id ? {...x, content: e.target.value.slice(0, 1024)} : x))} onBlur={async () => { if (!v.content.trim() || !isActiveOrigin(v.template_id)) return; setSavingVariant(true); try { await saveVariant(activeTemplateId!, v); } finally { setSavingVariant(false); } }} className="w-full h-16 text-2xs bg-transparent border-0 resize-none outline-none text-foreground" placeholder="Conteúdo da variante..." />
+                  <textarea value={v.content} onChange={(e) => setVariants(vs => vs.map(x => x.id === v.id ? {...x, content: e.target.value.slice(0, 1024)} : x))} onBlur={() => { if (v.content.trim()) void saveActiveVariant(v); }} className="w-full h-16 text-2xs bg-transparent border-0 resize-none outline-none text-foreground" placeholder="Conteúdo da variante..." />
                 </div>
               ))}
               {variants.length < 3 && (
-                <button type="button" disabled={savingVariant || !activeTemplateId} onClick={async () => { const nextLabel = (['A', 'B', 'C'] as const).find(l => !variants.find(v => v.label === l))!; const n = variants.length + 1; const base = Math.floor(100 / n); const extra = 100 - base * n; setSavingVariant(true); try { for (let _i = 0; _i < variants.length; _i++) { await saveVariant(activeTemplateId!, { ...variants[_i], weight: base + (_i < extra ? 1 : 0) }); } await saveVariant(activeTemplateId!, { template_id: activeTemplateId!, label: nextLabel, content: eContent, media_url: null, media_type: null, weight: base + (variants.length < extra ? 1 : 0) }); await loadVariants(activeTemplateId!); } catch { if (activeTemplateId) { await loadVariants(activeTemplateId).catch(() => undefined); } } finally { setSavingVariant(false); } }} className="w-full h-7 rounded-lg border border-dashed border-primary/40 text-2xs text-primary hover:bg-primary/5 disabled:opacity-50">+ Adicionar variante {(['A','B','C']).find(l => !variants.find(v => v.label === l))}</button>
+                <button type="button" disabled={savingVariant || !activeTemplateId} onClick={() => void addVariant()} className="w-full h-7 rounded-lg border border-dashed border-primary/40 text-2xs text-primary hover:bg-primary/5 disabled:opacity-50">+ Adicionar variante {(['A','B','C']).find(l => !variants.find(v => v.label === l))}</button>
               )}
               {variants.length > 0 && (
                 <p className={`text-3xs ${variants.reduce((s,v) => s + v.weight, 0) !== 100 ? 'text-dash-red' : 'text-muted-foreground'}`}>Peso total: {variants.reduce((s,v) => s + v.weight, 0)}% {variants.reduce((s,v) => s + v.weight, 0) !== 100 ? '⚠ deve ser 100%' : '✓'}</p>
