@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, copyFileSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -121,11 +121,57 @@ test('R2-INF-002: contornos — sem log e sem diretorio de evidencia nao quebram
   assert.equal(readdirSync(join(base, 'edge-deployment-evidence-public')).length, 0);
 });
 
-test('R2-INF-002: o passo do workflow chama ESTE script (nao ha shell inline sem teste)', async () => {
+/** Shell do passo, lido do proprio YAML (e' ele que roda no runner). */
+function shellDoPasso() {
   const workflow = readFileSync(new URL('../../.github/workflows/deploy-functions.yml', import.meta.url), 'utf8');
-  assert.match(
-    workflow,
-    /bash "\$RUNNER_TEMP\/edge-tooling\/scripts\/edge-deploy\/preparar-artifact-deploy\.sh"/,
-    'o passo do deploy tem de executar o script exercitado por este teste',
-  );
+  const inicio = workflow.indexOf('- name: Limpar segredos do log de deploy');
+  const fim = workflow.indexOf('- name: Arquivar manifesto, atestado e smokes');
+  assert.ok(inicio > 0 && fim > inicio, 'o passo de limpeza tem de existir antes do upload');
+  const bloco = workflow.slice(inicio, fim);
+  const marca = '        run: |\n';
+  const pos = bloco.indexOf(marca);
+  assert.ok(pos > 0, 'o passo de limpeza tem de ter um run: |');
+  const corpo = [];
+  for (const linha of bloco.slice(pos + marca.length).split('\n')) {
+    if (!linha.startsWith('          ')) break;
+    corpo.push(linha.slice(10));
+  }
+  return corpo.join('\n');
+}
+
+test('R2-INF-002: o shell REAL do passo (extraido do YAML) so publica o log redigido', () => {
+  // ELO: nao basta o script estar certo — o passo do workflow tem de executa-lo.
+  // Aqui o shell e' lido do YAML e rodado com bash, no layout do runner
+  // ($RUNNER_TEMP/edge-tooling/scripts/edge-deploy) e com os scripts reais.
+  const shell = shellDoPasso();
+  const base = mkdtempSync(join(tmpdir(), 'preparar-artifact-passo-'));
+  const tooling = join(base, 'edge-tooling', 'scripts', 'edge-deploy');
+  mkdirSync(tooling, { recursive: true });
+  for (const nome of ['preparar-artifact-deploy.sh', 'redigir-log.mjs']) {
+    copyFileSync(new URL(`./${nome}`, import.meta.url), join(tooling, nome));
+  }
+  const origem = join(base, 'edge-deployment-evidence');
+  const destino = join(base, 'edge-deployment-evidence-public');
+  mkdirSync(origem, { recursive: true });
+  writeFileSync(join(origem, 'deploy-output.log'), `curl 'https://x.functions.supabase.co/f?access_token=${SEGREDO}'\n`);
+  writeFileSync(join(origem, 'edge-smoke-evidence.json'), '{"summary":{"passed":1,"total":1}}\n');
+
+  const rodarPasso = (env) =>
+    spawnSync('bash', ['-c', shell], {
+      cwd: raiz,
+      encoding: 'utf8',
+      env: { ...process.env, RUNNER_TEMP: base, REDIGIR_LOG_BASE: base, ...env },
+    });
+
+  // caminho padrao: o passo termina com 0 e o diretorio publicavel fica redigido
+  const ok = rodarPasso({ SUPABASE_ACCESS_TOKEN: SEGREDO });
+  assert.equal(ok.status, 0, `o shell do passo tem de sair com 0 (stderr: ${ok.stderr})`);
+  const publicado = readFileSync(join(destino, 'deploy-output.log'), 'utf8');
+  assert.equal(publicado.includes(SEGREDO), false, 'o artifact publicado nao pode conter o valor do segredo');
+
+  // mesma falha do redator, do ponto de vista do passo: base de confinamento errada
+  rmSync(join(destino, 'deploy-output.log'));
+  const falha = rodarPasso({ SUPABASE_ACCESS_TOKEN: SEGREDO, REDIGIR_LOG_BASE: origem });
+  assert.notEqual(falha.status, 0, 'o passo tem de falhar (e o upload, que exige outcome success, nao publica)');
+  assert.equal(existsSync(join(destino, 'deploy-output.log')), false, 'nada do log bruto pode ficar no diretorio publicado');
 });
