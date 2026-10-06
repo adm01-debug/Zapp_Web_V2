@@ -93,6 +93,7 @@ const ENV_OK = {
 
 const USER = "20000000-0000-0000-0000-00000000000a";
 const PROVIDER_ID = "3f2b7f8e-aaaa-4000-8000-0000000000aa";
+const REQUEST_ID = "4f2b7f8e-bbbb-4000-8000-0000000000bb";
 const MODELO_DO_SERVIDOR = "gpt-modelo-do-servidor";
 const TEXTO_DO_CLIENTE = "TEXTO_LIVRE_MANDADO_PELO_CLIENTE";
 const MODELO_DO_CLIENTE = "modelo-pedido-pelo-cliente";
@@ -219,7 +220,7 @@ Deno.test("R2-API-032 caso 3: admin + test:true → 200, UMA chamada paga e UMA 
   await withEnv(ENV_OK, async () => {
     const stub = withFetch([...ROTAS_BASE, ROTA_PAPEL_OK]);
     try {
-      const res = await handleAiProxy(makeRequest(corpoTeste()));
+      const res = await handleAiProxy(makeRequest(corpoTeste({ requestId: REQUEST_ID })));
       assert(res.status === 200, `esperado 200 no diagnóstico autorizado, veio ${res.status}`);
       const corpo = await res.json() as { ok: boolean; provider_id: string };
       assert(corpo.ok === true && corpo.provider_id === PROVIDER_ID, `resposta inesperada: ${JSON.stringify(corpo)}`);
@@ -231,6 +232,7 @@ Deno.test("R2-API-032 caso 3: admin + test:true → 200, UMA chamada paga e UMA 
       const linha = linhaDeUso(stub.chamadas);
       assert(linha.user_id === USER, `o consumo tem de levar a identidade do chamador, veio ${linha.user_id}`);
       assert(linha.function_name === "ai-proxy", `function_name inesperada: ${linha.function_name}`);
+      assert(linha.request_id === REQUEST_ID, `request_id do diagnóstico tem de ser o requestId do fluxo normal, veio ${JSON.stringify(linha.request_id)}`);
       const metadata = (linha.metadata ?? {}) as Record<string, unknown>;
       assert(
         metadata.purpose === "provider_test",

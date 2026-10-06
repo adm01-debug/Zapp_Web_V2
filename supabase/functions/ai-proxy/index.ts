@@ -369,6 +369,8 @@ async function runProviderTest(params: {
   need: AiCapabilityNeed;
   /** Identidade do chamador autenticado — vai para o log de consumo (R2-API-032). */
   userId: string;
+  /** Mesmo requestId do fluxo normal (IA-051), para o consumo do diagnóstico não quebrar o contrato. */
+  requestId?: string | null;
 }): Promise<Response> {
   const startTime = Date.now();
   const { req, log, provider, model } = params;
@@ -399,6 +401,7 @@ async function runProviderTest(params: {
       outputTokens: resultado.outputTokens,
       usageUnknown: resultado.usageUnknown,
       durationMs: Date.now() - startTime,
+      requestId: params.requestId ?? null,
     });
   };
 
@@ -666,6 +669,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
           response_format: undefined,
         }),
         userId: __uid,
+        requestId,
       });
     }
 
