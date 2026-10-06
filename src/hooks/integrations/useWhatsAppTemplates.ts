@@ -34,10 +34,10 @@ export const TEMPLATE_LANGUAGES = [
   { value: 'es', label: 'Español' },
 ];
 
-// R2-MOD-067: `whatsapp_templates.status` é o estado do CADASTRO LOCAL. A aprovação da Meta
-// chega por sincronização externa, nunca pelo formulário — por isso todo rótulo diz que o
-// estado é local (não existe identidade de provedor gravada nesta tabela para comprovar
-// "Aprovado" como selo oficial do WhatsApp Business API).
+// R2-MOD-067: `whatsapp_templates.status` é o estado do CADASTRO LOCAL. O formulário
+// não define aprovação oficial; todo rótulo diz que o estado é local porque hoje não há
+// fluxo neste repositório que grave retorno da Meta nesta tabela para comprovar
+// "Aprovado" como selo oficial do WhatsApp Business API.
 export const TEMPLATE_STATUS_SCOPE = 'local' as const;
 
 export const STATUS_BADGES: Record<string, { label: string; className: string; iconName: string; scope: typeof TEMPLATE_STATUS_SCOPE }> = {
@@ -96,10 +96,11 @@ export function useWhatsAppTemplates() {
     }
     setIsSaving(true);
     try {
-      // R2-MOD-067: o formulário NÃO define o estado de aprovação. `status` é dado
-      // sincronizado do provedor (Meta) e só muda por sincronização externa; por isso ele
-      // não entra no payload. Cadastro novo nasce como rascunho local e a edição preserva
-      // o que está guardado, em vez de aceitar "approved" escolhido na tela.
+      // R2-MOD-067: o formulário NÃO define o estado de aprovação. `status` é estado
+      // local guardado na tabela; hoje não há fluxo neste repositório que grave retorno da
+      // Meta neste campo. Por isso ele não entra no payload: cadastro novo nasce como
+      // rascunho local e a edição preserva o valor guardado, em vez de aceitar
+      // "approved" escolhido na tela.
       const templateData = {
         name: editingTemplate.name.trim().toLowerCase().replace(/\s+/g, '_'),
         category: editingTemplate.category || 'utility',
@@ -118,7 +119,7 @@ export function useWhatsAppTemplates() {
       } else {
         const { error } = await supabase.from('whatsapp_templates').insert({ ...templateData, status: 'draft' });
         if (error) throw error;
-        toast.success('Rascunho local salvo. A aprovação oficial só muda por sincronização com o WhatsApp.');
+        toast.success('Rascunho local salvo. O status de aprovação não é definido por este formulário.');
       }
       setIsDialogOpen(false);
       setEditingTemplate(EMPTY_TEMPLATE);

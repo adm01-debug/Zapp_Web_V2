@@ -154,6 +154,7 @@ describe('useWhatsAppTemplates — aprovação oficial não é escolhida localme
     for (const mensagem of mensagens()) {
       expect(mensagem.toLowerCase()).toContain('local');
       expect(mensagem).not.toMatch(/submetid|enviado para aprova|em an[áa]lise/i);
+      expect(mensagem).not.toMatch(/sincroniza/i);
     }
 
     // a edição de um template existente também precisa dizer que gravou localmente
@@ -167,5 +168,6 @@ describe('useWhatsAppTemplates — aprovação oficial não é escolhida localme
     const ultima = mensagens()[mensagens().length - 1];
     expect(ultima.toLowerCase()).toContain('local');
     expect(ultima).not.toMatch(/submetid|enviado para aprova|em an[áa]lise/i);
+    expect(ultima).not.toMatch(/sincroniza/i);
   });
 });
