@@ -434,6 +434,53 @@ describe('(1) ai-audio-input: download AUTENTICADO e limites', () => {
     expect(cancelado).toBe(true);
   });
 
+  it('cancel() que NÃO resolve não prende a leitura: rejeita na hora e para de consumir', async () => {
+    // Recusa da 2ª revisão: o ramo de estouro fazia `await reader.cancel()`.
+    // Se o cancel() da fonte fica PENDENTE (a fonte ignora o pedido), o `await`
+    // nunca resolve — o timeout do download não destrava um await que não é um
+    // read() — e o chamador ficava pendurado. Aqui a fonte entrega pedaços
+    // INFINITOS de 1 MiB e devolve uma promessa que nunca resolve no cancel().
+    const PEDACO_BYTES = 1024 * 1024;
+    let puxados = 0;
+    let cancelado = false;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        puxados += 1;
+        controller.enqueue(new Uint8Array(PEDACO_BYTES));
+      },
+      cancel() {
+        cancelado = true;
+        return new Promise<void>(() => {
+          // Nunca resolve: é exatamente o cancelamento que não pode ser aguardado.
+        });
+      },
+    });
+    const fetchImpl: typeof fetch = async () =>
+      new Response(stream, { status: 200, headers: { 'content-type': 'audio/mpeg' } });
+
+    const promessa = toInlineAudio(MEME_PUBLIC_URL, {
+      supabaseUrl: SUPABASE_BASE,
+      storageIdentity: { kind: 'user', bearerToken: JWT_USUARIO_TESTE, anonKey: ANON_KEY_FICTICIA },
+      // Prazo curto e real: com `await reader.cancel()` a promessa NUNCA
+      // assentaria (nem por timeout) e o teste estouraria o seu próprio limite.
+      timeoutMs: 500,
+      fetchImpl,
+    });
+
+    await expect(promessa).rejects.toMatchObject({
+      code: 'AUDIO_TOO_LARGE',
+      limitBytes: MAX_INLINE_AUDIO_BYTES,
+    });
+
+    // O cancelamento foi DISPARADO (higiene) mesmo sem ser aguardado...
+    expect(cancelado).toBe(true);
+
+    // ...e a fonte parou de ser puxada: o restante do corpo não é consumido.
+    const puxadosNaRejeicao = puxados;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(puxados).toBe(puxadosNaRejeicao);
+  });
+
   it('corpo bloqueado depois dos headers: o timeout aborta a leitura do corpo', async () => {
     // Os headers chegam dentro do prazo, mas o corpo nunca entrega nem fecha:
     // o timeout iniciado na requisição TEM de continuar valendo durante a

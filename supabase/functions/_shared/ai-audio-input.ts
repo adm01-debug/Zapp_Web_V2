@@ -314,10 +314,15 @@ async function readBodyWithLimit(
       if (done) break;
       total += value.byteLength;
       if (total > maxBytes) {
+        // O cancelamento é DISPARADO, nunca aguardado: `cancel()` de um stream
+        // real pode ficar PENDENTE (a fonte não responde ao pedido) e aguardá-lo
+        // prenderia a operação para sempre — o prazo do download não destrava um
+        // `await` que não é um `read()`. O desfecho (AUDIO_TOO_LARGE) sai na
+        // hora e o restante do corpo não é consumido nem materializado.
         try {
-          await reader.cancel();
+          void reader.cancel().catch(() => undefined);
         } catch {
-          // Cancelar é higiene: o desfecho já é o erro de tamanho.
+          // Cancelar é higiene: falha aqui não muda o desfecho já decidido.
         }
         throw tooLarge(total, maxBytes, bucket, path);
       }
