@@ -426,3 +426,26 @@ Deno.test("IA-CHATBOT-001: connectionId INVÁLIDO (não-UUID) é rejeitado na en
     },
   );
 });
+
+Deno.test("IA-CHATBOT-001: connectionId de TIPO ERRADO (não-string) é rejeitado na entrada", async () => {
+  // Número, booleano e objeto NÃO são string: se o campo passasse sem
+  // validação de tipo, qualquer um deles poderia virar filtro solto ou
+  // derrubar a consulta — a proteção é rejeitar na ENTRADA, como os demais
+  // caminhos do defeito (ausente, nulo, não-UUID).
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [] },
+    async (vivo) => {
+      for (const conexaoErrada of [12345, true, { id: CONEXAO_A }, [CONEXAO_A]]) {
+        const { status, corpo } = await enviarCorpo(JSON.stringify({
+          contactId: CONTATO,
+          message: "qualquer",
+          connectionId: conexaoErrada,
+        }));
+
+        afirmaErroConnectionId(status, corpo);
+      }
+      igual(vivo.chamadas.length, 0, "nenhuma consulta ao banco pode acontecer com conexão de tipo errado");
+      igual(vivo.prompts.length, 0, "nenhuma chamada à IA pode acontecer com conexão de tipo errado");
+    },
+  );
+});
