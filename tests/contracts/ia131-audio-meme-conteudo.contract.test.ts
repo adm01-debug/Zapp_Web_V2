@@ -434,6 +434,76 @@ describe('(1) ai-audio-input: download AUTENTICADO e limites', () => {
     expect(cancelado).toBe(true);
   });
 
+  it('cancel() que devolve promessa PENDENTE não prende a rejeição por AUDIO_TOO_LARGE', async () => {
+    // Defeito da entrega anterior: ao estourar o teto o código AGUARDAVA
+    // `reader.cancel()` antes de lançar. Se a origem devolve uma promessa que
+    // não resolve, a função ficava presa — e o timer do download já podia ter
+    // sido limpo, então nada mais a destravava. O cancelamento tem de ser
+    // DISPARADO, nunca aguardado.
+    const PEDACO_BYTES = 1024 * 1024;
+    const TOTAL_PEDACOS = 8;
+    let puxados = 0;
+    let cancelado = false;
+    let liberarCancelamento: (() => void) | null = null;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (puxados >= TOTAL_PEDACOS) {
+          controller.close();
+          return;
+        }
+        puxados += 1;
+        controller.enqueue(new Uint8Array(PEDACO_BYTES));
+      },
+      cancel() {
+        cancelado = true;
+        // Promessa que ninguém resolve sozinha: quem a libera é o fim do teste.
+        return new Promise<void>((resolve) => {
+          liberarCancelamento = resolve;
+        });
+      },
+    });
+    const fetchImpl: typeof fetch = async () =>
+      new Response(stream, { status: 200, headers: { 'content-type': 'audio/mpeg' } });
+
+    const promessa = toInlineAudio(MEME_PUBLIC_URL, {
+      supabaseUrl: SUPABASE_BASE,
+      storageIdentity: { kind: 'user', bearerToken: JWT_USUARIO_TESTE, anonKey: ANON_KEY_FICTICIA },
+      fetchImpl,
+    });
+    // Rejeição tardia (só no cenário defeituoso) não deve virar ruído de teste.
+    void promessa.catch(() => undefined);
+
+    // A prova é o DESFECHO: aguardando o cancelamento pendente, o race estoura a
+    // janela e devolve 'pendurou' em vez do erro de tamanho.
+    const desfecho = await Promise.race([
+      promessa.then(
+        () => ({ kind: 'resolveu' as const }),
+        (err: unknown) => ({ kind: 'rejeitou' as const, err }),
+      ),
+      new Promise<{ kind: 'pendurou' }>((resolve) => {
+        setTimeout(() => resolve({ kind: 'pendurou' }), 1000);
+      }),
+    ]);
+
+    try {
+      expect(desfecho.kind).toBe('rejeitou');
+      if (desfecho.kind === 'rejeitou') {
+        expect(desfecho.err).toBeInstanceOf(AiAudioInputError);
+        expect(desfecho.err).toMatchObject({ code: 'AUDIO_TOO_LARGE', limitBytes: MAX_INLINE_AUDIO_BYTES });
+      }
+      // O cancelamento continua sendo PEDIDO (higiene preservada), só não é esperado...
+      expect(liberarCancelamento).not.toBeNull();
+      expect(cancelado).toBe(true);
+      // ...e o restante do corpo segue intocado: os 6 pedaços que estouram o teto
+      // mais, no máximo, o 1 que o ReadableStream puxa adiantado — o resto nunca
+      // é produzido (com o cancelamento AGUARDADO o consumo chegava ao fim).
+      expect(puxados).toBeGreaterThanOrEqual(6);
+      expect(puxados).toBeLessThan(TOTAL_PEDACOS);
+    } finally {
+      liberarCancelamento?.();
+    }
+  });
+
   it('corpo bloqueado depois dos headers: o timeout aborta a leitura do corpo', async () => {
     // Os headers chegam dentro do prazo, mas o corpo nunca entrega nem fecha:
     // o timeout iniciado na requisição TEM de continuar valendo durante a

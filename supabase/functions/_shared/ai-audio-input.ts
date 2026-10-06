@@ -291,9 +291,10 @@ function readChunk(
 /**
  * Lê o corpo por streaming, contabilizando os bytes a cada pedaço. Passou do
  * teto, cancela a leitura na hora — o restante do corpo NUNCA é materializado —
- * e rejeita com `AUDIO_TOO_LARGE`. Abort/erro do stream viram
- * `AUDIO_DOWNLOAD_FAILED`. `body === null` devolve corpo vazio (mesmo desfecho
- * do "objeto vazio" de antes).
+ * e rejeita com `AUDIO_TOO_LARGE`. O cancelamento é DISPARADO, não aguardado:
+ * a rejeição não depende de a origem fechar (um `cancel()` pendente não prende a
+ * função). Abort/erro do stream viram `AUDIO_DOWNLOAD_FAILED`. `body === null`
+ * devolve corpo vazio (mesmo desfecho do "objeto vazio" de antes).
  */
 async function readBodyWithLimit(
   response: Response,
@@ -314,8 +315,13 @@ async function readBodyWithLimit(
       if (done) break;
       total += value.byteLength;
       if (total > maxBytes) {
+        // O cancelamento é PEDIDO, nunca aguardado: um `cancel()` que devolve
+        // promessa pendente (origem travada) prenderia a função para sempre —
+        // e o timer do download já pode ter sido limpo, sem ninguém para
+        // destravá-la. Dispara sem `await`, rejeita na hora e a falha do
+        // cancelamento não muda o desfecho já decidido.
         try {
-          await reader.cancel();
+          void reader.cancel().catch(() => undefined);
         } catch {
           // Cancelar é higiene: o desfecho já é o erro de tamanho.
         }
