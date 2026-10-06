@@ -686,8 +686,8 @@
     },
     {
       "path": "supabase/functions/talkx-send/index.ts",
-      "bytes": 59336,
-      "sha256": "7d2dec1475a31db9d8abd5c95d31021e8591f126186a96965f8b5f73815f2552"
+      "bytes": 59742,
+      "sha256": "30a08d2cc3c9a2bc0cb19121271f9c44865169e8c1f2795c4f3fadc62470aaff"
     },
     {
       "path": "supabase/functions/talkx-send/process-recipient.ts",
@@ -1742,7 +1742,7 @@
       "name": "talkx-send",
       "entrypoint": "supabase/functions/talkx-send/index.ts",
       "verify_jwt": true,
-      "source_sha256": "63e1b3b08c537e66bb9c071e0639a38e09c3bf2ddbdd18cda52751f5e6d334ed",
+      "source_sha256": "51970458c98f53855a8a01297d2297174e95a865853a6da29c478c1d1cb21054",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/effect-reconcile.ts",
@@ -1856,5 +1856,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d5d0aeaa19fde7940ddd73fe82a371c8bc7320ef715485afc99f124cd143840c"
+  "manifest_sha256": "e99fe28ef4f6b65fda1af673e6aad80915fa5702ab3775f80c669e0f7b9e561b"
 }
