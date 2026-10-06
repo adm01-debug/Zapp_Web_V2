@@ -81,6 +81,10 @@ const SEARCH_DEBOUNCE_MS = 300;
 const SEARCH_RESULT_LIMIT = 50;
 const SEARCH_MESSAGES_LIMIT = 500;
 
+// Mesma string na linha e no aria-label: com a página truncada o histórico é
+// desconhecido, nunca "zero não lidas".
+const HISTORY_NOT_LOADED_LABEL = 'Histórico não carregado';
+
 function toChannelType(value: string | null | undefined): ChannelType {
   return value && value in CHANNEL_CONFIG ? (value as ChannelType) : 'whatsapp';
 }
@@ -406,6 +410,22 @@ export function OmnichannelInbox() {
                         const timestamp = lastMessage?.created_at ?? rowContact.updated_at ?? rowContact.created_at;
                         const statusLabel = CONVERSATION_STATUS_LABEL[rowContact.conversation_status ?? ''] ?? null;
                         const showStatus = Boolean(statusLabel) && rowContact.conversation_status !== 'open';
+                        // Com a página de mensagens truncada, unreadCount vem de um conjunto
+                        // cortado: é só um limite inferior quando há mensagens na página, e
+                        // desconhecido quando o contato não tem nenhuma mensagem nela.
+                        const unreadIsLowerBound =
+                          searchMessagesTruncated && Boolean(lastMessage) && unreadCount > 0;
+                        const unreadIsUnknown = searchMessagesTruncated && !lastMessage;
+                        const ariaUnread = unreadIsUnknown
+                          ? ` — ${HISTORY_NOT_LOADED_LABEL}`
+                          : unreadIsLowerBound
+                            ? ` — ao menos ${unreadCount} mensagens não lidas`
+                            : unreadCount > 0
+                              ? ` — ${unreadCount} mensagens não lidas`
+                              : '';
+                        const showUnreadBadge = searchMessagesTruncated
+                          ? unreadIsLowerBound
+                          : unreadCount > 0;
                         return (
                           <motion.button
                             key={rowContact.id}
@@ -413,7 +433,7 @@ export function OmnichannelInbox() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             onClick={() => openContactChat(rowContact.id)}
-                            aria-label={`Abrir conversa de ${rowContact.name}${unreadCount > 0 ? ` — ${unreadCount} mensagens não lidas` : ''}`}
+                            aria-label={`Abrir conversa de ${rowContact.name}${ariaUnread}`}
                             className="flex w-full items-center gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <div className="relative">
@@ -437,7 +457,7 @@ export function OmnichannelInbox() {
                                 {lastMessage
                                   ? lastMessage.content
                                   : searchMessagesTruncated
-                                    ? `Histórico não carregado — ${rowContact.phone}`
+                                    ? `${HISTORY_NOT_LOADED_LABEL} — ${rowContact.phone}`
                                     : `Sem mensagens ainda — ${rowContact.phone}`}
                               </p>
                             </div>
@@ -446,12 +466,12 @@ export function OmnichannelInbox() {
                                 {statusLabel}
                               </Badge>
                             )}
-                            {unreadCount > 0 && (
+                            {showUnreadBadge && (
                               <span
                                 aria-hidden="true"
                                 className="shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-3xs font-medium text-primary-foreground"
                               >
-                                {unreadCount > 99 ? '99+' : unreadCount}
+                                {unreadIsLowerBound ? `>=${unreadCount}` : unreadCount > 99 ? '99+' : unreadCount}
                               </span>
                             )}
                           </motion.button>

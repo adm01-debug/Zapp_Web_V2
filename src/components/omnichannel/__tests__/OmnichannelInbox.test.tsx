@@ -286,6 +286,19 @@ describe('OmnichannelInbox', () => {
       const starvedRow = await screen.findByRole('button', { name: /Abrir conversa de Contato com histórico/ });
       expect(within(starvedRow).queryByText(/Sem mensagens ainda/)).not.toBeInTheDocument();
       expect(within(starvedRow).getByText(/Histórico não carregado/)).toBeInTheDocument();
+      // Página truncada: o total de não lidas do contato faminto é desconhecido,
+      // não zero — nada de selo numérico nem de contagem no nome acessível.
+      expect(starvedRow).toHaveAccessibleName(/Histórico não carregado/);
+      expect(starvedRow).not.toHaveAccessibleName(/não lidas/);
+      expect(within(starvedRow).queryByText(/^(>=\d+|\d+\+?)$/)).not.toBeInTheDocument();
+
+      // Contato parcialmente carregado: a contagem é só um limite inferior.
+      const heavyRow = screen.getByRole('button', { name: /Abrir conversa de Contato muito ativo/ });
+      expect(heavyRow).toHaveAccessibleName(/ao menos 500 mensagens não lidas/);
+      expect(heavyRow).not.toHaveAccessibleName(
+        'Abrir conversa de Contato muito ativo — 500 mensagens não lidas',
+      );
+      expect(within(heavyRow).getByText('>=500')).toBeInTheDocument();
     });
   });
 
@@ -494,7 +507,7 @@ describe('OmnichannelInbox', () => {
     it('handles empty connections', async () => {
       h.state.connections = [];
       render(<OmnichannelInbox />);
-      expect(await screen.findByText('Nenhum canal adicional conectado')).toBeInTheDocument();
+      expect(await screen.findByText('Nenhum canal conectado')).toBeInTheDocument();
     });
 
     it('handles empty contacts list', async () => {
