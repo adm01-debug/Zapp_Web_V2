@@ -15,10 +15,14 @@
 #   3. o consumo/despacho ficou registrado?   -> linhas DESTE RUN em ai_usage_logs
 #   4. a rejeicao por limite, quando ocorre   -> 429 conta como PROVA do limite
 #
-# Correlacao por RUN, nunca por total global: cada execucao tem RUN_ID e
-# RUN_INICIO, e a leitura do banco filtra por `function_name` + `created_at >=
-# RUN_INICIO` (a RLS de `ai_usage_logs` limita a leitura ao proprio usuario).
-# Contagens globais nao provam nada sobre ESTA execucao (R2-INF-012).
+# Correlacao por RUN, nunca por total global nem por janela de horario: cada
+# execucao tem RUN_ID (uuid) e RUN_INICIO. O RUN_ID vai em CADA chamada
+# verificada, no header `x-ai-request-id` — o mesmo id opaco que a IA-051 grava
+# em `ai_usage_logs.request_id` — e a leitura do banco filtra por
+# `request_id = RUN_ID`, alem de `function_name` e `created_at >= RUN_INICIO`.
+# Filtrar so por funcao e horario contaria registros de uma execucao CONCORRENTE
+# na mesma janela e aprovaria sem provar o consumo DESTA execucao (R2-INF-012,
+# recusa #359). A RLS de `ai_usage_logs` limita a leitura ao proprio usuario.
 #
 # A funcao usada e' `classify-audio-meme` porque ela e' barata (poucos tokens),
 # nao envia mensagem para ninguem e passa pelos tres caminhos acima.
@@ -37,7 +41,10 @@
 # Ajustes usados tambem pelo teste `scripts/ci/prova-orcamento-rate-limit.unit.mjs`:
 #   ZAPP_FUNCAO_PROVA   (default: classify-audio-meme)
 #   ZAPP_PROVA_CHAMADAS (default: 3)
-#   ZAPP_PROVA_RUN_ID   (default: uuid novo)
+#   ZAPP_PROVA_RUN_ID   (default: uuid novo; PRECISA ser uuid — e' o unico
+#                        formato que o caminho de consumo aceita em
+#                        ai_usage_logs.request_id, logo outro formato nunca
+#                        casaria a leitura e a prova aprovaria nada)
 #   ZAPP_PROVA_ESPERA   (segundos entre tentativas de leitura; default: 2)
 #
 # NUNCA imprime senha nem token: a saida traz apenas o email da conta, os codigos
@@ -81,9 +88,26 @@ veredito() {
   exit 0
 }
 
-# Identidade do RUN: correlaciona TODAS as leituras a ESTA execucao.
+# Identidade do RUN: correlaciona TODAS as chamadas e leituras a ESTA execucao.
+# O identificador precisa ser UUID: `ai_usage_logs.request_id` so aceita esse
+# formato (normalizeCorrelationId descarta o resto), entao um RUN_ID de outro
+# formato nunca casaria a leitura — a prova mediria zero e diria "falha" para
+# sempre. Recusar cedo e' melhor que medir o nada.
 RUN_INICIO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-RUN_ID="${ZAPP_PROVA_RUN_ID:-$(cat /proc/sys/kernel/random/uuid 2>/dev/null || printf 'run-%s-%s' "$(date -u +%s)" "$$")}"
+RUN_ID="$(printf '%s' "${ZAPP_PROVA_RUN_ID:-}" | tr 'A-Z' 'a-z')"
+if [[ -z "$RUN_ID" ]]; then
+  RUN_ID="$(cat /proc/sys/kernel/random/uuid 2>/dev/null || true)"
+fi
+if [[ -z "$RUN_ID" ]]; then
+  # Sem /proc: monta um uuid v4 (versao 4 + variante RFC 4122) de /dev/urandom.
+  _hex="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+  RUN_ID="${_hex:0:8}-${_hex:8:4}-4${_hex:13:3}-$(printf '%x' $(( (0x${_hex:16:1} & 3) | 8 )))${_hex:17:3}-${_hex:20:12}"
+  unset _hex
+fi
+if [[ ! "$RUN_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+  inconclusivo "identificador do run nao e' UUID (ZAPP_PROVA_RUN_ID='${ZAPP_PROVA_RUN_ID:-}'): ai_usage_logs.request_id so aceita UUID"
+  veredito
+fi
 
 echo "== PROVA DE ORCAMENTO E RATE LIMIT (producao) =="
 echo "BASE=$BASE  FUNCAO=$FUNCAO  RUN_ID=$RUN_ID  RUN_INICIO=$RUN_INICIO"
@@ -135,6 +159,7 @@ for (( i=0; i<N_CHAMADAS; i++ )); do
   rc=0
   http=$(curl -sS -o "$saida" -w '%{http_code}' \
     -X POST "$BASE/functions/v1/$FUNCAO" \
+    -H "x-ai-request-id: $RUN_ID" \
     -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $JWT" \
     -H 'Content-Type: application/json' --data "$payload") || rc=$?
   echo "CHAMADA${n}_HTTP=$http  corpo=$(head -c 200 "$saida")"
@@ -159,8 +184,11 @@ for (( i=0; i<N_CHAMADAS; i++ )); do
   esac
 done
 
-# 3) Consumo registrado. Le as linhas DESTE run (janela + funcao), nunca um total
-#    global; a RLS de ai_usage_logs limita a leitura ao proprio usuario.
+# 3) Consumo registrado. Le as linhas DESTE run — correlacionadas pelo
+#    `request_id` que foi mandado em cada chamada —, nunca um total global nem a
+#    janela de horario sozinha: uma execucao concorrente na mesma janela nao
+#    conta para este run. A RLS de ai_usage_logs limita a leitura ao proprio
+#    usuario.
 if (( OK_200 == 0 )); then
   inconclusivo "nenhuma chamada chegou ao provedor (${LIMITE} resposta(s) 429): o caminho de consumo nao foi exercitado"
 else
@@ -172,6 +200,7 @@ else
     leitura_http=$(curl -sS -o "$OUT/ai_usage_logs.json" -w '%{http_code}' -G \
       "$BASE/rest/v1/ai_usage_logs" \
       --data-urlencode "select=request_id,function_name,status,model,created_at" \
+      --data-urlencode "request_id=eq.$RUN_ID" \
       --data-urlencode "function_name=eq.$FUNCAO" \
       --data-urlencode "created_at=gte.$RUN_INICIO" \
       -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $JWT") || rc=$?
@@ -193,7 +222,7 @@ else
   done
 
   if (( leitura_ok == 1 )); then
-    echo "CONSUMO_REGISTRADO=sim  linhas_do_run=$registradas  esperado>=$OK_200"
+    echo "CONSUMO_REGISTRADO=sim  linhas_do_run=$registradas  esperado>=$OK_200  run_id=$RUN_ID"
     jq -c '.[]? | {request_id, status, model}' "$OUT/ai_usage_logs.json" 2>/dev/null | head -c 600; echo
   elif [[ "$leitura_http" == "200" && "$registradas" != "-1" ]]; then
     falha "consumo nao registrado: $registradas linha(s) do run em ai_usage_logs (esperado >= $OK_200)"
@@ -210,7 +239,8 @@ cat <<SQL
 --   RUN_ID=$RUN_ID  RUN_INICIO=$RUN_INICIO  FUNCAO=$FUNCAO
 --   select request_id, function_name, status, model, created_at
 --     from ai_usage_logs
---    where function_name = '$FUNCAO' and created_at >= '$RUN_INICIO'
+--    where request_id = '$RUN_ID'
+--      and function_name = '$FUNCAO' and created_at >= '$RUN_INICIO'
 --    order by created_at;
 --   select key, hits, window_start from edge_rate_limits
 --    where key like 'ai:user:$FUNCAO:%' and window_start >= '$RUN_INICIO';
