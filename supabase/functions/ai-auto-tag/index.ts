@@ -226,10 +226,17 @@ Responda APENAS em JSON:
     }
 
     let tagsReplaced = false;
-    if (validContactId && tagPayload.length > 0) {
+    if (validContactId) {
       // Uma única transação no banco (IA-028): apaga SOMENTE as etiquetas de IA
       // e insere as novas, preservando etiqueta humana. O par anterior (delete
       // seguido de insert) não era atômico e ignorava {error} nos dois awaits.
+      //
+      // A chamada NÃO é condicionada a haver etiquetas: classificação VÁLIDA sem
+      // tags (R2-API-033) precisa LIMPAR as etiquetas de IA anteriores — o
+      // contrato da RPC é explícito ("Resultado vazio tem semântica explícita:
+      // LIMPA as etiquetas de IA"). Antes, `tagPayload.length > 0` pulava a RPC
+      // e as etiquetas antigas ficavam no contato, mentindo sobre a
+      // classificação atual.
       const { error: tagsError } = await supabase.rpc('replace_ai_conversation_tags', {
         p_contact_id: validContactId,
         p_tags: tagPayload,
