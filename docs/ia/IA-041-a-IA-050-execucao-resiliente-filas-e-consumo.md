@@ -157,9 +157,9 @@ Migration `supabase/migrations/20261002411230_ia047_idempotencia_de_efeitos.sql`
   O estado é derivado do ledger `ai_usage_logs` (`metadata.provider_id`, falhas consecutivas na janela),
   a meia-abertura admite uma sonda atômica por `edge_rate_limits`/`ai_rate_limit_hit` e o bloqueio devolve
   `503/CIRCUIT_OPEN` explícito — provado por `supabase/functions/_shared/ai-circuit.test.ts`
-  (vermelho antes da correção, verde depois). **Limite conhecido:** nesta entrega, qualquer desfecho
-  `error` conta para o limiar, inclusive erro 4xx da requisição; a classificação mais restrita pertence ao
-  cartão seguinte e não é implementada aqui.
+  (vermelho antes da correção, verde depois). Erros HTTP 4xx permanentes do pedido são classificados
+  como `request_error`: continuam auditados e reconciliados como falhas, sem alimentar o limiar do
+  circuito. Falhas transitórias do provedor continuam registradas como `error` e contam para o limiar.
 
 ### Auditoria — PRs #1609 e #1627
 
