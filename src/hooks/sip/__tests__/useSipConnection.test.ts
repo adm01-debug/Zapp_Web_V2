@@ -287,12 +287,16 @@ describe('useSipConnection', () => {
       await result.current.connect({ server: 'test.com', user: 'user1', password: 'pass' });
     });
     expect(mockUaInstances.length).toBe(1);
+    const oldOnDisconnect = mockUaInstances[0].transport.onDisconnect;
 
     // unregister estoura durante a desconexao (ex.: transporte ja morto).
     mockRegistererInstances[0].unregister.mockRejectedValueOnce(new Error('teardown boom'));
 
     await act(async () => { await result.current.disconnect(); });
 
+    expect(mockUaInstances[0].stop).toHaveBeenCalledTimes(1);
+    expect(mockUaInstances[0].transport.onDisconnect).toEqual(expect.any(Function));
+    expect(mockUaInstances[0].transport.onDisconnect).not.toBe(oldOnDisconnect);
     expect(result.current.uaRef.current).toBeNull();
     expect(result.current.sipStatus).toBe('idle');
 

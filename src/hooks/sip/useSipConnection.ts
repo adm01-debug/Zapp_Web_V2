@@ -166,10 +166,21 @@ export function useSipConnection(onIncomingInvitation?: (invitation: Invitation)
     const registerer = registererRef.current;
     const ua = uaRef.current;
     try {
-      if (registerer) await registerer.unregister();
-      if (ua) { ua.transport.onDisconnect = () => {}; await ua.stop(); }
-    } catch (err) {
-      log.error('SIP disconnect error:', err);
+      if (registerer) {
+        try {
+          await registerer.unregister();
+        } catch (err) {
+          log.error('SIP unregister error:', err);
+        }
+      }
+      if (ua) {
+        try {
+          ua.transport.onDisconnect = () => {};
+          await ua.stop();
+        } catch (err) {
+          log.error('SIP UserAgent stop error:', err);
+        }
+      }
     } finally {
       // Só o que ainda é a sessão encerrada sai (um connect que tenha corrido
       // durante o teardown não perde o UA dele).
