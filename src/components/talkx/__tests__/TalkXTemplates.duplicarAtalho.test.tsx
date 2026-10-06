@@ -19,21 +19,26 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
  * só o hook de dados é mockado, com espiões para ver qual mutação foi disparada.
  */
 
-const mocks = vi.hoisted(() => ({
-  duplicateMutate: vi.fn(),
-  updateMutateAsync: vi.fn(),
-  createMutateAsync: vi.fn(),
-  template: {
-    id: 'tpl-1', name: 'Boas-vindas', description: null, category: 'geral', content: 'Olá {{nome}}',
-    media_url: null, media_type: null, tags: ['boasvindas'], status: 'approved' as const,
-    use_count: 3, created_by: null, custom_variables: [],
+const mocks = vi.hoisted(() => {
+  const base = {
+    description: null, category: 'geral', media_url: null, media_type: null,
+    tags: [] as string[], status: 'approved' as const, created_by: null, custom_variables: [] as string[],
     created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z',
-  },
-}));
+  };
+  return {
+    duplicateMutate: vi.fn(),
+    updateMutateAsync: vi.fn(),
+    createMutateAsync: vi.fn(),
+    templates: [
+      { ...base, id: 'tpl-A', name: 'Promoção do mês', content: 'Promoção do mês: 20% off', tags: ['promo'], use_count: 10 },
+      { ...base, id: 'tpl-B', name: 'Boas-vindas', content: 'Olá {{nome}}', tags: ['boasvindas'], use_count: 3 },
+    ],
+  };
+});
 
 vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({
   useTalkXTemplates: () => ({
-    templates: [mocks.template],
+    templates: mocks.templates,
     isLoading: false,
     isError: false,
     error: null,
@@ -58,8 +63,8 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-/** Seleciona o template da grade clicando no cartão (não nos botões internos). */
-const selecionarTemplateDaGrade = () =>
+/** Seleciona o template "Boas-vindas" (o SEGUNDO da lista) clicando no cartão. */
+const selecionarBoasVindas = () =>
   fireEvent.click(screen.getByText('Olá {{nome}}').closest('[role="button"]') as HTMLElement);
 
 /** Atalho "Duplicar template" do RailCard "Ações rápidas". */
@@ -67,16 +72,16 @@ const clicarNoAtalhoDuplicar = () =>
   fireEvent.click(screen.getByText('Duplicar template').closest('button') as HTMLElement);
 
 describe('R2-MOD-061 — atalho Duplicar template (rail)', () => {
-  it('com template selecionado: duplica e NÃO abre o editor do original', () => {
+  it('com template selecionado: duplica O SELECIONADO e NÃO abre o editor do original', () => {
     render(<TalkXTemplates onUseTemplate={vi.fn()} />);
 
-    selecionarTemplateDaGrade();
+    selecionarBoasVindas();
     clicarNoAtalhoDuplicar();
 
-    // RED (antes da correção): o atalho abre o editor do ORIGINAL
+    // antes da correção, o atalho abria o editor do ORIGINAL ("Editar template")
     expect(screen.queryByText('Editar template')).toBeNull();
     expect(mocks.duplicateMutate).toHaveBeenCalledTimes(1);
-    expect(mocks.duplicateMutate.mock.calls[0][0]).toMatchObject({ id: 'tpl-1', name: 'Boas-vindas' });
+    expect(mocks.duplicateMutate.mock.calls[0][0]).toMatchObject({ id: 'tpl-B', name: 'Boas-vindas' });
     expect(mocks.updateMutateAsync).not.toHaveBeenCalled();
   });
 
