@@ -364,9 +364,18 @@ Deno.test("P2 #205 sinal já abortado não inicia efeito nenhum (nem presença, 
   assertEquals(calls.length, 0, "nada pode ser enviado com o sinal já abortado");
 });
 
-Deno.test("P2 #205 o teto da presença é CURTO (bem abaixo do orçamento de 20 s do chamador)", () => {
+Deno.test("P2 #205 sem override, o teto PADRÃO da presença deixa o envio seguir (não pendura)", async () => {
+  const { seen, fetcher } = hangingPresenceFetcher();
+  // Sem `presenceTimeoutMs`: exercita o PRESENCE_TIMEOUT_MS de produção pelo caminho real.
+  const veredito = await settleOrPending(send(textoItem, depsFor(fetcher)), 4_000);
+
   assert(
-    PRESENCE_TIMEOUT_MS > 0 && PRESENCE_TIMEOUT_MS < 20_000,
-    `prazo da presença suspeito: ${PRESENCE_TIMEOUT_MS} ms`,
+    veredito.status !== "pending",
+    `com o teto padrão (${PRESENCE_TIMEOUT_MS} ms) a presença pendurada segurou o envio`,
   );
+  assertEquals(veredito.status, "ok");
+  if (veredito.status === "ok") {
+    assertEquals(veredito.value.ok, true, "o envio autorizado tem de sair com o teto padrão da presença");
+  }
+  assertEquals(seen.message, 1, "o POST da mensagem tem de acontecer depois do teto padrão da presença");
 });
