@@ -30,6 +30,9 @@ interface UseTypingPresenceProps {
  * handler de sync descartava toda presença cuja chave fosse igual à própria,
  * ou seja, descartava também o colega. O aviso de "colega digitando" nunca
  * aparecia. Valor de preenchimento é tratado como ausente.
+ *
+ * Desde o R2-INB-026 o `ChatPanel` envia a identidade real; a normalização do
+ * placeholder segue como defesa para qualquer chamador que ainda mande o literal.
  */
 const PLACEHOLDER_IDENTITIES = new Set(['agent', 'agente', 'agentes', 'unknown', 'anonimo', 'anon']);
 
@@ -132,6 +135,15 @@ export function useTypingPresence({
       const users: TypingUser[] = [];
       const seen = new Set<string>();
 
+      // Sem identidade real não dá para separar as PRÓPRIAS abas dos colegas: uma aba
+      // do mesmo agente entraria aqui como colega digitando (é o defeito que o cartão
+      // recusa). Na dúvida não anunciamos ninguém — o aviso do CONTATO (usuário final)
+      // continua vindo do broadcast, que não passa por este handler.
+      if (!ownUserId) {
+        setTypingUsers([]);
+        return;
+      }
+
       Object.entries(state).forEach(([key, presences]) => {
         if (key === presenceKey || !Array.isArray(presences)) return;
 
@@ -200,7 +212,7 @@ export function useTypingPresence({
       channel.unsubscribe();
       supabase.removeChannel(channel);
     };
-  }, [conversationId, presenceKey, scopedIdentity]);
+  }, [conversationId, presenceKey, scopedIdentity, ownUserId]);
 
   return {
     isContactTyping,
