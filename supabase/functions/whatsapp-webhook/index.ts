@@ -210,11 +210,25 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
           // (find-or-create de contato + upsert idempotente em UMA transacao).
           if (value.messages) {
             for (const message of value.messages) {
+              // `from` sem nenhum digito geraria contato com telefone vazio:
+              // nao chama o RPC e trata o evento como nao atribuido (D3).
+              const phone = message.from.replace(/\D/g, '');
+              if (!phone) {
+                unattributed = true;
+                log.warn("Inbound message sem telefone discavel; evento nao atribuido", {
+                  externalId: message.id,
+                  phoneNumberId: phoneNumberId ?? null,
+                });
+                continue;
+              }
+              // body presente mas vazio/so espacos nao e nullish: cai no mesmo
+              // placeholder da coluna NOT NULL.
+              const body = message.text?.body;
               const { error: rpcError } = await supabase.rpc('ingest_inbound_message', {
                 p_connection_id: connectionId,
-                p_phone: message.from.replace(/\D/g, ''),
+                p_phone: phone,
                 p_push_name: value.contacts?.[0]?.profile?.name ?? null,
-                p_content: message.text?.body ?? `[mensagem ${message.type}]`,
+                p_content: body && body.trim() !== '' ? body : `[mensagem ${message.type}]`,
                 p_message_type: META_MESSAGE_TYPES.has(message.type) ? message.type : 'text',
                 p_media_url: null,
                 p_external_id: message.id,

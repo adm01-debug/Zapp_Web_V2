@@ -13,7 +13,11 @@
 //   (c) `read` seguido de `sent` atrasado -> um único PATCH (o `sent` não rebaixa);
 //   (d) status de phone_number_id sem linha em channel_connections -> ZERO PATCH, 400;
 //   (e) inbound sem metadata/phone_number_id -> ZERO RPC, resposta != 200;
-//   (f) RPC devolvendo erro -> resposta 500 (nunca 200 dizendo sucesso).
+//   (f) RPC devolvendo erro -> resposta 500 (nunca 200 dizendo sucesso);
+//   (g) text.body vazio ou só espaços -> p_content cai no placeholder
+//       `[mensagem <type>]` (string vazia não é nullish);
+//   (h) `from` sem nenhum dígito -> ZERO POST no RPC (não cria contato com
+//       telefone vazio) e resposta != 200 (evento não atribuído).
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/whatsapp-webhook/index.test.ts
 
@@ -392,6 +396,74 @@ Deno.test("(f) ingest_inbound_message devolvendo erro propaga como 500 (nunca 20
       assertEquals(res.status, 500);
       const body = await res.json() as { error?: string };
       assert(body.error !== undefined, `esperava corpo de erro, veio ${JSON.stringify(body)}`);
+    } finally {
+      db.restore();
+    }
+  });
+});
+
+Deno.test("(g) text.body vazio ou só espaços grava o placeholder [mensagem text] em p_content", async () => {
+  await withEnv(ENV, async () => {
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+    try {
+      const corpo = JSON.stringify({
+        object: "whatsapp_business_account",
+        entry: [{
+          id: "waba-1",
+          changes: [{
+            field: "messages",
+            value: {
+              messaging_product: "whatsapp",
+              metadata: { display_phone_number: "5511999990000", phone_number_id: PHONE_NUMBER_ID },
+              messages: [
+                { from: "5511987654321", id: "wamid.VAZIO-1", timestamp: "1728000000", type: "text", text: { body: "" } },
+                { from: "5511987654321", id: "wamid.VAZIO-2", timestamp: "1728000001", type: "text", text: { body: "   " } },
+              ],
+            },
+          }],
+        }],
+      });
+      const res = await handleWhatsappWebhook(await postAssinado(corpo));
+      assertEquals(res.status, 200);
+
+      const rpc = rpcCalls(db.calls);
+      assertEquals(rpc.length, 2, `esperava 2 POSTs no RPC, vieram ${rpc.length}`);
+      for (const call of rpc) {
+        assertEquals(
+          (call.body as Record<string, unknown>).p_content,
+          "[mensagem text]",
+          "body vazio ou só espaços tem de cair no placeholder, não gravar content=''",
+        );
+      }
+    } finally {
+      db.restore();
+    }
+  });
+});
+
+Deno.test("(h) from sem nenhum dígito não chama o RPC e responde != 200 (evento não atribuído)", async () => {
+  await withEnv(ENV, async () => {
+    const db = installFakeDb({ channelConnections: [CONN_ROW], messages: [] });
+    try {
+      const corpo = JSON.stringify({
+        object: "whatsapp_business_account",
+        entry: [{
+          id: "waba-1",
+          changes: [{
+            field: "messages",
+            value: {
+              messaging_product: "whatsapp",
+              metadata: { display_phone_number: "5511999990000", phone_number_id: PHONE_NUMBER_ID },
+              messages: [
+                { from: "wa-contact", id: "wamid.SEM-FONE", timestamp: "1728000000", type: "text", text: { body: "oi" } },
+              ],
+            },
+          }],
+        }],
+      });
+      const res = await handleWhatsappWebhook(await postAssinado(corpo));
+      assertNotEquals(res.status, 200, "telefone vazio trata o evento como não atribuído");
+      assertEquals(rpcCalls(db.calls).length, 0, "sem telefone não pode criar contato com p_phone vazio");
     } finally {
       db.restore();
     }
