@@ -311,7 +311,7 @@ export function AIProviderHealthPanel() {
                 <span className="text-muted-foreground truncate max-w-[140px]">
                   {log.function_name}
                 </span>
-                <span className="text-muted-foreground/60 shrink-0">·</span>
+                <span aria-hidden="true" className="text-muted-foreground shrink-0">·</span>
                 <span className="text-muted-foreground truncate flex-1">
                   {providerType}{isFallback && ' → fallback'}
                 </span>
