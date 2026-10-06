@@ -575,7 +575,7 @@ Deno.test('MX08 draft.discard: manage_all descarta o rascunho alheio (a posse do
 
 Deno.test('MX08 draft.create: teto de destinatarios (F17) continua nomeado com contagem e limite', async () => {
   const state = makeState({
-    createError: { message: 'multiplix_over_recipient_limit: 3 acima do teto de 2 (confirme explicitamente)', code: '22023' },
+    createError: { message: 'multiplix_over_recipient_limit: count=3 limit=2', code: '22023' },
   });
   const res = await handleDraftCreate(
     makeCtx(state, createPayload(), 'draft.create'),

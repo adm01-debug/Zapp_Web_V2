@@ -226,7 +226,8 @@ export async function handleDraftCreate(ctx: ActionContext, deps: DraftCreateDep
       const draftError = error.message || 'multiplix_draft_failed';
       // F17: o teto de politica e um erro NOMEADO com os numeros, nunca um 500.
       if (draftError.includes('multiplix_over_recipient_limit')) {
-        const m = /multiplix_over_recipient_limit:?\s*(\d+)\s+(?:acima do teto de\s+)?(\d+)/.exec(draftError);
+        const m = /count=(\d+)\s+limit=(\d+)/.exec(draftError)
+          || /multiplix_over_recipient_limit:?\s*(\d+)\s+(?:acima do teto de\s+)?(\d+)/.exec(draftError);
         return jsonResponse({
           error: 'multiplix_over_recipient_limit',
           count: m ? Number(m[1]) : eligible.length,
