@@ -5,13 +5,14 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import type { ReactElement, ReactNode } from 'react';
 import type { Mock } from 'vitest';
+import { TalkXQueryBoundary } from '../states';
 
 /**
  * X047 — matriz POR TELA e contrato de adoção dos estados.
  *
- * A matriz antiga provava só o boundary isolado. Esta prova a ADOÇÃO: para cada
- * tela exigida pela X047, o mesmo contrato tem de valer no lugar onde o operador
- * usa a tela de verdade —
+ * A matriz preserva a prova do boundary isolado e também prova a ADOÇÃO: para
+ * cada tela exigida pela X047, o mesmo contrato tem de valer no lugar onde o
+ * operador usa a tela de verdade —
  *   1. erro vence o vazio (consulta que falhou nunca vira "nada encontrado");
  *   2. "Tentar novamente" refaz a consulta daquela tela;
  *   3. carregando expõe `aria-busy` (quando aplicável);
@@ -28,6 +29,82 @@ import type { Mock } from 'vitest';
  * única vez e controla o estado por `H` (hoisted), em vez de remontar o módulo
  * por caso (evita duas cópias do React e "Invalid hook call").
  */
+
+/* ------------------------------------------------------------------ */
+/* Matriz do boundary isolado                                          */
+/* ------------------------------------------------------------------ */
+
+const query = (over: Partial<Parameters<typeof TalkXQueryBoundary>[0]['query']> = {}) => ({
+  isLoading: false,
+  isFetching: false,
+  isError: false,
+  error: null,
+  ...over,
+});
+
+function renderBoundary(q: ReturnType<typeof query>, isEmpty = false) {
+  return render(
+    <TalkXQueryBoundary
+      query={q}
+      entity="campanhas"
+      onRetry={vi.fn()}
+      skeleton={<div>esqueleto</div>}
+      isEmpty={isEmpty}
+      empty={<div>vazio</div>}
+    >
+      <div>conteudo</div>
+    </TalkXQueryBoundary>,
+  );
+}
+
+describe('TalkXQueryBoundary (matriz de estados — X047)', () => {
+  it('carregando: mostra o esqueleto e marca aria-busy', () => {
+    const { container } = renderBoundary(query({ isLoading: true }));
+    expect(screen.getByText('esqueleto')).toBeTruthy();
+    expect(screen.queryByText('conteudo')).toBeNull();
+    expect(container.querySelector('[aria-busy="true"]')).toBeTruthy();
+    expect(container.querySelector('[data-talkx-query="loading"]')).toBeTruthy();
+  });
+
+  it('erro: mostra o erro e NUNCA o vazio (nem com a lista vazia)', () => {
+    const err = new Error('Falha de rede: servidor X047 indisponivel');
+    const { container } = renderBoundary(query({ isError: true, error: err }), true);
+    // o defeito que a etapa corrige: vazio aparecendo no lugar do erro
+    expect(screen.queryByText('vazio')).toBeNull();
+    expect(screen.queryByText('conteudo')).toBeNull();
+    expect(container.querySelector('[data-talkx-query="empty"]')).toBeNull();
+    // e o erro e mostrado, com a entidade no titulo
+    expect(screen.getByText(/campanhas/i)).toBeTruthy();
+  });
+
+  it('vazio sem erro: mostra o vazio', () => {
+    const { container } = renderBoundary(query(), true);
+    expect(screen.getByText('vazio')).toBeTruthy();
+    expect(screen.queryByText('conteudo')).toBeNull();
+    expect(container.querySelector('[data-talkx-query="empty"]')).toBeTruthy();
+  });
+
+  it('conteudo: mostra os filhos', () => {
+    const { container } = renderBoundary(query());
+    expect(screen.getByText('conteudo')).toBeTruthy();
+    expect(screen.queryByText('vazio')).toBeNull();
+    expect(container.querySelector('[data-talkx-query="content"]')).toBeTruthy();
+  });
+
+  it('refetch em andamento: conteudo continua visivel, com aria-busy', () => {
+    const { container } = renderBoundary(query({ isFetching: true }));
+    expect(screen.getByText('conteudo')).toBeTruthy();
+    const el = container.querySelector('[data-talkx-query="content"]') as HTMLElement;
+    expect(el.getAttribute('aria-busy')).toBe('true');
+  });
+
+  it('precedencia: erro vence o carregamento? nao — carregando vence, e o erro aparece depois', () => {
+    const { container } = renderBoundary(query({ isLoading: true, isError: true }));
+    // durante a PRIMEIRA carga nao se anuncia erro: mostra esqueleto
+    expect(screen.getByText('esqueleto')).toBeTruthy();
+    expect(container.querySelector('[data-talkx-query="error"]')).toBeNull();
+  });
+});
 
 /* ------------------------------------------------------------------ */
 /* Contrato estático                                                   */
@@ -346,9 +423,8 @@ const LINHAS: Linha[] = [
     casos: ['erro', 'retry', 'carregando', 'vazio'],
     preparar: () => undefined,
     montar: () => {
-      // Os atributos de estado da X047 (`isError`/`error`/`onRetry`) entram por um
-      // objeto de props montado em runtime, como na tela real: a Visão geral recebe
-      // o estado da consulta do contêiner (TalkXView), não o lê de um hook.
+      // A Visão geral recebe o estado da consulta do contêiner (TalkXView),
+      // em vez de lê-lo diretamente de um hook.
       const props = {
         campaigns: [],
         segments: [],
