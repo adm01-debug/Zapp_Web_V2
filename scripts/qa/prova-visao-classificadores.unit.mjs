@@ -190,11 +190,31 @@ describe('prova-visao-classificadores: consumo correlacionado (R2-INF-020)', () 
   });
 
   it('duas linhas de UMA só função não aprovam a prova', () => {
+    // Linha de base VAZIA e duas linhas NOVAS de `classify-sticker` na leitura
+    // posterior: nada é descartado como registro anterior. A única razão
+    // possível para a reprovação é a validação POR FUNÇÃO — não há registro
+    // novo e válido de `classify-emoji` para correlacionar à segunda chamada.
     const soSticker = [linhaUso('uso-1', 'classify-sticker'), linhaUso('uso-2', 'classify-sticker')];
-    const res = runComConsumo({ respostas: [soSticker] });
+    const res = runComConsumo({ respostas: [[], soSticker] });
     const out = `${res.stdout}${res.stderr}`;
     assert.notEqual(res.status, 0, `faltando o emoji a prova não pode fechar verde:\n${out}`);
     assert.ok(!out.includes('PROVA OK'), `duas linhas da mesma função aprovaram indevidamente:\n${out}`);
+
+    // Prova de que a linha de base NÃO filtrou nada: as duas linhas contam como NOVAS.
+    assert.ok(
+      out.includes('registros de consumo NOVOS (não existiam antes das chamadas): 2'),
+      `a linha de base deveria estar vazia (as duas linhas são NOVAS):\n${out}`,
+    );
+    // Prova do MOTIVO: o registro NOVO e válido de `classify-sticker` passa na
+    // validação POR FUNÇÃO; quem reprova é a ausência de registro de `classify-emoji`.
+    assert.ok(
+      out.split('\n').some((l) => /^\s+OK\s+classify-sticker \(figurinha\)/.test(l)),
+      `o registro NOVO e válido de classify-sticker deveria ser aceito:\n${out}`,
+    );
+    assert.ok(
+      out.split('\n').some((l) => /^\s+FALHA\s+classify-emoji \(emoji\)/.test(l)),
+      `a reprovação tem de vir da ausência de registro de classify-emoji:\n${out}`,
+    );
   });
 
   it('um registro NOVO e válido por chamada aprova (controle verde)', () => {
