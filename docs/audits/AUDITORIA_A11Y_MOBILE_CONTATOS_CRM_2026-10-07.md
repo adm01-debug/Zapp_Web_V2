@@ -2,7 +2,7 @@ Especialista: worker (testes)
 
 # AUDITORIA A11Y E CELULAR — Contatos, CRM 360° e SalesView (Y14)
 
-- **Data:** 2026-10-07 · **Cartão:** t_ed29ba06 (Y14) · **Refazer 1:** t_51c95382 (correção só deste relatório) · **Área:** testes do produto (`area-testes-do-produto`) · **Plano:** `docs/plans/PLANO_QUALIDADE_PARALELA_AGENTES_29_CARTOES_2026-10-07.md`
+- **Data:** 2026-10-07 · **Cartão:** t_ed29ba06 (Y14) · **Refazer 1:** t_51c95382 · **Refazer 2:** t_50bf084c (correções só neste relatório) · **Área:** testes do produto (`area-testes-do-produto`) · **Plano:** `docs/plans/PLANO_QUALIDADE_PARALELA_AGENTES_29_CARTOES_2026-10-07.md`
 - **Tipo:** auditoria (RELATÓRIO). **Nenhum arquivo de produto foi alterado**; o único arquivo entregue é este relatório.
 - **Escopo de telas:** lista de Contatos (cartões/lista/tabela/pipeline/mapa/analytics), painel de detalhe do contato, formulário de contato, painel de filtros avançados, CRM 360° (7 abas de tabela + paginação) e SalesView/propostas (aba da conversa) + aba CRM 360° da conversa.
 
@@ -13,6 +13,13 @@ Especialista: worker (testes)
 3. A **lista de arquivos dos P1** (§8) é só a união dos arquivos citados em CRM-01 a CRM-04, sem duplicata: saíram `CRM360ExplorerView.tsx` (aparece apenas no P3 CRM-09) e a repetição de `DataExplorerTable.tsx`.
 4. `text-primary-strong` **não existe** no repositório e saiu da correção de CRM-05: agora só se usam tokens existentes (`--primary-text`, `--destructive-text`, `text-muted-foreground`) e está marcado "confirmar antes de usar" onde não há par de texto (`secondary`, `info`).
 5. A linha **Harness** da §1 e o relato dizem a mesma coisa: spec/config seguem em `.tmp/a11y-audit/` como `.txt`, fora do git, **sem** anexo ao cartão. A §1 ganhou o bloco **Desvios declarados** (backend 100% mockado + sessão falsa, no lugar do banco LOCAL com admin local) e cada achado traz a linha **Depende do mock**.
+
+### Nesta revisão (refazer 2) — o que mudou neste relatório
+
+1. **Desvio 2 (§1):** o painel de filtros que ficou aberto no 390 escuro explica apenas os nós extras de `button-name` daquela combinação (os 4 `SelectTrigger`); a menção a `color-contrast` saiu, porque a §7 e a §4.5 mostram **zero** `color-contrast` em Contatos no tema escuro (as 2 ocorrências no escuro são da aba CRM 360° da conversa, contabilizadas no CRM-05).
+2. **CRM-07:** o achado passou a listar **só alvos menores que 24 px em alguma dimensão** (checkboxes 16×16 e 18×18 e os links de 16 px de altura). Os alvos que passam do mínimo saíram deste achado e estão no **CRM-11** (o `Switch` e os controles do Mapbox já estavam lá).
+3. **§6** foi realinhada às telas do CRM-07: entram `07 (P2)` em Contatos — filtros e em CRM 360° (aba da conversa); saem de CRM 360° (view) e de SalesView, telas que não registram alvo abaixo de 24 px.
+4. **§8:** o CRM-07 é classificado como **P2** (não P3) e `ContactMapView.tsx` não é mais associado a ele — o arquivo aparece só no CRM-05.
 
 ## 1. Método (o que foi realmente executado)
 
@@ -33,7 +40,7 @@ Especialista: worker (testes)
 ### Desvios declarados (medições fora do que o cartão pediu)
 
 1. **Banco e sessão (desvio principal).** A medição rodou com **backend 100% mockado e sessão FALSA** (`installFakeSession`), e **não** com o **banco LOCAL com um admin local** que o cartão pede. Consequência, declarada em cada achado: tudo o que é **estrutura** (nome acessível, ARIA, ordem de foco, tamanho de alvo, hierarquia de títulos, par de cores do tema) vale apesar dos mocks; mas as **contagens de nós** e a **existência de nós que só aparecem quando há dado** (selo `SLA`, avatar de empresa, badges RFM, seções do CRM 360° da conversa, quantos cartões/conversas renderizam) **dependem das respostas mockadas** — os achados de dados do CRM 360° e as contagens de cartões/conversas são os mais afetados.
-2. **Painel de filtros em 390×844 (falha do harness, não do produto).** No 390 claro o gatilho `button[aria-controls="contact-filters-panel"]` estourou o timeout de clique e **nenhuma** medição de filtros foi registrada (`nao-abriu`); no 390 escuro o painel **abriu e foi medido**, mas o clique de **fechar** (`y14.spec.ts.txt:347`) estourou o timeout — o painel **ficou aberto** nas telas seguintes. É essa a origem dos nós extras de `button-name` e `color-contrast` em 390 escuro (§7): os 4 `SelectTrigger` do painel aparecem no mapa e no painel de detalhe.
+2. **Painel de filtros em 390×844 (falha do harness, não do produto).** No 390 claro o gatilho `button[aria-controls="contact-filters-panel"]` estourou o timeout de clique e **nenhuma** medição de filtros foi registrada (`nao-abriu`); no 390 escuro o painel **abriu e foi medido**, mas o clique de **fechar** (`y14.spec.ts.txt:347`) estourou o timeout — o painel **ficou aberto** nas telas seguintes. É essa a origem dos nós extras de `button-name` em 390 escuro (§7): os 4 `SelectTrigger` do painel aparecem no mapa e no painel de detalhe. Ela **não** gera nó de `color-contrast`: em Contatos o tema escuro tem **zero** ocorrência dessa regra (§4.5 e §7) — as duas únicas ocorrências no escuro são da aba CRM 360° da conversa (CRM-05).
 3. **Amostra do axe.** `axe.run` devolve no máximo **4 nós de amostra por regra** (`v.nodes.slice(0, 4)`, `y14.spec.ts.txt:117`). Onde a amostra sozinha não fecha a conta, a divisão por componente usa o código + o registro `nomes` do próprio harness — e está dito em §7 o que é comprovado pela amostra e o que é inferido.
 
 ### Limitações honestas (o que NÃO foi medido)
@@ -136,18 +143,15 @@ Especialista: worker (testes)
 
 ### A11Y-CONTATOS_CRM-07 — Alvos de toque abaixo de 24×24 px (WCAG 2.5.8 AA) no grupo · **P2**
 - **WCAG:** 2.5.8 (Tamanho do alvo — mínimo, AA) · medição própria (largura × altura do `getBoundingClientRect`)
-- **Telas:** Contatos (lista, detalhe, formulário, mapa), CRM 360°, SalesView/CRM 360° da conversa
+- **Telas:** Contatos (lista, painel de detalhe, formulário, mapa e filtros) e CRM 360° (aba da conversa)
+- **Critério da lista:** só entram alvos com **menos de 24 px em alguma dimensão**. Alvo que alcança 24 px na menor dimensão não é violação de 2.5.8 e por isso **não** aparece aqui (vai para o CRM-11, que trata da prática móvel de 44 px).
 - **Evidência (excertos medidos, com o rótulo do alvo):**
-  - `button.peer.h-4.w-4` → **16×16** (`Selecionar Ana Roberta Nogueira da Silva`, checkbox do cartão — `ContactCard.tsx`)
-  - `button.peer.shrink-0.border` → **18×18** (checkbox "Selecionar todos" — `ContactResultsSummary.tsx:43`)
-  - `button.text-xs.font-medium.text-primary` → **73×16** (`Criar tarefa →`), **89×16** (`Ver na Journey →`), **75×16** (`Ver pipeline →`), **104×16** (`Ver no SalesView →`), **33×16** (`Editar`)
-  - `button.h-8.px-3.rounded-lg` → **118×32** (`Criar negociação`)
-  - `button.mapboxgl-ctrl-zoom-in/-out/-compass` → **32×32** (controles do mapa)
-  - `button[data-testid="contact-show-legacy"]` → **44×24** (trilho do Switch)
-  - `button.inline-flex.items-center.justify-center` (fechar painel de detalhe, `ContactDetailPanel.tsx:222-228`) → **32×32**; o menu do cartão (`w-8 h-8`, mesmo arquivo do CRM-01) também mede **32×32**
-  - `button` de paginação do CRM 360° (`h-7`) → **28 px** de altura
-- **Arquivo provável / caminhos:** `src/components/contacts/ContactCard.tsx:57-64`, `src/components/contacts/ContactResultsSummary.tsx:38-56`, `src/components/inbox/tabs/{CommercialSummaryStrip,OpenDealsList}.tsx` (links `text-primary` de 16 px), `src/components/contacts/ContactDetailPanel.tsx:222`, `src/components/crm360/DataExplorerTable.tsx:157-158`. Os controles do Mapbox vêm da biblioteca (`mapbox-gl.css`) — precisa de override de CSS do projeto.
-- **Correção sugerida:** dar área mínima de 24×24 px ao alvo clicável (padding/`min-h`/`min-w` ou `::before` com área estendida) sem mudar o desenho; nos links de texto, aumentar o `py` do botão. **Esforço: M**
+  - `button.peer.h-4.w-4` → **16×16** (`Selecionar Ana Roberta Nogueira da Silva`, checkbox do cartão — `ContactCard.tsx`) — Contatos: lista, painel de detalhe e formulário
+  - `button.peer.shrink-0.border` → **18×18** (checkbox "Selecionar todos" — `ContactResultsSummary.tsx:43`) — Contatos: lista, painel de detalhe, formulário, mapa e filtros
+  - `button.text-xs.font-medium.text-primary` e `button.text-xs.font-semibold.text-primary` → **33×16** (`Editar`), **104×16** (`Ver no SalesView →`), **89×16** (`Ver na Journey →`), **75×16** (`Ver pipeline →`) e **73×16** (`Criar tarefa →`) — CRM 360° (aba da conversa); a largura acompanha o texto, a **altura de 16 px** é o defeito
+- **Arquivo provável / caminhos:** `src/components/contacts/ContactCard.tsx:57-64` (checkbox 16×16), `src/components/contacts/ContactResultsSummary.tsx:38-56` (checkbox 18×18, linha 43) e `src/components/inbox/tabs/Crm360Tab.tsx:113, 193, 264, 283` + `:253-259` (links de 16 px, renderizados pelo botão de ação de `src/components/inbox/tabs/SectionCard.tsx:57-63`).
+- **Alvos que saíram deste achado:** os alvos medidos que **passam de 24 px na menor dimensão** (o botão `Criar negociação`, o fechar do painel de detalhe, o menu do cartão, a paginação do CRM 360°, o trilho do `Switch` e os controles do Mapbox) foram para o **CRM-11**, onde as dimensões estão medidas. Por isso `ContactDetailPanel.tsx:222` e `DataExplorerTable.tsx:157-158` **não** entram na lista de arquivos deste achado: nas duas linhas o alvo passa de 24 px na menor dimensão (está no CRM-11).
+- **Correção sugerida:** dar área mínima de 24×24 px ao alvo clicável (padding/`min-h`/`min-w` ou `::before` com área estendida) sem mudar o desenho; nos checkboxes de 16×16/18×18 e nos links de 16 px de altura, aumentar o hitbox. **Esforço: M**
 - **Depende do mock:** em parte (as dimensões são do componente; os alvos só existem porque o mock devolveu contatos/propostas).
 
 ### A11Y-CONTATOS_CRM-08 — `role="button"` aninhando controle interativo (axe `nested-interactive`) · **P3**
@@ -185,6 +189,9 @@ Especialista: worker (testes)
   - `button` do SalesView `Novo` → **84×28**; `RFM` → **57×26**
   - `button[data-testid="contact-show-legacy"]` (Switch) → **44×24**; `button.flex.w-full.items-center` do painel de filtros (`Todas as empresas`/`Todos os cargos`/…) → **284×40**
   - Controles do mapa (`mapboxgl-ctrl-zoom-in/-out/-compass`) → **32×32**
+  - `button.h-8.px-3.rounded-lg` → **118×32** (`Criar negociação`, `Crm360Tab.tsx:186`) — CRM 360° (aba da conversa); **recebido do CRM-07** por passar de 24 px na menor dimensão
+  - botões só de ícone de **32×32** (fechar do painel de detalhe, `ContactDetailPanel.tsx:222`, e menu do cartão, `ContactCard.tsx:70`) — Contatos (lista/painel de detalhe/filtros); **recebido do CRM-07** pelo mesmo motivo
+  - `button` de paginação do CRM 360° (`h-7`) → **28 px** de altura (`DataExplorerTable.tsx:157-158`) — CRM 360° (view); **recebido do CRM-07** pelo mesmo motivo
   - `button` do item de menu lateral (casco, `38×38`) e grupo expansível (`41×30`) — visíveis nestas telas; o mesmo defeito do cartão **Y18** (estrutura geral), citado aqui só para não duplicar cartão.
 - **Correção sugerida:** elevar as alturas para 44 px nas barras de aba/view-switcher e nas ações de cartão (as alturas já variam entre 36 e 40 no mesmo componente). **Esforço: M**
 - **Depende do mock:** não (as medidas são do componente).
@@ -213,18 +220,18 @@ Critérios: **P0** bloquearia o uso da tela; **P1** barra o uso por leitor de te
 
 ## 6. Resumo por tela
 
-O achado aparece na tela em que ele **foi medido**. Duas consequências disso: (a) o `Select` (`CRM-03`) aparece também em mapa e painel de detalhe porque o painel de filtros ficou aberto no combo 390 escuro (desvio 2) — os nós dessas combinações são os mesmos `SelectTrigger` do quadro de filtros; (b) o menu dos cartões (`CRM-01`) aparece na tela de filtros porque os cartões continuam no DOM atrás do painel aberto (ver §7).
+O achado aparece na tela em que ele **foi medido**. Duas consequências disso: (a) o `Select` (`CRM-03`) aparece também em mapa e painel de detalhe porque o painel de filtros ficou aberto no combo 390 escuro (desvio 2) — os nós dessas combinações são os mesmos `SelectTrigger` do quadro de filtros; (b) o menu dos cartões (`CRM-01`) aparece na tela de filtros porque os cartões continuam no DOM atrás do painel aberto (ver §7). O `CRM-07` (alvos abaixo de 24 px) segue a mesma regra: aparece em Contatos (checkboxes de 16×16 e 18×18 dos cartões e do "Selecionar todos") e no CRM 360° da conversa (links de 16 px de altura) — **não** em CRM 360° (view) nem em SalesView, telas em que a varredura não registrou alvo abaixo de 24 px (os alvos de lá são de 26 px para cima e estão no CRM-11).
 
 | Tela | Achados |
 |---|---|
 | Contatos — lista | 01 (P1), 06 (P2), 07 (P2), 08 (P3), 11 (P3) |
-| Contatos — filtros avançados | 01 (P1, os menus dos cartões que ficam atrás do painel), 03 (P1), 05 (P2), 06 (P2), 08 (P3), 11 (P3) |
+| Contatos — filtros avançados | 01 (P1, os menus dos cartões que ficam atrás do painel), 03 (P1), 05 (P2), 06 (P2), 07 (P2, os checkboxes dos cartões e o "Selecionar todos", que ficam atrás do painel aberto), 08 (P3), 11 (P3) |
 | Contatos — painel de detalhe | 01 (P1), 03 (P1, só no combo 390 escuro — painel de filtros aberto), 06 (P2), 07 (P2), 08 (P3), 11 (P3) |
 | Contatos — formulário | 07 (P2), 11 (P3) |
 | Contatos — mapa | 03 (P1, só no combo 390 escuro — painel de filtros aberto), 05 (P2), 06 (P2), 07 (P2), 08 (P3), 11 (P3) |
-| CRM 360° (view) | 03 (P1), 04 (P1), 05 (P2), 07 (P2), 09 (P3), 10 (P3), 11 (P3) |
-| SalesView (aba da conversa) | 02 (P1), 05 (P2), 07 (P2), 08 (P3), 11 (P3) |
-| CRM 360° (aba da conversa) | 02 (P1), 05 (P2), 08 (P3), 09 (P3), 11 (P3) |
+| CRM 360° (view) | 03 (P1), 04 (P1), 05 (P2), 09 (P3), 10 (P3), 11 (P3) |
+| SalesView (aba da conversa) | 02 (P1), 05 (P2), 08 (P3), 11 (P3) |
+| CRM 360° (aba da conversa) | 02 (P1), 05 (P2), 07 (P2), 08 (P3), 09 (P3), 11 (P3) |
 
 ## 7. Contagem bruta do axe (por regra × tela × combo)
 
@@ -263,7 +270,7 @@ Achados **sem** ocorrência de axe, por serem de inspeção: `CRM-10` (cabeçalh
   6. `src/components/inbox/chat/ConversationTabs.tsx` (CRM-02)
   7. `src/components/contacts/ContactAdvancedFilters.tsx` (CRM-03)
   8. `src/components/crm360/DataExplorerTable.tsx` (CRM-03 e CRM-04)
-  - `src/components/crm360/CRM360ExplorerView.tsx` **não** entra nesta lista: ele só é citado pelo achado **P3 CRM-09** (hierarquia de títulos). `ContactMapView.tsx`, `CommercialSummaryStrip.tsx`, `OpenDealsList.tsx` e `SalesViewTab.tsx` também ficam fora — aparecem no P2 de contraste (CRM-05) e no P3 de alvos (CRM-07).
+  - `src/components/crm360/CRM360ExplorerView.tsx` **não** entra nesta lista: ele só é citado pelo achado **P3 CRM-09** (hierarquia de títulos). `ContactMapView.tsx`, `CommercialSummaryStrip.tsx`, `OpenDealsList.tsx` e `SalesViewTab.tsx` também ficam fora — todos eles aparecem **apenas no P2 de contraste (CRM-05)**, e `ContactMapView.tsx` **não** é citado pelo CRM-07 (o mapa entra no CRM-05 pelo aviso de posição aproximada). O **P2 de alvos (CRM-07, WCAG 2.5.8)** cita só `ContactCard.tsx`, `ContactResultsSummary.tsx` e `Crm360Tab.tsx` (com o botão de ação de `SectionCard.tsx`); os alvos de 24 px ou mais que estavam nesse achado passaram para o **P3 CRM-11**.
   - cabe **um** cartão de correção para os P1 (é o mesmo defeito em 8 arquivos).
 - O P2 de contraste (`CRM-05`) exige decisão de token: `--primary-text` e `--destructive-text` já existem e resolvem a maior parte; `secondary` e `info` **não têm par de texto** e precisam de decisão do Claude antes de o cartão ser aberto (nada de token novo — ver a §3 CRM-05, item "confirmar antes de usar").
 - `CRM-11` cita também botões do casco (38×38 / 41×30) que são do escopo do cartão **Y18** — não duplicar.
