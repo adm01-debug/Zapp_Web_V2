@@ -4,6 +4,10 @@
  * os tokens de cor que o sistema já tem (D02: manter as cores atuais, nenhuma
  * cor nova). O teste varre TODA string exportada pelo módulo — constante nova
  * entra na varredura sozinha.
+ *
+ * O item (6b) é o da recusa da 1ª entrega: **anel de foco não é movimento**, tem
+ * de existir nos dois modos, e a contraparte neutra do cartão não pode apagar a
+ * sombra que ele já tem (`motion-reduce:shadow-none` saiu).
  */
 import { describe, expect, it } from 'vitest';
 import * as presets from '../presets';
@@ -115,6 +119,19 @@ describe('J05 presets — só movimento e só cores do sistema', () => {
     expect(CARD_INTERACTIVE).toMatch(/motion-safe:hover:border-\w+\/\d+/);
     expect(CARD_INTERACTIVE).toContain('motion-safe:active:scale-[0.99]');
     expect(CARD_INTERACTIVE).toMatch(/motion-safe:focus-visible:ring-\d/);
+  });
+
+  it('(6b) anel de foco existe nos DOIS modos e nada apaga a sombra base do cartão', () => {
+    const aneis = classes(CARD_INTERACTIVE).filter((c) => c.includes('focus-visible:ring'));
+    // anel de foco não é movimento: quem usa teclado tem de ver o mesmo realce
+    // com "reduzir movimento" ligado ou desligado
+    expect(aneis.some((c) => c.startsWith('motion-safe:'))).toBe(true);
+    expect(aneis.some((c) => c.startsWith('motion-reduce:'))).toBe(true);
+    expect(classes(CARD_INTERACTIVE)).toContain('motion-reduce:focus-visible:ring-2');
+    expect(classes(CARD_INTERACTIVE)).toContain('motion-reduce:focus-visible:ring-ring/50');
+    // a contraparte neutra é ficar parado — `shadow-none` apagava a sombra que o
+    // cartão já tem (a sombra do hover segue sob motion-safe)
+    expect(CARD_INTERACTIVE).not.toContain('shadow-none');
   });
 
   it('(7) setinha: aparece no hover E no foco, desliza 2px e não some com movimento reduzido', () => {

@@ -41,14 +41,17 @@ export type GlowToken = 'primary' | 'success' | 'warning' | 'info' | 'muted';
  * Cartão do episódio: transição de 200 ms ease-out, elevação de 2 px, sombra,
  * borda realçada, "afundar" ao pressionar e anel suave no foco pelo teclado.
  * Em "reduzir movimento" o cartão fica parado (nada de deslocar, encolher ou
- * levantar sombra) — o foco continua visível pelo anel do próprio sistema.
+ * levantar sombra) — sem `shadow-none`, para não apagar a sombra que o cartão
+ * já tem — e o anel de foco continua igual ao do modo normal **nos dois modos**:
+ * anel de foco é acessibilidade de teclado, não movimento.
  */
 export const CARD_INTERACTIVE =
   'motion-safe:transition motion-safe:duration-[200ms] motion-safe:ease-out ' +
   'motion-safe:hover:-translate-y-0.5 motion-safe:hover:border-primary/50 motion-safe:hover:shadow-md ' +
   'motion-safe:active:scale-[0.99] ' +
   'motion-safe:focus-visible:ring-2 motion-safe:focus-visible:ring-ring/50 motion-safe:focus-visible:ring-offset-1 ' +
-  'motion-reduce:transition-none motion-reduce:transform-none motion-reduce:shadow-none';
+  'motion-reduce:transition-none motion-reduce:transform-none ' +
+  'motion-reduce:focus-visible:ring-2 motion-reduce:focus-visible:ring-ring/50 motion-reduce:focus-visible:ring-offset-1';
 
 /**
  * Setinha "abrir" do cartão: nasce escondida e 2 px à esquerda; aparece e desliza

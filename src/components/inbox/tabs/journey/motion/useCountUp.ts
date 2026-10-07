@@ -5,10 +5,19 @@
  * desmonte. Com `prefers-reduced-motion: reduce` o valor final aparece na hora,
  * sem pedir quadro nenhum.
  *
+ * Duas regras que os números da tela exigem:
+ *  - **a contagem parte do valor que já está na tela** (guardado num ref) e vai
+ *    até o novo alvo: quando a estatística passa de 41 para 42 porque chegou uma
+ *    mensagem, o número não pode cair para ~0 e subir de novo — isso esconderia
+ *    informação;
+ *  - **alvo inteiro conta inteiro**: os quadros intermediários são arredondados,
+ *    então ninguém vê "523,47" onde cabe "523". O arredondamento não encosta no
+ *    último quadro: o valor final é o alvo EXATO.
+ *
  * É o gancho oficial da onda 2: o J04 tem a própria contagem local e passa a
  * usar este para os números pararem de contar de dois jeitos diferentes.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 /** Duração padrão da contagem, em ms. */
@@ -29,15 +38,35 @@ export function useCountUp(target: number, duration: number = COUNT_UP_DURATION_
   const reduzido = useReducedMotion();
   const imediato = reduzido || !(duration > 0);
   const [valor, setValor] = useState(0);
+  /** Último valor que ficou na tela: é o ponto de partida da próxima contagem. */
+  const mostrado = useRef(0);
 
   useEffect(() => {
-    if (imediato) return;
+    if (imediato) {
+      // sem animação o alvo aparece de uma vez; a próxima contagem (com
+      // animação) tem de partir daqui, e não de zero.
+      mostrado.current = target;
+      return;
+    }
+
+    const partida = mostrado.current;
+    const distancia = target - partida;
+    const alvoInteiro = Number.isInteger(target);
     let quadro = 0;
     const inicio = performance.now();
     const passo = (agora: number) => {
       const t = Math.min(1, Math.max(0, (agora - inicio) / duration));
-      setValor(t >= 1 ? target : target * easeOutCubic(t));
-      if (t < 1) quadro = requestAnimationFrame(passo);
+      if (t >= 1) {
+        // último quadro: o valor EXATO do alvo, sem arredondamento nenhum
+        mostrado.current = target;
+        setValor(target);
+        return;
+      }
+      const bruto = partida + distancia * easeOutCubic(t);
+      const valorDoQuadro = alvoInteiro ? Math.round(bruto) : bruto;
+      mostrado.current = valorDoQuadro;
+      setValor(valorDoQuadro);
+      quadro = requestAnimationFrame(passo);
     };
     quadro = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(quadro);
