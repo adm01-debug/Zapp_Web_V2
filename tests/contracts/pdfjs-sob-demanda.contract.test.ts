@@ -10,6 +10,10 @@
  * O que conta como CARGA ESTÁTICA (falha):
  *   - `import padrao from 'pdfjs-dist'`, `import * as pdfjs from 'pdfjs-dist'`,
  *     `import { getDocument } from 'pdfjs-dist'`, `import 'pdfjs-dist'` (efeito colateral);
+ *   - `import pdfjs, { type PDFPageProxy } from 'pdfjs-dist'` — o DEFAULT binding é valor, então a
+ *     declaração carrega o módulo mesmo que os bindings nomeados sejam só de tipo;
+ *   - `import { type PDFPageProxy, getDocument } from 'pdfjs-dist'` — MISTO: um único binding de
+ *     valor já tira a declaração do caso "só tipo";
  *   - `export { x } from 'pdfjs-dist'` / `export * from 'pdfjs-dist'`;
  *   - `import pdfjs = require('pdfjs-dist')`;
  *   - `require('pdfjs-dist')`;
@@ -73,9 +77,18 @@ function specifierDe(no: ts.Node): string | undefined {
   return undefined;
 }
 
-/** Todos os bindings são `type` (`import { type A, type B } from 'x'`)? */
-function soBindingsDeTipo(named: ts.NamedImports | ts.NamedExports | undefined): boolean {
-  const elementos = named?.elements ?? [];
+/**
+ * Todos os bindings nomeados da declaração são `type` (`import { type A, type B } from 'x'`)?
+ *
+ * Aceita as duas listas nomeadas (`NamedImportBindings` no import, `NamedExports` no export) e
+ * exige que a lista EXISTA e não esteja vazia. `import * as ns from 'x'` (`NamespaceImport`) traz
+ * o namespace inteiro em tempo de execução: é tratado EXPLICITAMENTE como não-tipo, e não pela
+ * ausência do campo `.elements` — era essa a suposição implícita que deixava o namespace passar
+ * como só-tipo em qualquer refatoração futura.
+ */
+function soBindingsDeTipo(named: ts.NamedImportBindings | ts.NamedExports | undefined): boolean {
+  if (named === undefined || ts.isNamespaceImport(named)) return false;
+  const elementos = named.elements;
   return elementos.length > 0 && elementos.every((elemento) => elemento.isTypeOnly);
 }
 
@@ -96,8 +109,12 @@ function cargasEstaticasDePdfjs(fonte: string, nomeDoArquivo = 'arquivo.ts'): Ac
   const visitar = (no: ts.Node): void => {
     const specifier = specifierDe(no);
     if (specifier !== undefined && ehPdfjs(specifier)) {
+      // `import { type A } from 'x'` é só-tipo pelos bindings inline, mas `import padrao, { type A }`
+      // NÃO é: o binding DEFAULT é valor e puxa o módulo. Por isso os bindings inline só decidem
+      // quando não existe `importClause.name` (nenhum binding de valor antes da lista).
       const somenteTipo = ts.isImportDeclaration(no)
-        ? no.importClause?.isTypeOnly === true || soBindingsDeTipo(no.importClause?.namedBindings)
+        ? no.importClause?.isTypeOnly === true ||
+          (no.importClause?.name === undefined && soBindingsDeTipo(no.importClause?.namedBindings))
         : ts.isExportDeclaration(no)
           ? no.isTypeOnly || soBindingsDeTipo(no.namedExports)
           : false; // `import x = require(...)` nunca é só tipo
@@ -250,6 +267,16 @@ describe('contrato M03 — pdfjs-dist só carrega sob demanda', () => {
       nome: 'só bindings inline de tipo no import nomeado — apagado pelo compilador',
       codigo: "import { type PDFPageProxy } from 'pdfjs-dist';\nexport type P = PDFPageProxy;\n",
       esperado: [],
+    },
+    {
+      nome: 'default de valor com binding nomeado de tipo — o default puxa a biblioteca',
+      codigo: "import pdfjs, { type PDFPageProxy } from 'pdfjs-dist';\nexport type P = PDFPageProxy;\nexport const carregado = pdfjs;\n",
+      esperado: ["import estático de 'pdfjs-dist'"],
+    },
+    {
+      nome: 'import nomeado misto (type + valor) — um valor basta para carregar',
+      codigo: "import { type PDFPageProxy, getDocument } from 'pdfjs-dist';\nexport type P = PDFPageProxy;\nexport const carregado = getDocument;\n",
+      esperado: ["import estático de 'pdfjs-dist'"],
     },
     {
       nome: 'pacote de nome parecido não é o alvo',
