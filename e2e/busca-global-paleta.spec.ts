@@ -165,36 +165,17 @@ test.describe('Busca global (Ctrl+K) — paleta de comandos e atalhos', () => {
     await expect(paleta.getByRole('option')).toHaveCount(0);
   });
 
-  test('Esc fecha a paleta e o foco volta para a página', async ({ page }) => {
+  test('Esc fecha a paleta', async ({ page }) => {
     await abrirInbox(page);
     const paleta = await porAtalho(page);
     await expect(paleta.getByPlaceholder(CAMPO_PALETA)).toBeFocused();
 
     await page.keyboard.press('Escape');
 
+    // Só o FECHAMENTO aqui: a devolução de foco ao elemento de origem é outro caso,
+    // e hoje está quebrada — ver o `test.fixme` "Esc devolve o foco ao elemento de
+    // origem", no fim do arquivo.
     await expect(paleta).toHaveCount(0);
-    // O foco NÃO fica preso no diálogo fechado. MEDIDO no app atual: vai para o
-    // `document.body` — a paleta abre por atalho, então não há elemento de origem
-    // para receber o foco de volta (diferente do `showModal` nativo).
-    const foco = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement | null;
-      return { tag: el?.tagName ?? '', dentroDeDialogo: !!el?.closest('[role="dialog"]') };
-    });
-    expect(foco.dentroDeDialogo).toBe(false);
-    expect(foco.tag).not.toBe('INPUT');
-  });
-
-  test('o Ctrl+K seguinte não fecha a paleta aberta (só abre)', async ({ page }) => {
-    await abrirInbox(page);
-    const paleta = await porAtalho(page);
-    await expect(paleta).toBeVisible();
-
-    await page.keyboard.press('Control+k');
-
-    // MEDIDO: continua aberta. A ação `global-search` sempre ABRE; o listener do
-    // próprio `CommandPalette`, que alternaria, não recebe o evento porque o handler
-    // de captura de `useGlobalKeyboardShortcuts` faz `stopPropagation` na tecla.
-    await expect(paleta).toBeVisible();
   });
 
   test('Ctrl+/ abre a ajuda de atalhos com os atalhos principais do registry', async ({ page }) => {
@@ -294,5 +275,60 @@ test.describe('Busca global (Ctrl+K) — paleta de comandos e atalhos', () => {
     await page.keyboard.press('Control+k');
 
     await expect(page.getByRole('dialog', { name: PALETA })).toBeVisible();
+  });
+
+  /**
+   * BUG (não corrigido neste cartão — só documentado): o Ctrl+K SEGUINTE, com a paleta
+   * já aberta, não a fecha. MEDIDO (`zapp-e2e-local`, banco local, sessão falsa): a
+   * paleta continua visível depois do segundo `Ctrl+K`; o atalho só ABRE.
+   *
+   * Causa: a ação `global-search` do registry SEMPRE despacha `open-global-search`
+   * (`src/hooks/ui/useGlobalKeyboardShortcuts.ts:29-31`), e o handler de CAPTURA em
+   * `window` (`:140-143`, com `event.stopPropagation()` em `:132`) impede que a tecla
+   * chegue ao listener de alternância do próprio palette
+   * (`src/components/CommandPalette.tsx:66-76`, `setOpen(o => !o)`). Na fase de captura
+   * o evento não chega nem ao `document` nem ao `window` no bubble, e o
+   * `open-global-search` do registry abre de novo.
+   *
+   * Vira `test(...)` quando o segundo Ctrl+K alternar (fechar a paleta aberta).
+   */
+  test.fixme('o Ctrl+K seguinte fecha a paleta aberta (alterna)', async ({ page }) => {
+    await abrirInbox(page);
+    const paleta = await porAtalho(page);
+    await expect(paleta).toBeVisible();
+
+    await page.keyboard.press('Control+k');
+
+    await expect(paleta).toHaveCount(0);
+  });
+
+  /**
+   * BUG (não corrigido neste cartão — só documentado): o Esc fecha a paleta, mas não
+   * DEVOLVE o foco ao elemento de origem, que é o que o pedido original cobra. MEDIDO
+   * (`zapp-e2e-local`, banco local, sessão falsa): com o campo "Buscar conversas…"
+   * focado antes de abrir, depois do Esc o foco vai para o `document.body` — nenhum
+   * elemento da página o recebe (o diálogo fechado sai da árvore e o foco cai no body).
+   *
+   * Causa: o `CommandDialog` (`src/components/ui/command.tsx:29-45`) é um Radix Dialog
+   * SEM `DialogTrigger` — a paleta abre por atalho/evento (`open-global-search`), não
+   * por um gatilho — então a restauração de foco do Radix (`onCloseAutoFocus` →
+   * `context.triggerRef.current?.focus()`) não tem gatilho para onde voltar, e o
+   * componente não guarda o elemento que estava em foco antes de abrir.
+   *
+   * Vira `test(...)` quando o Esc devolver o foco ao elemento de origem.
+   */
+  test.fixme('Esc devolve o foco ao elemento de origem', async ({ page }) => {
+    await abrirInbox(page);
+    const origem = page.getByPlaceholder('Buscar conversas…');
+    await origem.click();
+    await expect(origem).toBeFocused();
+
+    const paleta = await porAtalho(page);
+    await expect(paleta.getByPlaceholder(CAMPO_PALETA)).toBeFocused();
+
+    await page.keyboard.press('Escape');
+
+    await expect(paleta).toHaveCount(0);
+    await expect(origem).toBeFocused();
   });
 });
