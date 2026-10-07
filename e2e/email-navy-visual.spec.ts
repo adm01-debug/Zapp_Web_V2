@@ -14,6 +14,16 @@ const BOOT_DEADLINE_MS = 60000;
 const PRIMEIRA_CONVERSA = 'Preview deployment failed for departamento-pessoal-v3';
 
 /**
+ * O app pode levar até BOOT_DEADLINE_MS para montar (é o que esta spec declara a ele), então o
+ * orçamento do teste precisa cobrir essa espera. O teto padrão do Playwright é 30 s e cortava a
+ * espera de prontidão ao meio: medido na RUN 08 da primeira série do cartão t_fd2a03ec —
+ * "Test timeout of 30000ms exceeded" estourando DENTRO do `abrirEmail`, com a tela ainda sem a
+ * lista. Mesmo padrão já usado em `e2e/onboarding-dispensar.spec.ts`. Nada é afrouxado: o teto
+ * maior só dá tempo de a tela ficar pronta; se ela não ficar, a asserção continua falhando.
+ */
+test.setTimeout(BOOT_DEADLINE_MS + 30_000);
+
+/**
  * Espera a tela de Email TERMINAR o boot antes de qualquer asserção/medição.
  *
  * O teto PADRÃO do `expect` do Playwright é 5 s, e medir nesse teto assume que o app já
