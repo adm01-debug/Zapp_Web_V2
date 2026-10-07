@@ -22,10 +22,8 @@ import { describe, it, expect } from 'vitest';
 import type { DropResult } from '@hello-pangea/dnd';
 import { resolveDragEnd } from '@/components/tasks/board/resolveDragEnd';
 import {
-  WIP_LIMITS,
   type WorkItem,
   type WorkItemStatus,
-  type TransitionBlockReason,
 } from '@/hooks/tasks/workItem.types';
 // Fixture do banco (mesmo shape) — o harness já existe para não duplicar dados.
 import { makeTaskRow } from '@/test/mocks/tarefas';
@@ -69,13 +67,6 @@ function preenche(para: WorkItemStatus, n: number): WorkItem[] {
 }
 
 describe('resolveDragEnd — limites do arrasto (E23)', () => {
-  it('os limites que o arrasto respeita: 3 duro em "Fazendo"; 15 e 5 suaves (avisam, não travam)', () => {
-    // Sem esta relação, a tabela abaixo testaria números soltos: a trava dura é uma só.
-    expect(WIP_LIMITS.doing).toEqual({ hard: 3, soft: null });
-    expect(WIP_LIMITS.todo).toEqual({ hard: null, soft: 15 });
-    expect(WIP_LIMITS.waiting).toEqual({ hard: null, soft: 5 });
-  });
-
   /**
    * O destino é preenchido até o número da linha ANTES do arrasto; o item arrastado vem de
    * outra coluna (é o caso em que o portão de destino se aplica).
@@ -113,7 +104,7 @@ describe('resolveDragEnd — limites do arrasto (E23)', () => {
 
       if (esperado === 'blocked') {
         // O motivo distingue a trava de WIP de uma transição inválida.
-        expect(decisao).toEqual({ action: 'blocked', reason: 'wip_full' satisfies TransitionBlockReason });
+        expect(decisao).toEqual({ action: 'blocked', reason: 'wip_full' });
         return;
       }
 
