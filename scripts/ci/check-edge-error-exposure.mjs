@@ -36,14 +36,24 @@ const PADROES = [
   { nome: ".message em corpo 500", re: /status\s*:\s*5\d\d[^\n]{0,120}?\b\w+\.message\b/ },
 ];
 
-// Respostas montadas à mão com `new Response(corpo, { status: 5xx })`. O construtor entra
-// como um bloco só: a ordem dos argumentos e o número de linhas não importam.
+// Respostas montadas à mão ou via helper que não sanitiza. `new Response(corpo,
+// { status: 5xx })` e `jsonResponse(corpo, 5xx, req)` entram como um bloco só: a
+// ordem dos argumentos e o número de linhas não importam. No `jsonResponse` o
+// status é o SEGUNDO argumento (`jsonResponse(corpo, 503, req)`), não um
+// `status: 5xx` dentro de objeto.
 //
-// Fora desta varredura de propósito: `jsonResponse(corpo, 5xx, req)` (não sanitiza, mas o
-// envelope `error` da pipeline de IA é contrato documentado — IA-026/IA-027 — e o corpo sai
-// de um construtor de envelope, não de um `catch`) e `errorResponse(msg, 5xx)`, que já é
-// coberto pelos PADROES acima. O que esta guarda precisa pegar é o `new Response` cru.
-const RESPOSTAS_MANUAIS = /\bnew\s+Response\s*\(/gu;
+// ÚNICA exceção no `jsonResponse`, explícita e enumerada por nome de função: corpo
+// que é uma CHAMADA a um construtor de envelope documentado do contrato de IA
+// (IA-026/IA-027) — `buildAiEnvelope` e `persistenceFailureEnvelope`. O campo
+// `error` desse envelope é mensagem de capacidade escrita no call site, não o
+// `message` de um `catch`. Qualquer outro corpo (objeto literal, template, ou
+// chamada a função fora dessa lista) com `.message`/`.stack` num 5xx é achado.
+// `errorResponse(msg, 5xx)` já é coberto pelos PADROES acima.
+const RESPOSTAS_MANUAIS = /\bnew\s+Response\s*\(|\bjsonResponse\s*\(/gu;
+
+// Construtores de envelope documentados aceitos como corpo do `jsonResponse`
+// (lista fechada, por nome de função — envelope novo precisa entrar aqui).
+const ENVELOPES_DOCUMENTADOS = /^\s*(?:[\w$]+\.)*(?:buildAiEnvelope|persistenceFailureEnvelope)\s*\(/u;
 
 /**
  * Troca comentários por espaços preservando as quebras de linha (o número da linha não muda).
@@ -172,9 +182,12 @@ function separarArgumentos(bloco) {
 }
 
 /**
- * Achados em respostas montadas à mão. A ordem dos argumentos e o número de linhas não
- * importam: `status` pode vir depois do corpo (searchbox-budget-alert) ou na linha seguinte
- * (webhook-diagnostic). Chamadas sanitizantes (`internalErrorResponse`) não entram aqui.
+ * Achados em respostas montadas à mão (`new Response`) ou via `jsonResponse`.
+ * A ordem dos argumentos e o número de linhas não importam: `status` pode vir
+ * depois do corpo (searchbox-budget-alert) ou na linha seguinte
+ * (webhook-diagnostic). Chamadas sanitizantes (`internalErrorResponse`) não
+ * entram aqui; no `jsonResponse`, o único corpo aceito num 5xx é a chamada a um
+ * construtor de envelope documentado (ENVELOPES_DOCUMENTADOS).
  */
 function exposicoesEmRespostasManuais(limpo) {
   const achados = [];
@@ -189,8 +202,14 @@ function exposicoesEmRespostasManuais(limpo) {
     if (textoLinha.startsWith("*")) continue;
     const args = separarArgumentos(limpo.slice(abre + 1, fecha));
     const corpo = args[0] ?? "";
-    const inicializador = args.slice(1).join(",");
-    const cincoXX = /status\s*:\s*5\d\d\b/u.test(inicializador);
+    // `jsonResponse(corpo, status, req)`: o status é o segundo argumento e o corpo
+    // vindo de construtor de envelope documentado é a única exceção. No
+    // `new Response` o status está no inicializador (`{ status: 5xx }`).
+    const ehJsonResponse = chamada[0].startsWith("jsonResponse");
+    if (ehJsonResponse && ENVELOPES_DOCUMENTADOS.test(corpo)) continue;
+    const cincoXX = ehJsonResponse
+      ? /^\s*5\d\d\b/u.test(args[1] ?? "")
+      : /status\s*:\s*5\d\d\b/u.test(args.slice(1).join(","));
     const vazaStack = /\.stack\b/u.test(corpo);
     const vazaMensagem = /\.message\b/u.test(corpo);
     const padrao = vazaStack

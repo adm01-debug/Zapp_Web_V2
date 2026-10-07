@@ -110,12 +110,49 @@ test("resposta 500 com stack é achada mesmo montada à mão", () => {
   assert.equal(achados[0].padrao, ".stack na resposta HTTP");
 });
 
-test("jsonResponse NÃO entra nesta varredura (fronteira documentada: envelope da IA é contrato)", () => {
-  // `jsonResponse(corpo, 5xx, req)` não sanitiza, mas o corpo do envelope de erro da pipeline
-  // de IA (IA-026/IA-027) é contrato documentado e sai de um construtor de envelope. Fica
-  // fora desta guarda — achado registrado no cartão, não silenciado.
+test("jsonResponse com .message no corpo num 5xx é achado (o status é o SEGUNDO argumento)", () => {
+  // `jsonResponse(corpo, 5xx, req)` não sanitiza: só o corpo vindo de construtor de
+  // envelope documentado da IA (IA-026/IA-027) é aceito. Objeto literal é achado.
   const achados = acharExposicoes("return jsonResponse({ error: err.message }, 503, req);");
-  assert.deepEqual(achados, []);
+  assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
+  assert.equal(achados[0].padrao, ".message em resposta 5xx");
+});
+
+test("jsonResponse com envelope documentado NÃO é achado (IA-026/IA-027: contrato, não catch)", () => {
+  // O campo `error` do envelope é mensagem de capacidade escrita no call site — a lista
+  // de construtores aceitos é fechada e por nome (buildAiEnvelope / persistenceFailureEnvelope).
+  const fonte = "return jsonResponse(persistenceFailureEnvelope({ capability, error: input.message, context }), 502, req);";
+  assert.deepEqual(acharExposicoes(fonte), []);
+  const fonteBuild = "return jsonResponse(buildAiEnvelope({ capability, status: 'error', error: input.message, context }), 502, req);";
+  assert.deepEqual(acharExposicoes(fonteBuild), []);
+});
+
+test("jsonResponse com builder NÃO documentado carregando .message num 5xx é achado", () => {
+  // A exceção é por NOME de função: uma fábrica qualquer não herda a fronteira da IA.
+  const achados = acharExposicoes("return jsonResponse(meuBuilder({ error: err.message }), 500, req);");
+  assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
+  assert.equal(achados[0].padrao, ".message em resposta 5xx");
+});
+
+test("jsonResponse com .message fora de 5xx NÃO é achado (2xx/4xx seguem liberados)", () => {
+  assert.deepEqual(acharExposicoes("return jsonResponse({ error: err.message }, 200, req);"), []);
+  assert.deepEqual(acharExposicoes("return jsonResponse({ error: err.message }, 400, req);"), []);
+});
+
+test("R2-INF-016: o conteúdo REAL de ai-conversation-pipeline.ts está limpo — e a regressão dele é acusada", () => {
+  // A pipeline de IA usa `jsonResponse(envelope, 502, req)` de verdade: prova que a guarda
+  // enxerga o arquivo real sem acusar o envelope documentado e que, se o corpo voltasse a
+  // ser um objeto literal com o detalhe interno, a varredura reprovaria.
+  const caminho = "supabase/functions/_shared/ai-conversation-pipeline.ts";
+  const fonte = readFileSync(caminho, "utf8");
+  const envelope = "persistenceFailureEnvelope({ capability: input.capability, error: input.message, context: input.context })";
+  assert.ok(fonte.includes(envelope), `${caminho} deveria chamar o construtor de envelope documentado`);
+  assert.deepEqual(acharExposicoes(fonte, caminho), [], `${caminho} não deveria expor detalhe interno`);
+  const comRegressao = fonte.replace(envelope, "{ error: err.message }");
+  assert.notEqual(comRegressao, fonte, `${caminho}: o envelope precisa ser substituível`);
+  const achados = acharExposicoes(comRegressao, caminho);
+  assert.equal(achados.length, 1, `${caminho}: a guarda deveria reprovar a regressão, veio ${JSON.stringify(achados)}`);
+  assert.equal(achados[0].padrao, ".message em resposta 5xx");
 });
 
 test("resposta 500 montada à mão SEM detalhe interno não é achado", () => {

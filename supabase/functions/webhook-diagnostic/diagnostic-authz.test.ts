@@ -1,5 +1,6 @@
 import { assert, assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import { handleWebhookDiagnostic } from "./index.ts";
+import { getCorsHeaders } from "../_shared/validation.ts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- mocks estruturais dos
    clients Supabase (SupabaseClient é genérico e não é importável no teste). */
@@ -79,12 +80,13 @@ Deno.test("R2-INF-016: falha inesperada vira 500 sanitizado (o detalhe interno n
   const originalError = console.error;
   console.error = (...args: unknown[]) => { linhas.push(args.map((a) => String(a)).join(" ")); };
   try {
+    const req = new Request("http://localhost/functions/v1/webhook-diagnostic", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer agent-jwt" },
+      body: JSON.stringify({ action: "full-diagnostic" }),
+    });
     const res = await handleWebhookDiagnostic(
-      new Request("http://localhost/functions/v1/webhook-diagnostic", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer agent-jwt" },
-        body: JSON.stringify({ action: "full-diagnostic" }),
-      }),
+      req,
       {
         callerClient: {
           auth: { getUser: () => { throw new Error(SEGREDO); } },
@@ -100,6 +102,21 @@ Deno.test("R2-INF-016: falha inesperada vira 500 sanitizado (o detalhe interno n
       linhas.some((l) => l.includes(SEGREDO)),
       `o detalhe interno precisa constar no log do servidor; capturado:\n${linhas.join("\n")}`,
     );
+    // O 500 sanitizado mantém os mesmos headers de getCorsHeaders(req) — sanitizar
+    // o corpo não pode derrubar CORS/content-type da resposta de erro.
+    const esperados = getCorsHeaders(req);
+    assertEquals(
+      res.headers.get("access-control-allow-origin"),
+      "https://zapp-web-v2.vercel.app",
+      "request sem Origin: o 500 usa a origem padrão",
+    );
+    assertEquals(
+      res.headers.get("access-control-allow-methods"),
+      esperados["Access-Control-Allow-Methods"],
+      "o 500 mantém o Allow-Methods de getCorsHeaders",
+    );
+    assertEquals(res.headers.get("content-type"), "application/json", "o 500 continua JSON");
+    assertEquals(res.headers.get("vary"), "Origin", "o 500 mantém Vary: Origin");
   } finally {
     console.error = originalError;
   }
