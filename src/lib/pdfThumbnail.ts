@@ -12,7 +12,8 @@
  *   arquivo e a rolagem pede várias de uma vez;
  * - cache LRU de 60 miniaturas por chave ESTÁVEL (o token da URL assinada não entra na
  *   chave: ele muda a cada renovação e nunca acertaria o cache);
- * - 25 MB de teto, 15 s de prazo e cancelamento por `AbortSignal`;
+ * - 25 MB de teto, 15 s de prazo (que aborta de verdade o download e a renderização em voo) e
+ *   cancelamento por `AbortSignal`;
  * - PDF protegido por senha, corrompido, lento demais, grande demais, sem CORS ou com falha
  *   de rede devolve `null` — quem chama cai no ícone do arquivo.
  */
@@ -82,16 +83,32 @@ function carregarPdfjs() {
 let emAndamento = 0;
 const espera: Array<() => void> = [];
 
-function aguardarVaga(): Promise<void> {
+/**
+ * Pega uma vaga na fila (no máximo 2). `true` = vaga pega (e `liberarVaga` é obrigatório);
+ * `false` = o sinal abortou enquanto esperava, então NADA foi reservado e não há o que liberar.
+ * Quem espera ouve o `abort` e sai da fila na hora: sem isso a chamada cancelada ficaria presa
+ * em `espera` até outra terminar, segurando uma vaga que ninguém usa.
+ */
+function aguardarVaga(sinal?: AbortSignal): Promise<boolean> {
   if (emAndamento < PDF_THUMBNAIL_MAX_CONCORRENTES) {
     emAndamento += 1;
-    return Promise.resolve();
+    return Promise.resolve(true);
   }
-  return new Promise<void>((resolve) => {
-    espera.push(() => {
+  if (sinal?.aborted) return Promise.resolve(false);
+
+  return new Promise<boolean>((resolve) => {
+    const aoAbortar = () => {
+      const posicao = espera.indexOf(entrar);
+      if (posicao >= 0) espera.splice(posicao, 1);
+      resolve(false);
+    };
+    const entrar = () => {
+      sinal?.removeEventListener('abort', aoAbortar);
       emAndamento += 1;
-      resolve();
-    });
+      resolve(true);
+    };
+    sinal?.addEventListener('abort', aoAbortar, { once: true });
+    espera.push(entrar);
   });
 }
 
@@ -300,16 +317,24 @@ async function processar(url: string, largura: number, sinal: AbortSignal | unde
   // `descarte` é preenchido conforme o trabalho avança; o vigia (prazo/abort) o chama para
   // parar de verdade o que estiver em voo, em vez de só abandonar a resposta.
   const descarte: { atual: (() => void) | null } = { atual: null };
-  const vigia = criarVigia(sinal, () => descarte.atual?.());
+  // Sinal INTERNO: une o pedido do chamador e o prazo de 15 s. É ele que vai ao `fetch` e às
+  // checagens de cancelamento — sem isso, o estouro do prazo só abandonava a resposta e o
+  // download seguia baixando, o pdfjs carregava e o `getDocument`/render rodavam fora da fila
+  // (a fila de 2 deixava de valer e a CPU era gasta à toa).
+  const interno = new AbortController();
+  const vigia = criarVigia(sinal, () => {
+    interno.abort();
+    descarte.atual?.();
+  });
 
   const trabalho = (async (): Promise<Blob | null> => {
     try {
-      const bytes = await baixarPdf(url, sinal);
+      const bytes = await baixarPdf(url, interno.signal);
       if (!bytes) return null;
-      if (sinal?.aborted) return null;
+      if (interno.signal.aborted) return null;
 
       const pdfjs = await carregarPdfjs();
-      if (sinal?.aborted) return null;
+      if (interno.signal.aborted) return null;
 
       const carga: TarefaCargaPdf = pdfjs.getDocument({ data: bytes, verbosity: 0 });
       // Registrado ANTES de esperar: se o prazo/abort chegar enquanto o PDF ainda carrega, o
@@ -319,7 +344,7 @@ async function processar(url: string, largura: number, sinal: AbortSignal | unde
       };
       try {
         const documento = await carga.promise;
-        if (sinal?.aborted) return null;
+        if (interno.signal.aborted) return null;
 
         // Só a página 1: um PDF de 500 páginas custa o mesmo que um de uma.
         return await renderizarPagina1(documento, largura, (descartar) => {
@@ -363,7 +388,9 @@ export async function renderPdfThumbnail(
   const doCache = lerDoCache(chave);
   if (doCache) return doCache;
 
-  await aguardarVaga();
+  // `false` = o sinal abortou enquanto esperava a fila: nenhuma vaga foi reservada.
+  const obteveVaga = await aguardarVaga(sinal);
+  if (!obteveVaga) return null;
   try {
     if (sinal?.aborted) return null;
     // A espera na fila pode ter sido longa: se outra chamada idêntica já renderizou, usa o cache.

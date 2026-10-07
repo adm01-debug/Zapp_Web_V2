@@ -422,25 +422,31 @@ describe('renderPdfThumbnail — AbortSignal', () => {
     expect(contarMiniaturasPdfEmCache()).toBe(0);
   });
 
-  it('abortar enquanto espera a vaga devolve null e devolve a vaga para o próximo', async () => {
+  it('abortar quem está na FILA resolve null na hora, sem baixar e sem ocupar vaga', async () => {
     const cargas = instalarPdf({ automatico: false });
     const controlador = new AbortController();
 
-    const primeiro = renderPdfThumbnail(urlPdf('a.pdf'), { sinal: controlador.signal });
+    const primeiro = renderPdfThumbnail(urlPdf('a.pdf'));
     const segundo = renderPdfThumbnail(urlPdf('b.pdf'));
-    const terceiro = renderPdfThumbnail(urlPdf('c.pdf'));
+    const terceiro = renderPdfThumbnail(urlPdf('c.pdf'), { sinal: controlador.signal });
 
+    // 1 e 2 pegaram as vagas; 3 está parado em `espera` (nunca chamou o fetch).
     await vi.waitFor(() => expect(cargas).toHaveLength(2));
+    expect(fetchMock.mock.calls.map((chamada) => chamada[0])).toEqual([urlPdf('a.pdf'), urlPdf('b.pdf')]);
+
     controlador.abort();
 
-    await expect(primeiro).resolves.toBeNull();
-    await vi.waitFor(() => expect(cargas).toHaveLength(3));
+    // A terceira resolve SEM que ninguém tenha liberado vaga (as duas primeiras seguem em voo).
+    await expect(terceiro).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
 
+    cargas[0].abrir();
     cargas[1].abrir();
-    cargas[2].abrir();
-    const [resultadoSegundo, resultadoTerceiro] = await Promise.all([segundo, terceiro]);
+    const [resultadoPrimeiro, resultadoSegundo] = await Promise.all([primeiro, segundo]);
+    expect(resultadoPrimeiro).toBeInstanceOf(Blob);
     expect(resultadoSegundo).toBeInstanceOf(Blob);
-    expect(resultadoTerceiro).toBeInstanceOf(Blob);
+    // As vagas liberadas não acordam trabalho fantasma: nada mais entrou na fila.
+    expect(cargas).toHaveLength(2);
   });
 });
 
@@ -519,6 +525,38 @@ describe('renderPdfThumbnail — erro vira null, nunca exceção', () => {
     await expect(promessa).resolves.toBeNull();
     expect(cargas[0].destroy).toHaveBeenCalled();
     expect(contarMiniaturasPdfEmCache()).toBe(0);
+  });
+
+  it('o prazo de 15 s aborta o DOWNLOAD em voo: null, getDocument nunca chamado e a vaga volta', async () => {
+    // Aquece o import dinâmico com timers reais; depois o teste usa fake timers só para o prazo.
+    instalarPdf();
+    await renderPdfThumbnail(urlPdf('aquecimento-download.pdf'));
+    limparCacheMiniaturasPdf();
+
+    vi.useFakeTimers();
+    const cargas = instalarPdf();
+    let sinalDoFetch: AbortSignal | undefined;
+    fetchMock.mockImplementation((_url: string, opcoes: { signal?: AbortSignal } = {}) => {
+      sinalDoFetch = opcoes.signal;
+      return new Promise(() => undefined); // download que nunca termina
+    });
+
+    const promessa = renderPdfThumbnail(urlPdf('download-travado.pdf'));
+    for (let passo = 0; passo < 20 && !sinalDoFetch; passo += 1) await Promise.resolve();
+    expect(sinalDoFetch?.aborted).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(PDF_THUMBNAIL_TIMEOUT_MS);
+
+    await expect(promessa).resolves.toBeNull();
+    // O download foi ABORTADO de verdade (não seguiu baixando em segundo plano)...
+    expect(sinalDoFetch?.aborted).toBe(true);
+    // ...e o pdfjs nem foi carregado: nada de getDocument/render fora da fila.
+    expect(cargas).toHaveLength(0);
+
+    // A vaga voltou e a fila funciona: a miniatura seguinte roda normal.
+    fetchMock.mockImplementation(() => Promise.resolve(respostaOk()));
+    await expect(renderPdfThumbnail(urlPdf('depois-do-prazo.pdf'))).resolves.toBeInstanceOf(Blob);
+    expect(cargas).toHaveLength(1);
   });
 
   it('canvas que não devolve Blob (toBlob nulo ou ausente) devolve null', async () => {
