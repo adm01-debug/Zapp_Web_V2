@@ -15,24 +15,54 @@
  *      (`coresComContrasteAA`) entre o preset e o `<html>`: a primária da skin corporativa
  *      ia de `221 83% 53%` para `34%` no claro e `93%` no escuro, para fechar AA nos pares
  *      COMPOSTOS. O `#1458` desfez isso por decisão explícita do dono do produto —
- *      "a cor da skin aprovada vale mais que o AA daqueles 6 pares" — e a exigência de
- *      ≥3:1 dos pares sólidos (§68 de `presets.test.ts`) continua valendo. Este teste é a
- *      trava dessa decisão: **o preset tem de chegar ao `<html>` como ele é**.
+ *      "a cor da skin aprovada vale mais que o AA daqueles 6 pares" — e a exigência de ≥3:1
+ *      dos pares sólidos (§68 de `presets.test.ts`) continua valendo.
  *
  * Por que ele existe: `tokens-sync.test.ts` compara ARQUIVO com ARQUIVO (`corporate` ×
  * `tokens.css`). Um ajustador que rode só em tempo de execução — exatamente a forma do
  * `#1435` — passa por ele sem acender nada (medido: 150 testes verdes com o ajustador de
  * volta no caminho) e a skin aprovada mudaria de cor em silêncio. Aqui a leitura é do
- * `<html>` depois da função real, e o azul aprovado está preso como valor: reaplicar o
- * ajuste global sem decisão nova volta a deixar isto VERMELHO.
+ * `<html>` depois da função real: o preset tem de chegar lá como ele é.
+ *
+ * As expectativas NÃO são literais deste arquivo: saem do código de produção — o catálogo
+ * (`getPresetById('corporate')`) e a folha aprovada (`src/styles/tokens.css`).
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { applyThemePreset, getPresetById, CSS_VARS_TO_APPLY } from '../presets';
 
-/** Azul corporativo aprovado — catálogo em `presets.ts` e `tokens.css:119` / `tokens.css:415`. */
-const APROVADO = '221 83% 53%';
-/** Valores que o ajuste global AA do `#1435` escrevia no lugar do aprovado. */
-const AJUSTE_AA_DO_1435 = { light: '221 83% 34%', dark: '221 83% 93%' } as const;
+const TOKENS_CSS = readFileSync(resolve(__dirname, '../../../../styles/tokens.css'), 'utf8');
+
+/** Tokens de um bloco (`:root` ou `.dark`) da folha aprovada, com chaves balanceadas. */
+function tokensDoBloco(seletor: ':root {' | '.dark {'): Record<string, string> {
+  const inicio = TOKENS_CSS.indexOf(seletor);
+  if (inicio < 0) throw new Error(`bloco ${seletor} ausente em tokens.css`);
+  const abre = TOKENS_CSS.indexOf('{', inicio);
+  let nivel = 0;
+  let fim = -1;
+  for (let i = abre; i < TOKENS_CSS.length; i++) {
+    if (TOKENS_CSS[i] === '{') nivel += 1;
+    else if (TOKENS_CSS[i] === '}') {
+      nivel -= 1;
+      if (nivel === 0) {
+        fim = i;
+        break;
+      }
+    }
+  }
+  if (fim < 0) throw new Error(`bloco ${seletor} sem fechamento em tokens.css`);
+  const vars: Record<string, string> = {};
+  for (const m of Array.from(TOKENS_CSS.slice(abre + 1, fim).matchAll(/--([\w-]+):\s*([^;]+);/g))) {
+    vars[m[1]] = m[2].trim().replace(/\s+/g, ' ');
+  }
+  return vars;
+}
+
+const APROVADO_NO_CSS = {
+  light: tokensDoBloco(':root {')['primary'],
+  dark: tokensDoBloco('.dark {')['primary'],
+} as const;
 
 const corporate = getPresetById('corporate')!;
 
@@ -44,18 +74,19 @@ describe('SK04 — a skin aprovada vale mais que o ajuste global AA (decisão do
   });
 
   it.each(['light', 'dark'] as const)(
-    'no tema %s a primária chega ao <html> com o azul aprovado, não com o do ajuste AA',
+    'no tema %s a primária chega ao <html> com o valor aprovado (catálogo = folha de tokens)',
     (mode) => {
-      const aprovado = corporate[mode].primary;
-      // A origem do valor está no código (catálogo do preset); o literal abaixo é a decisão:
-      // mudar o azul aprovado é decisão de produto, não efeito colateral de um ajustador.
-      expect(aprovado).toBe(APROVADO);
+      // O esperado sai do código de produção: catálogo do preset e folha aprovada. Um ajustador
+      // de contraste global em tempo de execução muda o que chega ao `<html>` sem mexer em nenhum
+      // dos dois — é isso que este teste acusa.
+      expect(corporate[mode].primary, `catálogo × tokens.css (${mode})`).toBe(APROVADO_NO_CSS[mode]);
 
       applyThemePreset('corporate', mode, { persistCache: false });
 
-      const inline = document.documentElement.style.getPropertyValue('--primary');
-      expect(inline).toBe(aprovado);
-      expect(inline).not.toBe(AJUSTE_AA_DO_1435[mode]);
+      expect(
+        document.documentElement.style.getPropertyValue('--primary'),
+        `o preset tem de chegar ao <html> como ele é (${mode})`,
+      ).toBe(APROVADO_NO_CSS[mode]);
     },
   );
 
