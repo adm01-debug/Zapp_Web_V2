@@ -120,6 +120,21 @@ describe('CATEGORY_META', () => {
     expect(CATEGORY_META.file.iconClass).toBe('bg-muted/60 text-muted-foreground');
     expect(CATEGORY_META.deal.iconClass).toBe('bg-success/15 text-success');
     expect(CATEGORY_META.case.iconClass).toBe('bg-muted/60 text-muted-foreground');
+
+    // Trilho e selo usam o MESMO token do texto do ícone: nenhuma categoria muda de cor entre o
+    // tile, o ponto do trilho e o selo, e nenhuma classe sai desse mapa.
+    const tokenDoIcone = (classe: string) => /text-([a-z-]+)$/.exec(classe)?.[1] ?? classe;
+    for (const category of ALL_CATEGORIES) {
+      const meta = CATEGORY_META[category];
+      const token = tokenDoIcone(meta.iconClass);
+      expect(meta.railClass, category).toBe(`bg-${token}`);
+      if (token === 'muted-foreground') {
+        // o par "sem cor" do sistema (mesmo `PILL_CLASS.muted` da aba): fundo neutro, texto secundário
+        expect(meta.badgeClass, category).toBe('bg-muted text-muted-foreground border-border');
+      } else {
+        expect(meta.badgeClass, category).toBe(`bg-${token}/15 text-${token} border-${token}/30`);
+      }
+    }
   });
 });
 
