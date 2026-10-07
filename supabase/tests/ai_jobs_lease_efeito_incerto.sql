@@ -11,7 +11,13 @@
 -- supabase/tests): auth.role() lê request.jwt.claims -> 'role'.
 -- Sem exceção = suite verde. Limpa as próprias linhas ao final.
 --
+-- A suíte inteira roda numa transação que termina em ROLLBACK: o claim dos
+-- workers A e C usa limite 100 e poderia arrendar jobs ALHEIOS no banco local;
+-- o rollback devolve qualquer lease estranho e remove as linhas do teste.
+--
 -- Rodar: zapp-db-local psql <cópia> v2-<id-da-tarefa> < este arquivo
+
+BEGIN;
 
 DO $$
 DECLARE
@@ -130,3 +136,7 @@ BEGIN
 
   RAISE NOTICE 'T202 OK: efeito incerto -> outcome_unknown (worker B não arranca), sem marca -> queued e arrancado de novo, marca idempotente e zerada por tentativa';
 END $$;
+
+-- Devolve TUDO: as linhas do teste E qualquer lease de job alheio feito pelos
+-- claims de limite 100 (ver cabeçalho).
+ROLLBACK;

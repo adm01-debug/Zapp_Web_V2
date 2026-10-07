@@ -64,7 +64,7 @@ const CLAIM_LEASE_SECONDS = 60;
 /** Renovação de lease antes/depois de cada job (30..300). */
 const HEARTBEAT_LEASE_SECONDS = 120;
 /** Janela de lease do trabalho em ms — a mesma pedida a cada renovação. */
-const LEASE_WINDOW_MS = HEARTBEAT_LEASE_SECONDS * 1000;
+export const LEASE_WINDOW_MS = HEARTBEAT_LEASE_SECONDS * 1000;
 /**
  * Intervalo do "lease keeper": renova DURANTE o handler em janela/3 — nunca
  * maior que janela/2, para caber ao menos duas renovações na mesma janela.
@@ -75,7 +75,7 @@ const LEASE_KEEPER_INTERVAL_MS = Math.floor(LEASE_WINDOW_MS / 3);
  * provedor (requisição + headers + corpo — IA-041) termina ESTRITAMENTE antes
  * do lease vencer, sobrando tempo para a liquidação.
  */
-const GENERATE_LEASE_MARGIN_MS = 15_000;
+export const GENERATE_LEASE_MARGIN_MS = 15_000;
 
 /**
  * Flag de ambiente que liga a chamada REAL de IA no handler `ai.generate`.
@@ -203,7 +203,9 @@ async function handleAiGenerate(input: AiJobHandlerInput): Promise<AiJobHandlerR
     throw new AiJobHandlerError("AI_GENERATE_BAD_PAYLOAD", "payload.messages nao e array");
   }
 
-  const { generateWithRouting, AI_TIMEOUT_ERROR_CODE } = await import("../_shared/ai-generate.ts");
+  const { generateWithRouting, AI_TIMEOUT_ERROR_CODE, resolveDefaultTimeoutMs } = await import(
+    "../_shared/ai-generate.ts"
+  );
   const system = typeof input.payload.system === "string" ? input.payload.system : null;
 
   const gen = await Promise.race([
@@ -219,11 +221,19 @@ async function handleAiGenerate(input: AiJobHandlerInput): Promise<AiJobHandlerR
       attempt: input.job.attemptCount,
       messages,
       system,
-      // IA-202 — o prazo ponta a ponta (que IA-041 já estende ao corpo da
-      // resposta) fica LIGADO ao orçamento do lease: estritamente menor que a
-      // janela, com margem para a liquidação. Uma chamada que exceder a janela
-      // morre aqui, nunca à deriva além do lease.
-      timeoutMs: LEASE_WINDOW_MS - GENERATE_LEASE_MARGIN_MS,
+      // IA-202 — teto DUPLO, nunca um aumento: o prazo ponta a ponta (que
+      // IA-041 já estende ao corpo da resposta) fica limitado ao MENOR entre
+      // o default que o próprio roteador usaria para este purpose aqui (o
+      // worker não declara `need.modality`, então é
+      // `resolveDefaultTimeoutMs(purpose, null)` — 30 s para as finalidades
+      // de texto) e o orçamento do lease (janela - margem = 105 s). Para
+      // texto o Math.min devolve o default de sempre: o prazo NUNCA passa do
+      // default nem do orçamento — só fica impossível uma geração à deriva
+      // além do lease se um default futuro crescer.
+      timeoutMs: Math.min(
+        resolveDefaultTimeoutMs(purpose, null),
+        LEASE_WINDOW_MS - GENERATE_LEASE_MARGIN_MS,
+      ),
     }),
     leaseLostRejection(input.signal, AI_TIMEOUT_ERROR_CODE),
   ]);
@@ -390,7 +400,11 @@ export async function runBatch(
         } catch {
           // Erro de INFRA dentro do timer não tem quem o receba: registra e o
           // próximo tick tenta (a janela cobre várias tentativas). Se a falha
-          // persistir, o heartbeat volta `false` e a perda aborta o handler.
+          // persistir, o heartbeat continua LANÇANDO exceção — nunca devolve
+          // `false` por conta própria — então este caminho NÃO aborta o
+          // handler: a segurança dele vem da marca durável
+          // (`mark_ai_job_effect_started`/`effect_started_at`) e do reaper,
+          // que decide o desfecho quando o lease finalmente vencer.
           log.warn("ai-jobs-worker: heartbeat do keeper falhou", { jobId: job.id });
         } finally {
           keeperBusy = false;

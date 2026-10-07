@@ -24,7 +24,15 @@
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import type { AiJob } from "../_shared/ai-jobs.ts";
-import { runBatch, type AiJobHandler, type AiJobHandlerInput } from "./index.ts";
+import { resolveDefaultTimeoutMs } from "../_shared/ai-generate.ts";
+import { AI_PURPOSES } from "../_shared/ai-routing.ts";
+import {
+  GENERATE_LEASE_MARGIN_MS,
+  LEASE_WINDOW_MS,
+  runBatch,
+  type AiJobHandler,
+  type AiJobHandlerInput,
+} from "./index.ts";
 
 const WORKER = new URL("./index.ts", import.meta.url);
 const ROTEADOR = new URL("../_shared/ai-generate.ts", import.meta.url);
@@ -407,17 +415,50 @@ Deno.test("IA-202 (regressão): kind sem efeito liquida como antes, sem exigir a
   });
 });
 
-Deno.test("IA-202: o handler ai.generate amarra o prazo ao orçamento do lease (guarda de origem)", async () => {
+Deno.test("IA-202: o prazo de geração é min(default do roteador, orçamento do lease) — nunca aumenta", async () => {
   const fonte = await Deno.readTextFile(WORKER);
   const chamada = trecho(fonte, "generateWithRouting({", "});");
   assert(chamada.length > 0, "não encontrei a chamada de `generateWithRouting` no worker");
 
-  // O prazo ponta a ponta (requisição + corpo — IA-041) passa a vir do orçamento
-  // do lease: `timeoutMs` EXPLÍCITO derivado da janela, não o default de 30s.
+  // O prazo ponta a ponta (requisição + corpo — IA-041) tem de ser DERIVADO:
+  // Math.min(default real do roteador para o purpose, orçamento do lease).
+  // Um `timeoutMs:` solto com a janela inteira volta a AUMENTAR o prazo
+  // (o defeito recusado) — esta guarda falha nesse formato.
+  const expr = trecho(chamada, "timeoutMs:", "GENERATE_LEASE_MARGIN_MS");
   assert(
-    /timeoutMs:\s*[A-Z_]+/.test(chamada),
-    "handleAiGenerate não passa `timeoutMs` derivado do orçamento do lease — o prazo não está ligado à janela",
+    /Math\.min\(/.test(expr) && /resolveDefaultTimeoutMs\(/.test(expr),
+    "handleAiGenerate não passa `timeoutMs` = Math.min(resolveDefaultTimeoutMs(...), LEASE_WINDOW_MS - GENERATE_LEASE_MARGIN_MS) — o prazo deixou de ser o default limitado pelo orçamento do lease",
   );
+
+  // Valores REAIS: a função do roteador e as constantes do worker, chamadas
+  // de verdade — nada repetido na mão. Para TODA finalidade (texto puro) o
+  // prazo efetivo é o default histórico de 30s, que já cabe no orçamento.
+  const orcamento = LEASE_WINDOW_MS - GENERATE_LEASE_MARGIN_MS;
+  assert(orcamento > 0, `orçamento do lease não positivo: ${orcamento}ms`);
+  for (const purpose of AI_PURPOSES) {
+    const padrao = resolveDefaultTimeoutMs(purpose, null);
+    const efetivo = Math.min(padrao, orcamento);
+    assert(
+      efetivo <= orcamento,
+      `timeoutMs de '${purpose}' (${efetivo}ms) excede o orçamento do lease (${orcamento}ms)`,
+    );
+    assertEquals(
+      efetivo,
+      padrao,
+      `timeoutMs de '${purpose}' ficou abaixo do default do roteador (${efetivo}ms < ${padrao}ms) — o teto do lease cortou o prazo`,
+    );
+    assertEquals(
+      efetivo,
+      30_000,
+      `o prazo de '${purpose}' deixou o default histórico de 30s — vale ${efetivo}ms`,
+    );
+  }
+  // Purpose fora do enum cai no default fechado — também dentro do orçamento.
+  assert(
+    Math.min(resolveDefaultTimeoutMs("purpose-inexistente", null), orcamento) <= orcamento,
+    "purpose desconhecido estourou o orçamento do lease",
+  );
+
   // A perda de lease tem de alcançar a espera da geração (o signal do job),
   // não só o fetch interno do provedor.
   const corpoHandler = trecho(fonte, "async function handleAiGenerate", "export const HANDLERS");
