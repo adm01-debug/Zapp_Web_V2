@@ -214,8 +214,12 @@ describe('SipCallAdapter — encerramento pelo estado da sessão (T09)', () => {
     const cancel = vi.fn();
     const adapter = new SipCallAdapter();
 
-    // Initial (INVITE no ar) e Terminating (fora de Established) caem no mesmo ramo.
-    for (const state of ['Initial', 'Terminating']) {
+    // Só os estados em que cancelar faz sentido — o INVITE ainda pode ser
+    // cancelado: `Initial` (INVITE no ar) e `Establishing` (negociando).
+    // Terminating/Terminated NÃO entram aqui: nesses estados o cancel() do
+    // sip.js REJEITA (ver o `it.fails` abaixo); travá-los como contrato seria
+    // travar o próprio defeito de produção.
+    for (const state of ['Initial', 'Establishing']) {
       adapter.hangup({ state, bye, cancel } as unknown as Session, 'outbound');
     }
 
@@ -250,19 +254,34 @@ describe('SipCallAdapter — encerramento pelo estado da sessão (T09)', () => {
     expect(error).toHaveBeenCalledWith('Hangup error:', erro);
   });
 
-  // LACUNA MEDIDA (não é gap de cobertura: é defeito de produção, não corrigido aqui).
-  // `Inviter.cancel()` REJEITA (promessa) quando o estado não é Initial/Establishing
-  // — sip.js `lib/api/inviter.js:195-198` — e o adapter o chama com `void` (linha 94),
-  // então essa rejeição não é tratada: o `try/catch` só pega throw SÍNCRONO.
-  // Cenário: segundo clique em "desligar" numa saída já estabelecida — o `bye()` levou
-  // a sessão para Terminating/Terminated e o clique seguinte cai no ramo
-  // `direction === 'outbound'` → `cancel()` → rejeição solta (erro não tratado na
-  // página; o agente acha que desligou). Não virou teste executável porque exercitar
-  // uma rejeição não tratada faz o vitest reportar erro de ARQUIVO, derrubando a
-  // rodada que este cartão precisa entregar verde.
-  it.todo(
-    'segundo desligar num estado não cancelável observa a rejeição do cancel() ' +
-      '(hoje: promessa rejeitada solta em SipCallAdapter.hangup, linha 94)',
+  // DEFEITO DE PRODUÇÃO (não corrigido aqui: este cartão é só de testes).
+  // `Inviter.cancel()` REJEITA (promessa) quando o estado da sessão não é
+  // Initial/Establishing — sip.js `lib/api/inviter.js:195-198` — e o adapter o
+  // chama com `void` (SipCallAdapter.ts:94), então essa rejeição não é tratada:
+  // o `try/catch` só pega throw SÍNCRONO. Cenário: um segundo clique em
+  // "desligar" numa saída já encerrada — o `bye()` levou a sessão para
+  // Terminating/Terminated e o clique seguinte cai no ramo
+  // `direction === 'outbound'` → `cancel()` → promessa rejeitada solta.
+  //
+  // O teste abaixo descreve o comportamento CORRETO (não chamar cancel nesses
+  // estados) e por isso está marcado `it.fails`: ele fica vermelho enquanto o
+  // defeito existir e passa a valer no dia em que o adapter passar a checar o
+  // estado antes de cancelar. O dublê de `cancel` é um `vi.fn()` SÍNCRONO de
+  // propósito — um dublê que rejeitasse viraria erro de ARQUIVO no vitest
+  // (rejeição não tratada), derrubando a rodada em vez de falhar o teste.
+  it.fails(
+    'saída em Terminating/Terminated NÃO chama cancel (hoje chama e a rejeição fica solta)',
+    () => {
+      const bye = vi.fn();
+      const cancel = vi.fn();
+      const adapter = new SipCallAdapter();
+
+      for (const state of ['Terminating', 'Terminated']) {
+        adapter.hangup({ state, bye, cancel } as unknown as Session, 'outbound');
+      }
+
+      expect(cancel).not.toHaveBeenCalled();
+    },
   );
 });
 

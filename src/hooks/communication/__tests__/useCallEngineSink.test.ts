@@ -289,7 +289,7 @@ describe('useCallEngineSink — desfecho da chamada (T12)', () => {
     });
   });
 
-  it('sem direção corrente o fim cai em outbound (nunca undefined na RPC)', async () => {
+  it('sem direção corrente o answered cai em outbound (nunca undefined na RPC)', async () => {
     const deps = montarDeps();
     const { result } = usar(deps);
 
@@ -299,6 +299,26 @@ describe('useCallEngineSink — desfecho da chamada (T12)', () => {
     });
 
     expect(ultima().args.p_direction).toBe('outbound');
+  });
+
+  it('sem direção corrente o FIM também cai em outbound (nunca undefined na RPC)', async () => {
+    const deps = montarDeps();
+    const { result } = usar(deps);
+    // Nenhum `onSession` antes: a ref da direção continua no valor inicial.
+    expect(deps.directionRef.current).toBeNull();
+
+    await act(async () => {
+      result.current.onFinished('call-1', 7, { endedBy: 'hangup_local', sipCode: null });
+      await escoar();
+    });
+
+    expect(ultima().args).toMatchObject({
+      p_id: 'call-1',
+      p_direction: 'outbound',
+      p_status: 'ended',
+      p_end_reason: 'hangup_local',
+      p_talk_seconds: 7,
+    });
   });
 
   it('onFinished zera a linha corrente, avisa o dono do desfecho e grava a duração', async () => {
