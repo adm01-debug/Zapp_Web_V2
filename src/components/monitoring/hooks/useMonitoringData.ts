@@ -139,7 +139,7 @@ export function useMonitoringData(onConnectionsUpdate?: (c: ConnectionInfo[]) =>
       const [connRes, logsRes, msgRes] = await Promise.all([
         supabase.from('whatsapp_connections').select('id, instance_id, phone_number, status, health_status, health_response_ms, last_health_check, updated_at'),
         supabase.from('connection_health_logs').select('*').gte('checked_at', logsSince.toISOString()).order('checked_at', { ascending: false }).limit(HEALTH_LOGS_LIMIT),
-        supabase.from('messages').select('sender, created_at').gte('created_at', messageSince.toISOString()).order('created_at', { ascending: true }),
+        supabase.from('messages').select('sender, created_at').gte('created_at', since.toISOString()).order('created_at', { ascending: true }),
       ]);
 
       if (connRes.data) { setConnections(connRes.data as ConnectionInfo[]); onConnectionsUpdate?.(connRes.data as ConnectionInfo[]); }
@@ -152,31 +152,41 @@ export function useMonitoringData(onConnectionsUpdate?: (c: ConnectionInfo[]) =>
         setInstanceUptimes(computeInstanceUptimes(logs, now));
       }
       if (msgRes.data) {
-        const incoming = msgRes.data.filter(m => m.sender === 'contact').length;
-        const outgoing = msgRes.data.filter(m => m.sender === 'agent').length;
         const bucketCount = bucketCountForPeriod;
         const { startMs: windowStart, bucketSize } = messageWindow;
+        const messageSinceMs = messageSince.getTime();
+        const messagesInGraphWindow = msgRes.data.filter(m => {
+          const t = new Date(m.created_at).getTime();
+          return !Number.isNaN(t) && t >= messageSinceMs;
+        });
+        const incoming = messagesInGraphWindow.filter(m => m.sender === 'contact').length;
+        const outgoing = messagesInGraphWindow.filter(m => m.sender === 'agent').length;
         const buckets = Array.from({ length: bucketCount }, () => ({ incoming: 0, outgoing: 0 }));
         // R2-INF-028: agrupa por índice temporal e só depois formata o rótulo. A
         // chave por hora civil colapsava os baldes de 10min (todos viravam a
         // mesma "HH:00") e, em 7d, ignorava toda mensagem cuja hora fosse
         // diferente da hora da âncora diária.
-        msgRes.data.forEach(m => {
+        messagesInGraphWindow.forEach(m => {
           const mTime = new Date(m.created_at);
           const t = mTime.getTime();
           if (Number.isNaN(t)) return;
           let idx = period === '7d'
             ? localDayIndex(new Date(windowStart), mTime)
             : Math.floor((t - windowStart) / bucketSize);
-          if (idx < 0) return; // fora da janela consultada (a query já usa gte)
+          if (idx < 0) return; // fora da janela do gráfico; a query busca desde `since` para as sparklines
           if (idx >= bucketCount) idx = bucketCount - 1; // borda direita: exatamente em `now`
           if (m.sender === 'contact') buckets[idx].incoming++; else buckets[idx].outgoing++;
         });
-        const hourlyData = buckets.map((d, i) => ({
-          hour: formatBucketLabel(windowStart + i * bucketSize, period, bucketSize),
-          ...d,
-        }));
-        setMessageStats({ incoming, outgoing, total: msgRes.data.length, hourlyData });
+        const hourlyData = buckets.map((d, i) => {
+          const labelStartMs = period === '7d'
+            ? addLocalDays(new Date(windowStart), i).getTime()
+            : windowStart + i * bucketSize;
+          return {
+            hour: formatBucketLabel(labelStartMs, period, bucketSize),
+            ...d,
+          };
+        });
+        setMessageStats({ incoming, outgoing, total: messagesInGraphWindow.length, hourlyData });
       }
       if (logsRes.data && msgRes.data) setSparklines(computeSparklines(logsRes.data, msgRes.data, now, period));
     } catch (err) {
