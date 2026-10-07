@@ -82,10 +82,13 @@ describe('CLS — maior janela de sessão (R2-INF-031)', () => {
   });
 
   it('a janela fecha em 5 s desde o primeiro shift', async () => {
-    // 100 e 900 caem na mesma janela (0,1 + 0,1); 5700 já está a mais de 5 s
-    // do primeiro shift, então abre janela nova — CLS é a maior: 0,2.
-    const report = await runCollector({ shifts: [shift(0.1, 100), shift(0.1, 900), shift(0.1, 5700)] });
-    expect(metric(report, 'CLS')).toBeCloseTo(0.2, 5);
+    // Shifts encadeados a menos de 1 s entre si: sem o corte de 5 s desde o
+    // primeiro, os 7 formariam uma janela só de 0,7. Com o corte, o shift em
+    // 5400 (mais de 5 s após o de 0) abre janela nova — a maior vale 0,6.
+    const report = await runCollector({
+      shifts: [0, 900, 1800, 2700, 3600, 4500, 5400].map((t) => shift(0.1, t)),
+    });
+    expect(metric(report, 'CLS')).toBeCloseTo(0.6, 5);
   });
 
   it('mantém a maior janela mesmo quando ela vem antes de bursts menores', async () => {
@@ -121,6 +124,19 @@ describe('INP — p98 das interações (R2-INF-031)', () => {
     ];
     const report = await runCollector({ events });
     expect(metric(report, 'INP')).toBe(1000);
+  });
+
+  it('ignora eventos que não são interação (interactionId ausente ou 0)', async () => {
+    // pointermove/pointerover com duração >= 40 ms chegam como `event` sem
+    // interactionId (ou com id 0) e não são interação: o INP vale 100, não 1000.
+    const report = await runCollector({
+      events: [
+        { name: 'pointermove', duration: 1000 },
+        { name: 'pointerover', interactionId: 0, duration: 1000 },
+        interaction(1, 100),
+      ],
+    });
+    expect(metric(report, 'INP')).toBe(100);
   });
 
   it('conta cada interactionId uma vez, guardando a maior duração', async () => {

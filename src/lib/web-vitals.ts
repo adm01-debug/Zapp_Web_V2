@@ -155,11 +155,9 @@ export function initWebVitals() {
   // O maior `duration` bruto superestimava a responsividade (50 interações com
   // um pico de 1000 ms e a segunda de 160 ms davam 1000 em vez de 160).
   const inpDurations = new Map<string, number>();
-  let inpAnonymousCount = 0;
   let inpReported = false;
   const resetInp = () => {
     inpDurations.clear();
-    inpAnonymousCount = 0;
     inpReported = false;
   };
   /** INP: descarta as `floor(n / 50)` interações mais longas e devolve a maior restante. */
@@ -173,8 +171,10 @@ export function initWebVitals() {
       const inpObserver = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
           const interaction = entry as PerformanceEntry & { interactionId?: number };
+          // Eventos sem interactionId (ausente ou 0, como pointermove) não são interação.
+          if (!interaction.interactionId) continue;
           // Cada interação conta uma vez; repetições do mesmo id ficam com a maior.
-          const key = interaction.interactionId ? `id:${interaction.interactionId}` : `anon:${inpAnonymousCount++}`;
+          const key = `id:${interaction.interactionId}`;
           const previous = inpDurations.get(key);
           if (previous === undefined || entry.duration > previous) {
             inpDurations.set(key, entry.duration);
