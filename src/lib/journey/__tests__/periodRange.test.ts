@@ -326,7 +326,7 @@ describe('isWithin — bordas inclusive', () => {
     expect(isWithin(new Date(2026, 9, 8, 3, 0, 0, 0).toISOString(), hoje)).toBe(false);
   });
 
-  it('22:30 no relógio do aparelho ainda é hoje (03:30Z do dia seguinte em UTC)', () => {
+  it('22:30 no relógio do aparelho ainda é hoje (01:30Z do dia seguinte em UTC)', () => {
     expect(isWithin(new Date(2026, 9, 7, 22, 30).toISOString(), hoje)).toBe(true);
   });
 
@@ -468,13 +468,28 @@ describe('fuso do aparelho (UTC-3 vs UTC)', () => {
   });
 
   it('o mesmo instante cai em dias diferentes conforme o fuso do aparelho', () => {
+    // UM instante fixo, criado ANTES de trocar o `TZ`: os dois lados comparam o mesmo instante.
+    // Se cada lado montasse o seu `new Date(2026, 9, 8, 1, 30)` local, seriam instantes diferentes
+    // e o teste não provaria nada sobre o fuso do aparelho (foi o defeito da entrega anterior).
+    const instante = new Date('2026-10-08T01:30:00.000Z'); // = 07/10 22:30 em UTC-3
+
     process.env.TZ = 'America/Sao_Paulo';
-    const emSaoPaulo = exige(resolveRange({ preset: 'today' }, new Date(2026, 9, 8, 1, 30, 0, 0)));
-    expect(chave(emSaoPaulo.from)).toBe('2026-10-08');
+    expect(new Date(2026, 9, 7).getTimezoneOffset()).toBe(180); // garante que o fuso pegou
+    const emSaoPaulo = exige(resolveRange({ preset: 'today' }, instante));
+    // 22:30 do dia 07/10 local: "hoje" é 07/10 (o dia UTC já seria 08/10).
+    expect(chave(emSaoPaulo.from)).toBe('2026-10-07');
+    expect(chave(emSaoPaulo.to)).toBe('2026-10-07');
+    expect(emSaoPaulo.from.toISOString()).toBe('2026-10-07T03:00:00.000Z');
+
     process.env.TZ = 'UTC';
-    const emUtc = exige(resolveRange({ preset: 'today' }, new Date(2026, 9, 8, 1, 30, 0, 0)));
+    expect(new Date(2026, 9, 7).getTimezoneOffset()).toBe(0); // garante que o fuso pegou
+    const emUtc = exige(resolveRange({ preset: 'today' }, instante));
+    // O MESMO instante já é 08/10 em UTC: "hoje" passa a ser 08/10.
     expect(chave(emUtc.from)).toBe('2026-10-08');
-    expect(emSaoPaulo.from.toISOString()).toBe('2026-10-08T03:00:00.000Z');
+    expect(chave(emUtc.to)).toBe('2026-10-08');
     expect(emUtc.from.toISOString()).toBe('2026-10-08T00:00:00.000Z');
+
+    // O dia local de cada fuso tem de ser diferente: é isso que uma conta em UTC fixo reprova.
+    expect(chave(emSaoPaulo.from)).not.toBe(chave(emUtc.from));
   });
 });
