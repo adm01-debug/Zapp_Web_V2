@@ -1,9 +1,9 @@
 # Segurança (leitura): mapa de TODAS as saídas de informação do sistema
 
-- Cartão: t_afd2046b — Y29 (plano `docs/plans/PLANO_QUALIDADE_PARALELA_AGENTES_29_CARTOES_2026-10-07.md`)
+- Cartões: t_afd2046b — Y29 original; t_ed2167f5 — refazer 1; t_3beef3f3 — refazer 2 (este), todos do plano `docs/plans/PLANO_QUALIDADE_PARALELA_AGENTES_29_CARTOES_2026-10-07.md`
 - Especialista: worker (auth/segurança) — skill `area-auth-seguranca`
 - Data: 2026-10-07 · Natureza: AUDITORIA EM LEITURA. Nada foi corrigido, nada foi aplicado.
-- Branch/base: `v2/t-afd2046b-261007165272d0` sobre `dia/2026-10-07`
+- Branch/base: `v2/refazer-y29-saidas-t-3beef3f3-2610071746a616` sobre `dia/2026-10-07`; trabalho anterior reaproveitado de `v2/refazer-y29-saidas-t-ed2167f5-26100717196610` (`de28b6a39`)
 
 ## Regra do dono usada como critério
 
@@ -316,8 +316,8 @@ id; manter o redirecionamento e a contagem de cliques.
 
 ## SEC-SAIDAS_DE_INFORMACAO-09 — P3 — Área de transferência com dado de cliente em 20 arquivos (22 chamadas)
 
-**Evidência (todos chamam `navigator.clipboard.writeText` em produção; levantamento completo com
-`rg -n 'navigator\.clipboard' src`, excluindo `__tests__` — 20 arquivos, 22 chamadas):**
+**Evidência (todos são chamadas reais a `navigator.clipboard.writeText` em produção; levantamento com
+`rg -n 'navigator\.clipboard.*writeText\(' src`, excluindo `__tests__` e as duas linhas de limpeza de `useScreenProtection` — 20 arquivos, 22 linhas/chamadas):**
 
 `src/components/inbox/chat/useChatPanelHandlers.ts:193` (mensagem do cliente),
 `src/components/team-chat/useTeamChatPanel.ts:278`, `src/components/inbox/contact-details/Contact360Helpers.tsx:265,272`
@@ -325,7 +325,7 @@ id; manter o redirecionamento e a contagem de cliques.
 `src/components/inbox/ai-tools/AIResponseCard.tsx:25`, `src/components/inbox/QuickRepliesManager.tsx:35`,
 `src/components/inbox/useObjectionDetector.ts:198`, `src/components/inbox/useConnectionsManager.ts:284`,
 `src/components/groups/GroupsView.tsx:243` (id do grupo), `src/components/contacts/ContactDialogs.tsx:157`,
-`src/components/email/EmailContactPanel.tsx:87-88`, `src/components/catalog/SendProductDialog.tsx:319,329`
+`src/components/email/EmailContactPanel.tsx:88`, `src/components/catalog/SendProductDialog.tsx:319,329`
 (mensagem montada e link do produto), `src/components/catalog/CatalogProductCard.tsx:237`,
 `src/components/catalog/ProductDetailDialog.tsx:440`, `src/components/monitoring/MonitoringWebhookPanel.tsx:40`,
 `src/components/payments/PaymentLinksView.tsx:63`,
@@ -392,6 +392,13 @@ bloqueio de impressão é a regra CSS injetada em `src/hooks/ui/useScreenProtect
 removida no unmount (`:169`).
 
 **Que dado sai:** com a proteção desligada (ver -07), Ctrl+P imprime qualquer tela.
+
+**Quem pode acionar:** qualquer usuário autenticado em qualquer tela que esteja visível no navegador quando a proteção de tela estiver desligada; não depende de `can_download`.
+
+**Cenário de exploração (3 passos):**
+1. Usuário autenticado mantém a proteção de tela desligada (ou encerra o hook ao sair da tela).
+2. Abre uma conversa, cadastro, pagamento, catálogo ou painel com dado sensível visível.
+3. Usa Ctrl+P/diálogo de impressão do navegador e gera PDF/impressão fora do sistema.
 
 **Viola a regra:** SIM (P3) — mesma raiz do -07; listado separadamente porque é o vetor
 "imprimir" citado no escopo do cartão.
@@ -518,16 +525,16 @@ negar por padrão quando o vínculo não existir.
 
 | # | arquivo:linha | dado | quem | gate `can_download`? | P |
 |---|---|---|---|---|---|
-| A1 | `catalogExport.ts:222-234` (via `:256-281`, `ExternalProductCatalog.tsx:376-379`, `ExternalProductManagement.tsx:439`) | catálogo/produtos | usuário autenticado c/ módulo | NÃO | P3 (-12) |
-| A2 | `useCatalogSendHistory.ts:173-190` → `ExternalProductManagement.tsx:386` | contato + agente | idem | NÃO | **P0 (-02)** |
+| A1 | `catalogExport.ts:222-234` (via `:256-281`, `ExternalProductCatalog.tsx:376-379`, `ExternalProductManagement.tsx:439`) | catálogo/produtos | usuário autenticado c/ módulo | NÃO | P0 (-01: gate obrigatório ausente) + P3 (-12) |
+| A2 | `useCatalogSendHistory.ts:173-190` → `ExternalProductManagement.tsx:386` | contato + agente | idem | NÃO | **P0 (-01: gate obrigatório ausente; -02: dado pessoal)** |
 | A3 | `sendProductUtils.ts:168-186` → `SendProductDialog.tsx:334-351` | fotos (imagens de produto) | idem | NÃO | P0 (-01: gate obrigatório ausente) |
 | A4 | `useGmail.ts:344-360` | anexo de e-mail do cliente | usuário com Gmail | NÃO | P0 (-01: gate obrigatório ausente) |
 | A5 | `MFABackupCodes.tsx:51-72` | códigos de backup MFA | o próprio dono | NÃO (exceção aceitável se declarada) | exceção a documentar (-01), fora de URGENTE |
-| A6 | `MonitoringDiagnosticPanel.tsx:46-63` (TXT) e `:65-110` (PDF) | infraestrutura/webhook | usuário c/ monitoramento | NÃO | P3 (-13) |
+| A6 | `MonitoringDiagnosticPanel.tsx:46-63` (TXT) e `:65-110` (PDF) | infraestrutura/webhook | usuário c/ monitoramento | NÃO | P0 (-01: gate obrigatório ausente) + P3 (-13) |
 | A7 | `TeamPerformancePanel.tsx:22-32` | métricas de equipe | membro do time-chat | NÃO | P0 (-01: gate obrigatório ausente) |
 | A8 | `MediaPreview.tsx:55-65` | documento recebido | qualquer autenticado | **SIM** (`:37,45-51`) | ok |
 | A9 | `ImagePreview.tsx:40-47` | imagem recebida | qualquer autenticado | **SIM** (`:22,33-38`) | ok |
-| A10 | `MessageBubble.tsx:244-267` | figurinha do cliente → bucket público | agente da conversa | NÃO | **P0 (-03)** |
+| A10 | `MessageBubble.tsx:244-267` | figurinha do cliente → bucket público | agente da conversa | NÃO | **P0 (-01: gate obrigatório ausente; -03: bucket público)** |
 
 ## B. Área de transferência (clipboard) — 20 arquivos / 22 chamadas em produção, ver -09
 
