@@ -172,7 +172,7 @@ test.describe('aba Arquivos — prova local autenticada', () => {
 
     const aba = page.getByTestId('files-tab');
     await expect(aba.getByRole('heading', { name: 'Arquivos' })).toBeVisible();
-    // Badge da aba de conversa e contagem do header vêm de consultas exatas (5 no banco).
+    // Badge da aba de conversa vem de 5 mensagens no banco; a aba Arquivos conta só 4 mídias.
     await expect(page.getByTestId('conversation-tab-count-files')).toHaveText(
       String(E2E_ARQUIVOS.contagens.todos),
     );
@@ -251,15 +251,28 @@ test.describe('aba Arquivos — prova local autenticada', () => {
     await expect(itens(page)).toHaveCount(1);
     await expect(barra).toContainText('3 selecionados fora do filtro');
 
-    // Esc sai do modo seleção sem efeito destrutivo. O listener da aba é um
-    // useEffect que registra de forma assíncrona (React) — sob carga o primeiro
-    // Esc pode cair antes do registro; tentativas REAIS de Esc provam a saída
-    // por Esc sem depender do timing do efeito (achado em .tmp/achados.md).
-    for (let tentativa = 0; tentativa < 10; tentativa += 1) {
+    // Esc sai do modo seleção sem efeito destrutivo. O teto é o comportamento medido:
+    // se precisar de uma 3ª tentativa, a regressão de teclado deve aparecer no teste.
+    const maxTentativasEscSelecao = 2;
+    let tentativasEscSelecao = 0;
+    let saiuDaSelecaoComEsc = false;
+    for (let tentativa = 1; tentativa <= maxTentativasEscSelecao; tentativa += 1) {
+      tentativasEscSelecao = tentativa;
       await page.keyboard.press('Escape');
-      if (!(await barra.isVisible())) break;
-      await page.waitForTimeout(800);
+      try {
+        await expect(barra).not.toBeVisible({ timeout: 500 });
+        saiuDaSelecaoComEsc = true;
+        break;
+      } catch {
+        saiuDaSelecaoComEsc = false;
+      }
     }
+    test.info().annotations.push({
+      type: 'achado-teclado',
+      description: `Esc saiu do modo seleção em ${tentativasEscSelecao} tentativa(s); teto: ${maxTentativasEscSelecao}.`,
+    });
+    expect(tentativasEscSelecao, 'Esc no modo seleção deve resolver em no máximo 2 tentativas').toBeLessThanOrEqual(2);
+    expect(saiuDaSelecaoComEsc, 'Esc deve sair do modo seleção sem 3ª tentativa').toBe(true);
     await expect(barra).not.toBeVisible();
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   });

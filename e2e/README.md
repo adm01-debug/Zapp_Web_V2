@@ -290,7 +290,7 @@ PLAYWRIGHT_BASE_URL=http://127.0.0.1:5318 npx playwright test e2e/files-tab.spec
 
 O seed cria **só no ambiente local** e imprime o resumo: usuário
 `e2e.arquivos@example.com` (domínio reservado RFC 2606, senha sintética que vive
-apenas no conjunto local), 3 contatos atribuídos a ele, 70 mensagens de mídia e os
+apenas no conjunto local), 3 contatos atribuídos a ele, 69 mensagens de mídia (71 mensagens contando os 2 textos) e os
 objetos privados do bucket `whatsapp-media` em `<contact_id>/<arquivo>` (o
 formato exigido pela policy "Users can read assigned whatsapp media"). Ele mesmo
 verifica o caminho de leitura: baixa um objeto por **URL assinada** e confirma que

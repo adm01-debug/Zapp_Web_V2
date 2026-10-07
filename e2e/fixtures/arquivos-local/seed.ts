@@ -126,9 +126,14 @@ async function provarObjetoPrivadoComoUsuario(token: string, caminho: string, es
   if (!signRes.ok || !signJson.signedURL) {
     throw new Error(`seed: assinatura como usuário falhou (${signRes.status}): ${signJson.error ?? signRes.statusText}`);
   }
+  if (esperado.length === 0) throw new Error('seed: corpo de referência vazio');
   const getRes = await fetch(`${API_URL}/storage/v1${signJson.signedURL}`);
-  if (!getRes.ok || !(await getRes.arrayBuffer()).byteLength) {
+  if (!getRes.ok) {
     throw new Error(`seed: download assinado falhou (${getRes.status})`);
+  }
+  const baixado = Buffer.from(await getRes.arrayBuffer());
+  if (Buffer.compare(baixado, esperado) !== 0) {
+    throw new Error(`seed: objeto privado baixado difere do esperado (${baixado.length} bytes vs ${esperado.length})`);
   }
 
   // Prova negativa: o bucket é privado — a URL "public" do MESMO objeto tem de falhar.
@@ -136,7 +141,6 @@ async function provarObjetoPrivadoComoUsuario(token: string, caminho: string, es
     headers: { apikey: ANON_KEY },
   });
   if (publicRes.ok) throw new Error('seed: objeto privado acessível via rota pública — fixture inseguro');
-  if (esperado.length === 0) throw new Error('seed: corpo de referência vazio');
 }
 
 async function main() {
