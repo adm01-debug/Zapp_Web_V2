@@ -174,10 +174,9 @@ export async function handleScheduledReport(
 
     const emailHtml = buildReportEmail(reportData);
 
-    // R2-API-023 (P2): o ciclo só é confirmado quando TODO destinatário aceitou.
-    // Antes desta correção a resposta era sempre `success: true` e o agendamento
-    // avançava mesmo sem a chave do provedor ou com recusa HTTP — o relatório era
-    // dado como enviado sem entrega e a próxima execução era postergada.
+    // R2-API-023 (P2): falha total não confirma o ciclo; parcial confirma o
+    // ciclo com status próprio, para não reenviar a quem já recebeu no próximo
+    // cron. A resposta registra só os destinatários recusados.
     const recipients: string[] = Array.isArray(report.recipients) ? report.recipients : [];
     const delivered: string[] = [];
     const failed: string[] = [];
@@ -205,11 +204,9 @@ export async function handleScheduledReport(
     }
 
     const total = recipients.length;
-    // "sent" exige a entrega de todos (ou de nenhum destinatário configurado).
-    // "partial" e "failed" NÃO confirmam o ciclo nem avançam o agendamento.
     const deliveryStatus = delivered.length === total ? "sent" : delivered.length > 0 ? "partial" : "failed";
 
-    if (deliveryStatus !== "sent") {
+    if (deliveryStatus === "failed") {
       const httpStatus = missingApiKey ? 503 : 502;
       log.done(httpStatus, { deliveryStatus, delivered: delivered.length, failed: failed.length, total });
       return jsonResponse({
@@ -218,10 +215,11 @@ export async function handleScheduledReport(
         delivered: delivered.length,
         failed: failed.length,
         total,
+        failed_recipients: failed,
         last_sent_advanced: false,
         error: missingApiKey
           ? "Provedor de e-mail não configurado"
-          : "Falha no envio para um ou mais destinatários",
+          : "Falha no envio para todos os destinatários",
       }, httpStatus, req);
     }
 
@@ -234,25 +232,48 @@ export async function handleScheduledReport(
 
     // R2-API-023: sem o UPDATE confirmado — erro OU zero linhas afetadas, que o
     // PostgREST devolve sem erro — o ciclo não está registrado; responder sucesso
-    // aqui esconderia o envio e o próximo ciclo repetiria o lote.
+    // aqui esconderia o envio e o próximo ciclo poderia repetir o lote.
     if (scheduleError || !Array.isArray(updatedRows) || updatedRows.length === 0) {
       log.error("Failed to advance scheduled report", {
         error: scheduleError ? (scheduleError as Error).message : "no rows updated",
       });
-      log.done(500, { delivered: delivered.length, total });
+      log.done(500, { deliveryStatus, delivered: delivered.length, failed: failed.length, total });
       return jsonResponse({
         success: false,
-        status: "sent",
+        status: deliveryStatus,
         delivered: delivered.length,
-        failed: 0,
+        failed: failed.length,
         total,
+        failed_recipients: failed,
         last_sent_advanced: false,
         error: "Falha ao registrar o envio do relatório",
       }, 500, req);
     }
 
+    if (deliveryStatus === "partial") {
+      log.done(207, { deliveryStatus, delivered: delivered.length, failed: failed.length, total });
+      return jsonResponse({
+        success: false,
+        status: "partial",
+        delivered: delivered.length,
+        failed: failed.length,
+        total,
+        failed_recipients: failed,
+        last_sent_advanced: true,
+        error: "Falha no envio para um ou mais destinatários",
+      }, 207, req);
+    }
+
     log.done(200, { delivered: delivered.length, total });
-    return jsonResponse({ success: true, status: "sent", delivered: delivered.length, total, reportData }, 200, req);
+    return jsonResponse({
+      success: true,
+      status: "sent",
+      delivered: delivered.length,
+      failed: 0,
+      total,
+      last_sent_advanced: true,
+      reportData,
+    }, 200, req);
   } catch (error) {
     log.error("Error sending report", { error: (error as Error).message });
     return internalErrorResponse(error, req);

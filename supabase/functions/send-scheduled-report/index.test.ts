@@ -210,13 +210,16 @@ const CRON_HEADERS = { "x-cron-secret": "segredo" };
 function withResendStub(statuses: number[]) {
   const original = globalThis.fetch;
   const calls: string[] = [];
+  const recipients: string[] = [];
   let index = 0;
-  globalThis.fetch = ((input: RequestInfo | URL) => {
+  globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     calls.push(url);
     if (!url.includes("api.resend.com/emails")) {
       throw new Error(`fetch inesperado no teste: ${url}`);
     }
+    const payload = typeof init?.body === "string" ? JSON.parse(init.body) : {};
+    if (typeof payload.to === "string") recipients.push(payload.to);
     const status = statuses[index] ?? statuses[statuses.length - 1] ?? 200;
     index += 1;
     return Promise.resolve(
@@ -228,6 +231,7 @@ function withResendStub(statuses: number[]) {
   }) as typeof fetch;
   return {
     calls,
+    recipients,
     restore: () => { globalThis.fetch = original; },
   };
 }
@@ -278,19 +282,32 @@ Deno.test("envio: provedor recusa TODOS os destinatários → não marca enviado
   }
 });
 
-Deno.test("envio: um destinatário recusado → parcial, agendamento NÃO avança, resposta não é sucesso", async () => {
+Deno.test("envio: um destinatário recusado → parcial avança ciclo e registra só o recusado", async () => {
   const mock = serviceMock({ report: reportWith(["aceito@exemplo.test", "recusado@exemplo.test"]) });
   const resend = withResendStub([200, 422]);
   try {
     await withResendKey("chave-de-teste", async () => {
       const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
       const body = await res.json();
-      assert(res.status !== 200, `resposta 200 em envio parcial: ${res.status}`);
-      assert(body.success !== true, `success não pode ser true: ${JSON.stringify(body)}`);
+      assert(res.status !== 200, `parcial não deve ser 200 cheio: ${res.status}`);
+      assert(body.success !== true, `success não pode ser true no parcial: ${JSON.stringify(body)}`);
       assert(body.status === "partial", `status esperado "partial": ${JSON.stringify(body)}`);
-      assert(body.delivered === 1 && body.total === 2, `contagem inesperada: ${JSON.stringify(body)}`);
-      assert(mock.updates.length === 0,
-        `agendamento não pode avançar em envio parcial: ${JSON.stringify(mock.updates)}`);
+      assert(body.delivered === 1 && body.failed === 1 && body.total === 2,
+        `contagem inesperada: ${JSON.stringify(body)}`);
+      assert(JSON.stringify(resend.recipients) === JSON.stringify(["aceito@exemplo.test", "recusado@exemplo.test"]),
+        `cada destinatário original deve ser tentado uma vez: ${JSON.stringify(resend.recipients)}`);
+      assert(JSON.stringify(body.failed_recipients) === JSON.stringify(["recusado@exemplo.test"]),
+        `a resposta deve registrar só o destinatário recusado: ${JSON.stringify(body)}`);
+      assert(!("delivered_recipients" in body), `não deve registrar quem já recebeu para reenvio: ${JSON.stringify(body)}`);
+      assert(body.last_sent_advanced === true, `partial deve avançar last_sent_at: ${JSON.stringify(body)}`);
+      assert(mock.updates.length === 1,
+        `agendamento deve avançar uma vez no parcial: ${JSON.stringify(mock.updates)}`);
+      const payload = mock.updates[0].payload;
+      assert(typeof payload.last_sent_at === "string" && payload.last_sent_at.length > 0,
+        `last_sent_at ausente no parcial: ${JSON.stringify(payload)}`);
+      assert(typeof payload.next_send_at === "string" && payload.next_send_at.length > 0,
+        `next_send_at ausente no parcial: ${JSON.stringify(payload)}`);
+      assert(!("recipients" in payload), `não pode sobrescrever a lista durável de destinatários: ${JSON.stringify(payload)}`);
     });
   } finally {
     resend.restore();
