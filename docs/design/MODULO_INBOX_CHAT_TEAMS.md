@@ -59,11 +59,13 @@ ações em massa (`BulkActionsToolbar`).
   filtros salvos (`saved_filters`) e persistência em URL (`useUrlFilters`). O "mostrar todas" só existe
   para **admin/supervisor** (`src/components/inbox/InboxFilters.tsx:77-79`).
 - **Adiamento (snooze):** conversas adiadas saem da lista ativa e voltam no vencimento do prazo
-  (R2-INB-029) — `snoozedIds` entra no filtro (`src/hooks/inbox/useInboxFilters.ts:84-86`) e as capturas
-  de dados são de `conversation_snoozes` via `useConversationActions`.
+  (R2-INB-029) — `snoozedIds` entra no filtro (`src/hooks/inbox/useInboxFilters.ts:84-86`); os prazos
+  são lidos e gravados em `conversation_snoozes` por `useConversationActions`
+  (leitura em `src/hooks/chat/useConversationActions.ts:71-81`, gravação em 191-203, `snoozedIds` em
+  264-267) e consumidos pela view (`src/components/inbox/RealtimeInboxView.tsx:95-101`).
 - **Ações em massa:** seleção múltipla com atalhos `Ctrl/Cmd+A`, `Delete/Backspace` (arquivar),
   `Esc` (limpar) e `r` (marcar como lida) — `src/components/inbox/RealtimeInboxView.tsx:176-188`.
-- **Atualizar por gesto:** pull-to-refresh no celular (`usePullToRefresh`, idem linhas 116).
+- **Atualizar por gesto:** pull-to-refresh no celular (`usePullToRefresh`, idem linha 116).
 - **Talk Me (fila de aguardando):** botão no cabeçalho da lista, atrás da feature flag
   `inbox.talk-me` (padrão **false**) — `src/components/inbox/RealtimeInboxView.tsx:104-105, 235-245`.
 
@@ -272,9 +274,13 @@ Assinaturas por canal (nomes reais no código): `messages` e `contacts` (lista d
 - Lista: por tipo de contato ("Nenhum chat individual encontrado", "Nenhum grupo encontrado", …) e,
   sem busca, "Sem conversas" / com busca, "Nenhuma conversa encontrada"
   (`ConversationListSidebar.tsx:238-251`).
-- Abas: "Nenhum arquivo nesta conversa" / "Nenhum arquivo deste tipo"
-  (`src/components/inbox/tabs/FilesContent.tsx:231,242`), "Nenhuma tarefa aberta com este contato"
-  (`TasksTab.tsx:134`, `NotesTab.tsx:244`), "Sem negociações" (`Crm360Tab.tsx:266`).
+- Abas: na de Arquivos, "Nenhum arquivo nesta conversa"
+  (`src/components/inbox/tabs/FilesContent.tsx:242`) e "Nenhum arquivo deste tipo" (idem 231);
+  na de Tarefas, "Nenhuma tarefa aberta com este contato"
+  (`src/components/inbox/tabs/TasksTab.tsx:132-135`); na de Notas, o vazio de cada categoria é
+  "Nenhum registro ainda" (`src/components/inbox/tabs/NotesTab.tsx:112`), e o cartão "Pendências"
+  reaproveita a frase da aba Tarefas no resumo (`NotesTab.tsx:242-245`, `data-testid="tasks-summary"`);
+  em CRM 360°, "Sem negociações" (`src/components/inbox/tabs/Crm360Tab.tsx:266`).
 - Teams: "Nenhuma conversa" (`TeamConversationList.tsx:127`), tela de boas-vindas "Chat da Equipe" com
   botão "Nova conversa" (`TeamChatView.tsx:73-85`) e, no painel, "Envie a primeira mensagem!" ou
   "Nenhuma mensagem encontrada" quando há busca (`TeamChatPanel.tsx:126`).
@@ -283,9 +289,10 @@ Assinaturas por canal (nomes reais no código): `messages` e `contacts` (lista d
 
 ## 6. Limites e riscos conhecidos
 
-1. **FATOR X desligado por constante.** `USE_EXTERNAL_DB = false`
-   (`src/hooks/inbox/useRealtimeInbox.ts:21`): todo o caminho de banco externo (Evolution) existe no
-   código e **nunca é exercitado**. **NÃO VERIFICADO** em runtime.
+1. **FATOR X desligado por constante.** "FATOR X" é o nome que o próprio código dá ao banco externo da
+   Evolution (`src/hooks/integrations/useExternalEvolution.ts:2` — "external FATOR X DB"; idem
+   `src/hooks/inbox/useRealtimeInbox.ts:26`). `USE_EXTERNAL_DB = false` (`useRealtimeInbox.ts:21`):
+   todo o caminho de banco externo existe no código e **nunca é exercitado**. **NÃO VERIFICADO** em runtime.
 2. **Tetos de carga.** `SEEDED_CONTACT_LIMIT = 500`, `RECENT_MESSAGES_LIMIT = 1000`,
    `CONTACT_FETCH_CHUNK_SIZE`/`CONTACT_SUMMARY_CHUNK_SIZE = 200`
    (`src/services/realtime.service.ts:21-26`) e `MESSAGES_PAGE_SIZE = 1000`
@@ -351,10 +358,10 @@ Representativos do que já está coberto:
 - Hooks de dados: `useMessages.media|overlay`, `useRealtimeInbox.*` (3),
   `useInboxFilters.*` (3: dia-local, janela-global, snooze-consumo), `useContactMedia*`,
   `useConversationHistoryTimeline.*`, `messageSender.reply`.
-- Equipe: `team-chat/__tests__/team-chat-comprehensive|exhaustive-audit|notifications-mount.test.ts`,
+- Equipe: `src/components/team-chat/__tests__/team-chat-comprehensive.test.ts|exhaustive-audit.test.ts|notifications-mount.test.ts`,
   `TeamChatPanel.wiring.test.tsx`, `useTeamChatPanel.*` (4),
-  `hooks/team-chat/__tests__/rls-contract.test.ts`, `useTeamMessages.*`,
-  `useDepartmentManagement`, `useTeamPerformance`, `uploadTeamMedia`.
+  `src/hooks/team-chat/__tests__/rls-contract.test.ts`, `useTeamMessages.*` (2),
+  `useDepartmentManagement`, `useTeamPerformance`, `src/hooks/team-chat/__tests__/uploadTeamMedia.test.tsx`.
 - **Não existe**, no escopo, e2e autenticado do Inbox/Teams nem teste de acessibilidade/celular — é o
   que os cartões Y09/Y13 do plano de 07/10 vão cobrir (§9).
 
@@ -403,7 +410,8 @@ Representativos do que já está coberto:
   limite de arquivo, decisão de notificação)
 - `src/hooks/system/useDownloadPermission.ts` (único caminho de download)
 - `supabase/schema-catalog.json`, `supabase/schema-manifest.json` (conferência de nomes)
-- `src/components/team-chat/uploadTeamMedia.ts` (bucket `team-chat-files`)
+- `src/hooks/team-chat/uploadTeamMedia.ts` (bucket `team-chat-files`; o único `uploadTeamMedia.ts`
+  do repositório — não existe cópia em `src/components/team-chat/`)
 
 ---
 
