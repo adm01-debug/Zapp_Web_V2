@@ -68,7 +68,20 @@ import { useSecurityPushNotifications } from '@/hooks/system/useSecurityPushNoti
 
 const T0 = '2026-10-07T12:00:00.000Z';
 
-const ALERTA_CRITICO = {
+interface AlertaFixture {
+  [chave: string]: unknown;
+  id: string;
+  user_id: string;
+  alert_type: string;
+  severity: string;
+  title: string;
+  description: string | null;
+  ip_address: string | null;
+  created_at: string;
+  is_resolved: boolean;
+}
+
+const ALERTA_CRITICO: AlertaFixture = {
   id: 'al-1',
   user_id: 'user-1',
   alert_type: 'brute_force',
@@ -80,7 +93,7 @@ const ALERTA_CRITICO = {
   is_resolved: false,
 };
 
-function alerta(over: Partial<typeof ALERTA_CRITICO>): typeof ALERTA_CRITICO {
+function alerta(over: Partial<AlertaFixture>): AlertaFixture {
   return { ...ALERTA_CRITICO, ...over };
 }
 
