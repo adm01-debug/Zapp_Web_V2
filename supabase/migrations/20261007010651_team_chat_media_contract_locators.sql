@@ -52,21 +52,29 @@ CREATE POLICY "Users can delete own team chat files" ON storage.objects
   );
 
 -- (c) CHECKs da mensagem: o locator privado passa a valer como referência de mídia.
--- Forma nova = forma antiga OU locator completo com media_type; nenhuma linha que o CHECK
--- anterior aceitava passa a ser recusada.
+-- Forma nova = forma antiga OU locator completo com media_type; bucket/path sem
+-- media_type não contam como mídia e não podem entrar como locator incompleto.
 ALTER TABLE public.team_messages DROP CONSTRAINT IF EXISTS team_messages_content_not_empty;
 ALTER TABLE public.team_messages ADD CONSTRAINT team_messages_content_not_empty
   CHECK (
     trim(content) <> ''
     OR media_url IS NOT NULL
-    OR (media_bucket IS NOT NULL AND media_path IS NOT NULL)
+    OR (media_type IS NOT NULL AND media_bucket IS NOT NULL AND media_path IS NOT NULL)
   );
 
 ALTER TABLE public.team_messages DROP CONSTRAINT IF EXISTS team_messages_media_consistency;
 ALTER TABLE public.team_messages ADD CONSTRAINT team_messages_media_consistency
   CHECK (
-    (media_url IS NULL) = (media_type IS NULL)
-    OR (media_type IS NOT NULL AND media_bucket IS NOT NULL AND media_path IS NOT NULL)
+    (
+      media_bucket IS NULL
+      AND media_path IS NULL
+      AND ((media_url IS NULL) = (media_type IS NULL))
+    )
+    OR (
+      media_type IS NOT NULL
+      AND media_bucket IS NOT NULL
+      AND media_path IS NOT NULL
+    )
   );
 
 -- Rollback: DROP POLICY IF EXISTS "Conversation members can read team chat files" ON storage.objects; CREATE POLICY "Conversation members can read team chat files" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'team-chat-files' AND ((storage.foldername(name))[1] = (auth.uid())::text OR public.is_admin_or_supervisor(auth.uid()) OR EXISTS (SELECT 1 FROM public.team_messages tm JOIN public.team_conversation_members mem ON mem.conversation_id = tm.conversation_id JOIN public.profiles p ON p.id = mem.profile_id WHERE tm.media_bucket = 'team-chat-files' AND tm.media_path = name AND p.user_id = auth.uid())));

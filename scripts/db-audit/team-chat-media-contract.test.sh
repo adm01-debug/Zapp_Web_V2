@@ -25,10 +25,11 @@
 #                 de P1 pelo locator; P3 (estranho) não lê nem exclui;
 #             (b) a mensagem canônica entra (content vazio + locator + media_type) e volta;
 #             (c) o buraco fecha: com a mesma mensagem-armadilha, P3 lê ZERO objetos;
-#             (d) nada afrouxou: mensagem vazia segue recusada, media_type sem referência
-#                 segue recusado, upload para a pasta de OUTRO perfil segue recusado, o
-#                 objeto legado na pasta `auth.uid` continua legível/excluível pelo dono e o
-#                 UPDATE de storage.objects por `authenticated` continua revogado; `anon` não lê.
+#             (d) nada afrouxou: mensagem vazia segue recusada, locator sem media_type
+#                 segue recusado, media_type sem referência segue recusado, upload para a pasta
+#                 de OUTRO perfil segue recusado, o objeto legado na pasta `auth.uid` continua
+#                 legível/excluível pelo dono e o UPDATE de storage.objects por `authenticated`
+#                 continua revogado; `anon` não lê.
 #
 # O pré-estado do Supabase (schema auth/storage, papéis e grants) é recriado à mão, como nos
 # harnesses irmãos, porque é infraestrutura da plataforma — o que a migration muda (policies e
@@ -276,6 +277,12 @@ expect_value_as 'P1 lê o objeto legado gravado na pasta auth.uid (acesso antigo
 expect_ok_as 'P1 inseriu a mensagem canônica (content vazio + locator + media_type, sem media_url)' \
   "$JWT_P1" \
   "INSERT INTO public.team_messages (conversation_id, sender_id, content, media_type, media_bucket, media_path) VALUES ('$CONV1', '11111111-1111-1111-1111-111111111111', '', 'audio', 'team-chat-files', '$B_PATH')"
+expect_error_as 'locator sem media_type é recusado mesmo com bucket/path e content vazio' \
+  'violates check constraint' "$JWT_P1" \
+  "INSERT INTO public.team_messages (conversation_id, sender_id, content, media_bucket, media_path) VALUES ('$CONV1', '11111111-1111-1111-1111-111111111111', '', 'team-chat-files', '$B_PATH')"
+expect_error_as 'locator sem media_type é recusado mesmo quando content não está vazio' \
+  'team_messages_media_consistency' "$JWT_P1" \
+  "INSERT INTO public.team_messages (conversation_id, sender_id, content, media_bucket, media_path) VALUES ('$CONV1', '11111111-1111-1111-1111-111111111111', 'texto com anexo incompleto', 'team-chat-files', '$B_PATH')"
 expect_value_as 'a mensagem canônica volta na leitura de P1' \
   '1' "$JWT_P1" "SELECT count(*) FROM public.team_messages WHERE media_path = '$B_PATH'"
 expect_value_as 'P2 (mesma conversa) continua lendo o anexo de P1 pelo locator' \
