@@ -11,7 +11,7 @@
  * física), não o `event.key`: no macOS o Alt compõe caracteres ("Option+P" vira
  * "π") e só o código continua estável — o próprio hook documenta isso.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import { renderHook, cleanup } from '@testing-library/react';
 import { useNavShortcuts } from '@/hooks/ui/useNavShortcuts';
 
@@ -29,10 +29,10 @@ function teclar(codigo: string, extra: KeyboardEventInit = {}) {
 }
 
 describe('E08 — Alt+P não navega mais para o módulo Quadro', () => {
-  let onNavigate: ReturnType<typeof vi.fn>;
+  let onNavigate: Mock<(viewId: string) => void>;
 
   beforeEach(() => {
-    onNavigate = vi.fn();
+    onNavigate = vi.fn<(viewId: string) => void>();
     renderHook(() => useNavShortcuts(onNavigate));
   });
 
