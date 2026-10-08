@@ -4,9 +4,19 @@
  * Gera, de forma determinística, o DML do ambiente de ensaio da IA-010
  * (`docs/ia/IA-010-ambiente-de-ensaio.md` §2): 6 departamentos com 1 fila e 6
  * contatos cada, 3 conversas de texto por departamento + 1 conversa longa
- * (> 200 mensagens, para exercitar a IA-063), os casos de borda e os 4 perfis de
- * ensaio. Todo registro nasce com o marcador `ENSAIO-` (nomes) ou no domínio de
- * teste `ensaio.invalid` (e-mails), com telefone fora de qualquer faixa real.
+ * (> 200 mensagens, para exercitar a IA-063) e os casos de borda. Todo registro
+ * nasce com o marcador `ENSAIO-` (nomes) ou no domínio de teste `ensaio.invalid`
+ * (e-mails), com telefone fora de qualquer faixa real.
+ *
+ * O DML NÃO provisiona identidade: nenhum perfil, usuário ou papel é criado.
+ * Os 4 perfis da §2 seguem apenas especificados (3 com papel no enum
+ * `public.app_role`, o 4º pendente do SL-058), porque `profiles.user_id` e
+ * `user_roles.user_id` são FK NOT NULL para `auth.users` e o login exige
+ * `auth.identities` — criar identidade de ensaio obrigaria a escrever no schema
+ * `auth`, fora do escopo e do permitido neste cartão. Pelo mesmo motivo a
+ * reversão (`--remover`) não toca em `auth.users`, `auth.identities`,
+ * `profiles` nem `user_roles`: ela apaga exatamente as tabelas que o
+ * provisionamento escreve (departments, queues, contacts, messages).
  *
  * Este arquivo NÃO fala com banco nenhum: ele só IMPRIME DML. Quem aplica é o
  * banco LOCAL da cópia de trabalho, e só ele:
@@ -24,7 +34,8 @@
  * canônico, quando e se autorizado. Aplicar no local nunca toca produção:
  * `zapp-db-local` é, por construção, o Supabase da própria cópia.
  *
- * Duas travas de honestidade embutidas:
+ * Três travas de honestidade embutidas:
+ *   - nenhum perfil/usuário/papel é provisionado (identidade exige `auth`);
  *   - o 4º perfil ("somente leitura") fica declarado como PENDENTE, porque o
  *     enum `public.app_role` só tem `admin`, `supervisor` e `agent` (cartão
  *     SL-058) — nenhum papel novo é inventado aqui;
@@ -400,11 +411,9 @@ export function sqlDeRemocao(plano = planoDeEnsaio()) {
       `-- departamentos de ensaio`,
       `delete from public.departments where name like '${rotulo}%';`,
       '',
-      `-- perfis de ensaio (domínio de teste)`,
-      `delete from public.user_roles where user_id in (select id from auth.users where email like '%@${plano.dominio}');`,
-      `delete from public.profiles where email like '%@${plano.dominio}';`,
-      `delete from auth.identities where user_id in (select id from auth.users where email like '%@${plano.dominio}');`,
-      `delete from auth.users where email like '%@${plano.dominio}';`,
+      '-- Sem deletes em auth.users, auth.identities, public.profiles ou',
+      '-- public.user_roles: o provisionamento não cria identidade nenhuma, e',
+      '-- criá-la exigiria escrever no schema auth — fora do escopo (IA-010 §6).',
       '',
       'commit;',
     ].join('\n') + '\n'
@@ -445,7 +454,8 @@ function resumoDoPlano(plano) {
     `  conversas de texto ... ${plano.tot.conversasDeTexto}`,
     `  conversas longas ..... ${plano.tot.conversasLongas} (> ${MINIMO_CONVERSA_LONGA} mensagens cada)`,
     `  mensagens ............ ${plano.tot.mensagens}`,
-    `  perfis ............... ${plano.tot.perfis} (${plano.tot.perfisProvisionaveis} provisionáveis)`,
+    `  perfis (§2) .......... ${plano.tot.perfis} especificados — nenhum provisionado pelo DML`,
+    `                         (${plano.tot.perfisProvisionaveis} com papel no enum app_role; identidade exige escrita em auth — fora do escopo)`,
   ];
   for (const p of plano.perfis) {
     linhas.push(

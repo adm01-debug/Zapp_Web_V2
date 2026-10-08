@@ -33,6 +33,13 @@ import {
  * ponto sensível é não deixar o cartão ser lido como concluído: o 4º perfil
  * segue PENDENTE (enum `public.app_role` sem papel de leitura — SL-058) e o caso
  * de borda do mesmo telefone segue BLOQUEADO (índice único `contacts_phone_key`).
+ *
+ * Limite declarado: o DML NÃO provisiona identidade nenhuma — nem usuário, nem
+ * perfil, nem papel. `profiles.user_id` e `user_roles.user_id` são FK NOT NULL
+ * para `auth.users` e o login exige `auth.identities`: criar os 4 perfis da §2
+ * obrigaria a escrever no schema `auth`, fora do escopo e do permitido neste
+ * cartão. Por isso a reversão também não toca nessas tabelas — ela apaga
+ * exatamente o que o provisionamento escreve (contrato de paridade abaixo).
  */
 const RAIZ = resolve(__dirname, '../..');
 const MODULO = resolve(RAIZ, 'scripts/ia/ensaio-provisionamento.mjs');
@@ -127,13 +134,27 @@ describe('SL-059 / IA-010 — ambiente de ensaio provisionável sem tocar produ�
   });
 
   it('o DML só escreve em colunas que existem no retrato canônico do schema', () => {
+    // Lista real de colunas de cada `insert into public.<tabela> (…)` do SQL gerado.
+    const colunasPorInsert = new Map<string, string[]>();
+    for (const m of SQL.matchAll(/insert into public\.(\w+)\s*\(([^)]*)\)/giu)) {
+      colunasPorInsert.set(m[1]!, m[2]!.split(',').map((c) => c.trim()));
+    }
+
     for (const [tabela, colunas] of Object.entries(COLUNAS_USADAS)) {
-      for (const coluna of colunas) {
+      const doInsert = colunasPorInsert.get(tabela);
+      expect(doInsert, `nenhum insert em public.${tabela}`).toBeDefined();
+      // Nenhuma coluna do insert pode faltar no retrato canônico.
+      for (const coluna of doInsert ?? []) {
         expect(
           MANIFESTO_JSON.columns[`${tabela}.${coluna}`],
           `coluna ausente no retrato canônico: ${tabela}.${coluna}`,
         ).toBeDefined();
-        expect(SQL).toContain(coluna);
+      }
+      // Toda coluna declarada em COLUNAS_USADAS precisa estar no insert real.
+      for (const coluna of colunas) {
+        expect(doInsert, `COLUNAS_USADAS.${tabela} cita coluna fora do insert: ${coluna}`).toContain(
+          coluna,
+        );
       }
     }
   });
@@ -155,10 +176,43 @@ describe('SL-059 / IA-010 — ambiente de ensaio provisionável sem tocar produ�
       .split(';')
       .map((i) => i.trim())
       .filter((i) => /^delete from/iu.test(i));
-    expect(instrucoes).toHaveLength(8);
+    expect(instrucoes).toHaveLength(4);
     for (const instrucao of instrucoes) {
-      expect(instrucao).toMatch(/like '(ENSAIO-%|%@ensaio\.invalid)'/u);
+      expect(instrucao).toMatch(/like 'ENSAIO-%'/u);
     }
+  });
+
+  it('a reversão apaga só tabelas que o provisionamento escreve', () => {
+    const escritas = new Set(
+      [...SQL.matchAll(/insert into\s+(public\.\w+)/giu)].map((m) => m[1]!),
+    );
+    const apagadas = [...REMOCAO.matchAll(/delete from\s+([\w.]+)/giu)].map((m) => m[1]!);
+    expect(apagadas.length).toBeGreaterThan(0);
+
+    // Exceções deliberadas: tabelas que a reversão apaga sem o provisionamento
+    // escrever. Fica VAZIA de propósito — antes desta correção ela precisaria
+    // listar auth.users, auth.identities, public.profiles e public.user_roles,
+    // tabelas que o DML não escreve (identidade de ensaio exigiria escrita no
+    // schema auth — fora do escopo; ver IA-010 §6).
+    const EXCECOES_DELIBERADAS: string[] = [];
+
+    for (const tabela of apagadas) {
+      if (EXCECOES_DELIBERADAS.includes(tabela)) continue;
+      expect(
+        escritas.has(tabela),
+        `a reversão apaga ${tabela}, que o provisionamento não escreve`,
+      ).toBe(true);
+    }
+  });
+
+  it('conversa-sem-analise e contato-sem-memoria são garantidos por omissão no DML', () => {
+    // O caso de borda só vale se nenhuma análise/memória for gravada: o SQL
+    // gerado (--sql) não pode mencionar as tabelas que os representariam.
+    // Ambas existem no retrato canônico, então a omissão é verificável.
+    expect(MANIFESTO_JSON.columns['conversation_analyses.id']).toBeDefined();
+    expect(MANIFESTO_JSON.columns['conversation_memory.id']).toBeDefined();
+    expect(SQL).not.toMatch(/conversation_analyses/iu);
+    expect(SQL).not.toMatch(/conversation_memory/iu);
   });
 
   it('as filas usam só cores que o sistema já tem', () => {
