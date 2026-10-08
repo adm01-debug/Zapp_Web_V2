@@ -304,6 +304,30 @@ test('fixture: sem a linha do maior chunk (o estado da lacuna) é recusado', () 
   assert.match(falhas[0], /não há registro do MAIOR chunk/u);
 });
 
+test('fixture: seção ausente ou sem tabela de chunk é recusada', () => {
+  assert.match(violacoes(null, OPCOES)[0], /não tem a seção/u);
+  const semTabela = violacoes(documento(['Nada de chunk aqui, só prosa.']), OPCOES);
+  assert.match(semTabela[0], /não lista nenhum chunk/u);
+  const semMaior = violacoes(documento([TABELA_MODULO]), OPCOES);
+  assert.match(semMaior[0], /não há registro do MAIOR chunk/u);
+});
+
+test('fixture: duas linhas preenchendo a coluna do teto, ou coluna do teto vazia, são recusadas', () => {
+  const duasVazias = documento([CABECALHO_MAIOR, linhaDoMaior({ teto: ' ' }), linhaDoMaior({ nome: 'vendor-charts', teto: ' ', bytesRaw: 2000000, kbRaw: '1.953,1', bytesGzip: 600000, kbGzip: '585,9' }), '', REGISTRO_OK]);
+  const semRegistro = violacoes(duasVazias, OPCOES);
+  assert.ok(semRegistro.some((f) => /não há registro do MAIOR chunk/u.test(f)), semRegistro.join(' | '));
+
+  const duasPreenchidas = documento([
+    CABECALHO_MAIOR,
+    linhaDoMaior(),
+    linhaDoMaior({ nome: 'vendor-charts', bytesRaw: 2000000, kbRaw: '1.953,1', bytesGzip: 600000, kbGzip: '585,9' }),
+    '',
+    REGISTRO_OK,
+  ]);
+  const falhas = violacoes(duasPreenchidas, OPCOES);
+  assert.ok(falhas.some((f) => /mais de uma linha preenche a coluna do teto/u.test(f)), falhas.join(' | '));
+});
+
 test('fixture: tabela de chunk sem a coluna raw (ou linha sem a célula) é recusada', () => {
   const tabelaSoGzip = [
     '| Chunk | gzip |',
