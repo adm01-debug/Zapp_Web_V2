@@ -14,7 +14,7 @@ import { DEFAULT_SCHEDULE_TIMEZONE, deliveryWindowStatus } from "../_shared/talk
 import { resolvePrivateBucketUrl } from "../_shared/evolution-api-proxy.ts";
 import { liveTalkXInstanceId } from "../_shared/talkx-delivery-connection.ts";
 import {
-  BACKOFF_CEILING_MS,
+  backoffDelayForAttempts,
   type MediaKind,
   type MessageKind,
   newCorrelationId,
@@ -911,7 +911,7 @@ export async function handleMultiplixSend(
               // `new Date()` agendaria o retry para AGORA — proibido. O piso e o
               // primeiro degrau deterministico do backoff; quem transforma em
               // falha definitiva e a RPC, nao o relogio do worker.
-              const retryAfter = decision.retryAfter ?? new Date(Date.now() + BACKOFF_CEILING_MS[0]).toISOString();
+              const retryAfter = decision.retryAfter ?? new Date(Date.now() + backoffDelayForAttempts(0)).toISOString();
               const { data: schedResult, error: rescheduleError } = await supabase.rpc("reschedule_multiplix_item", {
                 p_item_id: item.item_id,
                 p_claim_token: claim.claim_token,
@@ -994,7 +994,7 @@ export async function handleMultiplixSend(
           clearTimeout(sendTimeout);
           if (!providerPostAttempted) {
             const attemptSoFar = typeof item.attempt_count === "number" ? item.attempt_count : 0;
-            const delayMs = BACKOFF_CEILING_MS[Math.min(attemptSoFar, BACKOFF_CEILING_MS.length - 1)];
+            const delayMs = backoffDelayForAttempts(attemptSoFar);
             const retryAfter = new Date(Date.now() + delayMs).toISOString();
             const reason = err instanceof Error ? err.message : "pre_dispatch_error";
             const { data: schedResult } = await supabase.rpc("reschedule_multiplix_item", {

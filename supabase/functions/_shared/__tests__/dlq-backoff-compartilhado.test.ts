@@ -28,6 +28,7 @@ import { assert, assertEquals } from "https://deno.land/std@0.168.0/testing/asse
 import {
   BACKOFF_CEILING_MS,
   MAX_ATTEMPTS,
+  backoffDelayForAttempts,
   planRetry,
   providerErrorInfo,
 } from "../messaging/errors.ts";
@@ -80,6 +81,14 @@ Deno.test("SL-054: a sequencia de retries do DLQ vem da tabela compartilhada (pl
   const d4 = planRetry(info429, MAX_ATTEMPTS, 0);
   assertEquals(d4.action, "dead_letter", "4a falha aposenta o item");
   assertEquals(d4.retryAfter, undefined, "dead letter nao agenda retry");
+
+  // Caminho PRE-DISPATCH (o dos dois motores): a conta REAL que eles chamam.
+  const pre = [0, 1, 2, 3, 99, -1, Number.NaN].map((n) => backoffDelayForAttempts(n));
+  assertEquals(
+    pre,
+    [30_000, 120_000, 600_000, 600_000, 600_000, 30_000, 30_000],
+    "degrau pre-dispatch tem de seguir a tabela compartilhada, com teto no ultimo e entrada invalida no primeiro",
+  );
 });
 
 Deno.test("SL-054: nenhum motor declara a propria tabela de backoff (fonte unica)", async () => {
@@ -92,12 +101,12 @@ Deno.test("SL-054: nenhum motor declara a propria tabela de backoff (fonte unica
   }
 });
 
-Deno.test("SL-054: os dois motores leem o backoff compartilhado do kernel", async () => {
+Deno.test("SL-054: os dois motores usam a MESMA conta de backoff do kernel", async () => {
   for (const url of MOTORES) {
     const src = await fonte(url);
     assert(
-      /\bBACKOFF_CEILING_MS\b/.test(src),
-      `${url.pathname} nao usa BACKOFF_CEILING_MS — o backoff do DLQ tem de ser o compartilhado`,
+      /\bbackoffDelayForAttempts\b/.test(src),
+      `${url.pathname} nao usa backoffDelayForAttempts — o backoff do DLQ tem de ser o compartilhado`,
     );
   }
 });
