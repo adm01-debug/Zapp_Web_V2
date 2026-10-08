@@ -207,6 +207,7 @@ export function FilesTab({ contactId, contactName }: FilesTabProps) {
       video: periodItems.filter((item) => item.type === 'video').length,
       audio: periodItems.filter((item) => item.type === 'audio').length,
       document: periodItems.filter((item) => item.type === 'document').length,
+      sticker: periodItems.filter((item) => item.type === 'sticker').length,
     };
   }, [periodItems]);
   const displayCounts = periodCounts ?? counts;
