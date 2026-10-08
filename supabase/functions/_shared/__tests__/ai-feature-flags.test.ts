@@ -185,11 +185,64 @@ function stubFetch(resposta: (url: string) => Response): { capturas: Captura[]; 
   return { capturas, restaurar: () => { globalThis.fetch = original; } };
 }
 
-function comAmbiente<T>(fn: () => Promise<T>): Promise<T> {
+/** Devolve uma variável de ambiente ao estado anterior (valor, ou ausência). */
+function restaurarEnv(nome: string, valor: string | undefined): void {
+  if (valor === undefined) Deno.env.delete(nome);
+  else Deno.env.set(nome, valor);
+}
+
+/**
+ * Semeia o ambiente do leitor real durante `fn` e RESTAURA ao fim. O processo do
+ * `deno test` é compartilhado entre os casos: sem a restauração, uma variável
+ * semeada aqui vaza para o caso seguinte (e o caso que espera a env ausente
+ * passaria a ler o valor de teste).
+ */
+async function comAmbiente<T>(fn: () => Promise<T>): Promise<T> {
+  const antes = {
+    url: Deno.env.get("SUPABASE_URL"),
+    chave: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),
+  };
   Deno.env.set("SUPABASE_URL", "https://projeto-teste.supabase.co");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-key-de-teste");
-  return fn();
+  try {
+    return await fn();
+  } finally {
+    restaurarEnv("SUPABASE_URL", antes.url);
+    restaurarEnv("SUPABASE_SERVICE_ROLE_KEY", antes.chave);
+  }
 }
+
+Deno.test("comAmbiente devolve o ambiente como estava (não vaza SUPABASE_URL/CHAVE entre casos)", async () => {
+  const urlAntes = Deno.env.get("SUPABASE_URL");
+  const chaveAntes = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  try {
+    // 1) processo começa SEM as variáveis (estado do CI): tem de voltar vazio.
+    Deno.env.delete("SUPABASE_URL");
+    Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+    await comAmbiente(async () => {
+      assertEquals(Deno.env.get("SUPABASE_URL"), "https://projeto-teste.supabase.co");
+      assertEquals(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), "service-role-key-de-teste");
+    });
+    assertEquals(
+      Deno.env.get("SUPABASE_URL"),
+      undefined,
+      "ambiente semeado pelo comAmbiente não pode vazar para o caso seguinte",
+    );
+    assertEquals(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), undefined);
+
+    // 2) quando já havia valor, o valor ANTERIOR volta (não o de teste).
+    Deno.env.set("SUPABASE_URL", "https://ambiente-anterior.supabase.co");
+    await comAmbiente(async () => {
+      assertEquals(Deno.env.get("SUPABASE_URL"), "https://projeto-teste.supabase.co");
+    });
+    assertEquals(Deno.env.get("SUPABASE_URL"), "https://ambiente-anterior.supabase.co");
+  } finally {
+    if (urlAntes === undefined) Deno.env.delete("SUPABASE_URL");
+    else Deno.env.set("SUPABASE_URL", urlAntes);
+    if (chaveAntes === undefined) Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+    else Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", chaveAntes);
+  }
+});
 
 const CHAVE = "ai.capability.suggest_reply";
 

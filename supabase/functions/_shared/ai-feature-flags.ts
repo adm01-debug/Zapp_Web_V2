@@ -81,10 +81,12 @@ export function capabilityFlagKeyForFunction(functionName: string): string | nul
 }
 
 /**
- * Leitura da flag. `true` = ligada; `false` = desligada (linha ausente ou
- * `enabled` diferente de `true`); `null` = NÃO FOI POSSÍVEL LER (infra fora,
- * env ausente). Os dois últimos bloqueiam — a diferença existe só para o log
- * dizer se a IA parou por decisão do operador ou por falha de leitura.
+ * Leitura da flag. `true` = LIGADA, e isso inclui a LINHA AUSENTE (sem seed,
+ * ausência é "o operador não desligou"); `false` = DESLIGADA, e só o
+ * `enabled = false` booleano explícito desliga; `null` = NÃO FOI POSSÍVEL LER
+ * (infra fora, env ausente, erro do PostgREST, exceção ou valor não booleano).
+ * `false` e `null` bloqueiam — a diferença existe só para o log dizer se a IA
+ * parou por decisão do operador ou por falha de leitura.
  */
 export type CapabilityFlagReader = (key: string) => Promise<boolean | null>;
 

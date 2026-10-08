@@ -196,7 +196,9 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
 
   // 0) Kill switch por capacidade (IA-009). ANTES do pré-filtro, do contador
   //    compartilhado e da cota: capacidade desligada não reserva orçamento nem
-  //    consome limite (a leitura da flag falha FECHADA — ausência/erro = desligado).
+  //    consome limite. Desliga SÓ o `enabled = false` booleano explícito; chave
+  //    AUSENTE vale LIGADA (sem seed, ausência é "o operador não desligou"); erro
+  //    de leitura ou valor não booleano FECHAM (fail-closed/503).
   const capability = await enforceAiCapability({ functionName, req });
   if (capability) return capability;
 
