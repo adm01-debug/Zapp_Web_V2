@@ -113,8 +113,19 @@ SQL
 
 ok 'fixture (tabelas + auth.role) carregado'
 
-# ── definicao VIVA da RPC (arquivo real; e ela que contem o defeito) ──────────
-migration "20260929600000_multiplix_send_engine_fixes.sql"
+# ── definicao VIVA da RPC (arquivos reais; e ela que contem o defeito) ────────
+# A definicao viva e a ULTIMA migration da serie que faz CREATE OR REPLACE desta funcao (as
+# anteriores sao sobrescritas). Aponto para o arquivo, nao para um nome fixo: se uma migration
+# POSTERIOR a esta superseder a funcao (outro conserto do MX03), o Bloco A deixa de ser vermelho
+# e o teste falha alto — em vez de atestar um defeito que ja nao existe na ponta.
+FIX_FILE=$(cd "$migrations_dir" && ls -1 *_multiplix_conclusao_fila_itens.sql 2>/dev/null | tail -1)
+[ -n "$FIX_FILE" ] || fail 'migration da correcao (*_multiplix_conclusao_fila_itens.sql) nao encontrada'
+DEF_VIVA=$(cd "$migrations_dir" \
+  && grep -l 'CREATE OR REPLACE FUNCTION public\.complete_multiplix_dispatch_if_drained' *.sql \
+  | grep -vxF "$FIX_FILE" | LC_ALL=C sort | tail -1)
+[ -n "$DEF_VIVA" ] || fail 'nenhuma migration define public.complete_multiplix_dispatch_if_drained'
+printf '  definicao viva: %s | correcao: %s\n' "$DEF_VIVA" "$FIX_FILE" >&2
+migration "$DEF_VIVA"
 
 # ── helpers ──────────────────────────────────────────────────────────────────
 D_ITENS_TERMINAIS='47e00000-0000-0000-0000-000000000001'  # itens terminais, recipient ainda pending
@@ -203,8 +214,7 @@ ok "DEFEITO CONFIRMADO (MX03): a conclusao usou a fila antiga de recipients ($de
 
 # ── Bloco B: a migration nova (verde) ───────────────────────────────────────
 printf '\nBloco B — com a migration nova\n' >&2
-NOVA=$(cd "$migrations_dir" && ls -1 *_multiplix_conclusao_fila_itens.sql | tail -1)
-[ -n "$NOVA" ] || fail 'migration nova (*_multiplix_conclusao_fila_itens.sql) nao encontrada'
+NOVA="$FIX_FILE"
 migration "$NOVA"
 camada_correta || fail 'a conclusao continuou errada depois da migration'
 
