@@ -65,6 +65,7 @@ vi.mock('@/integrations/supabase/client', () => {
     const q = {
       order: () => q,
       limit: () => q,
+      range: () => q,
       then: (
         onFulfilled: (value: QueryResult) => unknown,
         onRejected?: (reason: unknown) => unknown,
