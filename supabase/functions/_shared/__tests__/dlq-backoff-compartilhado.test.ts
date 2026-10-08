@@ -25,7 +25,12 @@
  * a este arquivo, nunca `/tmp` nem caminho de máquina.
  */
 import { assert, assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { BACKOFF_CEILING_MS, MAX_ATTEMPTS } from "../messaging/errors.ts";
+import {
+  BACKOFF_CEILING_MS,
+  MAX_ATTEMPTS,
+  planRetry,
+  providerErrorInfo,
+} from "../messaging/errors.ts";
 
 /** Os dois motores que reenviam mensagem e mantinham a cópia local. */
 const MOTORES = [
@@ -53,6 +58,28 @@ Deno.test("SL-054: a sequencia de retries e reproduzivel e vem do kernel (30s/2m
   assertEquals(MAX_ATTEMPTS, 4);
   // Reproduzível: a mesma leitura devolve a mesma sequência, sempre.
   assertEquals([...BACKOFF_CEILING_MS], [...BACKOFF_CEILING_MS]);
+});
+
+Deno.test("SL-054: a sequencia de retries do DLQ vem da tabela compartilhada (planRetry REAL)", () => {
+  // `planRetry` e a funcao REAL que o multiplix-send usa para decidir o retry
+  // (e a mesma familia que o talkx-send segue): aqui ela e chamada com o status
+  // real de rate limit. Cada degrau tem de sair de BACKOFF_CEILING_MS — a
+  // unica definicao — e a 4a falha tem de aposentar o item (dead letter, sem
+  // retryAfter). `nowMs = 0` deixa a sequencia reproduzivel.
+  const info429 = providerErrorInfo(429, { message: "too many requests" });
+  assertEquals(info429.class, "transient", "429 tem de ser transitorio para reentrar");
+  for (let i = 0; i < BACKOFF_CEILING_MS.length; i++) {
+    const d = planRetry(info429, i + 1, 0);
+    assertEquals(d.action, "retry", `tentativa ${i + 1} tem de reentrar`);
+    assertEquals(
+      d.delayMs,
+      BACKOFF_CEILING_MS[i],
+      `degrau ${i + 1} tinha de ser BACKOFF_CEILING_MS[${i}]`,
+    );
+  }
+  const d4 = planRetry(info429, MAX_ATTEMPTS, 0);
+  assertEquals(d4.action, "dead_letter", "4a falha aposenta o item");
+  assertEquals(d4.retryAfter, undefined, "dead letter nao agenda retry");
 });
 
 Deno.test("SL-054: nenhum motor declara a propria tabela de backoff (fonte unica)", async () => {
