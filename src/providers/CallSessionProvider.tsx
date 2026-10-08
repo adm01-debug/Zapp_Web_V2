@@ -569,8 +569,12 @@ export function CallSessionProvider({ children }: { children: ReactNode }) {
   );
 }
 
+export function useOptionalCallSession(): CallSessionApi | undefined {
+  return useContext(CallSessionContext);
+}
+
 export function useCallSession(): CallSessionApi {
-  const ctx = useContext(CallSessionContext);
+  const ctx = useOptionalCallSession();
   if (!ctx) throw new Error('useCallSession deve ser usado dentro de CallSessionProvider');
   return ctx;
 }

@@ -1,5 +1,5 @@
 import { CallDialog } from './CallDialog';
-import { useCallSession } from '@/providers/CallSessionProvider';
+import { useOptionalCallSession } from '@/providers/CallSessionProvider';
 
 /**
  * C02 — diálogo GLOBAL da chamada de SAÍDA pedida no inbox.
@@ -23,9 +23,11 @@ import { useCallSession } from '@/providers/CallSessionProvider';
  * linha como ocupada.
  */
 export function OutboundCallDialog() {
-  const { chamadaSaida, limparChamadaSaida } = useCallSession();
+  const callSession = useOptionalCallSession();
 
-  if (!chamadaSaida) return null;
+  if (!callSession?.chamadaSaida) return null;
+
+  const { chamadaSaida, limparChamadaSaida } = callSession;
 
   return (
     <CallDialog

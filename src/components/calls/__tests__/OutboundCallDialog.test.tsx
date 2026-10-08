@@ -96,6 +96,12 @@ beforeEach(() => {
 });
 
 describe('OutboundCallDialog — "Ligar" do inbox abre o cartão e disca na hora', () => {
+  it('sem CallSessionProvider, retorna null e não bloqueia os overlays irmãos do App', () => {
+    const { container } = render(<OutboundCallDialog />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('sem pedido de saída, nada é renderizado', () => {
     montar();
     expect(screen.queryByText('Chamando...')).toBeNull();
