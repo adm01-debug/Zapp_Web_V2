@@ -237,4 +237,41 @@ if psql_test -qAt \
 fi
 ok 'authenticated recusado com service_role_required'
 
+# entrada invalida: as guardas do corpo anterior (NULL e id inexistente) seguem no lugar
+erro_rpc() { # <literal-de-id> -> a mensagem de erro da RPC (vazia se nao houve erro)
+  psql_test -qAt \
+    -c "SET ROLE service_role" \
+    -c "SELECT set_config('request.jwt.claim.role', 'service_role', false)" \
+    -c "SELECT public.complete_multiplix_dispatch_if_drained($1)" 2>&1 \
+    | grep -oE 'invalid_multiplix_dispatch_id|multiplix_dispatch_not_found' | head -1 || true
+}
+confere_priv 'p_dispatch_id nulo recusado' 'invalid_multiplix_dispatch_id' "$(erro_rpc NULL)"
+confere_priv 'dispatch inexistente recusado' 'multiplix_dispatch_not_found' \
+  "$(erro_rpc "'47e00000-0000-0000-0000-0000000000ff'")"
+
+# ── Bloco C: o bloco de Rollback do cabecalho desfaz a migration (e reaplica) ─
+# O SQL do rollback e EXTRAIDO do proprio arquivo da migration (as linhas que seguem
+# "SQL do rollback:"), nunca reescrito a mao aqui — e por isso que ele prova o arquivo.
+printf '\nBloco C — rollback extraido do cabecalho da migration\n' >&2
+ROLLBACK_SQL="$(awk 'f && !/^--(   |$)/ {exit} f {sub(/^-- ?/, ""); print} /SQL do rollback:/ {f=1}' \
+  "$migrations_dir/$NOVA")"
+printf '%s\n' "$ROLLBACK_SQL" | grep -q 'CREATE OR REPLACE FUNCTION public.complete_multiplix_dispatch_if_drained' \
+  || fail 'nao consegui extrair o SQL de rollback do cabecalho da migration'
+printf '%s\n' "$ROLLBACK_SQL" | psql_test -q -v ON_ERROR_STOP=1 >/dev/null || fail 'o rollback do cabecalho nao roda'
+if camada_correta; then
+  fail 'depois do rollback a conclusao continuou decidindo pela fila por item (rollback nao desfez nada)'
+fi
+ok "rollback devolveu o comportamento anterior ($desvios desvio(s) — de volta ao estado vivo do defeito)"
+confere_priv 'rollback: authenticated sem EXECUTE' 'f' \
+  "$(psql_test -qAt -c "SELECT has_function_privilege('authenticated', 'public.complete_multiplix_dispatch_if_drained(uuid)', 'EXECUTE')")"
+confere_priv 'rollback: anon sem EXECUTE' 'f' \
+  "$(psql_test -qAt -c "SELECT has_function_privilege('anon', 'public.complete_multiplix_dispatch_if_drained(uuid)', 'EXECUTE')")"
+confere_priv 'rollback: service_role com EXECUTE' 't' \
+  "$(psql_test -qAt -c "SELECT has_function_privilege('service_role', 'public.complete_multiplix_dispatch_if_drained(uuid)', 'EXECUTE')")"
+
+# reaplica a migration: CREATE OR REPLACE + ACL sao idempotentes
+migration "$NOVA"
+camada_correta || fail 'a reaplicacao da migration nao devolveu o estado corrigido'
+ok 'migration reaplicada depois do rollback (idempotente)'
+
 printf '\nPASS: conclusao do Multiplix decide pela fila por item quando ela existe (MX03)\n' >&2
