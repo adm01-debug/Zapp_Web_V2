@@ -73,13 +73,19 @@ export async function handleConnectionHealthCheck(
       // service_role); o fallback de transição do evoFetch (E15) segue valendo,
       // mas só para a instância padrão.
       let instanceToken: string | undefined;
+      let tokenLookupError: string | null = null;
       try {
         const { data: tokenData, error: tokenError } = await supabase
           .rpc('get_instance_token', { p_instance_id: conn.instance_id });
-        instanceToken = !tokenError && typeof tokenData === 'string' && tokenData ? tokenData : undefined;
-      } catch {
-        // Falha ao ler a credencial = sem credencial: não inventa, não usa a global.
-        instanceToken = undefined;
+        if (tokenError) {
+          // Ler a credencial falhou: não inventa, não usa a global. O motivo fica
+          // registrado para a falha não virar "sem credencial" indistinguível.
+          tokenLookupError = tokenError.message || 'get_instance_token devolveu erro';
+        } else if (typeof tokenData === 'string' && tokenData) {
+          instanceToken = tokenData;
+        }
+      } catch (err) {
+        tokenLookupError = err instanceof Error ? err.message : 'get_instance_token lançou';
       }
       const padrao = Deno.env.get('EVOLUTION_INSTANCE_NAME') ?? '';
       const tokenLegado = Deno.env.get('EVOLUTION_INSTANCE_TOKEN') ?? '';
@@ -92,7 +98,9 @@ export async function handleConnectionHealthCheck(
         // monitoramento por instância (E28) recebe o estado próprio e nada é
         // sobrescrito — e a sonda jamais sai com a credencial de outra instância.
         healthStatus = 'no_credentials';
-        errorMessage = 'Credencial da instância ausente (get_instance_token sem valor e sem token de ambiente para a padrão).';
+        errorMessage = tokenLookupError
+          ? `Falha ao ler a credencial da instância (get_instance_token): ${tokenLookupError}`
+          : 'Instância sem credencial própria no Vault e sem token de ambiente para a padrão.';
       } else {
         try {
           const resp = await evoFetch(baseUrl, evolutionKey,

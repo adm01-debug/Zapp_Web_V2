@@ -285,6 +285,29 @@ Deno.test('E24: sem token próprio no Vault a instância não é consultada com 
   );
 });
 
+Deno.test('E24: falha ao LER a credencial do Vault não usa a rede e registra o motivo', async () => {
+  // Ramo de erro: a RPC do Vault falha. A sonda continua fail-closed (não chama o
+  // provedor com a credencial de outra instância) e a falha fica distinguível de
+  // "instância sem token cadastrado" pelo error_message.
+  const fake = baseFake();
+  fake.rows = [{ id: 'c1', instance_id: 'inst-b', phone_number: null }];
+  fake.statusById = { c1: 'connected' };
+  fake.tokens = { 'inst-b': 'tok-da-inst-b' };
+  fake.tokenRpcError = true;
+
+  const res = await run(fake);
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(fake.calls.length === 0, `não pode consultar a rede sem credencial: ${JSON.stringify(fake.calls)}`);
+  assert(
+    fake.healthLogs[0]?.status === 'no_credentials',
+    `esperado 'no_credentials': ${JSON.stringify(fake.healthLogs)}`,
+  );
+  assert(
+    String(fake.healthLogs[0]?.error_message ?? '').includes('get_instance_token'),
+    `o motivo da falha de leitura tem de ficar registrado: ${JSON.stringify(fake.healthLogs)}`,
+  );
+});
+
 // ─────────────────────────────── E25 ───────────────────────────────────────
 
 Deno.test('E25: GO logada SEM socket (Connected:false, LoggedIn:true) → degraded, nunca healthy', async () => {
