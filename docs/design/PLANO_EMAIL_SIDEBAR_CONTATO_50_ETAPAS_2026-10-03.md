@@ -265,7 +265,7 @@ Ao pé desta seção estão as pendências nominais: ausência de prova de produ
 
 ### Pendências nominais (não são aprovação)
 
-1. Aceite do contrato empresarial contra o **Singu vivo** (leitura autorizada) — bloqueio externo, ES-03.
+1. Aceite do contrato empresarial contra o **Singu vivo** (leitura autorizada) — bloqueio externo, ES-03; responsável: administração do CRM Singu (Promo Brindes); critério de desbloqueio: entrega da leitura autorizada (schema/payload de empresa, redes sociais, descrição e relações cliente/fornecedor/transportadora por `company_id`, com exemplos anonimizados), sem nenhum DDL deste repositório no banco externo.
 2. **Smoke autenticado** de uma empresa conhecida, após deploy — ES-49.
 3. **Publicação da edge** e **aplicação das migrations** no projeto canônico, com SHA posterior ao código — ES-49.
 4. **Playwright/responsivo/acessibilidade** do painel e **matriz de permissões com atendente real** — ES-45 e ES-04.
