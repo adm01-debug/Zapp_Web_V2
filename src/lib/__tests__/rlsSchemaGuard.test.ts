@@ -246,10 +246,13 @@ describe('Guarda: FOR ALL entra na validacao de cada comando (semantica do Postg
     ];
     const policies = policiesOn(resolvePolicyState(fixture), 't');
     for (const comando of ['SELECT', 'UPDATE', 'DELETE'] as ComandoRls[]) {
+      // FOR ALL conta como cobertura dos tres comandos filtrados pelo USING.
+      expect(cobreComando(policies[0], comando), comando).toBe(true);
       expect(predicadoEfetivo(policies[0], comando), comando).toBe('true');
       expect(comandoProtegido(policies, comando, ADMIN_OU_SUPERVISOR), comando).toBe(false);
     }
     // O INSERT continua protegido pelo CHECK: a reprovacao vem do USING.
+    expect(cobreComando(policies[0], 'INSERT')).toBe(true);
     expect(comandoProtegido(policies, 'INSERT', ADMIN_OU_SUPERVISOR)).toBe(true);
   });
 

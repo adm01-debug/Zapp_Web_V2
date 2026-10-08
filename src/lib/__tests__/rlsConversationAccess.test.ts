@@ -288,4 +288,52 @@ describe('RLS real: mensagens nao dao DELETE por atalho (regressivo FOR ALL)', (
     expect(ramosDeOr(predicado)).toContain('true');
     expect(deleteSemContrato(policies)).toEqual(['atalho']);
   });
+
+  // Predicado parcial: o contrato real sem o ramo de fila. Nao tem ramo
+  // permissivo, entao so `mesmaForma` pode recusa-lo — o `true OR` acima cai
+  // antes no RAMO_PERMISSIVO e nao exercita a comparacao de forma.
+  const RAMO_DE_FILA = CONTRATO_VISIBILIDADE_MESSAGES.find((r) => /queue_members/.test(r));
+  const PARCIAL_SEM_FILA = CONTRATO_VISIBILIDADE_MESSAGES.filter((r) => r !== RAMO_DE_FILA).join(
+    ' OR ',
+  );
+
+  it('o predicado parcial sem fila e um subconjunto proprio do contrato', () => {
+    expect(RAMO_DE_FILA, 'contrato real sem ramo de fila — o parcial nao provaria nada').toBeDefined();
+    expect(PARCIAL_SEM_FILA.length).toBeGreaterThan(0);
+    const ramosParcial = ramosDeOr(PARCIAL_SEM_FILA);
+    expect(ramosParcial.length).toBeLessThan(CONTRATO_VISIBILIDADE_MESSAGES.length);
+    expect(ramosParcial.some((ramo) => RAMO_PERMISSIVO.test(ramo))).toBe(false);
+  });
+
+  it('FOR DELETE com o contrato sem o ramo de fila e recusado', () => {
+    const policies = estadoDe(
+      `CREATE POLICY "messages_delete_sem_fila" ON public.messages FOR DELETE TO authenticated
+       USING (${PARCIAL_SEM_FILA});`,
+    );
+    expect(cobreComando(policies[0], 'DELETE')).toBe(true);
+    expect(predicadoEfetivo(policies[0], 'DELETE')).not.toMatch(MEMBRO_DE_FILA);
+    expect(deleteSemContrato(policies)).toEqual(['messages_delete_sem_fila']);
+  });
+
+  it('FOR ALL com o contrato sem o ramo de fila e recusado', () => {
+    const policies = estadoDe(
+      `CREATE POLICY "messages_all_parcial" ON public.messages FOR ALL TO authenticated
+       USING (${PARCIAL_SEM_FILA});`,
+    );
+    expect(cobreComando(policies[0], 'DELETE')).toBe(true);
+    expect(predicadoEfetivo(policies[0], 'DELETE')).not.toBe('true');
+    expect(deleteSemContrato(policies)).toEqual(['messages_all_parcial']);
+  });
+
+  it('ausencia total de policy cobrindo DELETE e aceita', () => {
+    const policies = estadoDe(
+      `CREATE POLICY "s" ON public.messages FOR SELECT TO authenticated
+       USING (${PARCIAL_SEM_FILA});
+       CREATE POLICY "i" ON public.messages FOR INSERT TO authenticated
+       WITH CHECK (${PARCIAL_SEM_FILA});`,
+    );
+    expect(policies.map((p) => p.name).sort()).toEqual(['i', 's']);
+    expect(policies.filter((p) => cobreComando(p, 'DELETE'))).toEqual([]);
+    expect(deleteSemContrato(policies)).toEqual([]);
+  });
 });
