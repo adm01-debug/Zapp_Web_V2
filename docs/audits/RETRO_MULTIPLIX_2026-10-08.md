@@ -83,7 +83,7 @@ Os blocos e faixas vêm do próprio plano; as contagens, do ledger.
 | J — testes, observabilidade e roll-out | F88–F100 | 13 | 0 | 0 | 5 | 0 | 3 | 5 (3 externos, 1 observação, 1 aceite humano) |
 
 Leitura honesta: **o bloco A é o mais forte** (saneamento do que já estava no ar) e mesmo ele carrega
-5 itens em regressão ou falha. **Os blocos I e J são o ponto fraco**: 18 dos 31 itens de tela, teste
+4 regressões + 1 revalidação. **Os blocos I e J são o ponto fraco**: 12 dos 31 itens de tela, teste
 e roll-out seguem sem nada no repositório.
 
 ## 4. Checkboxes do plano contra o ledger
@@ -122,7 +122,7 @@ leva.
 2. O que realmente falta não é só teste: há **5 defeitos validados com falha** e **5 regressões
    ativas** dentro do que já era considerado pronto (blocos A, D, E e F). Isso precede qualquer
    trabalho de tela.
-3. Os blocos I e J são o grosso do que nunca começou.
+3. Os blocos I e J concentram 12 dos 31 itens de tela, teste e roll-out que nunca começaram.
 4. O encerramento documental exigido pelo item F100 — handoff, esta retrospectiva e a decisão final
    sobre a flag — existe a partir de 08/10 e fica preso por contrato
    (`tests/contracts/multiplix-handoff-f100.contract.test.ts`), que reprova se as contagens

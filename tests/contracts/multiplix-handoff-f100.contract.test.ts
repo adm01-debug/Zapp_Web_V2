@@ -66,6 +66,35 @@ function arquivosDeCodigo(dir: string): string[] {
   return achados;
 }
 
+
+type ResumoBloco = {
+  itens: number;
+  falhaRegressao: number;
+  naoImplementado: number;
+  externoOutros: number;
+};
+
+function somaNumeros(celula: string): number {
+  return [...celula.matchAll(/\d+/g)].reduce((soma, match) => soma + Number(match[0]), 0);
+}
+
+function resumoBlocoDaTabela(md: string, bloco: string): ResumoBloco {
+  const linha = md.split('\n').find((item) => item.startsWith(`| ${bloco} —`));
+  if (!linha) throw new Error(`bloco ${bloco} não encontrado na tabela da retro`);
+
+  const colunas = linha
+    .split('|')
+    .map((coluna) => coluna.trim())
+    .filter(Boolean);
+
+  return {
+    itens: somaNumeros(colunas[2]),
+    falhaRegressao: somaNumeros(colunas[6]),
+    naoImplementado: somaNumeros(colunas[7]),
+    externoOutros: somaNumeros(colunas[8]),
+  };
+}
+
 describe('F100 — encerramento documental do Multiplix', () => {
   const handoff = read(HANDOFF);
   const retro = read(RETRO);
@@ -96,6 +125,32 @@ describe('F100 — encerramento documental do Multiplix', () => {
       'docs/multiplix/PLANO_FINALIZACAO_MULTIPLIX_100_ETAPAS_2026-09-29.md',
     );
     expect(retro, 'a retro precisa declarar o ledger de reconciliação').toContain(LEDGER);
+  });
+
+  it('a leitura honesta não contradiz a tabela bloco a bloco', () => {
+    const blocoA = resumoBlocoDaTabela(retro, 'A');
+    const blocoI = resumoBlocoDaTabela(retro, 'I');
+    const blocoJ = resumoBlocoDaTabela(retro, 'J');
+    const totalTelaTesteRollout = blocoI.itens + blocoJ.itens;
+    const naoImplementadosTelaTesteRollout = blocoI.naoImplementado + blocoJ.naoImplementado;
+
+    expect(blocoA.falhaRegressao, 'a tabela do bloco A declara 4 regressões/falhas').toBe(4);
+    expect(blocoA.externoOutros, 'a tabela do bloco A declara 1 revalidação').toBe(1);
+    expect(totalTelaTesteRollout, 'I + J somam 31 itens de tela, teste e roll-out').toBe(31);
+    expect(naoImplementadosTelaTesteRollout, 'I + J somam 12 itens não implementados').toBe(12);
+
+    expect(retro, 'a prosa precisa separar regressões/falhas de revalidação no bloco A').toMatch(
+      /4 regress[õo]es? \+ 1 revalida[çc][ãa]o/i,
+    );
+    expect(retro, 'a prosa precisa usar a soma de não implementados dos blocos I e J').toContain(
+      `${naoImplementadosTelaTesteRollout} dos ${totalTelaTesteRollout} itens de tela, teste`,
+    );
+    expect(retro, '5 incluiria indevidamente F18 como falha/regressão').not.toMatch(
+      /5 itens em regress[ãa]o ou falha/i,
+    );
+    expect(retro, '18 é o total do bloco I, não a soma de não implementados de I + J').not.toMatch(
+      /18 dos 31 itens de tela, teste/i,
+    );
   });
 
   it('as contagens da retro são espelho fiel do ledger oficial', () => {
