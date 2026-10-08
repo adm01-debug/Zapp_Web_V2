@@ -21,6 +21,21 @@ const DEBOUNCE_MS = 500;
 const IDLE: UnreadEmailCount = { count: 0, status: 'ok' };
 
 /**
+ * Em Vitest, testes de layout que montam a Sidebar real não devem abrir WebSocket
+ * externo do Supabase (jsdom/undici mistura classes `Event` e derruba a suíte).
+ * O teste deste hook mocka o cliente Supabase; nesse caso a consulta e o realtime
+ * continuam exercitados normalmente. Em produção/desenvolvimento real, nada muda.
+ */
+function canTouchSupabaseClient() {
+  if (import.meta.env.MODE !== 'test') return true;
+  return isVitestMock(supabase.from) || isVitestMock(supabase.channel);
+}
+
+function isVitestMock(value: unknown) {
+  return typeof value === 'function' && 'mock' in value;
+}
+
+/**
  * Conta as CONVERSAS não lidas (`email_threads.is_unread = true`) de todas as
  * contas do usuário que o RLS deixa ver. Mesma definição do contador do módulo de
  * E-mail (`useGmail`), mas sem depender dele e sem carregar a lista: uma consulta
@@ -31,10 +46,11 @@ const IDLE: UnreadEmailCount = { count: 0, status: 'ok' };
  * lateral não quebrar nem mostrar selo errado.
  */
 export function useUnreadEmailCount(enabled = true): UnreadEmailCount {
+  const canRun = enabled && canTouchSupabaseClient();
   const [snapshot, setSnapshot] = useState<UnreadEmailCount>({ count: 0, status: 'loading' });
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!canRun) return;
 
     let cancelled = false;
     let debounce: ReturnType<typeof setTimeout> | undefined;
@@ -73,7 +89,7 @@ export function useUnreadEmailCount(enabled = true): UnreadEmailCount {
       if (debounce) clearTimeout(debounce);
       void supabase.removeChannel(channel);
     };
-  }, [enabled]);
+  }, [canRun]);
 
-  return useMemo(() => (enabled ? snapshot : IDLE), [enabled, snapshot]);
+  return useMemo(() => (canRun ? snapshot : IDLE), [canRun, snapshot]);
 }
