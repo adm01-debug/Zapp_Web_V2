@@ -36,18 +36,25 @@ export interface RecommendedProduct extends CatalogProductRow {
  * As demais restrições do aceite (quantidade mínima, técnica, orçamento e
  * prazo) não têm fonte autorizada no catálogo; não são afirmadas aqui em vez de
  * inventadas.
+ *
+ * SL-217 (refazer 1): o critério de disponibilidade é aplicado ANTES da escolha
+ * entre "casa com o interesse" e "catálogo recente". Antes ele rodava depois, e
+ * um match esgotado ocupava as vagas da lista: com todos os produtos da
+ * categoria do contato zerados, o filtro final esvaziava o resultado em vez de
+ * cair para os recentes disponíveis (regressão em relação ao comportamento
+ * anterior).
  */
 export function selectRecommendableProducts(
   all: CatalogProductRow[],
   interesses: string[],
 ): RecommendedProduct[] {
   const lowerInteresses = interesses.map((i) => i.toLowerCase());
+  const recomendaveis = all.filter((p) => p.stock_quantity == null || p.stock_quantity > 0);
   const matching = lowerInteresses.length
-    ? all.filter((p) => p.category && lowerInteresses.some((i) => p.category!.toLowerCase().includes(i)))
+    ? recomendaveis.filter((p) => p.category && lowerInteresses.some((i) => p.category!.toLowerCase().includes(i)))
     : [];
-  const ordered = matching.length ? matching : all;
+  const ordered = matching.length ? matching : recomendaveis;
   return ordered
-    .filter((p) => p.stock_quantity == null || p.stock_quantity > 0)
     .slice(0, 3)
     .map((p) => ({
       ...p,

@@ -105,4 +105,44 @@ describe('useRecommendedProducts — recomendar com restrições reais (IA-152)'
 
     expect(produtos.map((p) => p.id)).toEqual(['p1', 'p3']);
   });
+
+  // SL-217 (refazer 1). Antes o filtro de estoque rodava DEPOIS de escolher entre
+  // "casa com o interesse" e "catálogo recente": com toda a categoria do contato
+  // esgotada, o match ocupava as vagas, o filtro esvaziava tudo e o atendente
+  // recebia lista vazia em vez dos recentes disponíveis (que a versão anterior
+  // mostrava). Aqui o único item da categoria pedida está esgotado.
+  it('com toda a categoria pedida esgotada, cai para o catálogo recente disponível em vez de devolver lista vazia', async () => {
+    h.tables = {
+      products: {
+        rows: [
+          { id: 'e1', name: 'Caneca branca', price: 18.5, currency: 'BRL', image_url: null, category: 'Canecas', stock_quantity: 0, is_active: true },
+          { id: 'e2', name: 'Caneca esmaltada', price: 22, currency: 'BRL', image_url: null, category: 'Canecas', stock_quantity: 0, is_active: true },
+          { id: 'd1', name: 'Mochila executiva', price: 89, currency: 'BRL', image_url: null, category: 'Mochilas', stock_quantity: 7, is_active: true },
+        ],
+        error: null,
+      },
+    };
+
+    const produtos = await renderProducts(['canecas']);
+
+    expect(produtos.map((p) => p.id)).toEqual(['d1']);
+    expect(produtos).not.toHaveLength(0);
+  });
+
+  it('match esgotado não "rouba" a vaga: o item disponível da categoria pedida prevalece sobre o recente de outra categoria', async () => {
+    h.tables = {
+      products: {
+        rows: [
+          { id: 'e1', name: 'Caneca branca', price: 18.5, currency: 'BRL', image_url: null, category: 'Canecas', stock_quantity: 0, is_active: true },
+          { id: 'd1', name: 'Mochila executiva', price: 89, currency: 'BRL', image_url: null, category: 'Mochilas', stock_quantity: 7, is_active: true },
+          { id: 'p1', name: 'Caneca térmica', price: 31, currency: 'BRL', image_url: null, category: 'Canecas', stock_quantity: 4, is_active: true },
+        ],
+        error: null,
+      },
+    };
+
+    const produtos = await renderProducts(['canecas']);
+
+    expect(produtos.map((p) => p.id)).toEqual(['p1']);
+  });
 });
