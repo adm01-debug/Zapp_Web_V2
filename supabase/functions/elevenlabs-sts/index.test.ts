@@ -21,8 +21,6 @@ import {
   MAX_STS_AUDIO_BYTES,
   sniffStsAudioFormat,
   validateStsUpload,
-
-
 } from "./index.ts";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -119,8 +117,12 @@ function oggBytes(size = 64): Uint8Array<ArrayBuffer> {
   return bytes;
 }
 
-function stsRequest(form: FormData, withAuth = true): Request {
-  const headers: Record<string, string> = {};
+function stsRequest(
+  form: FormData,
+  withAuth = true,
+  extraHeaders: Record<string, string> = {},
+): Request {
+  const headers: Record<string, string> = { ...extraHeaders };
   if (withAuth) headers.Authorization = "Bearer token-de-teste";
   return new Request("https://stub.supabase.co/functions/v1/elevenlabs-sts", {
     method: "POST",
@@ -159,12 +161,16 @@ Deno.test("IA-122: content-length acima do teto -> 413 ANTES de ler o corpo e se
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_OK);
     try {
-      // Corpo REALMENTE acima do teto: o `content-length` do multipart estoura o
-      // limite, então a recusa tem de acontecer antes de `req.formData()`.
-      const grande = new Uint8Array(new ArrayBuffer(MAX_STS_AUDIO_BYTES + 1));
-      grande.set([0x4f, 0x67, 0x67, 0x53], 0); // "OggS"
+      // `new Request(url, { body: FormData })` NÃO gera `content-length`, então o
+      // teste o envia explicitamente: corpo pequeno e válido + cabeçalho anunciando
+      // acima do teto. O 413 prova a fronteira do cabeçalho: sem esse bloco no
+      // handler, este corpo passaria em `validateStsUpload` e sairia 200.
       const res = await handleElevenLabsSts(
-        stsRequest(formFor(new File([grande], "audio.ogg", { type: "audio/ogg" }))),
+        stsRequest(
+          formFor(new File([oggBytes()], "audio.ogg", { type: "audio/ogg" })),
+          true,
+          { "content-length": String(MAX_STS_AUDIO_BYTES + 1) },
+        ),
       );
 
       assert(res.status === 413, `esperado 413, veio ${res.status}`);
