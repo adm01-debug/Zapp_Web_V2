@@ -580,7 +580,7 @@ async function julgar(
   }
 
   const medidas = await lacunasMedidas(page);
-  return classificar(fatia, medidas, respostasJustificadas(trafego.ruido, medidas));
+  return classificar(fatia, medidas, respostasJustificadas(trafego.ruido, medidas), trafego.ruido);
 }
 
 /** URL da ocorrência: do próprio texto (resposta) ou da localização da mensagem (console). */
@@ -616,6 +616,8 @@ function classificar(
   fatia: Ocorrencia[],
   medidas: MedidaResposta[],
   justificadasDaSessao: Set<string>,
+  /** lista COMPLETA da sessão: é nela que a sombra procura a resposta que a precedeu */
+  todas: Ocorrencia[] = fatia,
 ): { reprovam: Ocorrencia[]; lacunas: Ocorrencia[]; defeitos: Ocorrencia[] } {
   const lacunas: Ocorrencia[] = [];
   const defeitos: Ocorrencia[] = [];
@@ -648,7 +650,7 @@ function classificar(
     // texto. Só escapa a sombra do MESMO caminho de função com o MESMO status de uma
     // resposta já justificada e medida; console.error de outra URL, sem URL, ou de um
     // status que aquele caminho não produziu REPROVA.
-    const chave = ocorrencia.tipo === 'console' ? chaveDaSombra(ocorrencia) : undefined;
+    const chave = ocorrencia.tipo === 'console' ? chaveDaSombra(ocorrencia, todas) : undefined;
     if (chave && justificadas.has(chave)) {
       ocorrencia.tolerada = {
         origem: 'lacuna',
@@ -673,15 +675,38 @@ function classificar(
 }
 
 /**
- * Chave `caminho EXATO da função#status` da sombra de console, montada com a URL da
- * própria mensagem (a que o navegador aponta em `msg.location().url`). Sem URL, sem
- * status legível, ou fora de `/functions/v1/` não há chave — e aí o console.error REPROVA.
+ * Chave `caminho EXATO da função#status` da sombra de console.
+ *
+ * O console.error de recurso ("Failed to load resource ... the server responded with a
+ * status of N") NÃO traz a URL no texto, e a localização da mensagem aponta o DOCUMENTO
+ * (medido na rodada local de 08/10: a sombra do 500 de `gmail-oauth` caiu na tela de
+ * Contatos). Então a URL vem da RESPOSTA que produziu a sombra — o evento de resposta
+ * imediatamente anterior, na mesma sessão, com aquele status (o `page.on('response')`
+ * registra a URL real). Sem resposta anterior com esse status, ou se ela não for de uma
+ * função de ponta, não há sombra: REPROVA.
  */
-function chaveDaSombra(ocorrencia: Ocorrencia): string | undefined {
+function chaveDaSombra(ocorrencia: Ocorrencia, todas: Ocorrencia[]): string | undefined {
   const status = statusDaOcorrencia(ocorrencia.texto);
-  const url = ocorrencia.url;
-  if (!status || !url || !url.includes('/functions/v1/')) return undefined;
-  return `${caminhoDaFuncao(url.split('?')[0])}#${status}`;
+  if (!status) return undefined;
+
+  // 1) localização da mensagem, quando o navegador aponta a própria função de ponta.
+  const daLocalizacao = ocorrencia.url;
+  if (daLocalizacao?.includes('/functions/v1/')) {
+    return `${caminhoDaFuncao(daLocalizacao.split('?')[0])}#${status}`;
+  }
+
+  // 2) a resposta medida que precede a sombra nesta sessão.
+  const indice = todas.indexOf(ocorrencia);
+  if (indice < 0) return undefined;
+  for (let i = indice - 1; i >= 0; i -= 1) {
+    const anterior = todas[i];
+    if (anterior.tipo !== 'resposta') continue;
+    if (statusDaOcorrencia(anterior.texto) !== status) continue;
+    const url = urlDaOcorrencia(anterior);
+    if (!url.includes('/functions/v1/')) return undefined;
+    return `${caminhoDaFuncao(url)}#${status}`;
+  }
+  return undefined;
 }
 
 /** Linha de relatório por ocorrência, com o módulo onde ela apareceu. */
@@ -1355,6 +1380,28 @@ test.describe('Guarda da varredura: ruído novo REPROVA', () => {
     expect(resumir(reprovam)).toEqual([]);
     expect(lacunas).toHaveLength(1);
     expect(lacunas[0].tolerada?.motivo, 'a sombra não aponta o par exato que a justificou').toContain('#503');
+  });
+
+  test('sombra sem URL na mensagem só casa com a resposta MEDIDA que a precede', () => {
+    const justificadas = new Set([`${caminhoDaFuncao(SIP_URL)}#503`]);
+    const resposta = respostaSintetica(503, SIP_URL);
+    const sombra = consoleSintetico(
+      'Failed to load resource: the server responded with a status of 503 (Service Unavailable)',
+    );
+
+    const comResposta = classificar(
+      [resposta, sombra],
+      [medidaSintetica(SIP_URL, 503, CORPO_SIP)],
+      new Set(justificadas),
+    );
+    expect(resumir(comResposta.reprovam)).toEqual([]);
+    expect(comResposta.lacunas).toHaveLength(2);
+
+    const sozinha = classificar([sombra], [], new Set(justificadas));
+    expect(
+      resumir(sozinha.reprovam),
+      'sombra sem resposta medida na sessão passou pela varredura',
+    ).toHaveLength(1);
   });
 
   test('par de tags aninhadas FORA da lista REPROVA; o da lista vira defeito com fixme', () => {
