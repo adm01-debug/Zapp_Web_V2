@@ -471,6 +471,15 @@ interface Trafego {
   canceladas: { metodo: string; url: string; motivo: string }[];
 }
 
+/**
+ * Texto de uma ocorrência de RESPOSTA, exatamente como o relatório e o julgamento o
+ * leem (`<status> <método> <url>`). A varredura e o bloco de guarda usam ESTA função —
+ * se o formato mudar, os testes de guarda caem junto, em vez de conferir uma cópia.
+ */
+function textoDaResposta(status: number, metodo: string, url: string): string {
+  return `${status} ${metodo} ${url}`;
+}
+
 function observar(page: Page): Trafego {
   const trafego: Trafego = { ruido: [], responderam: new Set(), canceladas: [] };
 
@@ -496,7 +505,7 @@ function observar(page: Page): Trafego {
     }
     trafego.ruido.push({
       tipo: 'resposta',
-      texto: `${response.status()} ${response.request().method()} ${response.url()}`,
+      texto: textoDaResposta(response.status(), response.request().method(), response.url()),
     });
   });
   page.on('requestfailed', (request) => {
@@ -1292,7 +1301,9 @@ test.describe('Navegação por todos os módulos (celular 390x844)', () => {
 /* -------------------------------------------------------------------------- */
 
 function respostaSintetica(status: number, url: string): Ocorrencia {
-  return { tipo: 'resposta', texto: `${status} GET ${url}` };
+  // usa o MESMO formatador da varredura (textoDaResposta): se o formato do ruído mudar
+  // no código de produção, os testes de guarda caem junto em vez de conferir uma cópia.
+  return { tipo: 'resposta', texto: textoDaResposta(status, 'GET', url) };
 }
 
 function consoleSintetico(texto: string, url?: string): Ocorrencia {
