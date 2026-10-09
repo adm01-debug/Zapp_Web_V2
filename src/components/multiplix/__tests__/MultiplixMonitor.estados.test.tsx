@@ -55,6 +55,10 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', async () => {
     useMultiplixDispatch: () => ({ ...h.dispatchQuery, refetch: h.refetch }),
     useMultiplixRecipients: () => h.recipientsQuery,
     useMultiplixDispatchAction: () => ({ mutateAsync: vi.fn(), isPending: false }),
+    // TL-050/F49 (rebase sobre dia/2026-10-09): o monitor passou a chamar também
+    // `useConfirmMultiplixDispatch` (revalidação antes de confirmar) — sem este
+    // dublê o `vi.mock` devolvia `undefined` e o componente quebrava ao montar.
+    useConfirmMultiplixDispatch: () => ({ mutateAsync: vi.fn(), isPending: false }),
     fetchMultiplixRecipientsTotal: () => h.skippedCountError
       ? Promise.reject(new Error('recipients.list nao devolveu total'))
       : Promise.resolve(0),

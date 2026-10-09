@@ -208,7 +208,9 @@ export function MultiplixMonitor({ dispatchId, onBack }: Props) {
 
   if (!dispatch) {
     return (
-      <div role="status" className="space-y-4 animate-pulse">
+      // motion-safe: o pulso do placeholder so anima com movimento permitido
+      // (`prefers-reduced-motion` desliga) — regra de efeito sutil do projeto.
+      <div role="status" className="space-y-4 motion-safe:animate-pulse">
         <span className="sr-only">Carregando disparo…</span>
         {Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-24 bg-muted rounded-2xl" />)}
       </div>
