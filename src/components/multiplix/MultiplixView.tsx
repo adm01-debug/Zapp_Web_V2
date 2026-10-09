@@ -89,6 +89,8 @@ export default function MultiplixView() {
   // lastPageFull && (count.data === undefined || rows.length < count.data).
   const [lastPageFull, setLastPageFull] = useState(false);
   const [loadingAll, setLoadingAll] = useState(false);
+  const searchVersionRef = useRef(0);
+  const submittedFiltersRef = useRef<MultiplixSearchFilters>({});
   const dispatches = useMultiplixDispatchesList();
   const selectableRows = rows.slice(0, POLICY_MAX_IDS);
 
@@ -130,6 +132,10 @@ export default function MultiplixView() {
   }), [role, ramo, uf, term]);
 
   const runSearch = () => {
+    if (loadingAll) return;
+    const searchVersion = searchVersionRef.current + 1;
+    searchVersionRef.current = searchVersion;
+    submittedFiltersRef.current = filters;
     setSelected(new Set());
     setPage(0);
     setSubmittedFilters(filters);
@@ -146,7 +152,12 @@ export default function MultiplixView() {
     // clique pede page 1 pulando page 0 para sempre.
     setLastPageFull(false);
     count.mutate(filters);
-    search.mutate({ ...filters, page: 0, page_size: PAGE_SIZE }, { onSuccess: (data) => { setRows(data); setHasSearched(true); setLastPageFull(data.length === PAGE_SIZE); } });
+    search.mutate({ ...filters, page: 0, page_size: PAGE_SIZE }, { onSuccess: (data) => {
+      if (searchVersion !== searchVersionRef.current) return;
+      setRows(data);
+      setHasSearched(true);
+      setLastPageFull(data.length === PAGE_SIZE);
+    } });
   };
 
   // P1+P2 fix (Codex, review da PR #958):
@@ -159,10 +170,17 @@ export default function MultiplixView() {
   // Fix: usa 'submittedFilters' (travado no Buscar) e so avanca 'page' dentro
   // do onSuccess.
   const loadMore = () => {
+    if (loadingAll) return;
     const nextPage = page + 1;
+    const searchVersion = searchVersionRef.current;
     search.mutate(
       { ...submittedFilters, page: nextPage, page_size: PAGE_SIZE },
-      { onSuccess: (data) => { setPage(nextPage); setRows((prev) => [...prev, ...data]); setLastPageFull(data.length === PAGE_SIZE); } },
+      { onSuccess: (data) => {
+        if (searchVersion !== searchVersionRef.current) return;
+        setPage(nextPage);
+        setRows((prev) => [...prev, ...data]);
+        setLastPageFull(data.length === PAGE_SIZE);
+      } },
     );
   };
 
@@ -187,6 +205,9 @@ export default function MultiplixView() {
   const toggleAllVisible = () => {
     const allSelected = selectableRows.length > 0 && selectableRows.every((r) => selected.has(r.company_id));
     if (allSelected) { setSelected(new Set()); return; }
+    if (rows.length > POLICY_MAX_IDS) {
+      toast.error(`O servidor aceita no máximo ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Foram selecionadas as primeiras ${fmtInt(POLICY_MAX_IDS)} linhas carregadas — refine o filtro para pegar o restante.`);
+    }
     setSelected(new Set(selectableRows.map((r) => r.company_id)));
   };
 
@@ -201,9 +222,8 @@ export default function MultiplixView() {
     if (total === undefined || loadingAll) return;
     const target = Math.min(total, POLICY_MAX_IDS);
     if (target > 0 && selected.size >= target) { setSelected(new Set()); return; }
-    if (total > POLICY_MAX_IDS) {
-      toast.error(`O servidor aceita no máximo ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Foram selecionadas as primeiras ${fmtInt(POLICY_MAX_IDS)} — refine o filtro para pegar o restante.`);
-    }
+    const searchVersion = searchVersionRef.current;
+    const filtersSnapshot = submittedFiltersRef.current;
     setLoadingAll(true);
     try {
       const collected: MultiplixAudienceRow[] = [];
@@ -211,7 +231,7 @@ export default function MultiplixView() {
       // cheias para sempre (dado mudando entre chamadas) o laco termina de
       // qualquer forma.
       for (let p = 0; p < SELECT_ALL_MAX_PAGES && collected.length < target; p += 1) {
-        const data = await search.mutateAsync({ ...submittedFilters, page: p, page_size: SERVER_PAGE_MAX });
+        const data = await search.mutateAsync({ ...filtersSnapshot, page: p, page_size: SERVER_PAGE_MAX });
         if (data.length === 0) break;
         collected.push(...data);
         if (data.length < SERVER_PAGE_MAX) break;
@@ -224,6 +244,7 @@ export default function MultiplixView() {
         unique.push(r);
         if (unique.length >= target) break;
       }
+      if (searchVersion !== searchVersionRef.current || filtersSnapshot !== submittedFiltersRef.current) return;
       setRows(unique);
       setHasSearched(true);
       // A lista ficou completa: nao ha proxima pagina a pedir com o tamanho de
@@ -231,6 +252,9 @@ export default function MultiplixView() {
       setPage(0);
       setLastPageFull(false);
       setSelected(new Set(unique.map((r) => r.company_id)));
+      if (total > POLICY_MAX_IDS) {
+        toast.error(`O servidor aceita no máximo ${fmtInt(POLICY_MAX_IDS)} empresas por disparo. Foram selecionadas as primeiras ${fmtInt(unique.length)} — refine o filtro para pegar o restante.`);
+      }
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Erro ao carregar todos os resultados do filtro');
     } finally {
@@ -328,7 +352,7 @@ export default function MultiplixView() {
           <Input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Nome da empresa..." />
         </div>
 
-        <Button onClick={runSearch} disabled={search.isPending || count.isPending}>
+        <Button onClick={runSearch} disabled={search.isPending || count.isPending || loadingAll}>
           {search.isPending || count.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
           Buscar
         </Button>
@@ -444,7 +468,7 @@ export default function MultiplixView() {
               (count.data === undefined || rows.length < count.data). */}
           {(rows.length > 0 || !search.isError) && lastPageFull && (count.data === undefined || rows.length < count.data) && (
             <div className="flex justify-center border-t border-[--zapp-border] p-3">
-              <Button variant="outline" size="sm" onClick={loadMore} disabled={search.isPending}>
+              <Button variant="outline" size="sm" onClick={loadMore} disabled={search.isPending || loadingAll}>
                 {search.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {count.data !== undefined
                   ? `Carregar mais (${count.data - rows.length} restante${count.data - rows.length === 1 ? '' : 's'})`

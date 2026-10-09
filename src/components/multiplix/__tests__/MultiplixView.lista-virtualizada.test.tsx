@@ -32,6 +32,7 @@ interface Row {
 const state = vi.hoisted(() => ({
   server: [] as unknown[],
   serverCount: undefined as number | undefined,
+  declaredCount: undefined as number | undefined,
   virtualizerOptions: [] as Array<{ count: number; estimateSize: (i: number) => number }>,
   composerProps: [] as Array<{ selectedCompanyIds: string[] }>,
 }));
@@ -65,7 +66,7 @@ vi.mock('@/hooks/integrations/useMultiplixAudience', () => ({
   useMultiplixCount: () => ({
     // O `count` (F47) é quem sabe o N do servidor; o front nunca deriva o total
     // das linhas carregadas.
-    mutate: () => { state.serverCount = state.server.length; },
+    mutate: () => { state.serverCount = state.declaredCount ?? state.server.length; },
     isPending: false,
     data: state.serverCount,
   }),
@@ -90,6 +91,7 @@ vi.mock('@/components/multiplix/MultiplixComposerDialog', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }));
 
+import { toast } from 'sonner';
 import MultiplixView from '@/components/multiplix/MultiplixView';
 
 function makeRow(i: number): Row {
@@ -129,10 +131,12 @@ function lastComposerProps() {
 beforeEach(() => {
   state.server = [];
   state.serverCount = undefined;
+  state.declaredCount = undefined;
   state.virtualizerOptions = [];
   state.composerProps = [];
   searchMock.mutate.mockReset();
   searchMock.mutateAsync.mockReset();
+  vi.mocked(toast.error).mockClear();
   searchMock.mutate.mockImplementation(
     (filters: { page?: number; page_size?: number }, opts?: { onSuccess?: (d: Row[]) => void }) =>
       opts?.onSuccess?.(slicePage(filters)),
@@ -165,6 +169,68 @@ describe('MultiplixView — F74 lista virtualizada e "Selecionar todos os N resu
     const spacer = document.querySelector('tbody tr[aria-hidden="true"]');
     expect(spacer).not.toBeNull();
     expect((spacer as HTMLTableRowElement).querySelector('td')?.style.height).toBe(`${(5000 - WINDOW) * size}px`);
+  });
+
+
+
+  it('avisa quando selecionar linhas carregadas trunca no teto de política', async () => {
+    state.server = Array.from({ length: 10001 }, (_, i) => makeRow(i));
+    state.declaredCount = 10001;
+    searchMock.mutate.mockImplementationOnce(
+      (_filters: { page?: number; page_size?: number }, opts?: { onSuccess?: (d: Row[]) => void }) =>
+        opts?.onSuccess?.(state.server as Row[]),
+    );
+
+    render(<MultiplixView />);
+    startSearch();
+
+    fireEvent.click(await screen.findByRole('checkbox', { name: /Selecionar todas as empresas visíveis/ }));
+
+    await waitFor(() => expect(lastComposerProps()?.selectedCompanyIds).toHaveLength(10000));
+    expect(vi.mocked(toast.error)).toHaveBeenCalledWith(expect.stringContaining('primeiras 10.000'));
+  });
+
+  it('só avisa o limite de selecionar todos depois do sucesso e com o total real selecionado', async () => {
+    state.server = Array.from({ length: 3 }, (_, i) => makeRow(i));
+    state.declaredCount = 10001;
+    let releaseFirstPage!: (rows: Row[]) => void;
+    const firstPage = new Promise<Row[]>((resolve) => { releaseFirstPage = resolve; });
+    searchMock.mutateAsync.mockImplementationOnce(() => firstPage);
+
+    render(<MultiplixView />);
+    startSearch();
+
+    fireEvent.click(await screen.findByRole('button', { name: /Selecionar todos os 10\.001 resultados/ }));
+
+    expect(vi.mocked(toast.error)).not.toHaveBeenCalled();
+    releaseFirstPage(state.server as Row[]);
+
+    await waitFor(() => expect(lastComposerProps()?.selectedCompanyIds).toHaveLength(3));
+    expect(vi.mocked(toast.error)).toHaveBeenCalledWith(expect.stringContaining('primeiras 3'));
+    expect(vi.mocked(toast.error)).not.toHaveBeenCalledWith(expect.stringContaining('primeiras 10.000'));
+  });
+
+  it('bloqueia Buscar e Carregar mais enquanto seleciona todos para não misturar filtros', async () => {
+    state.server = Array.from({ length: 300 }, (_, i) => makeRow(i));
+    let releaseFirstPage!: (rows: Row[]) => void;
+    const firstPage = new Promise<Row[]>((resolve) => { releaseFirstPage = resolve; });
+    searchMock.mutateAsync.mockImplementationOnce(() => firstPage);
+
+    render(<MultiplixView />);
+    startSearch();
+
+    const selectAll = await screen.findByRole('button', { name: /Selecionar todos os 300 resultados/ });
+    const loadMore = await screen.findByRole('button', { name: /Carregar mais \(250 restantes\)/ });
+    fireEvent.click(selectAll);
+
+    expect(await screen.findByRole('button', { name: /Buscar/ })).toBeDisabled();
+    expect(loadMore).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: /Buscar/ }));
+    fireEvent.click(loadMore);
+    expect(searchMock.mutate).toHaveBeenCalledTimes(1);
+
+    releaseFirstPage(slicePage({ page: 0, page_size: SERVER_PAGE_MAX }));
+    await waitFor(() => expect(lastComposerProps()?.selectedCompanyIds).toHaveLength(300));
   });
 
   it('usa o N do servidor (count) e materializa a seleção paginando o servidor', async () => {
