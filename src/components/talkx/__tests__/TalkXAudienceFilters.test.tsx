@@ -15,7 +15,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
-import { emptyRules, RULE_FIELDS, type SegmentRules } from '@/hooks/integrations/useTalkXSegments';
+import { emptyRules, RULE_FIELDS, type SegmentRule, type SegmentRules } from '@/hooks/integrations/useTalkXSegments';
 import { TalkXAudienceFilters, type AudienceFilterOptions } from '../TalkXAudienceFilters';
 
 // O gatilho do Select (Radix) chama `hasPointerCapture` no pointerdown que o abre
@@ -42,8 +42,8 @@ function ultimasRegras(): SegmentRules {
   return enviadas[enviadas.length - 1];
 }
 
-function Harness({ options = OPCOES }: { options?: AudienceFilterOptions }) {
-  const [rules, setRules] = useState<SegmentRules>(() => emptyRules());
+function Harness({ options = OPCOES, inicial }: { options?: AudienceFilterOptions; inicial?: SegmentRules }) {
+  const [rules, setRules] = useState<SegmentRules>(() => inicial ?? emptyRules());
   const aplicar = (next: SegmentRules) => { enviadas.push(next); setRules(next); };
   return <TalkXAudienceFilters rules={rules} onChange={aplicar} options={options} onClear={limpezasExtras} />;
 }
@@ -63,6 +63,16 @@ function regrasDoCampo(field: string) {
 function textoDaRegra(field: string) {
   return regrasDoCampo(field).map((rule) => `${rule.field} ${rule.op} ${rule.value}`);
 }
+
+/** Regras de cada grupo, como texto, na última entrega ao consumidor. */
+function textoPorGrupo() {
+  return ultimasRegras().groups.map((group) => group.rules.map((rule) => `${rule.field} ${rule.op} ${rule.value}`));
+}
+
+let seq = 0;
+const regra = (field: SegmentRule['field'], op: SegmentRule['op'], value: string): SegmentRule => ({
+  id: `r${++seq}`, field, op, value,
+});
 
 beforeEach(() => {
   enviadas.length = 0;
@@ -163,5 +173,134 @@ describe('X126 · os 7 filtros de audiência (mock 08)', () => {
   it('"Limpar filtros" fica desabilitado sem filtro ativo', () => {
     render(<Harness />);
     expect((screen.getByRole('button', { name: 'Limpar filtros' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe('X126 · regras que os 7 controles não mostram (recusa de 09/10)', () => {
+  it('rascunho com regra date/number, outro operador e 2º grupo: tudo aparece em "Outras regras" e sai uma a uma', () => {
+    const inicial: SegmentRules = {
+      groups: [
+        {
+          id: 'g1', match: 'and', rules: [
+            regra('tags', 'contains', 'VIP'),
+            regra('updated_at', 'in_last_days', '30'),
+            regra('lead_score', 'gt', '50'),
+            regra('company', 'contains', 'acme'),
+          ],
+        },
+        { id: 'g2', match: 'or', rules: [regra('state', 'eq', 'RJ'), regra('city', 'eq', 'Niterói')] },
+      ],
+    };
+    render(<Harness inicial={inicial} />);
+
+    // A regra do controle continua no controle...
+    expect((screen.getByRole('checkbox', { name: 'VIP' }) as HTMLButtonElement).getAttribute('data-state')).toBe('checked');
+
+    // ...e as que ele não mostra ficam à vista, com o grupo e o E/OU de cada um.
+    const outras = within(screen.getByRole('group', { name: 'Outras regras' }));
+    expect(outras.getByText('Grupo 1 (o dos filtros acima) · todas as regras (E)')).toBeTruthy();
+    expect(outras.getByText('Grupo 2 · qualquer regra (OU)')).toBeTruthy();
+    expect(outras.getByText('Última interação · nos últimos (dias) · 30')).toBeTruthy();
+    expect(outras.getByText('Lead score · maior que · 50')).toBeTruthy();
+    expect(outras.getByText('Empresa · contém · acme')).toBeTruthy();
+    expect(outras.getByText('UF · é igual a · RJ')).toBeTruthy();
+    expect(outras.getByText('Cidade · é igual a · Niterói')).toBeTruthy();
+    expect(outras.queryByText(/Tags · contém · VIP/)).toBeNull();
+
+    // Remover uma tira só ela; as outras seguem como estavam.
+    fireEvent.click(outras.getByRole('button', { name: 'Remover regra Última interação · nos últimos (dias) · 30' }));
+    expect(textoPorGrupo()).toEqual([
+      ['tags contains VIP', 'lead_score gt 50', 'company contains acme'],
+      ['state eq RJ', 'city eq Niterói'],
+    ]);
+
+    // Esvaziar o 2º grupo tira o grupo junto.
+    fireEvent.click(screen.getByRole('button', { name: 'Remover regra UF · é igual a · RJ' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remover regra Cidade · é igual a · Niterói' }));
+    expect(textoPorGrupo()).toEqual([['tags contains VIP', 'lead_score gt 50', 'company contains acme']]);
+  });
+
+  it('1º grupo combinado por OU fica à vista mesmo quando todas as regras são dos controles', () => {
+    render(<Harness inicial={{ groups: [{ id: 'g1', match: 'or', rules: [regra('state', 'eq', 'SP'), regra('city', 'eq', 'Campinas')] }] }} />);
+
+    const outras = within(screen.getByRole('group', { name: 'Outras regras' }));
+    expect(outras.getByText('Grupo 1 (o dos filtros acima) · qualquer regra (OU)')).toBeTruthy();
+  });
+
+  it('sem regra fora dos controles, "Outras regras" não aparece', () => {
+    render(<Harness inicial={{ groups: [{ id: 'g1', match: 'and', rules: [regra('tags', 'contains', 'VIP')] }] }} />);
+    expect(screen.queryByRole('group', { name: 'Outras regras' })).toBeNull();
+  });
+
+  it('UF e Cidade: o valor gravado sai normalizado ("sp" → "SP", sem espaço nas pontas)', () => {
+    render(<Harness />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'UF' }), { target: { value: 'sp' } });
+    expect(textoDaRegra('state')).toEqual(['state eq SP']);
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'UF' }), { target: { value: ' rj ' } });
+    expect(textoDaRegra('state')).toEqual(['state eq RJ']);
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Cidade' }), { target: { value: '  Campinas  ' } });
+    expect(textoDaRegra('city')).toEqual(['city eq Campinas']);
+
+    // O espaço entre palavras não some enquanto a pessoa digita.
+    fireEvent.change(screen.getByRole('textbox', { name: 'Cidade' }), { target: { value: 'São ' } });
+    expect((screen.getByRole('textbox', { name: 'Cidade' }) as HTMLInputElement).value).toBe('São ');
+    expect(textoDaRegra('city')).toEqual(['city eq São']);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Cidade' }), { target: { value: 'São Paulo' } });
+    expect(textoDaRegra('city')).toEqual(['city eq São Paulo']);
+
+    // Só espaço = sem filtro.
+    fireEvent.change(screen.getByRole('textbox', { name: 'Cidade' }), { target: { value: '   ' } });
+    expect(textoDaRegra('city')).toEqual([]);
+  });
+
+  it('o controle lê e grava o MESMO grupo: valor do 2º grupo não aparece no controle e não é apagado por ele', () => {
+    const inicial: SegmentRules = {
+      groups: [
+        { id: 'g1', match: 'and', rules: [] },
+        { id: 'g2', match: 'and', rules: [regra('state', 'eq', 'RJ'), regra('tags', 'contains', 'Lead')] },
+      ],
+    };
+    render(<Harness inicial={inicial} />);
+
+    // O controle mostra só o que ele consegue trocar/limpar (1º grupo)...
+    expect((screen.getByRole('textbox', { name: 'UF' }) as HTMLInputElement).value).toBe('');
+    expect(screen.getByRole('checkbox', { name: 'Lead' }).getAttribute('data-state')).toBe('unchecked');
+    // ...e o valor do 2º grupo fica em "Outras regras".
+    const outras = within(screen.getByRole('group', { name: 'Outras regras' }));
+    expect(outras.getByText('UF · é igual a · RJ')).toBeTruthy();
+    expect(outras.getByText('Tags · contém · Lead')).toBeTruthy();
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'UF' }), { target: { value: 'SP' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Lead' }));
+    expect(textoPorGrupo()).toEqual([
+      ['state eq SP', 'tags contains Lead'],
+      ['state eq RJ', 'tags contains Lead'],
+    ]);
+
+    // Limpar o controle tira a regra dele, sem tocar no 2º grupo.
+    fireEvent.change(screen.getByRole('textbox', { name: 'UF' }), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Lead' }));
+    expect(textoPorGrupo()).toEqual([[], ['state eq RJ', 'tags contains Lead']]);
+  });
+
+  it('trocar a Empresa no controle preserva a regra salva com outro operador ("contém")', () => {
+    render(<Harness inicial={{ groups: [{ id: 'g1', match: 'and', rules: [regra('company', 'contains', 'acme')] }] }} />);
+
+    escolher('Empresa', 'Acme Brindes');
+
+    // A regra "contém" fica com o operador salvo (não vira "eq" calada) e segue à vista.
+    expect(textoDaRegra('company')).toEqual(['company contains acme', 'company eq Acme Brindes']);
+    expect(within(screen.getByRole('group', { name: 'Outras regras' })).getByText('Empresa · contém · acme')).toBeTruthy();
+
+    // Voltar o controle para "Todos" tira só a regra dele.
+    escolher('Empresa', 'Todos');
+    expect(textoDaRegra('company')).toEqual(['company contains acme']);
+  });
+
+  it('valor gravado que não está nas opções da base continua visível no controle', () => {
+    render(<Harness inicial={{ groups: [{ id: 'g1', match: 'and', rules: [regra('tags', 'contains', 'Antiga')] }] }} />);
+    expect(screen.getByRole('checkbox', { name: 'Antiga' }).getAttribute('data-state')).toBe('checked');
   });
 });
