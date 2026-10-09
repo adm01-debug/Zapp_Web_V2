@@ -119,7 +119,7 @@ describe('RouteTransition — preferência de movimento reduzido (R2-INF-037)', 
   it('ligar e desligar "Reduzir Movimento" troca a animação da rota sem recarregar a página', async () => {
     sistemaPedeMovimentoReduzido(false);
     renderRota('/2fa');
-    await waitFor(() => expect(animacoesDaRota()).toHaveLength(1));
+    await waitFor(() => expect(animacoesDaRota()).toEqual([CLASSE_DA_ROTA.replace('motion-safe:', '')]));
 
     await abrirPainelELigarReduzirMovimento();
     await waitFor(() => expect(animacoesDaRota()).toEqual([]));
@@ -129,6 +129,6 @@ describe('RouteTransition — preferência de movimento reduzido (R2-INF-037)', 
     const chave = screen.getByRole('switch', { name: /Reduzir Movimento/i });
     fireEvent.click(chave);
     await waitFor(() => expect(chave).toHaveAttribute('aria-checked', 'false'));
-    await waitFor(() => expect(animacoesDaRota()).toHaveLength(1));
+    await waitFor(() => expect(animacoesDaRota()).toEqual([CLASSE_DA_ROTA.replace('motion-safe:', '')]));
   });
 });

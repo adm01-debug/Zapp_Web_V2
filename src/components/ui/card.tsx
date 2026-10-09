@@ -45,11 +45,12 @@ Card.displayName = "Card";
 
 // MotionCardComponent — o hover/tap que antes vinha do runtime de animação agora é
 // CSS do tema: `motion-safe:` (movimento reduzido não recebe efeito), transição de
-// `transform` com o token `duration-200` e o realce de sombra do token
-// `shadow-glow-primary-sm`. `hoverScale`/`hoverY` continuam sendo respeitados, via
-// variáveis CSS lidas pelas utilidades arbitrárias do Tailwind.
+// `transform` E `box-shadow` (o realce de sombra do token `shadow-glow-primary-sm`
+// também anima, como animava o `whileHover` do runtime) com o token `duration-200`.
+// `hoverScale`/`hoverY` continuam sendo respeitados, via variáveis CSS lidas pelas
+// utilidades arbitrárias do Tailwind.
 const motionCardClasses =
-  "motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:translate-y-[var(--motion-card-y)] motion-safe:hover:scale-[var(--motion-card-scale)] motion-safe:hover:shadow-glow-primary-sm motion-safe:active:scale-[0.99]";
+  "motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:translate-y-[var(--motion-card-y)] motion-safe:hover:scale-[var(--motion-card-scale)] motion-safe:hover:shadow-glow-primary-sm motion-safe:active:scale-[0.99]";
 
 interface MotionCardProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
   hover?: boolean;

@@ -50,6 +50,12 @@ describe('MotionCardComponent — hover/tap em CSS', () => {
     expect(card.className).toContain('motion-safe:hover:translate-y-[var(--motion-card-y)]');
     expect(card.className).toContain('motion-safe:hover:shadow-glow-primary-sm');
     expect(card.className).toContain('motion-safe:active:scale-[0.99]');
+    // A sombra do hover precisa ANIMAR junto do transform: o `whileHover` do runtime
+    // animava os dois (y/scale + boxShadow); só `transition-transform` deixaria o
+    // realce de sombra entrar seco. A transição declarada tem de cobrir box-shadow.
+    expect(card.className).toContain('motion-safe:transition-[transform,box-shadow]');
+    const transicao = card.className.match(/motion-safe:transition-\[[^\]]+\]/)?.[0] ?? '';
+    expect(transicao).toContain('box-shadow');
     // A variante padrão do card animado continua a interativa.
     expect(card.className).toContain('cursor-pointer');
   });
