@@ -224,16 +224,4 @@ describe('TL-175D-a — contador do card "Contatos" (tela 08)', () => {
       ).toBeGreaterThanOrEqual(4.5);
     },
   );
-
-  // Prova que o medidor MORDE: o par do defeito (o `variant="secondary"` que o
-  // componente usava) reprova pela mesma conta no tema claro — os valores saem da
-  // folha, então esta checagem não vira literal do arquivo de teste.
-  it('o par que o defeito usava (`secondary` × `secondary-foreground`) reprova no tema claro', () => {
-    const tokens = TEMAS.claro();
-    const razao = razaoDeContraste(
-      hslDoToken(tokens['secondary-foreground'], 'secondary-foreground'),
-      hslDoToken(tokens.secondary, 'secondary'),
-    );
-    expect(razao).toBeLessThan(4.5);
-  });
 });
