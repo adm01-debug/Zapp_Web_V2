@@ -16,6 +16,11 @@ describe('sendOutboundMessage', () => {
     vi.restoreAllMocks();
     vi.clearAllMocks();
     vi.stubGlobal('crypto', { randomUUID: () => '0c5d8df5-430d-4f46-8c0a-764be035116a' });
+    // `sendThrottle` é um singleton do módulo: as reservas de um caso ficariam de
+    // pé para o próximo e a drenagem do caso da fila offline sairia só depois do
+    // prazo do `vi.waitFor`. Zerar por caso devolve a cada teste o mesmo throttle
+    // que o app tem no boot — nenhuma expectativa deste arquivo muda.
+    sendThrottle.reset();
   });
 
   it('enqueues first and only then asks the authenticated delivery gateway to dispatch', async () => {
