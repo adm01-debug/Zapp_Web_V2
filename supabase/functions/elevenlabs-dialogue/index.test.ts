@@ -113,7 +113,13 @@ const ROTA_PROFILES: Route = {
   match: "/rest/v1/profiles",
   make: () => jsonResp([{ id: "30000000-0000-0000-0000-00000000000c" }]),
 };
-const ROTAS_OK = [ROTA_AUTH, ROTA_RATE_LIMIT, ROTA_AUDIO, ROTA_LEDGER, ROTA_PROFILES];
+// Política de rede (R2-AUTH-022 / 27.3): `requireAuth` consulta `resolve_network_policy`
+// depois de autenticar; o stub responde pela decisão para o teste exercitar o resto.
+const ROTA_POLITICA: Route = {
+  match: "/rest/v1/rpc/resolve_network_policy",
+  make: () => jsonResp([{ allowed: true, reason: null, rate_limit_max_requests: 30, rate_limit_window_seconds: 60 }]),
+};
+const ROTAS_OK = [ROTA_AUTH, ROTA_RATE_LIMIT, ROTA_POLITICA, ROTA_AUDIO, ROTA_LEDGER, ROTA_PROFILES];
 
 function makeRequest(body: unknown, withAuth = true): Request {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -343,6 +349,7 @@ Deno.test("SL-013: falha do provedor também deixa linha (status error) e a unid
     const stub = withFetch([
       ROTA_AUTH,
       ROTA_RATE_LIMIT,
+      ROTA_POLITICA,
       ROTA_PROFILES,
       ROTA_LEDGER,
       { match: "api.elevenlabs.io", make: () => jsonResp({ detail: "boom" }, 500) },
