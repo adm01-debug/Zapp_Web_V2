@@ -50,6 +50,7 @@ export type SegmentBuilderAction =
   | { type: 'addGroup'; match: 'and' | 'or'; id?: string }
   | { type: 'removeGroup'; id: string }
   | { type: 'duplicateGroup'; id: string }
+  | { type: 'moveGroup'; id: string; delta: -1 | 1 }
   | { type: 'setMatch'; id: string; match: 'and' | 'or' }
   | { type: 'addRule'; groupId: string; rule?: SegmentRule }
   | { type: 'removeRule'; groupId: string; ruleId: string }
@@ -156,9 +157,13 @@ export function segmentBuilderReducer(state: SegmentBuilderState, action: Segmen
       return { ...state, rules: { groups }, activeGroupId: id, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'removeGroup': {
-      const kept = state.rules.groups.filter((g) => g.id !== action.id);
-      // Nunca fica sem grupo: a tela perde o lugar de adicionar condição.
-      const groups = kept.length > 0 ? kept : [{ id: newId(), match: 'and' as const, rules: [] }];
+      // X105 (TL-130): um segmento precisa de pelo menos um grupo — a última
+      // remoção é RECUSADA (o item do menu já aparece desabilitado; aqui é a
+      // segunda trava, para quem despachar a ação direto). Diferente de
+      // substituir pelo grupo vazio: isso jogaria fora as condições do único
+      // grupo que sobrou, sem o usuário ter pedido para limpar nada.
+      if (state.rules.groups.length <= 1) return state;
+      const groups = state.rules.groups.filter((g) => g.id !== action.id);
       return {
         ...state,
         rules: { groups },
@@ -181,6 +186,14 @@ export function segmentBuilderReducer(state: SegmentBuilderState, action: Segmen
       const groups = [...state.rules.groups];
       groups.splice(index + 1, 0, copy);
       return { ...state, rules: { groups }, activeGroupId: copy.id, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
+    }
+    case 'moveGroup': {
+      const from = state.rules.groups.findIndex((g) => g.id === action.id);
+      const to = from + action.delta;
+      if (from < 0 || to < 0 || to >= state.rules.groups.length) return state;
+      const groups = [...state.rules.groups];
+      [groups[from], groups[to]] = [groups[to], groups[from]];
+      return { ...state, rules: { groups }, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'setMatch': {
       const groups = state.rules.groups.map((g) => (g.id === action.id ? { ...g, match: action.match } : g));
