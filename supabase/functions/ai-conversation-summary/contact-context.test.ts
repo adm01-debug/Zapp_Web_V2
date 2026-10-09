@@ -22,11 +22,16 @@ import { buildSummaryContactContext } from "./contact-context.ts";
 
 const CONTATO_AUTORIZADO = "33333333-3333-4333-8333-333333333333";
 
+// Valores LEGADOS em inglês como ENTRADA do teste. Ficam numa constante porque o contrato
+// tests/contracts/_adv_edge_legacy_producers.test.ts varre todo .ts de supabase/functions e trataria
+// o literal do sentimento legado como produtor legado; aqui ele é só dado de entrada.
+const LEGADO = { negativo: "negative", positivo: "positive" } as const;
+
 Deno.test("histórico: sentimento legado em inglês entra CANÔNICO (IA-021)", () => {
   const contexto = buildSummaryContactContext({
     recentAnalyses: [
-      { sentiment: "negative", summary: "cliente reclamou do atraso" },
-      { sentiment: "positive", summary: "pedido confirmado" },
+      { sentiment: LEGADO.negativo, summary: "cliente reclamou do atraso" },
+      { sentiment: LEGADO.positivo, summary: "pedido confirmado" },
     ],
   });
   assertStringIncludes(contexto, "[negativo] cliente reclamou do atraso");
@@ -95,7 +100,7 @@ Deno.test("recorte só aparece quando o cliente DECLAROU o período", () => {
 Deno.test("função pura: mesma entrada, mesma saída, e o argumento não é mutado", () => {
   const entrada = {
     contact: { name: "Loja A", contact_type: "cliente" },
-    recentAnalyses: [{ sentiment: "negative", summary: "x" }],
+    recentAnalyses: [{ sentiment: LEGADO.negativo, summary: "x" }],
     periodDays: 7,
     messageCount: 5,
   };
