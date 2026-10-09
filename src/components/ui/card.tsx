@@ -46,7 +46,7 @@ Card.displayName = "Card";
 // MotionCardComponent — o hover/tap que antes vinha do runtime de animação agora é
 // CSS do tema: `motion-safe:` (movimento reduzido não recebe efeito), transição de
 // `transform` E `box-shadow` (o realce de sombra do token `shadow-glow-primary-sm`
-// também anima, como animava o `whileHover` do runtime) com o token `duration-200`.
+// também anima, como animava o hover do runtime de animação) com o token `duration-200`.
 // `hoverScale`/`hoverY` continuam sendo respeitados, via variáveis CSS lidas pelas
 // utilidades arbitrárias do Tailwind.
 const motionCardClasses =
