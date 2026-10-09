@@ -282,6 +282,12 @@ export interface AudienceStore {
   loadSavedAudience(audienceId: string, viewerProfileId: string): Promise<SavedAudience | null>;
   insertSavedAudience(input: SavedAudienceInput, ownerId: string): Promise<{ id: string }>;
   insertSavedMembers(audienceId: string, companyIds: string[], contactIds: string[]): Promise<void>;
+  /**
+   * Compensacao do `audience.save`: apaga o publico recem-gravado quando a
+   * gravacao dos membros falha (sem isso fica um `static_list` orfao, sem
+   * membros, e o reenvio cria duplicata). Escopado por `owner_id`.
+   */
+  deleteSavedAudience(audienceId: string, ownerId: string): Promise<void>;
 }
 
 /** Erro nomeado do store: nunca sobe cru como 500 generico. */
@@ -292,6 +298,9 @@ export const MULTIPLIX_AUDIENCE_NOT_FOUND = 'multiplix_audience_not_found';
 
 /** Codigo da falha interna do `audience.save`. */
 export const MULTIPLIX_AUDIENCE_SAVE_FAILED = 'multiplix_audience_save_failed';
+
+/** Codigo (so no log) da compensacao do `audience.save` que tambem falhou. */
+export const MULTIPLIX_AUDIENCE_COMPENSATION_FAILED = 'multiplix_audience_compensation_failed';
 
 /** Codigo da falha interna do `audience.apply`. */
 export const MULTIPLIX_AUDIENCE_APPLY_FAILED = 'multiplix_audience_apply_failed';
@@ -891,7 +900,20 @@ export async function handleAudienceSave(
       company_ids: companyIds,
       contact_ids: contactIds,
     }, ownerId);
-    if (!isRule) await store.insertSavedMembers(saved.id, companyIds, contactIds);
+    if (!isRule) {
+      try {
+        await store.insertSavedMembers(saved.id, companyIds, contactIds);
+      } catch (membersError) {
+        // Compensa a escrita parcial: sem membros, o publico gravado acima nao
+        // pode ficar no banco (orfao, e o reenvio criaria duplicata).
+        try {
+          await store.deleteSavedAudience(saved.id, ownerId);
+        } catch {
+          logServerFailure('audience.save', ctx.userId, ctx.correlationId, MULTIPLIX_AUDIENCE_COMPENSATION_FAILED);
+        }
+        throw membersError;
+      }
+    }
 
     return jsonResponse({
       data: {
@@ -903,11 +925,13 @@ export async function handleAudienceSave(
       meta: { correlation_id: ctx.correlationId },
     }, 200, ctx.req);
   } catch (error) {
+    // O `code` (trecho antes do ':' do Error) fica SO no log: pode carregar texto
+    // interno (driver, rede, constraint). A resposta tem mensagem fixa, como no select.
     const code = error instanceof Error ? error.message.split(':')[0] : 'unknown';
     logServerFailure('audience.save', ctx.userId, ctx.correlationId, code);
     return jsonResponse({
       error: MULTIPLIX_AUDIENCE_SAVE_FAILED,
-      message: `${code}: audience.save falhou no servidor`,
+      message: 'audience.save falhou no servidor',
     }, 502, ctx.req);
   }
 }
@@ -1044,6 +1068,17 @@ export function buildAudienceStore(ctx: ActionContext): AudienceStore {
         .from('multiplix_audience_members')
         .insert(rows) as Result<unknown>;
       if (error) throw new Error(`${MULTIPLIX_AUDIENCE_STORE_FAILED}: members insert failed`);
+    },
+
+    async deleteSavedAudience(audienceId, ownerId) {
+      // `owner_id` no WHERE: o client e service role (bypassa RLS), entao o escopo
+      // do dono e aplicado AQUI. Os membros caem junto (FK ON DELETE CASCADE).
+      const { error } = await ctx.supabase
+        .from('multiplix_audiences')
+        .delete()
+        .eq('id', audienceId)
+        .eq('owner_id', ownerId) as Result<unknown>;
+      if (error) throw new Error(`${MULTIPLIX_AUDIENCE_STORE_FAILED}: audience compensation failed`);
     },
   };
 }
