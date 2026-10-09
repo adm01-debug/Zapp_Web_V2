@@ -231,7 +231,9 @@ function autorUsuario(
 
 /**
  * Gerador de id de evento: `prefixo-id-cru`, com desempate para id cru repetido (a mesma linha
- * vinda duas vezes não pode virar dois episódios com o mesmo id).
+ * vinda duas vezes não pode virar dois episódios com o mesmo id). Quando `idCru` é nulo,
+ * `alternativa` entra como base; o sufixo da etapa (criada/iniciada/concluída/atrasada) é
+ * incorporado ao `idCru` para que cada etapa tenha um id fixo e estável.
  */
 function criadorDeId(): (prefixo: string, idCru: string | null | undefined, alternativa: string) => string {
   const usados = new Map<string, number>();
@@ -391,7 +393,11 @@ export function mapMessages(
       summary,
       details: linhaDeDetalhes,
       actor,
-      target: { type: arquivo ? 'file' : 'message', id: texto(primeira.id) ?? at },
+      target: {
+        type: arquivo ? 'file' : 'message',
+        id: texto(primeira.id) ?? at,
+        messageIds: grupo.length > 1 ? grupo.map((m) => texto(m.id) ?? m.createdAt) : undefined,
+      },
       count: grupo.length > 1 ? grupo.length : undefined,
     });
   }
@@ -430,8 +436,8 @@ const END_REASON_LABEL: Record<string, string> = {
 
 /**
  * Ligações (`calls`) — S020–S025. Entrada não atendida é "perdida" (`call_missed`); as demais
- * seguem a direção. Detalhes: duração (`talk_seconds`), motivo do fim e gravação quando existe
- * (`recording_status = 'available'`, o único sinal de gravação do tipo cru). O alvo é a ligação
+ * Detalhes: duração (`talk_seconds`), motivo do fim e gravação quando existe
+ * (`hasRecording`, o único sinal de gravação do tipo cru). O alvo é a ligação
  * (`call`), que é onde o detalhe com o player de gravação abre.
  */
 export function mapCalls(
@@ -516,7 +522,11 @@ export function mapEmails(
   }
 
   for (const grupo of grupos.values()) {
-    grupo.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    grupo.sort(
+      (a, b) =>
+        (msDe(a.at) ?? 0) - (msDe(b.at) ?? 0) ||
+        (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+    );
     const primeiro = grupo[0];
     const ultimo = grupo[grupo.length - 1];
     const at = isoDe(ultimo.at);
@@ -658,7 +668,7 @@ export function mapTasks(
     if (criadaEm) {
       events.push({
         ...base,
-        id: nextId('task', task.id, `${criadaEm}-criada`),
+        id: nextId('task', task.id ? `${task.id}-created` : null, criadaEm),
         at: criadaEm,
         kind: 'task_created',
         title: 'Tarefa criada',
@@ -670,7 +680,7 @@ export function mapTasks(
     if (iniciadaEm) {
       events.push({
         ...base,
-        id: nextId('task', task.id, `${iniciadaEm}-iniciada`),
+        id: nextId('task', task.id ? `${task.id}-started` : null, iniciadaEm),
         at: iniciadaEm,
         kind: 'task_started',
         title: 'Tarefa iniciada',
@@ -682,7 +692,7 @@ export function mapTasks(
     if (concluidaEm) {
       events.push({
         ...base,
-        id: nextId('task', task.id, `${concluidaEm}-concluida`),
+        id: nextId('task', task.id ? `${task.id}-done` : null, concluidaEm),
         at: concluidaEm,
         kind: 'task_done',
         title: 'Tarefa concluída',
@@ -697,7 +707,7 @@ export function mapTasks(
       if (atrasadaEm) {
         events.push({
           ...base,
-          id: nextId('task', task.id, `${atrasadaEm}-atrasada`),
+          id: nextId('task', task.id ? `${task.id}-overdue` : null, atrasadaEm),
           at: atrasadaEm,
           kind: 'task_overdue',
           title: 'Tarefa atrasada',

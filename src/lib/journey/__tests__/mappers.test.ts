@@ -186,8 +186,8 @@ describe('mapMessages', () => {
     expect(events[0].category).toBe('message');
     // O episódio fica no instante da ÚLTIMA mensagem da rajada.
     expect(events[0].at).toBe('2026-10-07T10:09:00.000Z');
-    // O alvo do clique guarda o id da PRIMEIRA mensagem da rajada.
-    expect(events[0].target).toEqual({ type: 'message', id: 'm1' });
+    // O alvo do clique guarda o id da PRIMEIRA mensagem da rajada e todos os ids do grupo.
+    expect(events[0].target).toEqual({ type: 'message', id: 'm1', messageIds: ['m1', 'm2', 'm3'] });
     expect(events[0].id).toBe('msg-m1');
     conferirContrato(events[0]);
   });
@@ -346,6 +346,23 @@ describe('mapMessages', () => {
     // Ordem do trilho (mais recente primeiro): a 2ª linha repetida é a das 11:00.
     expect(events.map((e) => e.id)).toEqual(['msg-m1~2', 'msg-m1']);
     expect(new Set(events.map((e) => e.id)).size).toBe(2);
+  });
+
+  it('rajada de mensagens guarda todos os ids no target.messageIds', () => {
+    const events = mapMessages([
+      mensagem({ id: 'm1', createdAt: T0, content: 'oi' }),
+      mensagem({ id: 'm2', createdAt: '2026-10-07T10:03:00.000Z', content: 'tudo bem?' }),
+      mensagem({ id: 'm3', createdAt: '2026-10-07T10:09:00.000Z', content: 'vamos fechar' }),
+    ]);
+
+    expect(events).toHaveLength(1);
+    expect(events[0].target.messageIds).toEqual(['m1', 'm2', 'm3']);
+    expect(events[0].target.id).toBe('m1');
+  });
+
+  it('mensagem única sem rajada não tem messageIds no target', () => {
+    const [evento] = mapMessages([mensagem({ id: 'm1', createdAt: T0, content: 'oi' })]);
+    expect(evento.target.messageIds).toBeUndefined();
   });
 });
 
@@ -642,6 +659,65 @@ describe('mapTasks', () => {
   it('tarefa sem data de criação não gera episódio', () => {
     expect(mapTasks([tarefa({ id: 't1', createdAt: 'sem-data' })])).toEqual([]);
     expect(mapTasks(null)).toEqual([]);
+  });
+
+  it('os 4 estágios recebem ids estáveis com sufixo de etapa (task-t1-created, -started, -done, -overdue)', () => {
+    const events = mapTasks(
+      [
+        tarefa({
+          id: 't1',
+          createdAt: '2026-10-01T10:00:00.000Z',
+          startedAt: '2026-10-02T10:00:00.000Z',
+          dueDate: '2026-10-02T00:00:00.000Z',
+          status: 'todo',
+        }),
+      ],
+      { now: AGORA },
+    );
+
+    const ids = events.map((e) => e.id);
+    expect(ids).toContain('task-t1-created');
+    expect(ids).toContain('task-t1-started');
+    expect(ids).toContain('task-t1-overdue');
+    // Cada estágio tem um id único — sem ~n de repetição.
+    expect(new Set(ids).size).toBe(3);
+  });
+
+  it('o id de criada e concluída é estável quando startedAt existe (sem ~n)', () => {
+    const events = mapTasks(
+      [
+        tarefa({
+          id: 't1',
+          createdAt: '2026-10-01T10:00:00.000Z',
+          startedAt: '2026-10-02T10:00:00.000Z',
+          completedAt: '2026-10-03T10:00:00.000Z',
+          status: 'done',
+        }),
+      ],
+      { now: AGORA },
+    );
+
+    const criada = events.find((e) => e.kind === 'task_created');
+    const concluida = events.find((e) => e.kind === 'task_done');
+    expect(criada?.id).toBe('task-t1-created');
+    expect(concluida?.id).toBe('task-t1-done');
+  });
+
+  it('sem task.id o id usa o timestamp como base (sem sufixo de estágio)', () => {
+    const events = mapTasks(
+      [
+        tarefa({
+          id: null as unknown as string,
+          createdAt: '2026-10-01T10:00:00.000Z',
+          status: 'todo',
+        }),
+      ],
+      { now: AGORA },
+    );
+
+    const criada = events.find((e) => e.kind === 'task_created');
+    expect(criada?.id).toBeTruthy();
+    expect(criada?.id).not.toContain('task-null-created');
   });
 });
 
