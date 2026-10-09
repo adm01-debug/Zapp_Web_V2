@@ -56,11 +56,10 @@ Storage.
 | `useActiveDepartments` | `useActiveDepartments.ts` | tabela | `departments` |
 | `useTeamTyping` | `useTeamTyping.ts` | canal | `team-typing-<conversationId>` |
 | `useTeamPresence` | `useTeamPresence.ts` | canal | `team-presence-<conversationId>` |
-| `useTeamUnreadCount` | `useTeamUnreadCount.ts` | canal | `team-unread-<conversationId>` |
 | `useDepartmentProfiles` | `useDepartmentManagement.ts` | rpc | `get_team_profiles` |
 | `useDepartmentAuditLogs` | `useDepartmentManagement.ts` | tabela | `department_audit_logs` |
 | `useDepartmentInvites` | `useDepartmentManagement.ts` | tabela | `department_invites` |
-| `useDepartmentWhatsAppCredentials` | `useDepartmentManagement.ts` | rpc | `get_department_whatsapp_credentials` |
+| `useDepartmentWhatsAppCredentials` | `useDepartmentManagement.ts` | rpc | `get_department_whatsapp_mode` |
 | `uploadTeamMedia` | `uploadTeamMedia.ts` | storage | `team-chat-files` |
 
 Eventos assinados nos canais de dados: `useTeamConversations` escuta `*` em
@@ -68,8 +67,9 @@ Eventos assinados nos canais de dados: `useTeamConversations` escuta `*` em
 `team_message_receipts` — o desenho é "qualquer coisa muda o inbox";
 `useTeamMessages` escuta `*` em `team_messages` com
 `filter: conversation_id=eq.<conversationId>`; `useTeamMessageReactions` escuta
-`*` em `team_message_reactions` com o mesmo filtro; `useTeamUnreadCount` escuta
-`INSERT` em `team_messages` para contar o não lido local.
+`*` em `team_message_reactions` com o mesmo filtro. O badge de não lidas do
+módulo (`useTeamUnreadTotal`) não abre canal nem dispara consulta: lê o
+`unread_count` do inbox que já está em cache na chave de `useTeamConversations`.
 
 ## Fábricas de chave (`queryKeys.ts`)
 
@@ -127,7 +127,7 @@ Os tipos de linha saem de `types.ts` em vez de serem escritos à mão:
   literal `['transfer-dialog-members', ...]` — arquivo da área de componentes,
   fora deste módulo.
 - `useDepartmentManagement` ainda grava em `department_audit_logs` pelo cliente
-  (e o `INSERT` de `authenticated` foi revogado) e lê
+  (e o `INSERT` de `authenticated` foi revogado) e faz `upsert` em
   `department_whatsapp_configs`, que não existe em `types.ts`. A troca pelas
   RPCs (`create_department_invite`, `set_department_whatsapp_config`) é do item
   F62 do plano de finalização.
