@@ -103,6 +103,17 @@ describe('TalkXInteractiveEditor (X096)', () => {
     expect(screen.queryByTestId('talkx-interactive-errors')).not.toBeInTheDocument();
   });
 
+  it('usa token de aviso permitido e transição protegida por motion-safe', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Botões' }));
+    fireEvent.change(screen.getByLabelText('Tipo do botão 1'), { target: { value: 'link' } });
+
+    expect(screen.getByTestId('talkx-interactive-errors')).toHaveClass('text-warning');
+    expect(screen.getByTestId('talkx-interactive-errors')).not.toHaveClass('text-dash-amber');
+    expect(screen.getByRole('button', { name: 'Nenhum' })).toHaveClass('motion-safe:transition-colors');
+    expect(screen.getByRole('button', { name: 'Nenhum' })).not.toHaveClass('transition-colors');
+  });
+
   it('acusa enquete com 1 opção e opção vazia; com 2 opções preenchidas fica válida', () => {
     open({ poll: { question: 'Como foi o atendimento?', options: ['Ótimo'] } });
     expect(screen.getByTestId('talkx-interactive-errors')).toHaveTextContent('mínimo de 2 opções');
