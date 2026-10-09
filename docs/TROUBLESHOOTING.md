@@ -135,6 +135,8 @@ Os nomes abaixo já estão na forma canônica (minúsculo, com ponto) que o rote
 | `labels.edit` | `evolution-webhook-handlers.ts:handleLabelsEdit` (RPC) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `labels.association` | `evolution-webhook-handlers.ts:handleLabelsAssociation` (RPC por contato) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `call` | `evolution-webhook-handlers.ts:handleCallEvent` | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
+| `typebot.start` | `evolution-webhook-handlers.ts:handleTypebotEvent` (sessão do bot; sem `status` vale como `opened`) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
+| `typebot.change.status` | `evolution-webhook-handlers.ts:handleTypebotEvent` (mesmo ramo de `typebot.start`) | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `chats.delete` | `evolution-webhook-handlers.ts:handleChatsDelete` | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `application.startup` | `evolution-webhook-handlers.ts:handleApplicationStartup` | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |
 | `messages.set` | `evolution-webhook-msg-handlers.ts:handleMessagesSet` | evolution-webhook-event-coverage.test.ts (toca o banco) | coberto (despacho) |

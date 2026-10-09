@@ -86,6 +86,8 @@ const CASOS: CasoEvento[] = [
   { evento: "labels.edit", rota: "evolution-webhook-handlers.ts:handleLabelsEdit (RPC)", prova: "toca-banco", data: { id: "1", name: "Cliente VIP", deleted: false } },
   { evento: "labels.association", rota: "evolution-webhook-handlers.ts:handleLabelsAssociation (RPC por contato)", prova: "toca-banco", data: { labelId: "1", chatId: JID, type: "add" } },
   { evento: "call", rota: "evolution-webhook-handlers.ts:handleCallEvent", prova: "toca-banco", data: { from: JID, status: "offer", id: "CALL-SL149-1" } },
+  { evento: "typebot.start", rota: "evolution-webhook-handlers.ts:handleTypebotEvent (sessão do bot: sem status vale como opened)", prova: "toca-banco", data: { remoteJid: JID, typebotId: "bot-sl149" } },
+  { evento: "typebot.change.status", rota: "evolution-webhook-handlers.ts:handleTypebotEvent (mesmo ramo de typebot.start)", prova: "toca-banco", data: { remoteJid: JID, status: "opened" } },
   { evento: "chats.delete", rota: "evolution-webhook-handlers.ts:handleChatsDelete", prova: "toca-banco", data: { id: JID } },
   { evento: "application.startup", rota: "evolution-webhook-handlers.ts:handleApplicationStartup", prova: "toca-banco", data: {} },
   {
@@ -137,8 +139,10 @@ Deno.test("SL-149 enumeração: todo ramo do roteador real está enumerado (e na
 
   // O rótulo "rota" é documentação dentro do teste: aqui ele deixa de ser texto
   // solto — handler citado na enumeração tem de ser handler CHAMADO pelo roteador.
+  // O nome tem de ser camelCase (`handle` + maiúscula): sem isso o sufixo do
+  // arquivo `evolution-webhook-handlers.ts` casaria como um handler "handlers".
   const handlersCitados = new Set(
-    CASOS.flatMap((caso) => [...caso.rota.matchAll(/handle[A-Za-z]+/g)].map((m) => m[0])),
+    CASOS.flatMap((caso) => [...caso.rota.matchAll(/handle[A-Z][A-Za-z]*/g)].map((m) => m[0])),
   );
   assert(handlersCitados.size >= 15, `os rótulos citam só ${handlersCitados.size} handlers — enumeração suspeita`);
   for (const nome of handlersCitados) {
