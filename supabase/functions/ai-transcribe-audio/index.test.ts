@@ -228,3 +228,36 @@ Deno.test(
     assert(!format.fileName.endsWith(".bin"), "nunca gerar audio.bin");
   },
 );
+
+// ─── Caminho NEGADO: a ordem do contrato (visibilidade → download) ────────────
+Deno.test(
+  "IA-014: no caminho de usuário, mensagem não visível é NEGADA e o objeto NÃO é baixado",
+  async () => {
+    let downloadCalled = false;
+    let fetchCalled = false;
+    const deps = baseDeps({
+      authorize: () => Promise.resolve({ kind: "user", userId: "u-1" }),
+      // Simula o `assertMessageVisibleToCaller` real recusando: a mensagem não
+      // existe/não é visível para o chamador.
+      assertMessageVisible: () =>
+        Promise.resolve({ ok: false, status: 404, error: "Áudio não encontrado ou sem permissão" }),
+      downloadAudio: () => {
+        downloadCalled = true;
+        return Promise.resolve({
+          buffer: OGG_HEADER.buffer as ArrayBuffer,
+          contentType: "audio/ogg",
+        });
+      },
+      fetch: ((_input: RequestInfo | URL) => {
+        fetchCalled = true;
+        return Promise.resolve(new Response("{}", { status: 200 }));
+      }) as typeof fetch,
+    });
+
+    const res = await handleTranscribeAudio(makeRequest(), deps);
+
+    assertEquals(res.status, 404, "mensagem não visível deve ser recusada com o status da autz");
+    assert(!downloadCalled, "o objeto não pode ser baixado antes de autorizar (IA-014)");
+    assert(!fetchCalled, "nada pode ir ao provedor quando a autorização nega");
+  },
+);
