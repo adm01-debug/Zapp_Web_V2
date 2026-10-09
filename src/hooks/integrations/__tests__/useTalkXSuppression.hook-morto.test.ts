@@ -12,7 +12,9 @@
  * dois lados — o hook morto não pode voltar (declaração ou import em qualquer
  * arquivo de código) e a API viva que a tela consome tem de continuar existindo,
  * porque foi o apagamento do módulo inteiro que quebrou o tipo (TS2307) de quem
- * o importa.
+ * o importa. Um item do guarda também exerce a leitura que ficou no arquivo
+ * (`fetchTalkXSuppressionActivity`), para não valer só como declaração de
+ * intenção.
  *
  * O identificador é montado por concatenação para que este arquivo não se
  * acuse sozinho na varredura.
@@ -22,9 +24,14 @@ import { join, relative } from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
-// O cliente Supabase é a única dependência externa do módulo; o guarda olha só
-// os exports, então dubla a fronteira para não tocar rede nem ambiente.
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
+// O cliente Supabase é a única dependência externa do módulo; o guarda lê os
+// exports e exerce a leitura que ficou no arquivo, então dubla só essa fronteira
+// (`from`), como os outros testes de hook da pasta.
+const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { from: (...args: unknown[]) => mockFrom(...args) },
+}));
 
 import * as modulo from '@/hooks/integrations/useTalkXSuppression';
 
@@ -81,6 +88,46 @@ describe('Talk X · supressão — o hook morto saiu do módulo (TL-002)', () =>
     expect(typeof exportsDoModulo[ATIVIDADE]).toBe('function');
     expect(typeof exportsDoModulo['fetchTalkX' + 'SuppressionActivity']).toBe('function');
     expect(Array.isArray(exportsDoModulo['SUPPRESSION_ACTIVITY_EVENT_TYPES'])).toBe(true);
+  });
+
+  it('a leitura da atividade continua consultando a trilha e devolvendo a página', async () => {
+    const evento = (id: string, event_type: string, message: string | null) => ({
+      id, event_type, message, entity_id: null, created_at: '2026-10-09T12:00:00Z', actor: { name: 'Ana' },
+    });
+    const construtor = {
+      select: vi.fn(),
+      in: vi.fn(),
+      eq: vi.fn(),
+      order: vi.fn(),
+      range: vi.fn(async () => ({
+        data: [evento('ev-2', 'suppression_remove', null), evento('ev-1', 'suppression_import', '12 contatos importados')],
+        error: null,
+        count: 7,
+      })),
+    };
+    construtor.select.mockReturnValue(construtor);
+    construtor.in.mockReturnValue(construtor);
+    construtor.eq.mockReturnValue(construtor);
+    construtor.order.mockReturnValue(construtor);
+    mockFrom.mockReturnValue(construtor);
+
+    const pagina = await modulo.fetchTalkXSuppressionActivity({ limit: 5, page: 0 });
+
+    expect(mockFrom).toHaveBeenCalledWith('talkx_campaign_events');
+    expect(construtor.select).toHaveBeenCalledWith(
+      'id,event_type,message,created_at,entity_id,actor:actor_id(name)', { count: 'exact' },
+    );
+    expect(construtor.in).toHaveBeenCalledWith('event_type', modulo.SUPPRESSION_ACTIVITY_EVENT_TYPES);
+    expect(construtor.order.mock.calls).toEqual([
+      ['created_at', { ascending: false }],
+      ['id', { ascending: false }],
+    ]);
+    expect(construtor.range).toHaveBeenCalledWith(0, 4);
+    expect(pagina.total).toBe(7);
+    expect(pagina.items.map((item) => [item.id, item.action, item.title])).toEqual([
+      ['ev-2', 'remove', 'Contato removido da lista'],
+      ['ev-1', 'import', '12 contatos importados'],
+    ]);
   });
 
   it('nenhum arquivo de código reintroduz o hook morto', () => {
