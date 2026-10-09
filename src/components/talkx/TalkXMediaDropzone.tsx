@@ -51,7 +51,14 @@ export interface TalkXMediaDropzoneProps {
 export function TalkXMediaDropzone({ value, onChange, disabled = false, className }: TalkXMediaDropzoneProps) {
   const { upload, remove } = useTalkXMediaUpload();
   const inputRef = useRef<HTMLInputElement>(null);
-  const cancelRef = useRef(false);
+  // Id do envio em curso: um resultado que chega com id antigo é de um envio
+  // cancelado ou substituído e não pode tocar no estado nem virar mídia.
+  const uploadIdRef = useRef(0);
+  const cancelledUploadsRef = useRef(new Set<number>());
+  // Caminhos enviados ao bucket NESTA sessão do componente: só eles podem ser
+  // apagados na hora. Um valor inicial/persistido nunca entra aqui — remover
+  // antes de o editor salvar destruiria a mídia já gravada.
+  const sessionObjectsRef = useRef(new Set<string>());
 
   const [uploading, setUploading] = useState(false);
   const [uploadName, setUploadName] = useState('');
@@ -59,6 +66,14 @@ export function TalkXMediaDropzone({ value, onChange, disabled = false, classNam
   const [dragOver, setDragOver] = useState(false);
   const [useLink, setUseLink] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
+
+  /** Apaga do bucket só um objeto enviado nesta sessão; valor persistido fica intacto. */
+  async function removeIfSessionObject(target: TalkxMediaValue) {
+    const objectPath = talkxMediaObjectPathFromUrl(target.media_url);
+    if (!objectPath || !sessionObjectsRef.current.has(objectPath)) return;
+    sessionObjectsRef.current.delete(objectPath);
+    await remove(target);
+  }
 
   /** Recusa tipo/tamanho ANTES do Storage; arquivo aceito vira um objeto no bucket. */
   async function handleFile(file: File) {
@@ -68,39 +83,47 @@ export function TalkXMediaDropzone({ value, onChange, disabled = false, classNam
       return;
     }
     setError(null);
-    cancelRef.current = false;
+    const uploadId = ++uploadIdRef.current;
     setUploading(true);
     setUploadName(file.name);
     try {
       const next = await upload(file);
-      if (cancelRef.current) {
-        // Cancelado durante o envio: o objeto que chegou é apagado e não vira mídia.
+      if (uploadId !== uploadIdRef.current || cancelledUploadsRef.current.has(uploadId)) {
+        // Envio cancelado ou substituído: o objeto que chegou é apagado como
+        // limpeza deste envio e não vira mídia nem mexe no estado do envio novo.
+        cancelledUploadsRef.current.delete(uploadId);
         await remove(next);
-        setError('Envio cancelado.');
+        if (uploadId === uploadIdRef.current) setError('Envio cancelado.');
         return;
       }
+      const objectPath = talkxMediaObjectPathFromUrl(next.media_url);
+      if (objectPath) sessionObjectsRef.current.add(objectPath);
       const previous = value;
       onChange(next);
-      if (previous) await remove(previous);
+      if (previous) await removeIfSessionObject(previous);
     } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : 'Falha ao enviar o arquivo. Tente novamente.');
+      if (uploadId === uploadIdRef.current) {
+        setError(uploadError instanceof Error ? uploadError.message : 'Falha ao enviar o arquivo. Tente novamente.');
+      }
     } finally {
-      setUploading(false);
-      setUploadName('');
+      if (uploadId === uploadIdRef.current) {
+        setUploading(false);
+        setUploadName('');
+      }
     }
   }
 
   function cancelUpload() {
-    cancelRef.current = true;
+    cancelledUploadsRef.current.add(uploadIdRef.current);
     setUploading(false);
   }
 
-  /** Remove o arquivo do bucket e zera os 6 campos. */
+  /** Zera os 6 campos; apaga do bucket só o que esta sessão enviou. */
   function clearValue() {
     const previous = value;
     onChange(null);
     setError(null);
-    if (previous) void remove(previous);
+    if (previous) void removeIfSessionObject(previous);
   }
 
   function toggleLink() {
@@ -110,7 +133,7 @@ export function TalkXMediaDropzone({ value, onChange, disabled = false, classNam
       setLinkUrl(value && !talkxMediaObjectPathFromUrl(value.media_url) ? value.media_url : '');
       if (value) {
         onChange(null);
-        void remove(value);
+        void removeIfSessionObject(value);
       }
     } else {
       setLinkUrl('');

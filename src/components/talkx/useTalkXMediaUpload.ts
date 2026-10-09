@@ -51,8 +51,8 @@ export type TalkxMediaType = 'image' | 'video' | 'document' | 'audio';
 
 /**
  * O que o editor grava ao escolher um arquivo: o caminho no bucket em
- * `media_url` (`talkx-media/<uuid>/<arquivo>`, o formato que a RPC de X061
- * aceita) e os metadados do arquivo. `media_type` é nulo só no caminho de link
+ * `media_url` (`talkx-media/<profile_id>/<uuid>-<arquivo>`, o formato que a
+ * RPC de X061 aceita) e os metadados do arquivo. `media_type` é nulo só no caminho de link
  * (`https://` de template antigo), em que o tipo não pode ser conferido.
  */
 export interface TalkxMediaValue {
@@ -166,12 +166,11 @@ export async function readMediaDimensions(file: File): Promise<{ width: number; 
 }
 
 /** Caminho do objeto dentro do bucket: `<profile_id>/<uuid>-<arquivo>`. */
-export function talkxMediaObjectPath(profileId: string | null | undefined, fileName: string): string {
-  const prefix = profileId ? `${profileId}/` : '';
-  return `${prefix}${crypto.randomUUID()}-${safeMediaFileName(fileName)}`;
+export function talkxMediaObjectPath(profileId: string, fileName: string): string {
+  return `${profileId}/${crypto.randomUUID()}-${safeMediaFileName(fileName)}`;
 }
 
-/** `talkx-media/<uuid>/<arquivo>` — o formato que a RPC de X061 aceita. */
+/** `talkx-media/<profile_id>/<uuid>-<arquivo>` — o formato que a RPC de X061 aceita. */
 export function talkxMediaUrl(objectPath: string): string {
   return `${TALKX_MEDIA_BUCKET}/${objectPath}`;
 }
@@ -191,15 +190,19 @@ export interface TalkXMediaUpload {
 
 export function useTalkXMediaUpload(): TalkXMediaUpload {
   const { profile } = useAuth();
+  const profileId = profile?.id;
 
   const upload = useCallback(async (file: File): Promise<TalkxMediaValue> => {
     const check = validateTalkxMediaFile(file);
     if (!check.ok) throw new Error(check.error ?? 'Arquivo não aceito.');
     const mediaType = mediaTypeFromMime(file.type);
     if (!mediaType) throw new Error('Arquivo não aceito.');
+    // Sem perfil não há prefixo do contrato `<profile_id>/<uuid>-<arquivo>`:
+    // recusa ANTES de qualquer chamada ao Storage.
+    if (!profileId) throw new Error('Seu perfil não foi identificado. Entre novamente para enviar a mídia.');
 
     const dimensions = mediaType === 'image' || mediaType === 'video' ? await readMediaDimensions(file) : null;
-    const objectPath = talkxMediaObjectPath(profile?.id, file.name);
+    const objectPath = talkxMediaObjectPath(profileId, file.name);
     const { error } = await supabase.storage
       .from(TALKX_MEDIA_BUCKET)
       .upload(objectPath, file, { contentType: file.type });
@@ -213,7 +216,7 @@ export function useTalkXMediaUpload(): TalkXMediaUpload {
       media_width: dimensions?.width ?? null,
       media_height: dimensions?.height ?? null,
     };
-  }, [profile?.id]);
+  }, [profileId]);
 
   const remove = useCallback(async (value: TalkxMediaValue): Promise<void> => {
     const objectPath = talkxMediaObjectPathFromUrl(value.media_url);

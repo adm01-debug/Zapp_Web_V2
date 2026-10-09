@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
@@ -163,6 +163,86 @@ describe('TalkXMediaDropzone (X095)', () => {
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledTimes(1));
     expect(payload()).toBeNull();
     expect(screen.getByTestId('talkx-media-error')).toHaveTextContent('cancelado');
+  });
+
+  it('descarta o envio cancelado quando outro arquivo já foi escolhido', async () => {
+    let resolveA!: (value: { data: { path: string }; error: null }) => void;
+    let resolveB!: (value: { data: { path: string }; error: null }) => void;
+    mocks.upload
+      .mockImplementationOnce(() => new Promise((resolve) => { resolveA = resolve; }))
+      .mockImplementationOnce(() => new Promise((resolve) => { resolveB = resolve; }));
+
+    render(<Harness />);
+    chooseFile(makeFile('a.pdf', 'application/pdf', 1024));
+    await waitFor(() => expect(mocks.upload).toHaveBeenCalledTimes(1));
+    const pathA = mocks.upload.mock.calls[0][1] as string;
+
+    fireEvent.click(screen.getByTestId('talkx-media-cancel'));
+    chooseFile(makeFile('b.pdf', 'application/pdf', 1024));
+    await waitFor(() => expect(mocks.upload).toHaveBeenCalledTimes(2));
+    const pathB = mocks.upload.mock.calls[1][1] as string;
+
+    // O envio antigo resolve depois de cancelado: o objeto dele vai para o
+    // lixo, não vira mídia e o "Enviando" do novo não é derrubado.
+    resolveA({ data: { path: pathA }, error: null });
+    await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith('talkx-media', [pathA]));
+    expect(payload()).toBeNull();
+    expect(screen.getByTestId('talkx-media-status')).toHaveTextContent('b.pdf');
+
+    resolveB({ data: { path: pathB }, error: null });
+    await waitFor(() => expect(payload()?.media_url).toBe(`talkx-media/${pathB}`));
+    expect(payload()?.media_file_name).toBe('b.pdf');
+    expect(mocks.remove).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('talkx-media-status')).not.toBeInTheDocument();
+  });
+
+  it('não remove do bucket um valor persistido; só objetos enviados nesta sessão', async () => {
+    const persistedPath = `${mocks.profile!.id}/0b1c2d3e-catalogo.jpg`;
+    const persisted: TalkxMediaValue = {
+      media_url: `talkx-media/${persistedPath}`,
+      media_type: 'image',
+      media_file_name: 'catalogo.jpg',
+      media_size_bytes: 1024,
+      media_width: 800,
+      media_height: 600,
+    };
+
+    // Remover: o valor sai da tela, mas o objeto persistido fica no bucket —
+    // quem decide o destino dele é o salvamento do editor.
+    const first = render(<Harness initial={persisted} />);
+    fireEvent.click(screen.getByTestId('talkx-media-remove'));
+    expect(payload()).toBeNull();
+    await act(async () => {});
+    expect(mocks.remove).not.toHaveBeenCalled();
+
+    // Trocar: um envio novo desta sessão continua removível; o persistido, não.
+    chooseFile(makeFile('novo.pdf', 'application/pdf', 1024));
+    await waitFor(() => expect(mocks.upload).toHaveBeenCalledTimes(1));
+    const sessionPath = mocks.upload.mock.calls[0][1] as string;
+    await waitFor(() => expect(payload()?.media_url).toBe(`talkx-media/${sessionPath}`));
+    fireEvent.click(screen.getByTestId('talkx-media-remove'));
+    await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith('talkx-media', [sessionPath]));
+    expect(mocks.remove).toHaveBeenCalledTimes(1);
+    expect(mocks.remove).not.toHaveBeenCalledWith('talkx-media', [persistedPath]);
+    first.unmount();
+
+    // "Usar link" sobre o valor persistido: mesma regra, nada sai do bucket.
+    render(<Harness initial={persisted} />);
+    fireEvent.click(screen.getByTestId('talkx-media-link-toggle'));
+    expect(payload()).toBeNull();
+    await act(async () => {});
+    expect(mocks.remove).toHaveBeenCalledTimes(1);
+  });
+
+  it('sem profile.id recusa o envio antes do Storage, sem caminho sem prefixo', async () => {
+    mocks.profile = null;
+    render(<Harness />);
+    chooseFile(makeFile('catalogo.pdf', 'application/pdf', 1024));
+
+    expect(await screen.findByTestId('talkx-media-error')).toHaveTextContent(/perfil/i);
+    expect(mocks.storageFrom).not.toHaveBeenCalled();
+    expect(payload()).toBeNull();
+    expect(screen.queryByTestId('talkx-media-status')).not.toBeInTheDocument();
   });
 
   it('avisa que o texto da mensagem não acompanha o áudio', async () => {
