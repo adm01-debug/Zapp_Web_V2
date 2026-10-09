@@ -70,6 +70,14 @@ test('Talk X série diária desenha só a série com fonte e troca o gráfico de
   assert.match(performance, /const MONTHS_PT = \['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'\]/);
 });
 
+test('Talk X série diária não engole o erro da RPC (recusa 1 do TL-171)', () => {
+  // Leitura falha NÃO pode virar "sem resultados": a queryFn lança o `error` do envelope do
+  // supabase para o React Query marcar isError, e o gráfico mostra o estado de erro próprio.
+  assert.match(analytics, /const \{ data, error \} = await supabase\.rpc\('talkx_overview_stats'/);
+  assert.match(analytics, /if \(error\) throw error;/);
+  assert.match(performance, /Não foi possível carregar a série do período/);
+});
+
 test('Talk X não fabrica variação percentual no KPI "Em andamento" (delta ↑N%)', () => {
   assert.doesNotMatch(overview, /delta=\{totals\.active>0/);
   assert.doesNotMatch(overview, /suffix:\s*'%',\s*tone:\s*'up'/);

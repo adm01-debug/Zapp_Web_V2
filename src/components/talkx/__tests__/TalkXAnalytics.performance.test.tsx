@@ -274,4 +274,16 @@ describe('TalkXAnalytics — funil e gráfico na tela (X186)', () => {
     const secondArgs = rpcMock.mock.calls[1][1] as { p_from: string; p_to: string };
     expect((new Date(secondArgs.p_to).getTime() - new Date(secondArgs.p_from).getTime()) / 86_400_000).toBeCloseTo(90, 1);
   });
+
+  it('erro da RPC na tela real vira estado de erro, não "Sem envios registrados"', async () => {
+    // A RPC devolve o erro no envelope do supabase (não rejeita a promise): a queryFn
+    // precisa LANÇAR esse erro para o React Query marcar isError na tela.
+    rpcMock.mockResolvedValue({ data: null, error: new Error('x') });
+
+    withClient(<TalkXAnalytics campaigns={[campaign]} isLoading={false} isError={false} />);
+
+    expect(await screen.findByText(/Não foi possível carregar a série do período/)).toBeInTheDocument();
+    expect(screen.queryByText(/Sem envios registrados/)).toBeNull();
+    expect(screen.queryByTestId('perf-chart')).toBeNull();
+  });
 });

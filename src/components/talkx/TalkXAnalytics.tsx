@@ -9,8 +9,7 @@ import { BarChart3, TrendingUp, Users, CheckCircle2, XCircle, Target, Calendar, 
 import { DashboardKpiCard } from '@/components/dashboard/overview/DashboardKpiCard';
 import { cn } from '@/lib/utils';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
-import type { Database } from '@/integrations/supabase/types';
-import { IconTile, TalkXEmptyState, TalkXErrorState, TalkXSkeletonRows, InsightCard, barsByDay, fmtDateTime, fmtInt, fmtPct, pct } from './talkxShared';
+import { IconTile, TalkXEmptyState, TalkXSkeletonRows, InsightCard, barsByDay, fmtDateTime, fmtInt, fmtPct } from './talkxShared';
 import { TalkXQueryBoundary } from './kit/states';
 import { useTalkXInsights } from '@/hooks/integrations/useTalkXInsights';
 import { AnalyticsPerformanceChart } from './analytics/AnalyticsPerformanceChart';
@@ -159,10 +158,15 @@ export function TalkXAnalytics({ campaigns, isLoading, isError }: Props) {
   const { data: performancePoints, isLoading: performanceLoading, isError: performanceError } = useQuery({
     queryKey: ['talkx-performance-daily', effectiveChartPeriod],
     queryFn: async () => {
-      const { data } = await supabase.rpc('talkx_overview_stats', {
+      // Recusa 1 do TL-171: o `error` da RPC NÃO pode ser descartado. Quando ele vem, a
+      // leitura falhou: lançar aqui faz o React Query marcar `isError` e o gráfico mostra o
+      // estado de erro próprio ("Não foi possível carregar a série do período"), nunca o
+      // vazio "Sem envios registrados" — que afirmaria leitura OK com zero envio.
+      const { data, error } = await supabase.rpc('talkx_overview_stats', {
         p_from: chartCutoff.toISOString(),
         p_to: new Date(pageLoadTime).toISOString(),
       });
+      if (error) throw error;
       // `daily` é contada no servidor pelos carimbos de envio, entrega e resposta.
       // `conversions` só passa a existir depois da etapa de banco X073: enquanto o campo
       // não vier, a série fica nula (o gráfico mostra "sem dados ainda"), nunca zero.
