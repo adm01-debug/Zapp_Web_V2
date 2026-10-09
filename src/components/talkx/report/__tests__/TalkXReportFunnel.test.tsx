@@ -18,6 +18,7 @@ beforeAll(() => {
 import { TalkXReportFunnel } from '../TalkXReportFunnel';
 import {
   talkxReportFunnelRows,
+  talkxReportPctText,
   talkxReportTrapezoidPoints,
   type TalkXReportFunnelStep,
 } from '../talkxReportCharts';
@@ -58,6 +59,26 @@ describe('TalkXReportFunnel (X164/TL-080)', () => {
     expect(screen.getByText('2.843 · 22,8% · Responderam')).toBeTruthy();
     expect(screen.getByText('478 · 3,8% · Converteram')).toBeTruthy();
     expect(talkxReportTrapezoidPoints(100, 96.4, 0)).toBe('0,0 100,0 98.2,100 1.8,100');
+  });
+
+  it('% que arredonda para inteiro sai sem ",0" (99,96 → 100%, 49,96 → 50%)', () => {
+    const quaseInteiros: TalkXReportFunnelStep[] = [
+      { key: 'sent', count: 2500 },
+      { key: 'delivered', count: 2499 },
+      { key: 'replied', count: 1249 },
+      { key: 'clicked', count: null },
+      { key: 'converted', count: 241 },
+    ];
+    render(<TalkXReportFunnel steps={quaseInteiros} segments={[]} segmentId={null} onSegmentChange={vi.fn()} />);
+
+    expect(screen.getByText('2.499 · 100% · Entregues')).toBeTruthy();
+    expect(screen.getByText('1.249 · 50% · Responderam')).toBeTruthy();
+    expect(screen.getByText('241 · 9,6% · Converteram')).toBeTruthy();
+    expect(screen.queryByText(/,0%/)).toBeNull();
+    expect(talkxReportPctText(99.96)).toBe('100%');
+    expect(talkxReportPctText(49.96)).toBe('50%');
+    expect(talkxReportPctText(96.41)).toBe('96,4%');
+    expect(talkxReportPctText(100)).toBe('100%');
   });
 
   it('seletor de segmento só aparece com mais de um segmento e devolve o id escolhido', () => {

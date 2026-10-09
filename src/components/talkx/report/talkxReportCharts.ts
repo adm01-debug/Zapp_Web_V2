@@ -106,9 +106,13 @@ export interface TalkXReportFunnelRow {
   pct: number;
 }
 
-/** "100%" / "96,4%" — uma casa decimal só quando o valor não é inteiro, como o mock. */
+/**
+ * "100%" / "96,4%" — uma casa decimal só quando o valor JÁ ARREDONDADO para 1 casa
+ * não é inteiro, como o mock (99,96 → "100%", nunca "100,0%").
+ */
 export function talkxReportPctText(pct: number): string {
-  return `${Number.isInteger(pct) ? String(pct) : pct.toFixed(1).replace('.', ',')}%`;
+  const rounded = Math.round(pct * 10) / 10;
+  return `${Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace('.', ',')}%`;
 }
 
 /**

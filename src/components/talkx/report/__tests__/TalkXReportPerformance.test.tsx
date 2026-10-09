@@ -5,8 +5,35 @@
  * fuso de quem abre a tela: a série do RPC já vem agrupada no dia/hora local da campanha.
  * Sem isso, um envio das 23h de São Paulo cai no dia seguinte para quem abre em UTC.
  */
+import type { ReactNode } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+
+/**
+ * As séries (e o tooltip) do Recharts animam por padrão e ignoram `prefers-reduced-motion`.
+ * O gráfico é trocado por um registro das props de cada série (o jsdom não mede o
+ * `ResponsiveContainer`, então o gráfico real não desenharia nada aqui de qualquer jeito).
+ */
+const seriesProps = vi.hoisted(() => [] as Array<{ kind: string; dataKey?: string; isAnimationActive?: boolean }>);
+vi.mock('recharts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('recharts')>();
+  const serie = (kind: string) => (props: { dataKey?: string; isAnimationActive?: boolean }) => {
+    seriesProps.push({ kind, dataKey: props.dataKey, isAnimationActive: props.isAnimationActive });
+    return null;
+  };
+  const vazio = () => null;
+  return {
+    ...actual,
+    ResponsiveContainer: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+    ComposedChart: ({ children }: { children: ReactNode }) => <svg>{children}</svg>,
+    CartesianGrid: vazio,
+    XAxis: vazio,
+    YAxis: vazio,
+    Tooltip: serie('Tooltip'),
+    Area: serie('Area'),
+    Line: serie('Line'),
+  };
+});
 
 // O jsdom não implementa captura de ponteiro; o gatilho do Select (Radix) usa a API.
 beforeAll(() => {
@@ -84,6 +111,16 @@ describe('TalkXReportPerformance (X164/TL-080)', () => {
     expect(screen.getByText('15 de set de 2026')).toBeTruthy();
     expect(screen.getByText('52')).toBeTruthy();
     expect(screen.getByText('31')).toBeTruthy();
+  });
+
+  it('as 4 séries e o tooltip desenham sem animação (isAnimationActive={false})', () => {
+    seriesProps.length = 0;
+    render(<TalkXReportPerformance series={porDia} granularity="day" onGranularityChange={vi.fn()} timeZone={FUSO} hasConversionSource />);
+
+    expect(seriesProps.map((p) => `${p.kind}:${p.dataKey ?? '-'}`)).toEqual([
+      'Tooltip:-', 'Area:sent', 'Area:delivered', 'Line:replied', 'Line:conversions',
+    ]);
+    expect(seriesProps.every((p) => p.isAnimationActive === false)).toBe(true);
   });
 
   it('sem série no período mostra o estado vazio e nenhum gráfico', () => {
