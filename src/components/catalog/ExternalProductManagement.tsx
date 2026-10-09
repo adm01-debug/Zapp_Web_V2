@@ -62,6 +62,7 @@ const CatalogBulkSendDialog = lazy(() =>
 // catálogo do chat: as linhas são exatamente os produtos selecionados na tela
 // (nada é buscado na edge; o export do filtro inteiro é o do rail).
 import { buildCatalogCsv, catalogExportFilename, triggerCsvDownload } from './catalogExport';
+import { notifyDownloadBlocked } from '@/lib/downloadFile';
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 import { CatalogFavoritesTab } from './CatalogFavoritesTab';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -388,9 +389,9 @@ export const ExternalProductManagement: React.FC = () => {
    * e não tem contato/agente/status. */
   const handleExportSentHistory = useCallback(() => {
     if (filteredSendRows.length === 0) return;
-    // Y29 / SEC-SAIDAS_DE_INFORMACAO-02 — o CSV leva nome de contato e de
-    // agente: sem `can_download` nada é gerado (a porta única avisa) e o toast
-    // de sucesso não aparece.
+    // Y29 / SEC-SAIDAS_DE_INFORMACAO-02 — sem `can_download` NADA é gerado:
+    // o builder nem roda (o CSV leva nome de contato e de agente).
+    if (!canDownload) { notifyDownloadBlocked(); return; }
     const wrote = triggerCsvDownload(buildSendHistoryCsv(filteredSendRows), sendHistoryFilename(new Date()), canDownload);
     if (wrote === false) return;
     toast.success(`${filteredSendRows.length} envio(s) exportado(s) em CSV`);

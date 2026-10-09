@@ -49,6 +49,19 @@ vi.mock('@/hooks/integrations/useCatalogRecentSends', async (importOriginal) => 
   return { ...actual, useCatalogRecentSends: () => mockRecentSends() };
 });
 
+// Y29 — o builder do CSV de envios é espiado SOBRE a implementação real: sem
+// permissão ele não pode nem rodar (o CSV leva nome de contato e de agente).
+// O hook `useCatalogSendHistory` do mesmo módulo continua REAL.
+const buildSendHistoryCsvSpy = vi.hoisted(() => vi.fn());
+vi.mock('@/hooks/integrations/useCatalogSendHistory', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/hooks/integrations/useCatalogSendHistory')>();
+  buildSendHistoryCsvSpy.mockImplementation(actual.buildSendHistoryCsv);
+  return {
+    ...actual,
+    buildSendHistoryCsv: (rows: Parameters<typeof actual.buildSendHistoryCsv>[0]) => buildSendHistoryCsvSpy(rows),
+  };
+});
+
 vi.mock('@/hooks/integrations/useCatalogContactPreset', () => ({ fetchCatalogContactPreset: vi.fn().mockResolvedValue(null) }));
 vi.mock('../SendProductDialog', () => ({ SendProductDialog: () => <div data-testid="send-dialog" /> }));
 vi.mock('../ExternalProductCard', () => ({ ExternalProductCard: () => <div data-testid="product-card" /> }));
@@ -135,6 +148,7 @@ describe('Y29 — CSV de envios do catálogo passa pelo gate can_download', () =
     mockFavorites.mockReturnValue({ favorites: [], favoriteIds: new Set<string>(), isFavorite: () => false, isLoading: false, toggle: vi.fn() });
     mockRecentSends.mockReset();
     mockRecentSends.mockReturnValue({ recent: [], topSent: [] });
+    buildSendHistoryCsvSpy.mockClear();
   });
 
   afterEach(() => {
@@ -150,6 +164,7 @@ describe('Y29 — CSV de envios do catálogo passa pelo gate can_download', () =
     fireEvent.click(screen.getByRole('button', { name: /Exportar CSV/ }));
 
     await waitFor(() => expect(toastMock.error).toHaveBeenCalled());
+    expect(buildSendHistoryCsvSpy).not.toHaveBeenCalled();
     expect(createObjectURL).not.toHaveBeenCalled();
     expect(click).not.toHaveBeenCalled();
     expect(toastMock.success).not.toHaveBeenCalled();
@@ -163,6 +178,12 @@ describe('Y29 — CSV de envios do catálogo passa pelo gate can_download', () =
     fireEvent.click(screen.getByRole('button', { name: /Exportar CSV/ }));
 
     await waitFor(() => expect(createObjectURL).toHaveBeenCalledTimes(1));
+    expect(buildSendHistoryCsvSpy).toHaveBeenCalledTimes(1);
+    // O CSV que o builder REAL devolveu leva os nomes sintéticos da tabela de
+    // teste — prova de que o caminho com permissão continua inteiro.
+    const csvGerado = String(buildSendHistoryCsvSpy.mock.results[0]?.value);
+    expect(csvGerado).toContain('Maria Silva');
+    expect(csvGerado).toContain('Ana Souza');
     expect(click).toHaveBeenCalledTimes(1);
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:y29-envios');
     expect(toastMock.success).toHaveBeenCalledTimes(1);
