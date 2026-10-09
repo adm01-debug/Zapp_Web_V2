@@ -201,7 +201,13 @@ describe('useAIStats — janela de leitura', () => {
         { id: 'a1', sentiment: 'positivo', sentiment_score: 80, created_at: instante(0) },
         { id: 'a2', sentiment: 'neutro', sentiment_score: 60, created_at: instante(1) },
         { id: 'a3', sentiment: 'negativo', sentiment_score: 30, created_at: instante(6) },
-        { id: 'a4', sentiment: 'positivo', sentiment_score: 90, created_at: instante(7) },
+        // A janela atual é pedida como `gte(created_at, hoje - 7 dias)` SEM teto
+        // superior (useAIStats.ts:73), e o início do período mantém a hora de
+        // QUEM LÊ. Uma linha cravada no limite de 7 dias (hora fixa 10:00) cai
+        // DENTRO da janela sempre que a suíte roda antes das 10:00 — foi o que
+        // derrubou este teste na integração (contagem 4). 8 dias atrás é
+        // anterior ao início da janela em qualquer horário.
+        { id: 'a4', sentiment: 'positivo', sentiment_score: 90, created_at: instante(8) },
         { id: 'a5', sentiment: 'positivo', sentiment_score: 95, created_at: instante(13) },
         { id: 'a6', sentiment: 'positivo', sentiment_score: 99, created_at: instante(20) },
       ],
