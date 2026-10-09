@@ -9,7 +9,8 @@
 //     (ele só inicia as agendadas vencidas e retoma as pausadas elegíveis) e que o
 //     `talkx-link` é "Webhook" (é um GET que grava o clique e redireciona 302 + um POST que
 //     registra a conversão autenticada por HMAC-SHA256);
-//   - OPERACAO §6.1 declarava "4 testes" no `e2e/talkx.spec.ts` (são 7) e §6.2 dizia que o
+//   - OPERACAO §6.1 declarava "4 testes" no `e2e/talkx.spec.ts` (a contagem é lida do próprio
+//     spec a cada rodada, nunca fixada aqui) e §6.2 dizia que o
 //     comando roda "os 3 specs do chromium-e2e-core (conversation, messaging e talkx)" — o
 //     projeto casa 2 (conversation e messaging); o talkx roda nos projetos próprios
 //     `chromium-talkx` / `firefox-talkx` / `webkit-talkx`;
@@ -153,12 +154,32 @@ test('ARQUITETURA e PARIDADE mantêm o aviso de que são parciais (reescrita com
   assert.match(arquitetura, /Correções pendentes/iu, 'ARQUITETURA.md perdeu o banner de correções pendentes');
   assert.match(paridade, /DESATUALIZADO/iu, 'PARIDADE.md perdeu o aviso de desatualizado');
 
-  // Âncora: os componentes que a ARQUITETURA lista como inexistentes continuam sem existir.
+  // Âncora: cada componente citado pelo banner precisa existir (ou não) exatamente como o
+  // banner afirma — `TalkXCampaignPaused.tsx` (TL-075) já existe, mas ainda não está ligado em
+  // `TalkXView.tsx` (`paused` continua abrindo `TalkXCampaignRunning`); os outros dois continuam
+  // sem existir.
   for (const componente of ['TalkXSegmentBuilder.tsx', 'TalkXCampaignPaused.tsx', 'TalkXCampaignReport.tsx']) {
     assert.match(arquitetura, new RegExp(componente.replace(/\./gu, '\\.')), `ARQUITETURA.md não cita mais ${componente}`);
+  }
+  for (const componente of ['TalkXSegmentBuilder.tsx', 'TalkXCampaignReport.tsx']) {
     assert.ok(
       !fs.existsSync(path.join(raiz, 'src', 'components', 'talkx', componente)),
       `${componente} passou a existir — o banner da ARQUITETURA.md está desatualizado`,
     );
   }
+  assert.ok(
+    fs.existsSync(path.join(raiz, 'src', 'components', 'talkx', 'TalkXCampaignPaused.tsx')),
+    'TalkXCampaignPaused.tsx deixou de existir — o banner da ARQUITETURA.md está desatualizado',
+  );
+  assert.match(
+    arquitetura,
+    /TalkXCampaignPaused\.tsx[^.]*passou a existir/u,
+    'ARQUITETURA.md não registra que TalkXCampaignPaused.tsx já existe (mas não está ligado)',
+  );
+  const talkXView = ler('src/components/talkx/TalkXView.tsx');
+  assert.doesNotMatch(
+    talkXView,
+    /<TalkXCampaignPaused\b/u,
+    'TalkXCampaignPaused.tsx passou a ser usado em TalkXView.tsx — o banner da ARQUITETURA.md está desatualizado',
+  );
 });
