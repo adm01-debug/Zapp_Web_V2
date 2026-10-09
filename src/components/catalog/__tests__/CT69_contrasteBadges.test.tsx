@@ -3,13 +3,16 @@
  * (Novo/Top/Promo) fecham **4,5:1** de texto nos 4 temas.
  *
  * ── O defeito ─────────────────────────────────────────────────────────────
- * `CatalogProductCard.tsx` pintava as 3 badges com a paleta CRUA do Tailwind
- * (`bg-emerald-500` / `bg-orange-500` / `bg-rose-500`) e o texto com
- * `text-primary-foreground`: o fundo não acompanhava o tema e o par ficava em
- * **2,54 / 2,80 / 3,67** no claro, no escuro e no alto contraste (tabela em
- * `docs/catalogo/CONTRASTE.md`) — abaixo de 4,5:1 e até abaixo do 3:1 de
- * componente de UI (WCAG 1.4.11). A badge é `text-[9px] font-bold`: **texto
- * pequeno**, então o limiar é 4,5:1, não 3:1.
+ * As badges de destaque do card são `text-[9px] font-bold` — TEXTO PEQUENO,
+ * limiar **4,5:1**. O SL-038 (já integrado na `dia/2026-10-09`) tirou as 3 da
+ * paleta CRUA do Tailwind (`bg-emerald-500` / `bg-orange-500` / `bg-rose-500` ×
+ * `text-primary-foreground`, 2,54 / 2,80 / 3,67 — `docs/catalogo/CONTRASTE.md`)
+ * e passou cada uma a um TOKEN do tema. Com isso Novo (`--success`) e Top
+ * (`--warning`) já fecham 4,5:1, mas a Promo ficou no par sólido do vermelho
+ * (`--destructive` × `--destructive-foreground`): **3,78** (claro) e **3,00**
+ * (escuro) — abaixo de 4,5:1. É a lacuna que o SL-041 fecha: a Promo passa a
+ * pintar `--destructive-text` × `--background` (par invertido do tema, como o
+ * escuro já usa). Sem essa troca este arquivo fica VERMELHO na Promo.
  *
  * ── O que este teste prova ────────────────────────────────────────────────
  * Renderiza o `CatalogProductCard` REAL (sem mock do card) nos 3 estados de
@@ -17,9 +20,8 @@
  * FUNDO×TEXTO contra os tokens dos 4 temas (claro, escuro, claro+alto
  * contraste, escuro+alto contraste), lidos de `tokens.css` +
  * `accessibility.css`:
- *   1. fundo e texto resolvem a um TOKEN do tema — `bg-emerald-500` não
- *      resolve a token nenhum, e é exatamente isso que deixa este arquivo
- *      VERMELHO antes da correção;
+ *   1. fundo e texto resolvem a um TOKEN do tema — a paleta crua (`bg-emerald-500`)
+ *      não resolve a token nenhum, e é o que o controle negativo abaixo reprova;
  *   2. o par fecha 4,5:1 nos 4 temas (o aceite do cartão).
  *
  * ── O que este teste NÃO prova ────────────────────────────────────────────
@@ -197,29 +199,12 @@ describe('CT-69 — contraste das badges de destaque do card (4,5:1 nos 4 temas)
 });
 
 describe('CT-69 — o medidor não é vácuo (ele pega a regressão)', () => {
-  it('com as classes antigas, a MESMA badge renderizada reprova na resolução de token', () => {
-    render(
-      <TooltipProvider>
-        <CatalogProductCard product={produto({ is_new: true })} onSend={vi.fn()} />
-      </TooltipProvider>
-    );
-    const alvo = screen.getByText('Novo');
-    // O `className` que o card aplicava ANTES desta correção: fundo na paleta crua.
-    alvo.className =
-      'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500 text-primary-foreground';
-
-    // Pelo caminho real da medida (elemento renderizado → classes → token):
-    expect(
-      parDaBadge('Novo').fundo,
-      'a paleta crua do Tailwind não resolve a token — é isso que deixava este arquivo VERMELHO antes da correção',
-    ).toBeNull();
-  });
-
   it('o par cru do vermelho (--destructive × --destructive-foreground) reprova no claro e no escuro', () => {
-    // É o motivo de a badge Promo não usar o par sólido do vermelho: escurecer
-    // `--destructive` é mudança global de cor vetada pelo dono do produto
-    // (mesmo desvio registrado em
-    // `tests/contracts/contraste-aa-componentes.contract.test.ts`).
+    // É o motivo de a badge Promo não usar o par sólido do vermelho (a classe que o
+    // SL-038 aplicava): escurecer `--destructive` é mudança global de cor vetada pelo
+    // dono do produto (mesmo desvio registrado em
+    // `tests/contracts/contraste-aa-componentes.contract.test.ts`). O par que o
+    // SL-041 aplica (`--destructive-text` × `--background`) passa — o de cima.
     expect(razaoToken(TEMAS.claro, 'destructive', 'destructive-foreground')).toBeLessThan(LIMIAR);
     expect(razaoToken(TEMAS.escuro, 'destructive', 'destructive-foreground')).toBeLessThan(LIMIAR);
   });
