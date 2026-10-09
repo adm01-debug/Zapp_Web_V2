@@ -16,9 +16,9 @@ function assert(condition: unknown, message: string): asserts condition {
 
 const contact = { name: "Joao Silva", nickname: "Joao", company: "Empresa Teste" };
 
-Deno.test("personalize resolves the built-in placeholders (nome/apelido/nome_completo/empresa/saudacao)", () => {
+Deno.test("personalize resolves the built-in placeholders (nome/apelido/nome_completo/empresa)", () => {
   // Os QUATRO built-ins de contato do F37 — {{nome}} (primeiro nome),
-  // {{nome_completo}}, {{apelido}} (nickname) e {{empresa}} — mais {{saudacao}}.
+  // {{nome_completo}}, {{apelido}} (nickname) e {{empresa}}.
   const result = personalize(
     "Ola {{nome}} ({{nome_completo}} / {{apelido}}), aqui é da {{empresa}}",
     contact,
