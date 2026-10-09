@@ -165,6 +165,38 @@ describe('requireAuth — política de rede obrigatória (R2-AUTH-022 / 27.3)', 
     expect(rpc.calls[0].args.p_ip).toBe('9.9.9.9');
     expect(rpc.calls[0].args.p_country_code).toBe('BR');
   });
+
+  // Aceite: "rate limits existentes continuam funcionando e passam a receber a
+  // regra efetiva resolvida no banco pelo cartão 27.1". O ponto central encaminha
+  // os ORÇAMENTOS ATUAIS como default da RPC canônica, então a regra ativa no
+  // banco (27.1) é quem decide o efetivo — e nada é consultado duas vezes por
+  // requisição. Os `enforceRateLimit` dos handlers seguem intactos (o cartão
+  // proíbe editar handler), provado pelos testes de 429/consume_rate_limit das
+  // próprias Edges dentro da mesma suíte deno.
+  it('encaminha os limites ATUAIS como default da RPC (a regra efetiva do banco prevalece)', async () => {
+    const rpc = fakeRpc({
+      data: [{ allowed: true, reason: null, rate_limit_max_requests: 25, rate_limit_window_seconds: 120 }],
+      error: null,
+    });
+    await requireAuth(
+      req('https://edge.example.com/functions/v1/multiplix-dispatch', bearer()),
+      { getUser: () => Promise.resolve(user()), policyRpc: rpc },
+    );
+    expect(rpc.calls).toHaveLength(1); // UMA consulta por requisição (sem duplicar por handler)
+    expect(rpc.calls[0].fn).toBe('resolve_network_policy');
+    expect(rpc.calls[0].args.p_default_max_requests).toBe(30);
+    expect(rpc.calls[0].args.p_default_window_seconds).toBe(60);
+  });
+
+  it('permite sobrepor os orçamentos atuais (rate limit existente segue configurável por chamador)', async () => {
+    const rpc = fakeRpc({ data: [{ allowed: true, reason: null }], error: null });
+    await requireAuth(
+      req('https://edge.example.com/functions/v1/auth-login', bearer()),
+      { getUser: () => Promise.resolve(user()), policyRpc: rpc, defaultMaxRequests: 10, defaultWindowSeconds: 60 },
+    );
+    expect(rpc.calls[0].args.p_default_max_requests).toBe(10);
+    expect(rpc.calls[0].args.p_default_window_seconds).toBe(60);
+  });
 });
 
 describe('requireAuth — prova estrutural (consumidores herdam a trava sem edição)', () => {
