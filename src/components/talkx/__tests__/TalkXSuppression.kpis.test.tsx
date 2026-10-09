@@ -18,15 +18,28 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
  * anterior é zero e "Campanhas protegidas" mostra o estado "Sem dados ainda" do
  * kit (A9) enquanto não houver campanha iniciada.
  *
+ * TL-166 (refazer 1) — o caminho SEM DADOS da RPC: enquanto ela não responde
+ * (carregamento, erro ou `data: null`) a tela escreve "—" nos quatro KPIs, no
+ * número grande do rail e no rótulo do medidor; ausência de resposta nunca vira
+ * o `0` do "0 campanhas protegidas" / "0 de 0 campanhas iniciadas".
+ *
  * Vermelho antes do fix (conferido revertendo a mudança de produção):
  * "Opt-outs 30 dias" mostrava 0 (a lista mockada tem 1 bloqueio manual), o card
  * "Campanhas protegidas" mostrava "—", os KPIs 2/3 não tinham mini-barras e o
  * rail não tinha medidor.
+ *
+ * Vermelho do TL-166 (refazer 1), medido antes do fix com os dois testes de erro
+ * e `data: null` deste arquivo: `expected '0' to be '—'` no número grande do rail
+ * (e o medidor anunciava "0 de 0 campanhas iniciadas protegidas pela lista").
  */
 
 const h = vi.hoisted(() => ({
   rpcCalls: [] as { fn: string; args: Record<string, unknown> }[],
   stats: null as unknown,
+  /** Erro devolvido pela RPC: o caminho "sem dados" desta tela. */
+  statsError: null as { message: string } | null,
+  /** RPC que nunca responde: a tela fica no carregamento. */
+  pending: false,
 }));
 
 /** Uma linha na lista de supressão: o defeito é justamente contar por ela. */
@@ -60,7 +73,8 @@ vi.mock('@/integrations/supabase/client', () => {
       from: () => chain,
       rpc: (fn: string, args: Record<string, unknown>) => {
         h.rpcCalls.push({ fn, args });
-        return Promise.resolve({ data: h.stats, error: null });
+        if (h.pending) return new Promise(() => {});
+        return Promise.resolve({ data: h.stats, error: h.statsError });
       },
     },
   };
@@ -111,10 +125,40 @@ function valueOf(card: HTMLElement): string {
   return within(card).getByTestId('kpi-value').textContent ?? '';
 }
 
+/**
+ * Estado SEM DADOS do cartão TL-166: a RPC `talkx_suppression_stats` não entregou
+ * nada (erro, `data: null` ou ainda carregando). Nesse caminho a tela não pode
+ * transformar ausência de resposta em `0` — nem nos quatro KPIs, nem no número
+ * grande do Centro de proteção — e o medidor não pode anunciar
+ * "0 de 0 campanhas iniciadas".
+ */
+async function expectSemNumeroInventado() {
+  const valores = await waitFor(() => {
+    const nodes = screen.getAllByTestId('kpi-value');
+    expect(nodes).toHaveLength(4);
+    return nodes;
+  });
+  valores.forEach((node) => expect(node.textContent).toBe('—'));
+
+  // o número grande do rail também é "—", e não o "0 campanhas protegidas" da recusa
+  const rail = screen.getByTestId('rail-protected-value');
+  expect(rail.textContent).toBe('—');
+
+  // nenhum elemento da tela anuncia a fração "0 de 0 campanhas iniciadas"
+  expect(screen.queryByLabelText(/0 de 0/)).toBeNull();
+  expect(screen.queryByLabelText(/campanhas iniciadas protegidas pela lista/)).toBeNull();
+
+  // o medidor recebe o estado explícito sem dados em vez de inventar a fração
+  const gauge = screen.getByTestId('protection-gauge');
+  expect(gauge.getAttribute('aria-label')).toBe('Sem dados de campanhas iniciadas');
+}
+
 describe('TalkXSuppression · KPIs da supressão (X179)', () => {
   beforeEach(() => {
     h.rpcCalls.length = 0;
     h.stats = statsFixture();
+    h.statsError = null;
+    h.pending = false;
   });
 
   it('lê os quatro números de talkx_suppression_stats, não da lista carregada', async () => {
@@ -134,7 +178,7 @@ describe('TalkXSuppression · KPIs da supressão (X179)', () => {
     expect(h.rpcCalls[0]).toEqual({ fn: 'talkx_suppression_stats', args: { p_days: 30 } });
   });
 
-  it('período anterior zerado esconde a variação e período anterior com base mostra "+50%"', async () => {
+  it('período anterior zerado esconde a variação e o card vizinho mostra "+12%"', async () => {
     renderView();
 
     // optouts {value:3, previous:0} → sem variação, mesmo com a base já carregada
@@ -168,6 +212,8 @@ describe('TalkXSuppression · KPIs da supressão (X179)', () => {
     // os outros três continuam com os números do servidor
     const optouts = await kpiCard('Opt-outs 30 dias');
     await waitFor(() => expect(valueOf(optouts)).toBe('3'));
+    // sem campanha iniciada o medidor também não anuncia a fração "0 de 0"
+    expect(screen.getByTestId('protection-gauge').getAttribute('aria-label')).toBe('Nenhuma campanha iniciada no período');
   });
 
   it('as mini-barras do KPI vêm da série do servidor', async () => {
@@ -195,5 +241,34 @@ describe('TalkXSuppression · KPIs da supressão (X179)', () => {
     expect(screen.getByText('campanhas protegidas')).toBeTruthy();
     expect(screen.getByText('Protegidas')).toBeTruthy();
     expect(screen.queryByText('LGPD')).toBeNull();
+  });
+
+  it('RPC com erro: os quatro KPIs e o número do rail mostram "—", sem "0" inventado', async () => {
+    h.stats = null;
+    h.statsError = { message: 'function talkx_suppression_stats(p_days integer) does not exist' };
+    renderView();
+
+    await expectSemNumeroInventado();
+  });
+
+  it('RPC devolvendo data: null: os quatro KPIs e o número do rail mostram "—", sem "0" inventado', async () => {
+    h.stats = null;
+    h.statsError = null;
+    renderView();
+
+    await expectSemNumeroInventado();
+  });
+
+  it('enquanto a RPC não responde, o rail e o medidor ficam sem número (nada de "0")', async () => {
+    h.pending = true;
+    renderView();
+
+    // o rail não tem esqueleto: sem resposta ele escreve "—", nunca o 0 da recusa
+    const rail = screen.getByTestId('rail-protected-value');
+    expect(rail.textContent).toBe('—');
+    expect(screen.getByTestId('protection-gauge').getAttribute('aria-label')).toBe('Sem dados de campanhas iniciadas');
+    expect(screen.queryByLabelText(/0 de 0/)).toBeNull();
+    // os quatro cards ficam no estado de carregamento do kit (esqueleto), sem número nenhum
+    expect(screen.queryAllByTestId('kpi-value')).toHaveLength(0);
   });
 });

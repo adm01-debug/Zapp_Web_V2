@@ -268,24 +268,26 @@ export function TalkXSuppression() {
 
   // X179 — os quatro KPIs e o Centro de proteção leem `talkx_suppression_stats`
   // (X176): valor da janela, mini-barras da série e variação contra o período
-  // anterior. A variação fica oculta quando o período anterior é zero; sem
-  // resposta do servidor a tela não conta nada no navegador (era daí que vinha
-  // o "Opt-outs 30 dias" sem janela): mostra "—".
+  // anterior. A variação fica oculta quando o período anterior é zero.
   const { data: stats, isLoading: statsLoading } = useTalkXSuppressionStats();
+  // Sem resposta do servidor (`stats` indefinido no carregamento ou no erro da
+  // RPC, ou `data: null`) nenhum número é inventado: o ausente vira "—", nunca 0
+  // — nem no rail ("0 campanhas protegidas") nem na fração do medidor.
+  const fmtStat = (stat: TalkXSuppressionStat | undefined) => (stat ? fmtInt(stat.value) : '—');
   const kpiProps = (stat: TalkXSuppressionStat | undefined) => ({
-    value: stat ? fmtInt(stat.value) : '—',
+    value: fmtStat(stat),
     delta: stat && stat.previous > 0
       ? { pct: Math.round(((stat.value - stat.previous) / stat.previous) * 100), label: 'vs. período anterior' }
       : null,
     bars: stat && stat.series.length >= 2 ? stat.series : null,
   });
-  const protectedCount = stats?.protected.value ?? 0;
-  const protectedStarted = stats?.protected.total_started ?? 0;
+  const protectedCount = stats?.protected?.value ?? null;
+  const protectedStarted = stats?.protected?.total_started ?? null;
   const railNumbers = [
-    { label: 'Suprimidos', value: stats ? fmtInt(stats.active.value) : '—', icon: UserX, color: 'red' as const },
-    { label: 'Opt-outs', value: stats ? fmtInt(stats.optouts.value) : '—', icon: ShieldBan, color: 'red' as const },
-    { label: 'Manuais', value: stats ? fmtInt(stats.manual.value) : '—', icon: UserMinus, color: 'amber' as const },
-    { label: 'Protegidas', value: stats ? fmtInt(protectedCount) : '—', icon: ShieldCheck, color: 'green' as const },
+    { label: 'Suprimidos', value: fmtStat(stats?.active), icon: UserX, color: 'red' as const },
+    { label: 'Opt-outs', value: fmtStat(stats?.optouts), icon: ShieldBan, color: 'red' as const },
+    { label: 'Manuais', value: fmtStat(stats?.manual), icon: UserMinus, color: 'amber' as const },
+    { label: 'Protegidas', value: fmtStat(stats?.protected), icon: ShieldCheck, color: 'green' as const },
   ];
 
   // Autoria sai do perfil ativo (profiles.id), como em useTalkXSegments: as
@@ -337,7 +339,7 @@ export function TalkXSuppression() {
           <DashboardKpiCard size="hero" index={0} label="Contatos suprimidos" tile="red" icon={UserX} barsColor="red" isLoading={statsLoading} {...kpiProps(stats?.active)} />
           <DashboardKpiCard size="hero" index={1} label="Opt-outs 30 dias" tile="red" icon={ShieldBan} barsColor="red" isLoading={statsLoading} {...kpiProps(stats?.optouts)} />
           <DashboardKpiCard size="hero" index={2} label="Bloqueios manuais" tile="amber" icon={UserMinus} barsColor="amber" isLoading={statsLoading} {...kpiProps(stats?.manual)} />
-          {stats?.protected.total_started === 0 ? (
+          {stats?.protected?.total_started === 0 ? (
             <div className="min-h-[132px]"><TalkXNoData hint="Campanhas protegidas" /></div>
           ) : (
             <DashboardKpiCard size="hero" index={3} label="Campanhas protegidas" tile="green" icon={ShieldCheck} barsColor="green" isLoading={statsLoading} {...kpiProps(stats?.protected)} />
@@ -415,7 +417,7 @@ export function TalkXSuppression() {
         <RailCard icon={ShieldCheck} color="green" title="Centro de proteção" subtitle="Mais segurança para suas campanhas" glow>
           <div className="rounded-xl bg-dash-green/10 border border-dash-green/30 p-3 text-center">
             <ProtectionGauge protectedCount={protectedCount} totalStarted={protectedStarted} />
-            <p className="text-4xl font-bold text-foreground tabular-nums">{fmtInt(protectedCount)}</p>
+            <p data-testid="rail-protected-value" className="text-4xl font-bold text-foreground tabular-nums">{protectedCount === null ? '—' : fmtInt(protectedCount)}</p>
             <p className="text-xs text-foreground-secondary">campanhas protegidas</p>
             <p className="text-2xs text-foreground-secondary leading-snug mt-1.5">Contatos da lista de supressão são automaticamente excluídos de todos os envios.</p>
           </div>
