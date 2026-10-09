@@ -68,14 +68,17 @@ const projetos = projetosDoConfig(config);
 
 /**
  * Um projeto é "logado" quando depende do login real: é o próprio `setup` (que faz o
- * login) ou declara `dependencies: ['setup']` / `storageState` (a sessão gravada em
- * e2e/.auth/user.json). Sessão FALSA via `installFakeSession` não conta.
+ * login) ou declara `dependencies: ['setup']` / `storageState` apontando para a sessão
+ * gravada em e2e/.auth/user.json (uma STRING). `storageState: { cookies: [], origins: [] }`
+ * (objeto vazio, caso do `chromium-telefonia`) é o oposto — zera a sessão de propósito —,
+ * então não conta como login real; só a referência em string ao arquivo da sessão conta.
+ * Sessão FALSA via `installFakeSession` também não conta.
  */
 function ehLogado(nome, bloco) {
   return (
     nome === 'setup' ||
     /dependencies:\s*\[\s*'setup'/.test(bloco) ||
-    /storageState:/.test(bloco)
+    /storageState:\s*'/.test(bloco)
   );
 }
 
