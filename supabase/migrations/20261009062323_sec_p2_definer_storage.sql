@@ -16,7 +16,7 @@
 --   -02  as duas policies de SELECT de midia autorizavam por `m.media_url LIKE '%/' || objects.name`:
 --        o NOME do objeto entra cru no padrao e `%`/`_` viram curinga.
 --   -03  get_profile_role_for_check(p_user_id) devolvia papel, access_level e permissions de QUALQUER usuario.
---   -04  9 funcoes SECURITY DEFINER com tabela referenciada sem schema e search_path sem `pg_temp`
+--   -04  9 funcoes definer (rodam com a identidade do dono) com tabela referenciada sem schema e search_path sem `pg_temp`
 --        (o pg_temp e procurado ANTES de public quando nao esta no caminho: tabela temporaria da sessao
 --        substitui a tabela real dentro da funcao).
 -- Classe: contrato (ALTER POLICY / CREATE OR REPLACE FUNCTION / ALTER FUNCTION) - sem DML, sem GRANT novo.
@@ -65,7 +65,7 @@ USING (
 -- ===========================================================================
 -- -03 + -04  get_profile_role_for_check: autoriza quem chama e ganha pg_temp
 -- ===========================================================================
--- A funcao e SECURITY DEFINER e roda sob RLS-bypass: sem checagem explicita ela devolvia
+-- A funcao roda com a identidade do dono (definer) e sob RLS-bypass: sem checagem explicita ela devolvia
 -- papel/access_level/permissions de QUALQUER user_id (reconhecimento para escalada).
 -- Passa a responder SO para o proprio auth.uid() ou para admin/supervisor. "Nao existe" e
 -- "nao autorizado" respondem igual (zero linhas) - sem oraculo de enumeracao.
