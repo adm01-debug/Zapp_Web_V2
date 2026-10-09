@@ -30,9 +30,6 @@ import { FILE_ACTION_BUTTON } from './fileActionButton';
 /** A06b — quanto do nome do arquivo entra no rótulo acessível. */
 const NAME_MAX = 60;
 
-/** A06b — quanto do nome do arquivo entra no rótulo acessível. */
-const NAME_MAX = 60;
-
 interface AudioPlayButtonProps {
   /** Item de ÁUDIO (`ContactMediaItem.type === 'audio'`). Ninguém renderiza este botão fora disso. */
   item: ContactMediaItem;
