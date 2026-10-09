@@ -154,7 +154,7 @@ export function segmentBuilderReducer(state: SegmentBuilderState, action: Segmen
     case 'addGroup': {
       const id = action.id ?? newId();
       const groups = [...state.rules.groups, { id, match: action.match, rules: [] }];
-      return { ...state, rules: { groups }, activeGroupId: id, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
+      return { ...state, rules: { ...state.rules, groups }, activeGroupId: id, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'removeGroup': {
       // X105 (TL-130): um segmento precisa de pelo menos um grupo — a última
@@ -166,7 +166,7 @@ export function segmentBuilderReducer(state: SegmentBuilderState, action: Segmen
       const groups = state.rules.groups.filter((g) => g.id !== action.id);
       return {
         ...state,
-        rules: { groups },
+        rules: { ...state.rules, groups },
         activeGroupId: state.activeGroupId === action.id ? null : state.activeGroupId,
         past: pushPast(state.past, builderContent(state)),
         future: [],
@@ -185,7 +185,7 @@ export function segmentBuilderReducer(state: SegmentBuilderState, action: Segmen
       const index = state.rules.groups.findIndex((g) => g.id === action.id);
       const groups = [...state.rules.groups];
       groups.splice(index + 1, 0, copy);
-      return { ...state, rules: { groups }, activeGroupId: copy.id, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
+      return { ...state, rules: { ...state.rules, groups }, activeGroupId: copy.id, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'moveGroup': {
       const from = state.rules.groups.findIndex((g) => g.id === action.id);
@@ -193,23 +193,23 @@ export function segmentBuilderReducer(state: SegmentBuilderState, action: Segmen
       if (from < 0 || to < 0 || to >= state.rules.groups.length) return state;
       const groups = [...state.rules.groups];
       [groups[from], groups[to]] = [groups[to], groups[from]];
-      return { ...state, rules: { groups }, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
+      return { ...state, rules: { ...state.rules, groups }, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'setMatch': {
       const groups = state.rules.groups.map((g) => (g.id === action.id ? { ...g, match: action.match } : g));
-      return { ...state, rules: { groups }, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
+      return { ...state, rules: { ...state.rules, groups }, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'addRule': {
       const groups = state.rules.groups.map((g) =>
         g.id === action.groupId ? { ...g, rules: [...g.rules, action.rule ?? newRule()] } : g,
       );
-      return { ...state, rules: { groups }, activeGroupId: action.groupId, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
+      return { ...state, rules: { ...state.rules, groups }, activeGroupId: action.groupId, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'removeRule': {
       const groups = state.rules.groups.map((g) =>
         g.id === action.groupId ? { ...g, rules: g.rules.filter((r) => r.id !== action.ruleId) } : g,
       );
-      return { ...state, rules: { groups }, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
+      return { ...state, rules: { ...state.rules, groups }, past: pushPast(state.past, builderContent(state)), future: [], lastEditKey: null, lastEditAt: 0 };
     }
     case 'updateRule': {
       const groups = state.rules.groups.map((g) =>
@@ -218,7 +218,7 @@ export function segmentBuilderReducer(state: SegmentBuilderState, action: Segmen
           : g,
       );
       const keys = Object.keys(action.patch).sort().join(',');
-      return applyEdit(state, { rules: { groups } }, `rule:${action.groupId}:${action.ruleId}:${keys}`, action.at ?? Date.now());
+      return applyEdit(state, { rules: { ...state.rules, groups } }, `rule:${action.groupId}:${action.ruleId}:${keys}`, action.at ?? Date.now());
     }
     case 'clear': {
       // Já sem condição nenhuma: um passo aqui marcaria "alteração pendente"
