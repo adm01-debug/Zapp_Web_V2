@@ -136,6 +136,8 @@ r_unknown3='e0000000-0000-0000-0000-000000000125'
 r_failed2='e0000000-0000-0000-0000-000000000126'
 r_reopen_no_legal='e0000000-0000-0000-0000-000000000127'
 r_unknown_empty_legal='e0000000-0000-0000-0000-000000000128'
+c_rollback='d0000000-0000-0000-0000-000000000129'
+r_rollback='e0000000-0000-0000-0000-000000000129'
 
 # ── fixtures mínimos (o suficiente para o delta de X031 rodar) ────────────────
 psql_exec >/dev/null <<'SQL'
@@ -632,6 +634,50 @@ assert_has '7. agente -> SQLSTATE 42501' '42501|talkx_retry_role_required' "$out
 psql_exec < "$migration124" >/dev/null || fail 'migration #124 nao reaplicou (idempotencia)'
 pass 'migration #124 reaplicada sem erro (idempotencia)'
 assert_eq '9. assinatura antiga continua ausente apos reaplicar' '' \
+  "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipients(uuid,uuid[])')::text,'')")"
+
+# ── 10) o Rollback do cabeçalho da migration #124 é SQL executável e restaura o estado anterior ──
+# As linhas '--   ...' logo após "-- Rollback (SQL executável" são o rollback; o fechar exige esse
+# formato (SQL, não prosa) e aqui ele é EXECUTADO de verdade num banco descartável.
+rollback_sql="$(awk '/^-- Rollback \(SQL/{f=1; next} f && /^--   /{sub(/^--   /,""); print; next} f{exit}' "$migration124")"
+[[ -n "$rollback_sql" ]] || fail '#124 10. cabecalho da migration sem linhas de rollback executavel'
+psql_exec >/dev/null <<SQL
+INSERT INTO public.talkx_campaigns (id, name, message_template, status, created_by, failed_count,
+                                    completed_at, consent_confirmed_by, consent_confirmed_at, legal_basis)
+  VALUES ('$c_rollback', 'Concluida para o rollback', 'Oi', 'completed', '$profile_admin', 1,
+          now() - interval '1 day', '$profile_admin', now() - interval '2 days', 'consent');
+INSERT INTO public.talkx_recipients (id, campaign_id, contact_id, status)
+  VALUES ('$r_rollback', '$c_rollback', '$contact_ok', 'failed');
+SQL
+printf '%s\n' "$rollback_sql" | psql_exec >/dev/null || fail '#124 10. o rollback do cabecalho nao executou'
+pass '#124 10. rollback do cabecalho executado sem erro'
+for fn in 'public.retry_talkx_recipients(uuid,uuid[],boolean)' \
+          'public.resolve_talkx_outcome_unknown(uuid,text,text,boolean,boolean)'; do
+  assert_eq "#124 10. assinatura nova some no rollback: $fn" '' \
+    "$(psql_val "SELECT COALESCE(to_regprocedure('$fn')::text,'')")"
+done
+for fn in 'public.retry_talkx_recipients(uuid,uuid[])' \
+          'public.resolve_talkx_outcome_unknown(uuid,text,text,boolean)'; do
+  assert_eq "#124 10. assinatura antiga volta no rollback: $fn" "${fn#public.}" \
+    "$(psql_val "SELECT COALESCE(to_regprocedure('$fn')::text,'')")"
+  assert_eq "#124 10. ACL antiga restaurada (authenticated sim) em $fn" 't' \
+    "$(psql_val "SELECT has_function_privilege('authenticated', '$fn', 'EXECUTE')")"
+  assert_eq "#124 10. ACL antiga restaurada (anon nao) em $fn" 'f' \
+    "$(psql_val "SELECT has_function_privilege('anon', '$fn', 'EXECUTE')")"
+done
+assert_eq '#124 10. guard volta ao corpo sem o ramo da reabertura confirmada' 'true' \
+  "$(psql_val "SELECT (position('talkx_relaunch_confirmation_required' in prosrc) = 0)::text FROM pg_proc WHERE oid = 'public.enforce_talkx_campaign_mutability()'::regprocedure")"
+assert_eq '#124 10. retry antigo mantem a validacao de lote do #123' 'true' \
+  "$(psql_val "SELECT (position('talkx_retry_recipient_not_found' in prosrc) > 0)::text FROM pg_proc WHERE oid = 'public.retry_talkx_recipients(uuid,uuid[])'::regprocedure")"
+rb="$(as_user "$user_admin" "SELECT public._x031_try_retry('$c_rollback', ARRAY['$r_rollback']::uuid[])")"
+assert_has '#124 10. apos o rollback a reabertura volta a nao exigir confirmacao' 'OK|' "$rb"
+
+# a migration reaplica por cima do rollback e o gate volta
+psql_exec < "$migration124" >/dev/null || fail 'migration #124 nao reaplicou apos o rollback'
+pass 'migration #124 reaplicada apos o rollback'
+assert_eq '#124 10. assinatura nova volta apos reaplicar' 'retry_talkx_recipients(uuid,uuid[],boolean)' \
+  "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipients(uuid,uuid[],boolean)')::text,'')")"
+assert_eq '#124 10. assinatura antiga some apos reaplicar' '' \
   "$(psql_val "SELECT COALESCE(to_regprocedure('public.retry_talkx_recipients(uuid,uuid[])')::text,'')")"
 
 echo '[OK] Talk X X031 + #124: reenvio manual em lote com teto de 3, revalidacao de supressao/elegibilidade, reabertura de campanha completed SOMENTE com nova confirmacao e legal_basis gravada (carimbo renovado e trilha), resolucao de outcome_unknown por RPC com trilha e gate de agente.'
