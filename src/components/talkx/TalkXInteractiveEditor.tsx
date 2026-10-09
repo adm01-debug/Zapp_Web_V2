@@ -40,7 +40,7 @@ const MODES: { mode: TalkxInteractiveMode; label: string }[] = [
 ];
 
 const FIELD = 'h-9 text-xs bg-input/40 border-border/70';
-const MODE_BUTTON = 'h-8 px-3 rounded-lg text-xs border transition-colors disabled:opacity-50';
+const MODE_BUTTON = 'h-8 px-3 rounded-lg text-xs border motion-safe:transition-colors disabled:opacity-50';
 
 export interface TalkXInteractiveEditorProps {
   /** Estado atual; `null` = nenhum recurso interativo. */
@@ -287,7 +287,7 @@ export function TalkXInteractiveEditor({
       )}
 
       {!validation.ok && (
-        <ul role="status" data-testid="talkx-interactive-errors" className="space-y-1 text-2xs text-dash-amber">
+        <ul role="status" data-testid="talkx-interactive-errors" className="space-y-1 text-2xs text-warning">
           {validation.errors.map((error) => <li key={error}>{error}</li>)}
         </ul>
       )}
