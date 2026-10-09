@@ -163,7 +163,6 @@ export function makeDispatchDeps(opts: {
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function makeTestActionDeps(
   connection: Record<string, unknown> | null,
   opts: { storage?: unknown } = {},
