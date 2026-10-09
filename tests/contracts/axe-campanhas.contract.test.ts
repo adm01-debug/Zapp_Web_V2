@@ -28,10 +28,12 @@ const raiz = resolve(__dirname, '../..');
 describe('contrato: acessibilidade da tela de campanhas (axe)', () => {
   const fonte = readFileSync(resolve(raiz, 'src/components/multiplix/MultiplixView.tsx'), 'utf8');
 
-  it('os tres filtros de campanhas tem nome acessivel igual ao rotulo visivel', () => {
-    for (const rotulo of ['Público', 'Ramo', 'UF']) {
-      expect(fonte).toContain(`aria-label="${rotulo}"`);
-    }
+  it('os tres filtros de campanhas tem nome acessivel igual ao rotulo visivel, no PROPRIO elemento gatilho', () => {
+    // Publico/Ramo: <Button> (gatilho do Popover+Checkbox / Popover+Command).
+    expect(fonte).toMatch(/<Button[^>]*aria-label="Público"/);
+    expect(fonte).toMatch(/<Button[^>]*aria-label="Ramo"/);
+    // UF: continua <SelectTrigger>.
+    expect(fonte).toMatch(/<SelectTrigger[^>]*aria-label="UF"/);
   });
 
   it('nenhum controle dos filtros ficou sem aria-label', () => {
@@ -41,9 +43,8 @@ describe('contrato: acessibilidade da tela de campanhas (axe)', () => {
     for (const t of triggers) expect(t).toMatch(/aria-label=/);
 
     // ...e os dois que viraram combobox/multi-selecao carregam o mesmo rotulo
-    // visivel no gatilho do Popover.
-    for (const rotulo of ['Público', 'Ramo']) {
-      expect(fonte).toMatch(new RegExp(`aria-label="${rotulo}"[^>]*`));
-    }
+    // visivel no PROPRIO <Button> gatilho do Popover (nao num elemento qualquer).
+    const botoesDeFiltro = fonte.match(/<Button[^>]*aria-label="(Público|Ramo)"[^>]*>/g) ?? [];
+    expect(botoesDeFiltro.length).toBe(2);
   });
 });
