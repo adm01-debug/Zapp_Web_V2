@@ -1,5 +1,7 @@
 -- ia_outbox_stats_hmac
--- Rollback: drop table if exists public.outbox_events;
+-- Rollback: a migration só CRIA objeto novo (a tabela public.outbox_events); derrubá-la desfaz tudo — o índice, as constraints, a policy, os GRANTs e os comentários morrem com a tabela.
+-- Rollback (SQL executável, na ordem):
+--   drop table if exists public.outbox_events;
 --
 -- Item 090 (fatia de banco SL-195c1) — estrutura LOCAL para registrar eventos de
 -- integração que ficaram SEM CONFIRMAÇÃO, junto da ASSINATURA HMAC-SHA256 do payload.
