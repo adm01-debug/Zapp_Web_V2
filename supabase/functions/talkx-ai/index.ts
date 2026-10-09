@@ -15,7 +15,8 @@
  *     só roda na entrada permitida, nunca no texto que volta.
  *  3. CACHE DE 24 h por `input_hash`: a mesma entrada não paga duas vezes.
  *  4. A SAÍDA É VALIDADA antes de voltar: variação que perde uma variável
- *     (`{{nome}}`) não é entregue, e nada é gravado na trilha.
+ *     (`{{nome}}`) não é entregue — mas a chamada paga já aconteceu, então a
+ *     tentativa fica na trilha com `status='error'` e o custo conta no teto.
  *  5. TODA GRAVAÇÃO É CONFERIDA: se a trilha (`talkx_ai_requests`) não gravar, a
  *     resposta é erro — sucesso sem trilha é sucesso perdido (é o caminho que
  *     estourou o teto sem ninguém ver).
@@ -326,7 +327,16 @@ async function custoDoUso(
     .select("model, unit, currency, unit_price, valid_from, valid_to, source")
     .eq("model", modelo)
     .eq("unit", "token");
-  if (error) throw new Error(`prices_read_failed: ${error.message}`);
+  if (error) {
+    // A chamada paga JÁ aconteceu quando esta leitura roda: lançar aqui daria
+    // 500 sem trilha e o gasto sumiria do mês. O contrato é o mesmo de "sem
+    // tarifa": custo nulo com warn — a trilha é gravada mesmo assim.
+    log.warn("leitura de ai_model_prices falhou depois da chamada paga — a linha fica sem custo", {
+      modelo,
+      erro: error.message,
+    });
+    return null;
+  }
 
   const unidades: readonly string[] = ["token", "character", "second", "request"];
   const tarifas: TarifaDeModelo[] = [];
@@ -483,37 +493,61 @@ export async function handleTalkxAi(req: Request, deps: TalkxAiDeps): Promise<Re
 
     if (respostaProxy.status < 200 || respostaProxy.status >= 300) {
       log.error("ai-proxy recusou a chamada", { status: respostaProxy.status, kind });
-      // A tentativa fica na trilha; se nem isso gravar, o erro é registrado (não
-      // engolido) e a resposta continua sendo a falha do proxy, que é o fato.
-      try {
-        await gravarTrilha(deps.supabase, {
-          kind,
-          entity_type: entityType,
-          entity_id: entityId,
-          input_hash: inputHash,
-          output: null,
-          model: null,
-          tokens_in: 0,
-          tokens_out: 0,
-          cost_usd: null,
-          status: "error",
-          created_by: chamador.id,
-          created_at: agora.toISOString(),
-        });
-      } catch (erroTrilha) {
-        log.error("trilha da tentativa falhou", { erro: String(erroTrilha) });
-      }
+      // A gravação da tentativa é conferida em TODO caminho: se falhar, a
+      // exceção sobe e a resposta vira 500 — nunca um 502 que esconde do gasto
+      // uma chamada que chegou ao proxy.
+      await gravarTrilha(deps.supabase, {
+        kind,
+        entity_type: entityType,
+        entity_id: entityId,
+        input_hash: inputHash,
+        output: null,
+        model: null,
+        tokens_in: 0,
+        tokens_out: 0,
+        cost_usd: null,
+        status: "error",
+        created_by: chamador.id,
+        created_at: agora.toISOString(),
+      });
       return jsonResponse({ ok: false, reason: "proxy_error" }, 502, req);
     }
+
+    // ── 7. Custos e trilha ──────────────────────────────────────────────────
+    // A chamada paga já aconteceu: modelo, tokens e custo do corpo valem para
+    // QUALQUER desfecho depois de resposta 2xx — saída válida, vazia ou
+    // inválida — senão o gasto ficaria fora do teto do mês e do limite diário.
+    const modelo = extrairModelo(respostaProxy.body);
+    const { tokensIn, tokensOut } = extrairUso(respostaProxy.body);
+    const custo = await custoDoUso(deps.supabase, modelo, tokensIn, tokensOut, agora, log);
+
+    const registrarTentativa = (output: unknown, status: "ok" | "error") =>
+      gravarTrilha(deps.supabase, {
+        kind,
+        entity_type: entityType,
+        entity_id: entityId,
+        input_hash: inputHash,
+        output,
+        model: modelo,
+        tokens_in: tokensIn,
+        tokens_out: tokensOut,
+        cost_usd: custo,
+        status,
+        created_by: chamador.id,
+        created_at: agora.toISOString(),
+      });
 
     const saida = extrairTexto(respostaProxy.body);
     if (saida === null) {
       log.error("ai-proxy devolveu corpo sem conteúdo", { kind });
+      await registrarTentativa(null, "error");
       return jsonResponse({ ok: false, reason: "empty_output" }, 502, req);
     }
 
     const validacao = validarSaida(kind, entrada, saida);
     if (!validacao.ok) {
+      log.error("saída inválida depois da chamada paga", { kind, reason: validacao.reason });
+      await registrarTentativa(null, "error");
       return jsonResponse(
         { ok: false, reason: validacao.reason, ...(validacao.variaveis ? { variaveis: validacao.variaveis } : {}) },
         422,
@@ -521,25 +555,7 @@ export async function handleTalkxAi(req: Request, deps: TalkxAiDeps): Promise<Re
       );
     }
 
-    // ── 7. Custos e trilha ──────────────────────────────────────────────────
-    const modelo = extrairModelo(respostaProxy.body);
-    const { tokensIn, tokensOut } = extrairUso(respostaProxy.body);
-    const custo = await custoDoUso(deps.supabase, modelo, tokensIn, tokensOut, agora, log);
-
-    await gravarTrilha(deps.supabase, {
-      kind,
-      entity_type: entityType,
-      entity_id: entityId,
-      input_hash: inputHash,
-      output: validacao.output,
-      model: modelo,
-      tokens_in: tokensIn,
-      tokens_out: tokensOut,
-      cost_usd: custo,
-      status: "ok",
-      created_by: chamador.id,
-      created_at: agora.toISOString(),
-    });
+    await registrarTentativa(validacao.output, "ok");
 
     log.info("pedido atendido", { kind, modelo, tokens: tokensIn + tokensOut, custo, cached: false });
     return jsonResponse(

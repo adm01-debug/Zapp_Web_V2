@@ -32,6 +32,7 @@ interface EstadoFake {
   callerId?: string | null;
   staff?: boolean;
   erroAoGravar?: { message: string } | null;
+  erroAoLerPrecos?: { message: string } | null;
 }
 
 /** Fake mínimo do SupabaseClient: filtros de verdade, estado que a função altera. */
@@ -55,6 +56,9 @@ function fakeSupabase(estado: EstadoFake) {
       } else if (tabela === "talkx_ai_requests") {
         dados = trilha;
       } else if (tabela === "ai_model_prices") {
+        if (estado.erroAoLerPrecos) {
+          return { data: null, count: null, error: estado.erroAoLerPrecos };
+        }
         dados = precos;
       } else {
         return { data: null, count: null, error: { message: `tabela inesperada: ${tabela}` } };
@@ -272,8 +276,8 @@ Deno.test("X076: limite diário por usuário recusa com 429 user_daily_limit_exc
   assertEquals(t.chamadas.length, 0);
 });
 
-// ── 4. Saída validada ────────────────────────────────────────────────────────
-Deno.test("X076: variação que perde {{nome}} volta 422 e não grava trilha", async () => {
+// ── 4. Saída validada (a chamada paga SEMPRE fica na trilha) ─────────────────
+Deno.test("X076: variação que perde {{nome}} volta 422 e a tentativa paga fica na trilha", async () => {
   const t = deps(
     {
       settings: { ai_insights: true, ai_monthly_budget_usd: 5, ai_daily_requests_per_user: 20 },
@@ -289,7 +293,41 @@ Deno.test("X076: variação que perde {{nome}} volta 422 e não grava trilha", a
   assertEquals(corpo.ok, false);
   assertEquals(corpo.reason, "missing_variable");
   assertEquals(corpo.variaveis, ["{{nome}}"]);
-  assertEquals(t.insercoes.length, 0, "saída inválida não vira trilha");
+  // A chamada ao proxy JÁ foi paga: a trilha registra o gasto como erro, com
+  // output nulo, modelo, tokens e o custo pela tarifa vigente — senão o gasto
+  // sairia do teto do mês e do limite diário.
+  assertEquals(t.insercoes.length, 1, "saída inválida paga TEM de gravar trilha");
+  const linha = t.insercoes[0];
+  assertEquals(linha.status, "error");
+  assertEquals(linha.output, null);
+  assertEquals(linha.model, "modelo-teste");
+  assertEquals(linha.tokens_in, 10);
+  assertEquals(linha.tokens_out, 20);
+  assertEquals(linha.cost_usd, 0.00003);
+  assertEquals(linha.created_by, "u-1");
+});
+
+Deno.test("X076: saídas inválidas repetidas somam no gasto do mês até o 429 budget_exceeded", async () => {
+  const t = deps(
+    {
+      // Cada tentativa inválida custa 0.00003 (30 tokens × tarifa): a 3ª já
+      // nasce com o mês estourado e é recusada ANTES de pagar o proxy.
+      settings: { ai_insights: true, ai_monthly_budget_usd: 0.00005, ai_daily_requests_per_user: 20 },
+      callerId: "u-1",
+      precos: [TARIFA],
+      trilha: [],
+    },
+    [respostaDoProvedor("Olá, tudo bem?")],
+  );
+
+  assertEquals((await handleTalkxAi(pedido(PEDIDO_VARIACAO), t.deps)).status, 422);
+  assertEquals((await handleTalkxAi(pedido(PEDIDO_VARIACAO), t.deps)).status, 422);
+  assertEquals(t.insercoes.length, 2, "cada tentativa paga soma uma linha de erro na trilha");
+
+  const terceira = await handleTalkxAi(pedido(PEDIDO_VARIACAO), t.deps);
+  assertEquals(terceira.status, 429);
+  assertEquals((await terceira.json()).reason, "budget_exceeded");
+  assertEquals(t.chamadas.length, 2, "a terceira recusa acontece ANTES do proxy");
 });
 
 // ── 5. Cache por input_hash ──────────────────────────────────────────────────
@@ -454,4 +492,76 @@ Deno.test("X076: proxy indisponível vira 502 e a tentativa fica na trilha como 
   assertEquals((await resposta.json()).reason, "proxy_error");
   assertEquals(t.insercoes.length, 1);
   assertEquals(t.insercoes[0].status, "error");
+});
+
+Deno.test("X076: corpo 2xx sem conteúdo vira 502 empty_output e a tentativa paga fica na trilha", async () => {
+  const t = deps(
+    {
+      settings: { ai_insights: true, ai_monthly_budget_usd: 5, ai_daily_requests_per_user: 20 },
+      callerId: "u-1",
+      precos: [TARIFA],
+      trilha: [],
+    },
+    // O provedor respondeu 200 mas sem nenhum conteúdo em choices: o uso pago
+    // veio no corpo e TEM de entrar na trilha, senão some do gasto do mês.
+    [{
+      status: 200,
+      body: {
+        model: "modelo-teste",
+        choices: [],
+        usage: { prompt_tokens: 10, completion_tokens: 20 },
+      },
+    }],
+  );
+  const resposta = await handleTalkxAi(pedido(PEDIDO_VARIACAO), t.deps);
+  assertEquals(resposta.status, 502);
+  assertEquals((await resposta.json()).reason, "empty_output");
+  assertEquals(t.insercoes.length, 1, "a tentativa paga TEM de gravar trilha");
+  const linha = t.insercoes[0];
+  assertEquals(linha.status, "error");
+  assertEquals(linha.output, null);
+  assertEquals(linha.model, "modelo-teste");
+  assertEquals(linha.tokens_in, 10);
+  assertEquals(linha.tokens_out, 20);
+  assertEquals(linha.cost_usd, 0.00003);
+});
+
+Deno.test("X076: falha ao ler ai_model_prices depois da chamada paga vira custo nulo e grava a trilha", async () => {
+  const t = deps(
+    {
+      settings: { ai_insights: true, ai_monthly_budget_usd: 5, ai_daily_requests_per_user: 20 },
+      callerId: "u-1",
+      erroAoLerPrecos: { message: "ai_model_prices indisponível" },
+      trilha: [],
+    },
+    [respostaDoProvedor("Olá {{nome}}, tudo bem?")],
+  );
+  const resposta = await handleTalkxAi(pedido(PEDIDO_VARIACAO), t.deps);
+  // Mesmo contrato de "sem tarifa ⇒ nulo": sem a leitura não dá para inventar
+  // custo, mas a chamada paga NÃO pode virar 500 sem trilha.
+  assertEquals(resposta.status, 200);
+  const corpo = await resposta.json();
+  assertEquals(corpo.cost_usd, null);
+  assertEquals(t.insercoes.length, 1);
+  assertEquals(t.insercoes[0].status, "ok");
+  assertEquals(t.insercoes[0].cost_usd, null);
+  assertEquals(t.insercoes[0].tokens_in, 10);
+  assertEquals(t.insercoes[0].tokens_out, 20);
+});
+
+Deno.test("X076: trilha da tentativa que não grava vira 500 mesmo quando o proxy falhou", async () => {
+  const t = deps(
+    {
+      settings: { ai_insights: true, ai_monthly_budget_usd: 5, ai_daily_requests_per_user: 20 },
+      callerId: "u-1",
+      erroAoGravar: { message: "insert falhou" },
+      trilha: [],
+    },
+    [{ status: 503, body: { error: "sem provedor" } }],
+  );
+  const resposta = await handleTalkxAi(pedido(PEDIDO_VARIACAO), t.deps);
+  // A gravação da trilha é conferida em TODO caminho: se falhou, é 500 — nunca
+  // um 502 que devolve a falha do proxy escondendo gasto fora da trilha.
+  assertEquals(resposta.status, 500);
+  assertEquals((await resposta.json()).error, "Internal server error");
 });
