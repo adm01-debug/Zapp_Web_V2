@@ -8,9 +8,10 @@
  * seguinte). O nome da coluna do banco fica só no mapeador de cada fonte.
  *
  * DUAS COISAS NÃO ENTRAM AQUI, por decisão do plano:
- * - `calls.recording_url`: o histórico guarda apenas `hasRecording` — se EXISTE gravação. A
- *   gravação em si é resolvida no destino do clique, pelo caminho de download já existente do
- *   sistema; nenhuma informação sai por este caminho.
+ * - `calls.recording_url`: o histórico guarda apenas `hasRecording` — se EXISTE gravação — e o
+ *   sinal é só `calls.recording_status = 'available'`. A URL não é pedida ao banco por este
+ *   caminho (a gravação em si é resolvida no destino do clique, pelo download já existente do
+ *   sistema; nenhuma informação sai por aqui).
  * - `email_messages.body_html` / `body_text`: o e-mail entra pelo assunto e pelo trecho
  *   (`snippet`), nunca pelo corpo.
  */
@@ -62,10 +63,10 @@ export interface RawCall {
   /** `calls.end_reason` — motivo do fim. */
   endReason: string | null;
   /**
-   * Existe gravação? É o que o banco diz: `calls.recording_status = 'available'` (o mesmo sinal
-   * que o detalhe da ligação usa para oferecer o player) ou `calls.recording_url` preenchida.
-   * Nenhum dos dois campos existe neste tipo, por decisão do plano — o histórico só precisa
-   * saber SE há gravação.
+   * Existe gravação? É o que o banco diz: `calls.recording_status = 'available'` — o mesmo sinal
+   * que o detalhe da ligação usa para oferecer o player. `calls.recording_url` não é pedida ao
+   * banco nem existe neste tipo, por decisão do plano: o histórico só precisa saber SE há
+   * gravação.
    */
   hasRecording: boolean;
 }

@@ -14,10 +14,10 @@ import type { JourneyRangeIso, RawCall } from '@/lib/journey/rawRows';
  * fazer a página repetir ou pular linha — `.range` sem `.order` estável devolve subconjunto
  * arbitrário) e páginas de 200 por rolagem, sem teto de 500/200.
  *
- * Gravação: a consulta lê `recording_url` e `recording_status` SÓ para saber se existe
- * (`hasRecording`, o mesmo teste que o detalhe da ligação faz). A URL não entra no `RawCall` e
- * não sai deste hook — quem resolve o arquivo é o destino do clique, pelo caminho de download do
- * sistema.
+ * Gravação: a consulta NÃO pede `recording_url` ao banco — a URL nunca chega ao navegador por
+ * este caminho (quem entrega o arquivo é a Edge `get-call-recording`, no destino do clique).
+ * O histórico só marca se EXISTE gravação: `recording_status = 'available'`, o mesmo sinal que
+ * o detalhe da ligação usa para oferecer o player (`CallHistoryTable`, `useCallRecording`).
  *
  * RLS do usuário no cliente do projeto (nunca service role). Se a consulta falhar, o hook
  * devolve lista vazia com `isError` — a tela mostra o erro, a lista continua um array.
@@ -26,9 +26,9 @@ import type { JourneyRangeIso, RawCall } from '@/lib/journey/rawRows';
 /** Tamanho da página da rolagem (S096: sem teto de 500/200). */
 export const JOURNEY_CALLS_PAGE_SIZE = 200;
 
-/** Colunas cruas pedidas ao banco — `recording_url`/`recording_status` só para derivar `hasRecording`. */
+/** Colunas cruas pedidas ao banco — `recording_status` é o ÚNICO sinal de gravação. */
 const CALL_COLUMNS =
-  'id, direction, status, started_at, answered_at, ended_at, duration_seconds, talk_seconds, agent_id, answered_by, end_reason, recording_url, recording_status';
+  'id, direction, status, started_at, answered_at, ended_at, duration_seconds, talk_seconds, agent_id, answered_by, end_reason, recording_status';
 
 /** Linha de `calls` como o PostgREST a devolve. */
 interface CallRow {
@@ -43,19 +43,20 @@ interface CallRow {
   agent_id: string | null;
   answered_by: string | null;
   end_reason: string | null;
-  recording_url: string | null;
-  /** `none` | `pending` | `available` | `failed` (check do banco). */
+  /**
+   * `none` | `pending` | `available` | `failed` (check do banco) — o ÚNICO sinal de gravação
+   * que este hook pede. `recording_url` não é selecionado: a URL nunca chega ao navegador.
+   */
   recording_status: string | null;
 }
 
 /**
- * Traduz a linha do banco para o tipo cru do histórico. Os campos da gravação são consumidos
- * aqui e NÃO são copiados: o `RawCall` não carrega a URL (decisão do plano).
+ * Traduz a linha do banco para o tipo cru do histórico. Nenhum campo de gravação é copiado: o
+ * `RawCall` carrega só `hasRecording` (decisão do plano).
  *
  * "Existe gravação" usa o MESMO teste do resto do sistema — `recording_status = 'available'` é
- * o que faz o detalhe da ligação oferecer o player (`CallHistoryTable`, `useCallRecording`) —
- * mais o sinal cru da URL preenchida. Os dois concordam: a linha que tem gravação de verdade
- * aparece aqui como `hasRecording: true`, e nenhum dos dois campos sai do hook.
+ * o que faz o detalhe da ligação oferecer o player (`CallHistoryTable`, `useCallRecording`) — e
+ * nada mais: a URL não é pedida ao banco, então não há um segundo sinal a considerar.
  */
 export function mapCallRow(row: CallRow): RawCall {
   return {
@@ -70,9 +71,7 @@ export function mapCallRow(row: CallRow): RawCall {
     agentId: row.agent_id ?? null,
     answeredBy: row.answered_by ?? null,
     endReason: row.end_reason ?? null,
-    hasRecording:
-      row.recording_status === 'available' ||
-      (typeof row.recording_url === 'string' && row.recording_url.trim() !== ''),
+    hasRecording: row.recording_status === 'available',
   };
 }
 

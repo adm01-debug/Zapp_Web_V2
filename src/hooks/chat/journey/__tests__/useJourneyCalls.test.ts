@@ -108,7 +108,6 @@ function linhaCall(over: Record<string, unknown> = {}): Record<string, unknown> 
     agent_id: 'agente-1',
     answered_by: 'agente-2',
     end_reason: 'completed',
-    recording_url: null,
     recording_status: 'none',
     ...over,
   };
@@ -215,22 +214,44 @@ describe('useJourneyCalls — ligações do contato no período', () => {
     expect(contar('lte')).toBe(3);
   });
 
-  it('mapeia a linha crua para RawCall e NUNCA devolve recording_url (só hasRecording)', async () => {
+  it('não pede `recording_url` ao banco: o `select` só traz o `recording_status`', async () => {
+    estado.linhas.calls = [linhaCall()];
+    const { result } = renderHook(() => useJourneyCalls({ contactId: 'contato-1', range: RANGE }), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    const select = filtrosDe('calls').find((f) => f.metodo === 'select');
+    expect(select).toBeDefined();
+    expect(select?.args[0]).toContain('recording_status');
+    // É por este `select` que a URL da gravação chegaria ao navegador no payload da rede: ela
+    // não pode estar aqui. Quem entrega o arquivo é o caminho de download do sistema, no clique.
+    expect(String(select?.args[0] ?? '')).not.toContain('recording_url');
+  });
+
+  it('mapeia a linha crua para RawCall: `hasRecording` vem SÓ de `recording_status` e nenhuma URL volta', async () => {
     estado.linhas.calls = [
-      linhaCall({ id: 'com-gravacao', recording_url: 'https://provedor.exemplo/gravacao/abc.mp3' }),
-      linhaCall({ id: 'sem-gravacao', recording_url: null }),
-      // `available` é o sinal que o resto do sistema usa para mostrar o player.
-      linhaCall({ id: 'status-available', recording_url: null, recording_status: 'available' }),
+      linhaCall({ id: 'com-gravacao', recording_status: 'available' }),
+      // `none` é o padrão da linha crua (`linhaCall`); `failed` prova que só `available` conta.
+      linhaCall({ id: 'sem-gravacao' }),
+      linhaCall({ id: 'gravacao-falhou', recording_status: 'failed' }),
+      // Linha hostil: mesmo que ela CARREGUE a URL da gravação, ela não vale como gravação
+      // (quem manda é o `recording_status`) e a URL não pode aparecer no que o hook devolve.
+      linhaCall({
+        id: 'url-no-banco',
+        recording_status: 'none',
+        recording_url: 'https://provedor.exemplo/gravacao/abc.mp3',
+      }),
     ];
     const { result } = renderHook(() => useJourneyCalls({ contactId: 'contato-1', range: RANGE }), { wrapper });
-    await waitFor(() => expect(result.current.calls).toHaveLength(3));
+    await waitFor(() => expect(result.current.calls).toHaveLength(4));
 
+    // `hasRecording` = `recording_status === 'available'`, o MESMO sinal do detalhe da ligação.
     const porId = new Map(result.current.calls.map((c) => [c.id, c]));
     expect(porId.get('com-gravacao')?.hasRecording).toBe(true);
     expect(porId.get('sem-gravacao')?.hasRecording).toBe(false);
-    expect(porId.get('status-available')?.hasRecording).toBe(true);
+    expect(porId.get('gravacao-falhou')?.hasRecording).toBe(false);
+    expect(porId.get('url-no-banco')?.hasRecording).toBe(false);
 
-    // O campo da URL não existe no retorno — nem em snake_case, nem em camelCase, nem o conteúdo.
+    // Nenhuma URL sai do hook — nem o campo (snake/camel), nem o conteúdo.
     for (const ligacao of result.current.calls) {
       expect(ligacao).not.toHaveProperty('recording_url');
       expect(ligacao).not.toHaveProperty('recordingUrl');
