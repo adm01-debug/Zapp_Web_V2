@@ -46,6 +46,29 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
   useCreateMultiplixDispatch: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 
+// F74 (rebase contra dia/2026-10-09): a tabela do Painel 01 passou a ser
+// renderizada por `@tanstack/react-virtual`, que depende de medições de
+// layout que o jsdom não fornece (clientHeight fica 0 sem layout real) — sem
+// este dublê nenhuma linha vai para o DOM e os testes de seleção (que clicam
+// no checkbox de uma linha) não acham o elemento. Mesmo padrão já aceito em
+// `MultiplixView.lista-virtualizada.test.tsx`/`VirtualizedRealtimeList.test.tsx`:
+// o hook é substituído por um dublê que devolve TODAS as linhas da janela
+// pedida (poucas linhas nestes testes, então não precisa de recorte).
+vi.mock('@tanstack/react-virtual', () => ({
+  useVirtualizer: (options: { count: number; estimateSize: (i: number) => number }) => {
+    const size = options.estimateSize(0);
+    return {
+      getTotalSize: () => options.count * size,
+      getVirtualItems: () =>
+        Array.from({ length: options.count }, (_, index) => ({
+          index, size, start: index * size, end: (index + 1) * size, key: index, lane: 0,
+        })),
+      measure: () => {},
+      measureElement: () => {},
+    };
+  },
+}));
+
 vi.mock('@/hooks/integrations/useMultiplixAudience', () => ({
   useMultiplixRamos: () => ({ data: estado.ramos, isLoading: false }),
   useMultiplixUfs: () => ({ data: estado.ufs, isLoading: false }),
