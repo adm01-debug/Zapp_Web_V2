@@ -211,19 +211,107 @@ describe('useTalkXLifecycle — controlador único (X050)', () => {
     expect(result.current.error).toBeTruthy();
     expect(result.current.intent).not.toBeNull();
   });
+
+  it('start sem `run` mantém o caminho atual da `startCampaign` (compatibilidade)', async () => {
+    const { result } = renderHook(() => useTalkXLifecycle());
+
+    act(() => {
+      result.current.request({ kind: 'start', target: { ...TARGET, total_recipients: 120 } });
+    });
+    await act(async () => {
+      await result.current.confirm();
+    });
+
+    expect(talkx.startCampaign).toHaveBeenCalledWith('c1');
+    expect(result.current.intent).toBeNull();
+    expect(result.current.error).toBeNull();
+  });
+
+  it('start com `run` usa o executor próprio da tela em vez da `startCampaign`', async () => {
+    const run = vi.fn().mockResolvedValue(true);
+    const { result } = renderHook(() => useTalkXLifecycle());
+
+    act(() => {
+      result.current.request({ kind: 'start', target: TARGET, run });
+    });
+    await act(async () => {
+      await result.current.confirm();
+    });
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(talkx.startCampaign).not.toHaveBeenCalled();
+    expect(result.current.intent).toBeNull();
+    expect(result.current.error).toBeNull();
+  });
+
+  it('`run` síncrono devolvendo `true` também é aceito', async () => {
+    const run = vi.fn(() => true);
+    const { result } = renderHook(() => useTalkXLifecycle());
+
+    act(() => {
+      result.current.request({ kind: 'start', target: TARGET, run });
+    });
+    await act(async () => {
+      await result.current.confirm();
+    });
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(result.current.intent).toBeNull();
+  });
+
+  it('`run` devolvendo `false` NÃO é sucesso: erro e diálogo aberto', async () => {
+    const run = vi.fn().mockResolvedValue(false);
+    const { result } = renderHook(() => useTalkXLifecycle());
+
+    act(() => {
+      result.current.request({ kind: 'start', target: TARGET, run });
+    });
+    await act(async () => {
+      await result.current.confirm();
+    });
+
+    expect(result.current.error).toBeTruthy();
+    expect(result.current.intent).not.toBeNull();
+    expect(result.current.isPending).toBe(false);
+    expect(talkx.startCampaign).not.toHaveBeenCalled();
+  });
+
+  it('`run` que lança mantém o diálogo aberto com o erro lançado', async () => {
+    const run = vi.fn().mockRejectedValue(new Error('Falha ao salvar o rascunho.'));
+    const { result } = renderHook(() => useTalkXLifecycle());
+
+    act(() => {
+      result.current.request({ kind: 'start', target: TARGET, run });
+    });
+    await act(async () => {
+      await result.current.confirm();
+    });
+
+    expect(result.current.error).toBe('Falha ao salvar o rascunho.');
+    expect(result.current.intent).not.toBeNull();
+    expect(talkx.startCampaign).not.toHaveBeenCalled();
+  });
 });
 
 describe('TalkXLifecycleDialog — diálogo único ligado ao controlador', () => {
   let live: TalkXLifecycleController | null = null;
 
-  function Harness({ kind = 'start', scheduledAt }: { kind?: TalkXLifecycleKind; scheduledAt?: string }) {
+  function Harness({
+    kind = 'start',
+    scheduledAt,
+    details,
+  }: {
+    kind?: TalkXLifecycleKind;
+    scheduledAt?: string;
+    details?: { label: string; value: string }[];
+  }) {
     const lifecycle = useTalkXLifecycle();
     live = lifecycle;
     return (
       <>
         <button
           type="button"
-          onClick={() => lifecycle.request({ kind, target: TARGET, scheduledAt })}
+          onClick={() => lifecycle.request({ kind, target: TARGET, scheduledAt, details })}
         >
           abrir
         </button>
@@ -301,5 +389,36 @@ describe('TalkXLifecycleDialog — diálogo único ligado ao controlador', () =>
       expect(talkXLifecycleCopy[kind].confirmLabel).toBeTruthy();
       expect(talkXLifecycleCopy[kind].cancelLabel).toBeTruthy();
     }
+  });
+
+  it('renderiza as linhas de `details` do pedido no diálogo único', async () => {
+    render(
+      <Harness
+        kind="start"
+        details={[
+          { label: 'Segmento', value: 'Contatos ZAPP' },
+          { label: 'Destinatários', value: '120 contatos' },
+          { label: 'Envio', value: 'Imediato' },
+        ]}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'abrir' }));
+
+    expect(await screen.findByText('Segmento')).toBeInTheDocument();
+    expect(screen.getByText('Contatos ZAPP')).toBeInTheDocument();
+    expect(screen.getByText('Destinatários')).toBeInTheDocument();
+    expect(screen.getByText('120 contatos')).toBeInTheDocument();
+    expect(screen.getByText('Envio')).toBeInTheDocument();
+    expect(screen.getByText('Imediato')).toBeInTheDocument();
+  });
+
+  it('sem `details` preserva título e descrição do texto único', async () => {
+    render(<Harness kind="start" />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'abrir' }));
+
+    expect(await screen.findByText(talkXLifecycleCopy.start.title)).toBeInTheDocument();
+    expect(screen.getByText(talkXLifecycleCopy.start.description)).toBeInTheDocument();
   });
 });
