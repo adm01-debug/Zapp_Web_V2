@@ -115,12 +115,11 @@ function preencherValor(i: number, valor: string) {
   fireEvent.change(campos[i], { target: { value: valor } });
 }
 
-/** Grupos que o construtor mandou para o banco ao publicar. */
-async function publicarELerGrupos(publicar: HTMLElement) {
+/** Regras que o construtor mandou para o banco ao publicar. */
+async function publicarELerRegras(publicar: HTMLElement) {
   fireEvent.click(publicar);
   await waitFor(() => expect(f.create).toHaveBeenCalled());
-  const entrada = f.create.mock.calls[0][0] as { rules: SegmentRules };
-  return entrada.rules.groups;
+  return (f.create.mock.calls[0][0] as { rules: SegmentRules }).rules;
 }
 
 describe('TalkXSegments · grupos E/OU do construtor (X105)', () => {
@@ -193,8 +192,11 @@ describe('TalkXSegments · grupos E/OU do construtor (X105)', () => {
     expect(screen.getByLabelText('Grupo 2: E (AND)')).toBeTruthy();
     expect(screen.getAllByDisplayValue('VIP-A')).toHaveLength(2);
 
-    // …e no JSON que vai para o banco: ids novos no grupo e na condição.
-    const grupos = await publicarELerGrupos(publicar);
+    // …e no JSON que vai para o banco: ids novos no grupo e na condição, e o
+    // conector entre grupos gravado junto do segmento.
+    const regras = await publicarELerRegras(publicar);
+    expect(regras.join).toBe('or');
+    const grupos = regras.groups;
     expect(grupos).toHaveLength(2);
     expect(grupos[0].rules[0].value).toBe('VIP-A');
     expect(grupos[1].rules[0].value).toBe('VIP-A');
@@ -213,7 +215,7 @@ describe('TalkXSegments · grupos E/OU do construtor (X105)', () => {
     abrirMenuDoGrupo(2);
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Mover para cima' }));
 
-    const grupos = await publicarELerGrupos(publicar);
+    const grupos = (await publicarELerRegras(publicar)).groups;
     expect(grupos.map((g) => g.rules[0].value)).toEqual(['B', 'A']);
   });
 
@@ -236,7 +238,7 @@ describe('TalkXSegments · grupos E/OU do construtor (X105)', () => {
     expect(remover).toHaveAttribute('data-disabled');
     fireEvent.click(remover);
 
-    const grupos = await publicarELerGrupos(publicar);
+    const grupos = (await publicarELerRegras(publicar)).groups;
     expect(grupos).toHaveLength(1);
     expect(grupos[0].rules[0].value).toBe('A');
   });
