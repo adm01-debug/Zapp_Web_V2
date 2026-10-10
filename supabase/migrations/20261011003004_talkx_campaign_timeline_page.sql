@@ -1,6 +1,8 @@
 -- N-114: linha do tempo paginada (keyset) dos eventos de uma campanha Talk X.
 -- Rollback: REVOKE ALL ON FUNCTION public.talkx_campaign_timeline_page(uuid, text, integer) FROM PUBLIC, anon, authenticated, service_role;
 -- Rollback: DROP FUNCTION IF EXISTS public.talkx_campaign_timeline_page(uuid, text, integer);
+--   REVOKE ALL ON FUNCTION public.talkx_campaign_timeline_page(uuid, text, integer) FROM PUBLIC, anon, authenticated, service_role;
+--   DROP FUNCTION IF EXISTS public.talkx_campaign_timeline_page(uuid, text, integer);
 -- Retorna rows/next_cursor/total. Autorização idêntica à de
 -- talkx_campaign_recipients_page (N-095/X140): só o dono da campanha
 -- (talkx_campaigns.created_by), admin/supervisor (is_admin_or_supervisor) ou
