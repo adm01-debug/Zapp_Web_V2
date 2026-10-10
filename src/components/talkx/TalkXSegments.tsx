@@ -31,7 +31,9 @@ interface Props {
 /** Rascunho aberto no construtor (X099): o id é o do segmento em edição, ou null no novo. */
 interface EditingSeed extends SegmentBuilderContent { id: string | null }
 
-export function TalkXSegments({ onUseCampaign, userId = null }: Props) {
+export function TalkXSegments({ onUseCampaign, userId: userIdProp }: Props) {
+  const { profile } = useAuth();
+  const userId = userIdProp ?? profile?.id ?? null;
   const {
     segments, isLoading, isError, error, refetch, createSegment, updateSegment, deleteSegment,
     libraryStats = null, libraryStatsLoading = false, libraryStatsError = null, refetchLibraryStats = () => {},
@@ -162,9 +164,9 @@ export function TalkXSegments({ onUseCampaign, userId = null }: Props) {
     return Array.from(tags).sort();
   }, [segments]);
   const ownerOptions = useMemo(() => {
-    const owners = new Set<string>();
-    segments.forEach((s) => { if (s.creator?.name) owners.add(s.creator.name); });
-    return Array.from(owners).sort();
+    const owners = new Map<string, string>();
+    segments.forEach((s) => { if (s.created_by && s.creator?.name) owners.set(s.created_by, s.creator.name); });
+    return Array.from(owners.entries()).sort((a, b) => a[1].localeCompare(b[1]));
   }, [segments]);
 
   const filtered = useMemo(() => {
