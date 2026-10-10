@@ -58,6 +58,8 @@ export interface TalkXSegment {
   estimated_count: number;
   last_used_at: string | null;
   created_by: string | null;
+  /** X101 — etiquetas do segmento. Vem da coluna `talkx_segments.tags`; enquanto a fatia de banco nao chega a linha nao traz o campo, e o filtro da biblioteca simplesmente nao oferece tag nenhuma (nunca inventa uma). */
+  tags?: string[] | null;
   created_at: string;
   updated_at: string;
   creator?: { name: string | null } | null;
