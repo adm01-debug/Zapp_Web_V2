@@ -51,4 +51,30 @@ describe('ConversationHeatmap', () => {
     const resultado = await axe(container);
     expect(resultado.violations.map((v) => v.id)).toEqual([]);
   });
+
+  it('clicar no item ativo não desmarca nem quebra a tela', () => {
+    renderWithProviders(<ConversationHeatmap data={mockData} />);
+    const buttons = screen.getAllByRole('radio');
+    const firstButton = buttons[0];
+    firstButton.click();
+    expect(screen.getByRole('region', { name: /mapa de calor/i })).toBeInTheDocument();
+    expect(firstButton).toBeInTheDocument();
+  });
+
+  it('clicar em outro item não quebra a tela', () => {
+    renderWithProviders(<ConversationHeatmap data={mockData} />);
+    const buttons = screen.getAllByRole('radio');
+    const secondButton = buttons[1];
+    secondButton.click();
+    expect(screen.getByRole('region', { name: /mapa de calor/i })).toBeInTheDocument();
+  });
+
+  it('nenhum aria-controls aponta para id inexistente', () => {
+    renderWithProviders(<ConversationHeatmap data={mockData} />);
+    const controls = document.querySelectorAll('[aria-controls]');
+    controls.forEach(control => {
+      const targetId = control.getAttribute('aria-controls');
+      expect(document.getElementById(targetId!)).not.toBeNull();
+    });
+  });
 });

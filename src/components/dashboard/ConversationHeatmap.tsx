@@ -159,7 +159,7 @@ export default function ConversationHeatmap({
             Mapa de Calor
           </CardTitle>
 
-          <ToggleGroup type="single" value={selectedMetric} onValueChange={(v) => setSelectedMetric(v as 'volume' | 'response_time' | 'satisfaction')} className="h-8">
+          <ToggleGroup type="single" value={selectedMetric} onValueChange={(v) => { if (v) setSelectedMetric(v as 'volume' | 'response_time' | 'satisfaction'); }} className="h-8">
             <ToggleGroupItem value="volume" className="text-xs px-2 h-6">Volume</ToggleGroupItem>
             <ToggleGroupItem value="response_time" className="text-xs px-2 h-6">Resposta</ToggleGroupItem>
             <ToggleGroupItem value="satisfaction" className="text-xs px-2 h-6">Satisfação</ToggleGroupItem>

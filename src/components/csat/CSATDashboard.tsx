@@ -44,7 +44,7 @@ export function CSATDashboard() {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        <ToggleGroup type="single" value={period} onValueChange={(v) => setPeriod(v as typeof period)} className="grid grid-cols-3 w-full">
+        <ToggleGroup type="single" value={period} onValueChange={(v) => { if (v) setPeriod(v as typeof period); }} className="grid grid-cols-3 w-full">
           <ToggleGroupItem value="today">Hoje</ToggleGroupItem>
           <ToggleGroupItem value="week">Semana</ToggleGroupItem>
           <ToggleGroupItem value="month">Mês</ToggleGroupItem>

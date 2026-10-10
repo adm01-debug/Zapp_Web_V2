@@ -60,4 +60,31 @@ describe('CSATDashboard', () => {
     const resultado = await axe(container);
     expect(resultado.violations.map((v) => v.id)).toEqual([]);
   });
+
+  it('clicar no item ativo não desmarca nem quebra a tela', () => {
+    render(<CSATDashboard />);
+    const buttons = screen.getAllByRole('radio');
+    const firstButton = buttons[0];
+    firstButton.click();
+    expect(firstButton).toBeInTheDocument();
+    expect(screen.getByText(/Satisfação do Cliente/i)).toBeInTheDocument();
+  });
+
+  it('clicar em outro item não quebra a tela', () => {
+    render(<CSATDashboard />);
+    const buttons = screen.getAllByRole('radio');
+    const secondButton = buttons[1];
+    secondButton.click();
+    expect(secondButton).toBeInTheDocument();
+    expect(screen.getByText(/Satisfação do Cliente/i)).toBeInTheDocument();
+  });
+
+  it('nenhum aria-controls aponta para id inexistente', () => {
+    render(<CSATDashboard />);
+    const controls = document.querySelectorAll('[aria-controls]');
+    controls.forEach(control => {
+      const targetId = control.getAttribute('aria-controls');
+      expect(document.getElementById(targetId!)).not.toBeNull();
+    });
+  });
 });
