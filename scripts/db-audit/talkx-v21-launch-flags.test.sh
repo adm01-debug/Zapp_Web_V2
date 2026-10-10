@@ -253,7 +253,7 @@ pre="$(psql_test -Atqc "SELECT launched_by::text || ':' || launch_confirmed_by::
 [[ "$pre" == "$prof_nonadmin:$prof_admin" ]] || fail "GREEN: launched_by do primeiro lancamento deve ser preservado (got $pre)"
 
 # (i) rollback da 20261009230002 e da 20261009230001: SQL extraido das proprias migrations, executado de verdade
-rollback_of() { grep '^-- | ' "$1" | sed 's/^-- | //'; }
+rollback_of() { grep '^--   ' "$1" | sed 's/^--   //'; }
 [[ -n "$(rollback_of "$mig2")" && -n "$(rollback_of "$mig1")" ]] || fail 'migrations sem bloco de rollback executavel'
 rollback_of "$mig2" | psql_strict >/dev/null || fail 'rollback da 20261009230002 nao executou'
 def_after_rb2="$(psql_test -Atqc "SELECT pg_get_functiondef('$sig'::regprocedure)")"

@@ -1,9 +1,8 @@
--- n099_talkx_confirm_launch
--- versão 20261009230001 reservada para hermes-n099-talkx-confirmacoes-26101011547b8b em 2026-10-10 (hermes-db-migrar --nova)
--- Rollback: bloco executavel abaixo (linhas "-- | "); o teste scripts/db-audit/talkx-v21-launch-flags.test.sh o executa de verdade.
---
--- | DROP FUNCTION IF EXISTS public.confirm_talkx_campaign_launch(p_campaign_id uuid, p_expected_revision bigint, p_confirmations jsonb);
--- | ALTER TABLE public.talkx_campaigns DROP COLUMN IF EXISTS launch_confirmations, DROP COLUMN IF EXISTS launch_confirmed_by, DROP COLUMN IF EXISTS launch_confirmed_at;
+-- n099_talkx_confirm_launch (versão 20261009230001)
+-- Rollback: remove a RPC confirm_talkx_campaign_launch e as colunas launch_confirmations/launch_confirmed_by/launch_confirmed_at.
+-- Rollback (SQL executável, na ordem):
+--   DROP FUNCTION IF EXISTS public.confirm_talkx_campaign_launch(p_campaign_id uuid, p_expected_revision bigint, p_confirmations jsonb);
+--   ALTER TABLE public.talkx_campaigns DROP COLUMN IF EXISTS launch_confirmations, DROP COLUMN IF EXISTS launch_confirmed_by, DROP COLUMN IF EXISTS launch_confirmed_at;
 --
 -- N-099: guardar as 3 confirmacoes pre-disparo (consentimento, conteudo, supressao),
 -- quem confirmou e quando em talkx_campaigns, e criar a RPC confirm_talkx_campaign_launch.
