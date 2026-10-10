@@ -19,7 +19,7 @@ describe('etapa 45 — filtros: URL e "tem filtro ativo"', () => {
   });
 
   it('escreve só o que difere do padrão e preserva o resto da URL (view); q nao vai para a URL', () => {
-    const qs = searchWithFilters('?view=tasks&alarm=1', {
+    const qs = searchWithFilters('?view=tasks&q=x&alarm=1', {
       ...DEFAULT_FILTERS, q: 'liga', prio: 'high', done: false,
     });
     const p = new URLSearchParams(qs);
@@ -34,6 +34,8 @@ describe('etapa 45 — filtros: URL e "tem filtro ativo"', () => {
 
   it('"limpar" devolve a URL sem parâmetro de filtro', () => {
     expect(searchWithFilters('?view=tasks&prio=low', DEFAULT_FILTERS)).toBe('?view=tasks');
+    // N-084: um `q` herdado (link antigo/favorito) também sai ao limpar.
+    expect(searchWithFilters('?view=tasks&q=x&prio=low', DEFAULT_FILTERS)).toBe('?view=tasks');
   });
 
   it('isFilterActive ignora o estado padrão e a busca só de espaços', () => {
