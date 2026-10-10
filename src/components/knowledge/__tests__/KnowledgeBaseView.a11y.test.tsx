@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { axe, toHaveNoViolations } from 'vitest-axe';
+import { axe } from 'vitest-axe';
 import { KnowledgeBaseView } from '../KnowledgeBaseView';
 
 vi.mock('@/hooks/integrations/useKnowledgeBase', () => {
