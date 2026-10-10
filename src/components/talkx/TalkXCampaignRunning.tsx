@@ -278,6 +278,7 @@ function ListFilters({ search, onSearch, status, onStatus, options = RECIPIENT_S
 }
 
 function TabRecipients({ campaignId, segmentName }: { campaignId: string; segmentName: SegmentNameResolver }) {
+  const qc = useQueryClient();
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const { data: recips, isLoading, isFetching, isError, error, refetch } = useQuery({
@@ -347,7 +348,7 @@ function TabRecipients({ campaignId, segmentName }: { campaignId: string; segmen
                   <td className="px-4 py-2.5 text-2xs text-muted-foreground">{r.sent_at ? new Date(r.sent_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '—'}</td>
                   <td className="px-4 py-2.5 text-2xs text-muted-foreground">{r.delivered_at ? new Date(r.delivered_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '—'}</td>
                   <td className="px-4 py-2.5 text-2xs">
-                    <TalkXRecipientRowActions recipient={r} />
+                    <TalkXRecipientRowActions recipient={r} onActionDone={() => { void qc.invalidateQueries({ queryKey: ['talkx-running-recipients', campaignId] }); }} />
                   </td>
                 </tr>
               ))}
