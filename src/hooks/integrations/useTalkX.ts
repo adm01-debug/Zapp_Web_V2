@@ -84,6 +84,8 @@ export interface TalkXRecipient {
   contact_id: string;
   personalized_message: string | null;
   status: string;
+  can_retry?: boolean | null;
+  manual_retry_count?: number | null;
   sent_at: string | null;
   delivered_at: string | null;
   error_message: string | null;
