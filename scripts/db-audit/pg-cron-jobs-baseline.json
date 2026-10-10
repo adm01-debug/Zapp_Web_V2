@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_ref": "tnnnlkbymytvtqngbbqh",
+  "project_ref": "placeholder",
   "cron_jobs": [
     {
       "jobname": "talkx-scheduler-1min",
