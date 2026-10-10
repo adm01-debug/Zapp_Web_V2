@@ -6,16 +6,34 @@
  * junto com ela — nunca no `initial-js`. Aqui se prova que nome e descrição
  * continuam aparecendo para o usuário final.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
-vi.mock('@/hooks/ui/useCustomShortcuts', () => ({
-  useCustomShortcuts: vi.fn(),
-}));
 
-import { useCustomShortcuts } from '@/hooks/ui/useCustomShortcuts';
+/** O que `useCustomShortcuts()` devolve de verdade. */
+type HookValue = ReturnType<typeof import('@/hooks/ui/useCustomShortcuts').useCustomShortcuts>;
+
+/**
+ * N-150 — o mock do hook serve SÓ ao `describe` de acessibilidade.
+ *
+ * Enquanto `hookFalso.valor` é `null`, quem responde é o hook REAL
+ * (`real.useCustomShortcuts()`), então o `describe` da etapa 84 abaixo continua
+ * provando o comportamento de verdade da tela. O mock existe apenas para levar
+ * uma linha até o estado de gravação/personalizado, que sem interação de
+ * teclado não é alcançável.
+ */
+const hookFalso = vi.hoisted(() => ({ valor: null as (() => HookValue) | null }));
+
+vi.mock('@/hooks/ui/useCustomShortcuts', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/hooks/ui/useCustomShortcuts')>();
+  return {
+    ...real,
+    useCustomShortcuts: () => (hookFalso.valor ? hookFalso.valor() : real.useCustomShortcuts()),
+  };
+});
+
 import type { ShortcutBinding } from '@/hooks/ui/useCustomShortcuts';
 import { KeyboardShortcutsSettings } from '@/components/settings/KeyboardShortcutsSettings';
 
@@ -28,46 +46,48 @@ const CASOS: Array<{ nome: string; descricao: string }> = [
   { nome: 'Cancelar tarefa focada', descricao: 'Cancela a tarefa em foco, com desfazer' },
 ];
 
-const SHORTCUTS_DEFAULT = [
-  { id: 'send-message', name: 'Enviar mensagem', description: 'Envia a mensagem atual', defaultKey: 'Enter', defaultModifiers: { ctrlKey: true }, category: 'chat' as const },
-  { id: 'ai-suggestions', name: 'Sugestões de IA', description: 'Abre o painel de sugestões de IA', defaultKey: 'i', defaultModifiers: { ctrlKey: true }, category: 'chat' as const },
-  { id: 'templates', name: 'Templates', description: 'Abre o menu de templates', defaultKey: 't', defaultModifiers: { ctrlKey: true }, category: 'chat' as const },
-  { id: 'focus-input', name: 'Focar no campo', description: 'Move o foco para o campo de mensagem', defaultKey: '/', defaultModifiers: {}, category: 'chat' as const },
-  { id: 'emoji-picker', name: 'Seletor de Emoji', description: 'Abre o seletor de emojis', defaultKey: 'e', defaultModifiers: { ctrlKey: true }, category: 'chat' as const },
-  { id: 'attach-file', name: 'Anexar arquivo', description: 'Abre o seletor de arquivos', defaultKey: 'u', defaultModifiers: { ctrlKey: true }, category: 'chat' as const },
-  { id: 'global-search', name: 'Busca global', description: 'Abre a busca global', defaultKey: 'k', defaultModifiers: { ctrlKey: true }, category: 'navigation' as const },
-  { id: 'next-conversation', name: 'Próxima conversa', description: 'Navega para a próxima conversa', defaultKey: 'ArrowDown', defaultModifiers: { altKey: true }, category: 'navigation' as const },
-  { id: 'prev-conversation', name: 'Conversa anterior', description: 'Navega para a conversa anterior', defaultKey: 'ArrowUp', defaultModifiers: { altKey: true }, category: 'navigation' as const },
-  { id: 'open-tasks-tab', name: 'Tarefas da conversa', description: 'Abre a aba Tarefas com o foco no campo de nova tarefa', defaultKey: 't', defaultModifiers: { altKey: true }, category: 'navigation' as const },
-  { id: 'show-shortcuts-help', name: 'Ajuda de atalhos', description: 'Mostra todos os atalhos disponíveis', defaultKey: '/', defaultModifiers: { ctrlKey: true }, category: 'navigation' as const },
-  { id: 'toggle-sidebar', name: 'Alternar barra lateral', description: 'Mostra ou oculta a barra lateral', defaultKey: 'b', defaultModifiers: { ctrlKey: true }, category: 'navigation' as const },
-  { id: 'go-to-inbox', name: 'Ir para Inbox', description: 'Navega para a caixa de entrada', defaultKey: '1', defaultModifiers: { ctrlKey: true }, category: 'navigation' as const },
-  { id: 'go-to-dashboard', name: 'Ir para Dashboard', description: 'Navega para o painel principal', defaultKey: '2', defaultModifiers: { ctrlKey: true }, category: 'navigation' as const },
-  { id: 'mark-resolved', name: 'Marcar como resolvido', description: 'Marca a conversa atual como resolvida', defaultKey: 'r', defaultModifiers: { ctrlKey: true, shiftKey: true }, category: 'actions' as const },
-  { id: 'transfer-chat', name: 'Transferir chat', description: 'Abre o diálogo de transferência', defaultKey: 't', defaultModifiers: { ctrlKey: true, shiftKey: true }, category: 'actions' as const },
-  { id: 'archive-chat', name: 'Arquivar chat', description: 'Arquiva a conversa selecionada', defaultKey: 'Delete', defaultModifiers: {}, category: 'actions' as const },
-  { id: 'pin-conversation', name: 'Fixar conversa', description: 'Fixa ou desfixa a conversa', defaultKey: 'p', defaultModifiers: { ctrlKey: true }, category: 'actions' as const },
-  { id: 'mute-conversation', name: 'Silenciar conversa', description: 'Silencia notificações da conversa', defaultKey: 'm', defaultModifiers: { ctrlKey: true, shiftKey: true }, category: 'actions' as const },
-  { id: 'new-message', name: 'Nova mensagem', description: 'Inicia uma nova conversa', defaultKey: 'n', defaultModifiers: { ctrlKey: true }, category: 'actions' as const },
-  { id: 'refresh-data', name: 'Atualizar dados', description: 'Recarrega os dados da página', defaultKey: 'r', defaultModifiers: { ctrlKey: true }, category: 'actions' as const },
-  { id: 'select-all', name: 'Selecionar tudo', description: 'Seleciona todas as conversas', defaultKey: 'a', defaultModifiers: { ctrlKey: true }, category: 'selection' as const },
-  { id: 'clear-selection', name: 'Limpar seleção', description: 'Remove a seleção atual', defaultKey: 'Escape', defaultModifiers: {}, category: 'selection' as const },
-  { id: 'mark-read', name: 'Marcar como lido', description: 'Marca selecionados como lidos', defaultKey: 'r', defaultModifiers: {}, category: 'selection' as const },
-  { id: 'bulk-archive', name: 'Arquivar selecionados', description: 'Arquiva todas as conversas selecionadas', defaultKey: 'e', defaultModifiers: { ctrlKey: true, shiftKey: true }, category: 'selection' as const },
-  { id: 'tasks-focus-quickadd', defaultKey: 'n', defaultModifiers: {}, category: 'actions' as const, scope: ['tasks'] },
-  { id: 'tasks-mode', defaultKey: '1', alternateKeys: ['2', '3'], defaultModifiers: {}, category: 'navigation' as const, scope: ['tasks'] },
-  { id: 'tasks-search', defaultKey: '/', defaultModifiers: {}, category: 'navigation' as const, scope: ['tasks'] },
-  { id: 'tasks-open-sheet', defaultKey: 'e', defaultModifiers: {}, category: 'actions' as const, scope: ['tasks'] },
-  { id: 'tasks-complete', defaultKey: 'x', defaultModifiers: {}, category: 'actions' as const, scope: ['tasks'] },
-  { id: 'tasks-cancel', defaultKey: 'Delete', defaultModifiers: {}, category: 'actions' as const, scope: ['tasks'] },
-  { id: 'tasks-help', defaultKey: '?', defaultModifiers: { shiftKey: true }, category: 'navigation' as const, scope: ['tasks'] },
+describe('etapa 84 — tela de atalhos exibe nome e descrição das Tarefas', () => {
+  // Garante o hook REAL neste describe, independente da ordem de execução.
+  beforeEach(() => {
+    hookFalso.valor = null;
+  });
+
+  it('lista os atalhos de Tarefas com o rótulo carregado sob demanda', () => {
+    render(<KeyboardShortcutsSettings />);
+
+    for (const { nome, descricao } of CASOS) {
+      expect(screen.getByText(nome)).toBeInTheDocument();
+      expect(screen.getByText(descricao)).toBeInTheDocument();
+    }
+    // `tasks-help` divide o nome "Ajuda de atalhos" com o atalho global.
+    expect(screen.getAllByText('Ajuda de atalhos')).toHaveLength(2);
+    expect(screen.getByText('Mostra o painel de atalhos')).toBeInTheDocument();
+  });
+
+  it('mantém os atalhos globais intactos', () => {
+    render(<KeyboardShortcutsSettings />);
+
+    expect(screen.getByText('Enviar mensagem')).toBeInTheDocument();
+    expect(screen.getByText('Envia a mensagem atual')).toBeInTheDocument();
+    expect(screen.getByText('Busca global')).toBeInTheDocument();
+  });
+});
+
+/** Atalho global (nome inline) + dois de Tarefas (nome vem do rótulo sob demanda). */
+const BASE: ShortcutBinding[] = [
+  { id: 'send-message', name: 'Enviar mensagem', description: 'Envia a mensagem atual', defaultKey: 'Enter', defaultModifiers: { ctrlKey: true }, category: 'chat' },
+  { id: 'tasks-focus-quickadd', defaultKey: 'n', defaultModifiers: {}, category: 'actions', scope: ['tasks'] },
+  { id: 'tasks-mode', defaultKey: '1', alternateKeys: ['2', '3'], defaultModifiers: {}, category: 'navigation', scope: ['tasks'] },
 ];
 
-const SHORTCUTS_CUSTOMIZED = SHORTCUTS_DEFAULT.map(s =>
-  s.id === 'tasks-focus-quickadd' ? { ...s, customKey: 'n', customModifiers: { ctrlKey: true } } : s
+/** Os dois atalhos de Tarefas com tecla personalizada. */
+const CUSTOMIZADOS: ShortcutBinding[] = BASE.map((s) =>
+  s.id === 'tasks-focus-quickadd' || s.id === 'tasks-mode'
+    ? { ...s, customKey: 'k', customModifiers: { ctrlKey: true } }
+    : s,
 );
 
-function mockHook(shortcuts: typeof SHORTCUTS_DEFAULT, isRecording: string | null = null) {
+function mockHook(shortcuts: ShortcutBinding[], isRecording: string | null = null): HookValue {
   return {
     shortcuts,
     isRecording,
@@ -86,76 +106,61 @@ function mockHook(shortcuts: typeof SHORTCUTS_DEFAULT, isRecording: string | nul
       return parts;
     }),
     getActiveBinding: vi.fn((s: ShortcutBinding) => ({ key: s.defaultKey, modifiers: s.defaultModifiers })),
-    getShortcutById: vi.fn((id: string) => shortcuts.find(x => x.id === id)),
+    getShortcutById: vi.fn((id: string) => shortcuts.find((x) => x.id === id)),
     updateShortcut: vi.fn(),
     resetAllShortcuts: vi.fn(),
   };
 }
 
-describe('etapa 84 — tela de atalhos exibe nome e descrição das Tarefas', () => {
-  beforeEach(() => {
-    vi.mocked(useCustomShortcuts).mockReturnValue(mockHook(SHORTCUTS_DEFAULT));
+describe('N-150 — os botões de ação da linha dizem a ação E o atalho', () => {
+  afterEach(() => {
+    hookFalso.valor = null;
   });
 
-  it('lista os atalhos de Tarefas com o rótulo carregado sob demanda', () => {
-    render(<KeyboardShortcutsSettings />);
-
-    for (const { nome, descricao } of CASOS) {
-      expect(screen.getByText(nome)).toBeInTheDocument();
-      expect(screen.getByText(descricao)).toBeInTheDocument();
-    }
-    expect(screen.getAllByText('Ajuda de atalhos')).toHaveLength(2);
-    expect(screen.getByText('Mostra o painel de atalhos')).toBeInTheDocument();
-  });
-
-  it('mantém os atalhos globais intactos', () => {
-    render(<KeyboardShortcutsSettings />);
-
-    expect(screen.getByText('Enviar mensagem')).toBeInTheDocument();
-    expect(screen.getByText('Envia a mensagem atual')).toBeInTheDocument();
-    expect(screen.getByText('Busca global')).toBeInTheDocument();
-  });
-});
-
-describe('acessibilidade dos botões de ação', () => {
-  it('o botão de confirmar tem aria-label "Confirmar atalho"', () => {
-    vi.mocked(useCustomShortcuts).mockReturnValue(
-      mockHook(SHORTCUTS_DEFAULT, 'tasks-focus-quickadd')
-    );
+  it('nomeia confirmar e cancelar com o atalho da linha em gravação', () => {
+    const hook = mockHook(CUSTOMIZADOS, 'tasks-focus-quickadd');
+    hookFalso.valor = () => hook;
 
     render(<KeyboardShortcutsSettings />);
 
-    expect(screen.getByRole('button', { name: 'Confirmar atalho' })).toBeInTheDocument();
+    // `tasks-focus-quickadd` não traz `name` no binding: o texto exibido vem de
+    // `TASK_SHORTCUT_LABELS` por `aplicarRotulos`. O rótulo do botão usa o MESMO
+    // valor que a linha exibe.
+    expect(screen.getByText('Nova tarefa')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Confirmar atalho Nova tarefa' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Cancelar gravação do atalho Nova tarefa' }),
+    ).toBeInTheDocument();
   });
 
-  it('o botão de cancelar tem aria-label "Cancelar"', () => {
-    vi.mocked(useCustomShortcuts).mockReturnValue(
-      mockHook(SHORTCUTS_DEFAULT, 'tasks-focus-quickadd')
-    );
+  it('distingue os botões de restaurar de linhas diferentes', () => {
+    const hook = mockHook(CUSTOMIZADOS, null);
+    hookFalso.valor = () => hook;
 
     render(<KeyboardShortcutsSettings />);
 
-    expect(screen.getByRole('button', { name: 'Cancelar' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Restaurar atalho Nova tarefa ao padrão' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Restaurar atalho Modo das Tarefas ao padrão' }),
+    ).toBeInTheDocument();
+    // Duas linhas personalizadas, dois nomes distintos: o rótulo genérico
+    // antigo ("Restaurar atalho") não existe mais.
+    expect(screen.getAllByRole('button', { name: /^Restaurar atalho / })).toHaveLength(2);
+    expect(screen.queryByRole('button', { name: 'Restaurar atalho' })).not.toBeInTheDocument();
   });
 
-  it('o botão de restaurar tem aria-label "Restaurar atalho"', () => {
-    vi.mocked(useCustomShortcuts).mockReturnValue(
-      mockHook(SHORTCUTS_CUSTOMIZED, null)
-    );
+  it('o axe não acusa violação nenhuma na tela', async () => {
+    const hook = mockHook(CUSTOMIZADOS, 'tasks-focus-quickadd');
+    hookFalso.valor = () => hook;
 
-    render(<KeyboardShortcutsSettings />);
+    const { container } = render(<KeyboardShortcutsSettings />);
 
-    expect(screen.getByRole('button', { name: 'Restaurar atalho' })).toBeInTheDocument();
-  });
-
-  it('o axe não acusa `button-name` na tela', async () => {
-    vi.mocked(useCustomShortcuts).mockReturnValue(
-      mockHook(SHORTCUTS_CUSTOMIZED, 'tasks-focus-quickadd')
-    );
-
-    render(<KeyboardShortcutsSettings />);
-
-    const results = await axe(document.body, { rules: { 'color-contrast': { enabled: false } } });
-    expect(results.violations.filter((v) => v.id === 'button-name')).toEqual([]);
+    // jsdom não tem layout: contraste fica fora (declarado), como nos outros
+    // arquivos `.a11y.test.tsx` do repo. Todas as demais regras valem e nada é
+    // filtrado depois: qualquer violação reprova.
+    const results = await axe(container, { rules: { 'color-contrast': { enabled: false } } });
+    expect(results.violations).toEqual([]);
   });
 });
