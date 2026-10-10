@@ -6,15 +6,11 @@ import { log } from '@/lib/logger';
 
 interface UserDevice {
   id: string;
-  device_fingerprint: string;
   device_name: string | null;
   browser: string | null;
   os: string | null;
   ip_address: string | null;
-  city: string | null;
-  country: string | null;
   is_trusted: boolean | null;
-  first_seen_at: string;
   last_seen_at: string;
 }
 
