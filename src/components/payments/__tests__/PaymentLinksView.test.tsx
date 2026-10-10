@@ -1,14 +1,19 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { axe } from 'vitest-axe';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * N-215 — Pagamentos: sem 'copiar link' enquanto a página /pay não existe
  * e nomes nos controles.
  *
- * VERMELHO antes: o botão copiar aparecia mesmo sem a rota /pay, e o botão
- * excluir não tinha nome acessível (aria-label).
- * VERDE depois: o botão copiar foi removido; o botão excluir tem aria-label.
+ * VERMELHO antes: o botão copiar aparecia mesmo sem a rota /pay (e chamava
+ * navigator.clipboard.writeText ao clicar), o botão excluir não tinha nome
+ * acessível e o seletor de método (SelectTrigger) não tinha nome.
+ * VERDE depois: o botão copiar foi removido (nenhuma chamada ao clipboard
+ * em nenhuma ação), o botão excluir e o seletor têm nome acessível.
+ *
+ * Select e Label são os REAIS (sem mock): o teste do seletor busca o
+ * controle por role + nome e o axe enxerga os componentes de verdade.
  */
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
@@ -41,9 +46,6 @@ vi.mock('@/components/ui/input', () => ({
 vi.mock('@/components/ui/textarea', () => ({
   Textarea: (props: { [key: string]: unknown }) => <textarea {...props} />,
 }));
-vi.mock('@/components/ui/label', () => ({
-  Label: ({ children }: { children?: React.ReactNode }) => <label>{children}</label>,
-}));
 vi.mock('@/components/ui/card', () => ({
   Card: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) => (
     <div {...props}>{children}</div>
@@ -53,20 +55,6 @@ vi.mock('@/components/ui/card', () => ({
 vi.mock('@/components/ui/badge', () => ({
   Badge: ({ children }: { children?: React.ReactNode }) => <span>{children}</span>,
 }));
-vi.mock('@/components/ui/select', async () => {
-  const React = await import('react');
-  return {
-    Select: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
-    SelectContent: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
-    SelectItem: ({ children, value, ...props }: { children?: React.ReactNode; value: string; [key: string]: unknown }) => (
-      <div role="option" {...props}>{children}</div>
-    ),
-    SelectTrigger: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) => (
-      <div {...props}>{children}</div>
-    ),
-    SelectValue: ({ placeholder }: { placeholder?: string }) => <span>{placeholder}</span>,
-  };
-});
 vi.mock('@/components/ui/dialog', () => ({
   Dialog: ({ open, children }: { open: boolean; children?: React.ReactNode }) => (open ? <div>{children}</div> : null),
   DialogContent: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) => (
@@ -113,6 +101,18 @@ vi.mock('@/hooks/payments/usePaymentLinks', () => ({
 }));
 
 import { PaymentLinksView } from '../PaymentLinksView';
+import { usePaymentLinks } from '@/hooks/payments/usePaymentLinks';
+
+let writeText: ReturnType<typeof vi.fn>;
+
+beforeEach(() => {
+  writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('PaymentLinksView', () => {
   it('não renderiza o botão copiar link (rota /pay inexistente)', () => {
@@ -120,20 +120,32 @@ describe('PaymentLinksView', () => {
     expect(screen.queryByRole('button', { name: /copiar|copy/i })).toBeNull();
   });
 
-  it('não chama navigator.clipboard em nenhuma ação do componente', async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    vi.stubGlobal('navigator', {
-      clipboard: { writeText },
-    });
+  it('nenhuma ação do componente chama navigator.clipboard', async () => {
     render(<PaymentLinksView />);
-    // Nenhum botão de copiar existe, então writeText nunca deve ser chamado
+    // Clica em todos os botões visíveis (inclui o excluir do link) e prova
+    // que o clique passou pelo handler real sem tocar no clipboard.
+    const botoes = screen.getAllByRole('button');
+    expect(botoes.length).toBeGreaterThan(0);
+    for (const botao of botoes) {
+      fireEvent.click(botao);
+    }
+    const excluidores = vi
+      .mocked(usePaymentLinks)
+      .mock.results.map((r) => (r.value as { deleteLink: ReturnType<typeof vi.fn> }).deleteLink);
+    expect(excluidores.length).toBeGreaterThan(0);
+    await waitFor(() => expect(excluidores.some((m) => m.mock.calls.length > 0)).toBe(true));
     expect(writeText).not.toHaveBeenCalled();
-    vi.unstubAllGlobals();
   });
 
   it('botão excluir tem nome acessível (aria-label)', () => {
     render(<PaymentLinksView />);
     expect(screen.getByRole('button', { name: /excluir link de pagamento/i })).toBeInTheDocument();
+  });
+
+  it('seletor de método tem nome acessível (Label associada ao Select real)', () => {
+    render(<PaymentLinksView />);
+    fireEvent.click(screen.getByRole('button', { name: /novo link/i }));
+    expect(screen.getByRole('combobox', { name: 'Método' })).toBeInTheDocument();
   });
 
   it('axe zerado — sem violações graves de acessibilidade', async () => {

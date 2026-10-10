@@ -215,9 +215,9 @@ export function PaymentLinksView() {
                 <Input type="number" value={formAmount} onChange={(e) => setFormAmount(e.target.value)} placeholder="0,00" />
               </div>
               <div>
-                <Label>Método</Label>
+                <Label htmlFor="payment-method-filter">Método</Label>
                 <Select value={formMethod} onValueChange={setFormMethod}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="payment-method-filter"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="pix">PIX</SelectItem>
                     <SelectItem value="card">Cartão</SelectItem>
