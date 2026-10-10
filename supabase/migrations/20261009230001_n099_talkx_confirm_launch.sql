@@ -1,6 +1,6 @@
 -- n099_talkx_confirm_launch
 -- versão 20261009230001 reservada para hermes-n099-talkx-confirmacoes-26101011547b8b em 2026-10-10 (hermes-db-migrar --nova)
--- rollback: bloco executavel abaixo (linhas "-- | "); o teste scripts/db-audit/talkx-v21-launch-flags.test.sh o executa de verdade.
+-- Rollback: bloco executavel abaixo (linhas "-- | "); o teste scripts/db-audit/talkx-v21-launch-flags.test.sh o executa de verdade.
 --
 -- | DROP FUNCTION IF EXISTS public.confirm_talkx_campaign_launch(p_campaign_id uuid, p_expected_revision bigint, p_confirmations jsonb);
 -- | ALTER TABLE public.talkx_campaigns DROP COLUMN IF EXISTS launch_confirmations, DROP COLUMN IF EXISTS launch_confirmed_by, DROP COLUMN IF EXISTS launch_confirmed_at;

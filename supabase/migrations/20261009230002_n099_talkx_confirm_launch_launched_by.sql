@@ -1,6 +1,6 @@
 -- n099_talkx_confirm_launch_launched_by
 -- versão 20261009230002 reservada para hermes-n099-talkx-confirmacoes-26101011547b8b em 2026-10-10 (hermes-db-migrar --nova)
--- rollback: bloco executavel abaixo (linhas "-- | "); o teste scripts/db-audit/talkx-v21-launch-flags.test.sh o executa de verdade.
+-- Rollback: bloco executavel abaixo (linhas "-- | "); o teste scripts/db-audit/talkx-v21-launch-flags.test.sh o executa de verdade.
 -- As colunas launched_by/launched_at pertencem a 20260930640000 (V21) e NAO sao removidas aqui:
 -- o rollback so devolve a funcao ao corpo da 20261009230001.
 --
