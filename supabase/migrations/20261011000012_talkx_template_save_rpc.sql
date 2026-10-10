@@ -1,5 +1,8 @@
 -- talkx_template_save_rpc
--- Rollback: DROP FUNCTION IF EXISTS public.save_talkx_template(uuid, timestamptz, text, text, text, text, text, text, text[], text[], text); ALTER TABLE public.talkx_template_versions DROP COLUMN IF EXISTS note;
+-- Rollback: dropa a RPC save_talkx_template (nova) e a coluna note.
+-- Rollback (SQL executável, na ordem):
+--   drop function if exists public.save_talkx_template(uuid, timestamptz, text, text, text, text, text, text, text[], text[], text);
+--   alter table public.talkx_template_versions drop column if exists note;
 --
 -- Cartao t_a3551220: RPC atomica para salvar um template do Talk X com versao + nota.
 -- Segue o padrao canonico de public.update_talkx_template_with_snapshot
