@@ -1,23 +1,24 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: worker (testes) (area-testes-do-produto)
 
 ## O que mudou e por quê
-- src/hooks/inbox/useInboxFilters.ts: o `useMemo` de `filteredConversations` ganhou um ramo `chipTab === 'archived'` ANTES do ramo `mainTab === 'open'`. O chip deriva `mainTab 'open' | subTab null` (setChipTab), e esse ramo exige `conversation_status open|waiting` — sem o ramo novo a lista de Arquivadas ficava vazia. O ramo novo filtra `contact.conversation_status === 'archived'` e, como busca/tipo de contato/status/tags/agente/data são aplicados depois, mantém esses filtros por cima; o filtro de fila (`selectedQueueId`), que hoje só existe no ramo 'open', foi replicado nele.
-- src/hooks/inbox/__tests__/useInboxFilters.arquivadas.test.tsx (novo): 5 testes chamando o hook REAL via renderHook — Arquivadas lista só arquivadas; arquivadas ausentes de Todas/Não lidas/Em atendimento/Aguardando/Resolvidas; busca dentro de Arquivadas; fila dentro de Arquivadas; e lista vazia sem erro quando não há arquivadas.
-
-## O que conferi no código atual (dia/2026-10-11)
-- Item 2 (arquivadas fora dos outros chips): os chips Todas/Não lidas/Em atendimento/Aguardando derivam `mainTab 'open'` (status open|waiting) e Resolvidas usa `mainTab 'resolved'` — nenhum deles conhece 'archived', então já excluíam as arquivadas; o teste cobre os cinco chips e confirma. Não havia ramo vazando arquivadas para os chips.
-- Item 3 (persistência): `chipTab` é `useState` local (useInboxFilters.ts:19), não é persistido em URL/storage (só `search`, `type` e os `filters` vão para a URL). Logo o comportamento de 'archived' ao trocar de chip e voltar é o mesmo dos outros chips (reinicia), e não há valor guardado que possa quebrar a lista. Nada a mudar.
-- Item 4 (estado vazio): com o chip ativo e nenhuma arquivada, `filteredConversations` fica vazio e a sidebar cai no estado vazio com a microcopy neutra "Sem conversas" (ConversationListSidebar.tsx:251 — fallback, não é "sem conversas abertas"). Já é coerente; não alterei o arquivo (está fora dos caminhos permitidos do cartão e a mudança seria visual, que é do B1).
+- `e2e/tarefas-linha-de-base.spec.ts` (novo): spec Playwright que fotografa as cinco superfícies do módulo de Tarefas — **Lista, Quadro, Agenda, QuickAdd e painel de edição** — em **claro e escuro** e nas **larguras 360 / 768 / 1280 px**, gravando os PNGs em `CAPTURA_DIR` (a raiz de assets da tarefa, fora do git). É a régua "antes" da etapa 003 do plano. O spec é **hermético**: sessão falsa (`installFakeSession`), app shell mockado (`mockAppShell`) e rede real barrada (`bloquearRedeReal`), com um backend FAKE de `conversation_tasks` em memória carregando **os mesmos dados da semente local da etapa 004** (19 tarefas — 14 abertas + 5 concluídas — e 4 contatos). No fim, o próprio teste **prova a completude**: confere no disco os 30 nomes esperados e o tamanho de cada arquivo.
+- `playwright.config.ts`: projeto `chromium-tarefas-linha-de-base` (deslogado, sem `setup`) para o spec, e o mesmo arquivo acrescentado ao `testIgnore` do `chromium-authenticated` para ele não ser capturado pelo caminho que exige login real.
 
 ## Prova
-- vermelho antes (só o teste novo, sem a correção): `npx vitest run src/hooks/inbox/__tests__/useInboxFilters.arquivadas.test.tsx` → `Tests 4 failed | 1 passed (5)` (Arquivadas devolvia 'aberta' etc.).
-- verde depois (com a correção): `npx vitest run src/hooks/inbox/__tests__/useInboxFilters.arquivadas.test.tsx src/hooks/inbox/__tests__/useInboxFilters.fsm-padrao.test.tsx src/hooks/inbox/__tests__/useInboxFilters.snooze-consumo.test.tsx` → `Test Files 3 passed (3); Tests 10 passed (10)`.
-- regressão da pasta inteira: `npx vitest run src/hooks/inbox` → `Test Files 19 passed (19); Tests 92 passed | 1 expected fail (93)`.
-
-## Sobre o aviso do juiz (arquivo fora de 'ARQUIVOS QUE PODE TOCAR')
-- `src/components/inbox/__tests__/StatusChips.test.tsx` (e `StatusChips.tsx`) aparecem no diff da branch porque o cartão PAI t_2bcde689 não estava em `dia/2026-10-11`: segui a instrução do próprio cartão ("traga com git cherry-pick <sha>") e apliquei `git cherry-pick -x 452075a32` (commit f14f8de63). Não editei esses arquivos — são 100% do B1 e indispensáveis aqui porque o chip `archived` (tipo `ChipTab`) vem deles. Meu diff de código é só em `useInboxFilters.ts` + teste novo.
+- verde: `PLAYWRIGHT_BASE_URL=http://127.0.0.1:5317 npx playwright test --project=chromium-tarefas-linha-de-base --workers=1` → `1 passed (1.1m)` (contando a asserção de completude: 30 arquivos presentes e não vazios).
+- vermelho antes (mesmo comando, durante a construção — cada barreira foi um vermelho real, não um teste fraco):
+  1. `expect(locator).toHaveClass` no `<html>` → recebeu `dark` (o `installFakeSession` grava `theme=dark`; corrigido registrando o nosso `addInitScript` por último).
+  2. `locator.click` em `getByTestId('tasks-mode').getByRole('button', { name: 'Lista' })` → timeout (abaixo de `sm` o `ModeSwitcher` esconde o rótulo; trocado por seleção por posição).
+  3. `locator.fill` em `getByTestId('quick-add-input')` → timeout (havia dois no DOM na saída da Agenda; escopado no `.first()`).
+  4. `locator.click` no `getByTestId('work-item-card').first()` → interceptado pela barra inferior fixa no mobile (trocado por `focus()` + `Enter`, o caminho de teclado do próprio card).
+  5. `getByTestId('sheet-cancel')` → timeout (o testid é `sheet-cancelar`).
+- artefatos (`~/hermes-workspaces/.assets/tarefas/linha-de-base-2026-10-11/`, 30 PNGs, tamanho em bytes):
+  `01-lista-360-light.png 56647` · `01-lista-360-dark.png 60395` · `01-lista-768-light.png 96267` · `01-lista-768-dark.png 99705` · `01-lista-1280-light.png 108763` · `01-lista-1280-dark.png 111443`
+  `02-quadro-360-light.png 56887` · `02-quadro-360-dark.png 60388` · `02-quadro-768-light.png 118497` · `02-quadro-768-dark.png 121012` · `02-quadro-1280-light.png 167158` · `02-quadro-1280-dark.png 165919`
+  `03-agenda-360-light.png 52324` · `03-agenda-360-dark.png 56234` · `03-agenda-768-light.png 104386` · `03-agenda-768-dark.png 107679` · `03-agenda-1280-light.png 102581` · `03-agenda-1280-dark.png 105818`
+  `04-quickadd-360-light.png 56571` · `04-quickadd-360-dark.png 59247` · `04-quickadd-768-light.png 97351` · `04-quickadd-768-dark.png 100292` · `04-quickadd-1280-light.png 109473` · `04-quickadd-1280-dark.png 111813`
+  `05-painel-edicao-360-light.png 41429` · `05-painel-edicao-360-dark.png 41350` · `05-painel-edicao-768-light.png 97366` · `05-painel-edicao-768-dark.png 96340` · `05-painel-edicao-1280-light.png 110566` · `05-painel-edicao-1280-dark.png 111641`
 
 ## O que NÃO fiz e por quê
-- Não mexi em archiveContact/bulkArchive/useBulkActions (proibido pelo cartão), nem em migration/banco/Edge.
-- Não alterei a microcopy de lista vazia nem o StatusChips: fora dos caminhos permitidos e é do B1.
-- Não apliquei exclusão de arquivadas no ramo `mainTab 'search'` (deep-link de contato pendente de RealtimeInboxView, que não é chip): mudar ali sairia do escopo dos cinco chips e poderia quebrar o deep-link; o cartão lista os chips Todas/Não lidas/Em atendimento/Aguardando, cobertos.
+- **Não subi o banco local nem rodei `scripts/tarefas/seed-local-imagens.ts`.** O commit da semente (`ce7507237`, cartão t_2a2dac8a) **não está integrado na `dia/2026-10-11`** (conferido: `git merge-base --is-ancestor` dá falso), então o script não existe na minha branch. Em vez de fazer `cherry-pick` de outro cartão (proibido pela minha área), **reproduzi os mesmos dados da semente em memória** dentro do spec (tarefas, status, prioridades, prazos relativos e contatos idênticos) — a captura precisa do mesmo estado na tela, e assim a régua roda deslogada, sem Docker, sem `setup` e sem secret, no mesmo padrão já aprovado de `chromium-contacts-visual`/`chromium-email-navy`. Registro isto no cartão para o integrador: se a etapa 003 tiver de fotografar o banco local de verdade, a semente precisa primeiro estar na branch do dia.
+- Não alterei nenhum arquivo de produção (`src/`, `supabase/`). Nenhum teste existente foi pulado, enfraquecido ou teve timeout aumentado — o único teste do diff é o novo, e ele nasce com asserção de completude própria.
