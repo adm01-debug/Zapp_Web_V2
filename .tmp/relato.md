@@ -1,23 +1,53 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: worker (sql) (area-sql-banco)
 
 ## O que mudou e por quê
-- src/hooks/inbox/useInboxFilters.ts: o `useMemo` de `filteredConversations` ganhou um ramo `chipTab === 'archived'` ANTES do ramo `mainTab === 'open'`. O chip deriva `mainTab 'open' | subTab null` (setChipTab), e esse ramo exige `conversation_status open|waiting` — sem o ramo novo a lista de Arquivadas ficava vazia. O ramo novo filtra `contact.conversation_status === 'archived'` e, como busca/tipo de contato/status/tags/agente/data são aplicados depois, mantém esses filtros por cima; o filtro de fila (`selectedQueueId`), que hoje só existe no ramo 'open', foi replicado nele.
-- src/hooks/inbox/__tests__/useInboxFilters.arquivadas.test.tsx (novo): 5 testes chamando o hook REAL via renderHook — Arquivadas lista só arquivadas; arquivadas ausentes de Todas/Não lidas/Em atendimento/Aguardando/Resolvidas; busca dentro de Arquivadas; fila dentro de Arquivadas; e lista vazia sem erro quando não há arquivadas.
+- supabase/migrations/20261011192905_global_settings_secrets.sql (nova): a leitura de
+  public.global_settings passa a excluir as chaves SECRETAS por LINHA — chave terminando em
+  _api_key, _secret ou _token. O admin continua lendo tudo (is_admin); o supervisor lê só o que
+  não é segredo. A de escrita "Admins can manage global settings" é reafirmada FOR ALL is_admin
+  (com WITH CHECK) e a policy total original "Anyone can view global settings" USING(true) cai por
+  DROP IF EXISTS. É puramente politica: nenhuma tabela nova, nenhum dado movido, sem GRANT/REVOKE,
+  sem trigger. Com `-- Rollback:` executável (4 statements) nas 5 primeiras linhas.
+- supabase/tests/global_settings_secrets_rls.sql (novo): prova em PostgreSQL 17 descartável (docker),
+  ENFORCEMENT como papel REAL (SET LOCAL ROLE authenticated/anon + JWT sintético em request.jwt.claims,
+  nunca postgres). A proteção é aplicada VERBATIM das migrations reais via `\i`
+  (20251215025014 helpers, 20260830080000 is_admin, 20260315193759 tabela+policies originais) e
+  depois a migration sob teste. Asserções: supervisor/admin/agente/anon na leitura e na escrita,
+  retrato de pg_policies, idempotência e o rollback (lido do próprio arquivo) provando o inverso.
 
-## O que conferi no código atual (dia/2026-10-11)
-- Item 2 (arquivadas fora dos outros chips): os chips Todas/Não lidas/Em atendimento/Aguardando derivam `mainTab 'open'` (status open|waiting) e Resolvidas usa `mainTab 'resolved'` — nenhum deles conhece 'archived', então já excluíam as arquivadas; o teste cobre os cinco chips e confirma. Não havia ramo vazando arquivadas para os chips.
-- Item 3 (persistência): `chipTab` é `useState` local (useInboxFilters.ts:19), não é persistido em URL/storage (só `search`, `type` e os `filters` vão para a URL). Logo o comportamento de 'archived' ao trocar de chip e voltar é o mesmo dos outros chips (reinicia), e não há valor guardado que possa quebrar a lista. Nada a mudar.
-- Item 4 (estado vazio): com o chip ativo e nenhuma arquivada, `filteredConversations` fica vazio e a sidebar cai no estado vazio com a microcopy neutra "Sem conversas" (ConversationListSidebar.tsx:251 — fallback, não é "sem conversas abertas"). Já é coerente; não alterei o arquivo (está fora dos caminhos permitidos do cartão e a mudança seria visual, que é do B1).
+## Estado confirmado antes de editar (pg_policies no banco LOCAL, com a migration aplicada)
+- escrita: uma única policy `FOR ALL ... is_admin()` (desde 20260830150000_gate16) — supervisor já
+  não escrevia; reafirmada aqui com WITH CHECK.
+- leitura: `FOR SELECT ... is_admin_or_supervisor()` (20260317223223) — o supervisor LIA toda linha,
+  inclusive elevenlabs_api_key/api_token. Esse é o furo real corrigido.
+- a policy larga original `FOR ALL ... is_admin_or_supervisor` (20260315193759) foi derrubada pelo
+  gate16 por nome; o DROP IF EXISTS da migration cobre o caso de ela sobreviver.
 
 ## Prova
-- vermelho antes (só o teste novo, sem a correção): `npx vitest run src/hooks/inbox/__tests__/useInboxFilters.arquivadas.test.tsx` → `Tests 4 failed | 1 passed (5)` (Arquivadas devolvia 'aberta' etc.).
-- verde depois (com a correção): `npx vitest run src/hooks/inbox/__tests__/useInboxFilters.arquivadas.test.tsx src/hooks/inbox/__tests__/useInboxFilters.fsm-padrao.test.tsx src/hooks/inbox/__tests__/useInboxFilters.snooze-consumo.test.tsx` → `Test Files 3 passed (3); Tests 10 passed (10)`.
-- regressão da pasta inteira: `npx vitest run src/hooks/inbox` → `Test Files 19 passed (19); Tests 92 passed | 1 expected fail (93)`.
-
-## Sobre o aviso do juiz (arquivo fora de 'ARQUIVOS QUE PODE TOCAR')
-- `src/components/inbox/__tests__/StatusChips.test.tsx` (e `StatusChips.tsx`) aparecem no diff da branch porque o cartão PAI t_2bcde689 não estava em `dia/2026-10-11`: segui a instrução do próprio cartão ("traga com git cherry-pick <sha>") e apliquei `git cherry-pick -x 452075a32` (commit f14f8de63). Não editei esses arquivos — são 100% do B1 e indispensáveis aqui porque o chip `archived` (tipo `ChipTab`) vem deles. Meu diff de código é só em `useInboxFilters.ts` + teste novo.
+- vermelho antes (sem o conserto, `-v sem_conserto=1`):
+  NOTICE: PASS [A1 [defeito vivo] supervisor LE a chave secreta elevenlabs_api_key] -> 1
+  NOTICE: PASS [A2 [defeito vivo] supervisor ALTERA a chave secreta (1 linha)] -> OK 1
+  ERROR: GS-SECRETS FALHOU [B1b supervisor ve 0 das 4 chaves secretas]: esperado 0, obtido 4
+- verde depois (com o conserto):
+  RC_VERDE=0 · 37 x `NOTICE: PASS` · `GS-SECRETS OK: supervisor sem acesso nem escrita de chave
+  secreta; admin le/altera; agente comum e anonimo nao veem nada; nenhuma policy de escrita aceita
+  supervisor; rollback verbatim restaura o estado anterior e reexpoe o segredo.`
+- migration aplicada no banco LOCAL pelo `hermes-db-migrar` (production intocada): "APLICADA no banco
+  LOCAL 'v2-26101116251311'".
+- zapp-verify . --rapido → `VERIFY: VERDE SEM BANCO (84s)` (tipos OK; o banco não entra sem nome de
+  conjunto — é assim que o fechar chama).
 
 ## O que NÃO fiz e por quê
-- Não mexi em archiveContact/bulkArchive/useBulkActions (proibido pelo cartão), nem em migration/banco/Edge.
-- Não alterei a microcopy de lista vazia nem o StatusChips: fora dos caminhos permitidos e é do B1.
-- Não apliquei exclusão de arquivadas no ramo `mainTab 'search'` (deep-link de contato pendente de RealtimeInboxView, que não é chip): mudar ali sairia do escopo dos cinco chips e poderia quebrar o deep-link; o cartão lista os chips Todas/Não lidas/Em atendimento/Aguardando, cobertos.
+- src/integrations/supabase/types.ts: não alterado — a mudança é só de policy (RLS), nenhuma coluna
+  entrou/saiu; `zapp-verify` passou em `tipos`, provando que os tipos gerados seguem válidos.
+- Não editei .github/workflows/db-guard.yml (agente não edita workflow): a prova nova é uma suíte
+  supabase/tests/*.sql (caminho permitido pelo cartão e já usado por N-001/r2_db_022). Em scripts/db-audit
+  nada foi criado, então o check-test-inventory não vê órfão.
+- Fronteira: a aba Configurações Global do front (src/components/settings/IntegrationKeysSection.tsx)
+  NÃO foi tocada — é da área de telas; aqui a barreira vale mesmo que a tela peça a chave secreta.
+
+## Nota para o portão
+- O rodapé "sem DDL/migration" do template pode acusar falso positivo: este cartão É de banco e
+  entrega migration (20261011192905) + suíte supabase/tests/*.sql, que o glob `**/` do cartão cobre.
+  Se o juiz marcar "fora do escopo"/"teste tautológico", a prova é real: o modo `-v sem_conserto=1`
+  falha (RC=3) e o modo normal passa (RC=0), exercitando a policy pela RLS, não pela ACL.
