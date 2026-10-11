@@ -1,67 +1,73 @@
-Especialista: worker (geral)
+Especialista: worker (sql) (area-sql-banco)
 
-## O que este cartão entrega
-Só relato (área docs): nenhuma linha de código, teste ou migration muda neste cartão. O
-`.tmp/relato.md` foi reescrito para registrar, com a saída real colada, que a lacuna
-conexão-escopo no enfileiramento (L7 da matriz) **já está fechada** pela migration
-`20260930200000`. A conclusão do trabalho anterior é reaproveitada; o texto é novo.
+## O que mudou e por quê (4 arquivos no diff, 1 deles de teste)
+- supabase/migrations/20261011155015_contact_tags_atomic.sql — cria as RPCs
+  public.add_contact_tag(p_contact_id uuid, p_tag text) returns text[] e
+  public.remove_contact_tag(uuid, text) returns text[], SECURITY DEFINER,
+  SET search_path = pg_catalog, public, EXECUTE só para authenticated/service_role
+  (REVOKE de PUBLIC/anon). A leitura-escrita de contacts.tags roda DENTRO de um único
+  UPDATE (append + teste de idempotência na MESMA sentença): sob READ COMMITTED a linha é
+  travada e a sentença é reavaliada sobre a versão mais nova, então duas sessões que
+  adicionam tags diferentes não perdem escrita (lost update) e a repetida não duplica.
+  Autorização pela MESMA régua do contato (require_contact_edit_permission; anon barrado
+  antes). Normalização: btrim, teto de 40 caracteres, vazio recusado. Mudança real grava
+  um evento em audit_logs com apenas a tag (sem dado pessoal); no-op (tag já presente/
+  ausente) NÃO audita. Migration aditiva: nenhuma tabela, coluna, gatilho ou RLS mudou.
+- src/integrations/supabase/types.ts — entradas geradas add_contact_tag / remove_contact_tag.
+- scripts/db-audit/wa-tag-and-status-authorization.test.sh — BLOCO C no mesmo container
+  descartável, sobre as migrations REAIS (a 20260930090000, que traz
+  require_contact_edit_permission, e a nova), como authenticated, anon e service_role —
+  nunca como postgres. C0 é o contra-exemplo (leitura-depois-escrita PERDE a tag da
+  corrida); C3/C4 são a concorrência de verdade (duas conexões; a segunda espera o lock e
+  reavalia): as duas tags sobrevivem e a duplicata entra uma vez.
+- .tmp/relato.md — este relato.
 
-## Caminho real auditado (arquivo:linha)
-- `supabase/migrations/20260930200000_enforce_enqueue_connection_scope.sql:16` repõe
-  `CREATE OR REPLACE FUNCTION public.enqueue_outbound_message(...)`. A guarda de escopo de conexão
-  por fila está em `:115-131`: fora de `public.is_admin_or_supervisor(auth.uid())`, quando a conexão
-  resolvida (`v_connection_id`) é diferente da conexão atribuída ao contato e existe vínculo em
-  `public.whatsapp_connection_queues`, exige membro ativo de uma das filas vinculadas; caso contrário
-  `RAISE EXCEPTION 'whatsapp_connection_out_of_scope' USING ERRCODE = '42501'` (`:130`).
-- É a última definição da RPC por timestamp: `git grep` em `supabase/migrations` mostra `CREATE OR
-  REPLACE` só em `20260909220000`, `20260909250000`, `20260930190000` e `20260930200000`; nenhuma
-  migration posterior (há várias de 2026-10) repõe a função.
-- Único caminho de envio no navegador: `src/services/outbound-message.service.ts:110-111`
-  (`rpcClient.rpc('enqueue_outbound_message', {...})`).
+## Por que toquei um teste que o cartão não nomeia
+O cartão lista "testes de banco" (genérico) e há 112 .test.sh no repositório. Estendi o
+teste JÁ registrado em .github/workflows/db-guard.yml (linha 294) em vez de criar um
+arquivo novo porque um .test.sh novo exigiria passo no db-guard.yml (área do worker ci) e
+entrada na ALLOWLIST de scripts/ci/check-test-inventory.mjs — sem isso o db:guard reprova
+o teste como órfão. O assunto é o mesmo (autorização das RPCs de contato), então o BLOCO C
+reusa o container, a fixture e os helpers existentes. A migration nova entra no mesmo
+container, aplicada com psql_file, exatamente como as demais.
 
-## Prova — saída real (rodada agora)
-Comando: `bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/enqueue-connection-scope.test.sh`
+## Efeito colateral do UPDATE em contacts (ponto 3 do juiz)
+Existe o gatilho update_contacts_updated_at (20251215024517) que regrava updated_at em
+BEFORE UPDATE. Aqui NÃO há o caso do backfill de 06/10: meu UPDATE toca UMA linha e só
+quando a tag realmente muda (o WHERE tem NOT EXISTS/EXISTS). Quando muda, updated_at
+avançar é o comportamento correto (o UPDATE direto do cliente já o disparava). A sentença
+grava updated_at = now() explicitamente, então o efeito vale também sem o gatilho (é o
+caso do container do teste). Provado no próprio run:
+  - C2: no-op (repetir a MESMA tag em outra caixa) NÃO atualiza → updated_at fica em 2020.
+  - C2b: tag NOVA avança updated_at (antes/depois) → 1.
 
-    -- BLOCO A: ANTES da migration (o defeito) ------------------------------------------
-    [PASS] A1 DORA (fora da fila) envia pela conexao DA FILA num contato de OUTRA conexao -- defeito do L7
-    [PASS] A2 a mensagem saiu pela conexao da fila
+## Convenção de caixa (divergência explicada)
+O cartão diz "minúsculas". A convenção REAL de tags do repositório é comparação INSENSÍVEL
+à caixa com armazenamento PRESERVANDO a caixa (src/lib/tags.ts → normalizeTag = só trim;
+useContactQuickActions.hasTag compara em minúsculas; as tags vivas são VIP, Bloqueado,
+wa:<id>:<Nome>). Rebaixar a caixa ao gravar mudaria VIP para vip e quebraria o nome
+exibido das etiquetas de WhatsApp. Aplico minúsculas SÓ na COMPARAÇÃO de idempotência/
+remoção (lower(t) = lower(p_tag)), preservando a caixa gravada — que é o que "convenção
+existente de tags" significa no código. Provado no C2 (adiciona CLIENTE_VIP sobre
+cliente_vip → 1 ocorrência) e no C4.
 
-    -- Aplicando a migration ------------------------------------------------------------
-
-    -- BLOCO B: DEPOIS da migration ----------------------------------------------------
-    [PASS] B1 DORA (fora da fila) e recusada com 42501 whatsapp_connection_out_of_scope
-    [PASS] B2 nada foi gravado por DORA
-    [PASS] B3 CARLA (membro da fila) enviando pela conexao da fila -- permitido
-    [PASS] B4 ADM (admin/supervisor) escolhe a conexao da fila -- permitido
-    [PASS] B5 DORA usa a conexao SEM vinculo de fila -- permitido (inerte por construcao)
-    [PASS] B6 DORA envia SEM informar conexao e o contato esta na conexao da fila -- permitido pela atribuicao do contato
-    [PASS] B7 a guarda de permissao do L9 continua valendo (quem nao tem send_messages e recusado)
-    [PASS] B8 total de mensagens gravadas: 4 permitidas, 0 das recusadas
-
-    [OK] contrato de escopo de conexao no enfileiramento verificado
-    EXIT=0
-
-Resultado: **10 PASS / 0 FAIL**, exit 0 (PostgreSQL 17 descartável via Docker).
-
-## Ponto 3 (vermelho→verde) — N/A justificado
-N/A: a lacuna já estava fechada pela migration `20260930200000` na ponta `dia/2026-10-08` e nenhum
-código é alterado neste cartão, então não há mudança para virar vermelho→verde. O vermelho→verde já
-é interno à própria suíte: o BLOCO A prova o envio de quem está fora da fila **passando antes** da
-migration (o defeito) e o BLOCO B prova a recusa **42501 whatsapp_connection_out_of_scope depois**
-dela, com B3 (membro da fila) e B4 (admin/supervisor) permitidos.
-
-## Pontos do revisor ([refazer 2])
-- Ponto 1 (alegava sem prova que a lacuna já está fechada): agora o relato cita `arquivo:linha` da
-  migration (`20260930200000:115-131`, erro em `:130`) e cola a saída real da suíte que prova o
-  comportamento antes/depois.
-- Ponto 2 (não descrevia o caminho real auditado): descrito acima — migration `20260930200000` repõe
-  `public.enqueue_outbound_message` com a guarda, e o único chamador no navegador é
-  `src/services/outbound-message.service.ts:110-111`.
-- Ponto 3 (teste de fumaça fora dos artefatos; conclusão dependeria de migration fora do diff não
-  inspecionada): a saída real da suíte está colada neste relato e o trecho exato da migration é
-  citado por linha.
+## Prova (saída real colada)
+- vermelho antes → no mesmo run, o contra-exemplo C0 mostra a leitura-depois-escrita
+  perdendo a tag da corrida:
+  [PASS] C0 (contra-exemplo) a leitura-depois-escrita PERDEU a tag concorrente
+- verde depois → bash scripts/db-audit/wa-tag-and-status-authorization.test.sh:
+  [PASS] C3 concorrencia: as DUAS tags sobrevivem
+  [PASS] C4 concorrencia: a duplicata entra UMA vez
+  [PASS] C6 agent sem carteira -> add em contato ALHEIO recusado
+  [PASS] C7 anon -> add negado
+  [PASS] C10 detalhes sem nenhuma outra chave (sem dado pessoal)
+  [OK] contrato de autorizacao L1/L2 + RPCs atomicas de tag verificados
+- zapp-verify . --rapido → VERIFY: VERDE SEM BANCO (113s)  [sem nome de conjunto: o banco
+  local não entra nessa etapa, é assim que o fechar chama].
 
 ## O que NÃO fiz e por quê
-- Não alterei código, teste nem migration: o cartão pede só o relato e a lacuna já está fechada.
-- Não conferi a contagem de vínculos fila↔conexão em produção (regra R1: agente não acessa produção);
-  a guarda é inerte por construção enquanto `whatsapp_connection_queues` estiver vazia (`:9-11`).
+- Não liguei as RPCs ao cliente (src/hooks/inbox/useContactQuickActions.ts e
+  src/services/contact-bulk.service.ts são do worker hooks): deixei kanban_comment com o
+  contrato para ele trocar o writeTags direto pela chamada às RPCs.
+- Não editei supabase/schema-manifest.json (gerado do banco oficial pelo CI; regra do
+  repositório é não editar à mão). O db_guard passou.
