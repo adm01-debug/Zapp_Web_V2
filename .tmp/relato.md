@@ -15,6 +15,9 @@ Especialista: worker (sql) (area-sql-banco)
   depois a migration sob teste. Asserções: supervisor/admin/agente/anon na leitura e na escrita,
   retrato de pg_policies, idempotência e o rollback (lido do próprio arquivo) provando o inverso.
 
+- .tmp/relato.md (este próprio arquivo): o diff do cartão tem 3 arquivos — os 2 acima (1 de
+  teste) mais este relato. Ele é o corpo da entrega, não código.
+
 ## Estado confirmado antes de editar (pg_policies no banco LOCAL, com a migration aplicada)
 - escrita: uma única policy `FOR ALL ... is_admin()` (desde 20260830150000_gate16) — supervisor já
   não escrevia; reafirmada aqui com WITH CHECK.
