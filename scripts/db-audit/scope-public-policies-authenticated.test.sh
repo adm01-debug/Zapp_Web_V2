@@ -11,14 +11,19 @@
 # Migration de recuperacao (contrato ja existente, preservado aqui):
 #   supabase/migrations/20260930142000_scope_public_policies_to_authenticated.sql
 #
-# BLOCO A (antes): 14 policies TO public; a clausula "reacoes proprias" nao enxerga a
-#   propria reacao (0 linhas).
-# BLOCO B (apos o endurecimento): as 9 citadas viram {authenticated} (as 5 restantes seguem
-#   {public}); o dono passa a enxergar a propria reacao (1); outro usuario e anon seguem negados.
-# BLOCO R: o rollback devolve tudo ao estado anterior (9 de volta a {public}, dono volta a 0).
-# BLOCO C: reaplicar a migration e idempotente.
-# BLOCO D: a migration de recuperacao preserva o contrato antigo (0 {public}, 15 authenticated)
-#   e nao regride a visibilidade da propria reacao.
+# BLOCO A (estado de autoria): 14 policies TO public; a clausula "reacoes proprias" nao
+#   enxerga a propria reacao (0 linhas).
+# BLOCO B (endurecimento sobre o estado de autoria): as 9 citadas viram {authenticated}
+#   (as 5 restantes seguem {public}); o dono passa a enxergar a propria reacao (1);
+#   outro usuario e anon seguem negados.
+# BLOCO R: o rollback devolve tudo ao estado de autoria (9 de volta a {public}, dono volta a 0).
+# BLOCO D (recuperacao 20260930142000 sobre o estado LIMPO pos-rollback): 14 {public}
+#   conferidos logo antes de aplicar; depois 0 {public}/15 {authenticated}; a clausula
+#   antiga segue morta (dono 0) porque a recuperacao nao toca reacoes.
+# BLOCO E (ordem real de replay: recuperacao primeiro, endurecimento depois): o
+#   endurecimento aplica sem erro sobre as 9 ja {authenticated}; o dono passa a 1;
+#   BOB e anon seguem em 0.
+# BLOCO C: reaplicar o endurecimento e idempotente.
 
 set -Eeuo pipefail
 
@@ -197,15 +202,9 @@ expect_value 'R3 anon segue lendo 0 favoritos (rollback não reabre acesso)' '0'
   "SET ROLE anon; SELECT count(*) FROM public.favorite_contacts"
 
 echo
-echo '── BLOCO C: REAPLICAR A MIGRATION (IDEMPOTÊNCIA) ─────────────────────────────────'
-psql_file "$harden_migration"
-expect_value 'C1 5 policies {public} de novo (reaplicação limpa)' '5' \
+echo '── BLOCO D: CONTRATO ANTIGO PRESERVADO (20260930142000 SOBRE ESTADO LIMPO) ───────'
+expect_value 'D0 14 policies {public} logo antes da recuperação (estado de autoria)' '14' \
   "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND roles::text='{public}'"
-expect_value 'C2 dono volta a enxergar a própria reação' '1' \
-  "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ALICE',false); SELECT count(*) FROM public.message_reactions WHERE user_id='$PID_ALICE'"
-
-echo
-echo '── BLOCO D: CONTRATO ANTIGO PRESERVADO (20260930142000) ───────────────────────────'
 psql_file "$migration"
 expect_value 'D1 0 policies com papel {public}' '0' \
   "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND roles::text='{public}'"
@@ -217,7 +216,31 @@ expect_ok 'D4 authenticated insere o próprio favorito (política preservada)' \
   "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ALICE',false); INSERT INTO public.favorite_contacts (id,user_id,contact_id) VALUES ('d0000000-0000-0000-0000-000000000001','$UID_ALICE','e0000000-0000-0000-0000-000000000001')"
 expect_value 'D5 authenticated lê o próprio favorito' '1' \
   "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ALICE',false); SELECT count(*) FROM public.favorite_contacts WHERE user_id='$UID_ALICE'"
-expect_value 'D6 dono segue enxergando a própria reação (sem regressão)' '1' \
+expect_value 'D6 cláusula antiga preservada: dono segue sem enxergar a própria reação (recuperação não toca reações)' '0' \
+  "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ALICE',false); SELECT count(*) FROM public.message_reactions WHERE user_id='$PID_ALICE'"
+
+echo
+echo '── BLOCO E: ORDEM REAL DE REPLAY (RECUPERAÇÃO PRIMEIRO, ENDURECIMENTO DEPOIS) ────'
+psql_file "$harden_migration" || fail 'E0 endurecimento sobre as 9 já {authenticated} deveria aplicar sem erro'
+expect_value 'E1 0 policies com papel {public} (endurecimento não reabre nada)' '0' \
+  "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND roles::text='{public}'"
+expect_value 'E2 15 policies com papel {authenticated}' '15' \
+  "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND roles::text='{authenticated}'"
+expect_value 'E3 anon segue lendo 0 favoritos' '0' \
+  "SET ROLE anon; SELECT count(*) FROM public.favorite_contacts"
+expect_value 'E4 dono passa a enxergar a própria reação (cláusula corrigida)' '1' \
+  "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ALICE',false); SELECT count(*) FROM public.message_reactions WHERE user_id='$PID_ALICE'"
+expect_value 'E5 outro usuário existente NÃO vê a reação da dona' '0' \
+  "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$BOB',false); SELECT count(*) FROM public.message_reactions"
+expect_value 'E6 anon não lê nenhuma reação' '0' \
+  "SET ROLE anon; SELECT count(*) FROM public.message_reactions"
+
+echo
+echo '── BLOCO C: REAPLICAR O ENDURECIMENTO (IDEMPOTÊNCIA) ─────────────────────────────'
+psql_file "$harden_migration"
+expect_value 'C1 0 policies {public} de novo (reaplicação limpa)' '0' \
+  "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND roles::text='{public}'"
+expect_value 'C2 dono segue enxergando a própria reação' '1' \
   "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ALICE',false); SELECT count(*) FROM public.message_reactions WHERE user_id='$PID_ALICE'"
 
 printf '\n[OK] higiene de papel das policies e cláusula de message_reactions verificadas\n'
