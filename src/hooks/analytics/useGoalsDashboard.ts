@@ -84,7 +84,7 @@ export function useGoalsDashboard() {
     queryKey: ['my-profile', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
-      const { data, error } = await supabase.from('profiles').select('id, name').eq('user_id', user.id).single();
+      const { data, error } = await supabase.from('profiles').select('id, name').eq('user_id', user.id).maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -186,7 +186,7 @@ export function useGoalsDashboard() {
   }, [goals]);
 
   const completedGoals = useMemo(() => goals.filter(g => g.current >= g.target).length, [goals]);
-  const isLoading = loadingMessages || loadingContacts || loadingAnalyses;
+  const isLoading = loadingMessages || loadingContacts || loadingAnalysesTotal || loadingAnalysesResolved;
 
   useEffect(() => {
     if (isLoading || goals.length === 0) return;

@@ -36,6 +36,7 @@ type Construtor = {
   order: (...a: unknown[]) => Construtor;
   limit: (n: number) => Construtor;
   single: () => Promise<unknown>;
+  maybeSingle: () => Promise<unknown>;
   then: (resolve: (v: unknown) => unknown) => unknown;
 };
 
@@ -76,6 +77,7 @@ vi.mock('@/integrations/supabase/client', () => {
       order: () => b,
       limit: () => b,
       single: () => Promise.resolve(cfg.error ? { data: null, error: cfg.error } : { data: matching()[0] ?? null, error: null }),
+      maybeSingle: () => Promise.resolve(cfg.error ? { data: null, error: cfg.error } : { data: matching()[0] ?? null, error: null }),
       then: (resolve: (v: unknown) => unknown) => {
         const entrega = () => Promise.resolve(result());
         const freio = h.held[table];
