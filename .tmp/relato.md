@@ -11,6 +11,7 @@ Especialista: Hugo (area-front-hooks)
 - verde depois: `npx vitest run src/lib/__tests__/serverLogin.test.ts src/services/__tests__/auth.service.signIn.test.ts` → `Test Files 2 passed (2); Tests 23 passed (23)`.
 - verde (área): `npx vitest run src/lib src/services src/hooks/auth` → `Test Files 122 passed (122); 0 falhas`.
 - verde (chamadores de auth): `npx vitest run src/hooks/__tests__/useAuth.test.tsx src/hooks/__tests__/useReauthentication.test.tsx src/__tests__/smoke.test.ts` → `Test Files 3 passed (3); Tests 17 passed (17)`.
+- tipos: `npx tsc -p tsconfig.app.json --noEmit` → sem erros.
 
 ## Escopo
 - Tocados apenas os cinco arquivos citados no cartão.
