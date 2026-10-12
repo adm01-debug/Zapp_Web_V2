@@ -30,7 +30,6 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CHANGELOG_MODULO = 'docs/multiplix/CHANGELOG_MULTIPLIX.md';
 const INDICE = 'docs/README.md';
 const CHANGELOG_RAIZ = 'CHANGELOG.md';
-const INVENTARIO_COMPLETO = 'docs/COMPLETE_SYSTEM_FEATURES.md';
 const MANIFESTO_GRAFO = 'docs/reconciliation/evidence/graphify_evidence_manifest.json';
 const TESTE_REGISTRO = 'src/__tests__/multiplix-changelog-registry.test.ts';
 
@@ -96,12 +95,14 @@ describe('registro do changelog do módulo Multiplix (F99/TL-051)', () => {
     expect(linhasMultiplix[0]).not.toMatch(/^\+-/);
   });
 
-  it('o inventário completo aponta a composição do disparo para um arquivo existente', () => {
-    const linhaComposer = ler(INVENTARIO_COMPLETO)
+  it('o registro do módulo aponta a composição do disparo para um arquivo existente', () => {
+    // O inventário completo tem numeração fixa nas seções 35..48; o contrato
+    // específico do Multiplix pertence ao changelog do módulo.
+    const linhaComposer = ler(CHANGELOG_MODULO)
       .split('\n')
-      .find((linha) => linha.startsWith('| 35.3 |'));
+      .find((linha) => linha.includes('composição inline'));
 
-    expect(linhaComposer, 'linha 35.3 ausente no inventário completo').toBeDefined();
+    expect(linhaComposer, 'entrada da composição inline ausente no changelog do módulo').toBeDefined();
     expect(linhaComposer!).toContain('MultiplixView.tsx');
     expect(linhaComposer!).not.toContain('MultiplixComposerDialog.tsx');
     expect(existe('src/components/multiplix/MultiplixView.tsx')).toBe(true);
