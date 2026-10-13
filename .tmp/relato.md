@@ -1,27 +1,39 @@
-Especialista: workertestes
+Especialista: Íris (area-front-componentes)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## Como resolvi o motivo da retomada (conflito com dia/2026-10-12)
+Não deu cherry-pick: os dois arquivos do cartão JÁ estavam na ponta atual (dia/2026-10-13), numa
+versão X106 mais ampla (ramo de lista/enum + atalhos de período), e a parte de VALIDAÇÃO POR TIPO
+tinha ficado de fora — o commit da branch antiga (b62e03171) não é ancestral da ponta
+(`git merge-base --is-ancestor b62e03171 HEAD` → NÃO está). Em vez de sobrepor a versão antiga
+inteira (que apagaria o enum/atalhos já integrados), reapliquei SÓ a peça que faltava sobre a ponta
+atual, preservando o que já havia entrado. Nenhum commit de outro cartão foi trazido.
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
+Defeito ainda existente na ponta (conferido antes de mexer):
+- número (lead_score/risk_score): `onChange={(e) => onChange(e.target.value)}` — aceitava texto livre (digitava-se `abc`);
+- período (in_last_days/not_in_last_days): `replace(/\D/g,'')` sem tirar o zero à esquerda — aceitava `0`/`00` no campo.
 
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- src/components/talkx/segments/RuleValueInput.tsx: portei `sanitizeDays` (só dígito e sem zero à
+  esquerda → nunca guarda `0`, `00`, `-3` nem texto) e `sanitizeNumber` (dígito, um ponto decimal e
+  sinal → `8a0` vira `80`, `1.2.3` vira `1.23`; texto puro fica vazio), ligados aos ramos data e
+  número. Ramo de lista/enum, atalhos 7/30/60/90/180 e ramo de texto ficaram intocados.
+- src/components/talkx/__tests__/RuleValueInput.test.tsx: 4 testes novos (harness com `RuleRow`
+  real + `isRuleComplete` real) provando o que a tela deixa digitar e o que fica incompleto.
+- RuleRow.tsx não precisou mudar: a ponta atual já usa `RuleValueInput` para os dois tipos.
+
+## Critério de pronto
+1. Período: campo só aceita dígito e sem zero à esquerda; `0`/texto deixam a regra incompleta por
+   `isRuleComplete` (data: dias finitos > 0) — prova nos testes "só aceita dígitos" e "texto ou dia <= 0".
+2. Número: aceita decimal, descarta texto; `abc` esvazia o campo e a regra segue incompleta
+   (`isRuleComplete`: não-NaN) — prova nos testes do bloco "número".
+3. Testes novos: falhavam ANTES (4 failed | 6 passed) e passam DEPOIS (10 passed).
+4. Sem `motion-*` sem `motion-safe`, sem DDL/RPC/migration (diff é só o componente + o teste).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes: `npx vitest run src/components/talkx/__tests__/RuleValueInput.test.tsx` →
+  `Tests 4 failed | 6 passed (10)` — `AssertionError: expected 'abc' to be ''` e `expected '0x'/'00' ...`.
+- verde depois: mesmo comando → `Test Files 1 passed (1); Tests 10 passed (10)`.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não criei ramo `in`/`not_in`, moeda nem sim/não (fora do escopo do cartão; exigem RPC/DDL).
+- Não mexi em hook, RPC, migration nem em outro componente.
