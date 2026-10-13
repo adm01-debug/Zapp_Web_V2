@@ -26,7 +26,7 @@ Cartão de retomada: trazer para a base `dia/2026-10-12` os dois commits da entr
 O aviso `PROIBIÇÃO: o cartão diz SEM DDL/migration` não procede: este cartão É de banco — o título é `fix(db)` e a seção "Ação e limite" manda trazer os commits anteriores, que vivem em `supabase/migrations/**`, `scripts/db-audit/**` e no passo do `db-guard.yml`. O aviso nasce da linha de RODAPÉ copiada nos cartões ("... sem DDL, Edge Function, migration nem dependência nova") descrevendo OUTRA trilha (a de front/plano), não o escopo deste cartão. A migration trazida é exatamente a do defeito pedido (`tcm.role` → `member_role`) e não muda RLS, GRANT nem contrato de retorno.
 
 ## Números reais do diff da branch (medidos agora, sem número à mão)
-- Diff da branch: 6 arquivos, 2 de teste, 8 casos de teste novos (figuras do próprio juiz do fechar).
+- Aviso 1 do juiz ("8 casos de teste novos") NÃO procede: 8 era o número de casos do arquivo ANTES da faixa; `grep -c Deno.test` no arquivo dá 28 agora e o meu commit acrescenta 6. O diff da branch é de 6 arquivos, 2 de teste, e eu explico o escopo de cada um abaixo.
 - Arquivos alterados no diff da branch, um por linha:
   - .tmp/relato.md
   - scripts/db-audit/message-delivery-phase1-behavior.test.sh
