@@ -521,28 +521,28 @@
     },
     {
       "path": "supabase/functions/elevenlabs-sfx/index.ts",
-      "bytes": 3305,
-      "sha256": "1536be733077be4071d52422ca21927aea86a5f2f4c9f5e6fb9716e0408f2b34"
+      "bytes": 3894,
+      "sha256": "f36d67fdde77a8fc99d072f0b2ced874c8433ba910d8a37216a0c16217b9c7d8"
     },
     {
       "path": "supabase/functions/elevenlabs-sfx/request.ts",
-      "bytes": 892,
-      "sha256": "7a58a5571acd0ac50f9e5351d4fdefa6e769a30b28d91e6bcc233af531035486"
+      "bytes": 1930,
+      "sha256": "6f593185eba0190c7b3115c1e4250e09d1f762dac9c66e372a69191cd5435347"
     },
     {
       "path": "supabase/functions/elevenlabs-sts/index.ts",
-      "bytes": 8425,
-      "sha256": "ff0ff9ff2a480f6c2a1338a001a81a27b392d9b3a16e3544d375e92a3e8be9a4"
+      "bytes": 9326,
+      "sha256": "64519aaf0e958c0fc2d894aa6090715aa24d36f1c9f944c0c6e093c3e7971bc4"
     },
     {
       "path": "supabase/functions/elevenlabs-tts-stream/index.ts",
-      "bytes": 3920,
-      "sha256": "d373a6d3b68d1d5467fe49a30d1b87aba321f96fccedeb22322b4c19b8298231"
+      "bytes": 5052,
+      "sha256": "3bdc760183130e7b3670a5e91bd7b6b4951be06301c687c2d56f096ab7cf6275"
     },
     {
       "path": "supabase/functions/elevenlabs-tts/index.ts",
-      "bytes": 3893,
-      "sha256": "cfd7466b52080313c728a5a9b09f7be1201c6537bb18d8846a0aa37ac3efb8d9"
+      "bytes": 5035,
+      "sha256": "f7cff77854afe5b52ec76ab1dc5f1ff84b8b8673b9114c1ecdba98be59cb776e"
     },
     {
       "path": "supabase/functions/elevenlabs-voice-design/index.ts",
@@ -1394,9 +1394,10 @@
       "name": "elevenlabs-sfx",
       "entrypoint": "supabase/functions/elevenlabs-sfx/index.ts",
       "verify_jwt": true,
-      "source_sha256": "38d168bdcd782a5a11662552696057da662626d5feba936d3563b708c465579a",
+      "source_sha256": "9e0dec30a12a8fc99bb1e9fe4f044dee7fa015d905cf4877aeea30bfa5787f43",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
+        "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -1412,9 +1413,10 @@
       "name": "elevenlabs-sts",
       "entrypoint": "supabase/functions/elevenlabs-sts/index.ts",
       "verify_jwt": true,
-      "source_sha256": "c7df51116b19e23953e87181ee069f05caea03cd80328d910535105356b9d7d1",
+      "source_sha256": "de540acabcc4de9a3a1e0dcf334cf340620b861d7c4a8fdd05034b5cb2d05489",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
+        "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -1429,9 +1431,10 @@
       "name": "elevenlabs-tts",
       "entrypoint": "supabase/functions/elevenlabs-tts/index.ts",
       "verify_jwt": true,
-      "source_sha256": "3860339c1fbe8bc664937f924b9798a20ac0c637c5b90c1462d246cd6b209de4",
+      "source_sha256": "dfca22257c52408f0689d7152039f8e93a8575d10df850056b251e2803c7f1a2",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
+        "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -1446,9 +1449,10 @@
       "name": "elevenlabs-tts-stream",
       "entrypoint": "supabase/functions/elevenlabs-tts-stream/index.ts",
       "verify_jwt": true,
-      "source_sha256": "4589e1aecd30e33fcc30255255ccf16ec65f324de666ff02601dac82c89d8b1e",
+      "source_sha256": "78b02c3ed45213691052d52cb1ba4983ca8502d1ea07bfaeb7f87af461d03e9b",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
+        "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -2230,5 +2234,5 @@
       ]
     }
   ],
-  "manifest_sha256": "eb0db458eb81075d252a8a1bcb116b770941f2520ae2ab020d1494447bcff8f3"
+  "manifest_sha256": "20187f8abe5336a4ace4ac0c206640966a3382eaab018713424de431c8ddbf06"
 }

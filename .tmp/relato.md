@@ -1,18 +1,71 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: Edgar (area-edge-api)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+
+O cartão pede o kill switch de voz lido no SERVIDOR em 4 Edges da ElevenLabs:
+`elevenlabs-tts`, `elevenlabs-tts-stream`, `elevenlabs-sfx` e `elevenlabs-sts`,
+antes de qualquer chamada ao provedor pago.
+
+- `supabase/functions/elevenlabs-tts/index.ts` — passa a ler a chave única
+  `ai.capability.voice` (decisão do cartão t_98090b40) e, se a flag não estiver
+  ligada, devolve `jsonResponse({ error: { code: "AI_DISABLED", ... } }, 503)`
+  antes de `requireEnv("ELEVENLABS_API_KEY")`. Handler extraído para
+  `handleElevenLabsTts` atrás de `import.meta.main` (mesmo padrão de
+  `elevenlabs-sts`) para o teste poder importá-lo.
+- `supabase/functions/elevenlabs-tts-stream/index.ts` — mesma mudança
+  (`handleElevenLabsTtsStream`).
+- `supabase/functions/elevenlabs-sfx/request.ts` — exporta
+  `voiceAiDisabledResponse(req)`: lê a mesma chave e devolve a resposta 503 ou
+  `null`. Fica junto do contrato do provedor, que é o que este arquivo guarda.
+- `supabase/functions/elevenlabs-sfx/index.ts` — chama `voiceAiDisabledResponse`
+  entre o `parseBody` e o `requireEnv`; handler extraído para
+  `handleElevenLabsSfx` atrás de `import.meta.main`.
+- `supabase/functions/elevenlabs-sts/index.ts` — mesma leitura no topo do `try`,
+  antes de `requireEnv`; o handler já era exportado.
+- `supabase/functions/*/index.test.ts` (tts, tts-stream, sfx, sts) — 1 teste por
+  função que prova: flag desligada → 503 com código `AI_DISABLED`, a leitura foi
+  feita na chave `ai.capability.voice`, e ZERO requisição a `api.elevenlabs.io`.
+  Em sts o `withFetch` ganhou a rota `enabled: true` no caminho feliz, senão a
+  própria leitura da flag passaria a bloquear os testes existentes.
+- `supabase/deployment-manifest.json` — regenerado (commit `chore(edge-deploy)`),
+  porque as 4 funções passaram a importar `_shared/ai-feature-flags.ts`.
+
+A flag é lida pela MESMA fonte do servidor que o resto da IA já usa e o bloco do
+caminho feliz garante que nada foi desligado por engano.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+
+- vermelho antes (sem o gate, mesmos testes):
+  `deno test ... supabase/functions/{elevenlabs-tts,elevenlabs-tts-stream,elevenlabs-sfx,elevenlabs-sts}/index.test.ts`
+  → `error: Error: esperado 503, veio 200` e `FAILED | 14 passed | 4 failed`.
+- verde depois (com o gate):
+  `deno test ... supabase/functions/{elevenlabs-tts,elevenlabs-tts-stream,elevenlabs-sfx,elevenlabs-sts}/index.test.ts`
+  → `ok | 18 passed | 0 failed`.
+- manifesto: `node scripts/edge-deploy/generate-manifest.mjs --check`
+  → `Edge manifest OK: 81 functions, 161 source files, sha256=20187f8a...`.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+
+- **Não importei `evaluateAiKillSwitch` de `../_shared/ai-kill-switch.ts`** (como o
+  corpo do cartão pede): esse módulo NÃO existe na base `dia/2026-10-13` (só em
+  commits não integrados de 10/08–10/09). O cartão pai (t_98090b40, tarefa 0)
+  achou isso e decidiu consumir `_shared/ai-feature-flags.ts` com a chave única
+  `ai.capability.voice`. Usei exatamente esse leitor (`readCapabilityFlag` +
+  `aiCapabilityFlagKey`), que já está na base e testado — nenhum mecanismo novo.
+- **Não usei `enforceAiCapability`** (o gate pronto de `ai-feature-flags.ts`):
+  ele resolve a capacidade pelo mapa `AI_CAPABILITY_BY_FUNCTION`, e as entradas
+  das funções ElevenLabs estão no commit `ec829898c` do cartão pai, que AINDA NÃO
+  está integrado na base deste workspace. Sem essas entradas o gate seria um
+  no-op e o teste não conseguiria provar nada. Além disso o código de erro do
+  gate pronto é `AI_CAPABILITY_DISABLED`, e o cartão exige `AI_DISABLED`.
+  Consequência registrada: quando o mapa do cartão pai entrar, estas 4 entradas
+  ficarão redundantes para estes call sites (migrar para `enforceAiCapability`
+  exigiria alinhar o código de erro, arquivo de outro cartão).
+- **Não segui "só nestes arquivos":** toquei também
+  `supabase/functions/elevenlabs-sfx/index.ts`. O `request.ts` só monta o corpo
+  da requisição; quem faz o `fetch` ao provedor é o `index.ts`, então o gate
+  sozinho no `request.ts` seria código morto. Mantive a decisão no `request.ts`
+  (arquivo citado) e a chamada no `index.ts`.
+- **Não mexi em `_shared/ai-feature-flags.ts`** (mapa): é arquivo do cartão pai
+  (t_98090b40) e alterá-lo colidiria com a branch dele no integrador.
+- **Sem produção:** nenhuma credencial de produção, nenhum deploy, nenhum push.
