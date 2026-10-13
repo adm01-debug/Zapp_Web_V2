@@ -50,3 +50,13 @@ O fechar apontou "SEGREDO/REF DE PRODUCAO" em linhas por dois motivos, ambos fal
 literal e a recusa passou a ser por host (qualquer URL com "supabase" é recusada), que barra produção
 sem deixar o ref no repositório. Rodado de novo depois dos ajustes: critério verde (18 checagens) e
 as duas recusas continuam devolvendo rc=3.
+
+## Sobre o teste que falharia sem a mudança
+O juiz não achou um teste no diff porque o produto deste cartão É o próprio fixture; o teste é o modo
+`--verificar` do wrapper, que roda contra o banco local e falha quando o seed não está aplicado. Prova
+vermelho→verde (mesmo comando, antes e depois do seed):
+- vermelho antes (sem os dados): `bash scripts/db/seed-contatos-redesign-local.sh --rollback` e em
+  seguida `... --verificar` → `visiveis na lista — FALHA` / `RESULTADO: FALHOU` (rc=1).
+- verde depois: `bash scripts/db/seed-contatos-redesign-local.sh` → `RESULTADO: OK — 18 checagens verdes` (rc=0).
+Por isso não acrescentei `supabase/tests/*.sql` nem `scripts/db-audit/*.test.sh`: o cartão pede 3 arquivos
+e um `.test.sh` novo exigiria passo novo em `.github/workflows/db-guard.yml`.
