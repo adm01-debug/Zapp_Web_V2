@@ -1,4 +1,4 @@
-Especialista: Íris (area-front-componentes)
+Especialista: iris
 
 ## Como resolvi o motivo da retomada (conflito)
 A ponta atual do workspace é dia/2026-10-13. Conferi o código ATUAL antes de mexer, conforme o cartão. O T75 já está na ponta pelo commit 0cfdeff5f3: item 1 (sem stagger no caminho do grid de KPIs), item 3 (fade de 150 ms do KPI sob useReducedMotion) e o whileTap/useReducedMotion do ActiveCallPanel. A ÚNICA parte do defeito ainda ausente era o pulso do item 2: `motion-safe:animate-pulse` no status em Tocando/Conectando. Corrigi só isso. Não fiz cherry-pick dos commits 5f82e8f053 / 6ec8aeacb (branch antiga): o conteúdo equivalente já entrou na ponta e trazê-los duplicaria o mesmo trecho.
