@@ -1,4 +1,4 @@
-Especialista: Edgar (area-edge-api)
+Especialista: edgar
 
 ## Sensibilidade
 - Padrões tocados: `service_role` (cliente admin desta função — JÁ existia antes e
