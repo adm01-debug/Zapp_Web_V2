@@ -1,18 +1,17 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: hugo
+PE-75 — chat interno: canais exclusivos por instância, revalidação na reconexão e nome do remetente na notificação
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- src/hooks/team-chat/useTeamMessages.ts: o canal `team-messages-<conversationId>` ganhou o sufixo exclusivo por instância de `uniqueRealtimeTopic` e passou a revalidar (página da conversa + inbox) na RE-inscrição do canal. Antes o nome fixo era reaproveitado por `supabase.channel(nome)` e, desde a realtime-js 2.101, um `.on()` em canal já inscrito derruba a tela; e uma queda de rede não refazia a página já carregada.
+- src/hooks/team-chat/useTeamMessageReactions.ts: mesma correção para `team-reactions-<conversationId>` — sufixo exclusivo e revalidação das reações da conversa corrente na RE-inscrição.
+- src/hooks/chat/useTeamChatNotifications.ts: o nome do remetente passou a vir da RPC segura `get_team_profiles()` (SECURITY DEFINER) em vez da leitura direta de `profiles`, barrada pela RLS para o papel de agente — era por isso que o título caía em "Colega". Também passou a tratar o clique da notificação: o service worker entrega `NOTIFICATION_CLICK` com o `data` da notificação e o hook foca a janela e abre o módulo de Chat Interno.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes: `npx vitest run <3 testes novos>` na base (sem as mudanças dos hooks) → `Test Files 3 failed (3); Tests 8 failed | 1 passed (9)`.
+- verde depois: `npx vitest run src/hooks/team-chat src/hooks/chat src/hooks/__tests__/useTeamChatNotifications.global.test.tsx src/components/team-chat` → 75 arquivos, 711 testes, 0 falhas (linha de resumo em FATOS MEDIDOS). Inclui o contrato do módulo (`contratosModulo.test.ts`), que trava o prefixo `team-messages-<conversationId>` / `team-reactions-<conversationId>` no código.
+- o teste novo de reconexão chama o hook real e dispara o callback de `subscribe`: prova que a primeira inscrição NÃO revalida e que uma RE-inscrição (inclusive após `CHANNEL_ERROR`) revalida a chave da conversa corrente.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Selecionar a conversa exata ao clicar: a conversa em foco é estado local da `TeamChatView` (componente), fora da minha área (hooks). O clique abre o módulo de Chat Interno; registrei o resto em comentário no cartão.
+- Naming/reconexão de `team-chat-updates` e `team-chat-notifications`: são do PD-76 (t_16d081eb) por divisão explícita do cartão; não dupliquei.
+- O prefixo do canal é contrato do módulo (verificado por `contratosModulo.test.ts`), então o sufixo de `uniqueRealtimeTopic` é concatenado ao nome base em vez de envolvê-lo.
