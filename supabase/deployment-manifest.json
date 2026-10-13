@@ -506,8 +506,8 @@
     },
     {
       "path": "supabase/functions/elevenlabs-agent-token/index.ts",
-      "bytes": 2852,
-      "sha256": "a03006fa88bb7cfeb7debb6ea114ea37b0d930742e39239176907afa330b783e"
+      "bytes": 4040,
+      "sha256": "7a3082a3667c523838de37267414fc9a625375c9b202ef8f7ded37c02aff3a78"
     },
     {
       "path": "supabase/functions/elevenlabs-dialogue/index.ts",
@@ -516,8 +516,8 @@
     },
     {
       "path": "supabase/functions/elevenlabs-scribe-token/index.ts",
-      "bytes": 2718,
-      "sha256": "d168f67a95417f72a80ee755638e7554fbddbcb4769e4ba3d6c8ae2c16bfe8c0"
+      "bytes": 3902,
+      "sha256": "14854d2d519f230a72523547f86f8836c7cad5a54c0fe171c454833590952ba2"
     },
     {
       "path": "supabase/functions/elevenlabs-sfx/index.ts",
@@ -1347,9 +1347,10 @@
       "name": "elevenlabs-agent-token",
       "entrypoint": "supabase/functions/elevenlabs-agent-token/index.ts",
       "verify_jwt": true,
-      "source_sha256": "c67cc939a4e41d37bf271fd9d2726908b2bc12046062ceee0e815295be471dcf",
+      "source_sha256": "2f9a66026e7b1caacd689ad575f0f3e944b198887dcf26a44508b9ca0e84ead6",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
+        "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -1379,9 +1380,10 @@
       "name": "elevenlabs-scribe-token",
       "entrypoint": "supabase/functions/elevenlabs-scribe-token/index.ts",
       "verify_jwt": true,
-      "source_sha256": "577ce446f19355f34e1c8a6cac008784d33337f0e63c5258912bf854034e9b99",
+      "source_sha256": "1a4e4e420d6742bea5dbf72755bd803ebc44348b3fcca99d02a4177ff32909a5",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
+        "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2230,5 +2232,5 @@
       ]
     }
   ],
-  "manifest_sha256": "eb0db458eb81075d252a8a1bcb116b770941f2520ae2ab020d1494447bcff8f3"
+  "manifest_sha256": "bc4ea153a6ec9d55aeaed10c96d08d8840087d826d2284e7ec28e9a54300c8ef"
 }

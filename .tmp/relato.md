@@ -1,18 +1,25 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: Edgar (area-edge-api)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- supabase/functions/elevenlabs-agent-token/index.ts: gate de capacidade de voz lido no SERVIDOR (`ai.capability.voice`, via `_shared/ai-feature-flags.ts`) antes de `requireEnv`/`fetch` à ElevenLabs; handler exportado (`handleElevenLabsAgentToken`) atrás de `import.meta.main`; negado = `jsonResponse({ error: { code: "AI_DISABLED" } }, 503, req)`. Motivo: emitir o token de conversa é o que permite a sessão de voz paga começar — sem o gate, chamar a Edge direto (ou um bundle velho) começava sessão paga mesmo com a flag desligada no cliente.
+- supabase/functions/elevenlabs-scribe-token/index.ts: mesmo gate antes de emitir a credencial da transcrição em tempo real.
+- supabase/functions/{elevenlabs-agent-token,elevenlabs-scribe-token}/index.test.ts (2 arquivos novos): rodam o handler REAL com o `fetch` global dublado por trecho de URL. O caso flag OFF exige 503 com `code AI_DISABLED` e ZERO chamada a `api.elevenlabs.io`; o caso flag ON exige 200 e exatamente 1 chamada ao provedor.
+- supabase/deployment-manifest.json: regenerado (as 2 funções ganharam `_shared/ai-feature-flags.ts` como dependência).
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes: `deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/elevenlabs-agent-token/index.test.ts supabase/functions/elevenlabs-scribe-token/index.test.ts` (com o gate REMOVIDO e o handler exportado) → linha final `FAILED | 2 passed | 2 failed`; erro `Error: esperado 503, veio 200` (o provedor pago era alcançado com a flag desligada).
+- verde depois: mesmo comando com o gate → linha final `ok | 4 passed | 0 failed`.
+
+## Desvio do corpo do cartão (registrado)
+O corpo pede `evaluateAiKillSwitch` de `../_shared/ai-kill-switch.ts`. Esse módulo NÃO existe na base `dia/2026-10-13` — vive só nas branches de SL-010, ainda não integradas (medido: `git grep` vazio e `git ls-tree` das branches). O mecanismo efetivamente presente e decidido no cartão 0 (t_98090b40) é `_shared/ai-feature-flags.ts` (`readCapabilityFlag` + `aiCapabilityFlagKey`) com a chave única `ai.capability.voice`. Usei esse mecanismo, igual aos cartões irmãos já fechados (t_1266b773 voz/áudio, t_ff9692e4 dialogue/voice-design/voice-changer). Não criei mecanismo novo nem editei o mapa `AI_CAPABILITY_BY_FUNCTION` (evita colisão com o cartão 0).
+
+## Decisão de chave
+A família de voz/áudio inteira responde à chave única `ai.capability.voice` (decisão do cartão 0 t_98090b40, fiel ao §2.1 do IA-009). Os dois emissores de token entram nessa mesma chave.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não toquei em `_shared/ai-feature-flags.ts` (é do cartão 0) nem no mapa de capacidades.
+- Sem migration nova: a chave `ai.capability.voice` já é semeada pelo cartão 0; a AUSÊNCIA de linha vale LIGADA (padrão seguro do módulo), então não é preciso seed aqui.
+- Não mexi em auth/rate limit: o gate fica depois da cota e antes de tocar o provedor.
+
+## Sensibilidade
+Toca caminho de provedor pago e leitura de flag com service_role. Nada afrouxado: o gate fecha por padrão (flag desligada OU leitura não confiável = NEGA). Caso negado provado — zero chamada a `api.elevenlabs.io`. Sem produção. Para quem chama: a emissão de token passa a devolver 503 `AI_DISABLED` quando a capacidade de voz está desligada.
