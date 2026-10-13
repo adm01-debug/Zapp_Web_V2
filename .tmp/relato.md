@@ -1,7 +1,7 @@
 Especialista: worker (sql) (area-sql-banco)
 
 ## Resultado
-CONCLUÍDO. A aba Metas voltou a ter o seletor de período `Hoje / Esta Semana / Este Mês`, com a faixa de datas do período ao lado, título da tabela coerente com o período escolhido e esqueleto de carregamento no lugar dos valores — a tela não mostra mais "0%" antes dos dados.
+CONCLUÍDO.
 
 ## O que mudou e por quê
 
