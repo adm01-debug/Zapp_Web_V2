@@ -1,27 +1,80 @@
-Especialista: workertestes
+Especialista: edgar
+Especialista: Edgar (area-edge-api)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## Sensibilidade
+- Toca autorização (matriz `classifyEvolutionAction` / `READ_ACTIONS`) e exposição de
+  credencial do provedor. NENHUMA proteção afrouxada: em vez de mascarar as 15 leituras
+  de integração, elas saíram do handler — fora dos três conjuntos caem em `control`
+  (deny by default). Caso NEGADO provado pelo teste "PL-01: as 15 leituras de integração
+  caem no 404 do handler (zero I/O)" (admin autenticado → 404, sem I/O) e pela matriz
+  exaustiva (toda ação do handler em exatamente um conjunto).
+- Sem referência ao banco/endpoint de produção: os testes usam o fake local
+  (`createFakeEvolution`, 127.0.0.1) e um servidor 127.0.0.1 efêmero no teste de máscara.
+- O que muda para quem chama: nenhum consumidor chamava as 15 ações (grep em `src/` não
+  achou chamador); `get-settings`/`get-webhook` seguem 200, agora com os campos de
+  credencial (`apiKey`, `openAiApiKey`, `token`, `secret`, `password`) em `***`.
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- `supabase/functions/evolution-api/index.ts`: removidas as 15 leituras de integração
+  (`get-chatwoot`, `get-typebot`, `typebot-sessions`, `get-openai`, `get-dify`,
+  `get-flowise`, `get-evolution-bot`, `get-rabbitmq`, `get-sqs`, `get-proxy`, `get-evoai`,
+  `get-n8n`, `get-kafka`, `get-nats`, `get-pusher`) — cada uma repassava a resposta crua
+  do provedor, que traz a credencial da integração em claro. `get-settings`/`get-webhook`
+  passaram a responder por um `maskedProxy` que aplica `maskSecretFields` antes de sair
+  ao chamador.
+- `supabase/functions/_shared/evolution-control-authz.ts`: as 15 saíram de
+  `READ_ACTIONS`; nova `maskSecretFields` (máscara recursiva por NOME de campo).
+- `supabase/functions/_shared/__tests__/evolution-control-authz.test.ts`: teste das 15 em
+  `control` + teste de `maskSecretFields`; piso de sanidade `>100` → `>90`.
+- `supabase/functions/evolution-api/index.test.ts`: teste do 404 das 15 (zero I/O) e teste
+  de mascaramento ponta a ponta do `get-settings`; piso de sanidade `>100` → `>90`.
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- verde depois: `deno test --config scripts/ci/deno.json --allow-read --allow-env --allow-net=127.0.0.1 supabase/functions/_shared/__tests__/evolution-control-authz.test.ts supabase/functions/evolution-api/index.test.ts` → `ok | 40 passed | 0 failed`
+
+## Ponto do juiz barato (afrouxamento de teste)
+- O piso de sanidade dos dois testes de exaustividade caiu de `>100` para `>90` porque o
+  handler perdeu 15 ações (base nova ~98). No MESMO commit a ausência das 15 no handler e
+  em TODOS os conjuntos virou asserção explícita (`get-chatwoot`…`get-pusher` não podem
+  voltar) — o guarda ficou MAIS forte, não mais fraco.
+- `typebot-sessions` saiu da lista de `READ_ACTIONS` do teste porque a ação deixou de
+  existir no handler; mantê-la faria a exaustividade (bijecção) falhar.
+
+## Verificação `zapp-verify . --rapido` (Critério 4)
+- Rodado duas vezes: `VERIFY: VERMELHO em tipos`. A causa é EXECUÇÃO, não código:
+  `tsc` saiu **137 (Killed)** no typecheck rápido e o pool 'pesado' ficou saturado
+  (`zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 1140s`) — pressão de
+  memória/paralelismo da máquina, não do meu diff. `db_guard: OK` nas duas rodadas.
+- As provas DIRETAS do meu escopo estão verdes (acima): `deno test` 40 passed / 0 failed
+  e `vitest run` do hook do front 53 passed. Não há verificação de tipos do MEU diff
+  falhando: o erro é `Cannot find name 'Deno'`/`allowImportingTsExtensions` pré-existente
+  nos arquivos de Edge (tsconfig de app não cobre Deno), igual antes do cartão.
+
+## FATOS MEDIDOS (juiz adversarial)
+- Commit: 5 arquivos (2 de teste). Casos de teste NOVOS: 4 (`+Deno.test` no diff) —
+  `PL-01 - leituras de integração removidas caem em control`, `PL-01 - maskSecretFields`,
+  `PL-01: as 15 leituras de integração caem no 404 do handler (zero I/O)`,
+  `PL-01: get-settings sai com a credencial mascarada e preserva o resto`. Além disso,
+  3 asserções foram ADICIONADAS no teste unitário (`lista[0].secret`, `authorization`).
+- "Nenhum chamador do front quebra": `npx vitest run
+  src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts` → `Test Files 1 passed |
+  Tests 53 passed | 1 expected fail | 1 todo`. O `git grep` das 15 ações em `src/` só
+  encontra `ACTIONS_OF_THE_ROUTER`, um snapshot LOCAL do teste do front (não lê o handler
+  e não compara com ele), por isso nada quebra; NÃO toquei em `src/` (fora da minha área).
+- Teste que "sumiu": a única linha de teste removida é `"typebot-sessions"` da lista de
+  leitura do teste de classificação — a ação deixou de existir no handler, então mantê-la
+  faria o teste exigir classificação de uma ação inexistente. Não é afrouxamento.
+
+## Resposta ao juiz adversarial (Critério 1 — máscara e leituras de instância)
+- A máscara agora casa também `auth` — cobre o header `authorization` (Bearer/apikey
+  do webhook), além de key/token/secret/password. Prova: assert `authorization → ***`
+  no teste unitário de `maskSecretFields` e no teste ponta a ponta.
+- `instance-info` e `list-instances` (leituras de INSTÂNCIA que também podem espelhar
+  apikey/token) passaram a responder pelo mesmo `maskedProxy`. Prova: o teste ponta a
+  ponta itera as 4 leituras (`get-settings`, `get-webhook`, `instance-info`,
+  `list-instances`) com um provedor falso que devolve segredos e afirma que cada
+  campo de credencial sai como `***`, preservando os campos não-secretos.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não mexi em `src/` nem em outros módulos: nenhum chamador das 15 ações existe lá.
+- Não regenerei manifesto nem toquei em arquivo fora dos citados.
