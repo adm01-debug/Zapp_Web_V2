@@ -36,6 +36,16 @@ interface ContactNotesProps {
   className?: string;
 }
 
+/** Fixadas primeiro; depois `created_at` desc (mesma ordem que o servidor entrega). */
+function orderNotes(notes: Note[]): Note[] {
+  return [...notes].sort((a, b) => {
+    const pin = Number(b.is_pinned === true) - Number(a.is_pinned === true);
+    if (pin !== 0) return pin;
+    if (a.created_at === b.created_at) return 0;
+    return a.created_at < b.created_at ? 1 : -1;
+  });
+}
+
 export function ContactNotes({ contactId, className }: ContactNotesProps) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
