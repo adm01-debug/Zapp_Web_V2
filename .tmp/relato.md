@@ -2,9 +2,9 @@ Especialista: senior (area-auth-seguranca)
 
 ## Pontos da recusa
 
-Ponto 1: a entrega anterior fechava a tela, mas a recusa pediu garantir que o cadastro público não ficasse acionável. Na base atual, `src/pages/Auth.tsx` e `src/hooks/auth/useAuthForm.ts` já estavam sem aba/form de cadastro; eu mantive esses arquivos fora do diff para não trazer mudança alheia. A prova ficou em `src/pages/__tests__/Auth.sem-cadastro.test.tsx` e `e2e/auth.spec.ts`: renderizam a tela real de login e verificam que não há aba de cadastro, campo Nome nem formulário público, e que o texto orienta pedir acesso ao administrador.
+Ponto 1: a recusa dizia que a primeira entrega só fechava a tela de login e deixava caminhos laterais de cadastro. Na base atual, `src/pages/Auth.tsx` e `src/hooks/auth/useAuthForm.ts` já estavam sem aba/form de cadastro; eu não reescrevi esses arquivos para não inflar o diff. Mantive a prova em `src/pages/__tests__/Auth.sem-cadastro.test.tsx` e em `e2e/auth.spec.ts`, com a tela real de login mostrando só o fluxo de entrada e o texto para pedir acesso ao administrador.
 
-Ponto 2: o comentário de auditoria mandou remover os caminhos residuais de cadastro público em `AuthService`, `useAuth` e E2E. Removi `AuthService.signUp`, removi `signUp` do contrato/Provider de `useAuth`, limpei o mock do teste da tela e troquei os cenários E2E de cadastro por uma asserção negativa de ausência de entrada pública.
+Ponto 2: o comentário de auditoria acrescentou explicitamente os caminhos residuais fora da lista original de arquivos: `auth.service.ts`, `useAuth.tsx` e `e2e/auth.spec.ts`. Por isso estes arquivos entram no diff: removi `AuthService.signUp`, removi `signUp` do contrato/Provider de `useAuth`, e substituí no E2E os cenários positivos de cadastro por asserções negativas de ausência de aba/campo público. Os dois testes E2E antigos de cadastro foram removidos porque o cartão manda remover o código de cadastro público que eles exigiam.
 
 ## Prova vermelho -> verde
 
@@ -17,6 +17,7 @@ Ponto 2: o comentário de auditoria mandou remover os caminhos residuais de cada
 ## Arquivos no diff
 
 ```text
+.tmp/relato.md
 e2e/auth.spec.ts
 src/hooks/auth/useAuth.tsx
 src/pages/__tests__/Auth.sem-cadastro.test.tsx
