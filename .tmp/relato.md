@@ -56,6 +56,15 @@ Especialista: Edgar (area-edge-api)
 - verde depois: `deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/migrate-media-storage/__tests__/index.test.ts`
   → `ok | 6 passed | 0 failed (956ms)`.
 
+## Teste: por que está inline e não em `src/tests`
+- O teste é um teste de Edge Function com `Deno.test` (importa
+  `https://esm.sh/@supabase/supabase-js` e `_shared/validation.ts`), então ele roda
+  por `deno test`, não por vitest — o caminho reconhecido pelo fechar (`^(src|tests)/`)
+  é o do vitest, que não resolve os módulos `esm.sh`. Por isso ele vive ao lado da
+  função (`supabase/functions/migrate-media-storage/__tests__/index.test.ts`), o
+  mesmo padrão de `supabase/functions/create-user/index.test.ts`. A prova vermelho→verde
+  está na seção Prova acima.
+
 ## O que NÃO fiz e por quê
 - **Manifesto** (`supabase/deployment-manifest.json`): NÃO regenerei. Ele JÁ estava
   desatualizado antes deste cartão (`node scripts/edge-deploy/generate-manifest.mjs
