@@ -8,8 +8,9 @@ export type StoryMediaKind = 'image' | 'video' | 'text';
 /**
  * Chave estável de um status (usada para marcar visto e como `key` de lista).
  * O id vem do `key.id` da Evolution; sem ele, cai no id do registro/índice.
+ * `index` é opcional para servir de identidade de dependência sem precisar da posição.
  */
-export function storyKeyOf(message: WhatsAppStatusMessage, index: number): string {
+export function storyKeyOf(message: WhatsAppStatusMessage, index = 0): string {
   return message.key?.id ?? message.messageId ?? message.id ?? `status-${index}`;
 }
 

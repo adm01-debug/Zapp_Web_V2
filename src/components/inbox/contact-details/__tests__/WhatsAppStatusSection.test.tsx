@@ -4,8 +4,9 @@ import type { WhatsAppStatusMessage } from '@/hooks/integrations/useWhatsAppStat
 
 // --- Mocks -------------------------------------------------------------------
 // framer-motion: mantém `useReducedMotion` controlável e troca as peças animadas
-// por divs simples (o teste mede o COMPORTAMENTO: qual transição o componente
-// escolhe em cada modo, não a animação em si).
+// por divs simples, expondo como atributos o que o componente pediu para animar
+// (o teste mede o COMPORTAMENTO: qual transform/transição o componente escolhe
+// em cada modo, não a animação em si).
 const fm = vi.hoisted(() => ({ reduced: false }));
 vi.mock('framer-motion', async () => {
   const React = await import('react');
@@ -16,14 +17,17 @@ vi.mock('framer-motion', async () => {
     transition,
     ...rest
   }: Record<string, unknown>) => {
-    void animate;
     void exit;
-    void transition;
     const initialX =
       initial && typeof initial === 'object' && 'x' in (initial as Record<string, unknown>)
         ? String((initial as Record<string, unknown>).x)
         : '';
-    return React.createElement('div', { ...rest, 'data-initial-x': initialX });
+    return React.createElement('div', {
+      ...rest,
+      'data-initial-x': initialX,
+      'data-animate': animate ? JSON.stringify(animate) : '',
+      'data-transition': transition ? JSON.stringify(transition) : '',
+    });
   };
   return {
     motion: { div: motionDiv },
@@ -39,8 +43,12 @@ vi.mock('@/hooks/integrations/useWhatsAppStatus', () => ({
 }));
 
 const evolution = vi.hoisted(() => ({ getMediaBase64: vi.fn() }));
+// Devolve uma função NOVA a cada render (como o hook real pode fazer) para provar
+// que a mídia não é rebuscada só porque a identidade da função mudou.
 vi.mock('@/hooks/integrations/useEvolutionApi', () => ({
-  useEvolutionApi: () => ({ getMediaBase64: evolution.getMediaBase64 }),
+  useEvolutionApi: () => ({
+    getMediaBase64: (...args: [string, WhatsAppStatusMessage, boolean]) => evolution.getMediaBase64(...args),
+  }),
 }));
 
 import { WhatsAppStatusSection } from '../WhatsAppStatusSection';
@@ -77,6 +85,8 @@ const setStatus = (statusMessages: WhatsAppStatusMessage[], overrides: Record<st
   };
 };
 
+const progressBars = () => screen.getAllByTestId('story-progress-bar');
+
 describe('WhatsAppStatusSection', () => {
   beforeEach(() => {
     fm.reduced = false;
@@ -109,6 +119,23 @@ describe('WhatsAppStatusSection', () => {
     expect(thumbs[0].className).toContain('ring-whatsapp');
   });
 
+  it('cada miniatura é um botão focável, com nome acessível, e abre pelo teclado', () => {
+    setStatus([textStory('a', 'primeiro')]);
+    render(<WhatsAppStatusSection phone="5511999999999" />);
+
+    const thumb = screen.getByTestId('whatsapp-status-thumb');
+    expect(thumb.tagName).toBe('BUTTON');
+    expect(thumb).not.toHaveAttribute('tabindex', '-1');
+    expect(thumb).toHaveAttribute('aria-label', expect.stringContaining('não visto'));
+
+    thumb.focus();
+    expect(thumb).toHaveFocus();
+
+    // botão nativo ativa com Enter/Espaço; aqui provamos que o botão focado abre o status
+    fireEvent.click(thumb);
+    expect(screen.getByTestId('story-viewer')).toBeInTheDocument();
+  });
+
   it('busca a mídia SOB DEMANDA ao abrir o status, pelo caminho privado da V2', async () => {
     const story = imageStory('img-1', 'Legenda do status');
     evolution.getMediaBase64.mockResolvedValue({ base64: 'AAAA', mimetype: 'image/jpeg' });
@@ -125,6 +152,24 @@ describe('WhatsAppStatusSection', () => {
     expect(evolution.getMediaBase64).toHaveBeenCalledWith('wpp2', story, false);
   });
 
+  it('não rebusca a mídia só porque o hook devolveu uma função nova (render de novo)', async () => {
+    const story = imageStory('img-1', 'Legenda do status');
+    evolution.getMediaBase64.mockResolvedValue({ base64: 'AAAA', mimetype: 'image/jpeg' });
+    setStatus([story]);
+    const { rerender } = render(<WhatsAppStatusSection phone="5511999999999" />);
+
+    fireEvent.click(screen.getByTestId('whatsapp-status-thumb'));
+    await screen.findByTestId('story-image');
+    expect(evolution.getMediaBase64).toHaveBeenCalledTimes(1);
+
+    rerender(<WhatsAppStatusSection phone="5511999999999" />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(evolution.getMediaBase64).toHaveBeenCalledTimes(1);
+  });
+
   it('navega com as setas do teclado', () => {
     setStatus([textStory('a', 'primeiro'), textStory('b', 'segundo')]);
     render(<WhatsAppStatusSection phone="5511999999999" />);
@@ -138,6 +183,26 @@ describe('WhatsAppStatusSection', () => {
 
     fireEvent.keyDown(viewer, { key: 'ArrowLeft' });
     expect(screen.getByTestId('story-text')).toHaveTextContent('primeiro');
+  });
+
+  it('navega pelos botões anterior e próximo, desabilitados nas pontas', () => {
+    setStatus([textStory('a', 'primeiro'), textStory('b', 'segundo')]);
+    render(<WhatsAppStatusSection phone="5511999999999" />);
+    fireEvent.click(screen.getAllByTestId('whatsapp-status-thumb')[0]);
+
+    const prev = screen.getByRole('button', { name: 'Status anterior' });
+    const next = screen.getByRole('button', { name: 'Próximo status' });
+    expect(prev).toBeDisabled();
+    expect(next).toBeEnabled();
+
+    fireEvent.click(next);
+    expect(screen.getByTestId('story-text')).toHaveTextContent('segundo');
+    expect(prev).toBeEnabled();
+    expect(next).toBeDisabled();
+
+    fireEvent.click(prev);
+    expect(screen.getByTestId('story-text')).toHaveTextContent('primeiro');
+    expect(prev).toBeDisabled();
   });
 
   it('fecha no Esc e marca o story como visto', async () => {
@@ -164,6 +229,38 @@ describe('WhatsAppStatusSection', () => {
     });
 
     expect(screen.getByTestId('story-text')).toHaveTextContent('segundo');
+  });
+
+  it('anima a barra só por transform (scaleX) e a duração dura o story', () => {
+    setStatus([textStory('a', 'primeiro'), textStory('b', 'segundo')]);
+    render(<WhatsAppStatusSection phone="5511999999999" />);
+    fireEvent.click(screen.getAllByTestId('whatsapp-status-thumb')[0]);
+
+    const bars = progressBars();
+    expect(bars).toHaveLength(2);
+    expect(bars[0]).toHaveAttribute('data-state', 'active');
+    expect(bars[1]).toHaveAttribute('data-state', 'idle');
+
+    const activeFill = bars[0].querySelector('[data-animate]');
+    expect(activeFill).toHaveAttribute('data-animate', JSON.stringify({ scaleX: 1 }));
+    expect(activeFill?.getAttribute('data-transition')).toContain(`"duration":${STORY_DURATION_MS / 1000}`);
+    expect(activeFill?.getAttribute('data-transition')).toContain('"ease":"linear"');
+
+    // a barra ainda não alcançada fica em scaleX 0 (não cresce por conta própria)
+    expect(bars[1].querySelector('[data-animate]')).toHaveAttribute('data-animate', JSON.stringify({ scaleX: 0 }));
+  });
+
+  it('com movimento reduzido não desliza e a barra não anima', () => {
+    fm.reduced = true;
+    setStatus([textStory('a', 'primeiro'), textStory('b', 'segundo')]);
+    render(<WhatsAppStatusSection phone="5511999999999" />);
+    fireEvent.click(screen.getAllByTestId('whatsapp-status-thumb')[0]);
+
+    const reduced = screen.getByTestId('story-viewer').querySelector('[data-motion="reduced"]');
+    expect(reduced).toHaveAttribute('data-initial-x', '');
+
+    const activeFill = progressBars()[0].querySelector('[data-animate]');
+    expect(activeFill).toHaveAttribute('data-transition', JSON.stringify({ duration: 0 }));
   });
 
   it('com movimento completo entra deslizando; com movimento reduzido, só a opacidade', () => {

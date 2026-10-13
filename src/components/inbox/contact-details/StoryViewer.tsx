@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -31,11 +31,22 @@ interface StoryMediaState {
 function StoryMedia({ message, instanceName }: { message: WhatsAppStatusMessage; instanceName: string | null }) {
   const { getMediaBase64 } = useEvolutionApi();
   const kind = storyMediaKind(message);
+  const mediaKey = storyKeyOf(message);
   const [media, setMedia] = useState<StoryMediaState>({
     src: null,
     loading: kind !== 'text',
     error: null,
   });
+
+  // A busca da mídia só pode depender da identidade do status e da instância:
+  // `useEvolutionApi` devolve uma função nova a cada render, então guardamos as
+  // referências e não as usamos como dependência (senão a mídia seria rebuscada).
+  const getMediaRef = useRef(getMediaBase64);
+  const messageRef = useRef(message);
+  useEffect(() => {
+    getMediaRef.current = getMediaBase64;
+    messageRef.current = message;
+  }, [getMediaBase64, message]);
 
   useEffect(() => {
     if (kind === 'text') return;
@@ -47,7 +58,7 @@ function StoryMedia({ message, instanceName }: { message: WhatsAppStatusMessage;
         return;
       }
       try {
-        const response = (await getMediaBase64(instanceName, message, kind === 'video')) as
+        const response = (await getMediaRef.current(instanceName, messageRef.current, kind === 'video')) as
           | { base64?: string; mimetype?: string }
           | null;
         if (cancelled) return;
@@ -68,7 +79,7 @@ function StoryMedia({ message, instanceName }: { message: WhatsAppStatusMessage;
     return () => {
       cancelled = true;
     };
-  }, [getMediaBase64, instanceName, kind, message]);
+  }, [instanceName, kind, mediaKey]);
 
   const caption = storyCaption(message);
 
@@ -132,14 +143,20 @@ function ProgressBar({
   durationMs: number;
   reduceMotion: boolean;
 }) {
-  const animateWidth = state !== 'idle';
+  const animateTo = state === 'idle' ? 0 : 1;
   return (
-    <div className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/25">
+    <div
+      className="h-1 flex-1 overflow-hidden rounded-full bg-border"
+      data-state={state}
+      data-testid="story-progress-bar"
+    >
       <motion.div
-        className="h-full rounded-full bg-foreground"
-        initial={{ width: state === 'done' ? '100%' : '0%' }}
-        animate={{ width: animateWidth ? '100%' : '0%' }}
-        transition={state === 'active' && !reduceMotion ? { duration: durationMs / 1000, ease: 'linear' } : { duration: 0 }}
+        className="h-full w-full origin-left rounded-full bg-foreground"
+        initial={{ scaleX: state === 'done' ? 1 : 0 }}
+        animate={{ scaleX: animateTo }}
+        transition={
+          state === 'active' && !reduceMotion ? { duration: durationMs / 1000, ease: 'linear' } : { duration: 0 }
+        }
       />
     </div>
   );
@@ -151,7 +168,8 @@ function ProgressBar({
  * Abre sobre o painel de contato, carrega a mídia de cada status SOB DEMANDA pelo
  * hook `useEvolutionApi` (o caminho privado da V2 — a URL da Evolution nunca vai
  * para o `<img>`), avança sozinho a cada 5 s e aceita setas do teclado (Esc fecha
- * pelo Radix). Com movimento reduzido, a troca de status só muda a opacidade.
+ * pelo Radix). Com movimento reduzido, a troca de status só muda a opacidade e a
+ * barra de progresso não anima.
  */
 export function StoryViewer({ messages, initialIndex, instanceName, onClose, onSeen }: StoryViewerProps) {
   const reduceMotion = useReducedMotion();
@@ -194,7 +212,7 @@ export function StoryViewer({ messages, initialIndex, instanceName, onClose, onS
         aria-label="Status do WhatsApp"
         onKeyDown={handleKeyDown}
         data-testid="story-viewer"
-        className="w-full max-w-md gap-0 overflow-hidden border-none bg-neutral-950 p-0 text-white sm:max-w-md"
+        className="w-full max-w-md gap-0 overflow-hidden border-none bg-card-elevated p-0 text-foreground sm:max-w-md"
       >
         <DialogTitle className="sr-only">Status do WhatsApp</DialogTitle>
         <DialogDescription className="sr-only">
@@ -234,8 +252,8 @@ export function StoryViewer({ messages, initialIndex, instanceName, onClose, onS
             aria-label="Status anterior"
             className={cn(
               'absolute left-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full',
-              'bg-black/40 text-white motion-safe:transition-opacity hover:bg-black/60',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+              'bg-card/80 text-foreground motion-safe:transition-opacity hover:bg-card',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               'disabled:pointer-events-none disabled:opacity-30',
             )}
           >
@@ -248,8 +266,8 @@ export function StoryViewer({ messages, initialIndex, instanceName, onClose, onS
             aria-label="Próximo status"
             className={cn(
               'absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full',
-              'bg-black/40 text-white motion-safe:transition-opacity hover:bg-black/60',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+              'bg-card/80 text-foreground motion-safe:transition-opacity hover:bg-card',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               'disabled:pointer-events-none disabled:opacity-30',
             )}
           >
