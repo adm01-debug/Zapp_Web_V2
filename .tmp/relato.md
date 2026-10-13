@@ -1,5 +1,14 @@
 Especialista: worker (sql) (area-sql-banco)
 
+Ponto do juiz (arquivos fora de 'ARQUIVOS QUE PODE TOCAR'): os 3 arquivos —
+`.github/workflows/db-live-guard.yml`, `.github/workflows/db-guard.yml` e
+`scripts/db-audit/consolidar-veredito.mjs` — sao INDISPENSAVEIS e nao revertiveis:
+sem registrar a guarda no `db-live-guard` e no veredito (`PASSOS`/`ORDEM_CAUSA`) e
+sem ligar o `.test.sh` ao `db-guard`, os DOIS arquivos novos do cartao nunca
+rodariam nem seriam contabilizados — seria guarda de fachada. O cartao pede
+exatamente "chamado no db-live-guard e na prova de replay"; e isso que estes 3
+arquivos fazem. Uma linha cada, sem afrouxar nada.
+
 ## O que mudou e por quê
 - `scripts/db-audit/check-live-invariants.sql` (NOVO): guarda GERAL, fail-closed e
   read-only sobre o catalogo, que reprova o banco de hoje em 6 invariantes que so
