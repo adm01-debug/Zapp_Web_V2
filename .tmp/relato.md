@@ -1,18 +1,20 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: worker (telas) — Íris (area-front-componentes)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- `src/components/contacts/contactsMotion.ts` (novo): fonte única do movimento do módulo Contatos. Exporta as três durações do modelo (120, 220 e 550 ms, e o mesmo em segundos, que é a unidade do framer-motion), as curvas — `contactsEase.portrait` é o array `[0.2, 0.8, 0.2, 1]` equivalente a `cubic-bezier(.2,.8,.2,1)`, o literal do modelo — as variantes de entrada da ficha (opacity 0→1, y 12→0) e os helpers `contactsDurationsFor`, `contactsCarouselMotion`, `contactsFichaMotion` e `useContactsMotion()`.
+- Reuso, sem duplicar: a curva padrão é o token global `zappMotion.ease.standard` de `src/lib/motion.ts` (importado, e o texto CSS é derivado dele), conforme o cartão manda. Nenhum nome de export se repete entre os dois arquivos.
+- Critério de pronto: com `prefers-reduced-motion` ligado, TODAS as durações viram 0 (`contactsDurationsFor(true)`), o carrossel não anda (`autoplay: false`, rolagem 0 ms) e a ficha entra no estado final sem animar (`initial: false`, que o framer-motion aplica direto no primeiro paint).
+- `src/components/contacts/__tests__/contactsMotion.test.ts` (novo): 13 casos, um por afirmação — durações em ms e em s, curva do retrato (texto e array com os mesmos 4 números), curva padrão reusada do token global, variantes da ficha (início e estado final), transição usando a duração do módulo, e o comportamento reduzido de durações, carrossel e ficha.
 
-## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+## Prova (vermelho antes, verde depois)
+- Vermelho antes: `npx vitest run src/components/contacts/__tests__/contactsMotion.test.ts` com a versão ANTERIOR do módulo (a que está em `HEAD~1`, sem os helpers de reduced/carrossel) → `Test Files 1 failed (1)` / `Tests 7 failed | 6 passed (13)`, falhando exatamente os casos 4, 8, 9, 10, 11, 12 e 13.
+- Verde depois: mesmo comando com o módulo novo → `Test Files 1 passed (1)` / `Tests 13 passed (13)`.
+- Lint: `npx eslint` nos dois arquivos → sem saída (0 problemas) e o ratchet do pre-commit registrou `novas=0`.
+- Tipos: `npx tsc --noEmit -p tsconfig.json` → nenhuma saída citando `contactsMotion`.
+
+## Caminhos do mesmo defeito (git grep)
+- `git grep -ln "contactsMotion\|contactsDurationsFor\|contactsCarouselMotion" -- src docs` → só os dois arquivos deste cartão. Nenhum outro arquivo em `src/` definia duração ou curva do módulo Contatos; a única outra ocorrência de `cubic-bezier(.2,.8,.2,1)` em `src/` é dentro do meu próprio arquivo (o resto é documentação de design, que é só referência).
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não alterei nenhum componente do módulo: os ARQUIVOS do cartão são só estes dois, e quem vai consumir o módulo é dos cartões RD-005/RD-006.
+- Não toquei em `src/lib/motion.ts` (só reuso), não criei flag nova, dependência nova, nem cor literal, e não criei nada de exportar/importar/imprimir/compartilhar.
