@@ -1,4 +1,4 @@
-Especialista: worker (sql) (area-sql-banco)
+Especialista: iris
 
 ## O que mudou e por quê
 
