@@ -1,18 +1,18 @@
-Especialista: Hugo (area-front-hooks)
+# fix(leaderboard): leitura com erro mostra aviso e "Tentar de novo", não o vazio
+
+Especialista: worker (geral)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- `src/hooks/gamification/useLeaderboard.ts`: o hook passa a expor `error` (mensagem da última leitura que falhou, `null` quando a leitura atual deu certo). O `catch` gravava só no log e a tela recebia `agents: []` — ou seja, "a leitura falhou" chegava ao consumidor idêntico a "o ranking está vazio". O erro só é publicado quando a requisição ainda é a atual (mesma guarda de geração das outras escritas), e `setError(null)` fica depois do descarte por geração, então uma resposta obsoleta nunca limpa nem marca o erro da leitura atual.
+- `src/components/leaderboard/Leaderboard.tsx`: a cadeia de estados virou `carregando → erro → conteúdo → vazio`. O ramo de erro tem `role="alert"`, título "Não foi possível carregar o ranking" e botão "Tentar de novo" que chama `handleRefresh` (disabled enquanto `isRefreshing`, com rótulo "Tentando de novo…"). O vazio legítimo ganhou `data-leaderboard-state="empty"` e o erro `data-leaderboard-state="error"`, para o teste distinguir os dois sem depender só do texto.
+- `src/components/leaderboard/__tests__/Leaderboard.erro.test.tsx` (novo): monta a TELA real (`Leaderboard` + hook real) contra um cliente Supabase mockado; 3 casos: (1) RPC com erro mostra o alerta + "Tentar de novo" e NÃO mostra o vazio; (2) clicar em "Tentar de novo" refaz a leitura (2 chamadas à RPC) e, dando certo, o alerta some e aparece o vazio legítimo; (3) leitura bem-sucedida e vazia não mostra alerta.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes (mesma suíte, com o `setError` do catch removido): `npx vitest run src/components/leaderboard/__tests__/Leaderboard.erro.test.tsx` → `Tests  2 failed | 1 passed (3)`, `TestingLibraryElementError: Unable to find role="alert"` e a tela imprimindo `Nenhum agente no ranking ainda` — era exatamente o defeito do cartão.
+- verde depois: `npx vitest run src/components/leaderboard/` → `Test Files  2 passed (2); Tests  6 passed (6)`.
+- regressão do hook e do tópico de realtime: `npx vitest run src/hooks/gamification/__tests__/useLeaderboard.test.tsx src/hooks/__tests__/realtimeSharedTopic.test.tsx` → `Test Files  2 passed (2); Tests  22 passed (22)`.
+- mudança aditiva na API do hook (só novo campo `error`): os outros consumidores (`DashboardView`, `AgentPerformancePanel`) usam desestruturação parcial e seguem funcionando; os mocks de teste existentes devolvem o hook sem `error`, e não há consumidor que exija o campo.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não mexi no botão "Ver ranking completo" nem nos `aria-label` do seletor de período: são o escopo do cartão pai (t_8dc02f54, branch ainda não integrada na base `dia/2026-10-13`), e tocar neles aqui só duplicaria o trabalho e criaria conflito.
+- Não mexi no banco: o cartão não pede migration; o erro lido é o que a RPC atual devolve.
