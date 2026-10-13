@@ -66,7 +66,8 @@ describe('ActiveCallPanel (T62/T63)', () => {
 
   // T75: o rotulo pulsa enquanto a chamada nao foi atendida (Tocando/Conectando) e
   // NAO pulsa nos demais estados. O pulso e do CSS (`motion-safe:animate-pulse`), por
-  // isso a prova olha a classe real do elemento que a tela pintou.
+  // isso a prova olha a classe real do elemento que a tela pintou: nos estados sem
+  // pulso a classe e EXATAMENTE a de sempre (sem nenhuma animacao). 
   it.each([
     ['ringing_out', true],
     ['connecting', true],
@@ -80,7 +81,7 @@ describe('ActiveCallPanel (T62/T63)', () => {
     if (pulsando) {
       expect(status_el.className).toContain('motion-safe:animate-pulse');
     } else {
-      expect(status_el.className).not.toContain('animate-pulse');
+      expect(status_el.className).toBe('text-sm font-medium text-muted-foreground');
     }
   });
 
