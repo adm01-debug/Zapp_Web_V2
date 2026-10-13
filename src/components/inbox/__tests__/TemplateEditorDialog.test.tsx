@@ -13,6 +13,7 @@ import { TemplateEditorDialog } from '../templates/TemplateEditorDialog';
 
 const TEMPLATE = {
   id: 't1', title: 'Boas', content: 'Oi {{nome}}', category: 'vendas', shortcut: 'boas',
+  is_global: false, use_count: 0, created_at: '2026-01-01T12:00:00', updated_at: '2026-01-06T12:00:00',
 };
 
 const CONTEUDO = 'Digite sua mensagem... Use {{variavel}} para inserir dados dinâmicos';
