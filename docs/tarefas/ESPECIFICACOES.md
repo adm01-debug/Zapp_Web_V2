@@ -98,7 +98,7 @@ já existe em `tailwind.config.ts`) · `--icon-sm` 16 px · `--icon-md` 20 px ·
 classe Tailwind no `tailwind.config.ts`; quando usadas (avatar, seção 7.4) entram como
 `hsl(var(--chart-N))` num `style`/CSS var — nunca como `bg-chart-N`.
 
-### 1.4 Contraste calculado — os pares que a especificação adota (24 pares, 0 falhas)
+### 1.4 Contraste calculado — os pares que a especificação adota (25 pares, 0 falhas)
 
 Números pela fórmula WCAG 2.1 (luminância relativa sRGB) com os tokens reais de `src/styles/tokens.css`;
 limiar 4,5:1 para texto e 3:1 para forma/ícone. "Tinta /15" = cor do token a 15 % de alfa **composta
@@ -108,9 +108,10 @@ sobre `--card`** (R = 0,15·tinta + 0,85·card). O fundo adotado é o card, exce
 GRUPO                                     PAR                                                                   MIN  CLARO      ESCURO
 KPI tile (ícone 20px)                     blue: L35% claro / L72% escuro sobre tinta /13                         3    7.81 OK    6.28 OK
 KPI tile (ícone 20px)                     green: L27% claro / L55% escuro sobre tinta /13                        3    5.12 OK    8.48 OK
-KPI tile (ícone 20px)                     purple: L42% claro / L72% escuro sobre tinta /13                       3    8.09 OK    4.88 OK
+KPI tile (ícone 20px)                     purple: L42% claro / L72% escuro sobre tinta /13 (Contatos/Inbox)      3    8.09 OK    4.88 OK
 KPI tile (ícone 20px)                     yellow: L30% claro / L62% escuro sobre tinta /13                       3    4.89 OK    7.86 OK
 KPI tile (ícone 20px)                     destructive: tinta /15 + texto (Atrasadas)                            3    5.63 OK    4.93 OK
+KPI tile (ícone 20px)                     muted: neutro (Tempo médio) — muted-foreground sobre bg-muted        3    5.04 OK    7.31 OK
 Pílula (tinta /15 + par de texto)         Alta prioridade — contorno e texto (vermelho)                          4.5  6.86 OK    6.01 OK
 Pílula (tinta /15 + par de texto)         Urgente — tinta vermelha /15 + texto                                   4.5  5.63 OK    4.93 OK
 Pílula (tinta /15 + par de texto)         Média — tinta âmbar /15 + texto (D12)                                  4.5  4.82 OK    7.29 OK
