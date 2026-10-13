@@ -258,10 +258,9 @@ describe('EmailThreadView', () => {
   it('botão Voltar chama onBack', async () => {
     const onBack = vi.fn();
     render(<EmailThreadView thread={makeThread()} onBack={onBack} />);
-    const btn = screen.getByRole('button', { name: 'Voltar' });
-    // Nome acessível vem do conteúdo (sr-only), não de atributo oculto.
-    expect(btn).not.toHaveAttribute('aria-label');
-    expect(btn.querySelector('.sr-only')).toHaveTextContent('Voltar');
+    const btn = screen.getByRole('button', { name: 'Voltar à caixa' });
+    // Nome acessível vem do conteúdo (sr-only).
+    expect(btn.querySelector('.sr-only')).toHaveTextContent('Voltar à caixa');
     expect((await axe(btn, { rules: { 'color-contrast': { enabled: false } } })).violations).toEqual([]);
     fireEvent.click(btn);
     expect(onBack).toHaveBeenCalledTimes(1);
@@ -270,10 +269,9 @@ describe('EmailThreadView', () => {
   it('botão Lixeira chama trashMessage.mutate com gmail_message_id da última mensagem', async () => {
     config.threadMessages = [makeMessage({ gmail_message_id: 'gm-trash' })];
     render(<EmailThreadView thread={makeThread()} onBack={vi.fn()} />);
-    const btn = screen.getByRole('button', { name: 'Excluir' });
-    // Nome acessível vem do conteúdo (sr-only), não de atributo oculto.
-    expect(btn).not.toHaveAttribute('aria-label');
-    expect(btn.querySelector('.sr-only')).toHaveTextContent('Excluir');
+    const btn = screen.getByRole('button', { name: 'Mover para a lixeira' });
+    // Nome acessível vem do conteúdo (sr-only).
+    expect(btn.querySelector('.sr-only')).toHaveTextContent('Mover para a lixeira');
     expect((await axe(btn, { rules: { 'color-contrast': { enabled: false } } })).violations).toEqual([]);
     fireEvent.click(btn);
     expect(trashMessageMutate).toHaveBeenCalledWith('gm-trash');

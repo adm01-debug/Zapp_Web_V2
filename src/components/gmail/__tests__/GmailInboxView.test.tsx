@@ -308,13 +308,12 @@ describe('GmailInboxView', () => {
     expect(screen.queryByText('Gmail não conectado')).not.toBeInTheDocument();
   });
 
-  it('filtro de status: nome acessível vem do valor visível, sem aria-label', () => {
+  it('filtro de status: o controle tem rótulo próprio (aria-label)', () => {
     const { container } = render(<GmailInboxView />);
-    const trigger = container.querySelector('[aria-labelledby="gmail-status-filter-value"]');
+    const trigger = container.querySelector('[aria-label="Filtro de status"]');
     expect(trigger).not.toBeNull();
-    expect(trigger).not.toHaveAttribute('aria-label');
-    const rotulo = document.getElementById('gmail-status-filter-value');
-    expect(rotulo?.textContent?.trim().length).toBeGreaterThan(0);
-    expect(trigger?.getAttribute('aria-labelledby')).toBe(rotulo?.id);
+    expect(trigger).toHaveAttribute('aria-label', 'Filtro de status');
+    // o valor visível segue exibido dentro do controle
+    expect(trigger?.textContent?.trim().length).toBeGreaterThan(0);
   });
 });

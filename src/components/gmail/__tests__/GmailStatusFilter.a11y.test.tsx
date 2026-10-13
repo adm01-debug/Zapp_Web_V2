@@ -7,19 +7,18 @@ import GmailInboxView from '../GmailInboxView';
 import type { EmailThread, GmailAccount } from '@/hooks/integrations/useGmail';
 
 /**
- * O filtro de status do inbox nomeava o controle com `aria-label="Filtro de
- * status"` — nome oculto, invisível na tela. A correção rotula o
- * `SelectTrigger` com `aria-labelledby` apontando para o `SelectValue`
- * visível (`id="gmail-status-filter-value"`), então o nome acessível vem do
- * conteúdo que o usuário vê (ex.: "Todos").
+ * O filtro de status do inbox derivava o nome acessível do valor visível do
+ * `SelectValue` (ex.: "Todos") via `aria-labelledby`. Esse nome não diz o
+ * que o controle É: "Todos" soa como item de lista, não como filtro de
+ * status. A correção rotula o `SelectTrigger` com
+ * `aria-label="Filtro de status"`, explícito e estável.
  *
  * COMO A PROVA É FEITA: este arquivo NÃO faz mock de
  * `@/components/ui/select` — monta o filtro Radix REAL que vai para
- * produção. `getByRole('combobox', { name: 'Todos' })` só passa quando o
- * nome vem do valor visível; com o `aria-label` antigo o nome seria "Filtro
- * de status" e a consulta falha. O `not.toHaveAttribute('aria-label')`
- * pega regressão para rotulagem oculta. O axe varre o controle real e
- * prova que a referência `aria-labelledby` resolve (sem violações).
+ * produção. `getByRole('combobox', { name: 'Filtro de status' })` só passa
+ * com o rótulo próprio; sem ele o nome viria do valor visível ("Todos") e a
+ * consulta falha. O axe varre o controle real e prova que há nome acessível
+ * (sem violações de select-name).
  */
 
 // framer-motion: AnimatePresence passes through children
@@ -128,18 +127,15 @@ describe('a11y: filtro de status do Gmail (Select real)', () => {
     };
   });
 
-  it('o combobox tem o nome do valor visível ("Todos"), sem aria-label', () => {
+  it('o combobox tem o rótulo próprio "Filtro de status"', () => {
     render(<GmailInboxView />);
-    const trigger = screen.getByRole('combobox', { name: 'Todos' });
-    expect(trigger).not.toHaveAttribute('aria-label');
-    const id = trigger.getAttribute('aria-labelledby');
-    expect(id).toBe('gmail-status-filter-value');
-    expect(document.getElementById(id!)?.textContent).toMatch(/Todos/);
+    const trigger = screen.getByRole('combobox', { name: 'Filtro de status' });
+    expect(trigger).toHaveAttribute('aria-label', 'Filtro de status');
   });
 
   it('axe: nenhuma violação no controle do filtro real', async () => {
     render(<GmailInboxView />);
-    const trigger = screen.getByRole('combobox', { name: 'Todos' });
+    const trigger = screen.getByRole('combobox', { name: 'Filtro de status' });
     // jsdom não tem layout: contraste fica fora (declarado). O alvo aqui é
     // a rotulagem (select-name, referência aria-labelledby resolvida).
     const results = await axe(trigger, { rules: { 'color-contrast': { enabled: false } } });
