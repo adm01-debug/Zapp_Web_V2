@@ -4,7 +4,8 @@ Especialista: edgar
 - Padrões tocados: `service_role` (cliente admin desta função — JÁ existia antes e
   continua criado só DEPOIS da autorização, nunca ampliado), autorização de papel
   (`is_admin`) e rate limit persistente (`enforceRateLimit`/`consume_rate_limit`).
-  Diff só em `supabase/functions/migrate-media-storage/` (Edge).
+  Diff: `supabase/functions/migrate-media-storage/` (Edge) + este relato
+  (`.tmp/relato.md`).
 - Nenhuma proteção afrouxada: o ramo de papel saiu de `is_admin_or_supervisor` para
   `is_admin` (mais restrito). O caso NEGADO é provado: teste (3) — supervisor recebe
   403 sem download e sem consulta; teste (1) — host fora da política é recusado
@@ -38,9 +39,9 @@ Especialista: edgar
 - `supabase/functions/migrate-media-storage/__tests__/index.test.ts` (NOVO) — 6
   testes offline que chamam o handler REAL com deps injetadas (caller, supabase,
   fetcher, rate limiter); cobrem os critérios 1 a 5 e a política de host.
-- Arquivos no diff: os 2 acima (`index.ts`, `__tests__/index.test.ts`) + este
-  próprio relato (`.tmp/relato.md`). Total: 2 de código/config + 1 de relato;
-  1 arquivo de teste com 6 casos novos.
+- Arquivos no diff (3): `supabase/functions/migrate-media-storage/index.ts`,
+  `supabase/functions/migrate-media-storage/__tests__/index.test.ts` e
+  `.tmp/relato.md`. Só 1 arquivo é de teste, com 6 casos novos.
 
 ## Ramo de erro que mudou (comparação com o anterior)
 - Antes: falha na consulta principal chamava `migrateSimple` — uma SEGUNDA consulta
