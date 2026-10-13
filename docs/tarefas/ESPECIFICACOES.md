@@ -76,7 +76,7 @@ Sem selo de canal ou de origem.
    **Quais tiles o módulo de Tarefas usa (4.2):** azul (Fazendo), âmbar (Para hoje) e verde
    (Concluídas) — os três `*-fg` acima. Atrasadas usa a **tinta `destructive/15` + `destructive-text`**
    (sem token `kpi-tile` vermelho) e Tempo médio usa `--muted` + `--muted-foreground`. O roxo fica
-   no inventário porque `ContactKpiCard` (módulo Contatos) compartilha o mesmo token.
+   no inventário porque outros módulos (Contatos e Inbox) usam o mesmo token.
 2. **`--priority-low` como texto reprova no claro (4,45:1).** A pílula "Baixa" usa o token como
    texto sobre a própria tinta; falta o par de texto. Proposta: no claro, `--priority-low` desce de
    L 48 % para **L 42 %** (mesma matiz/saturação) → **4,62:1**; no escuro fica L 60 % → **4,75:1**.
@@ -110,7 +110,7 @@ KPI tile (ícone 20px)                     blue: L35% claro / L72% escuro sobre 
 KPI tile (ícone 20px)                     green: L27% claro / L55% escuro sobre tinta /13                        3    5.12 OK    8.48 OK
 KPI tile (ícone 20px)                     purple: L42% claro / L72% escuro sobre tinta /13                       3    8.09 OK    4.88 OK
 KPI tile (ícone 20px)                     yellow: L30% claro / L62% escuro sobre tinta /13                       3    4.89 OK    7.86 OK
-KPI tile (ícone 20px)                     destructive: tinta /15 + texto (Atrasadas)                        3    5.63 OK    4.93 OK
+KPI tile (ícone 20px)                     destructive: tinta /15 + texto (Atrasadas)                            3    5.63 OK    4.93 OK
 Pílula (tinta /15 + par de texto)         Alta prioridade — contorno e texto (vermelho)                          4.5  6.86 OK    6.01 OK
 Pílula (tinta /15 + par de texto)         Urgente — tinta vermelha /15 + texto                                   4.5  5.63 OK    4.93 OK
 Pílula (tinta /15 + par de texto)         Média — tinta âmbar /15 + texto (D12)                                  4.5  4.82 OK    7.29 OK
