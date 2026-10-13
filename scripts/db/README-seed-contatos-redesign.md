@@ -13,8 +13,8 @@ do modulo Contatos (retrato, iniciais, nome que corta, emoji, [E2E]) sem tocar d
 # dentro da tarefa, com o banco local de pe:
 bash scripts/db/seed-contatos-redesign-local.sh
 
-# ou apontando a URL na mao:
-bash scripts/db/seed-contatos-redesign-local.sh --url "postgres://postgres:postgres@127.0.0.1:54322/postgres"
+# ou apontando a URL na mao (a senha vai em $SEED_DB_PASSWORD):
+bash scripts/db/seed-contatos-redesign-local.sh --url "$SEED_DB_URL"
 
 bash scripts/db/seed-contatos-redesign-local.sh --verificar   # so confere
 bash scripts/db/seed-contatos-redesign-local.sh --rollback    # tira os dados de teste

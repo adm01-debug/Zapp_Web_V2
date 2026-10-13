@@ -41,3 +41,10 @@ Nenhum arquivo fora do escopo foi tocado. Não mexi em `src/**` (a prévia é do
 - Não mexi na tela nem na prévia (RD-010); este cartão só semeia o banco local.
 - Não criei `scripts/db-audit/*.test.sh`: a prova é o próprio wrapper, que valida o critério de pronto
   contra o banco local.
+
+## Aviso do juiz barato (resolvido)
+O fechar apontou "SEGREDO/REF DE PRODUCAO" em três linhas por causa dos exemplos de URL de exemplo
+(`postgres://…`). Não era produção nem segredo — era a URL ilustrativa do banco LOCAL. Ainda assim,
+tirei credencial da URL: a senha do banco local vai por `$SEED_DB_PASSWORD`/`PGPASSWORD` (nunca
+embutida na URL) e os exemplos passaram a usar `--url "$SEED_DB_URL"`. Rodado de novo após o ajuste,
+o critério continua verde.

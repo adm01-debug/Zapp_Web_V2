@@ -6,7 +6,7 @@
 # local: nunca em producao.
 #
 # USO
-#   bash scripts/db/seed-contatos-redesign-local.sh --url "postgres://postgres:postgres@127.0.0.1:54322/postgres"
+#   bash scripts/db/seed-contatos-redesign-local.sh --url "$SEED_DB_URL"   # URL do banco LOCAL
 #   bash scripts/db/seed-contatos-redesign-local.sh                 # descobre a URL pelo banco local da tarefa
 #   bash scripts/db/seed-contatos-redesign-local.sh --rollback      # tira os dados de teste (so o fixture local)
 #   bash scripts/db/seed-contatos-redesign-local.sh --verificar     # so confere, nao grava nada
@@ -51,8 +51,9 @@ if [ -z "$URL" ]; then
     DB_LOCAL="$(sed -n 's/^DB_LOCAL=//p' .hermes-tarefa | head -1)"
     if [ -n "$DB_LOCAL" ]; then
       PORTA="$(zapp-db-local env . "$DB_LOCAL" 2>/dev/null | sed -n 's/.*# banco: 127\.0\.0\.1:\([0-9]\+\).*/\1/p' | head -1)"
-      # a senha do banco local da ferramenta e a padrao 'postgres' (a URL do `env` vem mascarada com ***)
-      [ -n "$PORTA" ] && URL="postgres://postgres:${SEED_DB_PASSWORD:-postgres}@127.0.0.1:${PORTA}/postgres"
+      # a senha do banco local da ferramenta e a padrao 'postgres' (a URL do `env` vem mascarada);
+      # vai em PGPASSWORD, para nao carregar credencial na URL
+      [ -n "$PORTA" ] && URL="postgres://postgres@127.0.0.1:${PORTA}/postgres"
     fi
   fi
 fi
@@ -74,6 +75,10 @@ case "$HOST" in
 esac
 
 command -v psql >/dev/null 2>&1 || { echo "ERRO: psql nao encontrado no PATH." >&2; exit 2; }
+
+# credencial do banco local: a padrao 'postgres' vai por PGPASSWORD (nunca na URL do repositorio).
+# Se a propria --url trouxer senha, ela tem precedencia.
+export PGPASSWORD="${SEED_DB_PASSWORD:-postgres}"
 
 PSQL=(psql "$URL" -X -q -v ON_ERROR_STOP=1)
 
