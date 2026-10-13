@@ -1,18 +1,22 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: iris
+(linha exigida pelo cartão; o perfil que executou esta rodada é o designer, para onde o portão roteou o cartão)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- src/components/ui/supabase-connectivity-banner.tsx: o efeito que liga `restored` agora ZERA o aviso quando `backendDown` volta a true ou `browserOnline` vira false, e o timer de 4 s saiu para um efeito próprio, dependente só de `restored`. Antes, o cleanup do efeito cancelava o setTimeout sem zerar `restored`: se o navegador caísse dentro dos ~4 s depois do retorno, o aviso "Conexão restabelecida" ficava true e reaparecia preso para sempre quando o navegador voltasse.
+- src/components/ui/supabase-connectivity-banner.tsx: texto secundário da faixa trocado de "Verifique sua conexão e tente novamente." para "O servidor não está respondendo; tentaremos de novo automaticamente." O banner só aparece com o navegador online (a conexão do usuário funciona); o problema é o servidor.
+- src/components/ui/__tests__/supabase-connectivity-banner.test.tsx: caso NOVO que prova o defeito (backend cai -> volta -> navegador offline antes de 4 s -> volta online -> aviso não pode estar presente); caso "some sozinho" migrado para `vi.useFakeTimers()` avançando 4000 ms, sem corrida com o timeout padrão de 5 s do vitest; `AnimatePresence` mockado como passthrough para a prova de estado não depender de rAF/relógio; asserção do texto secundário novo.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes (componente na versão anterior, só a linha do teste novo): `npx vitest run src/components/ui/__tests__/supabase-connectivity-banner.test.tsx` -> `Tests 1 failed | 9 passed (10)`; falha em "não deixa o aviso ... preso se o navegador cair antes de 4 s" com o nó `Conexão restabelecida` presente.
+- verde depois (com a correção): `npx vitest run src/components/ui/__tests__/supabase-connectivity-banner.test.tsx` -> `Test Files 1 passed (1); Tests 10 passed (10)`.
+- Casos cobertos pelo arquivo: não aparece em online nem em checking; aparece em degraded; aparece em offline da sonda com navegador online; não duplica o OfflineIndicator (navegador offline); role=status + aria-live=polite; botão "Tentar agora" chama retryNow; aviso some sozinho; aviso não fica preso; movimento reduzido sem translate inline; texto secundário novo.
+
+## Pontos do revisor ([refazer 1])
+- Ponto 1: `supabase-connectivity-banner.tsx` — o efeito de `restored` zera o aviso quando `backendDown` volta a true ou `browserOnline` vira false E o timer de 4 s foi desacoplado dessas dependências (efeito separado, keyed só em `restored`). Provado pelo caso novo (Ponto 2).
+- Ponto 2: teste novo "não deixa o aviso 'Conexão restabelecida' preso se o navegador cair antes de 4 s" no arquivo do cartão. Vermelho antes (1 failed | 9 passed) e verde depois (10 passed), acima.
+- Ponto 3: caso "mostra 'Conexão restabelecida' ao voltar e some sozinho" agora usa `vi.useFakeTimers()` e avança 4000 ms em `act`; sem `waitFor` de 5000 ms.
+- Ponto 4: texto secundário trocado para "O servidor não está respondendo; tentaremos de novo automaticamente." (com asserção no teste).
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não mexi em `src/pages/Index.tsx`: a montagem veio inteira pelo cherry-pick da faixa do cartão pai (commit 067935981) e o defeito apontado era só de estado do componente.
+- Contraste/px não foram medidos no navegador: a mudança desta rodada é de estado e de texto, sem alterar cores, tokens, tamanho ou layout; o jsdom não calcula contraste e a faixa visual (tokens `bg-warning`/`text-warning-foreground`/`bg-success`) já foi entregue no cartão pai.
