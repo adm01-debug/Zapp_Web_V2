@@ -1,16 +1,16 @@
 /**
  * RD-004 — Movimento do módulo Contatos.
  *
- * Prova os itens do cartão, um caso por afirmação:
- *  durações (ms e s), curva do retrato (texto do modelo e array equivalente),
- *  variantes da ficha (hidden e visible, passo a passo), alternativa reduzida,
- *  o helper lendo `useReducedMotion` (só o `initial` muda), o arquivo não ser
- *  cópia de `src/lib/motion.ts` e não mexer em cookie nem em localStorage.
+ * Prova os helpers do cartão: as três durações (120/220/550 ms), a curva do
+ * retrato do modelo e a curva padrão reusada do movimento global, as variantes
+ * de entrada da ficha e — o critério de pronto — que com `prefers-reduced-motion`
+ * todas as durações viram 0 e o carrossel não anda.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
-import path from 'node:path';
+import { resolve } from 'node:path';
+import { zappMotion } from '@/lib/motion';
 import * as movimentoGlobal from '@/lib/motion';
 import * as contatos from '../contactsMotion';
 
@@ -25,7 +25,7 @@ vi.mock('framer-motion', async (importOriginal) => {
 });
 
 const fonte = () =>
-  readFileSync(path.resolve(__dirname, '../contactsMotion.ts'), 'utf8');
+  readFileSync(resolve(__dirname, '../contactsMotion.ts'), 'utf8');
 
 beforeEach(() => {
   reduceMotion.value = false;
@@ -57,16 +57,17 @@ describe('contactsMotion — movimento do módulo Contatos (RD-004)', () => {
     expect(numerosDoTexto).toEqual(Array.from(contatos.contactsEase.portrait));
   });
 
-  it('4. a ficha começa invisível (opacity 0)', () => {
-    expect(contatos.contactsFichaVariants.hidden).toEqual({
-      opacity: 0,
-      y: contatos.CONTACTS_FICHA_DISTANCE,
-    });
+  it('4. a curva padrão é o token do movimento global (reuso, não cópia)', () => {
+    // `src/lib/motion.ts` já existe: o módulo reusa o token em vez de recriar.
+    expect(contatos.contactsEase.standard).toBe(zappMotion.ease.standard);
+    expect(contatos.contactsEaseCss.standard).toBe(
+      `cubic-bezier(${zappMotion.ease.standard.join(',')})`,
+    );
   });
 
-  it('5. a ficha começa deslocada em 12 px', () => {
+  it('5. a ficha começa invisível e deslocada em 12 px', () => {
     expect(contatos.CONTACTS_FICHA_DISTANCE).toBe(12);
-    expect(contatos.contactsFichaVariants.hidden).toMatchObject({ y: 12 });
+    expect(contatos.contactsFichaVariants.hidden).toEqual({ opacity: 0, y: 12 });
   });
 
   it('6. o estado final da ficha é visível e na posição (opacity 1, y 0)', () => {
@@ -80,54 +81,69 @@ describe('contactsMotion — movimento do módulo Contatos (RD-004)', () => {
     expect(transicao?.duration).toBe(contatos.contactsDurations.hover);
   });
 
-  it('8. a alternativa reduzida não anima: initial false', () => {
-    expect(contatos.contactsFichaMotion(false).initial).toBe('hidden');
-    expect(contatos.contactsFichaMotion(true).initial).toBe(false);
+  it('8. com reduzir ligado, TODAS as durações viram 0', () => {
+    expect(contatos.contactsDurationsFor(true)).toEqual({ micro: 0, hover: 0, portrait: 0 });
+    expect(contatos.contactsDurationsFor(false)).toEqual({
+      micro: 120,
+      hover: 220,
+      portrait: 550,
+    });
   });
 
-  it('9. a alternativa reduzida entrega o estado final', () => {
+  it('9. com reduzir ligado, o carrossel não anda', () => {
+    expect(contatos.contactsCarouselMotion(true)).toEqual({
+      autoplay: false,
+      scrollDurationMs: 0,
+    });
+  });
+
+  it('10. sem reduzir, o carrossel anda nos 550 ms do módulo', () => {
+    expect(contatos.contactsCarouselMotion(false)).toEqual({
+      autoplay: true,
+      scrollDurationMs: 550,
+    });
+  });
+
+  it('11. com reduzir ligado, a ficha entra no estado final sem animar', () => {
+    const normal = contatos.contactsFichaMotion(false);
     const reduzido = contatos.contactsFichaMotion(true);
+
+    expect(normal.initial).toBe('hidden');
+    expect(reduzido.initial).toBe(false);
     expect(reduzido.animate).toBe('visible');
     expect(reduzido.variants.visible).toMatchObject({ opacity: 1, y: 0 });
+    expect(reduzido.durationMs).toBe(0);
   });
 
-  it('10. o helper usa o useReducedMotion do framer-motion', () => {
+  it('12. o hook usa o useReducedMotion do framer-motion e só aí muda de modo', () => {
+    const { result, rerender } = renderHook(() => contatos.useContactsMotion());
+    expect(result.current.reduced).toBe(false);
+    expect(result.current.durations.portrait).toBe(550);
+    expect(result.current.carousel.autoplay).toBe(true);
+
+    reduceMotion.value = true;
+    rerender();
+    expect(result.current.reduced).toBe(true);
+    expect(result.current.durations).toEqual({ micro: 0, hover: 0, portrait: 0 });
+    expect(result.current.carousel.autoplay).toBe(false);
+    expect(result.current.ficha.initial).toBe(false);
+
+    // E o hook vem mesmo do framer-motion, não de um estado próprio.
     expect(fonte()).toMatch(
       /import\s*\{[^}]*\buseReducedMotion\b[^}]*\}\s*from\s*'framer-motion'/,
     );
     expect(fonte()).toMatch(/=\s*useReducedMotion\(\)/);
   });
 
-  it('11. com reduzir ligado, a única regra que muda é o initial', () => {
-    const { result, rerender } = renderHook(() => contatos.useContactsFichaMotion());
-    const normal = result.current as Record<string, unknown>;
-
-    reduceMotion.value = true;
-    rerender();
-    const reduzido = result.current as Record<string, unknown>;
-
-    expect(normal.initial).toBe('hidden');
-    expect(reduzido.initial).toBe(false);
-
-    const chaves = [...new Set([...Object.keys(normal), ...Object.keys(reduzido)])].sort();
-    expect(chaves).toContain('animate');
-    for (const chave of chaves) {
-      if (chave === 'initial') continue;
-      expect(reduzido[chave]).toEqual(normal[chave]);
-    }
-  });
-
-  it('12. não é cópia do movimento global: nenhum export se repete', () => {
+  it('13. não é cópia do movimento global e não mexe em cookie nem em localStorage', () => {
+    // Nenhum nome de export se repete em relação a `src/lib/motion.ts`.
     const comuns = Object.keys(contatos).filter((nome) => nome in movimentoGlobal);
     expect(comuns).toEqual([]);
+    expect(contatos.contactsEase.portrait).not.toBe(zappMotion.ease.standard);
 
-    expect(Object.keys(contatos).length).toBeGreaterThan(0);
-    expect(movimentoGlobal.zappMotion).toBeDefined();
-    expect(fonte()).not.toMatch(/\bzappMotion\b|\bzappTransition\b|\bzappSubviewVariants\b/);
-  });
-
-  it('13. não mexe em cookie nem em localStorage', () => {
     const conteudo = fonte();
+    expect(conteudo).toMatch(/from '@\/lib\/motion'/);
+    expect(conteudo).not.toMatch(/\bzappTransition\b|\bzappSubviewVariants\b/);
     expect(conteudo).not.toMatch(/document\.cookie/);
     expect(conteudo).not.toMatch(/localStorage|sessionStorage/);
   });
