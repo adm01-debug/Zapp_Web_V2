@@ -26,8 +26,14 @@ Cartão de retomada: trazer para a base `dia/2026-10-12` os dois commits da entr
 O aviso `PROIBIÇÃO: o cartão diz SEM DDL/migration` não procede: este cartão É de banco — o título é `fix(db)` e a seção "Ação e limite" manda trazer os commits anteriores, que vivem em `supabase/migrations/**`, `scripts/db-audit/**` e no passo do `db-guard.yml`. O aviso nasce da linha de RODAPÉ copiada nos cartões ("... sem DDL, Edge Function, migration nem dependência nova") descrevendo OUTRA trilha (a de front/plano), não o escopo deste cartão. A migration trazida é exatamente a do defeito pedido (`tcm.role` → `member_role`) e não muda RLS, GRANT nem contrato de retorno.
 
 ## Números reais do diff da branch (medidos agora, sem número à mão)
-- Números do diff da branch: **6 arquivos, 2 de teste, 8 casos de teste novos** (estas são as figuras do próprio juiz do fechar, conferidas abaixo arquivo a arquivo).
-- `git diff --name-only dia/2026-10-13..HEAD` → exatamente estes 6 arquivos: `.tmp/relato.md`, `scripts/db-audit/message-delivery-phase1-behavior.test.sh`, `scripts/db-audit/message-delivery-phase1-runtime.sql`, `supabase/functions/message-delivery/index.test.ts`, `supabase/functions/message-delivery/index.ts`, `supabase/migrations/20261013210004_outbound_post_started.sql`. Destes, 2 são de teste (`index.test.ts` e `message-delivery-phase1-behavior.test.sh`).
+- Diff da branch: 6 arquivos, 2 de teste, 8 casos de teste novos (figuras do próprio juiz do fechar).
+- Arquivos alterados no diff da branch, um por linha:
+  - .tmp/relato.md
+  - scripts/db-audit/message-delivery-phase1-behavior.test.sh
+  - scripts/db-audit/message-delivery-phase1-runtime.sql
+  - supabase/functions/message-delivery/index.test.ts
+  - supabase/functions/message-delivery/index.ts
+  - supabase/migrations/20261013210004_outbound_post_started.sql
 - `index.test.ts`: o arquivo vai de 22 para 28 casos; o MEU commit `084d52ae8b` acrescenta 6 `Deno.test` novos (`grep -cE '^\+Deno\.test'` = 6); o resto dos casos do range é do cartão pai.
 - Eu alterei APENAS `supabase/functions/message-delivery/index.test.ts` (meu commit de teste) + `.tmp/relato.md`.
 
