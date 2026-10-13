@@ -26,7 +26,7 @@ Cartão de retomada: trazer para a base `dia/2026-10-12` os dois commits da entr
 O aviso `PROIBIÇÃO: o cartão diz SEM DDL/migration` não procede: este cartão É de banco — o título é `fix(db)` e a seção "Ação e limite" manda trazer os commits anteriores, que vivem em `supabase/migrations/**`, `scripts/db-audit/**` e no passo do `db-guard.yml`. O aviso nasce da linha de RODAPÉ copiada nos cartões ("... sem DDL, Edge Function, migration nem dependência nova") descrevendo OUTRA trilha (a de front/plano), não o escopo deste cartão. A migration trazida é exatamente a do defeito pedido (`tcm.role` → `member_role`) e não muda RLS, GRANT nem contrato de retorno.
 
 ## Números reais do diff da branch (medidos agora, sem número à mão)
-- `git diff --name-only dia/2026-10-13..HEAD` → 6 arquivos; destes, 2 são de teste (`supabase/functions/message-delivery/index.test.ts` e `scripts/db-audit/message-delivery-phase1-behavior.test.sh`).
+- `git diff --name-only dia/2026-10-13..HEAD` → exatamente estes 6 arquivos: `.tmp/relato.md`, `scripts/db-audit/message-delivery-phase1-behavior.test.sh`, `scripts/db-audit/message-delivery-phase1-runtime.sql`, `supabase/functions/message-delivery/index.test.ts`, `supabase/functions/message-delivery/index.ts`, `supabase/migrations/20261013210004_outbound_post_started.sql`. Destes, 2 são de teste (`index.test.ts` e `message-delivery-phase1-behavior.test.sh`).
 - `index.test.ts` no range ganha 20 casos `Deno.test` (14 do cartão pai + 6 meus); o arquivo vai de 22 para 28 casos (meu commit `084d52ae8b`).
 - Eu alterei APENAS `supabase/functions/message-delivery/index.test.ts` (meu commit de teste) + `.tmp/relato.md`.
 
