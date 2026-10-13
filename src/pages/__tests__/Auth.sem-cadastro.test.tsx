@@ -5,7 +5,7 @@
  * (src/hooks/auth/useAuthForm.ts), o que o CRITÉRIO DE PRONTO pede:
  *  1. não existe mais aba/botão/formulário de cadastro na tela;
  *  2. o login continua funcionando (digita e envia -> signIn é chamado);
- *  3. o caminho de cadastro não é acionável: signUp nunca é chamado.
+ *  3. o acesso sem convite orienta pedir ao administrador da equipe.
  *
  * Vermelho antes (Auth.tsx da base ainda tem a aba "Criar Conta");
  * verde depois.
@@ -15,10 +15,9 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const signIn = vi.fn(async () => ({ error: null, via: 'edge' as const, lock: null }));
-const signUp = vi.fn(async () => ({ error: null }));
 
 vi.mock('@/hooks/auth/useAuth', () => ({
-  useAuth: () => ({ user: null, signIn, signUp }),
+  useAuth: () => ({ user: null, signIn }),
 }));
 vi.mock('@/hooks/auth/useWebAuthn', () => ({
   useWebAuthn: () => ({
@@ -51,7 +50,6 @@ function renderAuth() {
 describe('Auth — cadastro público removido', () => {
   beforeEach(() => {
     signIn.mockClear();
-    signUp.mockClear();
   });
 
   it('não expõe aba, título nem formulário de cadastro', () => {
@@ -72,7 +70,7 @@ describe('Auth — cadastro público removido', () => {
     expect(screen.getByRole('button', { name: /Entrar/ })).toBeInTheDocument();
   });
 
-  it('o login continua: digita e envia -> signIn é chamado, signUp nunca', async () => {
+  it('o login continua: digita e envia -> signIn é chamado', async () => {
     renderAuth();
     fireEvent.change(screen.getByLabelText('Email'), {
       target: { value: 'quem.digitou@promobrindes.com.br' },
@@ -86,7 +84,6 @@ describe('Auth — cadastro público removido', () => {
     });
 
     expect(signIn).toHaveBeenCalledWith('quem.digitou@promobrindes.com.br', 'SenhaForte1!');
-    expect(signUp).not.toHaveBeenCalled();
   });
 
   it('mostra o texto de apoio do acesso administrado', () => {

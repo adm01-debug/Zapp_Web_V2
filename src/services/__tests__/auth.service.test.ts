@@ -13,7 +13,6 @@ vi.mock('@/integrations/supabase/client', () => ({
       refreshSession: authMocks.refreshSession,
       onAuthStateChange: vi.fn(),
       signInWithPassword: vi.fn(),
-      signUp: vi.fn(),
       signOut: vi.fn(),
     },
     from: authMocks.from,
@@ -63,5 +62,11 @@ describe('AuthService session freshness', () => {
     await expect(AuthService.fetchProfile('user-1')).resolves.toMatchObject({ id: 'profile-1' });
     expect(authMocks.refreshSession).toHaveBeenCalledTimes(1);
     expect(maybeSingle).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('AuthService sem cadastro publico', () => {
+  it('nao expoe metodo signUp que permita autocadastro pelo cliente', () => {
+    expect(Object.prototype.hasOwnProperty.call(AuthService, 'signUp')).toBe(false);
   });
 });

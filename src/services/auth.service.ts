@@ -106,18 +106,6 @@ export class AuthService {
     };
   }
 
-  static async signUp(email: string, password: string, name: string) {
-    const redirectUrl = `${window.location.origin}/`;
-    return supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: redirectUrl,
-        data: { name }
-      }
-    });
-  }
-
   /**
    * R2-AUTH-003: nível de garantia (AAL) da sessão para o gate de MFA nas rotas.
    * Retorna os dados crus do Supabase; null em erro — quem decide trata null

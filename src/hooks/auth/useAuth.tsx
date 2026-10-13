@@ -14,7 +14,6 @@ interface AuthContextType {
   profile: Profile | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<SignInResult>;
-  signUp: (email: string, password: string, name: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -189,11 +188,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
    const signIn = async (email: string, password: string) => AuthService.signIn(email, password);
 
-   const signUp = async (email: string, password: string, name: string) => {
-     const { error } = await AuthService.signUp(email, password, name);
-     return { error };
-   };
-
    const signOut = async () => {
      try {
        await AuthService.signOut();
@@ -223,7 +217,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
    };
 
   return (
-    <AuthContext.Provider value={{ user, session, profile, loading, signIn, signUp, signOut, refreshProfile }}>
+    <AuthContext.Provider value={{ user, session, profile, loading, signIn, signOut, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );
