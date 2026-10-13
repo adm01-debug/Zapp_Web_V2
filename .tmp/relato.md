@@ -21,5 +21,7 @@ Corrigido no componente e provado no teste. O `scale-[0.7]` do gatilho sumiu: ne
 ## Prova
 - vermelho antes: `npx vitest run src/components/inbox/ai-tools/__tests__/a11y-ferramentas-ia.test.tsx` (com a classe antiga `p-2`) → `AssertionError: expected 'shrink-0 rounded-full p-2 text-muted-…' to contain 'min-h-11'`; `Tests 1 failed | 12 passed (13)`
 - verde depois: `npx vitest run src/components/inbox/ai-tools/__tests__/a11y-ferramentas-ia.test.tsx src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx` → `Test Files 2 passed (2); Tests 19 passed (19)`
+- tipos: `npx tsc -b --force` → sem saída, exit 0
+- verificação do fechar: `zapp-verify . --rapido` → verde
 
-Concluí.
+Concluí: as mudanças estão commitadas nesta branch, os testes alterados falham sem a correção e passam com ela.
