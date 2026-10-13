@@ -1,18 +1,19 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: Íris (area-front-componentes)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- src/components/inbox/ConversationListSidebar.tsx: o estado vazio da lista agora separa as causas. Antes ele só olhava `search` e um mapa por tipo e caía em "Sem conversas / Novas conversas aparecerão aqui" mesmo quando havia conversas carregadas e o filtro é que escondia tudo (escopo "Meus", tipo, fila). Agora, com `inbox.conversations` carregado e `filteredConversations` vazio, a mensagem é "Nenhuma conversa nesta aba (N no total). Ajuste os filtros." e aparecem atalhos de um clique no próprio estado vazio. As demais mensagens por contexto foram mantidas: aba arquivadas vazia → "Nenhuma conversa arquivada"; modo offline (`inbox.usingCache`) → "Modo offline — sem dados em cache"; busca ativa → "Nenhuma conversa encontrada"; banco realmente vazio → "Sem conversas".
+- Atalhos (só quando filtros escondem tudo): "Ver aguardando (n)", "Ver atendendo (n)", "Ver não lidas (n)", "Ver todos os atendentes" (liga `showAll`, o escopo "Meus") e "Limpar filtro de tipo". As contagens vêm de `inboxFilters.chipCounts` (a contagem pura do filtro da lista, a mesma que as StatusChips usam), então cada atalho só aparece quando há conversa para ele e o número bate com o que a aba vai mostrar. Atalho da aba em que o usuário já está não aparece.
+- Acessibilidade: a mensagem tem `role="status"` (anunciada ao mudar), os atalhos são `<Button type="button">` reais (alcançáveis por Tab/Enter), e o subtítulo "Novas conversas aparecerão aqui." deixa de aparecer quando há conversas escondidas por filtro ou quando está offline (era o texto que confundia).
+- src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx (novo): 11 testes cobrindo cada ramo do estado vazio, o clique de cada atalho e os casos de contagem zero.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes: `git show HEAD:src/components/inbox/ConversationListSidebar.tsx > ...` (versão base, sem a correção) + `npx vitest run src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx` → `Test Files  1 failed (1); Tests  8 failed | 3 passed (11)`
+- verde depois: `npx vitest run src/components/inbox/__tests__/ConversationListSidebar.empty-state.test.tsx` → `Test Files  1 passed (1); Tests  11 passed (11)`
+- sem regressão nas telas existentes: `npx vitest run src/components/inbox/__tests__/ConversationListSidebar.test.tsx src/components/inbox/__tests__/ConversationListSidebar.topo.test.tsx` → `Test Files  2 passed (2); Tests  13 passed (13)`
+- verificação: `zapp-verify . --rapido` → `OK db_guard / OK tipos / OK lint / OK migrations` e `VERIFY: VERDE SEM BANCO` (exit 0)
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não criei contagem nem filtro novo: reaproveitei `chipCounts` (a função pura do filtro da lista), como o cartão pede, para não ter duas fontes de verdade.
+- Não mexi em `useInboxFilters`/`chipCounts` (área do worker (hooks)): só li o que já era exposto.
+- O estado vazio da lista não altera dado nenhum; é só apresentação.
+- "capturas das telas": não há harness de screenshot no worker (sem navegador); a evidência de tela são os 11 testes que renderizam o componente real e conferem a mensagem e os atalhos de cada ramo.
