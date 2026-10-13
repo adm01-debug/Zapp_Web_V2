@@ -1,18 +1,22 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: worker (testes) (area-testes-do-produto)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- `src/hooks/inbox/__tests__/useRealtimeInbox.fallbackContato.test.tsx` (novo): cobre o fallback do contato selecionado (ponto 1) — conversa do cache quando o contato está na lista; busca em `contacts` por id e conversa sintética (`messages: []`, `unreadCount: 0`, `lastMessage` nulo) quando não está; o erro do lookup não vira conversa; sem contato selecionado não consulta o banco.
+- `src/hooks/voice/__tests__/playTtsAudio.fatiamento.test.ts` (novo): cobre o fatiamento do TTS e o `playTtsAudio` (pontos 2 e 5) — texto normalizado, palavra sem separador cortada no teto de 220, frase longa separada na vírgula, pré-busca do próximo pedaço antes de o atual terminar, ordem de reprodução, fallback para `speechSynthesis` (erro 500 e chave 403) e autoplay bloqueado sem cair para a fala do navegador.
+- `src/hooks/voice/__tests__/logVoiceCommand.test.ts` (novo): cobre `logVoiceCommand` (ponto 3) — corpo e headers do POST para `voice_command_logs`, defaults `success=true`/`data={}`, sem usuário não grava, e fire-and-forget que não rejeita se o fetch falhar.
+- `src/hooks/voice/__tests__/processTranscript.test.ts` (novo): cobre `processVoiceTranscript` (ponto 4) — contrato do POST para a edge `voice-agent` (url, método, headers, corpo, `AbortSignal`), default `answer`/`Desculpe, não entendi.` quando falta `action`, e rejeição com status + trecho do corpo em resposta não-ok.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes (mutação na produção, depois revertida):
+  - `npx vitest run .../useRealtimeInbox.fallbackContato.test.tsx` com `if (data) setSelectedContactFallback(...)` neutralizado → `Tests 1 failed | 3 passed (4)` (expected "c1", received undefined)
+  - `npx vitest run .../playTtsAudio.fatiamento.test.ts` com `TTS_CHUNK_MAX_LENGTH = 100000` → `Tests 3 failed | 5 passed (8)`
+  - `npx vitest run .../logVoiceCommand.test.ts .../processTranscript.test.ts` com `if (!user)` invertido e a string default trocada → `Tests 4 failed | 4 passed (8)`
+- verde depois (uma rodada, os quatro arquivos juntos):
+  - `npx vitest run <os 4 arquivos>` → `Test Files 4 passed (4); Tests 20 passed (20)`
+- por arquivo, verde: fallbackContato `4 passed`; playTtsAudio.fatiamento `8 passed`; logVoiceCommand `4 passed`; processTranscript `4 passed`.
+- mutações revertidas com `git checkout --`; `git status --short` limpo (só os 4 arquivos de teste novos).
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Nenhum código de produção foi alterado (o diff tem só os 4 arquivos de teste).
+- `splitTextIntoTtsChunks` / `splitLongTtsSegment` não são exportados e o cartão proíbe alterar produção: o fatiamento é provado pelo comportamento OBSERVÁVEL da função real `playTtsAudio` — o corpo de cada POST para `elevenlabs-tts-stream` é exatamente o texto de cada pedaço, na ordem.
+- `onAutoplayBlocked` é emitido duas vezes no caminho de autoplay bloqueado (dentro de `playObjectUrl` e no catch do laço). Não é defeito para os consumidores atuais (`useAnalysisTts`/`useSummaryTts` só fazem `setState(true)`, idempotente); registrado com `kanban_comment` e o teste afirma o contrato que importa: `onError('AUTOPLAY_BLOCKED')` uma vez e nenhuma fala do navegador.
