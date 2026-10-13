@@ -79,7 +79,7 @@ export type MigrateRateLimiter = (
 /** Seams de injeção: nada toca rede/banco/env no teste. */
 export interface MigrateMediaDeps {
   /** Client service-role, usado só DEPOIS da autorização (lê/escreve/faz upload). */
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase?: any;
   /** Client do chamador (anon + JWT): `auth.getUser` + `rpc("is_admin")`. */
   caller?: MigrateCallerClient;
@@ -263,7 +263,7 @@ export async function handleMigrateMediaStorage(
 }
 
 async function downloadAndUpload(
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   cdnUrl: string,
   messageType: string,
@@ -291,7 +291,7 @@ async function downloadAndUpload(
 }
 
 async function getBase64Fallback(
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   evolutionUrl: string,
   evolutionKey: string,
@@ -347,7 +347,7 @@ function detectExtension(contentType: string, messageType: string): string {
 }
 
 async function uploadToStorage(
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   bytes: Uint8Array,
   contentType: string,

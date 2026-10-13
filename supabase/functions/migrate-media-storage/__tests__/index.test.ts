@@ -50,7 +50,7 @@ function callerOk(isAdmin: unknown = true): MigrateCallerClient {
 /** Limiter atômico: espelha `consume_rate_limit` (1 por janela por chave). */
 function atomicLimiter(): MigrateRateLimiter {
   const state = new Map<string, { hits: number; start: number }>();
-  let now = 0;
+  const now = 0;
   return (key, max, windowMs) => {
     const cur = state.get(key);
     if (!cur || now - cur.start >= windowMs) {
@@ -84,20 +84,20 @@ function harness(messages: Record<string, unknown>[], fetchImpl?: (url: string) 
   const supabase = {
     from(table: string) {
       if (table === "whatsapp_connections") {
-        // deno-lint-ignore no-explicit-any
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const b: any = {};
         for (const m of ["select", "eq", "limit"]) b[m] = () => b;
         b.then = (res: (v: unknown) => void) => res({ data: [], error: null });
         return b;
       }
       if (table === "messages") {
-        // deno-lint-ignore no-explicit-any
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const b: any = {};
         for (const m of ["select", "not", "or", "order", "limit"]) b[m] = () => b;
         b.then = (res: (v: unknown) => void) => res({ data: messages, error: null });
         b.update = (payload: Record<string, unknown>) => {
           updates.push(payload);
-          // deno-lint-ignore no-explicit-any
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const c: any = {};
           c.eq = () => c;
           c.then = (res: (v: unknown) => void) => res({ data: null, error: null });
