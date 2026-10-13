@@ -2,6 +2,8 @@ Especialista: iris
 
 FAIXA DO PAI: commit ae3dc25dd3 (cherry-pick de 9f8e8f66a) do cartão pai t_11b74e2c — não é deste cartão. Traz o hook useConnectionIncidents, o service connection-health.service e o teste do hook.
 
+Arquivos que o cartão não lista (`src/components/monitoring/hooks/useConnectionIncidents.ts` e `src/services/connection-health.service.ts`) já estão no diff porque fazem parte da FAIXA DO PAI (t_11b74e2c), que este cartão declara como dependência e traz por cherry-pick. São indispensáveis: é o hook que deriva uptime, incidentes e alertas do histórico e é a única fonte de dados do painel; sem eles o MonitoringIncidents não tem o que exibir. Não foram escritos por este cartão.
+
 ## O que mudou e por quê
 - src/components/monitoring/MonitoringIncidents.tsx (novo): painel que mostra, por conexão, o uptime de 24 h em barra + percentual e a lista de incidentes (início, duração, causa) e os alertas ativos dos incidentes em aberto. Estados: carregando, vazio (sem histórico, sem inventar 0%), erro de consulta e botão de atualizar. A11y: role/aria-label na barra de uptime, aria-live nas regiões de estado e lista de incidentes rotulada.
 - src/components/monitoring/EvolutionMonitoringDashboard.tsx (montagem): nova aba `incidents` (ícone AlertTriangle) com o MonitoringIncidents dentro do TabsContent, seguindo o padrão de animação das outras abas.
