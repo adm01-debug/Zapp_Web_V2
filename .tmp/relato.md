@@ -19,7 +19,9 @@ Cartão de retomada: trazer para a base `dia/2026-10-12` os dois commits da entr
 
 O aviso `PROIBIÇÃO: o cartão diz SEM DDL/migration` não procede: este cartão É de banco — o título é `fix(db)` e a seção "Ação e limite" manda trazer os commits anteriores, que vivem em `supabase/migrations/**`, `scripts/db-audit/**` e no passo do `db-guard.yml`. O aviso nasce da linha de RODAPÉ copiada nos cartões ("... sem DDL, Edge Function, migration nem dependência nova") descrevendo OUTRA trilha (a de front/plano), não o escopo deste cartão. A migration trazida é exatamente a do defeito pedido (`tcm.role` → `member_role`) e não muda RLS, GRANT nem contrato de retorno.
 
-Por isso o diff traz `src/integrations/supabase/types.ts`, `supabase/migrations/20261013230009_admin_inbox_silence.sql` e `supabase/tests/admin_inbox_silence.sql`: são o trabalho do cartão PAI, que este cartão manda usar (`Depende de t_38ab6fff (RPC admin_inbox_silence)`) e define como ler a RPC. Não são implementação minha: os únicos arquivos que escrevi neste cartão são `src/components/monitoring/hooks/useInboxSilence.ts` e `src/components/monitoring/__tests__/useInboxSilence.behavior.test.ts`.
+Por isso o diff traz `src/integrations/supabase/types.ts`, `supabase/migrations/20261013230009_admin_inbox_silence.sql` e `supabase/tests/admin_inbox_silence.sql`: são o trabalho do cartão PAI, que este cartão manda usar (`Depende de t_38ab6fff (RPC admin_inbox_silence)`) e define como ler a RPC. Não são implementação minha.
+
+`src/services/inbox.service.ts` também não está na lista de arquivos do cartão: é onde a leitura do Supabase tem de morar (o lint-ratchet reprova importar o client em `src/components/**` — foi o que a verificação apontou na 1ª versão), e a camada de serviço é a minha área. Os arquivos que escrevi neste cartão são: `src/services/inbox.service.ts`, `src/components/monitoring/hooks/useInboxSilence.ts` e `src/components/monitoring/__tests__/useInboxSilence.behavior.test.ts`.
 
 ## O que NÃO fiz e por quê
 
