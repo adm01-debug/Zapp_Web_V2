@@ -20,3 +20,13 @@ Trouxe para a base atual (dia/2026-10-13) a entrega do branch anterior, via `git
 ## O que NÃO fiz e por quê
 - Não alterei nada de banco, Edge ou hook: o cartão é da minha área (telas/componentes) e o defeito mora só na UI.
 - Nenhuma regra a mais que o título/entrega original pedia; o diff (13 arquivos) é o mesmo do commit aprovado na revisão anterior.
+
+## Aviso do juiz barato (não procede)
+O juiz apontou "MOVIMENTO: animação sem motion-safe" citando dois TESTES:
+`ExternalProductManagement.test.tsx` e `MultiplixMonitor.estados.test.tsx`. Não é violação: essas duas
+linhas são a *asserção do guard* que PROVA o motion-safe. O regex `/…animate-pulse…/` está escrito
+para NÃO casar com `motion-safe:animate-pulse` (exige espaço/âncora antes de `animate-pulse`; em
+`motion-safe:animate-pulse` o token é precedido por `:`), então o teste passa justamente porque o
+componente usa `motion-safe:animate-pulse` — se alguém tirar o prefixo, o teste fica vermelho. O
+código de produção (MultiplixMonitor.tsx:397 e ExternalProductManagement.tsx:97) usa
+`motion-safe:animate-pulse`. Mantenho os dois testes sem alteração e repito o mesmo fechar.
