@@ -1,18 +1,43 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: worker (sql) (area-sql-banco)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- `scripts/db/seed-contatos-redesign-local.sql` (novo): semente DML pura (sem DDL, sem função,
+  sem GRANT, NÃO é migration) que insere ~40 contatos de teste no banco LOCAL, com id determinístico
+  no bloco `d9000000-*` e telefone com prefixo `5599000`. Cobre o que o visual do redesign precisa
+  mostrar: 7 grupos de tipo (os 6 canônicos + 1 sem tipo), nomes curtos e de 60+ caracteres, `[E2E]`
+  e emoji, com e sem e-mail, retrato em `data:image/svg+xml` (SVG mínimo com gradiente + silhueta,
+  6 variações), 3 com `avatar_url` quebrado (domínio `.invalid`) e 2 legados (LID, telefone de 16
+  dígitos). `ON CONFLICT DO NOTHING` sobre id fixo = idempotente. Duas travas próprias: exige a marca
+  de sessão `app.zapp_seed_contatos_redesign=on` e recusa conexão TCP de fora da rede local.
+- `scripts/db/seed-contatos-redesign-local.sh` (novo): resolve a URL pelo banco local da tarefa
+  (`zapp-db-local env`), recusa produção antes de conectar (ref de produção / host do Supabase / host
+  não-local), aplica o `.sql` duas vezes conferindo que a contagem não muda, e valida o critério de
+  pronto. Modos `--verificar` e `--rollback` (apaga só `d9000000-*`).
+- `scripts/db/README-seed-contatos-redesign.md` (novo): uso curto, travas e rollback.
 
-## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+Nenhuma imagem entra no repositório: os retratos são SVG embutidos na própria coluna `avatar_url`.
+Nenhum arquivo fora do escopo foi tocado. Não mexi em `src/**` (a prévia é do RD-010).
+
+## Prova (banco LOCAL, `zapp-db-local`, porta 21259; nunca produção)
+- Aplicar + idempotência: `bash scripts/db/seed-contatos-redesign-local.sh`
+  → `-- contagem: antes 0 | 1a aplicacao 40 | 2a aplicacao 40 (igual = idempotente)`
+  → `RESULTADO: OK — 18 checagens verdes`
+  (inclui: 7 grupos de tipo, retrato SVG >= 20, 6 variações, retrato quebrado = 3, sem avatar = 11,
+  legado 16 dígitos = 2 e fora da lista, prefixo 5599000, nome curto/60+/[E2E]/emoji, sem etiquetas,
+  ids únicos, visíveis na lista entre 36 e 43.)
+- Conferência do retrato: `select` na tabela → `validos=26 quebrados=3 sem_avatar=11` (data URI sem
+  `#` cru e com `</svg>`; nenhum dado URI inválido).
+- Recusa produção: `--url "postgres://postgres:x@db.exemplo.supabase.co:5432/postgres"`
+  → `RECUSADO: ... Supabase/producao ...` (rc=3);
+  `--url "postgres://postgres:x@10.9.9.9:5432/postgres"` → `RECUSADO: host '10.9.9.9' nao e local` (rc=3).
+- Trava do próprio `.sql` (aplicar direto, sem a marca): `psql ... -f scripts/db/seed-contatos-redesign-local.sql`
+  → `ERROR: seed-contatos-redesign: RECUSADO.` (rc=3).
+- Rollback: `--rollback` → `restantes=0`; reaplicar devolve `18 checagens verdes`.
+- Visibilidade: filtro conferido contra o do app (`src/hooks/crm/contactsAggregates.ts`,
+  `CONTACT_VISIBLE_PHONE_PATTERN = '^[0-9]{10,15}$'`, `is_lid_legacy = false`) — os 2 legados de 16
+  dígitos ficam fora da lista, como o sistema espera.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não mexi na tela nem na prévia (RD-010); este cartão só semeia o banco local.
+- Não criei `scripts/db-audit/*.test.sh`: a prova é o próprio wrapper, que valida o critério de pronto
+  contra o banco local.
