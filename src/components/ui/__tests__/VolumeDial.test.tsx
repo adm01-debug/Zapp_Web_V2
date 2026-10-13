@@ -154,6 +154,44 @@ describe('VolumeDial — ponteiro', () => {
     fireEvent.pointerUp(el, { pointerId: 1 });
   });
 
+  it('fica preso em 100 quando o ponteiro continua para o lado oposto depois do vão', () => {
+    render(<Harness inicial={0} />);
+    const el = dial();
+    // Base direita do arco (45°) = ponta → 100%.
+    fireEvent.pointerDown(el, { clientX: 71, clientY: 71, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '100');
+
+    // Entra no vão (90°, base) vindo da ponta: valor preso em 100.
+    fireEvent.pointerMove(el, { clientX: 0, clientY: 100, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '100');
+
+    // Já do outro lado do arco (150° e 160°, t≈15 e 25 → ~6% e ~9%): continua preso em 100.
+    fireEvent.pointerMove(el, { clientX: -87, clientY: 50, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '100');
+    fireEvent.pointerMove(el, { clientX: -94, clientY: 34, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '100');
+    fireEvent.pointerUp(el, { pointerId: 1 });
+  });
+
+  it('fica preso em 0 quando o ponteiro continua para o lado oposto depois do vão', () => {
+    render(<Harness inicial={0} />);
+    const el = dial();
+    // Base esquerda do arco (135°) = início → 0%.
+    fireEvent.pointerDown(el, { clientX: -71, clientY: 71, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '0');
+
+    // Entra no vão (90°, base) vindo do início: valor preso em 0.
+    fireEvent.pointerMove(el, { clientX: 0, clientY: 100, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '0');
+
+    // Já do outro lado do arco (30° e 20°, t≈255 e 245 → ~94% e ~91%): continua preso em 0.
+    fireEvent.pointerMove(el, { clientX: 87, clientY: 50, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '0');
+    fireEvent.pointerMove(el, { clientX: 94, clientY: 34, pointerId: 1 });
+    expect(el).toHaveAttribute('aria-valuenow', '0');
+    fireEvent.pointerUp(el, { pointerId: 1 });
+  });
+
   it('ignora o pointerdown no centro (raio abaixo de 60% do raio do anel)', () => {
     render(<Harness inicial={50} />);
     const el = dial();

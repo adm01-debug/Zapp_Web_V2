@@ -182,11 +182,16 @@ export function VolumeDial({
     if (Math.hypot(dx, dy) < raioPx * RAIO_MINIMO_ARRASTE) return;
     const angulo = anguloDoPonteiro(cx, cy, evento.clientX, evento.clientY);
     const anterior = anguloAnterior.current;
-    anguloAnterior.current = angulo;
-    // Atravessar o vão inferior não pode trocar uma ponta pela outra (100 ↔ 0).
+    // Atravessar o vão inferior não pode trocar uma ponta pela outra (100 ↔ 0). A amostra
+    // recusada NÃO vira referência: o ângulo congelado segue comparado com a ponta por onde o
+    // ponteiro saiu do arco, então o valor fica preso nela até o ponteiro voltar ao mesmo lado
+    // (só atualiza `anguloAnterior` quando a amostra é aceita).
     if (anterior !== null && cruzaVao(posicaoNoArco(anterior), posicaoNoArco(angulo))) return;
     const v = valorDoAngulo(angulo, min, max, step);
-    if (v !== null && v !== value) onChange(v);
+    // Amostra no vão (valor nulo) também não atualiza a referência: a ponta fica travada.
+    if (v === null) return;
+    anguloAnterior.current = angulo;
+    if (v !== value) onChange(v);
   };
 
   const aoTeclar = (evento: KeyboardEvent<HTMLDivElement>) => {
