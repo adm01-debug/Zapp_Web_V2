@@ -9,7 +9,8 @@
  *    renderiza nada (o OfflineIndicator segue dono desse estado);
  *  - o anúncio sai por região viva (`role="status"` + `aria-live="polite"`);
  *  - o botão "Tentar agora" dispara uma nova sonda (`retryNow`);
- *  - ao voltar, sai um "Conexão restabelecida" curto que some sozinho;
+ *  - ao voltar, sai um "Conexão restabelecida" curto que some sozinho — e NÃO
+ *    fica preso se o navegador cair no meio do aviso;
  *  - com movimento reduzido pedido pelo usuário, a faixa entra sem deslocamento
  *    (nenhum `translate` inline).
  *
@@ -17,7 +18,7 @@
  * rede do navegador) são dubladas, que é o contrato consumido por ele.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, act } from '@testing-library/react';
 
 const h = vi.hoisted(() => ({
   status: 'online' as string,
@@ -50,7 +51,15 @@ vi.mock('@/hooks/system/useNetworkStatus', () => ({
 
 vi.mock('framer-motion', async () => {
   const actual = await vi.importActual<typeof import('framer-motion')>('framer-motion');
-  return { ...actual, useReducedMotion: () => h.reduced };
+  return {
+    ...actual,
+    useReducedMotion: () => h.reduced,
+    // Sem animação de saída: o que se prova aqui é o ESTADO (o aviso sai da
+    // árvore quando `restored` volta a false), não a transição. Com o
+    // AnimatePresence real o filho só desmonta ao fim do exit e o teste
+    // dependeria de rAF/relógio para enxergar isso.
+    AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  };
 });
 
 import { SupabaseConnectivityBanner } from '../supabase-connectivity-banner';
@@ -90,6 +99,10 @@ describe('SupabaseConnectivityBanner', () => {
     render(<SupabaseConnectivityBanner />);
     expect(screen.getByText(BANNER_TEXT)).toBeTruthy();
     expect(screen.getByRole('button', { name: /tentar agora/i })).toBeTruthy();
+    // A segunda linha fala do SERVIDOR, não da conexão do usuário (o banner só
+    // aparece com o navegador online).
+    expect(screen.getByText(/tentaremos de novo automaticamente/i)).toBeTruthy();
+    expect(screen.queryByText(/verifique sua conexão/i)).toBeNull();
   });
 
   it('aparece com o backend inacessível (offline da sonda) e o navegador online', () => {
@@ -122,7 +135,8 @@ describe('SupabaseConnectivityBanner', () => {
     expect(h.retryNow).toHaveBeenCalledTimes(1);
   });
 
-  it('mostra "Conexão restabelecida" ao voltar e some sozinho', async () => {
+  it('mostra "Conexão restabelecida" ao voltar e some sozinho', () => {
+    vi.useFakeTimers();
     h.status = 'degraded';
     const { rerender } = render(<SupabaseConnectivityBanner />);
     expect(screen.queryByText(RESTORED_TEXT)).toBeNull();
@@ -131,11 +145,36 @@ describe('SupabaseConnectivityBanner', () => {
     rerender(<SupabaseConnectivityBanner />);
     expect(screen.getByText(RESTORED_TEXT)).toBeTruthy();
 
-    // Some sozinho ~4 s depois (o AnimatePresence ainda roda a saída antes de
-    // desmontar, por isso a espera é por condição, não por tempo fixo).
-    await waitFor(() => expect(screen.queryByText(RESTORED_TEXT)).toBeNull(), {
-      timeout: 5000,
+    // 4 s depois o próprio banner zera o aviso. Fake timers: nada de corrida
+    // com o timeout padrão de 5 s do vitest.
+    act(() => {
+      vi.advanceTimersByTime(4000);
     });
+    expect(screen.queryByText(RESTORED_TEXT)).toBeNull();
+  });
+
+  it('não deixa o aviso "Conexão restabelecida" preso se o navegador cair antes de 4 s', () => {
+    vi.useFakeTimers();
+    h.status = 'degraded';
+    const { rerender } = render(<SupabaseConnectivityBanner />);
+    expect(screen.queryByText(RESTORED_TEXT)).toBeNull();
+
+    // backend volta -> aviso verde na tela
+    h.status = 'online';
+    rerender(<SupabaseConnectivityBanner />);
+    expect(screen.getByText(RESTORED_TEXT)).toBeTruthy();
+
+    // navegador cai ANTES dos 4 s do timer do aviso
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    h.browserOnline = false;
+    rerender(<SupabaseConnectivityBanner />);
+
+    // navegador volta online: o aviso verde não pode reaparecer preso na tela
+    h.browserOnline = true;
+    rerender(<SupabaseConnectivityBanner />);
+    expect(screen.queryByText(RESTORED_TEXT)).toBeNull();
   });
 
   it('respeita movimento reduzido: a faixa entra sem deslocamento inline', () => {

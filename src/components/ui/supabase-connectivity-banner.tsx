@@ -39,11 +39,25 @@ export function SupabaseConnectivityBanner({ className }: SupabaseConnectivityBa
   useEffect(() => {
     const wasDown = prevBackendDownRef.current;
     prevBackendDownRef.current = backendDown;
-    if (!wasDown || backendDown || !browserOnline) return;
+    // Backend voltou a cair ou o navegador saiu no meio: o aviso verde perde o
+    // sentido e precisa sair AGORA — senão, quando o navegador voltasse, ele
+    // reapareceria preso na tela para sempre (o cleanup cancelava o timer sem
+    // zerar `restored`).
+    if (!browserOnline || backendDown) {
+      setRestored(false);
+      return;
+    }
+    if (!wasDown) return;
     setRestored(true);
+  }, [backendDown, browserOnline]);
+
+  // O timer do aviso vive desacoplado de `backendDown`/`browserOnline`: assim
+  // nenhuma mudança dessas dependências cancela a contagem no meio dela.
+  useEffect(() => {
+    if (!restored) return;
     const timer = setTimeout(() => setRestored(false), 4000);
     return () => clearTimeout(timer);
-  }, [backendDown, browserOnline]);
+  }, [restored]);
 
   const handleRetry = useCallback(() => {
     retryNow();
@@ -77,7 +91,7 @@ export function SupabaseConnectivityBanner({ className }: SupabaseConnectivityBa
           <WifiOff className="h-4 w-4 shrink-0" />
           <span className="text-sm font-medium">Sem conexão com o servidor</span>
           <span className="hidden text-xs opacity-90 sm:inline">
-            Verifique sua conexão e tente novamente.
+            O servidor não está respondendo; tentaremos de novo automaticamente.
           </span>
           <button
             type="button"
