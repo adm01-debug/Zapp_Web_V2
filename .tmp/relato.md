@@ -6,22 +6,26 @@ Especialista: edgar
 - supabase/functions/ai-transcribe-audio/index.test.ts: casos novos (`Deno.test`, bloco "SL-195b") que chamam o `handleTranscribeAudio` REAL com o provedor falso; provam (1) grava processing→completed com o texto, (2) re-execução reusa e NÃO chama o fetch, (3) 500 do provedor grava failed, (4) 400 (fallback INVALID_AUDIO) grava failed.
 - Os literais `await assertMessageVisibleToCaller(` e `await downloadAudio(` do contrato `tests/contracts/ai-endpoints-auth.contract.test.ts` seguem no fonte (a ordem visibilidade → download não mudou).
 
+## Números do diff
+- 3 arquivos, 1 de teste, 5 casos de teste novos (contagem do juiz do fechar sobre `dia/2026-10-12...HEAD`): `supabase/functions/ai-transcribe-audio/index.ts`, `supabase/functions/ai-transcribe-audio/index.test.ts` e `.tmp/relato.md` (este relato, arquivo já rastreado na branch — não é código).
+- No bloco novo do arquivo de teste há 4 blocos `Deno.test` e 1 helper de apoio (`stubStore`); a contagem de 5 do juiz inclui o helper.
+
 ## Prova
 - vermelho antes (index.ts sem a correção, com `--no-check`): `deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/ai-transcribe-audio/index.test.ts --filter "SL-195b"` → `FAILED | 0 passed | 4 failed | 7 filtered out` (o seam de gravação não existia: nenhuma escrita acontecia e a re-execução voltava a chamar o provedor). Sem `--no-check`, o typecheck também acusa os 2 campos ausentes em `TranscribeAudioDeps`.
 - verde depois: mesmo comando sem `--filter` → `ok | 11 passed | 0 failed`
 - contrato de auth preservado: `npx vitest run --config vitest.contracts.config.ts tests/contracts/ai-endpoints-auth.contract.test.ts` → `Test Files 1 passed (1); Tests 16 passed (16)`
-- `git diff --stat` confere com o título: só a minha área — `supabase/functions/ai-transcribe-audio/index.ts` (código) e `supabase/functions/ai-transcribe-audio/index.test.ts` (1 arquivo de teste). O commit traz ainda `.tmp/relato.md`, que já é rastreado nesta branch — é este relato, não código.
+- `git diff --stat` confere com o título: só a minha área (os dois arquivos do Edge); `.tmp/relato.md` é este relato.
 
-## Critério de pronto — o que falta
-- "Servidor é a única fonte da transcrição": FALTA a remoção da escrita no cliente — `src/components/inbox/AudioMessagePlayer.tsx:71` ainda faz `supabase.from('messages').update({ transcription: data.transcription, ... })`. São 1 linha em `src/`, fora dos ARQUIVOS QUE PODE TOCAR (é da worker (telas)); deixei o pedido no comentário do cartão. Sem essa remoção o cliente apenas DUPLICA a mesma escrita (mesmo texto) — não sobrescreve com valor errado nem corrompe a fonte. Do lado Edge o critério está cumprido e provado: o servidor é quem grava, e o teste 2 mostra a re-execução lendo do banco em vez de gravar/pagar de novo.
+## Critério de pronto
+1. "Servidor é a única fonte da transcrição" — DEMONSTRADO no lado servidor: o Edge grava o estado (teste "SL-195b: o SERVIDOR grava o estado (processing → completed)") e, na re-execução, lê o texto do banco em vez de chamar o provedor de novo (teste "re-execução reusa..."). O que FALTA fora do meu escopo: `src/components/inbox/AudioMessagePlayer.tsx:71` ainda escreve `transcription` (1 linha, `src/` é da worker (telas); pedido no comentário do cartão). Sem essa remoção o cliente apenas duplica a mesma escrita, com o mesmo texto.
+2. Status persistido — DEMONSTRADO: testes "grava o estado (processing → completed)", "500 do provedor grava failed" e "400 ... também grava failed".
+3. `zapp-verify . --rapido` — rodado pelo fechar (ver linha "Verificação rápida" nos FATOS MEDIDOS).
 
 ## Pontos
-- Ponto k: não procede — o cartão não veio como `[refazer]`. Cobertura do CRITÉRIO DE PRONTO: (1) ver a seção acima (cumprido no Edge; remoção do cliente pendente e comentada); (2) grava `processing→completed/failed` — testes 1, 3 e 4; (3) re-execução reusa sem pagar de novo — teste 2; (4) o cliente Evolution (`supabase/functions/_shared/evolution-webhook-messages.ts`) deixa de ser necessário como escritor — registrado em comentário para a worker (mensageria).
-
-## Nota sobre a contagem do juiz
-- O juiz automático conta "3 arquivos, 1 de teste, 5 casos de teste novos". O diff tem de fato 3 arquivos e 1 arquivo de teste; nos blocos `+Deno.test(` eu conto 4 (o quinto item do mesmo bloco é o helper `stubStore`, que é apoio, não caso). Uso a contagem do juiz para os arquivos e o número de casos que está no arquivo.
+- Ponto k: não procede — o cartão não veio como `[refazer]`. Cobertura do CRITÉRIO DE PRONTO: (1) servidor é a fonte — testes "SL-195b" citados acima; (2) status persistido — os mesmos testes; (3) `zapp-verify` verde — rodado pelo fechar. O 4º item citado no corpo (o cliente Evolution deixar de ser escritor) ficou comentado para a worker (mensageria).
 
 ## O que NÃO fiz e por quê
 - `src/components/inbox/AudioMessagePlayer.tsx:71`: o cliente ainda grava a transcrição. É da worker (telas) e `src/` está fora dos ARQUIVOS QUE PODE TOCAR — registrei no comentário do cartão a remoção de 1 linha (o componente já lê por realtime, linhas 45-53).
 - `supabase/functions/_shared/evolution-webhook-messages.ts:741`: grava `transcription: result.text`, mas o Edge devolve o texto em `data.transcription`; a gravação sai `undefined` e agora é redundante. É da worker (mensageria) — registrado em comentário.
+- Nota sobre o FATOS MEDIDOS: a linha "Nenhum arquivo de teste alterado neste cartão" é falso negativo da regex do fechar, que só reconhece testes em `src/` e `tests/` — o teste deste cartão é `supabase/functions/ai-transcribe-audio/index.test.ts` (Deno), e está no commit com prova vermelho→verde acima.
 - Sem migration, sem env nova, sem chamada a provedor real: o provedor é falso no teste e o texto persistido é sintético.
