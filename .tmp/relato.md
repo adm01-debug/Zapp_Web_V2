@@ -20,3 +20,6 @@ Especialista: iris
 ## O que NÃO fiz e por quê
 - Não mexi em `src/pages/Index.tsx`: a montagem veio inteira pelo cherry-pick da faixa do cartão pai (commit 067935981) e o defeito apontado era só de estado do componente.
 - Contraste/px não foram medidos no navegador: a mudança desta rodada é de estado e de texto, sem alterar cores, tokens, tamanho ou layout; o jsdom não calcula contraste e a faixa visual (tokens `bg-warning`/`text-warning-foreground`/`bg-success`) já foi entregue no cartão pai.
+
+## Arquivos do cherry-pick (não são edição minha)
+- `src/hooks/system/useSupabaseConnectivity.ts` e `src/hooks/system/__tests__/useSupabaseConnectivity.test.ts` entram no diff porque o cartão MANDA trazer a faixa inteira do cartão pai por `git cherry-pick` (seção DEPENDÊNCIA). São os commits 5a702f0d1/7d544b62f/d2e549720, já revisados no cartão pai (UI-05a); eu não editei nenhum dos dois neste cartão.
