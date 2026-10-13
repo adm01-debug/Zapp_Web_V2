@@ -1,18 +1,37 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: iris
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- `src/components/inbox/VirtualizedRealtimeList.tsx`: na pré-visualização do `QuickPeek`,
+  o rodapé (não lidas + estado) usava `text-muted-foreground/60`; troquei pelo token cheio
+  `text-muted-foreground`. O alfa /60 rebaixava o texto secundário para 2,36:1 sobre branco,
+  abaixo do mínimo AA (4,5:1) — exatamente o que o contrato de contraste reprovava.
+- (trabalho anterior, trazido por `git cherry-pick` do commit `a25a1f3ff`): a linha da lista
+  passou a ser envolvida pelo `QuickPeek` com `delay=500`, `enabled` falso na conversa aberta,
+  balão em portal, desligado em tela de toque e sem movimento com `useReducedMotion`.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes (a falha apontada pela recusa, sem a minha correção):
+  `npx vitest run --config vitest.contracts.config.ts tests/contracts/contraste-aa-componentes.contract.test.ts`
+  → `Tests 1 failed | 24 passed (25)` / `nenhum texto secundário usa alfa /60` apontando
+  `src/components/inbox/VirtualizedRealtimeList.tsx`.
+- verde depois (mesmo comando, com a correção):
+  `npx vitest run --config vitest.contracts.config.ts tests/contracts/contraste-aa-componentes.contract.test.ts`
+  → `Test Files 1 passed (1); Tests 25 passed (25)`.
+- espelho do CI completo (contratos): `npx vitest run --config vitest.contracts.config.ts`
+  → `Test Files 89 passed (89); Tests 1379 passed (1379)`.
+- teste do cartão: `npx vitest run src/components/inbox/__tests__/VirtualizedRealtimeList.quickPeek.test.tsx`
+  → `Test Files 1 passed (1); Tests 7 passed (7)` (balão aparece após o atraso, não aparece na
+  selecionada, mostra nome, última mensagem e contagem).
+- verificação do cartão: `zapp-verify . --rapido`
+  → `VERIFY: VERDE SEM BANCO (165s)` — `OK db_guard / OK tipos / OK lint / OK migrations`.
+
+## Pontos da recusa (refazer 1)
+- Ponto 1 (espelho do CI: contrato de contraste): resolvido — o único arquivo que o contrato
+  apontava era `VirtualizedRealtimeList.tsx`, e a causa era o `text-muted-foreground/60` no
+  rodapé do balão; trocado por `text-muted-foreground` e provado vermelho→verde acima.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não alterei o contrato `tests/contracts/contraste-aa-componentes.contract.test.ts` nem a skin:
+  a correção é no componente, o contrato estava certo.
+- O balão é só complemento visual por hover: não abre por teclado/foco (a linha tem seu próprio
+  caminho de foco; o balão não é o único meio de ver os dados, que já estão na linha).
