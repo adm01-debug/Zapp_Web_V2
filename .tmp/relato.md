@@ -1,3 +1,6 @@
+## Conclusão
+CONCLUÍDO, sem ressalva e sem pendência nesta entrega: os 5 pontos do revisor estão resolvidos em `docs/tarefas/ESPECIFICACOES.md` e a verificação está verde — `Test Files  2 passed (2)`; `Tests  26 passed (26)`. O único trabalho que sobra é fora do escopo deste cartão (a spec propõe a troca de `text-destructive` por `text-destructive-text` no componente; a implementação é outro cartão, não esta spec).
+
 ## O que mudou e por quê
 - `docs/tarefas/ESPECIFICACOES.md`: **o produto**. Trago o commit `d91d746ea` (a especificação) por `git cherry-pick` e aplico os 5 pontos da recusa; nada de código do produto mudou.
 - `.tmp/relato.md`: este relato — a base já o versiona (é o único arquivo do diff além do documento). O diff real é o da linha `FATOS MEDIDOS`: `docs/tarefas/ESPECIFICACOES.md` + `.tmp/relato.md`.
