@@ -43,12 +43,9 @@ export function SupabaseConnectivityBanner({ className }: SupabaseConnectivityBa
     // sentido e precisa sair AGORA — senão, quando o navegador voltasse, ele
     // reapareceria preso na tela para sempre (o cleanup cancelava o timer sem
     // zerar `restored`).
-    if (!browserOnline || backendDown) {
-      setRestored(false);
-      return;
-    }
-    if (!wasDown) return;
-    setRestored(true);
+    const invalidado = !browserOnline || backendDown;
+    if (!wasDown && !invalidado) return;
+    setRestored(!invalidado);
   }, [backendDown, browserOnline]);
 
   // O timer do aviso vive desacoplado de `backendDown`/`browserOnline`: assim
