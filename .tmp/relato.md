@@ -20,6 +20,8 @@ Ponto 2: o comentário de auditoria acrescentou explicitamente estes arquivos fo
 
 ## Arquivos no diff
 
+O diff tem 6 arquivos; 3 são arquivos de teste (`e2e/auth.spec.ts`, `src/pages/__tests__/Auth.sem-cadastro.test.tsx`, `src/services/__tests__/auth.service.test.ts`) e 3 são arquivos de implementação/relato (`.tmp/relato.md`, `src/hooks/auth/useAuth.tsx`, `src/services/auth.service.ts`). O teste novo efetivo é o caso de `AuthService` sem método `signUp`; os casos existentes da tela/E2E foram ajustados para a nova regra sem cadastro público.
+
 ```text
 .tmp/relato.md
 e2e/auth.spec.ts
