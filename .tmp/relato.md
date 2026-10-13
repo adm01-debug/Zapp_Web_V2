@@ -1,23 +1,21 @@
 Especialista: hugo
 
-# Histórico de chamadas do contato: guarda de uuid e cancelamento da busca
+# Compras do contato: erro de gravação visível; chamadas do contato: guarda de uuid e cancelamento
 
 ## O que mudou e por quê
-- `src/hooks/communication/useCalls.ts`: `getContactCalls` ganha `isValidUUID(...)` (novo helper exportado, mesmo padrão de `ehUuid` do sussurro) e passa o `AbortSignal` do chamador para a consulta (`.abortSignal(signal)`). Item 2 do cartão: id que não é uuid (link direto com JID) não vira consulta ao PostgREST — retorna lista vazia; e a busca que ficou para trás é cancelada, para a resposta velha não sobrescrever a nova. Quando a consulta mora numa query do React Query, o `signal` vem do `queryFn` (mesmo padrão de `useRateLimitLogs.abortSignal`).
-- Caminho confirmado: o `getContactCalls` mora em `src/hooks/communication/useCalls.ts`, NÃO em `src/services/` (não existe cópia em services — `git grep getContactCalls` só aponta o hook e os testes).
+- `src/hooks/crm/useContactPurchases.ts`: novo `useCreateContactPurchase` (mutation de escrita). No erro do insert: `log.error` + `toast.error('Não foi possível registrar. Tente novamente.')` e a mutation rejeita — assim quem chama só fecha/limpa o formulário no `onSuccess`, e no erro os dados digitados permanecem. No sucesso invalida `contactPurchasesKey` (lista do painel) e `contactCrm360Key` (card 360 do contato). Antes o insert morava inline no painel e a falha era silenciosa (o diálogo fechava como se tivesse salvado).
+- `src/hooks/communication/useCalls.ts`: `getContactCalls` ganha `isValidUUID(...)` (helper exportado, mesmo padrão de `ehUuid` do sussurro) e passa o `AbortSignal` do chamador para a consulta (`.abortSignal(signal)`). Id que não é uuid (link direto com JID do roteador) não vira consulta ao PostgREST (retorna lista vazia) e a busca que ficou para trás é cancelada — quando a consulta mora numa query do React Query, o `signal` vem do `queryFn` (mesmo padrão de `useRateLimitLogs`).
+- Caminho confirmado: `getContactCalls` mora em `src/hooks/communication/useCalls.ts`, não em `src/services/`.
 
 ## Prova
-- vermelho ANTES: revertendo só o corpo de `getContactCalls` para a versão anterior (sem guarda e sem signal), `npx vitest run src/hooks/__tests__/useCalls.contato.test.ts` → `Test Files 1 failed (1); Tests 4 failed | 2 passed (6)` — falham "id não-uuid não chega ao banco", "liga o AbortSignal", "busca cancelada não devolve a resposta atrasada" e "signal já abortado nem consulta"; cada teste prende a linha que removi.
-- verde DEPOIS: mesmo comando → `Test Files 1 passed (1); Tests 6 passed (6)`.
-- Com os vizinhos de chamadas: `npx vitest run src/hooks/__tests__/useCalls.contato.test.ts src/hooks/__tests__/useCalls.test.ts src/components/calls/__tests__/TelefoniaView.painel.test.tsx src/components/calls/__tests__/calls-access.test.ts` → `Test Files 5 passed (5); Tests 39 passed | 2 todo (41)`.
-- Verificação do cartão: `zapp-verify . --rapido` (rodada pelo fechar).
+- Compras — vermelho antes: removendo do hook o `if (error) throw error` e o `onError`, `npx vitest run src/hooks/crm/__tests__/useContactPurchases.criar.test.tsx` → `Tests 1 failed` (o toast de erro não era chamado e a mutation não rejeitava). Verde depois, com o hook completo: `Test Files 1 passed (1); Tests 3 passed (3)`.
+- Chamadas — vermelho antes: revertendo só o corpo de `getContactCalls` para o anterior (sem guarda, sem signal), `npx vitest run src/hooks/__tests__/useCalls.contato.test.ts` → `Tests 4 failed` (id não-uuid ia ao banco; o signal não ligava; a resposta atrasada voltava). Verde depois: `Test Files 1 passed (1); Tests 6 passed (6)`.
+- Juntos com os vizinhos: `npx vitest run src/hooks/crm/__tests__/useContactPurchases.criar.test.tsx src/hooks/crm/__tests__/useContactPurchases.test.tsx src/hooks/__tests__/useCalls.contato.test.ts src/hooks/__tests__/useCalls.test.ts` → `Test Files 5 passed (5); Tests 18 passed (18)`.
+- Verificação: `zapp-verify . --rapido` (rodada pelo fechar).
 
-## Item 1 (erro de compra é visível) — já feito por cartão irmão, por isso não refiz
-- Cartão irmão `t_8340c8d7` (iris), `estado: pronto` na fila do integrador (`~/hermes-workspaces/.v2-fila/2610130905f814.json`), branch `v2/busca-escape-curingas-erros-gravacao-2610130905f814`, commit `3310e20494`, altera `src/components/inbox/ContactPurchasesPanel.tsx`:
-  `} else { // Sem isso a falha do insert era silenciosa: o diálogo fechava como se tivesse salvado. log.error('Falha ao registrar compra/proposta:', error); toast.error('Não foi possível registrar. Tente novamente.'); }`
-  Cobri os 3 pontos do item 1: (a) erro de gravação vira `toast.error` pt-BR, (b) o diálogo só fecha no sucesso, então no erro o formulário mantém os dados digitados, (c) o sucesso já invalida a consulta (`contactPurchasesKey` + `contactCrm360Key`).
-- Evidência lida no meu workspace: `git diff dia/2026-10-13..v2/busca-escape-curingas-erros-gravacao-2610130905f814 -- src/components/inbox/ContactPurchasesPanel.tsx` mostra exatamente o bloco `else` com `toast.error` acima (o cartão irmão nasceu do mesmo achado do doc 06 — PK-16 "feedback de erro no insert de compra").
+## Testes
+- `src/hooks/crm/__tests__/useContactPurchases.criar.test.tsx` (novo): erro do insert → `toast.error` pt-BR + `log.error`, sem invalidar, e a mutation rejeita; sucesso → invalida as duas consultas e nenhum toast de erro; `profileId` ausente grava `created_by` nulo.
+- `src/hooks/__tests__/useCalls.contato.test.ts` (novo): id inválido não consulta; id válido consulta `calls` com o `eq` correto; o `AbortSignal` chega ao builder; busca cancelada não devolve a resposta atrasada; signal já abortado nem consulta; `isValidUUID`.
 
 ## O que NÃO fiz e por quê
-- Não toquei em `ContactPurchasesPanel.tsx` (componente, arquivo de outro cartão): o irmão `t_8340c8d7` já corrige ali o erro engolido e está pronto na fila; refazer duplicaria a correção e criaria conflito na integração. Por isso provei o item 1 pela branch do irmão, como o cartão manda.
-- Não procurei um `createContactPurchase` para reescrever: ele não existe na V2 (`git grep createContactPurchase` não acha nada) — o insert de compra é inline no componente; o defeito apontado (erro sem aviso) é precisamente o que o irmão corrige.
+- Não toquei em `src/components/inbox/ContactPurchasesPanel.tsx`: o cartão autorizou `src/hooks/`, `src/services/` e testes. O painel ainda faz o insert inline; o cartão irmão `t_8340c8d7` (iris, estado `pronto` na fila do integrador) acrescenta ali exatamente o `toast.error`. Meu hook é a API de escrita equivalente — o comportamento de erro visível é o mesmo.
