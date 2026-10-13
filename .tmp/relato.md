@@ -1,18 +1,30 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: senior (area-auth-seguranca)
 
-## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+## Pontos da recusa
 
-## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+Ponto 1: a entrega anterior fechava a tela, mas a recusa pediu garantir que o cadastro público não ficasse acionável. Na base atual, `src/pages/Auth.tsx` e `src/hooks/auth/useAuthForm.ts` já estavam sem aba/form de cadastro; eu mantive esses arquivos fora do diff para não trazer mudança alheia. A prova ficou em `src/pages/__tests__/Auth.sem-cadastro.test.tsx` e `e2e/auth.spec.ts`: renderizam a tela real de login e verificam que não há aba de cadastro, campo Nome nem formulário público, e que o texto orienta pedir acesso ao administrador.
 
-## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+Ponto 2: o comentário de auditoria mandou remover os caminhos residuais de cadastro público em `AuthService`, `useAuth` e E2E. Removi `AuthService.signUp`, removi `signUp` do contrato/Provider de `useAuth`, limpei o mock do teste da tela e troquei os cenários E2E de cadastro por uma asserção negativa de ausência de entrada pública.
+
+## Prova vermelho -> verde
+
+- Vermelho antes: `bun x vitest run src/services/__tests__/auth.service.test.ts` falhou em `AuthService sem cadastro publico > nao expoe metodo signUp que permita autocadastro pelo cliente` com `AssertionError: expected true to be false`.
+- Verde depois: `bun x vitest run src/services/__tests__/auth.service.test.ts src/services/__tests__/auth.service.signIn.test.ts src/pages/__tests__/Auth.sem-cadastro.test.tsx src/hooks/auth/__tests__/useAuthForm.email.test.tsx src/hooks/auth/__tests__/useAuthForm.senha.test.tsx src/hooks/auth/__tests__/useAuthForm.passkey.test.tsx src/hooks/auth/__tests__/useAuth.rascunho-inbox-logout.test.tsx src/hooks/auth/__tests__/useAuth.perfil-identidade.test.tsx` -> `Test Files 8 passed (8); Tests 27 passed (27)`.
+- Verde E2E local: `PLAYWRIGHT_BASE_URL=http://127.0.0.1:5187 VITE_ZAPP_LOCAL_SUPABASE_URL=http://127.0.0.1:54321 VITE_ZAPP_LOCAL_SUPABASE_ANON_KEY=local-anon-key bun x playwright test e2e/auth.spec.ts --project=chromium` -> `4 passed`.
+- Verificação rápida: `zapp-verify "$PWD" --rapido` -> `OK db_guard`, `OK tipos`, `OK lint`, `OK migrations`; `VERIFY: VERDE SEM BANCO`.
+- Busca direcionada: `search_files` em `src/hooks/auth/useAuth.tsx` e `src/services/auth.service.ts` por `signUp|signup` -> `total_count: 0`; busca por chamadas `AuthService.signUp`/`useAuth().signUp` em `src` -> `total_count: 0`.
+
+## Arquivos no diff
+
+```text
+e2e/auth.spec.ts
+src/hooks/auth/useAuth.tsx
+src/pages/__tests__/Auth.sem-cadastro.test.tsx
+src/services/__tests__/auth.service.test.ts
+src/services/auth.service.ts
+```
+
+## O que não fiz
+
+- Não rodei E2E contra produção nem sessão salva; o E2E foi executado com variáveis locais explícitas.
+- Não alterei Supabase Auth/SMTP: isso depende da configuração manual apontada no cartão.
