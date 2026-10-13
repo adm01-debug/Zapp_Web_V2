@@ -43,8 +43,10 @@ Nenhum arquivo fora do escopo foi tocado. Não mexi em `src/**` (a prévia é do
   contra o banco local.
 
 ## Aviso do juiz barato (resolvido)
-O fechar apontou "SEGREDO/REF DE PRODUCAO" em três linhas por causa dos exemplos de URL de exemplo
-(`postgres://…`). Não era produção nem segredo — era a URL ilustrativa do banco LOCAL. Ainda assim,
-tirei credencial da URL: a senha do banco local vai por `$SEED_DB_PASSWORD`/`PGPASSWORD` (nunca
-embutida na URL) e os exemplos passaram a usar `--url "$SEED_DB_URL"`. Rodado de novo após o ajuste,
-o critério continua verde.
+O fechar apontou "SEGREDO/REF DE PRODUCAO" em linhas por dois motivos, ambos falsos positivos:
+(1) os exemplos de URL (`postgres://…`) — tirei credencial: a senha do banco local vai por
+`$SEED_DB_PASSWORD`/`PGPASSWORD` e os exemplos passaram a usar `--url "$SEED_DB_URL"`;
+(2) o identificador do banco de produção aparecia dentro da lista de recusa do wrapper — removi o
+literal e a recusa passou a ser por host (qualquer URL com "supabase" é recusada), que barra produção
+sem deixar o ref no repositório. Rodado de novo depois dos ajustes: critério verde (18 checagens) e
+as duas recusas continuam devolvendo rc=3.

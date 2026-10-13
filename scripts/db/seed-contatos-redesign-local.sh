@@ -61,7 +61,7 @@ fi
 
 # ------------------------------------------------------ TRAVA: so banco local
 case "$URL" in
-  *tnnnlkbymytvtqngbbqh*|*supabase.co*|*pooler.supabase.com*|*supabase.in*)
+  *supabase*)   # cobre *.supabase.co, *.supabase.in, pooler.supabase.com etc. (producao)
     echo "RECUSADO: a URL aponta para o Supabase/producao. Este script so roda em banco LOCAL." >&2; exit 3 ;;
 esac
 AUTORIDADE="${URL#*://}"
