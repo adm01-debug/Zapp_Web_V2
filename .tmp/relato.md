@@ -1,18 +1,35 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: hugo
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- src/hooks/auth/useReauthentication.ts: `confirmReauth` deixou de devolver `boolean` e passa a devolver
+  `ReauthOutcome` = `{ ok, motivo, mensagem }`, com o motivo classificado em `senha_incorreta`,
+  `conta_bloqueada`, `indisponivel` e `rede`. `reauthenticate` agora também classifica o motivo em
+  `ReauthResult.motivo`. A falha do callback (ação) deixou de retornar `false`: a reautenticação já
+  ocorreu, então o diálogo fecha com `ok: true` e o erro da ação vira um único toast — nunca mais
+  'Senha incorreta' no campo. Fonte única das mensagens pt-BR no hook (`MENSAGENS`), sem toast
+  duplicado na falha de reautenticação (o campo do diálogo mostra a mensagem).
+- src/components/auth/ReauthDialog.tsx: consumidor do contrato mudado (o cartão cita o
+  `handleConfirm` que gravava 'Senha incorreta' fixo). `onConfirm` passa a ser
+  `(password) => Promise<ReauthOutcome>` e o campo mostra `outcome.mensagem` (só cai no fallback
+  'Senha incorreta' se a mensagem vier vazia). Sem essa atualização o contrato ficaria quebrado de um
+  lado (TS) e o objeto seria sempre truthy, reintroduzindo o bug.
+- src/hooks/__tests__/useReauthentication.test.tsx: cobrem os 4 motivos (`senha_incorreta`,
+  `conta_bloqueada`, `indisponivel`, `rede`), o sucesso e a falha da AÇÃO (ok + toast único).
+- src/components/auth/__tests__/ReauthDialog.motivo.test.tsx: prova que o campo do diálogo mostra a
+  mensagem do bloqueio/indisponibilidade, limpa no sucesso e só mostra 'Senha incorreta' quando é isso.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes (hook base): `npx vitest run src/hooks/__tests__/useReauthentication.test.tsx` →
+  `Test Files 1 failed (1); Tests 8 failed | 6 passed (14)`
+- vermelho antes (diálogo base): `npx vitest run src/components/auth/__tests__/ReauthDialog.motivo.test.tsx`
+  → `Test Files 1 failed (1); Tests 3 failed | 1 passed (4)`
+- verde depois: `npx vitest run src/hooks/__tests__/useReauthentication.test.tsx src/components/auth/__tests__/ReauthDialog.motivo.test.tsx`
+  → `Test Files 2 passed (2); Tests 18 passed (18)`
+- verificação: `zapp-verify . --rapido` → `VERIFY: VERDE SEM BANCO` (OK db_guard/tipos/lint/migrations)
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- ReauthDialog.tsx não está na lista de arquivos do cartão: toquei só o mínimo (tipo da prop e uma
+  linha do `handleConfirm`) porque o cartão manda mudar `confirmReauth` para `{ok, motivo}` e o
+  diálogo é o único consumidor; sem isso o cartão não compila nem passa. Nada mais foi alterado ali.
+- Não mexi em SecuritySettingsPanel: ele só repassa `confirmReauth` como `onConfirm`, sem tratar o retorno.
+- Sem dependência nova, sem migration, sem export/import de dados.
