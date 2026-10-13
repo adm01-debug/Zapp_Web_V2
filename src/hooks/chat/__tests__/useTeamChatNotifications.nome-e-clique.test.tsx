@@ -11,7 +11,7 @@ const h = vi.hoisted(() => ({
   profile: { id: 'eu' } as { id: string } | null,
   handler: null as ((payload: unknown) => unknown) | null,
   membership: [{ id: 'm1', is_muted: false }],
-  fromArgs: [] as unknown[],
+  fromArgs: [] as unknown[][],
   rpc: vi.fn(),
   show: vi.fn(),
   navigate: vi.fn(),
