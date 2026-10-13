@@ -6,8 +6,10 @@
 > e D14. Todo cartão de interface do plano aponta para aqui. Enquanto o plano não estiver
 > integrado, a cópia lida é `~/hermes-workspaces/.assets/tarefas/PLANO_TAREFAS_NIVEL_DESIGN_200_ETAPAS_2026-10-11.md`.
 > Escrito em 11/10/2026 pelo **worker (design / designer)**. Idioma pt-BR. Números de contraste
-> **medidos** pelo script `.tmp/medir-contraste.mjs` (lê os tokens reais de `src/styles/tokens.css`),
-> não estimados.
+> **calculados** pela fórmula WCAG 2.1 (luminância relativa sRGB) com os valores dos tokens reais de
+> `src/styles/tokens.css`; o **fundo** de cada par está dito na tabela 1.4 ("tinta /15" = alfa 15 %
+> **composta sobre `--card`**, R = 0,15·tinta + 0,85·card). Qualquer um refaz os números; o
+> contrato do repo com a mesma fórmula é `tests/contracts/contraste-aa-componentes.contract.test.ts`.
 >
 > Referências: as cinco imagens de referência, em `~/hermes-workspaces/.assets/tarefas/01.png` a
 > `05.png` — 01 Lista · 02 Agenda · 03 Quadro com painel · 04 Modal "Nova tarefa" · 05 Quadro
@@ -56,9 +58,9 @@ Sem selo de canal ou de origem.
 | Informativo (só preenchimento) | `--info` / `--info-foreground` | `210 80% 55%` → `213 94% 62%` |
 | Prioridade — redutor | `--priority-high` (vermelho), `--priority-medium` (âmbar), `--priority-low` (azul-cinza) | `0 84% 60%` / `38 92% 50%` / `210 25% 48%` → `0 90% 60%` / `38 100% 58%` / `210 35% 60%` |
 | Estado | `--status-open` (azul), `--status-pending` (âmbar), `--status-waiting` (azul), `--status-resolved` (verde) | `221 83% 53%` / `45 90% 50%` / `210 80% 55%` / `160 70% 42%` → `221 83% 53%` / `42 100% 58%` / `210 95% 62%` / `155 80% 50%` |
-| Tile do KPI | `--kpi-tile-blue\|green\|purple\|yellow` (+ `*-fg`) | ver 1.2 |
+| Tile do KPI | `--kpi-tile-blue\|green\|purple\|yellow` (+ `*-fg`). O módulo de Tarefas adota azul/âmbar/verde; Atrasadas usa a tinta `destructive/15` + `destructive-text` e o neutro `--muted` + `--muted-foreground` (4.2) | ver 1.2 e 4.2 |
 | Raio | `--radius-xs` 4 · `--radius-sm` 6 · `--radius-md` 8 · `--radius-lg` 12 · `--radius-xl` 16 · `--radius-2xl` 24 · `--radius-full` | pílula = `--radius-full`; card/coluna = `--radius` (14 px); tile = `--radius-xl` (16 px) |
-| Sombra | `--elev-1` (card) · `--elev-2` (hover) · `--elev-3` (cartão arrastado) · `--shadow-lg` (overlay) | — |
+| Sombra | `--elev-1` (card) · `--elev-2` (hover) · `--elev-3` (cartão arrastado) · `--elev-5` (overlay do modal, seção 11) · `--shadow-lg` | — |
 | Tempo | `--animation-fast` 150 ms · `--animation-normal` 250 ms · `--easing-smooth` / `--easing-spring` | — |
 | Fonte | `--font-sans` (texto) · `--font-display` (título de módulo e do modal) · `--font-mono` (contador/atalho) | — |
 
@@ -71,14 +73,20 @@ Sem selo de canal ou de origem.
    `--warning-text` e `--primary-text`, que só moveram L). Valores propostos e medidos:
    azul `221 83% 35%` (**7,81:1**) · verde `142 76% 27%` (**5,12:1**) · roxo `258 90% 42%`
    (**8,09:1**) · âmbar `38 92% 30%` (**4,89:1**). O `.dark` continua com 72/55/72/62 %.
+   **Quais tiles o módulo de Tarefas usa (4.2):** azul (Fazendo), âmbar (Para hoje) e verde
+   (Concluídas) — os três `*-fg` acima. Atrasadas usa a **tinta `destructive/15` + `destructive-text`**
+   (sem token `kpi-tile` vermelho) e Tempo médio usa `--muted` + `--muted-foreground`. O roxo fica
+   no inventário porque `ContactKpiCard` (módulo Contatos) compartilha o mesmo token.
 2. **`--priority-low` como texto reprova no claro (4,45:1).** A pílula "Baixa" usa o token como
    texto sobre a própria tinta; falta o par de texto. Proposta: no claro, `--priority-low` desce de
    L 48 % para **L 42 %** (mesma matiz/saturação) → **4,62:1**; no escuro fica L 60 % → **4,75:1**.
 3. **Não existem** `--priority-low-text`, `--kpi-tile-*-text` nem par de texto para `--info`. Não
    criar: `--info` entra só como preenchimento (com `--info-foreground`) e prioridade usa os pares
    que já existem (`--warning-text`, `--destructive-text`, `--primary-text`, `--muted-foreground`).
-4. **Alguns utilitários `bg-kpi-*` não cobrem os ícones**; o tile usa `bg-kpi-blue` + `text-kpi-blue-fg`
-   (com o override do item 1). Sem token de gradiente novo.
+4. **Os tiles coloridos** usam os utilitários reais do repo — `bg-kpi-blue|yellow|green` com o par
+   `text-kpi-blue-fg|yellow-fg|green-fg` (com o override do item 1); Atrasadas usa `bg-destructive/15`
+   + `text-destructive-text` e o neutro `bg-muted` + `text-muted-foreground`. Sem utilitário nem
+   gradiente novo.
 
 ### 1.3 Utilitário × token (para não escrever literal)
 
@@ -90,9 +98,11 @@ já existe em `tailwind.config.ts`) · `--icon-sm` 16 px · `--icon-md` 20 px ·
 classe Tailwind no `tailwind.config.ts`; quando usadas (avatar, seção 7.4) entram como
 `hsl(var(--chart-N))` num `style`/CSS var — nunca como `bg-chart-N`.
 
-### 1.4 Contraste medido — os pares que a especificação adota (23 pares, 0 falhas)
+### 1.4 Contraste calculado — os pares que a especificação adota (24 pares, 0 falhas)
 
-Saída de `node .tmp/medir-contraste.mjs` (tabela B). "Tinta /15" = cor do token a 15 % sobre o card.
+Números pela fórmula WCAG 2.1 (luminância relativa sRGB) com os tokens reais de `src/styles/tokens.css`;
+limiar 4,5:1 para texto e 3:1 para forma/ícone. "Tinta /15" = cor do token a 15 % de alfa **composta
+sobre `--card`** (R = 0,15·tinta + 0,85·card). O fundo adotado é o card, exceto quando o par diz outro.
 
 ```
 GRUPO                                     PAR                                                                   MIN  CLARO      ESCURO
@@ -100,6 +110,7 @@ KPI tile (ícone 20px)                     blue: L35% claro / L72% escuro sobre 
 KPI tile (ícone 20px)                     green: L27% claro / L55% escuro sobre tinta /13                        3    5.12 OK    8.48 OK
 KPI tile (ícone 20px)                     purple: L42% claro / L72% escuro sobre tinta /13                       3    8.09 OK    4.88 OK
 KPI tile (ícone 20px)                     yellow: L30% claro / L62% escuro sobre tinta /13                       3    4.89 OK    7.86 OK
+KPI tile (ícone 20px)                     destructive: tinta /15 + texto (Atrasadas)                        3    5.63 OK    4.93 OK
 Pílula (tinta /15 + par de texto)         Alta prioridade — contorno e texto (vermelho)                          4.5  6.86 OK    6.01 OK
 Pílula (tinta /15 + par de texto)         Urgente — tinta vermelha /15 + texto                                   4.5  5.63 OK    4.93 OK
 Pílula (tinta /15 + par de texto)         Média — tinta âmbar /15 + texto (D12)                                  4.5  4.82 OK    7.29 OK
@@ -145,13 +156,13 @@ Lucide, `strokeWidth 2`, `currentColor` (herdam a cor do texto ao lado). Tamanho
 
 | Elemento | Ícone | Tamanho | Cor |
 |---|---|---|---|
-| KPI Atrasadas | `AlertTriangle` | 20 | par do tile vermelho |
-| KPI Para hoje | `CalendarDays` | 20 | par do tile âmbar |
-| KPI Fazendo (anel) | `Loader` no centro do anel | 16 | `--primary-text` (claro) / `--primary-text` |
-| KPI Concluídas | `CheckCircle2` | 20 | par do tile verde |
+| KPI Atrasadas | `AlertTriangle` | 20 | `--destructive-text` (sobre a tinta `destructive/15`, 4.2) |
+| KPI Para hoje | `CalendarDays` | 20 | `--kpi-tile-yellow-fg` (par do tile âmbar) |
+| KPI Fazendo (anel) | `Loader` no centro do anel | 16 | `--kpi-tile-blue-fg` (par do tile azul) |
+| KPI Concluídas | `CheckCircle2` | 20 | `--kpi-tile-green-fg` (par do tile verde) |
 | KPI Tempo médio | `Timer` | 20 | `--muted-foreground` |
-| Subtítulo de KPI (saudável) | `Info` | 12 | `--muted-foreground` |
-| Limite atingido | `AlertCircle` | 12 | `--destructive-text` |
+| Subtítulo de KPI (saudável) | `Info` | 16 | `--muted-foreground` |
+| Limite atingido | `AlertCircle` | 16 | `--destructive-text` |
 | Seletor de modos | `List` · `Columns` · `Calendar` | 16 | ativo `--primary-foreground`; inativo `--muted-foreground` |
 | Busca | `Search` · limpar `X` | 16 | `--muted-foreground` |
 | Filtros | `Filter` · chevron `ChevronDown` | 16 | `--foreground` |
@@ -166,7 +177,7 @@ Lucide, `strokeWidth 2`, `currentColor` (herdam a cor do texto ao lado). Tamanho
 | Célula Contato | `Avatar` | 24 | iniciais sobre token determinístico (seção 4.3) |
 | Menu da linha | `MoreVertical` | 16 | `--muted-foreground` |
 | Coluna do Quadro | `Info` (política) · recolher `ChevronsLeftRight` | 16 | `--muted-foreground` |
-| Card Atrasada | `AlertTriangle` | 12 | `--destructive-text` |
+| Card Atrasada | `AlertTriangle` | 16 | `--destructive-text` |
 | Card Aguardando | ponto de 8 px | — | `--warning` |
 | Card em Fazendo | alça `GripVertical` | 16 | `--muted-foreground` |
 | Agenda — atrasadas | `AlertTriangle` | 20 | `--destructive-text` |
@@ -184,7 +195,8 @@ Lucide, `strokeWidth 2`, `currentColor` (herdam a cor do texto ao lado). Tamanho
 | Modal — confirmado | `Check` | 16 | `--success` |
 
 **Anel de progresso do KPI Fazendo (19):** SVG de 44 px (mesmo diâmetro do tile), traço de 4 px,
-`stroke-linecap="round"`, trilha `--muted`, arco `--primary` (cheio: `--destructive-text`),
+`stroke-linecap="round"`, trilha `--muted`, arco na cor do tile (`--kpi-tile-blue-fg`; cheio:
+`--destructive-text`),
 `aria-hidden` (o número é que narra), `transform-origin: center` e 250 ms (`--animation-normal`).
 
 ---
@@ -245,11 +257,11 @@ Grade: 5 colunas ≥ 1280 px · 3 ≥ 768 px · 2 no celular (26 do plano).
 
 | # | Rótulo | Ícone | Tile | Valor | Subtítulo por estado |
 |---|---|---|---|---|---|
-| 016/017 | Atrasadas | `AlertTriangle` | vermelho (`destructive/15` + `destructive-text`) | nº | `> 0` → "Requer atenção" (`--destructive-text`); `= 0` → "Tudo em dia" (`--muted-foreground`), tile neutro |
-| 018 | Para hoje | `CalendarDays` | âmbar (`warning/15` + `warning-text`) | nº | `> 0` → "Vencem hoje"; `= 0` → "Nada vence hoje" |
-| 019 | Fazendo | anel de 44 px + `Loader` 16 | azul (`primary/15` + `primary-text`) | "n/3" | `< 3` → "Em andamento"; `= 3` → **"Limite atingido"** em `--destructive-text` e anel em `--destructive-text` |
-| 020 | Concluídas · 7 dias | `CheckCircle2` | verde (`success/15` + `success`) | nº | "Últimos 7 dias" |
-| 021/022 | Tempo médio | `Timer` | neutro (`--muted` + `--muted-foreground`) | "1,4 dias" (`text-kpi-value`; "1 dia" no singular; "—" sem dados) | "Da criação à conclusão" (**D13** — métrica `created_at` → `completed_at`, 1 casa decimal pt-BR) |
+| 016/017 | Atrasadas | `AlertTriangle` | vermelho (`bg-destructive/15` + `text-destructive-text`) | nº | `> 0` → "Requer atenção" (`--destructive-text`); `= 0` → "Tudo em dia" (`--muted-foreground`), tile neutro |
+| 018 | Para hoje | `CalendarDays` | âmbar (`bg-kpi-yellow` + `text-kpi-yellow-fg`) | nº | `> 0` → "Vencem hoje"; `= 0` → "Nada vence hoje" |
+| 019 | Fazendo | anel de 44 px + `Loader` 16 | azul (`bg-kpi-blue` + `text-kpi-blue-fg`) | "n/3" | `< 3` → "Em andamento"; `= 3` → **"Limite atingido"** em `--destructive-text` e anel em `--destructive-text` |
+| 020 | Concluídas · 7 dias | `CheckCircle2` | verde (`bg-kpi-green` + `text-kpi-green-fg`) | nº | "Últimos 7 dias" |
+| 021/022 | Tempo médio | `Timer` | neutro (`bg-muted` + `text-muted-foreground`) | "1,4 dias" (`text-kpi-value`; "1 dia" no singular; "—" sem dados) | "Da criação à conclusão" (**D13** — métrica `created_at` → `completed_at`, 1 casa decimal pt-BR) |
 
 **Estados do card:** repouso · hover (`--elev-2`, borda `border-border`) · foco (`ring-2`) ·
 clicado (`--elev-1`, `scale-[0.99]`, `motion-safe`). Atrasadas e Para hoje são **clicáveis e
@@ -323,8 +335,8 @@ Uma função pura e testada, com fuso local, usada nos **três** modos:
 
 | Situação | Formato | Exemplo |
 |---|---|---|
-| Prazo/lembrete com hora | `[Ontem\|Hoje\|Amanhã], HH:mm` ou `d MMM, HH:mm` | "Ontem, 17:00" · "13 out., 15:00" |
-| Concluída | só o dia | "Hoje" · "Ontem" · "09 out." |
+| Prazo/lembrete com hora | `[Ontem\|Hoje\|Amanhã], HH:mm` ou `dd MMM, HH:mm` (**dia sempre com 2 dígitos**) | "Ontem, 17:00" · "13 out., 15:00" |
+| Concluída | só o dia (`dd MMM`) | "Hoje" · "Ontem" · "09 out." |
 | Campo do painel / modal | dia + hora separados | "Hoje, 11/10" e "18:00" |
 
 **Proibido** o formato "Seg, 09/09, 14:20" da imagem 04 (incoerência 6). Tooltip sempre com a data
@@ -496,7 +508,7 @@ linha — ruído). A mesma tarefa pode estar nas duas seções quando tem prazo 
   **Prazo** e **Lembrete** com `DateLabel`; descrição de 3 linhas; botão "Abrir tarefa".
 - **Sem seleção:** "Selecione uma tarefa para ver o resumo" (`--muted-foreground`) e o foco inicial
   na primeira linha. Clique/teclado troca a seleção **sem** abrir o painel lateral; "Abrir tarefa"
-  abre (121). Breadcrumb opcional: `Um quadrado de 8px da cor do estado` — não usar.
+  abre (121).
 
 ---
 
@@ -528,8 +540,8 @@ Conteúdo, de cima para baixo:
 6. **Validações** (138): lembrete depois do prazo → `--destructive-text`; lembrete no passado ou
    faltando < 30 min → `--warning-text`; antes do prazo → "Agendado" + `Check` em `--success`.
 7. **Ações do lembrete** (139): "✓ Agendado · Adiar ▾ · Remover" (15 min, 1 h, Amanhã 9h).
-8. **Descrição** (140): `textarea` redimensionável com contador (`text-2xs`) e "Criada em 9 out.
-   2026" (`text-2xs`, `--muted-foreground`).
+8. **Descrição** (140): `textarea` redimensionável com contador (`text-2xs`) e "Criada em 09 out.
+   2026" (`text-2xs`, `--muted-foreground`) — `dd MMM` da 6.3.
 9. **Rodapé** (141–142): ponto de 8 px `--warning` + "Alterações não salvas"
    (`--warning-text`) ou "Tudo salvo" (`--success`) + dica "Ctrl + Enter para salvar"; botões
    **"Concluir"** (contorno `--success`, texto `--success`), **"Salvar alterações"** (primary cheio,
@@ -607,11 +619,11 @@ revoga** nada disto:
 
 ## 14. Como conferir cada desenho (o que o portão deve medir)
 
-1. **Contraste:** `node .tmp/medir-contraste.mjs` (tabela B, 23 pares, 0 falhas; o script é
-   temporário, não versionado — os números ficam aqui) + o contrato do repo
-   `tests/contracts/contraste-aa-componentes.contract.test.ts` e o portão
-   `tests/contracts/a11y-contraste-gate.contract.test.ts`, nos dois temas. O que a tabela A mostra
-   reprovando não pode reaparecer no código.
+1. **Contraste:** só contratos do repositório — `tests/contracts/contraste-aa-componentes.contract.test.ts`
+   (mesma fórmula WCAG 2.1 da 1.4; o fundo de cada par é a tinta /15 composta sobre `--card`, como
+   está dito lá) e o portão `tests/contracts/a11y-contraste-gate.contract.test.ts` (bloqueia
+   `color-contrast` serious/critical do axe), nos dois temas. Nenhum número desta seção depende de
+   script fora do repositório. O que a tabela A mostra reprovando não pode reaparecer no código.
 2. **Medidas:** capturas em 360, 768 e 1280 px, claro e escuro (captura de tela é do dono do cartão
    que a gerar; nunca versionada junto com o defeito).
 3. **Vocabulário:** nenhum "Alarme" visível ao usuário — só "Lembrete" e "Prazo" (bloco I do plano).
