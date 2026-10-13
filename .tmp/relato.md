@@ -1,27 +1,61 @@
-Especialista: workertestes
+Especialista: Íris (area-front-componentes)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## O que mudou e por quê
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
+Cartão-filho da ação em massa de segmentos (TL-135d): o lote devolvia só um "x de y" e não
+dizia QUAIS itens ficaram de fora. Agora a tela da biblioteca mostra o veredito item a item.
 
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+- src/components/talkx/TalkXSegments.tsx:
+  - coluna de caixas de seleção nas linhas + "Selecionar todos os segmentos da página" no
+    cabeçalho (só o que está visível: filtro + página; o que já estava escolhido em outra
+    página continua escolhido). Clicar na caixa não abre o painel lateral do segmento.
+  - barra de ações em massa (reusa o `TalkXBulkBar` do kit, o mesmo dos contatos): contagem,
+    Ativar / Desativar / Arquivar, campo de tag + Aplicar tag, e "Limpar seleção".
+  - painel de resultado "Resultado da ação em massa" (`role="status"`, `aria-live="polite"`,
+    fechável): quantos itens foram aplicados e quantos NÃO foram, e a lista dos que não foram,
+    cada um pelo nome com o motivo que o servidor devolveu. Item barrado pela guarda de uso
+    (código P0001, segmento em campanha scheduled/sending/paused) aparece como "Não aplicável"
+    e NUNCA entra na contagem de aplicados; qualquer outro código aparece como "Falhou".
+  - depois do lote, só os itens que falharam seguem marcados (os aplicados saem da seleção):
+    dá para conferir e refazer sem reselecionar o lote inteiro.
+- src/components/talkx/__tests__/TalkXSegments.feedbackMassa.test.tsx: 3 casos novos.
+
+Não há promessa de sucesso para item bloqueado: a contagem de aplicados é
+`results.filter(r => r.succeeded).length`, e a lista de falhas é o complemento — vazio bloqueado
+não pode virar sucesso porque vem do servidor com `succeeded: false`.
+
+Estados da tela: erro/carregando/vazio da tabela seguem no `TalkXQueryBoundary` intocado; a
+barra de ações só existe com 1+ selecionado (o `TalkXBulkBar` devolve `null` em count 0) e o
+painel de resultado só depois de um lote — nada aparece "0 de 0".
+
+Dependência: a RPC guardada e o veredito por segmento vêm do cartão pai (t_05c51929,
+`feat(talkx): seleção e ação em massa de segmentos pela RPC guardada`). Como a base
+dia/2026-10-13 ainda não tinha essa branch integrada, trouxe o commit do pai por
+`git cherry-pick 040417a370` (commit accdd09d47) antes de escrever a tela — sem ele a tela não
+compila (`runBulkAction`/`TalkXSegmentBulkResult` não existem na base).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+
+- vermelho antes: `npx vitest run src/components/talkx/__tests__/TalkXSegments.feedbackMassa.test.tsx`
+  → `Tests 3 failed (3)`, `Unable to find a label with the text of: Selecionar VIP` (a tela ainda
+  não tinha seleção nem painel de resultado).
+- verde depois: mesmo comando → `Test Files 1 passed (1); Tests 3 passed (3)`.
+  - caso 1 (parcial): 2 selecionados, 1 aplicado e 1 bloqueado (P0001, campanha em uso) → painel
+    com "1 aplicado" e "1 não aplicado", o item barrado nomeado com "Não aplicável" e o motivo,
+    o item aplicado fora da lista de falhas, e só o barrado ainda marcado;
+  - caso 2 (tudo aplicado): "2 aplicados", nenhuma linha de falha, seleção zerada;
+  - caso 3: "Selecionar todos" marca a página e a barra mostra "3 selecionadas".
+  O teste renderiza o componente REAL com o hook REAL (`useTalkXSegments`), só a rede mockada —
+  quem calcula o resumo é o mesmo código que roda em produção.
+- regressão: `npx vitest run src/components/talkx src/hooks/integrations`
+  → `Test Files 154 passed (154); Tests 1370 passed | 5 expected fail (1375)`.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+
+- Alternância lista/grade e resultado de viewMode: é do cartão irmão (t_f0f3cbc2/t_6e8cb732);
+  não toquei em viewMode. O filho t_6e8cb732 (workertestes) fecha a prova de testes da fatia.
+- Wording do kit compartilhado: `TalkXBulkBar` escreve "N selecionada(s)" (feminino), que fica
+  estranho para segmento ("3 selecionadas"). É texto do componente do kit usado também pelos
+  contatos; corrigir ali sai do meu escopo — registrado em kanban_comment.
+
+Concluí o cartão.
