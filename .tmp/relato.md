@@ -1,27 +1,22 @@
-Especialista: workertestes
+Especialista: Íris (area-front-componentes)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## O que mudou e por quê
+Trouxe para a base atual (dia/2026-10-13) a entrega do branch anterior, via `git cherry-pick -x 9aada369bd` (mesmo autor/conteúdo), com UM conflito resolvido à mão:
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+- MultiplixView.tsx — o cherry-pick conflitou porque a base de hoje já reestruturou a tela no grid de 3 regiões (01 Público / 02 Configurar / 03 Prévia). Mantive a estrutura NOVA (lado HEAD) e reapliquei só o pedaço que o commit antigo trazia: o aviso `multiplix-empty-hint` ("Escolha os filtros e clique em Buscar para ver o público.") antes da primeira busca, dentro da região 01, depois do bloco de filtros.
+- Demais arquivos entraram do cherry-pick sem conflito:
+  - catalogShared.tsx — CatalogKpiStrip: só os 3 KPIs com filtro real (Em estoque, Em destaque, Novidades) ficam `<button>`; os 3 informativos (Total, Categorias, Fornecedores) viram `<div>`, sem clique falso. Cores dos 6 tiles passam a variar por tipo (não 3 `blue` iguais).
+  - CallKpiCard.tsx / CallsKpiGrid.tsx — prop `alerta`: "Perdidas" ganha acento de atenção (`border-destructive/50` + faixa `tel-kpi-accent`), sem mudar o teto/escala dos outros KPIs.
+  - TelefoniaView.tsx — "Fazer uma ligação" no histórico vazio agora abre/foca o discador (`ladoRef` + `focarDiscador`), em vez de só chamar `limpar()`.
+  - MultiplixMonitor.tsx e ExternalProductManagement.tsx — `animate-pulse` passa a `motion-safe:animate-pulse`.
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes (componentes restaurados da base HEAD~1, testes da entrega mantidos):
+  `npx vitest run <6 arquivos>` → `Test Files 6 failed (6); Tests 8 failed | 149 passed (157)`
+- verde depois (código atual):
+  `npx vitest run src/components/calls/__tests__/CallKpiCard.alerta.test.tsx src/components/calls/__tests__/TelefoniaView.painel.test.tsx src/components/catalog/__tests__/ExternalProductManagement.test.tsx src/components/catalog/__tests__/catalogShared.test.tsx src/components/multiplix/__tests__/MultiplixMonitor.estados.test.tsx src/components/multiplix/__tests__/MultiplixView.painel01.test.tsx`
+  → `Test Files 6 passed (6); Tests 157 passed (157)`
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não alterei nada de banco, Edge ou hook: o cartão é da minha área (telas/componentes) e o defeito mora só na UI.
+- Nenhuma regra a mais que o título/entrega original pedia; o diff (13 arquivos) é o mesmo do commit aprovado na revisão anterior.
