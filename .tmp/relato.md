@@ -1,18 +1,18 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: Íris (area-front-componentes)
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- `src/components/connections/ConnectionsView.tsx`: `handleSyncHistory` passou a tratar a recusa do provedor — quando a ação `evolution-sync` responde `notSupported` (ou `success === false`) mostra o toast "Histórico não suportado" com a `message` e marca `historyNotSupported`; antes caía no toast de sucesso "Sincronização concluída! 0 mensagens". Novo `handleHealthCheck` usa a ação JÁ existente `connection-health-check` (staff) e mantém `checkingHealth` por id. Os dois estados são repassados ao cartão.
+- `src/components/connections/ConnectionCard.tsx`: mostra "Último check há X" (`formatDistanceToNow` com locale ptBR) quando `last_health_check` existe; novo item "Checar agora" no menu (só `isSupervisor`, desabilitado com spinner enquanto `checkingHealth === id`) que chama `onHealthCheck`; "Sincronizar Histórico" some quando `historyNotSupported`.
+- `src/components/monitoring/MonitoringHealthLogs.tsx`: `statusCfg` ganhou `timeout` (Tempo esgotado) e `no_credentials` (Sem credencial), com rótulo pt-BR no badge no lugar do status cru; o filtro "Erro" e o contador `✗` passam a agrupar os dois; as cores do mapa e do tempo de resposta migraram para tokens do sistema (`success`/`warning`/`destructive`), sem `emerald-*`/`amber-*`.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes (fontes recolocadas na base `dia/2026-10-13`, testes novos mantidos): `npx vitest run <os 3 testes>` → `Test Files 3 failed (3); Tests 10 failed | 6 passed (16)`; o erro do monitor era `expected '<div …text-emerald-500…' not to match /emerald-\d/` e os cartões na base não renderizavam "Checar agora"/"Último check há X".
+- verde depois (mesmos 3 testes, fontes restauradas): `npx vitest run src/components/monitoring/__tests__/MonitoringHealthLogs.status.test.tsx src/components/connections/__tests__/ConnectionCard.saude.test.tsx src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx` → `Test Files 3 passed (3); Tests 16 passed (16)`, 0 falhas, 0 pulados.
+- regressão na vizinhança: `npx vitest run src/components/connections/__tests__ src/components/monitoring/__tests__` → `Test Files 16 passed (16); Tests 79 passed (79)`.
+
+Os testes chamam os componentes reais (o cartão e a view não são substituídos por mock): o de view abre o menu real do `ConnectionCard` e clica em "Sincronizar Histórico"/"Checar agora", e confere o payload de `functions.invoke`; o de cartão afirma o texto "Último check há 5 minutos", a ausência do item em GO e a chamada de `onHealthCheck`.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não traduzi o rótulo "Retry" nem escondi o `instance_id` cru do cartão (apontado no comentário PD-26/t_53fc1ddb): não está no O QUE FAZER deste cartão.
+- O "provedor é GO" é detectado pela RESPOSTA real da ação (`notSupported`), porque o front não conhece o flavor do servidor; o item some da tela logo após a primeira recusa (esconder é derivado do aviso, como o cartão pede).
+- Estados vazio/carregando/erro da tela de Conexões não mudaram; o health check por conexão reaproveita a ação existente e a atualização vem do realtime de `whatsapp_connections`.
