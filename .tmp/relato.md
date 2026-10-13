@@ -21,4 +21,8 @@ Especialista: Hugo (area-front-hooks)
 - Não toquei nas telas de leitura War Room, Equipe e Conquistas: elas usam o hook só para ler e continuam iguais; a única alteração visual foi tirar do widget de conquistas os botões de demo, que só existiam para disparar escrita.
 - Não alterei o `.order('earned_at').limit(20)` do `achievementsQuery` (já existia; fora do título).
 
+## Avisos do juiz automático (respondidos)
+- Teste existente removido (`src/hooks/gamification/__tests__/mutations.test.tsx`): o cartão manda remover as mutações de cliente, e esse arquivo era o teste dessas mutações; foi removido junto com o código, como o cartão pede. A cobertura não caiu: entrou `src/hooks/gamification/__tests__/gamificacaoSemEscritaNoCliente.test.ts` (contrato que barra a volta da escrita) e um caso negativo em `src/hooks/__tests__/useAgentGamification.test.tsx`.
+- Arquivos além da lista literal: `src/components/gamification/GamificationProvider.tsx` e `src/components/gamification/DemoAchievements.tsx` são consumidores diretos do símbolo removido (o provider só existia para chamar as mutações e não era montado em tela alguma; o widget de conquistas usava o provider) — sem tratá-los o projeto não compila. `src/hooks/gamification/index.ts` e `src/hooks/gamification/useAgentGamification.ts` são o próprio ponto da remoção (barrel e hook) e o teste `src/hooks/__tests__/useAgentGamification.test.tsx` é o teste desse hook. A migration `supabase/migrations/20261012233536_gamification_revoke_client_rpcs.sql` veio do cartão pai via `git cherry-pick -x`, como manda a seção DEPENDÊNCIA.
+
 Concluí.
