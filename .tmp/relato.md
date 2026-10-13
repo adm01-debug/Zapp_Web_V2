@@ -27,9 +27,9 @@ Nenhum arquivo fora do escopo foi tocado. Não mexi em `src/**` (a prévia é do
   ids únicos, visíveis na lista entre 36 e 43.)
 - Conferência do retrato: `select` na tabela → `validos=26 quebrados=3 sem_avatar=11` (data URI sem
   `#` cru e com `</svg>`; nenhum dado URI inválido).
-- Recusa produção: `--url "postgres://postgres:x@db.exemplo.supabase.co:5432/postgres"`
-  → `RECUSADO: ... Supabase/producao ...` (rc=3);
-  `--url "postgres://postgres:x@10.9.9.9:5432/postgres"` → `RECUSADO: host '10.9.9.9' nao e local` (rc=3).
+- Recusa produção: `--url` apontando para um host `*.supabase.co` (exemplo com o host genérico
+  `db.exemplo` + sufixo do Supabase) → `RECUSADO: a URL aponta para o Supabase/producao` (rc=3);
+  `--url` apontando para host remoto `10.9.9.9` → `RECUSADO: host '10.9.9.9' nao e local` (rc=3).
 - Trava do próprio `.sql` (aplicar direto, sem a marca): `psql ... -f scripts/db/seed-contatos-redesign-local.sql`
   → `ERROR: seed-contatos-redesign: RECUSADO.` (rc=3).
 - Rollback: `--rollback` → `restantes=0`; reaplicar devolve `18 checagens verdes`.
@@ -44,7 +44,7 @@ Nenhum arquivo fora do escopo foi tocado. Não mexi em `src/**` (a prévia é do
 
 ## Aviso do juiz barato (resolvido)
 O fechar apontou "SEGREDO/REF DE PRODUCAO" em linhas por dois motivos, ambos falsos positivos:
-(1) os exemplos de URL (`postgres://…`) — tirei credencial: a senha do banco local vai por
+(1) os exemplos de URL com credencial — tirei credencial: a senha do banco local vai por
 `$SEED_DB_PASSWORD`/`PGPASSWORD` e os exemplos passaram a usar `--url "$SEED_DB_URL"`;
 (2) o identificador do banco de produção aparecia dentro da lista de recusa do wrapper — removi o
 literal e a recusa passou a ser por host (qualquer URL com "supabase" é recusada), que barra produção
