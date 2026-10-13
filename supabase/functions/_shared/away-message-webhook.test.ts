@@ -24,10 +24,10 @@ import {
   awayWindowIndex,
   handleIncomingMessage,
   resetOptOutKeywordCache,
-} from "../evolution-webhook-messages.ts";
-import { invalidateConnectionCache } from "../evolution-helpers.ts";
-import { translateGoPayload } from "../evolution-go-adapter.ts";
-import type { EvolutionDbClient } from "../evolution-types.ts";
+} from "./evolution-webhook-messages.ts";
+import { invalidateConnectionCache } from "./evolution-helpers.ts";
+import { translateGoPayload } from "./evolution-go-adapter.ts";
+import type { EvolutionDbClient } from "./evolution-types.ts";
 
 type Chamada = {
   tipo: "rpc" | "insert" | "update" | "upsert" | "select";

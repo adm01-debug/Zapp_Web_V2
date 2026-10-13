@@ -40,9 +40,9 @@ Especialista: edgar
     recebida (há `try` externo registrando o motivo).
   - Chamada no fim do bloco de mensagem nova: `if (!optOutKeyword) sendAwayMessageIfNeeded(...)` — não responde
     ausência a quem acabou de pedir para sair, nem quando há atendente (checado no helper).
-- `supabase/functions/_shared/__tests__/away-message-webhook.test.ts` (novo; fica junto do irmão
-  `talkx-webhook-optout.test.ts`, a convenção de testes desta pasta): 9 testes pelo fluxo REAL
-  (`handleIncomingMessage`), não chamando o helper isolado.
+- `supabase/functions/_shared/away-message-webhook.test.ts` (novo; caminho da lista "ARQUIVOS QUE PODE TOCAR" —
+  `supabase/functions/_shared/*.test.ts`): 9 testes pelo fluxo REAL (`handleIncomingMessage`), não chamando o helper
+  isolado.
 
 ## Cooldown — o que um cartão de banco precisaria
 A trilha de `messages` não tem coluna de controle de ausência, então usei o que ela já permite: `client_message_id`
@@ -55,12 +55,12 @@ coluna, o comportamento é o do código.
 ## Prova
 - Vermelho antes (produção na BASE, só o teste novo presente):
   `git stash push -- supabase/functions/_shared/evolution-webhook-messages.ts` +
-  `deno test --allow-env --allow-net --allow-read --no-check _shared/__tests__/away-message-webhook.test.ts`
+  `deno test --allow-env --allow-net --allow-read --no-check _shared/away-message-webhook.test.ts`
   → `FAILED | 0 passed | 1 failed (20ms)` (o teste importa `sendAwayMessageIfNeeded`/`awayClientMessageId`, que não
   existem na base: o módulo não carrega — o comportamento testado não existe sem a mudança).
 - Verde depois (mesmo arquivo de teste):
-  `deno test --allow-env --allow-net --allow-read --no-check _shared/__tests__/away-message-webhook.test.ts`
-  → `ok | 9 passed | 0 failed (65ms)`.
+  `deno test --allow-env --allow-net --allow-read --no-check _shared/away-message-webhook.test.ts`
+  → `ok | 9 passed | 0 failed (43ms)`.
 - Suíte inteira da pasta (sem regressão):
   `deno test --allow-env --allow-net --allow-read --no-check _shared/__tests__/`
   → `ok | 627 passed | 0 failed | 2 ignored (15s)`.
