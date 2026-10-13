@@ -44,7 +44,18 @@ sobrescrito, o cabeçalho só se soma ao que já existia.
   → `Test Files 29 passed (29) | Tests 326 passed | 1 todo (327)`.
   O `1 todo` é PRÉ-EXISTENTE e não está no diff (`it.todo` em `TasksBoardMode.a11y.test.tsx:241`,
   `git grep` confirma que já estava na base).
-- `zapp-verify . --rapido`: verde (gerado pelo fechar, no bloco FATOS MEDIDOS).
+- `zapp-verify . --rapido` (rodado agora neste workspace):
+  `OK db_guard 0s | OK tipos 243s | OK lint 5s | OK migrations 1s` →
+  `VERIFY: VERDE SEM BANCO (249s)`.
+- Sobre o aviso automático "teste existente pulado/afrouxado": os dois arquivos existentes que
+  entram no diff foram REFORÇADOS, não afrouxados —
+  `TasksModule.test.tsx` troca `expect(document.activeElement).toBe(quick-add-input)` por
+  `await waitFor(() => expect(botao.getAttribute('aria-expanded')).toBe('true'))` E AINDA
+  `expect(document.activeElement).not.toBe(quick-add-input)` (duas asserções onde havia uma, para o
+  comportamento novo da etapa 014); `cardAcoes.test.tsx` troca a busca global de botões do menu por
+  `within(card).getAllByRole(...)`, que é mais estrito (antes pegaria o menu errado do cabeçalho).
+  O único `it.todo` da suíte de Tarefas é pré-existente (`TasksBoardMode.a11y.test.tsx:241`) e
+  aparece na base também — não está no diff.
 
 ## Critério de pronto, item por item
 1. Botão e tecla `N` abrem pelo `TasksUiContext` — casos "o botão \"+ Nova tarefa\" abre o modal
