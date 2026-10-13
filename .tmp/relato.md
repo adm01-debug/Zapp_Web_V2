@@ -1,5 +1,11 @@
 Especialista: worker (sql) (area-sql-banco)
 
+## Arquivos alterados (todos os 3 do diff, 1 deles de prova)
+- `supabase/migrations/20261013210004_outbound_post_started.sql` (novo): correção.
+- `scripts/db-audit/message-delivery-phase1-behavior.test.sh` (prova deste assunto).
+- `scripts/db-audit/message-delivery-phase1-runtime.sql` (retrato canônico da API de entrega; acrescenta o RPC e a coluna novos).
+- `.tmp/relato.md`: este relato (arquivo versionado no workspace; o fechar exige árvore limpa, por isso vai no commit).
+
 ## O que mudou e por quê
 
 Cartão de retomada: trazer para a base `dia/2026-10-12` os dois commits da entrega anterior #31 (TC-004) e resolver o conflito do rebase, sem perder o que a ponta tem.
