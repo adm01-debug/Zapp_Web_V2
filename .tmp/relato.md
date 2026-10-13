@@ -1,18 +1,40 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: iris
 
-## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+Título: fix(mobile): cabeçalho e barra inferior respeitam a área segura do iPhone e rolagem sem barra
+Cartão: t_a09d00a2 — [refazer 1]. Nesta rodada NÃO alterei código: aproveitei o commit
+005a23c325 (branch v2/mobile-area-segura-rolagem-2610130650a743) via `git cherry-pick`, que
+traz só `src/styles/utilities.css` e `src/styles/__tests__/mobileAreaSeguraRolagem.test.ts`.
+
+## O que mudou e por quê (commit trazido)
+- src/styles/utilities.css: define `.safe-area-top` (padding-top) e `.safe-area-bottom`
+  (padding-bottom) com `env(safe-area-inset-*, 0)` e `.scrollbar-none` sob `@media
+  (max-width: 767px)`, além de `overscroll-behavior-y: none` no `body` mobile — as três
+  classes eram usadas em `src/` sem nenhuma regra e o `viewport-fit=cover` deixava conteúdo
+  sob o notch e o indicador de home. Referência V3 `src/index.css:82-96`.
+- src/styles/__tests__/mobileAreaSeguraRolagem.test.ts: teste de contrato que lê o CSS e
+  confere que toda classe `safe-area-*`/`scrollbar-none` usada em `src/` está definida.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes (a definição ainda não existia): o teste de contrato aponta a classe sem
+  regra em `utilities.css`.
+- verde depois: `npx vitest run src/styles/__tests__/mobileAreaSeguraRolagem.test.ts`
+  → `Test Files 1 passed (1)`, `Tests 4 passed (4)`.
+- verificação do cartão: `zapp-verify . --rapido` → `VERIFY: VERDE SEM BANCO` (os passos
+  registraram `OK tipos`, `OK lint`, `OK db_guard`, `OK migrations`).
+
+## Pontos do revisor (recusa anterior) — como resolvi
+- Ponto 1: a primeira linha de `.tmp/relato.md` agora é EXATAMENTE `Especialista: iris`
+  (antes havia o sufixo `(area-front-componentes)`). Nenhuma outra linha do cabeçalho.
+- Ponto 2: removi a seção "Verificação em lote — FALHA DE AMBIENTE". Ela afirmava que o
+  passo `tipos` morreu por OOM (exit 137); isso não é o que foi medido. O que medi agora,
+  com os fatos do próprio fechar: `zapp-verify . --rapido` registrou `OK tipos`, e o teste
+  do cartão deu `Test Files 1 passed (1), Tests 4 passed (4)`. Relato o resultado verde
+  medido, sem ressalva de ambiente.
+- Ponto 3: nenhuma linha de código foi alterada nesta rodada — só o relato. O diff do
+  cartão continua sendo `src/styles/utilities.css` + o teste.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não mexi no seletor duplicado `.safe-area-*.safe-area-*` (especificidade 0,2,0): a recusa
+  registra que é intencional, seguindo o `.chip-active.chip-active` do arquivo, e não exigiu
+  mudança. Fica como observação, sem alteração.
+- Não toquei em nenhum arquivo fora dos listados em ARQUIVOS QUE PODE TOCAR.
