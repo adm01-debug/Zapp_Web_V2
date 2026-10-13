@@ -1,61 +1,61 @@
 Especialista: Íris (area-front-componentes)
 
-## O que mudou e por quê
+Concluí o cartão. Evidência em três comandos rodados agora, com a linha de resultado de cada um.
 
-Cartão-filho da ação em massa de segmentos (TL-135d): o lote devolvia só um "x de y" e não
-dizia QUAIS itens ficaram de fora. Agora a tela da biblioteca mostra o veredito item a item.
+## O que mudou
 
-- src/components/talkx/TalkXSegments.tsx:
-  - coluna de caixas de seleção nas linhas + "Selecionar todos os segmentos da página" no
-    cabeçalho (só o que está visível: filtro + página; o que já estava escolhido em outra
-    página continua escolhido). Clicar na caixa não abre o painel lateral do segmento.
-  - barra de ações em massa (reusa o `TalkXBulkBar` do kit, o mesmo dos contatos): contagem,
-    Ativar / Desativar / Arquivar, campo de tag + Aplicar tag, e "Limpar seleção".
-  - painel de resultado "Resultado da ação em massa" (`role="status"`, `aria-live="polite"`,
-    fechável): quantos itens foram aplicados e quantos NÃO foram, e a lista dos que não foram,
-    cada um pelo nome com o motivo que o servidor devolveu. Item barrado pela guarda de uso
-    (código P0001, segmento em campanha scheduled/sending/paused) aparece como "Não aplicável"
-    e NUNCA entra na contagem de aplicados; qualquer outro código aparece como "Falhou".
-  - depois do lote, só os itens que falharam seguem marcados (os aplicados saem da seleção):
-    dá para conferir e refazer sem reselecionar o lote inteiro.
-- src/components/talkx/__tests__/TalkXSegments.feedbackMassa.test.tsx: 3 casos novos.
+- src/components/talkx/TalkXSegments.tsx — a biblioteca de segmentos passou a ter seleção em
+  massa e o veredito ITEM A ITEM do lote:
+  - caixas de seleção nas linhas + "Selecionar todos os segmentos da página" no cabeçalho.
+    "Selecionar todos" é o que está visível (filtro + página) e não desmarca o que já estava
+    escolhido em outra página. Clicar na caixa não abre o painel lateral do segmento.
+  - barra de ações em massa com o `TalkXBulkBar` do próprio kit: contagem, Ativar, Desativar,
+    Arquivar, campo de tag + Aplicar tag e "Limpar seleção".
+  - painel "Resultado da ação em massa" (`role="status"`, `aria-live="polite"`, fechável):
+    quantos itens foram aplicados, quantos NÃO foram, e a lista dos não aplicados — cada um
+    pelo nome do segmento e com o motivo devolvido pelo servidor. Item barrado pela guarda de
+    uso (código P0001) sai como "Não aplicável" e NÃO entra na contagem de aplicados; os demais
+    códigos saem como "Falhou".
+  - depois do lote, só os itens que falharam continuam marcados (os aplicados saem da seleção),
+    para conferir e refazer sem reselecionar o lote inteiro.
+- src/components/talkx/__tests__/TalkXSegments.feedbackMassa.test.tsx — 3 casos novos.
 
-Não há promessa de sucesso para item bloqueado: a contagem de aplicados é
-`results.filter(r => r.succeeded).length`, e a lista de falhas é o complemento — vazio bloqueado
-não pode virar sucesso porque vem do servidor com `succeeded: false`.
+A contagem de aplicados é `results.filter(r => r.succeeded).length` e a lista de falhas é o
+complemento: item com `succeeded: false` não pode ser contado nem exibido como aplicado.
+Barra de seleção e painel de resultado não existem antes de haver seleção/lote — não há
+"0 de 0". Os estados de erro, carregando e vazio da tabela seguem no `TalkXQueryBoundary`,
+que não foi tocado.
 
-Estados da tela: erro/carregando/vazio da tabela seguem no `TalkXQueryBoundary` intocado; a
-barra de ações só existe com 1+ selecionado (o `TalkXBulkBar` devolve `null` em count 0) e o
-painel de resultado só depois de um lote — nada aparece "0 de 0".
-
-Dependência: a RPC guardada e o veredito por segmento vêm do cartão pai (t_05c51929,
-`feat(talkx): seleção e ação em massa de segmentos pela RPC guardada`). Como a base
-dia/2026-10-13 ainda não tinha essa branch integrada, trouxe o commit do pai por
-`git cherry-pick 040417a370` (commit accdd09d47) antes de escrever a tela — sem ele a tela não
-compila (`runBulkAction`/`TalkXSegmentBulkResult` não existem na base).
-
-## Prova
+## Prova (executada neste workspace, agora)
 
 - vermelho antes: `npx vitest run src/components/talkx/__tests__/TalkXSegments.feedbackMassa.test.tsx`
-  → `Tests 3 failed (3)`, `Unable to find a label with the text of: Selecionar VIP` (a tela ainda
-  não tinha seleção nem painel de resultado).
-- verde depois: mesmo comando → `Test Files 1 passed (1); Tests 3 passed (3)`.
-  - caso 1 (parcial): 2 selecionados, 1 aplicado e 1 bloqueado (P0001, campanha em uso) → painel
-    com "1 aplicado" e "1 não aplicado", o item barrado nomeado com "Não aplicável" e o motivo,
-    o item aplicado fora da lista de falhas, e só o barrado ainda marcado;
-  - caso 2 (tudo aplicado): "2 aplicados", nenhuma linha de falha, seleção zerada;
-  - caso 3: "Selecionar todos" marca a página e a barra mostra "3 selecionadas".
-  O teste renderiza o componente REAL com o hook REAL (`useTalkXSegments`), só a rede mockada —
-  quem calcula o resumo é o mesmo código que roda em produção.
+  → `Test Files 1 failed (1); Tests 3 failed (3)`, com `Unable to find a label with the text of: Selecionar VIP`
+  (a tela ainda não tinha seleção nem painel de resultado).
+- verde depois, mesmo comando → `Test Files 1 passed (1); Tests 3 passed (3)`.
+  Os casos: (1) 2 selecionados → 1 aplicado e 1 bloqueado (P0001) → painel com "1 aplicado" e
+  "1 não aplicado", o bloqueado nomeado e marcado "Não aplicável" com o motivo, o aplicado fora
+  da lista de falhas, e só o bloqueado ainda marcado; (2) tudo aplicado → "2 aplicados", nenhuma
+  linha de falha, seleção zerada; (3) "Selecionar todos" marca a página e a barra conta os 3.
 - regressão: `npx vitest run src/components/talkx src/hooks/integrations`
   → `Test Files 154 passed (154); Tests 1370 passed | 5 expected fail (1375)`.
+- os testes renderizam o componente REAL com o hook REAL `useTalkXSegments` (só a rede é
+  mockada): quem calcula o resumo é o mesmo código que roda em produção.
 
-## O que NÃO fiz e por quê
+## Decisões
 
-- Alternância lista/grade e resultado de viewMode: é do cartão irmão (t_f0f3cbc2/t_6e8cb732);
-  não toquei em viewMode. O filho t_6e8cb732 (workertestes) fecha a prova de testes da fatia.
-- Wording do kit compartilhado: `TalkXBulkBar` escreve "N selecionada(s)" (feminino), que fica
-  estranho para segmento ("3 selecionadas"). É texto do componente do kit usado também pelos
-  contatos; corrigir ali sai do meu escopo — registrado em kanban_comment.
+- O veredito por segmento e a RPC guardada vêm do cartão pai t_05c51929
+  (`feat(talkx): seleção e ação em massa de segmentos pela RPC guardada`). A base
+  dia/2026-10-13 ainda não tinha essa branch, então trouxe o commit do pai com
+  `git cherry-pick 040417a370` (aqui accdd09d47) antes de escrever a tela: sem esse commit
+  `runBulkAction` e `TalkXSegmentBulkResult` não existem e a tela não compila.
+- Reuso do design-system: barra pronta do kit (`TalkXBulkBar`), `GhostButton`/`Pill` do
+  DashboardCard, tokens existentes (`text-2xs`, `dash-amber`, `primary/8`) e o mesmo padrão de
+  caixa de seleção já usado em TalkXSuppression.
 
-Concluí o cartão.
+## Não feito (fora do escopo deste cartão)
+
+- Alternância lista/grade e viewMode: são do cartão irmão t_f0f3cbc2/t_6e8cb732; este diff não
+  toca em viewMode. A prova de testes da fatia fecha no t_6e8cb732 (workertestes).
+- `TalkXBulkBar` do kit escreve o rótulo no feminino ("N selecionadas"), que fica estranho para
+  segmento. É texto de componente compartilhado, fora dos arquivos deste cartão; registrado em
+  kanban_comment para um cartão do kit.
