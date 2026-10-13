@@ -52,7 +52,7 @@ beforeEach(() => cleanup());
 describe('QuickReplyCardList — carregando', () => {
   it('mostra três esqueletos de carregamento e nenhum template', () => {
     const { container } = setup({ isLoading: true });
-    expect(container.querySelectorAll('.animate-pulse')).toHaveLength(3);
+    expect(container.querySelectorAll('div.h-20')).toHaveLength(3);
     expect(screen.queryByText('Boas-vindas')).toBeNull();
   });
 });

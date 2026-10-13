@@ -45,7 +45,7 @@ beforeEach(() => cleanup());
 describe('GlobalSearchResults — carregando', () => {
   it('mostra o indicador de carregamento e nenhum resultado', () => {
     const { container } = setup({ isLoading: true, results: [] });
-    expect(container.querySelector('.animate-spin')).not.toBeNull();
+    expect(container.querySelectorAll('svg')).toHaveLength(1);
     expect(screen.queryByText('Nenhum resultado encontrado')).toBeNull();
     expect(screen.queryByText('Foto da fachada')).toBeNull();
   });
