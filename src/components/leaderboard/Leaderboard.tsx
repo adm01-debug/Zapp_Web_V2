@@ -56,7 +56,7 @@ export function Leaderboard() {
           <p className="text-muted-foreground">Não foi possível carregar o ranking</p>
           <p className="text-xs text-muted-foreground mt-1">Verifique a conexão e tente de novo</p>
           <Button variant="outline" size="sm" onClick={handleRefresh} disabled={isRefreshing} className="mt-4">
-            <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${isRefreshing ? 'motion-safe:animate-spin' : ''}`} />
             {isRefreshing ? 'Tentando de novo…' : 'Tentar de novo'}
           </Button>
         </div>

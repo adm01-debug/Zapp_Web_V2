@@ -16,3 +16,4 @@ Especialista: worker (geral)
 ## O que NÃO fiz e por quê
 - Não mexi no botão "Ver ranking completo" nem nos `aria-label` do seletor de período: são o escopo do cartão pai (t_8dc02f54, branch ainda não integrada na base `dia/2026-10-13`), e tocar neles aqui só duplicaria o trabalho e criaria conflito.
 - Não mexi no banco: o cartão não pede migration; o erro lido é o que a RPC atual devolve.
+- Aviso do fechar (1ª passada) sobre animação: PROCEDE e foi corrigido no commit seguinte — o ícone do botão de erro usa `motion-safe:animate-spin` (o giro só com movimento permitido), em vez de `animate-spin` puro.
