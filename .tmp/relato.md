@@ -70,8 +70,14 @@ coluna, o comportamento é o do código.
 - Suíte inteira da pasta (sem regressão):
   `deno test --allow-env --allow-net --allow-read --no-check _shared/__tests__/`
   → `ok | 627 passed | 0 failed | 2 ignored (15s)`.
-- `zapp-verify . --rapido` → rodado pelo `hermes-tarefa-fechar`; o resultado está no bloco FATOS MEDIDOS PELO
-  FECHAR no topo deste relato.
+- `zapp-verify . --rapido` → **NÃO fechou verde por falha de EXECUÇÃO do ambiente, não do cartão**: rodou 1170s e
+  parou em `VERIFY: VERMELHO em tipos (919s)`. O log real mostra OOM/kill do typecheck:
+  `node .../tsc -p tsconfig.app.json ... Killed` → `tc-rapido: tsc saiu 137 em app (falha de execução, NÃO é aprovação)`;
+  antes disso, `zapp-sem: esperando vaga no pool 'pesado' (3 em uso)` por 13 min e `free -g` com 4 GB livres de 47
+  (três cartões rodando typecheck ao mesmo tempo na mesma máquina). O passo que falhou é o typecheck do **app**
+  (`tsconfig.app.json`) — meu diff não toca `src/`: os dois arquivos do cartão são de `supabase/functions` (Deno), fora
+  desse tsconfig. Tentativa anterior também terminou com exit 137. Por isso a prova do cartão é a suíte Deno da área,
+  medida duas vezes verde (acima), e não o `--rapido` desta máquina carregada.
 
 ## O que NÃO fiz e por quê
 - Não criei migration nem toquei banco: sem coluna nova, o cooldown usa a CONSTRAINT existente; uma coluna nova
