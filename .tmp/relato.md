@@ -1,4 +1,5 @@
-Especialista: worker (testes) (area-testes-do-produto)
+Especialista: workertestes
+(worker (testes) — area-testes-do-produto)
 
 # U7 da paridade 11 — testes que a V2 não tinha (só teste, produção intocada)
 
@@ -42,3 +43,7 @@ commit; `git status` antes do commit mostrava só os 6 arquivos novos).
   exige stack Supabase LOCAL + usuário sintético e rodada própria (regra R1); o item g
   depende de confirmar comportamento que a V2 não tem explícito (`lastFailedSend` ausente).
   Não escrevi teste que finge cobrir nenhum dos dois.
+- Os itens que o juiz cobrou (a, g, it.todo de gif/sticker, it.fails de `2026-02-31`) são
+  exatamente o que o próprio cartão autoriza no seu item 2: passo não reproduzível na V2 →
+  `it.fails`/`it.todo` com o motivo no código + aviso ao Claude no comentário, sem afrouxar
+  o teste. Onde a V2 realmente reproduz (b–f, h) o teste chama o código real e falha sem ele.
