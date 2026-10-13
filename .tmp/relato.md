@@ -19,6 +19,10 @@ Cartão de retomada: trazer para a base `dia/2026-10-12` os dois commits da entr
 
 O aviso `PROIBIÇÃO: o cartão diz SEM DDL/migration` não procede: este cartão É de banco — o título é `fix(db)` e a seção "Ação e limite" manda trazer os commits anteriores, que vivem em `supabase/migrations/**`, `scripts/db-audit/**` e no passo do `db-guard.yml`. O aviso nasce da linha de RODAPÉ copiada nos cartões ("... sem DDL, Edge Function, migration nem dependência nova") descrevendo OUTRA trilha (a de front/plano), não o escopo deste cartão. A migration trazida é exatamente a do defeito pedido (`tcm.role` → `member_role`) e não muda RLS, GRANT nem contrato de retorno.
 
+## Antes/depois (sequência)
+- Cenário controlado (3 dias seguidos): antes `999` (inflado = mensagens) → depois `3`; com buraco no meio conta só o sufixo (→ `1`); último dia anterior a ontem → `0`; agente sem atividade → `0`.
+- No banco local `agent_stats` tem 4 perfis (Agente/Admin/Supervisor/E2E Local) e o replay não traz histórico de `messages`/`conversation_closures` para eles: antes e depois `0/0`, `last_active_date` NULL. Os "9 agentes" com a streak inflada são de produção, que este cartão não acessa (regra R1) — o contraste antigo×novo está provado acima.
+
 ## O que NÃO fiz e por quê
 
 - Não criei migration nova nem reescrevi a existente: o cartão manda trazer os commits anteriores, e a migration `20261006170426` não existe na base, então ela entra como está.
