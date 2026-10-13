@@ -1,4 +1,4 @@
-Especialista: worker (sql) (area-sql-banco)
+Especialista: hugo
 
 ## O que mudou e por quê
 
