@@ -34,13 +34,15 @@ Especialista: Íris (area-front-componentes)
 - Não criei canal com nome aleatório.
 
 ## O que NÃO fiz e por quê
-- Arquivo novo fora da lista literal do cartão: src/components/inbox/chat/ContactPresenceIndicator.tsx.
-  Foi indispensável: o cartão pede a MESMA regra (Online só com sinal recente até 2 min;
-  "Visto por último há X") no cabeçalho do chat E no painel do contato. O limiar de 2 min
-  precisa existir em UM só lugar — duplicá-lo nos dois arquivos listados é exatamente o
-  defeito que já me foi apontado antes (mudar um valor e esquecer o outro consumidor).
-  O arquivo novo fica dentro da minha área (src/components/inbox/chat/), não mexe em
-  banco, segurança nem em outro módulo, e é consumido só pelos 2 arquivos do cartão.
+- Arquivos novos fora da lista literal do cartão: src/components/inbox/chat/ContactPresenceIndicator.tsx
+  (componente) e src/components/inbox/chat/contactPresence.ts (regra pura). Foram indispensáveis:
+  o cartão pede a MESMA regra (Online só com sinal recente até 2 min; "Visto por último há X")
+  no cabeçalho do chat E no painel do contato, e o limiar de 2 min precisa existir em UM só
+  lugar — duplicá-lo nos dois arquivos listados é exatamente o defeito que já me foi apontado
+  (mudar um valor e esquecer o outro consumidor). A separação em .ts (lógica) + .tsx (componente)
+  é exigida pelo lint `react-refresh/only-export-components`: com tudo no .tsx davam 1 ocorrência
+  nova de lint (baseline=0). Ambos ficam na minha área (src/components/inbox/chat/), não mexem
+  em banco, segurança nem em outro módulo, e são consumidos só pelos 2 arquivos do cartão.
 - Não toquei banco/tipos gerados nem SQL: as colunas presence_status, presence_updated_at e
   last_seen_at vêm da migration do cartão pai e ainda não estão nesta base nem no
   ConversationContact escrito à mão. Leio os campos por uma interface local documentada

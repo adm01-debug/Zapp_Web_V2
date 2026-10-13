@@ -15,7 +15,8 @@ import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnabled';
 import type { Conversation } from '@/types/chat';
 import { CompactContactHeader } from './CompactContactHeader';
-import { ContactPresenceIndicator, type ContactPresenceFields } from '../chat/ContactPresenceIndicator';
+import { ContactPresenceIndicator } from '../chat/ContactPresenceIndicator';
+import type { ContactPresenceFields } from '../chat/contactPresence';
 import { ContactActionButtons } from './ContactActionButtons';
 import { CONTACT_TYPE_CONFIG } from '@/components/contacts/contactTypeConfig';
 
