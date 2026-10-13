@@ -38,6 +38,9 @@ Especialista: Edgar (area-edge-api)
 - `supabase/functions/migrate-media-storage/__tests__/index.test.ts` (NOVO) — 6
   testes offline que chamam o handler REAL com deps injetadas (caller, supabase,
   fetcher, rate limiter); cobrem os critérios 1 a 5 e a política de host.
+- Arquivos no diff: os 2 acima (`index.ts`, `__tests__/index.test.ts`) + este
+  próprio relato (`.tmp/relato.md`). Total: 2 de código/config + 1 de relato;
+  1 arquivo de teste com 6 casos novos.
 
 ## Ramo de erro que mudou (comparação com o anterior)
 - Antes: falha na consulta principal chamava `migrateSimple` — uma SEGUNDA consulta
