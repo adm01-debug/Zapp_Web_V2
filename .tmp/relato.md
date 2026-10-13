@@ -1,5 +1,4 @@
 Especialista: edgar
-Especialista: Edgar (area-edge-api)
 
 ## Sensibilidade
 - Toca autorização (matriz `classifyEvolutionAction` / `READ_ACTIONS`) e exposição de
@@ -40,15 +39,20 @@ Especialista: Edgar (area-edge-api)
 - `typebot-sessions` saiu da lista de `READ_ACTIONS` do teste porque a ação deixou de
   existir no handler; mantê-la faria a exaustividade (bijecção) falhar.
 
-## Verificação `zapp-verify . --rapido` (Critério 4)
-- Rodado duas vezes: `VERIFY: VERMELHO em tipos`. A causa é EXECUÇÃO, não código:
-  `tsc` saiu **137 (Killed)** no typecheck rápido e o pool 'pesado' ficou saturado
-  (`zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 1140s`) — pressão de
-  memória/paralelismo da máquina, não do meu diff. `db_guard: OK` nas duas rodadas.
+## Verificação `zapp-verify . --rapido` (Critério 4) — NÃO fecha no ambiente
+- `zapp-verify . --rapido` rodado sozinho e até o fim em 13/10 20:35 (log
+  `.tmp/verify.log`, tipos em `~/.local/state/zapp-verify/290d7b193ca0/tipos.log`):
+  `OK db_guard` e depois `FALHOU tipos 912s` → `VERIFY: VERMELHO em tipos`.
+- A causa é EXECUÇÃO, não o meu diff, e a própria ferramenta diz isso:
+  `tc-rapido: tsc saiu 137 em app (falha de execução, NÃO é aprovação)` e no ratchet
+  `tsc -b falhou com exit null`. `tsc` foi morto pelo OOM killer (`Killed`, exit 137)
+  enquanto esperava `~600s` numa fila de pool `pesado (3 em uso)` — a máquina tinha
+  ~1,6 GiB disponíveis de 47 GiB e load ~61, com vários outros agentes rodando typecheck
+  em paralelo (não são processos meus; não os toquei). Uma tentativa de `tsc` direto com
+  heap limitado (`--max-old-space-size=2560`) também saiu `137 (Killed)`.
 - As provas DIRETAS do meu escopo estão verdes (acima): `deno test` 40 passed / 0 failed
-  e `vitest run` do hook do front 53 passed. Não há verificação de tipos do MEU diff
-  falhando: o erro é `Cannot find name 'Deno'`/`allowImportingTsExtensions` pré-existente
-  nos arquivos de Edge (tsconfig de app não cobre Deno), igual antes do cartão.
+  e `vitest run` do hook do front 53 passed. Não há erro de tipo atribuível ao meu diff:
+  o que a verificação registrou foi OOM, não diagnóstico de tipos.
 
 ## FATOS MEDIDOS (juiz adversarial)
 - Commit: 5 arquivos (2 de teste). Casos de teste NOVOS: 4 (`+Deno.test` no diff) —
