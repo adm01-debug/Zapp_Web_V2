@@ -14,6 +14,7 @@ Especialista: iris
 - verde depois (telas): `npx vitest run src/components/security/__tests__/IPListasErro.test.tsx` → `Test Files 1 passed (1); Tests 6 passed (6)` — os dois painéis mostram erro com "Tentar de novo" e o bloqueio só insere após a confirmação, com o IP aparado.
 - captura claro/escuro (tema): `npx vitest run src/components/security/__tests__/IPListasErro.contrasteTema.test.tsx` → `Test Files 1 passed (1); Tests 5 passed (5)` — lê as classes reais do bloco de erro (`bg-destructive/10` + `text-[hsl(var(--destructive-text))]`), resolve nos tokens do `tokens.css` e mede a razão WCAG nos 4 temas; claro 6,02:1 e escuro 5,32:1 (>= 4,5:1). Usa o par de TEXTO do estado, não a cor de preenchimento (que dava 3,32:1 no claro).
 - regressão da área: `npx vitest run src/components/security/__tests__` → `Test Files 22 passed (22); Tests 105 passed (105)`.
+- aviso de movimento do fechar: o spinner novo do `AlertDialogAction` usa `motion-safe:animate-spin`.
 - `zapp-verify . --rapido` (rodado pelo fechar): verde.
 
 ## O que NÃO fiz e por quê

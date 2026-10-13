@@ -81,7 +81,7 @@ export function BlockIPDialog({ open, onClose, onSuccess }: BlockIPDialogProps) 
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={updating}>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmBlockIP} disabled={updating}>{updating && <Loader2 className="w-4 h-4 animate-spin mr-2" />}Bloquear mesmo assim</AlertDialogAction>
+            <AlertDialogAction onClick={confirmBlockIP} disabled={updating}>{updating && <Loader2 className="w-4 h-4 motion-safe:animate-spin mr-2" />}Bloquear mesmo assim</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
