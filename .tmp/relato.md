@@ -1,18 +1,16 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: worker (design) (design-system-zapp) — rota designer (o corpo original do cartão trazia "iris"; o portão de entrada encaminhou ao designer).
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- src/components/ui/VolumeDial.tsx: em `porPonteiro`, `anguloAnterior` só é gravado quando a amostra é ACEITA. Amostra recusada (travessia do vão inferior OU ângulo dentro do vão, valor nulo) retorna sem tocar a referência, então o ângulo congelado segue comparado com a ponta por onde o ponteiro saiu do arco e o valor fica PRESO nessa ponta até o ponteiro voltar ao mesmo lado. Antes a referência era gravada mesmo recusando, e o salto 100→0 / 0→100 ficava apenas adiado em uma amostra.
+- src/components/ui/__tests__/VolumeDial.test.tsx: dois testes novos — arrasto 45°→90°→150°→160° esperando 100 em TODAS as amostras; simétrico 135°→90°→30°→20° esperando 0 em TODAS as amostras.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- vermelho antes: `npx vitest run src/components/ui/__tests__/VolumeDial.test.tsx` → `Tests  2 failed | 19 passed (21)`, com `Received: aria-valuenow="9"` e `Received: aria-valuenow="91"`.
+- verde depois: `npx vitest run src/components/ui/__tests__/VolumeDial.test.tsx` → `Test Files  1 passed (1); Tests  21 passed (21)`.
+
+## Pontos do revisor (refazer 2)
+- Ponto 1: `porPonteiro` não grava mais `anguloAnterior` quando recusa a amostra. O teste 45°→90°→150°→160° espera 100 em todas as amostras e o simétrico 135°→90°→30°→20° espera 0; ambos falhavam na base (9 e 91) e passam com a correção.
+- Pontos 2 a 5: mantidos sem alteração (já resolvidos na rodada anterior).
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Nada fora dos dois arquivos do cartão: sem migration, sem Edge Function, sem dependência nova. A lógica de volume (hooks/stores) não foi tocada — só a apresentação.
