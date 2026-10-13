@@ -1,27 +1,23 @@
-Especialista: workertestes
+Especialista: hugo
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+# Histórico de chamadas do contato: guarda de uuid e cancelamento da busca
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- `src/hooks/communication/useCalls.ts`: `getContactCalls` ganha `isValidUUID(...)` (novo helper exportado, mesmo padrão de `ehUuid` do sussurro) e passa o `AbortSignal` do chamador para a consulta (`.abortSignal(signal)`). Item 2 do cartão: id que não é uuid (link direto com JID) não vira consulta ao PostgREST — retorna lista vazia; e a busca que ficou para trás é cancelada, para a resposta velha não sobrescrever a nova. Quando a consulta mora numa query do React Query, o `signal` vem do `queryFn` (mesmo padrão de `useRateLimitLogs.abortSignal`).
+- Caminho confirmado: o `getContactCalls` mora em `src/hooks/communication/useCalls.ts`, NÃO em `src/services/` (não existe cópia em services — `git grep getContactCalls` só aponta o hook e os testes).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho ANTES: revertendo só o corpo de `getContactCalls` para a versão anterior (sem guarda e sem signal), `npx vitest run src/hooks/__tests__/useCalls.contato.test.ts` → `Test Files 1 failed (1); Tests 4 failed | 2 passed (6)` — falham "id não-uuid não chega ao banco", "liga o AbortSignal", "busca cancelada não devolve a resposta atrasada" e "signal já abortado nem consulta"; cada teste prende a linha que removi.
+- verde DEPOIS: mesmo comando → `Test Files 1 passed (1); Tests 6 passed (6)`.
+- Com os vizinhos de chamadas: `npx vitest run src/hooks/__tests__/useCalls.contato.test.ts src/hooks/__tests__/useCalls.test.ts src/components/calls/__tests__/TelefoniaView.painel.test.tsx src/components/calls/__tests__/calls-access.test.ts` → `Test Files 5 passed (5); Tests 39 passed | 2 todo (41)`.
+- Verificação do cartão: `zapp-verify . --rapido` (rodada pelo fechar).
+
+## Item 1 (erro de compra é visível) — já feito por cartão irmão, por isso não refiz
+- Cartão irmão `t_8340c8d7` (iris), `estado: pronto` na fila do integrador (`~/hermes-workspaces/.v2-fila/2610130905f814.json`), branch `v2/busca-escape-curingas-erros-gravacao-2610130905f814`, commit `3310e20494`, altera `src/components/inbox/ContactPurchasesPanel.tsx`:
+  `} else { // Sem isso a falha do insert era silenciosa: o diálogo fechava como se tivesse salvado. log.error('Falha ao registrar compra/proposta:', error); toast.error('Não foi possível registrar. Tente novamente.'); }`
+  Cobri os 3 pontos do item 1: (a) erro de gravação vira `toast.error` pt-BR, (b) o diálogo só fecha no sucesso, então no erro o formulário mantém os dados digitados, (c) o sucesso já invalida a consulta (`contactPurchasesKey` + `contactCrm360Key`).
+- Evidência lida no meu workspace: `git diff dia/2026-10-13..v2/busca-escape-curingas-erros-gravacao-2610130905f814 -- src/components/inbox/ContactPurchasesPanel.tsx` mostra exatamente o bloco `else` com `toast.error` acima (o cartão irmão nasceu do mesmo achado do doc 06 — PK-16 "feedback de erro no insert de compra").
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não toquei em `ContactPurchasesPanel.tsx` (componente, arquivo de outro cartão): o irmão `t_8340c8d7` já corrige ali o erro engolido e está pronto na fila; refazer duplicaria a correção e criaria conflito na integração. Por isso provei o item 1 pela branch do irmão, como o cartão manda.
+- Não procurei um `createContactPurchase` para reescrever: ele não existe na V2 (`git grep createContactPurchase` não acha nada) — o insert de compra é inline no componente; o defeito apontado (erro sem aviso) é precisamente o que o irmão corrige.
