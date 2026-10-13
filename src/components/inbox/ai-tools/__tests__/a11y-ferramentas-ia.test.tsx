@@ -106,6 +106,9 @@ describe('PeriodFilterSelector — filtro de data', () => {
     expect(limpar.tagName).toBe('BUTTON');
     expect(limpar).toHaveAttribute('type', 'button');
     expect(limpar.closest('button')).toBe(limpar);
+    // item 3 do cartão: área de toque mínima de 44px (min-h-11/min-w-11 = 2.75rem = 44px)
+    expect(limpar.className).toContain('min-h-11');
+    expect(limpar.className).toContain('min-w-11');
   });
 
   it('o controle de remover é focável e reseta o período ao ser acionado', () => {

@@ -221,7 +221,7 @@ export function PeriodFilterSelector({
           <button
             type="button"
             aria-label="Remover filtro de data"
-            className="shrink-0 rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="shrink-0 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             onClick={() => {
               onPeriodChange('all');
               onClearCustom();
