@@ -1,18 +1,19 @@
-Especialista: Hugo (area-front-hooks)
+Especialista: worker
 
 ## O que mudou e por quê
-- src/components/errors/ErrorBoundary.tsx: nova prop OPCIONAL `onReset`, disparada em `componentDidUpdate` na transição `hasError true -> false`. É o gancho que faltava: o boundary agora avisa o pai quando conseguiu se recuperar.
-- src/providers/AppProviders.tsx: `handleReset` zera `retryCountRef` e entra no boundary via `onReset`. Sem isto o contador de tentativas só subia: 3 erros recuperados em QUALQUER momento da sessão somavam e o 4º derrubava o app em "Falha Crítica na Inicialização". Agora o orçamento de 3 tentativas é por falha CONSECUTIVA. O mesmo arquivo passa a exportar `AppErrorBoundary`, um boundary externo com tela mínima SEM contexto nenhum (só classes CSS + botão "Recarregar").
-- src/routes/AppRoutes.tsx: o boundary das rotas vira `RotaErrorBoundary`, que fica dentro do Router (usa `useLocation`) e amarra o `resetKey` ao `pathname` + um contador de tentativa. Trocar de rota limpa o erro e a tela nova renderiza; a falha de uma rota deixa de prender o usuário no texto fixo "Erro ao carregar roteamento" (sem botão e sem saída). O botão "Tentar novamente" relança a mesma rota reincrementando o `resetKey`.
-- src/main.tsx: o boundary mais externo passa a envolver `<App />` (que contém o `AppProviders`). O import de boundary já existia no arquivo mas estava morto; agora o caso "erro no próprio AuthProvider/QueryClient no 1º render" — que subia até o ReactDOM e virava tela branca — cai na tela mínima com "Recarregar".
+- `docs/adr/ADR-009-permissoes-de-rota-e-special-agent.md` (novo): registra as duas decisões do cartão, com evidência `arquivo:linha`. O cartão pede `docs/decisoes/route-permissions-e-special-agent.md`, mas o diretório `docs/decisoes/` NÃO existe no V2 (o `docs/decisions/` está parado desde junho/2026); o diretório de decisões ATIVO é `docs/adr/` (ADR-001…ADR-008, com commits de 08–11/10/2026). Registro o caminho real: `docs/adr/ADR-009-permissoes-de-rota-e-special-agent.md`.
+- Decisão 1 — NÃO portar o `route_permissions` dinâmico: o mecanismo da V3 é só de interface (`Zapp_Web_V3` `useRouteRoles.ts:30`, `ProtectedRoute.tsx:90`), não é fronteira de segurança; o V2 já tem autorização por papel × permissão (`PermissionMatrix.tsx:12-16`, `usePermissions.ts:99` via RPC `user_has_permission`) e gate por papel negando por padrão (`ProtectedRoute.tsx:121`, `AppRoutes.tsx:145,153`); a tabela não existe no V2 (`git grep -n "route_permissions" -- src supabase` vazio) e criá-la seria DDL, fora do escopo.
+- Decisão 2 — NÃO remover `special_agent`: o V2 usa o papel em RLS (`20260909200000_harden_inbox_contact_authorization.sql:38,46`; `20260830120000_...sql:15-19`) e tem seed (`20260830090000_seed_special_agent_role_permissions.sql:8-11`); `git grep -n "special_agent" -- supabase/migrations` conta 30 ocorrências.
+- Nenhum código de produto foi alterado (só o documento), como o cartão exige.
 
 ## Prova
-- vermelho antes (contador), com `onReset` desligado: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx -t '4 erros'` → `1 failed`, o app termina na tela "Falha Crítica" e `app-vivo` devolve `null` na 4ª recuperação.
-- vermelho antes (rotas), com `AppRoutes.tsx` na versão da base: `npx vitest run src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `2 failed`; a árvore mostra `<div class="p-4 text-center">Erro ao carregar roteamento</div>`, sem botão "Tentar novamente".
-- verde depois, com a mudança: `npx vitest run src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx` → `Test Files 2 passed (2); Tests 5 passed (5)`.
-- regressão nos módulos tocados: `npx vitest run src/components/errors/__tests__ src/providers/__tests__ src/routes/__tests__` → `Test Files 10 passed (10); Tests 77 passed (77)`.
+- `git grep -n "special_agent" -- supabase/migrations | grep -i "role\|visibility"` → mostra o condicional real `20260909200000_harden_inbox_contact_authorization.sql:46: AND role_assignment.role = 'special_agent'` (e demais usos).
+- `git grep -n "special_agent" -- supabase/migrations | wc -l` → `30`.
+- `git grep -n "route_permissions" -- src supabase` → sem saída (a lacuna do V3 não existe no V2).
+- Arquivo versionado: `git show --stat HEAD` → `1 file changed, 62 insertions(+)`, commit `662d066319`.
+- Verificação do cartão: `zapp-verify . --rapido` → `OK dependencias / OK db_guard / OK tipos / OK lint / OK migrations` e `VERIFY: VERDE SEM BANCO (126s)`.
 
 ## O que NÃO fiz e por quê
-- Não criei arquivo novo para a tela mínima: `AppErrorBoundary` mora em `src/providers/AppProviders.tsx` (arquivo do cartão) e é montado em `src/main.tsx`; assim nada sai da lista de arquivos e a tela fica testável.
-- O teste do boundary das rotas foi para `src/components/errors/__tests__/` porque `src/routes/__tests__/` não está na lista de arquivos do cartão.
-- Não toquei banco, Edge, produção, credenciais nem `.github/`. Nenhum contrato de outro chamador foi alterado: `onReset` é opcional (quem não passa, nada muda) e o fallback das rotas só trocou de texto fixo para a tela com ação.
+- Não portei `route_permissions` nem removi `special_agent`: o cartão adota justamente essas duas decisões (não implementar).
+- Não criei `docs/decisoes/`: o diretório não existe; usei o ativo (`docs/adr/`), como o cartão autoriza ("use o diretório de decisões que existir").
+- Não decidi nada sobre exibir `special_agent` na UI da `PermissionMatrix`: é diferença de interface, fora deste cartão (registrada só como observação no ADR).
