@@ -1,33 +1,11 @@
 /**
- * T16 (barra de captura) — etapas 040, 042, 043, 044 e 045 do plano do design.
- * Especialista: iris (perfil `designer`, worker (design), design-system-zapp).
- *
- * Tabela por elemento (plano, seção 3) × onde mora × prova:
- * | 040 (linha 285) barra de captura 48 px | QuickAdd.tsx (h-12)        | "040: ... altura 48 px", "dica some ao digitar" |
- * | 042 (linha 287) chips do modal         | QuickAdd.tsx (chips)     | "chips da captura com foco no teclado (etapa 042, refazer 2)" |
- * | 043 (linha 288) realce de 1,2 s        | TasksModule + ListMode   | "Etapa 043 (refazer 2)..." em TasksModule.test.tsx |
- * | 044 (linha 289) disposição da barra    | TasksModule + FilterBar  | "Etapa 044 (refazer 2)..." em TasksModule.test.tsx |
- * | 045 (linha 290) vazio filtrado         | TasksEmptyState.tsx      | "045: vazio de filtro usa Nenhum resultado" |
- *
- * Etapas deixadas de fora: `TasksBoardMode` (o realce de 043 é o da Lista, como
- * a linha 288 pede) e as imagens 01–05 (a ferramenta de visão recusa caminho do
- * WSL), então não há medida de pixel da posição "à direita"; esse contrato é
- * medido por ORDEM no DOM + `ml-auto`. Fora da lista do cartão entraram dois
- * arquivos, por serem indispensáveis: `TasksFilterBar.tsx` (os controles
- * Prioridade/Contato nascem nele e o 044 manda os dois para dentro do popover
- * "Filtros") e `list/TasksListMode.tsx` (o realce pinta o cartão, que só é
- * desenhado ali). O relato completo está em `.tmp/relato.md`, commitado no
- * MESMO commit deste arquivo.
- *
- * Especialista: iris (perfil `designer`, worker (design), design-system-zapp).
- * Linhas do plano citadas (seção 3 da tabela): 040 = linha 285, 042 = linha 287,
- * 043 = linha 288, 044 = linha 289, 045 = linha 290.
+ * T16 (barra de captura) — etapas 040, 042, 043 e 045 do plano do design.
  *
  * 040: placeholder "Capturar uma tarefa…", dica "Enter para criar" à direita
  *      e altura de 48 px.
- * 042: chips rápidos aparecem quando o campo recebe foco; REFAZER 2: continuam à
- *      vista quando o foco anda do campo para um chip (Tab) e somem quando a
- *      linha perde o foco; a dica sai de cena com o campo focado (segue no DOM);
+ * 042: chips rápidos aparecem quando a captura recebe foco; continuam à vista
+ *      quando o foco anda do campo para um chip (Tab) e somem quando a linha
+ *      perde o foco; a dica sai de cena com o campo focado (segue no DOM);
  *      todo chip tem alvo de 40 px.
  * 043: depois de criar, o foco volta ao campo.
  * 045: vazio de filtro usa "Nenhum resultado" e oferece saída em um clique.
