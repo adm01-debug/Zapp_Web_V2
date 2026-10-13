@@ -6,6 +6,8 @@ Especialista: iris
 - src/components/ui/supabase-connectivity-banner.tsx: texto secundário da faixa trocado de "Verifique sua conexão e tente novamente." para "O servidor não está respondendo; tentaremos de novo automaticamente." O banner só aparece com o navegador online (a conexão do usuário funciona); o problema é o servidor.
 - src/components/ui/__tests__/supabase-connectivity-banner.test.tsx: caso NOVO que prova o defeito (backend cai -> volta -> navegador offline antes de 4 s -> volta online -> aviso não pode estar presente); caso "some sozinho" migrado para `vi.useFakeTimers()` avançando 4000 ms, sem corrida com o timeout padrão de 5 s do vitest; `AnimatePresence` mockado como passthrough para a prova de estado não depender de rAF/relógio; asserção do texto secundário novo.
 
+- src/components/ui/supabase-connectivity-banner.tsx: o reset do aviso virou `setRestored(!invalidado)` derivado de `browserOnline`/`backendDown` no fim do efeito (com retorno cedo quando nada mudou), para não introduzir a regra nova de lint `react-hooks/set-state-in-effect` (o `setRestored(false)` direto no corpo do efeito era a ocorrência nova apontada pelo lint-ratchet).
+
 ## Prova
 - vermelho antes (componente na versão anterior, só a linha do teste novo): `npx vitest run src/components/ui/__tests__/supabase-connectivity-banner.test.tsx` -> `Tests 1 failed | 9 passed (10)`; falha em "não deixa o aviso ... preso se o navegador cair antes de 4 s" com o nó `Conexão restabelecida` presente.
 - verde depois (com a correção): `npx vitest run src/components/ui/__tests__/supabase-connectivity-banner.test.tsx` -> `Test Files 1 passed (1); Tests 10 passed (10)`.
