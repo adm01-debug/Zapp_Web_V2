@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import React from 'react';
-import { ChartStyle } from '@/components/ui/chart';
+import { ChartContainer, ChartStyle } from '@/components/ui/chart';
 import type { ChartConfig } from '@/components/ui/chart';
 
 function renderStyle(id: string, config: ChartConfig): string {
@@ -57,5 +57,40 @@ describe('ChartStyle', () => {
     expect(css).not.toContain('</style>');
     expect(css).not.toContain('javascript:');
   });
-});
+  it('omite a declaração quando a chave fica vazia após a limpeza', () => {
+    const css = renderStyle('c', {
+      ';{}': { label: 'a', color: 'hsl(var(--primary))' },
+    });
 
+    // Sem omissão sairia a declaração inválida "--color-: hsl(var(--primary));".
+    expect(css).not.toContain('--color-:');
+    expect(css).not.toContain('--color-;');
+  });
+
+  it('omite a declaração quando a cor fica vazia após a limpeza', () => {
+    const css = renderStyle('c', {
+      a: { label: 'a', color: '<>' },
+    });
+
+    // Sem omissão sairia a declaração inválida "--color-a: ;".
+    expect(css).not.toContain('--color-a:');
+    expect(css).not.toContain('--color-a: ;');
+  });
+
+  it('usa no data-chart do DOM o mesmo id sanitizado do seletor', () => {
+    const { container } = render(
+      <ChartContainer
+        id={'c"]}body{color:red}'}
+        config={{ a: { label: 'a', color: 'hsl(var(--primary))' } }}
+      >
+        <div />
+      </ChartContainer>,
+    );
+
+    const chart = container.querySelector('[data-chart]');
+    expect(chart?.getAttribute('data-chart')).toBe('chart-cbodycolorred');
+
+    const style = container.querySelector('style')?.innerHTML ?? '';
+    expect(style).toContain('[data-chart=chart-cbodycolorred]');
+  });
+});
