@@ -1,7 +1,7 @@
 Especialista: worker (sql) (area-sql-banco)
 
 ## Resultado
-CONCLUÍDO.
+CONCLUÍDO. Os três critérios de pronto do cartão estão provados; a verificação `zapp-verify . --rapido` terminou verde.
 
 ## O que mudou e por quê
 
