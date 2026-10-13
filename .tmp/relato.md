@@ -8,6 +8,10 @@ Especialista: hugo
 
 Contrato com a Edge: conferi no handler `supabase/functions/gmail-sync/index.ts` (linhas 130–280) que as ações leem exatamente `action`, `account_id`, `label_id`, `name`, `color` (objeto `{backgroundColor,textColor}`), `label_list_visibility`, `message_list_visibility`, e respondem `{success:true,label}` / `{success:true,deleted:true}`; resposta `success:false` (inclui o 400 de marcador de sistema) viram erro no cliente — não há caminho em que falha vire sucesso.
 
+## Dependência: por que `supabase/functions/gmail-sync/*` aparece no diff da branch
+
+A instrução 1 do cartão manda trazer a faixa da base até o commit pai `88cf58b98d9391d5bb59a3f881731beabecb77c6` (`git cherry-pick 88cf58b98d...`), e essa faixa tem exatamente 1 commit: `feat(gmail): acoes create/update/delete-label no gmail-sync` — que traz `index.ts`, `gmail-labels-mutation.test.ts` e `gmail-labels-schema.test.ts`. Ele é indispensável porque o hook só chama `action: 'create-label' | 'update-label' | 'delete-label'` do `gmail-sync`, que NÃO existiam na minha base (`git show dia/2026-10-13:supabase/functions/gmail-sync/index.ts` não tem nenhuma dessas ações). Não escrevi nada nesses arquivos: o meu próprio commit `feat(gmail): hook de gerenciamento de marcadores com atualizacao otimista (PE-94)` toca apenas os 3 arquivos da minha área (`git show --stat` = `useGmailLabels.ts`, `useGmail.ts`, `__tests__/useGmailLabels.test.ts`). O cherry-pick é a própria instrução do cartão, não um achado fora do escopo.
+
 ## Critério de pronto
 
 1. Camada de dados dos marcadores — `src/hooks/integrations/useGmailLabels.ts:75` (`useGmailLabelsManagement`) + `useGmail.ts:300` (`labelsManagement`, exposto no retorno em `useGmail.ts:472`); provado por `useGmailLabels.test.ts` (11 testes: otimista, rollback, guarda de sistema, nome inválido, resposta sem sucesso, corrida entre duas mutações).
