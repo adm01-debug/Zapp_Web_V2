@@ -2,7 +2,7 @@
 
 - Status: aceito (documenta o que já vigora na base `dia/2026-10-13`)
 - Tipo: documentação de decisão. Não muda código, migration nem deploy.
-- Relacionados: `docs/REALTIME-CHANNELS-INVENTORY.md`, `docs/architecture/JORNADA_MENSAGEM_WHATSAPP.md`
+- Relacionados: `docs/REALTIME-CHANNELS-INVENTORY.md`, `docs/JORNADA_MENSAGEM_WHATSAPP.md`
 
 ## Contexto
 

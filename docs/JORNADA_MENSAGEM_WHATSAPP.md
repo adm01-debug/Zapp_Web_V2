@@ -1,7 +1,7 @@
 # Jornada da mensagem de WhatsApp — Zapp Web V2
 
 Estado do código da base `dia/2026-10-13`. Cada passo abaixo cita o `arquivo:linha` que o executa.
-Companheiros: `docs/adr/ADR-009-fonte-unica-de-mensagens.md` (fonte única) e
+Companheiros: `docs/adr/ADR-009-inbox-fonte-unica-de-mensagens.md` (fonte única) e
 `docs/REALTIME-CHANNELS-INVENTORY.md` (canais).
 
 Regra que vale em todo o documento: **a mensagem visível mora em `public.messages`** do banco do

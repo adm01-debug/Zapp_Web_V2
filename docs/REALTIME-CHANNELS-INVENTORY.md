@@ -9,9 +9,14 @@ Como provar (comando único, offline):
 node scripts/docs/verificar-docs-realtime.mjs
 ```
 
-O verificador relê esta página, confere que cada `arquivo:linha` citado existe, que cada
-`public.<tabela>` listada está na publication `supabase_realtime` (replay das migrations em
-`supabase/migrations/`) e que um canal de presença não recebeu tabela por engano.
+O verificador relê esta página, confere que cada `arquivo:linha` citado existe e tem a linha, que
+cada tabela listada está na publication `supabase_realtime` (replay das migrations em
+`supabase/migrations/`), que a migration citada realmente adiciona a tabela e que o nome do canal
+aparece no arquivo apontado.
+
+**Recorte** (coluna das tabelas abaixo) é como o canal limita o que chega: `global` = sem filtro no
+canal (o corte por linha é a RLS da tabela); `usuário`/`contato`/`conversa`/`mensagem`/`campanha`/
+`disparo`/`chamada` = filtro no próprio canal, com tópico por chave.
 
 ## 1. Núcleo
 
@@ -27,62 +32,62 @@ O verificador relê esta página, confere que cada `arquivo:linha` citado existe
   `online` e `visibilitychange` revalidam pelo mesmo limite (`:264-270`).
 - Canais de **presence/broadcast** não passam por esse núcleo e usam nome fixo de propósito,
   porque clientes diferentes precisam do mesmo tópico (`src/lib/realtimeTopic.ts:10-12`).
-  Para `postgres_changes` avulso existe `uniqueRealtimeTopic()` (`realtimeTopic.ts:14`), que
+  Para `postgres_changes` avulso existe `uniqueRealtimeTopic()` (`src/lib/realtimeTopic.ts:14`), que
   sufixa o nome com um UUID por instância.
 
 ## 2. Assinaturas `postgres_changes` (canal → tabela)
 
-| Canal (tópico) | Tabela | Onde |
-|---|---|---|
-| `global-messages-realtime` | `messages` | `src/hooks/chat/useRealtimeMessages.ts:215` |
-| `global-contacts-realtime` | `contacts` | `src/hooks/chat/useRealtimeMessages.ts:224` |
-| `messages:{contactId}` | `messages` (filtro `contact_id=eq.`) | `src/hooks/chat/useMessages.ts:336` |
-| `queues-changes` | `queues` | `src/hooks/business/useQueues.ts:240` |
-| `queue-members-changes` | `queue_members` | `src/hooks/business/useQueues.ts:246` |
-| `queue-goals-changes` (tópico único) | `queue_goals` | `src/hooks/business/useQueueGoals.ts:59` |
-| `talk-me-contacts` | `contacts` | `src/features/talk-me/useTalkMeQueue.ts:355` |
-| `talk-me-messages` | `messages` | `src/features/talk-me/useTalkMeQueue.ts:361` |
-| `talk-me-queues` | `queues` | `src/features/talk-me/useTalkMeQueue.ts:367` |
-| `talk-me-queue-members` | `queue_members` | `src/features/talk-me/useTalkMeQueue.ts:373` |
-| `contact-enriched:{contactId}` | `contacts` (filtro `id=eq.`) | `src/hooks/crm/useContactEnrichedData.ts:71` |
-| `agent-presence-changes` | `agent_presence` | `src/hooks/crm/useAgentPresence.ts:95` |
-| `notifications-changes` | `notifications` | `src/hooks/system/useNotifications.ts:111` |
-| `incoming-calls` (tópico único) | `notifications` | `src/hooks/communication/useIncomingCallListener.ts:77` |
-| `sentiment-alerts` (tópico único) | `notifications` | `src/hooks/inbox/useRealtimeSentimentAlerts.ts:106` |
-| `sla-breaches` | `conversation_sla` | `src/hooks/sla/useSLANotifications.ts:67` |
-| `warroom-alerts-realtime` | `warroom_alerts` | `src/hooks/business/useWarRoomAlerts.ts:128` |
-| `work-items:{profileId}:{rand}` | `conversation_tasks` | `src/hooks/tasks/useMyWorkItems.ts:262` |
-| `transcription-{messageId}` | `messages` | `src/components/inbox/AudioMessagePlayer.tsx:45` |
-| `transcription-notifications` | `messages` | `src/hooks/communication/useTranscriptionNotifications.ts:39` |
-| `message-status-{contactId}` | `messages` | `src/hooks/chat/useMessageStatus.ts:67` |
-| `reactions:{messageId}` | `message_reactions` | `src/hooks/chat/useMessageReactions.ts:35` |
-| `chat-reactions:{messageId}` | `message_reactions` | `src/services/realtime.service.ts:196` |
-| `dashboard-realtime` (tópico único) | `messages`, `contacts` | `src/hooks/analytics/useRealtimeDashboard.ts:236` |
-| `leaderboard-updates` (tópico único) | `agent_stats` | `src/hooks/gamification/useLeaderboard.ts:118` |
-| `whisper-{contactId}` | `whisper_messages` | `src/components/inbox/WhisperMode.tsx:325` |
-| `gmail-threads-realtime` | `email_messages`, `email_threads` | `src/hooks/integrations/useGmail.ts:448` |
-| `email-unread-count` (tópico único) | `email_threads` | `src/hooks/gmail/useUnreadEmailCount.ts:83` |
-| `email-nao-lidos:{contato}` (tópico único) | `email_threads` | `src/hooks/gmail/useContactUnreadEmails.ts:118` |
-| `team-messages-{conversationId}` | `team_messages` | `src/hooks/team-chat/useTeamMessages.ts:73` |
-| `team-chat-updates` | `team_messages`, `team_conversation_members`, `team_message_receipts` | `src/hooks/team-chat/useTeamConversations.ts:110` |
-| `team-chat-notifications` | `team_messages` | `src/hooks/chat/useTeamChatNotifications.ts:149` |
-| `team-reactions-{conversationId}` | `team_message_reactions` ⚠️ | `src/hooks/team-chat/useTeamMessageReactions.ts:64` |
-| `monitoring-status` | `whatsapp_connections` | `src/components/monitoring/hooks/useEvolutionMonitoring.ts:44` |
-| `disconnect-banner` | `whatsapp_connections` | `src/components/alerts/EvolutionDisconnectBanner.tsx:39` |
-| `whatsapp-connections-changes` | `whatsapp_connections` | `src/hooks/inbox/useConnectionsManager.ts:105` |
-| `connections-health` | `whatsapp_connections` | `src/hooks/connections/useConnectionsHealth.ts:216` |
-| `talkx-mon-{campaignId}` | `talkx_campaigns`, `talkx_recipients` | `src/components/talkx/TalkXLiveMonitor.tsx:89` |
-| `talkx-logs-{campaignId}` | `talkx_recipients` | `src/components/talkx/TalkXCampaignRunning.tsx:523` |
-| `talkx:campaigns` (tópico único) | `talkx_campaigns` | `src/hooks/integrations/useTalkX.ts:177` |
-| `talkx:campaigns:list` (tópico único) | `talkx_campaigns` | `src/hooks/integrations/useTalkXCampaignList.ts:407` |
-| `talkx-live-{campaignId}` (tópico único) | `talkx_campaigns`, `talkx_recipients`, `talkx_campaign_events` | `src/hooks/integrations/useTalkXLiveChannel.ts:137` |
-| `multiplix-mon-{dispatchId}` | `multiplix_dispatches`, `multiplix_recipients` | `src/components/multiplix/MultiplixMonitor.tsx:232` |
-| `termino-remoto-{callId}` | `calls` | `src/hooks/calls/useTerminoRemoto.ts:39` |
-| `calls-kpi-realtime` | `calls` | `src/hooks/calls/useCallsKpi.ts:112` |
+| Canal (tópico) | Tabela | Filtro no canal | Recorte | Onde (hook dono) |
+|---|---|---|---|---|
+| `global-messages-realtime` | `messages` | — | global | `src/hooks/chat/useRealtimeMessages.ts:215` |
+| `global-contacts-realtime` | `contacts` | — | global | `src/hooks/chat/useRealtimeMessages.ts:224` |
+| `messages:{contactId}` | `messages` | `contact_id=eq.{contactId}` | conversa | `src/hooks/chat/useMessages.ts:336` |
+| `queues-changes` | `queues` | — | global | `src/hooks/business/useQueues.ts:240` |
+| `queue-members-changes` | `queue_members` | — | global | `src/hooks/business/useQueues.ts:246` |
+| `queue-goals-changes` (tópico único) | `queue_goals` | — | global | `src/hooks/business/useQueueGoals.ts:59` |
+| `talk-me-contacts` | `contacts` | — | global | `src/features/talk-me/useTalkMeQueue.ts:355` |
+| `talk-me-messages` | `messages` | — | global | `src/features/talk-me/useTalkMeQueue.ts:361` |
+| `talk-me-queues` | `queues` | — | global | `src/features/talk-me/useTalkMeQueue.ts:367` |
+| `talk-me-queue-members` | `queue_members` | — | global | `src/features/talk-me/useTalkMeQueue.ts:373` |
+| `contact-enriched:{contactId}` | `contacts` | `id=eq.{contactId}` | contato | `src/hooks/crm/useContactEnrichedData.ts:71` |
+| `agent-presence-changes` | `agent_presence` | — | global | `src/hooks/crm/useAgentPresence.ts:95` |
+| `notifications-changes` | `notifications` | `user_id=eq.{user.id}` | usuário | `src/hooks/system/useNotifications.ts:111` |
+| `incoming-calls` (tópico único) | `notifications` | `user_id=eq.{user.id}` | usuário | `src/hooks/communication/useIncomingCallListener.ts:77` |
+| `sentiment-alerts` (tópico único) | `notifications` | `user_id=eq.{user.id}` | usuário | `src/hooks/inbox/useRealtimeSentimentAlerts.ts:106` |
+| `sla-breaches` | `conversation_sla` | — | global | `src/hooks/sla/useSLANotifications.ts:67` |
+| `warroom-alerts-realtime` | `warroom_alerts` | — | global | `src/hooks/business/useWarRoomAlerts.ts:128` |
+| `work-items:{profileId}:{rand}` | `conversation_tasks` | `created_by=eq.{profileId}` | usuário | `src/hooks/tasks/useMyWorkItems.ts:262` |
+| `transcription-{messageId}` | `messages` | `id=eq.{messageId}` | mensagem | `src/components/inbox/AudioMessagePlayer.tsx:45` |
+| `transcription-notifications` | `messages` | — | global | `src/hooks/communication/useTranscriptionNotifications.ts:39` |
+| `message-status-{contactId}` | `messages` | `contact_id=eq.{contactId}` | conversa | `src/hooks/chat/useMessageStatus.ts:67` |
+| `reactions:{messageId}` | `message_reactions` | `message_id=eq.{messageId}` | mensagem | `src/hooks/chat/useMessageReactions.ts:35` |
+| `chat-reactions:{messageId}` | `message_reactions` | — (tópico por mensagem) | mensagem | `src/services/realtime.service.ts:196` |
+| `dashboard-realtime` (tópico único) | `messages`, `contacts` | — | global | `src/hooks/analytics/useRealtimeDashboard.ts:236` |
+| `leaderboard-updates` (tópico único) | `agent_stats` | — | global | `src/hooks/gamification/useLeaderboard.ts:118` |
+| `whisper-{contactId}` | `whisper_messages` | `contact_id=eq.{contactId}` | conversa | `src/components/inbox/WhisperMode.tsx:325` |
+| `gmail-threads-realtime` | `email_messages`, `email_threads` | `gmail_account_id=eq.{conta}` | conta | `src/hooks/integrations/useGmail.ts:448` |
+| `email-unread-count` (tópico único) | `email_threads` | — | global | `src/hooks/gmail/useUnreadEmailCount.ts:83` |
+| `email-nao-lidos:{contato}` (tópico único) | `email_threads` | `contact_id=eq.{contato}` | contato | `src/hooks/gmail/useContactUnreadEmails.ts:118` |
+| `team-messages-{conversationId}` | `team_messages` | `conversation_id=eq.{conversationId}` | conversa | `src/hooks/team-chat/useTeamMessages.ts:73` |
+| `team-chat-updates` | `team_messages`, `team_conversation_members`, `team_message_receipts` | — | global | `src/hooks/team-chat/useTeamConversations.ts:110` |
+| `team-chat-notifications` | `team_messages` | — | global | `src/hooks/chat/useTeamChatNotifications.ts:149` |
+| `team-reactions-{conversationId}` | `team_message_reactions` ⚠️ | `conversation_id=eq.{conversationId}` | conversa | `src/hooks/team-chat/useTeamMessageReactions.ts:64` |
+| `monitoring-status` | `whatsapp_connections` | — | global | `src/components/monitoring/hooks/useEvolutionMonitoring.ts:44` |
+| `disconnect-banner` | `whatsapp_connections` | — | global | `src/components/alerts/EvolutionDisconnectBanner.tsx:39` |
+| `whatsapp-connections-changes` | `whatsapp_connections` | — | global | `src/hooks/inbox/useConnectionsManager.ts:105` |
+| `connections-health` | `whatsapp_connections` | — | global | `src/hooks/connections/useConnectionsHealth.ts:216` |
+| `talkx-mon-{campaignId}` | `talkx_campaigns`, `talkx_recipients` | `id=eq.{campaignId}` / `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXLiveMonitor.tsx:89` |
+| `talkx-logs-{campaignId}` | `talkx_recipients` | `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXCampaignRunning.tsx:523` |
+| `talkx:campaigns` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkX.ts:177` |
+| `talkx:campaigns:list` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkXCampaignList.ts:407` |
+| `talkx-live-{campaignId}` (tópico único) | `talkx_campaigns`, `talkx_recipients`, `talkx_campaign_events` | `id=eq.{campaignId}` / `campaign_id=eq.{campaignId}` | campanha | `src/hooks/integrations/useTalkXLiveChannel.ts:137` |
+| `multiplix-mon-{dispatchId}` | `multiplix_dispatches`, `multiplix_recipients` | `id=eq.{dispatchId}` / `dispatch_id=eq.{dispatchId}` | disparo | `src/components/multiplix/MultiplixMonitor.tsx:232` |
+| `termino-remoto-{callId}` | `calls` | `id=eq.{callId}` | chamada | `src/hooks/calls/useTerminoRemoto.ts:39` |
+| `calls-kpi-realtime` | `calls` | — | global | `src/hooks/calls/useCallsKpi.ts:112` |
 
 ## 3. Presença e broadcast (sem tabela — nome fixo obrigatório)
 
-| Canal | Tipo | Onde |
+| Canal | Tipo | Onde (hook dono) |
 |---|---|---|
 | `conversation:{contactId}` | presence | `src/components/inbox/collaboration/ViewersIndicator.tsx:27` |
 | `typing:{conversationId}` | presence | `src/hooks/chat/useTypingPresence.ts:120` |
@@ -125,15 +130,15 @@ Fora da publication hoje: `team_message_reactions`.
 
 `team_message_reactions` **não** está na publication `supabase_realtime` em nenhuma migration
 (criada em `20260902120000_team_chat_v3_parity_reactions_status_departments.sql:59`, sem ADD).
-Como o canal `team-reactions-{conversationId}` (`useTeamMessageReactions.ts:64`) só existe assim,
-ele não dispara: a reação aparece na tela quando a query revalida (`staleTime` de 30 s,
-`useTeamMessageReactions.ts:58`), não no clique dos outros usuários. Achado fora do escopo deste
-cartão: vira comentário no cartão, não correção aqui.
+Como o canal `team-reactions-{conversationId}` (`src/hooks/team-chat/useTeamMessageReactions.ts:64`)
+só existe assim, ele não dispara: a reação aparece na tela quando a query revalida (`staleTime` de
+30 s, `src/hooks/team-chat/useTeamMessageReactions.ts:58`), não no clique dos outros usuários.
+Achado fora do escopo deste cartão: vira comentário no cartão, não correção aqui.
 
 ## 6. Reconexão que revalida dados
 
 Só três assinaturas passam `onReconnect` ao núcleo: `global-messages-realtime` e
-`global-contacts-realtime` (`useRealtimeMessages.ts:220` e `:228`, ambas refazem
-`fetchConversations`) e `messages:{contactId}` (`useMessages.ts:343`, `recoverAfterReconnect`).
-Nas demais, o núcleo ainda usa `online`/`visibilitychange` para acordar o canal, mas sem refetch
-extra.
+`global-contacts-realtime` (`src/hooks/chat/useRealtimeMessages.ts:220` e `:228`, ambas refazem
+`fetchConversations`) e `messages:{contactId}` (`src/hooks/chat/useMessages.ts:343`,
+`recoverAfterReconnect`). Nas demais, o núcleo ainda usa `online`/`visibilitychange` para acordar o
+canal, mas sem refetch extra.

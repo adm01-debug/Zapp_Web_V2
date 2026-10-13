@@ -9,8 +9,8 @@
  *   node scripts/docs/verificar-docs-realtime.mjs
  *
  * Confere, para `docs/REALTIME-CHANNELS-INVENTORY.md`,
- * `docs/adr/ADR-009-fonte-unica-de-mensagens.md` e
- * `docs/architecture/JORNADA_MENSAGEM_WHATSAPP.md`:
+ * `docs/adr/ADR-009-inbox-fonte-unica-de-mensagens.md` e
+ * `docs/JORNADA_MENSAGEM_WHATSAPP.md`:
  *   1. todo `arquivo:linha` citado existe e a linha citada existe no arquivo;
  *   2. todo canal da tabela do inventário aponta a tabela assinada de verdade no
  *      código (`'<tabela>'` aparece em algum `.ts`/`.tsx` de `src/`);
@@ -30,8 +30,8 @@ import { fileURLToPath } from 'node:url';
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DOCS = [
   'docs/REALTIME-CHANNELS-INVENTORY.md',
-  'docs/adr/ADR-009-fonte-unica-de-mensagens.md',
-  'docs/architecture/JORNADA_MENSAGEM_WHATSAPP.md',
+  'docs/adr/ADR-009-inbox-fonte-unica-de-mensagens.md',
+  'docs/JORNADA_MENSAGEM_WHATSAPP.md',
 ];
 const CITACAO = /\b((?:src|supabase|docs|scripts)\/[A-Za-z0-9_./-]+\.(?:tsx|ts|mjs|sql|md|json))(?::(\d+)(?:-(\d+))?)?(?![\w])/g;
 const CITACAO_UM = new RegExp(CITACAO.source);
@@ -166,11 +166,11 @@ for (const linha of inventario.split('\n')) {
   const celulas = linha.split('|').slice(1, -1).map((c) => c.trim());
   const soBackticks = (c) => [...c.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
 
-  if (celulas.length === 3 && /^`.+`$/.test(celulas[0])) {
+  if ((celulas.length === 3 || celulas.length === 5) && /^`/.test(celulas[0])) {
     canais += 1;
-    const canal = celulas[0].replace(/`/g, '');
+    const canal = soBackticks(celulas[0])[0] ?? celulas[0].replace(/`/g, '');
     const base = canal.split(/[{(:]/)[0].replace(/-$/, '');
-    const onde = celulas[2].match(CITACAO_UM);
+    const onde = celulas[celulas.length - 1].match(CITACAO_UM);
     if (!onde) {
       errar(`${DOCS[0]}: canal ${canal} sem arquivo:linha`); 
       continue;
