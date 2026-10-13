@@ -1,8 +1,10 @@
 Especialista: worker
 
 ## O que mudou
-- Plano da segunda passada de paridade V3 -> V2 dos documentos 04 (autenticação), 05 (admin) e 23 (hooks da raiz): veredito, decisões adotadas, tabela de cartões com id e dono, ordem, sobreposição com outras sessões, validação e ações do Joaquim.
-- Só documentação: nenhum código de produto foi alterado.
+- Adicionado `docs/plans/PLANO_PARIDADE_V3_SEGUNDA_PASSADA_DOCS_04_05_23_2026-10-13.md`: veredito, decisões adotadas, tabela de cartões (chave, id do Kanban, prioridade, dono, título), ordem e dependências, sobreposição com outras sessões, protocolo de validação e ações do Joaquim.
+- Só documentação: nenhum arquivo de código, teste ou migration foi tocado.
 
 ## Verificação
-- Documento gerado a partir dos ids reais do quadro e dos geradores; conferência cruzada de 100% dos cartões (361 de 362 existentes, 1 arquivado de propósito).
+- Comando rodado: `python3 gerar_plano.py` (gera o documento a partir dos ids reais do quadro e dos geradores). Resultado: `16507 caracteres; 97 linhas de tabela`.
+- Conferência cruzada dos cartões contra o quadro: `python3 auditoria.py`. Resultado: `TOTAL planejados: 362 | criados: 361 | dono_ok: 326` (1 arquivado de propósito, o PE-66).
+- Diff do cartão: 1 arquivo novo em `docs/plans/` (162 linhas) e o relato; nenhuma mudança de outro cartão.
