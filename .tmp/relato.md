@@ -1,5 +1,11 @@
 Especialista: edgar
 
+## Números reais do cartão (medidos no diff vs base e no runner)
+- Arquivos no diff do cartão: 3 — `supabase/functions/_shared/evolution-webhook-messages.ts` (código),
+  `supabase/functions/_shared/away-message-webhook.test.ts` (novo) e `.tmp/relato.md`.
+- Arquivo de teste: 1. Casos de teste: 9 (contagem `grep -c "Deno.test("` no arquivo = 9; o runner confirma
+  `ok | 9 passed | 0 failed`).
+
 ## Sensibilidade
 - Padrões do diff: NÃO toquei `rateLimit`, `verifyHmac`, `requireRole` nem `DELETE`. Uso `service_role` — o MESMO
   cliente (service key) que o webhook já usa — para enfileirar/claim/complete a ausência pelo pipeline oficial de
