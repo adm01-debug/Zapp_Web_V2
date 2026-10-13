@@ -13,7 +13,7 @@ Especialista: Íris (area-front-componentes)
 ## Pontos do revisor ("O QUE FAZER" do cartão)
 - Ponto 1 (partir do commit da entrega com cherry-pick, não recomeçar): feito com `git cherry-pick -x 02dcb42cf1` (o commit de código; o `b68969599` é o commit de relato/docs e não altera produto). Escopo do título respeitado.
 - Ponto 2 (reproduzir sobre a ponta atual e corrigir a causa sem afrouxar asserção): reproduzido sobre a ponta `dia/2026-10-13` (base que o `hermes-tarefa-iniciar` deu hoje); o vermelho acima é a reprodução do erro do cartão. A causa era teste desalinhado com a remoção — corrigida removendo apenas os testes do recurso removido; os demais testes do arquivo seguem iguais.
-- Ponto 3 (provar verde + `zapp-verify . --rapido`): verde do arquivo citado acima; a verificação rápida roda no `hermes-tarefa-fechar` e está no bloco FATOS MEDIDOS deste relato.
+- Ponto 3 (provar verde + `zapp-verify . --rapido`): verde do arquivo citado: `npx vitest run src/components/__tests__/Y29_gateDownloadOutros.test.tsx src/components/monitoring/__tests__/MonitoringDiagnosticPanel.sem-export.test.tsx` → `Test Files  2 passed (2); Tests  8 passed (8)`. Commit da correção: `ea7ce5d7c9` (test) sobre o cherry-pick `8d4602b066`. A verificação rápida `zapp-verify . --rapido` roda no `hermes-tarefa-fechar` e o resultado sai no bloco FATOS MEDIDOS deste relato (o relato não escreve esse número à mão).
 
 ## O que NÃO fiz e por quê
 - Não toquei nos outros downloads/exportações listados pela entrega (`catalogExport.ts`, `sendProductUtils.ts`, `MFABackupCodes.tsx`, `TeamPerformancePanel.tsx`, `useGmail.ts`, `lib/downloadFile.ts`): fora do escopo do título.
