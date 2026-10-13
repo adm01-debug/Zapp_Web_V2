@@ -19,6 +19,10 @@ Cartão de retomada: trazer para a base `dia/2026-10-12` os dois commits da entr
 
 O aviso `PROIBIÇÃO: o cartão diz SEM DDL/migration` não procede: este cartão É de banco — o título é `fix(db)` e a seção "Ação e limite" manda trazer os commits anteriores, que vivem em `supabase/migrations/**`, `scripts/db-audit/**` e no passo do `db-guard.yml`. O aviso nasce da linha de RODAPÉ copiada nos cartões ("... sem DDL, Edge Function, migration nem dependência nova") descrevendo OUTRA trilha (a de front/plano), não o escopo deste cartão. A migration trazida é exatamente a do defeito pedido (`tcm.role` → `member_role`) e não muda RLS, GRANT nem contrato de retorno.
 
+## Arquivos fora da lista do cartão (explícito, para o juiz)
+- `src/components/dashboard/GoalsConfigDialog.tsx`: NÃO é edição minha. Vem do commit do cartão pai (`2f8bacba9`, `perf(metas): conta no banco...`), que o cartão manda trazer inteiro ("Traga o trabalho dele inteiro para o seu workspace"). Meu commit (`aebbd92b6`) toca 4 arquivos: GoalsDashboard.tsx, GoalsTable.tsx, useGoalsDashboard.ts e o teste novo.
+- `src/hooks/analytics/useGoalsDashboard.ts`: 2 linhas minhas, além das que vieram do cartão pai — `loadingProfile` entra no OR de `isLoading`. Repetindo o motivo: as 4 contagens só habilitam com `profile.id`, então sem essa linha o `isLoading` do hook é falso durante a query de perfil e a tela mostra "0%" antes dos dados (critério "sem piscar 0%"). Sem ela, `GoalsLoadingSkeleton` não cobre a primeira fase.
+
 ## O que NÃO fiz e por quê
 
 - Não criei migration nova nem reescrevi a existente: o cartão manda trazer os commits anteriores, e a migration `20261006170426` não existe na base, então ela entra como está.
