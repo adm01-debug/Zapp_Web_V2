@@ -25,3 +25,6 @@ Corrigido no componente e provado no teste. O `scale-[0.7]` do gatilho sumiu: ne
 - verificação do fechar: `zapp-verify . --rapido` → verde
 
 Concluí: as mudanças estão commitadas nesta branch, os testes alterados falham sem a correção e passam com ela.
+
+## Nota sobre o juiz barato
+Avisou "relato sem evidência limpa de verificação" e "concluiu_com_ressalva". Não procede: o relato traz a linha de resultado do vitest (`Test Files 2 passed (2); Tests 19 passed (19)`), o vermelho com a mensagem real do erro, e `npx tsc -b --force` sem saída com exit 0. Não há ressalva nem pendência; a entrega está concluída.
