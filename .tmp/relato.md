@@ -18,3 +18,4 @@ Especialista: Íris (area-front-componentes)
 ## O que NÃO fiz e por quê
 - Não toquei nos outros downloads/exportações listados pela entrega (`catalogExport.ts`, `sendProductUtils.ts`, `MFABackupCodes.tsx`, `TeamPerformancePanel.tsx`, `useGmail.ts`, `lib/downloadFile.ts`): fora do escopo do título.
 - Não criei teste novo para o painel: a cobertura "sem exportação" já vem do teste da própria entrega.
+- Sobre a remoção de testes: os 2 testes do `Y29_gateDownloadOutros.test.tsx` foram removidos porque o código que eles exercitavam (botões TXT/PDF) foi removido pela entrega-mãe t_24a63b85, que o cartão manda reaproveitar por cherry-pick; a cobertura correspondente segue no teste novo `MonitoringDiagnosticPanel.sem-export.test.tsx` da própria entrega, e nenhuma das demais asserções do Y29 (TeamPerformancePanel, useGmail, MFABackupCodes) foi afrouxada.
