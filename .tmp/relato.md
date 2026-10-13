@@ -1,17 +1,23 @@
 Especialista: worker (sql) (area-sql-banco)
 
-Cartão de RECON (sem edição de arquivos, entrega = comentário no cartão). Levantei a verdade do código para o t_bce8d44b.
+Cartão de RECON. Entrega = comentário no cartão (id 12886), sem edição de arquivos de código. Levantei a verdade do schema/código para o t_bce8d44b.
 
-FATOS MEDIDOS (comandos no workspace v2/recon-vip-blocked-tags-261013134157ab, base dia/2026-10-13):
+O QUE RESPONDI (4 perguntas do cartão):
 
-1) `git grep -n "tags" -- src/hooks/inbox/useContactQuickActions.ts`: hoje VIP e Bloqueio são TAG em contacts.tags. Constantes L9 `VIP_TAG='VIP'`, L10 `BLOCKED_TAG='Bloqueado'`. Única escrita no banco: L77 `supabase.from('contacts').update({ tags: next }).eq('id', contactId)` na função writeTags. toggleVip L123-132 e toggleBlock L138-171 adicionam/desfazem a tag nesse array.
+1) tags em src/hooks/inbox/useContactQuickActions.ts: VIP e Bloqueio hoje são TAG dentro de contacts.tags.
+   `git grep -n "tags" -- src/hooks/inbox/useContactQuickActions.ts` → 12 linhas. Constantes L9 `VIP_TAG='VIP'`, L10 `BLOCKED_TAG='Bloqueado'`; única escrita no banco na L77 `supabase.from('contacts').update({ tags: next }).eq('id', contactId)` (função writeTags); toggleVip L123-132 e toggleBlock L138-171 adicionam/desfazem a tag nesse array.
 
-2) `zapp-esquema contacts` (catálogo 2026-10-04): contacts tem `tags text[]` mas NÃO tem `is_vip` nem `blocked_at`. `zapp-esquema vip` → "nada casa com 'vip'"; `zapp-esquema bloque` → "nada casa com 'bloque'". O `blocked_at` do schema é de OUTRA tabela (`blocked_ips.blocked_at timestamptz not-null`, migration 20251231115910). `is_vip` não é coluna em lugar nenhum — só alias calculado em docs/SLA-ESCALATION-CRON.md lendo `ct.tags->>'vip'`.
+2) Colunas dedicadas em contacts: NÃO existem.
+   `zapp-esquema contacts` → 1 linha de colunas: tem `tags text[] (nullable)`, `conversation_status`, `deleted_at`; NÃO tem is_vip nem blocked_at.
+   `zapp-esquema vip` → "nada casa com 'vip'".
+   `zapp-esquema bloque` → "nada casa com 'bloque'".
+   `git grep -n "blocked_at" -- supabase` → só `blocked_ips.blocked_at` (migration 20251231115910) e a Edge `send-rate-limit-alert`; nada em contacts.
+   `git grep -n "is_vip" -- .` → só `docs/SLA-ESCALATION-CRON.md` (alias calculado lendo `ct.tags->>'vip'`), nenhuma coluna real.
 
-3) `git grep -n "is_vip\|blocked_at" -- src`: só o bloqueio de IP (BlockedIPsPanel.tsx, types.ts). Não há leitura de VIP/bloqueio de contato por coluna — o app usa contacts.tags.
+3) Convenção do app: VIP/bloqueio de contato é sempre via contacts.tags; não há leitura por coluna.
 
-4) NÃO tocar homônimos: `sales_deals.tags text[]` (tags de negócio), `blocked_ips`, `campaign_contacts`, `favorite_contacts`.
+4) Homônimos a NÃO tocar: `sales_deals.tags text[]` (tags de negócio/CRM), `blocked_ips` (bloqueio de IP), `campaign_contacts`, `favorite_contacts`.
 
-CONCLUSÃO: como is_vip/blocked_at NÃO existem no schema, a implementação (t_bce8d44b) deve apenas remover a escrita em tags no hook e relatar o que falta, SEM criar migration neste cartão. Persistir VIP/bloqueio em coluna dedicada seria cartão de banco separado (DDL nova).
+RECOMENDAÇÃO para t_bce8d44b: como is_vip/blocked_at não existem no schema, implementar apenas a remoção da escrita em tags no hook e relatar o que falta. Persistir VIP/bloqueio em coluna dedicada é DDL nova → cartão de banco separado.
 
-Ressalva (esperada no modo V2): este cartão é RECON, entrega em comentário, sem DDL/migration e sem commit — a linha "sem DDL/migration" do template e a ausência de diff são o esperado aqui, não contradição.
+Comandos rodados nesta recon (workdir=workspace v2/recon-vip-blocked-tags-261013134157ab, base dia/2026-10-13): `git grep -n "tags" -- src/hooks/inbox/useContactQuickActions.ts`; `zapp-esquema contacts`; `zapp-esquema vip`; `zapp-esquema bloque`; `zapp-esquema sales_deals`; `git grep -n "is_vip\|blocked_at" -- supabase/migrations`; `git grep -n "is_vip" -- .`; `git grep -n "blocked_at" -- supabase`. Todas saíram exit 0; saídas acima.
