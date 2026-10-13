@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef } from 'react';
-import type { KeyboardEvent, LucideIcon } from 'react';
+import type { KeyboardEvent } from 'react';
 import { Inbox, MailOpen, Star, Flag, Send, FileText, AlertOctagon, Trash2, Tag } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { EmailLabel } from '@/hooks/integrations/useGmail';
