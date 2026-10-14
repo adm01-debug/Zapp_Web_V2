@@ -1,27 +1,43 @@
-Especialista: workertestes
+Especialista: Íris (area-front-componentes)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
-
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- src/components/automations/AutomationEditorDialog.tsx: o editor ganhou a seção de configuração do gatilho.
+  Cada tipo com condição mostra seu campo logo abaixo do seletor "Gatilho": `keyword` → palavras-chave
+  (`keywords`, lista separada por vírgula), `time_inactive` → minutos (`minutes`, número inteiro ≥ 1),
+  `tag_added` → tag (`tag_id`, texto). `new_message` e `business_hours` disparam por si e exibem o aviso
+  "Este gatilho não tem configuração adicional." — nenhum campo inventado.
+- src/components/automations/AutomationEditorDialog.tsx (handleSave): antes gravava `trigger_config: automation?.trigger_config ?? {}`
+  (o gatilho era opaco). Agora grava o gatilho editado (`nextTriggerConfig`) e BLOQUEIA o save com
+  `toast.error` antes de chamar `onSave` quando o campo obrigatório do tipo está vazio.
+- src/components/automations/automationConstants.ts: `TRIGGER_CONFIG_FIELDS` (campo por tipo),
+  `filterTriggerConfig` e `validateTriggerConfig`. Mesmo critério do `ACTION_CONFIG_OWNERS`: chave sem dono
+  declarado (ex.: `match`) é PRESERVADA; só sai a chave exclusiva de outro gatilho (`keywords`, `minutes`, `tag_id`).
+- src/components/automations/__tests__/AutomationEditorDialog.test.tsx: 5 casos novos (R2-MOD-004). Os 10 casos
+  anteriores (R2-MOD-001/002) continuam no arquivo, sem alteração.
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes (testes novos sobre o código anterior, sem a correção): `npx vitest run src/components/automations/__tests__/AutomationEditorDialog.test.tsx`
+  → `Tests  5 failed | 10 passed (15)` (falha em `getByPlaceholderText` dos campos do gatilho e no toast de validação inexistente).
+- verde depois: mesmo comando → `Test Files  1 passed (1)` / `Tests  15 passed (15)`.
+- arquivos que também exercitam o diálogo: `npx vitest run src/components/automations/__tests__/AutomationsManager.persistencia.test.tsx src/components/__tests__/CT70_reduzirMovimentoAutomacaoIa.test.tsx`
+  → `Test Files  2 passed (2)` / `Tests  17 passed (17)`.
+
+## Critério de pronto
+- "1/3 — teste renderiza o editor e abre gatilho `keyword`; o segundo, `time_inactive`/`tag_added`; o terceiro prova que tipo sem campo não inventa campo":
+  AutomationEditorDialog.test.tsx — `edita e salva as palavras-chave do gatilho keyword sem perder os outros campos`;
+  `bloqueia salvar o gatilho de tempo inativo sem os minutos e libera depois de informá-los`; `exige a tag do gatilho tag_added (nova automação)`;
+  `gatilho sem campo próprio não inventa campo e preserva a configuração existente`.
+- "Salvar não perde os dados já existentes dos outros gatilhos quando a UI não os edita": o primeiro teste prova
+  `match` preservado junto das palavras-chave novas; o quarto prova `channel: 'internal'` preservado.
+- "Validação bloqueia salvar sem os campos obrigatórios": segundo e terceiro testes provam `onSave` NÃO chamado
+  (`expect(onSave).not.toHaveBeenCalled()`) com a mensagem certa.
+- "Critério 3 — diff ≤ 25 mil caracteres": `git diff $B...HEAD | wc -c` abaixo do teto (valor no bloco FATOS do fechar).
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não toquei no executor nem no banco: `trigger_config` é `jsonb` (`zapp-esquema automations`) e não há executor
+  no repositório que leia essas chaves (`git grep trigger_config -- src supabase`), então o formato segue o que o
+  card de persistência (R2-MOD-002) já validou (`keywords`); nenhuma DDL, Edge Function ou dependência nova.
+- Não criei seletor para `match`: a UI não o edita e ele é preservado como chave sem dono — inventar controle que o
+  cartão não pede seria regra a mais.
+- Não encostei em `AutomationCard.tsx`/`AutomationsManager.tsx`: o cartão cita o editor, os IDs e os testes; estes
+  dois apenas repassam `trigger_config`.
