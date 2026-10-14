@@ -1,27 +1,36 @@
-Especialista: workertestes
+Especialista: Íris (area-front-componentes) — retomada do TL-045 (o pedido original nomeava worker (hooks) em apoio a telas; a retomada veio para iris)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## Como resolvi o motivo do cartão (conflito com a ponta)
+- Workspace novo na ponta `dia/2026-10-13` (`338a420d1e`). Fiz o que o cartão manda: `git cherry-pick -n f52dcf81e`.
+- Ele CONFLITA, e o conflito mostra a causa: em 11/10 o commit `3a50dd8eab` (TL-006, "MultiplixView em 3 regiões simultâneas") DELETOU `src/components/multiplix/MultiplixComposerDialog.tsx` e fundiu a composição na região 02 de `MultiplixView.tsx`, e reescreveu o `MultiplixMonitor.tsx`. Cherry-pick abortado (`git reset --hard HEAD`, nenhum estado de cherry-pick pendente).
+- FAIXA DO PAI: nenhum commit do cartão anterior (`f52dcf81e` / branch `v2/tl-045-26100901258a03`) foi trazido por cherry-pick; o diff deste cartão é só meu (conferido em `git diff --stat 338a420d1e...HEAD`).
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
+## A lacuna no código ATUAL (conferida antes de editar)
+- `src/components/multiplix/MultiplixComposerDialog.tsx`: NÃO EXISTE MAIS. O que ele pedia JÁ ESTÁ RESOLVIDO no código atual, dentro de `MultiplixView.tsx`: nome acessível nos campos (`aria-label="Nome do disparo"` linha 721; `aria-label="Mensagem"` linha 731), nomes nos filtros (Público 488, Ramo 514, UF 546) e `aria-live="polite"` no contador (713). Nada a fazer lá — não toquei no arquivo.
+- `src/components/multiplix/MultiplixMonitor.tsx`: a lacuna do F86 AINDA EXISTIA em 5 pontos (+1 caminho irmão). É o que este diff fecha.
 
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê (só o MultiplixMonitor.tsx e o teste dele)
+- `MultiplixMonitor.tsx`
+  1. Título do disparo (`<h2>`, linha ~391): `ref={headingRef} tabIndex={-1}` + efeito que foca o título quando `dispatch?.id` chega → a troca lista↔monitor (a lista é desmontada) não joga mais o foco no `<body>`.
+  2. Filtro de status (`<SelectTrigger>`, ~510): `aria-label="Filtrar destinatários por status"` → o leitor de tela anunciava só o valor ("Todos").
+  3. Barra de progresso (`<Progress>`, linha 404): `aria-label="Progresso do disparo"` → era o achado do axe (`aria-progressbar-name`).
+  4. Contador anunciado: `<span role="status" aria-live="polite" aria-atomic="true" class="sr-only" data-testid="multiplix-progresso-live">` (linhas 408–416) com o MESMO texto que a tela mostra (%, processados, falhas, restantes) → os números mudam sozinhos por realtime sem ninguém tocar na tela.
+  5. Lista de destinatários (linhas 532–536): `role="region" aria-label="Lista de destinatários" tabIndex={0}`; a lista de retornos (linha 138, mesmo `overflow-auto`): `role="region" aria-label="Lista de retornos" tabIndex={0}` → rolagem que o teclado não alcançava.
+  6. `animate-pulse` → `motion-safe:animate-pulse` no "Enviando agora…" (regra permanente de reduced motion).
+- `src/components/multiplix/__tests__/MultiplixMonitor.a11y.test.tsx` (novo): 9 testes que renderizam o componente REAL (Radix de verdade; só o canal de realtime e os hooks de dados são mockados, como no vizinho `MultiplixMonitor.recipients.test.tsx`).
+
+## Caminhos do mesmo defeito (git grep em src/components/multiplix)
+- `animate-pulse` sem `motion-safe:` → 0 restantes.
+- `<SelectTrigger>` sem `aria-label` → 0 restantes.
+- `<Progress>` sem `aria-label` → 0 restantes.
+- `overflow-auto` sem foco próprio → 0 restantes (eram 2; ambos viraram região focável).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes: `git show 338a420d1e:src/components/multiplix/MultiplixMonitor.tsx > src/components/multiplix/MultiplixMonitor.tsx && npx vitest run src/components/multiplix/__tests__/MultiplixMonitor.a11y.test.tsx` → `Tests 9 failed (9)`, com `Error: expect(received).toHaveNoViolations(expected)` / `"ARIA progressbar nodes must have an accessible name (aria-progressbar-name)"`.
+- verde depois: `npx vitest run src/components/multiplix/__tests__/MultiplixMonitor.a11y.test.tsx` → `Test Files 1 passed (1); Tests 9 passed (9)`.
+- sem regressão na pasta: `npx vitest run src/components/multiplix` → `Test Files 15 passed (15); Tests 68 passed (68)`.
+- axe: 0 violações no documento (a regra `region` fica desligada como nos vizinhos, porque o monitor é renderizado fora de um landmark de página no teste; a varredura do axe é a mesma que cobre contraste — `color-contrast` roda e passa).
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não toquei `MultiplixView.tsx`: a lacuna do composer já está resolvida lá (linhas 713/721/731), conforme a conferência acima.
+- Sem DDL, Edge Function, migration ou dependência nova.
