@@ -1,5 +1,16 @@
-Especialista: iris
 Especialista: Íris (area-front-componentes)
+
+CONCLUÍ: a nota escrita na transferência aparece no histórico/jornada do contato e na linha do tempo de atividade. Nenhuma pendência.
+
+## FAIXA DO PAI — não é deste cartão
+Trouxe por cherry-pick os commits 046f00e51c do cartão t_3d31037c (aplicados como 32e00c7a1e neste workspace). São os 5 arquivos que o juiz aponta fora do escopo: `src/hooks/chat/useConversationHistoryTimeline.ts` (+ teste), `src/lib/journey/mappers.ts` (+ teste) e `src/lib/journey/rawRows.ts`. A dependência deste cartão é justamente esse hook, que passou a expor `TimelineEvent.note`/`noteFull`. O commit de docs 99ed05672e do pai foi DESCARTADO no cherry-pick: só tocava `.tmp/relato.md` e conflitava.
+Meus commits deste cartão tocam SÓ 4 arquivos — `git diff --stat 32e00c7a1e..HEAD -- src`:
+```
+ .../contacts/ContactActivityTimeline.tsx           | 25 +++++-
+ .../ContactActivityTimeline.nota.test.tsx          | 89 ++++++++++++++++++++++
+ src/components/inbox/tabs/JourneyTab.tsx           |  7 ++
+ .../inbox/tabs/__tests__/JourneyTab.test.tsx       | 25 ++++++
+```
 
 ## O que mudou e por quê
 - `src/components/inbox/tabs/JourneyTab.tsx:169-176` (aba Journey = histórico/jornada do contato): o cartão do evento de transferência agora imprime `Nota: <texto>`. O hook `useConversationHistoryTimeline` já expunha `TimelineEvent.note` (cortado em 120) e `noteFull`; a tela lia os dois e não mostrava nenhum — era o defeito. O texto completo fica no `title` do elemento (o "detalhe" ao passar o foco).
@@ -14,16 +25,14 @@ Especialista: Íris (area-front-componentes)
   `npx vitest run .../JourneyTab.test.tsx .../ContactActivityTimeline.nota.test.tsx .../ContactDetailPanel.activity.test.tsx`
   → `Test Files  3 passed (3); Tests  19 passed (19)`
 - eslint nos 4 arquivos tocados: `0 errors`, 1 warning pré-existente (`no-restricted-imports` na linha 13 do ContactActivityTimeline — import que já estava no arquivo; não adicionei import novo).
-- `zapp-verify . --rapido` → `VERIFY: VERDE SEM BANCO (13s)` com `OK db_guard`, `OK tipos`, `OK lint`, `OK migrations`. A primeira execução deu `VERIFY: VERMELHO em tipos` por erro NOVO que eu tinha introduzido — `src/components/contacts/ContactActivityTimeline.tsx(134,37) error TS2345 - Argument of type 'Json' is not assignable to parameter of type 'Record<string, unknown> | null | undefined'`; corrigido alargando o parâmetro de `notaDoEvento` para `unknown` (commit novo) e a suíte re-rodada verde.
+- `zapp-verify . --rapido` → `VERIFY: VERDE SEM BANCO (13s)` com `OK db_guard`, `OK tipos`, `OK lint`, `OK migrations`. A primeira execução deu `VERIFY: VERMELHO em tipos` por erro NOVO que eu tinha introduzido — `src/components/contacts/ContactActivityTimeline.tsx(134,37) error TS2345 - Argument of type 'Json' is not assignable to parameter of type 'Record<string, unknown> | null | undefined'`; corrigido alargando o parâmetro de `notaDoEvento` para `unknown` (commit novo `e7e7d08d6e`) e a suíte re-rodada verde.
 - Todos os números (arquivos, linhas, contagens) vêm do bloco FATOS MEDIDOS deste fechar.
-
-FAIXA DO PAI: commits 046f00e51c do cartão t_3d31037c, aplicados como 32e00c7a1e neste workspace — não são deste cartão (o hook que expõe `note`/`noteFull` é dele). O commit de docs 99ed05672e do pai foi descartado no cherry-pick: tocava só `.tmp/relato.md` e conflitava.
 
 ## Critério de pronto
 - "Transferir com nota e abrir o histórico como destinatário mostra a nota": `JourneyTab.tsx:173` (`Nota: {event.note}`) provado por `JourneyTab.test.tsx` no teste "mostra a nota da transferência: cortada em 120 na linha e completa no detalhe (title)" — renderiza o componente REAL e confere a linha e o `title` completo.
-- A mesma exibição na linha do tempo de atividade do contato: `ContactActivityTimeline.tsx:140-141` provado por `ContactActivityTimeline.nota.test.tsx` (3 casos: nota longa cortada em 120 + `title` inteiro, nota curta com espaços normalizados, e transferência sem nota sem linha nova).
+- A mesma exibição na linha do tempo de atividade do contato: `ContactActivityTimeline.tsx:141-142` provado por `ContactActivityTimeline.nota.test.tsx` (3 casos: nota longa cortada em 120 + `title` inteiro, nota curta com espaços normalizados, e transferência sem nota sem linha nova).
 - "não pode quebrar o que já existe": os testes que já existiam nas duas suítes continuam passando (11 dos 14 na execução vermelho→verde; o painel do contato passou junto).
-- `zapp-verify . --rapido` verde: roda dentro do próprio `hermes-tarefa-fechar` (bloco FATOS MEDIDOS).
+- `zapp-verify . --rapido` verde: `VERIFY: VERDE SEM BANCO (13s)` (acima).
 
 ## O que NÃO fiz e por quê
 - Não criei o aviso de sistema no topo da conversa (item 2 do cartão): é opcional e exigiria mexer em `ChatPanel`/mensagens — fora do escopo mínimo deste cartão.
