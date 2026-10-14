@@ -1,27 +1,25 @@
-Especialista: workertestes
+Especialista: Íris (area-front-componentes)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+FAIXA DO PAI: commit 037015d6 do cartão t_9b147a2f (src/hooks/auth/useMFA.ts e o teste dele) — veio por cherry-pick porque a minha base (dia/2026-10-14) não tinha o PH-07; NÃO é deste cartão.
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- src/pages/TwoFactorAuth.tsx: sobra UM só botão de saída e ele é quem encerra a sessão (signOut antes do navigate('/auth')); antes havia dois "Voltar para login", um com signOut e outro só com navigate — este último devolvia a pessoa ao ciclo preso no /2fa. O estado de erro ganhou "Tentar de novo", que refaz a leitura de assurance por um novo estado (`tentativa`), sem derrubar a sessão.
+- src/components/mfa/MFAVerify.tsx: depois de uma recusa o campo volta habilitado, recebe o foco de volta e o erro fica ligado ao input (aria-describedby + aria-invalid + role="alert"). A mensagem exibida é a pt-BR que o hook produziu (distingue "muitas tentativas" de "código inválido"), não mais um "Código inválido" fixo. O fetchFactors, que agora relança, ganhou catch: antes a promise rejeitada ficava sem tratamento e a tela dizia "Nenhum fator MFA encontrado" (ausência de dado apresentada como dado).
+- src/components/mfa/MFAEnroll.tsx: removido o botão de copiar o segredo para a área de transferência (copiar a semente do TOTP é saída de informação que o sistema não faz); o segredo continua legível para digitar no app.
+- src/components/mfa/MFASettings.tsx: erro ao ler os fatores mostra "Indisponível"/"Não foi possível carregar o status do 2FA" com "Tentar de novo", e não mais o selo "Inativo"; o botão de remover fator ganhou aria-label; fechar o cadastro (Cancelar, Esc ou clique fora) chama cancelEnroll para o fator pendente não sobrar como 'unverified'.
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes (componentes no commit base 338a420d1e, testes novos): `npx vitest run src/pages/__tests__/twoFactorAuth.retrySaida.test.tsx src/components/mfa/__tests__/MFAVerify.erroFoco.test.tsx src/components/mfa/__tests__/MFASettings.leituraAcessivel.test.tsx src/components/mfa/__tests__/MFAEnroll.semCopia.test.tsx` -> `Test Files 4 failed (4); Tests 8 failed (8)`
+- verde depois (mesmo comando, componentes do HEAD): `Test Files 4 passed (4); Tests 8 passed (8)`
+- suíte do /2fa que já existia continua verde: `Test Files 5 passed (5); Tests 10 passed (10)`
+- lint do pre-commit: `baseline=5, atual=5, novas=0`.
+
+## O que foi conferido nos estados da tela
+- MFASettings: carregando (spinner), erro de leitura (falha + Tentar de novo, sem "Inativo") e lista com fator verificado — os três cobertos na prova.
+- TwoFactorAuth: estado de erro (Tentar de novo) e estado de verificação (saída única) — cobertos na prova.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Nada de banco/Edge: o fator pendente já é resolvido pelo cancelEnroll do PH-07, apenas passei a chamá-lo (sem SQL novo).
+- Nenhum arquivo fora da lista do cartão foi tocado.
+
+Entregue: (a) saída única com signOut; (b) "Tentar de novo" no erro de assurance; (c) foco de volta e erro ligado ao campo no MFAVerify; (d) erro de leitura não vira "Inativo" + aria-label no remover; (e) cadastro sem copiar segredo; (f) fechar o cadastro chama cancelEnroll.
