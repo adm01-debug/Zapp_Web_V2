@@ -31,6 +31,7 @@ const h = vi.hoisted(() => ({
   rows: [] as Array<Record<string, unknown>>,
   updates: [] as Array<{ payload: Record<string, unknown>; column: string; ids: string[] }>,
   updateError: null as Error | null,
+  deferred: null as Promise<{ error: null }> | null,
 }));
 
 // "Ver contato" sem callback usa o mecanismo do produto (`open-contact-chat`,
@@ -96,6 +97,7 @@ vi.mock('@/lib/supabaseHelpers', () => ({
     update: (payload: Record<string, unknown>) => ({
       in: (column: string, ids: string[]) => {
         h.updates.push({ payload, column, ids });
+        if (h.deferred) return h.deferred;
         return Promise.resolve({ error: h.updateError });
       },
     }),
@@ -199,6 +201,7 @@ beforeEach(() => {
   h.rows = [ATIVO, OPTOUT, EXPIRADO, COM_CAMPANHA, AVULSO];
   h.updates = [];
   h.updateError = null;
+  h.deferred = null;
   toastSuccess.mockReset();
   toastError.mockReset();
   openContactChat.mockReset();
@@ -373,6 +376,30 @@ describe('X181 — ações de linha, seleção em massa e modais (TL-167)', () =
     await waitFor(() => expect(h.updates).toHaveLength(2));
     expect(h.updates[1].payload).toEqual({ removed_by: null, removed_at: null });
     expect(h.updates[1].ids).toEqual(['bl-2']);
+  });
+
+  it('confirmar remover aguarda a mutation: modal fica aberto enquanto pendente', async () => {
+    let release!: (v: { error: null }) => void;
+    h.deferred = new Promise<{ error: null }>((r) => { release = r; });
+    renderView();
+    await screen.findByText('Bruno Lima');
+
+    abrirMenu('Bruno Lima');
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Remover da lista' }));
+
+    const dialog = await screen.findByRole('alertdialog');
+    fireEvent.click(within(dialog).getByRole('checkbox'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Remover' }));
+
+    await waitFor(() => expect(h.updates).toHaveLength(1));
+    // Mutation ainda pendente: o kit está no caminho do await (pending), então
+    // o modal continua aberto, sem toast de sucesso e com o confirmar travado.
+    await waitFor(() => expect(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Remover' })).toBeDisabled());
+    expect(toastSuccess).not.toHaveBeenCalled();
+
+    release({ error: null });
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
   });
 
   it('Reativar aparece no expirado e limpa removed_at e expires_at', async () => {
