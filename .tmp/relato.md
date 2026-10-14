@@ -28,6 +28,17 @@ teste quebra com ENOENT (mostrado no vermelho acima). A prova de que o cartão f
 não existem mais, o grep de consumidores não acha nenhum import (linha do grep acima), e tsc/vitest/lint ficaram verdes.
 Este cartão não tem "defeito de comportamento" para teste vermelho→verde: é remoção de código morto.
 
+## Resposta aos três pontos do juiz do fechar
+1. Não cabe teste novo: o cartão pede remoção de código morto (não há comportamento novo a exercitar). O vermelho que
+   existe é o do mapa de contrato (`ENOENT` no arquivo apagado), colado acima; e a prova de cumprimento é o grep sem
+   import + tsc/vitest/lint verdes.
+2. Os dois testes removidos (`Contact360Helpers.fuso.test.tsx`, `Contact360Helpers.href-seguro.test.tsx`) são
+   exatamente "os testes que só existem para eles" que o cartão manda apagar: ambos importavam `Contact360Helpers`,
+   apagado neste mesmo commit. Nenhum outro teste foi pulado, afrouxado ou removido.
+3. `tests/contracts/_adv_vocabulary-consumers-gaps.test.ts` é um dos "testes correspondentes" do cartão: ele lê o fonte
+   de `Contact360Helpers.tsx` por `readFileSync` e falha com ENOENT quando o arquivo é apagado. Não tocar nele deixaria
+   a suíte vermelha; a alteração é uma única entrada removida do mapa (a que apontava para o arquivo apagado), nada mais.
+
 ## O que NÃO fiz e por quê
 - ContactIntelligencePanel não foi tocado (é do CI1, avisado no cartão).
 - As menções nos arquivos de `docs/` (auditorias de 30/09 e 07/10, planos de design, PLAN_REGISTRY.json, reauditoria de 03/10) são registro histórico do estado de então e não são código; não estão na lista de arquivos do cartão e não foram alteradas. Se o dono quiser atualizar o inventário, é outro cartão (documentação).
