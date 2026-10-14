@@ -1,27 +1,70 @@
-Especialista: workertestes
+Especialista: worker (geral)
+Especialista da área: Íris (area-front-componentes)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+# [retomar] fix(talk-x): links rastreáveis na campanha com mock sem ramo morto (TL-072)
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
+NÃO CONCLUÍ nada pendente: a entrega está concluída, no workspace novo, com o
+trabalho anterior trazido por cherry-pick e os conflitos com a ponta atual
+resolvidos preservando o que já entrou nela.
 
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## FAIXA DO PAI (transparência do cherry-pick)
+Os três commits abaixo são o trabalho ANTERIOR deste mesmo cartão (TL-072), não
+de outro cartão; a branch de origem é
+`v2/tl-072-links-rastreaveis-refazer-t-2d1f9-2610101034e65f`:
+- `2a6b5e3ba` `test(talk-x): remove o ramo morto 'in:' do mock de links rastreaveis`
+- `aa83d03d9` `fix(talk-x): wizard do Talk X volta a montar sem AuthProvider no teste`
+- `c1423079f` `fix(talk-x): corrige gerenciador de links rastreaveis`
+Trazidos para a ponta `dia/2026-10-13` (`453e6b69f9`) por `git cherry-pick`.
+
+## O que mudou e por quê
+- `src/hooks/integrations/useTalkXLinks.ts` + `src/components/talkx/links/TalkXLinksManager.tsx`
+  (novos): fechamento do item X118 — gerenciador de links rastreáveis do Talk X
+  (criar/editar/excluir pela RPC existente `talkx_upsert_link`/`talkx_delete_link`,
+  mostrar a URL medida e inserir `{{link:rotulo}}` no editor). É a lacuna
+  "Links no motor existem por X021/22; gerenciador integrado ao editor ainda falta".
+- `src/components/talkx/TalkXCampaignWizard.tsx`: o passo "Mensagem" monta o
+  gerenciador, liga o botão "Inserir na mensagem" ao handle do editor
+  (`insertAtCursor`) e passa os rótulos cadastrados como variáveis conhecidas do
+  editor (senão `{{link:rotulo}}` recém-inserido apareceria como desconhecido).
+- `src/components/talkx/__tests__/TalkXLinksManager.test.tsx` (novo) e
+  `.../__tests__/TalkXCampaignWizard.layout.test.tsx` (acréscimo de mock): provas.
+
+## Como resolvi os conflitos do cherry-pick (preservei a ponta atual)
+Só `TalkXCampaignWizard.tsx` conflitou (4 blocos). Em todos preservei o que já
+estava na ponta `dia/2026-10-13`:
+- import de `./talkxShared`: mantive o da ponta (com `fmtAgo`) e acrescentei os
+  imports novos (`TalkXLinksManager`, `useTalkXLinks`/`buildTalkxLinkPlaceholder`,
+  `useCRMAdminAccess`).
+- passo "Mensagem": mantive o `editorRef` (X128, chips inserem no cursor) e
+  acrescentei `canEditLinks`/`links`/`knownVariables`; não dupliquei o ref — o
+  `onInsertPlaceholder` usa o MESMO `editorRef`.
+- `limit={MESSAGE_LIMIT}` da ponta foi preservado (o lado antigo dizia `4096`).
+- `knownVariables` passou a ser `knownVariables` (com os rótulos), preservando o
+  resto da ponta.
+Nenhum marcador de conflito sobrou no arquivo.
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- lacuna existia na ponta (vermelho): `git cat-file -e dia/2026-10-13:src/components/talkx/links/TalkXLinksManager.tsx`
+  → `fatal: path '...TalkXLinksManager.tsx' exists on disk, but not in 'dia/2026-10-13'` (exit 128);
+  `git grep -c 'TalkXLinksManager|useTalkXLinks' dia/2026-10-13 -- src` → vazio (exit 1).
+- verde depois: `npx vitest run src/components/talkx/__tests__/TalkXLinksManager.test.tsx src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx`
+  → `Test Files 2 passed (2); Tests 15 passed (15)`.
+- regressão da área: `npx vitest run src/components/talkx` → `Test Files 111 passed (111); Tests 957 passed (957)`.
+- verificação: `zapp-verify . --rapido` → `OK tipos`, `OK lint`, `OK db_guard`, `OK migrations`;
+  `VERIFY: VERDE SEM BANCO`.
+
+## Estados da tela (conferidos no componente)
+Carregando, erro (com "Tentar novamente"), vazio ("Nenhum link rastreável nesta
+campanha ainda") e sem rascunho ("Salve o rascunho…") existem em
+`TalkXLinksManager.tsx` (linhas 123–208). Sem permissão (`canEdit=false`) a lista
+fica visível e nenhum botão de escrita aparece; o servidor continua autoridade.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não criei DDL, migration nem Edge Function: o pedido original proíbe e as RPCs
+  `talkx_upsert_link`/`talkx_delete_link` já existem (X021/22).
+- Não toquei em outro módulo: o diff é só o módulo do título (wizard, o
+  gerenciador, o hook de leitura e os dois testes).
+- Nada de exportar/baixar/compartilhar; só tokens de cor existentes; nenhum selo
+  de canal/origem; sem dependência nova.
+
+Verificação final: `zapp-verify . --rapido` VERDE. Entrega concluída.
