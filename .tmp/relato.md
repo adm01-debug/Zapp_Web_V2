@@ -28,4 +28,4 @@ Especialista: hugo
 - Não toquei em `src/components/admin/AdminView.tsx`: fora de ARQUIVOS QUE PODE TOCAR. O achado está no `kanban_comment` e no cartão t_1c38a0e7.
 
 ## FAIXA DO PAI
-commits `1ce886758b`, `ba1fbc3423`, `f86ead84e1`, `85cdfd1450` do cartão t_f1f716dd (iris) — trazidos por cherry-pick como dependência, NÃO são deste cartão.
+commits `1ce886758b`, `ba1fbc3423`, `f86ead84e1`, `85cdfd1450` do cartão t_f1f716dd (iris) — trazidos por cherry-pick como dependência, NÃO são deste cartão. São eles que põem estes arquivos no diff: `src/components/admin/AdminView.tsx`, `src/components/admin/__tests__/AdminView.limiteChats.test.tsx`, `src/components/admin/__tests__/AdminView.a11y.test.tsx`, `src/components/admin/__tests__/AdminView.avatarRevogaUrl.test.tsx`, `src/components/admin/__tests__/AdminView.section-error-boundary.test.tsx`.
