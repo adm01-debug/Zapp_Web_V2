@@ -1,27 +1,19 @@
-Especialista: workertestes
+Especialista: Hugo (area-front-hooks)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+# Aviso de novo dispositivo no login (uma vez por sessão Auth)
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- `src/hooks/auth/useAuth.tsx`: o provider passou a chamar `notificarDispositivoNovo(session.access_token)` no boot (sessão já aberta) e no evento `SIGNED_IN` — antes de o usuário abrir qualquer tela. A guarda é o claim `session_id` do JWT de acesso (a mesma sessão que a Edge deriva do token), marcada em `sessionStorage`; a promessa é compartilhada por sessão para boot + `SIGNED_IN`, StrictMode ou recarregamento da aba não gerarem dois alertas. Toda falha é silenciosa (`catch` -> `log.warn`, retorno `null`): o login nunca é bloqueado pelo aviso. Os helpers puros (`extrairSessionIdDoToken`, `gerarImpressaoDispositivo`, `infoDoNavegador`) foram exportados para reuso e teste.
+- `src/hooks/ui/useDeviceDetection.ts`: `checkDevice` deixou de invocar `detect-new-device` por conta própria e passou a reusar o mesmo aviso único da sessão; o `device_id` devolvido continua alimentando `currentDeviceId`, sem uma segunda chamada na mesma sessão.
+- Testes: `src/hooks/auth/__tests__/useAuth.aviso-dispositivo.test.tsx` (novo) e `src/hooks/__tests__/useDeviceDetection.test.tsx` (mock do módulo de auth + teste de reuso).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- verde depois: `npx vitest run src/hooks/auth/__tests__/useAuth.aviso-dispositivo.test.tsx src/hooks/__tests__/useDeviceDetection.test.tsx src/hooks/auth/__tests__/useAuth.perfil-identidade.test.tsx` -> `Test Files 3 passed (3); Tests 27 passed (27)`
+- vermelho antes: com `useAuth.tsx`/`useDeviceDetection.ts` da base (`dia/2026-10-14`) no lugar -> `Test Files 1 failed (1); Tests 5 failed | 2 passed (7)` — `TypeError: notificarDispositivoNovo is not a function` / `extrairSessionIdDoToken is not a function`; sem o aviso no provider, os testes de boot e de `SIGNED_IN` não encontram chamada alguma.
+- regressão de auth/hooks: `npx vitest run src/hooks/__tests__/useAuth.test.tsx src/hooks/auth/__tests__/ src/hooks/__tests__/useDeviceDetection.test.tsx src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx` -> `Test Files 9 passed (9); Tests 46 passed (46)`
+- escopo: só os 4 arquivos de teste/produção acima; nenhuma Edge, migration ou serviço tocado.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não alterei a Edge Function `detect-new-device` (não é da minha área): ela já deriva a sessão do JWT e só alerta quando o dispositivo é novo, então a guarda no cliente é só a de "uma vez por sessão".
+- Não criei módulo novo em `src/lib` para os helpers: o cartão limita os arquivos a estes dois, então eles ficaram no próprio `useAuth.tsx` (que `useDeviceDetection.ts` já importava — sem ciclo novo).
+- Não mexi em `auth.service.ts` (fora do escopo): o provider usa o cliente `supabase` direto para a invocação da Edge.
