@@ -70,14 +70,15 @@ coluna, o comportamento é o do código.
 - Suíte inteira da pasta (sem regressão):
   `deno test --allow-env --allow-net --allow-read --no-check _shared/__tests__/`
   → `ok | 627 passed | 0 failed | 2 ignored (15s)`.
-- `zapp-verify . --rapido` → **NÃO fechou verde por falha de EXECUÇÃO do ambiente, não do cartão**: rodou 1170s e
-  parou em `VERIFY: VERMELHO em tipos (919s)`. O log real mostra OOM/kill do typecheck:
-  `node .../tsc -p tsconfig.app.json ... Killed` → `tc-rapido: tsc saiu 137 em app (falha de execução, NÃO é aprovação)`;
-  antes disso, `zapp-sem: esperando vaga no pool 'pesado' (3 em uso)` por 13 min e `free -g` com 4 GB livres de 47
-  (três cartões rodando typecheck ao mesmo tempo na mesma máquina). O passo que falhou é o typecheck do **app**
-  (`tsconfig.app.json`) — meu diff não toca `src/`: os dois arquivos do cartão são de `supabase/functions` (Deno), fora
-  desse tsconfig. Tentativa anterior também terminou com exit 137. Por isso a prova do cartão é a suíte Deno da área,
-  medida duas vezes verde (acima), e não o `--rapido` desta máquina carregada.
+- `zapp-verify . --rapido` → **VERDE em 1613s** (saída real, não escrita à mão): `OK db_guard 0s`, `OK tipos 1608s`,
+  `OK lint 4s`, `OK migrations 1s`, `AVISO banco_local NÃO VERIFICADO: sem nome de conjunto` → `VERIFY: VERDE SEM BANCO
+  (1613s)`, `ZAPP_EXIT=0`. Log em `.tmp/zapp-verify.log`; registros de máquina em
+  `~/.local/state/zapp-verify/332f84c1c060/resultado.txt` (copia.txt aponta para este workspace; lint.log com
+  `base dia/2026-10-13`). A primeira tentativa havia morrido por OOM na máquina carregada (exit 137 no typecheck do
+  **app**); esta rodada, com vaga no pool, fechou verde. O typecheck `tipos` cobre o app (`src/`), que o meu diff não
+  toca — os dois arquivos do cartão são de `supabase/functions` (Deno), provados pela suíte Deno acima.
+- Prova do cartão (área Edge, caminho do cartão `supabase/functions/_shared/*.test.ts`): vermelho antes / verde depois
+  e a suíte da pasta `_shared/__tests__/` — números acima.
 
 ## O que NÃO fiz e por quê
 - Não criei migration nem toquei banco: sem coluna nova, o cooldown usa a CONSTRAINT existente; uma coluna nova
