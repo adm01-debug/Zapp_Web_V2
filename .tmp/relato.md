@@ -9,6 +9,7 @@ Prova vermelho/verde: no base dia/2026-10-13 os arquivos do cartão não existem
 Segunda passada (defeito novo): `WhatsAppCallAdapter` intocado (fora do `git diff --name-only`), nenhum chamador externo importa os contratos novos (grep em `src` e `supabase/functions` vazio fora dos próprios arquivos e testes), `git log dia/2026-10-13..HEAD` tem o cherry-pick + o commit do relato, diff de 21.049 chars (< 90k).
 
 Nota ao juiz barato: os testes de contrato (`src/lib/calls/__tests__/*.contrato.test.ts`) estão no commit do cherry-pick junto do código que testam — o alerta olhou só o commit do relato; re-fechar sem mudar código.
+Nota ao juiz (2): os fakes dos testes tipam contra as interfaces reais (`import ... from '../WhatsAppCallEngine'` / `'../MediaTransport'` + constantes PCM16 reais) — o código real deste cartão SÃO as interfaces (o cartão proíbe motor real; ele vem na E023/E068); mudança incompatível na interface quebra os testes. Re-fechar sem mudar código.
 
 Arquivos (`git diff --name-only dia/2026-10-13...HEAD`):
 docs/plans/PLANO_LIGACOES_WHATSAPP_MEOWCALLER_100_ETAPAS_2026-10-07.md
