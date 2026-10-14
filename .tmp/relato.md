@@ -13,6 +13,7 @@ FAIXA DO PAI: commit 037015d6 do cartão t_9b147a2f (src/hooks/auth/useMFA.ts e 
 - verde depois (mesmo comando, componentes do HEAD): `Test Files 4 passed (4); Tests 8 passed (8)`
 - suíte do /2fa que já existia continua verde: `Test Files 5 passed (5); Tests 10 passed (10)`
 - lint do pre-commit: `baseline=5, atual=5, novas=0`.
+- verificação do cartão: `zapp-verify . --rapido` -> `OK db_guard`, `OK tipos`, `OK lint`, `OK migrations`, `VERIFY: VERDE SEM BANCO`. (O banco local não foi verificado porque esta verificação pede um nome de conjunto; este cartão não toca banco — nenhuma migration, nenhuma Edge.)
 
 ## O que foi conferido nos estados da tela
 - MFASettings: carregando (spinner), erro de leitura (falha + Tentar de novo, sem "Inativo") e lista com fator verificado — os três cobertos na prova.
