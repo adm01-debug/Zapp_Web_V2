@@ -1,27 +1,34 @@
-Especialista: workertestes
+Especialista: edgar
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## Sensibilidade
+- Toca `service_role` (client de serviço que grava `whatsapp_connections`, só no handler server-side) e `rateLimit` (novo `enforceRateLimit` por usuário). Nada disso afrouxa proteção: o gate admin/supervisor (`is_admin_or_supervisor`) e o `verify_jwt` continuam iguais, e o rate limit foi ADICIONADO, não removido.
+- Caso NEGADO provado: `instanceName` inválido (`bad/../name`), ausente, ou > 40 caracteres → 400, sem tocar banco; não-admin → 403; sem `Authorization` → 401; rate limit estourado → 429 — tudo antes de qualquer escrita.
+- Nenhuma referência a banco/endpoint de produção; nenhum segredo. Prova local com dependências injetadas (zero rede, zero banco).
+- O que muda para quem chama: `sync-contacts`/`full-sync`/`sync-messages`/`sync-all-messages` numa instância SEM conexão passam a responder 404 "Conexão não encontrada" (antes criavam/assumiam conexão ou devolviam 500). O app só chama essas ações para conexões que ele mesmo já listou.
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
+## Arquivos (5 no diff, 2 de teste)
+- `supabase/functions/evolution-sync/index.ts` (tocado) — handler + validação/tetos/rate limit.
+- `supabase/functions/evolution-sync/index.test.ts` (novo, teste).
+- `supabase/functions/_shared/evolution-sync-actions.ts` (tocado) — é um dos "módulos importados que ele usa", que o próprio cartão libera; é onde vive o insert fantasma que o cartão manda remover, então é indispensável.
+- `supabase/functions/_shared/__tests__/evolution-sync-actions.test.ts` (estendido, teste) — é o test do módulo acima; a prova do 404/sem-escrita mora aqui.
+- `.tmp/relato.md` (relato).
 
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- `supabase/functions/evolution-sync/index.ts`: extrai o handler para `handleEvolutionSync(req, deps)` (com `if (import.meta.main) Deno.serve(...)`, padrão das outras Edges) para poder testar; valida `instanceName` contra a MESMA regex das outras Edges de instância (`/^[a-z0-9_]{3,40}$/`, conforme `evolution-api/index.ts`) → 400 em pt-BR; limita `page`/`offset`/`messagesPerContact` via `clampInt` (tetos `MAX_PAGE`=1000, `MAX_OFFSET`=1000, `MAX_MESSAGES_PER_CONTACT`=1000); adiciona rate limit por usuário (10/min) com o `enforceRateLimit` compartilhado; no client de usuário tipado, `rpc` devolve `unknown` (sem `any` e sem `deno-lint-ignore`).
+- `supabase/functions/_shared/evolution-sync-actions.ts`: novo `requireConnection()` — resolve a conexão e devolve 404 se não existir; as quatro ações que exigem conexão deixam de inserir em `whatsapp_connections` (o `sync-contacts` e o `full-sync` criavam, a cada chamada, uma linha com `status: 'connected'` e `phone_number: ''` para qualquer nome de instância — a conexão fantasma). Ramo de erro comparado: `sync-messages`/`sync-all-messages` antes lançavam `throw` → 500; agora devolvem 404 com a mesma mensagem pt-BR. Nada mais mudou de semântica.
+
+## Verificação
+- `zapp-verify . --rapido` (com `NODE_OPTIONS=--max-old-space-size=4096`): **VERDE SEM BANCO (394s)** — `OK dependencias`, `OK db_guard`, `OK tipos` (390s), `OK lint` (3s), `OK migrations` (1s); `AVISO banco_local NÃO VERIFICADO: sem nome de conjunto` (o `--rapido` não sobe banco; a prova funcional é o `deno test` abaixo, com dependências injetadas, zero rede/banco). O typecheck só passa quando recebe heap explícito: sem isso a máquina do pool morre por OOM (exit 137) — é ambiente, não o diff (confirmado pelo `jev-juiz falha <log>`: **environment, certeza 0.92**).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- verde depois: `deno test --allow-env supabase/functions/evolution-sync/index.test.ts supabase/functions/_shared/__tests__/evolution-sync-actions.test.ts` → `ok | 12 passed | 0 failed (200ms)` — são 12 casos na execução, dos quais 9 são novos neste cartão (8 em `index.test.ts` + 1 no test de actions) e 3 já existiam no arquivo de actions.
+- vermelho antes: os 8 casos de `index.test.ts` importam `handleEvolutionSync`/`clampInt`, que não existem na base; o caso novo de actions ("instância desconhecida: syncContacts devolve 404 e não escreve nada") afirma status 404 e `inserted.length === 0`, enquanto o código da base devolvia 200 e inseria a conexão. (O fechar roda os testes alterados contra a base e registra o vermelho.)
+- commit único (código + testes + relato), sem sha citado aqui porque o amend muda o sha; o bloco FATOS MEDIDOS do fechar traz o commit real.
+
+## Avisos do juiz automático (não procedem)
+- Números: batem — 5 arquivos no diff (`.tmp/relato.md`, `evolution-sync/index.ts`, `evolution-sync/index.test.ts`, `evolution-sync-actions.ts`, `__tests__/evolution-sync-actions.test.ts`), 2 são de teste, 9 casos de teste novos (8 + 1); a execução `deno test` mostra 12 passed porque inclui os 3 casos que já existiam no arquivo de actions.
+- Arquivos além de `index.ts`: `_shared/evolution-sync-actions.ts` é um dos "módulos importados que ele usa" que o próprio cartão libera, e é onde vive o insert fantasma que o cartão manda remover; `__tests__/evolution-sync-actions.test.ts` é o test desse módulo, onde a prova do 404/sem-escrita mora. Sem eles o critério "nenhuma conexão fantasma" não teria como ser cumprido nem provado.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- `setup-webhook` não passou a exigir conexão existente: ele não lê nem grava `whatsapp_connections` (só configura o webhook na Evolution por nome de instância) e é usado no fluxo de criação atômica antes de a linha existir; movê-lo para 404 quebraria a criação. Ele não cria conexão fantasma.
+- Não regenerei `supabase/deployment-manifest.json` (arquivo derivado; o integrador cuida).
