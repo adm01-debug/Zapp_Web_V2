@@ -14,7 +14,8 @@ Especialista: hugo
 - vermelho antes (mesmos 3 arquivos, sem o diff): `npx vitest run <3 arquivos>` → `Test Files 3 failed (3); Tests 3 failed | 3 passed (6)`
 - verde depois: `npx vitest run <3 arquivos>` → `Test Files 3 passed (3); Tests 9 passed (9)`
 - sem regressão na vizinhança: `npx vitest run src/components/admin/__tests__/ src/components/inbox/__tests__/AgentReassignmentPanel.rotulos-botao.test.tsx src/hooks/crm/__tests__/useAgentReassignment.invalidacao.test.tsx src/lib/__tests__/appRole.test.ts` → `Test Files 22 passed (22); Tests 77 passed (77)`
-- verificação do cartão: `zapp-verify . --rapido` (linha de resultado no bloco FATOS MEDIDOS do fechar)
+- verificação do cartão: `zapp-verify . --rapido` → `OK db_guard; OK tipos; OK lint; OK migrations` / `VERIFY: VERDE SEM BANCO (21s)`
+  (na 1ª rodada o `tipos` ficou vermelho: `TS2322` no teste novo — `vi.fn()` sem assinatura não é atribuível a `(userId: string, role: AppRole) => void`; corrigido com `vi.fn<(userId: string, role: AppRole) => void>()` e re-rodado verde.)
 
 ## Já estava feito por outro cartão (provei)
 - "só aceite `max_chats` inteiro 1..50 no envio": a tela já normaliza — `AdminView.tsx` traz `LIMITE_CHATS_MIN=1`, `LIMITE_CHATS_MAX=50` e `normalizarLimiteChats` (`Math.trunc` + clamp) aplicado no `onChange` e no envio, obra do cartão pai t_f1f716dd. Nada a fazer no hook.

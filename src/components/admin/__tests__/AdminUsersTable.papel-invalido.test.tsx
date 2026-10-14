@@ -37,10 +37,10 @@ const usuarios: UserWithRole[] = [
   },
 ];
 
-let onRoleChange: ReturnType<typeof vi.fn>;
+const onRoleChange = vi.fn<(userId: string, role: AppRole) => void>();
 
 beforeEach(() => {
-  onRoleChange = vi.fn();
+  onRoleChange.mockClear();
   receberPapel.atual = null;
 });
 
