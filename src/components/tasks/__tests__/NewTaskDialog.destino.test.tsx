@@ -19,6 +19,7 @@ import { axe } from 'vitest-axe';
 import { TasksUiProvider } from '@/components/tasks/shared/TasksUiContext';
 import { useTasksUi } from '@/components/tasks/shared/tasksUi';
 import { NewTaskDialog } from '@/components/tasks/shared/NewTaskDialog';
+import { QuickAdd } from '@/components/tasks/shared/QuickAdd';
 
 const TEXTO = 'A tarefa será criada na Caixa de entrada.';
 
@@ -99,5 +100,60 @@ describe('NewTaskDialog — destino da tarefa (etapa 164)', () => {
     const { container } = renderDialog();
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+
+describe('NewTaskDialog — responsivo (169), descarte (170) e ⋯ do QuickAdd (171)', () => {
+  it('169: a prévia vira acordeão por aria-expanded sem perder a prévia real', () => {
+    renderDialog();
+
+    const gatilho = screen.getByTestId('nt-previa-gatilho');
+    expect(gatilho).toHaveAttribute('aria-expanded', 'false');
+    const painel = screen.getByTestId('nt-previa-painel');
+    expect(within(painel).getByTestId('nt-previa')).toBeInTheDocument();
+
+    fireEvent.click(gatilho);
+    expect(gatilho).toHaveAttribute('aria-expanded', 'true');
+    expect(within(painel).getByTestId('nt-previa')).toBeInTheDocument();
+  });
+
+  it('170: fechar com título digitado pede confirmação e "Continuar editando" preserva o texto', async () => {
+    renderDialog();
+    const titulo = screen.getByTestId('new-task-title') as HTMLInputElement;
+    fireEvent.change(titulo, { target: { value: 'Ligar para Ana' } });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(await screen.findByTestId('nt-descarte')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('nt-descarte-continuar'));
+    await waitFor(() => expect(screen.queryByTestId('nt-descarte')).toBeNull());
+    expect(titulo.value).toBe('Ligar para Ana');
+  });
+
+  it('171: o ⋯ do QuickAdd abre o modal já preenchido com o texto da captura', async () => {
+    function App() {
+      const { modalOpen, openModal } = useTasksUi();
+      return (
+        <>
+          <QuickAdd onAdd={async () => {}} compact />
+          <button type="button" onClick={openModal}>abrir modal</button>
+          {modalOpen && <NewTaskDialog />}
+        </>
+      );
+    }
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })}>
+        <TasksUiProvider>
+          <App />
+        </TasksUiProvider>
+      </QueryClientProvider>,
+    );
+
+    fireEvent.change(screen.getByTestId('quick-add-input'), { target: { value: 'Ligar para Ana sobre o orçamento' } });
+    fireEvent.click(screen.getByTestId('quick-add-more'));
+
+    await waitFor(() => expect(screen.getByTestId('new-task-dialog')).toBeInTheDocument());
+    expect((screen.getByTestId('new-task-title') as HTMLInputElement).value).toBe('Ligar para Ana sobre o orçamento');
   });
 });
