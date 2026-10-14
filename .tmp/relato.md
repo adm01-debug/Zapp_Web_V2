@@ -1,8 +1,9 @@
+Especialista: iris
 Especialista: Íris (area-front-componentes)
 
 ## O que mudou e por quê
 - `src/components/inbox/tabs/JourneyTab.tsx:169-176` (aba Journey = histórico/jornada do contato): o cartão do evento de transferência agora imprime `Nota: <texto>`. O hook `useConversationHistoryTimeline` já expunha `TimelineEvent.note` (cortado em 120) e `noteFull`; a tela lia os dois e não mostrava nenhum — era o defeito. O texto completo fica no `title` do elemento (o "detalhe" ao passar o foco).
-- `src/components/contacts/ContactActivityTimeline.tsx:42-58` (`notaDoEvento`), `:140-141` e `:219`: a consulta de `conversation_events` JÁ selecionava `metadata` e o descartava. O helper usa o mesmo corte de 120 do hook do histórico e alimenta o `description` com `Nota: ...` e o `title` com o texto inteiro. Nota ausente/vazia (só espaços) → nenhuma linha nova.
+- `src/components/contacts/ContactActivityTimeline.tsx:42-59` (`notaDoEvento`), `:141-142` e `:220`: a consulta de `conversation_events` JÁ selecionava `metadata` e o descartava. O helper recebe o `Json` da coluna (parâmetro `unknown`, estreitado para `{ note?: unknown }`) e usa o mesmo corte de 120 do hook do histórico; alimenta o `description` com `Nota: ...` e o `title` com o texto inteiro. Nota ausente/vazia (só espaços) → nenhuma linha nova.
 
 ## Prova
 - vermelho antes (mesmas duas suítes, com a linha de render do JourneyTab e o `description` do ContactActivityTimeline removidos por patch, sem reverter teste):
@@ -13,6 +14,7 @@ Especialista: Íris (area-front-componentes)
   `npx vitest run .../JourneyTab.test.tsx .../ContactActivityTimeline.nota.test.tsx .../ContactDetailPanel.activity.test.tsx`
   → `Test Files  3 passed (3); Tests  19 passed (19)`
 - eslint nos 4 arquivos tocados: `0 errors`, 1 warning pré-existente (`no-restricted-imports` na linha 13 do ContactActivityTimeline — import que já estava no arquivo; não adicionei import novo).
+- `zapp-verify . --rapido` → `VERIFY: VERDE SEM BANCO (13s)` com `OK db_guard`, `OK tipos`, `OK lint`, `OK migrations`. A primeira execução deu `VERIFY: VERMELHO em tipos` por erro NOVO que eu tinha introduzido — `src/components/contacts/ContactActivityTimeline.tsx(134,37) error TS2345 - Argument of type 'Json' is not assignable to parameter of type 'Record<string, unknown> | null | undefined'`; corrigido alargando o parâmetro de `notaDoEvento` para `unknown` (commit novo) e a suíte re-rodada verde.
 - Todos os números (arquivos, linhas, contagens) vêm do bloco FATOS MEDIDOS deste fechar.
 
 FAIXA DO PAI: commits 046f00e51c do cartão t_3d31037c, aplicados como 32e00c7a1e neste workspace — não são deste cartão (o hook que expõe `note`/`noteFull` é dele). O commit de docs 99ed05672e do pai foi descartado no cherry-pick: tocava só `.tmp/relato.md` e conflitava.
