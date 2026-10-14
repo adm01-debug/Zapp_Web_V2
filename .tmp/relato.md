@@ -1,4 +1,4 @@
-Especialista: Íris (area-front-componentes)
+Especialista: iris
 
 CONCLUÍ: a nota escrita na transferência aparece no histórico/jornada do contato e na linha do tempo de atividade. Nenhuma pendência.
 
