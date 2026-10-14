@@ -1,27 +1,29 @@
-Especialista: workertestes
+Especialista: Íris (area-front-componentes)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
-
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- `src/components/inbox/tabs/JourneyTab.tsx:169-176` (aba Journey = histórico/jornada do contato): o cartão do evento de transferência agora imprime `Nota: <texto>`. O hook `useConversationHistoryTimeline` já expunha `TimelineEvent.note` (cortado em 120) e `noteFull`; a tela lia os dois e não mostrava nenhum — era o defeito. O texto completo fica no `title` do elemento (o "detalhe" ao passar o foco).
+- `src/components/contacts/ContactActivityTimeline.tsx:42-58` (`notaDoEvento`), `:140-141` e `:219`: a consulta de `conversation_events` JÁ selecionava `metadata` e o descartava. O helper usa o mesmo corte de 120 do hook do histórico e alimenta o `description` com `Nota: ...` e o `title` com o texto inteiro. Nota ausente/vazia (só espaços) → nenhuma linha nova.
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes (mesmas duas suítes, com a linha de render do JourneyTab e o `description` do ContactActivityTimeline removidos por patch, sem reverter teste):
+  `npx vitest run src/components/inbox/tabs/__tests__/JourneyTab.test.tsx src/components/contacts/__tests__/ContactActivityTimeline.nota.test.tsx`
+  → `Tests  3 failed | 11 passed (14)`
+  FAIL em "mostra a nota da transferência: cortada em 120 na linha e completa no detalhe (title)", "corta a nota em 120 na linha e guarda o texto completo no detalhe (title)" e "mostra a nota curta inteira, normalizando espaços e quebras de linha". O teste "transferência sem nota não cria a linha Nota: (nada muda)" passou nos dois lados — é o que se espera dele.
+- verde depois, mesmo comando + o teste do painel que consome este componente:
+  `npx vitest run .../JourneyTab.test.tsx .../ContactActivityTimeline.nota.test.tsx .../ContactDetailPanel.activity.test.tsx`
+  → `Test Files  3 passed (3); Tests  19 passed (19)`
+- eslint nos 4 arquivos tocados: `0 errors`, 1 warning pré-existente (`no-restricted-imports` na linha 13 do ContactActivityTimeline — import que já estava no arquivo; não adicionei import novo).
+- Todos os números (arquivos, linhas, contagens) vêm do bloco FATOS MEDIDOS deste fechar.
+
+FAIXA DO PAI: commits 046f00e51c do cartão t_3d31037c, aplicados como 32e00c7a1e neste workspace — não são deste cartão (o hook que expõe `note`/`noteFull` é dele). O commit de docs 99ed05672e do pai foi descartado no cherry-pick: tocava só `.tmp/relato.md` e conflitava.
+
+## Critério de pronto
+- "Transferir com nota e abrir o histórico como destinatário mostra a nota": `JourneyTab.tsx:173` (`Nota: {event.note}`) provado por `JourneyTab.test.tsx` no teste "mostra a nota da transferência: cortada em 120 na linha e completa no detalhe (title)" — renderiza o componente REAL e confere a linha e o `title` completo.
+- A mesma exibição na linha do tempo de atividade do contato: `ContactActivityTimeline.tsx:140-141` provado por `ContactActivityTimeline.nota.test.tsx` (3 casos: nota longa cortada em 120 + `title` inteiro, nota curta com espaços normalizados, e transferência sem nota sem linha nova).
+- "não pode quebrar o que já existe": os testes que já existiam nas duas suítes continuam passando (11 dos 14 na execução vermelho→verde; o painel do contato passou junto).
+- `zapp-verify . --rapido` verde: roda dentro do próprio `hermes-tarefa-fechar` (bloco FATOS MEDIDOS).
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não criei o aviso de sistema no topo da conversa (item 2 do cartão): é opcional e exigiria mexer em `ChatPanel`/mensagens — fora do escopo mínimo deste cartão.
+- Não toquei em `src/lib/journey/mappers.ts` nem nos componentes `journey/JourneyTimeline.tsx`/`JourneyEventCard.tsx`: a trilha de jornada do modelo novo veio no cartão pai e `JourneyTimeline` ainda não está ligado a nenhuma aba; a aba viva é a `JourneyTab`.
+- Não mexi em banco, Edge Function nem migration: nada aqui depende de estado do servidor.
