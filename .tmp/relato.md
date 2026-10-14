@@ -15,6 +15,7 @@ O commit 82a6fa786 renomeava a prop `name` de `CardSelect` para `ariaLabel`. A b
 - FAIXA DO PAI: commit 82a6fa786 (tentativa anterior DESTE cartão, branch v2/retomar-e2e-regua-axe-26101009096b04) — é a fonte do cherry-pick pedido pelo cartão; não é de outro cartão.
 
 ## Prova (playwright, dev server PRÓPRIO em 127.0.0.1:5399)
+Prova completa COMITADA no diff: `e2e/provas/a11y-tarefas-dashboard.md` (comando, trechos com `"id": "button-name"`/`"id": "aria-progressbar-name"` e as linhas de resultado).
 `PLAYWRIGHT_BASE_URL=http://127.0.0.1:5399 npx playwright test e2e/a11y-tarefas-dashboard.spec.ts --project=chromium-a11y`
 - vermelho antes (sem os `aria-label` de ModeSwitcher/OnboardingChecklist, resto igual): `3 failed / 1 passed` — violações `button-name` (ModeSwitcher e botões do checklist) e `aria-progressbar-name` (barra do checklist). Logs no commit: `.tmp/vermelho.log`.
 - verde depois (com as correções): `4 passed (41.7s)` — zero violações nas 4 combinações. Log: `.tmp/verde_final.log`.
