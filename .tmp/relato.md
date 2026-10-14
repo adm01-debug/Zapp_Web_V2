@@ -18,8 +18,9 @@ interno era aceito. A correção faz a Edge buscar a imagem pelo proxy de egress
 já resolvido/validado) e devolver os bytes embutidos como data URL: o navegador nunca conecta no host do `og:image`.
 
 ## O que mudou e por quê
-- Diff do cartão: 3 arquivos no commit (index.ts + 1 arquivo de teste + este relato), 1 arquivo de teste,
-  4 casos de teste novos.
+- Diff `git diff --stat 338a420d1e...HEAD`: 2 arquivos de CÓDIGO — `supabase/functions/fetch-link-preview/index.ts`
+  (+102) e `supabase/functions/fetch-link-preview/__tests__/image-proxy.test.ts` (+254) — mais o meta `.tmp/relato.md`.
+  4 casos novos no teste (`Deno.test` ×4). Total 391 inserções / 21 remoções em 3 arquivos.
 - `supabase/functions/fetch-link-preview/index.ts`: novo `proxyImage()` — recusa fora de `https:`, recusa host
   interno/metadados (loopback, `localhost`/`.local`/`.internal`, IP literal bloqueado via `isBlockedIpAddress`),
   exige `content-type: image/*`, corta no teto de 512 KB e devolve `data:<mime>;base64,...`; qualquer falha é
