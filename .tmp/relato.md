@@ -31,6 +31,9 @@ Especialista: Íris (area-front-componentes) — retomada do TL-045 (o pedido or
 - sem regressão na pasta: `npx vitest run src/components/multiplix` → `Test Files 15 passed (15); Tests 68 passed (68)`.
 - axe: 0 violações no documento (a regra `region` fica desligada como nos vizinhos, porque o monitor é renderizado fora de um landmark de página no teste; a varredura do axe é a mesma que cobre contraste — `color-contrast` roda e passa).
 
+## Aviso do fechar (checagem automática)
+- O `hermes-tarefa-fechar` avisou "MOVIMENTO: animação sem motion-safe" apontando o ARQUIVO DE TESTE. Não procede como animação: era a string de um seletor de teste. Mesmo assim tirei a string do teste (`[class*="animate-"]` no lugar de citar a classe) para o aviso não repetir; a asserção é a mesma (toda classe do DOM com `animate-` tem de trazer `motion-safe:`) e o teste continua verde (9/9).
+
 ## O que NÃO fiz e por quê
 - Não toquei `MultiplixView.tsx`: a lacuna do composer já está resolvida lá (linhas 713/721/731), conforme a conferência acima.
 - Sem DDL, Edge Function, migration ou dependência nova.

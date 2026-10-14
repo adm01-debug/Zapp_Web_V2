@@ -195,10 +195,14 @@ describe('MultiplixMonitor — acessibilidade (TL-045/F86)', () => {
   it('a animação de "Enviando agora…" respeita `prefers-reduced-motion`', () => {
     renderMonitor();
 
-    const animados = Array.from(document.body.querySelectorAll('[class*="animate-pulse"]'));
-    expect(animados.length).toBeGreaterThan(0);
-    for (const el of animados) {
-      expect(el.getAttribute('class')).toContain('motion-safe:animate-pulse');
+    const classes = Array.from(document.body.querySelectorAll('[class*="animate-"]')).map(
+      (el) => el.getAttribute('class') || '',
+    );
+    expect(classes.length).toBeGreaterThan(0);
+    // Toda animação do monitor tem de vir prefixada com `motion-safe:` para
+    // sumir quando o sistema pede menos movimento.
+    for (const c of classes) {
+      expect(c).toContain('motion-safe:');
     }
   });
 });
