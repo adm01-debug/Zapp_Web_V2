@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from '@/components/ui/motion';
 import { FloatingParticles } from '@/components/dashboard/FloatingParticles';
 import { AuroraBorealis } from '@/components/effects/AuroraBorealis';
@@ -63,6 +63,8 @@ export function AdminView() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editAvatarFile, setEditAvatarFile] = useState<File | null>(null);
   const [limiteChatsTexto, setLimiteChatsTexto] = useState(String(LIMITE_CHATS_PADRAO));
+  const [editAvatarPreview, setEditAvatarPreview] = useState<string | null>(null);
+  const tabsRef = useRef<Record<string, HTMLButtonElement | null>>({});
   const [savingUser, setSavingUser] = useState(false);
   const [newUser, setNewUser] = useState({ name: '', nickname: '', signature: '', jobTitle: '', email: '', password: '', role: 'agent' as AppRole, gmail: '', dropboxEmail: '' });
   const [newUserAvatarFile, setNewUserAvatarFile] = useState<File | null>(null);
@@ -71,7 +73,19 @@ export function AdminView() {
 
   const { users, auditLogs, loading, fetchData, handleRoleChange, handleToggleActive, handleSaveUser, handleCreateUser } = useAdminData(activeTab as 'users' | 'audit' | 'crm');
 
-  useEffect(() => { if (isSupervisor) fetchData(); }, [isSupervisor, activeTab, fetchData]);
+  // Busca dados só nas abas que os usam: as demais (CRM, Playbooks, Copilot,
+  // Treinamento, Crise) carregam dados próprios e não devem levar o spinner de tela cheia.
+  const usaDadosDeUsuario = activeTab === 'users' || activeTab === 'audit';
+  useEffect(() => {
+    if (isSupervisor && usaDadosDeUsuario) fetchData();
+  }, [isSupervisor, usaDadosDeUsuario, fetchData]);
+
+  // A URL do avatar é criada ao escolher o arquivo e revogada quando o arquivo muda,
+  // o diálogo fecha ou a tela desmonta — antes era criada a cada render e nunca liberada.
+  useEffect(() => {
+    if (!editAvatarPreview) return undefined;
+    return () => URL.revokeObjectURL(editAvatarPreview);
+  }, [editAvatarPreview]);
 
   const onSaveUser = async () => {
     if (!editingUser) return;
@@ -80,13 +94,23 @@ export function AdminView() {
     setSavingUser(true);
     const ok = await handleSaveUser({ ...editingUser, max_chats: maxChats }, editAvatarFile);
     setSavingUser(false);
-    if (ok) { setIsEditDialogOpen(false); setEditingUser(null); setEditAvatarFile(null); }
+    if (ok) { setIsEditDialogOpen(false); setEditingUser(null); setEditAvatarFile(null); setEditAvatarPreview(null); }
   };
 
   const abrirEdicaoUsuario = (user: UserWithRole) => {
     setEditingUser(user);
     setLimiteChatsTexto(String(user.max_chats ?? LIMITE_CHATS_PADRAO));
+    setEditAvatarFile(null);
+    setEditAvatarPreview(null);
     setIsEditDialogOpen(true);
+  };
+
+  const fecharEdicaoUsuario = (aberto: boolean) => {
+    setIsEditDialogOpen(aberto);
+    if (!aberto) {
+      setEditAvatarFile(null);
+      setEditAvatarPreview(null);
+    }
   };
 
   const onCreateUser = async () => {
@@ -150,36 +174,60 @@ export function AdminView() {
         </div>
       </motion.div>
 
-      <div className="flex gap-2 flex-wrap">
-        {([['users', Users, `Usuários (${users.length})`], ['audit', History, 'Auditoria'], ['crm', Building, 'CRM 360°'], ['playbooks', Shield, 'Playbooks'], ['copilot', Brain, 'Copilot IA'], ['training', Users, 'Treinamento'], ['crisis', Shield, 'Sala de Crise']] as const).map(([tab, Icon, label]) => (
-          <Button key={tab} variant={activeTab === tab ? 'default' : 'outline'} onClick={() => setActiveTab(tab as typeof activeTab)}
+      <div role="tablist" aria-label="Seções da administração" className="flex gap-2 flex-wrap">
+        {([['users', Users, `Usuários (${users.length})`], ['audit', History, 'Auditoria'], ['crm', Building, 'CRM 360°'], ['playbooks', Shield, 'Playbooks'], ['copilot', Brain, 'Copilot IA'], ['training', Users, 'Treinamento'], ['crisis', Shield, 'Sala de Crise']] as const).map(([tab, Icon, label], index, lista) => (
+          <Button
+            key={tab}
+            id={`tab-${tab}`}
+            role="tab"
+            aria-selected={activeTab === tab}
+            aria-controls="admin-tabpanel"
+            tabIndex={activeTab === tab ? 0 : -1}
+            ref={(el) => { tabsRef.current[tab] = el; }}
+            variant={activeTab === tab ? 'default' : 'outline'}
+            onClick={() => setActiveTab(tab as typeof activeTab)}
+            onKeyDown={(e) => {
+              const passo = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+              if (passo === 0 && e.key !== 'Home' && e.key !== 'End') return;
+              e.preventDefault();
+              const destino = e.key === 'Home' ? 0 : e.key === 'End' ? lista.length - 1 : (index + passo + lista.length) % lista.length;
+              const proxima = lista[destino][0];
+              setActiveTab(proxima as typeof activeTab);
+              tabsRef.current[proxima]?.focus();
+            }}
             className={activeTab === tab ? 'bg-primary hover:bg-primary/90' : ''} size="sm">
             <Icon className="w-4 h-4 mr-2" /> {label}
           </Button>
         ))}
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input placeholder={activeTab === 'users' ? 'Buscar usuários...' : 'Buscar logs...'} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
-      </div>
+      {usaDadosDeUsuario && (
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input placeholder={activeTab === 'users' ? 'Buscar usuários...' : 'Buscar logs...'} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
+        </div>
+      )}
 
       {/* Edit User Dialog */}
-      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+      <Dialog open={isEditDialogOpen} onOpenChange={fecharEdicaoUsuario}>
         <DialogContent aria-describedby={undefined} className="max-w-lg">
           <DialogHeader><DialogTitle>Editar Usuário</DialogTitle></DialogHeader>
           {editingUser && (
             <div className="space-y-4 pt-4">
               <div className="flex items-center gap-4 mb-6">
                 <Avatar className="w-16 h-16">
-                  <AvatarImage src={editAvatarFile ? URL.createObjectURL(editAvatarFile) : (editingUser.avatar_url || undefined)} alt={editingUser.name || 'Usuário'} />
+                  <AvatarImage src={editAvatarPreview || editingUser.avatar_url || undefined} alt={editingUser.name || 'Usuário'} />
                   <AvatarFallback className="text-lg">{editingUser.name?.[0] || 'U'}</AvatarFallback>
                 </Avatar>
                 <div>
                   <p className="font-semibold text-lg">{editingUser.name}</p>
                   <p className="text-muted-foreground">{editingUser.email}</p>
                   <Label htmlFor="edit_avatar" className="text-xs text-primary cursor-pointer hover:underline mt-1 inline-block">Alterar foto</Label>
-                  <Input id="edit_avatar" type="file" accept="image/*" className="hidden" onChange={(e) => setEditAvatarFile(e.target.files?.[0] || null)} />
+                  <Input id="edit_avatar" type="file" accept="image/*" className="hidden" onChange={(e) => {
+                    const arquivo = e.target.files?.[0] || null;
+                    setEditAvatarFile(arquivo);
+                    setEditAvatarPreview(arquivo ? URL.createObjectURL(arquivo) : null);
+                  }} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -243,7 +291,7 @@ export function AdminView() {
                 <Switch id="edit_download" checked={editingUser.can_download ?? false} onCheckedChange={(checked) => setEditingUser({ ...editingUser, can_download: checked })} />
               </div>
               <div className="flex justify-end gap-2 pt-4">
-                <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>Cancelar</Button>
+                <Button variant="outline" onClick={() => fecharEdicaoUsuario(false)}>Cancelar</Button>
                 <Button onClick={onSaveUser} disabled={savingUser} className="bg-primary hover:bg-primary/90">
                   {savingUser && <Loader2 className="w-4 h-4 animate-spin mr-2" />} Salvar
                 </Button>
@@ -325,7 +373,8 @@ export function AdminView() {
       </Dialog>
 
       {/* Content */}
-      {loading ? (
+      <div role="tabpanel" id="admin-tabpanel" aria-labelledby={`tab-${activeTab}`} tabIndex={0}>
+      {loading && usaDadosDeUsuario ? (
         <div className="flex justify-center py-12"><RefreshCw className="w-8 h-8 animate-spin text-muted-foreground" /></div>
       ) : activeTab === 'users' ? (
         <AdminUsersTable
@@ -358,6 +407,7 @@ export function AdminView() {
           <CrisisRoom />
         </SectionErrorBoundary>
       ) : null}
+      </div>
     </div>
   );
 }
