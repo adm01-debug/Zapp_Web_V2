@@ -28,6 +28,18 @@ const roleIconMap = { admin: Crown, supervisor: UserCog, agent: User, special_ag
 const roleLabelMap = { admin: 'Administrador', supervisor: 'Supervisor', agent: 'Atendente', special_agent: 'Agente Especial' } as const;
 const roleColorMap = { admin: 'text-warning', supervisor: 'text-info', agent: 'text-muted-foreground', special_agent: 'text-accent-foreground' } as const;
 
+// O campo "Limite de Chats" usa type=number, mas o navegador permite apagar o
+// valor: o Number.parseInt('') virava NaN e o NaN era gravado em profiles.max_chats.
+// O número enviado ao salvar é sempre um inteiro entre 1 e 50.
+const LIMITE_CHATS_MIN = 1;
+const LIMITE_CHATS_MAX = 50;
+const LIMITE_CHATS_PADRAO = 5;
+
+function normalizarLimiteChats(valor: number): number {
+  if (!Number.isFinite(valor)) return LIMITE_CHATS_PADRAO;
+  return Math.min(LIMITE_CHATS_MAX, Math.max(LIMITE_CHATS_MIN, Math.trunc(valor)));
+}
+
 type GoogleServiceKey = 'google_sheets' | 'google_docs' | 'google_calendar' | 'google_drive';
 
 // SL-160/P2-3.4: a integração com Google Calendar não existe no produto (não há OAuth
@@ -50,6 +62,7 @@ export function AdminView() {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editAvatarFile, setEditAvatarFile] = useState<File | null>(null);
+  const [limiteChatsTexto, setLimiteChatsTexto] = useState(String(LIMITE_CHATS_PADRAO));
   const [savingUser, setSavingUser] = useState(false);
   const [newUser, setNewUser] = useState({ name: '', nickname: '', signature: '', jobTitle: '', email: '', password: '', role: 'agent' as AppRole, gmail: '', dropboxEmail: '' });
   const [newUserAvatarFile, setNewUserAvatarFile] = useState<File | null>(null);
@@ -62,10 +75,18 @@ export function AdminView() {
 
   const onSaveUser = async () => {
     if (!editingUser) return;
+    const maxChats = normalizarLimiteChats(Number.parseInt(limiteChatsTexto, 10));
+    setLimiteChatsTexto(String(maxChats));
     setSavingUser(true);
-    const ok = await handleSaveUser(editingUser, editAvatarFile);
+    const ok = await handleSaveUser({ ...editingUser, max_chats: maxChats }, editAvatarFile);
     setSavingUser(false);
     if (ok) { setIsEditDialogOpen(false); setEditingUser(null); setEditAvatarFile(null); }
+  };
+
+  const abrirEdicaoUsuario = (user: UserWithRole) => {
+    setEditingUser(user);
+    setLimiteChatsTexto(String(user.max_chats ?? LIMITE_CHATS_PADRAO));
+    setIsEditDialogOpen(true);
   };
 
   const onCreateUser = async () => {
@@ -176,7 +197,28 @@ export function AdminView() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2"><Label htmlFor="edit_tel">Telefone</Label><Input id="edit_tel" value={editingUser.phone || ''} onChange={(e) => setEditingUser({ ...editingUser, phone: e.target.value })} /></div>
-                <div className="space-y-2"><Label htmlFor="edit_maxchats">Limite de Chats</Label><Input id="edit_maxchats" type="number" min={1} max={50} value={editingUser.max_chats || 5} onChange={(e) => setEditingUser({ ...editingUser, max_chats: Number.parseInt(e.target.value) })} /></div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit_maxchats">Limite de Chats</Label>
+                  <Input
+                    id="edit_maxchats"
+                    type="number"
+                    min={LIMITE_CHATS_MIN}
+                    max={LIMITE_CHATS_MAX}
+                    value={limiteChatsTexto}
+                    onChange={(e) => {
+                      const bruto = e.target.value;
+                      setLimiteChatsTexto(bruto);
+                      if (bruto.trim() === '') return;
+                      const numero = Number.parseInt(bruto, 10);
+                      if (Number.isFinite(numero)) setEditingUser({ ...editingUser, max_chats: normalizarLimiteChats(numero) });
+                    }}
+                    onBlur={() => {
+                      const numero = normalizarLimiteChats(Number.parseInt(limiteChatsTexto, 10));
+                      setLimiteChatsTexto(String(numero));
+                      setEditingUser({ ...editingUser, max_chats: numero });
+                    }}
+                  />
+                </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -291,7 +333,7 @@ export function AdminView() {
           isAdmin={isAdmin}
           onRoleChange={handleRoleChange}
           onToggleActive={handleToggleActive}
-          onEditUser={(user) => { setEditingUser(user); setIsEditDialogOpen(true); }}
+          onEditUser={abrirEdicaoUsuario}
         />
       ) : activeTab === 'audit' ? (
         <AdminAuditTable logs={filteredLogs} />
