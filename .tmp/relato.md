@@ -39,20 +39,18 @@ Especialista: edgar
 - `typebot-sessions` saiu da lista de `READ_ACTIONS` do teste porque a ação deixou de
   existir no handler; mantê-la faria a exaustividade (bijecção) falhar.
 
-## Verificação `zapp-verify . --rapido` (Critério 4) — NÃO fecha no ambiente
-- `zapp-verify . --rapido` rodado sozinho e até o fim em 13/10 20:35 (log
-  `.tmp/verify.log`, tipos em `~/.local/state/zapp-verify/290d7b193ca0/tipos.log`):
-  `OK db_guard` e depois `FALHOU tipos 912s` → `VERIFY: VERMELHO em tipos`.
-- A causa é EXECUÇÃO, não o meu diff, e a própria ferramenta diz isso:
-  `tc-rapido: tsc saiu 137 em app (falha de execução, NÃO é aprovação)` e no ratchet
-  `tsc -b falhou com exit null`. `tsc` foi morto pelo OOM killer (`Killed`, exit 137)
-  enquanto esperava `~600s` numa fila de pool `pesado (3 em uso)` — a máquina tinha
-  ~1,6 GiB disponíveis de 47 GiB e load ~61, com vários outros agentes rodando typecheck
-  em paralelo (não são processos meus; não os toquei). Uma tentativa de `tsc` direto com
-  heap limitado (`--max-old-space-size=2560`) também saiu `137 (Killed)`.
-- As provas DIRETAS do meu escopo estão verdes (acima): `deno test` 40 passed / 0 failed
-  e `vitest run` do hook do front 53 passed. Não há erro de tipo atribuível ao meu diff:
-  o que a verificação registrou foi OOM, não diagnóstico de tipos.
+## Verificação `zapp-verify . --rapido` (Critério 4) — VERDE
+- `zapp-verify . --rapido` → `VERIFY: VERDE SEM BANCO (21s)`; passos: `OK db_guard`,
+  `OK tipos 17s`, `OK lint 3s`, `OK migrations 1s`. Log `.tmp/verify4.log`.
+- O passo `tipos` deste portão cobre SÓ os projetos `tsconfig.app` (include `src`),
+  `tsconfig.node` (`vite.config.ts`) e `tsconfig.e2e` (`e2e`, `playwright.config.ts`);
+  `supabase/functions/**` não pertence a nenhum — quem tipa a Edge é o `deno test` (verde).
+- Antes disto, duas execuções deram VERMELHO **só por OOM** da máquina (load ~140, ~1,4 GiB
+  livres): `tsc` morto com exit 137 em `app` — a própria ferramenta grafa "falha de execução,
+  NÃO é aprovação". Rodado numa janela livre, fechou verde: o vermelho era ambiente, não o diff.
+- O primeiro verde pegou `lint` vermelho: 1 `any` escrito à mão no teste
+  (`.../evolution-control-authz.test.ts:103`, `as Record<string, any>`), barrado pelo ratchet
+  de lint. Corrigido com cast tipado no commit `3680adfc6b`, e a verificação foi refeita verde.
 
 ## FATOS MEDIDOS (juiz adversarial)
 - Commit: 5 arquivos (2 de teste). Casos de teste NOVOS: 4 (`+Deno.test` no diff) —
