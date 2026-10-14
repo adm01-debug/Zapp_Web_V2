@@ -11,5 +11,5 @@ Especialista: hugo
 - verificação do cartão: `zapp-verify . --rapido` (rodado pelo `hermes-tarefa-fechar`, linha de resultado no bloco FATOS MEDIDOS).
 
 ## O que NÃO fiz e por quê
-- Não mexi em arquivo de outro cartão. O único arquivo fora de `src/hooks/chat/**` é o teste do `ChatInputArea`, ajustado só na fronteira de identidade (mock de `useAuth`) — nenhuma asserção do teste foi mudada e os 6 casos dele seguem verdes.
+- Não mexi em arquivo de outro cartão. O único arquivo fora de `src/hooks/chat/**` é o teste do `ChatInputArea`, ajustado só na fronteira de identidade (mock de `useAuth`) — nenhuma asserção do teste foi mudada e todos os casos dele seguem verdes.
 - Não devolvi nada que a V2 já faz melhor: mantive o prefixo `*Nome:*\n`, o `firstName` a partir de `name`, a chave `chat_signature_enabled` e a assinatura desligada quando o nome não carregou.
