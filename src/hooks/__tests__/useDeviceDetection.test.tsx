@@ -19,8 +19,10 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 const mockUseAuth = vi.fn();
+const mockNotificarDispositivo = vi.fn();
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => mockUseAuth(),
+  notificarDispositivoNovo: (...args: unknown[]) => mockNotificarDispositivo(...args),
   AuthProvider: ({ children }: { children?: ReactNode }) => children,
 }));
 
@@ -86,6 +88,7 @@ function mockInvokeRevokeReject() {
 
 function setupDefaultMocks() {
   mockUseAuth.mockReturnValue({ user: { id: 'u1' } });
+  mockNotificarDispositivo.mockResolvedValue('dev-atual');
   mockFunctionsInvoke.mockResolvedValue({ data: { revoked: 1 }, error: null });
   mockFrom.mockImplementation((table: string) => {
     if (table === 'user_sessions') {
@@ -115,6 +118,17 @@ describe('useDeviceDetection', () => {
     events = [];
     selectCalls.length = 0;
     setupDefaultMocks();
+  });
+
+  it('reusa o aviso único por sessão do provider de auth (sem segunda chamada a detect-new-device)', async () => {
+    const rendered = renderHook(() => useDeviceDetection());
+    await waitFor(() => expect(rendered.result.current.loading).toBe(false));
+
+    // O aviso é disparado pelo AuthProvider, uma vez por sessão Auth; aqui o hook
+    // apenas reaproveita o device_id já obtido naquela chamada.
+    expect(mockNotificarDispositivo).toHaveBeenCalledWith('token');
+    expect(mockFunctionsInvoke).not.toHaveBeenCalledWith('detect-new-device', expect.anything());
+    await waitFor(() => expect(rendered.result.current.currentDeviceId).toBe('dev-atual'));
   });
 
   it('initializes with loading=true', () => {
