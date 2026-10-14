@@ -21,5 +21,6 @@ O commit 82a6fa786 renomeava a prop `name` de `CardSelect` para `ariaLabel`. A b
 Nota de ambiente: a porta 5173 estava ocupada pelo dev server de OUTRO workspace (e2e-chat-interno-monitoramento-26101308383c5b) e o Playwright a reusava; por isso a prova usa `PLAYWRIGHT_BASE_URL` numa porta própria. Antes disso o mesmo comando rodava o código de outro workspace.
 
 ## O que NÃO fiz e por quê
+- Não criei teste vitest: é cartão de e2e — o teste que prova o defeito é o PRÓPRIO `e2e/a11y-tarefas-dashboard.spec.ts`, incluído no commit 4fe429745f; a prova vermelho→verde acima é a saída real do Playwright. Não há teste vitest cabível para uma régua axe de página inteira.
 - Não renomeei a prop de `CardSelect` para `ariaLabel` (ver resolução de conflitos): a base já entrega o mesmo `aria-label` e a renomeação quebraria consumidores fora do escopo.
 - Não toquei em nenhum arquivo fora dos 4 do diff.
