@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { fromTable } from '@/lib/supabaseHelpers';
-import { useAuth, notificarDispositivoNovo } from '../auth/useAuth';
+import { useAuth } from '../auth/useAuth';
+import { notificarDispositivoNovo } from '@/lib/avisoDispositivo';
 import { log } from '@/lib/logger';
 
 interface UserDevice {

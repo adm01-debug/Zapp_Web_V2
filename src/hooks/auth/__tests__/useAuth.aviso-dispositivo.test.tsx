@@ -2,12 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
-import {
-  useAuth,
-  AuthProvider,
-  notificarDispositivoNovo,
-  extrairSessionIdDoToken,
-} from '../useAuth';
+import { useAuth, AuthProvider } from '../useAuth';
+import { notificarDispositivoNovo, extrairSessionIdDoToken } from '@/lib/avisoDispositivo';
 import { supabase } from '@/integrations/supabase/client';
 
 /**

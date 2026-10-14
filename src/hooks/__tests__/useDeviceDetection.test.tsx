@@ -19,11 +19,14 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 const mockUseAuth = vi.fn();
-const mockNotificarDispositivo = vi.fn();
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => mockUseAuth(),
-  notificarDispositivoNovo: (...args: unknown[]) => mockNotificarDispositivo(...args),
   AuthProvider: ({ children }: { children?: ReactNode }) => children,
+}));
+
+const mockNotificarDispositivo = vi.fn();
+vi.mock('@/lib/avisoDispositivo', () => ({
+  notificarDispositivoNovo: (...args: unknown[]) => mockNotificarDispositivo(...args),
 }));
 
 vi.mock('@/lib/logger', () => ({
