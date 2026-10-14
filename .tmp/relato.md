@@ -48,6 +48,10 @@ Existia: a busca ainda era client-side em `TalkXSuppression.tsx` (`r.filter(...)
 - hooks que usam a lista, sem regressão: `npx vitest run src/hooks/integrations/__tests__/useTalkXSuppression.test.tsx
   src/hooks/integrations/__tests__/useTalkXSuppression.hook-morto.test.ts` → `Test Files 2 passed (2); Tests 11 passed (11)`.
 
+- `zapp-verify . --rapido` (rodado agora, depois de `bun install`): `VERIFY: VERDE SEM BANCO (402s)`
+  — `OK tipos` (398s), `OK lint`, `OK db_guard`, `OK migrations`; `banco_local` NÃO VERIFICADO por não
+  haver nome de conjunto (este cartão não tem SQL).
+
 ## Estados da tela conferidos
 Vazio (lista sem supressões), busca sem correspondência ("Nenhum resultado", coberto pelo teste
 TL-165) e carregando/erro pelo `TalkXQueryBoundary` (inalterado).
