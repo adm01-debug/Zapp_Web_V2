@@ -1,7 +1,9 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
-const { handleSaveUser } = vi.hoisted(() => ({ handleSaveUser: vi.fn(async () => true) }));
+const { handleSaveUser } = vi.hoisted(() => ({
+  handleSaveUser: vi.fn(async (_usuario?: { max_chats?: number }, _arquivo?: unknown) => true),
+}));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
@@ -67,7 +69,8 @@ async function salvarLimite(input: HTMLInputElement, texto: string) {
   const exibido = input.value;
   fireEvent.click(screen.getByRole('button', { name: /^Salvar$/i }));
   await waitFor(() => expect(handleSaveUser).toHaveBeenCalled());
-  const usuario = handleSaveUser.mock.calls.at(-1)![0] as { max_chats: number };
+  const chamadas = handleSaveUser.mock.calls;
+  const usuario = chamadas[chamadas.length - 1][0] as unknown as { max_chats: number };
   return { exibido, usuario };
 }
 
