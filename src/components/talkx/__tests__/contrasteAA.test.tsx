@@ -324,7 +324,7 @@ describe('TX-A11Y-2 — os componentes do Talk X aplicam o par AA, e ele fecha A
         created_at: '2026-10-01T10:00:00.000Z', updated_at: '2026-10-01T10:00:00.000Z',
       },
     ];
-    const { container } = render(<TalkXTemplates onUseTemplate={vi.fn()} />);
+    const { container } = comQuery(<TalkXTemplates onUseTemplate={vi.fn()} />);
     expect(inner(container)).toContain(AA);
     expect(inner(container)).not.toContain(ANTIGA_TEXTUAL);
     const tag = screen.getByText('#vip');
@@ -334,7 +334,7 @@ describe('TX-A11Y-2 — os componentes do Talk X aplicam o par AA, e ele fecha A
 
   it('Editor de template (tela 05): chips de variável e {{var}} no par AA', () => {
     h.templates = [];
-    const { container } = render(
+    const { container } = comQuery(
       <TalkXTemplateEditor templates={[]} isLoading={false} editing={null} onClose={vi.fn()} />,
     );
     expect(inner(container)).toContain(AA);
@@ -346,7 +346,7 @@ describe('TX-A11Y-2 — os componentes do Talk X aplicam o par AA, e ele fecha A
   it('Editor de template: "Salvar template" inválido é um controle DESABILITADO de verdade', () => {
     // Nome e mensagem vazios: o botão nasce inativo — pelo atributo nativo, não por
     // opacidade sobre um botão vivo (era o defeito: 2,13:1 no claro e 3,01:1 no escuro).
-    render(<TalkXTemplateEditor templates={[]} isLoading={false} editing={null} onClose={vi.fn()} />);
+    comQuery(<TalkXTemplateEditor templates={[]} isLoading={false} editing={null} onClose={vi.fn()} />);
     const salvar = screen.getByRole('button', { name: /Salvar template/i });
     expect(salvar).toBeDisabled();
     expect(salvar.classList.contains('opacity-50')).toBe(false);
@@ -355,7 +355,7 @@ describe('TX-A11Y-2 — os componentes do Talk X aplicam o par AA, e ele fecha A
 
     // Formulário válido: o mesmo botão fica acionável (o inativo é estado, não estilo).
     cleanup();
-    render(
+    comQuery(
       <TalkXTemplateEditor
         templates={[]}
         isLoading={false}
@@ -389,7 +389,7 @@ describe('TX-A11Y-2 — os componentes do Talk X aplicam o par AA, e ele fecha A
         created_at: '2026-10-01T10:00:00.000Z', updated_at: '2026-10-01T10:00:00.000Z',
       },
     ];
-    const { container } = render(
+    const { container } = comQuery(
       <TalkXCampaignScheduled
         campaignId="camp-ag-1"
         onBack={vi.fn()}
@@ -397,7 +397,14 @@ describe('TX-A11Y-2 — os componentes do Talk X aplicam o par AA, e ele fecha A
         onStatusChange={vi.fn()}
       />,
     );
-    const fora = Array.from(container.querySelectorAll('.day-outside'));
+    // O mês corrente (out/2026) tem TODOS os dias de fora antes do piso — e dia desabilitado
+    // é isento da 1.4.3. Avança um mês, onde há dia de fora acionável: é esse o caso da regra.
+    const proximoMes = container.querySelector<HTMLButtonElement>('button[name="next-month"]');
+    expect(proximoMes).not.toBeNull();
+    fireEvent.click(proximoMes!);
+    const fora = Array.from(container.querySelectorAll<HTMLButtonElement>('.day-outside')).filter(
+      (dia) => !dia.disabled && dia.getAttribute('aria-selected') !== 'true',
+    );
     expect(fora.length).toBeGreaterThan(0);
     for (const dia of fora) {
       expect(dia.classList.contains('opacity-50'), 'dia de fora não pode ser translúcido').toBe(false);
