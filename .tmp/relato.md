@@ -1,4 +1,4 @@
-Especialista: Íris (area-front-componentes)
+Especialista: iris
 
 ## O que mudou e por quê
 - src/components/automations/AutomationEditorDialog.tsx: o editor ganhou a seção de configuração do gatilho.
