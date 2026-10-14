@@ -1,27 +1,47 @@
-Especialista: workertestes
+Especialista: edgar
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## Escopo do diff
+- 3 arquivos: `.tmp/relato.md` (este relato), `supabase/functions/connection-health-check/index.ts`
+  e `supabase/functions/connection-health-check/index.test.ts` (o ÚNICO arquivo de teste, com 4
+  casos de teste novos).
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+## O que mudou e por quê
+- supabase/functions/connection-health-check/index.ts: a função passa a ler o corpo
+  (`{ instanceName? }`). Com alvo de formato válido, o select leva `.eq('instance_id', alvo)`
+  — a consulta devolve SÓ aquela conexão e as demais não são tocadas. Sem alvo, a varredura
+  agora roda com concorrência limitada a 3 (`runWithConcurrency`) e teto total de tempo
+  (`TOTAL_TIMEOUT_MS`) em vez do laço serial. O portão de papel (admin/supervisor), o rate
+  limit e o caminho do cron com secret ficaram intactos.
+- Alvo inválido (fora da regex do cadastro de conexão do projeto, usada em
+  `evolution-api` action create-connection: `/^[a-z0-9_]{3,40}$/`) → 400 neutro, ANTES de
+  qualquer rede/RPC, sem ecoar o valor recebido. Alvo bem-formado que não casa conexão → 404
+  neutro, sem listar nem nomear instâncias.
+- supabase/functions/connection-health-check/index.test.ts: o harness passa a aplicar o
+  filtro `instance_id` no select e a aceitar `fetchImpl` assíncrono; 4 testes novos cobrem
+  alvo único, alvo inválido, alvo desconhecido e a concorrência limitada.
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes: `deno test --config scripts/ci/deno.json --frozen ... index.test.ts` sobre
+  o `index.ts` original (git show HEAD) → `FAILED | 13 passed | 4 failed` (os 4 testes novos
+  reprovam: alvo único, inválido, desconhecido e concorrência).
+- verde depois: `deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read
+  --allow-net=127.0.0.1 supabase/functions/connection-health-check/index.test.ts` →
+  `ok | 17 passed | 0 failed`.
+- verificação do projeto (critério 4): `zapp-verify . --rapido` →
+  `VERIFY: VERDE SEM BANCO (199s)` (EXIT=0). O banco local não foi verificado porque o
+  cartão não manda migration nem consulta ao banco (a mudança é só de Edge Function).
+
+## Sensibilidade
+- O diff alcança a região do requireRole/rateLimit mas NÃO afrouxa nada: o gate de
+  admin/supervisor e o rate limit por usuário continuam idênticos; o teste do caso NEGADO
+  (sem papel e sem cron secret → 403) segue passando, e o do cron (secret correto) também.
+- O alvo só pode vir de `instanceName` do corpo e é validado pela regex antes de virar
+  segmento de PATH da URL do provedor ou parâmetro da RPC `get_instance_token`.
+- Nenhuma referência a banco/endpoint de produção; testes rodam com cliente e fetch
+  injetados (`_injected`), sem rede.
+- O que muda para quem chama: a Edge passa a aceitar corpo POST `{ instanceName? }`; sem
+  alvo o comportamento é o mesmo (verifica todas), agora em paralelo limitado.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não toquei o front: o cartão pede só a Edge; a tela "Verificar agora" passa a poder mandar
+  `instanceName` (a Edge tolera a ausência do alvo).
