@@ -4,7 +4,7 @@ Retomada do cartão de e2e (regra axe de Tarefas/Quadro/Dashboard).
 
 ## O que mudou e por quê
 - e2e/a11y-tarefas-dashboard.spec.ts (novo): régua axe de `button-name` e `aria-progressbar-name` em `?view=tasks` e `?view=dashboard`, nos viewports 390x844 e 1280x720 (4 casos). É o produto do cartão.
-- playwright.config.ts: o projeto `chromium-a11y` passou a casar `/a11y-(contraste|config-admin|tarefas-dashboard)\.spec\.ts/` — união, preservando `contraste` e `config-admin` que já existiam na base e somando o spec novo.
+- playwright.config.ts: o projeto `chromium-a11y` passou a casar `/a11y-(contraste|config-admin|tarefas-dashboard)\.spec\.ts/` — união, preservando `contraste` e `config-admin` que já existiam na base e somando o spec novo. Indispensável: é o único ponto que registra o spec novo no projeto `chromium-a11y`; sem essa entrada o spec nasce fora do conjunto e o portão de a11y não o executa.
 - src/components/tasks/shared/ModeSwitcher.tsx: `aria-label={label}` nos 3 botões do switcher (Lista/Quadro/Agenda) — sem ele a régua acusa `button-name` no `?view=tasks`.
 - src/components/onboarding/OnboardingChecklist.tsx: `aria-label` nos 2 botões de ícone (expandir/recolher, dispensar) e `aria-label="Progresso do onboarding"` na barra `Progress` — sem eles a régua acusa `button-name` e `aria-progressbar-name` no `?view=dashboard`.
 
