@@ -53,8 +53,6 @@ vi.mock('@/hooks/integrations/useMultiplixDispatches', () => ({
 
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
 
-const SERIOUS = new Set(['critical', 'serious']);
-
 function disparo(over: Record<string, unknown> = {}) {
   return {
     id: 'd1', name: 'Disparo F86', message_template: 'oi', status: 'sending',
@@ -93,16 +91,16 @@ beforeEach(() => {
 });
 
 describe('MultiplixMonitor — acessibilidade (TL-045/F86)', () => {
-  it('não tem violação séria/critical no axe', async () => {
+  it('não tem violação no axe', async () => {
     h.recipients = { rows: [recipientsRow('r1')], total: 1, truncated: false };
     renderMonitor();
 
-    const results = await axe(document.body);
+    // `region` fica desligado como nos vizinhos (`MultiplixView.painel01`): o
+    // monitor é renderizado fora de um landmark de página e o achado seria do
+    // ambiente do teste, não do componente.
+    const semRuidoDePagina = { rules: { region: { enabled: false } } };
 
-    expect({
-      ...results,
-      violations: results.violations.filter((v) => SERIOUS.has(v.impact ?? '')),
-    }).toHaveNoViolations();
+    expect(await axe(document.body, semRuidoDePagina)).toHaveNoViolations();
   });
 
   it('o filtro de status tem nome acessível (não só o valor "Todos")', () => {
