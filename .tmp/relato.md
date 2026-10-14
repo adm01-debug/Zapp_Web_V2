@@ -32,10 +32,10 @@ já resolvido/validado) e devolver os bytes embutidos como data URL: o navegador
   `FAILED | 1 passed | 3 failed`, com `imagem deveria vir embutida como data URL (veio https://img.test/ok.png)`.
 - verde depois: `deno test --config scripts/ci/deno.json --frozen supabase/functions/fetch-link-preview/` ->
   `ok | 9 passed | 0 failed` (4 novos + os 5 SEC-EDGE-FUNCTIONS-03 que já existiam).
-- `zapp-verify . --rapido`: VERMELHO só em `tipos`, por `tsc` morto com exit 137 (OOM da máquina: 1.7 GB livres,
-  swap cheio). `jev-juiz falha <log>` classificou como **ambiente** (certeza 0.89); rodei 3x com o mesmo
-  `Killed ... exit 137`. `dependencias` e `db_guard` passaram OK. Não é erro do diff (arquivos Deno fora do
-  tsconfig `app`), então registrei aqui e segui sem mexer no código.
+- `zapp-verify . --rapido`: VERDE (retentativa com a máquina livre — 42 GB disponíveis):
+  `OK db_guard`, `OK tipos 79s`, `OK lint`, `OK migrations`, `VERIFY: VERDE SEM BANCO (82s)`.
+  (Na tentativa anterior `tipos` morreu com exit 137 por OOM da máquina; o juiz classificou como ambiente.
+  Reexecutado agora sem tocar no código e passou.)
 
 ## O que NÃO fiz e por quê
 - Não toquei o front (`LinkPreviewCard.tsx` usa `data.image` direto, então o data URL já resolve sem mudança).
