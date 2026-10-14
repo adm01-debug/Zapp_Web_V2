@@ -1,6 +1,6 @@
-Especialista: Íris (area-front-componentes)
+Especialista: iris
 
-FAIXA DO PAI: commit 037015d6 do cartão t_9b147a2f (src/hooks/auth/useMFA.ts e o teste dele) — veio por cherry-pick porque a minha base (dia/2026-10-14) não tinha o PH-07; NÃO é deste cartão.
+FAIXA DO PAI: commit 037015d6 do cartão t_9b147a2f (src/hooks/auth/useMFA.ts e src/hooks/__tests__/useMFA.test.tsx) — veio por cherry-pick porque a minha base (dia/2026-10-14) não tinha o PH-07, e este cartão depende do contrato dele: é o hook que passou a lançar erro (o que o MFAVerify precisa capturar) e que expõe o cancelEnroll que o MFASettings agora chama. NÃO é deste cartão: nenhum dos dois arquivos foi alterado por mim, os dois entraram idênticos ao commit do pai.
 
 ## O que mudou e por quê
 - src/pages/TwoFactorAuth.tsx: sobra UM só botão de saída e ele é quem encerra a sessão (signOut antes do navigate('/auth')); antes havia dois "Voltar para login", um com signOut e outro só com navigate — este último devolvia a pessoa ao ciclo preso no /2fa. O estado de erro ganhou "Tentar de novo", que refaz a leitura de assurance por um novo estado (`tentativa`), sem derrubar a sessão.
