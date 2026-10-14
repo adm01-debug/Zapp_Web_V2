@@ -1,27 +1,24 @@
-Especialista: workertestes
+Especialista: worker (testes) (area-testes-do-produto)
 
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
+## O que verifiquei
+Cartão retomar do item (#358, R2-INF-011): o defeito é "prova de IA coloca senha/token em argv e deixa sessão Auth no arquivo de saída", no roteiro scripts/qa/prova-orcamento-rate-limit.sh.
 
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
+Confira primeiro, como o cartão manda, se o defeito ainda existe no código ATUAL do workspace (base dia/2026-10-13): NÃO existe. A correção já está na ponta do dia — os commits 8612ad8021 ("fix(ci): prova de orcamento nao altera tmpdir (#358)") e 3d314c6007 ("fix(ci): retoma prova de orcamento sem credenciais em argv") são ancestrais do HEAD (`git merge-base --is-ancestor <sha> HEAD` verdadeiro para os dois). Não houve conflito a resolver: o workspace já nasceu de dia/2026-10-13 com o fix aplicado, e a prova de regressão correspondente (scripts/ci/prova-orcamento-argv-secrets.unit.mjs) já está no repositório. Não recomecei nem re-cherry-piquei: o commit 9bd026013 do cartão antigo seria idêntico ao que já está na ponta.
 
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+Estado do código atual (scripts/qa/prova-orcamento-rate-limit.sh):
+- corpo do login montado com `jq -nc '{...$ENV...}'` e entregue ao curl por `--data-binary @-` (stdin), nunca por argv;
+- cabeçalhos com credencial (apikey, Authorization) vivem num `--config` privado do curl dentro de `mktemp -d` removido por trap em EXIT/INT/TERM;
+- a resposta completa do Auth fica em `$PRIV/login.json`; no diretório de saída só vai `login-resumo.json` com os campos redigidos (token_type, expires_in, error, error_code, error_description, msg).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- verde: `node scripts/ci/prova-orcamento-argv-secrets.unit.mjs` →
+  `✔ sucesso: nenhum segredo em argv, corpo do login por stdin, saida redigida e exit 0` /
+  `✔ falha de login: exit != 0, saida sem segredos e diretorio privado varrido` → `pass 2 fail 0` (exit 0).
+- verde (sem regressão da correlação por RUN_ID): `node scripts/ci/prova-orcamento-rate-limit.unit.mjs` → `pass 13 fail 0` (exit 0).
+- vermelho antes (mutação 1 — credencial em argv): reintroduzi `-H "apikey: $SUPABASE_ANON_KEY"` no login no lugar do `--config` → teste vermelho, `AssertionError: argv de processo contem anonKey mesmo no caminho de falha` → `fail 1`.
+- vermelho antes (mutação 2 — sessão Auth na saída): troquei o resumo redigido por `cp "$PRIV/login.json" "$OUT/login.json"` → teste vermelho, `AssertionError: o diretorio de saida tem que ser publicavel: sem senha, anon key, tokens nem sessao Auth` → `fail 1`.
+- revertidas as duas mutações → `git status --short` vazio e o teste de volta a `pass 2 fail 0`.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- Não commitei código: o cartão manda fechar sem commit quando o defeito já está corrigido na ponta atual. O diff desta entrega é vazio.
+- Não mexi em produção, migration, Edge nem dependência nova: fora do pedido original.
