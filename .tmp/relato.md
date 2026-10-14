@@ -1,6 +1,17 @@
+Especialista: hugo
 Especialista: Hugo (area-front-hooks)
 
 # Aviso de novo dispositivo no login — uma vez por sessão Auth
+
+ARQUIVO NOVO INDISPENSÁVEL: `src/lib/avisoDispositivo.ts` não está na lista do
+cartão. Ele é obrigatório pelo portão: o lint ratchet do `zapp-verify . --rapido`
+reprovou (rc 3) a 1ª versão, que mantinha os helpers dentro de `useAuth.tsx` —
+exportar função não-componente de um `.tsx` cria 4 avisos novos de
+`react-refresh/only-export-components`, e o próprio lint manda "Use a new file to
+share constants or functions between components". Sem o arquivo novo o
+`zapp-verify` fica VERMELHO em lint e nada é entregue. O arquivo só contém o
+aviso de dispositivo, dentro da minha área (`src/lib/**`), e o resto dos arquivos
+do cartão segue igual.
 
 ## O que o cartão pedia e o que foi feito
 Antes, `detect-new-device` só era chamado quando o usuário abria a tela de
