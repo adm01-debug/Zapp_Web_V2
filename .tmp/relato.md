@@ -22,7 +22,8 @@ O commit 82a6fa786 renomeava a prop `name` de `CardSelect` para `ariaLabel`. A b
 Nota de ambiente: a porta 5173 estava ocupada pelo dev server de OUTRO workspace (e2e-chat-interno-monitoramento-26101308383c5b) e o Playwright a reusava; por isso a prova usa `PLAYWRIGHT_BASE_URL` numa porta própria. Antes disso o mesmo comando rodava o código de outro workspace.
 
 ## zapp-verify
-`zapp-verify . --rapido` → `OK db_guard` + `VERMELHO em tipos`: `tc-rapido: tsc saiu 137 em app (falha de execução, NÃO é aprovação)` / `Killed` (OOM) e `tsc -b falhou com exit null`. É vermelho de EXECUÇÃO por máquina sob carga (3 workers no pool 'pesado'), não por erro do diff — as duas tentativas deram o mesmo 137. Logs: `.tmp/verify.log` e `.tmp/verify2.log`, no commit.
+`zapp-verify . --rapido` → `OK db_guard`, `OK tipos (218s)`, `OK lint`, `OK migrations`, `VERIFY: VERDE SEM BANCO (221s)` — `banco_local` apenas AVISO (sem nome de conjunto no modo --rapido). Log: `.tmp/verify4.log`, no commit.
+Nas 3 tentativas anteriores o typecheck morreu por OOM (`tc-rapido: tsc saiu 137`, `Killed`) porque a máquina tinha 3–5 `zapp-verify` de outros agentes no pool 'pesado' ao mesmo tempo; foi vermelho de EXECUÇÃO, não do diff (logs `.tmp/verify.log`, `.tmp/verify2.log`).
 
 ## O que NÃO fiz e por quê
 - Não criei teste vitest: é cartão de e2e — o teste que prova o defeito é o PRÓPRIO `e2e/a11y-tarefas-dashboard.spec.ts`, incluído no commit 4fe429745f; a prova vermelho→verde acima é a saída real do Playwright. Não há teste vitest cabível para uma régua axe de página inteira.
