@@ -135,7 +135,7 @@ function ReturnsRoom({ dispatchId }: { dispatchId: string }) {
         <p className="text-center py-8 text-muted-foreground text-xs">Nenhum retorno neste disparo ainda</p>
       )}
       {status === 'ready' && (
-        <div className="max-h-[30rem] overflow-auto divide-y divide-border/40">
+        <div role="region" aria-label="Lista de retornos" tabIndex={0} className="max-h-[30rem] overflow-auto divide-y divide-border/40">
           {replies.map((r) => (
             <div key={r.recipient_id} data-testid="reply-row" className="flex items-center gap-3 px-4 py-3 hover:bg-muted/20">
               <div className="flex-1 min-w-0">

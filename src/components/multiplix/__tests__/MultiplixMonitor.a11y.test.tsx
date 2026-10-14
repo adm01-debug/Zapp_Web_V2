@@ -27,6 +27,18 @@ import { axe } from 'vitest-axe';
 const h = vi.hoisted(() => ({
   dispatch: null as unknown,
   recipients: { rows: [] as unknown[], total: 0 as number | null, truncated: false },
+  replies: [] as unknown[],
+  repliesStatus: 'empty' as 'empty' | 'ready',
+}));
+
+vi.mock('@/hooks/integrations/useMultiplixReplies', () => ({
+  useMultiplixReplies: () => ({
+    replies: h.replies,
+    status: h.repliesStatus,
+    error: null,
+    isRefreshing: false,
+    refetch: vi.fn(),
+  }),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -155,6 +167,21 @@ describe('MultiplixMonitor — acessibilidade (TL-045/F86)', () => {
 
     lista.focus();
     expect(document.activeElement).toBe(lista);
+  });
+
+  it('a lista de retornos também é uma região focável com nome', () => {
+    h.replies = [{
+      recipient_id: 'r1', company_name: 'Empresa A', destino_e164: '+551****9999',
+      replied_at: '2026-10-06T11:00:00Z', contact_id: 'c1', reply_attribution: null,
+    }];
+    h.repliesStatus = 'ready';
+    renderMonitor();
+
+    const retornos = screen.getByRole('region', { name: 'Lista de retornos' });
+    expect(retornos).toHaveAttribute('tabindex', '0');
+
+    retornos.focus();
+    expect(document.activeElement).toBe(retornos);
   });
 
   it('ao abrir o monitor o foco vai para o título (troca lista↔monitor)', () => {
