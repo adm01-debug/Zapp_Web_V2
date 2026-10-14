@@ -47,9 +47,10 @@ const NOTA_MAX = 120;
  * 120 (a linha) e o texto completo (o detalhe) — ou `undefined`. Nota vazia/ausente não muda nada.
  */
 function notaDoEvento(
-  metadata: Record<string, unknown> | null | undefined,
+  metadata: unknown,
 ): { curto: string; completo: string } | undefined {
-  const bruto = metadata && typeof metadata.note === 'string' ? String(metadata.note) : '';
+  const nota = metadata && typeof metadata === 'object' ? (metadata as Record<string, unknown>).note : undefined;
+  const bruto = typeof nota === 'string' ? nota : '';
   const completo = bruto.replace(/\s+/g, ' ').trim();
   if (!completo) return undefined;
   const curto = completo.length <= NOTA_MAX ? completo : `${completo.slice(0, NOTA_MAX).trimEnd()}…`;
