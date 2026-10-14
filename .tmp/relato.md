@@ -1,27 +1,22 @@
-Especialista: workertestes
-
-# Testes de Vitest dos itens de paridade V3->V2 (doc 06, 2a passada)
-
-## O que já estava coberto (por isso NÃO reescrevi)
-Li PD-95, PH-15 e os PH-38/39/53 antes de escrever:
-- PD-95 (done) pede retry de voz, `markMessagesAsRead`, vídeo SIP, retomada de áudio, RLS, batcher, `useAgentPresence` — nada disso era o meu diff.
-- PH-15 cobre o fallback de contato (`useFallbackContact`, `useRealtimeInbox.ts:94-109`) e transferência.
-- PH-38/39 citam `useMessageSignature`/presença; PH-53 cobre notificações (horário silencioso, som, browser).
-- `classifyMessageType` já tinha `messageTypeClassification.test.ts`. Não dupliquei nenhum deles.
-
-## O que mudou e por quê (só arquivos de teste, conforme ARQUIVOS QUE PODE TOCAR)
-- `src/hooks/realtime/__tests__/realtimeUtils.puros.test.ts` (novo): funções puras de `realtimeUtils` — item "funções puras de realtimeUtils". Prende os defaults de `normalizeMessage` (status/status_updated_at), a ordenação por `created_at` sem mutar a entrada, o `buildConversation` com e sem o agregado do banco (R2-INB-005), a contagem de não lidas só do CONTATO, `buildConversations`, `dedupeContacts`, `getUniqueMessageContactIds` e `chunkArray`.
-- `src/hooks/realtime/__tests__/useMessageUpdateBatcher.test.tsx` (novo): item "batcher". Prova que dois UPDATEs do mesmo id na janela de 100 ms viram UM commit com o estado final, que update de mensagem fora da conversa não muda nada, que contato desconhecido chama a hidratação (sem commit) e que update sem `contact_id` é ignorado.
-- `src/hooks/crm/__tests__/useContactPurchases.test.tsx` (novo): item "compras do contato (erro)". Prova o contrato de ERRO do hook: erro do banco (ex.: RLS negando) REJEITA a query em vez de virar lista vazia; sucesso devolve as linhas na ordem do banco; `contactId` vazio não busca.
-- `src/hooks/inbox/__tests__/paridade-v3.pendencias.test.ts` (novo): 10 `it.todo` nomeados com o cartão, para os itens que dependem de código ainda não integrado — PK-01 (arquivadas: mensagem nova, arquivar sem mexer em `assigned_to`, id não-UUID via PD-84/QL2), P2-6 (gate de permissão de canal — decisão do dono, sem cartão), DL1+PD-92 (deep link `?contact=`/`?message=`), C8 (debounce do save — a V2 salva só no botão), PK-16 (feedback de erro no insert de compra), PK-07 (várias linhas de SLA), PK-05 ('lido' do sussurro), PK-15 (RLS de `contact_purchases`).
-- `supabase/tests/rls_message_templates.sql` (novo): item "RLS de `message_templates`", no padrão existente (bloco `DO` read-only, sem EXCEPTION = verde): RLS ligado, as 4 policies só para `authenticated`, SELECT exigindo dono OU global, INSERT/UPDATE/DELETE só do dono. O enforcement com papel real de `contact_purchases` fica no it.todo PK-15 (worker sql / scripts/db-audit).
+Especialista: iris
+## O que mudou e por quê
+- src/components/auth/ProtectedRoute.tsx: novo estado `saidaLiberada` + efeito de 5000 ms (`setTimeout` → `setSaidaLiberada(true)`), e os dois botões ('Recarregar Página' e 'Sair e Entrar Novamente') só são renderizados com `saidaLiberada` — os mesmos elementos, mesmos handlers e mesmas classes de antes. Motivo: eles apareciam no primeiro quadro e o logout ficava a um clique durante a navegação normal.
+- src/components/auth/ProtectedRoute.tsx: `role="status"` ganhou `aria-live="polite"` e o texto fixo 'Verificando acesso...' virou o passo corrente `passoVerificacao` ('Carregando sessão...' quando `authLoading`, 'Verificando permissões...' quando `rolesLoading`, 'Preparando aplicação...' quando só o gate MFA está em 'checking'). `aria-label="Verificando acesso"` foi mantido. Motivo: o cartão pede a etapa anunciada; não há mudança de gate, de permissão nem de redirect.
+- src/components/auth/__tests__/ProtectedRoute.saida.test.tsx (novo): 3 testes que renderizam o `ProtectedRoute` REAL sob `MemoryRouter` com os hooks mockados por estado (nada de componente com a resposta pronta).
 
 ## Prova
-- verde depois: `npx vitest run <os 4 arquivos>` -> `Test Files 3 passed | 1 skipped (4); Tests 18 passed | 10 todo (28)` (o "1 skipped" é o arquivo só de `it.todo`).
-- vermelho ANTES (mutação só na produção, desfeita depois): revertendo `status ?? 'sent'`, a contagem de não lidas por `sender === 'contact'`, o overwrite no batcher e o `throw error` de `useContactPurchases`, a mesma rodada deu `Test Files 3 failed (3); Tests 4 failed | 14 passed (18)` — cada mutação derruba o teste que a prende.
-- SQL: `zapp-db-local psql <cópia> v2-26101312214545 < supabase/tests/rls_message_templates.sql` -> `DO` + `NOTICE: rls_message_templates: 4 policies ok (SELECT dono/global; escrita so o dono)`. Confirmei que a asserção morde: com `is_global = true` trocado por `is_global = false` na expectativa, a suíte vermelha com `ERROR: rls_message_templates T2 FALHOU`.
-- Produção intacta: `git diff --stat` vazio; o commit toca só os 5 arquivos de teste acima.
+- vermelho antes (`npx vitest run src/components/auth/__tests__/ProtectedRoute.saida.test.tsx`, sem o diff de produção): `Tests 3 failed (3)` — botões já no 1º quadro e `aria-live` recebido `null`.
+- verde depois (mesmo comando, com o diff): `Test Files 1 passed (1); Tests 3 passed (3)`.
+- regressão da área (`npx vitest run src/components/auth src/components/errors/__tests__/AppRoutes.errorBoundary.test.tsx`): `Test Files 7 passed (7); Tests 33 passed (33)` — MFA, acesso negado, errorBoundary e os demais testes de auth seguem passando.
+- eslint no arquivo tocado (`npx eslint src/components/auth/ProtectedRoute.tsx`): `4 problems (2 errors, 2 warnings)` — os MESMOS 4 da base (`git show HEAD~1:src/components/auth/ProtectedRoute.tsx` → `82:7` e `178:9` renumerados para `103:7` e `199:9`); nenhuma ocorrência nova introduzida pelo diff.
+- `zapp-verify . --rapido`: rodado pelo fechar (linha de saída em FATOS MEDIDOS PELO FECHAR).
+
+## CRITÉRIO DE PRONTO (item → arquivo:linha + teste)
+1. Sem botões piscando → `src/components/auth/ProtectedRoute.tsx:54` (`{saidaLiberada && (`) e `:92-95` (efeito com o timer de 5000 ms, `:94`); testes `ProtectedRoute.saida.test.tsx` "não oferece botão de saída no primeiro instante da verificação" e "libera ... depois de 5 s de espera".
+2. Etapa anunciada → `src/components/auth/ProtectedRoute.tsx:48` (`role="status"` + `aria-live="polite"`), `:41-45` (passo derivado de `authLoading`/`rolesLoading`), `:51` (`{passoVerificacao}`); teste "mostra o passo da verificação em andamento e o anuncia (aria-live polite)".
+3. `zapp-verify . --rapido` verde → saída do fechar.
 
 ## O que NÃO fiz e por quê
-- Não executei a suíte de RLS no banco LOCAL da MINHA cópia (stack `v2-261013125300a9` não estava de pé); rodei no conjunto local `v2-26101312214545`, que carrega as mesmas migrations da branch do dia — o arquivo é read-only e não depende do meu branch (as policies vêm de migration de março, presente na base).
-- Os itens de PK-* / P2-6 / DL1 / C8 / PK-16 viraram `it.todo` conforme o cartão mandou (dependem de cartão não integrado); não inventei teste que finge.
+- NÃO FEITO: o contador de segundos decorridos que a V3 exibe no aviso não foi trazido — o O QUE FAZER 1 pede botões só depois do prazo, texto de etapa e `aria-live`; o prazo (5 s) já está no teste. Fica como sugestão de cartão novo se o dono quiser o texto com o tempo decorrido.
+- Estados de erro (PD-04/PD-05) não foram tocados: este cartão é o carregamento, como o PROBLEMA indica.
+- Nenhuma dependência nova; nada que exporte, baixe, copie ou imprima dado; nenhum log novo.
