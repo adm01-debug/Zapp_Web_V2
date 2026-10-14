@@ -20,6 +20,14 @@ Cartão: remover os quatro órfãos do painel do contato. Confirmei no código A
 - `npx eslint .` → passa o ratchet de lint (a dívida antiga do repositório está no baseline `scripts/ci/eslint-baseline.json`; o pre-commit rodou `node scripts/ci/lint-ratchet.mjs --staged` e o commit passou, ou seja, zero dívida nova).
 - grep de consumidores depois do commit: `git grep -n "ExternalContact360Panel\|Contact360Helpers\|CrmBadges\|useContactAssignment" -- src tests supabase e2e scripts` → só o comentário `src/components/inbox/CRMAutoSync.tsx:93: * Manual sync button — drop into ContactDetails or ExternalContact360Panel.` (texto de comentário, sem import); nenhuma referência executável.
 
+## Nota sobre o teste de contrato tocado (o fechar avisa que ele passa na base)
+`tests/contracts/_adv_vocabulary-consumers-gaps.test.ts` é um mapa adversarial de gaps JÁ EXISTENTE no repositório
+(nasceu antes deste cartão e passa na base da dia). Ele não é a prova do defeito deste cartão: é um registro de leitura
+de fonte, e o que fiz nele foi remover a entrada que apontava para o arquivo que o cartão mandou apagar — sem isso o
+teste quebra com ENOENT (mostrado no vermelho acima). A prova de que o cartão foi cumprido é outra: os quatro órfãos
+não existem mais, o grep de consumidores não acha nenhum import (linha do grep acima), e tsc/vitest/lint ficaram verdes.
+Este cartão não tem "defeito de comportamento" para teste vermelho→verde: é remoção de código morto.
+
 ## O que NÃO fiz e por quê
 - ContactIntelligencePanel não foi tocado (é do CI1, avisado no cartão).
 - As menções nos arquivos de `docs/` (auditorias de 30/09 e 07/10, planos de design, PLAN_REGISTRY.json, reauditoria de 03/10) são registro histórico do estado de então e não são código; não estão na lista de arquivos do cartão e não foram alteradas. Se o dono quiser atualizar o inventário, é outro cartão (documentação).
