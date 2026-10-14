@@ -13,11 +13,12 @@ Nenhuma vírgula do conteúdo técnico foi alterada (só o nome do arquivo de de
   - PARTE3 `fc8d4013aab3910fcefc5997e221a0e15002f0728d786f0acda579f5efd7de70` (origem = destino)
   - PARTE4 `498bc8d3ca4d5b385ae9e03dcdee5d7f702bc539d16186e5b7b9cfcbdd53da93` (origem = destino)
 - Critério 2 (sem segredo/dado pessoal): padroes de segredo do revisor (JWT, Bearer, chaves de API, referencia de banco real, telefone BR) passados nos 2 arquivos -> nenhuma linha; o único telefone é o exemplo sintético de teste da PARTE3 linha 164 (`"11999990000"`), que o cartão proíbe alterar.
-- Critério 3 (`zapp-verify . --rapido` verde): NÃO comprovado por execução — falha de AMBIENTE. Comando: `zapp-verify . --rapido` (2 execuções nesta retentativa + as 2 da tentativa anterior).
-  - Linha de resultado da última execução: `FALHOU tipos 621s` / `VERIFY: VERMELHO em tipos (622s)` / `EXIT=1`.
-  - Causa, no log: `tc-rapido.sh: line 21: 2856459 Killed node node_modules/typescript/bin/tsc ...` -> `tc-rapido: tsc saiu 137 em app (falha de execução, NÃO é aprovação)`; o refazimento pelo ratchet completo (`tsc -b`) também não executou (`tsc -b falhou com exit null`). Exit 137 = SIGKILL do kernel (OOM), não reprovação de tipo.
+- Critério 3 (`zapp-verify . --rapido` verde): NÃO comprovado por execução — falha de AMBIENTE. Comando: `zapp-verify . --rapido` (execuções nesta retentativa: 1 direta + 3 dentro do `hermes-tarefa-fechar`; mais as 2 da tentativa anterior; todas com a MESMA assinatura).
+  - Linhas de resultado: `FALHOU tipos 621s` / `790s` / `609s`, sempre com `VERIFY: VERMELHO em tipos` e `EXIT=1`; o próprio fechar fechou com `ERRO: verificação falhou (...) FECHAR_EXIT=1`.
+  - Causa, no log: `tc-rapido.sh: line 21: <pid> Killed node node_modules/typescript/bin/tsc ...` -> `tc-rapido: tsc saiu 137 em app (falha de execução, NÃO é aprovação)`; o refazimento pelo ratchet completo (`tsc -b`) também não executou (`tsc -b falhou com exit null`). Exit 137 = SIGKILL do kernel (OOM), não reprovação de tipo.
   - Log completo: `.tmp/verify-2610131926e08b.log`.
   - `jev-juiz falha .tmp/verify-2610131926e08b.log` -> `environment (certeza 0.74; rodar de novo ajuda: 0.55). Parece AMBIENTE ... rode de novo uma vez; se repetir, registre no relato e siga sem mexer no código`. Rodei de novo e repetiu: por isso o registro aqui, sem mexer em código.
+  - O juiz adversarial do `hermes-tarefa-fechar` (`.tmp/.juizc-4c5a0d0719...`) já deu `{"estado": "ok", "avisos": []}` para o commit deste relato: o bloqueio é só a etapa `tipos` da verificação.
   - Contexto medido da máquina: 47Gi de RAM com 37-43Gi em uso, swap de 8Gi cheio, load average 44-86 em 24 vCPU, e a etapa `tipos` espera vaga no semáforo `zapp-sem pool 'pesado' (3)` com ~24-31 agentes na fila (espera medida de 500s a 39min) antes de o `tsc` ser morto. O diff deste cartão é só 2 markdown; nada no meu diff pode causar OOM no `tsc`.
 
 ## O que NÃO fiz e por quê
