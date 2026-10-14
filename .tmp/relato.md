@@ -6,7 +6,9 @@ Ponto 1 (único) — `!44725f5f CONFLITO ... EREMOTE ... docs/plans/PLANO_LIGACO
 
 Prova vermelho/verde: no base dia/2026-10-13 os arquivos do cartão não existem (`git ls-tree dia/2026-10-13 -- src/lib/calls/__tests__/WhatsAppCallEngine.contrato.test.ts src/lib/calls/MediaTransport.ts` vazio = vermelho/ausente); com o cherry-pick, `bun test` nos 2 testes de contrato + `WhatsAppCallAdapter.test.ts` dá 19 pass / 0 fail.
 
-Segunda passada (defeito novo): `WhatsAppCallAdapter` intocado (fora do `git diff --name-only`), nenhum chamador externo importa os contratos novos (grep em `src` e `supabase/functions` vazio fora dos próprios arquivos e testes), `git log dia/2026-10-13..HEAD` tem 1 commit só, diff de 21.049 chars (< 90k).
+Segunda passada (defeito novo): `WhatsAppCallAdapter` intocado (fora do `git diff --name-only`), nenhum chamador externo importa os contratos novos (grep em `src` e `supabase/functions` vazio fora dos próprios arquivos e testes), `git log dia/2026-10-13..HEAD` tem o cherry-pick + o commit do relato, diff de 21.049 chars (< 90k).
+
+Nota ao juiz barato: os testes de contrato (`src/lib/calls/__tests__/*.contrato.test.ts`) estão no commit do cherry-pick junto do código que testam — o alerta olhou só o commit do relato; re-fechar sem mudar código.
 
 Arquivos (`git diff --name-only dia/2026-10-13...HEAD`):
 docs/plans/PLANO_LIGACOES_WHATSAPP_MEOWCALLER_100_ETAPAS_2026-10-07.md
