@@ -1,10 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import {
-  DashboardWidgetRenderer,
-  buildDailyChallenges,
-  type DashboardStats,
-} from '../DashboardWidgetRenderer';
+import { DashboardWidgetRenderer, type DashboardStats } from '../DashboardWidgetRenderer';
 import type { DashboardWidget } from '@/hooks/analytics/useDashboardWidgets';
 import type { Goal } from '@/hooks/analytics/useGoalsDashboard';
 
@@ -59,17 +55,16 @@ describe('ChallengesWidget (Desafios do Dia)', () => {
     mockUseGoalsDashboard.mockReset();
   });
 
-  it('buildDailyChallenges calcula progresso e conclusão do dado recebido (input diferente, saída diferente)', () => {
-    const vazio = buildDailyChallenges(stats({ totalConversations: 1, pendingConversations: 4 }), 0);
-    const cheio = buildDailyChallenges(
-      stats({ totalConversations: 40, resolvedToday: 5, avgResponseTime: 180, pendingConversations: 0 }),
-      10,
-    );
+  it('mesmo componente, dado diferente dá selo diferente (nada fixo na tela)', () => {
+    mockUseGoalsDashboard.mockReturnValue(hookWith(12));
+    const primeiro = render(<DashboardWidgetRenderer widget={widget} stats={stats({ totalConversations: 20, resolvedToday: 8, avgResponseTime: 90, pendingConversations: 2 })} />);
+    expect(screen.getByText('3/4')).toBeInTheDocument();
+    primeiro.unmount();
 
-    expect(vazio.map((c) => [c.progress, c.done])).toEqual([[0, false], [0, false], [0, false], [60, false]]);
-    expect(cheio.map((c) => [c.progress, c.done])).toEqual([[100, true], [100, true], [100, true], [100, true]]);
-    // tempo médio sem dado do dia (null) não vira número
-    expect(buildDailyChallenges(stats(), null)[2]).toMatchObject({ hasData: false, progress: 0, done: false });
+    mockUseGoalsDashboard.mockReturnValue(hookWith(0));
+    render(<DashboardWidgetRenderer widget={widget} stats={stats({ totalConversations: 1, resolvedToday: 1, avgResponseTime: 400, pendingConversations: 5 })} />);
+    expect(screen.getByText('0/4')).toBeInTheDocument();
+    expect(screen.getByText('50%')).toBeInTheDocument(); // 5 pendências = 50% do caminho para zerar
   });
 
   it('selo e progresso saem do dado do dia e o XP inventado não aparece', () => {

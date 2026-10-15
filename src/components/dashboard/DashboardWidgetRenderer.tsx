@@ -201,7 +201,7 @@ function progressOf(input: { current: number | null; target: number; kind: Chall
  * (`useGoalsDashboard`, mesma fonte das Metas), conversas resolvidas e tempo
  * médio (`useDashboardKpi` via stats) e pendências na fila.
  */
-export function buildDailyChallenges(stats: DashboardStats, sentMessagesToday: number | null): DailyChallenge[] {
+function buildDailyChallenges(stats: DashboardStats, sentMessagesToday: number | null): DailyChallenge[] {
   const inputs = [
     {
       id: 'messages', label: 'Mensagens enviadas', target: CHALLENGE_TARGETS.messages,
