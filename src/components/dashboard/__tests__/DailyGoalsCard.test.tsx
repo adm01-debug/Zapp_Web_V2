@@ -44,7 +44,7 @@ describe('DailyGoalsCard', () => {
     mockUseGoalsDashboard.mockReturnValue(baseHook());
     render(<DailyGoalsCard onSeeAll={vi.fn()} stats={{ totalConversations: 12, resolvedToday: 3, avgResponseTime: 90, pendingConversations: 2 }} />);
     expect(screen.getByText('Desafios do Dia')).toBeInTheDocument();
-    expect(screen.getByText('Conversas do dia')).toBeInTheDocument();
+    expect(screen.getByText('Responder 10 mensagens')).toBeInTheDocument();
   });
 
   it('0 metas e 0 atividade, mostra empty state "Configurar metas"', () => {
