@@ -11,6 +11,21 @@ export interface ConnectionStatus {
   phone_number: string | null;
   created_at: string;
   updated_at: string;
+  /** Saúde gravada pela verificação automática do cron — exibida sem reexecutar a sonda. */
+  health_status: string | null;
+  last_health_check: string | null;
+  health_response_ms: number | null;
+}
+
+/** Última linha de `connection_health_logs`: é o heartbeat do cron, não uma
+ * invocação feita pelo navegador. */
+export interface ConnectionHealthLog {
+  id: string;
+  instance_id: string;
+  status: string;
+  response_time_ms: number | null;
+  error_message: string | null;
+  checked_at: string;
 }
 
 export interface MessageDiagnostic {
@@ -22,12 +37,11 @@ export interface MessageDiagnostic {
   pending: number;
   deliveryRate: number;
   failureRate: number;
+  /** Só id, horário e motivo: sem trecho de conteúdo e sem nome do contato. */
   recentFailures: Array<{
     id: string;
-    content: string;
-    status: string;
     created_at: string;
-    contact_name: string;
+    motivo: string;
   }>;
 }
 
@@ -41,6 +55,9 @@ export interface SystemHealth {
   dbLatency: number | null;
   storageLatency: number | null;
   realtimeCheckedAt: string | null;
+  /** Instante do último check registrado pelo cron; `null` = nenhum registro. */
+  lastHealthCheckAt: string | null;
+  healthCheckLogs: ConnectionHealthLog[];
   contactsCount: number;
   messagesCount: number;
   connectionsCount: number;
@@ -79,6 +96,27 @@ function classifyHealth(
   if (latency === null) return 'unknown';
   if (latency < healthyBelowMs) return 'healthy';
   if (latency < degradedBelowMs) return 'degraded';
+  return 'down';
+}
+
+/** O cron `connection-health-check` roda a cada 5 min e deixa o rastro em
+ * `connection_health_logs`. A saúde do backend é lida desse rastro: invocar a Edge
+ * pelo navegador criaria tráfego falso e poderia disparar e-mail de alerta. */
+const HEARTBEAT_SAUDAVEL_MS = 15 * 60 * 1000;
+const HEARTBEAT_DEGRADADO_MS = 60 * 60 * 1000;
+
+/** Sem registro não se mede: devolve "unknown" em vez de "saudável". */
+function classifyHeartbeat(
+  error: ProbeError | null,
+  lastCheckedAt: string | null,
+  agora: number,
+): HealthStatus {
+  if (error) return isAuthorizationError(error) ? 'unauthorized' : 'down';
+  if (!lastCheckedAt) return 'unknown';
+  const idade = agora - Date.parse(lastCheckedAt);
+  if (!Number.isFinite(idade)) return 'unknown';
+  if (idade < HEARTBEAT_SAUDAVEL_MS) return 'healthy';
+  if (idade < HEARTBEAT_DEGRADADO_MS) return 'degraded';
   return 'down';
 }
 
@@ -150,7 +188,7 @@ export function useDiagnosticsData() {
   const fetchConnections = async () => {
     const { data, error } = await supabase
       .from('whatsapp_connections')
-      .select('id, instance_id, status, phone_number, created_at, updated_at')
+      .select('id, instance_id, status, phone_number, created_at, updated_at, health_status, last_health_check, health_response_ms')
       .order('created_at', { ascending: false });
     if (error) throw error;
     setConnections((data ?? []) as ConnectionStatus[]);
@@ -183,36 +221,23 @@ export function useDiagnosticsData() {
       { count: pendingCount },
     ] = contagens;
 
+    // A tabela `messages` não guarda o texto do erro: o motivo exibido é o status
+    // devolvido pelo provedor. Nada de trecho de conteúdo nem de nome de contato.
     const { data: failures, error: falhasError } = await supabase
       .from('messages')
-      .select('id, content, status, created_at, contact_id')
+      .select('id, status, created_at')
       .eq('sender', 'agent')
       .eq('status', 'failed')
       .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
       .limit(10);
     if (falhasError) throw falhasError;
 
-    const recentFailures: MessageDiagnostic['recentFailures'] = [];
-    if (failures && failures.length > 0) {
-      const contactIds = Array.from(new Set(failures.map(f => f.contact_id).filter((id): id is string => id !== null)));
-      const { data: contacts, error: contatosError } = await supabase
-        .from('contacts')
-        .select('id, name')
-        .in('id', contactIds);
-      if (contatosError) throw contatosError;
-
-      const contactMap = new Map(contacts?.map(c => [c.id, c.name]) || []);
-
-      for (const f of failures) {
-        recentFailures.push({
-          id: f.id,
-          content: f.content,
-          status: f.status || 'unknown',
-          created_at: f.created_at,
-          contact_name: contactMap.get(f.contact_id!) || 'Desconhecido',
-        });
-      }
-    }
+    const recentFailures: MessageDiagnostic['recentFailures'] = (failures ?? []).map((f) => ({
+      id: f.id,
+      created_at: f.created_at,
+      motivo: f.status || 'desconhecido',
+    }));
 
     const total = totalCount || 0;
     const sent = sentCount || 0;
@@ -269,22 +294,34 @@ export function useDiagnosticsData() {
 
     const realtime = await probeRealtime();
 
-    let edgeFunctionsStatus: HealthStatus = 'healthy';
+    // Backend vivo = rastro deixado pelo cron. O navegador não dispara a sonda:
+    // cada invocação da Edge gera tráfego falso e pode mandar e-mail de alerta.
+    let healthCheckLogs: ConnectionHealthLog[] = [];
+    let heartbeatError: ProbeError | null = null;
     try {
-      const { error } = await supabase.functions.invoke('connection-health-check');
-      if (error) edgeFunctionsStatus = 'degraded';
-    } catch {
-      edgeFunctionsStatus = 'degraded';
+      const { data, error } = await supabase
+        .from('connection_health_logs')
+        .select('id, instance_id, status, response_time_ms, error_message, checked_at')
+        .order('checked_at', { ascending: false })
+        .order('id', { ascending: false })
+        .limit(20);
+      if (error) heartbeatError = error;
+      else healthCheckLogs = (data ?? []) as ConnectionHealthLog[];
+    } catch (err) {
+      heartbeatError = err as ProbeError;
     }
+    const lastHealthCheckAt = healthCheckLogs[0]?.checked_at ?? null;
 
     setHealth({
       database: classifyHealth(dbError, dbLatency, 500, 2000),
       storage: classifyHealth(storageError, storageLatency, 1000, 3000),
       realtime: realtime.status,
-      edgeFunctions: edgeFunctionsStatus,
+      edgeFunctions: classifyHeartbeat(heartbeatError, lastHealthCheckAt, Date.now()),
       dbLatency,
       storageLatency,
       realtimeCheckedAt: realtime.checkedAt,
+      lastHealthCheckAt,
+      healthCheckLogs,
       contactsCount: contactsCount || 0,
       messagesCount: messagesCount || 0,
       connectionsCount: connectionsCount || 0,
@@ -294,11 +331,13 @@ export function useDiagnosticsData() {
   const fetchErrorLogs = async () => {
     const logs: ErrorLog[] = [];
 
+    // Só id, horário e motivo: o log não expõe conteúdo nem contato.
     const { data: failedMsgs, error: failedError } = await supabase
       .from('messages')
-      .select('id, content, created_at, contact_id')
+      .select('id, status, created_at')
       .eq('status', 'failed')
       .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
       .limit(20);
     if (failedError) throw failedError;
 
@@ -308,8 +347,8 @@ export function useDiagnosticsData() {
           id: `msg-${msg.id}`,
           type: 'message',
           severity: 'error',
-          message: 'Falha no envio de mensagem',
-          details: `Mensagem "${msg.content?.slice(0, 50)}..." falhou ao enviar`,
+          message: `Falha no envio da mensagem ${msg.id}`,
+          details: `Motivo informado pelo provedor: ${msg.status || 'desconhecido'}`,
           timestamp: new Date(msg.created_at),
         });
       }
