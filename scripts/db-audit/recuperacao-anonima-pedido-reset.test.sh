@@ -21,7 +21,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-migration="${RECUPERACAO_ANONIMA_MIGRATION:-$repo_root/supabase/migrations/20261006221242_recuperacao_anonima_pedido_reset.sql}"
+migration="${RECUPERACAO_ANONIMA_MIGRATION:-$repo_root/supabase/migrations/20261015182400_recuperacao_anonima_pedido_reset.sql}"
 postgres_image="${RECUPERACAO_ANONIMA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-recuperacao-anonima-test-$$"
 
