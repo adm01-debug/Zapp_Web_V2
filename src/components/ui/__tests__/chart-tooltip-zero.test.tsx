@@ -49,4 +49,17 @@ describe('ChartTooltipContent — valor zero e payload sem fill', () => {
     expect(screen.getByText('0')).toBeTruthy();
     expect(screen.getByText('4')).toBeTruthy();
   });
+
+  it('nao emite warning de key duplicada quando duas series repetem o dataKey', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    renderTooltip([
+      { dataKey: 'enviados', name: 'enviados', value: 0, payload: { fill: 'hsl(var(--primary))' } },
+      { dataKey: 'enviados', name: 'reenviados', value: 5, payload: { fill: 'hsl(var(--success))' } },
+    ]);
+
+    // Sem a chave composta o React avisa "Encountered two children with the same key".
+    const mensagens = spy.mock.calls.map((c) => String(c[0]));
+    expect(mensagens.some((m) => m.includes('same key'))).toBe(false);
+    spy.mockRestore();
+  });
 });
