@@ -70,6 +70,13 @@ export const DONE_WINDOW_DAYS = 30;
 /** Tolerancia para `remind_at` no passado (etapa 17). */
 export const REMIND_PAST_TOLERANCE_MS = 60_000;
 
+/**
+ * Id estável do aviso simples "Tarefa criada" da criação ([refazer 1] ponto 2):
+ * o modal Nova tarefa dispensa SÓ este toast (`toast.dismiss(id)`) antes de
+ * pôr a versão com "Desfazer" — outro toast aberto na hora continua vivo.
+ */
+export const TAREFA_CRIADA_TOAST_ID = 'tarefa-criada';
+
 // ---------------------------------------------------------------------------
 // Query keys
 // ---------------------------------------------------------------------------
