@@ -1,4 +1,5 @@
 Especialista: workersql
+Refazer 1 do IP2 (recusa: diff de 97k, grande demais para revisao).
 
 ## O que mudou e por quê
 
