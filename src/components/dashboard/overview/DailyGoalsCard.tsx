@@ -18,13 +18,19 @@ interface DailyGoalsCardProps {
   stats: DailyGoalsStats;
 }
 
-/** Mesmo cálculo do ChallengesWidget (DashboardWidgetRenderer.tsx) — fallback quando não há metas configuradas. */
+/**
+ * Fallback do "Desafios do Dia" quando não há metas configuradas.
+ * Cada item usa o dado real do dia disponível aqui (contagens do dia,
+ * resolvidas, tempo médio e pendências). Mensagens enviadas pelo agente não
+ * está entre os props — quem mostra esse item é o ChallengesWidget
+ * (DashboardWidgetRenderer.tsx), que lê useGoalsDashboard.
+ */
 function buildFallbackChallenges(stats: DailyGoalsStats) {
   return [
-    { label: 'Responder 10 mensagens', done: stats.totalConversations >= 10 },
+    { label: 'Conversas do dia', done: stats.totalConversations >= 10 },
     { label: 'Resolver 5 conversas', done: stats.resolvedToday >= 5 },
     { label: 'Tempo médio < 3min', done: stats.avgResponseTime !== null && stats.avgResponseTime < 180 },
-    { label: 'Sem pendências às 18h', done: stats.pendingConversations === 0 },
+    { label: 'Sem pendências na fila', done: stats.pendingConversations === 0 },
   ];
 }
 
