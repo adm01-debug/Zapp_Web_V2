@@ -36,13 +36,17 @@ interface ContactNotesProps {
   className?: string;
 }
 
-/** Fixadas primeiro; depois `created_at` desc (mesma ordem que o servidor entrega). */
+/** Fixadas primeiro; depois `created_at` desc e `id` desc no empate exato de
+ * instante — a MESMA ordem que o servidor entrega na paginação
+ * (`is_pinned` desc, `created_at` desc, `id` desc). Sem o desempate por `id`,
+ * duas notas do mesmo instante trocavam de lugar a cada render. */
 function orderNotes(notes: Note[]): Note[] {
   return [...notes].sort((a, b) => {
     const pin = Number(b.is_pinned === true) - Number(a.is_pinned === true);
     if (pin !== 0) return pin;
-    if (a.created_at === b.created_at) return 0;
-    return a.created_at < b.created_at ? 1 : -1;
+    if (a.created_at !== b.created_at) return a.created_at < b.created_at ? 1 : -1;
+    if (a.id !== b.id) return a.id < b.id ? 1 : -1;
+    return 0;
   });
 }
 
