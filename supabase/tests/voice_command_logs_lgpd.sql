@@ -12,7 +12,8 @@
 --   T7  o titular NAO le o registro de outro; anon nao grava/le/apaga;
 --   T8  expurgo por prazo: linha de 100+ dias sai, recente fica, em lote (LIMIT 1 -> 2
 --       lotes) e repetivel (2a chamada = 0);
---   T9  authenticated e anon NAO executam o expurgo (42501, sem oraculo);
+--   T9  authenticated e anon NAO executam o expurgo (42501, sem oraculo) + ACL
+--       (has_function_privilege: anon/authenticated sem EXECUTE, service_role com);
 --  T10  guarda de parametro: dias/limite invalidos abortam com 22023;
 --  T11  "nao quebra o historico": as CHECK entraram como NOT VALID (convalidated=false);
 --  T12  o limite tambem vale para UPDATE.
@@ -190,6 +191,19 @@ BEGIN
   END;
 END $$;
 RESET ROLE;
+-- T9b — o ACL nega EXECUTE a anon/authenticated e concede a service_role
+DO $$
+BEGIN
+  PERFORM pg_temp.ok(
+    NOT has_function_privilege('anon', 'public.purge_voice_command_logs(integer, integer)', 'EXECUTE'),
+    'T9: anon nao deveria ter EXECUTE no expurgo');
+  PERFORM pg_temp.ok(
+    NOT has_function_privilege('authenticated', 'public.purge_voice_command_logs(integer, integer)', 'EXECUTE'),
+    'T9: authenticated nao deveria ter EXECUTE no expurgo');
+  PERFORM pg_temp.ok(
+    has_function_privilege('service_role', 'public.purge_voice_command_logs(integer, integer)', 'EXECUTE'),
+    'T9: service_role deveria ter EXECUTE no expurgo');
+END $$;
 
 -- T8 / T10 — service_role executa: em lote, repetivel, com guarda de parametro
 SET LOCAL ROLE service_role;
