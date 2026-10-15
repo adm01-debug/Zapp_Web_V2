@@ -30,7 +30,7 @@ describe('ReactionBadge', () => {
   it('mostra emoji e contagem no nome acessível (plural)', () => {
     render(<ReactionBadge reaction={reaction('👍', 3, false)} onClick={vi.fn()} />);
 
-    // Nome acessível exato: o plural tem de ser "reações", não "reaçãoões".
+    // Nome acessível exato: o plural tem de ser a palavra inteira "reações", não a terminação colada.
     const badge = screen.getByRole('button', { name: '👍 3 reações' });
     expect(within(badge).getByText('👍')).toBeInTheDocument();
     expect(within(badge).getByText('3')).toBeInTheDocument();
