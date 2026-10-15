@@ -121,7 +121,7 @@ export function ConnectionHealthPanel() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-6 h-6 animate-spin text-primary" />
+        <Loader2 className="w-6 h-6 motion-safe:animate-spin text-primary" />
       </div>
     );
   }
@@ -162,7 +162,7 @@ export function ConnectionHealthPanel() {
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button disabled={checking} className="w-full gap-2">
-                  {checking ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
+                  {checking ? <Loader2 className="w-4 h-4 motion-safe:animate-spin" /> : <RefreshCw className="w-4 h-4" />}
                   {checking ? 'Verificando...' : 'Executar Health Check'}
                 </Button>
               </AlertDialogTrigger>
@@ -232,7 +232,7 @@ export function ConnectionHealthPanel() {
                     <div className="flex items-center gap-2">
                       <span className="relative flex h-2 w-2">
                         {conn.status === 'connected' && (
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+                          <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-success opacity-75" />
                         )}
                         <span className={cn(
                           'relative inline-flex h-2 w-2 rounded-full',
