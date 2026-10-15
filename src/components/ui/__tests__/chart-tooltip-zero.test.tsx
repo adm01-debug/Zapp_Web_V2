@@ -14,10 +14,16 @@ import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 
 const config = { enviados: { label: 'Enviados', color: 'hsl(var(--primary))' } };
 
-function renderTooltip(payload: unknown[]) {
+function renderTooltip(payloadItems: unknown[]) {
+  // O payload real do recharts tem dezenas de campo obrigatorios; o teste monta
+  // so os campos que o ChartTooltipContent le (dataKey, name, value, payload.fill).
+  const props = {
+    active: true,
+    payload: payloadItems,
+  } as unknown as React.ComponentProps<typeof ChartTooltipContent>;
   return render(
     <ChartContainer config={config}>
-      <ChartTooltipContent active payload={payload} />
+      <ChartTooltipContent {...props} />
     </ChartContainer>,
   );
 }
