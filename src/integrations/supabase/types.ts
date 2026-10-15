@@ -4804,94 +4804,6 @@ export type Database = {
           },
         ]
       }
-      instance_pauses: {
-        Row: {
-          auto: boolean
-          created_at: string
-          id: string
-          instance: string
-          investigated_at: string | null
-          investigated_by: string | null
-          investigation_notes: string | null
-          paused_by: string | null
-          paused_until: string
-          reason: string
-          resumed_at: string | null
-          resumed_by: string | null
-        }
-        Insert: {
-          auto?: boolean
-          created_at?: string
-          id?: string
-          instance: string
-          investigated_at?: string | null
-          investigated_by?: string | null
-          investigation_notes?: string | null
-          paused_by?: string | null
-          paused_until: string
-          reason: string
-          resumed_at?: string | null
-          resumed_by?: string | null
-        }
-        Update: {
-          auto?: boolean
-          created_at?: string
-          id?: string
-          instance?: string
-          investigated_at?: string | null
-          investigated_by?: string | null
-          investigation_notes?: string | null
-          paused_by?: string | null
-          paused_until?: string
-          reason?: string
-          resumed_at?: string | null
-          resumed_by?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "instance_pauses_investigated_by_fkey"
-            columns: ["investigated_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "instance_pauses_investigated_by_fkey"
-            columns: ["investigated_by"]
-            isOneToOne: false
-            referencedRelation: "profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "instance_pauses_paused_by_fkey"
-            columns: ["paused_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "instance_pauses_paused_by_fkey"
-            columns: ["paused_by"]
-            isOneToOne: false
-            referencedRelation: "profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "instance_pauses_resumed_by_fkey"
-            columns: ["resumed_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "instance_pauses_resumed_by_fkey"
-            columns: ["resumed_by"]
-            isOneToOne: false
-            referencedRelation: "profiles_public"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       ip_whitelist: {
         Row: {
           added_by: string | null
@@ -13667,17 +13579,6 @@ export type Database = {
           outcome: string
         }[]
       }
-      instance_auth_event_series: {
-        Args: { p_window?: string }
-        Returns: {
-          auth_failures: number
-          bucket: string
-          disconnected: number
-          errors: number
-          instance: string
-          total: number
-        }[]
-      }
       is_account_locked: {
         Args: { check_email: string }
         Returns: {
@@ -13700,7 +13601,6 @@ export type Database = {
         Args: { check_country_code: string }
         Returns: boolean
       }
-      is_instance_paused: { Args: { p_instance: string }; Returns: boolean }
       is_ip_blocked: { Args: { check_ip: string }; Returns: boolean }
       is_ip_whitelisted: { Args: { check_ip: string }; Returns: boolean }
       is_last_team_conversation_owner: {
@@ -13846,10 +13746,6 @@ export type Database = {
         Args: { p_claim_token: string; p_recipient_id: string }
         Returns: undefined
       }
-      mark_pause_investigated: {
-        Args: { p_notes?: string; p_pause_id: string }
-        Returns: Json
-      }
       mark_talkx_recipient_dispatch_started: {
         Args: { p_claim_token: string; p_recipient_id: string }
         Returns: undefined
@@ -13970,10 +13866,6 @@ export type Database = {
       pause_dispatches_for_connection: {
         Args: { p_connection_id: string; p_reason: string }
         Returns: number
-      }
-      pause_instance: {
-        Args: { p_instance: string; p_minutes: number; p_reason: string }
-        Returns: Json
       }
       persist_conversation_analysis: {
         Args: {
@@ -14329,7 +14221,6 @@ export type Database = {
         }
         Returns: Json
       }
-      resume_instance: { Args: { p_instance: string }; Returns: number }
       retry_talkx_recipient: {
         Args: { p_recipient_id: string }
         Returns: boolean
