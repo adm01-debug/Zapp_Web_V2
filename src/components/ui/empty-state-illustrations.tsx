@@ -38,3 +38,10 @@ export const illustrations: Record<string, React.ReactNode> = {
   wallet: <IlustracaoWallet />,
   generic: <IlustracaoGeneric />,
 };
+
+export const illustrations: Record<string, React.ReactNode> = Object.fromEntries(
+  Object.entries(desenhos).map(([nome, desenho]) => [
+    nome,
+    isValidElement(desenho) ? cloneElement(desenho as ReactElement, { 'aria-hidden': 'true' }) : desenho,
+  ]),
+);
