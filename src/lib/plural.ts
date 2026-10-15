@@ -1,8 +1,8 @@
 /**
  * Plural pt-BR — **fonte única** dos rótulos com contagem.
  *
- * O defeito que originou este módulo (`t_68472f55`) foi formar o plural por sufixo:
- * `${palavra}ões` no rótulo acessível das reações produzia `reaçãoões`. Aqui a palavra
+ * O defeito que originou este módulo (`t_68472f55`) foi formar o plural por sufixo: colar a
+ * terminação de plural na palavra, em vez de escolher a palavra inteira. Aqui a palavra
  * INTEIRA é escolhida pelo número que aparece no rótulo — `plural(1, 'reação', 'reações')`
  * devolve `1 reação` e `plural(3, 'reação', 'reações')` devolve `3 reações`.
  *
