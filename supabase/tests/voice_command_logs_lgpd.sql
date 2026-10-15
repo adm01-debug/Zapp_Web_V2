@@ -12,7 +12,7 @@
 --   T7  o titular NAO le o registro de outro; anon nao grava/le/apaga;
 --   T8  expurgo por prazo: linha de 100+ dias sai, recente fica, em lote (LIMIT 1 -> 2
 --       lotes) e repetivel (2a chamada = 0);
---   T9  authenticated NAO executa o expurgo (42501);
+--   T9  authenticated e anon NAO executam o expurgo (42501, sem oraculo);
 --  T10  guarda de parametro: dias/limite invalidos abortam com 22023;
 --  T11  "nao quebra o historico": as CHECK entraram como NOT VALID (convalidated=false);
 --  T12  o limite tambem vale para UPDATE.
@@ -20,7 +20,9 @@
 --       (retention_days da resposta = 90); a linha vencida sai nos dois casos.
 --
 -- COMO RODA: no banco LOCAL descartavel da tarefa, com todas as migrations aplicadas:
---   zapp-db-local psql . <nome-do-banco> < supabase/tests/voice_command_logs_lgpd.sql
+--   zapp-db-local psql -v ON_ERROR_STOP=1 . <nome-do-banco> < supabase/tests/voice_command_logs_lgpd.sql
+-- O ON_ERROR_STOP=1 e obrigatorio: sem ele o psql segue apos um bloco que falhou e a
+-- linha OK do final imprimiria mesmo com prova vermelha no meio.
 -- Tudo dentro de UMA transacao que termina em ROLLBACK (zero efeito colateral, reexecutavel).
 -- Os papeis sao EXERCITADOS de verdade: SET LOCAL ROLE + request.jwt.claims.
 -- VERMELHO esperado sem a migration (DROP FUNCTION/POLICY antes de rodar): T5/T6/T7/T8
@@ -38,6 +40,9 @@ BEGIN
   IF p_cond IS NOT TRUE THEN RAISE EXCEPTION 'FALHOU: %', p_msg; END IF;
 END
 $ok$;
+-- O ajudante precisa ser executavel por todos os papeis do teste (o banco local
+-- nao concede EXECUTE a PUBLIC por padrao); e provisorio (pg_temp + ROLLBACK).
+GRANT EXECUTE ON FUNCTION pg_temp.ok(boolean, text) TO PUBLIC;
 
 -- Fixture: dois titulares sinteticos no auth.users (a FK voice_command_logs_user_id_fkey
 -- aponta para auth.users(id)). session_replication_role=replica evita os gatilhos de
@@ -161,7 +166,7 @@ INSERT INTO public.voice_command_logs (user_id, transcript, action, response, cr
   ('aaaaaaaa-1111-1111-1111-111111111111', 'vencida 2', 'navegar', 'ok', now() - interval '120 days'),
   ('aaaaaaaa-1111-1111-1111-111111111111', 'recente',  'navegar', 'ok', now());
 
--- T9 — authenticated NAO executa o expurgo
+-- T9 — authenticated e anon NAO executam o expurgo (42501, sem oraculo)
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claims',
   '{"sub":"aaaaaaaa-1111-1111-1111-111111111111","role":"authenticated"}', true);
@@ -170,6 +175,17 @@ BEGIN
   BEGIN
     PERFORM public.purge_voice_command_logs(90, 100);
     RAISE EXCEPTION 'FALHOU: T9 authenticated executou o expurgo';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+END $$;
+-- anon tenta do mesmo jeito e recebe o mesmo 42501
+SET LOCAL ROLE anon;
+SELECT set_config('request.jwt.claims', '{"role":"anon"}', true);
+DO $$
+BEGIN
+  BEGIN
+    PERFORM public.purge_voice_command_logs(90, 100);
+    RAISE EXCEPTION 'FALHOU: T9 anon executou o expurgo';
   EXCEPTION WHEN insufficient_privilege THEN NULL;
   END;
 END $$;

@@ -48,8 +48,9 @@ CREATE POLICY "Users can delete own voice logs"
   USING (auth.uid() = user_id);
 
 -- 3) Expurgo por prazo (LGPD — PD-13: 90 dias para logs de atividade desta familia),
---    EM LOTE (LIMIT) e REPETIVEL: cada chamada apaga no maximo p_limit linhas vencidas,
---    em lotes, e chamar de novo ate retornar deleted = 0 drena o restante.
+--    EM LOTE e REPETIVEL: cada chamada apaga em lotes de ate p_limit linhas
+--    vencidas (teto de 100 lotes por chamada), e chamar de novo ate retornar
+--    deleted = 0 drena o restante.
 --    p_retention_days e OPCIONAL (default 90): omitido OU passado como NULL, vale 90.
 --    SECURITY DEFINER + search_path fixo + EXECUTE so para service_role: mesmo padrao
 --    de public.purge_talkx_expired_data. O DELETE roda como o dono da tabela, entao
@@ -105,4 +106,5 @@ END;
 $fn$;
 
 REVOKE ALL ON FUNCTION public.purge_voice_command_logs(integer, integer) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.purge_voice_command_logs(integer, integer) FROM anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.purge_voice_command_logs(integer, integer) TO service_role;

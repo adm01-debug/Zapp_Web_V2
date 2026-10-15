@@ -178,8 +178,9 @@ DELETE FROM password_reset_requests
 WHERE created_at < NOW() - INTERVAL '30 days';
 
 -- 7. Limpar voice_command_logs > 90 dias (log de comando de voz)
---    Função de expurgo em lote, repetível: cada chamada apaga no máximo p_limit linhas
---    vencidas; chamar de novo até retornar deleted = 0. Só service_role executa.
+--    Função de expurgo em lote, repetível: cada chamada apaga em lotes de até p_limit
+--    linhas vencidas (teto de 100 lotes por chamada); chamar de novo até retornar
+--    deleted = 0. Só service_role executa.
 --    p_retention_days é opcional (default 90): omitido ou NULL, vale 90.
 SELECT public.purge_voice_command_logs(p_retention_days => 90, p_limit => 1000);
 ```
@@ -190,7 +191,7 @@ SELECT public.purge_voice_command_logs(p_retention_days => 90, p_limit => 1000);
   (c) o expurgo remove só linhas com mais de 90 dias, em lote e de forma repetível;
   (d) só `service_role` executa o expurgo.
 - Como demonstrar: rodar `supabase/tests/voice_command_logs_lgpd.sql` no banco local
-  descartável da tarefa (`zapp-db-local psql . <nome-do-banco> < supabase/tests/voice_command_logs_lgpd.sql`);
+  descartável da tarefa (`zapp-db-local psql -v ON_ERROR_STOP=1 . <nome-do-banco> < supabase/tests/voice_command_logs_lgpd.sql`);
   a saída termina em `OK — voice_command_logs_lgpd: todas as provas (T1..T13) passaram`.
   A prova roda em transação com ROLLBACK e exercita os papéis reais
   (`authenticated` com `request.jwt.claims`, `anon`, `service_role`).
