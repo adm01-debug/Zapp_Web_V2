@@ -1,6 +1,11 @@
 -- gamification_streak_dias_seguidos (PE-30, P1) — "Dias seguidos" = dias, não mensagens
 -- Rollback: reverter a definição de public.handle_message_gamification,
---   public.handle_conversation_closure_gamification e public.update_agent_streak
+--   public.handle_conversation_closure_gamification (cuja definição FINAL desta
+--   migration é SECURITY DEFINER + SET search_path TO '' com chamada a
+--   register_agent_active_day; abaixo volta ao corpo invoker canônico de
+--   20261003272707, sem a chamada — o inverso exato; espelhar o corpo novo aqui
+--   quebraria o rollback, pois ele referencia a rotina e a coluna removidas nas
+--   linhas seguintes) e public.update_agent_streak
 --   para os corpos vigentes (abaixo), dropa a rotina interna
 --   public.register_agent_active_day(uuid,date) e a coluna
 --   public.agent_stats.last_active_date. Nenhuma mensagem, estatística ou
@@ -166,9 +171,17 @@ END;
 $function$;
 
 -- 3b. Trigger de encerramento: conversa encerrada TAMBÉM é dia ativo --------------------------------
+--     SECURITY DEFINER + search_path vazio: o gatilho dispara no INSERT/UPDATE feito pelo papel
+--     real (authenticated) em conversation_closures, mas a escrita em agent_stats (RLS) e a
+--     rotina interna register_agent_active_day (REVOKE de PUBLIC/anon/authenticated na seção 2)
+--     exigem o owner. Sem DEFINER, o corpo roda com os direitos do chamador, falha com 42501
+--     (medido: RLS no INSERT em agent_stats), cai no EXCEPTION e desfaz o INSERT/UPDATE
+--     de conversations_resolved do próprio fechamento.
 CREATE OR REPLACE FUNCTION public.handle_conversation_closure_gamification()
  RETURNS trigger
  LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
 AS $function$
 DECLARE
   v_resolved  bigint;

@@ -21,7 +21,15 @@
 --       com falha no meio conta so o sufixo; ultimo dia anterior a ontem = 0;
 --       agente sem historico = 0/NULL); updated_at das linhas NAO e reescrito;
 --   T11 ACL: register_agent_active_day nao executavel por authenticated/anon;
---       update_agent_streak continua executavel por authenticated.
+--       update_agent_streak tambem fechado para authenticated (20261012233536/R2-SEC;
+--       fica so service_role).
+--   T12 papel real: INSERT em conversation_closures COMO authenticated (SET ROLE +
+--       JWT do agente) grava a linha e move conversations_resolved/streak/
+--       last_active_date; chamada DIRETA a register_agent_active_day como
+--       authenticated e como anon é negada com 42501.
+--   T13 rollback: os 5 statements do bloco -- Rollback: executam e restauram o
+--       estado anterior (rotina e coluna removidas, função de encerramento de
+--       volta a invoker sem search_path).
 
 begin;
 
@@ -316,8 +324,141 @@ begin
   if has_function_privilege('anon', 'public.register_agent_active_day(uuid,date)', 'execute') then
     raise exception 'T11 FALHOU: anon NAO deveria executar register_agent_active_day';
   end if;
-  if not has_function_privilege('authenticated', 'public.update_agent_streak(uuid,boolean)', 'execute') then
-    raise exception 'T11 FALHOU: authenticated DEVERIA continuar executando update_agent_streak';
+  -- Base dia/2026-10-16: 20261012233536 (R2-SEC) fechou o EXECUTE das 4 RPCs de gamificacao
+  -- para authenticated (fica so service_role); a expectativa antiga ("authenticated DEVERIA
+  -- continuar executando update_agent_streak") valia na base de 13/10 e nao passa mais.
+  -- Trava a postura endurecida em vez de reabrir o GRANT:
+  if has_function_privilege('authenticated', 'public.update_agent_streak(uuid,boolean)', 'execute') then
+    raise exception 'T11 FALHOU: authenticated NAO deveria mais executar update_agent_streak (20261012233536)';
+  end if;
+  if not has_function_privilege('service_role', 'public.update_agent_streak(uuid,boolean)', 'execute') then
+    raise exception 'T11 FALHOU: service_role DEVERIA continuar executando update_agent_streak';
+  end if;
+end $$;
+
+-- ===== T12: papel real — authenticated fecha conversa ==============================
+-- O gatilho trg_gamification_on_closure dispara no INSERT feito pelo papel real
+-- (authenticated) em conversation_closures. Como register_agent_active_day é
+-- owner-only, o gatilho PRECISA ser SECURITY DEFINER: sem isso, o PERFORM roda
+-- com os direitos do chamador, falha com 42501, cai no EXCEPTION e desfaz o
+-- INSERT/UPDATE de conversations_resolved do próprio fechamento (além do INSERT
+-- em agent_stats, barrado pela RLS para authenticated). Este teste fecha uma
+-- conversa COMO authenticated (SET ROLE + JWT do agente) e exige o efeito.
+do $$
+declare
+  v_agent   uuid;
+  v_sub     uuid;
+  v_contact uuid;
+begin
+  -- v_agent lido ANTES do SET ROLE: a temp table t_ids não é visível a authenticated.
+  select d into v_agent from t_ids;
+  -- Parte de estado conhecido: d com streak 2 e último dia ativo ontem.
+  update public.agent_stats
+     set conversations_resolved = 0, current_streak = 2, best_streak = 2,
+         last_active_date = ((now() at time zone 'America/Sao_Paulo')::date - 1)
+   where profile_id = (select d from t_ids);
+
+  -- Contato próprio de d (assigned_to = d): passa no WITH CHECK
+  -- "Agents can create closures for their contacts".
+  insert into public.contacts (name, phone, assigned_to)
+  values ('T12 Contato', '+5511999999912', (select d from t_ids))
+  returning id into v_contact;
+
+  select user_id into v_sub from public.profiles where id = (select d from t_ids);
+  perform set_config('request.jwt.claims',
+    jsonb_build_object('sub', v_sub::text, 'role', 'authenticated')::text, true);
+
+  set role authenticated;
+  insert into public.conversation_closures (contact_id, closed_by, close_reason)
+  values (v_contact, v_agent, 'resolvido');
+  reset role;
+end $$;
+
+-- Leitura e conferência do efeito (como postgres; o efeito foi produzido sob authenticated).
+do $$
+declare
+  v_row public.agent_stats%rowtype;
+  v_n   int;
+begin
+  select count(*) into v_n from public.conversation_closures
+   where closed_by = (select d from t_ids) and close_reason = 'resolvido';
+  if v_n <> 1 then
+    raise exception 'T12 FALHOU: fechamento via authenticated não gravou a linha (%)', v_n;
+  end if;
+  select * into v_row from public.agent_stats where profile_id = (select d from t_ids);
+  if v_row.conversations_resolved <> 1 then
+    raise exception 'T12 FALHOU: conversations_resolved via authenticated = % (esperado 1)',
+      v_row.conversations_resolved;
+  end if;
+  if v_row.current_streak <> 3 then
+    raise exception 'T12 FALHOU: current_streak via authenticated = % (esperado 3)', v_row.current_streak;
+  end if;
+  if v_row.last_active_date is distinct from (now() at time zone 'America/Sao_Paulo')::date then
+    raise exception 'T12 FALHOU: last_active_date via authenticated = % (esperado hoje)', v_row.last_active_date;
+  end if;
+end $$;
+
+-- ===== T12b: chamada DIRETA à rotina interna é negada (42501) ======================
+-- SET ROLE em nível de statement (fora do DO) e UUID literal do agente e
+-- ('10000000-0000-0000-0000-000000000005', ver fixtures): a temp table t_ids não é
+-- visível a authenticated/anon, e a negação precisa vir do EXECUTE da função
+-- (42501 na chamada), não de outra tabela.
+set role authenticated;
+do $$
+begin
+  perform public.register_agent_active_day('10000000-0000-0000-0000-000000000005'::uuid, (now() at time zone 'America/Sao_Paulo')::date);
+  raise exception 'T12b FALHOU: authenticated executou register_agent_active_day (deveria negar 42501)';
+exception when insufficient_privilege then
+  -- esperado: sem EXECUTE, erro 42501 na chamada direta
+  null;
+end $$;
+reset role;
+set role anon;
+do $$
+begin
+  perform public.register_agent_active_day('10000000-0000-0000-0000-000000000005'::uuid, (now() at time zone 'America/Sao_Paulo')::date);
+  raise exception 'T12b FALHOU: anon executou register_agent_active_day (deveria negar 42501)';
+exception when insufficient_privilege then
+  -- esperado: sem EXECUTE, erro 42501 na chamada direta
+  null;
+end $$;
+reset role;
+
+-- ===== T13: rollback da migration executa e restaura ==============================
+-- Mesmos 5 statements do bloco -- Rollback: (linhas 15-19 da migration), copiados
+-- para execução: o teste RODA o rollback e confere que o estado anterior volta
+-- (rotina removida, coluna removida, função de encerramento de volta a invoker).
+drop function if exists public.register_agent_active_day(uuid, date);
+alter table public.agent_stats drop column if exists last_active_date;
+create or replace function public.handle_message_gamification() returns trigger language plpgsql security definer set search_path to '' as $$ declare v_new_sent int; v_received int; v_total int; begin if tg_op = 'update' and (old.agent_id is not null or new.agent_id is null) then return new; end if; if new.sender = 'agent' and new.agent_id is not null then insert into public.agent_stats (profile_id, messages_sent, messages_received, current_streak, best_streak, updated_at) values (new.agent_id, 1, 0, 1, 1, now()) on conflict (profile_id) do update set messages_sent = public.agent_stats.messages_sent + 1, current_streak = public.agent_stats.current_streak + 1, best_streak = greatest(public.agent_stats.best_streak, public.agent_stats.current_streak + 1), updated_at = now() returning messages_sent, messages_received into v_new_sent, v_received; v_total := v_new_sent + v_received; if v_total = any (array[10, 50, 100, 500, 1000]) then perform public.grant_agent_achievement_internal(new.agent_id, 'message_milestone', v_total || ' Mensagens', 'Você enviou/recebeu ' || v_total || ' mensagens!', least(100, v_total / 10)); end if; end if; return new; exception when others then raise warning 'gamification error in handle_message_gamification (message_id=%): % [%]', new.id, sqlerrm, sqlstate; return new; end; $$;
+create or replace function public.handle_conversation_closure_gamification() returns trigger language plpgsql as $$ declare v_resolved bigint; begin if tg_op = 'update' and (old.closed_by is not null or new.closed_by is null) then return new; end if; if new.closed_by is not null then insert into public.agent_stats (profile_id, messages_sent, messages_received, conversations_resolved, current_streak, best_streak, updated_at) values (new.closed_by, 0, 0, 1, 0, 0, now()) on conflict (profile_id) do update set conversations_resolved = public.agent_stats.conversations_resolved + 1, updated_at = now() returning conversations_resolved into v_resolved; if v_resolved = any (array[1, 10, 50, 100, 500]) then perform public.grant_agent_achievement(new.closed_by, 'resolution_milestone', v_resolved || ' Conversas Encerradas', 'Você encerrou ' || v_resolved || ' conversas!', least(100, v_resolved)); end if; end if; return new; exception when others then raise warning 'gamification error in handle_conversation_closure_gamification (closure_id=%): % [%]', new.id, sqlerrm, sqlstate; return new; end; $$;
+create or replace function public.update_agent_streak(p_profile_id uuid, p_increment boolean) returns json language plpgsql security definer set search_path to 'public' as $$ declare v_row agent_stats%rowtype; v_new_streak int; v_new_best_streak int; begin if auth.role() = 'anon' or (auth.role() = 'authenticated' and not (p_profile_id in (select id from profiles where user_id = auth.uid()) or is_admin_or_supervisor(auth.uid()))) then raise exception 'permission denied'; end if; select * into v_row from agent_stats where profile_id = p_profile_id for update; if not found then return null; end if; v_new_best_streak := coalesce(v_row.best_streak, 0); if p_increment then v_new_streak := coalesce(v_row.current_streak, 0) + 1; if v_new_streak > v_new_best_streak then v_new_best_streak := v_new_streak; end if; else v_new_streak := 0; end if; update agent_stats set current_streak = v_new_streak, best_streak = v_new_best_streak, updated_at = now() where profile_id = p_profile_id; return json_build_object('newStreak', v_new_streak, 'newBestStreak', v_new_best_streak); end; $$;
+do $$
+declare
+  v_n   int;
+  v_def boolean;
+  v_cfg text[];
+begin
+  if to_regprocedure('public.register_agent_active_day(uuid,date)') is not null then
+    raise exception 'T13 FALHOU: rollback não removeu register_agent_active_day';
+  end if;
+  select count(*) into v_n from information_schema.columns
+   where table_schema = 'public' and table_name = 'agent_stats' and column_name = 'last_active_date';
+  if v_n <> 0 then
+    raise exception 'T13 FALHOU: rollback não removeu agent_stats.last_active_date';
+  end if;
+  select prosecdef, proconfig into v_def, v_cfg from pg_proc
+   where oid = 'public.handle_conversation_closure_gamification()'::regprocedure;
+  if v_def then
+    raise exception 'T13 FALHOU: rollback não devolveu a função de encerramento a invoker';
+  end if;
+  if v_cfg is not null then
+    raise exception 'T13 FALHOU: rollback não limpou o search_path da função de encerramento';
+  end if;
+  select prosecdef into v_def from pg_proc
+   where oid = 'public.handle_message_gamification()'::regprocedure;
+  if not v_def then
+    raise exception 'T13 FALHOU: rollback quebrou o DEFINER da função de mensagem';
   end if;
 end $$;
 
