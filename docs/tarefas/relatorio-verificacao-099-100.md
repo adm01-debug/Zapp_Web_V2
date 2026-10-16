@@ -17,6 +17,13 @@ entregas dos pais, trazidas para poder rodar os testes e o zapp-verify sobre o c
 FAIXA DO PAI: commits 2f08c73ee (cartão t_e840b070, Etapa 099) e feb4829ee (cartão t_426e784f, Etapa 100) — não são
 deste cartão; entraram por merge porque a verificação exige o código dos dois no mesmo workspace.
 
+## Arquivos que o diff muda (e de quem são)
+- src/components/tasks/board/TasksBoardMode.tsx e src/components/tasks/board/BoardColumn.tsx — produção da Etapa 099 (t_e840b070).
+- src/components/tasks/__tests__/quadroResponsivoAbas.test.tsx (novo) — teste da Etapa 099.
+- src/components/tasks/__tests__/TasksBoardMode.a11y.test.tsx, contratosVisiveis.test.tsx, quadroArrastarTecladoRolagem.test.tsx, quadroLarguraFocoContraste.test.tsx, taskComponents.test.tsx — testes existentes ADAPTADOS pela Etapa 099 (contratos que fixavam o carrossel de setas/dots antigo); são os 5 arquivos que a checagem mecânica cobrou, estão listados no relato do t_e840b070 e passam na suíte do Passo 4.
+- src/components/tasks/__tests__/etapa100FaixaCompactaAbasD3.test.tsx (novo) — teste da Etapa 100 (t_426e784f).
+- docs/tarefas/relatorio-verificacao-099-100.md — produto DESTE cartão (este relatório).
+
 ## Passo 1 — responsivo em 360/768/1280, CONFIRMADO
 - Abaixo de 768 px só a coluna da aba corrente é montada (telaEstreita de src/components/tasks/shared/pointerMedia.ts,
   max-width 767) e o trilho vira grid-cols-1; de 768 a 1279 o trilho é md:grid-cols-2 lg:grid-cols-3; a partir de 1280,
