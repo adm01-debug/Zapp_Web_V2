@@ -11,14 +11,17 @@ vi.mock('sonner', () => ({
 import { MediaMigrationTool } from '../MediaMigrationTool';
 
 describe('MediaMigrationTool — progresso durante a migração', () => {
-  it('usa indicador indeterminado, sem percentual fixo de 30%', () => {
+  it('usa progressbar indeterminado com nome acessível, sem percentual fixo', () => {
     render(<MediaMigrationTool />);
 
     fireEvent.click(screen.getByRole('button', { name: /Iniciar Migração/ }));
 
-    expect(screen.getByRole('status', { name: 'Migração em andamento' })).toBeInTheDocument();
+    // Mantém role="progressbar" com o nome que o N-066 exige no estado em execução...
+    const barra = screen.getByRole('progressbar', { name: 'Progresso da migração de mídia' });
+    expect(barra).toBeInTheDocument();
     expect(screen.getByText('Processando mídias...')).toBeInTheDocument();
-    // A barra antiga era um <Progress value={30}> — percentual inventado.
-    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+    // ...mas indeterminado: a barra antiga era um <Progress value={30}> — percentual inventado.
+    expect(barra).not.toHaveAttribute('aria-valuenow');
+    expect(barra).toHaveAttribute('data-state', 'indeterminate');
   });
 });
