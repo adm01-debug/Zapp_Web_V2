@@ -330,7 +330,7 @@ export function useGlobalSearchData(open: boolean) {
     } finally {
       if (requestId === searchRequestId.current) setIsLoading(false);
     }
-  }, [addToHistory, crmIntegrationEnabled, isSupervisor]);
+  }, [addToHistory, crmIntegrationEnabled, isSupervisor, logSearchEvent]);
 
   const handleSearch = useCallback((query: string) => {
     searchRequestId.current += 1;
