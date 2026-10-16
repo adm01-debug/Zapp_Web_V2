@@ -207,6 +207,7 @@ describe('TalkXSegments · lista lateral "Meus segmentos" (X112)', () => {
 
     await waitFor(() => expect(screen.queryByText('Excluir segmento')).toBeNull());
     expect((screen.getByPlaceholderText('Nome do segmento…') as HTMLInputElement).value).toBe('Base ativa');
+    expect(screen.getByRole('button', { name: 'Abrir segmento Base ativa' }).getAttribute('aria-current')).toBe('true');
   });
 
   it('o botão "Meus segmentos" abre a lista como gaveta', async () => {
@@ -227,5 +228,22 @@ describe('TalkXSegments · lista lateral "Meus segmentos" (X112)', () => {
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect((screen.getByPlaceholderText('Nome do segmento…') as HTMLInputElement).value).toBe('Campeões RFM');
+  });
+
+  it('Editar do menu com edição suja pede confirmação e fecha a gaveta', async () => {
+    await abrirConstrutor();
+
+    fireEvent.change(screen.getByPlaceholderText('Nome do segmento…'), { target: { value: 'Rascunho sujo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Meus segmentos' }));
+    const gaveta = await screen.findByRole('dialog');
+    const acoes = within(gaveta).getByRole('button', { name: 'Ações de Campeões RFM' });
+    fireEvent.pointerDown(acoes);
+    fireEvent.click(acoes);
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Editar' }));
+
+    // A gaveta fecha e o diálogo aparece sobre o construtor (não sobre a gaveta).
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(await screen.findByText('Alterações não salvas')).toBeInTheDocument();
+    expect((screen.getByPlaceholderText('Nome do segmento…') as HTMLInputElement).value).toBe('Rascunho sujo');
   });
 });

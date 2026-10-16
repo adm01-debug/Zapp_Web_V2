@@ -219,7 +219,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
     activeId: activeEditing?.id ?? null,
     onSelect: guardedOpenEdit,
     onNew: guardedOpenNew,
-    onEdit: openEdit,
+    onEdit: guardedOpenEdit,
     onUseCampaign: (id: string) => onUseCampaign([id]),
     onToggleFavorite: setFavorite,
     onToggleStatus: (t: TalkXSegment, next: 'active' | 'inactive') => {
@@ -237,7 +237,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
         const wasEditing = activeEditing?.id != null && activeEditing.id === deleting.id;
         deleteSegment.mutate(deleting.id);
         setDeleting(null);
-        setSelected(null);
+        if (selected?.id === deleting.id) setSelected(null);
         if (wasEditing) closeBuilder();
       }}
       icon={Trash2}
