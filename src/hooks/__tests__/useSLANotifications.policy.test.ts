@@ -84,6 +84,17 @@ describe('pickRuleAlertPolicy — hierarquia e padrão', () => {
     expect(policy).toEqual({ notifyOnWarning: true, escalationNotes: 'Acionar o supervisor' });
   });
 
+  it('campos nulos no metadata (jsonb) não descartam a regra', () => {
+    // `escalation_notes: null` é o que a coluna jsonb grava quando o campo é limpo: com
+    // `.optional()` a regra inteira era descartada e o `notify_on_warning: false` deixava de
+    // silenciar o aviso.
+    const policy = pickRuleAlertPolicy(
+      [regraDoContato({ notify_on_warning: false, escalation_notes: null })],
+      ATTRS,
+    );
+    expect(policy).toEqual({ notifyOnWarning: false, escalationNotes: null });
+  });
+
   it('regra do contato vence a da empresa', () => {
     const policy = pickRuleAlertPolicy(
       [

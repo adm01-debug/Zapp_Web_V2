@@ -70,8 +70,8 @@ const slaRuleScopeSchema = z.object({
   agent_id: z.string().uuid().nullable().optional(),
   metadata: z
     .object({
-      notify_on_warning: z.boolean().optional(),
-      escalation_notes: z.string().optional(),
+      notify_on_warning: z.boolean().nullish(),
+      escalation_notes: z.string().nullish(),
     })
     .nullish(),
 });
