@@ -767,7 +767,7 @@ Deno.test('sugestões de cargo: lê contacts.cargo (não salespeople.role) e dev
 
 Deno.test('sugestões de cargo: credencial de cron não pode ler as sugestões', async () => {
   Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
-  Deno.env.set('SUPABASE_URL', 'https://tnnnlkbymytvtqngbbqh.supabase.co');
+  Deno.env.set('SUPABASE_URL', 'https://sb-testref.supabase.co');
   Deno.env.set('CRON_SECRET', 'test-cron-secret');
   const response = await handleCRMIntegrationRequest(new Request('https://edge.invalid', {
     method: 'POST',
