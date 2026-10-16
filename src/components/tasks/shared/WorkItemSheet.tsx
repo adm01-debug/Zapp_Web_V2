@@ -366,6 +366,8 @@ function Formulario({
     setAlarmeDia(null);
     setAvisadoEm(null);
     onSetReminder(item, null);
+  }
+
   /** Etapa 143: ações do rodapé que descartariam um rascunho primeiro
    * pedem a mesma confirmação usada por Esc/clique fora/X. */
   function executarSemPerderRascunho(acao: () => void) {
