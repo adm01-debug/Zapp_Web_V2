@@ -178,6 +178,37 @@ describe('TalkXSegments · lista lateral "Meus segmentos" (X112)', () => {
     expect(screen.getByRole('button', { name: 'Novo segmento' })).toBeInTheDocument();
   });
 
+  it('novo sujo: Novo Segmento pede confirmação e Descartar limpa o rascunho', async () => {
+    await abrirConstrutor();
+
+    // O `initial` de um novo é sempre um objeto novo (openNew aloca a cada chamada),
+    // então o `reset` do Ponto 3 dispara também para novo→novo.
+    fireEvent.change(screen.getByPlaceholderText('Nome do segmento…'), { target: { value: 'Rascunho sujo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Novo Segmento' }));
+    await screen.findByText('Alterações não salvas');
+    fireEvent.click(screen.getByRole('button', { name: 'Descartar' }));
+
+    await waitFor(() => expect(screen.queryByText('Alterações não salvas')).toBeNull());
+    expect((screen.getByPlaceholderText('Nome do segmento…') as HTMLInputElement).value).toBe('');
+  });
+
+  it('excluir um segmento diferente mantém o construtor aberto', async () => {
+    await abrirConstrutor();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir segmento Base ativa' }));
+    expect((screen.getByPlaceholderText('Nome do segmento…') as HTMLInputElement).value).toBe('Base ativa');
+
+    // Exclui o OUTRO cartão: só fecharia se fosse o que está em edição.
+    const acoes = screen.getByRole('button', { name: 'Ações de Campeões RFM' });
+    fireEvent.pointerDown(acoes);
+    fireEvent.click(acoes);
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Excluir' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir segmento' }));
+
+    await waitFor(() => expect(screen.queryByText('Excluir segmento')).toBeNull());
+    expect((screen.getByPlaceholderText('Nome do segmento…') as HTMLInputElement).value).toBe('Base ativa');
+  });
+
   it('o botão "Meus segmentos" abre a lista como gaveta', async () => {
     await abrirConstrutor();
 
@@ -185,5 +216,16 @@ describe('TalkXSegments · lista lateral "Meus segmentos" (X112)', () => {
 
     const gaveta = await screen.findByRole('dialog');
     expect(within(gaveta).getByRole('button', { name: 'Abrir segmento Base ativa' })).toBeInTheDocument();
+  });
+
+  it('trocar de cartão pela gaveta fecha a gaveta e carrega o segmento', async () => {
+    await abrirConstrutor();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Meus segmentos' }));
+    const gaveta = await screen.findByRole('dialog');
+    fireEvent.click(within(gaveta).getByRole('button', { name: 'Abrir segmento Campeões RFM' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect((screen.getByPlaceholderText('Nome do segmento…') as HTMLInputElement).value).toBe('Campeões RFM');
   });
 });

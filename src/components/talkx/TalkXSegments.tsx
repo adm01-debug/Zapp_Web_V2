@@ -198,10 +198,12 @@ export function TalkXSegments({ onUseCampaign }: Props) {
   // TL-134: a lista lateral troca de segmento/novo passando pela guarda de edição
   // suja do construtor (diálogo quando há edição não salva; direto quando limpo).
   const guardedOpenNew = () => {
+    setSideListOpen(false);
     if (activeEditing && builderGuardRef.current) builderGuardRef.current(() => openNew());
     else openNew();
   };
   const guardedOpenEdit = (t: TalkXSegment) => {
+    setSideListOpen(false);
     if (activeEditing && builderGuardRef.current) builderGuardRef.current(() => openEdit(t));
     else openEdit(t);
   };
