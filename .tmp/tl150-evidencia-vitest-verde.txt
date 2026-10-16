@@ -1,0 +1,24 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-150-calendario-timeline-26101520290454
+
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > A11: o início segue a hora editada e marca "alteração não salva" quando difere do gravado 305ms
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > A11: sem edição (data/hora iguais ao gravado) o início não diz "alteração não salva" 132ms
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > A11: gravado no formato do PostgREST (+00:00) com edição no mesmo instante não diz "alteração não salva" 108ms
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > A11: a janela some quando o interruptor está desligado e volta quando ligado 103ms
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > A12: sem scheduled_at gravado o início é deduzido do estado em edição 61ms
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > A9: público zero não exibe "Previsão de conclusão" 45ms
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > mostra a previsão de conclusão quando há público e mantém fuso e destinatários 46ms
+ ✓ src/components/talkx/__tests__/TalkXScheduleTimeline.test.tsx > X138 — linha do tempo do "Resumo da Programação" lê o estado em edição > o fuso em edição manda na parede exibida (sem data/hora editada, cai no gravado) 36ms
+ ✓ src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx > X138 — calendário em português e resumo em linha do tempo (tela 10) > mostra o mês por extenso e os dias da semana em português com inicial maiúscula 1794ms
+ ✓ src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx > X138 — calendário em português e resumo em linha do tempo (tela 10) > A14: o piso é hoje na parede da CAMPANHA, mesmo com o navegador em outro dia 406ms
+ ✓ src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx > X138 — calendário em português e resumo em linha do tempo (tela 10) > marca o dia do horário local da campanha (23:30 em Manaus) mesmo com o navegador em outro fuso 444ms
+ ✓ src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx > X138 — calendário em português e resumo em linha do tempo (tela 10) > A11: mudar a hora em edição move o marco "Início dos envios" 401ms
+ ✓ src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx > X138 — calendário em português e resumo em linha do tempo (tela 10) > A11: trocar o fuso sem salvar não desloca o marco em relação ao editor 701ms
+ ✓ src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx > X138 — calendário em português e resumo em linha do tempo (tela 10) > A11: desligar a janela de envio remove o marco da janela 336ms
+ ✓ src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx > X138 — calendário em português e resumo em linha do tempo (tela 10) > A12: sem scheduled_at gravado, a linha do tempo ainda deduz um marco da edição 302ms
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  21:05:16
+   Duration  12.64s (transform 4.39s, setup 2.07s, import 10.04s, tests 5.25s, environment 3.49s)
+
