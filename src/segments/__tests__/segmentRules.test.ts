@@ -36,6 +36,17 @@ describe('normalizeRules', () => {
     expect(result.groups[0].rules[0].field).toBe('company');
   });
 
+  it('defaults to version 2 and join or, preserving ids and fields', () => {
+    const result = normalizeRules({
+      groups: [{ id: 'g9', match: 'or', rules: [
+        { id: 'r9', field: 'company', op: 'eq', value: 'Acme' },
+      ] }],
+    });
+    expect(result.version).toBe(2);
+    expect(result.join).toBe('or');
+    expect(result.groups[0].rules[0]).toEqual({ id: 'r9', field: 'company', op: 'eq', value: 'Acme' });
+  });
+
   it('converts numeric text to number on date fields', () => {
     const result = normalizeRules({
       join: 'or',
@@ -96,6 +107,16 @@ describe('describeRule', () => {
 
   it('returns "Condição incompleta" for an unknown field', () => {
     expect(describeRule({ id: 'r1', field: 'total_spent', op: 'gte', value: 1000 })).toBe('Condição incompleta');
+  });
+
+  it('describes updated_at in_last_days with the canonical label', () => {
+    expect(describeRule({ id: 'r1', field: 'updated_at', op: 'in_last_days', value: '30' })).toBe(
+      'Última interação nos últimos dias 30',
+    );
+  });
+
+  it('falls back to the raw op when outside OP_LABELS', () => {
+    expect(describeRule({ id: 'r1', field: 'company', op: 'foo', value: 'Acme' })).toBe('Empresa foo Acme');
   });
 
   it('describes is_set without a trailing value', () => {
