@@ -273,6 +273,25 @@ $ wc -l src/components/tasks/board/*.tsx src/components/tasks/board/*.ts   # se�
 307 BoardColumn.tsx | 105 MoveToMenu.tsx | 362 TasksBoardMode.tsx | 62 boardInteracao.ts | 135 resolveDragEnd.ts
 ```
 
+Verificação deste cartão (rodada no fim do trabalho, depois de `bun install --frozen-lockfile` —
+o worktree nasce sem `node_modules`, e sem isso o `zapp-verify` para em "TypeScript local nao encontrado"):
+
+```
+$ zapp-verify . --rapido
+OK      db_guard        0s
+OK      tipos         148s
+OK      lint            0s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+VERIFY: VERDE SEM BANCO (149s)
+
+$ bunx vitest run src/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx
+Test Files  1 passed (1)
+     Tests  8 passed (8)
+```
+
+O "sem banco" é o esperado: este cartão não cria migration nem toca schema.
+
 Nota de higiene: o `.tmp/` deste workspace veio com arquivos de **outra** tarefa (`evidencia-vitest-*.txt`, `verify*.log`, `vermelho.log`, `verde_final.log`, de um cartão de Gmail, com data de 02:12). Não são meus, o diretório é ignorado pelo git e **nada** deles foi usado aqui; ficam onde estão para não apagar trabalho de terceiros.
 
 Nada em `src/` foi alterado neste cartão; o diff é composto só por `docs/tarefas/relatorio-base-quadro.md`.
