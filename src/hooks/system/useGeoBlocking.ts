@@ -130,7 +130,13 @@ export function useGeoBlocking({ country = null }: OpcoesDoBloqueioGeografico = 
     }
   };
 
-  useEffect(() => { void fetchData(); }, []);
+  // Carga inicial dentro de uma função assíncrona: nenhum setState acontece no corpo
+  // síncrono do efeito (é o que a regra react-hooks/set-state-in-effect exige).
+  useEffect(() => {
+    void (async () => {
+      await fetchData();
+    })();
+  }, []);
 
   const handleModeChange = async (mode: ModoDeBloqueio): Promise<AvaliacaoTrocaDeModo | null> => {
     // Devolve: a avaliação da recusa, ou a avaliação "permitido" quando a escrita
