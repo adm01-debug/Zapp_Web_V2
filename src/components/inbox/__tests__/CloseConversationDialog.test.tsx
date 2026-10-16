@@ -196,6 +196,23 @@ describe('CloseConversationDialog — ações', () => {
     dispatchSpy.mockRestore();
   });
 
+  it('falha genérica ao arquivar: avisa, mantém o diálogo aberto e não anuncia sucesso', async () => {
+    mockConversationStatus('open');
+    mockRpc.mockResolvedValueOnce({ data: null, error: new Error('network down') });
+    const onOpenChange = vi.fn();
+
+    renderDialog({ onOpenChange });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Arquivar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar arquivamento' }));
+
+    await waitFor(() => expect(mockToast.error).toHaveBeenCalledWith(
+      'Não foi possível arquivar a conversa.',
+    ));
+    expect(mockToast.success).not.toHaveBeenCalled();
+    expect(onOpenChange).not.toHaveBeenCalledWith(false);
+  });
+
   it('desarquiva/reabre a conversa via set_conversation_status com p_next open', async () => {
     mockConversationStatus('resolved');
     mockRpc.mockResolvedValueOnce({ data: null, error: null });
