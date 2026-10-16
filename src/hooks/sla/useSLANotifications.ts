@@ -207,18 +207,18 @@ async function resolveFirstResponseMinutes(configurationId: string | null): Prom
  */
 export function useSLANotifications(): void {
   const { user } = useAuth();
-  const { settings, isQuietHours } = useNotificationSettings();
+  const { settings: painelSettings, isQuietHours } = useNotificationSettings();
   const userId = user?.id ?? null;
 
   // Ajustes do painel em ref: o handler lê o valor do momento em que o alerta chega. Sem isso os
   // objetos de `useNotificationSettings` entram nas dependências do efeito e o canal do Realtime é
   // derrubado e recriado a cada render (a assinatura do Supabase ia e voltava sem parar).
-  const settingsRef = useRef(settings);
+  const settingsRef = useRef(painelSettings);
   const quietHoursRef = useRef(isQuietHours);
   useEffect(() => {
-    settingsRef.current = settings;
+    settingsRef.current = painelSettings;
     quietHoursRef.current = isQuietHours;
-  }, [settings, isQuietHours]);
+  }, [painelSettings, isQuietHours]);
 
   /** Avisos de risco agendados: id da linha de SLA → timer do limiar (70% do prazo). */
   const riskTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
@@ -302,12 +302,12 @@ export function useSLANotifications(): void {
         action: { label: 'Abrir conversa', onClick: () => openContactChat(contactId) },
       });
 
-      const current = settingsRef.current;
-      if (current.soundEnabled && current.slaBreachSound && !quietHoursRef.current()) {
-        playNotificationSound('sla_breach', current.slaSoundType, current.soundVolume);
+      // Valor do momento (ref): o efeito não é remontado a cada mudança do painel.
+      const settings = settingsRef.current;
+      if (settings.soundEnabled && settings.slaBreachSound && !quietHoursRef.current()) {
+        playNotificationSound('sla_breach', settings.slaSoundType, settings.soundVolume);
       }
-      // Ajuste vigente (ref): o efeito não é remontado a cada mudança do painel.
-      if (current.browserNotifications) {
+      if (settings.browserNotifications) {
         showBrowserNotification(title, description, {
           tag: `sla-${severity}-first-response-${slaId}`,
         });
@@ -326,7 +326,11 @@ export function useSLANotifications(): void {
           timers.delete(row.id);
           if (cancelled) return;
           if (slaStatusForDuration(Date.now() - startedAt, limitMinutes) === 'ok') return;
-          void presentAlert('warning', row.id, row.contact_id);
+          // O callback do timer está fora do try/catch do handler: falha aqui não pode virar
+          // rejeição solta.
+          void presentAlert('warning', row.id, row.contact_id).catch((error) => {
+            log.error('falha no aviso de risco agendado', { error });
+          });
         },
         Math.max(0, riskAt - Date.now() + 1),
       );
