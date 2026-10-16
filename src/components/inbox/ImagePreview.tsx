@@ -198,7 +198,7 @@ export function MessageImage({ src, alt = 'Image' }: MessageImageProps) {
           className="relative cursor-pointer overflow-hidden rounded-lg"
         >
           {(!isLoaded || isLoading) && (
-            <div className="absolute inset-0 bg-muted animate-pulse rounded-lg" />
+            <div className="absolute inset-0 bg-muted motion-safe:animate-pulse rounded-lg" />
           )}
           {resolvedUrl && (
             <motion.img
