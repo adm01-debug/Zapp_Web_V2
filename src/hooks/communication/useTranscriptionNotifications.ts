@@ -28,8 +28,8 @@ export interface MensagemTranscritaAnterior {
   transcription_status?: string | null;
 }
 
-/** Janela em que o carimbo `transcribed_at` conta como "a transcrição concluiu agora". */
-export const JANELA_CARIMBO_TRANSCRICAO_MS = 3 * 60_000;
+/** Janela em que o carimbo `transcribed_at` conta como "a transcrição concluiu agora" (~30 s do cartão). */
+export const JANELA_CARIMBO_TRANSCRICAO_MS = 30_000;
 
 export type SinalConclusao = 'transicao_de_status' | 'carimbo_recente' | 'ausente';
 

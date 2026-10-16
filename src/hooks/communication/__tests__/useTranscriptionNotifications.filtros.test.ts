@@ -138,6 +138,13 @@ describe('sinalDeConclusao — não depende de payload.old', () => {
     expect(sinalDeConclusao({ id: 'm1', transcribed_at: agora() }, undefined, Date.now())).toBe('carimbo_recente');
   });
 
+  it('fronteira da janela (~30 s): 45 s já é antigo; 5 s ainda é recente', () => {
+    const ha45s = new Date(Date.now() - 45_000).toISOString();
+    const ha5s = new Date(Date.now() - 5_000).toISOString();
+    expect(sinalDeConclusao({ id: 'm1', transcribed_at: ha45s }, undefined, Date.now())).toBe('ausente');
+    expect(sinalDeConclusao({ id: 'm1', transcribed_at: ha5s }, undefined, Date.now())).toBe('carimbo_recente');
+  });
+
   it('transição de status ainda vale enquanto o old trouxer a coluna', () => {
     expect(sinalDeConclusao({ id: 'm1' }, { transcription_status: 'processing' }, Date.now())).toBe('transicao_de_status');
     expect(sinalDeConclusao({ id: 'm1' }, { transcription_status: 'completed' }, Date.now())).toBe('ausente');
