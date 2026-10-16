@@ -81,7 +81,7 @@ const CONTACTS_TABLE = () => ({
 
 /** Cada tabela com a cadeia que o componente usa (a de `contacts` é padrão). */
 function mockTables(tables: Record<string, () => unknown>) {
-  const all = { contacts: CONTACTS_TABLE, ...tables };
+  const all: Record<string, () => unknown> = { contacts: CONTACTS_TABLE, ...tables };
   mocks.from.mockImplementation((table: string) => {
     const handler = all[table];
     if (!handler) throw new Error(`tabela inesperada no teste: ${table}`);
