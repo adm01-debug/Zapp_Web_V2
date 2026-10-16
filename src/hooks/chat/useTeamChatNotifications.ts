@@ -136,7 +136,7 @@ export function playTeamChatSound(volume: number = 70) {
 export function useTeamChatNotifications(activeConversationId: string | null) {
   const { profile } = useAuth();
   const { settings: notifSettings, isQuietHours } = useNotificationSettings();
-  const { showNotification, isSubscribed, permission } = usePushNotifications();
+  const { showNotification, permission } = usePushNotifications();
   const activeIdRef = useRef(activeConversationId);
 
   useEffect(() => {
@@ -195,7 +195,15 @@ export function useTeamChatNotifications(activeConversationId: string | null) {
         }
 
         // Show browser notification if enabled
-        if (permission === 'granted' && isSubscribed && notifSettings.browserNotifications && !isQuietHours()) {
+        // HZ3-001: o aviso depende SÓ da permissão do navegador já concedida — o
+        // `showNotification` publica pela inscrição do service worker LOCAL
+        // (`registration.showNotification`), que não precisa da assinatura de push.
+        // Exigir `isSubscribed` do `usePushNotifications` (que significa "alertas do
+        // navegador ligados", `state.isActive`, e só fica ligado com assinatura push)
+        // silenciava quem concedeu a permissão e não assinou o push: ficava só com o
+        // som. O liga/desliga de avisos do chat interno continua valendo por
+        // `notifSettings.browserNotifications`.
+        if (permission === 'granted' && notifSettings.browserNotifications && !isQuietHours()) {
           // Nome do remetente por RPC segura: para o agente a leitura direta de
           // `profiles` é barrada pela RLS (o título virava 'Colega').
           // `get_team_profiles()` é SECURITY DEFINER e já mascara email/telefone.
@@ -233,7 +241,7 @@ export function useTeamChatNotifications(activeConversationId: string | null) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [profile, notifSettings.soundEnabled, notifSettings.soundVolume, notifSettings.browserNotifications, permission, isSubscribed, isQuietHours, showNotification]);
+  }, [profile, notifSettings.soundEnabled, notifSettings.soundVolume, notifSettings.browserNotifications, permission, isQuietHours, showNotification]);
 
   /**
    * Clique na notificação do chat interno: o service worker repassa o clique da
