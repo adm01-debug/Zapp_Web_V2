@@ -24,9 +24,11 @@ export function validateStorageBuckets(currentBuckets, baseline) {
     if (bucket.public !== expected.public) {
       failures.push(`bucket virou ${bucket.public ? 'público' : 'privado'}: ${bucket.id}`);
     }
-    if (bucket.file_size_limit !== expected.file_size_limit) {
+    const atual = bucket.file_size_limit ?? null;
+    const esperado = expected.file_size_limit ?? null;
+    if (atual !== esperado) {
       failures.push(
-        `limite alterado em ${bucket.id}: esperado ${expected.file_size_limit}, atual ${bucket.file_size_limit}`
+        `limite alterado em ${bucket.id}: esperado ${esperado}, atual ${atual}`
       );
     }
   }

@@ -12,7 +12,7 @@ function currentFromBaseline() {
   return baseline.buckets.map((b) => ({
     id: b.id,
     public: b.public,
-    file_size_limit: b.file_size_limit,
+    file_size_limit: b.file_size_limit ?? null,
   }));
 }
 
@@ -34,7 +34,7 @@ test('validateStorageBuckets: reprova bucket que virou publico', () => {
   const current = baseline.buckets.map((b) => ({
     id: b.id,
     public: b.id === 'audio-messages' ? true : b.public,
-    file_size_limit: b.file_size_limit,
+    file_size_limit: b.file_size_limit ?? null,
   }));
   const result = validateStorageBuckets(current, baseline);
   assert.equal(result.pass, false);
@@ -45,7 +45,7 @@ test('validateStorageBuckets: reprova limite alterado', () => {
   const current = baseline.buckets.map((b) => ({
     id: b.id,
     public: b.public,
-    file_size_limit: b.id === 'avatars' ? 1048576 : b.file_size_limit,
+    file_size_limit: b.id === 'avatars' ? 1048576 : (b.file_size_limit ?? null),
   }));
   const result = validateStorageBuckets(current, baseline);
   assert.equal(result.pass, false);
