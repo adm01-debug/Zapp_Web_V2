@@ -498,11 +498,12 @@ describe('useGeoBlocking — ativação que trancaria o próprio admin (recusada
     result: { current: ReturnType<typeof useGeoBlocking> },
     modo: 'disabled' | 'whitelist' | 'blacklist',
   ): Promise<AvaliacaoTrocaDeModo> {
-    let avaliacao: AvaliacaoTrocaDeModo | null = null;
+    const caixa: { valor: AvaliacaoTrocaDeModo | null } = { valor: null };
     await act(async () => {
-      avaliacao = await result.current.handleModeChange(modo);
+      caixa.valor = await result.current.handleModeChange(modo);
     });
-    return avaliacao as AvaliacaoTrocaDeModo;
+    if (!caixa.valor) throw new Error('handleModeChange não devolveu avaliação');
+    return caixa.valor;
   }
 
   it('(a) país do próprio admin não confirmado: recusa ativar e não grava nada', async () => {
