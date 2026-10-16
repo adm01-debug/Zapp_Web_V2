@@ -108,11 +108,14 @@ export function useTranscriptionNotifications(options: TranscriptionNotification
   const { settings, isQuietHours } = useNotificationSettings();
   const processedIdsRef = useRef<Set<string>>(new Set());
 
-  // Perfil vigente lido no MOMENTO do evento (ref, nunca dependência): o perfil chega depois do
-  // mount e a comparação com `contacts.assigned_to` precisa do valor atual — com o perfil nas
-  // dependências o canal seria reassinado a cada carga de perfil.
-  const meuPerfilIdRef = useRef<string | null>(null);
-  meuPerfilIdRef.current = profile?.id ?? null;
+  // Perfil vigente lido no MOMENTO do evento (ref, nunca dependência do canal): o perfil chega
+  // depois do mount e a comparação com `contacts.assigned_to` precisa do valor atual — com o perfil
+  // nas dependências do canal, ele seria reassinado a cada carga de perfil. A sincronização fica no
+  // efeito (escrever em ref durante o render é erro de lint `react-hooks/refs`).
+  const meuPerfilIdRef = useRef<string | null>(profile?.id ?? null);
+  useEffect(() => {
+    meuPerfilIdRef.current = profile?.id ?? null;
+  }, [profile?.id]);
 
   useEffect(() => {
     // Request notification permission on mount
