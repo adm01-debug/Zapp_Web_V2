@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Plus, Bookmark, Star, StarOff, Pencil, Trash2, Zap, BarChart3, X, MoreVertical, Users, Shield, Check, Database, Search,
   Archive, AlertTriangle, PowerOff, Tag,
@@ -12,6 +12,7 @@ import { useTalkXSegments, emptyRules, RULE_FIELDS, useAudienceEstimate, countAu
 import { RailCard, MetaRow, TalkXEmptyState, TalkXSkeletonRows, FilterBarV2, TalkXPagination, Th, Td, KpiCardSkeleton, TalkXConfirmDialog, TalkXBulkBar, fmtInt, fmtDateTime, fmtAgo } from './talkxShared';
 import { TalkXQueryBoundary } from './kit/states';
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
+import { SegmentSideList } from './segments/SegmentSideList';
 import type { SegmentBuilderContent } from './segments/segmentBuilderReducer';
 import { validateSegmentRules } from './segments/segmentValidation';
 import { parseTalkXSegmentsRoute, pushTalkXSegmentsRoute, replaceTalkXSegmentsRoute, type TalkXSegmentsRoute } from './segments/talkxSegmentsRoute';
@@ -43,6 +44,10 @@ export function TalkXSegments({ onUseCampaign }: Props) {
   const [deleting, setDeleting] = useState<TalkXSegment | null>(null);
   const [editing, setEditing] = useState<EditingSeed | null>(null);
   const [saving, setSaving] = useState(false);
+  // TL-134: gaveta "Meus segmentos" (<xl) e guarda de edição suja do construtor
+  // (o construtor registra a guarda via onGuardChange a cada render).
+  const [sideListOpen, setSideListOpen] = useState(false);
+  const builderGuardRef = useRef<((proceed: () => void) => void) | null>(null);
   // X111 — o construtor da tela 03 vive no endereço (?view=talkx&tab=segments&segment=<id>&mode=edit|new):
   // o link direto abre o segmento, o F5 mantém a tela e voltar/avançar do navegador fecham e reabrem.
   // `route` é o que o endereço pede; `editing` é a cópia que o usuário está editando na tela.
@@ -152,6 +157,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
   };
   // Fechar o construtor (cancelar ou publicar) devolve a tela e o endereço à biblioteca.
   const closeBuilder = () => {
+    builderGuardRef.current = null;
     setEditing(null);
     setRoute(null);
     replaceTalkXSegmentsRoute(null);
@@ -189,6 +195,59 @@ export function TalkXSegments({ onUseCampaign }: Props) {
 
   const toggleFav = async (s: TalkXSegment) => { await updateSegment.mutateAsync({ id: s.id, is_favorite: !s.is_favorite }); };
 
+  // TL-134: a lista lateral troca de segmento/novo passando pela guarda de edição
+  // suja do construtor (diálogo quando há edição não salva; direto quando limpo).
+  const guardedOpenNew = () => {
+    if (activeEditing && builderGuardRef.current) builderGuardRef.current(() => openNew());
+    else openNew();
+  };
+  const guardedOpenEdit = (t: TalkXSegment) => {
+    if (activeEditing && builderGuardRef.current) builderGuardRef.current(() => openEdit(t));
+    else openEdit(t);
+  };
+  // Estrela da lista: devolve a promessa para a lista desfazer se falhar (V55).
+  const setFavorite = (t: TalkXSegment, next: boolean) =>
+    updateSegment.mutateAsync({ id: t.id, is_favorite: next });
+  const sideListProps = {
+    segments,
+    isLoading,
+    isError,
+    error,
+    onRetry: () => { void refetch(); },
+    activeId: activeEditing?.id ?? null,
+    onSelect: guardedOpenEdit,
+    onNew: guardedOpenNew,
+    onEdit: openEdit,
+    onUseCampaign: (id: string) => onUseCampaign([id]),
+    onToggleFavorite: setFavorite,
+    onToggleStatus: (t: TalkXSegment, next: 'active' | 'inactive') => {
+      updateSegment.mutate({ id: t.id, status: next });
+    },
+    onDelete: (t: TalkXSegment) => setDeleting(t),
+  };
+  // Excluir o segmento aberto no construtor fecha o construtor (volta à biblioteca).
+  const confirmDeleteDialog = (
+    <TalkXConfirmDialog
+      open={!!deleting}
+      onClose={() => setDeleting(null)}
+      onConfirm={() => {
+        if (!deleting) return;
+        const wasEditing = activeEditing?.id != null && activeEditing.id === deleting.id;
+        deleteSegment.mutate(deleting.id);
+        setDeleting(null);
+        setSelected(null);
+        if (wasEditing) closeBuilder();
+      }}
+      icon={Trash2}
+      iconColor="red"
+      tone="danger"
+      title="Excluir segmento"
+      description="O segmento sai da biblioteca e deixa de aparecer nas campanhas que o usam como público. Essa ação não pode ser desfeita."
+      entityName={deleting?.name}
+      confirmLabel="Excluir segmento"
+    />
+  );
+
   if (activeEditing) {
     return (
       <div className="w-full min-w-0 space-y-4">
@@ -200,6 +259,8 @@ export function TalkXSegments({ onUseCampaign }: Props) {
           <span className="text-border">›</span>
           <span className="text-foreground font-medium">Segmentos</span>
         </nav>
+        {/* TL-134 (X099): SEM `key` de propósito — a troca de segmento repõe o
+            rascunho pela ação `reset` do reducer, num `useEffect [initial]`. */}
         <TalkXSegmentBuilder
           initial={activeEditing}
           isNew={!activeEditing.id}
@@ -207,7 +268,20 @@ export function TalkXSegments({ onUseCampaign }: Props) {
           existingNames={existingNames}
           onSave={(draft) => void save(draft)}
           onCancel={closeBuilder}
+          onGuardChange={(g) => { builderGuardRef.current = g; }}
+          sideList={<SegmentSideList {...sideListProps} />}
+          sideListButton={(
+            <button
+              type="button"
+              onClick={() => setSideListOpen(true)}
+              className="xl:hidden h-9 px-3 rounded-lg border border-border/70 bg-input/40 inline-flex items-center gap-1.5 text-xs font-medium text-foreground-secondary hover:bg-muted/50 shrink-0"
+            >
+              <Bookmark className="w-3.5 h-3.5" />Meus segmentos
+            </button>
+          )}
         />
+        <SegmentSideList {...sideListProps} drawer open={sideListOpen} onOpenChange={setSideListOpen} />
+        {confirmDeleteDialog}
       </div>
     );
   }
@@ -351,16 +425,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
         )}
       </div>
 
-      <TalkXConfirmDialog
-        open={!!deleting}
-        onClose={() => setDeleting(null)}
-        onConfirm={() => { if (deleting) { deleteSegment.mutate(deleting.id); setDeleting(null); setSelected(null); } }}
-        icon={Trash2} iconColor="red" tone="danger"
-        title="Excluir segmento?"
-        description="Será excluído permanentemente. Campanhas já criadas não serão afetadas."
-        entityName={deleting?.name}
-        confirmLabel="Excluir segmento" cancelLabel="Cancelar"
-      />
+      {confirmDeleteDialog}
     </div>
   );
 }
