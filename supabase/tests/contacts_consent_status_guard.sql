@@ -341,55 +341,77 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------------
--- T7. ROTINA INTERNA de consentimento continua funcionando. A rotina e
---     `talkx_suppress_contact`: SECURITY DEFINER, cujo chamador exigido e
---     auth.role() = 'service_role', e que escreve contacts.consent_status =
---     'revoked'. Aqui:
---       T7a (sempre)  -- o CAMINHO da rotina: escrita de consent_status com
---                        auth.role() = 'service_role' passa pela guarda.
---       T7b (se a rotina existir no replay) -- a chamada real, pelo nome.
---     O replay local deste cartao nao aplicou as migrations do Talk X (falha
---     pre-existente do conjunto: o tipo public.talkx_blacklist_reason nao existe
---     aqui), entao T7b roda condicionalmente; o caminho de escrita e o mesmo.
+-- T7. CRITERIO 2 — a rotina REAL de consentimento continua funcionando.
+--     `public.talkx_suppress_contact` e SECURITY DEFINER, exige
+--     auth.role() = 'service_role' do chamador e, quando p_origin = 'auto_optout',
+--     marca contacts.consent_status = 'revoked' (migration
+--     20261003232707_talkx_lgpd_consentimento_expurgo.sql, X032). O UPDATE da
+--     rotina passa pela guarda (dispara o gatilho BEFORE UPDATE da coluna) e e
+--     ACEITO — sem trilha de negacao. Casos:
+--       T7a -- a rotina REAL, pela assinatura COMPLETA de 7 argumentos
+--              (o 7o, p_campaign_id, tem default mas aqui vai explicito), sobre um
+--              contato AINDA 'unknown' (id 4) e SEM UPDATE direto antes: tem de
+--              virar 'revoked' e NAO gerar linha de negacao em audit_logs.
+--       T7b -- escrita DIRETA com service_role (rotina interna / service key) num
+--              contato 'unknown' (id 6): muda o eixo, sem trilha de negacao.
+--     A rotina real e PRE-REQUISITO do criterio 2: se
+--     `talkx_suppress_contact(...)` nao existir no banco local, o teste FALHA
+--     (nao passa em silencio com NOTICE).
 -- ---------------------------------------------------------------------------
 DO $$
 DECLARE
   v_consent text;
   v_ret uuid;
+  v_audit int;
   v_existe boolean;
 BEGIN
   EXECUTE 'SET LOCAL ROLE service_role';
   PERFORM set_config('request.jwt.claims', '{"role":"service_role"}', true);
 
-  UPDATE public.contacts SET consent_status = 'revoked'
-   WHERE id = 'cccccccc-0000-4000-8000-000000000004'
-     AND consent_status IS DISTINCT FROM 'revoked';
-
   SELECT to_regprocedure(
            'public.talkx_suppress_contact(uuid, text, text, public.talkx_blacklist_reason, text, uuid, uuid)'
          ) IS NOT NULL INTO v_existe;
 
-  IF v_existe THEN
-    EXECUTE format(
-      $q$SELECT public.talkx_suppress_contact(%L::uuid, %L::text, %L::text, %L::public.talkx_blacklist_reason, %L::text, NULL::uuid)$q$,
-      'cccccccc-0000-4000-8000-000000000004', '5511900000004',
-      'Fixture opt-out LGPD', 'opt_out', 'auto_optout'
-    ) INTO v_ret;
+  IF NOT v_existe THEN
+    EXECUTE 'RESET ROLE';
+    RAISE EXCEPTION 'T7 FALHOU: public.talkx_suppress_contact(uuid,text,text,talkx_blacklist_reason,text,uuid,uuid) nao existe no banco local — o criterio 2 exige a rotina real';
   END IF;
+
+  -- T7a: rotina REAL sobre o contato 4 (ainda 'unknown'), sem UPDATE direto antes.
+  EXECUTE format(
+    $q$SELECT public.talkx_suppress_contact(%L::uuid, %L::text, %L::text, %L::public.talkx_blacklist_reason, %L::text, %L::uuid, %L::uuid)$q$,
+    'cccccccc-0000-4000-8000-000000000004', '5511900000004',
+    'Fixture opt-out LGPD', 'opt_out', 'auto_optout', NULL, NULL
+  ) INTO v_ret;
+
+  -- T7b: escrita direta com service_role sobre o contato 6 (ainda 'unknown').
+  UPDATE public.contacts SET consent_status = 'revoked'
+   WHERE id = 'cccccccc-0000-4000-8000-000000000006'
+     AND consent_status IS DISTINCT FROM 'revoked';
 
   EXECUTE 'RESET ROLE';
 
   SELECT consent_status INTO v_consent FROM public.contacts
   WHERE id = 'cccccccc-0000-4000-8000-000000000004';
   IF v_consent <> 'revoked' THEN
-    RAISE EXCEPTION 'T7 FALHOU: a escrita da rotina interna foi barrada (consent_status=%)', v_consent;
+    RAISE EXCEPTION 'T7 FALHOU: talkx_suppress_contact nao revogou o contato 4 (consent_status=%)', v_consent;
   END IF;
 
-  IF v_existe THEN
-    RAISE NOTICE 'T7 ok: talkx_suppress_contact marcou revoked (retorno=%)', v_ret;
-  ELSE
-    RAISE NOTICE 'T7 ok: caminho service_role escreveu revoked; talkx_suppress_contact ausente neste replay local (falha pre-existente)';
+  SELECT consent_status INTO v_consent FROM public.contacts
+  WHERE id = 'cccccccc-0000-4000-8000-000000000006';
+  IF v_consent <> 'revoked' THEN
+    RAISE EXCEPTION 'T7 FALHOU: a escrita direta com service_role foi barrada (consent_status=%)', v_consent;
   END IF;
+
+  SELECT count(*) INTO v_audit FROM public.audit_logs
+  WHERE action = 'contact_consent_status_change_denied'
+    AND entity_type = 'contacts'
+    AND entity_id IN ('cccccccc-0000-4000-8000-000000000004','cccccccc-0000-4000-8000-000000000006');
+  IF v_audit <> 0 THEN
+    RAISE EXCEPTION 'T7 FALHOU: rotina interna gerou % linha(s) de negacao em audit_logs', v_audit;
+  END IF;
+
+  RAISE NOTICE 'T7 ok: rotina REAL talkx_suppress_contact revogou o contato 4 (retorno=%) e a escrita service_role o contato 6, sem trilha de negacao', v_ret;
 END $$;
 
 -- ---------------------------------------------------------------------------
