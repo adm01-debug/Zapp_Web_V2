@@ -74,11 +74,12 @@ SQL
 # do cartao. Se ela deixar de publicar a tabela, a publicacao do banco diverge da
 # baseline (realtime) e este teste falha.
 db < "$repo_root/supabase/migrations/20261016115413_realtime_publication_agent_achievements.sql" >/dev/null
-# Prova do rollback: a linha '-- Rollback:' do proprio arquivo e executada no fixture e
-# a publicacao tem de voltar ao estado anterior (sem agent_achievements). Depois a
-# migration e reaplicada, para o resto do teste seguir do estado pos-migration.
-rollback_sql="$(sed -n '2s/^-- Rollback: //p' "$repo_root/supabase/migrations/20261016115413_realtime_publication_agent_achievements.sql")"
-[[ -n "$rollback_sql" ]] || { echo 'FAIL: migration sem SQL de rollback na linha 2'; exit 1; }
+# Prova do rollback: o bloco 'Rollback (SQL executavel, na ordem):' do proprio arquivo e
+# executado no fixture e a publicacao tem de voltar ao estado anterior (sem
+# agent_achievements). Depois a migration e reaplicada, para o resto do teste seguir
+# do estado pos-migration.
+rollback_sql="$(awk 'f && /^--   /{sub(/^--   /,"");print;next} f{exit} /^-- Rollback \(SQL executavel/{f=1}' "$repo_root/supabase/migrations/20261016115413_realtime_publication_agent_achievements.sql" | tr '\n' ' ')"
+[[ "$rollback_sql" == *"drop table public.agent_achievements"* ]] || { echo 'FAIL: migration sem SQL de rollback executavel comentado no cabecalho'; exit 1; }
 db -c "$rollback_sql" >/dev/null
 [[ "$(db -c "SELECT count(*) FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND tablename = 'agent_achievements'")" == 0 ]] \
   || { echo 'FAIL: rollback nao tirou public.agent_achievements da publicacao'; exit 1; }

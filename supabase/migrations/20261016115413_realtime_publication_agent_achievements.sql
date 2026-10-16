@@ -1,7 +1,7 @@
 -- realtime_publication_agent_achievements
--- Rollback: ALTER PUBLICATION supabase_realtime DROP TABLE public.agent_achievements;
---   (SQL executavel acima. Nao ha dado, tabela, policy, grant ou trigger a desfazer:
---    esta migration só muda a composicao da publicacao supabase_realtime.)
+-- Rollback: tira public.agent_achievements da publicacao supabase_realtime (estado anterior); nao ha dado, tabela, policy, grant ou trigger a desfazer.
+-- Rollback (SQL executavel, na ordem):
+--   alter publication supabase_realtime drop table public.agent_achievements;
 --
 -- PROBLEMA (ESPELHO DO CI): a entrega de gamificacao assina Realtime em
 --   public.agent_achievements (src/hooks/gamification/useAgentCelebrations.ts,
