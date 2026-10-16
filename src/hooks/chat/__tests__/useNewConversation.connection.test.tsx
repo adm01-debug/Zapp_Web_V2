@@ -208,6 +208,32 @@ describe('useNewConversation — conexão do contato existente (PK-22 refazer)',
     expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
   });
 
+  it('P3c: seletor trocado para B depois de escolher contato com conexão A — envio e efetiva continuam A', async () => {
+    mocks.connections = [
+      { id: 'conn-a', name: 'A' },
+      { id: 'conn-b', name: 'B' },
+    ];
+    const { result } = renderHook(() => useNewConversation(true, vi.fn(), vi.fn()));
+    await act(async () => {});
+
+    act(() => { result.current.setSelectedContact(contato('c5', 'conn-a')); });
+    // Tentativa de trocar o número no seletor depois de escolher o contato.
+    act(() => { result.current.setSelectedConnection('conn-b'); });
+
+    // O seletor da sessão mostra B, mas a efetiva (exibida) continua A...
+    expect(result.current.selectedConnection).toBe('conn-b');
+    expect(result.current.effectiveConnectionId).toBe('conn-a');
+
+    act(() => { result.current.setMessageText('Olá'); });
+    await act(async () => { await result.current.handleSend(); });
+
+    // ...e o envio sai pela conexão do contato, não pela do seletor.
+    expect(mocks.sendOutboundMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ contactId: 'c5', whatsappConnectionId: 'conn-a' }),
+    );
+    expect(mocks.toastSuccess).toHaveBeenCalled();
+  });
+
   it('P3b: modo novo contato envia pela conexão da sessão', async () => {
     mocks.connections = [{ id: 'conn-a', name: 'A' }];
     const { result } = renderHook(() => useNewConversation(true, vi.fn(), vi.fn()));
