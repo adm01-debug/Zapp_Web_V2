@@ -886,6 +886,12 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       // o supervisor pagava até 5×200 linhas. Aqui a leitura é estreita — só o
       // texto pedido, nunca a linha de contato — sob o MESMO papel do
       // `safeRolesLookup` (`view_contacts`), com teto.
+      //
+      // O CARGO vem de `contacts.cargo` (o cargo do CONTATO), não de
+      // `salespeople.role` (o papel do vendedor interno): são coisas diferentes e
+      // a tabela de vendedores não é a mesma base do formulário. A coluna é lida
+      // pelo service role do CRM externo, que enxerga a tabela onde a RLS do
+      // navegador (anon) barra o `contacts.cargo`.
       if (isServiceRequest || isCronRequest) return errorResponse('Name suggestions are not available to this credential', 400, req);
       if (body.table !== undefined || body.select !== undefined || body.filters !== undefined ||
         body.order !== undefined || body.countMode !== undefined || body.limit !== undefined) {
@@ -893,14 +899,14 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       }
       if (!await userHasPermission('view_contacts')) return errorResponse('Forbidden', 403, req);
       const companyNames = action === 'companyNames';
-      const result = await withTimeout(externalClient.from(companyNames ? 'companies' : 'salespeople')
-        .select(companyNames ? 'nome_fantasia,nome_crm,razao_social' : 'role')
-        .order(companyNames ? 'nome_fantasia' : 'role', { ascending: true, nullsFirst: false })
+      const result = await withTimeout(externalClient.from(companyNames ? 'companies' : 'contacts')
+        .select(companyNames ? 'nome_fantasia,nome_crm,razao_social' : 'cargo')
+        .order(companyNames ? 'nome_fantasia' : 'cargo', { ascending: true, nullsFirst: false })
         .limit(MAX_NAME_SUGGESTIONS));
       if (result.error) throw new Error(`CRM_NAMES:${result.error.code || 'unknown'}`);
       data = companyNames
         ? distinctCompanyNames(result.data)
-        : distinctNameSuggestions(result.data, (row) => row.role);
+        : distinctNameSuggestions(result.data, (row) => row.cargo);
     } else if (action === 'mutate') {
       const mutationAction = body.mutationAction;
       const validation = validateMutation(body.table, mutationAction, body.data, body.match);
