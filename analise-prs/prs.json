@@ -2086,5 +2086,135 @@
     "updated_at": "2026-10-26T22:36:17Z",
     "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2276",
     "veredito": "DRAFT_SKIP"
+  },
+  {
+    "number": 2277,
+    "title": "fix(talkx): corrige contagem de recipients no canal Talk X",
+    "draft": false,
+    "veredito": "BLOQUEADO_CONFLITO",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2277",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2278,
+    "title": "feat/fix: alterações diversas (branch atrás da main)",
+    "draft": false,
+    "veredito": "BLOQUEADO_CI_E_BEHIND",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2278",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2279,
+    "title": "(draft — branch atrás da main)",
+    "draft": true,
+    "veredito": "DRAFT_SKIP",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2279",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2284,
+    "title": "analise-prs: superseded por análise atual",
+    "draft": false,
+    "veredito": "BLOQUEADO_CONFLITO",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2284",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2286,
+    "title": "(branch atrás da main — sem dossier detalhado)",
+    "draft": false,
+    "veredito": "BLOQUEADO_CI_E_BEHIND",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2286",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2295,
+    "title": "ci: alterações em workflows",
+    "draft": false,
+    "veredito": "DECISAO_HUMANA",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2295",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2297,
+    "title": "(draft — ci/workflows)",
+    "draft": true,
+    "veredito": "DRAFT_SKIP",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2297",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2298,
+    "title": "ci: alterações em 11 workflows",
+    "draft": false,
+    "veredito": "DECISAO_HUMANA",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2298",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2305,
+    "title": "docs(mapa): registra segundo mês medido do Search Box (out/2026)",
+    "draft": false,
+    "veredito": "AGUARDANDO_CI",
+    "base": "main",
+    "head_sha": "4c2dbaa78257d220d7f9fcf464adeb0b89bd7835",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2305",
+    "created_at": "2026-10-28T10:09:55Z"
+  },
+  {
+    "number": 2343,
+    "title": "(draft)",
+    "draft": true,
+    "veredito": "DRAFT_SKIP",
+    "base": "main",
+    "head_sha": "",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2343",
+    "created_at": "2026-10-29T00:00:00Z"
+  },
+  {
+    "number": 2347,
+    "title": "test: integra dia/2026-10-23 na main (mocks framer-motion p/ Vitest 4)",
+    "draft": false,
+    "veredito": "AGUARDANDO_CI",
+    "base": "main",
+    "head_sha": "0562f0dee7d8d4f221dbbeccc32e0677ea380c1d",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2347",
+    "created_at": "2026-10-29T18:07:30Z"
+  },
+  {
+    "number": 2350,
+    "title": "fix(test): mocks ausentes em TalkXView.ajuda-teclado.test — desbloqueia CI Gate",
+    "draft": false,
+    "veredito": "JÁ_MERGEADA",
+    "base": "main",
+    "head_sha": "a1b27118dadf6156e6460708270650551fb25124",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2350",
+    "created_at": "2026-10-29T21:15:00Z"
+  },
+  {
+    "number": 2352,
+    "title": "test(talk-me): corrige escopo da asserção de conversa",
+    "draft": false,
+    "veredito": "AGUARDANDO_CI",
+    "base": "main",
+    "head_sha": "6fc2def80ea8eadb63f9f2d573f7975eebf96f52",
+    "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2352",
+    "created_at": "2026-10-29T21:37:03Z"
   }
 ]

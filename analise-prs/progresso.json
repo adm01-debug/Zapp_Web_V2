@@ -80,10 +80,16 @@
   "nota_pr_2238": "DECISAO_HUMANA — feat(message-delivery) com possivel DDL ou mudanca de behavior",
   "nota_pr_2248": "JA_MERGEADA — DESBLOQUEADOR mergeada em 2026-10-27",
   "nota_pr_2350": "JA_MERGEADA — mocks TalkXView mergeada em 2026-10-29T22:27Z",
-  "status": "MERGES_EM_ANDAMENTO",
+  "status": "AGUARDANDO_CI_3_PRS",
   "dossies_completos": 187,
   "dossies_nao_draft": 131,
   "dossies_draft_skip": 40,
   "dossies_fechadas_fora_do_escopo": 7,
-  "nota_conclusao": "187 dossies criados. Bloqueio sistemico RESOLVIDO por #2248 + #2350. #2350 mergeada (SHA a1b27118). #2347/#2352/#2305 com branches atualizadas e aguardando CI (~6 min). Wakeup agendado para verificar e mergear quando clean."
+  "inventario_completo": {
+    "prs_json": "analise-prs/prs.json",
+    "prs_csv": "analise-prs/prs.csv",
+    "total_registros": 187,
+    "criado_em": "2026-10-29T22:45Z"
+  },
+  "nota_conclusao": "187 dossies criados. Bloqueio sistemico RESOLVIDO por #2248 + #2350. #2350 mergeada (SHA a1b27118). #2347/#2352/#2305 com branches atualizadas - CI em queued desde 22:31Z. Deliverables completos: baseline/, RELATORIO_PRS.md, prs.json (187), prs.csv (187). Aguardando CI completar para mergear os 3 PRs."
 }
