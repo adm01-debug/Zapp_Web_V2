@@ -1,6 +1,6 @@
 {
   "main_sha_analise_original": "2d97c44cfe7f2fa8a3ca572f8f5689118328e858",
-  "main_sha_atual": "9e4c3417222ed6b3ba6555e2de340656f5cd30c7",
+  "main_sha_atual": "a021691c19c5ed1b0359a47bd563767efdef8b75",
   "data_analise": "2026-10-26",
   "data_retomada": "2026-10-29",
   "bloqueio_sistemico": {
@@ -33,7 +33,7 @@
     "dossiers_criados": true
   },
   "merges_realizados_retomada": {
-    "total": 3,
+    "total": 4,
     "detalhes": [
       {
         "pr": 2350,
@@ -48,29 +48,28 @@
         "titulo": "test: integra dia/2026-10-23 na main (mocks framer-motion p/ Vitest 4)",
         "merge_sha": "a5760922c04c0eaf674595f5423eaa3f996c28e4",
         "merged_at": "2026-10-29T23:30Z",
-        "merged_by": "claude sessao atual",
-        "nota": "CI Gate success; mergeada squash nesta sessao"
+        "merged_by": "claude sessao anterior",
+        "nota": "CI Gate success; mergeada squash"
       },
       {
         "pr": 2305,
         "titulo": "docs(mapa): registra segundo mes medido do Search Box (out/2026)",
         "merge_sha": "9e4c3417222ed6b3ba6555e2de340656f5cd30c7",
         "merged_at": "2026-10-29T23:58:30Z",
+        "merged_by": "claude sessao anterior",
+        "nota": "CI Gate success (23:58:07Z); mergeada squash"
+      },
+      {
+        "pr": 2352,
+        "titulo": "test(talk-me): corrige escopo da assertcao de conversa",
+        "merge_sha": "a021691c19c5ed1b0359a47bd563767efdef8b75",
+        "merged_at": "2026-10-30T00:17Z",
         "merged_by": "claude sessao atual",
-        "nota": "CI Gate success (23:58:07Z); mergeada squash nesta sessao"
+        "nota": "CI Gate success (00:17:05Z); mergeada squash"
       }
     ]
   },
-  "prs_aguardando_ci": [
-    {
-      "pr": 2352,
-      "titulo": "test(talk-me): corrige escopo da asserção de conversa",
-      "head_sha": "95f9257afd55de352cd4079cfe1a5db208ab8e8a",
-      "mergeable_state": "blocked",
-      "branch_atualizada_em": "2026-10-29T23:58:34Z",
-      "status": "branch atualizada apos merge de #2305; CI reiniciando no novo head 95f9257a"
-    }
-  ],
+  "prs_aguardando_ci": [],
   "nota_pr_1997": "DECISAO_HUMANA — feat: CV-010-020 Fase 2 RADAR copilot (migrations + feature flag)",
   "nota_pr_1998": "DECISAO_HUMANA — feat: CV-021-030 Motor copilot-live (worker incremental)",
   "nota_pr_2000": "DECISAO_HUMANA — feat: RADAR Fase 4 Inteligencia B.R.I.N.D.E (CV-031-040)",
@@ -79,7 +78,7 @@
   "nota_pr_2238": "DECISAO_HUMANA — feat(message-delivery) com possivel DDL ou mudanca de behavior",
   "nota_pr_2248": "JA_MERGEADA — DESBLOQUEADOR mergeada em 2026-10-27",
   "nota_pr_2350": "JA_MERGEADA — mocks TalkXView mergeada em 2026-10-29T22:27Z",
-  "status": "AGUARDANDO_CI_1_PR",
+  "status": "MERGES_CONCLUIDOS",
   "dossies_completos": 187,
   "dossies_nao_draft": 131,
   "dossies_draft_skip": 40,
@@ -90,5 +89,5 @@
     "total_registros": 187,
     "criado_em": "2026-10-29T22:45Z"
   },
-  "nota_conclusao": "187 dossies criados. Bloqueio sistemico RESOLVIDO por #2248 + #2350. Mergeadas nesta sessao: #2347 (SHA a5760922), #2305 (SHA 9e4c3417). Aguardando CI de #2352 (head 95f9257a, branch atualizada 23:58:34Z). Deliverables completos: baseline/, RELATORIO_PRS.md, prs.json (187), prs.csv (187)."
+  "nota_conclusao": "187 dossies criados. Bloqueio sistemico RESOLVIDO por #2248 + #2350. Mergeadas nesta sessao (retomada): #2347 (SHA a5760922), #2305 (SHA 9e4c3417), #2352 (SHA a021691c). Sessao anterior mergeou #2350 (SHA a1b27118). Total de merges da retomada: 4. prs_aguardando_ci: vazio — todas mergeadas."
 }
