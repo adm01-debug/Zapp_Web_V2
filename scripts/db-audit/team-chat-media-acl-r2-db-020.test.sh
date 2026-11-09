@@ -355,6 +355,11 @@ psql_sql "ALTER TABLE public.team_messages ADD CONSTRAINT probe_r2db020_canonica
 psql_sql "ALTER TABLE public.team_messages DROP CONSTRAINT IF EXISTS probe_r2db020_canonical;" >/dev/null
 printf '[PASS] L1 sonda aceita seed canônico (ADD CONSTRAINT validado)\n'
 
+# Linha legada inserida APÓS a sonda L1 para não contaminar o seed canônico:
+# 1º segmento = auth.uid de Bob (22222222-...) ≠ sender_id profile_id (b0000000-...).
+# A migration reconcilia esta linha (anula media_bucket, guarda na tabela de apoio).
+psql_sql "INSERT INTO public.team_messages (conversation_id, sender_id, content, message_type, media_bucket, media_path, updated_at) VALUES ('1aaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','b0000000-0000-0000-0000-000000000001','legacy auth file','image','team-chat-files','22222222-2222-2222-2222-222222222222/legacy.png','$LEGACY_TS');" >/dev/null
+
 echo
 echo '── Aplicando a migration ─────────────────────────────────────────────────────────'
 psql_file "$migration"
@@ -382,7 +387,7 @@ expect_value 'L6 gatilho update_team_messages_updated_at volta LIGADO' '1' \
   "SELECT count(*) FROM pg_trigger WHERE tgrelid='public.team_messages'::regclass AND tgname='update_team_messages_updated_at' AND tgenabled='O' AND NOT tgisinternal;"
 # Tabela de apoio do rollback: guardou o valor ANTIGO, tem RLS ligada e ninguém além
 # do dono (que roda a migration) tem GRANT nela.
-expect_value 'L7 tabela de apoio está vazia (seed canônico, nenhuma reconciliação)' '0' \
+expect_value 'L7 tabela de apoio tem 1 linha (linha legada não-canônica reconciliada)' '1' \
   "SELECT count(*) FROM public.$RB_TABLE WHERE media_bucket='team-chat-files';"
 expect_value 'L8 tabela de apoio tem RLS ligada' '1' \
   "SELECT count(*) FROM pg_class WHERE oid='public.$RB_TABLE'::regclass AND relrowsecurity;"
