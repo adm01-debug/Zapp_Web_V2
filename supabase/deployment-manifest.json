@@ -641,8 +641,8 @@
     },
     {
       "path": "supabase/functions/external-db-bridge/index.ts",
-      "bytes": 9424,
-      "sha256": "d5ac631407b3e03c8680673baa0e1f1e1993aa220bad8a1ff86977743f859cad"
+      "bytes": 9996,
+      "sha256": "a2cb3eecaf58311ccb525b10c82aa37909cce19ae139839cc1e26723ae9e820a"
     },
     {
       "path": "supabase/functions/external-db-proxy/index.ts",
@@ -1993,7 +1993,7 @@
       "name": "external-db-bridge",
       "entrypoint": "supabase/functions/external-db-bridge/index.ts",
       "verify_jwt": true,
-      "source_sha256": "90bb3394c70f68518f18646a7540e579c225972b4f25936f62d8222f4a2963ce",
+      "source_sha256": "a117ec2bd3af00f77fc3ad331386ad44a8698721c37682185fee96bf3e894d11",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
@@ -2782,5 +2782,5 @@
       ]
     }
   ],
-  "manifest_sha256": "85d664b04b8fdf2ccc03f4669f5d182acdfc80e579f9443fe69a4dec44f439b9"
+  "manifest_sha256": "507da5bd866f09f85b5def255058031b9536c601ba70c250cf8d11100ede74d7"
 }
