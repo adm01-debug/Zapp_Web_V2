@@ -26,6 +26,7 @@ import { normalizeMessage } from './realtimeUtils';
 import { usePublishIncomingAlertIdentity } from './incomingAlertScope';
 import { useRealtimeNotifications } from './useRealtimeNotifications';
 import { useSupabaseRealtime } from './useSupabaseRealtime';
+import { GLOBAL_MESSAGES_CHANNEL } from './globalChannels';
 
 const log = getLogger('GlobalIncomingMessageAlerts');
 
@@ -35,7 +36,7 @@ const log = getLogger('GlobalIncomingMessageAlerts');
  * chega uma vez para os dois consumidores — abrir um segundo canal para a mesma
  * tabela dobraria o tráfego do Realtime sem necessidade.
  */
-export const GLOBAL_MESSAGE_ALERTS_CHANNEL = 'global-messages-realtime';
+export const GLOBAL_MESSAGE_ALERTS_CHANNEL = GLOBAL_MESSAGES_CHANNEL;
 
 export interface GlobalIncomingMessageAlertsOptions {
   /** Desliga o consumidor global (padrão: ligado). */

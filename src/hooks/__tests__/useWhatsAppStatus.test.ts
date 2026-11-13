@@ -83,21 +83,25 @@ describe('useWhatsAppStatus', () => {
   });
 
   // ========== WITH CONNECTION ==========
-  it('fetches status and presence when connection exists', async () => {
+  it('busca os status quando há conexão e NÃO manda presença ao contato', async () => {
     mockMaybeSingle
       .mockResolvedValueOnce({ data: { whatsapp_connection_id: 'conn1' } }) // contact
       .mockResolvedValueOnce({ data: { instance_id: 'inst1' } }); // connection details
 
     mockInvoke
-      .mockResolvedValueOnce({ data: [{ key: { id: 's1' }, message: { conversation: 'Hey' } }] })
-      .mockResolvedValueOnce({ data: {} });
+      .mockResolvedValueOnce({ data: [{ key: { id: 's1' }, message: { conversation: 'Hey' } }] });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
-    expect(mockInvoke).toHaveBeenCalledTimes(2);
+    // Abrir a aba Status não pode sinalizar presença ('paused') ao cliente:
+    // presença só sai do compositor, quando o atendente digita.
+    expect(mockInvoke).toHaveBeenCalledTimes(1);
+    expect(mockInvoke.mock.calls.map((c) => c[0])).toEqual(['evolution-api/find-status-messages']);
+    expect(mockInvoke.mock.calls.some((c) => String(c[0]).includes('presence'))).toBe(false);
+    expect(result.current.presence.loading).toBe(false);
   });
 
   // ========== FALLBACK CONNECTION ==========
@@ -108,8 +112,7 @@ describe('useWhatsAppStatus', () => {
       .mockResolvedValueOnce({ data: { instance_id: 'inst-fallback' } }); // connection details
 
     mockInvoke
-      .mockResolvedValueOnce({ data: [] })
-      .mockResolvedValueOnce({ data: {} });
+      .mockResolvedValueOnce({ data: [] });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511888888888'));
 
