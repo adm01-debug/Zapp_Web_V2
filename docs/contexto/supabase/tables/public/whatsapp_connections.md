@@ -64,6 +64,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.away_message_log | away_message_log_whatsapp_connection_id_fkey | whatsapp_connection_id | CASCADE |
 | public.away_messages | away_messages_whatsapp_connection_id_fkey | whatsapp_connection_id | CASCADE |
 | public.business_hours | business_hours_whatsapp_connection_id_fkey | whatsapp_connection_id | CASCADE |
 | public.calls | calls_whatsapp_connection_id_fkey | whatsapp_connection_id | SET NULL |

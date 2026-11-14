@@ -1119,6 +1119,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261113150000 | [audit_logs_trilha_conexao_rapida](migrations/20261113150000_audit_logs_trilha_conexao_rapida.sql) | 4 |
 | 20261113170000 | [fix_search_path_funcoes_ai_copilot](migrations/20261113170000_fix_search_path_funcoes_ai_copilot.sql) | 1 |
 | 20261113170100 | [revoke_maintain_anon_authenticated](migrations/20261113170100_revoke_maintain_anon_authenticated.sql) | 3 |
+| 20261113170200 | [away_message_rpcs](migrations/20261113170200_away_message_rpcs.sql) | 14 |
 | 20261113170300 | [reaplica_business_hours_overnight](migrations/20261113170300_reaplica_business_hours_overnight.sql) | 3 |
 | 20261113170400 | [reaplica_whatsapp_media_select_scope](migrations/20261113170400_reaplica_whatsapp_media_select_scope.sql) | 3 |
 | 20261113170500 | [reaplica_talk_me_pending_history](migrations/20261113170500_reaplica_talk_me_pending_history.sql) | 5 |
@@ -1133,3 +1134,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261113171500 | [transfer_conversation_cas_sem_dono](migrations/20261113171500_transfer_conversation_cas_sem_dono.sql) | 11 |
 | 20261113171600 | [agendadas_conexao_do_contato_caida](migrations/20261113171600_agendadas_conexao_do_contato_caida.sql) | 9 |
 | 20261113172000 | [remove_enum_special_agent](migrations/20261113172000_remove_enum_special_agent.sql) | 74 |
+| 20261114120000 | [set_conversations_status_encerramento_repetido](migrations/20261114120000_set_conversations_status_encerramento_repetido.sql) | 15 |
+| 20261114120500 | [merge_contacts_phone_secundario_unique](migrations/20261114120500_merge_contacts_phone_secundario_unique.sql) | 4 |
+| 20261114121000 | [department_invites_restringe_select](migrations/20261114121000_department_invites_restringe_select.sql) | 2 |
+| 20261114130000 | [multiplix_start_exige_confirmacao](migrations/20261114130000_multiplix_start_exige_confirmacao.sql) | 20 |
+| 20261114173000 | [fix_merge_brinde_state_execute_grant](migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql) | 2 |

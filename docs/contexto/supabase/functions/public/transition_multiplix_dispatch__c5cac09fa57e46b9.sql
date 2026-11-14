@@ -33,6 +33,17 @@ BEGIN
       IF v_dispatch.status NOT IN ('draft', 'scheduled', 'paused', 'sending') THEN
         RAISE EXCEPTION 'multiplix_dispatch_start_denied_from_%', v_dispatch.status USING ERRCODE = '55000';
       END IF;
+      -- Regra do dono (§8): iniciar rascunho / materializar fila e irreversivel e passa pelo
+      -- confirm (F51: revalida, congela e gera a fila na mesma transacao). Sem fila, 'draft' e
+      -- 'paused' nao andam por aqui — nem por clique, nem pelo cron. Retomar pausado COM fila
+      -- continua um clique.
+      IF v_dispatch.status IN ('draft', 'paused')
+         AND NOT EXISTS (
+           SELECT 1 FROM public.multiplix_delivery_items AS item
+            WHERE item.dispatch_id = p_dispatch_id
+         ) THEN
+        RAISE EXCEPTION 'multiplix_dispatch_confirm_required' USING ERRCODE = '55000';
+      END IF;
       IF btrim(COALESCE(v_dispatch.message_template, '')) = '' THEN
         RAISE EXCEPTION 'multiplix_dispatch_message_required' USING ERRCODE = '22023';
       END IF;
@@ -59,7 +70,7 @@ BEGIN
   -- F14: cancelar tem de encerrar a fila. Item sem POST ao provedor vira
   -- 'cancelled' (com motivo explicito); item em voo (provider_dispatch_started_at
   -- preenchido) fica intacto — o resultado dele ainda e desconhecido e o sweeper
-  -- (abaixo) resolve para outcome_unknown.
+  -- resolve para outcome_unknown.
   IF p_action = 'cancel' THEN
     UPDATE public.multiplix_recipients AS recipient
        SET status = 'cancelled',
@@ -76,13 +87,7 @@ BEGIN
 
     GET DIAGNOSTICS v_closed = ROW_COUNT;
 
-    -- F57 (achado): o comentario acima fala de ITEM, mas ate agora so a fila ANTIGA
-    -- (multiplix_recipients) era encerrada. Com o worker por item (F55) isso deixa
-    -- item pending na fila — e ele seria enviado DEPOIS de o operador cancelar, ou
-    -- seja, mensagem indesejada para cliente real. Mesma regra: item sem POST ao
-    -- provedor vira 'cancelled'; item JA enviado (provider_dispatch_started_at
-    -- preenchido) fica intacto, porque o resultado dele ainda e desconhecido e quem
-    -- resolve e o sweeper, nao um cancel cego.
+    -- F57: a fila POR ITEM tambem e encerrada (item sem POST vira 'cancelled').
     UPDATE public.multiplix_delivery_items AS item
        SET status = 'cancelled',
            error_message = COALESCE(item.error_message, 'Cancelado pelo operador antes do envio'),

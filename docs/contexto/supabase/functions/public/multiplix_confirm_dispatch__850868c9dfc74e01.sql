@@ -15,6 +15,9 @@ DECLARE
   v_items_before  integer;
   v_items_created integer;
   v_new_status    public.multiplix_dispatch_status;
+  v_connection    uuid;
+  v_legacy        boolean;
+  v_bridge_block  boolean := false;
 BEGIN
   IF COALESCE(auth.role(), '') <> 'service_role' THEN
     RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501';
@@ -24,8 +27,7 @@ BEGIN
     RAISE EXCEPTION 'invalid_multiplix_confirm' USING ERRCODE = '22023';
   END IF;
 
-  -- Serializa confirmacoes concorrentes do MESMO disparo: o 2o a chegar ve o efeito do 1o
-  -- (e cai na idempotencia), em vez de materializar a fila duas vezes.
+  -- Serializa confirmacoes concorrentes do MESMO disparo.
   SELECT * INTO v_dispatch
     FROM public.multiplix_dispatches AS d
    WHERE d.id = p_dispatch_id
@@ -67,30 +69,32 @@ BEGIN
   END IF;
 
   -- ---- 2. estado e revisao ----
-  IF v_dispatch.status NOT IN ('draft', 'scheduled') THEN
+  -- 'paused' sem fila (chegou ate aqui: v_confirmed = 0) e o legado da 20261005150259 — ou
+  -- qualquer pausado que nunca materializou. Iniciar esse disparo e a mesma decisao
+  -- irreversivel de iniciar um rascunho, entao passa pela MESMA confirmacao.
+  IF v_dispatch.status NOT IN ('draft', 'scheduled', 'paused') THEN
     RAISE EXCEPTION 'multiplix_dispatch_not_confirmable' USING ERRCODE = '55000';
   END IF;
+  v_legacy := v_dispatch.status = 'paused';
 
   IF v_dispatch.dispatch_version <> p_expected_version THEN
     RAISE EXCEPTION 'multiplix_dispatch_review_stale' USING ERRCODE = '55000';
   END IF;
 
   -- ---- 3. revalidacao (F49), ainda na transacao ----
-  -- Nota de PONTE: o agendamento pode ja existir desde o draft.create (F31 grava
-  -- status='scheduled' quando ha p_scheduled_at); por isso `scheduled` tambem e confirmavel.
-  --
-  -- ALINHAMENTO COM O F49: o predicado de "apto" e o MESMO balde `eligible` que o F49
-  -- calcula em `bucketForRecipient` (inspect.ts): a classe PERSISTIDA em
-  -- `multiplix_eligibility` conta como apta em ('eligible','media_pending',
-  -- 'connection_unavailable','requires_template') — as 3 ultimas sao barreiras operacionais
-  -- transitorias, o F49 as soma em `eligible` de proposito — E a linha precisa ter PESSOA
-  -- (`singu_contact_id` OU `destino_e164`), que e o que separa 'eligible' de
-  -- 'company_without_person'. Sem isso o confirm enfileiraria destinatario sem numero.
   v_scheduled := COALESCE(p_scheduled_at, v_dispatch.scheduled_at);
+  -- Legado: um agendamento antigo ja vencido nao e "agendar" — e envio imediato.
+  IF v_legacy AND v_scheduled IS NOT NULL AND v_scheduled <= statement_timestamp() THEN
+    v_scheduled := NULL;
+  END IF;
 
+  -- Apto = MESMO balde `eligible` do F49 (classe persistida + pessoa). So destinatario ainda
+  -- 'pending' entra: no legado, quem ja saiu pela fila antiga nunca recebe de novo; no
+  -- rascunho todos estao 'pending'.
   SELECT count(*)::integer,
          count(*) FILTER (
-           WHERE r.eligibility IN ('eligible', 'media_pending', 'connection_unavailable', 'requires_template')
+           WHERE r.status = 'pending'
+             AND r.eligibility IN ('eligible', 'media_pending', 'connection_unavailable', 'requires_template')
              AND (r.singu_contact_id IS NOT NULL OR r.destino_e164 IS NOT NULL)
          )::integer
     INTO v_recipients, v_eligible
@@ -109,23 +113,60 @@ BEGIN
    WHERE b.dispatch_id = p_dispatch_id;
 
   IF v_blocks = 0 THEN
-    RAISE EXCEPTION 'multiplix_confirm_no_blocks' USING ERRCODE = '22023';
+    -- Rascunho do composer / legado: o texto do disparo vira o bloco unico (inserido no
+    -- passo 5, depois da troca de status). Texto vazio nao vira fila.
+    IF btrim(COALESCE(v_dispatch.message_template, '')) = '' THEN
+      RAISE EXCEPTION 'multiplix_confirm_no_blocks' USING ERRCODE = '22023';
+    END IF;
+    v_bridge_block := true;
+    v_blocks := 1;
   END IF;
 
-  IF v_dispatch.whatsapp_connection_id IS NULL THEN
+  -- Conexao: a do disparo; sem uma, a primeira conectada (mesma regra do worker — o
+  -- composer nao oferece escolha). Ordem estavel para a escolha nao variar entre chamadas.
+  v_connection := v_dispatch.whatsapp_connection_id;
+  IF v_connection IS NULL THEN
+    SELECT c.id INTO v_connection
+      FROM public.whatsapp_connections AS c
+     WHERE c.status = 'connected'
+     ORDER BY c.created_at, c.id
+     LIMIT 1;
+  END IF;
+  IF v_connection IS NULL THEN
     RAISE EXCEPTION 'multiplix_confirm_connection_required' USING ERRCODE = '22023';
   END IF;
   IF NOT EXISTS (
     SELECT 1 FROM public.whatsapp_connections AS c
-     WHERE c.id = v_dispatch.whatsapp_connection_id
+     WHERE c.id = v_connection
        AND c.status = 'connected'
   ) THEN
     RAISE EXCEPTION 'multiplix_confirm_connection_unavailable' USING ERRCODE = '22023';
   END IF;
 
-  -- ---- 4. congelamento do publico e dos blocos ----
-  -- Publico: carimba a versao da audiencia e grava o snapshot por destinatario (identidade e
-  -- motivo de inclusao; o destino E164 ja vive na propria linha e nao e duplicado aqui).
+  -- ---- 4. estado final do disparo (ANTES de mexer em bloco) ----
+  -- Sair de 'draft' primeiro deixa o gatilho de versao do F05 inerte para o resto da
+  -- transacao: o bloco criado/hasheado abaixo nao versiona por cima do confirm.
+  v_new_status := CASE WHEN v_scheduled IS NOT NULL
+                       THEN 'scheduled'::public.multiplix_dispatch_status
+                       ELSE 'sending'::public.multiplix_dispatch_status
+                  END;
+
+  UPDATE public.multiplix_dispatches AS d
+     SET dispatch_version = v_candidate,
+         audience_version = v_candidate,
+         status = v_new_status,
+         scheduled_at = v_scheduled,
+         whatsapp_connection_id = v_connection,
+         -- Legado preserva o total original (o progresso conta quem ja saiu pela fila antiga).
+         total_recipients = CASE WHEN v_legacy THEN d.total_recipients ELSE v_eligible END,
+         pause_reason = NULL,
+         started_at = CASE WHEN v_scheduled IS NULL
+                           THEN COALESCE(d.started_at, statement_timestamp())
+                           ELSE d.started_at END,
+         updated_at = statement_timestamp()
+   WHERE d.id = p_dispatch_id;
+
+  -- ---- 5. congelamento do publico e dos blocos ----
   UPDATE public.multiplix_recipients AS r
      SET audience_version = v_candidate,
          variables_snapshot = COALESCE(r.variables_snapshot, '{}'::jsonb)
@@ -140,14 +181,17 @@ BEGIN
          updated_at = statement_timestamp()
    WHERE r.dispatch_id = p_dispatch_id;
 
-  -- Blocos: congela o HASH EXATO do conteudo confirmado (F33 `content`); `content_version`
-  -- continua sendo o metadado de EDICAO (F45), nao desta operacao.
+  IF v_bridge_block THEN
+    INSERT INTO public.multiplix_blocks (dispatch_id, block_order, block_type, content)
+    VALUES (p_dispatch_id, 1, 'text', jsonb_build_object('text', v_dispatch.message_template));
+  END IF;
+
   UPDATE public.multiplix_blocks AS b
      SET content_hash = encode(extensions.digest(b.content::text, 'sha256'), 'hex'),
          updated_at = statement_timestamp()
    WHERE b.dispatch_id = p_dispatch_id;
 
-  -- ---- 5. materializacao da fila (UMA linha por destinatario elegivel x bloco) ----
+  -- ---- 6. materializacao da fila (UMA linha por destinatario apto x bloco) ----
   SELECT count(*)::integer INTO v_items_before
     FROM public.multiplix_delivery_items AS item
    WHERE item.dispatch_id = p_dispatch_id;
@@ -161,28 +205,12 @@ BEGIN
     CROSS JOIN public.multiplix_blocks AS b
    WHERE r.dispatch_id = p_dispatch_id
      AND b.dispatch_id = p_dispatch_id
-     -- mesmo predicado de apto do F49 (balde `eligible`), ver comentario no passo 3
+     AND r.status = 'pending'
      AND r.eligibility IN ('eligible', 'media_pending', 'connection_unavailable', 'requires_template')
      AND (r.singu_contact_id IS NOT NULL OR r.destino_e164 IS NOT NULL)
   ON CONFLICT (idempotency_key) DO NOTHING;
 
   GET DIAGNOSTICS v_items_created = ROW_COUNT;
-
-  -- ---- 6. estado final do disparo ----
-  v_new_status := CASE WHEN v_scheduled IS NOT NULL
-                       THEN 'scheduled'::public.multiplix_dispatch_status
-                       ELSE 'sending'::public.multiplix_dispatch_status
-                  END;
-
-  UPDATE public.multiplix_dispatches AS d
-     SET dispatch_version = v_candidate,
-         audience_version = v_candidate,
-         status = v_new_status,
-         scheduled_at = v_scheduled,
-         total_recipients = v_eligible,
-         started_at = CASE WHEN v_scheduled IS NULL THEN statement_timestamp() ELSE d.started_at END,
-         updated_at = statement_timestamp()
-   WHERE d.id = p_dispatch_id;
 
   -- ---- 7. trilha (F34/F43) ----
   INSERT INTO public.multiplix_events (dispatch_id, kind, payload, correlation_id)
@@ -194,7 +222,9 @@ BEGIN
       'recipients', v_eligible,
       'blocks', v_blocks,
       'items', v_items_created,
-      'actor_id', p_actor_id
+      'actor_id', p_actor_id,
+      'legacy_paused', v_legacy,
+      'block_from_template', v_bridge_block
     ),
     p_correlation_id
   );

@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-14 19:10 UTC
+
+- **colunas** adicionado (4): `public.away_message_log.contact_id`, `public.away_message_log.id`, `public.away_message_log.sent_at`, `public.away_message_log.whatsapp_connection_id`
+- **constraints** adicionado (3): `public.away_message_log.away_message_log_contact_id_fkey`, `public.away_message_log.away_message_log_pkey`, `public.away_message_log.away_message_log_whatsapp_connection_id_fkey`
+- **functions** adicionado (2): `public.record_away_message(p_contact_id uuid, p_connection_id uuid)`, `public.should_send_away_message(p_contact_id uuid, p_connection_id uuid)`
+- **functions** alterado (16): `public.accept_department_invite(p_code text)`, `public.admin_set_role(_user_id uuid, _role app_role)`, `public.create_department_invite(p_department_id uuid, p_max_uses integer, p_expires_hours integer)`, `public.fail_outbound_message(p_message_id uuid, p_claim_token uuid, p_retryable boolean)`, `public.is_admin(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_within_business_hours(connection_id uuid)`, `public.merge_brinde_state(p_session_id uuid, p_delta jsonb, p_version integer)`, `public.merge_contacts_atomic(p_primary_id uuid, p_secondary_ids uuid[], p_merged_fields jsonb)`, `public.multiplix_bump_version_on_dispatch_edit()`, `public.multiplix_confirm_dispatch(p_dispatch_id uuid, p_actor_id uuid, p_allow_manage_all boolean, p_expected_version integer, p_scheduled_at timestamp with time zone, p_correlation_id uuid)`, `public.reject_repeated_conversation_closure_without_reopen()`, `public.require_contact_edit_permission(p_contact_id uuid)`, `public.set_conversation_status(p_contact_id uuid, p_next text, p_reason text)`, `public.set_conversations_status(p_contact_ids uuid[], p_next text, p_expected_current text, p_reason text, p_restore boolean)`, `public.transition_multiplix_dispatch(p_dispatch_id uuid, p_action text, p_pause_reason text)`
+- **indexes** adicionado (2): `public.away_message_log_pkey`, `public.idx_away_message_log_contato_conexao_sent_at`
+- **lints** adicionado (3): `fk_without_index:public.away_message_log.away_message_log_whatsapp_connection_id_fkey`, `policy_auth_fn_not_wrapped:public.department_invites.dept_invites_select_admin`, `rls_no_policies:public.away_message_log`
+- **migrations** adicionado (6): `20261113170200_away_message_rpcs`, `20261114120000_set_conversations_status_encerramento_repetido`, `20261114120500_merge_contacts_phone_secundario_unique`, `20261114121000_department_invites_restringe_select`, `20261114130000_multiplix_start_exige_confirmacao`, `20261114173000_fix_merge_brinde_state_execute_grant`
+- **policies (RLS)** adicionado (1): `public.department_invites.dept_invites_select_admin`
+- **policies (RLS)** removido (1): `public.department_invites.dept_invites_select_authenticated`
+- **tabelas** adicionado (1): `public.away_message_log`
+
 ## 2026-11-14 14:29 UTC
 
 - **functions** alterado (1): `public.set_conversation_status(p_contact_id uuid, p_next text, p_reason text)`

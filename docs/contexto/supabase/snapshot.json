@@ -4630,6 +4630,58 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "away_message_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "away_message_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "whatsapp_connection_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "away_message_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sent_at",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "away_message_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "away_messages",
         "type": "uuid"
       },
@@ -34023,6 +34075,61 @@
       },
       {
         "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "away_message_log_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "away_message_log",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "away_message_log_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "away_message_log",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "whatsapp_connection_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (whatsapp_connection_id) REFERENCES whatsapp_connections(id) ON DELETE CASCADE",
+        "name": "away_message_log_whatsapp_connection_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "whatsapp_connections",
+        "schema": "public",
+        "table": "away_message_log",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -47632,9 +47739,13 @@
             {
               "file": "supabase/migrations/20261007012808_department_invite_contract_audit_vocabulary.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261114121000_department_invites_restringe_select.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47893,6 +48004,10 @@
               "hits": 1
             },
             {
+              "file": "src/pages/admin/useRolesPageState.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20260924120000_role_change_audit_attribution.sql",
               "hits": 1
             },
@@ -47905,7 +48020,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51309,9 +51424,13 @@
             {
               "file": "supabase/migrations/20261007012808_department_invite_contract_audit_vocabulary.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261114121000_department_invites_restringe_select.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53457,9 +53576,13 @@
             {
               "file": "supabase/migrations/20261112170000_resolve_unconfirmed_somente_sending.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261113170200_away_message_rpcs.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.claim_outbound_message"
@@ -56928,7 +57051,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 34,
+          "code_total_files": 35,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -57092,7 +57215,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 403,
+          "code_total_files": 404,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -57906,11 +58029,15 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261113170200_away_message_rpcs.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261113170300_reaplica_business_hours_overnight.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58865,21 +58992,25 @@
             {
               "file": "supabase/migrations/20261031140000_copilot_sessions_brinde_state.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "CV-026 — merge atômico do delta B·R·I·N·D·E com otimistic locking por state_version.",
+        "comment": "CV-026 — merge atômico do delta B·R·I·N·D·E com otimistic locking por state_version. EXECUTE restrito a service_role (edge copilot-live); authenticated revogado explicitamente (default privilege de postgres concedia EXECUTE antes do REVOKE ALL FROM PUBLIC rodar).",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
         "definition_sha": "628aac0583f68b33",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -58904,20 +59035,24 @@
             {
               "file": "supabase/migrations/20261006205100_contact_notes_identity_merge_bypass.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261114120500_merge_contacts_phone_secundario_unique.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Mescla contatos atomicamente; conflitos em vínculos ou dependências causam rollback integral.",
+        "comment": "Mescla contatos atomicamente; conflitos em vínculos ou dependências causam rollback integral. Campos escolhidos sao gravados no primario so depois do DELETE dos secundarios (evita unique violation quando o telefone escolhido e o do secundario).",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6b5a4b882844a378",
+        "definition_sha": "edd8cc2845eb3fb8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59183,9 +59318,13 @@
             {
               "file": "supabase/migrations/20261002461230_f51c_multiplix_confirm_dispatch_contrato.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -59193,12 +59332,12 @@
           ],
           "views": []
         },
-        "comment": "F05: incrementa dispatch_version quando o rascunho e editado (nome, template, conexao, agendamento, publico ou variaveis). Inerte fora de draft.",
+        "comment": "F05: incrementa dispatch_version quando o rascunho e editado (nome, message_template, conexao, agendamento ou publico). Inerte fora de draft.",
         "config": [
-          "search_path=public, pg_temp"
+          "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9baf247f4b28a97e",
+        "definition_sha": "e6f408c95a911cb0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -59220,20 +59359,24 @@
             {
               "file": "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "F51: confirma o disparo numa transacao — revalida (F49), congela publico/blocos, avanca dispatch_version e materializa multiplix_delivery_items. Idempotente por (dispatch_id, dispatch_version). service_role apenas.",
+        "comment": "F51: confirma o disparo numa transacao — revalida (F49), congela publico/blocos, avanca dispatch_version e materializa multiplix_delivery_items. Idempotente por (dispatch_id, dispatch_version). Aceita rascunho, agendado e pausado SEM fila (legado); sem bloco usa o message_template como bloco texto; sem conexao fixa a primeira conectada. service_role apenas.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d1602dea30d942d6",
+        "definition_sha": "4f7a7a1d1d6e099b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60806,6 +60949,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_contact_id uuid, p_connection_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261113170200_away_message_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "PL-04: registra o envio da mensagem de ausência (contato+conexão). Idempotente na janela de 24 h: true = registrou, false = já havia. Só service_role (webhook).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e706307ba6904057",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "record_away_message",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_email text, p_ip_address text, p_user_agent text",
         "callers": {
           "code": [
@@ -61488,9 +61670,13 @@
             {
               "file": "supabase/migrations/20261007013217_conversation_closures_reopen_same_day.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -62117,9 +62303,13 @@
             {
               "file": "supabase/migrations/20261113171300_conversation_status_regras_e_so_por_rpc.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.add_contact_tag",
@@ -63584,9 +63774,13 @@
             {
               "file": "supabase/migrations/20261113171300_conversation_status_regras_e_so_por_rpc.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.set_conversations_status"
@@ -63599,7 +63793,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c7257c082766add7",
+        "definition_sha": "4abe08c9a438415b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -63625,20 +63819,24 @@
             {
               "file": "supabase/migrations/20261113171300_conversation_status_regras_e_so_por_rpc.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "P1-2 (2026-11-13): set_conversation_status em lote (até 500, em ordem de id). p_expected_current = só muda quem ainda está nesse estado. Devolve UMA linha por id: outcome changed | already_in_state | state_changed | waiting_cannot_be_archived | invalid_transition | not_authorized (inexistente e sem permissão têm a mesma resposta; previous_status só é devolvido depois da autorização). p_restore=true: desfazer de arquivamento archived -> resolved sem novo encerramento (só com encerramento prévio).",
+        "comment": "P1-2 (2026-11-13): set_conversation_status em lote (até 500, em ordem de id). p_expected_current = só muda quem ainda está nesse estado. Devolve UMA linha por id: outcome changed | already_in_state | state_changed | waiting_cannot_be_archived | invalid_transition | already_closed | not_authorized (inexistente e sem permissão têm a mesma resposta; previous_status só é devolvido depois da autorização). already_closed (2026-11-14) = o contato tem encerramento gravado depois da última mudança de estado, sem reabertura desde então (23505 do gatilho de conversation_closures); o contato não muda e o lote segue. Conversa reaberta encerra normalmente (changed). p_restore=true: desfazer de arquivamento archived -> resolved sem novo encerramento (só com encerramento prévio).",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "75055e410f69b22d",
+        "definition_sha": "d1b8fd7a0cf49477",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -63984,6 +64182,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_connection_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261113170200_away_message_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "PL-04: texto da mensagem de ausência a enviar ao contato, ou NULL quando não cabe (desligada, dentro do horário de atendimento ou já enviada há menos de 24 h). Só service_role (webhook).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c676c5622b94892e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "should_send_away_message",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_queue_id uuid",
@@ -67406,9 +67643,13 @@
             {
               "file": "supabase/migrations/20261002571230_f58b_sweeper_itens_no_cron.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.enforce_multiplix_dispatch_mutability",
@@ -67417,12 +67658,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Transicao start/pause/cancel do Multiplix (service_role). start de draft/paused SEM fila materializada e recusado (multiplix_dispatch_confirm_required): iniciar exige o confirm.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f3b4c32594a0a851",
+        "definition_sha": "886b4dc8fa2e12c6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70200,6 +70441,36 @@
         "predicate": null,
         "schema": "public",
         "table": "automations"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX away_message_log_pkey ON public.away_message_log USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "away_message_log_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "away_message_log"
+      },
+      {
+        "columns": [
+          "contact_id",
+          "whatsapp_connection_id",
+          "sent_at"
+        ],
+        "definition": "CREATE INDEX idx_away_message_log_contato_conexao_sent_at ON public.away_message_log USING btree (contact_id, whatsapp_connection_id, sent_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_away_message_log_contato_conexao_sent_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "away_message_log"
       },
       {
         "columns": [
@@ -80254,6 +80525,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.away_message_log",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.catalog_rate_limit_hits",
         "severity": "MÉDIA"
       },
@@ -80322,6 +80599,12 @@
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.voip_profile_credentials",
         "severity": "MÉDIA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['whatsapp_connection_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.away_message_log.away_message_log_whatsapp_connection_id_fkey",
+        "severity": "BAIXA"
       },
       {
         "code": "fk_without_index",
@@ -81233,6 +81516,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.department_invites.dept_invites_insert_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.department_invites.dept_invites_select_admin",
         "severity": "BAIXA"
       },
       {
@@ -89687,6 +89976,12 @@
         "version": "20261113170100"
       },
       {
+        "name": "away_message_rpcs",
+        "statements": 14,
+        "statements_sha": "003bcd9d1809a149",
+        "version": "20261113170200"
+      },
+      {
         "name": "reaplica_business_hours_overnight",
         "statements": 3,
         "statements_sha": "871f992d3836c7e3",
@@ -89769,6 +90064,36 @@
         "statements": 74,
         "statements_sha": "15ff118555369a97",
         "version": "20261113172000"
+      },
+      {
+        "name": "set_conversations_status_encerramento_repetido",
+        "statements": 15,
+        "statements_sha": "39a0cad2aeeff2b2",
+        "version": "20261114120000"
+      },
+      {
+        "name": "merge_contacts_phone_secundario_unique",
+        "statements": 4,
+        "statements_sha": "1828164dd124ac79",
+        "version": "20261114120500"
+      },
+      {
+        "name": "department_invites_restringe_select",
+        "statements": 2,
+        "statements_sha": "13c724b122d58a7f",
+        "version": "20261114121000"
+      },
+      {
+        "name": "multiplix_start_exige_confirmacao",
+        "statements": 20,
+        "statements_sha": "c6c776d39256d6c6",
+        "version": "20261114130000"
+      },
+      {
+        "name": "fix_merge_brinde_state_execute_grant",
+        "statements": 2,
+        "statements_sha": "f0f18f18e88bab16",
+        "version": "20261114173000"
       }
     ],
     "policies": [
@@ -91947,14 +92272,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "dept_invites_select_authenticated",
+        "name": "dept_invites_select_admin",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "department_invites",
-        "using": "true",
+        "using": "is_admin(auth.uid())",
         "with_check": null
       },
       {
@@ -97533,6 +97858,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "automations",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Registro de envio da mensagem de ausência por contato+conexão (janela de 24 h consultada por should_send_away_message). Só service_role, via RPC.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "away_message_log",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

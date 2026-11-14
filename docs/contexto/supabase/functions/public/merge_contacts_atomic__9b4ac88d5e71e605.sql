@@ -63,23 +63,6 @@ BEGIN
     WHERE id = v_secondary_link.id;
   END IF;
 
-  UPDATE public.contacts
-  SET
-    name = CASE WHEN p_merged_fields ? 'name' THEN NULLIF(p_merged_fields->>'name', '') ELSE name END,
-    surname = CASE WHEN p_merged_fields ? 'surname' THEN p_merged_fields->>'surname' ELSE surname END,
-    nickname = CASE WHEN p_merged_fields ? 'nickname' THEN p_merged_fields->>'nickname' ELSE nickname END,
-    phone = CASE WHEN p_merged_fields ? 'phone' THEN NULLIF(p_merged_fields->>'phone', '') ELSE phone END,
-    email = CASE WHEN p_merged_fields ? 'email' THEN p_merged_fields->>'email' ELSE email END,
-    company = CASE WHEN p_merged_fields ? 'company' THEN p_merged_fields->>'company' ELSE company END,
-    job_title = CASE WHEN p_merged_fields ? 'job_title' THEN p_merged_fields->>'job_title' ELSE job_title END,
-    contact_type = CASE WHEN p_merged_fields ? 'contact_type' THEN p_merged_fields->>'contact_type' ELSE contact_type END,
-    avatar_url = CASE WHEN p_merged_fields ? 'avatar_url' THEN p_merged_fields->>'avatar_url' ELSE avatar_url END,
-    tags = CASE WHEN p_merged_fields ? 'tags' THEN ARRAY(
-      SELECT DISTINCT value FROM jsonb_array_elements_text(p_merged_fields->'tags') AS value
-    ) ELSE tags END,
-    updated_at = now()
-  WHERE id = p_primary_id;
-
   -- Mesclagem autorizada em andamento: o loop abaixo reatribui contact_id das notas (e demais
   -- FKs) do secundario para o primario. O guard de identidade das notas aceita essa reatribuicao
   -- SOMENTE enquanto este sinal transacional estiver ligado.
@@ -116,6 +99,26 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'contact_merge_delete_failed' USING ERRCODE = 'P0002';
   END IF;
+
+  -- Grava os campos escolhidos no primario SOMENTE depois que os secundarios ja foram apagados:
+  -- se p_merged_fields->>'phone' for o telefone do secundario, o valor so fica livre apos o
+  -- DELETE acima (contacts_phone_key e UNIQUE NOT DEFERRABLE).
+  UPDATE public.contacts
+  SET
+    name = CASE WHEN p_merged_fields ? 'name' THEN NULLIF(p_merged_fields->>'name', '') ELSE name END,
+    surname = CASE WHEN p_merged_fields ? 'surname' THEN p_merged_fields->>'surname' ELSE surname END,
+    nickname = CASE WHEN p_merged_fields ? 'nickname' THEN p_merged_fields->>'nickname' ELSE nickname END,
+    phone = CASE WHEN p_merged_fields ? 'phone' THEN NULLIF(p_merged_fields->>'phone', '') ELSE phone END,
+    email = CASE WHEN p_merged_fields ? 'email' THEN p_merged_fields->>'email' ELSE email END,
+    company = CASE WHEN p_merged_fields ? 'company' THEN p_merged_fields->>'company' ELSE company END,
+    job_title = CASE WHEN p_merged_fields ? 'job_title' THEN p_merged_fields->>'job_title' ELSE job_title END,
+    contact_type = CASE WHEN p_merged_fields ? 'contact_type' THEN p_merged_fields->>'contact_type' ELSE contact_type END,
+    avatar_url = CASE WHEN p_merged_fields ? 'avatar_url' THEN p_merged_fields->>'avatar_url' ELSE avatar_url END,
+    tags = CASE WHEN p_merged_fields ? 'tags' THEN ARRAY(
+      SELECT DISTINCT value FROM jsonb_array_elements_text(p_merged_fields->'tags') AS value
+    ) ELSE tags END,
+    updated_at = now()
+  WHERE id = p_primary_id;
 
   RETURN jsonb_build_object(
     'primary_id', p_primary_id,

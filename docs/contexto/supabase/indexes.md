@@ -75,6 +75,8 @@ Uso e tamanho em `stats.md`.
 | public.auto_close_config | idx_auto_close_config_updated_by | btree | updated_by | não | sim |  |
 | public.automations | automations_pkey | btree | id | sim | sim |  |
 | public.automations | idx_automations_created_by | btree | created_by | não | sim |  |
+| public.away_message_log | away_message_log_pkey | btree | id | sim | sim |  |
+| public.away_message_log | idx_away_message_log_contato_conexao_sent_at | btree | contact_id, whatsapp_connection_id, sent_at | não | sim |  |
 | public.away_messages | away_messages_pkey | btree | id | sim | sim |  |
 | public.away_messages | away_messages_whatsapp_connection_id_key | btree | whatsapp_connection_id | sim | sim |  |
 | public.blocked_countries | blocked_countries_country_code_key | btree | country_code | sim | sim |  |

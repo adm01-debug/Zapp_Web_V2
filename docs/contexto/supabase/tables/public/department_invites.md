@@ -67,14 +67,14 @@
 | USING |  |
 | WITH CHECK | `(is_admin(auth.uid()) AND ((created_by IS NULL) OR (created_by IN ( SELECT p.id    FROM profiles p   WHERE (p.user_id = auth.uid())))))` |
 
-### `dept_invites_select_authenticated`
+### `dept_invites_select_admin`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `is_admin(auth.uid())` |
 | WITH CHECK |  |
 
 

@@ -23,6 +23,8 @@
 | public.audit_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.auto_close_config | updated_by | public.profiles | id | SET NULL | NO ACTION |
 | public.automations | created_by | public.profiles | id | SET NULL | NO ACTION |
+| public.away_message_log | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.away_message_log | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
 | public.away_messages | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
 | public.blocked_countries | blocked_by | auth.users | id | NO ACTION | NO ACTION |
 | public.blocked_ips | blocked_by | auth.users | id | SET NULL | NO ACTION |

@@ -38,6 +38,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 4 | 10 | não | Trilha de auditoria: login, mudancas de role/permissao, client_error do front (errorReporter) e acoes sensiveis. Leitura restrita a admin. |
 | [public.auto_close_config](tables/public/auto_close_config.md) | table | sim | 2 | 7 | não |  |
 | [public.automations](tables/public/automations.md) | table | sim | 4 | 12 | não |  |
+| [public.away_message_log](tables/public/away_message_log.md) | table | sim | 0 | 4 | não | Registro de envio da mensagem de ausência por contato+conexão (janela de 24 h consultada por should_send_away_message). Só service_role, via RPC. |
 | [public.away_messages](tables/public/away_messages.md) | table | sim | 2 | 6 | não |  |
 | [public.blocked_countries](tables/public/blocked_countries.md) | table | sim | 3 | 6 | não |  |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 4 | 10 | não |  |

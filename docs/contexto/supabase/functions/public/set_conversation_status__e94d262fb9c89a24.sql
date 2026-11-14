@@ -48,15 +48,19 @@ BEGIN
     RAISE EXCEPTION 'invalid transition % -> %', v_current, p_next;
   END IF;
 
-  UPDATE public.contacts
-  SET conversation_status            = p_next,
-      conversation_status_changed_at = NOW()
-  WHERE id = p_contact_id;
-
+  -- Encerramento ANTES do UPDATE (mesma ordem de close_conversation_atomic): o gatilho
+  -- BEFORE INSERT reject_repeated_conversation_closure_without_reopen precisa ler o estado
+  -- de ANTES (open/waiting + conversation_status_changed_at da reabertura). Com o UPDATE
+  -- primeiro ele lia 'resolved' e recusava (23505) todo contato que já foi encerrado uma vez.
   IF p_next = 'resolved' THEN
     INSERT INTO public.conversation_closures (contact_id, close_reason)
     VALUES (p_contact_id, COALESCE(p_reason, 'resolved'))
     ON CONFLICT DO NOTHING;
   END IF;
+
+  UPDATE public.contacts
+  SET conversation_status            = p_next,
+      conversation_status_changed_at = NOW()
+  WHERE id = p_contact_id;
 END;
 $function$

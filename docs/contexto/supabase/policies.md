@@ -186,7 +186,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.department_invitations | department_invitations_write_admin | ALL | PERMISSIVE | authenticated | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
 | public.department_invites | dept_invites_delete_admin | DELETE | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
 | public.department_invites | dept_invites_insert_admin | INSERT | PERMISSIVE | authenticated |  | `(is_admin(auth.uid()) AND ((created_by IS NULL) OR (created_by IN ( SELECT p.id    FROM profiles p   WHERE (p.user_id = auth.uid())))))` |
-| public.department_invites | dept_invites_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.department_invites | dept_invites_select_admin | SELECT | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
 | public.departments | departments_admin_write | ALL | PERMISSIVE | authenticated | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
 | public.departments | departments_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.email_attachments | Users can view attachments of own accounts | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM (email_messages em      JOIN gmail_accounts ga ON ((ga.id = em.gmail_account_id)))   WHERE ((em.id = email_attachments.email_message_id) AND ((ga.user_id = auth.uid()) OR is_admin_or_supervisor(auth.uid())))))` |  |

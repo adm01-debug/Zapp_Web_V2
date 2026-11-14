@@ -93,6 +93,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.ai_conversation_tags | ai_conversation_tags_contact_id_fkey | contact_id | NO ACTION |
+| public.away_message_log | away_message_log_contact_id_fkey | contact_id | CASCADE |
 | public.calls | calls_contact_id_fkey | contact_id | SET NULL |
 | public.campaign_contacts | campaign_contacts_contact_id_fkey | contact_id | CASCADE |
 | public.catalog_send_events | catalog_send_events_contact_id_fkey | contact_id | CASCADE |

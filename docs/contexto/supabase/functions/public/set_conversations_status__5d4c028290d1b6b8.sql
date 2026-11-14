@@ -87,6 +87,11 @@ BEGIN
           outcome := CASE WHEN SQLERRM LIKE '%conversation_waiting_cannot_be_archived%'
                           THEN 'waiting_cannot_be_archived' ELSE 'invalid_transition' END;
         WHEN raise_exception THEN outcome := 'invalid_transition';
+        -- 23505 do gatilho reject_repeated_conversation_closure_without_reopen: só o caso
+        -- legítimo — encerramento gravado DEPOIS da última mudança de estado (não houve
+        -- reabertura desde ele). Reaberta de verdade encerra normalmente (set_conversation_status
+        -- grava o encerramento antes do UPDATE). Desfaz só este id; o lote segue.
+        WHEN unique_violation THEN outcome := 'already_closed';
       END;
     END IF;
     RETURN NEXT;
