@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41853318cdad8f5ad5580d52df4935d14437209e` (2026-11-14T15:58:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3c64a5454ab2269c2db2361adb858aedac009d2c` (2026-11-14T16:31:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -393,25 +393,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 58283 nós · 120665 arestas · 4315 comunidades · grafo do commit `41853318`
-- comunidades maiores: cn (1010), react (886), badge.tsx (671), vitest (556), button.tsx (553), @tanstack/react-query (413), ref_node_fs (350), ref_node_assert (344), errorResponse (327), lazyViews.ts (300), TalkXSuppression.tsx (294), inspect.ts (283)
+- 58289 nós · 120674 arestas · 4268 comunidades · grafo do commit `3c64a545`
+- comunidades maiores: lucide-react (952), react (728), vitest (648), utils.ts (626), ExternalProductManagement.tsx (531), cn (492), DashboardView.tsx (471), useTeamChatPanel.ts (413), @tanstack/react-query (390), ref_node_fs (375), validation.ts (332), inspect.ts (319)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (23)
 - ESTADO.md (15)
-- .github/workflows/ci.yml (13)
-- docs/ci/README.md (12)
+- .github/workflows/ci.yml (12)
+- .github/workflows/db-guard.yml (12)
 - scripts/db-audit/grants-baseline.json (12)
-- .github/workflows/db-guard.yml (11)
+- PENDENCIAS.md (11)
 - RELATORIO_CI.md (11)
 - docs/DB-INVENTORY.md (11)
+- docs/ci/README.md (11)
 - docs/talkx/ESTADOS.md (11)
 - e2e/navegacao-modulos.spec.ts (11)
 - src/integrations/supabase/types.ts (11)
 - supabase/schema-manifest.json (11)
-- PENDENCIAS.md (10)
 - scripts/e2e-isolated/run.mjs (10)
 - docs/contexto/regras/manual/regras.md (9)
 
@@ -475,7 +475,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ESTADO.md` — ESTADO.md — o que está ligado e quem chama (163 linhas)
 - `FEATURE_REGISTRY.md` — FEATURE_REGISTRY.md — registro das views do V2 (89 linhas)
 - `HANDOFF_NEXT_SESSION.md` — HANDOFF — Próxima sessão (Claude Code) (177 linhas)
-- `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (142 linhas)
+- `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (220 linhas)
 - `README.md` — 🚀 ZAPP-WEB (Pronto Talk Suite) (369 linhas)
 - `RELATORIO_CI.md` — RELATÓRIO CI — fix-ci-workflows-hxupgs / fix-ci-workflows-261112-0400 (465 linhas)
 - `SECURITY.md` — 🔒 Política de Segurança — ZAPP-WEB (95 linhas)
@@ -516,6 +516,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-14 `3c64a54` fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)
+- 2026-11-14 `0112270` docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)
 - 2026-11-14 `4185331` chore(pacote): pacote 6 — as 26 PRs abertas integradas num ciclo de CI (#3113)
 - 2026-11-14 `6d42026` chore: contexto agendado de 10 min para 1x/hora (#3094)
 - 2026-11-14 `6423dc2` fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)
@@ -529,8 +531,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `371a7c0` fix(e2e): discador da Telefonia espera e fecha o aviso de SIP antes de digitar (#3079)
 - 2026-11-14 `91c63ff` fix(talkx): Ctrl+K na Ajuda não abre mais a paleta de comandos por cima (#3078)
 - 2026-11-14 `6081024` fix(chunk-reload): F5/navegação não dispara mais uma segunda recarga automática (#3075)
-- 2026-11-14 `4432834` fix(talkx): autosave do rascunho novo não remonta o wizard de campanha (#3073)
-- 2026-11-14 `58f1713` fix(e2e): prontidão de Contatos imune ao aria-hidden do modal de boas-vindas (#3071)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

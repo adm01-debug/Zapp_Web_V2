@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "41853318cdad8f5ad5580d52df4935d14437209e",
+  "sha": "3c64a5454ab2269c2db2361adb858aedac009d2c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-14 18:59 UTC",
+  "generated_at": "2026-11-14 19:33 UTC",
   "files_total": 8454,
   "code_files": 6246,
   "code_lines": 1090382
@@ -397108,10 +397108,28 @@
   }
  },
  "git": {
-  "sha": "41853318cdad8f5ad5580d52df4935d14437209e",
+  "sha": "3c64a5454ab2269c2db2361adb858aedac009d2c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3c64a54",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)",
+    "files": [
+     ".github/workflows/db-guard.yml"
+    ]
+   },
+   {
+    "sha": "0112270",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)",
+    "files": [
+     "PENDENCIAS.md"
+    ]
+   },
    {
     "sha": "4185331",
     "date": "2026-11-14",
@@ -397765,229 +397783,35 @@
     "files": [
      "e2e/tarefas-linha-de-base.spec.ts"
     ]
-   },
-   {
-    "sha": "cb6576b",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "Pacote: 20 PRs aprovadas integradas num único merge (#3035)",
-    "files": [
-     ".env.ci.local.example",
-     ".github/workflows/ci.yml",
-     ".gitignore",
-     "ESTADO.md",
-     "PENDENCIAS.md",
-     "RELATORIO_CI.md",
-     "TESTING_CONVENTION.md",
-     "bun.lock",
-     "docs/audits/edge-functions-authz-coverage.md",
-     "docs/ci/CI_LOCAL.md",
-     "docs/crm-integration/FLAG_CHANGES.md",
-     "docs/design/evidence/sidebar-3-secoes/orfaos.md",
-     "docs/prod-readiness.md",
-     "docs/talkx/ARQUITETURA.md",
-     "docs/talkx/ESTADOS.md",
-     "e2e/navegacao-modulos.spec.ts",
-     "e2e/talkx-visual.spec.ts",
-     "package.json",
-     "scripts/ci/branch-hygiene-runtime.unit.mjs",
-     "scripts/ci/ci-local-integracao.unit.mjs",
-     "scripts/ci/ci-local-lib.mjs",
-     "scripts/ci/ci-local.mjs",
-     "scripts/ci/ci-local.unit.mjs",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/evolution-edge-fixes.unit.mjs",
-     "scripts/eslint/no-secret-compare.js",
-     "scripts/eslint/no-secret-compare.unit.mjs",
-     "scripts/ui-audit/view-container-padding.unit.mjs",
-     "src/components/calls/NewCallPanel.tsx",
-     "src/components/calls/OfferCallButton.tsx",
-     "src/components/calls/__tests__/NewCallPanel.test.tsx",
-     "src/components/catalog/MetaTemplatesDialog.tsx",
-     "src/components/catalog/SendTemplateDialog.tsx",
-     "src/components/catalog/WhatsAppTemplatesManager.tsx",
-     "src/components/catalog/__tests__/SendTemplateDialog.test.tsx",
-     "src/components/catalog/__tests__/WhatsAppTemplatesManager.adminGate.test.tsx",
-     "src/components/catalog/metaTemplatePayload.ts",
-     "src/components/catalog/sendTemplatePayload.ts",
-     "src/components/connections/InstancePresenceTab.tsx",
-     "src/components/connections/InstanceSettingsDialog.tsx",
-     "src/components/connections/__tests__/InstancePresenceTab.test.tsx",
-     "src/components/connections/instancePresenceOptions.ts",
-     "src/components/email/EmailChatInbox.tsx",
-     "src/components/email/EmailThreadList.tsx",
-     "src/components/email/__tests__/EmailThreadList.test.tsx",
-     "src/components/evolution/ConnectionSelect.tsx",
-     "src/components/evolution/__tests__/rotasPendentesUi.test.tsx",
-     "src/components/evolution/evolutionUi.ts",
-     "src/components/gmail/GmailInboxView.tsx",
-     "src/components/gmail/__tests__/GmailInboxView.test.tsx",
-     "src/components/groups/GroupEvolutionDialogs.tsx",
-     "src/components/groups/GroupsView.tsx",
-     "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
-     "src/components/groups/groupEvolutionOptions.ts",
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/ContactDetails.tsx",
-     "src/components/inbox/KnowledgeBaseSearchPanel.tsx",
-     "src/components/inbox/__tests__/ChatPanel.typing-presence.test.tsx",
-     "src/components/inbox/__tests__/KnowledgeBaseSearchPanel.test.tsx",
-     "src/components/inbox/contact-details/AIInsightsWidget.tsx",
-     "src/components/inbox/contact-details/AtendimentoSection.tsx",
-     "src/components/inbox/contact-details/ContactFirstResponseSLA.tsx",
-     "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
-     "src/components/inbox/contact-details/ConversationMemorySection.tsx",
-     "src/components/inbox/contact-details/EvolutionContactProfileSection.tsx",
-     "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
-     "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",
-     "src/components/inbox/contact-details/__tests__/AIInsightsWidget.test.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactDetails.inteligencia.test.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactDetails.restaurados.test.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactFirstResponseSLA.test.tsx",
-     "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx",
-     "src/components/inbox/contact-details/__tests__/ConversationMemorySection.test.tsx",
-     "src/components/inbox/contact-details/__tests__/EvolutionContactProfileSection.test.tsx",
-     "src/components/inbox/contact-details/__tests__/LeadRiskScorePanel.test.tsx",
-     "src/components/inbox/contact-details/sidebar/ContactSidebarSections.tsx",
-     "src/components/inbox/contact-details/sidebar/__tests__/ContactSidebarSections.test.tsx",
-     "src/components/inbox/contact-details/sidebar/__tests__/sidebarSections.test.ts",
-     "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
-     "src/components/inbox/tabs/AiTab.tsx",
-     "src/components/inbox/tabs/__tests__/AiTab.erroAnalise.test.tsx",
-     "src/components/inbox/tabs/__tests__/AiTab.test.tsx",
-     "src/components/integrations/GmailIntegrationCard.tsx",
-     "src/components/integrations/__tests__/GmailIntegrationCard.falha-consulta.test.tsx",
-     "src/components/monitoring/DeviceChatsPanel.tsx",
-     "src/components/monitoring/EvolutionMonitoringDashboard.tsx",
-     "src/components/talkx/TalkXSegments.tsx",
-     "src/components/talkx/TalkXView.tsx",
-     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-     "src/components/talkx/__tests__/talkxRoute.test.ts",
-     "src/components/talkx/report/TalkXCampaignReport.tsx",
-     "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-     "src/components/talkx/talkxRoute.ts",
-     "src/components/team-chat/TeamChatView.tsx",
-     "src/components/team-chat/__tests__/TeamChatView.deeplink-react-query.test.tsx",
-     "src/components/team-chat/__tests__/TeamChatView.deeplink.test.tsx",
-     "src/features/talk-me/TalkMeView.tsx",
-     "src/hooks/__tests__/useEvolutionApi.test.ts",
-     "src/hooks/__tests__/useSipClient.test.ts",
-     "src/hooks/__tests__/useTypingPresence.desmonte.test.tsx",
-     "src/hooks/__tests__/useWhatsAppStatus.test.ts",
-     "src/hooks/auth/useAuthForm.ts",
-     "src/hooks/chat/__tests__/useTeamChatNotifications.nome-e-clique.test.tsx",
-     "src/hooks/chat/useTeamChatNotifications.ts",
-     "src/hooks/chat/useTypingPresence.ts",
-     "src/hooks/communication/useSipClient.ts",
-     "src/hooks/connections/useConnectionOptions.ts",
-     "src/hooks/crm/useContactLeadRisk.ts",
-     "src/hooks/crm/useConversationMemory.ts",
-     "src/hooks/evolution/__tests__/evolutionRouterGuard.ts",
-     "src/hooks/evolution/__tests__/rotas-chamadas-existem.test.ts",
-     "src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts",
-     "src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts",
-     "src/hooks/evolution/useEvolutionApiCore.ts",
-     "src/hooks/evolution/useEvolutionMessaging.ts",
-     "src/hooks/gmail/__tests__/gmailApi.test.ts",
-     "src/hooks/gmail/gmailApi.ts",
-     "src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts",
-     "src/hooks/integrations/__tests__/useGmail.syncEmAndamento.test.tsx",
-     "src/hooks/integrations/__tests__/useKnowledgeBaseSearch.clear.test.tsx",
-     "src/hooks/integrations/useEvolutionApi.ts",
-     "src/hooks/integrations/useEvolutionContactProfile.ts",
-     "src/hooks/integrations/useGmail.ts",
-     "src/hooks/integrations/useKnowledgeBaseSearch.ts",
-     "src/hooks/integrations/useWhatsAppStatus.ts",
-     "src/hooks/integrations/useWhatsAppTemplates.ts",
-     "src/hooks/sla/useContactFirstResponseSLA.ts",
-     "src/hooks/sla/useSLANotifications.ts",
-     "src/hooks/system/__tests__/useSupabaseConnectivity.test.ts",
-     "src/hooks/system/useNavigationHistory.ts",
-     "src/hooks/system/useSupabaseConnectivity.ts",
-     "src/lib/__tests__/talkxCsv.test.ts",
-     "src/lib/__tests__/zod-jitless-global.test.ts",
-     "src/lib/__tests__/zod-jitless.test.ts",
-     "src/lib/calls/__tests__/sipProvisioning.test.ts",
-     "src/lib/calls/sipProvisioning.ts",
-     "src/lib/evolutionNotSupported.ts",
-     "src/lib/talkxCsv.ts",
-     "src/lib/zappSchemas.ts",
-     "src/lib/zod.ts",
-     "src/lib/zodJitless.ts",
-     "src/main.tsx",
-     "src/pages/ForgotPassword.tsx",
-     "src/pages/ResetPassword.tsx",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/evolution-control-authz.test.ts",
-     "supabase/functions/_shared/evolution-control-authz.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/ai-deadline-calculator/index.test.ts",
-     "supabase/functions/ai-lead-temperature/index.test.ts",
-     "supabase/functions/ai-loss-risk/index.test.ts",
-     "supabase/functions/ai-multimodal-analysis/index.test.ts",
-     "supabase/functions/ai-objection-handler/index.test.ts",
-     "supabase/functions/ai-price-anchor/index.test.ts",
-     "supabase/functions/ai-product-recommendation/index.test.ts",
-     "supabase/functions/batch-fetch-avatars/index.test.ts",
-     "supabase/functions/copilot-live/index.test.ts",
-     "supabase/functions/csp-report/index.test.ts",
-     "supabase/functions/evolution-api/index.test.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/functions/get-mapbox-token/index.test.ts",
-     "supabase/functions/gmail-sync/index.ts",
-     "supabase/functions/gmail-sync/reauth-backoff.test.ts",
-     "supabase/functions/voice-agent/index.test.ts"
-    ]
-   },
-   {
-    "sha": "e942c67",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "test(talkx): E2E de reload preserva a aba na URL — cobertura da etapa X052 (#2556)",
-    "files": [
-     "docs/talkx/OPERACAO.md",
-     "e2e/talkx.spec.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    7
+    6
    ],
    [
     "supabase/deployment-manifest.json",
-    7
-   ],
-   [
-    "supabase/functions/evolution-api/index.ts",
-    5
+    6
    ],
    [
     "docs/contexto/regras/manual/regras.md",
     4
    ],
    [
-    "docs/prod-readiness.md",
+    "supabase/functions/evolution-api/index.ts",
     4
+   ],
+   [
+    ".github/workflows/db-guard.yml",
+    3
+   ],
+   [
+    "docs/prod-readiness.md",
+    3
    ],
    [
     "docs/talkx/ESTADOS.md",
-    4
-   ],
-   [
-    "src/components/inbox/ChatPanel.tsx",
-    3
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
-    3
-   ],
-   [
-    "src/components/talkx/TalkXView.tsx",
-    3
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     3
    ],
    [
@@ -397995,39 +397819,51 @@
     3
    ],
    [
-    "docs/audits/edge-functions-authz-coverage.md",
-    3
-   ],
-   [
-    "src/hooks/__tests__/useWhatsAppStatus.test.ts",
-    3
-   ],
-   [
-    "src/hooks/integrations/useWhatsAppStatus.ts",
-    3
-   ],
-   [
-    "supabase/functions/_shared/evolution-control-authz.ts",
-    3
-   ],
-   [
-    "src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts",
-    3
-   ],
-   [
-    "src/hooks/evolution/useEvolutionApiCore.ts",
-    3
-   ],
-   [
-    "src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts",
-    3
-   ],
-   [
-    ".github/workflows/db-guard.yml",
+    "PENDENCIAS.md",
     2
    ],
    [
-    "PENDENCIAS.md",
+    "src/components/inbox/ChatPanel.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/chat/MessageHoverToolbar.tsx",
+    2
+   ],
+   [
+    "src/components/multiplix/MultiplixMonitor.tsx",
+    2
+   ],
+   [
+    "src/components/multiplix/__tests__/MultiplixMonitor.confirm.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    2
+   ],
+   [
+    "src/components/talkx/TalkXView.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/connection-health-check/index.ts",
+    2
+   ],
+   [
+    "src/components/inbox/VirtualizedRealtimeList.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/chat/ChatPanelHeader.tsx",
     2
    ]
   ]

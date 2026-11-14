@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41853318cdad8f5ad5580d52df4935d14437209e",
+  "commit": "3c64a5454ab2269c2db2361adb858aedac009d2c",
   "branch": "main",
-  "data_commit": "2026-11-14T15:58:33-03:00",
+  "data_commit": "2026-11-14T16:31:58-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c64a54",
+    "data": "2026-11-14",
+    "assunto": "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)"
+   },
+   {
+    "sha": "0112270",
+    "data": "2026-11-14",
+    "assunto": "docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)"
+   },
    {
     "sha": "4185331",
     "data": "2026-11-14",
@@ -121,16 +131,6 @@
     "sha": "a97aeac",
     "data": "2026-11-13",
     "assunto": "chore(db-audit): regenera baselines de storage.buckets e cron.job (#3053)"
-   },
-   {
-    "sha": "f32855d",
-    "data": "2026-11-13",
-    "assunto": "chore: pacote 2 — login sem 401, linha SIP, Gmail sem 409, Team Chat ?cid=, Talk X e PD79 (#3046)"
-   },
-   {
-    "sha": "098a648",
-    "data": "2026-11-13",
-    "assunto": "fix(evolution-api): connect da go nunca mais devolve 500 e busca a credencial da instância sozinho (#3045)"
    }
   ],
   "arquivos_mudados_7d": 864,
@@ -207,10 +207,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 12
    },
    {
@@ -218,7 +218,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 11
    },
    {
@@ -227,6 +227,10 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/ci/README.md",
     "mudancas": 11
    },
    {
@@ -244,10 +248,6 @@
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 10
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "CLAUDE.md",
+    "arquivo": "scripts/edge-deploy/health-check.mjs",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
+    "arquivo": "scripts/regras_negocio/generate.py",
     "mudancas": 7
    }
   ],
