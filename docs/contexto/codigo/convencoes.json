@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: contexto agendado de 10 min para 1x/hora (#3094)",
    "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)",
    "fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)",
    "fix(inbox): esconde Arquivar em conversa já arquivada (#3084)",
-   "fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)",
-   "fix(db-audit): teste do enum special_agent não morre por broken pipe do grep | head (#3086)"
+   "fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

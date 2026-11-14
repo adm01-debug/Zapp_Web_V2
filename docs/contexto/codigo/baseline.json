@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6423dc237eda64857903f904399de8d3a6f6893f",
+  "commit": "6d420265e840e5766cedc8d4d038472267e04153",
   "branch": "main",
-  "data_commit": "2026-11-14T13:28:18-03:00",
+  "data_commit": "2026-11-14T17:41:08Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d42026",
+    "data": "2026-11-14",
+    "assunto": "chore: contexto agendado de 10 min para 1x/hora (#3094)"
+   },
    {
     "sha": "6423dc2",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "a49ef4a",
     "data": "2026-11-13",
     "assunto": "feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051) (#2555)"
-   },
-   {
-    "sha": "19104e8",
-    "data": "2026-11-13",
-    "assunto": "feat(multiplix): retomar disparo pausado em um clique (#3043)"
    }
   ],
-  "arquivos_mudados_7d": 790,
+  "arquivos_mudados_7d": 788,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
