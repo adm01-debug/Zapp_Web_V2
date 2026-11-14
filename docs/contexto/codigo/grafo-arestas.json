@@ -68,9 +68,6 @@
   "scripts/ci/check-workflow-pins-resolvem.mjs": [
    "scripts/lib/seguranca-processo.mjs"
   ],
-  "scripts/ci/fila-merge.mjs": [
-   "scripts/lib/seguranca-processo.mjs"
-  ],
   "scripts/ci/lint-ratchet.mjs": [
    "scripts/lib/seguranca-processo.mjs"
   ],
@@ -421,6 +418,7 @@
   "src/components/admin/AdminUsersTable.tsx": [
    "src/components/admin/ForceLogoutButton.tsx",
    "src/components/admin/useAdminData.ts",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1668,6 +1666,7 @@
    "src/components/contacts/ContactToolbar.tsx",
    "src/components/contacts/ContactTypeTabs.tsx",
    "src/components/contacts/contactPermissions.ts",
+   "src/components/contacts/resolveMergeContacts.ts",
    "src/components/contacts/useContactsViewState.ts",
    "src/components/ui/scroll-to-top.tsx",
    "src/contexts/LayoutScrollContext.tsx",
@@ -1703,6 +1702,9 @@
   ],
   "src/components/contacts/contactsMotion.ts": [
    "src/lib/motion.ts"
+  ],
+  "src/components/contacts/resolveMergeContacts.ts": [
+   "src/services/contact.service.ts"
   ],
   "src/components/contacts/useContactFormValidation.ts": [
    "src/integrations/supabase/client.ts"
@@ -1964,7 +1966,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/fetchAllRows.ts"
   ],
   "src/components/dashboard/AgentPerformancePanel.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
@@ -3952,6 +3955,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
    "src/hooks/auth/useAuth.tsx",
+   "src/hooks/chat/typingPresenceStore.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -5179,6 +5183,8 @@
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/integrations/multiplixActionErrors.ts",
+   "src/hooks/integrations/multiplixResume.ts",
    "src/hooks/integrations/useMultiplixDispatches.ts",
    "src/hooks/integrations/useMultiplixReplies.ts",
    "src/integrations/supabase/client.ts"
@@ -5614,13 +5620,15 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/fetchAllRows.ts"
   ],
   "src/components/reports/DemandForecast.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/chart-theme.ts",
+   "src/lib/fetchAllRows.ts",
    "src/lib/secureRandom.ts"
   ],
   "src/components/reports/PeriodComparison.tsx": [
@@ -8411,6 +8419,7 @@
    "src/utils/notificationSounds.ts"
   ],
   "src/hooks/chat/useTypingPresence.ts": [
+   "src/hooks/chat/typingPresenceStore.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -9052,6 +9061,9 @@
    "src/hooks/integrations/useWhatsAppStatus.ts",
    "src/hooks/integrations/useWhatsAppTemplates.ts"
   ],
+  "src/hooks/integrations/multiplixActionErrors.ts": [
+   "src/lib/invokeEdge.ts"
+  ],
   "src/hooks/integrations/useBitrixApi.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
@@ -9170,6 +9182,7 @@
    "src/lib/multiplix-eligibility.ts"
   ],
   "src/hooks/integrations/useMultiplixDispatches.ts": [
+   "src/hooks/integrations/multiplixActionErrors.ts",
    "src/hooks/integrations/useMultiplixAudience.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/invokeEdge.ts"
@@ -10481,6 +10494,7 @@
    "src/lib/supabaseHelpers.ts"
   ],
   "src/pages/admin/useRolesPageState.ts": [
+   "src/components/admin/useAdminData.ts",
    "src/integrations/supabase/client.ts",
    "src/pages/admin/loadRolesWithProfiles.ts"
   ],
@@ -11198,6 +11212,7 @@
   ],
   "supabase/functions/copilot-live/index.ts": [
    "supabase/functions/_shared/ai-generate.ts",
+   "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/cors-origins.ts"
   ],
   "supabase/functions/create-user/index.ts": [

@@ -13,7 +13,7 @@
   ],
   "hooks": [
    "src/hooks (419)",
-   "src/components (73)",
+   "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
@@ -22,16 +22,16 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2002)",
-   "outro (234)",
-   "co-localizado (*.test) (183)"
+   "co-localizado (__tests__) (2020)",
+   "outro (232)",
+   "co-localizado (*.test) (187)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (287)",
-   "scripts/ci (42)",
-   "scripts/e2e-isolated (41)"
+   "scripts/db-audit (290)",
+   "scripts/e2e-isolated (41)",
+   "scripts/ci (40)"
   ],
   "docs": [
    "docs (32)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(pacote): pacote 6 — as 26 PRs abertas integradas num ciclo de CI (#3113)",
    "chore: contexto agendado de 10 min para 1x/hora (#3094)",
    "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)",
    "fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)",
-   "fix(inbox): esconde Arquivar em conversa já arquivada (#3084)",
-   "fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)"
+   "fix(inbox): esconde Arquivar em conversa já arquivada (#3084)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

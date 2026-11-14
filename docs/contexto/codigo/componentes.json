@@ -251,7 +251,7 @@
     "AdminUsersTable"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 169,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -789,7 +789,7 @@
     "AutomationCard"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 89,
    "dominio": "components/automations",
    "hooks_locais": [
     "useReducedMotion"
@@ -1638,7 +1638,7 @@
     "ChatbotFlowEditor"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 213,
    "dominio": "components/chatbot",
    "hooks_locais": [],
    "tabelas": [],
@@ -1684,7 +1684,7 @@
     "EditNodeDialog"
    ],
    "export_default": null,
-   "linhas": 191,
+   "linhas": 197,
    "dominio": "components/chatbot",
    "hooks_locais": [],
    "tabelas": [],
@@ -2426,7 +2426,7 @@
     "ContactsView"
    ],
    "export_default": null,
-   "linhas": 273,
+   "linhas": 282,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useCRMAdminAccess",
@@ -2435,6 +2435,7 @@
     "useContactsViewState",
     "useExternalContact360Batch",
     "useLayoutScroll",
+    "useResolvedMergeContacts",
     "useUserRole"
    ],
    "tabelas": [],
@@ -3005,7 +3006,7 @@
     "ActivityHeatmap"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 301,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [
@@ -3734,7 +3735,7 @@
     "SatisfactionMetrics"
    ],
    "export_default": null,
-   "linhas": 281,
+   "linhas": 283,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useNPSSurveys",
@@ -5079,7 +5080,7 @@
     "ChatSearchBar"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 102,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatSearch"
@@ -5109,7 +5110,7 @@
     "ChatSearchResultsList"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 168,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useReducedMotion"
@@ -5366,7 +5367,7 @@
     "MessageHoverToolbar"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 246,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useEvolutionApi"
@@ -5736,7 +5737,7 @@
     "ViewersIndicator"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 162,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",
@@ -9053,7 +9054,7 @@
     "MultiplixMonitor"
    ],
    "export_default": null,
-   "linhas": 586,
+   "linhas": 610,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useConfirmMultiplixDispatch",
@@ -9074,7 +9075,7 @@
     "MultiplixView"
    ],
    "export_default": "MultiplixView",
-   "linhas": 949,
+   "linhas": 957,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useCreateMultiplixDispatch",
@@ -9769,7 +9770,7 @@
     "ConversationHeatmap"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 160,
    "dominio": "components/reports",
    "hooks_locais": [],
    "tabelas": [
@@ -9785,7 +9786,7 @@
     "DemandForecast"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 144,
    "dominio": "components/reports",
    "hooks_locais": [],
    "tabelas": [
@@ -11473,7 +11474,7 @@
     "TalkXCampaignScheduled"
    ],
    "export_default": null,
-   "linhas": 737,
+   "linhas": 840,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkX",
@@ -11855,7 +11856,7 @@
     "TalkXLimitsDialogProps"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 136,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
@@ -13219,7 +13220,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {

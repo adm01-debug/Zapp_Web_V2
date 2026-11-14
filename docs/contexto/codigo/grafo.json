@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2327,
- "arestas": 8103,
+ "nos": 2329,
+ "arestas": 8116,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/types/chat.ts",
-   "importado_por": 126
+   "importado_por": 127
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
@@ -82,14 +82,14 @@
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 55
-  },
-  {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 55
+   "importado_por": 56
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 56
+  },
+  {
+   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 55
   },
   {

@@ -68,6 +68,7 @@
   "supabase/functions/_shared/__tests__/evolution-webhook-inbound-ingest.test.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-messages.chatbot-l1.test.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts",
   "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts",
   "supabase/functions/_shared/__tests__/fake-evolution.test.ts",
   "supabase/functions/_shared/__tests__/fake-evolution.ts",
@@ -99,6 +100,7 @@
   "supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts",
   "supabase/functions/_shared/__tests__/talkx-webhook-receipts.test.ts",
   "supabase/functions/_shared/__tests__/talkx-webhook-reply.test.ts",
+  "supabase/functions/_shared/__tests__/validation-error-response-security-headers.test.ts",
   "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts",
   "supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts",
   "supabase/functions/_shared/__tests__/webhook-auth-shadow.test.ts",
@@ -252,12 +254,13 @@
    "nome": "ai-churn-analysis",
    "entrada": "supabase/functions/ai-churn-analysis/index.ts",
    "arquivos": 2,
-   "linhas": 272,
+   "linhas": 288,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
     "contacts",
-    "messages"
+    "messages",
+    "profiles"
    ],
    "rpcs": [],
    "env": [],
@@ -276,17 +279,18 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "ai-classify-tickets",
    "entrada": "supabase/functions/ai-classify-tickets/index.ts",
    "arquivos": 1,
-   "linhas": 131,
+   "linhas": 148,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
-    "ai_conversation_tags"
+    "ai_conversation_tags",
+    "profiles"
    ],
    "rpcs": [],
    "env": [],
@@ -305,7 +309,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "ai-conversation-analysis",
@@ -808,12 +812,13 @@
    "nome": "approve-password-reset",
    "entrada": "supabase/functions/approve-password-reset/index.ts",
    "arquivos": 1,
-   "linhas": 280,
+   "linhas": 299,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
     "audit_logs",
-    "password_reset_requests"
+    "password_reset_requests",
+    "profiles"
    ],
    "rpcs": [
     "is_admin"
@@ -1234,7 +1239,7 @@
    "nome": "copilot-live",
    "entrada": "supabase/functions/copilot-live/index.ts",
    "arquivos": 1,
-   "linhas": 296,
+   "linhas": 303,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1255,6 +1260,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-generate.ts",
+    "ai-guards.ts",
     "cors-origins.ts"
    ],
    "chamada_pelo_front": [],
@@ -1678,7 +1684,7 @@
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
-   "linhas": 1515,
+   "linhas": 1540,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1728,7 +1734,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "evolution-sync",
@@ -2116,7 +2122,7 @@
    "nome": "gmail-webhook",
    "entrada": "supabase/functions/gmail-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 305,
+   "linhas": 346,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2150,7 +2156,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "health",
@@ -2399,7 +2405,7 @@
    "nome": "multiplix-send",
    "entrada": "supabase/functions/multiplix-send/index.ts",
    "arquivos": 1,
-   "linhas": 1216,
+   "linhas": 1229,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d420265e840e5766cedc8d4d038472267e04153",
+  "commit": "41853318cdad8f5ad5580d52df4935d14437209e",
   "branch": "main",
-  "data_commit": "2026-11-14T17:41:08Z",
+  "data_commit": "2026-11-14T15:58:33-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4185331",
+    "data": "2026-11-14",
+    "assunto": "chore(pacote): pacote 6 — as 26 PRs abertas integradas num ciclo de CI (#3113)"
+   },
    {
     "sha": "6d42026",
     "data": "2026-11-14",
@@ -126,18 +131,13 @@
     "sha": "098a648",
     "data": "2026-11-13",
     "assunto": "fix(evolution-api): connect da go nunca mais devolve 500 e busca a credencial da instância sozinho (#3045)"
-   },
-   {
-    "sha": "a49ef4a",
-    "data": "2026-11-13",
-    "assunto": "feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051) (#2555)"
    }
   ],
-  "arquivos_mudados_7d": 788,
+  "arquivos_mudados_7d": 864,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
-    "mudancas": 696
+    "mudancas": 700
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 301
+    "mudancas": 306
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 226
+    "mudancas": 230
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -157,15 +157,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 134
+    "mudancas": 139
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 126
+    "mudancas": 130
    },
    {
     "pasta": "src/components/ui",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "src/hooks/chat",
-    "mudancas": 114
+    "mudancas": 117
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 107
+    "mudancas": 110
    },
    {
     "pasta": "src/components/tasks",
@@ -193,25 +193,33 @@
    },
    {
     "pasta": "src/components/settings",
-    "mudancas": 95
+    "mudancas": 94
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "RELATORIO_CI.md",
@@ -219,10 +227,6 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/ci/README.md",
     "mudancas": 11
    },
    {
@@ -242,7 +246,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 10
    },
    {
@@ -250,7 +254,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "docs/contexto/regras/manual/regras.md",
     "mudancas": 9
    },
    {
@@ -266,11 +270,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/contexto/regras/manual/regras.md",
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
     "mudancas": 8
    },
    {
@@ -290,11 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/edge-deploy/health-check.mjs",
+    "arquivo": "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
     "mudancas": 7
    }
   ],
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8583,
-  "arquivos_codigo": 4917,
-  "linhas_codigo": 913027,
+  "arquivos_total": 8612,
+  "arquivos_codigo": 4939,
+  "linhas_codigo": 916325,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
   "componentes": 916,
-  "hooks": 501,
+  "hooks": 502,
   "edge_functions": 92,
-  "tabelas": 218,
-  "migrations": 1129,
+  "tabelas": 219,
+  "migrations": 1135,
   "cron_jobs": 27,
-  "testes": 2681,
-  "workflows": 22,
-  "scripts": 429,
+  "testes": 2701,
+  "workflows": 20,
+  "scripts": 430,
   "docs_md": 1120
  },
  "por_pasta": {
@@ -607,8 +607,8 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 219,
-   "linhas": 48767
+   "arquivos": 215,
+   "linhas": 48011
   },
   "scripts/db-audit": {
    "arquivos": 81,
@@ -699,8 +699,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2226,
-   "linhas": 378427
+   "arquivos": 2239,
+   "linhas": 380292
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1003,
-   "linhas": 163876
+   "arquivos": 1009,
+   "linhas": 164594
   },
   "src/i18n": {
    "arquivos": 2,
@@ -732,15 +732,15 @@
   },
   "src/lib": {
    "arquivos": 293,
-   "linhas": 39794
+   "linhas": 39888
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 73,
-   "linhas": 11211
+   "arquivos": 74,
+   "linhas": 11335
   },
   "src/providers": {
    "arquivos": 10,
@@ -756,7 +756,7 @@
   },
   "src/services": {
    "arquivos": 38,
-   "linhas": 5866
+   "linhas": 5876
   },
   "src/styles": {
    "arquivos": 10,
@@ -775,8 +775,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 409,
-   "linhas": 124140
+   "arquivos": 415,
+   "linhas": 125383
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -814,7 +814,7 @@
   },
   {
    "arquivo": "supabase/functions/evolution-api/index.ts",
-   "linhas": 1515
+   "linhas": 1540
   },
   {
    "arquivo": "scripts/ci/ci-local.mjs",
@@ -837,12 +837,12 @@
    "linhas": 1298
   },
   {
-   "arquivo": "src/components/catalog/ExternalProductManagement.tsx",
-   "linhas": 1228
+   "arquivo": "supabase/functions/multiplix-send/index.ts",
+   "linhas": 1229
   },
   {
-   "arquivo": "supabase/functions/multiplix-send/index.ts",
-   "linhas": 1216
+   "arquivo": "src/components/catalog/ExternalProductManagement.tsx",
+   "linhas": 1228
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
@@ -893,20 +893,20 @@
    "linhas": 975
   },
   {
-   "arquivo": "src/features/talk-me/TalkMeView.tsx",
-   "linhas": 955
+   "arquivo": "src/components/multiplix/MultiplixView.tsx",
+   "linhas": 957
   },
   {
-   "arquivo": "supabase/functions/ai-proxy/index.ts",
-   "linhas": 953
+   "arquivo": "src/features/talk-me/TalkMeView.tsx",
+   "linhas": 955
   }
  ],
  "qualidade": {
-  "any": 374,
-  "console_log": 419,
+  "any": 387,
+  "console_log": 418,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 51,
+  "todos": 52,
   "arquivos_acima_500_linhas": 104
  },
  "todos": [
@@ -981,6 +981,12 @@
    "linha": 121,
    "tipo": "TODO",
    "texto": "tipo que declara a chave `message`"
+  },
+  {
+   "arquivo": "src/components/chatbot/__tests__/ChatbotFlowEditor.duplicateStart.test.tsx",
+   "linha": 7,
+   "tipo": "TODO",
+   "texto": "nó do tipo `start`, mas nada no editor impede criar um segundo nó"
   },
   {
    "arquivo": "src/components/contacts/ContactActivityTimeline.tsx",
@@ -1140,7 +1146,7 @@
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.test.ts",
-   "linha": 2035,
+   "linha": 2089,
    "tipo": "TODO",
    "texto": "erro do provedor em retry:"
   },
@@ -1297,9 +1303,7 @@
    "multiplix_list_ufs",
    "multiplix_resolve_recipients",
    "multiplix_search_audience",
-   "record_away_message",
    "record_incoming_call_event",
-   "should_send_away_message",
    "sync_interaction_from_zapp",
    "zapp_catalog_stats"
   ],

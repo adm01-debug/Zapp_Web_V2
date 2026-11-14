@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 501,
+ "total": 502,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -89,7 +89,7 @@
    "hooks_exportados": [
     "useAdminData"
    ],
-   "linhas": 522,
+   "linhas": 533,
    "dominio": "components/admin",
    "tabelas": [
     "audit_logs",
@@ -106,12 +106,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/admin/AdminUsersTable.tsx",
-    "src/components/admin/AdminView.tsx"
+    "src/components/admin/AdminView.tsx",
+    "src/pages/admin/useRolesPageState.ts"
    ],
-   "coberto_por_testes": 13
+   "coberto_por_testes": 15
   },
   {
    "arquivo": "src/components/admin/useTarefasAgendadas.ts",
@@ -159,7 +160,7 @@
     "src/components/automations/AutomationEditorDialog.tsx",
     "src/components/automations/AutomationsManager.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/components/catalog/catalogShared.tsx",
@@ -272,6 +273,27 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/components/contacts/resolveMergeContacts.ts",
+   "hooks_exportados": [
+    "useResolvedMergeContacts"
+   ],
+   "linhas": 63,
+   "dominio": "components/contacts",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contacts/ContactsView.tsx"
+   ],
    "coberto_por_testes": 1
   },
   {
@@ -631,7 +653,7 @@
    "hooks_exportados": [
     "useConversationViewers"
    ],
-   "linhas": 143,
+   "linhas": 162,
    "dominio": "components/inbox",
    "tabelas": [
     "profiles"
@@ -650,7 +672,7 @@
    "usado_por_arquivos": [
     "src/components/inbox/RealtimeCollaboration.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/components/inbox/interactive-builder/useInteractiveMessage.ts",
@@ -2783,7 +2805,7 @@
     "src/components/nps/NPSDashboard.tsx",
     "src/hooks/business/index.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/business/useQueueAnalytics.ts",
@@ -4254,7 +4276,7 @@
    "hooks_exportados": [
     "useTypingPresence"
    ],
-   "linhas": 313,
+   "linhas": 322,
    "dominio": "hooks/chat",
    "tabelas": [],
    "rpcs": [],
@@ -4271,7 +4293,7 @@
     "src/components/inbox/ChatPanel.tsx",
     "src/hooks/chat/index.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/chat/useWhisperCount.ts",
@@ -7268,7 +7290,7 @@
    "hooks_exportados": [
     "useLeaderboard"
    ],
-   "linhas": 168,
+   "linhas": 177,
    "dominio": "hooks/gamification",
    "tabelas": [
     "agent_achievements"
@@ -8003,7 +8025,7 @@
     "src/components/chatbot/chatbotNodeConfig.ts",
     "src/hooks/integrations/index.ts"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/integrations/useCustomEmojis.ts",
@@ -8480,7 +8502,7 @@
     "useMultiplixEstimate",
     "useMultiplixRecipients"
    ],
-   "linhas": 901,
+   "linhas": 945,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -12660,13 +12682,14 @@
    "hooks_exportados": [
     "useRolesPageState"
    ],
-   "linhas": 114,
+   "linhas": 121,
    "dominio": "pages/admin",
    "tabelas": [
-    "profiles",
-    "user_roles"
+    "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "admin_set_role"
+   ],
    "edges": [],
    "hooks_internos": [
     "useEffect",
@@ -12678,7 +12701,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/RolesPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/providers/CallSessionProvider.tsx",

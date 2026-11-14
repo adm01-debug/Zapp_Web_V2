@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1129,
+ "migrations": 1135,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -16,7 +16,7 @@
   "supabase/migrations/_foreign/seed-talkx-connection.sql"
  ],
  "avisos": [
-  "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "57 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -422,6 +422,7 @@
   "reap_ai_jobs",
   "reassign_absent_agents",
   "reassign_overloaded_agents",
+  "record_away_message",
   "record_failed_login",
   "record_multiplix_item_delivered",
   "record_multiplix_item_sent",
@@ -503,6 +504,7 @@
   "set_team_member_pref",
   "set_team_member_role",
   "set_voip_profile_credentials",
+  "should_send_away_message",
   "skill_based_assign",
   "snapshot_talkx_campaign_audience",
   "stamp_message_transcribed_at",
@@ -4480,6 +4482,57 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "away_message_log": {
+   "colunas": {
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "sent_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "whatsapp_connection_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "whatsapp_connections"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_away_message_log_contato_conexao_sent_at",
+     "colunas": "contact_id, whatsapp_connection_id, sent_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "contact_id->contacts",
+    "whatsapp_connection_id->whatsapp_connections"
+   ],
+   "criada_em": "20261113170200_away_message_rpcs.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "away_messages": {
    "colunas": {
@@ -11986,7 +12039,7 @@
      "tipo": "permissive"
     },
     {
-     "nome": "dept_invites_select_authenticated",
+     "nome": "dept_invites_select_admin",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -20003,6 +20056,9 @@
     "_shared",
     "actions",
     "ai-auto-tag",
+    "ai-churn-analysis",
+    "ai-classify-tickets",
+    "approve-password-reset",
     "auth-login",
     "connection-health-check",
     "copilot-live",
@@ -29349,7 +29405,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "ai-auto-tag",
     "connection-health-check",
@@ -31692,7 +31748,7 @@
   {
    "nome": "admin_set_role",
    "definida": false,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "ai_budget_reconcile",
@@ -32291,7 +32347,7 @@
   },
   {
    "nome": "record_away_message",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -32486,7 +32542,7 @@
   },
   {
    "nome": "should_send_away_message",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {

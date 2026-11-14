@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 429,
+ "total": 430,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -299,21 +299,6 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/ci/fila-merge.mjs",
-   "descricao": "Fila de merge serial (substitui a fila nativa, indisponível em conta `User`). Problema medido em 15/10/2026: com `strict=true`, cada merge na `main` deixava",
-   "linhas": 205,
-   "env": [
-    "GITHUB_OUTPUT",
-    "GITHUB_REPOSITORY",
-    "GITHUB_STEP_SUMMARY"
-   ],
-   "npm_scripts": [],
-   "workflows": [
-    "auto-update-pr-branch.yml"
-   ],
-   "orfao": false
-  },
-  {
    "arquivo": "scripts/ci/gerar-matriz-edge-tabela.mjs",
    "descricao": "Inventário 23: matriz edge function x tabela. Escaneia supabase/functions/<funcao>/**/*.ts (sem testes, sem _shared) e anota cada tabela citada em `.from('tabela')`.",
    "linhas": 87,
@@ -492,20 +477,6 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
-   "descricao": "* V043-V065 — Remove vars perigosas/mortas do Vercel.",
-   "linhas": 186,
-   "env": [
-    "DRY_RUN",
-    "VERCEL_TOKEN"
-   ],
-   "npm_scripts": [],
-   "workflows": [
-    "vercel-env-cleanup.yml"
-   ],
    "orfao": false
   },
   {
@@ -1211,6 +1182,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/department-invites-select-admin-only.test.sh",
+   "descricao": "QA (varredura 2026-11-14) — supabase/migrations/20260927520000_add_department_rls_policies.sql:1 criou dept_invites_select_authenticated em public.department_invites com USING(true) para",
+   "linhas": 180,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/department-whatsapp-mode-rpc.test.sh",
    "descricao": "QA5-09 (cartao t_ed6b41cc): a tela de WhatsApp do departamento chamava, do NAVEGADOR, a RPC get_department_whatsapp_credentials — service_role-only no",
    "linhas": 340,
@@ -1258,7 +1238,9 @@
    "linhas": 164,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1289,9 +1271,7 @@
    "linhas": 333,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1521,7 +1501,9 @@
    "linhas": 131,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1530,9 +1512,7 @@
    "linhas": 133,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1607,7 +1587,9 @@
    "linhas": 358,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1655,14 +1637,32 @@
    "orfao": false
   },
   {
-   "arquivo": "scripts/db-audit/message-attempts-log.test.sh",
-   "descricao": "Prova de permissao e contrato do log de tentativas de envio (message_attempts). Postgres descartavel: aplica as migrations REAIS (helpers canonicos de visibilidade,",
-   "linhas": 421,
+   "arquivo": "scripts/db-audit/merge-brinde-state-execute-grant.test.sh",
+   "descricao": "QA-sweep: prova, num Postgres descartavel, que merge_brinde_state (SECURITY DEFINER, 20261031110000_copilot_live_helpers.sql) fica executavel pela role `authenticated` mesmo",
+   "linhas": 104,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/merge-contacts-phone-secundario.test.sh",
+   "descricao": "QA-sweep (BUG HIGH): prova, num PostgreSQL descartavel, que public.merge_contacts_atomic trava com 23505 (unique_violation) quando o",
+   "linhas": 157,
    "env": [],
    "npm_scripts": [],
    "workflows": [
     "db-guard.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/message-attempts-log.test.sh",
+   "descricao": "Prova de permissao e contrato do log de tentativas de envio (message_attempts). Postgres descartavel: aplica as migrations REAIS (helpers canonicos de visibilidade,",
+   "linhas": 421,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1693,7 +1693,9 @@
    "linhas": 277,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1702,9 +1704,7 @@
    "linhas": 372,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1749,7 +1749,9 @@
    "linhas": 278,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1921,9 +1923,7 @@
    "linhas": 128,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2075,7 +2075,9 @@
    "linhas": 328,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2104,9 +2106,7 @@
    "linhas": 191,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2367,7 +2367,9 @@
    "linhas": 269,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2497,9 +2499,7 @@
    "linhas": 342,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2530,7 +2530,9 @@
    "linhas": 477,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2539,9 +2541,7 @@
    "linhas": 367,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2572,7 +2572,9 @@
    "linhas": 261,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2592,9 +2594,7 @@
    "linhas": 149,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2625,7 +2625,9 @@
    "linhas": 619,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2667,9 +2669,7 @@
    "linhas": 133,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2854,7 +2854,9 @@
    "linhas": 385,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2907,9 +2909,7 @@
    "linhas": 385,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2918,7 +2918,9 @@
    "linhas": 590,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -2927,9 +2929,7 @@
    "linhas": 430,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3024,7 +3024,9 @@
    "linhas": 650,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -3295,9 +3297,7 @@
    "linhas": 153,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3306,7 +3306,9 @@
    "linhas": 238,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -3315,9 +3317,7 @@
    "linhas": 267,
    "env": [],
    "npm_scripts": [],
-   "workflows": [
-    "db-guard.yml"
-   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -3622,7 +3622,9 @@
    "linhas": 186,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {

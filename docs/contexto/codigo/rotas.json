@@ -390,6 +390,7 @@
     "useRemoveDepartmentMember",
     "useRenameConversation",
     "useReportsData",
+    "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRovingTabindex",
     "useSLACalculation",
@@ -851,6 +852,7 @@
     "useRemoveDepartmentMember",
     "useRenameConversation",
     "useReportsData",
+    "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRovingTabindex",
     "useSLACalculation",
@@ -1313,7 +1315,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 1485
+   "arquivos_puxados": 1489
   },
   {
    "protegida": false,
@@ -1552,6 +1554,7 @@
    "definida_em": "src/routes/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAdminData",
     "useAppBootstrap",
     "useAuth",
     "useCallback",
@@ -1579,6 +1582,7 @@
     "useUserRole"
    ],
    "hooks_locais": [
+    "useAdminData",
     "useAppBootstrap",
     "useAuth",
     "useMessageUpdateBatcher",
@@ -1597,6 +1601,8 @@
    ],
    "tabelas": [
     "agent_visibility_grants",
+    "audit_logs",
+    "avatars",
     "contacts",
     "messages",
     "permissions",
@@ -1606,6 +1612,7 @@
     "user_settings"
    ],
    "rpcs": [
+    "admin_set_role",
     "app_bootstrap",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -1626,7 +1633,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 67
   },
   {
    "protegida": false,
@@ -2162,7 +2169,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 404
+   "arquivos_puxados": 405
   },
   {
    "protegida": false,
@@ -3878,6 +3885,7 @@
     "useReducedMotion",
     "useReducer",
     "useRef",
+    "useResolvedMergeContacts",
     "useSendToContact",
     "useState",
     "useSyncExternalStore",
@@ -3935,6 +3943,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedMergeContacts",
     "useSendToContact",
     "useTalkXMediaUrl",
     "useTeamAlertsPreference",
@@ -4016,7 +4025,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 217
+   "arquivos_puxados": 218
   },
   {
    "id": "crm360",
@@ -5388,7 +5397,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 633
+   "arquivos_puxados": 634
   },
   {
    "id": "integrations",
@@ -5683,7 +5692,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 66
   },
   {
    "id": "nps",
@@ -6154,7 +6163,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 438
+   "arquivos_puxados": 439
   },
   {
    "id": "omnichannel",

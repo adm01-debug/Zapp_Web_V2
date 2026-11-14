@@ -291,8 +291,8 @@
   {
    "modulo": "components/admin",
    "arquivos": 25,
-   "testes": 37,
-   "linhas": 5140,
+   "testes": 39,
+   "linhas": 5185,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -810,8 +810,8 @@
   {
    "modulo": "components/automations",
    "arquivos": 5,
-   "testes": 3,
-   "linhas": 672,
+   "testes": 4,
+   "linhas": 684,
    "itens_menu": [
     "Automações"
    ],
@@ -1191,8 +1191,8 @@
   {
    "modulo": "components/chatbot",
    "arquivos": 6,
-   "testes": 7,
-   "linhas": 1059,
+   "testes": 9,
+   "linhas": 1085,
    "itens_menu": [
     "Chatbot"
    ],
@@ -1489,9 +1489,9 @@
   },
   {
    "modulo": "components/contacts",
-   "arquivos": 48,
-   "testes": 52,
-   "linhas": 8869,
+   "arquivos": 49,
+   "testes": 53,
+   "linhas": 8941,
    "itens_menu": [
     "Contatos"
    ],
@@ -1548,6 +1548,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useResolvedMergeContacts",
     "useSendToContact",
     "useTalkXMediaUrl",
     "useTeamAlertsPreference",
@@ -1556,6 +1557,7 @@
    ],
    "hooks_definidos": [
     "useContactsMotion",
+    "useResolvedMergeContacts",
     "useContactFormValidation",
     "useContactsCRUD",
     "useContactsViewState"
@@ -1932,8 +1934,8 @@
   {
    "modulo": "components/dashboard",
    "arquivos": 73,
-   "testes": 47,
-   "linhas": 9753,
+   "testes": 49,
+   "linhas": 9760,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -2758,8 +2760,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 261,
-   "testes": 331,
-   "linhas": 45019,
+   "testes": 332,
+   "linhas": 45064,
    "itens_menu": [
     "Chat"
    ],
@@ -3883,6 +3885,7 @@
     "useRemoveDepartmentMember",
     "useRenameConversation",
     "useReportsData",
+    "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRovingTabindex",
     "useSLACalculation",
@@ -4791,7 +4794,7 @@
    "modulo": "components/multiplix",
    "arquivos": 2,
    "testes": 16,
-   "linhas": 1535,
+   "linhas": 1567,
    "itens_menu": [
     "Multiplix"
    ],
@@ -5790,6 +5793,7 @@
     "useRemoveDepartmentMember",
     "useRenameConversation",
     "useReportsData",
+    "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRovingTabindex",
     "useSLACalculation",
@@ -6347,8 +6351,8 @@
   {
    "modulo": "components/reports",
    "arquivos": 10,
-   "testes": 8,
-   "linhas": 1763,
+   "testes": 10,
+   "linhas": 1767,
    "itens_menu": [
     "Relatórios"
    ],
@@ -6978,8 +6982,8 @@
   {
    "modulo": "components/talkx",
    "arquivos": 100,
-   "testes": 150,
-   "linhas": 23954,
+   "testes": 151,
+   "linhas": 24070,
    "itens_menu": [
     "Campanhas"
    ],
@@ -8360,7 +8364,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 143,
+   "testes": 144,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -9065,9 +9069,9 @@
   },
   {
    "modulo": "hooks/chat",
-   "arquivos": 48,
-   "testes": 51,
-   "linhas": 8151,
+   "arquivos": 49,
+   "testes": 52,
+   "linhas": 8207,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10408,7 +10412,7 @@
    "modulo": "hooks/gamification",
    "arquivos": 6,
    "testes": 3,
-   "linhas": 690,
+   "linhas": 699,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10835,9 +10839,9 @@
   },
   {
    "modulo": "hooks/integrations",
-   "arquivos": 57,
-   "testes": 57,
-   "linhas": 11292,
+   "arquivos": 59,
+   "testes": 58,
+   "linhas": 11526,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12267,6 +12271,7 @@
     "useRemoveDepartmentMember",
     "useRenameConversation",
     "useReportsData",
+    "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRolesPageState",
     "useRoutePrefetch",
@@ -13997,7 +14002,7 @@
    "modulo": "lib/calls",
    "arquivos": 22,
    "testes": 16,
-   "linhas": 3255,
+   "linhas": 3276,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14627,6 +14632,7 @@
     "useRemoveDepartmentMember",
     "useRenameConversation",
     "useReportsData",
+    "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRovingTabindex",
     "useSLACalculation",
@@ -15228,8 +15234,8 @@
   {
    "modulo": "pages/admin",
    "arquivos": 4,
-   "testes": 4,
-   "linhas": 870,
+   "testes": 5,
+   "linhas": 877,
    "itens_menu": [],
    "telas": [
     "/admin/rate-limit",
@@ -15238,6 +15244,7 @@
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
+    "useAdminData",
     "useAppBootstrap",
     "useAuth",
     "useMessageUpdateBatcher",
@@ -15265,6 +15272,8 @@
    ],
    "tabelas": [
     "agent_visibility_grants",
+    "audit_logs",
+    "avatars",
     "blocked_ips",
     "contacts",
     "ip_whitelist",
@@ -15277,6 +15286,7 @@
     "user_settings"
    ],
    "rpcs": [
+    "admin_set_role",
     "app_bootstrap",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -15303,7 +15313,9 @@
      "profiles",
      "user_roles"
     ],
-    "rpcs": []
+    "rpcs": [
+     "admin_set_role"
+    ]
    },
    "importado_por_outros_modulos": [
     "hooks/system",
@@ -15888,6 +15900,7 @@
     "useRemoveDepartmentMember",
     "useRenameConversation",
     "useReportsData",
+    "useResolvedMergeContacts",
     "useResolvedStorageUrl",
     "useRolesPageState",
     "useRovingTabindex",
@@ -16480,7 +16493,7 @@
    "modulo": "services",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 2590,
+   "linhas": 2600,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
