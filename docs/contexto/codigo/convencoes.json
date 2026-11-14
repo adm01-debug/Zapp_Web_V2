@@ -23,15 +23,15 @@
   ],
   "testes": [
    "co-localizado (__tests__) (2020)",
-   "outro (232)",
+   "outro (233)",
    "co-localizado (*.test) (187)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/db-audit (290)",
-   "scripts/e2e-isolated (41)",
-   "scripts/ci (40)"
+   "scripts/ci (41)",
+   "scripts/e2e-isolated (41)"
   ],
   "docs": [
    "docs (32)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)",
    "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)",
    "docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)",
    "chore(pacote): pacote 6 — as 26 PRs abertas integradas num ciclo de CI (#3113)",
-   "chore: contexto agendado de 10 min para 1x/hora (#3094)",
-   "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)"
+   "chore: contexto agendado de 10 min para 1x/hora (#3094)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

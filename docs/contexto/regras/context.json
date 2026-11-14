@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3c64a5454ab2269c2db2361adb858aedac009d2c",
+  "sha": "b24e3150004cb9f7aaf482dc739477c2676127ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-14 19:33 UTC",
-  "files_total": 8454,
-  "code_files": 6246,
-  "code_lines": 1090382
+  "generated_at": "2026-11-14 23:17 UTC",
+  "files_total": 8457,
+  "code_files": 6248,
+  "code_lines": 1090903
  },
  "version": "1.3.2",
- "facts_hash": "86d74e8d0af3d3ee",
+ "facts_hash": "61f4cf4aeb6968b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,6 +306,13 @@
      "schedule",
      "workflow_dispatch"
     ]
+   },
+   {
+    "file": ".github/workflows/vercel-env-cleanup.yml",
+    "name": "V043-V065 Vercel Env Cleanup",
+    "triggers": [
+     "workflow_dispatch"
+    ]
    }
   ],
   "package_manager": "bun",
@@ -313,7 +320,7 @@
    ".tsx": 2401,
    ".ts": 1955,
    ".sql": 1335,
-   ".mjs": 436,
+   ".mjs": 438,
    ".py": 119,
    ".cjs": 19,
    ".js": 7,
@@ -69051,7 +69058,7 @@
   {
    "module": "e2e",
    "files": 79,
-   "lines": 18663,
+   "lines": 18719,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -69205,8 +69212,8 @@
   },
   {
    "module": "scripts",
-   "files": 466,
-   "lines": 97122,
+   "files": 468,
+   "lines": 97522,
    "tables": [
     "a",
     "alem_do_limite",
@@ -70178,7 +70185,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 15745,
+   "lines": 15810,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -75154,6 +75161,9 @@
     "src/services/crm/singu-adapter.mock.ts",
     "src/services/crm/singu-adapter.ts"
    ],
+   "DRY_RUN": [
+    "scripts/ci/vercel-env-cleanup.mjs"
+   ],
    "E2E_CATALOG_PRODUCT_SKU": [
     "e2e/fixtures/catalog.ts"
    ],
@@ -76028,6 +76038,9 @@
    ],
    "VERCEL_GIT_COMMIT_SHA": [
     "vite.config.ts"
+   ],
+   "VERCEL_TOKEN": [
+    "scripts/ci/vercel-env-cleanup.mjs"
    ],
    "VITE_": [
     "scripts/ci/check-supabase-url-import-meta.mjs"
@@ -82530,6 +82543,10 @@
    {
     "file": "scripts/ci/vercel-env-baseline.mjs",
     "msg": "Target "
+   },
+   {
+    "file": "scripts/ci/vercel-env-cleanup.unit.mjs",
+    "msg": "token=segredo"
    },
    {
     "file": "scripts/ci/verify-crm-integration-doc.unit.mjs",
@@ -247687,6 +247704,7 @@
    "scripts/ci/message-delivery-phase1-rollout.unit.mjs",
    "scripts/ci/secrets-environments.unit.mjs",
    "scripts/ci/vercel-env-baseline.unit.mjs",
+   "scripts/ci/vercel-env-cleanup.mjs",
    "scripts/db-audit/ai-projection-version-guard.test.mjs",
    "scripts/db-audit/check-grants-fresh.mjs",
    "scripts/db-audit/check-grants-fresh.test.mjs",
@@ -268393,7 +268411,7 @@
   },
   "e2e/multiplix.spec.ts": {
    "path": "e2e/multiplix.spec.ts",
-   "lines": 576,
+   "lines": 632,
    "is_test": true,
    "params": [
     {
@@ -268430,6 +268448,7 @@
    "webhook_events": [
     "dispatch.list",
     "draft.create",
+    "draft.get",
     "recipients.list"
    ]
   },
@@ -273999,6 +274018,37 @@
    "lines": 66,
    "doc": "V070: Testes do baseline de variáveis de ambiente do Vercel. Compatível com `node --test scripts/ci/*.unit.mjs`.",
    "uses_service_role": true
+  },
+  "scripts/ci/vercel-env-cleanup.mjs": {
+   "path": "scripts/ci/vercel-env-cleanup.mjs",
+   "lines": 196,
+   "exports": [
+    "const PROJECT",
+    "const REMOVE",
+    "function executarCleanup"
+   ],
+   "env": [
+    "DRY_RUN",
+    "VERCEL_TOKEN"
+   ],
+   "params": [
+    {
+     "name": "PROJECT",
+     "value": "'prj_J4wb8egzz8iL1CJnSOXJDtqnbvRp'"
+    }
+   ],
+   "rule_comments": [
+    "NUNCA imprime valores ou IDs — apenas keys, targets e status HTTP."
+   ],
+   "doc": "!/usr/bin/env node",
+   "uses_service_role": true
+  },
+  "scripts/ci/vercel-env-cleanup.unit.mjs": {
+   "path": "scripts/ci/vercel-env-cleanup.unit.mjs",
+   "lines": 204,
+   "errors": [
+    "token=segredo"
+   ]
   },
   "scripts/ci/verify-crm-integration-doc.unit.mjs": {
    "path": "scripts/ci/verify-crm-integration-doc.unit.mjs",
@@ -354272,7 +354322,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 15672,
+   "lines": 15737,
    "exports": [
     "type Json",
     "type Database",
@@ -397108,10 +397158,37 @@
   }
  },
  "git": {
-  "sha": "3c64a5454ab2269c2db2361adb858aedac009d2c",
+  "sha": "b24e3150004cb9f7aaf482dc739477c2676127ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b24e315",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     ".github/workflows/vercel-env-cleanup.yml",
+     "PENDENCIAS.md",
+     "docs/DB-INVENTORY.md",
+     "docs/agentes/github-ci.md",
+     "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
+     "docs/ci/README.md",
+     "docs/prod-readiness.md",
+     "e2e/multiplix.spec.ts",
+     "scripts/ci/ci-docs-baseline.unit.mjs",
+     "scripts/ci/vercel-env-cleanup.mjs",
+     "scripts/ci/vercel-env-cleanup.unit.mjs",
+     "scripts/db-audit/grants-baseline.json",
+     "scripts/db-audit/known-violations.json",
+     "scripts/db-audit/merge-brinde-state-execute-grant.test.sh",
+     "scripts/db-audit/merge-contacts-phone-secundario.test.sh",
+     "src/integrations/supabase/types.ts",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "3c64a54",
     "date": "2026-11-14",
@@ -397774,15 +397851,6 @@
      "src/components/multiplix/MultiplixMonitor.tsx",
      "src/components/multiplix/__tests__/MultiplixMonitor.confirm.test.tsx"
     ]
-   },
-   {
-    "sha": "48f9754",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "test(e2e): linha de base de tarefas pula sem CAPTURA_DIR em vez de derrubar a rodada (#3032)",
-    "files": [
-     "e2e/tarefas-linha-de-base.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -397795,6 +397863,14 @@
     6
    ],
    [
+    ".github/workflows/db-guard.yml",
+    4
+   ],
+   [
+    "docs/prod-readiness.md",
+    4
+   ],
+   [
     "docs/contexto/regras/manual/regras.md",
     4
    ],
@@ -397803,11 +397879,31 @@
     4
    ],
    [
-    ".github/workflows/db-guard.yml",
+    "PENDENCIAS.md",
     3
    ],
    [
-    "docs/prod-readiness.md",
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
+    "scripts/db-audit/grants-baseline.json",
+    3
+   ],
+   [
+    "scripts/db-audit/known-violations.json",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "supabase/schema-catalog.json",
+    3
+   ],
+   [
+    "supabase/schema-manifest.json",
     3
    ],
    [
@@ -397819,51 +397915,23 @@
     3
    ],
    [
-    "PENDENCIAS.md",
+    ".github/workflows/vercel-env-cleanup.yml",
     2
    ],
    [
-    "src/components/inbox/ChatPanel.tsx",
+    "docs/agentes/github-ci.md",
     2
    ],
    [
-    "src/components/inbox/chat/MessageHoverToolbar.tsx",
+    "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
     2
    ],
    [
-    "src/components/multiplix/MultiplixMonitor.tsx",
+    "docs/ci/README.md",
     2
    ],
    [
-    "src/components/multiplix/__tests__/MultiplixMonitor.confirm.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
-    2
-   ],
-   [
-    "src/components/talkx/TalkXView.tsx",
-    2
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/connection-health-check/index.ts",
-    2
-   ],
-   [
-    "src/components/inbox/VirtualizedRealtimeList.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/chat/ChatPanelHeader.tsx",
+    "scripts/ci/ci-docs-baseline.unit.mjs",
     2
    ]
   ]

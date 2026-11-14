@@ -4528,6 +4528,16 @@
     "whatsapp_connection_id->whatsapp_connections"
    ],
    "criada_em": "20261113170200_away_message_rpcs.sql",
+   "colunas_types": {
+    "contact_id": "string",
+    "id": "string",
+    "sent_at": "string",
+    "whatsapp_connection_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],

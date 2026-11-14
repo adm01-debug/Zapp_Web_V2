@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 430,
+ "total": 431,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -477,6 +477,20 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
+   "descricao": "* V043-V065 — Remove vars perigosas/mortas do Vercel.",
+   "linhas": 196,
+   "env": [
+    "DRY_RUN",
+    "VERCEL_TOKEN"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "vercel-env-cleanup.yml"
+   ],
    "orfao": false
   },
   {
@@ -1639,7 +1653,7 @@
   {
    "arquivo": "scripts/db-audit/merge-brinde-state-execute-grant.test.sh",
    "descricao": "QA-sweep: prova, num Postgres descartavel, que merge_brinde_state (SECURITY DEFINER, 20261031110000_copilot_live_helpers.sql) fica executavel pela role `authenticated` mesmo",
-   "linhas": 104,
+   "linhas": 129,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1650,7 +1664,7 @@
   {
    "arquivo": "scripts/db-audit/merge-contacts-phone-secundario.test.sh",
    "descricao": "QA-sweep (BUG HIGH): prova, num PostgreSQL descartavel, que public.merge_contacts_atomic trava com 23505 (unique_violation) quando o",
-   "linhas": 157,
+   "linhas": 164,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

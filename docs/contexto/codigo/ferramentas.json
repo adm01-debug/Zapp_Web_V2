@@ -7,10 +7,10 @@
    "SQL (1335)",
    "Markdown (1120)",
    "JSON (605)",
-   "JavaScript (462)",
+   "JavaScript (464)",
    "Shell (241)",
    "Python (119)",
-   "YAML (28)"
+   "YAML (29)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -1019,6 +1019,32 @@
     "peter-evans/create-pull-request",
     "supabase/setup-cli"
    ]
+  },
+  {
+   "arquivo": ".github/workflows/vercel-env-cleanup.yml",
+   "nome": "V043-V065 Vercel Env Cleanup",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "cleanup"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/vercel-env-cleanup.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "VERCEL_READONLY_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
   }
  ],
  "hooks_git": [
@@ -1092,7 +1118,7 @@
   {
    "arquivo": "PENDENCIAS.md",
    "titulo": "PENDÊNCIAS CI — 2026-11-12",
-   "linhas": 220
+   "linhas": 309
   },
   {
    "arquivo": "README.md",
@@ -1142,7 +1168,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 290
+   "linhas": 291
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -1538,6 +1564,7 @@
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
    "TYPES_SYNC_PR_TOKEN",
+   "VERCEL_READONLY_TOKEN",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "mjs",
@@ -2059,6 +2086,10 @@
    },
    {
     "host": "api.resend.com.evil.tld",
+    "arquivos": 1
+   },
+   {
+    "host": "api.vercel.com",
     "arquivos": 1
    },
    {
@@ -3341,8 +3372,24 @@
   "tabelas_sem_rls": []
  },
  "feature_flags": {
-  "total": 12,
+  "total": 16,
   "flags": [
+   {
+    "flag": "ENABLE_ANALYTICS",
+    "arquivos": 1
+   },
+   {
+    "flag": "ENABLE_DEBUG",
+    "arquivos": 1
+   },
+   {
+    "flag": "ENABLE_GAMIFICATION",
+    "arquivos": 1
+   },
+   {
+    "flag": "ENABLE_GMAIL_INTEGRATION",
+    "arquivos": 1
+   },
    {
     "flag": "ENABLE_IMAGE_TRANSFORMATION",
     "arquivos": 1

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c64a5454a` · branch `main` · 2026-11-14 19:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b24e315000` · branch `main` · 2026-11-14 23:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -242,7 +242,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 781 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 782 arquivo(s)
 
 - `docs/_arquivo/auditoria-supabase/propostas/01_revogar_grants_anon.sql`
 - `docs/migration/source-ddl/table_gmail_accounts.sql`
@@ -300,6 +300,7 @@
 - `scripts/ci/message-delivery-phase1-rollout.unit.mjs`
 - `scripts/ci/secrets-environments.unit.mjs`
 - `scripts/ci/vercel-env-baseline.unit.mjs`
+- `scripts/ci/vercel-env-cleanup.mjs`
 - `scripts/db-audit/ai-projection-version-guard.test.mjs`
 - `scripts/db-audit/check-grants-fresh.mjs`
 - `scripts/db-audit/check-grants-fresh.test.mjs`
@@ -393,8 +394,7 @@
 - `supabase/functions/_shared/evolution-webhook-messages.ts`
 - `supabase/functions/_shared/rate-limit-log.ts`
 - `supabase/functions/_shared/request-policy.ts`
-- `supabase/functions/_shared/talkx-reply.ts`
-- … +631 (lista completa em `context.json`)
+- … +632 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

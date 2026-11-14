@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c64a5454ab2269c2db2361adb858aedac009d2c",
+  "commit": "b24e3150004cb9f7aaf482dc739477c2676127ae",
   "branch": "main",
-  "data_commit": "2026-11-14T16:31:58-03:00",
+  "data_commit": "2026-11-14T20:16:23-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b24e315",
+    "data": "2026-11-14",
+    "assunto": "chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)"
+   },
    {
     "sha": "3c64a54",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "ee9218b",
     "data": "2026-11-13",
     "assunto": "chore(db): pacote de 11 migrations aprovadas — segurança, horário noturno, scheduler do Talk X e reaplicações do ledger "
-   },
-   {
-    "sha": "a97aeac",
-    "data": "2026-11-13",
-    "assunto": "chore(db-audit): regenera baselines de storage.buckets e cron.job (#3053)"
    }
   ],
-  "arquivos_mudados_7d": 864,
+  "arquivos_mudados_7d": 838,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -206,27 +206,35 @@
     "mudancas": 15
    },
    {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 13
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
     "mudancas": 11
    },
    {
@@ -242,15 +250,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "scripts/e2e-isolated/run.mjs",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
    {
@@ -266,15 +270,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 8
    },
    {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
     "mudancas": 8
    },
    {
@@ -290,11 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/edge-deploy/health-check.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/regras_negocio/generate.py",
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8612,
-  "arquivos_codigo": 4939,
-  "linhas_codigo": 916325,
+  "arquivos_total": 8615,
+  "arquivos_codigo": 4941,
+  "linhas_codigo": 916846,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,9 +328,9 @@
   "tabelas": 219,
   "migrations": 1135,
   "cron_jobs": 27,
-  "testes": 2701,
-  "workflows": 20,
-  "scripts": 430,
+  "testes": 2702,
+  "workflows": 21,
+  "scripts": 431,
   "docs_md": 1120
  },
  "por_pasta": {
@@ -500,7 +500,7 @@
   },
   "e2e/multiplix.spec.ts": {
    "arquivos": 1,
-   "linhas": 576
+   "linhas": 632
   },
   "e2e/navegacao-modulos.spec.ts": {
    "arquivos": 1,
@@ -607,8 +607,8 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 215,
-   "linhas": 48011
+   "arquivos": 217,
+   "linhas": 48411
   },
   "scripts/db-audit": {
    "arquivos": 81,
@@ -728,7 +728,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 15745
+   "linhas": 15810
   },
   "src/lib": {
    "arquivos": 293,
@@ -802,7 +802,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 15672
+   "linhas": 15737
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
