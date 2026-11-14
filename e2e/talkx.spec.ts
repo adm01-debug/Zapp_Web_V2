@@ -106,7 +106,7 @@ test.describe('Talk X module', () => {
   });
 
   test('Cmd/Ctrl+K inside the help focuses the search and does not open the palette', async ({ page }) => {
-    await page.goto('/?view=talkx&screen=help');
+    await diagnosticoCtrlK(page); await page.goto('/?view=talkx&screen=help'); // DIAGNÓSTICO TEMPORÁRIO
 
     const busca = page.getByPlaceholder('O que você precisa de ajuda hoje?');
     await expect(busca).toBeVisible();
@@ -313,3 +313,44 @@ test.afterAll(async ({ browser }) => {
     await context.close();
   }
 });
+
+// DIAGNÓSTICO TEMPORÁRIO (branch claude/chore-diag-*, nunca mergeada): qual dialog
+// aparece depois do Ctrl+K na Ajuda (talkx.spec.ts:108 instável no webkit).
+async function diagnosticoCtrlK(page: Page): Promise<void> {
+  test.setTimeout(600_000);
+  const tag = `[diag-ctrlk ${test.info().project.name}]`;
+  let it = -1;
+  page.on('console', (m) => {
+    const t = m.text();
+    if (!/SidebarNavItem|vite\]/.test(t)) console.log(tag, it, 'console', m.type(), t.slice(0, 200).replace(/\s+/g, ' '));
+  });
+  await page.addInitScript(() => {
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        console.log('[diag] keydown capture-first', e.key, 'target', (e.target as HTMLElement)?.tagName, (e.target as HTMLElement)?.getAttribute?.('placeholder'));
+        setTimeout(() => console.log('[diag] keydown depois: defaultPrevented', e.defaultPrevented), 0);
+      }
+    }, true);
+  });
+  for (it = 0; it < 20; it++) {
+    await page.goto('/?view=talkx&screen=help');
+    const busca = page.getByPlaceholder('O que você precisa de ajuda hoje?');
+    await expect(busca).toBeVisible();
+    const antes = await page.getByRole('dialog').count();
+    await page.keyboard.press('Control+k');
+    await page.waitForTimeout(1500);
+    const dialogs = page.getByRole('dialog');
+    const n = await dialogs.count();
+    console.log(tag, it, 'dialogs antes', antes, 'depois', n);
+    for (let i = 0; i < n; i++) {
+      const d = dialogs.nth(i);
+      const info = await d.evaluate((el) => ({
+        label: el.getAttribute('aria-label'),
+        labelledby: el.getAttribute('aria-labelledby') ? document.getElementById(el.getAttribute('aria-labelledby') || '')?.textContent : null,
+        cls: el.className.toString().slice(0, 120),
+        text: (el as HTMLElement).innerText.slice(0, 300).replace(/\s+/g, ' '),
+      })).catch((e) => ({ erro: String(e) }));
+      console.log(tag, it, 'DIALOG', i, JSON.stringify(info));
+    }
+  }
+}
