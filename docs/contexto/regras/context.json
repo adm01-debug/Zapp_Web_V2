@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "069cdff7d2c19b799b10629288af98bdb37eaa53",
+  "sha": "33ed0eaa9cf9e838bd3a741ed016652e52dc04b1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-14 14:41 UTC",
+  "generated_at": "2026-11-14 16:23 UTC",
   "files_total": 8426,
   "code_files": 6218,
-  "code_lines": 1085636
+  "code_lines": 1085659
  },
  "version": "1.3.2",
- "facts_hash": "e3a5913ff7ff5fbb",
+ "facts_hash": "3af656561729037b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -70676,7 +70676,7 @@
   {
    "module": "supabase/functions",
    "files": 409,
-   "lines": 124117,
+   "lines": 124140,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -208030,6 +208030,10 @@
    {
     "file": "supabase/functions/connection-health-check/index.test.ts",
     "name": "3 níveis: ≥ 1 h caída (nível 2) repete por hora só para o admin"
+   },
+   {
+    "file": "supabase/functions/connection-health-check/index.test.ts",
+    "name": "sessão sem mensagem recebida há 6 h+ com socket aberto e logado avisa, mas NÃO derruba a conexão"
    },
    {
     "file": "supabase/functions/connection-health-check/index.test.ts",
@@ -375695,7 +375699,7 @@
   },
   "supabase/functions/connection-health-check/index.test.ts": {
    "path": "supabase/functions/connection-health-check/index.test.ts",
-   "lines": 1167,
+   "lines": 1188,
    "is_test": true,
    "env": [
     "RESEND_API_KEY"
@@ -375762,6 +375766,7 @@
     "3 níveis: queda rápida (nível 0) grava o warroom mas NÃO manda push nem e-mail a ninguém",
     "3 níveis: reconexão esgotada (nível 1) avisa admin E supervisor por push+e-mail, mesmo sem opt-in, uma vez por episódio",
     "3 níveis: ≥ 1 h caída (nível 2) repete por hora só para o admin",
+    "sessão sem mensagem recebida há 6 h+ com socket aberto e logado avisa, mas NÃO derruba a conexão",
     "3 níveis: sessão fantasma é nível 1 imediato (sem esperar 15 min)",
     "3 níveis: e-mail recusado pelo Resend não grava o marcador — a próxima sonda tenta de novo",
     "3 níveis: recuperação já gravada pelo webhook ainda retoma campanhas e libera as chaves de nível",
@@ -375775,7 +375780,7 @@
   },
   "supabase/functions/connection-health-check/index.ts": {
    "path": "supabase/functions/connection-health-check/index.ts",
-   "lines": 1143,
+   "lines": 1145,
    "exports": [
     "type ReconnectDecision",
     "function decideReconnect",
@@ -395315,10 +395320,21 @@
   }
  },
  "git": {
-  "sha": "069cdff7d2c19b799b10629288af98bdb37eaa53",
+  "sha": "33ed0eaa9cf9e838bd3a741ed016652e52dc04b1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "33ed0ea",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/connection-health-check/index.test.ts",
+     "supabase/functions/connection-health-check/index.ts"
+    ]
+   },
    {
     "sha": "069cdff",
     "date": "2026-11-14",
@@ -396043,26 +396059,16 @@
      "src/pages/VerifyEmail.tsx",
      "src/pages/__tests__/VerifyEmail.reenvio.test.tsx"
     ]
-   },
-   {
-    "sha": "7bdbe2e",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "Contexto de agentes deixa de marcar /auth e /2fa como rotas protegidas (#3010)",
-    "files": [
-     "scripts/ai-context/gerar.mjs",
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
-    "ESTADO.md",
+    "supabase/deployment-manifest.json",
     6
    ],
    [
-    "supabase/deployment-manifest.json",
-    5
+    "ESTADO.md",
+    6
    ],
    [
     "supabase/functions/evolution-api/index.ts",
@@ -396113,6 +396119,10 @@
     3
    ],
    [
+    "supabase/functions/connection-health-check/index.ts",
+    2
+   ],
+   [
     "src/components/inbox/VirtualizedRealtimeList.tsx",
     2
    ],
@@ -396130,10 +396140,6 @@
    ],
    [
     "src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/chat/useConversationActions.ts",
     2
    ]
   ]

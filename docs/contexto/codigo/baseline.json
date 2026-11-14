@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "069cdff7d2c19b799b10629288af98bdb37eaa53",
+  "commit": "33ed0eaa9cf9e838bd3a741ed016652e52dc04b1",
   "branch": "main",
-  "data_commit": "2026-11-14T11:29:39-03:00",
+  "data_commit": "2026-11-14T12:10:15-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "33ed0ea",
+    "data": "2026-11-14",
+    "assunto": "fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)"
+   },
    {
     "sha": "069cdff",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "48f9754",
     "data": "2026-11-13",
     "assunto": "test(e2e): linha de base de tarefas pula sem CAPTURA_DIR em vez de derrubar a rodada (#3032)"
-   },
-   {
-    "sha": "cb6576b",
-    "data": "2026-11-13",
-    "assunto": "Pacote: 20 PRs aprovadas integradas num único merge (#3035)"
    }
   ],
-  "arquivos_mudados_7d": 814,
+  "arquivos_mudados_7d": 791,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8583,
   "arquivos_codigo": 4917,
-  "linhas_codigo": 912868,
+  "linhas_codigo": 912891,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -776,7 +776,7 @@
   },
   "supabase/functions": {
    "arquivos": 409,
-   "linhas": 124117
+   "linhas": 124140
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -850,7 +850,7 @@
   },
   {
    "arquivo": "supabase/functions/connection-health-check/index.ts",
-   "linhas": 1143
+   "linhas": 1145
   },
   {
    "arquivo": "scripts/ci/ci-local-lib.mjs",

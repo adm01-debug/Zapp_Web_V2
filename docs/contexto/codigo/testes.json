@@ -22696,11 +22696,11 @@
   {
    "arquivo": "supabase/functions/connection-health-check/index.test.ts",
    "tipo": "unit",
-   "linhas": 1167,
+   "linhas": 1188,
    "testa": [
     "supabase/functions/connection-health-check/index.ts"
    ],
-   "casos": 41
+   "casos": 42
   },
   {
    "arquivo": "supabase/functions/copilot-live/index.test.ts",
