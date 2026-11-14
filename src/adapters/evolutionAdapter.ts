@@ -232,3 +232,4 @@ export function buildExternalConversations(
     return { contact, messages: realtimeMessages, unreadCount, lastMessage };
   });
 }
+// health-check
