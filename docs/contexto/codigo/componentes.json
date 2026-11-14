@@ -5048,7 +5048,7 @@
     "ChatPanelHeader"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 266,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useApplicableSLA",
@@ -5802,7 +5802,7 @@
     "ContactActionButtons"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 245,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactUnreadEmails",
@@ -8038,7 +8038,7 @@
     "VirtualizedRealtimeList"
    ],
    "export_default": null,
-   "linhas": 793,
+   "linhas": 794,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAgentsLite",

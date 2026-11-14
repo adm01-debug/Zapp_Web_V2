@@ -7736,13 +7736,13 @@
   {
    "arquivo": "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
    "tipo": "unit",
-   "linhas": 446,
+   "linhas": 456,
    "testa": [
     "src/components/inbox/VirtualizedRealtimeList.tsx",
     "src/hooks/chat/useRealtimeMessages.ts",
     "src/hooks/crm/useAgentsLite.ts"
    ],
-   "casos": 17
+   "casos": 19
   },
   {
    "arquivo": "src/components/inbox/__tests__/VoiceChanger.aria.test.tsx",
@@ -8052,13 +8052,13 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
    "tipo": "unit",
-   "linhas": 163,
+   "linhas": 175,
    "testa": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/ui/tooltip.tsx",
     "src/types/chat.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
@@ -8605,11 +8605,11 @@
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx",
    "tipo": "unit",
-   "linhas": 258,
+   "linhas": 278,
    "testa": [
     "src/components/inbox/contact-details/ContactActionButtons.tsx"
    ],
-   "casos": 19
+   "casos": 21
   },
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/ContactDeliveryPanel.test.tsx",

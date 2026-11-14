@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d55d73d02dd7e6c56236e3b1f29f94787eba3b29",
+  "sha": "069cdff7d2c19b799b10629288af98bdb37eaa53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-14 14:10 UTC",
+  "generated_at": "2026-11-14 14:41 UTC",
   "files_total": 8426,
   "code_files": 6218,
-  "code_lines": 1085591
+  "code_lines": 1085636
  },
  "version": "1.3.2",
- "facts_hash": "9a3563a2cf57682c",
+ "facts_hash": "e3a5913ff7ff5fbb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69282,7 +69282,7 @@
   {
    "module": "src/components",
    "files": 2226,
-   "lines": 378246,
+   "lines": 378291,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -113422,12 +113422,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/inbox/VirtualizedRealtimeList.tsx",
-    "field": "conversation_status",
-    "value": "waiting",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/inbox/VoiceChanger.tsx",
     "field": "type",
     "value": "spring",
@@ -113576,12 +113570,6 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/inbox/chat/ChatPanelHeader.tsx",
-    "field": "conversation_status",
-    "value": "waiting",
-    "kind": "compara"
    },
    {
     "file": "src/components/inbox/chat/ConversationDeliverySummary.tsx",
@@ -114008,12 +113996,6 @@
     "field": "type",
     "value": "whatsapp",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/inbox/contact-details/ContactActionButtons.tsx",
-    "field": "conversation_status",
-    "value": "waiting",
-    "kind": "compara"
    },
    {
     "file": "src/components/inbox/contact-details/ConversationMemorySection.tsx",
@@ -148310,6 +148292,14 @@
     "name": "conversa aguardando (waiting) não oferece Arquivar"
    },
    {
+    "file": "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
+    "name": "conversa já arquivada não oferece Arquivar de novo"
+   },
+   {
+    "file": "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
+    "name": "conversa resolvida mostra o botão Arquivar"
+   },
+   {
     "file": "src/components/inbox/__tests__/VoiceChanger.aria.test.tsx",
     "name": "VoiceChanger — botão de prévia com nome acessível (A11Y-13)"
    },
@@ -150180,6 +150170,18 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
     "name": "erro na RPC mantém o diálogo aberto com o motivo"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+    "name": "ChatPanelHeader — item "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+    "name": "%s mostra "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+    "name": "%s não mostra "
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
@@ -152144,6 +152146,18 @@
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx",
     "name": "U04 — contato sem e-mail cadastrado: hook ocioso (contactId null) e nenhum selo"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx",
+    "name": "ContactActionButtons — "
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx",
+    "name": "%s mostra "
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx",
+    "name": "%s não mostra "
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactDeliveryPanel.test.tsx",
@@ -241925,9 +241939,6 @@
       "escreve:src/components/inbox/ContactDetails.tsx"
      ],
      "waiting": [
-      "compara:src/components/inbox/VirtualizedRealtimeList.tsx",
-      "compara:src/components/inbox/chat/ChatPanelHeader.tsx",
-      "compara:src/components/inbox/contact-details/ContactActionButtons.tsx",
       "compara:src/features/talk-me/useTalkMeQueue.ts",
       "compara:src/hooks/agents/useAgentPendingCounts.ts",
       "compara:src/hooks/inbox/chipCounts.ts",
@@ -293178,7 +293189,7 @@
   },
   "src/components/inbox/VirtualizedRealtimeList.tsx": {
    "path": "src/components/inbox/VirtualizedRealtimeList.tsx",
-   "lines": 793,
+   "lines": 794,
    "exports": [
     "function VirtualizedRealtimeList"
    ],
@@ -293201,11 +293212,6 @@
     {
      "field": "conversation_status",
      "value": "archived",
-     "kind": "compara"
-    },
-    {
-     "field": "conversation_status",
-     "value": "waiting",
      "kind": "compara"
     }
    ],
@@ -296051,7 +296057,7 @@
   },
   "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx": {
    "path": "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
-   "lines": 446,
+   "lines": 456,
    "is_test": true,
    "rule_comments": [
     "3) R2-SLA-003: a linha com SLA aberto precisa resolver o prazo por",
@@ -296087,7 +296093,9 @@
     "created_at válido continua mostrando o tempo relativo",
     "VirtualizedRealtimeList — ",
     "conversa em atendimento mostra o botão Arquivar",
-    "conversa aguardando (waiting) não oferece Arquivar"
+    "conversa aguardando (waiting) não oferece Arquivar",
+    "conversa já arquivada não oferece Arquivar de novo",
+    "conversa resolvida mostra o botão Arquivar"
    ]
   },
   "src/components/inbox/__tests__/VoiceChanger.aria.test.tsx": {
@@ -297217,7 +297225,7 @@
   },
   "src/components/inbox/chat/ChatPanelHeader.tsx": {
    "path": "src/components/inbox/chat/ChatPanelHeader.tsx",
-   "lines": 265,
+   "lines": 266,
    "exports": [
     "const ChatPanelHeader"
    ],
@@ -297225,13 +297233,6 @@
     {
      "name": "DEFAULT_FIRST_RESPONSE_MINUTES",
      "value": "5"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "conversation_status",
-     "value": "waiting",
-     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -298348,7 +298349,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
-   "lines": 163,
+   "lines": 175,
    "is_test": true,
    "errors": [
     ")).toBeInTheDocument());\n    expect(screen.getByRole("
@@ -298360,7 +298361,10 @@
     "conversa ativa não oferece reabertura",
     "o item abre a confirmação e a RPC só roda no botão do diálogo, com o contact id",
     "estado de espera desabilita o confirmar até a RPC responder",
-    "erro na RPC mantém o diálogo aberto com o motivo"
+    "erro na RPC mantém o diálogo aberto com o motivo",
+    "ChatPanelHeader — item ",
+    "%s mostra ",
+    "%s não mostra "
    ]
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx": {
@@ -299670,7 +299674,7 @@
   },
   "src/components/inbox/contact-details/ContactActionButtons.tsx": {
    "path": "src/components/inbox/contact-details/ContactActionButtons.tsx",
-   "lines": 244,
+   "lines": 245,
    "exports": [
     "function ContactActionButtons"
    ],
@@ -299683,11 +299687,6 @@
      "field": "type",
      "value": "whatsapp",
      "kind": "escreve"
-    },
-    {
-     "field": "conversation_status",
-     "value": "waiting",
-     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -299966,7 +299965,7 @@
   },
   "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx": {
    "path": "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx",
-   "lines": 258,
+   "lines": 278,
    "is_test": true,
    "rule_comments": [
     "O <button> real não pode receber foco quando disabled — precisa existir"
@@ -299991,7 +299990,10 @@
     "U04 — acima de 99 o selo mostra ",
     "U04 — o selo aparece só no ícone de E-mail, não nos outros tiles",
     "sem CRM configurado o item do menu explica (",
-    "U04 — contato sem e-mail cadastrado: hook ocioso (contactId null) e nenhum selo"
+    "U04 — contato sem e-mail cadastrado: hook ocioso (contactId null) e nenhum selo",
+    "ContactActionButtons — ",
+    "%s mostra ",
+    "%s não mostra "
    ]
   },
   "src/components/inbox/contact-details/__tests__/ContactDeliveryPanel.test.tsx": {
@@ -395313,10 +395315,24 @@
   }
  },
  "git": {
-  "sha": "d55d73d02dd7e6c56236e3b1f29f94787eba3b29",
+  "sha": "069cdff7d2c19b799b10629288af98bdb37eaa53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "069cdff",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): esconde Arquivar em conversa já arquivada (#3084)",
+    "files": [
+     "src/components/inbox/VirtualizedRealtimeList.tsx",
+     "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
+     "src/components/inbox/chat/ChatPanelHeader.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+     "src/components/inbox/contact-details/ContactActionButtons.tsx",
+     "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx"
+    ]
+   },
    {
     "sha": "d55d73d",
     "date": "2026-11-14",
@@ -396037,26 +396053,6 @@
      "scripts/ai-context/gerar.mjs",
      "scripts/ai-context/gerar.unit.mjs"
     ]
-   },
-   {
-    "sha": "51bd8cb",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "Aba Arquivos: botão Encaminhar do cartão, lista e tabela passa a encaminhar (#3004)",
-    "files": [
-     "src/components/inbox/tabs/FileCard.tsx",
-     "src/components/inbox/tabs/FilesContent.tsx",
-     "src/components/inbox/tabs/FilesListView.tsx",
-     "src/components/inbox/tabs/FilesTableView.tsx",
-     "src/components/inbox/tabs/__tests__/AudioPlayButton.test.tsx",
-     "src/components/inbox/tabs/__tests__/FileCard.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesContent.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesListView.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesTab.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesTableView.test.tsx",
-     "src/components/inbox/tabs/__tests__/fileActionButton.test.tsx",
-     "src/components/inbox/tabs/fileActionButton.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -396117,27 +396113,27 @@
     3
    ],
    [
+    "src/components/inbox/VirtualizedRealtimeList.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/chat/ChatPanelHeader.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/contact-details/ContactActionButtons.tsx",
+    2
+   ],
+   [
     "src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx",
     2
    ],
    [
     "src/hooks/chat/useConversationActions.ts",
-    2
-   ],
-   [
-    "supabase/tests/db-audit/remove-enum-special-agent.test.sh",
-    2
-   ],
-   [
-    "src/hooks/inbox/__tests__/useInboxBulkActions.test.ts",
-    2
-   ],
-   [
-    "src/hooks/inbox/useInboxBulkActions.ts",
-    2
-   ],
-   [
-    "scripts/db-audit/pg-cron-jobs-baseline.json",
     2
    ]
   ]

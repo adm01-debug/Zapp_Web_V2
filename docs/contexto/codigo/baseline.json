@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d55d73d02dd7e6c56236e3b1f29f94787eba3b29",
+  "commit": "069cdff7d2c19b799b10629288af98bdb37eaa53",
   "branch": "main",
-  "data_commit": "2026-11-14T11:06:29-03:00",
+  "data_commit": "2026-11-14T11:29:39-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "069cdff",
+    "data": "2026-11-14",
+    "assunto": "fix(inbox): esconde Arquivar em conversa já arquivada (#3084)"
+   },
    {
     "sha": "d55d73d",
     "data": "2026-11-14",
@@ -126,18 +131,13 @@
     "sha": "cb6576b",
     "data": "2026-11-13",
     "assunto": "Pacote: 20 PRs aprovadas integradas num único merge (#3035)"
-   },
-   {
-    "sha": "e942c67",
-    "data": "2026-11-13",
-    "assunto": "test(talkx): E2E de reload preserva a aba na URL — cobertura da etapa X052 (#2556)"
    }
   ],
-  "arquivos_mudados_7d": 889,
+  "arquivos_mudados_7d": 814,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
-    "mudancas": 690
+    "mudancas": 696
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8583,
   "arquivos_codigo": 4917,
-  "linhas_codigo": 912823,
+  "linhas_codigo": 912868,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 2226,
-   "linhas": 378246
+   "linhas": 378291
   },
   "src/config": {
    "arquivos": 3,
