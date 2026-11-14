@@ -139,8 +139,8 @@ test.describe('Talk X module', () => {
   });
 
   test('reload on Segments tab preserves tab state (X052)', async ({ page }) => {
-    // X052: o parâmetro ?tab= é o único dono do estado da aba. Recarregar a página
-    // deve restaurar a mesma aba sem depender de localStorage ou sessionStorage.
+    await diagnosticoReload(page); // DIAGNÓSTICO TEMPORÁRIO — branch nunca mergeada
+    // X052: ?tab= é o único dono do estado da aba.
     await page.goto('/?view=talkx&tab=segments');
     await expect(page.getByPlaceholder('Buscar segmentos…')).toBeVisible();
 
@@ -313,3 +313,48 @@ test.afterAll(async ({ browser }) => {
     await context.close();
   }
 });
+
+// DIAGNÓSTICO TEMPORÁRIO (branch claude/chore-diag-talkx-reload-*, nunca mergeada):
+// repete goto+reload e registra quem interrompe o reload em firefox/webkit.
+async function diagnosticoReload(page: Page): Promise<void> {
+  test.setTimeout(600_000);
+  const tag = `[diag-reload ${test.info().project.name}]`;
+  let it = -1;
+  let scriptsFalhos = 0;
+  page.on('console', (m) => {
+    const t = m.text();
+    if (/chunk|vite|reload|dynamically imported|import|Failed to fetch|connection lost/i.test(t)) {
+      console.log(tag, it, 'console', m.type(), t.slice(0, 300).replace(/\s+/g, ' '));
+    }
+  });
+  page.on('framenavigated', (f) => { if (f === page.mainFrame()) console.log(tag, it, 'framenavigated', f.url()); });
+  page.on('requestfailed', (r) => {
+    const tipo = r.resourceType();
+    if (tipo === 'document') console.log(tag, it, 'requestfailed document', r.url(), r.failure()?.errorText);
+    else if (tipo === 'script') scriptsFalhos += 1;
+  });
+  page.on('response', (r) => {
+    if (r.request().resourceType() === 'document') console.log(tag, it, 'doc', r.status(), r.url());
+  });
+  await page.addInitScript(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k: string, v: string) {
+      if (k.startsWith('__zapp_chunk')) console.warn('[diag] chunk-reload setItem', k, v, new Error().stack?.split('\n').slice(1, 6).join(' | '));
+      return original.call(this, k, v);
+    };
+  });
+  for (it = 0; it < 20; it++) {
+    scriptsFalhos = 0;
+    await page.goto('/?view=talkx&tab=segments');
+    await expect(page.getByPlaceholder('Buscar segmentos…')).toBeVisible();
+    const t0 = Date.now();
+    try {
+      await page.reload();
+      console.log(tag, it, 'reload ok', Date.now() - t0, 'ms');
+    } catch (e) {
+      console.log(tag, it, 'RELOAD FAIL', Date.now() - t0, 'ms', String(e).split('\n')[0]);
+    }
+    const n = await page.evaluate(() => sessionStorage.getItem('__zapp_chunk_reload_count')).catch(() => 'eval-fail');
+    console.log(tag, it, 'chunk_reload_count', n, 'scripts_falhos', scriptsFalhos);
+  }
+}
