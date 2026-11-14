@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33ed0eaa9cf9e838bd3a741ed016652e52dc04b1` (2026-11-14T12:10:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6423dc237eda64857903f904399de8d3a6f6893f` (2026-11-14T13:28:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 8583 |
 | arquivos_codigo | 4917 |
-| linhas_codigo | 912891 |
+| linhas_codigo | 913027 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -393,8 +393,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 58026 nós · 120164 arestas · 4272 comunidades · grafo do commit `33ed0eaa`
-- comunidades maiores: lucide-react (836), utils.ts (579), vitest (564), ref_node_fs (492), useAuth (459), cn (434), chat.ts (385), avatar.tsx (378), inspect.ts (317), ExternalProductManagement.tsx (312), react (269), validation.ts (266)
+- 58028 nós · 120167 arestas · 4296 comunidades · grafo do commit `6423dc23`
+- comunidades maiores: cn (1022), TalkXSuppression.tsx (932), button.tsx (885), react (774), vitest (582), @tanstack/react-query (438), ref_node_fs (436), avatar.tsx (411), ai-generate.ts (400), validation.ts (386), multiplix-send/index.ts (302), framer-motion (283)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -406,11 +406,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - RELATORIO_CI.md (11)
 - docs/DB-INVENTORY.md (11)
 - docs/ci/README.md (11)
+- docs/talkx/ESTADOS.md (11)
 - e2e/navegacao-modulos.spec.ts (11)
 - src/integrations/supabase/types.ts (11)
 - supabase/schema-manifest.json (11)
 - .github/workflows/db-guard.yml (10)
-- docs/talkx/ESTADOS.md (10)
 - scripts/e2e-isolated/run.mjs (10)
 - PENDENCIAS.md (9)
 - scripts/ci/e2e-isolated-runtime.unit.mjs (9)
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-14 `6423dc2` fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)
 - 2026-11-14 `33ed0ea` fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)
 - 2026-11-14 `069cdff` fix(inbox): esconde Arquivar em conversa já arquivada (#3084)
 - 2026-11-14 `d55d73d` fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `58f1713` fix(e2e): prontidão de Contatos imune ao aria-hidden do modal de boas-vindas (#3071)
 - 2026-11-14 `ff0a5db` chore(db): sincronizar artefatos do banco e contagens do inventário (#3070)
 - 2026-11-14 `1706a81` fix(e2e): atualizar hash de enqueue_outbound_message no harness isolado (#3069)
-- 2026-11-14 `88f50d0` docs(prod-readiness): fechamento — repo = ledger (exceto 5 do #3064), contexto verde e produção sem erro (#3066)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

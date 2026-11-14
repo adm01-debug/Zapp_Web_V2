@@ -11770,7 +11770,7 @@
     "TalkXView"
    ],
    "export_default": "TalkXView",
-   "linhas": 676,
+   "linhas": 688,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useGlobalKeyboard",

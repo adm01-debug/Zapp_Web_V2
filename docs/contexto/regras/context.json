@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33ed0eaa9cf9e838bd3a741ed016652e52dc04b1",
+  "sha": "6423dc237eda64857903f904399de8d3a6f6893f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-14 16:23 UTC",
+  "generated_at": "2026-11-14 17:10 UTC",
   "files_total": 8426,
   "code_files": 6218,
-  "code_lines": 1085659
+  "code_lines": 1085795
  },
  "version": "1.3.2",
- "facts_hash": "3af656561729037b",
+ "facts_hash": "038a7d58e046f438",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69282,7 +69282,7 @@
   {
    "module": "src/components",
    "files": 2226,
-   "lines": 378291,
+   "lines": 378427,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -91172,6 +91172,10 @@
    {
     "file": "src/components/talkx/TalkXView.tsx",
     "text": "yet. It is safe to keep the current editor alive, but a reload must still"
+   },
+   {
+    "file": "src/components/talkx/TalkXView.tsx",
+    "text": "não pode reabrir o wizard (a guarda avisa e devolve à lista)."
    },
    {
     "file": "src/components/talkx/talkxInteractive.ts",
@@ -116311,6 +116315,18 @@
     "file": "src/components/talkx/TalkXTemplates.tsx",
     "field": "status",
     "value": "approved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXView.tsx",
+    "field": "status",
+    "value": "draft",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXView.tsx",
+    "field": "status",
+    "value": "scheduled",
     "kind": "compara"
    },
    {
@@ -166030,6 +166046,30 @@
    {
     "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     "name": "autosave do rascunho novo não remonta o wizard quando a lista de campanhas recarrega"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "voltar entre passos do rascunho novo não expulsa o usuário enquanto a lista não traz o rascunho"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "voltar entre passos do rascunho novo não remonta o wizard quando a lista já traz o rascunho"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "voltar entre passos de uma campanha existente mantém a campanha aberta no wizard"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "campanha que deixa de ser editável durante a edição (disparo começou) + voltar: aviso e lista"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "lançar campanha existente e voltar no navegador não reabre o wizard da campanha enviando"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "lançar o rascunho novo e voltar no navegador não abre um wizard em branco"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
@@ -313168,7 +313208,7 @@
   },
   "src/components/talkx/TalkXView.tsx": {
    "path": "src/components/talkx/TalkXView.tsx",
-   "lines": 676,
+   "lines": 688,
    "exports": [
     "type TalkXTopView",
     "function TalkXView"
@@ -313184,6 +313224,16 @@
     }
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "draft",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "scheduled",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "draft",
@@ -313256,7 +313306,8 @@
     }
    ],
    "rule_comments": [
-    "yet. It is safe to keep the current editor alive, but a reload must still"
+    "yet. It is safe to keep the current editor alive, but a reload must still",
+    "não pode reabrir o wizard (a guarda avisa e devolve à lista)."
    ]
   },
   "src/components/talkx/TalkXWizardDelivery.tsx": {
@@ -315959,15 +316010,22 @@
   },
   "src/components/talkx/__tests__/TalkXView.route.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-   "lines": 659,
+   "lines": 783,
    "is_test": true,
    "rule_comments": [
+    "dela não pode reabrir o wizard como campanha nova em branco.",
     "* `ed` mínimo só para renderizar a revisão (V22). */"
    ],
    "tests": [
     "TalkXView wizard route integration",
     "restores the routed draft and its requested step on first render",
     "autosave do rascunho novo não remonta o wizard quando a lista de campanhas recarrega",
+    "voltar entre passos do rascunho novo não expulsa o usuário enquanto a lista não traz o rascunho",
+    "voltar entre passos do rascunho novo não remonta o wizard quando a lista já traz o rascunho",
+    "voltar entre passos de uma campanha existente mantém a campanha aberta no wizard",
+    "campanha que deixa de ser editável durante a edição (disparo começou) + voltar: aviso e lista",
+    "lançar campanha existente e voltar no navegador não reabre o wizard da campanha enviando",
+    "lançar o rascunho novo e voltar no navegador não abre um wizard em branco",
     "handles browser history changes without retaining the previous campaign",
     "clears an inaccessible campaign route instead of opening an arbitrary editor",
     "cleans wizard parameters on explicit exit",
@@ -395320,10 +395378,21 @@
   }
  },
  "git": {
-  "sha": "33ed0eaa9cf9e838bd3a741ed016652e52dc04b1",
+  "sha": "6423dc237eda64857903f904399de8d3a6f6893f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6423dc2",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXView.tsx",
+     "src/components/talkx/__tests__/TalkXView.route.test.tsx"
+    ]
+   },
    {
     "sha": "33ed0ea",
     "date": "2026-11-14",
@@ -396049,16 +396118,6 @@
      "src/pages/__tests__/NotFound.test.tsx",
      "src/pages/__tests__/VerifyEmail.test.tsx"
     ]
-   },
-   {
-    "sha": "af1bc25",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "Verificação de email: \"Reenviar Email\" na tela de erro pede o email em vez de enviar vazio (#3015)",
-    "files": [
-     "src/pages/VerifyEmail.tsx",
-     "src/pages/__tests__/VerifyEmail.reenvio.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -396071,15 +396130,23 @@
     6
    ],
    [
+    "docs/talkx/ESTADOS.md",
+    4
+   ],
+   [
     "supabase/functions/evolution-api/index.ts",
     4
    ],
    [
-    "src/hooks/inbox/conversationArchive.ts",
+    "src/components/talkx/TalkXView.tsx",
     3
    ],
    [
-    "docs/talkx/ESTADOS.md",
+    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    3
+   ],
+   [
+    "src/hooks/inbox/conversationArchive.ts",
     3
    ],
    [
@@ -396132,14 +396199,6 @@
    ],
    [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/contact-details/ContactActionButtons.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33ed0eaa9cf9e838bd3a741ed016652e52dc04b1",
+  "commit": "6423dc237eda64857903f904399de8d3a6f6893f",
   "branch": "main",
-  "data_commit": "2026-11-14T12:10:15-03:00",
+  "data_commit": "2026-11-14T13:28:18-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6423dc2",
+    "data": "2026-11-14",
+    "assunto": "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)"
+   },
    {
     "sha": "33ed0ea",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "19104e8",
     "data": "2026-11-13",
     "assunto": "feat(multiplix): retomar disparo pausado em um clique (#3043)"
-   },
-   {
-    "sha": "48f9754",
-    "data": "2026-11-13",
-    "assunto": "test(e2e): linha de base de tarefas pula sem CAPTURA_DIR em vez de derrubar a rodada (#3032)"
    }
   ],
-  "arquivos_mudados_7d": 791,
+  "arquivos_mudados_7d": 790,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 299
+    "mudancas": 301
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -226,6 +226,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 11
    },
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 10
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8583,
   "arquivos_codigo": 4917,
-  "linhas_codigo": 912891,
+  "linhas_codigo": 913027,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 2226,
-   "linhas": 378291
+   "linhas": 378427
   },
   "src/config": {
    "arquivos": 3,
