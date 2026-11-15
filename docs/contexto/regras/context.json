@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "5f646333632c97bcb5aebb8eab075cd507b1a26e",
+  "sha": "801b748e43c1039130f0e524e29ff1160044c8bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 21:48 UTC",
-  "files_total": 8819,
+  "generated_at": "2026-11-15 23:13 UTC",
+  "files_total": 8833,
   "code_files": 6277,
   "code_lines": 1095263
  },
@@ -398495,10 +398495,32 @@
   }
  },
  "git": {
-  "sha": "5f646333632c97bcb5aebb8eab075cd507b1a26e",
+  "sha": "801b748e43c1039130f0e524e29ff1160044c8bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "801b748",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)",
+    "files": [
+     "analise-prs/resgate-261115/auditoria/README.md",
+     "analise-prs/resgate-261115/auditoria/apagadas-9.json",
+     "analise-prs/resgate-261115/auditoria/incorp-c1-65.json",
+     "analise-prs/resgate-261115/auditoria/incorp-c2-65.json",
+     "analise-prs/resgate-261115/auditoria/itens-confirmados.json",
+     "analise-prs/resgate-261115/auditoria/obs-lote1.json",
+     "analise-prs/resgate-261115/auditoria/obs-lote3.json",
+     "analise-prs/resgate-261115/auditoria/obs-lote4.json",
+     "analise-prs/resgate-261115/auditoria/obs-wdnl8q6md.json",
+     "analise-prs/resgate-261115/auditoria/obs-wtw0p5nzz.json",
+     "analise-prs/resgate-261115/auditoria/pend-lote1.json",
+     "analise-prs/resgate-261115/auditoria/pend-lote2.json",
+     "analise-prs/resgate-261115/auditoria/prs-incorporada-23.json",
+     "analise-prs/resgate-261115/auditoria/prs-obsoleta-13.json"
+    ]
+   },
    {
     "sha": "5f64633",
     "date": "2026-11-15",
@@ -399337,18 +399359,6 @@
     "files": [
      "supabase/tests/db-audit/remove-enum-special-agent.test.sh"
     ]
-   },
-   {
-    "sha": "6663bfe",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): arquivar em lote acima de 500 mantém o desfazer quando um pedaço falha (#3082)",
-    "files": [
-     "ESTADO.md",
-     "src/hooks/inbox/__tests__/useInboxBulkActions.test.ts",
-     "src/hooks/inbox/conversationArchive.ts",
-     "src/hooks/inbox/useInboxBulkActions.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -399359,10 +399369,6 @@
    [
     "PENDENCIAS.md",
     4
-   ],
-   [
-    "ESTADO.md",
-    3
    ],
    [
     "supabase/functions/multiplix-send/index.test.ts",
@@ -399379,6 +399385,10 @@
    [
     ".github/workflows/db-guard.yml",
     3
+   ],
+   [
+    "ESTADO.md",
+    2
    ],
    [
     "supabase/functions/evolution-api/index.ts",

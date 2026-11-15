@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)",
    "fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)",
    "fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)",
    "fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)",
-   "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)",
-   "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)"
+   "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

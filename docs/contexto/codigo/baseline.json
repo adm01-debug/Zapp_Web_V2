@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f646333632c97bcb5aebb8eab075cd507b1a26e",
+  "commit": "801b748e43c1039130f0e524e29ff1160044c8bf",
   "branch": "main",
-  "data_commit": "2026-11-15T18:47:32-03:00",
+  "data_commit": "2026-11-15T20:08:32-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "801b748",
+    "data": "2026-11-15",
+    "assunto": "docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)"
+   },
    {
     "sha": "5f64633",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "6d42026",
     "data": "2026-11-14",
     "assunto": "chore: contexto agendado de 10 min para 1x/hora (#3094)"
-   },
-   {
-    "sha": "6423dc2",
-    "data": "2026-11-14",
-    "assunto": "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)"
    }
   ],
-  "arquivos_mudados_7d": 1201,
+  "arquivos_mudados_7d": 1215,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -238,15 +238,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "RELATORIO_CI.md",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 11
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8977,
+  "arquivos_total": 8991,
   "arquivos_codigo": 4968,
   "linhas_codigo": 920836,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2718,
   "workflows": 21,
   "scripts": 436,
-  "docs_md": 1452
+  "docs_md": 1453
  },
  "por_pasta": {
   "docs/_arquivo": {
