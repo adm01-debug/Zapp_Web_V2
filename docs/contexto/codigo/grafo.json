@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2336,
- "arestas": 8126,
+ "nos": 2337,
+ "arestas": 8129,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 220
+   "importado_por": 222
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -457,7 +457,6 @@
   "src/components/inbox/copilot/InsightCard.tsx",
   "src/components/inbox/copilot/MissingQuestions.tsx",
   "src/components/inbox/copilot/OccasionAlert.tsx",
-  "src/components/inbox/copilot/RadarLive.tsx",
   "src/components/inbox/copilot/StageIndicator.tsx",
   "src/components/inbox/copilot/StakeholdersCard.tsx",
   "src/components/inbox/tabs/journey/JourneyFilters.tsx",

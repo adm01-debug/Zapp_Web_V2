@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
-  "lazy": 152
+  "lazy": 153
  },
  "urls": [
   {
@@ -367,6 +367,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReacaoUnica",
     "useReactionMutations",
@@ -832,6 +833,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReactionMutations",
     "useReactionsBatch",
@@ -1315,7 +1317,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 1489
+   "arquivos_puxados": 1494
   },
   {
    "protegida": false,
@@ -1801,6 +1803,7 @@
     "useConversationPanelInvalidation",
     "useConversationTabCounts",
     "useCopilotFeedback",
+    "useCopilotSession",
     "useCustomEmojis",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
@@ -1830,6 +1833,7 @@
     "useLatest",
     "useLayoutEffect",
     "useLeadThermometer",
+    "useLiveSuggestions",
     "useLocationPicker",
     "useLoggedAgentIdentity",
     "useLossRiskDetector",
@@ -1868,6 +1872,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReacaoUnica",
     "useReactionMutations",
@@ -1952,6 +1957,7 @@
     "useConversationPanelInvalidation",
     "useConversationTabCounts",
     "useCopilotFeedback",
+    "useCopilotSession",
     "useCustomEmojis",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
@@ -1973,6 +1979,7 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useLeadThermometer",
+    "useLiveSuggestions",
     "useLocationPicker",
     "useLossRiskDetector",
     "useMediaElementVolume",
@@ -2002,6 +2009,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReactionMutations",
     "useReactionsBatch",
@@ -2053,6 +2061,8 @@
     "conversation_snoozes",
     "conversation_tasks",
     "copilot_feedback",
+    "copilot_insights",
+    "copilot_sessions",
     "crm_contact_links",
     "csat_surveys",
     "custom_emojis",
@@ -2130,6 +2140,7 @@
    "canais_realtime": [
     "agent-presence-changes",
     "chat-reactions:${messageId}",
+    "copilot_insights:${sessionId}",
     "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
    ],
    "flags": [
@@ -2142,6 +2153,7 @@
     "alertdialog",
     "button",
     "combobox",
+    "complementary",
     "dialog",
     "grid",
     "gridcell",
@@ -2161,6 +2173,7 @@
     "search",
     "slider",
     "status",
+    "string",
     "supervisor",
     "system",
     "tab",
@@ -2169,7 +2182,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 405
+   "arquivos_puxados": 413
   },
   {
    "protegida": false,
@@ -4993,6 +5006,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReacaoUnica",
     "useReactionMutations",
@@ -5197,6 +5211,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReactionMutations",
     "useReactionsBatch",
@@ -5398,7 +5413,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 634
+   "arquivos_puxados": 639
   },
   {
    "id": "integrations",
@@ -5775,6 +5790,7 @@
     "useConversationPanelInvalidation",
     "useConversationTabCounts",
     "useCopilotFeedback",
+    "useCopilotSession",
     "useCustomEmojis",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
@@ -5810,6 +5826,7 @@
     "useLatest",
     "useLayoutEffect",
     "useLeadThermometer",
+    "useLiveSuggestions",
     "useLocationPicker",
     "useLoggedAgentIdentity",
     "useLossRiskDetector",
@@ -5848,6 +5865,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReacaoUnica",
     "useReactionMutations",
@@ -5933,6 +5951,7 @@
     "useConversationPanelInvalidation",
     "useConversationTabCounts",
     "useCopilotFeedback",
+    "useCopilotSession",
     "useCustomEmojis",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
@@ -5959,6 +5978,7 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useLeadThermometer",
+    "useLiveSuggestions",
     "useLocationPicker",
     "useLossRiskDetector",
     "useMediaElementVolume",
@@ -5988,6 +6008,7 @@
     "useQueues",
     "useQuickReplies",
     "useQuoteDraft",
+    "useRadarPanel",
     "useRateLimitCooldown",
     "useReactionMutations",
     "useReactionsBatch",
@@ -6040,6 +6061,8 @@
     "conversation_snoozes",
     "conversation_tasks",
     "copilot_feedback",
+    "copilot_insights",
+    "copilot_sessions",
     "crm_contact_links",
     "csat_surveys",
     "custom_emojis",
@@ -6123,6 +6146,7 @@
    "canais_realtime": [
     "agent-presence-changes",
     "chat-reactions:${messageId}",
+    "copilot_insights:${sessionId}",
     "gmail-threads-realtime",
     "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
    ],
@@ -6137,6 +6161,7 @@
     "article",
     "button",
     "combobox",
+    "complementary",
     "dialog",
     "grid",
     "gridcell",
@@ -6156,6 +6181,7 @@
     "search",
     "slider",
     "status",
+    "string",
     "supervisor",
     "system",
     "tab",
@@ -6164,7 +6190,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 439
+   "arquivos_puxados": 447
   },
   {
    "id": "omnichannel",
@@ -9009,6 +9035,7 @@
   "QueueDetails": "src/pages/QueueDetails.tsx",
   "QueuesComparison": "src/pages/QueuesComparison.tsx",
   "QueuesView": "src/components/queues/QueuesView.tsx",
+  "RadarLive": "src/components/inbox/copilot/RadarLive.tsx",
   "RateLimitDashboard": "src/pages/admin/RateLimitDashboard.tsx",
   "RealtimeInboxView": "src/components/inbox/RealtimeInboxView.tsx",
   "RealtimeSentimentAlertProvider": "src/components/notifications/RealtimeSentimentAlertProvider.tsx",

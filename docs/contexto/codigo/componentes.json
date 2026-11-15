@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 916,
- "orfaos": 51,
+ "orfaos": 50,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -4982,7 +4982,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 387,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
@@ -6413,8 +6413,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/copilot/RadarPanel.tsx",

@@ -3581,6 +3581,8 @@
    "src/components/inbox/chat/QuickActionChips.tsx",
    "src/components/inbox/chat/RichTextToolbar.tsx",
    "src/components/inbox/chat/useChatInputLogic.ts",
+   "src/components/inbox/copilot/RadarBoundary.tsx",
+   "src/components/inbox/copilot/RadarLive.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/tooltip.tsx",
@@ -4208,6 +4210,9 @@
   "src/components/inbox/copilot/OccasionAlert.tsx": [
    "src/data/copilot/commercial-calendar.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/inbox/copilot/RadarBoundary.tsx": [
+   "src/lib/logger.ts"
   ],
   "src/components/inbox/copilot/RadarCards.tsx": [
    "src/data/copilot/sale-stages.ts",
