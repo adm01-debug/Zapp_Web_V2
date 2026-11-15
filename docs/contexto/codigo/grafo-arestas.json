@@ -11101,6 +11101,7 @@
   "supabase/functions/ai-multimodal-analysis/index.ts": [
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
+   "supabase/functions/_shared/ai-image-input.ts",
    "supabase/functions/_shared/ai-json.ts",
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-usage.ts",

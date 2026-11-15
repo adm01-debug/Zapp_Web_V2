@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e07525143f` · branch `main` · 2026-11-15 21:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f64633363` · branch `main` · 2026-11-15 21:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1466,7 +1466,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `hydrate` | compara, escreve | `src/hooks/tasks/useTasksFilters.ts` |
 | `type` | `idle` | compara, escreve | `src/hooks/ui/useLoadingState.ts` |
 | `type` | `image` | compara, escreve | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/LinkPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>… +12 |
-| `type` | `image_url` | escreve | `supabase/functions/_shared/ai-image-input.ts`<br>`supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/classify-emoji/index.ts`<br>`supabase/functions/classify-sticker/index.ts` |
+| `type` | `image_url` | compara, escreve | `supabase/functions/_shared/ai-generate.ts`<br>`supabase/functions/_shared/ai-image-input.ts`<br>`supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/classify-emoji/index.ts`<br>`supabase/functions/classify-sticker/index.ts` |
 | `type` | `implicit` | escreve | `src/hooks/copilot/usePurchaseSignals.ts` |
 | `type` | `incoming_call` | compara, escreve | `src/hooks/communication/useIncomingCallListener.ts`<br>`supabase/functions/_shared/notification-events.ts` |
 | `type` | `info` | escreve | `src/hooks/system/useNotifications.ts` |
@@ -4651,7 +4651,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (22158 testes em 2350 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (22162 testes em 2350 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4700,10 +4700,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/chat/__tests__/useForwardMessage.test.ts` | 40 | useForwardMessage — carga dos destinos ao abrir · só consulta o banco quando  · com allowGroups=false não busca a tabela de grupos · erro de rede/RLS ao buscar contatos: lista vazia, erro registrado e isLoading de volta a false … |
 | `src/hooks/integrations/__tests__/useTalkXTemplates.test.ts` | 40 | useTalkXTemplates — listagem · carrega a lista com o select do criador e a ordem por uso/atualizacao · expoe lista vazia quando o banco responde null · propaga o erro de RLS/rede da listagem (nao engole) … |
 | `src/lib/calls/adapters/__tests__/SipCallAdapter.test.ts` | 40 | SipCallAdapter — host, destino e validação do número (T09) · o host da URI vem do UA, não da sessão · é discável quando a URI resolve, e a URI leva o número com o host do UA · número malformado (a URI não resolve) não é discável … |
+| `tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts` | 40 | (1) sharedRateLimit: contador atômico com decisão inclusiva (IA-043) · dentro do limite → allowed · no limite EXATO → allowed (limite é inclusivo) · acima do limite → bloqueado … |
 | `src/components/catalog/__tests__/ProductDetailDialog.test.tsx` | 39 | ProductDetailDialog — Fase 6 (galeria, SKU, rodapé) · mostra o contador  · com 1 imagem so nao mostra contador · seta → avanca a galeria e atualiza o contador … |
 | `tests/contracts/ai-generate.contract.test.ts` | 39 | (1) interface congelada: o despacho existe com a forma do desenho · o módulo existe no caminho congelado e exporta generateWithRouting · GenerateParams carrega os 11 campos do desenho (lista pinada) · GenerateResult carrega os 10 campos do desenho (lista pinada) … |
 | `tests/contracts/ai-jobs-estados-e-durabilidade.contract.test.ts` | 39 | (1) vocabulário congelado: os 7 estados nos três artefatos (IA-046) · worker  · interface  · banco: o check de ai_jobs.status contém exatamente os 7 congelados (e nada mais) … |
-| `tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts` | 39 | (1) sharedRateLimit: contador atômico com decisão inclusiva (IA-043) · dentro do limite → allowed · no limite EXATO → allowed (limite é inclusivo) · acima do limite → bloqueado … |
 | `src/components/calls/__tests__/DialPad.test.tsx` | 38 | DialPad · renders all 12 dial buttons · renders sub-labels for digits 2-9 and 0 · renders number input when not in call … |
 | `src/components/inbox/__tests__/template-utils.test.ts` | 38 | AVAILABLE_VARIABLES · lista as 7 variáveis oferecidas ao usuário, sem chave repetida · não oferece {{protocolo}}: não existe protocolo real e inventado é pior que nenhum · toda variável tem rótulo, exemplo e ícone … |
 | `src/hooks/chat/__tests__/useScheduledReports.test.tsx` | 38 | useScheduledReports — leitura · carrega os relatórios do mais recente para o mais antigo · erro de leitura (RLS/rede) avisa o usuário e encerra o carregamento · useScheduledReports — destinatários … |

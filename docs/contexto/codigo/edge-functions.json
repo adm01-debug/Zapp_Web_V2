@@ -565,7 +565,7 @@
    "nome": "ai-multimodal-analysis",
    "entrada": "supabase/functions/ai-multimodal-analysis/index.ts",
    "arquivos": 1,
-   "linhas": 131,
+   "linhas": 166,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -577,6 +577,7 @@
    "usa_shared": [
     "ai-generate.ts",
     "ai-guards.ts",
+    "ai-image-input.ts",
     "ai-json.ts",
     "ai-response-contracts.ts",
     "ai-usage.ts",

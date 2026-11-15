@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e07525143fb4fe0059cf8edccc284ee1f325afc5",
+  "commit": "5f646333632c97bcb5aebb8eab075cd507b1a26e",
   "branch": "main",
-  "data_commit": "2026-11-15T18:00:21-03:00",
+  "data_commit": "2026-11-15T18:47:32-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f64633",
+    "data": "2026-11-15",
+    "assunto": "fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)"
+   },
    {
     "sha": "e075251",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "6423dc2",
     "data": "2026-11-14",
     "assunto": "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)"
-   },
-   {
-    "sha": "33ed0ea",
-    "data": "2026-11-14",
-    "assunto": "fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)"
    }
   ],
-  "arquivos_mudados_7d": 1202,
+  "arquivos_mudados_7d": 1201,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 236
+    "mudancas": 237
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8977,
   "arquivos_codigo": 4968,
-  "linhas_codigo": 920661,
+  "linhas_codigo": 920836,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -776,7 +776,7 @@
   },
   "supabase/functions": {
    "arquivos": 420,
-   "linhas": 126317
+   "linhas": 126458
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -784,7 +784,7 @@
   },
   "tests/contracts": {
    "arquivos": 95,
-   "linhas": 20910
+   "linhas": 20944
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -853,6 +853,10 @@
    "linhas": 1145
   },
   {
+   "arquivo": "supabase/functions/_shared/ai-generate.ts",
+   "linhas": 1090
+  },
+  {
    "arquivo": "scripts/ci/ci-local-lib.mjs",
    "linhas": 1087
   },
@@ -867,10 +871,6 @@
   {
    "arquivo": "src/lib/journey/mappers.ts",
    "linhas": 1046
-  },
-  {
-   "arquivo": "supabase/functions/_shared/ai-generate.ts",
-   "linhas": 1045
   },
   {
    "arquivo": "supabase/functions/multiplix-dispatch/actions/inspect.ts",

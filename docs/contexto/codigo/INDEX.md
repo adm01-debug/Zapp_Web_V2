@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e07525143fb4fe0059cf8edccc284ee1f325afc5` (2026-11-15T18:00:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5f646333632c97bcb5aebb8eab075cd507b1a26e` (2026-11-15T18:47:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 8977 |
 | arquivos_codigo | 4968 |
-| linhas_codigo | 920661 |
+| linhas_codigo | 920836 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -365,7 +365,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, i18next, react-query, zod
-- hosts mais citados: stub.supabase.co, edge.invalid, cdn.test, zapp-web-v2.vercel.app, proj.supabase.co, example.invalid, edge.test, tnnnlkbymytvtqngbbqh.supabase.co, projeto.supabase.co, example.supabase.co, exemplo.test, api.elevenlabs.io, exemplo.com, signed.test, supabase-test.example
+- hosts mais citados: stub.supabase.co, edge.invalid, cdn.test, proj.supabase.co, zapp-web-v2.vercel.app, example.invalid, edge.test, tnnnlkbymytvtqngbbqh.supabase.co, projeto.supabase.co, example.supabase.co, exemplo.test, api.elevenlabs.io, exemplo.com, signed.test, supabase-test.example
 - webhooks recebidos: ai-usage-outbox-drain, auth-login, batch-fetch-avatars, connection-health-check, crm-integration, csp-report, elevenlabs-webhook, evolution-webhook, gmail-cron-sync, gmail-webhook, public-api, searchbox-budget-alert, sync-call-records, talkx-link, whatsapp-webhook
 - env de integração (só nomes): ANTHROPIC_API_KEY, BITRIX_WEBHOOK_URL, CHATBOT_L1_WEBHOOK_SECRET, CRON_SECRET, ELEVENLABS_WEBHOOK_SECRET, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EVOLUTION_VPS_SUPABASE_ANON_KEY, EVOLUTION_VPS_SUPABASE_URL, EVOLUTION_WEBHOOK_ENFORCE, EVOLUTION_WEBHOOK_SECRET, GMAIL_CAS_JWT, GMAIL_CAS_POSTGREST_URL, GMAIL_OIDC_AUDIENCE, GMAIL_OIDC_EMAIL, GMAIL_OIDC_JWKS_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, GROQ_API_KEY, INTERNAL_ALERT_SECRET, MULTIPLIX_SCOPE_HMAC_SECRET, OPENAI_API_KEY, PREVIEW_EGRESS_SHARED_SECRET, RESEND_API_KEY, TALKX_CONVERT_SECRET, VITE_ENABLE_GMAIL_INTEGRATION, VITE_SENTRY_DSN, VITE_SENTRY_ENVIRONMENT, WEBHOOK_SECRET, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN
 
@@ -393,13 +393,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 61597 nós · 125710 arestas · 4431 comunidades · grafo do commit `e0752514`
-- comunidades maiores: lucide-react (1106), TalkXSuppression.tsx (933), react (671), utils.ts (613), DashboardView.tsx (510), ExternalProductManagement.tsx (486), ref_node_fs (443), cn (436), validation.ts (432), TalkXSegments.tsx (404), chat.ts (394), @testing-library/react (383)
+- 61602 nós · 125727 arestas · 4417 comunidades · grafo do commit `5f646333`
+- comunidades maiores: vitest (883), react (751), button.tsx (736), cn (709), lucide-react (691), WorkItemSheet.tsx (512), TalkXSuppression.tsx (491), @tanstack/react-query (489), ref_node_fs (481), validation.ts (463), DashboardView.tsx (433), ChatInputArea.tsx (384)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (25)
+- supabase/deployment-manifest.json (26)
 - ESTADO.md (15)
 - scripts/db-audit/grants-baseline.json (14)
 - .github/workflows/db-guard.yml (13)
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `5f64633` fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)
 - 2026-11-15 `e075251` fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)
 - 2026-11-15 `a5d8a61` fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)
 - 2026-11-15 `42b436b` feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-15 `143f44a` chore(db): sincronizar artefatos derivados do banco (#3136)
 - 2026-11-15 `2cf0153` chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)
 - 2026-11-15 `1d47028` docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)
-- 2026-11-15 `f369f88` feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

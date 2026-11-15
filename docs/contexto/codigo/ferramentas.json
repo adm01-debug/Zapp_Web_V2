@@ -1653,12 +1653,12 @@
     "arquivos": 25
    },
    {
-    "host": "zapp-web-v2.vercel.app",
+    "host": "proj.supabase.co",
     "arquivos": 24
    },
    {
-    "host": "proj.supabase.co",
-    "arquivos": 23
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 24
    },
    {
     "host": "example.invalid",

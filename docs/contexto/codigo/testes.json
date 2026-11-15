@@ -22821,12 +22821,13 @@
   {
    "arquivo": "supabase/functions/ai-multimodal-analysis/index.test.ts",
    "tipo": "unit",
-   "linhas": 156,
+   "linhas": 217,
    "testa": [
     "supabase/functions/_shared/ai-generate.ts",
+    "supabase/functions/_shared/ai-image-input.ts",
     "supabase/functions/ai-multimodal-analysis/index.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/ai-objection-handler/index.test.ts",
@@ -24072,9 +24073,9 @@
   {
    "arquivo": "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 826,
+   "linhas": 860,
    "testa": [],
-   "casos": 30
+   "casos": 31
   },
   {
    "arquivo": "tests/contracts/ai-resilience-prazos-retry.contract.test.ts",
@@ -26252,7 +26253,7 @@
   "supabase/functions/_shared/ai-feature-flags.ts": 1,
   "supabase/functions/_shared/ai-generate.ts": 16,
   "supabase/functions/_shared/ai-guards.ts": 1,
-  "supabase/functions/_shared/ai-image-input.ts": 1,
+  "supabase/functions/_shared/ai-image-input.ts": 2,
   "supabase/functions/_shared/ai-jobs.ts": 1,
   "supabase/functions/_shared/ai-json.ts": 1,
   "supabase/functions/_shared/ai-kb-ingest.ts": 1,
