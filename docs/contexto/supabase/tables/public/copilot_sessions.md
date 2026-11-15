@@ -44,6 +44,7 @@
 | 26 | `last_processed_message_at` | `timestamp with time zone` | sim |  |  |  |
 | 27 | `intent` | `text` | sim |  |  |  |
 | 28 | `sentiment` | `text` | sim |  |  |  |
+| 29 | `last_contact_message_at` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints

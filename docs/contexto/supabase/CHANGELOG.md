@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-15 03:16 UTC
+
+- **colunas** adicionado (1): `public.copilot_sessions.last_contact_message_at`
+- **functions** adicionado (1): `public.enqueue_copilot_tick_on_contact_message()`
+- **migrations** adicionado (1): `20261115010000_copilot_live_motor`
+- **triggers** adicionado (1): `public.messages.trg_copilot_tick_on_contact_message`
+
 ## 2026-11-15 02:18 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_18`

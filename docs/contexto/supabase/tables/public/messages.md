@@ -164,6 +164,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_conversation_reopen_on_inbound | AFTER | INSERT | ROW | enabled | public.handle_inbound_message_reopen |
+| trg_copilot_tick_on_contact_message | AFTER | INSERT | ROW | enabled | public.enqueue_copilot_tick_on_contact_message |
 | trg_gamification_on_message_sent | AFTER | INSERT OR UPDATE | ROW | enabled | public.handle_message_gamification |
 | trg_guard_message_delivery_internal_fields | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_message_delivery_internal_fields |
 | trg_guard_message_immutable_columns | BEFORE | UPDATE | ROW | enabled | public.guard_message_immutable_columns |

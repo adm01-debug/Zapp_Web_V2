@@ -11031,6 +11031,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_contact_message_at",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "copilot_sessions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -53105,6 +53118,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261115010000_copilot_live_motor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.messages.trg_copilot_tick_on_contact_message"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "9710cf2d7202e94e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "enqueue_copilot_tick_on_contact_message",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260908180000_crm_contact_links_and_sync_outbox.sql",
               "hits": 1
             },
@@ -90094,6 +90144,12 @@
         "statements": 2,
         "statements_sha": "f0f18f18e88bab16",
         "version": "20261114173000"
+      },
+      {
+        "name": "copilot_live_motor",
+        "statements": 8,
+        "statements_sha": "8d07ac7f1c4def7f",
+        "version": "20261115010000"
       }
     ],
     "policies": [
@@ -101432,6 +101488,17 @@
         "function": "public.handle_inbound_message_reopen",
         "level": "ROW",
         "name": "trg_conversation_reopen_on_inbound",
+        "schema": "public",
+        "status": "enabled",
+        "table": "messages",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_copilot_tick_on_contact_message AFTER INSERT ON messages FOR EACH ROW WHEN (new.sender = 'contact'::text) EXECUTE FUNCTION enqueue_copilot_tick_on_contact_message()",
+        "events": "INSERT",
+        "function": "public.enqueue_copilot_tick_on_contact_message",
+        "level": "ROW",
+        "name": "trg_copilot_tick_on_contact_message",
         "schema": "public",
         "status": "enabled",
         "table": "messages",

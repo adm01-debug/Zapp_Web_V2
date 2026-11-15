@@ -80,7 +80,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.copilot_objection_catalog](tables/public/copilot_objection_catalog.md) | table | sim | 2 | 7 | não |  |
 | [public.copilot_outcomes](tables/public/copilot_outcomes.md) | table | sim | 2 | 8 | não |  |
 | [public.copilot_seller_settings](tables/public/copilot_seller_settings.md) | table | sim | 3 | 3 | não |  |
-| [public.copilot_sessions](tables/public/copilot_sessions.md) | table | sim | 2 | 28 | não |  |
+| [public.copilot_sessions](tables/public/copilot_sessions.md) | table | sim | 2 | 29 | não |  |
 | [public.copilot_usage](tables/public/copilot_usage.md) | table | sim | 2 | 7 | não |  |
 | [public.crisis_room_alerts](tables/public/crisis_room_alerts.md) | table | sim | 4 | 10 | não |  |
 | [public.crm_contact_links](tables/public/crm_contact_links.md) | table | sim | 2 | 9 | não |  |

@@ -1139,3 +1139,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261114121000 | [department_invites_restringe_select](migrations/20261114121000_department_invites_restringe_select.sql) | 2 |
 | 20261114130000 | [multiplix_start_exige_confirmacao](migrations/20261114130000_multiplix_start_exige_confirmacao.sql) | 20 |
 | 20261114173000 | [fix_merge_brinde_state_execute_grant](migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql) | 2 |
+| 20261115010000 | [copilot_live_motor](migrations/20261115010000_copilot_live_motor.sql) | 8 |
