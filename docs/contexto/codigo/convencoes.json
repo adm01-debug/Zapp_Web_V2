@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)",
    "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)",
    "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873",
    "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)",
-   "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)",
-   "chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)"
+   "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

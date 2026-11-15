@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f369f88b2924217bf3f8cceb34012c83b9d8e332` (2026-11-15T00:06:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d4702804fb0fdda7939332b92b70ac8dc3c914c` (2026-11-15T00:50:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -393,8 +393,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 58325 nós · 120752 arestas · 4245 comunidades · grafo do commit `f369f88b`
-- comunidades maiores: lucide-react (973), react (816), vitest (603), date-fns (602), TalkXSuppression.tsx (594), utils.ts (554), cn (515), @tanstack/react-query (413), ref_node_fs (396), ref_node_assert (377), catalogShared.tsx (365), validation.ts (325)
+- 58331 nós · 120759 arestas · 4211 comunidades · grafo do commit `1d470280`
+- comunidades maiores: react (914), cn (808), lucide-react (652), input.tsx (570), vitest (507), ref_node_assert (500), ExternalProductManagement.tsx (485), e2e-isolated-runtime.unit.mjs (396), react-router-dom (366), validation.ts (360), ref_node_fs (360), lazyViews.ts (314)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -402,9 +402,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/deployment-manifest.json (24)
 - ESTADO.md (15)
 - .github/workflows/db-guard.yml (13)
+- PENDENCIAS.md (13)
 - scripts/db-audit/grants-baseline.json (13)
 - .github/workflows/ci.yml (12)
-- PENDENCIAS.md (12)
 - docs/DB-INVENTORY.md (12)
 - src/integrations/supabase/types.ts (12)
 - RELATORIO_CI.md (11)
@@ -476,7 +476,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ESTADO.md` — ESTADO.md — o que está ligado e quem chama (163 linhas)
 - `FEATURE_REGISTRY.md` — FEATURE_REGISTRY.md — registro das views do V2 (89 linhas)
 - `HANDOFF_NEXT_SESSION.md` — HANDOFF — Próxima sessão (Claude Code) (177 linhas)
-- `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (309 linhas)
+- `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (446 linhas)
 - `README.md` — 🚀 ZAPP-WEB (Pronto Talk Suite) (369 linhas)
 - `RELATORIO_CI.md` — RELATÓRIO CI — fix-ci-workflows-hxupgs / fix-ci-workflows-261112-0400 (465 linhas)
 - `SECURITY.md` — 🔒 Política de Segurança — ZAPP-WEB (95 linhas)
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `1d47028` docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)
 - 2026-11-15 `f369f88` feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)
 - 2026-11-14 `7b101f1` fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873
 - 2026-11-14 `d4dddee` feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `069cdff` fix(inbox): esconde Arquivar em conversa já arquivada (#3084)
 - 2026-11-14 `d55d73d` fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)
 - 2026-11-14 `9f52b57` fix(db-audit): teste do enum special_agent não morre por broken pipe do grep | head (#3086)
-- 2026-11-14 `6663bfe` fix(inbox): arquivar em lote acima de 500 mantém o desfazer quando um pedaço falha (#3082)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

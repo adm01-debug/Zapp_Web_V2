@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f369f88b2924217bf3f8cceb34012c83b9d8e332",
+  "commit": "1d4702804fb0fdda7939332b92b70ac8dc3c914c",
   "branch": "main",
-  "data_commit": "2026-11-15T00:06:11-03:00",
+  "data_commit": "2026-11-15T00:50:03-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d47028",
+    "data": "2026-11-15",
+    "assunto": "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)"
+   },
    {
     "sha": "f369f88",
     "data": "2026-11-15",
@@ -126,11 +131,6 @@
     "sha": "1706a81",
     "data": "2026-11-14",
     "assunto": "fix(e2e): atualizar hash de enqueue_outbound_message no harness isolado (#3069)"
-   },
-   {
-    "sha": "88f50d0",
-    "data": "2026-11-14",
-    "assunto": "docs(prod-readiness): fechamento — repo = ledger (exceto 5 do #3064), contexto verde e produção sem erro (#3066)"
    }
   ],
   "arquivos_mudados_7d": 846,
@@ -210,15 +210,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 13
+   },
+   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "PENDENCIAS.md",
     "mudancas": 12
    },
    {

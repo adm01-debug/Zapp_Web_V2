@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f369f88b2924217bf3f8cceb34012c83b9d8e332",
+  "sha": "1d4702804fb0fdda7939332b92b70ac8dc3c914c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 03:07 UTC",
+  "generated_at": "2026-11-15 04:15 UTC",
   "files_total": 8459,
   "code_files": 6250,
   "code_lines": 1091381
@@ -397307,10 +397307,19 @@
   }
  },
  "git": {
-  "sha": "f369f88b2924217bf3f8cceb34012c83b9d8e332",
+  "sha": "1d4702804fb0fdda7939332b92b70ac8dc3c914c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1d47028",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)",
+    "files": [
+     "PENDENCIAS.md"
+    ]
+   },
    {
     "sha": "f369f88",
     "date": "2026-11-15",
@@ -397929,22 +397938,16 @@
      "supabase/migrations/20261113171100_reaplica_chatbot_flows_ai_l1.sql",
      "supabase/migrations/20261113171200_reaplica_parciais_comments_team_chat_delete.sql"
     ]
-   },
-   {
-    "sha": "a97aeac",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "chore(db-audit): regenera baselines de storage.buckets e cron.job (#3053)",
-    "files": [
-     "scripts/db-audit/pg-cron-jobs-baseline.json",
-     "scripts/db-audit/storage-buckets-baseline.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
     5
+   ],
+   [
+    "PENDENCIAS.md",
+    4
    ],
    [
     ".github/workflows/db-guard.yml",
@@ -397957,10 +397960,6 @@
    [
     "ESTADO.md",
     4
-   ],
-   [
-    "PENDENCIAS.md",
-    3
    ],
    [
     "docs/DB-INVENTORY.md",
