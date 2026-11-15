@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2330,
- "arestas": 8116,
+ "arestas": 8118,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 80
+   "importado_por": 81
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "src/lib/localDay.ts",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",

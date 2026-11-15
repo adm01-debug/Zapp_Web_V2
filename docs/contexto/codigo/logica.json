@@ -3516,7 +3516,7 @@
     "lib/journey",
     "pages/admin-telemetria"
    ],
-   "coberto_por_testes": 14,
+   "coberto_por_testes": 15,
    "orfao": false
   },
   {

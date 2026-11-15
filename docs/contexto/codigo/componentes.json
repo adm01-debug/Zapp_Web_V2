@@ -3259,7 +3259,7 @@
     "GoalsTable"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 164,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useReducedMotion"
@@ -3294,7 +3294,7 @@
     "GoalsDashboard"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 167,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useGoalsDashboard"
@@ -14158,7 +14158,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 79,
+   "usado_por": 80,
    "orfao": false
   },
   {
@@ -14383,7 +14383,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {

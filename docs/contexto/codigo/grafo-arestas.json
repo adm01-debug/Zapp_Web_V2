@@ -2113,6 +2113,8 @@
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/dashboard/overview/DashboardKpiCard.tsx",
    "src/components/effects/Confetti.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/toggle-group.tsx",
    "src/hooks/analytics/useGoalsDashboard.ts"
   ],
   "src/components/dashboard/MetricComponents.tsx": [

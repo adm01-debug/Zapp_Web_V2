@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cf93115b2c0f072ed8bd99183824986fc774e902",
+  "commit": "d4dddee87839d3ac3afbb87bbab796e73099b920",
   "branch": "main",
-  "data_commit": "2026-11-14T21:11:36-03:00",
+  "data_commit": "2026-11-14T22:05:06-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d4dddee",
+    "data": "2026-11-14",
+    "assunto": "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)"
+   },
    {
     "sha": "cf93115",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "e50daef",
     "data": "2026-11-14",
     "assunto": "docs(prod-readiness): fechamento — pacote 2, migrations aplicadas, E2E verde e pendências do dono (#3061)"
-   },
-   {
-    "sha": "d084ca7",
-    "data": "2026-11-14",
-    "assunto": "chore(pacote): pacote 4 — #3048, #3049, #3050, #3051, #3052, #3054, #3055 e #3058 num ciclo de CI (#3063)"
    }
   ],
-  "arquivos_mudados_7d": 838,
+  "arquivos_mudados_7d": 842,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 130
+    "mudancas": 133
    },
    {
     "pasta": "src/components/ui",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8615,
-  "arquivos_codigo": 4941,
-  "linhas_codigo": 916846,
+  "arquivos_total": 8616,
+  "arquivos_codigo": 4942,
+  "linhas_codigo": 917095,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 219,
   "migrations": 1135,
   "cron_jobs": 27,
-  "testes": 2702,
+  "testes": 2703,
   "workflows": 21,
   "scripts": 431,
   "docs_md": 1120
@@ -699,8 +699,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2239,
-   "linhas": 380292
+   "arquivos": 2240,
+   "linhas": 380540
   },
   "src/config": {
    "arquivos": 3,
@@ -720,7 +720,7 @@
   },
   "src/hooks": {
    "arquivos": 1009,
-   "linhas": 164594
+   "linhas": 164595
   },
   "src/i18n": {
    "arquivos": 2,

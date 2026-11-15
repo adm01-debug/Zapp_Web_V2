@@ -1934,8 +1934,8 @@
   {
    "modulo": "components/dashboard",
    "arquivos": 73,
-   "testes": 49,
-   "linhas": 9760,
+   "testes": 50,
+   "linhas": 9840,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -8495,7 +8495,7 @@
    "modulo": "hooks/analytics",
    "arquivos": 16,
    "testes": 16,
-   "linhas": 2779,
+   "linhas": 2780,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

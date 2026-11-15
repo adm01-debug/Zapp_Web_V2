@@ -2200,7 +2200,7 @@
    "hooks_exportados": [
     "useGoalsDashboard"
    ],
-   "linhas": 220,
+   "linhas": 221,
    "dominio": "hooks/analytics",
    "tabelas": [
     "contacts",
