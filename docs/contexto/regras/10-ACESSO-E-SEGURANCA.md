@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d4702804f` · branch `main` · 2026-11-15 04:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2cf0153aea` · branch `main` · 2026-11-15 05:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -242,7 +242,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 782 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 784 arquivo(s)
 
 - `docs/_arquivo/auditoria-supabase/propostas/01_revogar_grants_anon.sql`
 - `docs/migration/source-ddl/table_gmail_accounts.sql`
@@ -392,9 +392,9 @@
 - `supabase/functions/_shared/evolution-instance-token.ts`
 - `supabase/functions/_shared/evolution-types.ts`
 - `supabase/functions/_shared/evolution-webhook-messages.ts`
+- `supabase/functions/_shared/instance_pause.ts`
 - `supabase/functions/_shared/rate-limit-log.ts`
-- `supabase/functions/_shared/request-policy.ts`
-- … +632 (lista completa em `context.json`)
+- … +634 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

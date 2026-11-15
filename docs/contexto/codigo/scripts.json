@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 431,
+ "total": 436,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -667,6 +667,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/check-deployments-ledger.mjs",
+   "descricao": "* GA25 — detector de DDL fora do fluxo.",
+   "linhas": 69,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/check-e2e-fixtures.sql",
    "descricao": null,
    "linhas": 112,
@@ -1258,6 +1267,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/drift-explicado.mjs",
+   "descricao": "* GA22 / GA24 — explica objetos divergentes do catalogo por migrations do repo.",
+   "linhas": 176,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/drop-redundant-messages-external-id-index.test.sh",
    "descricao": "Contrato do drop do indice redundante idx_messages_external_id (performance da matriz docs/ia/IA-004-matriz-autorizacao.md).",
    "linhas": 144,
@@ -1400,6 +1418,17 @@
    "workflows": [
     "db-guard.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/gate1-pendente.mjs",
+   "descricao": "* GA23 — Gate 1b do types-sync: suprime a issue SOMENTE quando a falha de",
+   "linhas": 89,
+   "env": [
+    "GITHUB_OUTPUT"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1580,6 +1609,15 @@
    "env": [
     "LEDGER_POSTAPPLY_TEST_POSTGRES_IMAGE"
    ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/list-destructive.mjs",
+   "descricao": "GA17 (plano 2026-10-15): portao de migration destrutiva no preflight. O sql-lexer ja torna comentarios, strings e corpos dollar-quoted opacos",
+   "linhas": 129,
+   "env": [],
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
@@ -4282,6 +4320,20 @@
    "env": [
     "GITHUB_API_URL",
     "GITHUB_SERVER_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/edge-deploy/resolve-rollback-ref.mjs",
+   "descricao": "* GA30: resolve o ref para rollback automatico.",
+   "linhas": 82,
+   "env": [
+    "GITHUB_ENV",
+    "GITHUB_REPOSITORY",
+    "GITHUB_SHA",
+    "GITHUB_TOKEN"
    ],
    "npm_scripts": [],
    "workflows": [],

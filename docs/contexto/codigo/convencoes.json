@@ -22,14 +22,14 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2021)",
-   "outro (233)",
-   "co-localizado (*.test) (187)"
+   "co-localizado (__tests__) (2022)",
+   "outro (236)",
+   "co-localizado (*.test) (191)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (290)",
+   "scripts/db-audit (294)",
    "scripts/ci (41)",
    "scripts/e2e-isolated (41)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)",
    "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)",
    "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)",
    "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873",
-   "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)",
-   "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)"
+   "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

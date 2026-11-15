@@ -161,6 +161,8 @@
   "supabase/functions/_shared/gmail-helpers.ts",
   "supabase/functions/_shared/gmail-mime.ts",
   "supabase/functions/_shared/hmac-validation.ts",
+  "supabase/functions/_shared/instance_pause.test.ts",
+  "supabase/functions/_shared/instance_pause.ts",
   "supabase/functions/_shared/media-egress.ts",
   "supabase/functions/_shared/messaging/__tests__/eligibility.test.ts",
   "supabase/functions/_shared/messaging/__tests__/index.test.ts",
@@ -2216,7 +2218,7 @@
    "nome": "message-delivery",
    "entrada": "supabase/functions/message-delivery/index.ts",
    "arquivos": 1,
-   "linhas": 872,
+   "linhas": 883,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2244,6 +2246,7 @@
     "evolution-api-proxy.ts",
     "evolution-instance-token.ts",
     "evolution-send.ts",
+    "instance_pause.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [],
@@ -2407,7 +2410,7 @@
    "nome": "multiplix-send",
    "entrada": "supabase/functions/multiplix-send/index.ts",
    "arquivos": 1,
-   "linhas": 1229,
+   "linhas": 1238,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2456,6 +2459,7 @@
     "evolution-api-proxy.ts",
     "evolution-send.ts",
     "index.ts",
+    "instance_pause.ts",
     "multiplix-content.ts",
     "talkx-delivery-connection.ts",
     "talkx-window.ts",
@@ -2989,7 +2993,7 @@
    "nome": "talkx-scheduler",
    "entrada": "supabase/functions/talkx-scheduler/index.ts",
    "arquivos": 1,
-   "linhas": 406,
+   "linhas": 433,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3008,6 +3012,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "hmac-validation.ts",
+    "instance_pause.ts",
     "talkx-resume-policy.ts",
     "talkx-window.ts",
     "validation.ts"
@@ -3022,7 +3027,7 @@
    "nome": "talkx-send",
    "entrada": "supabase/functions/talkx-send/index.ts",
    "arquivos": 3,
-   "linhas": 2692,
+   "linhas": 2699,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3089,6 +3094,7 @@
     "evolution-send.ts",
     "hmac-validation.ts",
     "index.ts",
+    "instance_pause.ts",
     "talkx-delivery-connection.ts",
     "talkx-resume-policy.ts",
     "talkx-tracking-token.ts",

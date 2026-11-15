@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d4702804fb0fdda7939332b92b70ac8dc3c914c",
+  "commit": "2cf0153aeacdd64f3668f538534d752effe8cc65",
   "branch": "main",
-  "data_commit": "2026-11-15T00:50:03-03:00",
+  "data_commit": "2026-11-15T02:15:32-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2cf0153",
+    "data": "2026-11-15",
+    "assunto": "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)"
+   },
    {
     "sha": "1d47028",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "ff0a5db",
     "data": "2026-11-14",
     "assunto": "chore(db): sincronizar artefatos do banco e contagens do inventário (#3070)"
-   },
-   {
-    "sha": "1706a81",
-    "data": "2026-11-14",
-    "assunto": "fix(e2e): atualizar hash de enqueue_outbound_message no harness isolado (#3069)"
    }
   ],
-  "arquivos_mudados_7d": 846,
+  "arquivos_mudados_7d": 874,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 306
+    "mudancas": 311
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 232
+    "mudancas": 236
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -160,12 +160,12 @@
     "mudancas": 154
    },
    {
-    "pasta": "src/hooks/integrations",
-    "mudancas": 139
+    "pasta": "src/components/dashboard",
+    "mudancas": 142
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 133
+    "pasta": "src/hooks/integrations",
+    "mudancas": 139
    },
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 110
+    "mudancas": 111
    },
    {
     "pasta": "src/components/tasks",
@@ -199,11 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "ESTADO.md",
     "mudancas": 15
+   },
+   {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -214,7 +218,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 13
    },
    {
@@ -222,11 +226,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 12
    },
    {
@@ -242,7 +246,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 11
    },
    {
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8617,
-  "arquivos_codigo": 4942,
-  "linhas_codigo": 917187,
+  "arquivos_total": 8633,
+  "arquivos_codigo": 4956,
+  "linhas_codigo": 918673,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -326,12 +326,12 @@
   "hooks": 502,
   "edge_functions": 92,
   "tabelas": 219,
-  "migrations": 1136,
+  "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2703,
+  "testes": 2711,
   "workflows": 21,
-  "scripts": 431,
-  "docs_md": 1120
+  "scripts": 436,
+  "docs_md": 1121
  },
  "por_pasta": {
   "docs/_arquivo": {
@@ -607,12 +607,12 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 217,
-   "linhas": 48411
+   "arquivos": 219,
+   "linhas": 48669
   },
   "scripts/db-audit": {
-   "arquivos": 81,
-   "linhas": 15412
+   "arquivos": 88,
+   "linhas": 16174
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -627,8 +627,8 @@
    "linhas": 6441
   },
   "scripts/edge-deploy": {
-   "arquivos": 30,
-   "linhas": 4700
+   "arquivos": 32,
+   "linhas": 4849
   },
   "scripts/eslint": {
    "arquivos": 2,
@@ -699,8 +699,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2240,
-   "linhas": 380557
+   "arquivos": 2241,
+   "linhas": 380646
   },
   "src/config": {
    "arquivos": 3,
@@ -775,8 +775,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 415,
-   "linhas": 125458
+   "arquivos": 417,
+   "linhas": 125686
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -838,7 +838,7 @@
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
-   "linhas": 1229
+   "linhas": 1238
   },
   {
    "arquivo": "src/components/catalog/ExternalProductManagement.tsx",
@@ -903,10 +903,10 @@
  ],
  "qualidade": {
   "any": 387,
-  "console_log": 418,
+  "console_log": 426,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 52,
+  "todos": 53,
   "arquivos_acima_500_linhas": 104
  },
  "todos": [
@@ -1146,7 +1146,13 @@
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.test.ts",
-   "linha": 2089,
+   "linha": 1344,
+   "tipo": "TODO",
+   "texto": "caminho de envio: aqui o disparo para com o"
+  },
+  {
+   "arquivo": "supabase/functions/multiplix-send/index.test.ts",
+   "linha": 2113,
    "tipo": "TODO",
    "texto": "erro do provedor em retry:"
   },

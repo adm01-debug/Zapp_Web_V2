@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1d4702804fb0fdda7939332b92b70ac8dc3c914c",
+  "sha": "2cf0153aeacdd64f3668f538534d752effe8cc65",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 04:15 UTC",
-  "files_total": 8459,
-  "code_files": 6250,
-  "code_lines": 1091381
+  "generated_at": "2026-11-15 05:16 UTC",
+  "files_total": 8475,
+  "code_files": 6265,
+  "code_lines": 1093100
  },
  "version": "1.3.2",
- "facts_hash": "62334e79c1361b27",
+ "facts_hash": "5a4068b74efed9ea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,9 +318,9 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 2402,
-   ".ts": 1955,
-   ".sql": 1336,
-   ".mjs": 438,
+   ".ts": 1958,
+   ".sql": 1337,
+   ".mjs": 449,
    ".py": 119,
    ".cjs": 19,
    ".js": 7,
@@ -28362,17 +28362,19 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261002571230_f58b_sweeper_itens_no_cron.sql",
+    "src": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_candidate record; v_send_url text; v_anon_key text; v_cron_secret text; BEGIN PERFORM set_config('request.jwt.claim.role', 'service_role', true); PERFORM public.sweep_multiplix_stuck_recipients(500); PERFORM public.sweep_multiplix_stuck_items(500); FOR v_candidate IN SELECT dispatch.id, dispatch.whatsapp_connection_id AS connection_id FROM public.multiplix_dispatches AS dispatch WHERE dispatch.status = 'scheduled' AND dispatch.scheduled_at IS NOT NULL AND dispatch.scheduled_at <= statement_timestamp() ORDER BY dispatch.scheduled_at LIMIT 10 LOOP BEGIN IF EXISTS ( SELECT 1 FROM public.multiplix_dispatches AS other WHERE other.status = 'sending' AND other.id <> v_candidate.id AND (v_ …",
+    "body": "DECLARE v_candidate record; v_send_url text; v_anon_key text; v_cron_secret text; v_instance text; BEGIN PERFORM set_config('request.jwt.claim.role', 'service_role', true); PERFORM public.sweep_multiplix_stuck_recipients(500); PERFORM public.sweep_multiplix_stuck_items(500); FOR v_candidate IN SELECT dispatch.id, dispatch.whatsapp_connection_id AS connection_id FROM public.multiplix_dispatches AS dispatch WHERE dispatch.status = 'scheduled' AND dispatch.scheduled_at IS NOT NULL AND dispatch.scheduled_at <= statement_timestamp() ORDER BY dispatch.scheduled_at LIMIT 10 LOOP BEGIN IF EXISTS ( SELECT 1 FROM public.multiplix_dispatches AS other WHERE other.status = 'sending' AND other.id <> v_can …",
     "raises": [],
     "tables": [
      "multiplix_dispatches",
      "v_anon_key",
      "v_cron_secret",
+     "v_instance",
      "v_send_url",
-     "vault"
+     "vault",
+     "whatsapp_connections"
     ]
    },
    "remove_wa_tag_by_prefix": {
@@ -43643,6 +43645,7 @@
    "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
    "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql",
    "supabase/migrations/20261115010000_copilot_live_motor.sql",
+   "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -66428,7 +66431,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2240,
+  "components_count": 2241,
   "hooks": [
    {
     "name": "useContacts",
@@ -69259,8 +69262,8 @@
   },
   {
    "module": "scripts",
-   "files": 468,
-   "lines": 97522,
+   "files": 479,
+   "lines": 98691,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69592,8 +69595,8 @@
   },
   {
    "module": "src/components",
-   "files": 2240,
-   "lines": 380557,
+   "files": 2241,
+   "lines": 380646,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -70987,8 +70990,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 415,
-   "lines": 125458,
+   "files": 417,
+   "lines": 125686,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -71193,6 +71196,8 @@
     "supabase/functions/_shared/gmail-helpers.ts",
     "supabase/functions/_shared/gmail-mime.ts",
     "supabase/functions/_shared/hmac-validation.ts",
+    "supabase/functions/_shared/instance_pause.test.ts",
+    "supabase/functions/_shared/instance_pause.ts",
     "supabase/functions/_shared/media-egress.ts",
     "supabase/functions/_shared/multiplix-content.ts",
     "supabase/functions/_shared/multiplix-eligibility.ts",
@@ -71216,15 +71221,13 @@
     "supabase/functions/_shared/validation.degraded.test.ts",
     "supabase/functions/_shared/validation.logger.test.ts",
     "supabase/functions/_shared/validation.ts",
-    "supabase/functions/_shared/voice-copilot-authz.ts",
-    "supabase/functions/_shared/webhook-signature.ts",
-    "supabase/functions/_shared/__tests__/ai-audio-authz-runtime.test.ts"
+    "supabase/functions/_shared/voice-copilot-authz.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1136,
-   "lines": 112797,
+   "files": 1137,
+   "lines": 113030,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -75396,6 +75399,9 @@
     "scripts/edge-deploy/api-traversal.unit.mjs",
     "scripts/edge-deploy/register-deployment.mjs"
    ],
+   "GITHUB_ENV": [
+    "scripts/edge-deploy/resolve-rollback-ref.mjs"
+   ],
    "GITHUB_EVENT_NAME": [
     "scripts/ci/reuso-arvore.mjs"
    ],
@@ -75405,6 +75411,7 @@
    "GITHUB_OUTPUT": [
     "scripts/ci/e2e-isolated-runtime.unit.mjs",
     "scripts/ci/reuso-arvore.mjs",
+    "scripts/db-audit/gate1-pendente.mjs",
     "scripts/e2e-isolated/resolve-images.mjs",
     "scripts/e2e-isolated/run.mjs",
     "scripts/edge-deploy/secrets-scope.mjs"
@@ -75412,7 +75419,8 @@
    "GITHUB_REPOSITORY": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/github-settings-guard.mjs",
-    "scripts/ci/reuso-arvore.mjs"
+    "scripts/ci/reuso-arvore.mjs",
+    "scripts/edge-deploy/resolve-rollback-ref.mjs"
    ],
    "GITHUB_RUN_ATTEMPT": [
     "e2e/fixtures/e2e-talkx.ts",
@@ -75435,6 +75443,7 @@
     "scripts/e2e-isolated/runtime-probe.mjs",
     "scripts/e2e-isolated/seed-login.mjs",
     "scripts/e2e-isolated/tls-edge-probe.ts",
+    "scripts/edge-deploy/resolve-rollback-ref.mjs",
     "vite.config.ts"
    ],
    "GITHUB_STEP_SUMMARY": [
@@ -75448,7 +75457,8 @@
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs",
     "scripts/ci/github-settings-guard.mjs",
-    "scripts/ci/reuso-arvore.mjs"
+    "scripts/ci/reuso-arvore.mjs",
+    "scripts/edge-deploy/resolve-rollback-ref.mjs"
    ],
    "GITHUB_WORKFLOW": [
     "e2e/fixtures/e2e-talkx.ts"
@@ -76548,6 +76558,9 @@
    ],
    "is_contact_visible_to_user": [
     "supabase/functions/evolution-api/index.ts"
+   ],
+   "is_instance_paused": [
+    "supabase/functions/_shared/instance_pause.ts"
    ],
    "is_within_business_hours": [
     "src/hooks/business/useBusinessHoursCheck.ts",
@@ -81012,7 +81025,7 @@
    {
     "file": "supabase/functions/_shared/talkx-resume-policy.ts",
     "name": "AUTO_RESUME_REASONS",
-    "values": "\"send_window\", \"business_hours\", \"connection_lost\", \"daily_limit\""
+    "values": "\"send_window\", \"business_hours\", \"connection_lost\", \"daily_limit\", \"instance_paused\""
    },
    {
     "file": "supabase/functions/_shared/voice-copilot-authz.ts",
@@ -83490,6 +83503,10 @@
    {
     "file": "scripts/edge-deploy/register-deployment.mjs",
     "msg": "destino recusado (URL invalida): ${base}"
+   },
+   {
+    "file": "scripts/edge-deploy/resolve-rollback-ref.unit.mjs",
+    "msg": "HTTP 500"
    },
    {
     "file": "scripts/edge-deploy/serialize-scope.mjs",
@@ -124059,6 +124076,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/talkx-resume-policy.ts",
+    "field": "status",
+    "value": "connected",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/messaging/evolution-go.ts",
     "field": "type",
     "value": "image",
@@ -131137,6 +131160,30 @@
     "name": "rejeita CATALOG_PATH absoluto fora das raizes permitidas"
    },
    {
+    "file": "scripts/db-audit/check-deployments-ledger.test.mjs",
+    "name": "GA25: version com Deployment passa"
+   },
+   {
+    "file": "scripts/db-audit/check-deployments-ledger.test.mjs",
+    "name": "GA25: version sem Deployment (DDL por fora) e acusada"
+   },
+   {
+    "file": "scripts/db-audit/check-deployments-ledger.test.mjs",
+    "name": "GA25: version anterior ao corte (caso 20261015200000) nao e acusada"
+   },
+   {
+    "file": "scripts/db-audit/check-deployments-ledger.test.mjs",
+    "name": "GA25: Deployment de outro environment nao conta"
+   },
+   {
+    "file": "scripts/db-audit/check-deployments-ledger.test.mjs",
+    "name": "GA25: entrada invalida e fail-closed (exit 2)"
+   },
+   {
+    "file": "scripts/db-audit/check-deployments-ledger.test.mjs",
+    "name": "unidade: versoesSemDeployment filtra corte e environment"
+   },
+   {
     "file": "scripts/db-audit/check-grants-fresh.test.mjs",
     "name": "aceita baselines identicas"
    },
@@ -131917,6 +131964,46 @@
     "name": "retorna 2 para manifesto invalido"
    },
    {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "GA22: tabela nova criada por migration passa"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "GA22: tabela nova sem migration (DDL por fora) bloqueia"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "GA22: coluna nova explicada por ALTER TABLE passa; sem ALTER bloqueia"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "GA22/GA24: --versions restringe as migrations consideradas"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "GA22: sem divergencia, exit 0 sem exigir migration"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "GA22: entrada ausente e fail-closed (exit 2)"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "unidade: mencionado() aceita schema, aspas e rel.col separados"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "unidade: diferenca() ignora remocao (assunto do Gate 3)"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "unidade: explicar() separa explicados de DDL por fora"
+   },
+   {
+    "file": "scripts/db-audit/drift-explicado.test.mjs",
+    "name": "GA23: identificadoresDoTsc extrai nomes citados em erros TS"
+   },
+   {
     "file": "scripts/db-audit/export-targeted-ledger-evidence.test.mjs",
     "name": "aceita somente lista pequena, explicita e unica de versions"
    },
@@ -131935,6 +132022,22 @@
    {
     "file": "scripts/db-audit/export-targeted-ledger-evidence.test.mjs",
     "name": "qualquer adulteracao no ciphertext falha fechado"
+   },
+   {
+    "file": "scripts/db-audit/gate1-pendente.test.mjs",
+    "name": "GA23: tsc explicado pelo lote fresco suprime a issue"
+   },
+   {
+    "file": "scripts/db-audit/gate1-pendente.test.mjs",
+    "name": "GA23: tsc citando objeto fora do lote NAO suprime"
+   },
+   {
+    "file": "scripts/db-audit/gate1-pendente.test.mjs",
+    "name": "GA23: pendencia stale (>24 h) NAO suprime"
+   },
+   {
+    "file": "scripts/db-audit/gate1-pendente.test.mjs",
+    "name": "GA23: sem pendentes NAO suprime"
    },
    {
     "file": "scripts/db-audit/global-guards-regression.test.mjs",
@@ -167251,6 +167354,22 @@
    {
     "file": "src/components/talkx/__tests__/contrasteAA.test.tsx",
     "name": "Campanha em andamento (tela 12): a aba ativa usa o par AA (não o preenchimento)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/primaryGlowProibido.test.ts",
+    "name": "text-primary-glow como cor de texto"
+   },
+   {
+    "file": "src/components/talkx/__tests__/primaryGlowProibido.test.ts",
+    "name": "nao aparece em nenhum arquivo de src/"
+   },
+   {
+    "file": "src/components/talkx/__tests__/primaryGlowProibido.test.ts",
+    "name": "a varredura realmente enxerga a classe (prova inversa)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/primaryGlowProibido.test.ts",
+    "name": "o limite de cor crua segue pegando hsl( e rgb( com numero"
    },
    {
     "file": "src/components/talkx/__tests__/segmentBuilderReducer.test.ts",
@@ -204769,6 +204888,18 @@
     "name": "AWAY: RPC de carimbo ainda inexistente (pré-DDL) não derruba o envio"
    },
    {
+    "file": "supabase/functions/_shared/instance_pause.test.ts",
+    "name": "C121: pausada somente quando a RPC devolve true"
+   },
+   {
+    "file": "supabase/functions/_shared/instance_pause.test.ts",
+    "name": "C121: erro da RPC ou exceção = fail-open e avisa o chamador"
+   },
+   {
+    "file": "supabase/functions/_shared/instance_pause.test.ts",
+    "name": "C121: instância vazia não consulta nada"
+   },
+   {
     "file": "supabase/functions/_shared/observability.test.ts",
     "name": "correlation: ecoa o x-request-id válido do cliente"
    },
@@ -207067,6 +207198,10 @@
    {
     "file": "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts",
     "name": "[#121A] não retoma às 14:00 quando o business_hours salvo é 15:00–17:00"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts",
+    "name": "C121: instance_paused só retoma com a pausa da instância acabada e a conexão de pé"
    },
    {
     "file": "supabase/functions/_shared/__tests__/talkx-v20-window-business-hours.test.ts",
@@ -210766,6 +210901,18 @@
    },
    {
     "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "C121: instância pausada não posta ao provedor e encerra em 409"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "C121: erro na leitura da pausa não bloqueia o envio (fail-open)"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "C121: a checagem de pausa roda antes do carimbo e do POST ao provedor"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
     "name": "PD-80: recusa de número pelo provedor vira code=invalid_number, não ambíguo; POST iniciado chama failClaim"
    },
    {
@@ -211602,6 +211749,10 @@
    },
    {
     "file": "supabase/functions/multiplix-send/index.test.ts",
+    "name": "C121: instancia pausada pausa o disparo com motivo "
+   },
+   {
+    "file": "supabase/functions/multiplix-send/index.test.ts",
     "name": "F11a: passada sem reivindicação encerra o laço (não gira contra a fila)"
    },
    {
@@ -211767,10 +211918,6 @@
    {
     "file": "supabase/functions/multiplix-send/index.test.ts",
     "name": "F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter"
-   },
-   {
-    "file": "supabase/functions/multiplix-send/index.test.ts",
-    "name": "F65: voice_ai same_audio usa o asset_id do BLOCO (nao do item) e envia o audio assinado"
    },
    {
     "file": "supabase/functions/multiplix-send/safe-db-error-code.test.ts",
@@ -228689,17 +228836,19 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261002571230_f58b_sweeper_itens_no_cron.sql",
+    "src": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_candidate record; v_send_url text; v_anon_key text; v_cron_secret text; BEGIN PERFORM set_config('request.jwt.claim.role', 'service_role', true); PERFORM public.sweep_multiplix_stuck_recipients(500); PERFORM public.sweep_multiplix_stuck_items(500); FOR v_candidate IN SELECT dispatch.id, dispatch.whatsapp_connection_id AS connection_id FROM public.multiplix_dispatches AS dispatch WHERE dispatch.status = 'scheduled' AND dispatch.scheduled_at IS NOT NULL AND dispatch.scheduled_at <= statement_timestamp() ORDER BY dispatch.scheduled_at LIMIT 10 LOOP BEGIN IF EXISTS ( SELECT 1 FROM public.multiplix_dispatches AS other WHERE other.status = 'sending' AND other.id <> v_candidate.id AND (v_ …",
+    "body": "DECLARE v_candidate record; v_send_url text; v_anon_key text; v_cron_secret text; v_instance text; BEGIN PERFORM set_config('request.jwt.claim.role', 'service_role', true); PERFORM public.sweep_multiplix_stuck_recipients(500); PERFORM public.sweep_multiplix_stuck_items(500); FOR v_candidate IN SELECT dispatch.id, dispatch.whatsapp_connection_id AS connection_id FROM public.multiplix_dispatches AS dispatch WHERE dispatch.status = 'scheduled' AND dispatch.scheduled_at IS NOT NULL AND dispatch.scheduled_at <= statement_timestamp() ORDER BY dispatch.scheduled_at LIMIT 10 LOOP BEGIN IF EXISTS ( SELECT 1 FROM public.multiplix_dispatches AS other WHERE other.status = 'sending' AND other.id <> v_can …",
     "raises": [],
     "tables": [
      "multiplix_dispatches",
      "v_anon_key",
      "v_cron_secret",
+     "v_instance",
      "v_send_url",
-     "vault"
+     "vault",
+     "whatsapp_connections"
     ]
    },
    "remove_wa_tag_by_prefix": {
@@ -247906,6 +248055,7 @@
    "supabase/functions/_shared/evolution-instance-token.ts",
    "supabase/functions/_shared/evolution-types.ts",
    "supabase/functions/_shared/evolution-webhook-messages.ts",
+   "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/rate-limit-log.ts",
    "supabase/functions/_shared/request-policy.ts",
    "supabase/functions/_shared/talkx-reply.ts",
@@ -248448,6 +248598,7 @@
    "supabase/migrations/20261114120500_merge_contacts_phone_secundario_unique.sql",
    "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
    "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql",
+   "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -273189,6 +273340,11 @@
     "// acima do teto de 90.000 do fechar, porque as 79 do Inbox sao 75% do total). Esta parte tira do"
    ]
   },
+  "scripts/ci/list-destructive.unit.mjs": {
+   "path": "scripts/ci/list-destructive.unit.mjs",
+   "lines": 121,
+   "doc": "GA17: portao de migration destrutiva — DROP/REVOKE/TRUNCATE/DELETE fora de comentarios, strings e corpos dollar-quoted sao barrados sem confirmacao; dentro deles, sao invisiveis para o portao."
+  },
   "scripts/ci/maintenance.unit.mjs": {
    "path": "scripts/ci/maintenance.unit.mjs",
    "lines": 3,
@@ -273293,6 +273449,14 @@
    "path": "scripts/ci/message-delivery-phase1-rollout.unit.mjs",
    "lines": 109,
    "uses_service_role": true
+  },
+  "scripts/ci/multiplix-retoma-instance-paused.unit.mjs": {
+   "path": "scripts/ci/multiplix-retoma-instance-paused.unit.mjs",
+   "lines": 137,
+   "rule_comments": [
+    "E não pode conter nada destrutivo: é só CREATE OR REPLACE."
+   ],
+   "doc": "C121 — contrato da retomada automática de dispatch Multiplix pausado por `instance_paused`. POR QUE ESTE ARQUIVO EXISTE: a revisão automática da PR #3132 apontou que o worker passou a pausar o dispatch com o motivo `instance_paused`, mas `trigger_pending_multiplix_dispatches()` — a função que o cron …"
   },
   "scripts/ci/multiplix-send-mutation-ci.unit.mjs": {
    "path": "scripts/ci/multiplix-send-mutation-ci.unit.mjs",
@@ -274440,6 +274604,40 @@
     "rejeita CATALOG_PATH absoluto fora das raizes permitidas"
    ]
   },
+  "scripts/db-audit/check-deployments-ledger.mjs": {
+   "path": "scripts/db-audit/check-deployments-ledger.mjs",
+   "lines": 69,
+   "exports": [
+    "function versoesSemDeployment"
+   ],
+   "rule_comments": [
+    "* Regra (plano de 15/10/2026): toda version nova no ledger precisa de um"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/db-audit/check-deployments-ledger.test.mjs": {
+   "path": "scripts/db-audit/check-deployments-ledger.test.mjs",
+   "lines": 81,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ENV",
+     "value": "'producao-ddl'"
+    },
+    {
+     "name": "SINCE",
+     "value": "'20261016000000'"
+    }
+   ],
+   "tests": [
+    "GA25: version com Deployment passa",
+    "GA25: version sem Deployment (DDL por fora) e acusada",
+    "GA25: version anterior ao corte (caso 20261015200000) nao e acusada",
+    "GA25: Deployment de outro environment nao conta",
+    "GA25: entrada invalida e fail-closed (exit 2)",
+    "unidade: versoesSemDeployment filtra corte e environment"
+   ]
+  },
   "scripts/db-audit/check-e2e-fixtures.sql": {
    "path": "scripts/db-audit/check-e2e-fixtures.sql",
    "lines": 112
@@ -275137,6 +275335,34 @@
     "retorna 2 para manifesto invalido"
    ]
   },
+  "scripts/db-audit/drift-explicado.mjs": {
+   "path": "scripts/db-audit/drift-explicado.mjs",
+   "lines": 176,
+   "exports": [
+    "function diferenca",
+    "function mencionado",
+    "function identificadoresDoTsc",
+    "function explicar"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/db-audit/drift-explicado.test.mjs": {
+   "path": "scripts/db-audit/drift-explicado.test.mjs",
+   "lines": 141,
+   "is_test": true,
+   "tests": [
+    "GA22: tabela nova criada por migration passa",
+    "GA22: tabela nova sem migration (DDL por fora) bloqueia",
+    "GA22: coluna nova explicada por ALTER TABLE passa; sem ALTER bloqueia",
+    "GA22/GA24: --versions restringe as migrations consideradas",
+    "GA22: sem divergencia, exit 0 sem exigir migration",
+    "GA22: entrada ausente e fail-closed (exit 2)",
+    "unidade: mencionado() aceita schema, aspas e rel.col separados",
+    "unidade: diferenca() ignora remocao (assunto do Gate 3)",
+    "unidade: explicar() separa explicados de DDL por fora",
+    "GA23: identificadoresDoTsc extrai nomes citados em erros TS"
+   ]
+  },
   "scripts/db-audit/dry-run-plan.mjs": {
    "path": "scripts/db-audit/dry-run-plan.mjs",
    "lines": 172,
@@ -275259,6 +275485,49 @@
    ],
    "doc": "E62: extrai os contratos de runtime que hoje vivem embutidos no passo \"Provar estado runtime antes do push\" do db-migrate.yml. Originalmente o passo era um `case \"$TARGET_VERSION\"` com um braco por versao de migration. Cada braco montava uma consulta que extraia o fingerprint do estado runtime daque …"
   },
+  "scripts/db-audit/gate1-pendente.mjs": {
+   "path": "scripts/db-audit/gate1-pendente.mjs",
+   "lines": 89,
+   "env": [
+    "GITHUB_OUTPUT"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_HORAS",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "* GA23 — Gate 1b do types-sync: suprime a issue SOMENTE quando a falha de",
+    "qualquer pendencia, sem limite de tempo)."
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/db-audit/gate1-pendente.test.mjs": {
+   "path": "scripts/db-audit/gate1-pendente.test.mjs",
+   "lines": 77,
+   "is_test": true,
+   "params": [
+    {
+     "name": "HORA",
+     "value": "3600"
+    },
+    {
+     "name": "HEAD_OK",
+     "value": "'supabase/migrations/20261020100000_cli.sql'"
+    },
+    {
+     "name": "TSC_OK",
+     "value": "\"src/a.ts(1,1): error TS2339: Property '"
+    }
+   ],
+   "tests": [
+    "GA23: tsc explicado pelo lote fresco suprime a issue",
+    "GA23: tsc citando objeto fora do lote NAO suprime",
+    "GA23: pendencia stale (>24 h) NAO suprime",
+    "GA23: sem pendentes NAO suprime"
+   ]
+  },
   "scripts/db-audit/generic-migration-runtime.sql": {
    "path": "scripts/db-audit/generic-migration-runtime.sql",
    "lines": 169
@@ -275358,6 +275627,26 @@
     "docker ${args.join("
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/db-audit/list-destructive.mjs": {
+   "path": "scripts/db-audit/list-destructive.mjs",
+   "lines": 129,
+   "exports": [
+    "function listarDestrutivos",
+    "function haDestrutivo",
+    "function faltandoConfirmacao"
+   ],
+   "rule_comments": [
+    "`ALTER … DROP`); um ALTER ADD COLUMN e rotina e nao pode barrar o lote."
+   ],
+   "doc": "GA17 (plano 2026-10-15): portao de migration destrutiva no preflight. O sql-lexer ja torna comentarios, strings e corpos dollar-quoted opacos (stripSqlComments troca tudo por espaco, sem colar tokens). Sobre o texto projetado, cada statement (separado por `;`) e classificado pela cabeca: DROP ... qu …",
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "nome",
+     "body": "const i = args.indexOf(nome); return i === -1 ? undefined : args[i + 1];"
+    }
+   ]
   },
   "scripts/db-audit/local-pg-proxy.mjs": {
    "path": "scripts/db-audit/local-pg-proxy.mjs",
@@ -277977,6 +278266,54 @@
     "valor abre VARIAVEL NOVA no job seguinte. A regra do Sonar nao aponta essa linha."
    ],
    "doc": "!/usr/bin/env node E60: registra o Deployment de rastreabilidade do deploy de edge. Best-effort por decisao: falha ao registrar AVISA e nao derruba o deploy (o codigo ja esta no ar quando este passo roda -- falhar aqui nao despublica nada e so' esconde o resultado do operador)."
+  },
+  "scripts/edge-deploy/resolve-rollback-ref.mjs": {
+   "path": "scripts/edge-deploy/resolve-rollback-ref.mjs",
+   "lines": 82,
+   "exports": [
+    "function escolherRefParaRollback"
+   ],
+   "env": [
+    "GITHUB_ENV",
+    "GITHUB_REPOSITORY",
+    "GITHUB_SHA",
+    "GITHUB_TOKEN"
+   ],
+   "params": [
+    {
+     "name": "ENVIRONMENT",
+     "value": "'producao-edge-functions'"
+    },
+    {
+     "name": "API",
+     "value": "'https://api.github.com'"
+    }
+   ],
+   "rule_comments": [
+    "* Regra: escolhe o Deployment `success` mais recente do environment"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/edge-deploy/resolve-rollback-ref.unit.mjs": {
+   "path": "scripts/edge-deploy/resolve-rollback-ref.unit.mjs",
+   "lines": 67,
+   "errors": [
+    "HTTP 500"
+   ],
+   "params": [
+    {
+     "name": "ATUAL",
+     "value": "'sha-atual-publicado-agora'"
+    },
+    {
+     "name": "ANTERIOR",
+     "value": "'sha-anterior-bom'"
+    },
+    {
+     "name": "ANTIGO",
+     "value": "'sha-antigo-bom'"
+    }
+   ]
   },
   "scripts/edge-deploy/secrets-scope.mjs": {
    "path": "scripts/edge-deploy/secrets-scope.mjs",
@@ -316764,9 +317101,10 @@
   },
   "src/components/talkx/__tests__/TalkXSegmentProgressTable.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSegmentProgressTable.test.tsx",
-   "lines": 193,
+   "lines": 197,
    "is_test": true,
    "rule_comments": [
+    "por isso o limite e `hsl(\\s*\\d`, como em coresCruasInboxCrm.test.tsx:188 e",
     "animação sem o guarda de movimento reduzido não pode existir"
    ],
    "tests": [
@@ -317757,6 +318095,26 @@
     "Lista de supressão (tela 06): ",
     "Campanha agendada (tela 10): calendário sem ",
     "Campanha em andamento (tela 12): a aba ativa usa o par AA (não o preenchimento)"
+   ]
+  },
+  "src/components/talkx/__tests__/primaryGlowProibido.test.ts": {
+   "path": "src/components/talkx/__tests__/primaryGlowProibido.test.ts",
+   "lines": 84,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PROIBIDA",
+     "value": "'text-primary-glow'"
+    }
+   ],
+   "rule_comments": [
+    "gradiente, onde o limite de 4.5 nao se aplica. O que esta proibido e a utility de TEXTO"
+   ],
+   "tests": [
+    "text-primary-glow como cor de texto",
+    "nao aparece em nenhum arquivo de src/",
+    "a varredura realmente enxerga a classe (prova inversa)",
+    "o limite de cor crua segue pegando hsl( e rgb( com numero"
    ]
   },
   "src/components/talkx/__tests__/segmentBuilderReducer.test.ts": {
@@ -319942,7 +320300,7 @@
   },
   "src/components/talkx/tracking/talkxHealth.ts": {
    "path": "src/components/talkx/tracking/talkxHealth.ts",
-   "lines": 187,
+   "lines": 188,
    "exports": [
     "type TalkXWorkerState",
     "const TALKX_STALL_MIN_MS",
@@ -371215,6 +371573,29 @@
     "const JWKS_CACHE_TTL_MS = 15 * 60 * 1000;"
    ]
   },
+  "supabase/functions/_shared/instance_pause.test.ts": {
+   "path": "supabase/functions/_shared/instance_pause.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "C121: pausada somente quando a RPC devolve true",
+    "C121: erro da RPC ou exceção = fail-open e avisa o chamador",
+    "C121: instância vazia não consulta nada"
+   ]
+  },
+  "supabase/functions/_shared/instance_pause.ts": {
+   "path": "supabase/functions/_shared/instance_pause.ts",
+   "lines": 34,
+   "exports": [
+    "interface PauseRpcClient",
+    "function isInstancePaused"
+   ],
+   "rpc": [
+    "is_instance_paused"
+   ],
+   "doc": "C121 — consulta de pausa de instância compartilhada pelos caminhos de envio. `is_instance_paused` (SECURITY DEFINER) aceita staff ou service_role; todos os chamadores aqui usam o cliente de serviço. Falha de leitura NÃO bloqueia o envio (fail-open): a pausa é proteção operacional, não pré-requisito …",
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/media-egress.ts": {
    "path": "supabase/functions/_shared/media-egress.ts",
    "lines": 258,
@@ -372092,7 +372473,7 @@
   },
   "supabase/functions/_shared/talkx-resume-policy.ts": {
    "path": "supabase/functions/_shared/talkx-resume-policy.ts",
-   "lines": 157,
+   "lines": 174,
    "exports": [
     "type BusinessHoursSetting",
     "const AUTO_RESUME_REASONS",
@@ -372106,10 +372487,15 @@
    "enums": [
     {
      "name": "AUTO_RESUME_REASONS",
-     "values": "\"send_window\", \"business_hours\", \"connection_lost\", \"daily_limit\""
+     "values": "\"send_window\", \"business_hours\", \"connection_lost\", \"daily_limit\", \"instance_paused\""
     }
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "connected",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "connected",
@@ -373841,7 +374227,7 @@
   },
   "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts": {
    "path": "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts",
-   "lines": 256,
+   "lines": 277,
    "is_test": true,
    "doc": "V03 — aceite do plano: \"teste Deno do scheduler com 3 campanhas pausadas (manual, janela, conexão) → só as 2 automáticas elegíveis retomam\". O caso MANUAL é o bug de produção: uma campanha pausada pelo operador, COM janela de envio configurada, era retomada no minuto seguinte pelo scheduler antigo ( …",
    "tests": [
@@ -373855,7 +374241,8 @@
     "[M7] o fuso da CAMPANHA é usado de verdade (não cai no DEFAULT)",
     "[M11] fiação do scheduler: sem conexão conhecida, nunca retoma",
     "business_hours retoma só dentro do horário comercial",
-    "[#121A] não retoma às 14:00 quando o business_hours salvo é 15:00–17:00"
+    "[#121A] não retoma às 14:00 quando o business_hours salvo é 15:00–17:00",
+    "C121: instance_paused só retoma com a pausa da instância acabada e a conexão de pé"
    ]
   },
   "supabase/functions/_shared/__tests__/talkx-v20-window-business-hours.test.ts": {
@@ -381441,7 +381828,7 @@
   },
   "supabase/functions/message-delivery/index.test.ts": {
    "path": "supabase/functions/message-delivery/index.test.ts",
-   "lines": 934,
+   "lines": 985,
    "is_test": true,
    "errors": [
     "${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}",
@@ -381458,6 +381845,7 @@
     "fail_outbound_message não foi chamado",
     "footer not forwarded",
     "internal media placeholder became a provider caption",
+    "isInstancePaused precisa vir antes de carimbar e de postar ao provedor",
     "list row must keep title/description and map id to rowId",
     "malformed contact payload was accepted",
     "missing footer must become a single space (GO rejects empty)",
@@ -381487,7 +381875,8 @@
    ],
    "rule_comments": [
     "Guarda de regressão: a chamada não pode voltar. O registro pelo trigger é",
-    "recibo já conhecido. SEMPRE somente-leitura: o kind `effect.reconcile`."
+    "recibo já conhecido. SEMPRE somente-leitura: o kind `effect.reconcile`.",
+    "RPC indisponível NÃO pode derrubar o envio (ver _shared/instance_pause.ts)."
    ],
    "tests": [
     "message delivery rejects methods other than POST before reading secrets",
@@ -381499,6 +381888,9 @@
     "message delivery rejects malformed persisted interactive payloads",
     "media delivery never turns timeline placeholders into captions and preserves quoted replies",
     "message delivery does not call the redundant mark_first_response RPC",
+    "C121: instância pausada não posta ao provedor e encerra em 409",
+    "C121: erro na leitura da pausa não bloqueia o envio (fail-open)",
+    "C121: a checagem de pausa roda antes do carimbo e do POST ao provedor",
     "PD-80: recusa de número pelo provedor vira code=invalid_number, não ambíguo; POST iniciado chama failClaim",
     "PD-80: instância desconectada vira code=instance_unavailable (409); POST iniciado chama failClaim",
     "PD-80: 401 do provedor vira code=instance_unavailable; POST iniciado chama failClaim",
@@ -381544,7 +381936,7 @@
   },
   "supabase/functions/message-delivery/index.ts": {
    "path": "supabase/functions/message-delivery/index.ts",
-   "lines": 872,
+   "lines": 883,
    "exports": [
     "type DeliveryErrorCode",
     "interface DeliveryFailure",
@@ -383364,7 +383756,7 @@
   },
   "supabase/functions/multiplix-send/index.test.ts": {
    "path": "supabase/functions/multiplix-send/index.test.ts",
-   "lines": 3451,
+   "lines": 3475,
    "is_test": true,
    "dyn_from": 1,
    "env": [
@@ -383442,6 +383834,7 @@
     "MX07: instância sem token pausa com ",
     "F10: start fora da janela não dispara nada (ok:false, sem pausa e sem claim)",
     "F10: janela que fecha no meio do disparo pausa com motivo ",
+    "C121: instancia pausada pausa o disparo com motivo ",
     "F11a: passada sem reivindicação encerra o laço (não gira contra a fila)",
     "F06: admin sem manage_all inicia disparo de OUTRO dono → 403",
     "F09: opt-out que chega ENTRE o claim e o POST também barra o envio",
@@ -383483,8 +383876,7 @@
     "MX02/F69: o reschedule de ",
     "MX02: o reschedule de ",
     "MX02/F69: abaixo do teto o item volta a fila com o backoff da tentativa",
-    "F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter",
-    "F65: voice_ai same_audio usa o asset_id do BLOCO (nao do item) e envia o audio assinado"
+    "F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter"
    ],
    "webhook_events": [
     "dead_lettered"
@@ -383496,7 +383888,7 @@
   },
   "supabase/functions/multiplix-send/index.ts": {
    "path": "supabase/functions/multiplix-send/index.ts",
-   "lines": 1229,
+   "lines": 1238,
    "exports": [
     "function connectionCapabilityDenial",
     "function safeDbErrorCode",
@@ -385843,7 +386235,7 @@
   },
   "supabase/functions/talkx-scheduler/index.ts": {
    "path": "supabase/functions/talkx-scheduler/index.ts",
-   "lines": 406,
+   "lines": 433,
    "exports": [
     "const MAX_CAMPAIGNS_PER_TICK",
     "const MAX_RESUMES_PER_CONNECTION",
@@ -385893,6 +386285,7 @@
     ],
     "whatsapp_connections": [
      "id",
+     "instance_id",
      "status"
     ],
     "talkx_settings": [
@@ -386511,7 +386904,7 @@
   },
   "supabase/functions/talkx-send/process-recipient.ts": {
    "path": "supabase/functions/talkx-send/process-recipient.ts",
-   "lines": 708,
+   "lines": 715,
    "exports": [
     "const TALKX_MEDIA_BUCKETS",
     "const TALKX_MEDIA_BUCKET",
@@ -393455,6 +393848,11 @@
     "now() + interval '4 seconds',"
    ]
   },
+  "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql": {
+   "path": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+   "lines": 233,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -397307,10 +397705,64 @@
   }
  },
  "git": {
-  "sha": "1d4702804fb0fdda7939332b92b70ac8dc3c914c",
+  "sha": "2cf0153aeacdd64f3668f538534d752effe8cc65",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2cf0153",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
+     "scripts/ci/list-destructive.unit.mjs",
+     "scripts/ci/multiplix-retoma-instance-paused.unit.mjs",
+     "scripts/db-audit/check-deployments-ledger.mjs",
+     "scripts/db-audit/check-deployments-ledger.test.mjs",
+     "scripts/db-audit/drift-explicado.mjs",
+     "scripts/db-audit/drift-explicado.test.mjs",
+     "scripts/db-audit/gate1-pendente.mjs",
+     "scripts/db-audit/gate1-pendente.test.mjs",
+     "scripts/db-audit/grants-baseline.json",
+     "scripts/db-audit/list-destructive.mjs",
+     "scripts/edge-deploy/resolve-rollback-ref.mjs",
+     "scripts/edge-deploy/resolve-rollback-ref.unit.mjs",
+     "src/components/catalog/CatalogRail.tsx",
+     "src/components/contacts/ContactToolbar.tsx",
+     "src/components/dashboard/AIQuickAccess.tsx",
+     "src/components/dashboard/AgentPerformancePanel.tsx",
+     "src/components/dashboard/SatisfactionMetrics.tsx",
+     "src/components/dashboard/ScheduledReportsManager.tsx",
+     "src/components/dashboard/SentimentTrendChart.tsx",
+     "src/components/dashboard/goals/GoalsRail.tsx",
+     "src/components/dashboard/goals/GoalsTable.tsx",
+     "src/components/dashboard/goals/goalsStatus.ts",
+     "src/components/dashboard/overview/GreetingBanner.tsx",
+     "src/components/multiplix/MultiplixMonitor.tsx",
+     "src/components/talkx/__tests__/TalkXSegmentProgressTable.test.tsx",
+     "src/components/talkx/__tests__/primaryGlowProibido.test.ts",
+     "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+     "src/components/talkx/tracking/TalkXSegmentProgressTable.tsx",
+     "src/components/talkx/tracking/talkxHealth.ts",
+     "src/styles/components.css",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts",
+     "supabase/functions/_shared/instance_pause.test.ts",
+     "supabase/functions/_shared/instance_pause.ts",
+     "supabase/functions/_shared/talkx-resume-policy.ts",
+     "supabase/functions/message-delivery/index.test.ts",
+     "supabase/functions/message-delivery/index.ts",
+     "supabase/functions/multiplix-send/index.test.ts",
+     "supabase/functions/multiplix-send/index.ts",
+     "supabase/functions/talkx-scheduler/index.ts",
+     "supabase/functions/talkx-send/process-recipient.ts",
+     "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "1d47028",
     "date": "2026-11-15",
@@ -397919,31 +398371,28 @@
      "supabase/functions/talkx-scheduler/index.test.ts",
      "supabase/functions/talkx-scheduler/index.ts"
     ]
-   },
-   {
-    "sha": "ee9218b",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "chore(db): pacote de 11 migrations aprovadas — segurança, horário noturno, scheduler do Talk X e reaplicações do ledger (#3062)",
-    "files": [
-     "supabase/migrations/20261113170000_fix_search_path_funcoes_ai_copilot.sql",
-     "supabase/migrations/20261113170100_revoke_maintain_anon_authenticated.sql",
-     "supabase/migrations/20261113170300_reaplica_business_hours_overnight.sql",
-     "supabase/migrations/20261113170400_reaplica_whatsapp_media_select_scope.sql",
-     "supabase/migrations/20261113170500_reaplica_talk_me_pending_history.sql",
-     "supabase/migrations/20261113170600_reaplica_gamification_revoke_rpcs.sql",
-     "supabase/migrations/20261113170700_reaplica_sla_single_default.sql",
-     "supabase/migrations/20261113170800_reaplica_talkx_n102_window.sql",
-     "supabase/migrations/20261113170900_reaplica_update_own_profile_sem_email.sql",
-     "supabase/migrations/20261113171100_reaplica_chatbot_flows_ai_l1.sql",
-     "supabase/migrations/20261113171200_reaplica_parciais_comments_team_chat_delete.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
+    6
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    4
+   ],
+   [
+    "scripts/db-audit/grants-baseline.json",
+    4
+   ],
+   [
+    "supabase/schema-catalog.json",
+    4
+   ],
+   [
+    "supabase/schema-manifest.json",
+    4
    ],
    [
     "PENDENCIAS.md",
@@ -397962,27 +398411,11 @@
     4
    ],
    [
-    "docs/DB-INVENTORY.md",
-    3
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
-    3
-   ],
-   [
     "scripts/db-audit/known-violations.json",
     3
    ],
    [
     "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "supabase/schema-catalog.json",
-    3
-   ],
-   [
-    "supabase/schema-manifest.json",
     3
    ],
    [
@@ -397994,31 +398427,31 @@
     3
    ],
    [
-    ".github/workflows/vercel-env-cleanup.yml",
+    "src/components/dashboard/SatisfactionMetrics.tsx",
     2
    ],
    [
-    "docs/agentes/github-ci.md",
+    "src/components/dashboard/ScheduledReportsManager.tsx",
     2
    ],
    [
-    "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
+    "src/components/dashboard/goals/GoalsTable.tsx",
     2
    ],
    [
-    "docs/ci/README.md",
+    "src/components/multiplix/MultiplixMonitor.tsx",
     2
    ],
    [
-    "scripts/ci/ci-docs-baseline.unit.mjs",
+    "supabase/functions/message-delivery/index.test.ts",
     2
    ],
    [
-    "scripts/ci/vercel-env-cleanup.mjs",
+    "supabase/functions/message-delivery/index.ts",
     2
    ],
    [
-    "scripts/ci/vercel-env-cleanup.unit.mjs",
+    "supabase/functions/multiplix-send/index.test.ts",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d4702804fb0fdda7939332b92b70ac8dc3c914c` (2026-11-15T00:50:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2cf0153aeacdd64f3668f538534d752effe8cc65` (2026-11-15T02:15:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4361), SQL (1336), Markdown (1120), JSON (605), JavaScript (464), Shell (241), Python (119), YAML (29)
+- linguagens: TypeScript (4364), SQL (1337), Markdown (1121), JSON (605), JavaScript (475), Shell (241), Python (119), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 8617 |
-| arquivos_codigo | 4942 |
-| linhas_codigo | 917187 |
+| arquivos_total | 8633 |
+| arquivos_codigo | 4956 |
+| linhas_codigo | 918673 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -46,22 +46,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 502 |
 | edge_functions | 92 |
 | tabelas | 219 |
-| migrations | 1136 |
+| migrations | 1137 |
 | cron_jobs | 27 |
-| testes | 2703 |
+| testes | 2711 |
 | workflows | 21 |
-| scripts | 431 |
-| docs_md | 1120 |
+| scripts | 436 |
+| docs_md | 1121 |
 
 ## Onde ficam as coisas
 - telas: src/components (54), src/pages (18)
 - componentes: src/components (882), src/pages (26), src/features (2)
 - hooks: src/hooks (419), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (152), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2021), outro (233), co-localizado (*.test) (187)
+- testes: co-localizado (__tests__) (2022), outro (236), co-localizado (*.test) (191)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-audit (290), scripts/ci (41), scripts/e2e-isolated (41)
+- scripts: scripts/db-audit (294), scripts/ci (41), scripts/e2e-isolated (41)
 - docs: docs (32), (raiz) (12), .github (1)
 - nomenclatura: {"componentes":"PascalCase (90%)","hooks":"use + PascalCase","servicos":"camelCase (74%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -393,27 +393,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 58331 nós · 120759 arestas · 4211 comunidades · grafo do commit `1d470280`
-- comunidades maiores: react (914), cn (808), lucide-react (652), input.tsx (570), vitest (507), ref_node_assert (500), ExternalProductManagement.tsx (485), e2e-isolated-runtime.unit.mjs (396), react-router-dom (366), validation.ts (360), ref_node_fs (360), lazyViews.ts (314)
+- 58410 nós · 120925 arestas · 4259 comunidades · grafo do commit `2cf0153a`
+- comunidades maiores: utils.ts (810), lucide-react (794), TalkXSuppression.tsx (720), button.tsx (696), react (644), vitest (564), cn (480), validation.ts (322), DashboardView.tsx (311), ai-conversation-summary/index.ts (309), @tanstack/react-query (303), ref_node_fs (294)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (24)
+- supabase/deployment-manifest.json (25)
 - ESTADO.md (15)
+- scripts/db-audit/grants-baseline.json (14)
 - .github/workflows/db-guard.yml (13)
 - PENDENCIAS.md (13)
-- scripts/db-audit/grants-baseline.json (13)
+- docs/DB-INVENTORY.md (13)
 - .github/workflows/ci.yml (12)
-- docs/DB-INVENTORY.md (12)
 - src/integrations/supabase/types.ts (12)
+- supabase/schema-manifest.json (12)
 - RELATORIO_CI.md (11)
 - docs/talkx/ESTADOS.md (11)
 - e2e/navegacao-modulos.spec.ts (11)
-- supabase/schema-manifest.json (11)
+- supabase/schema-catalog.json (11)
 - docs/ci/README.md (10)
 - scripts/e2e-isolated/run.mjs (10)
-- supabase/schema-catalog.json (10)
 
 ## Workflows
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
@@ -513,10 +513,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contracts.md` — Contratos das Edge Functions (51 linhas)
 - `docs/crm-external-grants.md` — GRANTs Externos — CRM pgxfvjmuubtbowutlide (111 linhas)
 - `docs/prod-readiness.md` — Prontidão de produção — Zapp Web V2 (main @ `ab657aa34`) (1858 linhas)
-- subpastas de docs/: docs/_arquivo (332), docs/audits (177), docs/reconciliation (134), docs/design (64), docs/plans (58), docs/talkx (52), docs/ia (19), docs/adr (17), docs/catalogo (15), docs/runbooks (14), docs/multiplix (12), docs/mapa (10), docs/ci (8), docs/copiloto (8), docs/decisions (8), docs/handoffs (8), docs/agentes (6), docs/migration (6), docs/tipografia (6), docs/evidencias (4), docs/contexto (3), docs/telefonia (3), docs/architecture (2), docs/security (2), docs/team-chat (2), docs/crm-integration (1), docs/dashboard (1), docs/design-system (1), docs/edge-functions-recovered (1), docs/hermes (1), docs/ops (1)
+- subpastas de docs/: docs/_arquivo (332), docs/audits (177), docs/reconciliation (134), docs/design (64), docs/plans (59), docs/talkx (52), docs/ia (19), docs/adr (17), docs/catalogo (15), docs/runbooks (14), docs/multiplix (12), docs/mapa (10), docs/ci (8), docs/copiloto (8), docs/decisions (8), docs/handoffs (8), docs/agentes (6), docs/migration (6), docs/tipografia (6), docs/evidencias (4), docs/contexto (3), docs/telefonia (3), docs/architecture (2), docs/security (2), docs/team-chat (2), docs/crm-integration (1), docs/dashboard (1), docs/design-system (1), docs/edge-functions-recovered (1), docs/hermes (1), docs/ops (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `2cf0153` chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)
 - 2026-11-15 `1d47028` docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)
 - 2026-11-15 `f369f88` feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)
 - 2026-11-14 `7b101f1` fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `33ed0ea` fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)
 - 2026-11-14 `069cdff` fix(inbox): esconde Arquivar em conversa já arquivada (#3084)
 - 2026-11-14 `d55d73d` fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)
-- 2026-11-14 `9f52b57` fix(db-audit): teste do enum special_agent não morre por broken pipe do grep | head (#3086)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -110,11 +110,17 @@
   "scripts/db-audit/export-targeted-ledger-evidence.mjs": [
    "scripts/db-audit/psql-environment.mjs"
   ],
+  "scripts/db-audit/gate1-pendente.mjs": [
+   "scripts/db-audit/drift-explicado.mjs"
+  ],
   "scripts/db-audit/ledger-postapply-query.integration.mjs": [
    "scripts/db-audit/extrair-consulta-ledger.mjs",
    "scripts/db-audit/register-migration.mjs",
    "scripts/db-audit/verify-ledger-statements.mjs",
    "scripts/lib/seguranca-processo.mjs"
+  ],
+  "scripts/db-audit/list-destructive.mjs": [
+   "scripts/db-audit/sql-lexer.mjs"
   ],
   "scripts/db-audit/local-pg-proxy.mjs": [
    "scripts/db-audit/database-identity.mjs",
@@ -11379,6 +11385,7 @@
    "supabase/functions/_shared/evolution-api-proxy.ts",
    "supabase/functions/_shared/evolution-instance-token.ts",
    "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/messaging/errors.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11435,6 +11442,7 @@
   "supabase/functions/multiplix-send/index.ts": [
    "supabase/functions/_shared/evolution-api-proxy.ts",
    "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/messaging/index.ts",
    "supabase/functions/_shared/multiplix-content.ts",
    "supabase/functions/_shared/talkx-delivery-connection.ts",
@@ -11513,6 +11521,7 @@
   ],
   "supabase/functions/talkx-scheduler/index.ts": [
    "supabase/functions/_shared/hmac-validation.ts",
+   "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/talkx-resume-policy.ts",
    "supabase/functions/_shared/talkx-window.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11532,6 +11541,7 @@
    "supabase/functions/_shared/effect-reconcile.ts",
    "supabase/functions/_shared/evolution-api-proxy.ts",
    "supabase/functions/_shared/evolution-send.ts",
+   "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/messaging/index.ts",
    "supabase/functions/_shared/talkx-delivery-connection.ts",
    "supabase/functions/_shared/talkx-resume-policy.ts",

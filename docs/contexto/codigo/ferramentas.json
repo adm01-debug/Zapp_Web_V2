@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4361)",
-   "SQL (1336)",
-   "Markdown (1120)",
+   "TypeScript (4364)",
+   "SQL (1337)",
+   "Markdown (1121)",
    "JSON (605)",
-   "JavaScript (464)",
+   "JavaScript (475)",
    "Shell (241)",
    "Python (119)",
    "YAML (29)"
@@ -1320,7 +1320,7 @@
   },
   {
    "pasta": "docs/plans",
-   "arquivos_md": 58
+   "arquivos_md": 59
   },
   {
    "pasta": "docs/talkx",
@@ -3063,6 +3063,7 @@
    "is_admin",
    "is_admin_or_supervisor",
    "is_contact_visible_to_user",
+   "is_instance_paused",
    "is_within_business_hours",
    "revoke_auth_sessions",
    "talkx_recipient_is_suppressed",

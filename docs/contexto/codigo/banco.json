@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1136,
+ "migrations": 1137,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -32195,6 +32195,11 @@
   },
   {
    "nome": "is_contact_visible_to_user",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "is_instance_paused",
    "definida": true,
    "usada_em": 1
   },
