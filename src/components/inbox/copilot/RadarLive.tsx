@@ -10,6 +10,7 @@
  * Convive com o RadarPhase7Panel (ghost text, templates e voz, tudo local): aqui
  * só entra o que vem do motor de IA, então não há cartão repetido.
  */
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useCopilotSession } from '@/hooks/copilot/useCopilotSession';
 import { useLiveSuggestions } from '@/hooks/copilot/useLiveSuggestions';
@@ -20,13 +21,45 @@ export interface RadarLiveProps {
   contactId: string;
   onDraftText: (text: string) => void;
   className?: string;
+  /**
+   * Id da ultima mensagem recebida do contato. Sinal de que o motor vai criar a
+   * primeira sessao: ver a janela de descoberta abaixo.
+   */
+  lastContactMessageId?: string;
 }
 
-export default function RadarLive({ contactId, onDraftText, className }: RadarLiveProps) {
+/**
+ * Janela de descoberta da primeira sessao, em ms desde a mensagem recebida. O
+ * motor cria a linha em `copilot_sessions` depois do tick (chamada de IA), ou
+ * seja alguns segundos depois: uma unica consulta imediata ainda nao a encontra.
+ */
+const ESPERAS_MS = [0, 3_000, 10_000, 25_000];
+
+export default function RadarLive({ contactId, onDraftText, className, lastContactMessageId }: RadarLiveProps) {
   const { user } = useAuth();
   const { session, loading: sessionLoading, refresh: refreshSession } = useCopilotSession(contactId);
   const live = useLiveSuggestions(session?.id ?? null, refreshSession);
   const panel = useRadarPanel(user?.id, contactId);
+
+  // Sem sessao carregada nao existe assinatura de insights (useLiveSuggestions
+  // exige sessionId) e `copilot_sessions` nao esta no Realtime: nada reconsulta.
+  // A mensagem recebida e o unico sinal disponivel, e sem ela o painel so
+  // aparecia ao reabrir a conversa. Montagem nao conta: a consulta ja acontece.
+  const [gatilho, setGatilho] = useState<string | undefined>(undefined);
+  const vistaNaMontagem = useRef(lastContactMessageId);
+  useEffect(() => {
+    if (vistaNaMontagem.current === lastContactMessageId) return;
+    vistaNaMontagem.current = lastContactMessageId;
+    setGatilho(lastContactMessageId);
+  }, [lastContactMessageId]);
+
+  // Com a sessao em maos quem avisa das mudancas e o insight novo: a limpeza
+  // cancela as esperas que ainda nao venceram.
+  useEffect(() => {
+    if (!gatilho || session) return;
+    const esperas = ESPERAS_MS.map((ms) => window.setTimeout(refreshSession, ms));
+    return () => esperas.forEach((e) => window.clearTimeout(e));
+  }, [gatilho, session, refreshSession]);
 
   if (!session) return null;
 
