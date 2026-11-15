@@ -54674,9 +54674,13 @@
             {
               "file": "supabase/migrations/20261002571230_f58b_sweeper_itens_no_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.trigger_pending_multiplix_dispatches"
@@ -57656,13 +57660,23 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/_shared/instance_pause.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011183812_instance_pauses.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.trigger_pending_multiplix_dispatches"
+          ],
           "triggers": [],
           "views": []
         },
@@ -59460,9 +59474,13 @@
             {
               "file": "supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.trigger_pending_multiplix_dispatches"
@@ -59560,9 +59578,13 @@
             {
               "file": "supabase/migrations/20261002571230_f58b_sweeper_itens_no_cron.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.trigger_pending_multiplix_dispatches"
@@ -64441,9 +64463,13 @@
             {
               "file": "supabase/migrations/20261002571230_f58b_sweeper_itens_no_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trigger_pending_multiplix_dispatches"
@@ -64490,9 +64516,13 @@
             {
               "file": "supabase/migrations/20261002571230_f58b_sweeper_itens_no_cron.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.trigger_pending_multiplix_dispatches"
@@ -67697,9 +67727,13 @@
             {
               "file": "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.enforce_multiplix_dispatch_mutability",
@@ -68069,9 +68103,13 @@
             {
               "file": "supabase/migrations/20260930560000_f17b_f17c_conexao_unica_e_cota.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -68082,7 +68120,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "ac2e442095eb31c7",
+        "definition_sha": "a5645f27ed33a005",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -90150,6 +90188,12 @@
         "statements": 8,
         "statements_sha": "8d07ac7f1c4def7f",
         "version": "20261115010000"
+      },
+      {
+        "name": "multiplix_retoma_instance_paused",
+        "statements": 1,
+        "statements_sha": "73d96fa6b3c27a1d",
+        "version": "20261115020000"
       }
     ],
     "policies": [

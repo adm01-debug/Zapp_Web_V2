@@ -9,6 +9,7 @@ DECLARE
   v_send_url    text;
   v_anon_key    text;
   v_cron_secret text;
+  v_instance    text;    -- C121: instancia da conexao do candidato
 BEGIN
   -- O scheduler e um chamador privilegiado (EXECUTE so para service_role +
   -- pg_cron). Declara o papel localmente para as RPCs do motor aceitarem a
@@ -79,7 +80,9 @@ BEGIN
            dispatch.whatsapp_connection_id AS connection_id
       FROM public.multiplix_dispatches AS dispatch
      WHERE dispatch.status = 'paused'
-       AND dispatch.pause_reason IN ('outside_window', 'daily_limit')
+       -- C121 (1/2): `instance_paused` entra na retomada automatica. Sem isto o
+       -- dispatch pausado por pausa de instancia nunca voltava sozinho.
+       AND dispatch.pause_reason IN ('outside_window', 'daily_limit', 'instance_paused')
        AND public.multiplix_dispatch_window_is_open(dispatch.id)
      ORDER BY dispatch.updated_at
      LIMIT 10
@@ -101,6 +104,23 @@ BEGIN
              0
            ) <= 0 THEN
           CONTINUE;  -- ainda sem espaco: segue pausado, sem churn
+        END IF;
+      END IF;
+
+      -- C121 (2/2): mesma disciplina anti-churn da cota, agora para a pausa de
+      -- instancia. Só reabre quando a instancia NAO esta mais em pausa; senao o
+      -- cron reabriria e o worker re-pausaria a cada tick.
+      -- Fail-closed nos dois casos sem resposta util: sem conexao fixa nao da para
+      -- saber qual instancia medir, e instancia ainda pausada segue pausada.
+      IF v_candidate.pause_reason = 'instance_paused' THEN
+        IF v_candidate.connection_id IS NULL THEN
+          CONTINUE;
+        END IF;
+        SELECT conn.instance_id INTO v_instance
+          FROM public.whatsapp_connections AS conn
+         WHERE conn.id = v_candidate.connection_id;
+        IF v_instance IS NULL OR public.is_instance_paused(v_instance) THEN
+          CONTINUE;
         END IF;
       END IF;
 
