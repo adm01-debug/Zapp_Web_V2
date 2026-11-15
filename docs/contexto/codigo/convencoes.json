@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873",
    "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)",
    "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)",
    "chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)",
-   "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)",
-   "docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)"
+   "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

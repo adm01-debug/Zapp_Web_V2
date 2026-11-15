@@ -2761,7 +2761,7 @@
    "modulo": "components/inbox",
    "arquivos": 261,
    "testes": 332,
-   "linhas": 45064,
+   "linhas": 45072,
    "itens_menu": [
     "Chat"
    ],
@@ -6675,7 +6675,7 @@
    "modulo": "components/settings",
    "arquivos": 44,
    "testes": 46,
-   "linhas": 7740,
+   "linhas": 7749,
    "itens_menu": [
     "Configurações",
     "Skins"

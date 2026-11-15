@@ -2649,6 +2649,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "dialog",
     "list",
     "listitem",
@@ -6924,6 +6925,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "list",
     "listitem",
     "status"

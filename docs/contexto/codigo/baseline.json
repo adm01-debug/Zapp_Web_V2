@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d4dddee87839d3ac3afbb87bbab796e73099b920",
+  "commit": "7b101f18c23ffe63b7ca61c2c9ea77d79809dd57",
   "branch": "main",
-  "data_commit": "2026-11-14T22:05:06-03:00",
+  "data_commit": "2026-11-14T23:01:14-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7b101f1",
+    "data": "2026-11-14",
+    "assunto": "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873"
+   },
    {
     "sha": "d4dddee",
     "data": "2026-11-14",
@@ -126,18 +131,13 @@
     "sha": "ab657aa",
     "data": "2026-11-14",
     "assunto": "chore(pacote): pacote 5 — #3037, #3034, #3033, #2971, #2943, #2838 e #2894 concluídas e num ciclo de CI (#3064)"
-   },
-   {
-    "sha": "e50daef",
-    "data": "2026-11-14",
-    "assunto": "docs(prod-readiness): fechamento — pacote 2, migrations aplicadas, E2E verde e pendências do dono (#3061)"
    }
   ],
-  "arquivos_mudados_7d": 842,
+  "arquivos_mudados_7d": 844,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
-    "mudancas": 700
+    "mudancas": 702
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/settings",
-    "mudancas": 94
+    "mudancas": 95
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -230,10 +230,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "RELATORIO_CI.md",
     "mudancas": 11
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 11
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 289
    },
    {
     "autor": "github-actions[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 4
    }
   ]
  },
  "contagens": {
   "arquivos_total": 8616,
   "arquivos_codigo": 4942,
-  "linhas_codigo": 917095,
+  "linhas_codigo": 917112,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 2240,
-   "linhas": 380540
+   "linhas": 380557
   },
   "src/config": {
    "arquivos": 3,

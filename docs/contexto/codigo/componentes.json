@@ -6618,7 +6618,7 @@
     "InboxSavedFiltersMenu"
    ],
    "export_default": "InboxSavedFiltersMenu",
-   "linhas": 347,
+   "linhas": 351,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useInboxFilterPresets"
@@ -6866,7 +6866,7 @@
     "QuickReactionBar"
    ],
    "export_default": null,
-   "linhas": 443,
+   "linhas": 447,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useMessageReactions"
@@ -10714,7 +10714,7 @@
     "ScopeRulesList"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 117,
    "dominio": "components/settings",
    "hooks_locais": [
     "useSLARules",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d4dddee87839d3ac3afbb87bbab796e73099b920",
+  "sha": "7b101f18c23ffe63b7ca61c2c9ea77d79809dd57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 01:06 UTC",
+  "generated_at": "2026-11-15 02:02 UTC",
   "files_total": 8458,
   "code_files": 6249,
-  "code_lines": 1091152
+  "code_lines": 1091169
  },
  "version": "1.3.2",
- "facts_hash": "6a7446265973d823",
+ "facts_hash": "8ee5f66248fc62da",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69546,7 +69546,7 @@
   {
    "module": "src/components",
    "files": 2240,
-   "lines": 380540,
+   "lines": 380557,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -85695,6 +85695,10 @@
    {
     "file": "src/components/settings/media-library/useMediaUpload.ts",
     "msg": "Sessão expirada: entre novamente para importar arquivos"
+   },
+   {
+    "file": "src/components/settings/sla/ScopeRulesList.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/settings/theme/useThemePreset.ts",
@@ -293699,7 +293703,7 @@
   },
   "src/components/inbox/InboxSavedFiltersMenu.tsx": {
    "path": "src/components/inbox/InboxSavedFiltersMenu.tsx",
-   "lines": 347,
+   "lines": 351,
    "exports": [
     "function InboxSavedFiltersMenu"
    ],
@@ -294126,7 +294130,7 @@
   },
   "src/components/inbox/MessageReactions.tsx": {
    "path": "src/components/inbox/MessageReactions.tsx",
-   "lines": 443,
+   "lines": 447,
    "exports": [
     "function MessageReactions",
     "function QuickReactionBar"
@@ -313457,9 +313461,12 @@
   },
   "src/components/settings/sla/ScopeRulesList.tsx": {
    "path": "src/components/settings/sla/ScopeRulesList.tsx",
-   "lines": 108,
+   "lines": 117,
    "exports": [
     "function ScopeRulesList"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/settings/sla/sla-utils.ts": {
@@ -397197,10 +397204,21 @@
   }
  },
  "git": {
-  "sha": "d4dddee87839d3ac3afbb87bbab796e73099b920",
+  "sha": "7b101f18c23ffe63b7ca61c2c9ea77d79809dd57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7b101f1",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873",
+    "files": [
+     "src/components/inbox/InboxSavedFiltersMenu.tsx",
+     "src/components/inbox/MessageReactions.tsx",
+     "src/components/settings/sla/ScopeRulesList.tsx"
+    ]
+   },
    {
     "sha": "d4dddee",
     "date": "2026-11-14",
@@ -397851,43 +397869,16 @@
      "supabase/migrations/20261112171000_talkx_recipients_page_aceita_cancelled.sql",
      "supabase/migrations/20261112172000_talkx_suppression_reasons_hardening.sql"
     ]
-   },
-   {
-    "sha": "098a648",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(evolution-api): connect da go nunca mais devolve 500 e busca a credencial da instância sozinho (#3045)",
-    "files": [
-     "ESTADO.md",
-     "docs/audits/edge-functions-authz-coverage.md",
-     "src/components/connections/ConnectionsView.tsx",
-     "src/components/connections/SyncCredentialAction.tsx",
-     "src/components/connections/__tests__/ConnectionAuditDialog.test.tsx",
-     "src/components/connections/__tests__/SyncCredentialAction.test.tsx",
-     "src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts",
-     "src/hooks/evolution/useEvolutionApiCore.ts",
-     "src/hooks/evolution/useEvolutionInstance.ts",
-     "src/hooks/inbox/__tests__/useConnectionsManager.credencial.test.ts",
-     "src/hooks/inbox/useConnectionAuditLogs.ts",
-     "src/hooks/inbox/useConnectionsManager.ts",
-     "src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/evolution-control-authz.ts",
-     "supabase/functions/_shared/evolution-go-token-sync.ts",
-     "supabase/functions/evolution-api/connect-go-token.test.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/migrations/20261113150000_audit_logs_trilha_conexao_rapida.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    6
+    5
    ],
    [
     "supabase/deployment-manifest.json",
-    6
+    5
    ],
    [
     ".github/workflows/db-guard.yml",
@@ -397895,10 +397886,6 @@
    ],
    [
     "docs/prod-readiness.md",
-    4
-   ],
-   [
-    "supabase/functions/evolution-api/index.ts",
     4
    ],
    [
@@ -397927,6 +397914,10 @@
    ],
    [
     "supabase/schema-manifest.json",
+    3
+   ],
+   [
+    "supabase/functions/evolution-api/index.ts",
     3
    ],
    [
