@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `801b748e43c1039130f0e524e29ff1160044c8bf` (2026-11-15T20:08:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8e6d0191b8c8c0498d488a5d2a9555d8e4a1183b` (2026-11-15T20:38:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 8991 |
 | arquivos_codigo | 4968 |
-| linhas_codigo | 920836 |
+| linhas_codigo | 921207 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -393,27 +393,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 61610 nós · 125735 arestas · 4474 comunidades · grafo do commit `801b748e`
-- comunidades maiores: react (1131), TalkXSuppression.tsx (905), sonner (673), card.tsx (592), ref_node_assert (490), schemas.ts (488), ExternalProductManagement.tsx (458), useAuth (447), validation.ts (446), e2e-isolated-runtime.unit.mjs (437), DashboardView.tsx (401), ref_https (396)
+- 61613 nós · 125741 arestas · 4438 comunidades · grafo do commit `8e6d0191`
+- comunidades maiores: react (1189), TalkXSuppression.tsx (839), badge.tsx (797), vitest (736), client.ts (667), ExternalProductManagement.tsx (590), sonner (588), validation.ts (552), ref_https (480), ref_node_fs (400), chat.ts (391), inspect.ts (364)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (26)
+- supabase/deployment-manifest.json (27)
 - ESTADO.md (15)
-- scripts/db-audit/grants-baseline.json (14)
-- .github/workflows/db-guard.yml (13)
 - PENDENCIAS.md (13)
+- scripts/db-audit/grants-baseline.json (13)
 - src/integrations/supabase/types.ts (13)
 - .github/workflows/ci.yml (12)
-- docs/DB-INVENTORY.md (12)
+- .github/workflows/db-guard.yml (12)
 - docs/talkx/ESTADOS.md (12)
 - e2e/navegacao-modulos.spec.ts (12)
 - RELATORIO_CI.md (11)
-- supabase/schema-catalog.json (11)
+- docs/DB-INVENTORY.md (11)
 - supabase/schema-manifest.json (11)
 - docs/ci/README.md (10)
 - scripts/e2e-isolated/run.mjs (10)
+- supabase/schema-catalog.json (10)
 
 ## Workflows
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
@@ -517,6 +517,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `8e6d019` feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)
+- 2026-11-15 `6772ed4` fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)
 - 2026-11-15 `801b748` docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)
 - 2026-11-15 `5f64633` fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)
 - 2026-11-15 `e075251` fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)
@@ -530,8 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-15 `7990b69` fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)
 - 2026-11-15 `dac285f` fix(edge): endurece o filtro da ponte de banco externo contra nome reservado (#3138)
 - 2026-11-15 `76a6b55` perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)
-- 2026-11-15 `143f44a` chore(db): sincronizar artefatos derivados do banco (#3136)
-- 2026-11-15 `2cf0153` chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

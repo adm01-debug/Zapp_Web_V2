@@ -2164,9 +2164,9 @@
   {
    "arquivo": "scripts/db-audit/check-migration-drift.test.mjs",
    "tipo": "unit",
-   "linhas": 1323,
+   "linhas": 1512,
    "testa": [],
-   "casos": 76
+   "casos": 87
   },
   {
    "arquivo": "scripts/db-audit/check-realtime-subscriptions.test.mjs",
@@ -21790,11 +21790,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
    "tipo": "unit",
-   "linhas": 123,
+   "linhas": 159,
    "testa": [
     "supabase/functions/_shared/ai-feature-flags.ts"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",

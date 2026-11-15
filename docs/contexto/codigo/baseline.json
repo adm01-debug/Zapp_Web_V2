@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "801b748e43c1039130f0e524e29ff1160044c8bf",
+  "commit": "8e6d0191b8c8c0498d488a5d2a9555d8e4a1183b",
   "branch": "main",
-  "data_commit": "2026-11-15T20:08:32-03:00",
+  "data_commit": "2026-11-15T20:38:01-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8e6d019",
+    "data": "2026-11-15",
+    "assunto": "feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)"
+   },
+   {
+    "sha": "6772ed4",
+    "data": "2026-11-15",
+    "assunto": "fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)"
+   },
    {
     "sha": "801b748",
     "data": "2026-11-15",
@@ -121,19 +131,9 @@
     "sha": "0112270",
     "data": "2026-11-14",
     "assunto": "docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)"
-   },
-   {
-    "sha": "4185331",
-    "data": "2026-11-14",
-    "assunto": "chore(pacote): pacote 6 — as 26 PRs abertas integradas num ciclo de CI (#3113)"
-   },
-   {
-    "sha": "6d42026",
-    "data": "2026-11-14",
-    "assunto": "chore: contexto agendado de 10 min para 1x/hora (#3094)"
    }
   ],
-  "arquivos_mudados_7d": 1215,
+  "arquivos_mudados_7d": 1218,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 237
+    "mudancas": 239
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,22 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "ESTADO.md",
     "mudancas": 15
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 13
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 13
    },
    {
@@ -226,7 +222,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 12
    },
    {
@@ -242,7 +238,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 11
    },
    {
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8991,
   "arquivos_codigo": 4968,
-  "linhas_codigo": 920836,
+  "linhas_codigo": 921207,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -612,7 +612,7 @@
   },
   "scripts/db-audit": {
    "arquivos": 88,
-   "linhas": 16189
+   "linhas": 16514
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -776,7 +776,7 @@
   },
   "supabase/functions": {
    "arquivos": 420,
-   "linhas": 126458
+   "linhas": 126504
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -853,6 +853,10 @@
    "linhas": 1145
   },
   {
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 1143
+  },
+  {
    "arquivo": "supabase/functions/_shared/ai-generate.ts",
    "linhas": 1090
   },
@@ -879,10 +883,6 @@
   {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/providers/build_report.py",
    "linhas": 1024
-  },
-  {
-   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 1007
   },
   {
    "arquivo": "supabase/functions/crm-integration/index.ts",

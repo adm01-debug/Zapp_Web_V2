@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "801b748e43c1039130f0e524e29ff1160044c8bf",
+  "sha": "8e6d0191b8c8c0498d488a5d2a9555d8e4a1183b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 23:13 UTC",
+  "generated_at": "2026-11-15 23:39 UTC",
   "files_total": 8833,
   "code_files": 6277,
-  "code_lines": 1095263
+  "code_lines": 1095634
  },
  "version": "1.3.2",
- "facts_hash": "24ccc4ab66e86a03",
+ "facts_hash": "ef7a23c0960e2331",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69267,7 +69267,7 @@
   {
    "module": "scripts",
    "files": 479,
-   "lines": 98745,
+   "lines": 99070,
    "tables": [
     "a",
     "alem_do_limite",
@@ -70996,7 +70996,7 @@
   {
    "module": "supabase/functions",
    "files": 420,
-   "lines": 126458,
+   "lines": 126504,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -131776,6 +131776,34 @@
    },
    {
     "file": "scripts/db-audit/check-migration-drift.test.mjs",
+    "name": "W21 (classificar): arquivo local sem ledger -> apply-pendente, exit 2"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.test.mjs",
+    "name": "W21 (classificar): ledger sem arquivo -> ledger-sem-arquivo, exit 1"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.test.mjs",
+    "name": "W21 (classificar): conteudo divergente -> conteudo-divergente, exit 1"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.test.mjs",
+    "name": "W21 (classificar): version duplicada no ledger -> version-duplicada, exit 1"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.test.mjs",
+    "name": "W21 (classificar): sem pendencias nem drift -> exit 0, mensagem indicativa"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.test.mjs",
+    "name": "W21 (classificar --json): saida e JSON valido com campo classificacoes"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.test.mjs",
+    "name": "W21 (classificar): tabela tem formato version | disco | ledger | classe por linha"
+   },
+   {
+    "file": "scripts/db-audit/check-migration-drift.test.mjs",
     "name": "linha de divergencia: arquivo sem registro no banco mostra disco e nenhum ledger"
    },
    {
@@ -131801,18 +131829,6 @@
    {
     "file": "scripts/db-audit/check-migration-drift.test.mjs",
     "name": "linha de divergencia: conteudo SQL divergente"
-   },
-   {
-    "file": "scripts/db-audit/check-migration-drift.test.mjs",
-    "name": "linha de divergencia: statements em prosa pura"
-   },
-   {
-    "file": "scripts/db-audit/check-migration-drift.test.mjs",
-    "name": "linha de divergencia: nome com pipe nao quebra as 4 colunas"
-   },
-   {
-    "file": "scripts/db-audit/check-migration-drift.test.mjs",
-    "name": "linha de divergencia: coluna ledger normalizada em "
    },
    {
     "file": "scripts/db-audit/check-realtime-subscriptions.test.mjs",
@@ -205544,6 +205560,14 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
+    "name": "CV-081-102: as 7 edges do RADAR estão no mapa sob copilot_live"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
+    "name": "CV-081-102: flag=false bloqueia as 7 edges do RADAR com 503"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
     "name": "CV-010: função desconhecida não retorna chave"
    },
    {
@@ -275178,7 +275202,7 @@
   },
   "scripts/db-audit/check-migration-drift.mjs": {
    "path": "scripts/db-audit/check-migration-drift.mjs",
-   "lines": 1007,
+   "lines": 1143,
    "env": [
     "DESTINO_URL",
     "LEDGER_RETRY_DELAYS_MS",
@@ -275223,7 +275247,7 @@
   },
   "scripts/db-audit/check-migration-drift.test.mjs": {
    "path": "scripts/db-audit/check-migration-drift.test.mjs",
-   "lines": 1323,
+   "lines": 1512,
    "is_test": true,
    "env": [
     "FAKE_PSQL_COUNTER_FILE",
@@ -275251,7 +275275,26 @@
     {
      "name": "RELATED_VERSION",
      "value": "'20260829060000'"
+    },
+    {
+     "name": "VERSION2",
+     "value": "'20260829060000'"
+    },
+    {
+     "name": "SQL2",
+     "value": "'CREATE TABLE public.second (id integer);\\n'"
+    },
+    {
+     "name": "COMMENT_ONLY_FILE",
+     "value": "'-- registro historico sem statements recuperados\\n'"
+    },
+    {
+     "name": "TOMBSTONE_FILE",
+     "value": "'-- tombstone aplicado; SQL preservado no archive\\n'"
     }
+   ],
+   "rule_comments": [
+    "W21: --classificar nao pode engolir erro de ramo de excecao ----------------"
    ],
    "temporal": [
     "timeout: 10_000,"
@@ -275323,16 +275366,20 @@
     "queryLedger desiste apos esgotar tentativas de falha transitoria",
     "queryLedger nao tenta novamente para erro nao-transitorio",
     "LEDGER_RETRY_DELAYS_MS vazio desliga o retry do ledger",
+    "W21 (classificar): arquivo local sem ledger -> apply-pendente, exit 2",
+    "W21 (classificar): ledger sem arquivo -> ledger-sem-arquivo, exit 1",
+    "W21 (classificar): conteudo divergente -> conteudo-divergente, exit 1",
+    "W21 (classificar): version duplicada no ledger -> version-duplicada, exit 1",
+    "W21 (classificar): sem pendencias nem drift -> exit 0, mensagem indicativa",
+    "W21 (classificar --json): saida e JSON valido com campo classificacoes",
+    "W21 (classificar): tabela tem formato version | disco | ledger | classe por linha",
     "linha de divergencia: arquivo sem registro no banco mostra disco e nenhum ledger",
     "linha de divergencia: registro sem arquivo mostra nenhum disco e o ledger normalizado",
     "linha de divergencia: nome divergente usa o arquivo do disco como coluna de disco",
     "linha de divergencia: fonte divergente cita a fonte do ledger",
     "linha de divergencia: hash de arquivo divergente",
     "linha de divergencia: hash SQL divergente",
-    "linha de divergencia: conteudo SQL divergente",
-    "linha de divergencia: statements em prosa pura",
-    "linha de divergencia: nome com pipe nao quebra as 4 colunas",
-    "linha de divergencia: coluna ledger normalizada em "
+    "linha de divergencia: conteudo SQL divergente"
    ]
   },
   "scripts/db-audit/check-realtime-subscriptions.mjs": {
@@ -368599,7 +368646,7 @@
   },
   "supabase/functions/_shared/ai-feature-flags.ts": {
    "path": "supabase/functions/_shared/ai-feature-flags.ts",
-   "lines": 262,
+   "lines": 272,
    "exports": [
     "type AiCapability",
     "const AI_CAPABILITY_FLAG_PREFIX",
@@ -373613,7 +373660,7 @@
   },
   "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
-   "lines": 123,
+   "lines": 159,
    "is_test": true,
    "errors": [
     "PostgREST indisponível"
@@ -373622,6 +373669,8 @@
    "tests": [
     "CV-010: copilot-live está no mapa de capacidades",
     "CV-010: capabilityFlagKeyForFunction retorna a chave correta",
+    "CV-081-102: as 7 edges do RADAR estão no mapa sob copilot_live",
+    "CV-081-102: flag=false bloqueia as 7 edges do RADAR com 503",
     "CV-010: função desconhecida não retorna chave",
     "CV-010: aiCapabilityFlagKey gera o prefixo correto",
     "CV-010: flag=false bloqueia com 503",
@@ -398495,10 +398544,31 @@
   }
  },
  "git": {
-  "sha": "801b748e43c1039130f0e524e29ff1160044c8bf",
+  "sha": "8e6d0191b8c8c0498d488a5d2a9555d8e4a1183b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8e6d019",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
+     "supabase/functions/_shared/ai-feature-flags.ts"
+    ]
+   },
+   {
+    "sha": "6772ed4",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)",
+    "files": [
+     "scripts/db-audit/check-migration-drift.mjs",
+     "scripts/db-audit/check-migration-drift.test.mjs"
+    ]
+   },
    {
     "sha": "801b748",
     "date": "2026-11-15",
@@ -399338,33 +399408,12 @@
      "src/components/inbox/contact-details/ContactActionButtons.tsx",
      "src/components/inbox/contact-details/__tests__/ContactActionButtons.test.tsx"
     ]
-   },
-   {
-    "sha": "d55d73d",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)",
-    "files": [
-     "src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx",
-     "src/hooks/chat/__tests__/useConversationActions.test.ts",
-     "src/hooks/chat/useConversationActions.ts",
-     "src/hooks/inbox/conversationArchive.ts"
-    ]
-   },
-   {
-    "sha": "9f52b57",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(db-audit): teste do enum special_agent não morre por broken pipe do grep | head (#3086)",
-    "files": [
-     "supabase/tests/db-audit/remove-enum-special-agent.test.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    7
+    8
    ],
    [
     "PENDENCIAS.md",
@@ -399385,6 +399434,10 @@
    [
     ".github/workflows/db-guard.yml",
     3
+   ],
+   [
+    "supabase/functions/_shared/ai-feature-flags.ts",
+    2
    ],
    [
     "ESTADO.md",
@@ -399436,10 +399489,6 @@
    ],
    [
     "src/components/multiplix/MultiplixMonitor.tsx",
-    2
-   ],
-   [
-    "supabase/schema-catalog.json",
     2
    ]
   ]
