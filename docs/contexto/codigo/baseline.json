@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "42b436bf66ac873af3c269f80a4f2400c40632ad",
+  "commit": "e07525143fb4fe0059cf8edccc284ee1f325afc5",
   "branch": "main",
-  "data_commit": "2026-11-15T16:10:34-03:00",
+  "data_commit": "2026-11-15T18:00:21-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e075251",
+    "data": "2026-11-15",
+    "assunto": "fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)"
+   },
+   {
+    "sha": "a5d8a61",
+    "data": "2026-11-15",
+    "assunto": "fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)"
+   },
    {
     "sha": "42b436b",
     "data": "2026-11-15",
@@ -121,23 +131,13 @@
     "sha": "33ed0ea",
     "data": "2026-11-14",
     "assunto": "fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)"
-   },
-   {
-    "sha": "069cdff",
-    "data": "2026-11-14",
-    "assunto": "fix(inbox): esconde Arquivar em conversa já arquivada (#3084)"
-   },
-   {
-    "sha": "d55d73d",
-    "data": "2026-11-14",
-    "assunto": "fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)"
    }
   ],
-  "arquivos_mudados_7d": 1207,
+  "arquivos_mudados_7d": 1202,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
-    "mudancas": 711
+    "mudancas": 698
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 142
+    "mudancas": 139
    },
    {
     "pasta": "src/hooks/integrations",
@@ -177,15 +177,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 120
+    "mudancas": 119
    },
    {
     "pasta": "src/hooks/chat",
     "mudancas": 117
-   },
-   {
-    "pasta": "src/components/contacts",
-    "mudancas": 111
    },
    {
     "pasta": "src/components/tasks",
@@ -194,16 +190,20 @@
    {
     "pasta": "docs/audits/adversarial-f1-f2-f3-onda2-2026-09-29",
     "mudancas": 105
+   },
+   {
+    "pasta": "src/components/contacts",
+    "mudancas": 104
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -218,10 +218,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 13
    },
@@ -230,7 +226,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 12
    },
    {
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": "RELATORIO_CI.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 11
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8977,
   "arquivos_codigo": 4968,
-  "linhas_codigo": 920613,
+  "linhas_codigo": 920661,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -608,11 +608,11 @@
   },
   "scripts/ci": {
    "arquivos": 219,
-   "linhas": 48675
+   "linhas": 48708
   },
   "scripts/db-audit": {
    "arquivos": 88,
-   "linhas": 16174
+   "linhas": 16189
   },
   "scripts/db-tests": {
    "arquivos": 3,

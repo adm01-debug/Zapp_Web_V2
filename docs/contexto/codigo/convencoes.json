@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)",
+   "fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)",
    "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)",
    "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)",
-   "fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)",
-   "fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)",
-   "feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)"
+   "fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

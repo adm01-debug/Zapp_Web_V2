@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `42b436bf66ac873af3c269f80a4f2400c40632ad` (2026-11-15T16:10:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e07525143fb4fe0059cf8edccc284ee1f325afc5` (2026-11-15T18:00:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 8977 |
 | arquivos_codigo | 4968 |
-| linhas_codigo | 920613 |
+| linhas_codigo | 920661 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -393,24 +393,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 61597 nós · 125710 arestas · 4431 comunidades · grafo do commit `42b436bf`
+- 61597 nós · 125710 arestas · 4431 comunidades · grafo do commit `e0752514`
 - comunidades maiores: lucide-react (1106), TalkXSuppression.tsx (933), react (671), utils.ts (613), DashboardView.tsx (510), ExternalProductManagement.tsx (486), ref_node_fs (443), cn (436), validation.ts (432), TalkXSegments.tsx (404), chat.ts (394), @testing-library/react (383)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (26)
-- ESTADO.md (16)
+- supabase/deployment-manifest.json (25)
+- ESTADO.md (15)
 - scripts/db-audit/grants-baseline.json (14)
 - .github/workflows/db-guard.yml (13)
 - PENDENCIAS.md (13)
-- docs/DB-INVENTORY.md (13)
 - src/integrations/supabase/types.ts (13)
 - .github/workflows/ci.yml (12)
+- docs/DB-INVENTORY.md (12)
 - docs/talkx/ESTADOS.md (12)
+- e2e/navegacao-modulos.spec.ts (12)
 - supabase/schema-manifest.json (12)
 - RELATORIO_CI.md (11)
-- e2e/navegacao-modulos.spec.ts (11)
 - supabase/schema-catalog.json (11)
 - docs/ci/README.md (10)
 - scripts/e2e-isolated/run.mjs (10)
@@ -517,6 +517,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `e075251` fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)
+- 2026-11-15 `a5d8a61` fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)
 - 2026-11-15 `42b436b` feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)
 - 2026-11-15 `0b8a51a` fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)
 - 2026-11-15 `617c1d4` fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)
@@ -530,8 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-15 `2cf0153` chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)
 - 2026-11-15 `1d47028` docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)
 - 2026-11-15 `f369f88` feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)
-- 2026-11-14 `7b101f1` fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873
-- 2026-11-14 `d4dddee` feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

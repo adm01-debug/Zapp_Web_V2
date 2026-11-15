@@ -974,11 +974,11 @@
   {
    "arquivo": "scripts/ci/db-migrate-contratos.unit.mjs",
    "tipo": "unit",
-   "linhas": 411,
+   "linhas": 444,
    "testa": [
     "scripts/db-audit/run-runtime-contract.mjs"
    ],
-   "casos": 21
+   "casos": 23
   },
   {
    "arquivo": "scripts/ci/db-migrate-workflow.unit.mjs",

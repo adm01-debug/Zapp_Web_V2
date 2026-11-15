@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "42b436bf66ac873af3c269f80a4f2400c40632ad",
+  "sha": "e07525143fb4fe0059cf8edccc284ee1f325afc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 19:12 UTC",
+  "generated_at": "2026-11-15 21:11 UTC",
   "files_total": 8819,
   "code_files": 6277,
-  "code_lines": 1095040
+  "code_lines": 1095088
  },
  "version": "1.3.2",
- "facts_hash": "1db4392abf3bc4ea",
+ "facts_hash": "8755301b2bed6d06",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69267,7 +69267,7 @@
   {
    "module": "scripts",
    "files": 479,
-   "lines": 98697,
+   "lines": 98745,
    "tables": [
     "a",
     "alem_do_limite",
@@ -272083,7 +272083,7 @@
   },
   "scripts/ci/db-migrate-contratos.unit.mjs": {
    "path": "scripts/ci/db-migrate-contratos.unit.mjs",
-   "lines": 411,
+   "lines": 444,
    "rule_comments": [
     "Teste unitario nunca deve alcancar banco: mesmo que o runner/CI tenha",
     "O aviso nao pode ir para o stdout: e' la que o workflow faz JSON.parse."
@@ -276502,7 +276502,7 @@
   },
   "scripts/db-audit/run-runtime-contract.mjs": {
    "path": "scripts/db-audit/run-runtime-contract.mjs",
-   "lines": 300,
+   "lines": 315,
    "exports": [
     "function caminhoDoContrato",
     "function lerContrato",
@@ -398450,10 +398450,29 @@
   }
  },
  "git": {
-  "sha": "42b436bf66ac873af3c269f80a4f2400c40632ad",
+  "sha": "e07525143fb4fe0059cf8edccc284ee1f325afc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e075251",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)",
+    "files": [
+     "scripts/ci/db-migrate-contratos.unit.mjs",
+     "scripts/db-audit/run-runtime-contract.mjs"
+    ]
+   },
+   {
+    "sha": "a5d8a61",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)",
+    "files": [
+     "e2e/navegacao-modulos.spec.ts"
+    ]
+   },
    {
     "sha": "42b436b",
     "date": "2026-11-15",
@@ -399280,24 +399299,6 @@
     "subject": "fix(db-audit): baseline do pg_cron inclui o job outbound-sending-sweeper (#3081)",
     "files": [
      "scripts/db-audit/pg-cron-jobs-baseline.json"
-    ]
-   },
-   {
-    "sha": "3f5e642",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "test(e2e): discador espera o aviso SIP sair sozinho em vez de clicar no fechar (corrida no WebKit) (#3080)",
-    "files": [
-     "e2e/telefonia.spec.ts"
-    ]
-   },
-   {
-    "sha": "371a7c0",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): discador da Telefonia espera e fecha o aviso de SIP antes de digitar (#3079)",
-    "files": [
-     "e2e/telefonia.spec.ts"
     ]
    }
   ],

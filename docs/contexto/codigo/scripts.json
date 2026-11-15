@@ -2221,7 +2221,7 @@
   {
    "arquivo": "scripts/db-audit/run-runtime-contract.mjs",
    "descricao": "E62 + R2-INF-004: executor do contrato de runtime. O passo \"Provar estado runtime antes do push\" do db-migrate.yml tinha um braco de",
-   "linhas": 300,
+   "linhas": 315,
    "env": [],
    "npm_scripts": [],
    "workflows": [
