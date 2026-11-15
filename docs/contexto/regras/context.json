@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "76a6b55ceb58a877c283765d542c0ff0ef2e7d9f",
+  "sha": "dac285f62dbb96370abb2ca4aa7adbac2c88b7a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 06:08 UTC",
-  "files_total": 8475,
-  "code_files": 6265,
-  "code_lines": 1093103
+  "generated_at": "2026-11-15 06:17 UTC",
+  "files_total": 8476,
+  "code_files": 6266,
+  "code_lines": 1093301
  },
  "version": "1.3.2",
- "facts_hash": "1291a02dbd7cc6db",
+ "facts_hash": "319258b0ae9e6204",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,7 +318,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 2402,
-   ".ts": 1958,
+   ".ts": 1959,
    ".sql": 1337,
    ".mjs": 449,
    ".py": 119,
@@ -70990,8 +70990,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 417,
-   "lines": 125686,
+   "files": 418,
+   "lines": 125884,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -71006,6 +71006,7 @@
     "categories",
     "channel_connections",
     "chatbot_flows",
+    "clientes",
     "companies",
     "company_addresses",
     "company_social_media",
@@ -71892,6 +71893,11 @@
     ],
     "delete": [
      "src/hooks/business/useClientWallet.ts"
+    ]
+   },
+   "clientes": {
+    "select": [
+     "supabase/functions/external-db-bridge/filters-validation.test.ts"
     ]
    },
    "coisas": {
@@ -77749,6 +77755,7 @@
    "avatars",
    "carriers",
    "categories",
+   "clientes",
    "coisas",
    "companies",
    "company_addresses",
@@ -97105,6 +97112,10 @@
     "text": "Service-role bypasses RLS, so we MUST whitelist what this bridge can touch."
    },
    {
+    "file": "supabase/functions/external-db-bridge/index.ts",
+    "text": "um \"filtro\" com esse nome viraria `?select=eq.x`/`?or=eq.(...)`/`?limit=eq.1`"
+   },
+   {
     "file": "supabase/functions/external-db-proxy/index.ts",
     "text": "PostgreSQL: permission denied (misconfigured key)"
    },
@@ -110552,6 +110563,16 @@
    {
     "file": "supabase/functions/evolution-sync/index.ts",
     "name": "MAX_MESSAGES_PER_CONTACT",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/index.ts",
+    "name": "MAX_FILTERS",
+    "value": "20"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/index.ts",
+    "name": "MAX_IN_ITEMS",
     "value": "1000"
    },
    {
@@ -127543,7 +127564,7 @@
     "file": "supabase/functions/external-db-bridge/index.ts",
     "name": "validIdentifier",
     "params": "value: unknown",
-    "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value);"
+    "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]{0,62}$/i.test(value) && !POSTGREST_RESERVED.has(value.toLowerCase());"
    },
    {
     "file": "supabase/functions/external-db-proxy/index.ts",
@@ -210348,6 +210369,50 @@
     "name": "rate limit persistente: o webhook consulta o RPC e responde 429 com Retry-After"
    },
    {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: nome reservado do PostgREST como coluna de filtro → 400 e nenhuma query"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: nome reservado como coluna de order → 400"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: coluna com aspas, unicode, json path, cast e operador fora da allowlist → 400"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: "
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: valor de filtro não escalar (objeto/array fora do "
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: "
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: "
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: "
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: filtros válidos seguem funcionando (eq/ilike/order)"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: a URL real do supabase-js para o "
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+    "name": "#2879: validIdentifier"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.test.ts",
     "name": "Y27 P0-01: usuário autenticado SEM papel (agent) recebe 403 sem tocar no banco"
    },
@@ -264692,6 +264757,13 @@
     "msg": "tabela `categories` usada no código não existe nas migrations/types do repo",
     "where": [
      "supabase/functions/promogifts-catalog/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `clientes` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/external-db-bridge/filters-validation.test.ts"
     ]
    },
    {
@@ -380415,6 +380487,34 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/external-db-bridge/filters-validation.test.ts": {
+   "path": "supabase/functions/external-db-bridge/filters-validation.test.ts",
+   "lines": 146,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "clientes",
+     "op": "select"
+    }
+   ],
+   "rule_comments": [
+    "controle como `select`/`or`/`limit`), operador livre e `filters` de qualquer"
+   ],
+   "doc": "#2879 — `external-db-bridge` repassava `params.filters`/`params.order` ao PostgREST sem validar: nome de coluna livre (aspas, `->>`, `::`, nomes de controle como `select`/`or`/`limit`), operador livre e `filters` de qualquer forma (objeto/null → TypeError → 500). Estes testes passam pelo handler REA …",
+   "tests": [
+    "#2879: nome reservado do PostgREST como coluna de filtro → 400 e nenhuma query",
+    "#2879: nome reservado como coluna de order → 400",
+    "#2879: coluna com aspas, unicode, json path, cast e operador fora da allowlist → 400",
+    "#2879: ",
+    "#2879: valor de filtro não escalar (objeto/array fora do ",
+    "#2879: ",
+    "#2879: ",
+    "#2879: ",
+    "#2879: filtros válidos seguem funcionando (eq/ilike/order)",
+    "#2879: a URL real do supabase-js para o ",
+    "#2879: validIdentifier"
+   ]
+  },
   "supabase/functions/external-db-bridge/index.test.ts": {
    "path": "supabase/functions/external-db-bridge/index.test.ts",
    "lines": 204,
@@ -380436,8 +380536,10 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 255,
+   "lines": 307,
    "exports": [
+    "function validIdentifier",
+    "function parseFilters",
     "interface ExternalDbBridgeInjected",
     "function handleExternalDbBridge"
    ],
@@ -380451,17 +380553,28 @@
    "rpc": [
     "is_admin_or_supervisor"
    ],
+   "params": [
+    {
+     "name": "MAX_FILTERS",
+     "value": "20"
+    },
+    {
+     "name": "MAX_IN_ITEMS",
+     "value": "1000"
+    }
+   ],
    "role_checks": [
     "true"
    ],
    "rule_comments": [
-    "Service-role bypasses RLS, so we MUST whitelist what this bridge can touch."
+    "Service-role bypasses RLS, so we MUST whitelist what this bridge can touch.",
+    "um \"filtro\" com esse nome viraria `?select=eq.x`/`?or=eq.(...)`/`?limit=eq.1`"
    ],
    "calc_fns": [
     {
      "name": "validIdentifier",
      "params": "value: unknown",
-     "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value);"
+     "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]{0,62}$/i.test(value) && !POSTGREST_RESERVED.has(value.toLowerCase());"
     }
    ],
    "uses_service_role": true
@@ -397705,10 +397818,21 @@
   }
  },
  "git": {
-  "sha": "76a6b55ceb58a877c283765d542c0ff0ef2e7d9f",
+  "sha": "dac285f62dbb96370abb2ca4aa7adbac2c88b7a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "dac285f",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "fix(edge): endurece o filtro da ponte de banco externo contra nome reservado (#3138)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/external-db-bridge/filters-validation.test.ts",
+     "supabase/functions/external-db-bridge/index.ts"
+    ]
+   },
    {
     "sha": "76a6b55",
     "date": "2026-11-15",
@@ -398174,142 +398298,15 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "ab657aa",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "chore(pacote): pacote 5 — #3037, #3034, #3033, #2971, #2943, #2838 e #2894 concluídas e num ciclo de CI (#3064)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/db-guard.yml",
-     "ESTADO.md",
-     "TESTING_CONVENTION.md",
-     "bun.lock",
-     "docs/DB-INVENTORY.md",
-     "docs/adr/ADR-005-conversation-state-machine.md",
-     "docs/audits/edge-functions-authz-coverage.md",
-     "docs/contexto/regras/manual/regras.md",
-     "e2e/fixtures/e2e-talkx.ts",
-     "inventario/estado/edges.json",
-     "package.json",
-     "scripts/ci/bundle-budget.unit.mjs",
-     "scripts/ci/inventario-repo.unit.mjs",
-     "scripts/db-audit/check-e2e-fixtures.sql",
-     "scripts/db-audit/grants-baseline.json",
-     "scripts/db-audit/known-violations.json",
-     "scripts/db/README.md",
-     "scripts/inventario/gerar-repo.mjs",
-     "scripts/team-chat/README.md",
-     "scripts/team-chat/team-chat-db-validate.mjs",
-     "scripts/team-chat/team-chat-db-validate.unit.mjs",
-     "src/__tests__/bundle-inicial.bundle.test.ts",
-     "src/components/admin/VisibilityGrantsManager.tsx",
-     "src/components/admin/__tests__/VisibilityGrantsManager.a11y.test.tsx",
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/ConversationListSidebar.tsx",
-     "src/components/inbox/RealtimeCollaboration.tsx",
-     "src/components/inbox/VirtualizedRealtimeList.tsx",
-     "src/components/inbox/__tests__/ChatTransferContract.test.tsx",
-     "src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx",
-     "src/components/inbox/__tests__/ConversationListSidebar.test.tsx",
-     "src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx",
-     "src/components/inbox/__tests__/useChatMediaSending.audio-meme-falha.test.ts",
-     "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts",
-     "src/components/inbox/chat/ChatPanelHeader.tsx",
-     "src/components/inbox/chat/__tests__/handlers-audio-contrato-retorno-350a.test.tsx",
-     "src/components/inbox/chat/__tests__/useChatPanelHandlers.sem-falso-sucesso.test.tsx",
-     "src/components/inbox/chat/useChatPanelHandlers.ts",
-     "src/components/inbox/contact-details/ContactActionButtons.tsx",
-     "src/components/inbox/useChatMediaSending.ts",
-     "src/components/keyboard/__tests__/paleta-unica.test.tsx",
-     "src/components/layout/__tests__/idsMortosNaNavegacao.test.tsx",
-     "src/components/mobile/__tests__/MobileShellSearch.test.tsx",
-     "src/components/onboarding/__tests__/defaultTourSteps.alvos.test.tsx",
-     "src/components/theme/HighContrastProvider.tsx",
-     "src/components/theme/HighContrastToggle.tsx",
-     "src/components/theme/__tests__/HighContrastTokens.test.tsx",
-     "src/components/theme/__tests__/contrasteDoSistema.test.tsx",
-     "src/components/theme/highContrastContext.ts",
-     "src/components/transitions/useTransitionPreferences.ts",
-     "src/hooks/__tests__/useWhatsAppStatus.test.ts",
-     "src/hooks/chat/useConversationActions.ts",
-     "src/hooks/chat/useNewConversation.ts",
-     "src/hooks/crm/useVisibleAgents.ts",
-     "src/hooks/groups/actions.ts",
-     "src/hooks/inbox/__tests__/conversationArchive.pgrst202.test.ts",
-     "src/hooks/inbox/__tests__/conversationArchive.waiting.test.ts",
-     "src/hooks/inbox/__tests__/useContactQuickActions.test.tsx",
-     "src/hooks/inbox/__tests__/useInboxBulkActions.test.ts",
-     "src/hooks/inbox/conversationArchive.ts",
-     "src/hooks/inbox/useInboxBulkActions.ts",
-     "src/hooks/integrations/useWhatsAppStatus.ts",
-     "src/hooks/system/useUndoableAction.ts",
-     "src/hooks/ui/__tests__/preferencias-storage-bloqueado.test.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/lib/inbox/__tests__/transferConversation.test.ts",
-     "src/lib/inbox/transferConversation.ts",
-     "src/lib/whatsapp/__tests__/sendConnection.test.ts",
-     "src/lib/whatsapp/sendConnection.ts",
-     "src/pages/__tests__/SLADashboard.sidebar-navegacao.test.tsx",
-     "src/pages/__tests__/ViewRouter.autoExportRemovido.test.tsx",
-     "src/providers/AppProviders.tsx",
-     "src/services/outbound-message.service.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/evolution-control-authz.test.ts",
-     "supabase/functions/_shared/__tests__/evolution-helpers-phone-status.test.ts",
-     "supabase/functions/_shared/__tests__/evolution-webhook-messages.chatbot-l1.test.ts",
-     "supabase/functions/_shared/evolution-control-authz.ts",
-     "supabase/functions/_shared/evolution-helpers.ts",
-     "supabase/functions/_shared/evolution-webhook-messages.test.ts",
-     "supabase/functions/_shared/evolution-webhook-messages.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/connection-health-check/index.ts",
-     "supabase/functions/evolution-api/index.test.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/functions/message-delivery/index.test.ts",
-     "supabase/functions/message-delivery/index.ts",
-     "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql",
-     "supabase/migrations/20261113130100_transfer_conversation_unica_e_fila_aguardando.sql",
-     "supabase/migrations/20261113130300_conversation_closures_closed_by_do_autor.sql",
-     "supabase/migrations/20261113171300_conversation_status_regras_e_so_por_rpc.sql",
-     "supabase/migrations/20261113171400_varredura_mensagens_presas_em_enviando.sql",
-     "supabase/migrations/20261113171500_transfer_conversation_cas_sem_dono.sql",
-     "supabase/migrations/20261113171600_agendadas_conexao_do_contato_caida.sql",
-     "supabase/migrations/20261113172000_remove_enum_special_agent.sql",
-     "supabase/migrations/_foreign/seed-talkx-connection.sql",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json",
-     "supabase/tests/db-audit/conversas-p0-p1-20261113.test.sh",
-     "supabase/tests/db-audit/remove-enum-special-agent.test.sh",
-     "tests/contracts/log-injection-sanitizacao.contract.test.ts",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/schema-manifest.json",
-    5
-   ],
    [
     "supabase/deployment-manifest.json",
     5
    ],
    [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    4
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
-    4
-   ],
-   [
-    "supabase/schema-catalog.json",
+    "supabase/schema-manifest.json",
     4
    ],
    [
@@ -398317,23 +398314,27 @@
     4
    ],
    [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
+    "scripts/db-audit/grants-baseline.json",
+    3
+   ],
+   [
+    "supabase/schema-catalog.json",
+    3
+   ],
+   [
     ".github/workflows/db-guard.yml",
-    4
+    3
    ],
    [
     "docs/prod-readiness.md",
-    3
-   ],
-   [
-    "scripts/db-audit/known-violations.json",
-    3
-   ],
-   [
-    "ESTADO.md",
-    3
-   ],
-   [
-    "src/hooks/inbox/conversationArchive.ts",
     3
    ],
    [
@@ -398349,14 +398350,6 @@
     2
    ],
    [
-    "supabase/functions/message-delivery/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/message-delivery/index.ts",
-    2
-   ],
-   [
     "supabase/functions/multiplix-send/index.test.ts",
     2
    ],
@@ -398366,6 +398359,26 @@
    ],
    [
     ".github/workflows/vercel-env-cleanup.yml",
+    2
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
+    "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
+    2
+   ],
+   [
+    "docs/ci/README.md",
+    2
+   ],
+   [
+    "scripts/ci/ci-docs-baseline.unit.mjs",
+    2
+   ],
+   [
+    "scripts/ci/vercel-env-cleanup.mjs",
     2
    ]
   ]

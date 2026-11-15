@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76a6b55ceb` · branch `main` · 2026-11-15 06:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dac285f62d` · branch `main` · 2026-11-15 06:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -400,6 +400,7 @@
 | tabela | tabela `avatars` usada no código não existe nas migrations/types do repo | `src/components/admin/useAdminData.ts`<br>`src/components/settings/AvatarUpload.tsx` |
 | tabela | tabela `carriers` usada no código não existe nas migrations/types do repo | `supabase/functions/crm-integration/index.ts` |
 | tabela | tabela `categories` usada no código não existe nas migrations/types do repo | `supabase/functions/promogifts-catalog/index.ts` |
+| tabela | tabela `clientes` usada no código não existe nas migrations/types do repo | `supabase/functions/external-db-bridge/filters-validation.test.ts` |
 | tabela | tabela `coisas` usada no código não existe nas migrations/types do repo | `scripts/ci/inventario-rotas.unit.mjs` |
 | tabela | tabela `companies` usada no código não existe nas migrations/types do repo | `supabase/functions/crm-integration/index.ts` |
 | tabela | tabela `company_addresses` usada no código não existe nas migrations/types do repo | `supabase/functions/crm-integration/index.ts` |

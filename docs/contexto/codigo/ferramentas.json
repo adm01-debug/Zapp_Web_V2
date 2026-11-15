@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4364)",
+   "TypeScript (4365)",
    "SQL (1337)",
    "Markdown (1121)",
    "JSON (605)",
@@ -1673,15 +1673,15 @@
     "arquivos": 18
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 14
+   },
+   {
     "host": "example.supabase.co",
     "arquivos": 13
    },
    {
     "host": "exemplo.test",
-    "arquivos": 13
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 13
    },
    {
@@ -2062,6 +2062,10 @@
    },
    {
     "host": "www.youtube.com",
+    "arquivos": 2
+   },
+   {
+    "host": "x.invalid",
     "arquivos": 2
    },
    {
@@ -2590,10 +2594,6 @@
    },
    {
     "host": "x.functions.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "x.invalid",
     "arquivos": 1
    },
    {

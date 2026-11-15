@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76a6b55ceb58a877c283765d542c0ff0ef2e7d9f",
+  "commit": "dac285f62dbb96370abb2ca4aa7adbac2c88b7a5",
   "branch": "main",
-  "data_commit": "2026-11-15T03:06:38-03:00",
+  "data_commit": "2026-11-15T03:16:35-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "dac285f",
+    "data": "2026-11-15",
+    "assunto": "fix(edge): endurece o filtro da ponte de banco externo contra nome reservado (#3138)"
+   },
    {
     "sha": "76a6b55",
     "data": "2026-11-15",
@@ -126,18 +131,13 @@
     "sha": "6081024",
     "data": "2026-11-14",
     "assunto": "fix(chunk-reload): F5/navegação não dispara mais uma segunda recarga automática (#3075)"
-   },
-   {
-    "sha": "4432834",
-    "data": "2026-11-14",
-    "assunto": "fix(talkx): autosave do rascunho novo não remonta o wizard de campanha (#3073)"
    }
   ],
-  "arquivos_mudados_7d": 874,
+  "arquivos_mudados_7d": 875,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
-    "mudancas": 702
+    "mudancas": 701
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 236
+    "mudancas": 234
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8633,
-  "arquivos_codigo": 4956,
-  "linhas_codigo": 918676,
+  "arquivos_total": 8634,
+  "arquivos_codigo": 4957,
+  "linhas_codigo": 918874,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 219,
   "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2711,
+  "testes": 2712,
   "workflows": 21,
   "scripts": 436,
   "docs_md": 1121
@@ -775,8 +775,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 417,
-   "linhas": 125686
+   "arquivos": 418,
+   "linhas": 125884
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1824,7 +1824,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 255,
+   "linhas": 307,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1845,7 +1845,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "external-db-proxy",
