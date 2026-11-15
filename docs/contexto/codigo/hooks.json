@@ -10446,7 +10446,7 @@
    "hooks_exportados": [
     "useGlobalSettings"
    ],
-   "linhas": 105,
+   "linhas": 110,
    "dominio": "hooks/system",
    "tabelas": [
     "global_settings"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed33ecac86293c4f9ba3f949d6ca71109794ad54",
+  "commit": "617c1d401f486616d06f05f8d685d60e88d549ab",
   "branch": "main",
-  "data_commit": "2026-11-15T13:26:29-03:00",
+  "data_commit": "2026-11-15T14:23:49-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "617c1d4",
+    "data": "2026-11-15",
+    "assunto": "fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)"
+   },
    {
     "sha": "ed33eca",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "6663bfe",
     "data": "2026-11-14",
     "assunto": "fix(inbox): arquivar em lote acima de 500 mantém o desfazer quando um pedaço falha (#3082)"
-   },
-   {
-    "sha": "7329368",
-    "data": "2026-11-14",
-    "assunto": "fix(db-audit): baseline do pg_cron inclui o job outbound-sending-sweeper (#3081)"
    }
   ],
-  "arquivos_mudados_7d": 1183,
+  "arquivos_mudados_7d": 1188,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8969,
-  "arquivos_codigo": 4960,
-  "linhas_codigo": 919143,
+  "arquivos_total": 8970,
+  "arquivos_codigo": 4961,
+  "linhas_codigo": 919257,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 219,
   "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2714,
+  "testes": 2715,
   "workflows": 21,
   "scripts": 436,
   "docs_md": 1452
@@ -699,8 +699,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2243,
-   "linhas": 380810
+   "arquivos": 2244,
+   "linhas": 380919
   },
   "src/config": {
    "arquivos": 3,
@@ -720,7 +720,7 @@
   },
   "src/hooks": {
    "arquivos": 1009,
-   "linhas": 164619
+   "linhas": 164624
   },
   "src/i18n": {
    "arquivos": 2,

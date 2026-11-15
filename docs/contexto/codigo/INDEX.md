@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed33ecac86293c4f9ba3f949d6ca71109794ad54` (2026-11-15T13:26:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `617c1d401f486616d06f05f8d685d60e88d549ab` (2026-11-15T14:23:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4368), Markdown (1452), SQL (1337), JSON (606), JavaScript (475), Shell (241), Python (119), YAML (29)
+- linguagens: TypeScript (4369), Markdown (1452), SQL (1337), JSON (606), JavaScript (475), Shell (241), Python (119), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 8969 |
-| arquivos_codigo | 4960 |
-| linhas_codigo | 919143 |
+| arquivos_total | 8970 |
+| arquivos_codigo | 4961 |
+| linhas_codigo | 919257 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 219 |
 | migrations | 1137 |
 | cron_jobs | 27 |
-| testes | 2714 |
+| testes | 2715 |
 | workflows | 21 |
 | scripts | 436 |
 | docs_md | 1452 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (882), src/pages (26), src/features (2)
 - hooks: src/hooks (419), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (152), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2024), outro (236), co-localizado (*.test) (192)
+- testes: co-localizado (__tests__) (2025), outro (236), co-localizado (*.test) (192)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (294), scripts/ci (41), scripts/e2e-isolated (41)
@@ -393,8 +393,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 61545 nós · 125558 arestas · 4448 comunidades · grafo do commit `ed33ecac`
-- comunidades maiores: cn (1072), sonner (753), button.tsx (677), TalkXSuppression.tsx (668), vitest (626), ref_node_fs (595), framer-motion (563), react (556), DashboardView.tsx (501), ExternalProductManagement.tsx (472), @tanstack/react-query (387), validation.ts (321)
+- 61549 nós · 125565 arestas · 4394 comunidades · grafo do commit `617c1d40`
+- comunidades maiores: react (1088), vitest (856), badge.tsx (844), client.ts (700), TalkXSuppression.tsx (560), DashboardView.tsx (519), input.tsx (478), ExternalProductManagement.tsx (470), useMyWorkItems.ts (448), ref_node_fs (414), framer-motion (339), react-router-dom (319)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `617c1d4` fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)
 - 2026-11-15 `ed33eca` fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)
 - 2026-11-15 `0665877` feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)
 - 2026-11-15 `355bbfe` docs(resgate): dossiê provado de cada uma das 329 branches e PRs fechadas (#3141)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `d4dddee` feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)
 - 2026-11-14 `cf93115` ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)
 - 2026-11-14 `b24e315` chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)
-- 2026-11-14 `3c64a54` fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

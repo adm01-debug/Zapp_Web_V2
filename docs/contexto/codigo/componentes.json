@@ -8668,7 +8668,7 @@
     "MFAVerify"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 174,
    "dominio": "components/mfa",
    "hooks_locais": [
     "useMFA"
