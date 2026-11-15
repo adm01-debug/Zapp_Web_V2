@@ -1,4 +1,4 @@
-# Graph Report - Zapp_Web_V2  (2026-11-14)
+# Graph Report - Zapp_Web_V2  (2026-11-15)
 
 ## Corpus Check
 - 7526 files · ~9,326,740 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b24e3150`
+- Built from commit: `cf93115b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

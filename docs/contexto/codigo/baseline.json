@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b24e3150004cb9f7aaf482dc739477c2676127ae",
+  "commit": "cf93115b2c0f072ed8bd99183824986fc774e902",
   "branch": "main",
-  "data_commit": "2026-11-14T20:16:23-03:00",
+  "data_commit": "2026-11-14T21:11:36-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "cf93115",
+    "data": "2026-11-14",
+    "assunto": "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)"
+   },
    {
     "sha": "b24e315",
     "data": "2026-11-14",
@@ -126,11 +131,6 @@
     "sha": "d084ca7",
     "data": "2026-11-14",
     "assunto": "chore(pacote): pacote 4 — #3048, #3049, #3050, #3051, #3052, #3054, #3055 e #3058 num ciclo de CI (#3063)"
-   },
-   {
-    "sha": "ee9218b",
-    "data": "2026-11-13",
-    "assunto": "chore(db): pacote de 11 migrations aprovadas — segurança, horário noturno, scheduler do Talk X e reaplicações do ledger "
    }
   ],
   "arquivos_mudados_7d": 838,
@@ -238,16 +238,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 11
    },
    {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
@@ -270,10 +270,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
     "mudancas": 8
    },
@@ -286,15 +282,19 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/e2e-logado-isolado.yml",
     "mudancas": 7
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/db-audit/known-violations.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/edge-deploy/health-check.mjs",
     "mudancas": 7
    }
   ],

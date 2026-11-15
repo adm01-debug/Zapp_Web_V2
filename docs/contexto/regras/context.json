@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b24e3150004cb9f7aaf482dc739477c2676127ae",
+  "sha": "cf93115b2c0f072ed8bd99183824986fc774e902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-14 23:17 UTC",
+  "generated_at": "2026-11-15 00:37 UTC",
   "files_total": 8457,
   "code_files": 6248,
   "code_lines": 1090903
@@ -397158,10 +397158,19 @@
   }
  },
  "git": {
-  "sha": "b24e3150004cb9f7aaf482dc739477c2676127ae",
+  "sha": "cf93115b2c0f072ed8bd99183824986fc774e902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "cf93115",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)",
+    "files": [
+     "scripts/ci/eslint-baseline.json"
+    ]
+   },
    {
     "sha": "b24e315",
     "date": "2026-11-14",
@@ -397840,17 +397849,6 @@
      "src/components/talkx/useCampaignRowActions.tsx",
      "src/components/talkx/useTalkXLifecycle.tsx"
     ]
-   },
-   {
-    "sha": "19104e8",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "feat(multiplix): retomar disparo pausado em um clique (#3043)",
-    "files": [
-     "docs/contexto/regras/manual/regras.md",
-     "src/components/multiplix/MultiplixMonitor.tsx",
-     "src/components/multiplix/__tests__/MultiplixMonitor.confirm.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -397868,10 +397866,6 @@
    ],
    [
     "docs/prod-readiness.md",
-    4
-   ],
-   [
-    "docs/contexto/regras/manual/regras.md",
     4
    ],
    [
@@ -397904,6 +397898,10 @@
    ],
    [
     "supabase/schema-manifest.json",
+    3
+   ],
+   [
+    "docs/contexto/regras/manual/regras.md",
     3
    ],
    [

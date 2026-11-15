@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b24e3150004cb9f7aaf482dc739477c2676127ae` (2026-11-14T20:16:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf93115b2c0f072ed8bd99183824986fc774e902` (2026-11-14T21:11:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -393,7 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 58309 nós · 120710 arestas · 4212 comunidades · grafo do commit `b24e3150`
+- 58309 nós · 120710 arestas · 4212 comunidades · grafo do commit `cf93115b`
 - comunidades maiores: TalkXSuppression.tsx (831), button.tsx (756), client.ts (716), react (675), vitest (661), lucide-react (631), validation.ts (510), cn (458), @tanstack/react-query (398), inspect.ts (365), useTeamChatPanel.ts (363), ref_node_fs (358)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -409,9 +409,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (12)
 - supabase/schema-manifest.json (12)
 - RELATORIO_CI.md (11)
-- docs/ci/README.md (11)
 - docs/talkx/ESTADOS.md (11)
 - e2e/navegacao-modulos.spec.ts (11)
+- docs/ci/README.md (10)
 - scripts/e2e-isolated/run.mjs (10)
 - supabase/schema-catalog.json (10)
 
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-14 `cf93115` ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)
 - 2026-11-14 `b24e315` chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)
 - 2026-11-14 `3c64a54` fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)
 - 2026-11-14 `0112270` docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `7329368` fix(db-audit): baseline do pg_cron inclui o job outbound-sending-sweeper (#3081)
 - 2026-11-14 `3f5e642` test(e2e): discador espera o aviso SIP sair sozinho em vez de clicar no fechar (corrida no WebKit) (#3080)
 - 2026-11-14 `371a7c0` fix(e2e): discador da Telefonia espera e fecha o aviso de SIP antes de digitar (#3079)
-- 2026-11-14 `91c63ff` fix(talkx): Ctrl+K na Ajuda não abre mais a paleta de comandos por cima (#3078)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
