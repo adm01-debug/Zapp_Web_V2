@@ -440,7 +440,7 @@
    "nome": "ai-jobs-worker",
    "entrada": "supabase/functions/ai-jobs-worker/index.ts",
    "arquivos": 1,
-   "linhas": 546,
+   "linhas": 581,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -454,8 +454,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "ai-feature-flags.ts",
     "ai-generate.ts",
     "ai-jobs.ts",
+    "copilot-tick.ts",
     "cron-secret-auth.ts",
     "edge-boot.ts",
     "effect-reconcile.ts",

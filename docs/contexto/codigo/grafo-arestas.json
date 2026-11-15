@@ -11038,8 +11038,10 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-jobs-worker/index.ts": [
+   "supabase/functions/_shared/ai-feature-flags.ts",
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-jobs.ts",
+   "supabase/functions/_shared/copilot-tick.ts",
    "supabase/functions/_shared/cron-secret-auth.ts",
    "supabase/functions/_shared/edge-boot.ts",
    "supabase/functions/_shared/effect-reconcile.ts",

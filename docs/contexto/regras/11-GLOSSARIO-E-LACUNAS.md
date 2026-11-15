@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b101f18c2` · branch `main` · 2026-11-15 02:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f369f88b29` · branch `main` · 2026-11-15 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -74,7 +74,7 @@
 | `copilot_objection_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `copilot_outcomes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `copilot_seller_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `copilot_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
+| `copilot_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
 | `copilot_usage` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `crisis_room_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `crm_contact_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |

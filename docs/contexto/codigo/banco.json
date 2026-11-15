@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1135,
+ "migrations": 1136,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -249,6 +249,7 @@
   "enforce_talkx_campaign_mutability",
   "enforce_talkx_recipient_snapshot_mutability",
   "enqueue_ai_job",
+  "enqueue_copilot_tick_on_contact_message",
   "enqueue_crm_sync_from_closure",
   "enqueue_group_outbound_message",
   "enqueue_outbound_message",
@@ -1094,6 +1095,13 @@
    "evento": "insert",
    "tabela": "messages",
    "funcao": "handle_inbound_message_reopen"
+  },
+  {
+   "nome": "trg_copilot_tick_on_contact_message",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "messages",
+   "funcao": "enqueue_copilot_tick_on_contact_message"
   },
   {
    "nome": "trg_gamification_on_message_sent",
@@ -9990,9 +9998,9 @@
     },
     "tier": {
      "tipo": "smallint",
-     "nn": true,
+     "nn": false,
      "pk": false,
-     "default": "1",
+     "default": null,
      "ref": null
     },
     "used_at": {
@@ -10430,7 +10438,7 @@
      "tipo": "jsonb",
      "nn": true,
      "pk": false,
-     "default": "'{\"B\":null",
+     "default": "'{}'::jsonb",
      "ref": null
     },
     "brinde_intention": {
@@ -10479,7 +10487,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": "NULL",
+     "default": null,
      "ref": null
     },
     "contact_id": {
@@ -10519,6 +10527,13 @@
     },
     "intent": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_contact_message_at": {
+     "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": null,
@@ -10570,7 +10585,7 @@
      "tipo": "jsonb",
      "nn": true,
      "pk": false,
-     "default": "'[]'",
+     "default": "'[]'::jsonb",
      "ref": null
     },
     "started_at": {
@@ -10664,7 +10679,9 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "last_contact_message_at"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -16245,6 +16262,7 @@
    ],
    "triggers": [
     "trg_conversation_reopen_on_inbound",
+    "trg_copilot_tick_on_contact_message",
     "trg_gamification_on_message_sent",
     "trg_guard_message_delivery_internal_fields",
     "trg_guard_message_provenance_fields",

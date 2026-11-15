@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7b101f18c23ffe63b7ca61c2c9ea77d79809dd57",
+  "sha": "f369f88b2924217bf3f8cceb34012c83b9d8e332",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 02:02 UTC",
-  "files_total": 8458,
-  "code_files": 6249,
-  "code_lines": 1091169
+  "generated_at": "2026-11-15 03:07 UTC",
+  "files_total": 8459,
+  "code_files": 6250,
+  "code_lines": 1091381
  },
  "version": "1.3.2",
- "facts_hash": "8ee5f66248fc62da",
+ "facts_hash": "62334e79c1361b27",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -319,7 +319,7 @@
   "languages": {
    ".tsx": 2402,
    ".ts": 1955,
-   ".sql": 1335,
+   ".sql": 1336,
    ".mjs": 438,
    ".py": 119,
    ".cjs": 19,
@@ -17284,6 +17284,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261031160000_copilot_radar_delta_columns.sql"
+     },
+     {
+      "name": "last_contact_message_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
      }
     ],
     "constraints": [
@@ -25620,6 +25627,15 @@
     "condition": "OLD.conversation_status IS DISTINCT FROM NEW.conversation_status",
     "each": "row",
     "src": "supabase/migrations/20261113171300_conversation_status_regras_e_so_por_rpc.sql"
+   },
+   {
+    "name": "trg_copilot_tick_on_contact_message",
+    "when": "AFTER INSERT",
+    "table": "messages",
+    "function": "enqueue_copilot_tick_on_contact_message",
+    "condition": "NEW.sender = 'contact'",
+    "each": "row",
+    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
    },
    {
     "name": "update_queues_updated_at",
@@ -34434,6 +34450,28 @@
     "raises": [],
     "tables": [
      "user_roles"
+    ]
+   },
+   "enqueue_copilot_tick_on_contact_message": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; INSERT …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "ai_jobs",
+     "contacts",
+     "copilot_sessions",
+     "feature_flags",
+     "now",
+     "profiles",
+     "v_contact",
+     "v_session",
+     "v_user_id"
     ]
    },
    "uid": {
@@ -43604,6 +43642,7 @@
    "supabase/migrations/20261114121000_department_invites_restringe_select.sql",
    "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
    "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql",
+   "supabase/migrations/20261115010000_copilot_live_motor.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -57270,6 +57309,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_copilot_tick_on_contact_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
    },
    {
     "kind": "grant",
@@ -70941,7 +70988,7 @@
   {
    "module": "supabase/functions",
    "files": 415,
-   "lines": 125383,
+   "lines": 125458,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -71176,8 +71223,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1135,
-   "lines": 112660,
+   "files": 1136,
+   "lines": 112797,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -129032,6 +129079,10 @@
    {
     "file": "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
     "line": "IF v_dispatch.status = 'sending' AND v_dispatch.updated_at > now() - interval '3 minutes' THEN"
+   },
+   {
+    "file": "supabase/migrations/20261115010000_copilot_live_motor.sql",
+    "line": "now() + interval '4 seconds',"
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -225905,6 +225956,15 @@
     "src": "supabase/migrations/20261113171300_conversation_status_regras_e_so_por_rpc.sql"
    },
    {
+    "name": "trg_copilot_tick_on_contact_message",
+    "when": "AFTER INSERT",
+    "table": "messages",
+    "function": "enqueue_copilot_tick_on_contact_message",
+    "condition": "NEW.sender = 'contact'",
+    "each": "row",
+    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
+   },
+   {
     "name": "update_queues_updated_at",
     "when": "BEFORE UPDATE",
     "table": "queues",
@@ -234717,6 +234777,28 @@
     "raises": [],
     "tables": [
      "user_roles"
+    ]
+   },
+   "enqueue_copilot_tick_on_contact_message": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; INSERT …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "ai_jobs",
+     "contacts",
+     "copilot_sessions",
+     "feature_flags",
+     "now",
+     "profiles",
+     "v_contact",
+     "v_session",
+     "v_user_id"
     ]
    },
    "uid": {
@@ -248553,6 +248635,7 @@
    "enforce_contacts_consent_status_guard",
    "enforce_conversation_status_transition",
    "enqueue_ai_job",
+   "enqueue_copilot_tick_on_contact_message",
    "enqueue_crm_sync_from_closure",
    "enqueue_group_outbound_message",
    "enqueue_outbound_message",
@@ -262239,6 +262322,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_copilot_tick_on_contact_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
    },
    {
     "kind": "grant",
@@ -367483,7 +367574,7 @@
   },
   "supabase/functions/_shared/ai-feature-flags.ts": {
    "path": "supabase/functions/_shared/ai-feature-flags.ts",
-   "lines": 222,
+   "lines": 262,
    "exports": [
     "type AiCapability",
     "const AI_CAPABILITY_FLAG_PREFIX",
@@ -367492,10 +367583,15 @@
     "function capabilityFlagKeyForFunction",
     "type CapabilityFlagReader",
     "function readCapabilityFlag",
+    "function readCapabilityFlagFailClosed",
     "interface AiCapabilityGateOptions",
     "function enforceAiCapability"
    ],
    "tables": [
+    {
+     "table": "feature_flags",
+     "op": "select"
+    },
     {
      "table": "feature_flags",
      "op": "select"
@@ -375221,7 +375317,7 @@
   },
   "supabase/functions/ai-jobs-worker/index.ts": {
    "path": "supabase/functions/ai-jobs-worker/index.ts",
-   "lines": 546,
+   "lines": 581,
    "exports": [
     "const WORKER_ID",
     "const LEASE_WINDOW_MS",
@@ -393352,6 +393448,13 @@
    "lines": 25,
    "uses_service_role": true
   },
+  "supabase/migrations/20261115010000_copilot_live_motor.sql": {
+   "path": "supabase/migrations/20261115010000_copilot_live_motor.sql",
+   "lines": 137,
+   "temporal": [
+    "now() + interval '4 seconds',"
+   ]
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -397204,10 +397307,23 @@
   }
  },
  "git": {
-  "sha": "7b101f18c23ffe63b7ca61c2c9ea77d79809dd57",
+  "sha": "f369f88b2924217bf3f8cceb34012c83b9d8e332",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f369f88",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/ai-feature-flags.ts",
+     "supabase/functions/_shared/copilot-tick.ts",
+     "supabase/functions/ai-jobs-worker/index.ts",
+     "supabase/migrations/20261115010000_copilot_live_motor.sql"
+    ]
+   },
    {
     "sha": "7b101f1",
     "date": "2026-11-14",
@@ -397823,59 +397939,9 @@
      "scripts/db-audit/pg-cron-jobs-baseline.json",
      "scripts/db-audit/storage-buckets-baseline.json"
     ]
-   },
-   {
-    "sha": "f32855d",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "chore: pacote 2 — login sem 401, linha SIP, Gmail sem 409, Team Chat ?cid=, Talk X e PD79 (#3046)",
-    "files": [
-     "ESTADO.md",
-     "docs/ci/CI_LOCAL.md",
-     "docs/telefonia/CAPACIDADES.md",
-     "scripts/ci/ci-local-integracao.unit.mjs",
-     "scripts/ci/ci-local-lib.mjs",
-     "scripts/ci/ci-local.mjs",
-     "scripts/ci/ci-local.unit.mjs",
-     "src/components/email/EmailChatInbox.tsx",
-     "src/components/email/__tests__/EmailChatInbox.test.tsx",
-     "src/components/inbox/chat/SendErrorBanner.tsx",
-     "src/components/inbox/chat/UnconfirmedMessagesPanel.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanel.entrega-conversa.test.tsx",
-     "src/components/inbox/chat/__tests__/SendErrorBanner.test.tsx",
-     "src/components/inbox/chat/__tests__/UnconfirmedMessagesPanel.test.tsx",
-     "src/components/team-chat/TeamChatView.tsx",
-     "src/components/team-chat/__tests__/TeamChatView.deeplink-react-query.test.tsx",
-     "src/hooks/__tests__/useSipClient.test.ts",
-     "src/hooks/calls/__tests__/useCallChannels.semUsuario.test.tsx",
-     "src/hooks/calls/useCallChannels.ts",
-     "src/hooks/communication/useSipClient.ts",
-     "src/hooks/delivery/__tests__/useUnconfirmedMessages.test.tsx",
-     "src/hooks/delivery/useUnconfirmedMessages.ts",
-     "src/hooks/integrations/__tests__/useGmail.syncEmAndamento.test.tsx",
-     "src/hooks/integrations/useGmail.ts",
-     "src/hooks/sip/__tests__/useSipConnection.test.ts",
-     "src/hooks/sip/useSipConnection.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/send-message-manual-resolution.test.ts",
-     "supabase/functions/_shared/__tests__/send-message-pending-status.test.ts",
-     "supabase/functions/_shared/evolution-webhook-messages.ts",
-     "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
-     "supabase/functions/message-delivery/index.test.ts",
-     "supabase/functions/message-delivery/index.ts",
-     "supabase/functions/whatsapp-webhook/index.test.ts",
-     "supabase/functions/whatsapp-webhook/index.ts",
-     "supabase/migrations/20261112170000_resolve_unconfirmed_somente_sending.sql",
-     "supabase/migrations/20261112171000_talkx_recipients_page_aceita_cancelled.sql",
-     "supabase/migrations/20261112172000_talkx_suppression_reasons_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "ESTADO.md",
-    5
-   ],
    [
     "supabase/deployment-manifest.json",
     5
@@ -397886,6 +397952,10 @@
    ],
    [
     "docs/prod-readiness.md",
+    4
+   ],
+   [
+    "ESTADO.md",
     4
    ],
    [

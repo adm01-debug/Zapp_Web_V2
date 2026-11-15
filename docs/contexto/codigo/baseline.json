@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b101f18c23ffe63b7ca61c2c9ea77d79809dd57",
+  "commit": "f369f88b2924217bf3f8cceb34012c83b9d8e332",
   "branch": "main",
-  "data_commit": "2026-11-14T23:01:14-03:00",
+  "data_commit": "2026-11-15T00:06:11-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f369f88",
+    "data": "2026-11-15",
+    "assunto": "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)"
+   },
    {
     "sha": "7b101f1",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "88f50d0",
     "data": "2026-11-14",
     "assunto": "docs(prod-readiness): fechamento — repo = ledger (exceto 5 do #3064), contexto verde e produção sem erro (#3066)"
-   },
-   {
-    "sha": "ab657aa",
-    "data": "2026-11-14",
-    "assunto": "chore(pacote): pacote 5 — #3037, #3034, #3033, #2971, #2943, #2838 e #2894 concluídas e num ciclo de CI (#3064)"
    }
   ],
-  "arquivos_mudados_7d": 844,
+  "arquivos_mudados_7d": 846,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 230
+    "mudancas": 232
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "ESTADO.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8616,
+  "arquivos_total": 8617,
   "arquivos_codigo": 4942,
-  "linhas_codigo": 917112,
+  "linhas_codigo": 917187,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -326,7 +326,7 @@
   "hooks": 502,
   "edge_functions": 92,
   "tabelas": 219,
-  "migrations": 1135,
+  "migrations": 1136,
   "cron_jobs": 27,
   "testes": 2703,
   "workflows": 21,
@@ -776,7 +776,7 @@
   },
   "supabase/functions": {
    "arquivos": 415,
-   "linhas": 125383
+   "linhas": 125458
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1110,7 +1110,7 @@
   },
   {
    "arquivo": "supabase/functions/ai-jobs-worker/index.ts",
-   "linha": 389,
+   "linha": 423,
    "tipo": "TODO",
    "texto": "caminho — inclusive erro e infra."
   },
@@ -1286,6 +1286,7 @@
   ],
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
+   "copilot_sessions",
    "edge_rate_limits",
    "feature_flags",
    "global_settings",
