@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "06658777598f63d29e2d4225dffad86a8c9d6064",
+  "sha": "ed33ecac86293c4f9ba3f949d6ca71109794ad54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 14:59 UTC",
+  "generated_at": "2026-11-15 16:27 UTC",
   "files_total": 8811,
   "code_files": 6269,
-  "code_lines": 1093527
+  "code_lines": 1093570
  },
  "version": "1.3.2",
- "facts_hash": "8319c208aa8ade57",
+ "facts_hash": "7193a35ffe63f052",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69596,7 +69596,7 @@
   {
    "module": "src/components",
    "files": 2243,
-   "lines": 380767,
+   "lines": 380810,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -154312,6 +154312,10 @@
    {
     "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
     "name": "com sessão mostra o painel com a etapa real"
+   },
+   {
+    "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
+    "name": "acha a sessao criada apos a mensagem recebida, sem reabrir a conversa"
    },
    {
     "file": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
@@ -299111,7 +299115,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 387,
+   "lines": 394,
    "exports": [
     "function ChatInputArea"
    ],
@@ -302808,7 +302812,7 @@
   },
   "src/components/inbox/copilot/RadarLive.tsx": {
    "path": "src/components/inbox/copilot/RadarLive.tsx",
-   "lines": 61,
+   "lines": 81,
    "exports": [
     "interface RadarLiveProps",
     "function RadarLive"
@@ -302909,7 +302913,7 @@
   },
   "src/components/inbox/copilot/__tests__/RadarLive.test.tsx": {
    "path": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
-   "lines": 120,
+   "lines": 136,
    "is_test": true,
    "errors": [
     ", content: "
@@ -302924,6 +302928,7 @@
     "RadarLive",
     "sem sessão (motor desligado) não renderiza nada",
     "com sessão mostra o painel com a etapa real",
+    "acha a sessao criada apos a mensagem recebida, sem reabrir a conversa",
     "atalhos do RadarPanel",
     "Ctrl+Shift+L recolhe e Ctrl+Alt+1 usa a sugestão; Ctrl+1 fica com o navegador",
     "etapas reais",
@@ -397909,10 +397914,21 @@
   }
  },
  "git": {
-  "sha": "06658777598f63d29e2d4225dffad86a8c9d6064",
+  "sha": "ed33ecac86293c4f9ba3f949d6ca71109794ad54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ed33eca",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)",
+    "files": [
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/inbox/copilot/RadarLive.tsx",
+     "src/components/inbox/copilot/__tests__/RadarLive.test.tsx"
+    ]
+   },
    {
     "sha": "0665877",
     "date": "2026-11-15",
@@ -398713,15 +398729,6 @@
      "src/components/talkx/TalkXView.tsx",
      "src/components/talkx/__tests__/TalkXView.route.test.tsx"
     ]
-   },
-   {
-    "sha": "58f1713",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): prontidão de Contatos imune ao aria-hidden do modal de boas-vindas (#3071)",
-    "files": [
-     "e2e/fixtures/onboarding-isolated.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -398740,6 +398747,10 @@
    [
     ".github/workflows/db-guard.yml",
     3
+   ],
+   [
+    "src/components/inbox/chat/ChatInputArea.tsx",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -398799,10 +398810,6 @@
    ],
    [
     "scripts/ci/ci-docs-baseline.unit.mjs",
-    2
-   ],
-   [
-    "scripts/ci/vercel-env-cleanup.mjs",
     2
    ]
   ]

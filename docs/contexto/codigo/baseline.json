@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "06658777598f63d29e2d4225dffad86a8c9d6064",
+  "commit": "ed33ecac86293c4f9ba3f949d6ca71109794ad54",
   "branch": "main",
-  "data_commit": "2026-11-15T11:57:49-03:00",
+  "data_commit": "2026-11-15T13:26:29-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed33eca",
+    "data": "2026-11-15",
+    "assunto": "fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)"
+   },
    {
     "sha": "0665877",
     "data": "2026-11-15",
@@ -126,18 +131,13 @@
     "sha": "7329368",
     "data": "2026-11-14",
     "assunto": "fix(db-audit): baseline do pg_cron inclui o job outbound-sending-sweeper (#3081)"
-   },
-   {
-    "sha": "3f5e642",
-    "data": "2026-11-14",
-    "assunto": "test(e2e): discador espera o aviso SIP sair sozinho em vez de clicar no fechar (corrida no WebKit) (#3080)"
    }
   ],
   "arquivos_mudados_7d": 1183,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
-    "mudancas": 705
+    "mudancas": 708
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8969,
   "arquivos_codigo": 4960,
-  "linhas_codigo": 919100,
+  "linhas_codigo": 919143,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 2243,
-   "linhas": 380767
+   "linhas": 380810
   },
   "src/config": {
    "arquivos": 3,

@@ -1,17 +1,17 @@
 # Graph Report - Zapp_Web_V2  (2026-11-15)
 
 ## Corpus Check
-- 7880 files · ~9,746,713 words
+- 7880 files · ~9,747,010 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 93 file(s) not represented in the graph (top: .tsv 32, .csv 13, .css 12)
 
 ## Summary
-- 61545 nodes · 125557 edges · 4448 communities (2630 shown, 1818 thin omitted)
+- 61545 nodes · 125558 edges · 4448 communities (2630 shown, 1818 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 9919 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `06658777`
+- Built from commit: `ed33ecac`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3557,7 +3557,7 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `vitest` - 2027 edges
-2. `react` - 1677 edges
+2. `react` - 1678 edges
 3. `@testing-library/react` - 1606 edges
 4. `cn()` - 1190 edges
 5. `lucide-react` - 797 edges

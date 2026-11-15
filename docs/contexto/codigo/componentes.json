@@ -4982,7 +4982,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 387,
+   "linhas": 394,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
@@ -6403,7 +6403,7 @@
     "RadarLiveProps"
    ],
    "export_default": "RadarLive",
-   "linhas": 61,
+   "linhas": 81,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",

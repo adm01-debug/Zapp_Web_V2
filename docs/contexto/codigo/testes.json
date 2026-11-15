@@ -9023,7 +9023,7 @@
   {
    "arquivo": "src/components/inbox/copilot/__tests__/RadarLive.test.tsx",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 136,
    "testa": [
     "src/components/inbox/copilot/RadarLive.tsx",
     "src/components/inbox/copilot/RadarPanel.tsx",
@@ -9032,7 +9032,7 @@
     "src/hooks/copilot/useCopilotSession.ts",
     "src/hooks/copilot/useLiveSuggestions.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/inbox/copilot/__tests__/RadarPanel.test.tsx",
