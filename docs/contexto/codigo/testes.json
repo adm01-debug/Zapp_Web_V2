@@ -1939,9 +1939,9 @@
   {
    "arquivo": "scripts/ci/talkx-status-regen-workflow.unit.mjs",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 77,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "scripts/ci/talkx-status-warn.unit.mjs",
@@ -3271,11 +3271,11 @@
   {
    "arquivo": "src/components/admin/__tests__/SearchInsightsView.test.tsx",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 133,
    "testa": [
     "src/components/admin/SearchInsightsView.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/admin/__tests__/SupervisaoView.test.tsx",
@@ -7744,12 +7744,12 @@
   {
    "arquivo": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
    "tipo": "unit",
-   "linhas": 204,
+   "linhas": 232,
    "testa": [
     "src/components/inbox/GlobalSearch.tsx",
     "src/components/inbox/useGlobalSearchData.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/inbox/__tests__/useInteractiveMessage.ids-unicos.test.ts",
@@ -12998,7 +12998,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
    "tipo": "unit",
-   "linhas": 1475,
+   "linhas": 1624,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXTemplateEditor.tsx",
@@ -13009,7 +13009,7 @@
     "src/integrations/supabase/client.ts",
     "src/lib/supabaseHelpers.ts"
    ],
-   "casos": 75
+   "casos": 81
   },
   {
    "arquivo": "src/components/talkx/__tests__/useCampaignRowActions.test.tsx",
@@ -15952,11 +15952,11 @@
   {
    "arquivo": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
    "tipo": "unit",
-   "linhas": 40,
+   "linhas": 67,
    "testa": [
     "src/hooks/admin/useSearchInsights.ts"
    ],
-   "casos": 2
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/admin/__tests__/useSupervisorQueue.test.tsx",

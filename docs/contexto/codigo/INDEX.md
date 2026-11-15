@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `617c1d401f486616d06f05f8d685d60e88d549ab` (2026-11-15T14:23:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b8a51a57a6a79cb23510ed832f5fb4997ec4315` (2026-11-15T15:06:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 8970 |
 | arquivos_codigo | 4961 |
-| linhas_codigo | 919257 |
+| linhas_codigo | 919623 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -393,8 +393,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 61549 nós · 125565 arestas · 4394 comunidades · grafo do commit `617c1d40`
-- comunidades maiores: react (1088), vitest (856), badge.tsx (844), client.ts (700), TalkXSuppression.tsx (560), DashboardView.tsx (519), input.tsx (478), ExternalProductManagement.tsx (470), useMyWorkItems.ts (448), ref_node_fs (414), framer-motion (339), react-router-dom (319)
+- 61549 nós · 125569 arestas · 4418 comunidades · grafo do commit `0b8a51a5`
+- comunidades maiores: react (1005), TalkXSuppression.tsx (855), utils.ts (747), ExternalProductManagement.tsx (708), @testing-library/react (541), cn (500), ref_node_fs (482), useAuth (419), validation.ts (362), DashboardView.tsx (347), vitest (339), client.ts (324)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -406,10 +406,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - PENDENCIAS.md (13)
 - docs/DB-INVENTORY.md (13)
 - src/integrations/supabase/types.ts (13)
-- supabase/schema-manifest.json (13)
 - .github/workflows/ci.yml (12)
+- docs/talkx/ESTADOS.md (12)
+- supabase/schema-manifest.json (12)
 - RELATORIO_CI.md (11)
-- docs/talkx/ESTADOS.md (11)
 - e2e/navegacao-modulos.spec.ts (11)
 - supabase/schema-catalog.json (11)
 - docs/ci/README.md (10)
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `0b8a51a` fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)
 - 2026-11-15 `617c1d4` fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)
 - 2026-11-15 `ed33eca` fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)
 - 2026-11-15 `0665877` feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `7b101f1` fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873
 - 2026-11-14 `d4dddee` feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)
 - 2026-11-14 `cf93115` ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)
-- 2026-11-14 `b24e315` chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

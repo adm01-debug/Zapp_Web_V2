@@ -885,7 +885,7 @@
    "hooks_exportados": [
     "useGlobalSearchData"
    ],
-   "linhas": 385,
+   "linhas": 419,
    "dominio": "components/inbox",
    "tabelas": [
     "contacts",
@@ -1399,7 +1399,7 @@
    "hooks_exportados": [
     "useCampaignEditor"
    ],
-   "linhas": 1165,
+   "linhas": 1232,
    "dominio": "components/talkx",
    "tabelas": [
     "profiles",
@@ -1947,7 +1947,7 @@
    "hooks_exportados": [
     "useSearchInsights"
    ],
-   "linhas": 83,
+   "linhas": 112,
    "dominio": "hooks/admin",
    "tabelas": [],
    "rpcs": [

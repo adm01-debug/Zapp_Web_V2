@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "617c1d401f486616d06f05f8d685d60e88d549ab",
+  "sha": "0b8a51a57a6a79cb23510ed832f5fb4997ec4315",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 17:25 UTC",
+  "generated_at": "2026-11-15 18:08 UTC",
   "files_total": 8812,
   "code_files": 6270,
-  "code_lines": 1093684
+  "code_lines": 1094050
  },
  "version": "1.3.2",
- "facts_hash": "02f74c648abe1d0d",
+ "facts_hash": "b499dfea9d171410",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69263,7 +69263,7 @@
   {
    "module": "scripts",
    "files": 479,
-   "lines": 98691,
+   "lines": 98697,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69596,7 +69596,7 @@
   {
    "module": "src/components",
    "files": 2244,
-   "lines": 380919,
+   "lines": 381223,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -69944,7 +69944,7 @@
   {
    "module": "src/hooks",
    "files": 1009,
-   "lines": 164624,
+   "lines": 164680,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -70049,7 +70049,7 @@
    "exports": [
     "alertBehaviorTestKit.ts: playNotificationSound, showBrowserNotification, requestNotificationPermission, toast, sonnerToast, invoke",
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
-    "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsightTerm, SearchInsights, searchInsightsQueryKey",
+    "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useAgentPendingCounts.ts: AgentPendingCounts, AGENT_PENDING_COUNTS_KEY, useAgentPendingCounts",
     "useAgentRecentSends.ts: RECENT_SENDS_WINDOW_DAYS, AgentRecentSends, AGENT_RECENT_SENDS_KEY, useAgentRecentSends",
@@ -85890,6 +85890,10 @@
    },
    {
     "file": "src/components/talkx/useCampaignEditor.ts",
+    "msg": "A audiência não tem contatos elegíveis para agendamento ou envio. Revise os filtros e as seleções."
+   },
+   {
+    "file": "src/components/talkx/useCampaignEditor.ts",
     "msg": "A campanha não foi iniciada. Verifique a conexão e tente novamente."
    },
    {
@@ -86167,6 +86171,26 @@
    {
     "file": "src/features/talk-me/TalkMeView.tsx",
     "msg": "Não foi possível assumir o atendimento. Tente novamente."
+   },
+   {
+    "file": "src/hooks/admin/useSearchInsights.ts",
+    "msg": "Contagens inconsistentes na resposta da RPC search_insights."
+   },
+   {
+    "file": "src/hooks/admin/useSearchInsights.ts",
+    "msg": "Resposta inválida da RPC search_insights (${field})."
+   },
+   {
+    "file": "src/hooks/admin/useSearchInsights.ts",
+    "msg": "Resposta inválida da RPC search_insights (average_term_length)."
+   },
+   {
+    "file": "src/hooks/admin/useSearchInsights.ts",
+    "msg": "Resposta inválida da RPC search_insights (searches_by_kind)."
+   },
+   {
+    "file": "src/hooks/admin/useSearchInsights.ts",
+    "msg": "Resposta vazia ou inválida da RPC search_insights."
    },
    {
     "file": "src/hooks/analytics/useAIStats.ts",
@@ -89950,7 +89974,7 @@
    },
    {
     "file": "src/components/admin/SearchInsightsView.tsx",
-    "text": "top 10 termos sem resultado. Leitura apenas — esta tela NÃO exporta, não"
+    "text": "e cliques por tipo de resultado. Leitura apenas — esta tela NÃO exporta, não"
    },
    {
     "file": "src/components/admin/SupervisorCopilot.tsx",
@@ -92339,10 +92363,6 @@
    {
     "file": "src/features/talk-me/TalkMeMedia.tsx",
     "text": "O rótulo genérico continua seguro quando a URL não pode ser interpretada."
-   },
-   {
-    "file": "src/hooks/admin/useSearchInsights.ts",
-    "text": "de termos ficam vazias; somente métricas agregadas são exibidas."
    },
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
@@ -117100,6 +117120,12 @@
    {
     "file": "src/components/talkx/useCampaignEditor.ts",
     "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/useCampaignEditor.ts",
+    "field": "status",
     "value": "scheduled",
     "kind": "compara"
    },
@@ -134219,6 +134245,10 @@
    },
    {
     "file": "src/components/admin/__tests__/SearchInsightsView.test.tsx",
+    "name": "linha ausente na resposta vira erro visível, não zero silencioso"
+   },
+   {
+    "file": "src/components/admin/__tests__/SearchInsightsView.test.tsx",
     "name": "melhor caso: taxa de clique e sem resultado em 100% (fração 1) não viram NaN"
    },
    {
@@ -150463,7 +150493,7 @@
    },
    {
     "file": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
-    "name": "busca com 3+ caracteres registra UMA chamada, com o termo e a contagem"
+    "name": "busca com 3+ caracteres registra UMA chamada com id estável e a contagem"
    },
    {
     "file": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
@@ -150484,6 +150514,10 @@
    {
     "file": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
     "name": "o mesmo termo não é registrado duas vezes (uma chamada por termo)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
+    "name": "busca curta não marca evento anterior e a busca retomada recebe novo ID"
    },
    {
     "file": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
@@ -168155,6 +168189,30 @@
    },
    {
     "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "não trata falha na contagem da audiência como zero válido nem permite avançar/lançar"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "não aceita uma conexão salva sem conseguir confirmar que ela está ativa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "propaga erro do Supabase na leitura de conexões em vez de convertê-lo em lista vazia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "não avança com erro da RPC de união de segmentos nem usa a estimativa velha do segmento"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "não avança quando a união dos segmentos volta zero contato"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "não lança quando o snapshot do servidor volta sem nenhum elegível"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
     "name": "mostra o aviso de nome curto apenas com 1–2 caracteres"
    },
    {
@@ -168284,30 +168342,6 @@
    {
     "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
     "name": "o aviso de saída da aba só aparece com alteração realmente pendente"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "useCampaignEditor — X123 (autosave desde o passo 1, uso do segmento e erro da RPC)"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "salva sozinho uma campanha nova que só tem nome, sem mensagem (X123)"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "hidrata filtros, passo, responsável e supressão e envia o draft_step no payload (X123)"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "não marca segmentos como usados no autosave; o salvamento explícito marca todos os selecionados (X123)"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "mostra "
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "traduz o código da RPC no aviso de salvamento, sem mostrar o código cru (X123)"
    },
    {
     "file": "src/components/talkx/__tests__/useCampaignRowActions.test.tsx",
@@ -180143,11 +180177,23 @@
    },
    {
     "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
-    "name": "mapeia o contrato canônico e calcula a taxa de cliques"
+    "name": "mapeia o contrato canônico, a taxa de cliques e os dois campos antes descartados"
    },
    {
     "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
-    "name": "normaliza linha ausente sem inventar termos ou dividir por zero"
+    "name": "aceita o array devolvido pela RPC e trata ausência de tipos sem inventar cliques"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
+    "name": "recusa linha ausente em vez de mostrar zero como se fosse medição"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
+    "name": "recusa contagem inválida e contagem incoerente com o total"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
+    "name": "recusa searches_by_kind que não é objeto e valor de tipo inválido"
    },
    {
     "file": "src/hooks/admin/__tests__/useSupervisorQueue.test.tsx",
@@ -243694,6 +243740,7 @@
       "compara:src/components/talkx/TalkXCampaignWizard.tsx",
       "compara:src/components/talkx/TalkXSegments.tsx",
       "compara:src/components/talkx/segments/SegmentSideList.tsx",
+      "compara:src/components/talkx/useCampaignEditor.ts",
       "compara:src/lib/calls/adapters/CallEngine.ts",
       "compara:src/lib/calls/session.ts",
       "compara:src/providers/CallSessionProvider.tsx",
@@ -274252,7 +274299,7 @@
   },
   "scripts/ci/talkx-status-regen-workflow.unit.mjs": {
    "path": "scripts/ci/talkx-status-regen-workflow.unit.mjs",
-   "lines": 71,
+   "lines": 77,
    "rule_comments": [
     "remote: - 6 of 6 required status checks are expected."
    ]
@@ -281067,7 +281114,7 @@
   },
   "src/components/admin/SearchInsightsView.tsx": {
    "path": "src/components/admin/SearchInsightsView.tsx",
-   "lines": 247,
+   "lines": 227,
    "exports": [
     "function SearchInsightsView"
    ],
@@ -281075,9 +281122,8 @@
     ">\n          <CardContent className="
    ],
    "rule_comments": [
-    "top 10 termos sem resultado. Leitura apenas — esta tela NÃO exporta, não"
-   ],
-   "doc": "SearchInsightsView — HZ1-06 Tela de admin com os KPIs da busca global (RPC `get_search_insights`): total de buscas, taxa de clique, buscas sem resultado, top 10 consultas e top 10 termos sem resultado. Leitura apenas — esta tela NÃO exporta, não imprime, não copia e não baixa nada (a informação não …"
+    "e cliques por tipo de resultado. Leitura apenas — esta tela NÃO exporta, não"
+   ]
   },
   "src/components/admin/SupervisaoView.tsx": {
    "path": "src/components/admin/SupervisaoView.tsx",
@@ -281972,7 +282018,7 @@
   },
   "src/components/admin/__tests__/SearchInsightsView.test.tsx": {
    "path": "src/components/admin/__tests__/SearchInsightsView.test.tsx",
-   "lines": 115,
+   "lines": 133,
    "is_test": true,
    "errors": [
     " com opção de tentar de novo.\n */\nimport { describe, it, expect, vi, beforeEach } from ",
@@ -281984,6 +282030,7 @@
     "não oferece exportar, baixar, imprimir nem copiar (a informação não sai do sistema)",
     "mostra o erro da RPC em alert e refaz a consulta em ",
     "estado vazio: sem busca no período, mostra 0 e a mensagem própria (não ",
+    "linha ausente na resposta vira erro visível, não zero silencioso",
     "melhor caso: taxa de clique e sem resultado em 100% (fração 1) não viram NaN",
     "abre na janela padrão de 30 dias (o seletor mostra o rótulo do período)"
    ]
@@ -295617,7 +295664,7 @@
   },
   "src/components/inbox/useGlobalSearchData.ts": {
    "path": "src/components/inbox/useGlobalSearchData.ts",
-   "lines": 385,
+   "lines": 419,
    "exports": [
     "interface SearchResult",
     "type ResultType",
@@ -298787,19 +298834,20 @@
   },
   "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx": {
    "path": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
-   "lines": 204,
+   "lines": 232,
    "is_test": true,
    "temporal": [
     "await screen.findByRole('button', { name: /Conversa com Ana Souza/i }, { timeout: 3000 });"
    ],
    "tests": [
     "useGlobalSearchData — evento de uso da busca (RPC log_search_event)",
-    "busca com 3+ caracteres registra UMA chamada, com o termo e a contagem",
+    "busca com 3+ caracteres registra UMA chamada com id estável e a contagem",
     "busca sem resultado registra a contagem zero",
     "termo curto (menos de 3 caracteres) não chama a RPC",
     "termo com e-mail não chama a RPC (barreira leve no cliente)",
     "termo com telefone não chama a RPC e nada do termo vai para o log",
     "o mesmo termo não é registrado duas vezes (uma chamada por termo)",
+    "busca curta não marca evento anterior e a busca retomada recebe novo ID",
     "erro da RPC não derruba a busca: o resultado fica e o erro vai ao log",
     "GlobalSearch — clique no resultado registra p_clicked",
     "clique por teclado (Enter) registra o evento de clique do termo buscado"
@@ -314699,7 +314747,7 @@
   },
   "src/components/talkx/TalkXCampaignWizard.tsx": {
    "path": "src/components/talkx/TalkXCampaignWizard.tsx",
-   "lines": 784,
+   "lines": 807,
    "exports": [
     "type WizardState",
     "function TalkXCampaignWizard"
@@ -314738,7 +314786,7 @@
   },
   "src/components/talkx/TalkXContactSelector.tsx": {
    "path": "src/components/talkx/TalkXContactSelector.tsx",
-   "lines": 201,
+   "lines": 206,
    "exports": [
     "const TalkXContactSelector"
    ],
@@ -315697,7 +315745,7 @@
   },
   "src/components/talkx/useCampaignEditor.ts": {
    "path": "src/components/talkx/useCampaignEditor.ts",
-   "lines": 1165,
+   "lines": 1232,
    "exports": [
     "const VARIABLES",
     "const MORE_VARIABLES",
@@ -315757,6 +315805,7 @@
    },
    "errors": [
     "A audiência deste rascunho ainda está carregando. Aguarde antes de salvar.",
+    "A audiência não tem contatos elegíveis para agendamento ou envio. Revise os filtros e as seleções.",
     "A campanha não foi iniciada. Verifique a conexão e tente novamente.",
     "Informe uma data e hora locais válidas.",
     "Não foi possível carregar toda a audiência do rascunho.",
@@ -315825,6 +315874,11 @@
     {
      "field": "status",
      "value": "scheduled",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
      "kind": "compara"
     },
     {
@@ -318549,13 +318603,14 @@
   },
   "src/components/talkx/__tests__/useCampaignEditor.test.tsx": {
    "path": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-   "lines": 1475,
+   "lines": 1624,
    "is_test": true,
    "errors": [
     "a consulta de audiência precisa expor queryFn",
     "a consulta de destinatários precisa expor queryFn",
     "a regra de cidade deveria existir",
     "as consultas de audiência precisam expor queryFn",
+    "consulta de conexões sem queryFn",
     "tabela inesperada: ${table}"
    ],
    "params": [
@@ -318626,6 +318681,12 @@
     "clears existing media when applying a text-only template",
     "useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativos, objetivo)",
     "exige nome com 3+ caracteres para liberar o passo 1",
+    "não trata falha na contagem da audiência como zero válido nem permite avançar/lançar",
+    "não aceita uma conexão salva sem conseguir confirmar que ela está ativa",
+    "propaga erro do Supabase na leitura de conexões em vez de convertê-lo em lista vazia",
+    "não avança com erro da RPC de união de segmentos nem usa a estimativa velha do segmento",
+    "não avança quando a união dos segmentos volta zero contato",
+    "não lança quando o snapshot do servidor volta sem nenhum elegível",
     "mostra o aviso de nome curto apenas com 1–2 caracteres",
     "assume o usuário logado como responsável padrão e grava owner no payload",
     "hidrata o responsável do rascunho em vez do usuário logado",
@@ -318658,13 +318719,7 @@
     "clicar Voltar com alteração pendente para no aviso e grava ao escolher salvar",
     "sair sem alteração pendente não cria rascunho nenhum",
     "sair depois de o autosave confirmar não grava de novo",
-    "o aviso de saída da aba só aparece com alteração realmente pendente",
-    "useCampaignEditor — X123 (autosave desde o passo 1, uso do segmento e erro da RPC)",
-    "salva sozinho uma campanha nova que só tem nome, sem mensagem (X123)",
-    "hidrata filtros, passo, responsável e supressão e envia o draft_step no payload (X123)",
-    "não marca segmentos como usados no autosave; o salvamento explícito marca todos os selecionados (X123)",
-    "mostra ",
-    "traduz o código da RPC no aviso de salvamento, sem mostrar o código cru (X123)"
+    "o aviso de saída da aba só aparece com alteração realmente pendente"
    ]
   },
   "src/components/talkx/__tests__/useCampaignRowActions.test.tsx": {
@@ -329626,20 +329681,26 @@
   },
   "src/hooks/admin/useSearchInsights.ts": {
    "path": "src/hooks/admin/useSearchInsights.ts",
-   "lines": 83,
+   "lines": 112,
    "exports": [
     "type SearchInsightsPeriod",
     "const SEARCH_INSIGHTS_PERIODS",
     "const DEFAULT_SEARCH_INSIGHTS_PERIOD",
-    "interface SearchInsightTerm",
     "interface SearchInsights",
     "const searchInsightsQueryKey",
-    "function parseSearchInsights",
     "class SearchInsightsError",
+    "function parseSearchInsights",
     "function useSearchInsights"
    ],
    "rpc": [
     "search_insights"
+   ],
+   "errors": [
+    "Contagens inconsistentes na resposta da RPC search_insights.",
+    "Resposta inválida da RPC search_insights (${field}).",
+    "Resposta inválida da RPC search_insights (average_term_length).",
+    "Resposta inválida da RPC search_insights (searches_by_kind).",
+    "Resposta vazia ou inválida da RPC search_insights."
    ],
    "params": [
     {
@@ -329647,10 +329708,6 @@
      "value": "30"
     }
    ],
-   "rule_comments": [
-    "de termos ficam vazias; somente métricas agregadas são exibidas."
-   ],
-   "doc": "useSearchInsights HZ1-06: números da busca global para a tela de admin \"Insights de Busca\". Faz UMA consulta à RPC canônica `search_insights(p_days)` (migration 20261016013134) e normaliza a linha retornada para a tela. Sem PII: `search_events` não persiste os termos buscados. Por isso as listas de …",
    "hooks": [
     "useSearchInsights"
    ]
@@ -329735,12 +329792,15 @@
   },
   "src/hooks/admin/__tests__/useSearchInsights.test.ts": {
    "path": "src/hooks/admin/__tests__/useSearchInsights.test.ts",
-   "lines": 40,
+   "lines": 67,
    "is_test": true,
    "tests": [
     "parseSearchInsights",
-    "mapeia o contrato canônico e calcula a taxa de cliques",
-    "normaliza linha ausente sem inventar termos ou dividir por zero"
+    "mapeia o contrato canônico, a taxa de cliques e os dois campos antes descartados",
+    "aceita o array devolvido pela RPC e trata ausência de tipos sem inventar cliques",
+    "recusa linha ausente em vez de mostrar zero como se fosse medição",
+    "recusa contagem inválida e contagem incoerente com o total",
+    "recusa searches_by_kind que não é objeto e valor de tipo inválido"
    ]
   },
   "src/hooks/admin/__tests__/useSupervisorQueue.test.tsx": {
@@ -397955,10 +398015,31 @@
   }
  },
  "git": {
-  "sha": "617c1d401f486616d06f05f8d685d60e88d549ab",
+  "sha": "0b8a51a57a6a79cb23510ed832f5fb4997ec4315",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0b8a51a",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "scripts/ci/talkx-status-regen-workflow.unit.mjs",
+     "src/components/admin/SearchInsightsView.tsx",
+     "src/components/admin/__tests__/SearchInsightsView.test.tsx",
+     "src/components/inbox/GlobalSearch.tsx",
+     "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
+     "src/components/inbox/useGlobalSearchData.ts",
+     "src/components/talkx/TalkXCampaignWizard.tsx",
+     "src/components/talkx/TalkXContactSelector.tsx",
+     "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+     "src/components/talkx/useCampaignEditor.ts",
+     "src/hooks/admin/__tests__/useSearchInsights.test.ts",
+     "src/hooks/admin/useSearchInsights.ts"
+    ]
+   },
    {
     "sha": "617c1d4",
     "date": "2026-11-15",
@@ -398762,16 +398843,6 @@
      "src/hooks/ui/ctrlKLocal.ts",
      "src/hooks/ui/useGlobalKeyboardShortcuts.ts"
     ]
-   },
-   {
-    "sha": "6081024",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(chunk-reload): F5/navegação não dispara mais uma segunda recarga automática (#3075)",
-    "files": [
-     "src/lib/__tests__/chunkReload.test.ts",
-     "src/lib/chunkReload.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -398790,6 +398861,10 @@
    [
     ".github/workflows/db-guard.yml",
     3
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    2
    ],
    [
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -398849,10 +398924,6 @@
    ],
    [
     "docs/prod-readiness.md",
-    2
-   ],
-   [
-    "scripts/ci/ci-docs-baseline.unit.mjs",
     2
    ]
   ]

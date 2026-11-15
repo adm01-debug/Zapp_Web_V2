@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "617c1d401f486616d06f05f8d685d60e88d549ab",
+  "commit": "0b8a51a57a6a79cb23510ed832f5fb4997ec4315",
   "branch": "main",
-  "data_commit": "2026-11-15T14:23:49-03:00",
+  "data_commit": "2026-11-15T15:06:39-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0b8a51a",
+    "data": "2026-11-15",
+    "assunto": "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)"
+   },
    {
     "sha": "617c1d4",
     "data": "2026-11-15",
@@ -126,18 +131,13 @@
     "sha": "9f52b57",
     "data": "2026-11-14",
     "assunto": "fix(db-audit): teste do enum special_agent não morre por broken pipe do grep | head (#3086)"
-   },
-   {
-    "sha": "6663bfe",
-    "data": "2026-11-14",
-    "assunto": "fix(inbox): arquivar em lote acima de 500 mantém o desfazer quando um pedaço falha (#3082)"
    }
   ],
-  "arquivos_mudados_7d": 1188,
+  "arquivos_mudados_7d": 1193,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
-    "mudancas": 708
+    "mudancas": 711
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 311
+    "mudancas": 315
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -226,19 +226,19 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 11
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 12
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
     "mudancas": 11
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8970,
   "arquivos_codigo": 4961,
-  "linhas_codigo": 919257,
+  "linhas_codigo": 919623,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -608,7 +608,7 @@
   },
   "scripts/ci": {
    "arquivos": 219,
-   "linhas": 48669
+   "linhas": 48675
   },
   "scripts/db-audit": {
    "arquivos": 88,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 2244,
-   "linhas": 380919
+   "linhas": 381223
   },
   "src/config": {
    "arquivos": 3,
@@ -720,7 +720,7 @@
   },
   "src/hooks": {
    "arquivos": 1009,
-   "linhas": 164624
+   "linhas": 164680
   },
   "src/i18n": {
    "arquivos": 2,
@@ -841,12 +841,12 @@
    "linhas": 1238
   },
   {
-   "arquivo": "src/components/catalog/ExternalProductManagement.tsx",
-   "linhas": 1228
+   "arquivo": "src/components/talkx/useCampaignEditor.ts",
+   "linhas": 1232
   },
   {
-   "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1165
+   "arquivo": "src/components/catalog/ExternalProductManagement.tsx",
+   "linhas": 1228
   },
   {
    "arquivo": "supabase/functions/connection-health-check/index.ts",

@@ -292,7 +292,7 @@
    "modulo": "components/admin",
    "arquivos": 25,
    "testes": 39,
-   "linhas": 5185,
+   "linhas": 5165,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -2761,7 +2761,7 @@
    "modulo": "components/inbox",
    "arquivos": 262,
    "testes": 333,
-   "linhas": 45156,
+   "linhas": 45190,
    "itens_menu": [
     "Chat"
    ],
@@ -6993,7 +6993,7 @@
    "modulo": "components/talkx",
    "arquivos": 100,
    "testes": 152,
-   "linhas": 24071,
+   "linhas": 24166,
    "itens_menu": [
     "Campanhas"
    ],
@@ -8403,7 +8403,7 @@
    "modulo": "hooks/admin",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 348,
+   "linhas": 377,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

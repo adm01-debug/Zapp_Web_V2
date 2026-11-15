@@ -455,7 +455,7 @@
     "SearchInsightsView"
    ],
    "export_default": "SearchInsightsView",
-   "linhas": 247,
+   "linhas": 227,
    "dominio": "components/admin",
    "hooks_locais": [
     "useSearchInsights"
@@ -11493,7 +11493,7 @@
     "WizardState"
    ],
    "export_default": null,
-   "linhas": 784,
+   "linhas": 807,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",
@@ -11514,7 +11514,7 @@
     "TalkXContactSelector"
    ],
    "export_default": null,
-   "linhas": 201,
+   "linhas": 206,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useCRMIntegrationEnabled",
