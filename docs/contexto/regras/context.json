@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0b8a51a57a6a79cb23510ed832f5fb4997ec4315",
+  "sha": "42b436bf66ac873af3c269f80a4f2400c40632ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 18:08 UTC",
-  "files_total": 8812,
-  "code_files": 6270,
-  "code_lines": 1094050
+  "generated_at": "2026-11-15 19:12 UTC",
+  "files_total": 8819,
+  "code_files": 6277,
+  "code_lines": 1095040
  },
  "version": "1.3.2",
- "facts_hash": "b499dfea9d171410",
+ "facts_hash": "1db4392abf3bc4ea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,8 +317,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2406,
-   ".ts": 1959,
+   ".tsx": 2408,
+   ".ts": 1964,
    ".sql": 1337,
    ".mjs": 449,
    ".py": 119,
@@ -66431,7 +66431,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2244,
+  "components_count": 2246,
   "hooks": [
    {
     "name": "useContacts",
@@ -67252,6 +67252,10 @@
    {
     "name": "useConnectionsHealth",
     "file": "src/hooks/connections/useConnectionsHealth.ts"
+   },
+   {
+    "name": "useInstancePauseControls",
+    "file": "src/hooks/connections/useInstancePauseControls.ts"
    },
    {
     "name": "useContactSearchV2",
@@ -69595,8 +69599,8 @@
   },
   {
    "module": "src/components",
-   "files": 2244,
-   "lines": 381223,
+   "files": 2246,
+   "lines": 381549,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -69943,8 +69947,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1009,
-   "lines": 164680,
+   "files": 1010,
+   "lines": 164730,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -70261,8 +70265,8 @@
   },
   {
    "module": "src/lib",
-   "files": 293,
-   "lines": 39888,
+   "files": 295,
+   "lines": 39975,
    "tables": [
     "contacts",
     "security_alerts"
@@ -70405,6 +70409,7 @@
     "src/lib/forward-limits.ts",
     "src/lib/gmailOAuth.ts",
     "src/lib/inboxDraftSession.ts",
+    "src/lib/instancePauseSeries.ts",
     "src/lib/invokeEdge.ts",
     "src/lib/ipValidation.ts",
     "src/lib/lazyToast.ts",
@@ -70434,8 +70439,7 @@
     "src/lib/productName.ts",
     "src/lib/quarantineStore.ts",
     "src/lib/queryClient.ts",
-    "src/lib/queryRetry.ts",
-    "src/lib/realtimeTopic.ts"
+    "src/lib/queryRetry.ts"
    ]
   },
   {
@@ -70684,7 +70688,7 @@
   {
    "module": "src/services",
    "files": 38,
-   "lines": 5876,
+   "lines": 5970,
    "tables": [
     "ai_conversation_tags",
     "audit_logs",
@@ -70991,8 +70995,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 418,
-   "lines": 125884,
+   "files": 420,
+   "lines": 126317,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -71198,6 +71202,7 @@
     "supabase/functions/_shared/gmail-helpers.ts",
     "supabase/functions/_shared/gmail-mime.ts",
     "supabase/functions/_shared/hmac-validation.ts",
+    "supabase/functions/_shared/instance-pause-actions.ts",
     "supabase/functions/_shared/instance_pause.test.ts",
     "supabase/functions/_shared/instance_pause.ts",
     "supabase/functions/_shared/media-egress.ts",
@@ -71222,8 +71227,7 @@
     "supabase/functions/_shared/validation.cors.test.ts",
     "supabase/functions/_shared/validation.degraded.test.ts",
     "supabase/functions/_shared/validation.logger.test.ts",
-    "supabase/functions/_shared/validation.ts",
-    "supabase/functions/_shared/voice-copilot-authz.ts"
+    "supabase/functions/_shared/validation.ts"
    ]
   },
   {
@@ -74439,6 +74443,10 @@
     "is_active",
     "profile_id"
    ],
+   "instance_pauses": [
+    "created_at",
+    "resumed_at"
+   ],
    "ip_whitelist": [
     "created_at",
     "description",
@@ -76261,6 +76269,12 @@
    "authenticated": [
     "supabase/tests/admin_unlock_login_autorizacao.sql"
    ],
+   "auto_pause_instance": [
+    "supabase/functions/evolution-api/index.ts",
+    "supabase/functions/message-delivery/index.ts",
+    "supabase/functions/multiplix-send/index.ts",
+    "supabase/functions/talkx-send/process-recipient.ts"
+   ],
    "can_delete_contacts": [
     "src/services/contact.service.ts"
    ],
@@ -76670,6 +76684,9 @@
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
+   "pause_instance": [
+    "src/services/instance-pauses.service.ts"
+   ],
    "persist_conversation_analysis": [
     "supabase/functions/ai-conversation-analysis/index.ts",
     "supabase/functions/ai-conversation-summary/index.ts",
@@ -76775,6 +76792,9 @@
    ],
    "resolve_network_policy": [
     "supabase/functions/_shared/request-policy.ts"
+   ],
+   "resume_instance": [
+    "src/services/instance-pauses.service.ts"
    ],
    "retry_talkx_recipient": [
     "supabase/functions/talkx-send/index.ts"
@@ -78899,6 +78919,16 @@
     "rules": "max"
    },
    {
+    "file": "src/components/connections/InstancePausesPanel.tsx",
+    "field": "pause-minutes",
+    "rules": "min, type=number, min=MIN_MINUTES, max=MAX_MINUTES, min"
+   },
+   {
+    "file": "src/components/connections/InstancePausesPanel.tsx",
+    "field": "pause-reason",
+    "rules": "max"
+   },
+   {
     "file": "src/components/contacts/ContactForm.tsx",
     "field": "email",
     "rules": "type=email"
@@ -79801,6 +79831,11 @@
     "values": "responsavel_proprio | sem_responsavel | responsavel_desconhecido | consulta_sem_resposta | outro_responsavel"
    },
    {
+    "file": "src/hooks/connections/useInstancePauseControls.ts",
+    "name": "INSTANCE_PAUSES_CONEXOES_KEY",
+    "values": "...INSTANCE_PAUSES_QUERY_KEY, 'conexoes'"
+   },
+   {
     "file": "src/hooks/contacts/useContactsV2Flags.ts",
     "name": "CONTACTS_V2_AREAS",
     "values": "'toolbar', 'cards', 'detalhe', 'empresa', 'edicao', 'protecao'"
@@ -80449,6 +80484,11 @@
     "file": "src/lib/fileSenderIdentity.ts",
     "name": "SenderKind",
     "values": "self | agent | contact | team"
+   },
+   {
+    "file": "src/lib/instancePauseSeries.ts",
+    "name": "PauseWindow",
+    "values": "24h | 7d"
    },
    {
     "file": "src/lib/localDay.ts",
@@ -84315,6 +84355,18 @@
    {
     "file": "src/components/connections/ConnectionsView.tsx",
     "msg": "Histórico não suportado"
+   },
+   {
+    "file": "src/components/connections/InstancePausesPanel.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/connections/InstancePausesPanel.tsx",
+    "msg": "Não foi possível pausar"
+   },
+   {
+    "file": "src/components/connections/InstancePausesPanel.tsx",
+    "msg": "Não foi possível retomar"
    },
    {
     "file": "src/components/connections/InstanceSettingsDialog.tsx",
@@ -94613,6 +94665,10 @@
     "text": "tem dono, então não pode ser restaurado para ninguém. Retorna quantas chaves saíram."
    },
    {
+    "file": "src/lib/instancePauseSeries.ts",
+    "text": "* Pausa em vigor: não retomada e dentro do prazo (mesma regra de `is_instance_paused`). */"
+   },
+   {
     "file": "src/lib/invokeEdge.ts",
     "text": "* A Edge já tem `_shared/observability.ts` (withRequestId) e `_shared/validation.ts`"
    },
@@ -95381,6 +95437,10 @@
     "text": "* Limite e proibição de `<`/`>` são os MESMOS CHECKs da migration IP2 (banco recusa igual). */"
    },
    {
+    "file": "src/services/instance-pauses.service.ts",
+    "text": "lidas à parte (no máximo 1 por instância) para nunca ficarem atrás do limite de"
+   },
+   {
     "file": "src/services/navigation.service.ts",
     "text": "* Permissao NOMEADA exigida pela entrada (ex.: 'multiplix.dispatch.create')."
    },
@@ -95981,6 +96041,10 @@
     "text": "* Confirmador de efeitos externos (kind `effect.reconcile`). SOMENTE-LEITURA no"
    },
    {
+    "file": "supabase/functions/_shared/evolution-api-proxy.ts",
+    "text": "limite de envio). Agora o corpo e lido como texto e so depois interpretado,"
+   },
+   {
     "file": "supabase/functions/_shared/evolution-control-authz.ts",
     "text": "* Regra agora (DENY BY DEFAULT):"
    },
@@ -96215,6 +96279,18 @@
    {
     "file": "supabase/functions/_shared/hmac-validation.ts",
     "text": "inspect it (e.g. tests), but the boolean MUST NOT gate the response."
+   },
+   {
+    "file": "supabase/functions/_shared/instance-pause-actions.ts",
+    "text": "* C121/IP1 — auto-pausa quando o provedor devolve limite de envio (HTTP 429)."
+   },
+   {
+    "file": "supabase/functions/_shared/instance-pause-actions.ts",
+    "text": "(multiplix-dispatch/__tests__/f53-rate-limit.test.ts cobra Retry-After perto"
+   },
+   {
+    "file": "supabase/functions/_shared/instance-pause-actions.ts",
+    "text": "* Status HTTP do provedor que significa limite de envio. */"
    },
    {
     "file": "supabase/functions/_shared/media-egress.ts",
@@ -97074,6 +97150,14 @@
    },
    {
     "file": "supabase/functions/evolution-api/index.ts",
+    "text": "C121/IP1: 429 do provedor num envio = limite de envio; pausa a instância sozinha"
+   },
+   {
+    "file": "supabase/functions/evolution-api/index.ts",
+    "text": "corpo não-JSON: não é limite de envio */ }"
+   },
+   {
+    "file": "supabase/functions/evolution-api/index.ts",
     "text": "Regra do dono (docs/contexto/regras/manual/regras.md:17 e :58): SÓ o admin"
    },
    {
@@ -97103,14 +97187,6 @@
    {
     "file": "supabase/functions/evolution-api/index.ts",
     "text": "disparando a recriação da instância lá embaixo — resposta malformada não pode"
-   },
-   {
-    "file": "supabase/functions/evolution-api/index.ts",
-    "text": "prazo. Sem orçamento para delete + create inteiro, NÃO apaga."
-   },
-   {
-    "file": "supabase/functions/evolution-api/index.ts",
-    "text": "loggedIn:false nao pode curto-circuitar o fallback por State (a GO"
    },
    {
     "file": "supabase/functions/evolution-sync/index.ts",
@@ -97811,6 +97887,14 @@
    {
     "file": "supabase/functions/talkx-send/process-recipient.ts",
     "text": "provedor, nenhum POST foi feito). Não pode derrubar o lote inteiro nem deixar"
+   },
+   {
+    "file": "supabase/functions/talkx-send/process-recipient.ts",
+    "text": "C121/IP1: limite de envio do provedor numa campanha tambem pausa a instancia."
+   },
+   {
+    "file": "supabase/functions/talkx-send/process-recipient.ts",
+    "text": "A pausa vem ANTES de interpretar o corpo: o provedor pode devolver o limite com"
    },
    {
     "file": "supabase/functions/talkx-send/process-recipient.ts",
@@ -106555,6 +106639,11 @@
     "value": "'Múltiplas conexões ainda não estão habilitadas neste sistema'"
    },
    {
+    "file": "src/components/connections/InstancePausesPanel.tsx",
+    "name": "HISTORY_SHOWN",
+    "value": "10"
+   },
+   {
     "file": "src/components/connections/InstanceSettingsDialog.tsx",
     "name": "ERRO_CONFIG",
     "value": "'Não foi possível ler as configurações desta conexão.'"
@@ -109170,6 +109259,16 @@
     "value": "20"
    },
    {
+    "file": "src/lib/instancePauseSeries.ts",
+    "name": "HOUR_MS",
+    "value": "3"
+   },
+   {
+    "file": "src/lib/instancePauseSeries.ts",
+    "name": "DAY_MS",
+    "value": "24"
+   },
+   {
     "file": "src/lib/invokeEdge.ts",
     "name": "CORRELATION_HEADER",
     "value": "'x-correlation-id'"
@@ -109745,6 +109844,31 @@
     "value": "'Não foi possível carregar as pausas de instância.'"
    },
    {
+    "file": "src/services/instance-pauses.service.ts",
+    "name": "PAUSES_HISTORY_DAYS",
+    "value": "7"
+   },
+   {
+    "file": "src/services/instance-pauses.service.ts",
+    "name": "PAUSE_MIN_MINUTES",
+    "value": "5"
+   },
+   {
+    "file": "src/services/instance-pauses.service.ts",
+    "name": "PAUSE_MAX_MINUTES",
+    "value": "1440"
+   },
+   {
+    "file": "src/services/instance-pauses.service.ts",
+    "name": "HISTORY_PAGE",
+    "value": "1000"
+   },
+   {
+    "file": "src/services/instance-pauses.service.ts",
+    "name": "HISTORY_MAX_PAGES",
+    "value": "10"
+   },
+   {
     "file": "src/services/mediaMigration.service.ts",
     "name": "MIGRATION_ACTION",
     "value": "'media_migration'"
@@ -110178,6 +110302,21 @@
     "file": "supabase/functions/_shared/hmac-validation.ts",
     "name": "JWKS_CACHE_TTL_MS",
     "value": "15"
+   },
+   {
+    "file": "supabase/functions/_shared/instance-pause-actions.ts",
+    "name": "AUTO_PAUSE_MINUTES",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/_shared/instance-pause-actions.ts",
+    "name": "PROVIDER_RATE_LIMIT_STATUS",
+    "value": "429"
+   },
+   {
+    "file": "supabase/functions/_shared/instance-pause-actions.ts",
+    "name": "AUTO_PAUSE_REASON",
+    "value": "'limite de envio (429 do provedor)'"
    },
    {
     "file": "supabase/functions/_shared/media-egress.ts",
@@ -139906,6 +140045,26 @@
    {
     "file": "src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx",
     "name": "chave ausente (linha inexistente) mantém a trava fechada"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
+    "name": "InstancePausesPanel"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
+    "name": "não renderiza para quem não é staff"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
+    "name": "estado vazio + pausar chama a RPC com instância, minutos e motivo"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
+    "name": "pausa em vigor mostra Retomar e chama resume_instance"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
+    "name": "erro de leitura mostra alerta, não lista vazia"
    },
    {
     "file": "src/components/connections/__tests__/InstancePresenceTab.test.tsx",
@@ -196392,6 +196551,30 @@
     "name": "no sign-out esvazia os rascunhos do Inbox e preserva o que não é rascunho"
    },
    {
+    "file": "src/lib/__tests__/instancePauseSeries.test.ts",
+    "name": "buildPauseSeries"
+   },
+   {
+    "file": "src/lib/__tests__/instancePauseSeries.test.ts",
+    "name": "24h: 24 baldes por hora, separando manual e automática"
+   },
+   {
+    "file": "src/lib/__tests__/instancePauseSeries.test.ts",
+    "name": "7d: 7 baldes por dia e ignora o que está fora da janela"
+   },
+   {
+    "file": "src/lib/__tests__/instancePauseSeries.test.ts",
+    "name": "sem linhas: tudo zero"
+   },
+   {
+    "file": "src/lib/__tests__/instancePauseSeries.test.ts",
+    "name": "isPauseActive"
+   },
+   {
+    "file": "src/lib/__tests__/instancePauseSeries.test.ts",
+    "name": "ativa só se não retomada e dentro do prazo"
+   },
+   {
     "file": "src/lib/__tests__/invokeEdge.erro.test.ts",
     "name": "parseEdgeError — código do servidor em vez de "
    },
@@ -210153,6 +210336,26 @@
    },
    {
     "file": "supabase/functions/evolution-api/index.test.ts",
+    "name": "C121/IP1: envio em instância pausada é bloqueado sem chegar ao provedor"
+   },
+   {
+    "file": "supabase/functions/evolution-api/index.test.ts",
+    "name": "C121/IP1: mark-read passa e send-status é bloqueado com a instância pausada"
+   },
+   {
+    "file": "supabase/functions/evolution-api/index.test.ts",
+    "name": "C121/IP1: send-template é bloqueado com a instância pausada"
+   },
+   {
+    "file": "supabase/functions/evolution-api/index.test.ts",
+    "name": "C121/IP1: 429 do provedor em send-text chama auto_pause_instance (RPC ${rpcFails ? "
+   },
+   {
+    "file": "supabase/functions/evolution-api/index.test.ts",
+    "name": "C121/IP1: 429 com Content-Type JSON e corpo vazio preserva o status e pausa"
+   },
+   {
+    "file": "supabase/functions/evolution-api/index.test.ts",
     "name": "R2-API-014: update-privacy parcial com ${label} é negado e não escreve no provedor"
    },
    {
@@ -211105,6 +211308,14 @@
    },
    {
     "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "C121/IP1: 429 do provedor na entrega pausa a instância por 30 min"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "C121/IP1: rejeição 400 do provedor NÃO pausa a instância"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
     "name": "PD-80: 429 do provedor vira code=rate_limited; POST iniciado chama failClaim"
    },
    {
@@ -212025,6 +212236,10 @@
    },
    {
     "file": "supabase/functions/multiplix-send/index.test.ts",
+    "name": "C121/IP1: 429 em disparo SEM conexao fixa reagenda mas NAO pausa a instancia"
+   },
+   {
+    "file": "supabase/functions/multiplix-send/index.test.ts",
     "name": "MX05: 429 do provedor reagenda o item com backoff limitado (nunca "
    },
    {
@@ -212094,10 +212309,6 @@
    {
     "file": "supabase/functions/multiplix-send/index.test.ts",
     "name": "MX02/F69: abaixo do teto o item volta a fila com o backoff da tentativa"
-   },
-   {
-    "file": "supabase/functions/multiplix-send/index.test.ts",
-    "name": "F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter"
    },
    {
     "file": "supabase/functions/multiplix-send/safe-db-error-code.test.ts",
@@ -213154,6 +213365,18 @@
    {
     "file": "supabase/functions/talkx-scheduler/index.test.ts",
     "name": "recorrência: tick limpo devolve recurrence_errors 0"
+   },
+   {
+    "file": "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts",
+    "name": "C121/IP1: limite de envio do provedor na campanha pausa a instancia"
+   },
+   {
+    "file": "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts",
+    "name": "C121/IP1: limite de envio com corpo ${corpo} ainda pausa a instancia"
+   },
+   {
+    "file": "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts",
+    "name": "C121/IP1: recusa 400 do provedor na campanha NAO pausa a instancia"
    },
    {
     "file": "supabase/functions/talkx-send/engine.integration.test.ts",
@@ -280562,7 +280785,7 @@
   },
   "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx": {
    "path": "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
-   "lines": 199,
+   "lines": 200,
    "is_test": true,
    "tests": [
     "InboxEmptyChat — sem movimento contínuo",
@@ -287136,7 +287359,7 @@
   },
   "src/components/connections/ConnectionsView.tsx": {
    "path": "src/components/connections/ConnectionsView.tsx",
-   "lines": 286,
+   "lines": 288,
    "exports": [
     "function ConnectionsView"
    ],
@@ -287253,6 +287476,34 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/connections/InstancePausesPanel.tsx": {
+   "path": "src/components/connections/InstancePausesPanel.tsx",
+   "lines": 228,
+   "exports": [
+    "function InstancePausesPanel"
+   ],
+   "errors": [
+    " className=",
+    "Não foi possível pausar",
+    "Não foi possível retomar"
+   ],
+   "html_constraints": [
+    {
+     "field": "pause-minutes",
+     "rules": "min, type=number, min=MIN_MINUTES, max=MAX_MINUTES, min"
+    },
+    {
+     "field": "pause-reason",
+     "rules": "max"
+    }
+   ],
+   "params": [
+    {
+     "name": "HISTORY_SHOWN",
+     "value": "10"
+    }
    ]
   },
   "src/components/connections/InstancePresenceTab.tsx": {
@@ -287569,7 +287820,7 @@
   },
   "src/components/connections/__tests__/ConnectionsView.desconectar.test.tsx": {
    "path": "src/components/connections/__tests__/ConnectionsView.desconectar.test.tsx",
-   "lines": 224,
+   "lines": 225,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -287589,7 +287840,7 @@
   },
   "src/components/connections/__tests__/ConnectionsView.erro-dialogo.test.tsx": {
    "path": "src/components/connections/__tests__/ConnectionsView.erro-dialogo.test.tsx",
-   "lines": 180,
+   "lines": 181,
    "is_test": true,
    "errors": [
     ")).not.toBeInTheDocument();\n  });\n\n  it(",
@@ -287623,7 +287874,7 @@
   },
   "src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx": {
    "path": "src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx",
-   "lines": 171,
+   "lines": 172,
    "is_test": true,
    "tests": [
     "ConnectionsView — histórico não suportado (Evolution GO)",
@@ -287634,7 +287885,7 @@
   },
   "src/components/connections/__tests__/ConnectionsView.telefone-validacao.test.tsx": {
    "path": "src/components/connections/__tests__/ConnectionsView.telefone-validacao.test.tsx",
-   "lines": 171,
+   "lines": 172,
    "is_test": true,
    "errors": [
     ")).textContent).toMatch(/DDI 55/i);\n    expect(h.handleAddConnection).not.toHaveBeenCalled();\n  });\n\n  it(",
@@ -287658,7 +287909,7 @@
   },
   "src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx": {
    "path": "src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx",
-   "lines": 133,
+   "lines": 134,
    "is_test": true,
    "tests": [
     "ConnectionsView — trava de ",
@@ -287667,6 +287918,18 @@
     "chave desligada: o estado vazio explica a trava em vez de convidar a criar",
     "chave ligada: o estado vazio volta a abrir o diálogo",
     "chave ausente (linha inexistente) mantém a trava fechada"
+   ]
+  },
+  "src/components/connections/__tests__/InstancePausesPanel.test.tsx": {
+   "path": "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "InstancePausesPanel",
+    "não renderiza para quem não é staff",
+    "estado vazio + pausar chama a RPC com instância, minutos e motivo",
+    "pausa em vigor mostra Retomar e chama resume_instance",
+    "erro de leitura mostra alerta, não lista vazia"
    ]
   },
   "src/components/connections/__tests__/InstancePresenceTab.test.tsx": {
@@ -336800,6 +337063,23 @@
     "invoke("
    ]
   },
+  "src/hooks/connections/useInstancePauseControls.ts": {
+   "path": "src/hooks/connections/useInstancePauseControls.ts",
+   "lines": 50,
+   "exports": [
+    "const INSTANCE_PAUSES_CONEXOES_KEY",
+    "function useInstancePauseControls"
+   ],
+   "enums": [
+    {
+     "name": "INSTANCE_PAUSES_CONEXOES_KEY",
+     "values": "...INSTANCE_PAUSES_QUERY_KEY, 'conexoes'"
+    }
+   ],
+   "hooks": [
+    "useInstancePauseControls"
+   ]
+  },
   "src/hooks/connections/__tests__/reconexao-automatica.todo.test.ts": {
    "path": "src/hooks/connections/__tests__/reconexao-automatica.todo.test.ts",
    "lines": 24,
@@ -356205,6 +356485,37 @@
     "tem dono, então não pode ser restaurado para ninguém. Retorna quantas chaves saíram."
    ]
   },
+  "src/lib/instancePauseSeries.ts": {
+   "path": "src/lib/instancePauseSeries.ts",
+   "lines": 49,
+   "exports": [
+    "type PauseWindow",
+    "interface PauseRow",
+    "interface PauseBucket",
+    "function buildPauseSeries",
+    "function isPauseActive"
+   ],
+   "enums": [
+    {
+     "name": "PauseWindow",
+     "values": "24h | 7d"
+    }
+   ],
+   "params": [
+    {
+     "name": "HOUR_MS",
+     "value": "3"
+    },
+    {
+     "name": "DAY_MS",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "* Pausa em vigor: não retomada e dentro do prazo (mesma regra de `is_instance_paused`). */"
+   ],
+   "doc": "C121 / IP2-B — série temporal de pausas de instância (24h por hora, 7d por dia). Agregação pura sobre as linhas de `instance_pauses` (sem DDL): cada pausa conta no balde do instante em que começou (`created_at`), separada em manual × automática."
+  },
   "src/lib/invokeEdge.ts": {
    "path": "src/lib/invokeEdge.ts",
    "lines": 266,
@@ -358615,6 +358926,19 @@
     "grava, lê e apaga pelo par dono + contato",
     "esvazia o formato antigo sem dono e preserva o rascunho do dono",
     "no sign-out esvazia os rascunhos do Inbox e preserva o que não é rascunho"
+   ]
+  },
+  "src/lib/__tests__/instancePauseSeries.test.ts": {
+   "path": "src/lib/__tests__/instancePauseSeries.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "buildPauseSeries",
+    "24h: 24 baldes por hora, separando manual e automática",
+    "7d: 7 baldes por dia e ignora o que está fora da janela",
+    "sem linhas: tudo zero",
+    "isPauseActive",
+    "ativa só se não retomada e dentro do prazo"
    ]
   },
   "src/lib/__tests__/invokeEdge.erro.test.ts": {
@@ -365782,7 +366106,7 @@
   },
   "src/services/instance-pauses.service.ts": {
    "path": "src/services/instance-pauses.service.ts",
-   "lines": 157,
+   "lines": 251,
    "exports": [
     "interface InstancePause",
     "const PAUSE_NOTES_MAX_LENGTH",
@@ -365792,16 +366116,39 @@
     "function fetchInstancePauses",
     "function investigationErrorMessage",
     "interface MarkInvestigatedResult",
-    "function markPauseInvestigated"
+    "function markPauseInvestigated",
+    "const PAUSES_HISTORY_DAYS",
+    "const PAUSE_MIN_MINUTES",
+    "const PAUSE_MAX_MINUTES",
+    "function fetchInstancePausesWindow",
+    "function pauseActionErrorMessage",
+    "function pauseInstance",
+    "function resumeInstance"
    ],
    "tables": [
     {
      "table": "instance_pauses",
      "op": "select"
+    },
+    {
+     "table": "instance_pauses",
+     "op": "select"
+    },
+    {
+     "table": "instance_pauses",
+     "op": "select"
     }
    ],
+   "table_cols": {
+    "instance_pauses": [
+     "created_at",
+     "resumed_at"
+    ]
+   },
    "rpc": [
-    "mark_pause_investigated"
+    "mark_pause_investigated",
+    "pause_instance",
+    "resume_instance"
    ],
    "params": [
     {
@@ -365815,10 +366162,31 @@
     {
      "name": "PAUSES_LOAD_ERROR",
      "value": "'Não foi possível carregar as pausas de instância.'"
+    },
+    {
+     "name": "PAUSES_HISTORY_DAYS",
+     "value": "7"
+    },
+    {
+     "name": "PAUSE_MIN_MINUTES",
+     "value": "5"
+    },
+    {
+     "name": "PAUSE_MAX_MINUTES",
+     "value": "1440"
+    },
+    {
+     "name": "HISTORY_PAGE",
+     "value": "1000"
+    },
+    {
+     "name": "HISTORY_MAX_PAGES",
+     "value": "10"
     }
    ],
    "rule_comments": [
-    "* Limite e proibição de `<`/`>` são os MESMOS CHECKs da migration IP2 (banco recusa igual). */"
+    "* Limite e proibição de `<`/`>` são os MESMOS CHECKs da migration IP2 (banco recusa igual). */",
+    "lidas à parte (no máximo 1 por instância) para nunca ficarem atrás do limite de"
    ],
    "calc_fns": [
     {
@@ -370066,7 +370434,7 @@
   },
   "supabase/functions/_shared/evolution-api-proxy.ts": {
    "path": "supabase/functions/_shared/evolution-api-proxy.ts",
-   "lines": 394,
+   "lines": 396,
    "exports": [
     "function normalizeGoSendResponse",
     "function normalizeGoResponse",
@@ -370113,6 +370481,9 @@
      "name": "CB_OPEN_DURATION_MS",
      "value": "60"
     }
+   ],
+   "rule_comments": [
+    "limite de envio). Agora o corpo e lido como texto e so depois interpretado,"
    ],
    "doc": "Shared proxy logic for Evolution API edge function",
    "calc_fns": [
@@ -371841,6 +372212,36 @@
    "temporal": [
     "const JWKS_CACHE_TTL_MS = 15 * 60 * 1000;"
    ]
+  },
+  "supabase/functions/_shared/instance-pause-actions.ts": {
+   "path": "supabase/functions/_shared/instance-pause-actions.ts",
+   "lines": 28,
+   "exports": [
+    "const AUTO_PAUSE_MINUTES",
+    "const PROVIDER_RATE_LIMIT_STATUS",
+    "const AUTO_PAUSE_REASON",
+    "const PAUSE_BLOCKED_ACTIONS"
+   ],
+   "params": [
+    {
+     "name": "AUTO_PAUSE_MINUTES",
+     "value": "30"
+    },
+    {
+     "name": "PROVIDER_RATE_LIMIT_STATUS",
+     "value": "429"
+    },
+    {
+     "name": "AUTO_PAUSE_REASON",
+     "value": "'limite de envio (429 do provedor)'"
+    }
+   ],
+   "rule_comments": [
+    "* C121/IP1 — auto-pausa quando o provedor devolve limite de envio (HTTP 429).",
+    "(multiplix-dispatch/__tests__/f53-rate-limit.test.ts cobra Retry-After perto",
+    "* Status HTTP do provedor que significa limite de envio. */"
+   ],
+   "doc": "C121 — ações da evolution-api que ENTREGAM conteúdo a terceiros e por isso param durante a pausa da instância. Ficam de fora de propósito: mark-read, archive-chat, send-reaction e send-chat-presence (mutações/sinais da conversa, não entregam mensagem). `send-status` entra mesmo sendo classificada co …"
   },
   "supabase/functions/_shared/instance_pause.test.ts": {
    "path": "supabase/functions/_shared/instance_pause.test.ts",
@@ -380058,12 +380459,13 @@
   },
   "supabase/functions/evolution-api/index.test.ts": {
    "path": "supabase/functions/evolution-api/index.test.ts",
-   "lines": 1844,
+   "lines": 2002,
    "is_test": true,
    "errors": [
     "fake: listener não TCP",
     "key-fake: esperava listener TCP",
-    "privacy-fake: esperava listener TCP"
+    "privacy-fake: esperava listener TCP",
+    "too many requests"
    ],
    "params": [
     {
@@ -380084,6 +380486,7 @@
     }
    ],
    "rule_comments": [
+    "de recusar e a resposta virava `{ error: true, status: 504 }` — o limite de envio",
     "Falha ao ler a privacidade atual NÃO pode virar abertura dos outros campos.",
     "único de validação (422 + VALIDATION_ERROR — docs/contracts.md), sem nenhum",
     "chamador COM papel: o 422 tem de vir da validação do corpo (instância",
@@ -380097,6 +380500,11 @@
     "R2-API-001: ação desconhecida com admin passa o gate e cai no 404 do handler",
     "R2-API-001: mutação de conversa (mark-read via JID) passa para agente com contato visível",
     "R2-API-001: envio direto de agente sem contato visível é negado (fail-safe)",
+    "C121/IP1: envio em instância pausada é bloqueado sem chegar ao provedor",
+    "C121/IP1: mark-read passa e send-status é bloqueado com a instância pausada",
+    "C121/IP1: send-template é bloqueado com a instância pausada",
+    "C121/IP1: 429 do provedor em send-text chama auto_pause_instance (RPC ${rpcFails ? ",
+    "C121/IP1: 429 com Content-Type JSON e corpo vazio preserva o status e pausa",
     "R2-API-014: update-privacy parcial com ${label} é negado e não escreve no provedor",
     "R2-API-014: update-privacy com GET /user/privacy de corpo não-JSON é negado",
     "R2-API-014: update-privacy parcial mergeia com o snapshot lido — nenhum ",
@@ -380163,7 +380571,7 @@
   },
   "supabase/functions/evolution-api/index.ts": {
    "path": "supabase/functions/evolution-api/index.ts",
-   "lines": 1540,
+   "lines": 1569,
    "exports": [
     "interface EvolutionApiDeps",
     "function handleEvolutionApi"
@@ -380293,6 +380701,7 @@
     ]
    },
    "rpc": [
+    "auto_pause_instance",
     "has_role",
     "is_admin_or_supervisor",
     "is_contact_visible_to_user",
@@ -380474,6 +380883,8 @@
     "validação (422 + VALIDATION_ERROR, docs/contracts.md), não na",
     "convenção de erro de negócio do proxy (200 + error:true).",
     "global acima) — somente as ações de READ_ACTIONS.",
+    "C121/IP1: 429 do provedor num envio = limite de envio; pausa a instância sozinha",
+    "corpo não-JSON: não é limite de envio */ }",
     "Regra do dono (docs/contexto/regras/manual/regras.md:17 e :58): SÓ o admin",
     "─── 13/11: \"o sistema deve buscar a chave sozinho\" ───",
     "colidem nesse segundo, e a mensagem não pode afirmar que foi o",
@@ -380481,9 +380892,7 @@
     "de tokenError como antes. Mitigado pelo rate-limit da function e",
     "(instance_service.go GetQr) e estourava o limite de 5 s. Toda falha",
     "Só dorme entre leituras do QR se, ao acordar, ainda houver prazo para a",
-    "disparando a recriação da instância lá embaixo — resposta malformada não pode",
-    "prazo. Sem orçamento para delete + create inteiro, NÃO apaga.",
-    "loggedIn:false nao pode curto-circuitar o fallback por State (a GO"
+    "disparando a recriação da instância lá embaixo — resposta malformada não pode"
    ],
    "calc_fns": [
     {
@@ -382138,12 +382547,13 @@
   },
   "supabase/functions/message-delivery/index.test.ts": {
    "path": "supabase/functions/message-delivery/index.test.ts",
-   "lines": 985,
+   "lines": 1007,
    "is_test": true,
    "errors": [
     "${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}",
     "CTA URL button fields not preserved",
     "a RPC mark_first_response não pode ser chamada: o trigger já registra o SLA",
+    "auto_pause_instance não foi chamado",
     "body must map to description",
     "buttonText not forwarded",
     "buttons not forwarded",
@@ -382186,7 +382596,9 @@
    "rule_comments": [
     "Guarda de regressão: a chamada não pode voltar. O registro pelo trigger é",
     "recibo já conhecido. SEMPRE somente-leitura: o kind `effect.reconcile`.",
-    "RPC indisponível NÃO pode derrubar o envio (ver _shared/instance_pause.ts)."
+    "RPC indisponível NÃO pode derrubar o envio (ver _shared/instance_pause.ts).",
+    "limite do provedor nao freava o fluxo principal de atendimento (achado do Codex na #3144).",
+    "Só o limite de envio pausa: rejeição definitiva por conteúdo não pode tirar a"
    ],
    "tests": [
     "message delivery rejects methods other than POST before reading secrets",
@@ -382204,6 +382616,8 @@
     "PD-80: recusa de número pelo provedor vira code=invalid_number, não ambíguo; POST iniciado chama failClaim",
     "PD-80: instância desconectada vira code=instance_unavailable (409); POST iniciado chama failClaim",
     "PD-80: 401 do provedor vira code=instance_unavailable; POST iniciado chama failClaim",
+    "C121/IP1: 429 do provedor na entrega pausa a instância por 30 min",
+    "C121/IP1: rejeição 400 do provedor NÃO pausa a instância",
     "PD-80: 429 do provedor vira code=rate_limited; POST iniciado chama failClaim",
     "PD-80: recusa 4xx genérica do provedor chama failClaim quando POST foi iniciado",
     "PD-80: 5xx do provedor vira code=provider_unavailable, ambíguo e reconcilia; sem dado pessoal no corpo",
@@ -382246,7 +382660,7 @@
   },
   "supabase/functions/message-delivery/index.ts": {
    "path": "supabase/functions/message-delivery/index.ts",
-   "lines": 883,
+   "lines": 898,
    "exports": [
     "type DeliveryErrorCode",
     "interface DeliveryFailure",
@@ -382324,6 +382738,7 @@
     ]
    },
    "rpc": [
+    "auto_pause_instance",
     "claim_outbound_message",
     "complete_outbound_message",
     "fail_outbound_message",
@@ -384066,7 +384481,7 @@
   },
   "supabase/functions/multiplix-send/index.test.ts": {
    "path": "supabase/functions/multiplix-send/index.test.ts",
-   "lines": 3475,
+   "lines": 3510,
    "is_test": true,
    "dyn_from": 1,
    "env": [
@@ -384168,6 +384583,7 @@
     "F61: erro do provedor vira texto legivel — nunca JSON cru — e o codigo vai para os eventos",
     "F60: erro PERMANENTE no item marca a conexao em risco (o gatilho do worker)",
     "F60: erro do item que NAO e permanente nao marca risco (nao pausa por qualquer coisa)",
+    "C121/IP1: 429 em disparo SEM conexao fixa reagenda mas NAO pausa a instancia",
     "MX05: 429 do provedor reagenda o item com backoff limitado (nunca ",
     "MX05/guarda: erro PERMANENTE continua indo para dead letter (nao vira retentativa)",
     "MX05/guarda: 5xx continua outcome_unknown (reenviar cego duplicaria mensagem)",
@@ -384185,8 +384601,7 @@
     "MX02: o snapshot da mensagem e gravado NO ITEM, uma vez, antes do POST",
     "MX02/F69: o reschedule de ",
     "MX02: o reschedule de ",
-    "MX02/F69: abaixo do teto o item volta a fila com o backoff da tentativa",
-    "F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter"
+    "MX02/F69: abaixo do teto o item volta a fila com o backoff da tentativa"
    ],
    "webhook_events": [
     "dead_lettered"
@@ -384198,7 +384613,7 @@
   },
   "supabase/functions/multiplix-send/index.ts": {
    "path": "supabase/functions/multiplix-send/index.ts",
-   "lines": 1238,
+   "lines": 1264,
    "exports": [
     "function connectionCapabilityDenial",
     "function safeDbErrorCode",
@@ -384311,6 +384726,7 @@
     ]
    },
    "rpc": [
+    "auto_pause_instance",
     "claim_multiplix_item",
     "complete_multiplix_dispatch_if_items_drained",
     "complete_multiplix_item",
@@ -386719,6 +387135,22 @@
    ],
    "doc": "eslint-disable-next-line @typescript-eslint/no-explicit-any"
   },
+  "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts": {
+   "path": "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "rule_comments": [
+    "* C121/IP1 — limite de envio do provedor numa campanha Talk X pausa a instancia.",
+    "nem pelo multiplix-send. Sem a pausa aqui, o limite atingido por uma campanha",
+    "Achado do Devin na #3144: o provedor pode devolver o limite com corpo em texto ou",
+    "So o limite de envio pausa: recusa por conteudo nao pode tirar a instancia do ar."
+   ],
+   "tests": [
+    "C121/IP1: limite de envio do provedor na campanha pausa a instancia",
+    "C121/IP1: limite de envio com corpo ${corpo} ainda pausa a instancia",
+    "C121/IP1: recusa 400 do provedor na campanha NAO pausa a instancia"
+   ]
+  },
   "supabase/functions/talkx-send/engine.integration.test.ts": {
    "path": "supabase/functions/talkx-send/engine.integration.test.ts",
    "lines": 367,
@@ -387214,7 +387646,7 @@
   },
   "supabase/functions/talkx-send/process-recipient.ts": {
    "path": "supabase/functions/talkx-send/process-recipient.ts",
-   "lines": 715,
+   "lines": 739,
    "exports": [
     "const TALKX_MEDIA_BUCKETS",
     "const TALKX_MEDIA_BUCKET",
@@ -387285,6 +387717,7 @@
    },
    "dyn_from": 1,
    "rpc": [
+    "auto_pause_instance",
     "claim_talkx_recipient",
     "complete_talkx_recipient",
     "mark_talkx_recipient_dispatch_started",
@@ -387395,6 +387828,8 @@
     "em quarentena durável, então uma falha aqui não pode derrubar o lote — só é",
     "provider call. A mutable template variant must never change what a",
     "provedor, nenhum POST foi feito). Não pode derrubar o lote inteiro nem deixar",
+    "C121/IP1: limite de envio do provedor numa campanha tambem pausa a instancia.",
+    "A pausa vem ANTES de interpretar o corpo: o provedor pode devolver o limite com",
     "(somente-leitura, idempotente, SEM reenvio) para um varredor tentar"
    ]
   },
@@ -398015,10 +398450,43 @@
   }
  },
  "git": {
-  "sha": "0b8a51a57a6a79cb23510ed832f5fb4997ec4315",
+  "sha": "42b436bf66ac873af3c269f80a4f2400c40632ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "42b436b",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)",
+    "files": [
+     "ESTADO.md",
+     "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
+     "src/components/connections/ConnectionsView.tsx",
+     "src/components/connections/InstancePausesPanel.tsx",
+     "src/components/connections/__tests__/ConnectionsView.desconectar.test.tsx",
+     "src/components/connections/__tests__/ConnectionsView.erro-dialogo.test.tsx",
+     "src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx",
+     "src/components/connections/__tests__/ConnectionsView.telefone-validacao.test.tsx",
+     "src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx",
+     "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
+     "src/hooks/connections/useInstancePauseControls.ts",
+     "src/lib/__tests__/instancePauseSeries.test.ts",
+     "src/lib/instancePauseSeries.ts",
+     "src/services/instance-pauses.service.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/evolution-api-proxy.ts",
+     "supabase/functions/_shared/instance-pause-actions.ts",
+     "supabase/functions/evolution-api/index.test.ts",
+     "supabase/functions/evolution-api/index.ts",
+     "supabase/functions/message-delivery/index.test.ts",
+     "supabase/functions/message-delivery/index.ts",
+     "supabase/functions/multiplix-send/index.test.ts",
+     "supabase/functions/multiplix-send/index.ts",
+     "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts",
+     "supabase/functions/talkx-send/process-recipient.ts"
+    ]
+   },
    {
     "sha": "0b8a51a",
     "date": "2026-11-15",
@@ -398831,28 +399299,28 @@
     "files": [
      "e2e/telefonia.spec.ts"
     ]
-   },
-   {
-    "sha": "91c63ff",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): Ctrl+K na Ajuda não abre mais a paleta de comandos por cima (#3078)",
-    "files": [
-     "src/components/talkx/help/TalkXHelpCenter.tsx",
-     "src/components/talkx/help/__tests__/TalkXHelpCenter.ctrlKGlobal.test.tsx",
-     "src/hooks/ui/ctrlKLocal.ts",
-     "src/hooks/ui/useGlobalKeyboardShortcuts.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    5
+    6
    ],
    [
     "PENDENCIAS.md",
     4
+   ],
+   [
+    "ESTADO.md",
+    3
+   ],
+   [
+    "supabase/functions/multiplix-send/index.test.ts",
+    3
+   ],
+   [
+    "supabase/functions/multiplix-send/index.ts",
+    3
    ],
    [
     "supabase/schema-manifest.json",
@@ -398861,6 +399329,22 @@
    [
     ".github/workflows/db-guard.yml",
     3
+   ],
+   [
+    "supabase/functions/evolution-api/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/message-delivery/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/message-delivery/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/talkx-send/process-recipient.ts",
+    2
    ],
    [
     "docs/talkx/ESTADOS.md",
@@ -398895,35 +399379,7 @@
     2
    ],
    [
-    "supabase/functions/multiplix-send/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/multiplix-send/index.ts",
-    2
-   ],
-   [
     "supabase/schema-catalog.json",
-    2
-   ],
-   [
-    ".github/workflows/vercel-env-cleanup.yml",
-    2
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
-    2
-   ],
-   [
-    "docs/ci/README.md",
-    2
-   ],
-   [
-    "docs/prod-readiness.md",
     2
    ]
   ]

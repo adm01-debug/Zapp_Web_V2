@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4369)",
+   "TypeScript (4376)",
    "Markdown (1452)",
    "SQL (1337)",
    "JSON (606)",
@@ -1697,15 +1697,15 @@
     "arquivos": 12
    },
    {
+    "host": "supabase-test.example",
+    "arquivos": 12
+   },
+   {
     "host": "api.resend.com",
     "arquivos": 11
    },
    {
     "host": "local.test",
-    "arquivos": 11
-   },
-   {
-    "host": "supabase-test.example",
     "arquivos": 11
    },
    {
@@ -1730,6 +1730,10 @@
    },
    {
     "host": "cdn.exemplo",
+    "arquivos": 7
+   },
+   {
+    "host": "evolution-test.example",
     "arquivos": 7
    },
    {
@@ -1758,10 +1762,6 @@
    },
    {
     "host": "cdn.exemplo.com",
-    "arquivos": 6
-   },
-   {
-    "host": "evolution-test.example",
     "arquivos": 6
    },
    {
@@ -2715,7 +2715,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 119
+    "ocorrencias": 120
    },
    {
     "papel": "status",
@@ -2759,7 +2759,7 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 15
+    "ocorrencias": 16
    },
    {
     "papel": "tab",

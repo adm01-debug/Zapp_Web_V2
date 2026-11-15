@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 502,
+ "total": 503,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1038,9 +1038,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/monitoring/MonitoringInstancePauses.tsx"
+    "src/components/monitoring/MonitoringInstancePauses.tsx",
+    "src/hooks/connections/useInstancePauseControls.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -4786,6 +4787,29 @@
     "src/components/agents/ConnectionsHeader.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/connections/useInstancePauseControls.ts",
+   "hooks_exportados": [
+    "useInstancePauseControls"
+   ],
+   "linhas": 50,
+   "dominio": "hooks/connections",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/connections/InstancePausesPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/contacts/useContactSearchV2.ts",
@@ -11140,7 +11164,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",
@@ -11153,6 +11177,7 @@
     "src/components/calls/TelefoniaView.tsx",
     "src/components/catalog/WhatsAppTemplatesManager.tsx",
     "src/components/connections/ConnectionCard.tsx",
+    "src/components/connections/InstancePausesPanel.tsx",
     "src/components/connections/NumberReputationMonitor.tsx",
     "src/components/connections/SyncCredentialAction.tsx",
     "src/components/contacts/ContactsView.tsx",
@@ -11170,8 +11195,7 @@
     "src/components/layout/SidebarUserPill.tsx",
     "src/components/mobile/MobileDrawerMenu.tsx",
     "src/components/security/MfaAdminNudge.tsx",
-    "src/components/security/SecurityOverview.tsx",
-    "src/components/security/SecurityView.tsx"
+    "src/components/security/SecurityOverview.tsx"
    ],
    "coberto_por_testes": 5
   },

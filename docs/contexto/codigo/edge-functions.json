@@ -161,6 +161,7 @@
   "supabase/functions/_shared/gmail-helpers.ts",
   "supabase/functions/_shared/gmail-mime.ts",
   "supabase/functions/_shared/hmac-validation.ts",
+  "supabase/functions/_shared/instance-pause-actions.ts",
   "supabase/functions/_shared/instance_pause.test.ts",
   "supabase/functions/_shared/instance_pause.ts",
   "supabase/functions/_shared/media-egress.ts",
@@ -1688,7 +1689,7 @@
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
-   "linhas": 1540,
+   "linhas": 1569,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1700,6 +1701,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "auto_pause_instance",
     "has_role",
     "is_admin_or_supervisor",
     "is_contact_visible_to_user",
@@ -1728,6 +1730,8 @@
     "evolution-instance-token.ts",
     "evolution-session-routes.ts",
     "evolution-sync-actions.ts",
+    "instance-pause-actions.ts",
+    "instance_pause.ts",
     "schemas.ts",
     "validation.ts"
    ],
@@ -2218,7 +2222,7 @@
    "nome": "message-delivery",
    "entrada": "supabase/functions/message-delivery/index.ts",
    "arquivos": 1,
-   "linhas": 883,
+   "linhas": 898,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2230,6 +2234,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "auto_pause_instance",
     "claim_outbound_message",
     "complete_outbound_message",
     "fail_outbound_message",
@@ -2246,6 +2251,7 @@
     "evolution-api-proxy.ts",
     "evolution-instance-token.ts",
     "evolution-send.ts",
+    "instance-pause-actions.ts",
     "instance_pause.ts",
     "validation.ts"
    ],
@@ -2410,7 +2416,7 @@
    "nome": "multiplix-send",
    "entrada": "supabase/functions/multiplix-send/index.ts",
    "arquivos": 1,
-   "linhas": 1238,
+   "linhas": 1264,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2422,6 +2428,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "auto_pause_instance",
     "claim_multiplix_item",
     "complete_multiplix_dispatch_if_items_drained",
     "complete_multiplix_item",
@@ -2459,6 +2466,7 @@
     "evolution-api-proxy.ts",
     "evolution-send.ts",
     "index.ts",
+    "instance-pause-actions.ts",
     "instance_pause.ts",
     "multiplix-content.ts",
     "talkx-delivery-connection.ts",
@@ -3027,7 +3035,7 @@
    "nome": "talkx-send",
    "entrada": "supabase/functions/talkx-send/index.ts",
    "arquivos": 3,
-   "linhas": 2699,
+   "linhas": 2723,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3046,6 +3054,7 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "auto_pause_instance",
     "claim_talkx_campaign_worker",
     "claim_talkx_recipient",
     "complete_talkx_campaign_if_drained",
@@ -3094,6 +3103,7 @@
     "evolution-send.ts",
     "hmac-validation.ts",
     "index.ts",
+    "instance-pause-actions.ts",
     "instance_pause.ts",
     "talkx-delivery-connection.ts",
     "talkx-resume-policy.ts",
@@ -3110,7 +3120,7 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 12
+   "testes": 13
   },
   {
    "nome": "talkx-storage-purge",

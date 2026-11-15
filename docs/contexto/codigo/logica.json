@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 205,
+ "total": 206,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 3,
-  "lib": 152,
+  "lib": 153,
   "providers": 1,
   "python": 9,
   "segments": 1,
@@ -3101,6 +3101,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/instancePauseSeries.ts",
+   "camada": "lib",
+   "exports": [
+    "PauseBucket",
+    "PauseRow",
+    "PauseWindow",
+    "buildPauseSeries",
+    "isPauseActive"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/connections"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/invokeEdge.ts",
    "camada": "lib",
    "exports": [
@@ -5932,21 +5959,30 @@
    "exports": [
     "InstancePause",
     "MarkInvestigatedResult",
+    "PAUSES_HISTORY_DAYS",
     "PAUSES_LIST_LIMIT",
     "PAUSES_LOAD_ERROR",
+    "PAUSE_MAX_MINUTES",
+    "PAUSE_MIN_MINUTES",
     "PAUSE_NOTES_MAX_LENGTH",
     "fetchInstancePauses",
+    "fetchInstancePausesWindow",
     "investigationErrorMessage",
     "markPauseInvestigated",
+    "pauseActionErrorMessage",
+    "pauseInstance",
+    "resumeInstance",
     "validateInvestigationNotes"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 251,
    "tabelas": [
     "instance_pauses"
    ],
    "rpcs": [
-    "mark_pause_investigated"
+    "mark_pause_investigated",
+    "pause_instance",
+    "resume_instance"
    ],
    "edges": [],
    "env": [],
@@ -5954,9 +5990,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "components/monitoring"
+    "components/connections",
+    "components/monitoring",
+    "hooks/connections"
    ],
    "coberto_por_testes": 1,
    "orfao": false

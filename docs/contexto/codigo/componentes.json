@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 916,
+ "total": 917,
  "orfaos": 50,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -1876,7 +1876,7 @@
     "ConnectionsView"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 288,
    "dominio": "components/connections",
    "hooks_locais": [
     "useConnectionsManager",
@@ -1890,6 +1890,23 @@
     "evolution-sync"
    ],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/connections/InstancePausesPanel.tsx",
+   "exports": [
+    "InstancePausesPanel"
+   ],
+   "export_default": null,
+   "linhas": 228,
+   "dominio": "components/connections",
+   "hooks_locais": [
+    "useInstancePauseControls",
+    "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -13270,7 +13287,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 222,
+   "usado_por": 223,
    "orfao": false
   },
   {
@@ -13307,7 +13324,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 401,
+   "usado_por": 402,
    "orfao": false
   },
   {
@@ -13342,7 +13359,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 193,
+   "usado_por": 194,
    "orfao": false
   },
   {
@@ -13482,7 +13499,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 97,
+   "usado_por": 98,
    "orfao": false
   },
   {
@@ -13758,7 +13775,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 168,
+   "usado_por": 169,
    "orfao": false
   },
   {
@@ -13772,7 +13789,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "orfao": false
   },
   {

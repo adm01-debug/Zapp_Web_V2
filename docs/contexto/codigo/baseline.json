@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b8a51a57a6a79cb23510ed832f5fb4997ec4315",
+  "commit": "42b436bf66ac873af3c269f80a4f2400c40632ad",
   "branch": "main",
-  "data_commit": "2026-11-15T15:06:39-03:00",
+  "data_commit": "2026-11-15T16:10:34-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "42b436b",
+    "data": "2026-11-15",
+    "assunto": "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)"
+   },
    {
     "sha": "0b8a51a",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "d55d73d",
     "data": "2026-11-14",
     "assunto": "fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)"
-   },
-   {
-    "sha": "9f52b57",
-    "data": "2026-11-14",
-    "assunto": "fix(db-audit): teste do enum special_agent não morre por broken pipe do grep | head (#3086)"
    }
   ],
-  "arquivos_mudados_7d": 1193,
+  "arquivos_mudados_7d": 1207,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 234
+    "mudancas": 236
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 119
+    "mudancas": 120
    },
    {
     "pasta": "src/hooks/chat",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -278,6 +278,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/functions/evolution-api/index.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/e2e-logado-isolado.yml",
     "mudancas": 7
    },
@@ -292,20 +296,16 @@
    {
     "arquivo": "scripts/edge-deploy/health-check.mjs",
     "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8970,
-  "arquivos_codigo": 4961,
-  "linhas_codigo": 919623,
+  "arquivos_total": 8977,
+  "arquivos_codigo": 4968,
+  "linhas_codigo": 920613,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 916,
-  "hooks": 502,
+  "componentes": 917,
+  "hooks": 503,
   "edge_functions": 92,
   "tabelas": 219,
   "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2715,
+  "testes": 2718,
   "workflows": 21,
   "scripts": 436,
   "docs_md": 1452
@@ -699,8 +699,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2244,
-   "linhas": 381223
+   "arquivos": 2246,
+   "linhas": 381549
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1009,
-   "linhas": 164680
+   "arquivos": 1010,
+   "linhas": 164730
   },
   "src/i18n": {
    "arquivos": 2,
@@ -731,8 +731,8 @@
    "linhas": 15813
   },
   "src/lib": {
-   "arquivos": 293,
-   "linhas": 39888
+   "arquivos": 295,
+   "linhas": 39975
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -756,7 +756,7 @@
   },
   "src/services": {
    "arquivos": 38,
-   "linhas": 5876
+   "linhas": 5970
   },
   "src/styles": {
    "arquivos": 10,
@@ -775,8 +775,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 418,
-   "linhas": 125884
+   "arquivos": 420,
+   "linhas": 126317
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -814,7 +814,7 @@
   },
   {
    "arquivo": "supabase/functions/evolution-api/index.ts",
-   "linhas": 1540
+   "linhas": 1569
   },
   {
    "arquivo": "scripts/ci/ci-local.mjs",
@@ -838,7 +838,7 @@
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
-   "linhas": 1238
+   "linhas": 1264
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
@@ -1152,7 +1152,7 @@
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.test.ts",
-   "linha": 2113,
+   "linha": 2148,
    "tipo": "TODO",
    "texto": "erro do provedor em retry:"
   },

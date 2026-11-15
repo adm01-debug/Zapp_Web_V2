@@ -1362,9 +1362,9 @@
   },
   {
    "modulo": "components/connections",
-   "arquivos": 14,
-   "testes": 24,
-   "linhas": 1980,
+   "arquivos": 15,
+   "testes": 25,
+   "linhas": 2210,
    "itens_menu": [
     "Conexões"
    ],
@@ -1372,7 +1372,7 @@
     "connections"
    ],
    "rotas_http": [],
-   "componentes": 13,
+   "componentes": 14,
    "hooks_locais": [
     "useAppBootstrap",
     "useAuth",
@@ -1385,6 +1385,8 @@
     "useEvolutionGroups",
     "useEvolutionInstance",
     "useEvolutionMessaging",
+    "useInstancePauseControls",
+    "useInstancePauses",
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useNotificationSettings",
@@ -1414,6 +1416,7 @@
     "business_hours",
     "contacts",
     "global_settings",
+    "instance_pauses",
     "messages",
     "number_reputation",
     "profiles",
@@ -1429,6 +1432,9 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "mark_pause_investigated",
+    "pause_instance",
+    "resume_instance",
     "set_default_whatsapp_connection",
     "user_has_permission"
    ],
@@ -1444,6 +1450,7 @@
    "papeis": [
     "admin",
     "alert",
+    "group",
     "link",
     "presentation",
     "status",
@@ -1472,12 +1479,14 @@
     "components/layout",
     "components/ui",
     "hooks/business",
+    "hooks/connections",
     "hooks/inbox",
     "hooks/integrations",
     "hooks/system",
     "hooks/ui",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "services"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -3769,6 +3778,7 @@
     "useInboxFilters",
     "useInboxSilence",
     "useInboxUIState",
+    "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
@@ -4219,10 +4229,12 @@
     "merge_contacts_atomic",
     "my_calls_kpi",
     "my_network_status",
+    "pause_instance",
     "purge_gmail_account_data",
     "reassign_absent_agents",
     "reassign_overloaded_agents",
     "reopen_conversation",
+    "resume_instance",
     "retry_talkx_recipients",
     "search_contacts",
     "search_email_threads",
@@ -4732,7 +4744,9 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
-    "mark_pause_investigated"
+    "mark_pause_investigated",
+    "pause_instance",
+    "resume_instance"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -4768,6 +4782,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "hooks/connections",
     "pages"
    ],
    "depende_de_modulos": [
@@ -5710,6 +5725,8 @@
     "useInboxFilterPresets",
     "useInboxFilters",
     "useInboxUIState",
+    "useInstancePauseControls",
+    "useInstancePauses",
     "useInteractiveMessage",
     "useIntersectionPrefetch",
     "useIsMobile",
@@ -5972,6 +5989,7 @@
     "geo_blocking_settings",
     "global_settings",
     "goals_configurations",
+    "instance_pauses",
     "ip_whitelist",
     "knowledge_base_articles",
     "message_reactions",
@@ -6050,10 +6068,13 @@
     "is_admin_or_supervisor",
     "log_audit_event",
     "log_search_event",
+    "mark_pause_investigated",
     "mark_team_conversation_read",
     "merge_contacts_atomic",
     "my_network_status",
+    "pause_instance",
     "reopen_conversation",
+    "resume_instance",
     "search_contacts",
     "search_email_threads",
     "search_knowledge_base",
@@ -9545,26 +9566,34 @@
   },
   {
    "modulo": "hooks/connections",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 2,
-   "linhas": 395,
+   "linhas": 445,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useConnectionOptions",
-    "useConnectionsHealth"
+    "useConnectionsHealth",
+    "useInstancePauseControls",
+    "useInstancePauses"
    ],
    "hooks_definidos": [
     "useConnectionOptions",
-    "useConnectionsHealth"
+    "useConnectionsHealth",
+    "useInstancePauseControls"
    ],
    "edges": [],
    "tabelas": [
+    "instance_pauses",
     "whatsapp_connections"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "mark_pause_investigated",
+    "pause_instance",
+    "resume_instance"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -9584,13 +9613,16 @@
     "components/agents",
     "components/calls",
     "components/catalog",
+    "components/connections",
     "components/evolution",
     "components/inbox",
     "components/monitoring"
    ],
    "depende_de_modulos": [
+    "components/monitoring",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "services"
    ],
    "pacotes_externos": [
     "@tanstack/react-query"
@@ -12157,6 +12189,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
@@ -12682,10 +12715,12 @@
     "merge_contacts_atomic",
     "my_calls_kpi",
     "my_network_status",
+    "pause_instance",
     "purge_gmail_account_data",
     "reassign_absent_agents",
     "reassign_overloaded_agents",
     "reopen_conversation",
+    "resume_instance",
     "retry_talkx_recipients",
     "search_contacts",
     "search_email_threads",
@@ -13648,9 +13683,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 115,
+   "arquivos": 116,
    "testes": 0,
-   "linhas": 10857,
+   "linhas": 10906,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13889,7 +13924,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 113,
+   "testes": 114,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -14520,6 +14555,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
@@ -14985,10 +15021,12 @@
     "merge_contacts_atomic",
     "my_calls_kpi",
     "my_network_status",
+    "pause_instance",
     "purge_gmail_account_data",
     "reassign_absent_agents",
     "reassign_overloaded_agents",
     "reopen_conversation",
+    "resume_instance",
     "retry_talkx_recipients",
     "search_contacts",
     "search_email_threads",
@@ -15787,6 +15825,7 @@
     "useInboxSilence",
     "useInboxUIState",
     "useInboxUnreadTotal",
+    "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
@@ -16259,10 +16298,12 @@
     "merge_contacts_atomic",
     "my_calls_kpi",
     "my_network_status",
+    "pause_instance",
     "purge_gmail_account_data",
     "reassign_absent_agents",
     "reassign_overloaded_agents",
     "reopen_conversation",
+    "resume_instance",
     "retry_talkx_recipients",
     "search_contacts",
     "search_email_threads",
@@ -16506,7 +16547,7 @@
    "modulo": "services",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 2600,
+   "linhas": 2694,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16559,6 +16600,8 @@
     "get_last_message_dates",
     "mark_pause_investigated",
     "merge_contacts_atomic",
+    "pause_instance",
+    "resume_instance",
     "search_contacts",
     "user_has_permission"
    ],
@@ -16600,6 +16643,8 @@
      "get_last_message_dates",
      "mark_pause_investigated",
      "merge_contacts_atomic",
+     "pause_instance",
+     "resume_instance",
      "search_contacts",
      "user_has_permission"
     ]
@@ -16610,6 +16655,7 @@
     "components/auth",
     "components/calls",
     "components/catalog",
+    "components/connections",
     "components/contacts",
     "components/inbox",
     "components/layout",
@@ -16620,6 +16666,7 @@
     "hooks/auth",
     "hooks/business",
     "hooks/chat",
+    "hooks/connections",
     "hooks/contacts",
     "hooks/crm",
     "hooks/inbox",

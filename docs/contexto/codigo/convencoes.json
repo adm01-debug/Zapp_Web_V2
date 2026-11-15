@@ -7,24 +7,24 @@
    "src/pages (18)"
   ],
   "componentes": [
-   "src/components (882)",
+   "src/components (883)",
    "src/pages (26)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (419)",
+   "src/hooks (420)",
    "src/components (74)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (152)",
+   "src/lib (153)",
    "src/services (20)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2025)",
+   "co-localizado (__tests__) (2027)",
    "outro (236)",
-   "co-localizado (*.test) (192)"
+   "co-localizado (*.test) (193)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 71,
  "extensao_componentes": [
-  ".tsx (916)"
+  ".tsx (917)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)",
    "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)",
    "fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)",
    "fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)",
-   "feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)",
-   "docs(resgate): dossiê provado de cada uma das 329 branches e PRs fechadas (#3141)"
+   "feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

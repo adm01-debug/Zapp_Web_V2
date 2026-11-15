@@ -31823,6 +31823,11 @@
    "usada_em": 1
   },
   {
+   "nome": "auto_pause_instance",
+   "definida": true,
+   "usada_em": 4
+  },
+  {
    "nome": "can_delete_contacts",
    "definida": true,
    "usada_em": 1
@@ -32338,6 +32343,11 @@
    "usada_em": 1
   },
   {
+   "nome": "pause_instance",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "persist_conversation_analysis",
    "definida": true,
    "usada_em": 2
@@ -32489,6 +32499,11 @@
   },
   {
    "nome": "resolve_network_policy",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "resume_instance",
    "definida": true,
    "usada_em": 1
   },
