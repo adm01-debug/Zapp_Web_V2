@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dac285f62dbb96370abb2ca4aa7adbac2c88b7a5",
+  "sha": "7990b69cdf24b3e77fb08aeaed188f9c9a6e3bd2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 06:17 UTC",
-  "files_total": 8476,
-  "code_files": 6266,
-  "code_lines": 1093301
+  "generated_at": "2026-11-15 13:58 UTC",
+  "files_total": 8477,
+  "code_files": 6267,
+  "code_lines": 1093398
  },
  "version": "1.3.2",
- "facts_hash": "319258b0ae9e6204",
+ "facts_hash": "c2b98599baae1f80",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2402,
+   ".tsx": 2403,
    ".ts": 1959,
    ".sql": 1337,
    ".mjs": 449,
@@ -69944,7 +69944,7 @@
   {
    "module": "src/hooks",
    "files": 1009,
-   "lines": 164595,
+   "lines": 164611,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -70440,8 +70440,8 @@
   },
   {
    "module": "src/pages",
-   "files": 74,
-   "lines": 11335,
+   "files": 75,
+   "lines": 11416,
    "tables": [
     "contacts",
     "conversation_sla",
@@ -70561,6 +70561,7 @@
     "src/pages/__tests__/ViewRouter.search-insights.test.tsx",
     "src/pages/__tests__/ViewRouter.supervisao-gate.test.tsx",
     "src/pages/__tests__/ViewRouter.talkx-kit-gate.test.tsx",
+    "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx",
     "src/pages/__tests__/n066-a11y-combobox-progressbar.test.tsx",
     "src/pages/__tests__/twoFactorAuth.retrySaida.test.tsx",
     "src/pages/admin/RateLimitDashboard.tsx",
@@ -93024,6 +93025,10 @@
     "text": "* Caminhos para chegar ao mínimo sem perder o pedido. */"
    },
    {
+    "file": "src/hooks/copilot/useObjectionHandler.ts",
+    "text": "\"Cotei em outra empresa, o prazo deles e melhor\" o primeiro acerto e prazo"
+   },
+   {
     "file": "src/hooks/copilot/useRadarPanel.ts",
     "text": "Relógio do \"não perturbe\" por tempo: atualizado no clique e quando o prazo vence."
    },
@@ -95262,6 +95267,10 @@
    {
     "file": "src/pages/ViewRouter.tsx",
     "text": "desconhecida — nenhuma permissão é afrouxada."
+   },
+   {
+    "file": "src/pages/ViewRouter.tsx",
+    "text": "existe (kit/states.tsx). Sem a prop, a tela de sem-permissao do Talk X"
    },
    {
     "file": "src/pages/admin/loadRolesWithProfiles.ts",
@@ -184829,6 +184838,10 @@
     "name": "sinaliza smokescreen em "
    },
    {
+    "file": "src/hooks/copilot/__tests__/useObjectionHandler.test.ts",
+    "name": "com mais de uma categoria no texto, escolhe a de mais gatilhos"
+   },
+   {
     "file": "src/hooks/copilot/__tests__/useQuoteDraft.test.ts",
     "name": "useQuoteDraft"
    },
@@ -202523,6 +202536,22 @@
    {
     "file": "src/pages/__tests__/ViewRouter.talkx-kit-gate.test.tsx",
     "name": "com a trava fechada, ?view=talkx-kit cai no bloqueio padrão"
+   },
+   {
+    "file": "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx",
+    "name": "ViewRouter — talkx: sem permissão (X048)"
+   },
+   {
+    "file": "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx",
+    "name": "papel agent em ?view=talkx vê "
+   },
+   {
+    "file": "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx",
+    "name": "botão "
+   },
+   {
+    "file": "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx",
+    "name": "admin não cai na tela de bloqueio do talkx"
    },
    {
     "file": "src/pages/__tests__/n066-a11y-combobox-progressbar.test.tsx",
@@ -337679,7 +337708,7 @@
   },
   "src/hooks/copilot/useObjectionHandler.ts": {
    "path": "src/hooks/copilot/useObjectionHandler.ts",
-   "lines": 139,
+   "lines": 144,
    "exports": [
     "type ObjeçãoType",
     "interface ObjectionResult",
@@ -337691,6 +337720,9 @@
      "name": "ObjeçãoType",
      "values": "preco | prazo | quantidade_minima | concorrente | chefe | qualidade | frete | generica"
     }
+   ],
+   "rule_comments": [
+    "\"Cotei em outra empresa, o prazo deles e melhor\" o primeiro acerto e prazo"
    ],
    "doc": "CV-072 — Tratamento de objeção. Detecta tipo de objeção no texto do cliente e retorna roteiro de resposta. Metodologia B·R·I·N·D·E: acolher → perguntar causa → responder com valor → checar. Funciona em dois modos: - Local (síncrono): `useMemo` sobre OBJECTION_TRIGGERS — zero latência, sem custo. - A …",
    "hooks": [
@@ -338358,8 +338390,11 @@
   },
   "src/hooks/copilot/__tests__/useObjectionHandler.test.ts": {
    "path": "src/hooks/copilot/__tests__/useObjectionHandler.test.ts",
-   "lines": 66,
+   "lines": 77,
    "is_test": true,
+   "rule_comments": [
+    "primeira da lista. Aqui \"prazo\" casa 1 gatilho e aparece antes de"
+   ],
    "doc": "CV-072 — testes do hook useObjectionHandler.",
    "tests": [
     "useObjectionHandler",
@@ -338369,7 +338404,8 @@
     "detecta objeção de quantidade mínima",
     "detecta objeção de concorrente",
     "detecta ",
-    "sinaliza smokescreen em "
+    "sinaliza smokescreen em ",
+    "com mais de uma categoria no texto, escolhe a de mais gatilhos"
    ]
   },
   "src/hooks/copilot/__tests__/useQuoteDraft.test.ts": {
@@ -363249,12 +363285,13 @@
   },
   "src/pages/ViewRouter.tsx": {
    "path": "src/pages/ViewRouter.tsx",
-   "lines": 264,
+   "lines": 271,
    "exports": [
     "function ViewRouter"
    ],
    "rule_comments": [
-    "desconhecida — nenhuma permissão é afrouxada."
+    "desconhecida — nenhuma permissão é afrouxada.",
+    "existe (kit/states.tsx). Sem a prop, a tela de sem-permissao do Talk X"
    ]
   },
   "src/pages/lazyViews.ts": {
@@ -363985,6 +364022,22 @@
     "ViewRouter — prancha talkx-kit (X055)",
     "com a trava aberta, ?view=talkx-kit rende a prancha mesmo sem papel nem permissão — e sem item de menu",
     "com a trava fechada, ?view=talkx-kit cai no bloqueio padrão"
+   ]
+  },
+  "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx": {
+   "path": "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx",
+   "lines": 74,
+   "is_test": true,
+   "rule_comments": [
+    "prop, a tela de sem-permissão do Talk X fica sem saída para o atendente.",
+    "não deve cair no RestrictedView genérico"
+   ],
+   "doc": "X048 (TL-106) — quando papel `agent` tenta ?view=talkx, o ViewRouter exibe TalkXNoPermissionState com o botão \"Falar com o administrador\", que navega para `team-chat`, em vez do RestrictedView genérico. O botão só é desenhado quando `onContactAdmin` existe (kit/states.tsx): sem a prop, a tela de sem …",
+   "tests": [
+    "ViewRouter — talkx: sem permissão (X048)",
+    "papel agent em ?view=talkx vê ",
+    "botão ",
+    "admin não cai na tela de bloqueio do talkx"
    ]
   },
   "src/pages/__tests__/n066-a11y-combobox-progressbar.test.tsx": {
@@ -397818,10 +397871,22 @@
   }
  },
  "git": {
-  "sha": "dac285f62dbb96370abb2ca4aa7adbac2c88b7a5",
+  "sha": "7990b69cdf24b3e77fb08aeaed188f9c9a6e3bd2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7990b69",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)",
+    "files": [
+     "src/hooks/copilot/__tests__/useObjectionHandler.test.ts",
+     "src/hooks/copilot/useObjectionHandler.ts",
+     "src/pages/ViewRouter.tsx",
+     "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx"
+    ]
+   },
    {
     "sha": "dac285f",
     "date": "2026-11-15",
@@ -398289,15 +398354,6 @@
     "files": [
      "scripts/e2e-isolated/routine-ownership.mjs"
     ]
-   },
-   {
-    "sha": "88f50d0",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "docs(prod-readiness): fechamento — repo = ledger (exceto 5 do #3064), contexto verde e produção sem erro (#3066)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
@@ -398334,10 +398390,6 @@
     3
    ],
    [
-    "docs/prod-readiness.md",
-    3
-   ],
-   [
     "src/components/dashboard/SatisfactionMetrics.tsx",
     2
    ],
@@ -398371,6 +398423,10 @@
    ],
    [
     "docs/ci/README.md",
+    2
+   ],
+   [
+    "docs/prod-readiness.md",
     2
    ],
    [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dac285f62d` · branch `main` · 2026-11-15 06:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7990b69cdf` · branch `main` · 2026-11-15 13:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4649,7 +4649,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (22117 testes em 2344 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (22122 testes em 2345 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4953,7 +4953,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/calls/__tests__/CallHistoryCells.test.tsx` | 16 | CallContactCell (T48) · peer_name vence os outros dois · sem peer_name cai no contact_name · sem nome nenhum mostra o telefone formatado … |
 | `src/components/calls/__tests__/RecordingPlayer.test.tsx` | 16 | RecordingPlayer (T67) · helpers reais de Edge recebem auth e anon key sinteticos do mock · nao renderiza nada quando a chamada nao tem gravacao · nao renderiza nem requisita quando a chamada nao diz que tem … |
 | `src/components/contacts/__tests__/BulkActionsBar.test.tsx` | 16 | BulkActionsBar — ações em lote (etapa 81) · não renderiza sem seleção · Tag acrescenta a tag só em quem ainda não tem · Atribuir grava assigned_to em todos os selecionados … |
-| … +2044 linhas — lista completa em `context.json` | | |
+| … +2045 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5456,4 +5456,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | de `onError`. A imagem usa `object-contain` no cartao (print de planilha nao pode ser cortado), | `src/components/inbox/tabs/FileThumb.tsx` |
 | de perfis que o `FilesTab` repassa por props (D04) — a Lista nao consulta o banco. A regra | `src/components/inbox/tabs/FilesListView.tsx` |
 | * Etapa 39: motivo pelo qual o encaminhamento excede o limite (desabilita o botao). */ | `src/components/inbox/tabs/FilesSelectionBar.tsx` |
-| … +1734 linhas — lista completa em `context.json` | |
+| … +1736 linhas — lista completa em `context.json` | |

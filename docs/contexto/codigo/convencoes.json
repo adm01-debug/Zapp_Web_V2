@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2022)",
+   "co-localizado (__tests__) (2023)",
    "outro (236)",
    "co-localizado (*.test) (192)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)",
    "fix(edge): endurece o filtro da ponte de banco externo contra nome reservado (#3138)",
    "perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)",
    "chore(db): sincronizar artefatos derivados do banco (#3136)",
-   "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)",
-   "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)"
+   "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

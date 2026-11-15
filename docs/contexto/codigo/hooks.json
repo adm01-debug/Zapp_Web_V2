@@ -5739,7 +5739,7 @@
    "hooks_exportados": [
     "useObjectionHandler"
    ],
-   "linhas": 139,
+   "linhas": 144,
    "dominio": "hooks/copilot",
    "tabelas": [],
    "rpcs": [],

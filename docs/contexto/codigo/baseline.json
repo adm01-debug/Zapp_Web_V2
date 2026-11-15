@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dac285f62dbb96370abb2ca4aa7adbac2c88b7a5",
+  "commit": "7990b69cdf24b3e77fb08aeaed188f9c9a6e3bd2",
   "branch": "main",
-  "data_commit": "2026-11-15T03:16:35-03:00",
+  "data_commit": "2026-11-15T10:57:27-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7990b69",
+    "data": "2026-11-15",
+    "assunto": "fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)"
+   },
    {
     "sha": "dac285f",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "91c63ff",
     "data": "2026-11-14",
     "assunto": "fix(talkx): Ctrl+K na Ajuda não abre mais a paleta de comandos por cima (#3078)"
-   },
-   {
-    "sha": "6081024",
-    "data": "2026-11-14",
-    "assunto": "fix(chunk-reload): F5/navegação não dispara mais uma segunda recarga automática (#3075)"
    }
   ],
-  "arquivos_mudados_7d": 875,
+  "arquivos_mudados_7d": 858,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -282,10 +282,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/contexto/regras/manual/regras.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/edge-deploy/health-check.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8634,
-  "arquivos_codigo": 4957,
-  "linhas_codigo": 918874,
+  "arquivos_total": 8635,
+  "arquivos_codigo": 4958,
+  "linhas_codigo": 918971,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 219,
   "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2712,
+  "testes": 2713,
   "workflows": 21,
   "scripts": 436,
   "docs_md": 1121
@@ -720,7 +720,7 @@
   },
   "src/hooks": {
    "arquivos": 1009,
-   "linhas": 164595
+   "linhas": 164611
   },
   "src/i18n": {
    "arquivos": 2,
@@ -739,8 +739,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 74,
-   "linhas": 11335
+   "arquivos": 75,
+   "linhas": 11416
   },
   "src/providers": {
    "arquivos": 10,

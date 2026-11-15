@@ -15147,7 +15147,7 @@
     "ViewRouter"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 271,
    "dominio": "pages",
    "hooks_locais": [
     "useAriaAnnouncer",

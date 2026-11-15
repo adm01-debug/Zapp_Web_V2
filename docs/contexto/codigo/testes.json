@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2712,
+ "total": 2713,
  "por_tipo": {
   "contrato": 114,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2419
+  "unit": 2420
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2022
+   "arquivos": 2023
   },
   {
    "padrao": "outro",
@@ -17133,11 +17133,11 @@
   {
    "arquivo": "src/hooks/copilot/__tests__/useObjectionHandler.test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 77,
    "testa": [
     "src/hooks/copilot/useObjectionHandler.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/copilot/__tests__/useQuoteDraft.test.ts",
@@ -21092,6 +21092,15 @@
     "src/services/navigation.service.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/pages/ViewRouter.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx",
@@ -26139,7 +26148,7 @@
   "src/pages/SSOCallback.tsx": 1,
   "src/pages/TwoFactorAuth.tsx": 3,
   "src/pages/VerifyEmail.tsx": 2,
-  "src/pages/ViewRouter.tsx": 5,
+  "src/pages/ViewRouter.tsx": 6,
   "src/pages/admin-telemetria/ClientErrorsPanel.tsx": 1,
   "src/pages/admin-telemetria/TelemetryTable.tsx": 1,
   "src/pages/admin-telemetria/telemetryUtils.tsx": 2,
