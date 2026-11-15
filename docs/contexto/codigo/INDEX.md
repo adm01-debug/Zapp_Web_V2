@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2cf0153aeacdd64f3668f538534d752effe8cc65` (2026-11-15T02:15:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `76a6b55ceb58a877c283765d542c0ff0ef2e7d9f` (2026-11-15T03:06:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 8633 |
 | arquivos_codigo | 4956 |
-| linhas_codigo | 918673 |
+| linhas_codigo | 918676 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -383,7 +383,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 10 — ex.: avatars, carriers, categories
-- tabelas_com_drift_migration_vs_types: 7 — ex.: app_settings, copilot_sessions, edge_rate_limits
+- tabelas_com_drift_migration_vs_types: 6 — ex.: app_settings, edge_rate_limits, feature_flags
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 51 — ex.: src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx, src/components/CommandPalette.tsx
 - componentes_com_nome_duplicado: 41 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
@@ -393,7 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 58410 nós · 120925 arestas · 4259 comunidades · grafo do commit `2cf0153a`
+- 58410 nós · 120925 arestas · 4259 comunidades · grafo do commit `76a6b55c`
 - comunidades maiores: utils.ts (810), lucide-react (794), TalkXSuppression.tsx (720), button.tsx (696), react (644), vitest (564), cn (480), validation.ts (322), DashboardView.tsx (311), ai-conversation-summary/index.ts (309), @tanstack/react-query (303), ref_node_fs (294)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts), useUserRole() (src/hooks/system/useUserRole.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -405,9 +405,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/db-guard.yml (13)
 - PENDENCIAS.md (13)
 - docs/DB-INVENTORY.md (13)
+- src/integrations/supabase/types.ts (13)
+- supabase/schema-manifest.json (13)
 - .github/workflows/ci.yml (12)
-- src/integrations/supabase/types.ts (12)
-- supabase/schema-manifest.json (12)
 - RELATORIO_CI.md (11)
 - docs/talkx/ESTADOS.md (11)
 - e2e/navegacao-modulos.spec.ts (11)
@@ -517,6 +517,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `76a6b55` perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)
+- 2026-11-15 `143f44a` chore(db): sincronizar artefatos derivados do banco (#3136)
 - 2026-11-15 `2cf0153` chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)
 - 2026-11-15 `1d47028` docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)
 - 2026-11-15 `f369f88` feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)
@@ -530,8 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `6d42026` chore: contexto agendado de 10 min para 1x/hora (#3094)
 - 2026-11-14 `6423dc2` fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)
 - 2026-11-14 `33ed0ea` fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)
-- 2026-11-14 `069cdff` fix(inbox): esconde Arquivar em conversa já arquivada (#3084)
-- 2026-11-14 `d55d73d` fix(inbox): desfazer arquivamento devolve o status anterior da conversa (#3083)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -10666,6 +10666,7 @@
     "decision_role": "string | null",
     "id": "string",
     "intent": "string | null",
+    "last_contact_message_at": "string | null",
     "last_processed_message_at": "string | null",
     "last_tick_at": "string | null",
     "occasion": "string | null",
@@ -10679,9 +10680,7 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "last_contact_message_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,

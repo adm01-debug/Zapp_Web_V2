@@ -10287,7 +10287,7 @@
    "src/pages/admin-telemetria/telemetryUtils.tsx"
   ],
   "src/pages/Auth.tsx": [
-   "src/assets/hero-worldmap.jpg",
+   "src/assets/hero-worldmap.webp",
    "src/components/auth/HeroBenefits.tsx",
    "src/components/auth/PasswordInput.tsx",
    "src/components/auth/SocialProof.tsx",

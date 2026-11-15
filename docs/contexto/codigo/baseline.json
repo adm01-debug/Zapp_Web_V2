@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2cf0153aeacdd64f3668f538534d752effe8cc65",
+  "commit": "76a6b55ceb58a877c283765d542c0ff0ef2e7d9f",
   "branch": "main",
-  "data_commit": "2026-11-15T02:15:32-03:00",
+  "data_commit": "2026-11-15T03:06:38-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "76a6b55",
+    "data": "2026-11-15",
+    "assunto": "perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)"
+   },
+   {
+    "sha": "143f44a",
+    "data": "2026-11-15",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3136)"
+   },
    {
     "sha": "2cf0153",
     "data": "2026-11-15",
@@ -121,16 +131,6 @@
     "sha": "4432834",
     "data": "2026-11-14",
     "assunto": "fix(talkx): autosave do rascunho novo não remonta o wizard de campanha (#3073)"
-   },
-   {
-    "sha": "58f1713",
-    "data": "2026-11-14",
-    "assunto": "fix(e2e): prontidão de Contatos imune ao aria-hidden do modal de boas-vindas (#3071)"
-   },
-   {
-    "sha": "ff0a5db",
-    "data": "2026-11-14",
-    "assunto": "chore(db): sincronizar artefatos do banco e contagens do inventário (#3070)"
    }
   ],
   "arquivos_mudados_7d": 874,
@@ -222,15 +222,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
@@ -258,10 +258,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/contexto/regras/manual/regras.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
     "mudancas": 9
    },
@@ -286,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/contexto/regras/manual/regras.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 289
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 7
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8633,
   "arquivos_codigo": 4956,
-  "linhas_codigo": 918673,
+  "linhas_codigo": 918676,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -728,7 +728,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 15810
+   "linhas": 15813
   },
   "src/lib": {
    "arquivos": 293,
@@ -802,7 +802,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 15737
+   "linhas": 15740
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1292,7 +1292,6 @@
   ],
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
-   "copilot_sessions",
    "edge_rate_limits",
    "feature_flags",
    "global_settings",

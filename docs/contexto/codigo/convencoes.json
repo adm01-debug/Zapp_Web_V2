@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)",
+   "chore(db): sincronizar artefatos derivados do banco (#3136)",
    "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)",
    "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)",
-   "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)",
-   "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873",
-   "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)"
+   "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
