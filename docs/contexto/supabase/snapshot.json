@@ -49354,11 +49354,27 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/evolution-api/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/message-delivery/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/multiplix-send/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/talkx-send/process-recipient.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011183812_instance_pauses.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60001,11 +60017,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/instance-pauses.service.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011183812_instance_pauses.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62835,11 +62855,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/instance-pauses.service.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011183812_instance_pauses.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

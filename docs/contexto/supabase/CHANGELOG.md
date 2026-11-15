@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-15 20:12 UTC
+
+- **functions** alterado (3): `public.auto_pause_instance(p_instance text, p_minutes integer, p_reason text)`, `public.pause_instance(p_instance text, p_minutes integer, p_reason text)`, `public.resume_instance(p_instance text)`
+
 ## 2026-11-15 06:21 UTC
 
 - **functions** alterado (8): `public.get_multiplix_cron_secret()`, `public.is_instance_paused(p_instance text)`, `public.multiplix_connection_daily_usage(p_connection_id uuid)`, `public.multiplix_dispatch_window_is_open(p_dispatch_id uuid)`, `public.sweep_multiplix_stuck_items(p_limit integer)`, `public.sweep_multiplix_stuck_recipients(p_limit integer)`, `public.transition_multiplix_dispatch(p_dispatch_id uuid, p_action text, p_pause_reason text)`, `public.trigger_pending_multiplix_dispatches()`
