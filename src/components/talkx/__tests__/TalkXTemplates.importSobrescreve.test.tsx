@@ -162,3 +162,40 @@ describe('X093 · importar com nome que já existe', () => {
     expect(argumentos.name).toBe('Boas-vindas');
   });
 });
+
+/**
+ * Rodada 4: o 🔴 que a minha correção da rodada 3 criou. O conjunto de nomes
+ * existentes do diálogo guardava o nome CRU, o parser compara com `trim()`, e
+ * a linha "sem conflito" recebe ação `overwrite` automaticamente — então
+ * importar `Oferta` sobrescrevia ` Oferta ` em silêncio, com "Pular todos"
+ * escolhido. Agora as duas pontas normalizam, o conflito aparece e a escolha
+ * do usuário é respeitada.
+ */
+describe('X093 · nome existente com espaço ao redor', () => {
+  beforeEach(() => {
+    mocks.criar.mockReset().mockResolvedValue(undefined);
+    mocks.atualizar.mockReset().mockResolvedValue(undefined);
+    mocks.templates = [{ ...EXISTENTE, name: '  Oferta  ' }];
+    localStorage.clear();
+  });
+  afterEach(() => { cleanup(); localStorage.clear(); });
+
+  it('"Pular todos" (padrão) NÃO sobrescreve o template com espaços no nome', async () => {
+    renderWithQc();
+    await importar(JSON.stringify([{ name: 'Oferta', content: 'Preço novo' }]));
+
+    // Dá tempo de qualquer gravação indevida acontecer antes de afirmar o negativo.
+    await vi.waitFor(() => expect(screen.getByText(/pulad/i)).toBeTruthy());
+    expect(mocks.atualizar).not.toHaveBeenCalled();
+    expect(mocks.criar).not.toHaveBeenCalled();
+  });
+
+  it('escolhendo Sobrescrever, atualiza o existente pelo id', async () => {
+    renderWithQc();
+    await importar(JSON.stringify([{ name: 'Oferta', content: 'Preço novo' }]), 'overwrite');
+
+    await vi.waitFor(() => expect(mocks.atualizar).toHaveBeenCalledTimes(1));
+    expect(mocks.criar).not.toHaveBeenCalled();
+    expect((mocks.atualizar.mock.calls[0][0] as Record<string, unknown>).id).toBe('tpl-oferta');
+  });
+});

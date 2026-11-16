@@ -8,6 +8,8 @@
 import { TEMPLATE_CATEGORIES } from './kit/constants';
 
 export const TEMPLATE_FILE_MAX_BYTES = 2 * 1024 * 1024; // 2 MB
+/** Limite do banco: `validate_talkx_template_input` recusa nome > 200 apos btrim. */
+export const TEMPLATE_NAME_MAX = 200;
 export const TEMPLATE_FILE_MAX_ROWS = 500;
 
 const SEP = ';';
@@ -28,7 +30,10 @@ const FORMULA_CHARS = new Set(['=', '+', '-', '@', '\t', '\r']);
 function escapeCell(raw: string): string {
   let v = raw;
   if (v.length > 0 && (FORMULA_CHARS.has(v[0]) || v[0] === "'")) v = `'${v}`;
-  const needsQuotes = v.includes(SEP) || v.includes('"') || v.includes('\n') || v.includes('\r');
+  // Espaco nas pontas tambem exige aspas: sem elas o tokenizador faz `trim()` na
+  // celula nao citada e `  Ola  ` voltava `Ola` na reimportacao.
+  const needsQuotes = v.includes(SEP) || v.includes('"') || v.includes('\n') || v.includes('\r')
+    || v !== v.trim();
   if (needsQuotes) v = `"${v.split('"').join('""')}"`;
   return v;
 }
@@ -222,8 +227,12 @@ export function parseTemplateFile(
 
     if (!raw.name?.trim()) {
       issues.push({ field: 'name', message: 'Nome obrigatório.' });
-    } else if (raw.name.length > 1024) {
-      issues.push({ field: 'name', message: `Nome muito longo (${raw.name.length} > 1024 caracteres).` });
+    } else if (raw.name.trim().length > TEMPLATE_NAME_MAX) {
+      // O trigger `validate_talkx_template_input` e a RPC de atualizacao recusam
+      // nome com mais de 200 caracteres depois do btrim. Aceitar 1024 aqui so
+      // empurrava para o banco uma linha que ia falhar de certeza, e o dialogo
+      // mostrava a linha como valida.
+      issues.push({ field: 'name', message: `Nome muito longo (${raw.name.trim().length} > ${TEMPLATE_NAME_MAX} caracteres).` });
     }
 
     if (!raw.content?.trim()) {

@@ -281,3 +281,32 @@ describe('X093 · protecao contra formula e reversivel', () => {
     expect(r.rows[0].raw.content).toBe('- Olá');
   });
 });
+
+/**
+ * Rodada 4 da revisão.
+ */
+describe('X093 · limites e espacos vindos do banco', () => {
+  it('nome com mais de 200 caracteres é recusado pelo parser, não pelo banco', () => {
+    const nome = 'a'.repeat(201);
+    const r = parseTemplateFile(`[{"name":"${nome}","content":"Oi"}]`, 'json', NO_CONFLICTS);
+    expect(r.rows[0].issues.map((i) => i.field)).toContain('name');
+    // 200 passa: é o limite do trigger validate_talkx_template_input.
+    const ok = parseTemplateFile(`[{"name":"${'a'.repeat(200)}","content":"Oi"}]`, 'json', NO_CONFLICTS);
+    expect(ok.rows[0].issues).toHaveLength(0);
+  });
+
+  it('espaço nas pontas do conteúdo sobrevive a exportar e importar', () => {
+    const csv = serializeTemplatesToCsv([
+      { name: 'Saudação', content: '  Olá  ', category: 'geral', tags: '', status: 'draft' },
+    ]);
+    const r = parseTemplateFile(csv, 'csv', NO_CONFLICTS);
+    expect(r.rows[0].raw.content).toBe('  Olá  ');
+  });
+
+  it('nome existente com espaço ao redor É reconhecido como conflito', () => {
+    // O conjunto de nomes existentes do diálogo normaliza igual ao parser; aqui o
+    // teste cobre o lado do parser, que é quem decide `isConflict`.
+    const r = parseTemplateFile('[{"name":"Oferta","content":"Promo"}]', 'json', new Set([' Oferta '.trim()]));
+    expect(r.rows[0].isConflict).toBe(true);
+  });
+});

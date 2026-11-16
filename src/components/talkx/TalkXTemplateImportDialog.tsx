@@ -41,7 +41,15 @@ export function TalkXTemplateImportDialog({ existingTemplates, onImport, onClose
   const [isImporting, setIsImporting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const existingNames = useMemo(() => new Set(existingTemplates.map((t) => t.name)), [existingTemplates]);
+  // `.trim()` nas DUAS pontas. O parser compara com `raw.name.trim()`; manter o
+  // nome existente cru fazia ` Oferta ` nao ser reconhecido como conflito ao
+  // importar `Oferta`, e a linha "sem conflito" recebe acao 'overwrite'
+  // automaticamente (ver `conflictFor` abaixo) — resultado: sobrescrevia o
+  // template existente em silencio, mesmo com "Pular todos" escolhido.
+  const existingNames = useMemo(
+    () => new Set(existingTemplates.map((t) => t.name.trim())),
+    [existingTemplates],
+  );
 
   const processFile = useCallback((file: File) => {
     setFatalError(null);
