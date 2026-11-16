@@ -9084,7 +9084,7 @@
     "src/components/talkx/useCampaignEditor.ts",
     "src/hooks/integrations/useTalkXCampaignSummary.ts"
    ],
-   "coberto_por_testes": 29
+   "coberto_por_testes": 30
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXServerResumePrecheck.ts",

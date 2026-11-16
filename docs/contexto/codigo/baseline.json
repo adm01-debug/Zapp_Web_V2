@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "67b0d59c1f51d9e0950c6e20d26bed77328ed16d",
+  "commit": "3ac7e13be6ade34b888fb6c2dd9f997283b7435e",
   "branch": "main",
-  "data_commit": "2026-11-16T16:44:11Z",
+  "data_commit": "2026-11-16T17:18:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ac7e13",
+    "data": "2026-11-16",
+    "assunto": "test(resgate): cinco suites de outras branches que nunca entraram na main (#3176)"
+   },
    {
     "sha": "67b0d59",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "ed33eca",
     "data": "2026-11-15",
     "assunto": "fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)"
-   },
-   {
-    "sha": "0665877",
-    "data": "2026-11-15",
-    "assunto": "feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)"
    }
   ],
-  "arquivos_mudados_7d": 2910,
+  "arquivos_mudados_7d": 2915,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 320
+    "mudancas": 323
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
     "mudancas": 8
    },
@@ -280,6 +276,10 @@
    {
     "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10706,
-  "arquivos_codigo": 4980,
-  "linhas_codigo": 922799,
+  "arquivos_total": 10711,
+  "arquivos_codigo": 4985,
+  "linhas_codigo": 923199,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2722,
+  "testes": 2727,
   "workflows": 21,
   "scripts": 438,
   "docs_md": 1828
@@ -615,8 +615,8 @@
    "linhas": 48757
   },
   "scripts/db-audit": {
-   "arquivos": 88,
-   "linhas": 16514
+   "arquivos": 90,
+   "linhas": 16709
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -703,8 +703,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2248,
-   "linhas": 382062
+   "arquivos": 2251,
+   "linhas": 382267
   },
   "src/config": {
    "arquivos": 3,

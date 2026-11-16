@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "67b0d59c1f51d9e0950c6e20d26bed77328ed16d",
+  "sha": "3ac7e13be6ade34b888fb6c2dd9f997283b7435e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 17:12 UTC",
-  "files_total": 10548,
-  "code_files": 6320,
-  "code_lines": 1099600
+  "generated_at": "2026-11-16 17:20 UTC",
+  "files_total": 10553,
+  "code_files": 6325,
+  "code_lines": 1100000
  },
  "version": "1.3.2",
- "facts_hash": "ac0cf6af3bdc24af",
+ "facts_hash": "85f05a0c62969c23",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,10 +317,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2411,
+   ".tsx": 2414,
    ".ts": 1968,
    ".sql": 1366,
-   ".mjs": 449,
+   ".mjs": 451,
    ".py": 124,
    ".cjs": 19,
    ".js": 9,
@@ -66634,7 +66634,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2248,
+  "components_count": 2251,
   "hooks": [
    {
     "name": "useContacts",
@@ -69505,8 +69505,8 @@
   },
   {
    "module": "scripts",
-   "files": 479,
-   "lines": 99119,
+   "files": 481,
+   "lines": 99314,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69838,8 +69838,8 @@
   },
   {
    "module": "src/components",
-   "files": 2248,
-   "lines": 382062,
+   "files": 2251,
+   "lines": 382267,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -133624,6 +133624,46 @@
     "name": "controle: validação bem-sucedida continua saindo 0 com JSON e CSV"
    },
    {
+    "file": "scripts/db-audit/validate-runtime-proof.test.mjs",
+    "name": "GA04: contrato genérico — stdout é hash hex64 e nada mais"
+   },
+   {
+    "file": "scripts/db-audit/validate-runtime-proof.test.mjs",
+    "name": "GA04: contrato específico (20260830170000) — stdout é hash hex64 e nada mais"
+   },
+   {
+    "file": "scripts/db-audit/validate-runtime-proof.test.mjs",
+    "name": "GA04: hash em stdout é determinístico (mesmo runtime_sha256, arquivo e commit = mesmo hash)"
+   },
+   {
+    "file": "scripts/db-audit/validate-runtime-proof.test.mjs",
+    "name": "GA04: nenhuma mensagem diagnóstica vai para stdout (apenas para stderr)"
+   },
+   {
+    "file": "scripts/db-audit/verify-ledger-statements.test.mjs",
+    "name": "GA05: ledger com cabeçalho "
+   },
+   {
+    "file": "scripts/db-audit/verify-ledger-statements.test.mjs",
+    "name": "GA05: ledger sem cabeçalho passa normalmente"
+   },
+   {
+    "file": "scripts/db-audit/verify-ledger-statements.test.mjs",
+    "name": "GA05: arquivo diferente continua reprovando (statement com conteúdo errado)"
+   },
+   {
+    "file": "scripts/db-audit/verify-ledger-statements.test.mjs",
+    "name": "GA05: arquivo diferente continua reprovando (statements a mais no ledger)"
+   },
+   {
+    "file": "scripts/db-audit/verify-ledger-statements.test.mjs",
+    "name": "GA05: statements NULL no ledger reprovam"
+   },
+   {
+    "file": "scripts/db-audit/verify-ledger-statements.test.mjs",
+    "name": "GA05: ledger vazio reprovam"
+   },
+   {
     "file": "scripts/docs/publication.test.mjs",
     "name": "projecao publication: ${caso.name}"
    },
@@ -164560,6 +164600,66 @@
     "name": "erro na leitura dos KPIs mostra o estado de erro com "
    },
    {
+    "file": "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    "name": "X053 · ActiveCampaignIndicator"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    "name": "não renderiza nada quando não há campanhas ativas"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    "name": "não renderiza nada quando a lista está vazia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    "name": "mostra a campanha ativa mais recente (sending sobre paused)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    "name": "paused aparece com rótulo "
+   },
+   {
+    "file": "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    "name": "clique num item do menu chama onOpen com o id correto"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "X053 · ModuleBreadcrumb"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "renderiza a trilha com separadores"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "não renderiza quando vazia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "destaca o último item com font-medium"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "X053 · ModuleHeader"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "exibe título e trilha"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "não renderiza nav quando breadcrumb está ausente"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "trilha correta para wizard: Talk X › Campanhas › Nova campanha"
+   },
+   {
+    "file": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "name": "trilha correta para campanha com nome: Talk X › Campanhas › Black Friday"
+   },
+   {
     "file": "src/components/talkx/__tests__/RuleValueInput.test.tsx",
     "name": "TalkXSegments · campo de valor por tipo (X106)"
    },
@@ -166982,6 +167082,14 @@
    {
     "file": "src/components/talkx/__tests__/TalkXSegments.route.test.tsx",
     "name": "a biblioteca (tela 02) não mostra o cabeçalho nem as abas da tela 03"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSegments.selecaoFantasma.test.tsx",
+    "name": "TalkXSegments · seleção some junto com o segmento"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSegments.selecaoFantasma.test.tsx",
+    "name": "zera o rail quando o segmento selecionado sai da lista carregada"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSegments.sideList.test.tsx",
@@ -278507,6 +278615,35 @@
    "doc": "W28 (2026-10-01): extrai a validacao de proof do heredoc inline do db-migrate.yml. Lê RUNTIME_JSON, TARGET_VERSION, NEEDS_APPLY do env; saída: - stderr: descrição humana do hash de confirmação - stdout: o hash (CONFIRMATION_HASH) para o bash comparar com CONFIRM_RUNTIME_SHA256 Exit != 0 se o proof f …",
    "uses_service_role": true
   },
+  "scripts/db-audit/validate-runtime-proof.test.mjs": {
+   "path": "scripts/db-audit/validate-runtime-proof.test.mjs",
+   "lines": 119,
+   "is_test": true,
+   "params": [
+    {
+     "name": "RUNTIME_SHA256",
+     "value": "'a'"
+    },
+    {
+     "name": "GITHUB_SHA",
+     "value": "'b'"
+    },
+    {
+     "name": "STRUCTURE_SHA256",
+     "value": "'c'"
+    }
+   ],
+   "rule_comments": [
+    "stdout deve conter APENAS o hash — sem \"OK:\", \"Contrato\", \"confirm_runtime_sha256=\" etc."
+   ],
+   "doc": "!/usr/bin/env node GA04: verifica que validate-runtime-proof.mjs emite o hash confirm_runtime_sha256 em stdout (^[a-f0-9]{64}\\n$) e nada mais — mensagens de diagnóstico ficam em stderr. Também cobre run-runtime-contract.mjs: stdout é exclusivamente o JSON de prova.",
+   "tests": [
+    "GA04: contrato genérico — stdout é hash hex64 e nada mais",
+    "GA04: contrato específico (20260830170000) — stdout é hash hex64 e nada mais",
+    "GA04: hash em stdout é determinístico (mesmo runtime_sha256, arquivo e commit = mesmo hash)",
+    "GA04: nenhuma mensagem diagnóstica vai para stdout (apenas para stderr)"
+   ]
+  },
   "scripts/db-audit/validate-talkx-runtime.mjs": {
    "path": "scripts/db-audit/validate-talkx-runtime.mjs",
    "lines": 40,
@@ -278534,6 +278671,20 @@
     "ledger\" do db-migrate.yml provava apenas `count(*) = 1`. Essa prova aceita uma"
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/db-audit/verify-ledger-statements.test.mjs": {
+   "path": "scripts/db-audit/verify-ledger-statements.test.mjs",
+   "lines": 76,
+   "is_test": true,
+   "doc": "GA05: verifica que avaliarStatementsDoLedger normaliza ambos os lados com flatMap(splitStatements) — o CLI pode gravar o cabeçalho \"-- <slug>\" como parte do primeiro statement do ledger (run 37355980323). Sem normalização, o cabeçalho faz o statement diferir do arquivo e o apply é recusado. Fixture …",
+   "tests": [
+    "GA05: ledger com cabeçalho ",
+    "GA05: ledger sem cabeçalho passa normalmente",
+    "GA05: arquivo diferente continua reprovando (statement com conteúdo errado)",
+    "GA05: arquivo diferente continua reprovando (statements a mais no ledger)",
+    "GA05: statements NULL no ledger reprovam",
+    "GA05: ledger vazio reprovam"
+   ]
   },
   "scripts/db-audit/contracts/20260830170000.sql": {
    "path": "scripts/db-audit/contracts/20260830170000.sql",
@@ -317905,6 +318056,35 @@
     "erro na leitura dos KPIs mostra o estado de erro com "
    ]
   },
+  "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx": {
+   "path": "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "X053 · ActiveCampaignIndicator",
+    "não renderiza nada quando não há campanhas ativas",
+    "não renderiza nada quando a lista está vazia",
+    "mostra a campanha ativa mais recente (sending sobre paused)",
+    "paused aparece com rótulo ",
+    "clique num item do menu chama onOpen com o id correto"
+   ]
+  },
+  "src/components/talkx/__tests__/ModuleHeader.test.tsx": {
+   "path": "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+   "lines": 65,
+   "is_test": true,
+   "tests": [
+    "X053 · ModuleBreadcrumb",
+    "renderiza a trilha com separadores",
+    "não renderiza quando vazia",
+    "destaca o último item com font-medium",
+    "X053 · ModuleHeader",
+    "exibe título e trilha",
+    "não renderiza nav quando breadcrumb está ausente",
+    "trilha correta para wizard: Talk X › Campanhas › Nova campanha",
+    "trilha correta para campanha com nome: Talk X › Campanhas › Black Friday"
+   ]
+  },
   "src/components/talkx/__tests__/RuleValueInput.test.tsx": {
    "path": "src/components/talkx/__tests__/RuleValueInput.test.tsx",
    "lines": 337,
@@ -319271,6 +319451,18 @@
     "construtor traz o cabeçalho próprio da tela 03: título, subtítulo e o ↻ que refaz lista e estimativa",
     "as abas superiores trazem as cinco abas do mock, com Segmentos ativa e as demais ainda sem conteúdo",
     "a biblioteca (tela 02) não mostra o cabeçalho nem as abas da tela 03"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXSegments.selecaoFantasma.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXSegments.selecaoFantasma.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "rule_comments": [
+    "o rail não pode continuar mostrando o \"segmento fantasma\"."
+   ],
+   "tests": [
+    "TalkXSegments · seleção some junto com o segmento",
+    "zera o rail quando o segmento selecionado sai da lista carregada"
    ]
   },
   "src/components/talkx/__tests__/TalkXSegments.sideList.test.tsx": {
@@ -400062,10 +400254,23 @@
   }
  },
  "git": {
-  "sha": "67b0d59c1f51d9e0950c6e20d26bed77328ed16d",
+  "sha": "3ac7e13be6ade34b888fb6c2dd9f997283b7435e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3ac7e13",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "test(resgate): cinco suites de outras branches que nunca entraram na main (#3176)",
+    "files": [
+     "scripts/db-audit/validate-runtime-proof.test.mjs",
+     "scripts/db-audit/verify-ledger-statements.test.mjs",
+     "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+     "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+     "src/components/talkx/__tests__/TalkXSegments.selecaoFantasma.test.tsx"
+    ]
+   },
    {
     "sha": "67b0d59",
     "date": "2026-11-16",
@@ -402460,16 +402665,6 @@
      "src/assets/hero-worldmap.webp",
      "src/pages/Auth.tsx"
     ]
-   },
-   {
-    "sha": "143f44a",
-    "date": "2026-11-15",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#3136)",
-    "files": [
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -402492,6 +402687,26 @@
    [
     "src/components/inbox/chat/ChatInputArea.tsx",
     2
+   ],
+   [
+    "scripts/db-audit/validate-runtime-proof.test.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/verify-ledger-statements.test.mjs",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    1
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXSegments.selecaoFantasma.test.tsx",
+    1
    ],
    [
     "analise-prs/INVENTARIO-RESGATE-FINAL-261116.md",
@@ -402531,26 +402746,6 @@
    ],
    [
     "docs/_arquivo/auditoria-supabase-261022/inventario/05_buckets.md",
-    1
-   ],
-   [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/06_crons.md",
-    1
-   ],
-   [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/07_auth.md",
-    1
-   ],
-   [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/08_edge_functions.md",
-    1
-   ],
-   [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/crons-detalhado.md",
-    1
-   ],
-   [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/drift-types-schema.md",
     1
    ]
   ]
