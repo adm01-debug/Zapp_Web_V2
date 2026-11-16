@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5a814ce9062ab47eeaf387ed28db2d3650ecf6db",
+  "commit": "1547f03d421d4019b53f542938bfc9c4049bc5f9",
   "branch": "main",
-  "data_commit": "2026-11-16T14:11:43Z",
+  "data_commit": "2026-11-16T15:05:41Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "1547f03",
+    "data": "2026-11-16",
+    "assunto": "feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)"
+   },
    {
     "sha": "5a814ce",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "143f44a",
     "data": "2026-11-15",
     "assunto": "chore(db): sincronizar artefatos derivados do banco (#3136)"
-   },
-   {
-    "sha": "2cf0153",
-    "data": "2026-11-15",
-    "assunto": "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)"
    }
   ],
-  "arquivos_mudados_7d": 2833,
+  "arquivos_mudados_7d": 2834,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -214,6 +214,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 12
    },
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 11
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10622,
+  "arquivos_total": 10626,
   "arquivos_codigo": 4980,
   "linhas_codigo": 922729,
   "rotas": 18,
@@ -326,11 +326,11 @@
   "hooks": 503,
   "edge_functions": 92,
   "tabelas": 219,
-  "migrations": 1137,
+  "migrations": 1139,
   "cron_jobs": 27,
   "testes": 2722,
   "workflows": 21,
-  "scripts": 436,
+  "scripts": 438,
   "docs_md": 1788
  },
  "por_pasta": {

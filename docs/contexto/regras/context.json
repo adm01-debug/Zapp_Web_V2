@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5a814ce9062ab47eeaf387ed28db2d3650ecf6db",
+  "sha": "1547f03d421d4019b53f542938bfc9c4049bc5f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 14:28 UTC",
-  "files_total": 10464,
-  "code_files": 6291,
-  "code_lines": 1097183
+  "generated_at": "2026-11-16 15:07 UTC",
+  "files_total": 10468,
+  "code_files": 6293,
+  "code_lines": 1097417
  },
  "version": "1.3.2",
- "facts_hash": "aedde4b44cd9b224",
+ "facts_hash": "28413d2c81da05a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -319,7 +319,7 @@
   "languages": {
    ".tsx": 2411,
    ".ts": 1968,
-   ".sql": 1337,
+   ".sql": 1339,
    ".mjs": 449,
    ".py": 124,
    ".cjs": 19,
@@ -23662,16 +23662,6 @@
     "src": "supabase/migrations/20261107123000_finalize_goal_notification_and_reaction_backup_policies.sql"
    },
    {
-    "name": "copilot_help_requests_select",
-    "table": "copilot_help_requests",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "seller_id = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
     "name": "copilot_help_requests_insert",
     "table": "copilot_help_requests",
     "cmd": "INSERT",
@@ -23752,36 +23742,6 @@
     "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
    },
    {
-    "name": "copilot_conversation_scores_insert",
-    "table": "copilot_conversation_scores",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "scored_by = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
-    "name": "copilot_conversation_scores_update",
-    "table": "copilot_conversation_scores",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "scored_by = auth.uid()",
-    "check": "scored_by = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
-    "name": "copilot_learning_moments_insert",
-    "table": "copilot_learning_moments",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "tagged_by = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
     "name": "copilot_objection_catalog_insert",
     "table": "copilot_objection_catalog",
     "cmd": "INSERT",
@@ -23820,26 +23780,6 @@
     "using": "EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = current_profile_id() AND p.department_id = department_audit_logs.department_id AND p.role = ANY (ARRAY['admin'::text, 'supervisor'::text]) )",
     "check": "",
     "src": "supabase/migrations/20261107143000_reconciliar_rls_department_policies.sql"
-   },
-   {
-    "name": "copilot_conversation_scores_select",
-    "table": "copilot_conversation_scores",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "scored_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM copilot_sessions WHERE profile_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261107163000_fix_copilot_rls_wrong_join_column.sql"
-   },
-   {
-    "name": "copilot_learning_moments_select",
-    "table": "copilot_learning_moments",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "tagged_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM copilot_sessions WHERE profile_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261107163000_fix_copilot_rls_wrong_join_column.sql"
    },
    {
     "name": "message_reactions_insert_policy",
@@ -24140,6 +24080,66 @@
     "using": "public.is_admin(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261114121000_department_invites_restringe_select.sql"
+   },
+   {
+    "name": "copilot_help_requests_select",
+    "table": "copilot_help_requests",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_conversation_scores_select",
+    "table": "copilot_conversation_scores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "scored_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_conversation_scores_insert",
+    "table": "copilot_conversation_scores",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "scored_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_conversation_scores_update",
+    "table": "copilot_conversation_scores",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "scored_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_learning_moments_select",
+    "table": "copilot_learning_moments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tagged_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_learning_moments_insert",
+    "table": "copilot_learning_moments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "tagged_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -34476,6 +34476,28 @@
      "v_user_id"
     ]
    },
+   "commit_copilot_tick": {
+    "args": "p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb DEFAULT '[]'::jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE colunas_permitidas text[] := ARRAY[ 'state_version', 'last_tick_at', 'last_processed_message_at', 'sale_stage', 'temperature', 'intent', 'sentiment', 'comm_style', 'occasion', 'decision_role', 'stakeholders', 'brinde_budget', 'brinde_responsible', 'brinde_intention', 'brinde_quantity', 'brinde_deadline', 'brinde_delivery', 'brinde_meter', 'brinde_evidence' ]; desconhecidas text; linha public.copilot_sessions; gravou uuid; n_insights integer := 0; BEGIN IF p_patch IS NULL OR jsonb_typeof(p_patch) <> 'object' THEN RAISE EXCEPTION 'commit_copilot_tick: p_patch tem de ser um objeto jsonb'; END IF; SELECT string_agg(chave, ', ' ORDER BY chave) INTO desconhecidas FROM jsonb_object_keys(p_p …",
+    "raises": [
+     "commit_copilot_tick: p_patch tem de ser um objeto jsonb",
+     "commit_copilot_tick: campo nao permitido no patch: %"
+    ],
+    "tables": [
+     "copilot_insights",
+     "copilot_sessions",
+     "desconhecidas",
+     "gravou",
+     "jsonb_object_keys",
+     "jsonb_populate_recordset",
+     "linha"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -43646,6 +43668,8 @@
    "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql",
    "supabase/migrations/20261115010000_copilot_live_motor.sql",
    "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+   "supabase/migrations/20261115030000_commit_copilot_tick.sql",
+   "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -57322,6 +57346,22 @@
     "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "commit_copilot_tick",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "commit_copilot_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -62593,6 +62633,16 @@
     "function": "multiplix_confirm_dispatch",
     "msg": "multiplix_confirm_connection_unavailable",
     "src": "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql"
+   },
+   {
+    "function": "commit_copilot_tick",
+    "msg": "commit_copilot_tick: p_patch tem de ser um objeto jsonb",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
+   },
+   {
+    "function": "commit_copilot_tick",
+    "msg": "commit_copilot_tick: campo nao permitido no patch: %",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
    },
    {
     "function": "espera_contem",
@@ -71268,8 +71318,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1137,
-   "lines": 113041,
+   "files": 1139,
+   "lines": 113275,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -225100,16 +225150,6 @@
     "src": "supabase/migrations/20261107123000_finalize_goal_notification_and_reaction_backup_policies.sql"
    },
    {
-    "name": "copilot_help_requests_select",
-    "table": "copilot_help_requests",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "seller_id = auth.uid()",
-    "check": "",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
     "name": "copilot_help_requests_insert",
     "table": "copilot_help_requests",
     "cmd": "INSERT",
@@ -225190,36 +225230,6 @@
     "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
    },
    {
-    "name": "copilot_conversation_scores_insert",
-    "table": "copilot_conversation_scores",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "scored_by = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
-    "name": "copilot_conversation_scores_update",
-    "table": "copilot_conversation_scores",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "scored_by = auth.uid()",
-    "check": "scored_by = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
-    "name": "copilot_learning_moments_insert",
-    "table": "copilot_learning_moments",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "tagged_by = auth.uid()",
-    "src": "supabase/migrations/20261107133000_fix_copilot_rls_open_policies.sql"
-   },
-   {
     "name": "copilot_objection_catalog_insert",
     "table": "copilot_objection_catalog",
     "cmd": "INSERT",
@@ -225258,26 +225268,6 @@
     "using": "EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = current_profile_id() AND p.department_id = department_audit_logs.department_id AND p.role = ANY (ARRAY['admin'::text, 'supervisor'::text]) )",
     "check": "",
     "src": "supabase/migrations/20261107143000_reconciliar_rls_department_policies.sql"
-   },
-   {
-    "name": "copilot_conversation_scores_select",
-    "table": "copilot_conversation_scores",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "scored_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM copilot_sessions WHERE profile_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261107163000_fix_copilot_rls_wrong_join_column.sql"
-   },
-   {
-    "name": "copilot_learning_moments_select",
-    "table": "copilot_learning_moments",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "tagged_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM copilot_sessions WHERE profile_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261107163000_fix_copilot_rls_wrong_join_column.sql"
    },
    {
     "name": "message_reactions_insert_policy",
@@ -225578,6 +225568,66 @@
     "using": "public.is_admin(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261114121000_department_invites_restringe_select.sql"
+   },
+   {
+    "name": "copilot_help_requests_select",
+    "table": "copilot_help_requests",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_conversation_scores_select",
+    "table": "copilot_conversation_scores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "scored_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_conversation_scores_insert",
+    "table": "copilot_conversation_scores",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "scored_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_conversation_scores_update",
+    "table": "copilot_conversation_scores",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "scored_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_learning_moments_select",
+    "table": "copilot_learning_moments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tagged_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "copilot_learning_moments_insert",
+    "table": "copilot_learning_moments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "tagged_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -235914,6 +235964,28 @@
      "v_user_id"
     ]
    },
+   "commit_copilot_tick": {
+    "args": "p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb DEFAULT '[]'::jsonb",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE colunas_permitidas text[] := ARRAY[ 'state_version', 'last_tick_at', 'last_processed_message_at', 'sale_stage', 'temperature', 'intent', 'sentiment', 'comm_style', 'occasion', 'decision_role', 'stakeholders', 'brinde_budget', 'brinde_responsible', 'brinde_intention', 'brinde_quantity', 'brinde_deadline', 'brinde_delivery', 'brinde_meter', 'brinde_evidence' ]; desconhecidas text; linha public.copilot_sessions; gravou uuid; n_insights integer := 0; BEGIN IF p_patch IS NULL OR jsonb_typeof(p_patch) <> 'object' THEN RAISE EXCEPTION 'commit_copilot_tick: p_patch tem de ser um objeto jsonb'; END IF; SELECT string_agg(chave, ', ' ORDER BY chave) INTO desconhecidas FROM jsonb_object_keys(p_p …",
+    "raises": [
+     "commit_copilot_tick: p_patch tem de ser um objeto jsonb",
+     "commit_copilot_tick: campo nao permitido no patch: %"
+    ],
+    "tables": [
+     "copilot_insights",
+     "copilot_sessions",
+     "desconhecidas",
+     "gravou",
+     "jsonb_object_keys",
+     "jsonb_populate_recordset",
+     "linha"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -241515,6 +241587,16 @@
     "src": "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql"
    },
    {
+    "function": "commit_copilot_tick",
+    "msg": "commit_copilot_tick: p_patch tem de ser um objeto jsonb",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
+   },
+   {
+    "function": "commit_copilot_tick",
+    "msg": "commit_copilot_tick: campo nao permitido no patch: %",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
+   },
+   {
     "function": "espera_contem",
     "msg": "LA FALHOU [%]: \"%\" nao contem \"%\"",
     "src": "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -246677,13 +246759,13 @@
    "copilot_conversation_scores": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: scored_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM copilot_sessions WHERE profile_id = auth.uid())"
+     "authenticated: scored_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid"
     ],
     "INSERT": [
-     "authenticated: scored_by = auth.uid()"
+     "authenticated: scored_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())"
     ],
     "UPDATE": [
-     "authenticated: scored_by = auth.uid()"
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
     ],
     "DELETE": []
    },
@@ -246701,7 +246783,7 @@
    "copilot_help_requests": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: seller_id = auth.uid()"
+     "authenticated: seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())"
     ],
     "INSERT": [
      "authenticated: seller_id = auth.uid()"
@@ -246731,10 +246813,10 @@
    "copilot_learning_moments": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: tagged_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM copilot_sessions WHERE profile_id = auth.uid())"
+     "authenticated: tagged_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid"
     ],
     "INSERT": [
-     "authenticated: tagged_by = auth.uid()"
+     "authenticated: tagged_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -249587,6 +249669,8 @@
    "supabase/migrations/20261114130000_multiplix_start_exige_confirmacao.sql",
    "supabase/migrations/20261114173000_fix_merge_brinde_state_execute_grant.sql",
    "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
+   "supabase/migrations/20261115030000_commit_copilot_tick.sql",
+   "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -263469,6 +263553,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "commit_copilot_tick",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "commit_copilot_tick",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
    },
    {
     "kind": "grant",
@@ -395640,6 +395740,16 @@
    "lines": 233,
    "uses_service_role": true
   },
+  "supabase/migrations/20261115030000_commit_copilot_tick.sql": {
+   "path": "supabase/migrations/20261115030000_commit_copilot_tick.sql",
+   "lines": 141,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261115040000_copilot_rls_supervisor.sql": {
+   "path": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
+   "lines": 93,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -399530,10 +399640,23 @@
   }
  },
  "git": {
-  "sha": "5a814ce9062ab47eeaf387ed28db2d3650ecf6db",
+  "sha": "1547f03d421d4019b53f542938bfc9c4049bc5f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1547f03",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/db-audit/commit-copilot-tick.test.sh",
+     "scripts/db-audit/copilot-rls-supervisor.test.sh",
+     "supabase/migrations/20261115030000_commit_copilot_tick.sql",
+     "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+    ]
+   },
    {
     "sha": "5a814ce",
     "date": "2026-11-16",
@@ -401901,15 +402024,6 @@
      "src/components/dashboard/goals/GoalsTable.tsx",
      "src/hooks/analytics/useGoalsDashboard.ts"
     ]
-   },
-   {
-    "sha": "cf93115",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)",
-    "files": [
-     "scripts/ci/eslint-baseline.json"
-    ]
    }
   ],
   "hot_files": [
@@ -401962,6 +402076,26 @@
     2
    ],
    [
+    ".github/workflows/db-guard.yml",
+    1
+   ],
+   [
+    "scripts/db-audit/commit-copilot-tick.test.sh",
+    1
+   ],
+   [
+    "scripts/db-audit/copilot-rls-supervisor.test.sh",
+    1
+   ],
+   [
+    "supabase/migrations/20261115030000_commit_copilot_tick.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
+    1
+   ],
+   [
     "analise-prs/INVENTARIO-RESGATE-261116.md",
     1
    ],
@@ -401971,26 +402105,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    ".github/workflows/e2e-talkx.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/talkx-status-regen.yml",
-    1
-   ],
-   [
-    ".github/workflows/types-sync.yml",
-    1
-   ],
-   [
-    "analise-prs/RELATORIO-VARREDURA-261116.md",
     1
    ]
   ]

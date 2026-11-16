@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a814ce906` · branch `main` · 2026-11-16 14:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1547f03d42` · branch `main` · 2026-11-16 15:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1201,7 +1201,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `talkx_audience_query` | invalid_talkx_audience_rule_value | `supabase/migrations/20261003232707_talkx_lgpd_consentimento_expurgo.sql` |
 | `talkx_audience_query` | invalid_talkx_audience_rule_value | `supabase/migrations/20261003232707_talkx_lgpd_consentimento_expurgo.sql` |
 | `talkx_audience_query` | invalid_talkx_audience_rule_value | `supabase/migrations/20261003232707_talkx_lgpd_consentimento_expurgo.sql` |
-| … +697 linhas — lista completa em `context.json` | | |
+| … +699 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 

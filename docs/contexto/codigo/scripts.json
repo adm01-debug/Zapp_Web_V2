@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 436,
+ "total": 438,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -907,6 +907,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/commit-copilot-tick.test.sh",
+   "descricao": "Contrato de public.commit_copilot_tick: fechar um tick do Copiloto é atômico. Migration objeto deste teste:",
+   "linhas": 203,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/confirm-hash.mjs",
    "descricao": "E64 (auditoria de GitHub Actions, 2026-10-01) -- defeito F-11, ja documentado: \"confirm_runtime_sha256 nao amarra o arquivo\" (PLANO_..._2026-09-27.md:196 e",
    "linhas": 65,
@@ -1113,6 +1124,17 @@
    "arquivo": "scripts/db-audit/conversation-tasks-events-insert-authorization.test.sh",
    "descricao": "Contrato de autorizacao dos INSERTs de conversation_tasks e conversation_events (auditoria docs/audits/SEGURANCA_RLS_CONTATOS_MENSAGENS_2026-10-07.md: SEC-...-06 e -09).",
    "linhas": 278,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/copilot-rls-supervisor.test.sh",
+   "descricao": "Contrato de RLS das 3 tabelas de SUPERVISOR do Copiloto (Fase 13). Migration do estado de autoria (o que está em produção hoje):",
+   "linhas": 234,
    "env": [],
    "npm_scripts": [],
    "workflows": [

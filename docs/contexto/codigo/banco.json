@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1137,
+ "migrations": 1139,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -190,6 +190,7 @@
   "clear_qr_on_connect",
   "close_conversation_atomic",
   "close_stale_calls",
+  "commit_copilot_tick",
   "complete_multiplix_dispatch_if_drained",
   "complete_multiplix_dispatch_if_items_drained",
   "complete_multiplix_item",
