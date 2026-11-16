@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75fbec3bad8785d6b239bf73adb7ec5a139fbb44",
+  "commit": "5a814ce9062ab47eeaf387ed28db2d3650ecf6db",
   "branch": "main",
-  "data_commit": "2026-11-16T13:54:22Z",
+  "data_commit": "2026-11-16T14:11:43Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5a814ce",
+    "data": "2026-11-16",
+    "assunto": "docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)"
+   },
    {
     "sha": "75fbec3",
     "data": "2026-11-16",
@@ -126,11 +131,6 @@
     "sha": "2cf0153",
     "data": "2026-11-15",
     "assunto": "chore(pacote 8): resgate de 5 frentes + 2 defeitos reais fechados antes do merge (#3135)"
-   },
-   {
-    "sha": "1d47028",
-    "data": "2026-11-15",
-    "assunto": "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)"
    }
   ],
   "arquivos_mudados_7d": 2833,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 321
+    "mudancas": 320
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10621,
+  "arquivos_total": 10622,
   "arquivos_codigo": 4980,
   "linhas_codigo": 922729,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2722,
   "workflows": 21,
   "scripts": 436,
-  "docs_md": 1787
+  "docs_md": 1788
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
