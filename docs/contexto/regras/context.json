@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "725dab405d781ab16324688664249e55a7ea0ffd",
+  "sha": "970c615f0eed4938e9fac80876f43a0ad364acca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 00:57 UTC",
+  "generated_at": "2026-11-16 01:10 UTC",
   "files_total": 8833,
   "code_files": 6277,
-  "code_lines": 1095760
+  "code_lines": 1095771
  },
  "version": "1.3.2",
- "facts_hash": "f3bb1e649eda5428",
+ "facts_hash": "462014abf429e8e9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71233,7 +71233,7 @@
   {
    "module": "supabase/migrations",
    "files": 1137,
-   "lines": 113030,
+   "lines": 113041,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -394491,7 +394491,7 @@
   },
   "supabase/migrations/20261107121000_message_reactions_one_per_agent.sql": {
    "path": "supabase/migrations/20261107121000_message_reactions_one_per_agent.sql",
-   "lines": 37
+   "lines": 48
   },
   "supabase/migrations/20261107122000_contacts_phone_search_digits.sql": {
    "path": "supabase/migrations/20261107122000_contacts_phone_search_digits.sql",
@@ -398610,10 +398610,20 @@
   }
  },
  "git": {
-  "sha": "725dab405d781ab16324688664249e55a7ea0ffd",
+  "sha": "970c615f0eed4938e9fac80876f43a0ad364acca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "970c615",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)",
+    "files": [
+     "scripts/db-audit/migration-evidence.json",
+     "supabase/migrations/20261107121000_message_reactions_one_per_agent.sql"
+    ]
+   },
    {
     "sha": "725dab4",
     "date": "2026-11-15",
@@ -399458,17 +399468,6 @@
     "files": [
      ".github/workflows/contexto.yml"
     ]
-   },
-   {
-    "sha": "6423dc2",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(talkx): voltar da campanha preserva o rascunho novo e a edição em andamento (#3087)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXView.tsx",
-     "src/components/talkx/__tests__/TalkXView.route.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -399479,10 +399478,6 @@
    [
     "PENDENCIAS.md",
     4
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    3
    ],
    [
     "supabase/functions/multiplix-send/index.test.ts",
@@ -399499,6 +399494,10 @@
    [
     ".github/workflows/db-guard.yml",
     3
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    2
    ],
    [
     "supabase/functions/_shared/ai-feature-flags.ts",

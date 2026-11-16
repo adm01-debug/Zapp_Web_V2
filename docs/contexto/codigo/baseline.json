@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "725dab405d781ab16324688664249e55a7ea0ffd",
+  "commit": "970c615f0eed4938e9fac80876f43a0ad364acca",
   "branch": "main",
-  "data_commit": "2026-11-15T21:55:56-03:00",
+  "data_commit": "2026-11-15T22:09:15-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "970c615",
+    "data": "2026-11-15",
+    "assunto": "Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)"
+   },
    {
     "sha": "725dab4",
     "data": "2026-11-15",
@@ -126,11 +131,6 @@
     "sha": "cf93115",
     "data": "2026-11-14",
     "assunto": "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)"
-   },
-   {
-    "sha": "b24e315",
-    "data": "2026-11-14",
-    "assunto": "chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)"
    }
   ],
   "arquivos_mudados_7d": 1220,
@@ -262,6 +262,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "scripts/db-audit/migration-evidence.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "scripts/e2e-isolated/README.md",
     "mudancas": 9
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-evidence.json",
     "mudancas": 8
    },
    {

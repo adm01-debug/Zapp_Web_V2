@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `725dab405d781ab16324688664249e55a7ea0ffd` (2026-11-15T21:55:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `970c615f0eed4938e9fac80876f43a0ad364acca` (2026-11-15T22:09:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -393,7 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 61614 nós · 125743 arestas · 4452 comunidades · grafo do commit `725dab40`
+- 61614 nós · 125743 arestas · 4452 comunidades · grafo do commit `970c615f`
 - comunidades maiores: lucide-react (851), react (809), vitest (747), utils.ts (664), tooltip.tsx (600), ref_node_assert (500), ref_node_fs (498), catalogShared.tsx (495), cn (491), DashboardView.tsx (484), @tanstack/react-query (484), lazyViews.ts (440)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `970c615` Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)
 - 2026-11-15 `725dab4` Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)
 - 2026-11-15 `fd2a19f` fix(talkx): negacao do banco deixa de virar erro generico com "tentar de novo" (#3154)
 - 2026-11-15 `8e6d019` feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-15 `ed33eca` fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)
 - 2026-11-15 `0665877` feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)
 - 2026-11-15 `355bbfe` docs(resgate): dossiê provado de cada uma das 329 branches e PRs fechadas (#3141)
-- 2026-11-15 `7990b69` fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

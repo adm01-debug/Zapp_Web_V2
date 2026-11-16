@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)",
    "Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)",
    "fix(talkx): negacao do banco deixa de virar erro generico com \"tentar de novo\" (#3154)",
    "feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)",
-   "fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)",
-   "docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)"
+   "fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
