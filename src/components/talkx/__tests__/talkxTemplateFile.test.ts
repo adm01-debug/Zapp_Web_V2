@@ -369,3 +369,26 @@ describe('X093 · tags com virgula sobrevivem a ida e volta', () => {
     expect(desserializarTags(r.rows[0].raw.tags)).toEqual(['black, friday', 'natal']);
   });
 });
+
+/**
+ * Rodada 7: aspas abertas no fim do arquivo. O tokenizador fechava o registro
+ * e aceitava o conteúdo, então um CSV truncado virava UM template cuja mensagem
+ * engolia os registros seguintes — e "Sobrescrever" salvava isso no lugar do
+ * template existente.
+ */
+describe('X093 · CSV mal formado e recusado, nao aceito pela metade', () => {
+  it('campo entre aspas sem fechar recusa o arquivo', () => {
+    const r = parseTemplateFile('name;content\nOferta;"Olá\nOutra;Mensagem', 'csv', NO_CONFLICTS);
+    expect(r.fatalError).toBeTruthy();
+    expect(r.fatalError).toMatch(/aspas/i);
+    expect(r.rows).toHaveLength(0);
+  });
+
+  it('aspas fechadas corretamente continuam valendo, com quebra de linha dentro', () => {
+    const r = parseTemplateFile('name;content\nOferta;"Olá\nTudo bem?"\nOutra;Mensagem', 'csv', NO_CONFLICTS);
+    expect(r.fatalError).toBeUndefined();
+    expect(r.rows).toHaveLength(2);
+    expect(r.rows[0].raw.content).toBe('Olá\nTudo bem?');
+    expect(r.rows[1].raw.name).toBe('Outra');
+  });
+});

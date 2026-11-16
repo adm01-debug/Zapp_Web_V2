@@ -110,7 +110,7 @@ function desprotegerFormula(v: string): string {
  * e, pior, a primeira parte passava a validacao e era salva assim, com o resto
  * virando um registro invalido. O estado de aspas tem de atravessar o `\n`.
  */
-function parseCsvRecords(text: string): string[][] {
+function parseCsvRecords(text: string): { records: string[][]; aspasAbertas: boolean } {
   const records: string[][] = [];
   let record: string[] = [];
   let cell = '';
@@ -146,7 +146,11 @@ function parseCsvRecords(text: string): string[][] {
     cell += ch;
   }
   if (cell !== '' || inQ || viuCelula || record.length > 0) fecharRegistro();
-  return records;
+  // Aspas abertas no fim do arquivo significa arquivo truncado ou mal formado.
+  // Antes isso era aceito em silencio: `Oferta;"Ola\nOutra;Mensagem` virava UM
+  // template cujo conteudo engolia os registros seguintes, e sobrescrever salvava
+  // esse conteudo corrompido no lugar do template existente.
+  return { records, aspasAbertas: inQ };
 }
 
 
@@ -233,7 +237,10 @@ export function parseTemplateFile(
     });
   } else {
     // CSV
-    const records = parseCsvRecords(clean);
+    const { records, aspasAbertas } = parseCsvRecords(clean);
+    if (aspasAbertas) {
+      return { rows: [], fatalError: 'CSV mal formado: há um campo entre aspas que não foi fechado. O arquivo pode estar truncado.', truncated: false };
+    }
     if (records.length < 2) {
       return { rows: [], fatalError: 'CSV vazio ou sem cabeçalho.', truncated: false };
     }
