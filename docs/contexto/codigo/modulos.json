@@ -7012,9 +7012,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 100,
-   "testes": 157,
-   "linhas": 24233,
+   "arquivos": 102,
+   "testes": 162,
+   "linhas": 25177,
    "itens_menu": [
     "Campanhas"
    ],
@@ -7023,7 +7023,7 @@
     "talkx-kit"
    ],
    "rotas_http": [],
-   "componentes": 63,
+   "componentes": 64,
    "hooks_locais": [
     "useActiveDepartments",
     "useAnimationFrame",

@@ -6571,18 +6571,26 @@
    "src/hooks/integrations/useTalkXTemplates.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/talkx/TalkXTemplateImportDialog.tsx": [
+   "src/components/talkx/talkxTemplateFile.ts",
+   "src/hooks/integrations/useTalkXTemplates.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/talkx/TalkXTemplates.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/TalkXTemplateEditor.tsx",
+   "src/components/talkx/TalkXTemplateImportDialog.tsx",
    "src/components/talkx/kit/dialogPresets.ts",
    "src/components/talkx/kit/kpi.tsx",
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/kit/useFilterState.ts",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/talkxTemplateFile.ts",
    "src/components/talkx/talkxTemplateRoute.ts",
    "src/hooks/integrations/useTalkXTemplateStats.ts",
    "src/hooks/integrations/useTalkXTemplates.ts",
    "src/hooks/integrations/useTalkXTemplatesConversion.ts",
+   "src/hooks/system/useDownloadPermission.ts",
    "src/lib/utils.ts"
   ],
   "src/components/talkx/TalkXView.tsx": [
@@ -6861,6 +6869,9 @@
    "src/components/talkx/kit/rail.tsx",
    "src/components/talkx/kit/states.tsx",
    "src/components/talkx/kit/table.tsx"
+  ],
+  "src/components/talkx/talkxTemplateFile.ts": [
+   "src/components/talkx/kit/constants.ts"
   ],
   "src/components/talkx/talkxWizardRoute.ts": [
    "src/components/talkx/useCampaignEditor.ts"

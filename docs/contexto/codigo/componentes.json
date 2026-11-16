@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 917,
+ "total": 918,
  "orfaos": 50,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -11187,7 +11187,7 @@
     "TipCard"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 119,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
@@ -11657,7 +11657,7 @@
     "TalkXOverview"
    ],
    "export_default": null,
-   "linhas": 514,
+   "linhas": 632,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useCampaignRowActions",
@@ -11763,15 +11763,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/TalkXTemplateImportDialog.tsx",
+   "exports": [
+    "TalkXTemplateImportDialog"
+   ],
+   "export_default": null,
+   "linhas": 306,
+   "dominio": "components/talkx",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/TalkXTemplates.tsx",
    "exports": [
     "TalkXTemplates",
     "TemplateListItem"
    ],
    "export_default": null,
-   "linhas": 566,
+   "linhas": 676,
    "dominio": "components/talkx",
    "hooks_locais": [
+    "useDownloadPermission",
     "useTalkXFilterState",
     "useTalkXTemplateLibraryStats",
     "useTalkXTemplates"
@@ -11788,7 +11803,7 @@
     "TalkXView"
    ],
    "export_default": "TalkXView",
-   "linhas": 688,
+   "linhas": 692,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useGlobalKeyboard",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ac7e13be6` · branch `main` · 2026-11-16 17:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `051530bb74` · branch `main` · 2026-11-16 17:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `MediaType` (TS) | stickers \| audio_memes \| custom_emojis |  | `src/components/settings/media-library/useMediaLibrary.ts` |
 | `PRESET_FIXED_OVERRIDES` (TS) | 'gradient-success' |  | `src/components/settings/theme/presets.ts` |
 | `AudienceFilterKey` (TS) | contact_status \| company \| funnel_stage \| seller \| rfm \| location |  | `src/components/talkx/TalkXAudienceFilters.tsx` |
-| … +361 linhas — lista completa em `context.json` | | | |
+| … +362 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

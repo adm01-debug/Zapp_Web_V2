@@ -7,7 +7,7 @@
    "src/pages (18)"
   ],
   "componentes": [
-   "src/components (883)",
+   "src/components (884)",
    "src/pages (26)",
    "src/features (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2033)",
+   "co-localizado (__tests__) (2038)",
    "outro (236)",
    "co-localizado (*.test) (195)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 71,
  "extensao_componentes": [
-  ".tsx (917)"
+  ".tsx (918)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(talkx): importação de templates e ações em massa na visão geral (#3175)",
    "test(resgate): cinco suites de outras branches que nunca entraram na main (#3176)",
    "docs(resgate): veredito por branch das 293 branches remotas (#3178)",
    "docs(auditoria): resgata a auditoria Supabase de 22/10 da branch que nunca entrou (#3183)",
-   "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)",
-   "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)"
+   "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

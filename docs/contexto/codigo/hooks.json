@@ -8715,7 +8715,7 @@
     "src/lib/talkxCsv.ts",
     "src/lib/talkxReportPdf.ts"
    ],
-   "coberto_por_testes": 26
+   "coberto_por_testes": 28
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXAnalytics.ts",
@@ -9201,14 +9201,15 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXTemplateEditor.tsx",
+    "src/components/talkx/TalkXTemplateImportDialog.tsx",
     "src/components/talkx/TalkXTemplates.tsx",
     "src/components/talkx/TalkXView.tsx",
     "src/components/talkx/useCampaignEditor.ts"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXTemplatesConversion.ts",
@@ -10378,12 +10379,13 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/catalog/SendProductDialog.tsx",
     "src/components/inbox/ImagePreview.tsx",
     "src/components/inbox/MediaPreview.tsx",
     "src/components/inbox/tabs/FilesTab.tsx",
+    "src/components/talkx/TalkXTemplates.tsx",
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/hooks/integrations/useGmail.ts",
     "src/hooks/system/index.ts"

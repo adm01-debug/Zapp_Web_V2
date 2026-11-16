@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ac7e13be6ade34b888fb6c2dd9f997283b7435e",
+  "commit": "051530bb747bf8e79dcafe4499baa9dcba586c98",
   "branch": "main",
-  "data_commit": "2026-11-16T17:18:55Z",
+  "data_commit": "2026-11-16T17:33:11Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "051530b",
+    "data": "2026-11-16",
+    "assunto": "feat(talkx): importação de templates e ações em massa na visão geral (#3175)"
+   },
    {
     "sha": "3ac7e13",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "617c1d4",
     "data": "2026-11-15",
     "assunto": "fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)"
-   },
-   {
-    "sha": "ed33eca",
-    "data": "2026-11-15",
-    "assunto": "fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)"
    }
   ],
-  "arquivos_mudados_7d": 2915,
+  "arquivos_mudados_7d": 2935,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 698
+    "mudancas": 696
    },
    {
     "pasta": "docs/reconciliation/reaudit",
     "mudancas": 538
    },
    {
-    "pasta": "analise-prs/resgate-261115/dossies",
-    "mudancas": 329
+    "pasta": "src/components/talkx",
+    "mudancas": 344
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 323
+    "pasta": "analise-prs/resgate-261115/dossies",
+    "mudancas": 329
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -206,16 +206,12 @@
     "mudancas": 15
    },
    {
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 14
+   },
+   {
     "arquivo": "PENDENCIAS.md",
     "mudancas": 13
-   },
-   {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
-    "mudancas": 12
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -242,8 +238,8 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/e2e-isolated/run.mjs",
-    "mudancas": 10
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/schema-catalog.json",
@@ -254,15 +250,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/db-audit/migration-evidence.json",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "scripts/e2e-isolated/run.mjs",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
     "mudancas": 8
    },
    {
@@ -270,23 +266,23 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/e2e-isolated/README.md",
+    "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
-    "mudancas": 8
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 7
    },
    {
     "arquivo": "package.json",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
+    "arquivo": "scripts/e2e-isolated/README.md",
     "mudancas": 7
    },
    {
@@ -296,39 +292,43 @@
    {
     "arquivo": "scripts/vercel/verify-release-targets.mjs",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 293
    },
    {
     "autor": "github-actions[bot]",
     "commits": 4
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 10711,
-  "arquivos_codigo": 4985,
-  "linhas_codigo": 923199,
+  "arquivos_total": 10718,
+  "arquivos_codigo": 4992,
+  "linhas_codigo": 925312,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 917,
+  "componentes": 918,
   "hooks": 503,
   "edge_functions": 92,
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2727,
+  "testes": 2732,
   "workflows": 21,
   "scripts": 438,
   "docs_md": 1828
@@ -703,8 +703,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2251,
-   "linhas": 382267
+   "arquivos": 2258,
+   "linhas": 384380
   },
   "src/config": {
    "arquivos": 3,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ac7e13be6` · branch `main` · 2026-11-16 17:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `051530bb74` · branch `main` · 2026-11-16 17:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1708,6 +1708,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TalkxInteractiveMode | none \| buttons \| poll | `src/components/talkx/talkxInteractive.ts` |
 | TalkXScreen | monitor \| scheduled \| running \| paused \| report | `src/components/talkx/talkxRoute.ts` |
 | TALKX_TABS | 'overview', 'segments', 'templates', 'suppression', 'analytics' | `src/components/talkx/talkxRoute.ts` |
+| ConflictAction | skip \| overwrite \| copy | `src/components/talkx/talkxTemplateFile.ts` |
 | TalkXTemplateTab | conteudo \| ab \| historico | `src/components/talkx/talkxTemplateRoute.ts` |
 | AudienceSource | contacts \| segment \| crm360 | `src/components/talkx/useCampaignEditor.ts` |
 | CampaignRowActionId | view \| edit \| start \| pause \| resume \| duplicate \| cancel \| delete | `src/components/talkx/useCampaignRowActions.tsx` |
@@ -1924,8 +1925,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ServerLoginMode | login \| verify | `src/lib/serverLogin.ts` |
 | SlaTimelineStatus | ok \| warning \| breached \| na | `src/lib/slaTimeline.ts` |
 | SlaMilestoneKind | opened \| first_response \| resolution \| transfer \| closed_no_response | `src/lib/slaTimeline.ts` |
-| SlaTimelinePeriod | 24h \| 7d \| 30d \| all | `src/lib/slaTimeline.ts` |
-| … +137 linhas — lista completa em `context.json` | | |
+| … +138 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3733,6 +3733,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MAX_POLL_OPTIONS` | `12` | `src/components/talkx/talkxInteractive.ts` |
 | `LIMITS_MIN_S` | `3` | `src/components/talkx/talkxLimits.ts` |
 | `LIMITS_MAX_S` | `600` | `src/components/talkx/talkxLimits.ts` |
+| `TEMPLATE_FILE_MAX_BYTES` | `2` | `src/components/talkx/talkxTemplateFile.ts` |
+| `TEMPLATE_CONTENT_MAX` | `65536` | `src/components/talkx/talkxTemplateFile.ts` |
+| `TEMPLATE_DESCRIPTION_MAX` | `4000` | `src/components/talkx/talkxTemplateFile.ts` |
+| `SUFIXO_COPIA` | `' (cópia)'` | `src/components/talkx/talkxTemplateFile.ts` |
+| `TEMPLATE_FILE_MAX_ROWS` | `500` | `src/components/talkx/talkxTemplateFile.ts` |
+| `SEP` | `';'` | `src/components/talkx/talkxTemplateFile.ts` |
+| `UTF8_BOM` | `'﻿'` | `src/components/talkx/talkxTemplateFile.ts` |
 | `TEMPLATE_TAB` | `'templates'` | `src/components/talkx/talkxTemplateRoute.ts` |
 | `MESSAGE_LIMIT` | `4096` | `src/components/talkx/useCampaignEditor.ts` |
 | `DEFAULT_SCHEDULE_TIMEZONE` | `'America/Sao_Paulo'` | `src/components/talkx/useCampaignEditor.ts` |
@@ -3823,14 +3830,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CSAT_PAGE_SIZE` | `1000` | `src/hooks/business/useCSAT.ts` |
 | `CSAT_MAX_PAGES` | `50` | `src/hooks/business/useCSAT.ts` |
 | `NPS_SURVEY_LIMIT` | `500` | `src/hooks/business/useNPSSurveys.ts` |
-| `ANALYTICS_PAGE_SIZE` | `1000` | `src/hooks/business/useQueueAnalytics.ts` |
-| `SLA_MONITOR_SOURCE` | `'sla-monitor'` | `src/hooks/business/useWarRoomAlerts.ts` |
-| `SLA_BREACH_PAGE` | `1000` | `src/hooks/business/useWarRoomAlerts.ts` |
-| `WARROOM_MAX_ROWS` | `200` | `src/hooks/business/useWarRoomData.ts` |
-| `CANAL_VOIP` | `'voip'` | `src/hooks/calls/useCallChannels.ts` |
-| `CANAL_WHATSAPP` | `'whatsapp'` | `src/hooks/calls/useCallChannels.ts` |
-| `PAGE_SIZE` | `8` | `src/hooks/calls/useMyCalls.ts` |
-| … +669 linhas — lista completa em `context.json` | | |
+| … +676 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4651,7 +4651,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (22232 testes em 2359 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (22324 testes em 2364 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4670,6 +4670,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/talkx-send/index.test.ts` | 69 | personalize resolves the built-in placeholders (nome/apelido/empresa/saudacao) · personalize falls back to a bracket placeholder for an unresolved variable instead of throwing · personalize substitutes the real value when the contact has that custom field · personalize resolves multiple custom values in the same message … |
 | `src/lib/journey/__tests__/mappers.test.ts` | 66 | mapMessages · agrupa mensagens seguidas do MESMO autor em até 10 min · na virada de 10 min: exatamente 10 min agrupa, 10 min + 1 ms não agrupa · autores diferentes não entram na mesma rajada … |
 | `src/lib/journey/__tests__/periodRange.test.ts` | 64 | resolveRange — atalhos (D04) · any devolve intervalo aberto e não marca inválido · today cobre o dia inteiro do relógio do aparelho · ${preset} começa em (hoje − ${dias - 1}) 00:00 e vai até o fim de hoje … |
+| `src/components/talkx/__tests__/talkxTemplateFile.test.ts` | 63 | X093 · talkxTemplateFile — parseTemplateFile · CSV básico com cabeçalho name;content · CSV com BOM é limpo · CSV com aspas duplas em campo … |
 | `src/components/inbox/location-picker/__tests__/useAddressAutocomplete.test.tsx` | 62 | useAddressAutocomplete · proximidade depende das coordenadas, não da identidade do objeto · %s: centro equivalente conserva destaque e seleção sem repetir a busca · novo objeto com coordenadas zero não aborta nem substitui a consulta em voo … |
 | `src/lib/calls/adapters/__tests__/CallEngine.test.ts` | 55 | SipCallAdapter.setMuted (T18) · muteia a track de áudio e devolve o estado LIDO (não o pedido) · desmuta a track e devolve o estado lido · sem mídia devolve null, para o chamador decidir pela intenção … |
 | `src/components/settings/theme/__tests__/presets.test.ts` | 54 | §1 catálogo · tem 19 presets com ids únicos · corporate é o primeiro · ordem é clássicas (10) seguidas de GX (9) … |
@@ -4954,8 +4955,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/db-audit/register-migration.test.mjs` | 16 | splitStatements respects dollar-quoted function bodies (does not split on internal semicolons) · splitStatements strips line comments but preserves them inside dollar-quoted bodies · buildInsertSql picks a dollar-quote tag that does not collide with the statement body · parseMigrationFile rejects a filename that does not match the version_name.sql convention … |
 | `scripts/db-audit/talkx-e90-links-contract.test.mjs` | 16 | Talk X {{link}} resolves to a real per-recipient tracking URL at the real send call site · Talk X personalize() resolves every placeholder in a single pass over the original template · Talk X personalize() never lets a custom field with a reserved name override a built-in placeholder · Talk X custom-fields pagination orders by a stable unique key … |
 | `src/components/calls/__tests__/CallHistoryCells.test.tsx` | 16 | CallContactCell (T48) · peer_name vence os outros dois · sem peer_name cai no contact_name · sem nome nenhum mostra o telefone formatado … |
-| `src/components/calls/__tests__/RecordingPlayer.test.tsx` | 16 | RecordingPlayer (T67) · helpers reais de Edge recebem auth e anon key sinteticos do mock · nao renderiza nada quando a chamada nao tem gravacao · nao renderiza nem requisita quando a chamada nao diz que tem … |
-| … +2059 linhas — lista completa em `context.json` | | |
+| … +2064 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5458,4 +5458,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Item sem nome fica com o rótulo genérico de antes; nome longo é truncado no mesmo limite | `src/components/inbox/tabs/AudioPlayButton.tsx` |
 | com a permissao concedida — sem ela o botao e o cadeado com o motivo a vista. | `src/components/inbox/tabs/FileDetailPanel.tsx` |
 | de `onError`. A imagem usa `object-contain` no cartao (print de planilha nao pode ser cortado), | `src/components/inbox/tabs/FileThumb.tsx` |
-| … +1748 linhas — lista completa em `context.json` | |
+| … +1751 linhas — lista completa em `context.json` | |

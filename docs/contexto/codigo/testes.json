@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2727,
+ "total": 2732,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2433
+  "unit": 2438
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2033
+   "arquivos": 2038
   },
   {
    "padrao": "outro",
@@ -11873,7 +11873,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 173,
    "testa": [
     "src/components/talkx/TalkXSettings.tsx",
     "src/components/talkx/TalkXTemplates.tsx"
@@ -12339,6 +12339,16 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+   "tipo": "unit",
+   "linhas": 227,
+   "testa": [
+    "src/components/talkx/TalkXOverview.tsx",
+    "src/hooks/integrations/useTalkX.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXOverview.comparativo.test.tsx",
    "tipo": "unit",
    "linhas": 181,
@@ -12368,6 +12378,17 @@
     "src/hooks/integrations/useTalkX.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/components/talkx/TalkXOverview.tsx",
+    "src/components/talkx/talkxShared.ts",
+    "src/hooks/integrations/useTalkX.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXOverview.states.test.tsx",
@@ -12845,9 +12866,28 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+   "tipo": "unit",
+   "linhas": 477,
+   "testa": [
+    "src/components/talkx/talkxTemplateFile.ts"
+   ],
+   "casos": 51
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "src/components/talkx/TalkXTemplateImportDialog.tsx",
+    "src/hooks/integrations/useTalkXTemplates.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 308,
    "testa": [
     "src/components/talkx/TalkXTemplateEditor.tsx",
     "src/components/talkx/TalkXTemplates.tsx",
@@ -12867,7 +12907,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx",
    "tipo": "unit",
-   "linhas": 118,
+   "linhas": 125,
    "testa": [
     "src/components/talkx/TalkXTemplates.tsx"
    ],
@@ -12876,7 +12916,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
    "tipo": "unit",
-   "linhas": 250,
+   "linhas": 257,
    "testa": [
     "src/components/talkx/TalkXTemplates.tsx",
     "src/components/talkx/kit/format.ts"
@@ -12884,9 +12924,18 @@
    "casos": 8
   },
   {
+   "arquivo": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+   "tipo": "unit",
+   "linhas": 202,
+   "testa": [
+    "src/components/talkx/TalkXTemplates.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
    "tipo": "unit",
-   "linhas": 206,
+   "linhas": 213,
    "testa": [
     "src/components/talkx/TalkXTemplates.tsx"
    ],
@@ -12895,7 +12944,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 78,
    "testa": [
     "src/components/talkx/TalkXTemplates.tsx"
    ],
@@ -12904,12 +12953,12 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx",
    "tipo": "unit",
-   "linhas": 260,
+   "linhas": 275,
    "testa": [
     "src/components/talkx/TalkXTemplates.tsx",
     "src/hooks/integrations/useTalkXTemplatesConversion.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/components/talkx/__tests__/talkxTimelineCopy.test.ts",
@@ -13004,7 +13053,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.templates.test.tsx",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 136,
    "testa": [
     "src/components/talkx/TalkXView.tsx"
    ],
@@ -13168,7 +13217,7 @@
   {
    "arquivo": "src/components/talkx/kit/__tests__/barrel.test.ts",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 97,
    "testa": [
     "src/components/talkx/talkxShared.ts"
    ],
@@ -25574,13 +25623,14 @@
   "src/components/talkx/TalkXMediaDropzone.tsx": 1,
   "src/components/talkx/TalkXMessageEditor.tsx": 3,
   "src/components/talkx/TalkXMessagePreview.tsx": 1,
-  "src/components/talkx/TalkXOverview.tsx": 8,
+  "src/components/talkx/TalkXOverview.tsx": 10,
   "src/components/talkx/TalkXScheduleTimeline.tsx": 1,
   "src/components/talkx/TalkXSegments.tsx": 19,
   "src/components/talkx/TalkXSettings.tsx": 3,
   "src/components/talkx/TalkXSuppression.tsx": 17,
   "src/components/talkx/TalkXTemplateEditor.tsx": 8,
-  "src/components/talkx/TalkXTemplates.tsx": 11,
+  "src/components/talkx/TalkXTemplateImportDialog.tsx": 1,
+  "src/components/talkx/TalkXTemplates.tsx": 12,
   "src/components/talkx/TalkXView.tsx": 12,
   "src/components/talkx/TalkXWizardDelivery.tsx": 7,
   "src/components/talkx/__dev__/TalkXKit.tsx": 1,
@@ -25627,7 +25677,8 @@
   "src/components/talkx/talkxRoute.ts": 1,
   "src/components/talkx/talkxRunningHistory.ts": 1,
   "src/components/talkx/talkxScheduleStatus.ts": 1,
-  "src/components/talkx/talkxShared.ts": 6,
+  "src/components/talkx/talkxShared.ts": 7,
+  "src/components/talkx/talkxTemplateFile.ts": 1,
   "src/components/talkx/talkxTemplateRoute.ts": 1,
   "src/components/talkx/talkxWizardRoute.ts": 2,
   "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx": 1,
@@ -25972,7 +26023,7 @@
   "src/hooks/integrations/useMultiplixReplies.ts": 1,
   "src/hooks/integrations/usePersonalStickers.ts": 3,
   "src/hooks/integrations/useQuarantineMedia.ts": 4,
-  "src/hooks/integrations/useTalkX.ts": 26,
+  "src/hooks/integrations/useTalkX.ts": 28,
   "src/hooks/integrations/useTalkXAnalytics.ts": 3,
   "src/hooks/integrations/useTalkXCampaignList.ts": 1,
   "src/hooks/integrations/useTalkXCampaignSummary.ts": 1,
@@ -25989,7 +26040,7 @@
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": 1,
   "src/hooks/integrations/useTalkXSuppression.ts": 2,
   "src/hooks/integrations/useTalkXTemplateStats.ts": 1,
-  "src/hooks/integrations/useTalkXTemplates.ts": 5,
+  "src/hooks/integrations/useTalkXTemplates.ts": 6,
   "src/hooks/integrations/useTalkXTemplatesConversion.ts": 1,
   "src/hooks/integrations/useWhatsAppStatus.ts": 2,
   "src/hooks/integrations/useWhatsAppTemplates.ts": 4,

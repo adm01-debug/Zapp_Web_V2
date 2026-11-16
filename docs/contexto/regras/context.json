@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3ac7e13be6ade34b888fb6c2dd9f997283b7435e",
+  "sha": "051530bb747bf8e79dcafe4499baa9dcba586c98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 17:20 UTC",
-  "files_total": 10553,
-  "code_files": 6325,
-  "code_lines": 1100000
+  "generated_at": "2026-11-16 17:34 UTC",
+  "files_total": 10560,
+  "code_files": 6332,
+  "code_lines": 1102113
  },
  "version": "1.3.2",
- "facts_hash": "85f05a0c62969c23",
+ "facts_hash": "528c5cce2c614bae",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,8 +317,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2414,
-   ".ts": 1968,
+   ".tsx": 2419,
+   ".ts": 1970,
    ".sql": 1366,
    ".mjs": 451,
    ".py": 124,
@@ -66634,7 +66634,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2251,
+  "components_count": 2258,
   "hooks": [
    {
     "name": "useContacts",
@@ -69838,8 +69838,8 @@
   },
   {
    "module": "src/components",
-   "files": 2251,
-   "lines": 382267,
+   "files": 2258,
+   "lines": 384380,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79705,6 +79705,11 @@
     "file": "src/components/talkx/talkxRoute.ts",
     "name": "TALKX_TABS",
     "values": "'overview', 'segments', 'templates', 'suppression', 'analytics'"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "ConflictAction",
+    "values": "skip | overwrite | copy"
    },
    {
     "file": "src/components/talkx/talkxTemplateRoute.ts",
@@ -91895,6 +91900,10 @@
     "text": "descartada de A (que chega depois da troca para B) nao pode alterar o painel"
    },
    {
+    "file": "src/components/talkx/TalkXTemplateImportDialog.tsx",
+    "text": "* Limite: 500 linhas e 2 MB. Cada linha tem pré-visualização de problemas."
+   },
+   {
     "file": "src/components/talkx/TalkXTemplates.tsx",
     "text": "* Dias inteiros desde uma data ISO (o relógio fica fora do render — regra de pureza). */"
    },
@@ -91945,6 +91954,14 @@
    {
     "file": "src/components/talkx/talkxScheduleStatus.ts",
     "text": "* X120 — pendências que BLOQUEIAM o envio, com a mesma regra que a revisão do"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "text": "* Nome da copia, caber no limite do banco."
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "text": "e, pior, a primeira parte passava a validacao e era salva assim, com o resto"
    },
    {
     "file": "src/components/talkx/talkxTemplateRoute.ts",
@@ -107788,6 +107805,41 @@
     "value": "600"
    },
    {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "TEMPLATE_FILE_MAX_BYTES",
+    "value": "2"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "TEMPLATE_CONTENT_MAX",
+    "value": "65536"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "TEMPLATE_DESCRIPTION_MAX",
+    "value": "4000"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "SUFIXO_COPIA",
+    "value": "' (cópia)'"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "TEMPLATE_FILE_MAX_ROWS",
+    "value": "500"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "SEP",
+    "value": "';'"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "UTF8_BOM",
+    "value": "'﻿'"
+   },
+   {
     "file": "src/components/talkx/talkxTemplateRoute.ts",
     "name": "TEMPLATE_TAB",
     "value": "'templates'"
@@ -117539,6 +117591,42 @@
     "file": "src/components/talkx/TalkXOverview.tsx",
     "field": "status",
     "value": "all",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXOverview.tsx",
+    "field": "status",
+    "value": "sending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXOverview.tsx",
+    "field": "status",
+    "value": "sending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXOverview.tsx",
+    "field": "status",
+    "value": "paused",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXOverview.tsx",
+    "field": "status",
+    "value": "scheduled",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXOverview.tsx",
+    "field": "status",
+    "value": "draft",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXOverview.tsx",
+    "field": "status",
+    "value": "scheduled",
     "kind": "compara"
    },
    {
@@ -166324,6 +166412,54 @@
     "name": "erro no bloco: mostra o erro (nunca o vazio) e o retry refaz só esta consulta"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "X081 · seleção em massa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "BulkBar aparece ao selecionar e mostra contagem"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "Pausar informa elegíveis: "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "trocar lista ↔ grade mantém a seleção"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "X081 · o lote confirma uma vez e executa em todas"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "Excluir NÃO apaga no clique: pede confirmação do conjunto"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "confirmado, Excluir apaga TODAS as elegíveis — não só a última"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "confirmado, Pausar pausa TODAS as em andamento"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "elegibilidade de exclusão é a da RPC: agendada entra, cancelada não"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "filtrar com a grade ativa limpa a seleção — a tabela não está montada para fazer isso"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "X081 · o que falha no lote continua selecionado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+    "name": "a campanha cuja exclusão falhou fica selecionada; a que deu certo sai"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXOverview.comparativo.test.tsx",
     "name": "X077 · comparativo dos KPIs da Visão geral"
    },
@@ -166390,6 +166526,22 @@
    {
     "file": "src/components/talkx/__tests__/TalkXOverview.lifecycle.test.tsx",
     "name": "excluir continua no diálogo local: chama onDelete e não passa pelo ciclo de vida"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
+    "name": "X082 · painel lateral"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
+    "name": "4 ações rápidas presentes, incluindo "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
+    "name": "dica do dia é determinística pelo índice do dia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
+    "name": "seta "
    },
    {
     "file": "src/components/talkx/__tests__/TalkXOverview.states.test.tsx",
@@ -167736,6 +167888,30 @@
     "name": "usa o estado da consulta do pai: erro da chamada interna do hook não derruba biblioteca já carregada"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "X093 · TalkXTemplateImportDialog"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "renderiza zona de drop"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "rejeita arquivo > 2 MB"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "rejeita formato não suportado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "chama onClose quando botão Fechar é clicado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "3 itens: 1 conflito resolvido por linha, resultado correto"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
     "name": "X091 — KPIs das telas 04 e 05 nas RPCs"
    },
@@ -167826,6 +168002,34 @@
    {
     "file": "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
     "name": "preferência corrompida no localStorage não derruba a tela: cai na grade"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+    "name": "X093 · importar com nome que já existe"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+    "name": "Sobrescrever ATUALIZA o template existente, pelo id, e não insere outro"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+    "name": "sobrescrever template SEM descrição manda null, não undefined"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+    "name": "nome com espaço ao redor sobrescreve o existente, não duplica"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+    "name": "nome novo continua sendo criado, não atualizado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+    "name": "X093 · nome existente com espaço ao redor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+    "name": "escolhendo Sobrescrever, atualiza o existente pelo id"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
@@ -168894,6 +169098,258 @@
    {
     "file": "src/components/talkx/__tests__/talkxSharedPersonalizePreview.test.ts",
     "name": "does not reinterpret placeholder-shaped text inside a custom value"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · talkxTemplateFile — parseTemplateFile"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV básico com cabeçalho name;content"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV com BOM é limpo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV com aspas duplas em campo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV com separador ; dentro de campo entre aspas"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV com quebra de linha no campo (não suportado inline, mas não trava)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV sem colunas name/content retorna fatalError"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "JSON array válido"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "JSON inválido retorna fatalError"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "JSON não-array retorna fatalError"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "Valida nome ausente"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "Valida nome > 1024 caracteres"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "Valida conteúdo ausente"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "Valida categoria desconhecida"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "Detecta conflito com existente"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "Não detecta conflito quando nome é novo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "Trunca ao atingir ${TEMPLATE_FILE_MAX_ROWS} linhas"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · talkxTemplateFile — serializeTemplatesToCsv"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "produz BOM + cabeçalho + linha de dados"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "neutraliza célula que começa com ="
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "neutraliza célula que começa com +"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "neutraliza célula que começa com -"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "neutraliza célula que começa com @"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "faz round-trip CSV: serialize → parse"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · talkxTemplateFile — serializeTemplatesToJson"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "produz JSON array válido"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · ida e volta do arquivo exportado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV: mensagem com quebra de linha sobrevive a exportar e importar"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV: ponto e vírgula e aspas dentro do campo sobrevivem"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "JSON: "
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "JSON: campo com tipo errado vira problema da linha, não exceção"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · protecao contra formula e reversivel"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "conteúdo e nome que começam com caractere de fórmula voltam iguais"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "o nome reimportado volta a ser reconhecido como conflito"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "apóstrofo de verdade no começo do texto não é comido"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "apóstrofo literal seguido de caractere de fórmula sobrevive à ida e volta"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV de fora: apóstrofo inicial antes de caractere de fórmula é lido como proteção"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · limites e espacos vindos do banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "nome com mais de 200 caracteres é recusado pelo parser, não pelo banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "espaço nas pontas do conteúdo sobrevive a exportar e importar"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "nome existente com espaço ao redor É reconhecido como conflito"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · limite do nome conta ponto de codigo, nao unidade UTF-16"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "199 letras + 1 emoji = 200 pontos de código: passa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "200 letras + 1 emoji = 201 pontos de código: recusa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · tags com virgula sobrevivem a ida e volta"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "serializar e desserializar é reversível"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "tag simples continua separada por vírgula, como antes"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "CSV: tag com vírgula não vira duas na reimportação"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · CSV mal formado e recusado, nao aceito pela metade"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "campo entre aspas sem fechar recusa o arquivo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "aspas fechadas corretamente continuam valendo, com quebra de linha dentro"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · barra invertida de arquivo externo sobrevive"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "tag de fora com barra simples mantém a barra"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "os escapes nossos continuam sendo desfeitos"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "ida e volta continua exata para os casos com barra"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · nome da copia cabe no limite do banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "nome de 200 vira cópia de exatamente 200"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "nome curto não é cortado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "corta por ponto de código, não por unidade UTF-16"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · limites de conteudo e descricao batem com o banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "conteúdo de 65536 passa; 65537 recusa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "descrição de 4000 passa; 4001 recusa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "conteúdo é contado SEM trim, como o trigger conta"
    },
    {
     "file": "src/components/talkx/__tests__/talkxTemplateRoute.test.ts",
@@ -245334,6 +245790,7 @@
       "compara:src/components/talkx/TalkXCampaignPaused.tsx",
       "compara:src/components/talkx/TalkXCampaignRunning.tsx",
       "compara:src/components/talkx/TalkXLiveMonitor.tsx",
+      "compara:src/components/talkx/TalkXOverview.tsx",
       "compara:src/components/talkx/TalkXView.tsx",
       "compara:src/components/talkx/kit/ActiveCampaignIndicator.tsx",
       "compara:src/components/talkx/talkxRoute.ts",
@@ -316884,7 +317341,7 @@
   },
   "src/components/talkx/TalkXOverview.tsx": {
    "path": "src/components/talkx/TalkXOverview.tsx",
-   "lines": 514,
+   "lines": 632,
    "exports": [
     "function TalkXOverview"
    ],
@@ -316897,6 +317354,36 @@
     {
      "field": "status",
      "value": "all",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "paused",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "scheduled",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "draft",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "scheduled",
      "kind": "compara"
     },
     {
@@ -317132,9 +317619,20 @@
     "descartada de A (que chega depois da troca para B) nao pode alterar o painel"
    ]
   },
+  "src/components/talkx/TalkXTemplateImportDialog.tsx": {
+   "path": "src/components/talkx/TalkXTemplateImportDialog.tsx",
+   "lines": 306,
+   "exports": [
+    "function TalkXTemplateImportDialog"
+   ],
+   "rule_comments": [
+    "* Limite: 500 linhas e 2 MB. Cada linha tem pré-visualização de problemas."
+   ],
+   "doc": "X093 — Dialog de importação de templates TalkX (CSV ou JSON). Limite: 500 linhas e 2 MB. Cada linha tem pré-visualização de problemas. Conflito por template: pular, sobrescrever ou criar cópia."
+  },
   "src/components/talkx/TalkXTemplates.tsx": {
    "path": "src/components/talkx/TalkXTemplates.tsx",
-   "lines": 566,
+   "lines": 676,
    "exports": [
     "function TalkXTemplates",
     "function TemplateListItem"
@@ -317171,7 +317669,7 @@
   },
   "src/components/talkx/TalkXView.tsx": {
    "path": "src/components/talkx/TalkXView.tsx",
-   "lines": 688,
+   "lines": 692,
    "exports": [
     "type TalkXTopView",
     "function TalkXView"
@@ -317579,6 +318077,71 @@
    "path": "src/components/talkx/talkxShared.ts",
    "lines": 15,
    "doc": "Barrel do kit do Talk X (X042). Importadores existentes seguem importando daqui."
+  },
+  "src/components/talkx/talkxTemplateFile.ts": {
+   "path": "src/components/talkx/talkxTemplateFile.ts",
+   "lines": 386,
+   "exports": [
+    "const TEMPLATE_FILE_MAX_BYTES",
+    "const TEMPLATE_NAME_MAX",
+    "const TEMPLATE_CONTENT_MAX",
+    "const TEMPLATE_DESCRIPTION_MAX",
+    "const SUFIXO_COPIA",
+    "function nomeDeCopia",
+    "function serializarTags",
+    "function desserializarTags",
+    "const TEMPLATE_FILE_MAX_ROWS",
+    "interface TemplateImportRow",
+    "type ConflictAction",
+    "interface TemplateRowIssue",
+    "interface ParsedTemplateRow",
+    "interface ParseResult",
+    "function parseTemplateFile",
+    "function serializeTemplatesToCsv",
+    "function serializeTemplatesToJson",
+    "function downloadTemplateFile"
+   ],
+   "enums": [
+    {
+     "name": "ConflictAction",
+     "values": "skip | overwrite | copy"
+    }
+   ],
+   "params": [
+    {
+     "name": "TEMPLATE_FILE_MAX_BYTES",
+     "value": "2"
+    },
+    {
+     "name": "TEMPLATE_CONTENT_MAX",
+     "value": "65536"
+    },
+    {
+     "name": "TEMPLATE_DESCRIPTION_MAX",
+     "value": "4000"
+    },
+    {
+     "name": "SUFIXO_COPIA",
+     "value": "' (cópia)'"
+    },
+    {
+     "name": "TEMPLATE_FILE_MAX_ROWS",
+     "value": "500"
+    },
+    {
+     "name": "SEP",
+     "value": "';'"
+    },
+    {
+     "name": "UTF8_BOM",
+     "value": "'﻿'"
+    }
+   ],
+   "rule_comments": [
+    "* Nome da copia, caber no limite do banco.",
+    "e, pior, a primeira parte passava a validacao e era salva assim, com o resto"
+   ],
+   "doc": "X093 — Importação/exportação de templates TalkX em CSV ou JSON. CSV: separador `;` (padrão BR), UTF-8 com BOM, células iniciadas por `=`, `+`, `-`, `@` recebem prefixo `'` (CSV injection protection). Compatível com talkxCsv.ts."
   },
   "src/components/talkx/talkxTemplateRoute.ts": {
    "path": "src/components/talkx/talkxTemplateRoute.ts",
@@ -318158,8 +318721,11 @@
   },
   "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-   "lines": 166,
+   "lines": 173,
    "is_test": true,
+   "rule_comments": [
+    "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON"
+   ],
    "tests": [
     "tela 17 · o rótulo da linha nomeia o controle (TL-175D)",
     "o Switch da linha tem nome acessível",
@@ -319026,6 +319592,28 @@
     "erro no bloco: mostra o erro (nunca o vazio) e o retry refaz só esta consulta"
    ]
   },
+  "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+   "lines": 227,
+   "is_test": true,
+   "errors": [
+    "rede caiu"
+   ],
+   "tests": [
+    "X081 · seleção em massa",
+    "BulkBar aparece ao selecionar e mostra contagem",
+    "Pausar informa elegíveis: ",
+    "trocar lista ↔ grade mantém a seleção",
+    "X081 · o lote confirma uma vez e executa em todas",
+    "Excluir NÃO apaga no clique: pede confirmação do conjunto",
+    "confirmado, Excluir apaga TODAS as elegíveis — não só a última",
+    "confirmado, Pausar pausa TODAS as em andamento",
+    "elegibilidade de exclusão é a da RPC: agendada entra, cancelada não",
+    "filtrar com a grade ativa limpa a seleção — a tabela não está montada para fazer isso",
+    "X081 · o que falha no lote continua selecionado",
+    "a campanha cuja exclusão falhou fica selecionada; a que deu certo sai"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXOverview.comparativo.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXOverview.comparativo.test.tsx",
    "lines": 181,
@@ -319068,6 +319656,17 @@
     "retomar: um clique (sem diálogo) dispara startCampaign pelo hook, não a prop onStart",
     "cancelar: o diálogo do hook dispara cancelCampaign, não a prop onCancel",
     "excluir continua no diálogo local: chama onDelete e não passa pelo ciclo de vida"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "X082 · painel lateral",
+    "4 ações rápidas presentes, incluindo ",
+    "dica do dia é determinística pelo índice do dia",
+    "seta "
    ]
   },
   "src/components/talkx/__tests__/TalkXOverview.states.test.tsx": {
@@ -319871,11 +320470,25 @@
     "usa o estado da consulta do pai: erro da chamada interna do hook não derruba biblioteca já carregada"
    ]
   },
+  "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "X093 · TalkXTemplateImportDialog",
+    "renderiza zona de drop",
+    "rejeita arquivo > 2 MB",
+    "rejeita formato não suportado",
+    "chama onClose quando botão Fechar é clicado",
+    "3 itens: 1 conflito resolvido por linha, resultado correto"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
-   "lines": 301,
+   "lines": 308,
    "is_test": true,
    "rule_comments": [
+    "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON",
     "`use_count` é 999 e NÃO pode aparecer como \"Envios\" (conta campanhas, não mensagens).",
     "49 enviados no período: abaixo do mínimo de A9."
    ],
@@ -319896,8 +320509,11 @@
   },
   "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx",
-   "lines": 118,
+   "lines": 125,
    "is_test": true,
+   "rule_comments": [
+    "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON"
+   ],
    "tests": [
     "R2-MOD-061 — atalho Duplicar template (rail)",
     "com template selecionado: duplica O SELECIONADO e NÃO abre o editor do original",
@@ -319906,7 +320522,7 @@
   },
   "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
-   "lines": 250,
+   "lines": 257,
    "is_test": true,
    "params": [
     {
@@ -319922,6 +320538,9 @@
      "value": "'talkx.templates.view'"
     }
    ],
+   "rule_comments": [
+    "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON"
+   ],
    "tests": [
     "X089 — galeria de templates (mock 04)",
     "cartão fiel: nome, categoria, chips com ",
@@ -319933,10 +320552,33 @@
     "preferência corrompida no localStorage não derruba a tela: cai na grade"
    ]
   },
+  "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+   "lines": 202,
+   "is_test": true,
+   "params": [
+    {
+     "name": "T_ANTIGO",
+     "value": "'2026-09-01T09:05:00.000Z'"
+    }
+   ],
+   "tests": [
+    "X093 · importar com nome que já existe",
+    "Sobrescrever ATUALIZA o template existente, pelo id, e não insere outro",
+    "sobrescrever template SEM descrição manda null, não undefined",
+    "nome com espaço ao redor sobrescreve o existente, não duplica",
+    "nome novo continua sendo criado, não atualizado",
+    "X093 · nome existente com espaço ao redor",
+    "escolhendo Sobrescrever, atualiza o existente pelo id"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
-   "lines": 206,
+   "lines": 213,
    "is_test": true,
+   "rule_comments": [
+    "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON"
+   ],
    "tests": [
     "TalkXTemplates — o editor de template vive no endereço (X094)",
     "link direto (e F5) abre o editor no template do endereço",
@@ -319953,9 +320595,10 @@
   },
   "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
-   "lines": 71,
+   "lines": 78,
    "is_test": true,
    "rule_comments": [
+    "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON",
     "* A regra da etapa: consulta que falhou mostra o ERRO, nunca a tela vazia. Antes, a"
    ],
    "tests": [
@@ -319966,11 +320609,12 @@
   },
   "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx",
-   "lines": 260,
+   "lines": 275,
    "is_test": true,
    "rule_comments": [
     "4. \"Sugestões\" traz a regra real (variação A/B abaixo da média) e o botão abre o",
-    "Regra real: ≥ 200 envios (A9) e taxa abaixo da média da biblioteca → Pós-venda."
+    "Regra real: ≥ 200 envios (A9) e taxa abaixo da média da biblioteca → Pós-venda.",
+    "O dialog de importação deve aparecer"
    ],
    "tests": [
     "X092 — painel lateral da tela 04 (Templates)",
@@ -320148,9 +320792,10 @@
   },
   "src/components/talkx/__tests__/TalkXView.templates.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.templates.test.tsx",
-   "lines": 129,
+   "lines": 136,
    "is_test": true,
    "rule_comments": [
+    "A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON",
     "template VAZIO e salvar cria somente um template.",
     "Sai para a visão geral e volta pela Biblioteca: a aba não pode reabrir o editor sozinho."
    ],
@@ -320499,6 +321144,86 @@
     "matches a custom field key case-insensitively",
     "ignores a custom value using a reserved built-in name",
     "does not reinterpret placeholder-shaped text inside a custom value"
+   ]
+  },
+  "src/components/talkx/__tests__/talkxTemplateFile.test.ts": {
+   "path": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+   "lines": 477,
+   "is_test": true,
+   "params": [
+    {
+     "name": "UTF8_BOM",
+     "value": "'﻿'"
+    }
+   ],
+   "rule_comments": [
+    "200 passa: é o limite do trigger validate_talkx_template_input.",
+    "* Rodada 5: o limite tem de contar como o Postgres conta. `length()` do"
+   ],
+   "tests": [
+    "X093 · talkxTemplateFile — parseTemplateFile",
+    "CSV básico com cabeçalho name;content",
+    "CSV com BOM é limpo",
+    "CSV com aspas duplas em campo",
+    "CSV com separador ; dentro de campo entre aspas",
+    "CSV com quebra de linha no campo (não suportado inline, mas não trava)",
+    "CSV sem colunas name/content retorna fatalError",
+    "JSON array válido",
+    "JSON inválido retorna fatalError",
+    "JSON não-array retorna fatalError",
+    "Valida nome ausente",
+    "Valida nome > 1024 caracteres",
+    "Valida conteúdo ausente",
+    "Valida categoria desconhecida",
+    "Detecta conflito com existente",
+    "Não detecta conflito quando nome é novo",
+    "Trunca ao atingir ${TEMPLATE_FILE_MAX_ROWS} linhas",
+    "X093 · talkxTemplateFile — serializeTemplatesToCsv",
+    "produz BOM + cabeçalho + linha de dados",
+    "neutraliza célula que começa com =",
+    "neutraliza célula que começa com +",
+    "neutraliza célula que começa com -",
+    "neutraliza célula que começa com @",
+    "faz round-trip CSV: serialize → parse",
+    "X093 · talkxTemplateFile — serializeTemplatesToJson",
+    "produz JSON array válido",
+    "X093 · ida e volta do arquivo exportado",
+    "CSV: mensagem com quebra de linha sobrevive a exportar e importar",
+    "CSV: ponto e vírgula e aspas dentro do campo sobrevivem",
+    "JSON: ",
+    "JSON: campo com tipo errado vira problema da linha, não exceção",
+    "X093 · protecao contra formula e reversivel",
+    "conteúdo e nome que começam com caractere de fórmula voltam iguais",
+    "o nome reimportado volta a ser reconhecido como conflito",
+    "apóstrofo de verdade no começo do texto não é comido",
+    "apóstrofo literal seguido de caractere de fórmula sobrevive à ida e volta",
+    "CSV de fora: apóstrofo inicial antes de caractere de fórmula é lido como proteção",
+    "X093 · limites e espacos vindos do banco",
+    "nome com mais de 200 caracteres é recusado pelo parser, não pelo banco",
+    "espaço nas pontas do conteúdo sobrevive a exportar e importar",
+    "nome existente com espaço ao redor É reconhecido como conflito",
+    "X093 · limite do nome conta ponto de codigo, nao unidade UTF-16",
+    "199 letras + 1 emoji = 200 pontos de código: passa",
+    "200 letras + 1 emoji = 201 pontos de código: recusa",
+    "X093 · tags com virgula sobrevivem a ida e volta",
+    "serializar e desserializar é reversível",
+    "tag simples continua separada por vírgula, como antes",
+    "CSV: tag com vírgula não vira duas na reimportação",
+    "X093 · CSV mal formado e recusado, nao aceito pela metade",
+    "campo entre aspas sem fechar recusa o arquivo",
+    "aspas fechadas corretamente continuam valendo, com quebra de linha dentro",
+    "X093 · barra invertida de arquivo externo sobrevive",
+    "tag de fora com barra simples mantém a barra",
+    "os escapes nossos continuam sendo desfeitos",
+    "ida e volta continua exata para os casos com barra",
+    "X093 · nome da copia cabe no limite do banco",
+    "nome de 200 vira cópia de exatamente 200",
+    "nome curto não é cortado",
+    "corta por ponto de código, não por unidade UTF-16",
+    "X093 · limites de conteudo e descricao batem com o banco",
+    "conteúdo de 65536 passa; 65537 recusa",
+    "descrição de 4000 passa; 4001 recusa",
+    "conteúdo é contado SEM trim, como o trigger conta"
    ]
   },
   "src/components/talkx/__tests__/talkxTemplateRoute.test.ts": {
@@ -321040,7 +321765,7 @@
   },
   "src/components/talkx/kit/constants.ts": {
    "path": "src/components/talkx/kit/constants.ts",
-   "lines": 83,
+   "lines": 98,
    "exports": [
     "type PillTone",
     "type TileColor",
@@ -321052,7 +321777,8 @@
     "const TEMPLATE_CATEGORIES",
     "const TEMPLATE_STATUS",
     "const VARIABLE_KEYS",
-    "const TALKX_CHANNELS"
+    "const TALKX_CHANNELS",
+    "const TIPS"
    ],
    "enums": [
     {
@@ -321280,7 +322006,7 @@
   },
   "src/components/talkx/kit/rail.tsx": {
    "path": "src/components/talkx/kit/rail.tsx",
-   "lines": 114,
+   "lines": 119,
    "exports": [
     "function RailCard",
     "function RailAction",
@@ -321446,7 +322172,7 @@
   },
   "src/components/talkx/kit/__tests__/barrel.test.ts": {
    "path": "src/components/talkx/kit/__tests__/barrel.test.ts",
-   "lines": 96,
+   "lines": 97,
    "is_test": true,
    "tests": [
     "talkxShared (barrel do kit X042)",
@@ -400254,10 +400980,40 @@
   }
  },
  "git": {
-  "sha": "3ac7e13be6ade34b888fb6c2dd9f997283b7435e",
+  "sha": "051530bb747bf8e79dcafe4499baa9dcba586c98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "051530b",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): importação de templates e ações em massa na visão geral (#3175)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXOverview.tsx",
+     "src/components/talkx/TalkXTemplateImportDialog.tsx",
+     "src/components/talkx/TalkXTemplates.tsx",
+     "src/components/talkx/TalkXView.tsx",
+     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
+     "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
+     "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx",
+     "src/components/talkx/__tests__/TalkXView.templates.test.tsx",
+     "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+     "src/components/talkx/kit/__tests__/barrel.test.ts",
+     "src/components/talkx/kit/constants.ts",
+     "src/components/talkx/kit/rail.tsx",
+     "src/components/talkx/talkxTemplateFile.ts"
+    ]
+   },
    {
     "sha": "3ac7e13",
     "date": "2026-11-16",
@@ -402654,27 +403410,16 @@
      "supabase/functions/external-db-bridge/filters-validation.test.ts",
      "supabase/functions/external-db-bridge/index.ts"
     ]
-   },
-   {
-    "sha": "76a6b55",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)",
-    "files": [
-     "src/assets/hero-worldmap.jpg",
-     "src/assets/hero-worldmap.webp",
-     "src/pages/Auth.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/deployment-manifest.json",
+    "docs/talkx/ESTADOS.md",
     4
    ],
    [
-    "docs/talkx/ESTADOS.md",
-    3
+    "supabase/deployment-manifest.json",
+    4
    ],
    [
     ".github/workflows/types-sync.yml",
@@ -402689,63 +403434,63 @@
     2
    ],
    [
-    "scripts/db-audit/validate-runtime-proof.test.mjs",
+    "src/components/talkx/TalkXOverview.tsx",
     1
    ],
    [
-    "scripts/db-audit/verify-ledger-statements.test.mjs",
+    "src/components/talkx/TalkXTemplateImportDialog.tsx",
     1
    ],
    [
-    "src/components/talkx/__tests__/ActiveCampaignIndicator.test.tsx",
+    "src/components/talkx/TalkXTemplates.tsx",
     1
    ],
    [
-    "src/components/talkx/__tests__/ModuleHeader.test.tsx",
+    "src/components/talkx/TalkXView.tsx",
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXSegments.selecaoFantasma.test.tsx",
+    "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
     1
    ],
    [
-    "analise-prs/INVENTARIO-RESGATE-FINAL-261116.md",
+    "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/PENDENCIAS.md",
+    "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/README.md",
+    "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/RELATORIO_AUDITORIA_SUPABASE.md",
+    "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/antes-depois.md",
+    "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/01_schemas_e_tabelas.md",
+    "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/02_funcoes.md",
+    "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/03_policies.md",
+    "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/04_grants.md",
+    "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
     1
    ],
    [
-    "docs/_arquivo/auditoria-supabase-261022/inventario/05_buckets.md",
+    "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx",
     1
    ]
   ]
