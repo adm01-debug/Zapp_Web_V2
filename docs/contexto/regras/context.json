@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "990e66483e55dfc95eaa1e27b4ad39c0bc38e80e",
+  "sha": "714e2b659db2b19a539b1651d0b0c3be25a7ffc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 21:42 UTC",
-  "files_total": 10562,
-  "code_files": 6333,
-  "code_lines": 1102424
+  "generated_at": "2026-11-16 22:12 UTC",
+  "files_total": 10564,
+  "code_files": 6334,
+  "code_lines": 1102531
  },
  "version": "1.3.2",
- "facts_hash": "2d9a531d7465e929",
+ "facts_hash": "f21d041ec916d211",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -319,7 +319,7 @@
   "languages": {
    ".tsx": 2419,
    ".ts": 1970,
-   ".sql": 1366,
+   ".sql": 1367,
    ".mjs": 452,
    ".py": 124,
    ".cjs": 19,
@@ -69189,8 +69189,8 @@
   },
   {
    "module": "docs",
-   "files": 204,
-   "lines": 27179,
+   "files": 205,
+   "lines": 27286,
    "tables": [
     "stickers"
    ],
@@ -69298,6 +69298,7 @@
     "docs/_arquivo/auditoria-supabase-261022/propostas/P06_add_auth_audit_retention.sql",
     "docs/_arquivo/auditoria-supabase-261022/testes/01_rls_matrix.sql",
     "docs/_arquivo/auditoria-supabase-261022/testes/s11-rls-matrix.sql",
+    "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
     "docs/_arquivo/inventario/build_prs.py",
     "docs/_arquivo/inventario/classify.py",
     "docs/_arquivo/inventario/gen_report.py",
@@ -69344,8 +69345,7 @@
     "docs/reconciliation/reaudit/2026-10-03/reports/database/record_ddl_review.py",
     "docs/reconciliation/reaudit/2026-10-03/reports/database/record_inbox_peer_shell.py",
     "docs/reconciliation/reaudit/2026-10-03/reports/database/record_policy_notes.py",
-    "docs/reconciliation/reaudit/2026-10-03/reports/database/record_shell_review.py",
-    "docs/reconciliation/reaudit/2026-10-03/reports/database/record_test_review.py"
+    "docs/reconciliation/reaudit/2026-10-03/reports/database/record_shell_review.py"
    ]
   },
   {
@@ -249883,6 +249883,7 @@
    "docs/_arquivo/auditoria-supabase-261022/propostas/01_revogar_grants_anon.sql",
    "docs/_arquivo/auditoria-supabase-261022/propostas/P003_log_search_event_rpc.sql",
    "docs/_arquivo/auditoria-supabase/propostas/01_revogar_grants_anon.sql",
+   "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
    "docs/migration/source-ddl/table_gmail_accounts.sql",
    "docs/reconciliation/reaudit/2026-10-03/probes/auth/source-probes.cjs",
    "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
@@ -268334,6 +268335,17 @@
     "('aaaaaaaa-0000-4000-a000-aaaaaaaaaaaa', v_dept_a, 'TESTCODE1', v_profile_a, now() + interval '7 days', now())",
     "VALUES (gen_random_uuid(), v_dept_a, 'SPAMCODE1', v_user_b, now() + interval '7 days');"
    ]
+  },
+  "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql": {
+   "path": "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
+   "lines": 107,
+   "temporal": [
+    "$cmd$DELETE FROM public.copilot_presence WHERE expires_at < now() - interval '5 minutes';$cmd$",
+    "expires_at = now() + interval '90 seconds',",
+    "expires_at timestamptz NOT NULL DEFAULT (now() + interval '90 seconds'),",
+    "now() + interval '90 seconds'"
+   ],
+   "uses_service_role": true
   },
   "docs/_arquivo/inventario/build_prs.py": {
    "path": "docs/_arquivo/inventario/build_prs.py",
@@ -401100,10 +401112,20 @@
   }
  },
  "git": {
-  "sha": "990e66483e55dfc95eaa1e27b4ad39c0bc38e80e",
+  "sha": "714e2b659db2b19a539b1651d0b0c3be25a7ffc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "714e2b6",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)",
+    "files": [
+     "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
+     "docs/_arquivo/copilot-presence-261108/README.md"
+    ]
+   },
    {
     "sha": "990e664",
     "date": "2026-11-16",
@@ -403180,19 +403202,6 @@
      "src/hooks/admin/__tests__/useSearchInsights.test.ts",
      "src/hooks/admin/useSearchInsights.ts"
     ]
-   },
-   {
-    "sha": "617c1d4",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)",
-    "files": [
-     "src/components/mfa/MFAVerify.tsx",
-     "src/components/mfa/__tests__/MFAVerify.fatoresTardios.test.tsx",
-     "src/components/settings/IntegrationKeysSection.tsx",
-     "src/components/settings/__tests__/IntegrationKeysSection.sem-consumidor.test.tsx",
-     "src/hooks/system/useGlobalSettings.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -403233,6 +403242,14 @@
     2
    ],
    [
+    "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
+    1
+   ],
+   [
+    "docs/_arquivo/copilot-presence-261108/README.md",
+    1
+   ],
+   [
     "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
     1
    ],
@@ -403266,14 +403283,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
     1
    ]
   ]

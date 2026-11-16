@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "990e66483e55dfc95eaa1e27b4ad39c0bc38e80e",
+  "commit": "714e2b659db2b19a539b1651d0b0c3be25a7ffc5",
   "branch": "main",
-  "data_commit": "2026-11-16T18:41:30-03:00",
+  "data_commit": "2026-11-16T21:58:42Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "714e2b6",
+    "data": "2026-11-16",
+    "assunto": "copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)"
+   },
    {
     "sha": "990e664",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "801b748",
     "data": "2026-11-15",
     "assunto": "docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)"
-   },
-   {
-    "sha": "5f64633",
-    "data": "2026-11-15",
-    "assunto": "fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)"
    }
   ],
-  "arquivos_mudados_7d": 2934,
+  "arquivos_mudados_7d": 2936,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10720,
+  "arquivos_total": 10722,
   "arquivos_codigo": 4993,
   "linhas_codigo": 925623,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2733,
   "workflows": 21,
   "scripts": 438,
-  "docs_md": 1829
+  "docs_md": 1830
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

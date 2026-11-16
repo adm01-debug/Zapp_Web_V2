@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `990e66483e` · branch `main` · 2026-11-16 21:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `714e2b659d` · branch `main` · 2026-11-16 22:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -243,11 +243,12 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 789 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 790 arquivo(s)
 
 - `docs/_arquivo/auditoria-supabase-261022/propostas/01_revogar_grants_anon.sql`
 - `docs/_arquivo/auditoria-supabase-261022/propostas/P003_log_search_event_rpc.sql`
 - `docs/_arquivo/auditoria-supabase/propostas/01_revogar_grants_anon.sql`
+- `docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql`
 - `docs/migration/source-ddl/table_gmail_accounts.sql`
 - `docs/reconciliation/reaudit/2026-10-03/probes/auth/source-probes.cjs`
 - `docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py`
@@ -394,8 +395,7 @@
 - `supabase/functions/_shared/effect-reconcile.ts`
 - `supabase/functions/_shared/evolution-instance-token.ts`
 - `supabase/functions/_shared/evolution-types.ts`
-- `supabase/functions/_shared/evolution-webhook-messages.ts`
-- … +639 (lista completa em `context.json`)
+- … +640 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
