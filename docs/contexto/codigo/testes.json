@@ -2541,11 +2541,11 @@
   {
    "arquivo": "scripts/edge-deploy/health-check.unit.mjs",
    "tipo": "unit",
-   "linhas": 351,
+   "linhas": 401,
    "testa": [
     "scripts/edge-deploy/health-check.mjs"
    ],
-   "casos": 15
+   "casos": 17
   },
   {
    "arquivo": "scripts/edge-deploy/log-injection.unit.mjs",

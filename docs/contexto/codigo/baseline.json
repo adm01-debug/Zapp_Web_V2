@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9dd4afabf3c6c16d91f08f6eb5ebde7666f4392c",
+  "commit": "56513cfe99a66fce8c4364fb0a6075398c56d898",
   "branch": "main",
-  "data_commit": "2026-11-16T18:30:34Z",
+  "data_commit": "2026-11-16T19:35:01Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "56513cf",
+    "data": "2026-11-16",
+    "assunto": "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)"
+   },
    {
     "sha": "9dd4afa",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "a5d8a61",
     "data": "2026-11-15",
     "assunto": "fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)"
-   },
-   {
-    "sha": "42b436b",
-    "data": "2026-11-15",
-    "assunto": "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)"
    }
   ],
-  "arquivos_mudados_7d": 2936,
+  "arquivos_mudados_7d": 2935,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -262,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/edge-deploy/health-check.mjs",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 8
    },
@@ -282,7 +286,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/edge-deploy/health-check.mjs",
+    "arquivo": "scripts/edge-deploy/health-check.unit.mjs",
     "mudancas": 7
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/message-delivery/index.ts",
     "mudancas": 7
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10719,
   "arquivos_codigo": 4992,
-  "linhas_codigo": 925501,
+  "linhas_codigo": 925567,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -632,7 +632,7 @@
   },
   "scripts/edge-deploy": {
    "arquivos": 32,
-   "linhas": 4849
+   "linhas": 4915
   },
   "scripts/eslint": {
    "arquivos": 2,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9dd4afabf3c6c16d91f08f6eb5ebde7666f4392c` (2026-11-16T18:30:34Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56513cfe99a66fce8c4364fb0a6075398c56d898` (2026-11-16T19:35:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 10719 |
 | arquivos_codigo | 4992 |
-| linhas_codigo | 925501 |
+| linhas_codigo | 925567 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -394,7 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66428 nós · 131058 arestas · 4871 comunidades · grafo do commit `9dd4afab`
+- 66428 nós · 131058 arestas · 4871 comunidades · grafo do commit `56513cfe`
 - comunidades maiores: vitest (879), lucide-react (876), utils.ts (786), TalkXSuppression.tsx (770), react (637), ref_node_assert (514), useMyWorkItems.ts (494), ExternalProductManagement.tsx (475), cn (455), DashboardView.tsx (440), @tanstack/react-query (428), ref_node_fs (361)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-16 `56513cf` Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)
 - 2026-11-16 `9dd4afa` Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)
 - 2026-11-16 `f906962` Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)
 - 2026-11-16 `051530b` feat(talkx): importação de templates e ações em massa na visão geral (#3175)
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-16 `75fbec3` chore(ci): destrava em lote as PRs #3164, #3165, #3166 e #3167 (#3170)
 - 2026-11-16 `fb1b4a6` Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)
 - 2026-11-16 `4bc94cb` Trilha bruta da auditoria: o que produziu as 226 evidências sai do contêiner e vai para o repositório (#3162)
-- 2026-11-15 `b7c27b0` Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
