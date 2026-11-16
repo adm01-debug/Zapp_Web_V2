@@ -251,20 +251,33 @@ export default defineConfig({
     {
       name: 'firefox-email-navy',
       testMatch: /email-navy-visual\.spec\.ts/,
-      // O Firefox desta spec morria com `Page crashed` / `Target crashed` no runner:
-      // 2 falhas numa execucao, 4 na seguinte, 6 na outra, sempre em testes
-      // diferentes e so neste projeto (chromium-email-navy e webkit-email-navy
-      // nunca falham). Nao e asserção: as mensagens sao crash do processo de
-      // conteudo, e os `element(s) not found` vem da aba ja morta.
-      // A spec e' pesada (app em tema escuro, 1280x900, screenshots fullPage) e o
-      // Firefox a divide em varios processos de conteudo; com 2 workers no mesmo
-      // runner de 2 nucleos, um deles e' derrubado por falta de memoria.
-      // Um unico processo de conteudo elimina o filho que morre, sem afrouxar
-      // nenhuma asserção: todo teste continua rodando e medindo o mesmo.
+      // O Firefox desta spec morre com `Page crashed` / `Target crashed` no runner,
+      // em testes que mudam de execucao para execucao e so neste projeto
+      // (chromium-email-navy e webkit-email-navy rodam a MESMA spec e nunca
+      // falharam). Nao e asserção: os `element(s) not found` que aparecem vem da
+      // aba ja morta. Quem falha sao sempre os testes do FIM do arquivo, o que
+      // aponta memoria que cresce ao longo da spec, nao um teste culpado.
+      //
+      // Duas medidas, nesta ordem, com o numero que cada uma deu:
+      //
+      // 1. Um unico processo de conteudo (#3180). Baixou de 6 falhas para 3 —
+      //    ajudou e NAO resolveu. O comentario anterior dizia que eliminava o
+      //    processo que morre; estava errado e esta corrigido aqui.
+      // 2. Trace sem screenshots nem snapshots de DOM. O `retain-on-failure`
+      //    global (linha ~44) GRAVA o trace de TODO teste e descarta no sucesso;
+      //    com 134 testes, app em tema escuro e screenshots fullPage, e' buffer
+      //    acumulado dentro do processo que morre. O modo continua
+      //    `retain-on-failure` — a decisao E81 e' sobre QUANDO guardar o trace, e
+      //    ela nao muda; `on-first-retry` continua proibido pelo guard. O que sai
+      //    e' o CONTEUDO mais caro: o trace mantem log de acoes, rede e console,
+      //    e perde a linha do tempo visual. Troca consciente, so neste projeto.
+      //
+      // Nenhuma asserção foi afrouxada e nenhum teste foi pulado.
       use: {
         ...devices['Desktop Firefox'],
         viewport: { width: 1280, height: 900 },
         colorScheme: 'dark',
+        trace: { mode: 'retain-on-failure', screenshots: false, snapshots: false },
         launchOptions: {
           firefoxUserPrefs: {
             'dom.ipc.processCount': 1,
