@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 2732,
+ "total": 2733,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2438
+  "unit": 2439
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 236
+   "arquivos": 237
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -621,6 +621,13 @@
    "linhas": 260,
    "testa": [],
    "casos": 19
+  },
+  {
+   "arquivo": "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "scripts/ci/a11y-button-name-ratchet.unit.mjs",

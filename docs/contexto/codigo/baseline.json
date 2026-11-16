@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4df33a3cc3982fdebb94a0f87ba2b3060f23b9a5",
+  "commit": "990e66483e55dfc95eaa1e27b4ad39c0bc38e80e",
   "branch": "main",
-  "data_commit": "2026-11-16T20:14:40Z",
+  "data_commit": "2026-11-16T18:41:30-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "990e664",
+    "data": "2026-11-16",
+    "assunto": "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)"
+   },
    {
     "sha": "4df33a3",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "5f64633",
     "data": "2026-11-15",
     "assunto": "fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)"
-   },
-   {
-    "sha": "e075251",
-    "data": "2026-11-15",
-    "assunto": "fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)"
    }
   ],
-  "arquivos_mudados_7d": 2935,
+  "arquivos_mudados_7d": 2934,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10719,
-  "arquivos_codigo": 4992,
-  "linhas_codigo": 925567,
+  "arquivos_total": 10720,
+  "arquivos_codigo": 4993,
+  "linhas_codigo": 925623,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2732,
+  "testes": 2733,
   "workflows": 21,
   "scripts": 438,
   "docs_md": 1829
@@ -611,8 +611,8 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 219,
-   "linhas": 48757
+   "arquivos": 220,
+   "linhas": 48798
   },
   "scripts/db-audit": {
    "arquivos": 90,
@@ -740,7 +740,7 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 97
+   "linhas": 112
   },
   "src/pages": {
    "arquivos": 75,

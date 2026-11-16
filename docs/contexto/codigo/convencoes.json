@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (2038)",
-   "outro (236)",
+   "outro (237)",
    "co-localizado (*.test) (195)"
   ],
   "edge_functions": "supabase/functions",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)",
    "Recibo das branches: os 4 \"trabalhos perdidos\" eram falso achado (#3189)",
    "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)",
    "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)",
-   "Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)",
-   "feat(talkx): importação de templates e ações em massa na visão geral (#3175)"
+   "Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

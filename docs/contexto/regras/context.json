@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4df33a3cc3982fdebb94a0f87ba2b3060f23b9a5",
+  "sha": "990e66483e55dfc95eaa1e27b4ad39c0bc38e80e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 21:13 UTC",
-  "files_total": 10561,
-  "code_files": 6332,
-  "code_lines": 1102368
+  "generated_at": "2026-11-16 21:42 UTC",
+  "files_total": 10562,
+  "code_files": 6333,
+  "code_lines": 1102424
  },
  "version": "1.3.2",
- "facts_hash": "e8253559f5164eaa",
+ "facts_hash": "2d9a531d7465e929",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -320,7 +320,7 @@
    ".tsx": 2419,
    ".ts": 1970,
    ".sql": 1366,
-   ".mjs": 451,
+   ".mjs": 452,
    ".py": 124,
    ".cjs": 19,
    ".js": 9,
@@ -69505,8 +69505,8 @@
   },
   {
    "module": "scripts",
-   "files": 481,
-   "lines": 99380,
+   "files": 482,
+   "lines": 99421,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69650,6 +69650,7 @@
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/catalog/validate-plan.mjs",
     "scripts/catalog/validate-plan.unit.mjs",
+    "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
     "scripts/ci/a11y-button-name-ratchet.mjs",
     "scripts/ci/a11y-button-name-ratchet.unit.mjs",
     "scripts/ci/actions-kpi.mjs",
@@ -69723,14 +69724,13 @@
     "scripts/ci/docs-design-drift.unit.mjs",
     "scripts/ci/docs-estado-registry-convention.unit.mjs",
     "scripts/ci/docs-realtime-citations.unit.mjs",
-    "scripts/ci/dry-run-plan.unit.mjs",
-    "scripts/ci/e2e-auth-diagnostics.unit.mjs"
+    "scripts/ci/dry-run-plan.unit.mjs"
    ]
   },
   {
    "module": "src",
    "files": 3,
-   "lines": 334,
+   "lines": 349,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -75451,6 +75451,7 @@
    "DEV": [
     "docs/reconciliation/reaudit/2026-10-03/reports/infra/finalize_telemetry_error_review.py",
     "docs/reconciliation/reaudit/2026-10-03/reports/infra/probe-telemetry-error.mjs",
+    "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
     "src/components/errors/ErrorBoundary.tsx",
     "src/components/talkx/__dev__/TalkXKit.tsx",
     "src/components/talkx/kit/forcedState.ts",
@@ -272902,6 +272903,13 @@
     "OTH-011: o total do checklist deve contar itens marcados E nao marcados."
    ]
   },
+  "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs": {
+   "path": "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
+   "lines": 41,
+   "env": [
+    "DEV"
+   ]
+  },
   "scripts/ci/a11y-button-name-ratchet.mjs": {
    "path": "scripts/ci/a11y-button-name-ratchet.mjs",
    "lines": 307,
@@ -282322,7 +282330,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 97,
+   "lines": 112,
    "env": [
     "DEV"
    ],
@@ -401092,10 +401100,20 @@
   }
  },
  "git": {
-  "sha": "4df33a3cc3982fdebb94a0f87ba2b3060f23b9a5",
+  "sha": "990e66483e55dfc95eaa1e27b4ad39c0bc38e80e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "990e664",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)",
+    "files": [
+     "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
+     "src/main.tsx"
+    ]
+   },
    {
     "sha": "4df33a3",
     "date": "2026-11-16",
@@ -403175,17 +403193,6 @@
      "src/components/settings/__tests__/IntegrationKeysSection.sem-consumidor.test.tsx",
      "src/hooks/system/useGlobalSettings.ts"
     ]
-   },
-   {
-    "sha": "ed33eca",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)",
-    "files": [
-     "src/components/inbox/chat/ChatInputArea.tsx",
-     "src/components/inbox/copilot/RadarLive.tsx",
-     "src/components/inbox/copilot/__tests__/RadarLive.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -403226,6 +403233,14 @@
     2
    ],
    [
+    "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
+    1
+   ],
+   [
+    "src/main.tsx",
+    1
+   ],
+   [
     "scripts/edge-deploy/health-check.mjs",
     1
    ],
@@ -403259,14 +403274,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
     1
    ]
   ]
