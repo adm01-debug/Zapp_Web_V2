@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "970c615f0eed4938e9fac80876f43a0ad364acca",
+  "commit": "b7c27b00b9f338f40bd8894a34a66d73e33b5853",
   "branch": "main",
-  "data_commit": "2026-11-15T22:09:15-03:00",
+  "data_commit": "2026-11-15T23:22:54-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b7c27b0",
+    "data": "2026-11-15",
+    "assunto": "Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)"
+   },
    {
     "sha": "970c615",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "d4dddee",
     "data": "2026-11-14",
     "assunto": "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)"
-   },
-   {
-    "sha": "cf93115",
-    "data": "2026-11-14",
-    "assunto": "ci(lint): sincroniza o baseline do ratchet, 544 -> 542 (#3124)"
    }
   ],
-  "arquivos_mudados_7d": 1220,
+  "arquivos_mudados_7d": 1225,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 318
+    "mudancas": 321
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -164,12 +164,12 @@
     "mudancas": 154
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 139
+    "pasta": "src/hooks/integrations",
+    "mudancas": 141
    },
    {
-    "pasta": "src/hooks/integrations",
-    "mudancas": 139
+    "pasta": "src/components/dashboard",
+    "mudancas": 140
    },
    {
     "pasta": "src/components/ui",
@@ -206,11 +206,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 13
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 14
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 13
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8991,
-  "arquivos_codigo": 4968,
-  "linhas_codigo": 921333,
+  "arquivos_total": 8993,
+  "arquivos_codigo": 4970,
+  "linhas_codigo": 921806,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 219,
   "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2718,
+  "testes": 2720,
   "workflows": 21,
   "scripts": 436,
   "docs_md": 1453
@@ -699,8 +699,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2246,
-   "linhas": 381675
+   "arquivos": 2247,
+   "linhas": 381964
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1010,
-   "linhas": 164730
+   "arquivos": 1011,
+   "linhas": 164914
   },
   "src/i18n": {
    "arquivos": 2,

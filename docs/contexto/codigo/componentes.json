@@ -3473,7 +3473,7 @@
     "VerTodasButton"
    ],
    "export_default": null,
-   "linhas": 306,
+   "linhas": 309,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useReducedMotion"
@@ -11691,7 +11691,7 @@
     "TalkXSegments"
    ],
    "export_default": null,
-   "linhas": 801,
+   "linhas": 840,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",

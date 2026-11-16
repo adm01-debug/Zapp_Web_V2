@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `970c615f0eed4938e9fac80876f43a0ad364acca` (2026-11-15T22:09:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b7c27b00b9f338f40bd8894a34a66d73e33b5853` (2026-11-15T23:22:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4376), Markdown (1453), SQL (1337), JSON (619), JavaScript (475), Shell (241), Python (119), YAML (29)
+- linguagens: TypeScript (4378), Markdown (1453), SQL (1337), JSON (619), JavaScript (475), Shell (241), Python (119), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 8991 |
-| arquivos_codigo | 4968 |
-| linhas_codigo | 921333 |
+| arquivos_total | 8993 |
+| arquivos_codigo | 4970 |
+| linhas_codigo | 921806 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 219 |
 | migrations | 1137 |
 | cron_jobs | 27 |
-| testes | 2718 |
+| testes | 2720 |
 | workflows | 21 |
 | scripts | 436 |
 | docs_md | 1453 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (883), src/pages (26), src/features (2)
 - hooks: src/hooks (420), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (153), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2027), outro (236), co-localizado (*.test) (193)
+- testes: co-localizado (__tests__) (2029), outro (236), co-localizado (*.test) (193)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (294), scripts/ci (41), scripts/e2e-isolated (41)
@@ -393,16 +393,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 61614 nós · 125743 arestas · 4452 comunidades · grafo do commit `970c615f`
-- comunidades maiores: lucide-react (851), react (809), vitest (747), utils.ts (664), tooltip.tsx (600), ref_node_assert (500), ref_node_fs (498), catalogShared.tsx (495), cn (491), DashboardView.tsx (484), @tanstack/react-query (484), lazyViews.ts (440)
+- 61640 nós · 125789 arestas · 4560 comunidades · grafo do commit `b7c27b00`
+- comunidades maiores: TalkXSuppression.tsx (1151), cn (992), lucide-react (913), react (676), vitest (570), validation.ts (465), ExternalProductManagement.tsx (460), ref_https (453), DashboardView.tsx (426), @tanstack/react-query (392), ai-generate.ts (382), ref_node_fs (352)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (27)
 - ESTADO.md (15)
+- docs/talkx/ESTADOS.md (14)
 - PENDENCIAS.md (13)
-- docs/talkx/ESTADOS.md (13)
 - scripts/db-audit/grants-baseline.json (13)
 - src/integrations/supabase/types.ts (13)
 - .github/workflows/ci.yml (12)
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-15 `b7c27b0` Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)
 - 2026-11-15 `970c615` Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)
 - 2026-11-15 `725dab4` Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)
 - 2026-11-15 `fd2a19f` fix(talkx): negacao do banco deixa de virar erro generico com "tentar de novo" (#3154)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-15 `617c1d4` fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)
 - 2026-11-15 `ed33eca` fix(copilot): acha a sessão do RADAR criada após a mensagem recebida (#3142)
 - 2026-11-15 `0665877` feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)
-- 2026-11-15 `355bbfe` docs(resgate): dossiê provado de cada uma das 329 branches e PRs fechadas (#3141)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

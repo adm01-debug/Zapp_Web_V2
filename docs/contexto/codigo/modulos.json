@@ -1944,7 +1944,7 @@
    "modulo": "components/dashboard",
    "arquivos": 73,
    "testes": 50,
-   "linhas": 9840,
+   "linhas": 9843,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -7013,8 +7013,8 @@
   {
    "modulo": "components/talkx",
    "arquivos": 100,
-   "testes": 152,
-   "linhas": 24194,
+   "testes": 153,
+   "linhas": 24233,
    "itens_menu": [
     "Campanhas"
    ],
@@ -10882,8 +10882,8 @@
   {
    "modulo": "hooks/integrations",
    "arquivos": 59,
-   "testes": 58,
-   "linhas": 11526,
+   "testes": 59,
+   "linhas": 11553,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -9056,7 +9056,7 @@
     "useSegmentLibraryStats",
     "useTalkXSegments"
    ],
-   "linhas": 839,
+   "linhas": 866,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -9084,7 +9084,7 @@
     "src/components/talkx/useCampaignEditor.ts",
     "src/hooks/integrations/useTalkXCampaignSummary.ts"
    ],
-   "coberto_por_testes": 27
+   "coberto_por_testes": 29
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXServerResumePrecheck.ts",

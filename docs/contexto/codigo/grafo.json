@@ -133,6 +133,10 @@
    "importado_por": 42
   },
   {
+   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
+   "importado_por": 42
+  },
+  {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
    "importado_por": 41
   },
@@ -142,10 +146,6 @@
   },
   {
    "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
-   "importado_por": 40
-  },
-  {
-   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "importado_por": 40
   },
   {
