@@ -13220,13 +13220,13 @@
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
    "tipo": "unit",
-   "linhas": 216,
+   "linhas": 293,
    "testa": [
     "src/components/talkx/report/TalkXCampaignReport.tsx",
     "src/components/talkx/report/talkxReportData.ts",
     "src/hooks/integrations/useTalkX.ts"
    ],
-   "casos": 13
+   "casos": 19
   },
   {
    "arquivo": "src/components/talkx/report/__tests__/TalkXReportFunnel.test.tsx",

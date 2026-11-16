@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd2a19ffacadd4fec7ce8700806ac064611de646",
+  "commit": "725dab405d781ab16324688664249e55a7ea0ffd",
   "branch": "main",
-  "data_commit": "2026-11-15T20:57:24-03:00",
+  "data_commit": "2026-11-15T21:55:56-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "725dab4",
+    "data": "2026-11-15",
+    "assunto": "Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)"
+   },
    {
     "sha": "fd2a19f",
     "data": "2026-11-15",
@@ -126,11 +131,6 @@
     "sha": "b24e315",
     "data": "2026-11-14",
     "assunto": "chore: pacote 7 — devolve o verde à main e entrega 6 PRs (#3123)"
-   },
-   {
-    "sha": "3c64a54",
-    "data": "2026-11-14",
-    "assunto": "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)"
    }
   ],
   "arquivos_mudados_7d": 1220,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 317
+    "mudancas": 318
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8991,
   "arquivos_codigo": 4968,
-  "linhas_codigo": 921256,
+  "linhas_codigo": 921333,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 2246,
-   "linhas": 381598
+   "linhas": 381675
   },
   "src/config": {
    "arquivos": 3,

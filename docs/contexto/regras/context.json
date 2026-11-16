@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd2a19ffacadd4fec7ce8700806ac064611de646",
+  "sha": "725dab405d781ab16324688664249e55a7ea0ffd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-15 23:58 UTC",
+  "generated_at": "2026-11-16 00:57 UTC",
   "files_total": 8833,
   "code_files": 6277,
-  "code_lines": 1095683
+  "code_lines": 1095760
  },
  "version": "1.3.2",
- "facts_hash": "9d15b2ba3d41a0a3",
+ "facts_hash": "f3bb1e649eda5428",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69600,7 +69600,7 @@
   {
    "module": "src/components",
    "files": 2246,
-   "lines": 381598,
+   "lines": 381675,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -169229,6 +169229,18 @@
    },
    {
     "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "domingo cai na linha 6, nao na linha 0 — guarda do mapeamento de dia"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "terca cai na linha 1 — fecha o intervalo entre segunda e domingo"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "a semana inteira mapeia uma linha distinta por dia"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
     "name": "ignora valores null e undefined"
    },
    {
@@ -169242,6 +169254,18 @@
    {
     "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
     "name": "exibe nome da campanha no cabeçalho"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "mostra o nome do Responsável quando a campanha tem dono e o mapa de criadores chega"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "omite o Responsável quando o dono não está no mapa de criadores"
+   },
+   {
+    "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "name": "cartão "
    },
    {
     "file": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
@@ -320118,7 +320142,7 @@
   },
   "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx": {
    "path": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-   "lines": 216,
+   "lines": 293,
    "is_test": true,
    "tests": [
     "talkxReportData",
@@ -320131,10 +320155,16 @@
     "talkxReportHeatmapFromTimestamps",
     "retorna grade 7x24 zerada para entrada vazia",
     "incrementa célula [0][7] — 2026-10-05T10:00:00Z é segunda às 7h em Sao_Paulo",
+    "domingo cai na linha 6, nao na linha 0 — guarda do mapeamento de dia",
+    "terca cai na linha 1 — fecha o intervalo entre segunda e domingo",
+    "a semana inteira mapeia uma linha distinta por dia",
     "ignora valores null e undefined",
     "TalkXCampaignReport",
     "exibe título ",
     "exibe nome da campanha no cabeçalho",
+    "mostra o nome do Responsável quando a campanha tem dono e o mapa de criadores chega",
+    "omite o Responsável quando o dono não está no mapa de criadores",
+    "cartão ",
     "renderiza os três cartões gráficos quando KPIs estão disponíveis",
     "hasConversionSource é false — série Conversões não é renderizada",
     "falha ao gerar o PDF avisa o usuário e libera o botão"
@@ -398580,10 +398610,19 @@
   }
  },
  "git": {
-  "sha": "fd2a19ffacadd4fec7ce8700806ac064611de646",
+  "sha": "725dab405d781ab16324688664249e55a7ea0ffd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "725dab4",
+    "date": "2026-11-15",
+    "author": "adm01-debug",
+    "subject": "Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)",
+    "files": [
+     "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx"
+    ]
+   },
    {
     "sha": "fd2a19f",
     "date": "2026-11-15",
@@ -399430,23 +399469,12 @@
      "src/components/talkx/TalkXView.tsx",
      "src/components/talkx/__tests__/TalkXView.route.test.tsx"
     ]
-   },
-   {
-    "sha": "33ed0ea",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(conexao): sonda não derruba WhatsApp logado só por falta de mensagem recebida (#3090)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/connection-health-check/index.test.ts",
-     "supabase/functions/connection-health-check/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    8
+    7
    ],
    [
     "PENDENCIAS.md",
