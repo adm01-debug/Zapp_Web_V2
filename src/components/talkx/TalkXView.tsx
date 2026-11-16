@@ -646,7 +646,7 @@ export default function TalkXView() {
             onStart={(id) => { void startCampaign(id); }}
             onPause={async (id) => { try { await pauseCampaign(id); toast.info('Campanha pausada'); } catch { toast.error('Erro ao pausar'); } }}
             onCancel={async (id) => { try { await cancelCampaign(id); toast.info('Campanha cancelada'); } catch { toast.error('Erro ao cancelar'); } }}
-            onDelete={(id) => deleteCampaign.mutate(id)}
+            onDelete={(id) => deleteCampaign.mutateAsync(id)}
             onGoTab={(tab) => { if (tab === 'templates') goTab('templates'); else if (tab === 'segments') goTab('segments'); else if (tab === 'contacts') navigateToView('contacts'); }}
           />
         </TabsContent>

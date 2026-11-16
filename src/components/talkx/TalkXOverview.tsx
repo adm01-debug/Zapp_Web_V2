@@ -65,7 +65,8 @@ interface Props {
   onStart?: (id: string) => void;
   onPause?: (id: string, reason: string) => void;
   onCancel?: (id: string) => void;
-  onDelete: (id: string) => void;
+  /** Devolve promessa quando o chamador sabe o resultado: o lote usa isso para manter selecionado o que falhou. */
+  onDelete: (id: string) => void | Promise<unknown>;
   onGoTab: (tab: string) => void;
 }
 
@@ -272,13 +273,22 @@ export function TalkXOverview({ campaigns, segments, creators, isLoading, isErro
   const runBulk = async () => {
     if (!bulkIntent) return;
     setBulkPending(true);
+    // Quem falha fica selecionado, para a pessoa tentar de novo sem recomeçar a
+    // seleção. Hoje os handlers da TalkXView engolem o erro de pausar/cancelar e
+    // a exclusão usa `mutate` (não devolve a promessa), então nada chega aqui
+    // como rejeição — a conta sai certa no momento em que eles propagarem.
+    const falharam = new Set<string>();
     try {
       for (const c of bulkIntent.targets) {
-        if (bulkIntent.kind === 'pause') await onPause?.(c.id, '');
-        else if (bulkIntent.kind === 'cancel') await onCancel?.(c.id);
-        else await onDelete(c.id);
+        try {
+          if (bulkIntent.kind === 'pause') await onPause?.(c.id, '');
+          else if (bulkIntent.kind === 'cancel') await onCancel?.(c.id);
+          else await onDelete(c.id);
+        } catch {
+          falharam.add(c.id);
+        }
       }
-      setSelected(new Set());
+      setSelected(falharam);
     } finally {
       setBulkPending(false);
       setBulkIntent(null);

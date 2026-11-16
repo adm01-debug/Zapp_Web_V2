@@ -155,8 +155,13 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
     for (const { row, action } of rows) {
       if (action === 'skip') { skipped++; continue; }
       const campos = {
+        // `undefined` desaparece do corpo JSON e `p_description` e' argumento
+        // obrigatorio de update_talkx_template_with_snapshot
+        // (`useTalkXTemplates.ts:38-42` tipa o override como `string | null`):
+        // sobrescrever template sem descricao falhava. `null` mantem o argumento
+        // no corpo e e' o que o tipo pede.
         content: row.content,
-        description: row.description || undefined,
+        description: row.description || null,
         category: row.category || 'geral',
         tags: row.tags ? row.tags.split(',').map((s) => s.trim()).filter(Boolean) : [],
         status: (row.status as TalkXTemplate['status']) || 'draft',

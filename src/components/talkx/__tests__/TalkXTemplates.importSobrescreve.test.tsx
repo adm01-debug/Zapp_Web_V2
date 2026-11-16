@@ -126,6 +126,19 @@ describe('X093 · importar com nome que já existe', () => {
     expect(argumentos.content).toBe('Desconto de 20%');
   });
 
+  it('sobrescrever template SEM descrição manda null, não undefined', async () => {
+    // `undefined` desaparece do corpo JSON e `p_description` e' obrigatorio na
+    // RPC de snapshot: a atualizacao falhava e o template ficava com o conteudo
+    // antigo. O teste trava o valor que vai no argumento.
+    renderWithQc();
+    await importar(JSON.stringify([{ name: 'Oferta', content: 'Desconto de 20%' }]), 'overwrite');
+
+    await vi.waitFor(() => expect(mocks.atualizar).toHaveBeenCalledTimes(1));
+    const argumentos = mocks.atualizar.mock.calls[0][0] as Record<string, unknown>;
+    expect('description' in argumentos).toBe(true);
+    expect(argumentos.description).toBeNull();
+  });
+
   it('nome novo continua sendo criado, não atualizado', async () => {
     renderWithQc();
     await importar(JSON.stringify([{ name: 'Boas-vindas', content: 'Olá!' }]));

@@ -215,3 +215,45 @@ describe('X093 · ida e volta do arquivo exportado', () => {
     expect(r.rows[1].issues).toHaveLength(0);
   });
 });
+
+/**
+ * Rodada 2 da revisão: `escapeCell` prefixa `'` contra fórmula no Excel e nada
+ * desfazia isso na importação. `- Olá!` voltava `'- Olá!` como conteúdo válido,
+ * e `+Oferta` voltava `'+Oferta` — nome diferente, logo não era reconhecido como
+ * conflito e criava duplicata mesmo com "Pular todos".
+ */
+describe('X093 · protecao contra formula e reversivel', () => {
+  it('conteúdo e nome que começam com caractere de fórmula voltam iguais', () => {
+    const csv = serializeTemplatesToCsv([
+      { name: '+Oferta', content: '- Olá!\n- Tudo bem?', category: 'geral', tags: '', status: 'draft' },
+      { name: '=Total', content: '@mencao', category: 'geral', tags: '', status: 'draft' },
+    ]);
+    // O arquivo exportado MANTÉM a proteção.
+    expect(csv).toContain("'+Oferta");
+    expect(csv).toContain("'=Total");
+
+    const r = parseTemplateFile(csv, 'csv', NO_CONFLICTS);
+    expect(r.rows).toHaveLength(2);
+    expect(r.rows[0].raw.name).toBe('+Oferta');
+    expect(r.rows[0].raw.content).toBe('- Olá!\n- Tudo bem?');
+    expect(r.rows[1].raw.name).toBe('=Total');
+    expect(r.rows[1].raw.content).toBe('@mencao');
+  });
+
+  it('o nome reimportado volta a ser reconhecido como conflito', () => {
+    const csv = serializeTemplatesToCsv([
+      { name: '+Oferta', content: 'Promo', category: 'geral', tags: '', status: 'draft' },
+    ]);
+    const r = parseTemplateFile(csv, 'csv', new Set(['+Oferta']));
+    expect(r.rows[0].isConflict).toBe(true);
+  });
+
+  it('apóstrofo de verdade no começo do texto não é comido', () => {
+    const csv = serializeTemplatesToCsv([
+      { name: "'Aspas", content: "'Olá", category: 'geral', tags: '', status: 'draft' },
+    ]);
+    const r = parseTemplateFile(csv, 'csv', NO_CONFLICTS);
+    expect(r.rows[0].raw.name).toBe("'Aspas");
+    expect(r.rows[0].raw.content).toBe("'Olá");
+  });
+});

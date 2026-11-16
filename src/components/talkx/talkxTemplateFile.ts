@@ -26,6 +26,24 @@ function escapeCell(raw: string): string {
 
 
 /**
+ * Desfaz a protecao contra formula do `escapeCell`.
+ *
+ * `escapeCell` prefixa `'` quando o valor comeca com `=`, `+`, `-`, `@`, tab ou
+ * CR, para o Excel nao interpretar a celula como formula. Nada desfazia isso na
+ * importacao: exportar `- Ola!` e reimportar devolvia `'- Ola!` como conteudo
+ * valido, e `+Oferta` voltava `'+Oferta` — nome diferente, entao deixava de ser
+ * reconhecido como conflito e criava duplicata mesmo com "Pular todos".
+ *
+ * A reversao e' exata: so remove o apostrofo quando o caractere seguinte e' um
+ * dos protegidos. Um valor que comeca com apostrofo de verdade (`'Ola`) fica
+ * intacto, porque `O` nao esta na lista.
+ */
+function desprotegerFormula(v: string): string {
+  if (v.length > 1 && v[0] === "'" && FORMULA_CHARS.has(v[1])) return v.slice(1);
+  return v;
+}
+
+/**
  * Separa o arquivo em REGISTROS, nao em linhas.
  *
  * `escapeCell` protege com aspas o campo que tem quebra de linha, mas quebrar o
@@ -42,7 +60,10 @@ function parseCsvRecords(text: string): string[][] {
   let inQ = false;      // o cursor esta dentro das aspas
   let viuCelula = false;
 
-  const fecharCelula = () => { record.push(quoted ? cell : cell.trim()); cell = ''; quoted = false; viuCelula = true; };
+  const fecharCelula = () => {
+    record.push(desprotegerFormula(quoted ? cell : cell.trim()));
+    cell = ''; quoted = false; viuCelula = true;
+  };
   const fecharRegistro = () => {
     fecharCelula();
     // Linha em branco nao e registro.

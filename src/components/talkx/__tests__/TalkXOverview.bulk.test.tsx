@@ -200,3 +200,27 @@ describe('X081 · o lote confirma uma vez e executa em todas', () => {
     await vi.waitFor(() => expect(screen.queryByText(/selecionada/i)).toBeNull());
   });
 });
+
+describe('X081 · o que falha no lote continua selecionado', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(HOJE);
+    sessionStorage.clear(); localStorage.clear();
+  });
+  afterEach(() => { vi.useRealTimers(); sessionStorage.clear(); localStorage.clear(); });
+
+  it('a campanha cuja exclusão falhou fica selecionada; a que deu certo sai', async () => {
+    const onDelete = vi.fn(async (id: string) => {
+      if (id === 'c-draft2') throw new Error('rede caiu');
+    });
+    render(<TalkXOverview {...baseProps} campaigns={[draft, draft2]} onDelete={onDelete} />);
+    selectCheckbox('Selecionar Campanha c-draft$');
+    selectCheckbox('Selecionar Campanha c-draft2');
+
+    fireEvent.click(screen.getByRole('button', { name: /Excluir/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir 2' }));
+
+    await vi.waitFor(() => expect(screen.getByText(/1 selecionada/i)).toBeTruthy());
+    expect(onDelete).toHaveBeenCalledTimes(2);
+  });
+});
