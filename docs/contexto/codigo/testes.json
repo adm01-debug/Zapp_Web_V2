@@ -13169,7 +13169,7 @@
   {
    "arquivo": "src/components/talkx/kit/__tests__/talkxStates.matrix.test.tsx",
    "tipo": "unit",
-   "linhas": 696,
+   "linhas": 717,
    "testa": [
     "src/components/talkx/TalkXAnalytics.tsx",
     "src/components/talkx/TalkXCampaignRunning.tsx",
@@ -13185,7 +13185,7 @@
     "src/hooks/integrations/useTalkXSegments.ts",
     "src/hooks/integrations/useTalkXTemplates.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "src/components/talkx/kit/__tests__/TalkXTable.test.tsx",

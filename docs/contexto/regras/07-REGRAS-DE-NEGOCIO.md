@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e6d0191b8` · branch `main` · 2026-11-15 23:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd2a19ffac` · branch `main` · 2026-11-15 23:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3750,6 +3750,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `HELP_SCREEN` | `'help'` | `src/components/talkx/help/talkxHelpRoute.ts` |
 | `LIMIT` | `5` | `src/components/talkx/kit/ActiveCampaignIndicator.tsx` |
 | `PREVIEW_DEFAULT_TIMEZONE` | `"America/Sao_Paulo"` | `src/components/talkx/kit/personalize.ts` |
+| `CODIGO_SEM_PERMISSAO` | `'42501'` | `src/components/talkx/kit/states.tsx` |
 | `DEFAULT_TIMEZONE` | `'America/Sao_Paulo'` | `src/components/talkx/report/TalkXCampaignReport.tsx` |
 | `REPORT_SAMPLE_LIMIT` | `20` | `src/components/talkx/report/talkxReportData.ts` |
 | `HISTORY_LIMIT` | `50` | `src/components/talkx/segments/segmentBuilderReducer.ts` |
@@ -3829,8 +3830,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `PAGE_SIZE` | `8` | `src/hooks/calls/useMyCalls.ts` |
 | `SNOOZE_HOUR` | `9` | `src/hooks/chat/snoozeDurations.ts` |
 | `AUTOMATION_SUGGESTIONS_DEBOUNCE_MS` | `400` | `src/hooks/chat/useAutomationSuggestions.ts` |
-| `MAX_CACHED_MESSAGES` | `50` | `src/hooks/chat/useAutomationSuggestions.ts` |
-| … +666 linhas — lista completa em `context.json` | | |
+| … +667 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4651,7 +4651,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (22168 testes em 2350 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (22170 testes em 2350 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4901,6 +4901,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/chat/__tests__/SendErrorBanner.test.tsx` | 18 | SendErrorBanner · sem falha não renderiza nada · com 2 mensagens em falha mostra o alerta e reenvia o texto da última falha de texto · o botão de reenvio vira spinner e depois check de enviado … |
 | `src/components/inbox/tabs/__tests__/FilesTab.test.tsx` | 18 | FilesTab · etapa 16: a grade vem do mapa literal de colunas, sem breakpoint de viewport · renderiza os chips com as contagens reais por tipo · #144/OTH-002: erro na contagem mostra indisponível, nao um zero confirmado … |
 | `src/components/talkx/__dev__/__tests__/TalkXKit.test.tsx` | 18 | TalkXKit — prancha de referência (X055) · sem ?talkxState= não mostra a faixa de estado forçado, mas monta as três seções · a seção de modais críticos desenha os 5 presets · ?talkxState=${estado} força o título  … |
+| `src/components/talkx/kit/__tests__/talkxStates.matrix.test.tsx` | 18 | TalkXQueryBoundary (matriz de estados — X047) · carregando: mostra o esqueleto e marca aria-busy · erro: mostra o erro e NUNCA o vazio (nem com a lista vazia) · negacao do banco (42501): mostra  … |
 | `src/hooks/__tests__/useChatKeyboardNavigation.test.ts` | 18 | useChatKeyboardNavigation · initializes with no selected message · initializes with isNavigating false · exposes exitNavigationMode function … |
 | `src/hooks/__tests__/useIncomingCallListener.test.tsx` | 18 | useIncomingCallListener · subscribes to notifications scoped to the authenticated user · shows one ringing call from notification metadata and deduplicates replay · propagates the real call id from notification metadata (not the notification row id) … |
 | `src/hooks/__tests__/useWarRoomAlerts.test.tsx` | 18 | useWarRoomAlerts · fetches unread alerts · exposes dismissAlert function · accepts soundEnabled parameter … |
@@ -4954,7 +4955,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/db-audit/talkx-e90-links-contract.test.mjs` | 16 | Talk X {{link}} resolves to a real per-recipient tracking URL at the real send call site · Talk X personalize() resolves every placeholder in a single pass over the original template · Talk X personalize() never lets a custom field with a reserved name override a built-in placeholder · Talk X custom-fields pagination orders by a stable unique key … |
 | `src/components/calls/__tests__/CallHistoryCells.test.tsx` | 16 | CallContactCell (T48) · peer_name vence os outros dois · sem peer_name cai no contact_name · sem nome nenhum mostra o telefone formatado … |
 | `src/components/calls/__tests__/RecordingPlayer.test.tsx` | 16 | RecordingPlayer (T67) · helpers reais de Edge recebem auth e anon key sinteticos do mock · nao renderiza nada quando a chamada nao tem gravacao · nao renderiza nem requisita quando a chamada nao diz que tem … |
-| `src/components/contacts/__tests__/BulkActionsBar.test.tsx` | 16 | BulkActionsBar — ações em lote (etapa 81) · não renderiza sem seleção · Tag acrescenta a tag só em quem ainda não tem · Atribuir grava assigned_to em todos os selecionados … |
 | … +2050 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -5458,4 +5458,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | de `onError`. A imagem usa `object-contain` no cartao (print de planilha nao pode ser cortado), | `src/components/inbox/tabs/FileThumb.tsx` |
 | de perfis que o `FilesTab` repassa por props (D04) — a Lista nao consulta o banco. A regra | `src/components/inbox/tabs/FilesListView.tsx` |
 | * Etapa 39: motivo pelo qual o encaminhamento excede o limite (desabilita o botao). */ | `src/components/inbox/tabs/FilesSelectionBar.tsx` |
-| … +1743 linhas — lista completa em `context.json` | |
+| … +1746 linhas — lista completa em `context.json` | |

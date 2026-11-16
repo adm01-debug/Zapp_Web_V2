@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8e6d0191b8c8c0498d488a5d2a9555d8e4a1183b",
+  "commit": "fd2a19ffacadd4fec7ce8700806ac064611de646",
   "branch": "main",
-  "data_commit": "2026-11-15T20:38:01-03:00",
+  "data_commit": "2026-11-15T20:57:24-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd2a19f",
+    "data": "2026-11-15",
+    "assunto": "fix(talkx): negacao do banco deixa de virar erro generico com \"tentar de novo\" (#3154)"
+   },
    {
     "sha": "8e6d019",
     "data": "2026-11-15",
@@ -126,14 +131,9 @@
     "sha": "3c64a54",
     "data": "2026-11-14",
     "assunto": "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)"
-   },
-   {
-    "sha": "0112270",
-    "data": "2026-11-14",
-    "assunto": "docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)"
    }
   ],
-  "arquivos_mudados_7d": 1218,
+  "arquivos_mudados_7d": 1220,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/inbox",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 315
+    "mudancas": 317
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -210,6 +210,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 13
+   },
+   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 13
    },
@@ -223,10 +227,6 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 12
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 8991,
   "arquivos_codigo": 4968,
-  "linhas_codigo": 921207,
+  "linhas_codigo": 921256,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -700,7 +700,7 @@
   },
   "src/components": {
    "arquivos": 2246,
-   "linhas": 381549
+   "linhas": 381598
   },
   "src/config": {
    "arquivos": 3,
