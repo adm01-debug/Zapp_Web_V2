@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "051530bb747bf8e79dcafe4499baa9dcba586c98",
+  "commit": "f90696268bce031676e486338a32fc6b91ebde15",
   "branch": "main",
-  "data_commit": "2026-11-16T17:33:11Z",
+  "data_commit": "2026-11-16T17:48:19Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f906962",
+    "data": "2026-11-16",
+    "assunto": "Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)"
+   },
    {
     "sha": "051530b",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "0b8a51a",
     "data": "2026-11-15",
     "assunto": "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)"
-   },
-   {
-    "sha": "617c1d4",
-    "data": "2026-11-15",
-    "assunto": "fix(mfa): resolve os fatores antes de recusar o código do 2FA (#3145)"
    }
   ],
-  "arquivos_mudados_7d": 2935,
+  "arquivos_mudados_7d": 2936,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 125
+    "mudancas": 123
    },
    {
     "pasta": "src/lib/__tests__",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10718,
+  "arquivos_total": 10719,
   "arquivos_codigo": 4992,
   "linhas_codigo": 925312,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2732,
   "workflows": 21,
   "scripts": 438,
-  "docs_md": 1828
+  "docs_md": 1829
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

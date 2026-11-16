@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "051530bb747bf8e79dcafe4499baa9dcba586c98",
+  "sha": "f90696268bce031676e486338a32fc6b91ebde15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 17:34 UTC",
-  "files_total": 10560,
+  "generated_at": "2026-11-16 18:16 UTC",
+  "files_total": 10561,
   "code_files": 6332,
   "code_lines": 1102113
  },
@@ -400980,10 +400980,19 @@
   }
  },
  "git": {
-  "sha": "051530bb747bf8e79dcafe4499baa9dcba586c98",
+  "sha": "f90696268bce031676e486338a32fc6b91ebde15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f906962",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)",
+    "files": [
+     "analise-prs/BRANCHES-FECHADAS-261116.md"
+    ]
+   },
    {
     "sha": "051530b",
     "date": "2026-11-16",
@@ -403399,17 +403408,6 @@
      "src/pages/ViewRouter.tsx",
      "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx"
     ]
-   },
-   {
-    "sha": "dac285f",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(edge): endurece o filtro da ponte de banco externo contra nome reservado (#3138)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/external-db-bridge/filters-validation.test.ts",
-     "supabase/functions/external-db-bridge/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -403419,7 +403417,7 @@
    ],
    [
     "supabase/deployment-manifest.json",
-    4
+    3
    ],
    [
     ".github/workflows/types-sync.yml",
@@ -403432,6 +403430,10 @@
    [
     "src/components/inbox/chat/ChatInputArea.tsx",
     2
+   ],
+   [
+    "analise-prs/BRANCHES-FECHADAS-261116.md",
+    1
    ],
    [
     "src/components/talkx/TalkXOverview.tsx",
@@ -403487,10 +403489,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx",
     1
    ]
   ]
