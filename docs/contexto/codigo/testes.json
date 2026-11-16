@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2721,
+ "total": 2722,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2427
+  "unit": 2428
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2029
+   "arquivos": 2030
   },
   {
    "padrao": "outro",
@@ -12908,6 +12908,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/components/talkx/TalkXView.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
    "tipo": "unit",
    "linhas": 138,
@@ -25527,7 +25536,7 @@
   "src/components/talkx/TalkXSuppression.tsx": 17,
   "src/components/talkx/TalkXTemplateEditor.tsx": 8,
   "src/components/talkx/TalkXTemplates.tsx": 11,
-  "src/components/talkx/TalkXView.tsx": 11,
+  "src/components/talkx/TalkXView.tsx": 12,
   "src/components/talkx/TalkXWizardDelivery.tsx": 7,
   "src/components/talkx/__dev__/TalkXKit.tsx": 1,
   "src/components/talkx/analytics/AnalyticsFunnel.tsx": 1,

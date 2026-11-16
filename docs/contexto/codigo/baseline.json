@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fb1b4a66a164bf8699adab3f4bf9393b763db590",
+  "commit": "75fbec3bad8785d6b239bf73adb7ec5a139fbb44",
   "branch": "main",
-  "data_commit": "2026-11-16T13:21:58Z",
+  "data_commit": "2026-11-16T13:54:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "75fbec3",
+    "data": "2026-11-16",
+    "assunto": "chore(ci): destrava em lote as PRs #3164, #3165, #3166 e #3167 (#3170)"
+   },
    {
     "sha": "fb1b4a6",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "1d47028",
     "data": "2026-11-15",
     "assunto": "docs(pendencias): chaves ElevenLabs, MFA zerado, custo sem preços e modelo DeepSeek retirado (#3128)"
-   },
-   {
-    "sha": "f369f88",
-    "data": "2026-11-15",
-    "assunto": "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)"
    }
   ],
-  "arquivos_mudados_7d": 2828,
+  "arquivos_mudados_7d": 2833,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 320
+    "mudancas": 321
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -243,6 +243,10 @@
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
     "mudancas": 10
    },
    {
@@ -258,16 +262,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/db-audit/migration-evidence.json",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/e2e-isolated/README.md",
     "mudancas": 9
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
@@ -286,10 +290,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 7
    },
@@ -301,22 +301,22 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
-   },
-   {
-    "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
+    "commits": 4
+   },
+   {
+    "autor": "github-actions[bot]",
     "commits": 4
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 10618,
-  "arquivos_codigo": 4979,
-  "linhas_codigo": 922631,
+  "arquivos_total": 10621,
+  "arquivos_codigo": 4980,
+  "linhas_codigo": 922729,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,10 +328,10 @@
   "tabelas": 219,
   "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2721,
+  "testes": 2722,
   "workflows": 21,
   "scripts": 436,
-  "docs_md": 1785
+  "docs_md": 1787
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -703,8 +703,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2247,
-   "linhas": 381964
+   "arquivos": 2248,
+   "linhas": 382062
   },
   "src/config": {
    "arquivos": 3,

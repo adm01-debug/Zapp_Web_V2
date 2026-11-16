@@ -7013,7 +7013,7 @@
   {
    "modulo": "components/talkx",
    "arquivos": 100,
-   "testes": 153,
+   "testes": 154,
    "linhas": 24233,
    "itens_menu": [
     "Campanhas"

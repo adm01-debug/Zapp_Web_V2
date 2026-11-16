@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fb1b4a66a164bf8699adab3f4bf9393b763db590",
+  "sha": "75fbec3bad8785d6b239bf73adb7ec5a139fbb44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 13:30 UTC",
-  "files_total": 10460,
-  "code_files": 6290,
-  "code_lines": 1097085
+  "generated_at": "2026-11-16 13:55 UTC",
+  "files_total": 10463,
+  "code_files": 6291,
+  "code_lines": 1097183
  },
  "version": "1.3.2",
- "facts_hash": "7a5bd3f48d35725f",
+ "facts_hash": "aedde4b44cd9b224",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22,12 +22,12 @@
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.117.3",
+    "version": "^2.119.0",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.105.0",
+    "version": "^5.107.1",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -37,7 +37,7 @@
     "in": "package.json"
    },
    "i18next": {
-    "version": "^26.5.12",
+    "version": "^26.7.2",
     "role": "i18n",
     "in": "package.json"
    },
@@ -57,7 +57,7 @@
     "in": "package.json"
    },
    "react-hook-form": {
-    "version": "^7.91.0",
+    "version": "^7.92.0",
     "role": "Forms (react-hook-form)",
     "in": "package.json"
    },
@@ -77,7 +77,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.64.0",
+    "version": "^1.65.0",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -87,7 +87,7 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.3.6",
+    "version": "^8.3.8",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2410,
+   ".tsx": 2411,
    ".ts": 1968,
    ".sql": 1337,
    ".mjs": 449,
@@ -66431,7 +66431,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2247,
+  "components_count": 2248,
   "hooks": [
    {
     "name": "useContacts",
@@ -69635,8 +69635,8 @@
   },
   {
    "module": "src/components",
-   "files": 2247,
-   "lines": 381964,
+   "files": 2248,
+   "lines": 382062,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -167642,6 +167642,18 @@
    {
     "file": "src/components/talkx/__tests__/TalkXView.carregamento.test.tsx",
     "name": "busca a tela — e só então a mostra — quando a aba é aberta pela barra"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx",
+    "name": "TalkXView — rascunho criado pelo próprio editor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx",
+    "name": "o primeiro autosave e o refetch da lista NÃO remontam o editor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx",
+    "name": "reabrir o mesmo rascunho pela rota (recarga) continua hidratando do servidor"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
@@ -278581,7 +278593,7 @@
     },
     {
      "name": "VERSION",
-     "value": "'1.64.1'"
+     "value": "'1.65.0'"
     },
     {
      "name": "MAX_JSON",
@@ -319320,6 +319332,16 @@
     "importar o TalkXView não busca a tela de nenhuma aba",
     "abrir o módulo na Visão geral não busca as telas das outras abas",
     "busca a tela — e só então a mostra — quando a aba é aberta pela barra"
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "TalkXView — rascunho criado pelo próprio editor",
+    "o primeiro autosave e o refetch da lista NÃO remontam o editor",
+    "reabrir o mesmo rascunho pela rota (recarga) continua hidratando do servidor"
    ]
   },
   "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx": {
@@ -399508,10 +399530,34 @@
   }
  },
  "git": {
-  "sha": "fb1b4a66a164bf8699adab3f4bf9393b763db590",
+  "sha": "75fbec3bad8785d6b239bf73adb7ec5a139fbb44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "75fbec3",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "chore(ci): destrava em lote as PRs #3164, #3165, #3166 e #3167 (#3170)",
+    "files": [
+     ".github/toolchain.json",
+     ".github/workflows/ci.yml",
+     ".github/workflows/e2e-talkx.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/talkx-status-regen.yml",
+     ".github/workflows/types-sync.yml",
+     "analise-prs/RELATORIO-VARREDURA-261116.md",
+     "analise-prs/resgate-261115/HANDOFF-SESSAO-2026-11-16.md",
+     "analise-prs/resgate-261115/RELATORIO-SESSAO-261115-261116.md",
+     "bun.lock",
+     "package.json",
+     "scripts/ci/e2e-isolated-runtime.unit.mjs",
+     "scripts/e2e-isolated/images.lock.json",
+     "scripts/e2e-isolated/network-proof-policy.mjs",
+     "scripts/e2e-isolated/run.mjs",
+     "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx"
+    ]
+   },
    {
     "sha": "fb1b4a6",
     "date": "2026-11-16",
@@ -401882,15 +401928,6 @@
      "supabase/schema-catalog.json",
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "3c64a54",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): merge_brinde_state roda no PostgreSQL nativo do runner, não no shim (#3116)",
-    "files": [
-     ".github/workflows/db-guard.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -401905,6 +401942,10 @@
    [
     "supabase/schema-manifest.json",
     3
+   ],
+   [
+    "analise-prs/resgate-261115/RELATORIO-SESSAO-261115-261116.md",
+    2
    ],
    [
     "supabase/functions/_shared/ai-feature-flags.ts",
@@ -401959,19 +402000,15 @@
     2
    ],
    [
-    ".github/workflows/db-guard.yml",
-    2
-   ],
-   [
-    "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    ".github/toolchain.json",
     1
    ],
    [
-    "analise-prs/resgate-261115/HANDOFF-SESSAO-2026-11-15.md",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "analise-prs/resgate-261115/RELATORIO-ANEXO-BRANCHES.md",
+    ".github/workflows/e2e-talkx.yml",
     1
    ]
   ]
