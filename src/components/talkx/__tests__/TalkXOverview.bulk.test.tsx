@@ -123,3 +123,80 @@ describe('X081 · seleção em massa', () => {
     expect(screen.queryByText(/selecionada/i)).toBeNull();
   });
 });
+
+/**
+ * Achados da revisão da PR #3175 — o laço de `rowActions.run` e o `onDelete`
+ * direto estavam errados de três formas, e nenhuma delas falhava nos testes
+ * acima porque nenhum deles clicava nos botões do lote.
+ */
+const sending2  = camp('c-sending2',  'sending');
+const draft2    = camp('c-draft2',    'draft');
+const scheduled = camp('c-sched',     'scheduled');
+const cancelled = camp('c-cancel',    'cancelled');
+
+describe('X081 · o lote confirma uma vez e executa em todas', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(HOJE);
+    sessionStorage.clear(); localStorage.clear();
+  });
+  afterEach(() => { vi.useRealTimers(); sessionStorage.clear(); localStorage.clear(); });
+
+  it('Excluir NÃO apaga no clique: pede confirmação do conjunto', () => {
+    const onDelete = vi.fn();
+    render(<TalkXOverview {...baseProps} campaigns={[draft, draft2]} onDelete={onDelete} />);
+    selectCheckbox('Selecionar Campanha c-draft$');
+    selectCheckbox('Selecionar Campanha c-draft2');
+
+    fireEvent.click(screen.getByRole('button', { name: /Excluir/i }));
+    expect(onDelete).not.toHaveBeenCalled();
+    expect(screen.getByText('Excluir campanhas')).toBeTruthy();
+  });
+
+  it('confirmado, Excluir apaga TODAS as elegíveis — não só a última', async () => {
+    const onDelete = vi.fn();
+    render(<TalkXOverview {...baseProps} campaigns={[draft, draft2]} onDelete={onDelete} />);
+    selectCheckbox('Selecionar Campanha c-draft$');
+    selectCheckbox('Selecionar Campanha c-draft2');
+
+    fireEvent.click(screen.getByRole('button', { name: /Excluir/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir 2' }));
+    await vi.waitFor(() => expect(onDelete).toHaveBeenCalledTimes(2));
+    expect(onDelete.mock.calls.map(([id]) => id).sort()).toEqual(['c-draft', 'c-draft2']);
+  });
+
+  it('confirmado, Pausar pausa TODAS as em andamento', async () => {
+    const onPause = vi.fn();
+    render(<TalkXOverview {...baseProps} campaigns={[sending, sending2]} onPause={onPause} />);
+    selectCheckbox('Selecionar Campanha c-sending$');
+    selectCheckbox('Selecionar Campanha c-sending2');
+
+    fireEvent.click(screen.getByRole('button', { name: /Pausar/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pausar 2' }));
+    await vi.waitFor(() => expect(onPause).toHaveBeenCalledTimes(2));
+    expect(onPause.mock.calls.map(([id]) => id).sort()).toEqual(['c-sending', 'c-sending2']);
+  });
+
+  it('elegibilidade de exclusão é a da RPC: agendada entra, cancelada não', () => {
+    render(<TalkXOverview {...baseProps} campaigns={[scheduled, cancelled]} />);
+    selectCheckbox('Selecionar Campanha c-sched');
+    selectCheckbox('Selecionar Campanha c-cancel');
+
+    // delete_talkx_campaign aceita draft e scheduled; cancelled ela recusa com
+    // talkx_campaign_not_deletable.
+    expect(screen.getByRole('button', { name: /Excluir/i }).textContent).toContain('1 de 2');
+  });
+
+  it('filtrar com a grade ativa limpa a seleção — a tabela não está montada para fazer isso', async () => {
+    render(<TalkXOverview {...baseProps} campaigns={[draft, draft2]} />);
+    selectCheckbox('Selecionar Campanha c-draft$');
+    expect(screen.getByText(/1 selecionada/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByTitle('Grade'));
+    expect(screen.getByText(/1 selecionada/i)).toBeTruthy();
+
+    // A busca é debounced: a chave do recorte só muda quando o valor propaga.
+    fireEvent.change(screen.getByPlaceholderText(/buscar/i), { target: { value: 'nao-existe-nenhuma' } });
+    await vi.waitFor(() => expect(screen.queryByText(/selecionada/i)).toBeNull());
+  });
+});

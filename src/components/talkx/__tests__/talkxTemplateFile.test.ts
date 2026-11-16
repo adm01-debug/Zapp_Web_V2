@@ -167,3 +167,51 @@ describe('X093 · talkxTemplateFile — serializeTemplatesToJson', () => {
     expect(parsed[0].name).toBe('T');
   });
 });
+
+/**
+ * Achados da revisão da PR #3175. Os dois primeiros casos falham com o parser
+ * que quebrava o arquivo em linhas antes de interpretar as aspas, e o terceiro
+ * e o quarto estouravam uma exceção que `reader.onload` não captura — o diálogo
+ * não mostrava motivo nenhum e as linhas válidas do mesmo arquivo iam embora.
+ */
+describe('X093 · ida e volta do arquivo exportado', () => {
+  it('CSV: mensagem com quebra de linha sobrevive a exportar e importar', () => {
+    const csv = serializeTemplatesToCsv([
+      { name: 'Saudação', content: 'Olá!\nTudo bem?', description: 'linha 1\nlinha 2', category: 'geral', tags: '', status: 'draft' },
+      { name: 'Despedida', content: 'Até logo', description: '', category: 'geral', tags: '', status: 'draft' },
+    ]);
+    const r = parseTemplateFile(csv, 'csv', NO_CONFLICTS);
+    expect(r.fatalError).toBeUndefined();
+    expect(r.rows).toHaveLength(2);
+    expect(r.rows[0].raw.name).toBe('Saudação');
+    expect(r.rows[0].raw.content).toBe('Olá!\nTudo bem?');
+    expect(r.rows[0].raw.description).toBe('linha 1\nlinha 2');
+    expect(r.rows[0].issues).toHaveLength(0);
+    expect(r.rows[1].raw.name).toBe('Despedida');
+  });
+
+  it('CSV: ponto e vírgula e aspas dentro do campo sobrevivem', () => {
+    const csv = serializeTemplatesToCsv([
+      { name: 'Oferta', content: 'Leve 2; pague 1 — ele disse "sim"', category: 'geral', tags: '', status: 'draft' },
+    ]);
+    const r = parseTemplateFile(csv, 'csv', NO_CONFLICTS);
+    expect(r.rows).toHaveLength(1);
+    expect(r.rows[0].raw.content).toBe('Leve 2; pague 1 — ele disse "sim"');
+  });
+
+  it('JSON: `[null]` vira problema da linha, sem derrubar a leitura', () => {
+    const r = parseTemplateFile('[null, {"name":"Ok","content":"Oi"}]', 'json', NO_CONFLICTS);
+    expect(r.fatalError).toBeUndefined();
+    expect(r.rows).toHaveLength(2);
+    expect(r.rows[0].issues.map((i) => i.field)).toContain('name');
+    expect(r.rows[1].issues).toHaveLength(0);
+    expect(r.rows[1].raw.name).toBe('Ok');
+  });
+
+  it('JSON: campo com tipo errado vira problema da linha, não exceção', () => {
+    const r = parseTemplateFile('[{"name":42,"content":"Oi"},{"name":"Bom","content":"Dia"}]', 'json', NO_CONFLICTS);
+    expect(r.fatalError).toBeUndefined();
+    expect(r.rows[0].issues.map((i) => i.field)).toContain('name');
+    expect(r.rows[1].issues).toHaveLength(0);
+  });
+});

@@ -154,15 +154,35 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
     let imported = 0; let skipped = 0; let errors = 0;
     for (const { row, action } of rows) {
       if (action === 'skip') { skipped++; continue; }
-      const nameToUse = action === 'copy' ? `${row.name} (cópia)` : row.name;
+      const campos = {
+        content: row.content,
+        description: row.description || undefined,
+        category: row.category || 'geral',
+        tags: row.tags ? row.tags.split(',').map((s) => s.trim()).filter(Boolean) : [],
+        status: (row.status as TalkXTemplate['status']) || 'draft',
+      };
       try {
-        await createTemplate.mutateAsync({
-          name: nameToUse, content: row.content,
-          description: row.description || undefined,
-          category: row.category || 'geral',
-          tags: row.tags ? row.tags.split(',').map((s) => s.trim()).filter(Boolean) : [],
-          status: (row.status as TalkXTemplate['status']) || 'draft',
-        });
+        // O diálogo manda 'overwrite' tanto para o nome que já existe quanto
+        // para o nome novo (`TalkXTemplateImportDialog.tsx:92`), então o que
+        // decide é achar ou não o template: achou, atualiza; não achou, cria.
+        const existente = action === 'overwrite' ? templates.find((t) => t.name === row.name) : undefined;
+        if (existente) {
+          // Antes, 'overwrite' chamava createTemplate, que faz INSERT: o template
+          // original ficava com o conteúdo antigo (inclusive nas campanhas que o
+          // referenciam) e aparecia um segundo com o mesmo nome. Atualizar pelo id
+          // preserva a identidade e grava versão com controle de concorrência.
+          await updateTemplate.mutateAsync({
+            id: existente.id,
+            expectedUpdatedAt: existente.updated_at,
+            name: row.name,
+            ...campos,
+          });
+        } else {
+          await createTemplate.mutateAsync({
+            name: action === 'copy' ? `${row.name} (cópia)` : row.name,
+            ...campos,
+          });
+        }
         imported++;
       } catch {
         errors++;
@@ -170,7 +190,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
     }
     if (imported > 0) void refetch();
     return { imported, skipped, errors };
-  }, [createTemplate, refetch]);
+  }, [createTemplate, updateTemplate, templates, refetch]);
 
   // X094 — o endereço acompanha a troca feita DENTRO do editor (biblioteca lateral)
   // sem mexer no estado do React: remontar o editor aqui perderia a edição em curso

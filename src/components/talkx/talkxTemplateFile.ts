@@ -24,35 +24,52 @@ function escapeCell(raw: string): string {
   return v;
 }
 
-function unescapeCell(raw: string): string {
-  const t = raw.trim();
-  if (t.startsWith('"') && t.endsWith('"')) {
-    return t.slice(1, -1).split('""').join('"');
-  }
-  return t;
-}
 
-/** Split a CSV line respecting quoted fields. */
-function splitCsvRow(line: string): string[] {
-  const cells: string[] = [];
-  let cur = '';
-  let inQ = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
+/**
+ * Separa o arquivo em REGISTROS, nao em linhas.
+ *
+ * `escapeCell` protege com aspas o campo que tem quebra de linha, mas quebrar o
+ * texto em linhas ANTES de interpretar as aspas partia esse campo em dois: o
+ * CSV exportado com `content: 'Ola!\nTudo bem?'` voltava truncado em "Ola!" —
+ * e, pior, a primeira parte passava a validacao e era salva assim, com o resto
+ * virando um registro invalido. O estado de aspas tem de atravessar o `\n`.
+ */
+function parseCsvRecords(text: string): string[][] {
+  const records: string[][] = [];
+  let record: string[] = [];
+  let cell = '';
+  let quoted = false;   // a celula atual comecou com aspas
+  let inQ = false;      // o cursor esta dentro das aspas
+  let viuCelula = false;
+
+  const fecharCelula = () => { record.push(quoted ? cell : cell.trim()); cell = ''; quoted = false; viuCelula = true; };
+  const fecharRegistro = () => {
+    fecharCelula();
+    // Linha em branco nao e registro.
+    if (record.length > 1 || record[0] !== '') records.push(record);
+    record = [];
+    viuCelula = false;
+  };
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
     if (inQ) {
       if (ch === '"') {
-        if (line[i + 1] === '"') { cur += '"'; i++; }
-        else { inQ = false; }
-      } else { cur += ch; }
-    } else {
-      if (ch === '"') { inQ = true; }
-      else if (ch === SEP) { cells.push(cur); cur = ''; }
-      else { cur += ch; }
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else inQ = false;
+      } else cell += ch;
+      continue;
     }
+    if (ch === '"' && cell === '') { inQ = true; quoted = true; continue; }
+    if (ch === SEP) { fecharCelula(); continue; }
+    if (ch === '\r') continue;
+    if (ch === '\n') { fecharRegistro(); continue; }
+    cell += ch;
   }
-  cells.push(cur);
-  return cells;
+  if (cell !== '' || inQ || viuCelula || record.length > 0) fecharRegistro();
+  return records;
 }
+
 
 // ─── Shared types ──────────────────────────────────────────────────────────
 
@@ -117,25 +134,40 @@ export function parseTemplateFile(
     if (!Array.isArray(parsed)) {
       return { rows: [], fatalError: 'O arquivo JSON deve conter um array de objetos.', truncated: false };
     }
-    rawRows = parsed as TemplateImportRow[];
+    // Um JSON sintaticamente valido como `[null]` ou `[{"name":42}]` passava daqui
+    // e estourava adiante em `raw.name.trim()`. Como `reader.onload` nao captura,
+    // o dialogo nao mostrava motivo nenhum e as outras linhas validas do mesmo
+    // arquivo iam embora com ele. Cada elemento vira string ou vira problema da
+    // linha; o arquivo inteiro continua sendo lido.
+    rawRows = parsed.map((item) => {
+      if (item === null || typeof item !== 'object' || Array.isArray(item)) return { name: '', content: '' };
+      const obj = item as Record<string, unknown>;
+      const texto = (v: unknown) => (typeof v === 'string' ? v : undefined);
+      return {
+        name: texto(obj.name) ?? '',
+        content: texto(obj.content) ?? '',
+        description: texto(obj.description),
+        category: texto(obj.category),
+        tags: texto(obj.tags),
+        status: texto(obj.status),
+      } as TemplateImportRow;
+    });
   } else {
     // CSV
-    const lines = clean.split(/\r?\n/);
-    if (lines.length < 2) {
+    const records = parseCsvRecords(clean);
+    if (records.length < 2) {
       return { rows: [], fatalError: 'CSV vazio ou sem cabeçalho.', truncated: false };
     }
-    const headerLine = lines[0];
-    const headerCells = splitCsvRow(headerLine).map((c) => unescapeCell(c).toLowerCase() as keyof TemplateImportRow);
+    const headerCells = records[0].map((c) => c.toLowerCase() as keyof TemplateImportRow);
     const nameIdx = headerCells.indexOf('name');
     const contentIdx = headerCells.indexOf('content');
     if (nameIdx < 0 || contentIdx < 0) {
       return { rows: [], fatalError: 'CSV deve ter colunas "name" e "content".', truncated: false };
     }
     rawRows = [];
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i];
-      if (!line.trim()) continue;
-      const cells = splitCsvRow(line).map(unescapeCell);
+    for (let i = 1; i < records.length; i++) {
+      const cells = records[i];
+      if (cells.every((c) => c === '')) continue;
       const row: TemplateImportRow = { name: '', content: '' };
       headerCells.forEach((key, j) => {
         if (key in row || CSV_HEADERS.includes(key)) {
