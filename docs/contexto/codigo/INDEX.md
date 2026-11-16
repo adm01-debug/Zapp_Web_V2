@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1547f03d421d4019b53f542938bfc9c4049bc5f9` (2026-11-16T15:05:41Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c64b473c0eeee300a983990c3a875a50724e78b4` (2026-11-16T15:23:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 10626 |
 | arquivos_codigo | 4980 |
-| linhas_codigo | 922729 |
+| linhas_codigo | 922778 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -393,7 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 65809 nós · 130347 arestas · 4810 comunidades · grafo do commit `1547f03d`
+- 65809 nós · 130347 arestas · 4810 comunidades · grafo do commit `c64b473c`
 - comunidades maiores: vitest (991), lucide-react (906), client.ts (715), TalkXSuppression.tsx (665), react (649), chat.ts (571), cn (460), @tanstack/react-query (431), avatar.tsx (417), ref_node_assert (399), useRealtimeMessages.ts (390), ref_node_fs (361)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -401,8 +401,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (27)
 - ESTADO.md (15)
-- docs/talkx/ESTADOS.md (14)
 - PENDENCIAS.md (13)
+- docs/talkx/ESTADOS.md (13)
 - .github/workflows/db-guard.yml (12)
 - e2e/navegacao-modulos.spec.ts (12)
 - scripts/db-audit/grants-baseline.json (12)
@@ -517,6 +517,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-16 `c64b473` ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)
 - 2026-11-16 `1547f03` feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)
 - 2026-11-16 `5a814ce` docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)
 - 2026-11-16 `75fbec3` chore(ci): destrava em lote as PRs #3164, #3165, #3166 e #3167 (#3170)
@@ -531,7 +532,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-15 `801b748` docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)
 - 2026-11-15 `5f64633` fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)
 - 2026-11-15 `e075251` fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)
-- 2026-11-15 `a5d8a61` fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

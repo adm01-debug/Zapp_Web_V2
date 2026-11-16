@@ -2006,9 +2006,9 @@
   {
    "arquivo": "scripts/ci/types-sync-workflow.unit.mjs",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 196,
    "testa": [],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "scripts/ci/vercel-config.unit.mjs",

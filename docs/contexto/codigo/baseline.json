@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1547f03d421d4019b53f542938bfc9c4049bc5f9",
+  "commit": "c64b473c0eeee300a983990c3a875a50724e78b4",
   "branch": "main",
-  "data_commit": "2026-11-16T15:05:41Z",
+  "data_commit": "2026-11-16T15:23:40Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c64b473",
+    "data": "2026-11-16",
+    "assunto": "ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)"
+   },
    {
     "sha": "1547f03",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "76a6b55",
     "data": "2026-11-15",
     "assunto": "perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)"
-   },
-   {
-    "sha": "143f44a",
-    "data": "2026-11-15",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3136)"
    }
   ],
-  "arquivos_mudados_7d": 2834,
+  "arquivos_mudados_7d": 2835,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -206,11 +206,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 14
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 13
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 13
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10626,
   "arquivos_codigo": 4980,
-  "linhas_codigo": 922729,
+  "linhas_codigo": 922778,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -612,7 +612,7 @@
   },
   "scripts/ci": {
    "arquivos": 219,
-   "linhas": 48708
+   "linhas": 48757
   },
   "scripts/db-audit": {
    "arquivos": 88,
