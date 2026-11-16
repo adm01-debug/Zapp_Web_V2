@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(resgate): veredito por branch das 293 branches remotas (#3178)",
+   "docs(auditoria): resgata a auditoria Supabase de 22/10 da branch que nunca entrou (#3183)",
    "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)",
    "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)",
-   "ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)",
-   "feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)",
-   "docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)"
+   "ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

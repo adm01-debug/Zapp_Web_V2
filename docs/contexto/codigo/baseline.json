@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "106b44ff49319c17d7cd5d0eab9986223eec1473",
+  "commit": "67b0d59c1f51d9e0950c6e20d26bed77328ed16d",
   "branch": "main",
-  "data_commit": "2026-11-16T16:12:43Z",
+  "data_commit": "2026-11-16T16:44:11Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "67b0d59",
+    "data": "2026-11-16",
+    "assunto": "docs(resgate): veredito por branch das 293 branches remotas (#3178)"
+   },
+   {
+    "sha": "9bc6501",
+    "data": "2026-11-16",
+    "assunto": "docs(auditoria): resgata a auditoria Supabase de 22/10 da branch que nunca entrou (#3183)"
+   },
    {
     "sha": "106b44f",
     "data": "2026-11-16",
@@ -121,19 +131,9 @@
     "sha": "0665877",
     "data": "2026-11-15",
     "assunto": "feat(copilot): monta o painel RADAR ao vivo na Inbox — resgate da #2419 e da branch radar-motor-copilot-live (#3139)"
-   },
-   {
-    "sha": "355bbfe",
-    "data": "2026-11-15",
-    "assunto": "docs(resgate): dossiê provado de cada uma das 329 branches e PRs fechadas (#3141)"
-   },
-   {
-    "sha": "7990b69",
-    "data": "2026-11-15",
-    "assunto": "fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)"
    }
   ],
-  "arquivos_mudados_7d": 2833,
+  "arquivos_mudados_7d": 2910,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
     "mudancas": 10
    },
    {
@@ -258,11 +254,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/db-audit/migration-evidence.json",
+    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/e2e-isolated/README.md",
+    "arquivo": "scripts/db-audit/migration-evidence.json",
     "mudancas": 9
    },
    {
@@ -278,12 +274,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
+    "arquivo": "scripts/e2e-isolated/README.md",
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/e2e-logado-isolado.yml",
-    "mudancas": 7
+    "arquivo": "supabase/functions/evolution-api/index.ts",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/edge-deploy/health-check.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/vercel/verify-release-targets.mjs",
     "mudancas": 7
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10627,
+  "arquivos_total": 10706,
   "arquivos_codigo": 4980,
   "linhas_codigo": 922799,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2722,
   "workflows": 21,
   "scripts": 438,
-  "docs_md": 1788
+  "docs_md": 1828
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
