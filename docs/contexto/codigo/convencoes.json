@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (74%)",
+  "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -51,6 +51,13 @@
   ".tsx (917)"
  ],
  "alias_imports": {
+  "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
+   "https://esm.sh/zod@3.23.8": "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/wt-copedges/node_modules/zod3",
+   "npm:zod@3.23.8": "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/wt-copedges/node_modules/zod3",
+   "https://esm.sh/@supabase/supabase-js@2.87.1": "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/wt-copedges/node_modules/supabase-edge",
+   "npm:@supabase/supabase-js@2.87.1": "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/wt-copedges/node_modules/supabase-edge",
+   "__baseUrl__": "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/wt-copedges"
+  },
   "(raiz)": {
    "@/": "src/",
    "~/": "src/"
@@ -59,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Trilha bruta da auditoria: o que produziu as 226 evidências sai do contêiner e vai para o repositório (#3162)",
    "Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)",
    "Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)",
    "Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)",
-   "fix(talkx): negacao do banco deixa de virar erro generico com \"tentar de novo\" (#3154)",
-   "feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)"
+   "fix(talkx): negacao do banco deixa de virar erro generico com \"tentar de novo\" (#3154)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

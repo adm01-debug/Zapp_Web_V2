@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7c27b00b9` · branch `main` · 2026-11-16 02:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bc94cb759` · branch `main` · 2026-11-16 12:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1379,7 +1379,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `agent` | compara, escreve | `src/components/inbox/BulkActionsToolbar.tsx`<br>`src/components/inbox/ChatPanel.tsx`<br>`src/hooks/chat/useConversationActions.ts`<br>`src/hooks/inbox/useInboxBulkActions.ts` |
 | `type` | `ai-stats` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
 | `type` | `all` | compara, escreve | `src/components/contacts/useContactsViewState.ts`<br>`src/components/inbox/tabs/journey/JourneyFilters.tsx`<br>`src/hooks/chat/useConversationHistoryTimeline.ts` |
-| `type` | `array` | escreve | `supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts` |
+| `type` | `array` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js`<br>`supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts` |
 | `type` | `asset` | escreve | `vite.config.ts` |
 | `type` | `assign_agent` | escreve | `src/components/automations/automationConstants.ts` |
 | `type` | `assigned` | escreve | `src/components/contacts/ContactActivityTimeline.tsx` |
@@ -1391,7 +1391,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `avatar` | compara | `src/components/ui/micro-interactions/skeletons.tsx` |
 | `type` | `body` | escreve | `src/components/catalog/sendTemplatePayload.ts` |
 | `type` | `bold` | compara, escreve | `src/components/inbox/MessagePreview.tsx` |
-| `type` | `boolean` | escreve | `supabase/functions/voice-agent/index.ts` |
+| `type` | `boolean` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js`<br>`supabase/functions/voice-agent/index.ts` |
 | `type` | `broadcast` | escreve | `src/hooks/team-chat/useTeamTyping.ts`<br>`supabase/functions/_shared/evolution-webhook-handlers.ts` |
 | `type` | `business_hours` | escreve | `src/components/automations/automationConstants.ts` |
 | `type` | `button` | escreve | `src/types/chat.ts` |
@@ -1471,6 +1471,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `incoming_call` | compara, escreve | `src/hooks/communication/useIncomingCallListener.ts`<br>`supabase/functions/_shared/notification-events.ts` |
 | `type` | `info` | escreve | `src/hooks/system/useNotifications.ts` |
 | `type` | `input_audio` | escreve | `supabase/functions/_shared/ai-audio-input.ts`<br>`supabase/functions/classify-audio-meme/index.ts` |
+| `type` | `integer` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
 | `type` | `interactive` | compara | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx` |
 | `type` | `isNew` | compara, escreve | `src/components/catalog/ExternalProductManagement.tsx` |
 | `type` | `italic` | compara, escreve | `src/components/inbox/MessagePreview.tsx` |
@@ -1505,7 +1506,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `no-results` | compara | `src/components/contacts/ContactEmptyState.tsx` |
 | `type` | `note` | escreve | `src/components/contacts/ContactActivityTimeline.tsx`<br>`src/lib/journey/mappers.ts` |
 | `type` | `number` | escreve | `supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts` |
-| `type` | `object` | escreve | `supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts`<br>`supabase/functions/voice-agent/index.ts` |
+| `type` | `object` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js`<br>`supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts`<br>… +1 |
 | `type` | `objection` | escreve | `supabase/functions/_shared/copilot-tick.ts` |
 | `type` | `onlyInStock` | compara, escreve | `src/components/catalog/ExternalProductManagement.tsx` |
 | `type` | `ordered-list` | compara | `src/components/inbox/chat/RichTextToolbar.tsx` |
@@ -1553,7 +1554,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `stats` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
 | `type` | `sticker` | compara | `src/components/inbox/MediaPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>`src/components/inbox/media-gallery/MediaPreviewDialog.tsx`<br>`src/components/inbox/tabs/FileDetailPanel.tsx`<br>… +3 |
 | `type` | `stickers` | compara | `src/components/settings/media-library/useMediaLibrary.ts`<br>`src/components/settings/media-library/useMediaUpload.ts` |
-| `type` | `string` | compara, escreve | `supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts`<br>`supabase/functions/ai-proxy/index.ts`<br>`supabase/functions/evolution-api/index.ts`<br>… +2 |
+| `type` | `string` | compara, escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js`<br>`supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts`<br>… +4 |
 | `type` | `style` | compara | `src/hooks/performance/useDataOptimization.ts` |
 | `type` | `success` | compara, escreve | `src/components/ui/micro-interactions/feedback.tsx`<br>`src/hooks/ui/useLoadingState.ts` |
 | `type` | `successful_close` | escreve | `src/hooks/copilot/useLearningMoment.ts` |
@@ -1589,6 +1590,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `websearch` | escreve | `supabase/functions/promogifts-catalog/index.ts` |
 | `type` | `website` | escreve | `src/components/inbox/LinkPreview.tsx` |
 | `type` | `whatsapp` | escreve | `src/components/inbox/contact-details/ContactActionButtons.tsx` |
+| `phase` | `Auditar` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
+| `phase` | `Confirmar` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
+| `phase` | `booting` | compara | `src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceTranscriptArea.tsx`<br>`src/components/voice/usePhaseColors.ts` |
+| `phase` | `error` | compara | `src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/usePhaseColors.ts` |
+| `phase` | `idle` | compara | `src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/usePhaseColors.ts` |
+| `phase` | `listening` | compara | `src/components/voice/AudioFrequencyVisualizer.tsx`<br>`src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/usePhaseColors.ts` |
+| `phase` | `processing` | compara | `src/components/voice/AudioFrequencyVisualizer.tsx`<br>`src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/VoiceTranscriptArea.tsx`<br>`src/components/voice/usePhaseColors.ts` |
+| `phase` | `speaking` | compara | `src/components/voice/AudioFrequencyVisualizer.tsx`<br>`src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/usePhaseColors.ts` |
 | `consent_status` | `opt_in` | escreve | `src/adapters/evolutionAdapter.ts` |
 | `conversation_status` | `archived` | compara, escreve | `src/components/inbox/ContactDetails.tsx`<br>`src/components/inbox/VirtualizedRealtimeList.tsx`<br>`src/components/inbox/conversation-list/StatusChips.tsx`<br>`src/hooks/inbox/chipCounts.ts`<br>`src/hooks/inbox/conversationArchive.ts` |
 | `conversation_status` | `open` | compara, escreve, filtra | `src/adapters/evolutionAdapter.ts`<br>`src/components/omnichannel/OmnichannelInbox.tsx`<br>`src/features/talk-me/useTalkMeQueue.ts`<br>`src/hooks/analytics/useDashboardData.ts`<br>`src/hooks/business/useQueueAnalytics.ts`<br>… +3 |
@@ -1610,16 +1619,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `atencao` | compara | `src/components/dashboard/overview/QueueHealthTable.tsx` |
 | `status` | `ativo` | escreve | `src/components/crm360/CompanyFormDialog.tsx` |
 | `status` | `attention` | compara, escreve | `src/components/talkx/tracking/TalkXResumeChecklist.tsx`<br>`src/hooks/integrations/useTalkXResumeChecklist.ts` |
-| `status` | `available` | compara, escreve | `src/components/integrations/IntegrationsHub.tsx`<br>`src/hooks/crm/useEmailContactContext.ts`<br>`src/types/emailContactContext.ts`<br>`supabase/functions/crm-integration/index.ts` |
-| `status` | `away` | compara, escreve | `src/components/agents/AgentsView.tsx`<br>`src/components/inbox/TransferDialog.tsx`<br>`src/components/inbox/WhisperMode.tsx`<br>`src/components/inbox/collaboration/HandoffDialog.tsx`<br>`src/components/layout/ProfileMenuContent.tsx`<br>… +2 |
-| `status` | `backlog` | compara, escreve | `src/components/inbox/tabs/TasksTab.tsx`<br>`src/components/tasks/board/BoardColumn.tsx`<br>`src/components/tasks/board/TasksBoardMode.tsx`<br>`src/components/tasks/shared/NewTaskDialog.tsx`<br>`src/components/tasks/shared/new-task/TaskPreview.tsx`<br>… +1 |
-| `status` | `bad` | escreve | `src/components/dashboard/systemHealth.ts` |
-| `status` | `block` | compara, escreve | `src/hooks/integrations/useEvolutionApi.ts` |
-| `status` | `breached` | compara, escreve | `src/components/inbox/SLAIndicator.tsx`<br>`src/hooks/sla/useSLACalculation.ts`<br>`src/lib/slaTimeline.ts` |
-| `status` | `busy` | compara | `src/hooks/business/useWarRoomData.ts`<br>`src/lib/calls/callStatus.ts` |
-| `status` | `calling` | compara | `src/lib/calls/adapters/CallEngine.ts` |
-| `status` | `cancelled` | compara, escreve | `src/components/multiplix/MultiplixMonitor.tsx`<br>`src/components/talkx/TalkXLiveMonitor.tsx`<br>`src/components/talkx/talkxRoute.ts`<br>`src/components/talkx/useCampaignRowActions.tsx`<br>`src/components/tasks/list/taskRowCells.tsx`<br>… +9 |
-| … +244 linhas — lista completa em `context.json` | | | |
+| … +247 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3530,6 +3530,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Constante | Valor | Arquivo |
 |---|---|---|
+| `DOS` | `'/home/user/Zapp_Web_V2/analise-prs/resgate-261115/dossies'` | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js` |
+| `DOS` | `'/home/user/Zapp_Web_V2/analise-prs/resgate-261115/dossies'` | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
 | `MAX_RECENT` | `5` | `src/components/CommandPalette.tsx` |
 | `LIMITE_CHATS_MIN` | `1` | `src/components/admin/AdminView.tsx` |
 | `LIMITE_CHATS_MAX` | `50` | `src/components/admin/AdminView.tsx` |
@@ -3828,9 +3830,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CANAL_VOIP` | `'voip'` | `src/hooks/calls/useCallChannels.ts` |
 | `CANAL_WHATSAPP` | `'whatsapp'` | `src/hooks/calls/useCallChannels.ts` |
 | `PAGE_SIZE` | `8` | `src/hooks/calls/useMyCalls.ts` |
-| `SNOOZE_HOUR` | `9` | `src/hooks/chat/snoozeDurations.ts` |
-| `AUTOMATION_SUGGESTIONS_DEBOUNCE_MS` | `400` | `src/hooks/chat/useAutomationSuggestions.ts` |
-| … +667 linhas — lista completa em `context.json` | | |
+| … +669 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5169,6 +5169,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | bundle-budget lista os chunks iniciais; vendor-radix nao pode | `vite.config.ts` |
 | sem esta regra cai num chunk "dist-*" importado pelo ChatPanel. | `vite.config.ts` |
 | carga 33 e mais de 5 s com a maquina em carga 46-51 — ou seja, reprovava por PRAZO e nao | `vitest.contracts.config.ts` |
+| 3139 #3140 #3141 #3142 #3144 #3145 #3147) e e exatamente o que voce deve auditar. | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js` |
+| 3139 #3140 #3141 #3142 #3144 #3145 #3147 #3149 #3150) e e exatamente o que voce deve auditar. | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
 | Unskewed requests must not pay the worst-case retention (nonce map capacity). | `infrastructure/preview-egress-proxy/main_test.go` |
 | the app must remain usable even if a non-critical overlay fails to load. | `src/App.tsx` |
 | Presenca real do WhatsApp: contato derivado apenas do historico nao tem | `src/adapters/evolutionAdapter.ts` |
@@ -5456,6 +5458,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Item sem nome fica com o rótulo genérico de antes; nome longo é truncado no mesmo limite | `src/components/inbox/tabs/AudioPlayButton.tsx` |
 | com a permissao concedida — sem ela o botao e o cadeado com o motivo a vista. | `src/components/inbox/tabs/FileDetailPanel.tsx` |
 | de `onError`. A imagem usa `object-contain` no cartao (print de planilha nao pode ser cortado), | `src/components/inbox/tabs/FileThumb.tsx` |
-| de perfis que o `FilesTab` repassa por props (D04) — a Lista nao consulta o banco. A regra | `src/components/inbox/tabs/FilesListView.tsx` |
-| * Etapa 39: motivo pelo qual o encaminhamento excede o limite (desabilita o botao). */ | `src/components/inbox/tabs/FilesSelectionBar.tsx` |
-| … +1746 linhas — lista completa em `context.json` | |
+| … +1748 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7c27b00b9f338f40bd8894a34a66d73e33b5853",
+  "commit": "4bc94cb75998e0644ca1ecb507081b2caf0e75f1",
   "branch": "main",
-  "data_commit": "2026-11-15T23:22:54-03:00",
+  "data_commit": "2026-11-16T09:07:44-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4bc94cb",
+    "data": "2026-11-16",
+    "assunto": "Trilha bruta da auditoria: o que produziu as 226 evidências sai do contêiner e vai para o repositório (#3162)"
+   },
    {
     "sha": "b7c27b0",
     "data": "2026-11-15",
@@ -126,15 +131,14 @@
     "sha": "7b101f1",
     "data": "2026-11-14",
     "assunto": "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873"
-   },
-   {
-    "sha": "d4dddee",
-    "data": "2026-11-14",
-    "assunto": "feat(metas): recupera o seletor Hoje/Semana/Mes da aba Metas, C130 (#3125)"
    }
   ],
-  "arquivos_mudados_7d": 1225,
+  "arquivos_mudados_7d": 2835,
   "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "analise-prs/resgate-261115/auditoria",
+    "mudancas": 1635
+   },
    {
     "pasta": "src/components/inbox",
     "mudancas": 698
@@ -149,7 +153,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 321
+    "mudancas": 320
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -190,10 +194,6 @@
    {
     "pasta": "docs/audits/adversarial-f1-f2-f3-onda2-2026-09-29",
     "mudancas": 105
-   },
-   {
-    "pasta": "src/components/contacts",
-    "mudancas": 104
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -222,16 +222,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "RELATORIO_CI.md",
@@ -246,16 +246,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/e2e-isolated/run.mjs",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 8993,
-  "arquivos_codigo": 4970,
-  "linhas_codigo": 921806,
+  "arquivos_total": 10617,
+  "arquivos_codigo": 4978,
+  "linhas_codigo": 922403,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -331,9 +331,13 @@
   "testes": 2720,
   "workflows": 21,
   "scripts": 436,
-  "docs_md": 1453
+  "docs_md": 1785
  },
  "por_pasta": {
+  "analise-prs/resgate-261115": {
+   "arquivos": 8,
+   "linhas": 597
+  },
   "docs/_arquivo": {
    "arquivos": 3,
    "linhas": 686

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2341,
+ "nos": 2349,
  "arestas": 8148,
  "hubs": [
   {
@@ -264,6 +264,14 @@
   ]
  },
  "orfaos": [
+  "analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js",
+  "analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js",
+  "analise-prs/resgate-261115/auditoria/ferramentas/casar-worktree.py",
+  "analise-prs/resgate-261115/auditoria/ferramentas/consolidar.py",
+  "analise-prs/resgate-261115/auditoria/ferramentas/hunk-check.py",
+  "analise-prs/resgate-261115/auditoria/ferramentas/intermediario.py",
+  "analise-prs/resgate-261115/auditoria/ferramentas/line-check.py",
+  "analise-prs/resgate-261115/auditoria/ferramentas/serve-shim.ts",
   "docs/_arquivo/inventario/build_prs.py",
   "docs/_arquivo/inventario/classify.py",
   "docs/_arquivo/inventario/gen_report.py",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7c27b00b9` · branch `main` · 2026-11-16 02:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bc94cb759` · branch `main` · 2026-11-16 12:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -322,6 +322,8 @@
 
 | Tipo | Problema | Onde |
 |---|---|---|
+| status | valor `Auditar` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
+| status | valor `Confirmar` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
 | status | valor `opt_in` para `consent_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/adapters/evolutionAdapter.ts` |
 | status | valor `required` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/auth/ProtectedRoute.tsx` |
 | status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/crm360/CompanyFormDialog.tsx` |

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 206,
+ "total": 211,
  "por_camada": {
   "adapters": 2,
   "config": 2,
@@ -10,12 +10,129 @@
   "integrations": 3,
   "lib": 153,
   "providers": 1,
-  "python": 9,
+  "python": 14,
   "segments": 1,
   "services": 20,
   "utils": 8
  },
  "arquivos": [
+  {
+   "arquivo": "analise-prs/resgate-261115/auditoria/ferramentas/casar-worktree.py",
+   "camada": "python",
+   "exports": [
+    "plano",
+    "toks"
+   ],
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "json"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "analise-prs/resgate-261115/auditoria/ferramentas/consolidar.py",
+   "camada": "python",
+   "exports": [
+    "carregar",
+    "main"
+   ],
+   "linhas": 107,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "collections",
+    "json",
+    "os",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "analise-prs/resgate-261115/auditoria/ferramentas/hunk-check.py",
+   "camada": "python",
+   "exports": [
+    "check_item",
+    "run"
+   ],
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "collections",
+    "concurrent",
+    "subprocess"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "analise-prs/resgate-261115/auditoria/ferramentas/intermediario.py",
+   "camada": "python",
+   "exports": [
+    "g",
+    "norm",
+    "one"
+   ],
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "concurrent",
+    "subprocess"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "analise-prs/resgate-261115/auditoria/ferramentas/line-check.py",
+   "camada": "python",
+   "exports": [
+    "basename_in_main",
+    "check_item",
+    "main_lines",
+    "norm",
+    "run"
+   ],
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "collections",
+    "concurrent",
+    "subprocess"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
   {
    "arquivo": "scripts/ci/matriz-oth013-validar.py",
    "camada": "python",
