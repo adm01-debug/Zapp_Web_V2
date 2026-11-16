@@ -3,6 +3,8 @@ import {
   parseTemplateFile,
   serializeTemplatesToCsv,
   serializeTemplatesToJson,
+  serializarTags,
+  desserializarTags,
   TEMPLATE_FILE_MAX_ROWS,
 } from '../talkxTemplateFile';
 
@@ -331,5 +333,39 @@ describe('X093 · limite do nome conta ponto de codigo, nao unidade UTF-16', () 
     const r = parseTemplateFile(JSON.stringify([{ name: nome, content: 'Oi' }]), 'json', NO_CONFLICTS);
     expect(r.rows[0].issues.map((i) => i.field)).toContain('name');
     expect(r.rows[0].issues[0].message).toContain('201');
+  });
+});
+
+/**
+ * Rodada 6: a lista de tags era `join(',')` na ida e `split(',')` na volta, e o
+ * editor aceita tag com vírgula dentro — então `black, friday` saía como UMA
+ * tag e voltava como DUAS, mudando a classificação do template sozinha.
+ */
+describe('X093 · tags com virgula sobrevivem a ida e volta', () => {
+  it('serializar e desserializar é reversível', () => {
+    const casos: string[][] = [
+      ['black, friday'],
+      ['promo', 'black, friday', 'natal'],
+      ['com\\barra'],
+      ['vírgula, e \\barra'],
+      [],
+    ];
+    for (const tags of casos) {
+      expect(desserializarTags(serializarTags(tags))).toEqual(tags);
+    }
+  });
+
+  it('tag simples continua separada por vírgula, como antes', () => {
+    expect(desserializarTags('promo,natal')).toEqual(['promo', 'natal']);
+    expect(desserializarTags(' promo , natal ')).toEqual(['promo', 'natal']);
+    expect(serializarTags(['promo', 'natal'])).toBe('promo,natal');
+  });
+
+  it('CSV: tag com vírgula não vira duas na reimportação', () => {
+    const csv = serializeTemplatesToCsv([
+      { name: 'Oferta', content: 'Promo', category: 'geral', tags: serializarTags(['black, friday', 'natal']), status: 'draft' },
+    ]);
+    const r = parseTemplateFile(csv, 'csv', NO_CONFLICTS);
+    expect(desserializarTags(r.rows[0].raw.tags)).toEqual(['black, friday', 'natal']);
   });
 });

@@ -10,7 +10,11 @@ import { cn } from '@/lib/utils';
 import { useTalkXTemplates, type TalkXTemplate } from '@/hooks/integrations/useTalkXTemplates';
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
 import { TalkXTemplateImportDialog } from './TalkXTemplateImportDialog';
-import { serializeTemplatesToCsv, serializeTemplatesToJson, downloadTemplateFile, type TemplateImportRow, type ConflictAction } from './talkxTemplateFile';
+import {
+  serializeTemplatesToCsv, serializeTemplatesToJson, downloadTemplateFile,
+  serializarTags, desserializarTags,
+  type TemplateImportRow, type ConflictAction,
+} from './talkxTemplateFile';
 import { useTalkXTemplateLibraryStats, pointsDelta } from '@/hooks/integrations/useTalkXTemplateStats';
 import { RailCard, RailAction, HeroCard, TalkXEmptyState, TalkXFilteredEmptyState, TalkXSkeletonRows, FilterBarV2, TalkXPagination, TEMPLATE_CATEGORIES, TEMPLATE_STATUS, extractVariables, fmtInt, fmtDateTime, fmtTime, TalkXConfirmDialog } from './talkxShared';
 import { useTalkXFilterState } from './kit/useFilterState';
@@ -133,7 +137,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
   const handleExportCsv = useCallback(() => {
     const rows: TemplateImportRow[] = templates.map((t) => ({
       name: t.name, content: t.content, description: t.description ?? '',
-      category: t.category, tags: t.tags.join(','), status: t.status,
+      category: t.category, tags: serializarTags(t.tags), status: t.status,
     }));
     downloadTemplateFile('talkx-templates.csv', serializeTemplatesToCsv(rows), 'text/csv');
     toast.success('Templates exportados em CSV.');
@@ -142,7 +146,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
   const handleExportJson = useCallback(() => {
     const rows: TemplateImportRow[] = templates.map((t) => ({
       name: t.name, content: t.content, description: t.description ?? undefined,
-      category: t.category, tags: t.tags.join(','), status: t.status,
+      category: t.category, tags: serializarTags(t.tags), status: t.status,
     }));
     downloadTemplateFile('talkx-templates.json', serializeTemplatesToJson(rows), 'application/json');
     toast.success('Templates exportados em JSON.');
@@ -163,7 +167,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
         content: row.content,
         description: row.description || null,
         category: row.category || 'geral',
-        tags: row.tags ? row.tags.split(',').map((s) => s.trim()).filter(Boolean) : [],
+        tags: desserializarTags(row.tags),
         status: (row.status as TalkXTemplate['status']) || 'draft',
       };
       try {

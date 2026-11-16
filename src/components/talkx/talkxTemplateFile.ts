@@ -12,6 +12,34 @@ export const TEMPLATE_FILE_MAX_BYTES = 2 * 1024 * 1024; // 2 MB
 export const TEMPLATE_NAME_MAX = 200;
 
 /**
+ * Serializa e desserializa a lista de tags de forma REVERSIVEL.
+ *
+ * A exportacao fazia `tags.join(',')` e a importacao `split(',')`. O editor
+ * aceita tag com virgula dentro (`TalkXTemplateEditor.tsx` adiciona o texto
+ * digitado inteiro no Enter), entao `black, friday` saia como uma tag e voltava
+ * como duas: a classificacao do template mudava sozinha, inclusive escolhendo
+ * "Sobrescrever". A virgula e a barra invertida passam a ser escapadas, o que
+ * torna a volta exata e serve aos dois formatos sem mudar o tipo do campo.
+ */
+export function serializarTags(tags: readonly string[]): string {
+  return tags.map((t) => t.replace(/\\/g, '\\\\').replace(/,/g, '\\,')).join(',');
+}
+
+export function desserializarTags(valor?: string): string[] {
+  if (!valor) return [];
+  const saida: string[] = [];
+  let atual = '';
+  for (let i = 0; i < valor.length; i += 1) {
+    const ch = valor[i];
+    if (ch === '\\' && i + 1 < valor.length) { atual += valor[i + 1]; i += 1; continue; }
+    if (ch === ',') { saida.push(atual.trim()); atual = ''; continue; }
+    atual += ch;
+  }
+  saida.push(atual.trim());
+  return saida.filter(Boolean);
+}
+
+/**
  * Conta como o Postgres conta.
  *
  * O `length()` do Postgres conta PONTOS DE CODIGO; o `.length` do JavaScript
