@@ -170,7 +170,12 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
         // O diálogo manda 'overwrite' tanto para o nome que já existe quanto
         // para o nome novo (`TalkXTemplateImportDialog.tsx:92`), então o que
         // decide é achar ou não o template: achou, atualiza; não achou, cria.
-        const existente = action === 'overwrite' ? templates.find((t) => t.name === row.name) : undefined;
+        // O parser detecta conflito com `raw.name.trim()` (talkxTemplateFile.ts),
+        // entao a busca tem de usar a MESMA representacao: sem isso, um nome com
+        // espaco (` Oferta `) aparecia como conflito e a sobrescrita criava um
+        // segundo registro, deixando o original intacto.
+        const nome = row.name.trim();
+        const existente = action === 'overwrite' ? templates.find((t) => t.name.trim() === nome) : undefined;
         if (existente) {
           // Antes, 'overwrite' chamava createTemplate, que faz INSERT: o template
           // original ficava com o conteúdo antigo (inclusive nas campanhas que o
@@ -179,12 +184,12 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
           await updateTemplate.mutateAsync({
             id: existente.id,
             expectedUpdatedAt: existente.updated_at,
-            name: row.name,
+            name: nome,
             ...campos,
           });
         } else {
           await createTemplate.mutateAsync({
-            name: action === 'copy' ? `${row.name} (cópia)` : row.name,
+            name: action === 'copy' ? `${nome} (cópia)` : nome,
             ...campos,
           });
         }

@@ -256,4 +256,28 @@ describe('X093 · protecao contra formula e reversivel', () => {
     expect(r.rows[0].raw.name).toBe("'Aspas");
     expect(r.rows[0].raw.content).toBe("'Olá");
   });
+
+  /**
+   * Rodada 3 da revisão: o caso acima usa `'Olá` — a letra `O` não é caractere
+   * de fórmula, então ele NÃO cobria apóstrofo literal seguido de `-`, `+`, `=`
+   * ou `@`. Era o buraco exato do teste, e o defeito estava lá.
+   */
+  it('apóstrofo literal seguido de caractere de fórmula sobrevive à ida e volta', () => {
+    const originais = ["'- Olá!", "'+Oferta", "'=Total", "'@mencao", "''ja dobrado"];
+    const csv = serializeTemplatesToCsv(
+      originais.map((v, i) => ({ name: `t${i}${v}`, content: v, category: 'geral', tags: '', status: 'draft' })),
+    );
+    const r = parseTemplateFile(csv, 'csv', NO_CONFLICTS);
+    expect(r.rows).toHaveLength(originais.length);
+    originais.forEach((v, i) => {
+      expect(r.rows[i].raw.content).toBe(v);
+    });
+  });
+
+  it('CSV de fora: apóstrofo inicial antes de caractere de fórmula é lido como proteção', () => {
+    // Convenção do Excel, e a única leitura possível sem metadado no arquivo.
+    const r = parseTemplateFile("name;content\n'+Oferta;'- Olá", 'csv', NO_CONFLICTS);
+    expect(r.rows[0].raw.name).toBe('+Oferta');
+    expect(r.rows[0].raw.content).toBe('- Olá');
+  });
 });

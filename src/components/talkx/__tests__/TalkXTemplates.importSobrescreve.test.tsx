@@ -139,6 +139,19 @@ describe('X093 · importar com nome que já existe', () => {
     expect(argumentos.description).toBeNull();
   });
 
+  it('nome com espaço ao redor sobrescreve o existente, não duplica', async () => {
+    // O parser detecta conflito com `name.trim()`; a busca precisa usar a MESMA
+    // representacao, senao " Oferta " virava um segundo registro.
+    renderWithQc();
+    await importar(JSON.stringify([{ name: '  Oferta  ', content: 'Desconto de 30%' }]), 'overwrite');
+
+    await vi.waitFor(() => expect(mocks.atualizar).toHaveBeenCalledTimes(1));
+    expect(mocks.criar).not.toHaveBeenCalled();
+    const argumentos = mocks.atualizar.mock.calls[0][0] as Record<string, unknown>;
+    expect(argumentos.id).toBe('tpl-oferta');
+    expect(argumentos.name).toBe('Oferta');
+  });
+
   it('nome novo continua sendo criado, não atualizado', async () => {
     renderWithQc();
     await importar(JSON.stringify([{ name: 'Boas-vindas', content: 'Olá!' }]));

@@ -16,9 +16,18 @@ const FORMULA_CHARS = new Set(['=', '+', '-', '@', '\t', '\r']);
 
 // ─── CSV escape / unescape ─────────────────────────────────────────────────
 
+/**
+ * Protecao contra formula do Excel, agora SIMETRICA com `desprotegerFormula`.
+ *
+ * Antes o prefixo so era acrescentado quando o primeiro caractere era de
+ * formula. Um texto que ja comecava com apostrofo saia intacto, e a importacao
+ * nao tinha como distinguir esse apostrofo do prefixo: `'- Ola!` voltava
+ * `- Ola!`, perdendo um caractere do conteudo. Agora o apostrofo inicial
+ * tambem e' prefixado, entao a volta e' exata.
+ */
 function escapeCell(raw: string): string {
   let v = raw;
-  if (v.length > 0 && FORMULA_CHARS.has(v[0])) v = `'${v}`;
+  if (v.length > 0 && (FORMULA_CHARS.has(v[0]) || v[0] === "'")) v = `'${v}`;
   const needsQuotes = v.includes(SEP) || v.includes('"') || v.includes('\n') || v.includes('\r');
   if (needsQuotes) v = `"${v.split('"').join('""')}"`;
   return v;
@@ -28,18 +37,22 @@ function escapeCell(raw: string): string {
 /**
  * Desfaz a protecao contra formula do `escapeCell`.
  *
- * `escapeCell` prefixa `'` quando o valor comeca com `=`, `+`, `-`, `@`, tab ou
- * CR, para o Excel nao interpretar a celula como formula. Nada desfazia isso na
- * importacao: exportar `- Ola!` e reimportar devolvia `'- Ola!` como conteudo
- * valido, e `+Oferta` voltava `'+Oferta` — nome diferente, entao deixava de ser
- * reconhecido como conflito e criava duplicata mesmo com "Pular todos".
+ * `escapeCell` prefixa `'` quando o valor comeca com `=`, `+`, `-`, `@`, tab,
+ * CR ou com o proprio `'`. A volta remove UM apostrofo inicial quando o que
+ * sobra comeca com um desses — o que cobre os dois casos e preserva o
+ * apostrofo que pertence ao texto:
  *
- * A reversao e' exata: so remove o apostrofo quando o caractere seguinte e' um
- * dos protegidos. Um valor que comeca com apostrofo de verdade (`'Ola`) fica
- * intacto, porque `O` nao esta na lista.
+ *   `-X`    -> exporta `'-X`  -> importa `-X`
+ *   `'-X`   -> exporta `''-X` -> importa `'-X`
+ *   `'Ola`  -> exporta `''Ola`-> importa `'Ola`
+ *   `Ola`   -> exporta `Ola`  -> importa `Ola`
+ *
+ * Em CSV de fora, que nao passou pelo nosso exportador, um apostrofo inicial
+ * seguido de caractere de formula e' lido como prefixo de protecao — e' a
+ * convencao do Excel e e' a unica leitura possivel sem metadado no arquivo.
  */
 function desprotegerFormula(v: string): string {
-  if (v.length > 1 && v[0] === "'" && FORMULA_CHARS.has(v[1])) return v.slice(1);
+  if (v.length > 1 && v[0] === "'" && (FORMULA_CHARS.has(v[1]) || v[1] === "'")) return v.slice(1);
   return v;
 }
 
