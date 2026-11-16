@@ -310,3 +310,26 @@ describe('X093 · limites e espacos vindos do banco', () => {
     expect(r.rows[0].isConflict).toBe(true);
   });
 });
+
+/**
+ * Rodada 5: o limite tem de contar como o Postgres conta. `length()` do
+ * Postgres conta pontos de código; `.length` do JavaScript conta unidades
+ * UTF-16, e um emoji vale 2 — então um nome que o banco aceita era barrado
+ * aqui, inclusive vindo de uma exportação da própria biblioteca.
+ */
+describe('X093 · limite do nome conta ponto de codigo, nao unidade UTF-16', () => {
+  it('199 letras + 1 emoji = 200 pontos de código: passa', () => {
+    const nome = 'a'.repeat(199) + '🚀';
+    expect(nome.length).toBe(201);            // UTF-16
+    expect(Array.from(nome).length).toBe(200); // pontos de código, como o banco
+    const r = parseTemplateFile(JSON.stringify([{ name: nome, content: 'Oi' }]), 'json', NO_CONFLICTS);
+    expect(r.rows[0].issues).toHaveLength(0);
+  });
+
+  it('200 letras + 1 emoji = 201 pontos de código: recusa', () => {
+    const nome = 'a'.repeat(200) + '🚀';
+    const r = parseTemplateFile(JSON.stringify([{ name: nome, content: 'Oi' }]), 'json', NO_CONFLICTS);
+    expect(r.rows[0].issues.map((i) => i.field)).toContain('name');
+    expect(r.rows[0].issues[0].message).toContain('201');
+  });
+});

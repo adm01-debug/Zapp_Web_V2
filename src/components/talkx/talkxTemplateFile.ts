@@ -10,6 +10,18 @@ import { TEMPLATE_CATEGORIES } from './kit/constants';
 export const TEMPLATE_FILE_MAX_BYTES = 2 * 1024 * 1024; // 2 MB
 /** Limite do banco: `validate_talkx_template_input` recusa nome > 200 apos btrim. */
 export const TEMPLATE_NAME_MAX = 200;
+
+/**
+ * Conta como o Postgres conta.
+ *
+ * O `length()` do Postgres conta PONTOS DE CODIGO; o `.length` do JavaScript
+ * conta unidades UTF-16, e um emoji vale 2. Um nome com 199 letras e um 🚀 tem
+ * 200 para o banco e 201 para o `.length` — eu barrava na importacao um nome
+ * que o banco aceita, inclusive um exportado da propria biblioteca.
+ */
+function contarCaracteres(v: string): number {
+  return Array.from(v.trim()).length;
+}
 export const TEMPLATE_FILE_MAX_ROWS = 500;
 
 const SEP = ';';
@@ -227,12 +239,12 @@ export function parseTemplateFile(
 
     if (!raw.name?.trim()) {
       issues.push({ field: 'name', message: 'Nome obrigatório.' });
-    } else if (raw.name.trim().length > TEMPLATE_NAME_MAX) {
+    } else if (contarCaracteres(raw.name) > TEMPLATE_NAME_MAX) {
       // O trigger `validate_talkx_template_input` e a RPC de atualizacao recusam
       // nome com mais de 200 caracteres depois do btrim. Aceitar 1024 aqui so
       // empurrava para o banco uma linha que ia falhar de certeza, e o dialogo
       // mostrava a linha como valida.
-      issues.push({ field: 'name', message: `Nome muito longo (${raw.name.trim().length} > ${TEMPLATE_NAME_MAX} caracteres).` });
+      issues.push({ field: 'name', message: `Nome muito longo (${contarCaracteres(raw.name)} > ${TEMPLATE_NAME_MAX} caracteres).` });
     }
 
     if (!raw.content?.trim()) {
