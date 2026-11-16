@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-16 16:18 UTC
+
+- **colunas** adicionado (10): `public.copilot_retention_aggregates.agg_date`, `public.copilot_retention_aggregates.avg_temperature`, `public.copilot_retention_aggregates.brinde_complete`, `public.copilot_retention_aggregates.created_at`, `public.copilot_retention_aggregates.id`, `public.copilot_retention_aggregates.insights_gen`, `public.copilot_retention_aggregates.profile_id`, `public.copilot_retention_aggregates.sessions_opened`, `public.copilot_retention_aggregates.ticks_processed`, `public.copilot_retention_aggregates.updated_at`
+- **constraints** adicionado (3): `public.copilot_retention_aggregates.copilot_retention_aggregates_pkey`, `public.copilot_retention_aggregates.copilot_retention_aggregates_profile_id_agg_date_key`, `public.copilot_retention_aggregates.copilot_retention_aggregates_profile_id_fkey`
+- **functions** adicionado (1): `public.run_copilot_retention()`
+- **indexes** adicionado (4): `public.copilot_retention_aggregates_pkey`, `public.copilot_retention_aggregates_profile_id_agg_date_key`, `public.idx_copilot_insights_created_at`, `public.idx_copilot_retention_profile_date`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.copilot_retention_aggregates.own_retention`
+- **migrations** adicionado (1): `20261115050000_copilot_retention_aggregates`
+- **policies (RLS)** adicionado (2): `public.copilot_retention_aggregates.own_retention`, `public.copilot_retention_aggregates.service_role_retention`
+- **tabelas** adicionado (1): `public.copilot_retention_aggregates`
+
 ## 2026-11-16 15:21 UTC
 
 - **functions** adicionado (1): `public.commit_copilot_tick(p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb)`

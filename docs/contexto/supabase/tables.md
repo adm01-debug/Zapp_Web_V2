@@ -79,6 +79,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.copilot_learning_moments](tables/public/copilot_learning_moments.md) | table | sim | 2 | 7 | não |  |
 | [public.copilot_objection_catalog](tables/public/copilot_objection_catalog.md) | table | sim | 2 | 7 | não |  |
 | [public.copilot_outcomes](tables/public/copilot_outcomes.md) | table | sim | 2 | 8 | não |  |
+| [public.copilot_retention_aggregates](tables/public/copilot_retention_aggregates.md) | table | sim | 2 | 10 | não | CV-143 — agregados diários de uso do copiloto RADAR por atendente. |
 | [public.copilot_seller_settings](tables/public/copilot_seller_settings.md) | table | sim | 3 | 3 | não |  |
 | [public.copilot_sessions](tables/public/copilot_sessions.md) | table | sim | 2 | 29 | não |  |
 | [public.copilot_usage](tables/public/copilot_usage.md) | table | sim | 2 | 7 | não |  |

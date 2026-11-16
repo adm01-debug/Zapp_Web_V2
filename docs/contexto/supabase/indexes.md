@@ -236,11 +236,15 @@ Uso e tamanho em `stats.md`.
 | public.copilot_feedback | idx_copilot_feedback_created_by | btree | created_by | não | sim |  |
 | public.copilot_help_requests | copilot_help_requests_pkey | btree | id | sim | sim |  |
 | public.copilot_insights | copilot_insights_pkey | btree | id | sim | sim |  |
+| public.copilot_insights | idx_copilot_insights_created_at | btree | created_at | não | sim |  |
 | public.copilot_insights | idx_copilot_insights_profile | btree | profile_id | não | sim |  |
 | public.copilot_insights | idx_copilot_insights_session_time | btree | session_id, created_at | não | sim |  |
 | public.copilot_learning_moments | copilot_learning_moments_pkey | btree | id | sim | sim |  |
 | public.copilot_objection_catalog | copilot_objection_catalog_pkey | btree | id | sim | sim |  |
 | public.copilot_outcomes | copilot_outcomes_pkey | btree | id | sim | sim |  |
+| public.copilot_retention_aggregates | copilot_retention_aggregates_pkey | btree | id | sim | sim |  |
+| public.copilot_retention_aggregates | copilot_retention_aggregates_profile_id_agg_date_key | btree | profile_id, agg_date | sim | sim |  |
+| public.copilot_retention_aggregates | idx_copilot_retention_profile_date | btree | profile_id, agg_date | não | sim |  |
 | public.copilot_seller_settings | copilot_seller_settings_pkey | btree | seller_id | sim | sim |  |
 | public.copilot_sessions | copilot_sessions_conversation_id_key | btree | conversation_id | sim | sim |  |
 | public.copilot_sessions | copilot_sessions_pkey | btree | id | sim | sim |  |

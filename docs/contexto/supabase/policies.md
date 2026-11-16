@@ -155,6 +155,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.copilot_objection_catalog | copilot_objection_catalog_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.copilot_outcomes | copilot_outcomes_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = auth.uid())` |
 | public.copilot_outcomes | copilot_outcomes_select | SELECT | PERMISSIVE | authenticated | `(seller_id = auth.uid())` |  |
+| public.copilot_retention_aggregates | own_retention | SELECT | PERMISSIVE | authenticated | `(profile_id = auth.uid())` |  |
+| public.copilot_retention_aggregates | service_role_retention | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.copilot_seller_settings | copilot_seller_settings_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = auth.uid())` |
 | public.copilot_seller_settings | copilot_seller_settings_select | SELECT | PERMISSIVE | authenticated | `(seller_id = auth.uid())` |  |
 | public.copilot_seller_settings | copilot_seller_settings_update | UPDATE | PERMISSIVE | authenticated | `(seller_id = auth.uid())` | `(seller_id = auth.uid())` |

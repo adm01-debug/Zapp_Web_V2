@@ -10628,6 +10628,136 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "profile_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "agg_date",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sessions_opened",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ticks_processed",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "insights_gen",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "brinde_complete",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "avg_temperature",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "numeric(5,2)"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": null,
         "generated": null,
         "identity": null,
@@ -36835,6 +36965,60 @@
         "schema": "public",
         "table": "copilot_outcomes",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "copilot_retention_aggregates_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "profile_id",
+          "agg_date"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (profile_id, agg_date)",
+        "name": "copilot_retention_aggregates_profile_id_agg_date_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "profile_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (profile_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "copilot_retention_aggregates_profile_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -63124,6 +63308,41 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CV-143 — computa e armazena métricas do dia anterior; executado pelo cron às 02:00 UTC.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "d08876b323c8e318",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "run_copilot_retention",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_succeeded_days integer, p_dead_letter_days integer, p_limit integer",
         "callers": {
           "code": [
@@ -72876,6 +73095,20 @@
       },
       {
         "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_copilot_insights_created_at ON public.copilot_insights USING btree (created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_copilot_insights_created_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "copilot_insights"
+      },
+      {
+        "columns": [
           "profile_id"
         ],
         "definition": "CREATE INDEX idx_copilot_insights_profile ON public.copilot_insights USING btree (profile_id)",
@@ -72944,6 +73177,50 @@
         "predicate": null,
         "schema": "public",
         "table": "copilot_outcomes"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX copilot_retention_aggregates_pkey ON public.copilot_retention_aggregates USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "copilot_retention_aggregates_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "copilot_retention_aggregates"
+      },
+      {
+        "columns": [
+          "profile_id",
+          "agg_date"
+        ],
+        "definition": "CREATE UNIQUE INDEX copilot_retention_aggregates_profile_id_agg_date_key ON public.copilot_retention_aggregates USING btree (profile_id, agg_date)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "copilot_retention_aggregates_profile_id_agg_date_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "copilot_retention_aggregates"
+      },
+      {
+        "columns": [
+          "profile_id",
+          "agg_date"
+        ],
+        "definition": "CREATE INDEX idx_copilot_retention_profile_date ON public.copilot_retention_aggregates USING btree (profile_id, agg_date DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_copilot_retention_profile_date",
+        "predicate": null,
+        "schema": "public",
+        "table": "copilot_retention_aggregates"
       },
       {
         "columns": [
@@ -81502,6 +81779,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.copilot_outcomes.copilot_outcomes_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_retention_aggregates.own_retention",
         "severity": "BAIXA"
       },
       {
@@ -90260,6 +90543,12 @@
         "statements": 12,
         "statements_sha": "130dada0b2969235",
         "version": "20261115040000"
+      },
+      {
+        "name": "copilot_retention_aggregates",
+        "statements": 14,
+        "statements_sha": "054bb255e2d8c541",
+        "version": "20261115050000"
       }
     ],
     "policies": [
@@ -92063,6 +92352,30 @@
         "table": "copilot_outcomes",
         "using": "(seller_id = auth.uid())",
         "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "own_retention",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "using": "(profile_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "service_role_retention",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "using": "true",
+        "with_check": "true"
       },
       {
         "cmd": "INSERT",
@@ -98639,6 +98952,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "copilot_outcomes",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "CV-143 — agregados diários de uso do copiloto RADAR por atendente.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "copilot_retention_aggregates",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

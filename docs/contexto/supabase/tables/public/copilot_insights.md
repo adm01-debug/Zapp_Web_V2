@@ -50,6 +50,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | copilot_insights_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX copilot_insights_pkey ON public.copilot_insights USING btree (id)` |
+| idx_copilot_insights_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_copilot_insights_created_at ON public.copilot_insights USING btree (created_at)` |
 | idx_copilot_insights_profile | btree | profile_id | não | sim |  | `CREATE INDEX idx_copilot_insights_profile ON public.copilot_insights USING btree (profile_id)` |
 | idx_copilot_insights_session_time | btree | session_id, created_at | não | sim |  | `CREATE INDEX idx_copilot_insights_session_time ON public.copilot_insights USING btree (session_id, created_at DESC)` |
 

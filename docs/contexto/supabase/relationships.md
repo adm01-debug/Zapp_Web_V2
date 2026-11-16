@@ -85,6 +85,7 @@
 | public.copilot_feedback | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.copilot_insights | profile_id | auth.users | id | NO ACTION | NO ACTION |
 | public.copilot_insights | session_id | public.copilot_sessions | id | CASCADE | NO ACTION |
+| public.copilot_retention_aggregates | profile_id | auth.users | id | CASCADE | NO ACTION |
 | public.copilot_sessions | profile_id | auth.users | id | NO ACTION | NO ACTION |
 | public.crisis_room_alerts | acknowledged_by | public.profiles | id | NO ACTION | NO ACTION |
 | public.crm_contact_links | linked_by | public.profiles | id | SET NULL | NO ACTION |
