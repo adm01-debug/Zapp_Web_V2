@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c64b473c0eeee300a983990c3a875a50724e78b4",
+  "sha": "106b44ff49319c17d7cd5d0eab9986223eec1473",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 15:27 UTC",
-  "files_total": 10468,
-  "code_files": 6293,
-  "code_lines": 1097466
+  "generated_at": "2026-11-16 16:14 UTC",
+  "files_total": 10469,
+  "code_files": 6294,
+  "code_lines": 1097615
  },
  "version": "1.3.2",
- "facts_hash": "8e87e43fc45a3280",
+ "facts_hash": "bacb2695fbf8c28c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -319,7 +319,7 @@
   "languages": {
    ".tsx": 2411,
    ".ts": 1968,
-   ".sql": 1339,
+   ".sql": 1340,
    ".mjs": 449,
    ".py": 124,
    ".cjs": 19,
@@ -17856,6 +17856,86 @@
     "comment": "Registro de envio da mensagem de ausência por contato+conexão (janela de 24 h consultada por should_send_away_message). Só service_role, via RPC.",
     "origin": "migration"
    },
+   "copilot_retention_aggregates": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "profile_id",
+      "type": "uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
+      "fk": "users.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "agg_date",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "sessions_opened",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "ticks_processed",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "insights_gen",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "brinde_complete",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "avg_temperature",
+      "type": "numeric(5,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (profile_id, agg_date)"
+    ],
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
+    "comment": "CV-143 — agregados diários de uso do copiloto RADAR por atendente.",
+    "origin": "migration"
+   },
    "auth.users": {
     "columns": [
      {
@@ -24140,6 +24220,26 @@
     "using": "",
     "check": "tagged_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid())",
     "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
+   },
+   {
+    "name": "own_retention",
+    "table": "copilot_retention_aggregates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "profile_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
+    "name": "service_role_retention",
+    "table": "copilot_retention_aggregates",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
    },
    {
     "name": "Users can update own notifications",
@@ -34498,6 +34598,23 @@
      "linha"
     ]
    },
+   "run_copilot_retention": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_target_date date := current_date - 1; BEGIN INSERT INTO public.copilot_retention_aggregates ( profile_id, agg_date, sessions_opened, ticks_processed, insights_gen, brinde_complete, avg_temperature, updated_at ) SELECT s.profile_id, v_target_date, COUNT(DISTINCT s.id) AS sessions_opened, (SELECT COUNT(*) FROM public.ai_jobs j WHERE j.payload->>'session_id' = s.id::text AND j.kind = 'copilot_tick' AND j.available_at >= v_target_date AND j.available_at < v_target_date + 1) AS ticks_processed, COUNT(DISTINCT i.id) AS insights_gen, COUNT(DISTINCT s.id) FILTER (WHERE s.brinde_meter = 6) AS brinde_complete, AVG(s.temperature) AS avg_temperature FROM public.copilot_sessions s LEFT JOIN pub …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "ai_jobs",
+     "copilot_insights",
+     "copilot_retention_aggregates",
+     "copilot_sessions"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -42276,6 +42393,22 @@
     "src": "supabase/migrations/20261113171100_reaplica_chatbot_flows_ai_l1.sql"
    },
    {
+    "name": "idx_copilot_retention_profile_date",
+    "table": "copilot_retention_aggregates",
+    "columns": "profile_id, agg_date DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
+    "name": "idx_copilot_insights_created_at",
+    "table": "copilot_insights",
+    "columns": "created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
     "name": "idx_ai_conversation_tags_contact_id",
     "table": "ai_conversation_tags",
     "columns": "contact_id",
@@ -43670,6 +43803,7 @@
    "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
    "supabase/migrations/20261115030000_commit_copilot_tick.sql",
    "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
+   "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -43981,6 +44115,7 @@
    "_rb_message_reactions_one_per_agent_20261107121000": "enabled",
    "talkx_suppression_reasons": "enabled",
    "away_message_log": "enabled",
+   "copilot_retention_aggregates": "enabled",
    "zz_prova_sem_rls": "enabled",
    "zz_prova_policy": "enabled"
   },
@@ -57362,6 +57497,22 @@
     "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_copilot_retention",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_copilot_retention",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -63028,7 +63179,9 @@
    "column:copilot_sessions.brinde_state": "CV-026 -- estado acumulado B.R.I.N.D.E da sessao; atualizado atomicamente por merge_brinde_state().",
    "column:messages.delivery_post_started_at": "PD-79: instante em que a Edge marcou o POST ao provedor (mark_outbound_post_started). Com lease vencido, torna o resultado ambiguo e o claim recusa reivindicar de novo (sem reenvio cego). NULL quando o POST nunca comecou.",
    "column:messages.manually_resolved_at": "C110: timestamp da resolução manual por admin/supervisor via resolve_unconfirmed_message. Quando preenchido, o reconciliador e o webhook de recibos ignoram atualizações de status desta mensagem.",
-   "table:away_message_log": "Registro de envio da mensagem de ausência por contato+conexão (janela de 24 h consultada por should_send_away_message). Só service_role, via RPC."
+   "table:away_message_log": "Registro de envio da mensagem de ausência por contato+conexão (janela de 24 h consultada por should_send_away_message). Só service_role, via RPC.",
+   "table:copilot_retention_aggregates": "CV-143 — agregados diários de uso do copiloto RADAR por atendente.",
+   "function:run_copilot_retention": "CV-143 — computa e armazena métricas do dia anterior; executado pelo cron às 02:00 UTC."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -68956,7 +69109,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1244,
+   "lines": 1265,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -71318,8 +71471,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1139,
-   "lines": 113275,
+   "files": 1140,
+   "lines": 113403,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -77751,7 +77904,8 @@
     "message_pins",
     "message_reports",
     "sla_alert_preferences",
-    "connection_alert_preferences"
+    "connection_alert_preferences",
+    "copilot_retention_aggregates"
    ],
    "queues": [
     "sla_rules",
@@ -77933,6 +78087,7 @@
    "copilot_learning_moments",
    "copilot_objection_catalog",
    "copilot_outcomes",
+   "copilot_retention_aggregates",
    "copilot_seller_settings",
    "copilot_usage",
    "crisis_room_alerts",
@@ -106294,6 +106449,56 @@
     "table": "away_message_log",
     "column": "sent_at",
     "rule": "default now()"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "profile_id",
+    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "agg_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "sessions_opened",
+    "rule": "default 0"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "ticks_processed",
+    "rule": "default 0"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "insights_gen",
+    "rule": "default 0"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "brinde_complete",
+    "rule": "default 0"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "copilot_retention_aggregates",
+    "column": "(tabela)",
+    "rule": "UNIQUE (profile_id, agg_date)"
    },
    {
     "table": "auth.users",
@@ -225630,6 +225835,26 @@
     "src": "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
    },
    {
+    "name": "own_retention",
+    "table": "copilot_retention_aggregates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "profile_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
+    "name": "service_role_retention",
+    "table": "copilot_retention_aggregates",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
     "name": "Users can update own notifications",
     "table": "notifications",
     "cmd": "UPDATE",
@@ -235984,6 +236209,23 @@
      "jsonb_object_keys",
      "jsonb_populate_recordset",
      "linha"
+    ]
+   },
+   "run_copilot_retention": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_target_date date := current_date - 1; BEGIN INSERT INTO public.copilot_retention_aggregates ( profile_id, agg_date, sessions_opened, ticks_processed, insights_gen, brinde_complete, avg_temperature, updated_at ) SELECT s.profile_id, v_target_date, COUNT(DISTINCT s.id) AS sessions_opened, (SELECT COUNT(*) FROM public.ai_jobs j WHERE j.payload->>'session_id' = s.id::text AND j.kind = 'copilot_tick' AND j.available_at >= v_target_date AND j.available_at < v_target_date + 1) AS ticks_processed, COUNT(DISTINCT i.id) AS insights_gen, COUNT(DISTINCT s.id) FILTER (WHERE s.brinde_meter = 6) AS brinde_complete, AVG(s.temperature) AS avg_temperature FROM public.copilot_sessions s LEFT JOIN pub …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "ai_jobs",
+     "copilot_insights",
+     "copilot_retention_aggregates",
+     "copilot_sessions"
     ]
    },
    "uid": {
@@ -246843,6 +247085,22 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "copilot_retention_aggregates": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: profile_id = auth.uid()",
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
    "copilot_seller_settings": {
     "rls": "enabled",
     "SELECT": [
@@ -249671,6 +249929,7 @@
    "supabase/migrations/20261115020000_multiplix_retoma_instance_paused.sql",
    "supabase/migrations/20261115030000_commit_copilot_tick.sql",
    "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
+   "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -250053,6 +250312,7 @@
    "return_conversation_to_queue",
    "revoke_auth_sessions",
    "rpc_queue_goal_metrics",
+   "run_copilot_retention",
    "run_crm_sync_outbox_cleanup",
    "sanitize_reset_request",
    "save_talkx_campaign_draft",
@@ -263571,6 +263831,22 @@
     "src": "supabase/migrations/20261115030000_commit_copilot_tick.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_copilot_retention",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_copilot_retention",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -264987,6 +265263,10 @@
     "created_by"
    ],
    "away_message_log": [],
+   "copilot_retention_aggregates": [
+    "created_at",
+    "updated_at"
+   ],
    "auth.users": [],
    "storage.buckets": [],
    "storage.objects": [],
@@ -266807,7 +267087,7 @@
    "`copilot_insights.state_version` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "162/223 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `ai_conversation_tags`, `calls`, `campaign_contacts`, `chatbot_executions`, `contact_custom_fields`, `contact_notes`, `conversation_analyses`, `conversation_closures`, `conversation_memory`, `conversation_snoozes`, `conversation_tasks`, `csat_surveys` …",
+   "162/224 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `ai_conversation_tags`, `calls`, `campaign_contacts`, `chatbot_executions`, `contact_custom_fields`, `contact_notes`, `conversation_analyses`, `conversation_closures`, `conversation_memory`, `conversation_snoozes`, `conversation_tasks`, `csat_surveys` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -266839,7 +267119,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 380,
+   "lines": 401,
    "exports": [
     "default defineConfig"
    ],
@@ -395750,6 +396030,11 @@
    "lines": 93,
    "uses_service_role": true
   },
+  "supabase/migrations/20261115050000_copilot_retention_aggregates.sql": {
+   "path": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
+   "lines": 128,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -399640,10 +399925,28 @@
   }
  },
  "git": {
-  "sha": "c64b473c0eeee300a983990c3a875a50724e78b4",
+  "sha": "106b44ff49319c17d7cd5d0eab9986223eec1473",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "106b44f",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)",
+    "files": [
+     "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
+    ]
+   },
+   {
+    "sha": "177bae9",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)",
+    "files": [
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "c64b473",
     "date": "2026-11-16",
@@ -401998,36 +402301,12 @@
     "files": [
      "PENDENCIAS.md"
     ]
-   },
-   {
-    "sha": "f369f88",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/ai-feature-flags.ts",
-     "supabase/functions/_shared/copilot-tick.ts",
-     "supabase/functions/ai-jobs-worker/index.ts",
-     "supabase/migrations/20261115010000_copilot_live_motor.sql"
-    ]
-   },
-   {
-    "sha": "7b101f1",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873",
-    "files": [
-     "src/components/inbox/InboxSavedFiltersMenu.tsx",
-     "src/components/inbox/MessageReactions.tsx",
-     "src/components/settings/sla/ScopeRulesList.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    6
+    5
    ],
    [
     "docs/talkx/ESTADOS.md",
@@ -402039,10 +402318,6 @@
    ],
    [
     "analise-prs/resgate-261115/RELATORIO-SESSAO-261115-261116.md",
-    2
-   ],
-   [
-    "supabase/functions/_shared/ai-feature-flags.ts",
     2
    ],
    [
@@ -402074,6 +402349,14 @@
     2
    ],
    [
+    "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
+    1
+   ],
+   [
+    "playwright.config.ts",
+    1
+   ],
+   [
     "scripts/ci/types-sync-workflow.unit.mjs",
     1
    ],
@@ -402099,10 +402382,6 @@
    ],
    [
     "analise-prs/INVENTARIO-RESGATE-261116.md",
-    1
-   ],
-   [
-    ".github/toolchain.json",
     1
    ]
   ]

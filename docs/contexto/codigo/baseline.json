@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c64b473c0eeee300a983990c3a875a50724e78b4",
+  "commit": "106b44ff49319c17d7cd5d0eab9986223eec1473",
   "branch": "main",
-  "data_commit": "2026-11-16T15:23:40Z",
+  "data_commit": "2026-11-16T16:12:43Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "106b44f",
+    "data": "2026-11-16",
+    "assunto": "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)"
+   },
+   {
+    "sha": "177bae9",
+    "data": "2026-11-16",
+    "assunto": "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)"
+   },
    {
     "sha": "c64b473",
     "data": "2026-11-16",
@@ -121,19 +131,9 @@
     "sha": "7990b69",
     "data": "2026-11-15",
     "assunto": "fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)"
-   },
-   {
-    "sha": "dac285f",
-    "data": "2026-11-15",
-    "assunto": "fix(edge): endurece o filtro da ponte de banco externo contra nome reservado (#3138)"
-   },
-   {
-    "sha": "76a6b55",
-    "data": "2026-11-15",
-    "assunto": "perf(front): fundo da tela de login em WebP libera 40 KB do teto de assets (#3137)"
    }
   ],
-  "arquivos_mudados_7d": 2835,
+  "arquivos_mudados_7d": 2833,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -214,10 +214,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 12
    },
@@ -231,6 +227,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 11
    },
    {
@@ -258,10 +258,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/db-audit/migration-evidence.json",
     "mudancas": 9
    },
@@ -270,11 +266,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -287,6 +283,10 @@
    },
    {
     "arquivo": ".github/workflows/e2e-logado-isolado.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10626,
+  "arquivos_total": 10627,
   "arquivos_codigo": 4980,
-  "linhas_codigo": 922778,
+  "linhas_codigo": 922799,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -325,9 +325,9 @@
   "componentes": 917,
   "hooks": 503,
   "edge_functions": 92,
-  "tabelas": 219,
-  "migrations": 1139,
-  "cron_jobs": 27,
+  "tabelas": 220,
+  "migrations": 1140,
+  "cron_jobs": 28,
   "testes": 2722,
   "workflows": 21,
   "scripts": 438,
@@ -596,7 +596,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 380
+   "linhas": 401
   },
   "postcss.config.js": {
    "arquivos": 1,

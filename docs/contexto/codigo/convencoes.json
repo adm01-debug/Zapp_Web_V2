@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)",
+   "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)",
    "ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)",
    "feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)",
-   "docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)",
-   "chore(ci): destrava em lote as PRs #3164, #3165, #3166 e #3167 (#3170)",
-   "Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)"
+   "docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

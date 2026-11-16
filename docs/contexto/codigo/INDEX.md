@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c64b473c0eeee300a983990c3a875a50724e78b4` (2026-11-16T15:23:40Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `106b44ff49319c17d7cd5d0eab9986223eec1473` (2026-11-16T16:12:43Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4383), JSON (1901), Markdown (1788), SQL (1339), JavaScript (477), Shell (243), Python (124), YAML (29)
+- linguagens: TypeScript (4383), JSON (1901), Markdown (1788), SQL (1340), JavaScript (477), Shell (243), Python (124), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 10626 |
+| arquivos_total | 10627 |
 | arquivos_codigo | 4980 |
-| linhas_codigo | 922778 |
+| linhas_codigo | 922799 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -45,9 +45,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 917 |
 | hooks | 503 |
 | edge_functions | 92 |
-| tabelas | 219 |
-| migrations | 1139 |
-| cron_jobs | 27 |
+| tabelas | 220 |
+| migrations | 1140 |
+| cron_jobs | 28 |
 | testes | 2722 |
 | workflows | 21 |
 | scripts | 438 |
@@ -342,6 +342,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `cleanup-link-preview-cache` 0 3 * * * (20260826210100_cron_cleanup_link_preview_cache.sql)
 - `close-stale-calls` */5 * * * * (20261014014129_close_stale_calls.sql)
 - `connection-health-check` */5 * * * * → edge connection-health-check (20260924100800_schedule_connection_health_check_cron.sql)
+- `copilot-retention-daily` 0 2 * * * (20261115050000_copilot_retention_aggregates.sql)
 - `crm-sync-outbox` 1-59/2 * * * * (20261016011302_crm_sync_outbox_cron.sql)
 - `crm-sync-outbox-cleanup` 17 4 * * * (20261016011302_crm_sync_outbox_cron.sql)
 - `cron-historico-retencao-7d` 17 3 * * * (20261102022200_cron_historico_retencao_7d.sql)
@@ -393,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 65809 nós · 130347 arestas · 4810 comunidades · grafo do commit `c64b473c`
-- comunidades maiores: vitest (991), lucide-react (906), client.ts (715), TalkXSuppression.tsx (665), react (649), chat.ts (571), cn (460), @tanstack/react-query (431), avatar.tsx (417), ref_node_assert (399), useRealtimeMessages.ts (390), ref_node_fs (361)
+- 65818 nós · 130357 arestas · 4832 comunidades · grafo do commit `106b44ff`
+- comunidades maiores: react (1337), client.ts (883), badge.tsx (823), TalkXSuppression.tsx (713), label.tsx (533), ExternalProductManagement.tsx (447), schemas.ts (433), validation.ts (393), @testing-library/react (393), ref_node_fs (354), react-router-dom (344), @tanstack/react-query (300)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -403,11 +404,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ESTADO.md (15)
 - PENDENCIAS.md (13)
 - docs/talkx/ESTADOS.md (13)
-- .github/workflows/db-guard.yml (12)
 - e2e/navegacao-modulos.spec.ts (12)
 - scripts/db-audit/grants-baseline.json (12)
 - src/integrations/supabase/types.ts (12)
 - .github/workflows/ci.yml (11)
+- .github/workflows/db-guard.yml (11)
 - RELATORIO_CI.md (11)
 - docs/DB-INVENTORY.md (11)
 - scripts/e2e-isolated/run.mjs (11)
@@ -517,6 +518,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-16 `106b44f` feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)
+- 2026-11-16 `177bae9` fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)
 - 2026-11-16 `c64b473` ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)
 - 2026-11-16 `1547f03` feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)
 - 2026-11-16 `5a814ce` docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)
@@ -530,8 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-15 `8e6d019` feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)
 - 2026-11-15 `6772ed4` fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)
 - 2026-11-15 `801b748` docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)
-- 2026-11-15 `5f64633` fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)
-- 2026-11-15 `e075251` fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

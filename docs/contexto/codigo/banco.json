@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1139,
+ "migrations": 1140,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -476,6 +476,7 @@
   "return_conversation_to_queue",
   "revoke_auth_sessions",
   "rpc_queue_goal_metrics",
+  "run_copilot_retention",
   "run_crm_sync_outbox_cleanup",
   "sanitize_reset_request",
   "save_talkx_campaign_draft",
@@ -1822,6 +1823,11 @@
    "agenda": "*/5 * * * *",
    "migration": "20260924100800_schedule_connection_health_check_cron.sql",
    "chama_edge": "connection-health-check"
+  },
+  {
+   "nome": "copilot-retention-daily",
+   "agenda": "0 2 * * *",
+   "migration": "20261115050000_copilot_retention_aggregates.sql"
   },
   {
    "nome": "crm-sync-outbox",
@@ -10029,6 +10035,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_copilot_insights_created_at",
+     "colunas": "created_at",
+     "unico": false
+    },
+    {
      "nome": "idx_copilot_insights_profile",
      "colunas": "profile_id",
      "unico": false
@@ -10343,6 +10354,111 @@
     "so_na_migration": [],
     "so_no_types": []
    },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "copilot_retention_aggregates": {
+   "colunas": {
+    "agg_date": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "avg_temperature": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "brinde_complete": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "insights_gen": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "profile_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "sessions_opened": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "ticks_processed": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "own_retention",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "service_role_retention",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_copilot_retention_profile_date",
+     "colunas": "profile_id, agg_date DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "profile_id->auth"
+   ],
+   "criada_em": "20261115050000_copilot_retention_aggregates.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
