@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f90696268bce031676e486338a32fc6b91ebde15",
+  "sha": "9dd4afabf3c6c16d91f08f6eb5ebde7666f4392c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 18:16 UTC",
+  "generated_at": "2026-11-16 18:31 UTC",
   "files_total": 10561,
   "code_files": 6332,
-  "code_lines": 1102113
+  "code_lines": 1102302
  },
  "version": "1.3.2",
- "facts_hash": "528c5cce2c614bae",
+ "facts_hash": "9c3b2c10871a3ec7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69839,7 +69839,7 @@
   {
    "module": "src/components",
    "files": 2258,
-   "lines": 384380,
+   "lines": 384569,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -91964,6 +91964,10 @@
     "text": "e, pior, a primeira parte passava a validacao e era salva assim, com o resto"
    },
    {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "text": "* Linha que NAO pode ser importada."
+   },
+   {
     "file": "src/components/talkx/talkxTemplateRoute.ts",
     "text": "* O chamador deve reescrever o endereço sem criar entrada no histórico. */"
    },
@@ -107818,6 +107822,16 @@
     "file": "src/components/talkx/talkxTemplateFile.ts",
     "name": "TEMPLATE_DESCRIPTION_MAX",
     "value": "4000"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "TEMPLATE_TAGS_MAX",
+    "value": "50"
+   },
+   {
+    "file": "src/components/talkx/talkxTemplateFile.ts",
+    "name": "TEMPLATE_TAG_MAX",
+    "value": "64"
    },
    {
     "file": "src/components/talkx/talkxTemplateFile.ts",
@@ -167912,6 +167926,30 @@
     "name": "3 itens: 1 conflito resolvido por linha, resultado correto"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "X093 · o que o banco recusa nao chega em onImport"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "descricao de 4001 caracteres nao entra na importacao"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "descricao de 4000 caracteres entra normalmente"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "tag de 65 caracteres nao entra na importacao"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "status invalido nao entra na importacao"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    "name": "linha boa continua entrando junto com uma ruim de fora"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
     "name": "X091 — KPIs das telas 04 e 05 nas RPCs"
    },
@@ -169350,6 +169388,42 @@
    {
     "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
     "name": "conteúdo é contado SEM trim, como o trigger conta"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · limites de tags batem com o trigger do banco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "${TEMPLATE_TAGS_MAX} tags passam; ${TEMPLATE_TAGS_MAX + 1} recusa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "tag de ${TEMPLATE_TAG_MAX} passa; de ${TEMPLATE_TAG_MAX + 1} recusa"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "tag longa e contada em ponto de codigo, como o length() do Postgres"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "X093 · o que o banco recusa bloqueia a linha"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "descricao acima do limite bloqueia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "status fora de draft/review/approved bloqueia"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "tags fora do limite bloqueiam"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    "name": "linha sem problema nenhum nao bloqueia"
    },
    {
     "file": "src/components/talkx/__tests__/talkxTemplateRoute.test.ts",
@@ -317621,7 +317695,7 @@
   },
   "src/components/talkx/TalkXTemplateImportDialog.tsx": {
    "path": "src/components/talkx/TalkXTemplateImportDialog.tsx",
-   "lines": 306,
+   "lines": 307,
    "exports": [
     "function TalkXTemplateImportDialog"
    ],
@@ -318080,12 +318154,14 @@
   },
   "src/components/talkx/talkxTemplateFile.ts": {
    "path": "src/components/talkx/talkxTemplateFile.ts",
-   "lines": 386,
+   "lines": 420,
    "exports": [
     "const TEMPLATE_FILE_MAX_BYTES",
     "const TEMPLATE_NAME_MAX",
     "const TEMPLATE_CONTENT_MAX",
     "const TEMPLATE_DESCRIPTION_MAX",
+    "const TEMPLATE_TAGS_MAX",
+    "const TEMPLATE_TAG_MAX",
     "const SUFIXO_COPIA",
     "function nomeDeCopia",
     "function serializarTags",
@@ -318094,6 +318170,7 @@
     "interface TemplateImportRow",
     "type ConflictAction",
     "interface TemplateRowIssue",
+    "function linhaBloqueada",
     "interface ParsedTemplateRow",
     "interface ParseResult",
     "function parseTemplateFile",
@@ -318121,6 +318198,14 @@
      "value": "4000"
     },
     {
+     "name": "TEMPLATE_TAGS_MAX",
+     "value": "50"
+    },
+    {
+     "name": "TEMPLATE_TAG_MAX",
+     "value": "64"
+    },
+    {
      "name": "SUFIXO_COPIA",
      "value": "' (cópia)'"
     },
@@ -318139,7 +318224,8 @@
    ],
    "rule_comments": [
     "* Nome da copia, caber no limite do banco.",
-    "e, pior, a primeira parte passava a validacao e era salva assim, com o resto"
+    "e, pior, a primeira parte passava a validacao e era salva assim, com o resto",
+    "* Linha que NAO pode ser importada."
    ],
    "doc": "X093 — Importação/exportação de templates TalkX em CSV ou JSON. CSV: separador `;` (padrão BR), UTF-8 com BOM, células iniciadas por `=`, `+`, `-`, `@` recebem prefixo `'` (CSV injection protection). Compatível com talkxCsv.ts."
   },
@@ -320472,15 +320558,24 @@
   },
   "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
-   "lines": 91,
+   "lines": 185,
    "is_test": true,
+   "rule_comments": [
+    "tag fora do limite apareciam em vermelho, mas a linha ficava \"Ok\", o botao"
+   ],
    "tests": [
     "X093 · TalkXTemplateImportDialog",
     "renderiza zona de drop",
     "rejeita arquivo > 2 MB",
     "rejeita formato não suportado",
     "chama onClose quando botão Fechar é clicado",
-    "3 itens: 1 conflito resolvido por linha, resultado correto"
+    "3 itens: 1 conflito resolvido por linha, resultado correto",
+    "X093 · o que o banco recusa nao chega em onImport",
+    "descricao de 4001 caracteres nao entra na importacao",
+    "descricao de 4000 caracteres entra normalmente",
+    "tag de 65 caracteres nao entra na importacao",
+    "status invalido nao entra na importacao",
+    "linha boa continua entrando junto com uma ruim de fora"
    ]
   },
   "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx": {
@@ -321148,7 +321243,7 @@
   },
   "src/components/talkx/__tests__/talkxTemplateFile.test.ts": {
    "path": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
-   "lines": 477,
+   "lines": 537,
    "is_test": true,
    "params": [
     {
@@ -321223,7 +321318,16 @@
     "X093 · limites de conteudo e descricao batem com o banco",
     "conteúdo de 65536 passa; 65537 recusa",
     "descrição de 4000 passa; 4001 recusa",
-    "conteúdo é contado SEM trim, como o trigger conta"
+    "conteúdo é contado SEM trim, como o trigger conta",
+    "X093 · limites de tags batem com o trigger do banco",
+    "${TEMPLATE_TAGS_MAX} tags passam; ${TEMPLATE_TAGS_MAX + 1} recusa",
+    "tag de ${TEMPLATE_TAG_MAX} passa; de ${TEMPLATE_TAG_MAX + 1} recusa",
+    "tag longa e contada em ponto de codigo, como o length() do Postgres",
+    "X093 · o que o banco recusa bloqueia a linha",
+    "descricao acima do limite bloqueia",
+    "status fora de draft/review/approved bloqueia",
+    "tags fora do limite bloqueiam",
+    "linha sem problema nenhum nao bloqueia"
    ]
   },
   "src/components/talkx/__tests__/talkxTemplateRoute.test.ts": {
@@ -400980,10 +401084,22 @@
   }
  },
  "git": {
-  "sha": "f90696268bce031676e486338a32fc6b91ebde15",
+  "sha": "9dd4afabf3c6c16d91f08f6eb5ebde7666f4392c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9dd4afa",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)",
+    "files": [
+     "src/components/talkx/TalkXTemplateImportDialog.tsx",
+     "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+     "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+     "src/components/talkx/talkxTemplateFile.ts"
+    ]
+   },
    {
     "sha": "f906962",
     "date": "2026-11-16",
@@ -403396,18 +403512,6 @@
      "analise-prs/resgate-261115/dossies/resolve-2381-from-main.md",
      "analise-prs/resgate-261115/vereditos.json"
     ]
-   },
-   {
-    "sha": "7990b69",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(resgate): botão da tela sem permissão do Talk X e escolha da objeção pelo copiloto (#3140)",
-    "files": [
-     "src/hooks/copilot/__tests__/useObjectionHandler.test.ts",
-     "src/hooks/copilot/useObjectionHandler.ts",
-     "src/pages/ViewRouter.tsx",
-     "src/pages/__tests__/ViewRouter.talkx-permission.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -403418,6 +403522,22 @@
    [
     "supabase/deployment-manifest.json",
     3
+   ],
+   [
+    "src/components/talkx/TalkXTemplateImportDialog.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
+    2
+   ],
+   [
+    "src/components/talkx/talkxTemplateFile.ts",
+    2
    ],
    [
     ".github/workflows/types-sync.yml",
@@ -403437,10 +403557,6 @@
    ],
    [
     "src/components/talkx/TalkXOverview.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXTemplateImportDialog.tsx",
     1
    ],
    [
@@ -403464,10 +403580,6 @@
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
-    1
-   ],
-   [
     "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
     1
    ],
@@ -403481,14 +403593,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
     1
    ]
   ]

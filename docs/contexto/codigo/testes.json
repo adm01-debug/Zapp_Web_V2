@@ -12868,21 +12868,21 @@
   {
    "arquivo": "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
    "tipo": "unit",
-   "linhas": 477,
+   "linhas": 537,
    "testa": [
     "src/components/talkx/talkxTemplateFile.ts"
    ],
-   "casos": 51
+   "casos": 58
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 185,
    "testa": [
     "src/components/talkx/TalkXTemplateImportDialog.tsx",
     "src/hooks/integrations/useTalkXTemplates.ts"
    ],
-   "casos": 5
+   "casos": 10
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",

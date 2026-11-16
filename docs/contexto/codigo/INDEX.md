@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f90696268bce031676e486338a32fc6b91ebde15` (2026-11-16T17:48:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9dd4afabf3c6c16d91f08f6eb5ebde7666f4392c` (2026-11-16T18:30:34Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 10719 |
 | arquivos_codigo | 4992 |
-| linhas_codigo | 925312 |
+| linhas_codigo | 925501 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -394,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66422 nós · 131045 arestas · 4856 comunidades · grafo do commit `f9069626`
-- comunidades maiores: cn (975), react (947), lucide-react (916), TalkXSuppression.tsx (796), vitest (675), validation.ts (536), ref_node_fs (516), date-fns (503), @tanstack/react-query (478), ExternalProductManagement.tsx (473), ref_https (438), DashboardView.tsx (352)
+- 66428 nós · 131058 arestas · 4871 comunidades · grafo do commit `9dd4afab`
+- comunidades maiores: vitest (879), lucide-react (876), utils.ts (786), TalkXSuppression.tsx (770), react (637), ref_node_assert (514), useMyWorkItems.ts (494), ExternalProductManagement.tsx (475), cn (455), DashboardView.tsx (440), @tanstack/react-query (428), ref_node_fs (361)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -414,7 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/schema-catalog.json (10)
 - supabase/schema-manifest.json (10)
 - scripts/db-audit/migration-evidence.json (9)
-- scripts/e2e-isolated/run.mjs (9)
+- scripts/ci/vercel-env-cleanup.mjs (8)
 
 ## Workflows
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-16 `9dd4afa` Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)
 - 2026-11-16 `f906962` Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)
 - 2026-11-16 `051530b` feat(talkx): importação de templates e ações em massa na visão geral (#3175)
 - 2026-11-16 `3ac7e13` test(resgate): cinco suites de outras branches que nunca entraram na main (#3176)
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-16 `fb1b4a6` Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)
 - 2026-11-16 `4bc94cb` Trilha bruta da auditoria: o que produziu as 226 evidências sai do contêiner e vai para o repositório (#3162)
 - 2026-11-15 `b7c27b0` Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)
-- 2026-11-15 `970c615` Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

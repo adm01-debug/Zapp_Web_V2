@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f90696268bce031676e486338a32fc6b91ebde15",
+  "commit": "9dd4afabf3c6c16d91f08f6eb5ebde7666f4392c",
   "branch": "main",
-  "data_commit": "2026-11-16T17:48:19Z",
+  "data_commit": "2026-11-16T18:30:34Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9dd4afa",
+    "data": "2026-11-16",
+    "assunto": "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)"
+   },
    {
     "sha": "f906962",
     "data": "2026-11-16",
@@ -126,11 +131,6 @@
     "sha": "42b436b",
     "data": "2026-11-15",
     "assunto": "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)"
-   },
-   {
-    "sha": "0b8a51a",
-    "data": "2026-11-15",
-    "assunto": "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)"
    }
   ],
   "arquivos_mudados_7d": 2936,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 344
+    "mudancas": 348
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -254,15 +254,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/e2e-isolated/run.mjs",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
+    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
+    "arquivo": "scripts/e2e-isolated/run.mjs",
     "mudancas": 8
    },
    {
@@ -278,11 +274,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
+    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/e2e-isolated/README.md",
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/message-delivery/index.ts",
     "mudancas": 7
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10719,
   "arquivos_codigo": 4992,
-  "linhas_codigo": 925312,
+  "linhas_codigo": 925501,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -704,7 +704,7 @@
   },
   "src/components": {
    "arquivos": 2258,
-   "linhas": 384380
+   "linhas": 384569
   },
   "src/config": {
    "arquivos": 3,

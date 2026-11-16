@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)",
    "Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)",
    "feat(talkx): importação de templates e ações em massa na visão geral (#3175)",
    "test(resgate): cinco suites de outras branches que nunca entraram na main (#3176)",
-   "docs(resgate): veredito por branch das 293 branches remotas (#3178)",
-   "docs(auditoria): resgata a auditoria Supabase de 22/10 da branch que nunca entrou (#3183)"
+   "docs(resgate): veredito por branch das 293 branches remotas (#3178)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
