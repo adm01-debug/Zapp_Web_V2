@@ -2653,6 +2653,7 @@
         "clear_login_attempts",
         "close_conversation_atomic",
         "close_stale_calls",
+        "commit_copilot_tick",
         "complete_crm_sync_outbox",
         "complete_multiplix_dispatch_if_drained",
         "complete_multiplix_dispatch_if_items_drained",
@@ -2994,7 +2995,7 @@
         "warroom_agent_today",
         "warroom_queue_stats"
     ],
-    "generated_at": "2026-11-15",
+    "generated_at": "2026-11-16",
     "format_version": 2,
     "check_constraints": [
         "agent_mini_game_xp_daily.agent_mini_game_xp_daily_game_id_check:CHECK ((game_id = ANY (ARRAY['speed-typing'::text, 'quiz'::text, 'response-match'::text, 'emoji-decode'::text])))",
@@ -3416,6 +3417,7 @@
         "clear_login_attempts(p_email text)->void|kind=f",
         "close_conversation_atomic(p_contact_id uuid, p_client_request_id uuid, p_close_reason text, p_outcome text, p_classification text, p_notes text)->TABLE(closure_id uuid, event_id uuid, contact_id uuid, conversation_status text, conversation_status_changed_at timestamp with time zone)|kind=f",
         "close_stale_calls()->integer|kind=f",
+        "commit_copilot_tick(p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb)->integer|kind=f",
         "complete_crm_sync_outbox(p_id uuid, p_lease_token uuid, p_interaction_id text, p_contact_id text, p_company_id text)->void|kind=f",
         "complete_multiplix_dispatch_if_drained(p_dispatch_id uuid)->boolean|kind=f",
         "complete_multiplix_dispatch_if_items_drained(p_dispatch_id uuid)->boolean|kind=f",

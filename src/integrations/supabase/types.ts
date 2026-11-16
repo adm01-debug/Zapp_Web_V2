@@ -12807,6 +12807,15 @@ export type Database = {
         }[]
       }
       close_stale_calls: { Args: never; Returns: number }
+      commit_copilot_tick: {
+        Args: {
+          p_insights?: Json
+          p_patch: Json
+          p_session_id: string
+          p_state_version: number
+        }
+        Returns: number
+      }
       complete_crm_sync_outbox: {
         Args: {
           p_company_id: string
