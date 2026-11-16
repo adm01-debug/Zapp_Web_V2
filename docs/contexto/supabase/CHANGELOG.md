@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-16 03:18 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_19`
+
 ## 2026-11-15 20:12 UTC
 
 - **functions** alterado (3): `public.auto_pause_instance(p_instance text, p_minutes integer, p_reason text)`, `public.pause_instance(p_instance text, p_minutes integer, p_reason text)`, `public.resume_instance(p_instance text)`
