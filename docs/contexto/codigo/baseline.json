@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4bc94cb75998e0644ca1ecb507081b2caf0e75f1",
+  "commit": "fb1b4a66a164bf8699adab3f4bf9393b763db590",
   "branch": "main",
-  "data_commit": "2026-11-16T09:07:44-03:00",
+  "data_commit": "2026-11-16T13:21:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb1b4a6",
+    "data": "2026-11-16",
+    "assunto": "Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)"
+   },
    {
     "sha": "4bc94cb",
     "data": "2026-11-16",
@@ -126,14 +131,9 @@
     "sha": "f369f88",
     "data": "2026-11-15",
     "assunto": "feat(copiloto): liga o motor do RADAR — gatilho + handler, nasce desligado (#3127)"
-   },
-   {
-    "sha": "7b101f1",
-    "data": "2026-11-14",
-    "assunto": "fix(front): expõe isError nos 3 componentes que consumiam hooks da #2873"
    }
   ],
-  "arquivos_mudados_7d": 2835,
+  "arquivos_mudados_7d": 2828,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -214,15 +214,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 12
    },
    {
@@ -242,15 +242,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "scripts/e2e-isolated/run.mjs",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10617,
-  "arquivos_codigo": 4978,
-  "linhas_codigo": 922403,
+  "arquivos_total": 10618,
+  "arquivos_codigo": 4979,
+  "linhas_codigo": 922631,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 219,
   "migrations": 1137,
   "cron_jobs": 27,
-  "testes": 2720,
+  "testes": 2721,
   "workflows": 21,
   "scripts": 436,
   "docs_md": 1785
@@ -787,8 +787,8 @@
    "linhas": 441
   },
   "tests/contracts": {
-   "arquivos": 95,
-   "linhas": 20944
+   "arquivos": 96,
+   "linhas": 21172
   },
   "vite.config.ts": {
    "arquivos": 1,

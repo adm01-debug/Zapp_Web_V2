@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)",
    "Trilha bruta da auditoria: o que produziu as 226 evidências sai do contêiner e vai para o repositório (#3162)",
    "Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)",
    "Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)",
-   "Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)",
-   "fix(talkx): negacao do banco deixa de virar erro generico com \"tentar de novo\" (#3154)"
+   "Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

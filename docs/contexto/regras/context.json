@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4bc94cb75998e0644ca1ecb507081b2caf0e75f1",
+  "sha": "fb1b4a66a164bf8699adab3f4bf9393b763db590",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 12:29 UTC",
-  "files_total": 10459,
-  "code_files": 6289,
-  "code_lines": 1096857
+  "generated_at": "2026-11-16 13:30 UTC",
+  "files_total": 10460,
+  "code_files": 6290,
+  "code_lines": 1097085
  },
  "version": "1.3.2",
- "facts_hash": "3e52d425c798f333",
+ "facts_hash": "7a5bd3f48d35725f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,7 +318,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 2410,
-   ".ts": 1967,
+   ".ts": 1968,
    ".sql": 1337,
    ".mjs": 449,
    ".py": 124,
@@ -71457,8 +71457,8 @@
   },
   {
    "module": "tests",
-   "files": 95,
-   "lines": 20944,
+   "files": 96,
+   "lines": 21172,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -71519,6 +71519,7 @@
     "tests/contracts/ai-conversation-analysis-contract.test.ts",
     "tests/contracts/ai-conversation-messages.contract.test.ts",
     "tests/contracts/ai-conversation-summary-contract.test.ts",
+    "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
     "tests/contracts/ai-endpoints-auth.contract.test.ts",
     "tests/contracts/ai-fallback-and-test.contract.test.ts",
     "tests/contracts/ai-generate.contract.test.ts",
@@ -71587,8 +71588,7 @@
     "tests/contracts/notification-permission-gesto.contract.test.ts",
     "tests/contracts/notification-sound-persistence.contract.test.ts",
     "tests/contracts/pdfjs-sob-demanda.contract.test.ts",
-    "tests/contracts/requireauth-network-policy.contract.test.ts",
-    "tests/contracts/revisao-7-dias-pos-go-live.contract.test.ts"
+    "tests/contracts/requireauth-network-policy.contract.test.ts"
    ]
   }
  ],
@@ -215374,6 +215374,30 @@
    {
     "file": "tests/contracts/ai-conversation-summary-contract.test.ts",
     "name": "informa o papel do interlocutor (contact_type), como a análise (IA-065)"
+   },
+   {
+    "file": "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    "name": "CV-081-102: kill switch copilot_live cobre as edges do RADAR"
+   },
+   {
+    "file": "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    "name": "cada edge do RADAR resolve para a chave ai.capability.copilot_live"
+   },
+   {
+    "file": "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    "name": "com a flag DESLIGADA o gate recusa cada edge do RADAR com 503 (sem entrada no mapa ele liberava)"
+   },
+   {
+    "file": "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    "name": "IA-033/CV-102: ai-multimodal-analysis embute a imagem do bucket privado"
+   },
+   {
+    "file": "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    "name": "baixa o objeto no endpoint AUTENTICADO sob a identidade do chamador e manda data URL ao provedor"
+   },
+   {
+    "file": "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    "name": "Storage recusando (403) recusa sem chamar o provedor e sem vazar bucket/path"
    },
    {
     "file": "tests/contracts/ai-endpoints-auth.contract.test.ts",
@@ -396879,6 +396903,43 @@
     "informa o papel do interlocutor (contact_type), como a análise (IA-065)"
    ]
   },
+  "tests/contracts/ai-copilot-radar-guards.contract.test.ts": {
+   "path": "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+   "lines": 228,
+   "is_test": true,
+   "errors": [
+    "proibido"
+   ],
+   "params": [
+    {
+     "name": "SUPABASE_BASE",
+     "value": "'https://projeto.teste.supabase.co'"
+    },
+    {
+     "name": "BUCKET",
+     "value": "'whatsapp-media'"
+    },
+    {
+     "name": "CAMINHO",
+     "value": "'midia/logo.png'"
+    },
+    {
+     "name": "JWT_USUARIO",
+     "value": "'jwt-do-chamador-teste'"
+    }
+   ],
+   "rule_comments": [
+    "* PNG mínimo servido pelo Storage espião. */"
+   ],
+   "tests": [
+    "CV-081-102: kill switch copilot_live cobre as edges do RADAR",
+    "cada edge do RADAR resolve para a chave ai.capability.copilot_live",
+    "com a flag DESLIGADA o gate recusa cada edge do RADAR com 503 (sem entrada no mapa ele liberava)",
+    "IA-033/CV-102: ai-multimodal-analysis embute a imagem do bucket privado",
+    "baixa o objeto no endpoint AUTENTICADO sob a identidade do chamador e manda data URL ao provedor",
+    "Storage recusando (403) recusa sem chamar o provedor e sem vazar bucket/path"
+   ]
+  },
   "tests/contracts/ai-endpoints-auth.contract.test.ts": {
    "path": "tests/contracts/ai-endpoints-auth.contract.test.ts",
    "lines": 152,
@@ -399447,10 +399508,19 @@
   }
  },
  "git": {
-  "sha": "4bc94cb75998e0644ca1ecb507081b2caf0e75f1",
+  "sha": "fb1b4a66a164bf8699adab3f4bf9393b763db590",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "fb1b4a6",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)",
+    "files": [
+     "tests/contracts/ai-copilot-radar-guards.contract.test.ts"
+    ]
+   },
    {
     "sha": "4bc94cb",
     "date": "2026-11-16",
@@ -401821,15 +401891,6 @@
     "files": [
      ".github/workflows/db-guard.yml"
     ]
-   },
-   {
-    "sha": "0112270",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra as decisões do dono após o pacote 6 (#3115)",
-    "files": [
-     "PENDENCIAS.md"
-    ]
    }
   ],
   "hot_files": [
@@ -401843,10 +401904,6 @@
    ],
    [
     "supabase/schema-manifest.json",
-    3
-   ],
-   [
-    "PENDENCIAS.md",
     3
    ],
    [
@@ -401898,8 +401955,16 @@
     2
    ],
    [
+    "PENDENCIAS.md",
+    2
+   ],
+   [
     ".github/workflows/db-guard.yml",
     2
+   ],
+   [
+    "tests/contracts/ai-copilot-radar-guards.contract.test.ts",
+    1
    ],
    [
     "analise-prs/resgate-261115/HANDOFF-SESSAO-2026-11-15.md",
@@ -401907,10 +401972,6 @@
    ],
    [
     "analise-prs/resgate-261115/RELATORIO-ANEXO-BRANCHES.md",
-    1
-   ],
-   [
-    "analise-prs/resgate-261115/RELATORIO-SESSAO-261115-261116.md",
     1
    ]
   ]

@@ -157,11 +157,11 @@
    "importado_por": 38
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 35
+   "arquivo": "supabase/functions/_shared/ai-generate.ts",
+   "importado_por": 36
   },
   {
-   "arquivo": "supabase/functions/_shared/ai-generate.ts",
+   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 35
   }
  ],

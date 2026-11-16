@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4381)",
+   "TypeScript (4382)",
    "JSON (1901)",
    "Markdown (1785)",
    "SQL (1337)",
@@ -1773,6 +1773,10 @@
     "arquivos": 6
    },
    {
+    "host": "projeto.teste.supabase.co",
+    "arquivos": 6
+   },
+   {
     "host": "provider.invalid",
     "arquivos": 6
    },
@@ -1790,10 +1794,6 @@
    },
    {
     "host": "imagedelivery.net",
-    "arquivos": 5
-   },
-   {
-    "host": "projeto.teste.supabase.co",
     "arquivos": 5
    },
    {
@@ -1822,6 +1822,10 @@
    },
    {
     "host": "external.invalid",
+    "arquivos": 4
+   },
+   {
+    "host": "funcao.teste",
     "arquivos": 4
    },
    {
@@ -1866,10 +1870,6 @@
    },
    {
     "host": "exemplo.supabase.co",
-    "arquivos": 3
-   },
-   {
-    "host": "funcao.teste",
     "arquivos": 3
    },
    {
