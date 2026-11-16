@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5803dbe65` · branch `main` · 2026-11-16 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `005ef1cc87` · branch `main` · 2026-11-16 23:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3830,7 +3830,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MAX_LOGIN_ATTEMPTS` | `5` | `src/hooks/auth/useAuthForm.ts` |
 | `SESSION_SILENCE_MS` | `4` | `src/hooks/business/useAbandonmentRate.ts` |
 | `CSAT_PAGE_SIZE` | `1000` | `src/hooks/business/useCSAT.ts` |
-| … +678 linhas — lista completa em `context.json` | | |
+| … +681 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4651,7 +4651,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (22339 testes em 2364 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (22348 testes em 2365 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4955,7 +4955,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/db-audit/register-migration.test.mjs` | 16 | splitStatements respects dollar-quoted function bodies (does not split on internal semicolons) · splitStatements strips line comments but preserves them inside dollar-quoted bodies · buildInsertSql picks a dollar-quote tag that does not collide with the statement body · parseMigrationFile rejects a filename that does not match the version_name.sql convention … |
 | `scripts/db-audit/talkx-e90-links-contract.test.mjs` | 16 | Talk X {{link}} resolves to a real per-recipient tracking URL at the real send call site · Talk X personalize() resolves every placeholder in a single pass over the original template · Talk X personalize() never lets a custom field with a reserved name override a built-in placeholder · Talk X custom-fields pagination orders by a stable unique key … |
 | `src/components/calls/__tests__/CallHistoryCells.test.tsx` | 16 | CallContactCell (T48) · peer_name vence os outros dois · sem peer_name cai no contact_name · sem nome nenhum mostra o telefone formatado … |
-| … +2064 linhas — lista completa em `context.json` | | |
+| … +2065 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5458,4 +5458,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Item sem nome fica com o rótulo genérico de antes; nome longo é truncado no mesmo limite | `src/components/inbox/tabs/AudioPlayButton.tsx` |
 | com a permissao concedida — sem ela o botao e o cadeado com o motivo a vista. | `src/components/inbox/tabs/FileDetailPanel.tsx` |
 | de `onError`. A imagem usa `object-contain` no cartao (print de planilha nao pode ser cortado), | `src/components/inbox/tabs/FileThumb.tsx` |
-| … +1752 linhas — lista completa em `context.json` | |
+| … +1754 linhas — lista completa em `context.json` | |

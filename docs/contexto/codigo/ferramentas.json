@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4393)",
+   "TypeScript (4394)",
    "JSON (1914)",
-   "Markdown (1831)",
+   "Markdown (1834)",
    "SQL (1367)",
    "JavaScript (480)",
-   "Shell (243)",
-   "Python (124)",
+   "Shell (244)",
+   "Python (125)",
    "YAML (29)"
   ],
   "linguagem_principal": "TypeScript",
@@ -1527,6 +1527,7 @@
    "CODE_SCAN_DIRS",
    "GEN_TYPES",
    "INBOX_SOURCE_ROOT",
+   "OUT",
    "PGDUMP",
    "PGDUMP_SCHEMAS",
    "READ_BEGIN",

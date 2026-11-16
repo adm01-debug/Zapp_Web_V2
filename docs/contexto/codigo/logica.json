@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 211,
+ "total": 212,
  "por_camada": {
   "adapters": 2,
   "config": 2,
@@ -10,7 +10,7 @@
   "integrations": 3,
   "lib": 153,
   "providers": 1,
-  "python": 14,
+  "python": 15,
   "segments": 1,
   "services": 20,
   "utils": 8
@@ -280,6 +280,31 @@
    "externos": [
     "json",
     "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/recuperacao-branches/02-contencao-linha.py",
+   "camada": "python",
+   "exports": [
+    "lines",
+    "linhas_de",
+    "merge_base",
+    "run"
+   ],
+   "linhas": 107,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "OUT"
+   ],
+   "externos": [
+    "subprocess"
    ],
    "rotas_http": 0,
    "usado_por": 0,

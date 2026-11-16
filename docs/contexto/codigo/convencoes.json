@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2038)",
+   "co-localizado (__tests__) (2039)",
    "outro (237)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)",
+   "Recuperação total: inventário byte a byte das 221 branches, e a colisão de versão de migration no ledger (#3192)",
    "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)",
    "copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)",
-   "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)",
-   "Recibo das branches: os 4 \"trabalhos perdidos\" eram falso achado (#3189)",
-   "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)"
+   "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 438,
+ "total": 440,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -4578,6 +4578,24 @@
    "npm_scripts": [
     "mutation:mapa"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/recuperacao-branches/01-gate-blob.sh",
+   "descricao": "Gate byte a byte: para cada branch, quais arquivos ela INTRODUZ que nao existem em lugar nenhum da main (nem no mesmo caminho, nem em outro).",
+   "linhas": 74,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/recuperacao-branches/02-contencao-linha.py",
+   "descricao": "Linha feita so de estrutura: delimitador de bloco, virgula, ponto e virgula ou marcacao de comentario. NAO entram aqui operadores (`+`, `-`, `=>`, `||`): quando um",
+   "linhas": 107,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },

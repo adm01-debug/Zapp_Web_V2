@@ -7112,7 +7112,7 @@
    "hooks_exportados": [
     "useUnconfirmedMessages"
    ],
-   "linhas": 98,
+   "linhas": 160,
    "dominio": "hooks/delivery",
    "tabelas": [
     "messages"
@@ -7129,7 +7129,7 @@
    "usado_por_arquivos": [
     "src/components/inbox/chat/UnconfirmedMessagesPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/email/useEmailThreadListQuery.ts",

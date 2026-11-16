@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5803dbe6545b6f7a37a95073ec8b4d65158d002",
+  "commit": "005ef1cc87930853d8ee9daecc6e708f99cb7536",
   "branch": "main",
-  "data_commit": "2026-11-16T22:56:58Z",
+  "data_commit": "2026-11-16T23:41:34Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "005ef1c",
+    "data": "2026-11-16",
+    "assunto": "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)"
+   },
+   {
+    "sha": "ef5faf9",
+    "data": "2026-11-16",
+    "assunto": "Recuperação total: inventário byte a byte das 221 branches, e a colisão de versão de migration no ledger (#3192)"
+   },
    {
     "sha": "d5803db",
     "data": "2026-11-16",
@@ -121,19 +131,9 @@
     "sha": "fd2a19f",
     "data": "2026-11-15",
     "assunto": "fix(talkx): negacao do banco deixa de virar erro generico com \"tentar de novo\" (#3154)"
-   },
-   {
-    "sha": "8e6d019",
-    "data": "2026-11-15",
-    "assunto": "feat(copilot): kill switch da IA passa a alcancar as 7 edges do RADAR (#3155)"
-   },
-   {
-    "sha": "6772ed4",
-    "data": "2026-11-15",
-    "assunto": "fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)"
    }
   ],
-  "arquivos_mudados_7d": 2936,
+  "arquivos_mudados_7d": 2944,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10723,
-  "arquivos_codigo": 4993,
-  "linhas_codigo": 925623,
+  "arquivos_total": 10732,
+  "arquivos_codigo": 4995,
+  "linhas_codigo": 925900,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,10 +328,10 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2733,
+  "testes": 2734,
   "workflows": 21,
-  "scripts": 438,
-  "docs_md": 1831
+  "scripts": 440,
+  "docs_md": 1834
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -662,6 +662,10 @@
    "arquivos": 9,
    "linhas": 1809
   },
+  "scripts/recuperacao-branches": {
+   "arquivos": 1,
+   "linhas": 107
+  },
   "scripts/regras_negocio": {
    "arquivos": 3,
    "linhas": 2842
@@ -723,8 +727,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1011,
-   "linhas": 164914
+   "arquivos": 1012,
+   "linhas": 165084
   },
   "src/i18n": {
    "arquivos": 2,

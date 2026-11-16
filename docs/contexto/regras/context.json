@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5803dbe6545b6f7a37a95073ec8b4d65158d002",
+  "sha": "005ef1cc87930853d8ee9daecc6e708f99cb7536",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 23:11 UTC",
-  "files_total": 10565,
-  "code_files": 6334,
-  "code_lines": 1102531
+  "generated_at": "2026-11-16 23:42 UTC",
+  "files_total": 10574,
+  "code_files": 6336,
+  "code_lines": 1102808
  },
  "version": "1.3.2",
- "facts_hash": "f21d041ec916d211",
+ "facts_hash": "f213f83ab573ae5d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,11 +317,11 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2419,
+   ".tsx": 2420,
    ".ts": 1970,
    ".sql": 1367,
    ".mjs": 452,
-   ".py": 124,
+   ".py": 125,
    ".cjs": 19,
    ".js": 9,
    ".go": 2
@@ -69505,8 +69505,8 @@
   },
   {
    "module": "scripts",
-   "files": 482,
-   "lines": 99421,
+   "files": 483,
+   "lines": 99528,
    "tables": [
     "a",
     "alem_do_limite",
@@ -70186,8 +70186,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1011,
-   "lines": 164914,
+   "files": 1012,
+   "lines": 165084,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -75858,6 +75858,9 @@
    ],
    "NO_PROXY": [
     "scripts/ci/edge-http-harness.unit.mjs"
+   ],
+   "OUT": [
+    "scripts/recuperacao-branches/02-contencao-linha.py"
    ],
    "PATH": [
     "scripts/ci/branch-hygiene-workflow.unit.mjs",
@@ -93462,6 +93465,14 @@
    },
    {
     "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "text": "tambem zera a contagem. Sem isso, uma falha persistente -- permissao negada, RPC fora"
+   },
+   {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "text": "oferece recarga manual, entao o recuo nao pode herdar historico: o preco de errar para"
+   },
+   {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
     "text": "resolvido aqui) e não pode virar \"entregue\" à mão."
    },
    {
@@ -108630,6 +108641,21 @@
     "value": "2"
    },
    {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "name": "POLL_MS",
+    "value": "30"
+   },
+   {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "name": "ERROR_BACKOFF_BASE_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "name": "ERROR_BACKOFF_MAX_MS",
+    "value": "10"
+   },
+   {
     "file": "src/hooks/email/useEmailThreadListQuery.ts",
     "name": "EMAIL_THREAD_SEARCH_DEBOUNCE_MS",
     "value": "300"
@@ -120457,6 +120483,24 @@
     "field": "status",
     "value": "excelente",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/delivery/useUnconfirmedMessages.ts",
@@ -187391,6 +187435,42 @@
     "name": "sem nenhum bucket, todayByHour todo 0/null e avg7dCurrentHour 0"
    },
    {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "unconfirmedRefetchInterval"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "em regime normal mantém o polling de 30 s"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "sob erro seguido dobra a espera: 1, 2, 4 e 8 minutos"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "a espera tem teto de 10 minutos, por mais que o erro persista"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "sucesso zera a contagem: erro → sucesso → erro volta a 1 minuto"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "o mesmo erro reavaliado não conta duas vezes"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "cada conversa tem a própria contagem"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "query recriada depois do gcTime não herda a contagem antiga"
+   },
+   {
+    "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    "name": "erro sem contador conta como primeira falha, não como zero"
+   },
+   {
     "file": "src/hooks/delivery/__tests__/useUnconfirmedMessages.test.tsx",
     "name": "useUnconfirmedMessages"
    },
@@ -245321,6 +245401,7 @@
       "compara:src/components/admin/AIUsageLogsTab.tsx",
       "compara:src/components/monitoring/MonitoringWebhookPanel.tsx",
       "compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
+      "compara:src/hooks/delivery/useUnconfirmedMessages.ts",
       "compara:src/pages/SSOCallback.tsx",
       "compara:src/pages/VerifyEmail.tsx",
       "compara:supabase/functions/_shared/ai-circuit.ts",
@@ -245358,6 +245439,7 @@
       "compara:src/hooks/integrations/useTalkXResumeChecklist.ts",
       "compara:supabase/functions/approve-password-reset/index.ts",
       "escreve:src/components/inbox/useFileUploadLogic.ts",
+      "escreve:src/hooks/delivery/useUnconfirmedMessages.ts",
       "escreve:src/hooks/inbox/useConnectionsManager.ts",
       "escreve:src/hooks/security/usePasswordResetRequests.ts",
       "escreve:src/services/outbound-message.service.ts",
@@ -245381,6 +245463,7 @@
       "compara:src/components/security/SecurityOverview.tsx",
       "compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
       "compara:src/features/talk-me/TalkMeView.tsx",
+      "compara:src/hooks/delivery/useUnconfirmedMessages.ts",
       "compara:src/pages/SSOCallback.tsx",
       "compara:src/pages/TwoFactorAuth.tsx",
       "compara:src/pages/VerifyEmail.tsx",
@@ -281670,6 +281753,22 @@
     "fosse 2xx virava apenas um AVISO (falhas continuava 0 → \"PROVA OK\"), e quando",
     "possível para a reprovação é a validação POR FUNÇÃO — não há registro",
     "validação POR FUNÇÃO; quem reprova é a ausência de registro de `classify-emoji`."
+   ]
+  },
+  "scripts/recuperacao-branches/02-contencao-linha.py": {
+   "path": "scripts/recuperacao-branches/02-contencao-linha.py",
+   "lines": 107,
+   "exports": [
+    "def run",
+    "def merge_base",
+    "def linhas_de",
+    "def lines"
+   ],
+   "env": [
+    "OUT"
+   ],
+   "rule_comments": [
+    "comportamento -- `true;` contra `false;` sao 5 e 6 caracteres e invertem a regra."
    ]
   },
   "scripts/regras_negocio/generate.py": {
@@ -342975,9 +343074,10 @@
   },
   "src/hooks/delivery/useUnconfirmedMessages.ts": {
    "path": "src/hooks/delivery/useUnconfirmedMessages.ts",
-   "lines": 98,
+   "lines": 160,
    "exports": [
     "interface UnconfirmedMessage",
+    "function unconfirmedRefetchInterval",
     "function useUnconfirmedMessages"
    ],
    "tables": [
@@ -343002,9 +343102,36 @@
     {
      "name": "AMBIGUOUS_THRESHOLD_MS",
      "value": "2"
+    },
+    {
+     "name": "POLL_MS",
+     "value": "30"
+    },
+    {
+     "name": "ERROR_BACKOFF_BASE_MS",
+     "value": "60"
+    },
+    {
+     "name": "ERROR_BACKOFF_MAX_MS",
+     "value": "10"
     }
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "sending",
@@ -343012,6 +343139,8 @@
     }
    ],
    "rule_comments": [
+    "tambem zera a contagem. Sem isso, uma falha persistente -- permissao negada, RPC fora",
+    "oferece recarga manual, entao o recuo nao pode herdar historico: o preco de errar para",
     "resolvido aqui) e não pode virar \"entregue\" à mão."
    ],
    "hooks": [
@@ -343019,6 +343148,26 @@
    ],
    "temporal": [
     "const AMBIGUOUS_THRESHOLD_MS = 2 * 60 * 1000;"
+   ]
+  },
+  "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx": {
+   "path": "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+   "lines": 108,
+   "is_test": true,
+   "rule_comments": [
+    "Sem o recuo, uma falha persistente — permissão negada, RPC fora do schema cache,",
+    "O callback é reavaliado a cada render, com o MESMO erro: não pode dobrar."
+   ],
+   "tests": [
+    "unconfirmedRefetchInterval",
+    "em regime normal mantém o polling de 30 s",
+    "sob erro seguido dobra a espera: 1, 2, 4 e 8 minutos",
+    "a espera tem teto de 10 minutos, por mais que o erro persista",
+    "sucesso zera a contagem: erro → sucesso → erro volta a 1 minuto",
+    "o mesmo erro reavaliado não conta duas vezes",
+    "cada conversa tem a própria contagem",
+    "query recriada depois do gcTime não herda a contagem antiga",
+    "erro sem contador conta como primeira falha, não como zero"
    ]
   },
   "src/hooks/delivery/__tests__/useUnconfirmedMessages.test.tsx": {
@@ -401112,10 +401261,36 @@
   }
  },
  "git": {
-  "sha": "d5803dbe6545b6f7a37a95073ec8b4d65158d002",
+  "sha": "005ef1cc87930853d8ee9daecc6e708f99cb7536",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "005ef1c",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)",
+    "files": [
+     "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+     "src/hooks/delivery/useUnconfirmedMessages.ts"
+    ]
+   },
+   {
+    "sha": "ef5faf9",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Recuperação total: inventário byte a byte das 221 branches, e a colisão de versão de migration no ledger (#3192)",
+    "files": [
+     "analise-prs/RECUPERACAO-261116-DELECOES.md",
+     "analise-prs/RECUPERACAO-TOTAL-261116.md",
+     "analise-prs/recuperacao-261116-branches.tsv",
+     "analise-prs/recuperacao-261116-delecoes.tsv",
+     "analise-prs/recuperacao-261116-remocoes-de-linha.tsv",
+     "scripts/recuperacao-branches/01-gate-blob.sh",
+     "scripts/recuperacao-branches/02-contencao-linha.py",
+     "scripts/recuperacao-branches/README.md"
+    ]
+   },
    {
     "sha": "d5803db",
     "date": "2026-11-16",
@@ -403148,57 +403323,11 @@
      "scripts/ci/db-migrate-contratos.unit.mjs",
      "scripts/db-audit/run-runtime-contract.mjs"
     ]
-   },
-   {
-    "sha": "a5d8a61",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): aponta a varredura para a tabela real de Insights de Busca (#3149)",
-    "files": [
-     "e2e/navegacao-modulos.spec.ts"
-    ]
-   },
-   {
-    "sha": "42b436b",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "feat(conexoes): freio de envio por instância, auto-pausa no limite do provedor e painel em Conexões (#3144)",
-    "files": [
-     "ESTADO.md",
-     "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
-     "src/components/connections/ConnectionsView.tsx",
-     "src/components/connections/InstancePausesPanel.tsx",
-     "src/components/connections/__tests__/ConnectionsView.desconectar.test.tsx",
-     "src/components/connections/__tests__/ConnectionsView.erro-dialogo.test.tsx",
-     "src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx",
-     "src/components/connections/__tests__/ConnectionsView.telefone-validacao.test.tsx",
-     "src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx",
-     "src/components/connections/__tests__/InstancePausesPanel.test.tsx",
-     "src/hooks/connections/useInstancePauseControls.ts",
-     "src/lib/__tests__/instancePauseSeries.test.ts",
-     "src/lib/instancePauseSeries.ts",
-     "src/services/instance-pauses.service.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/evolution-api-proxy.ts",
-     "supabase/functions/_shared/instance-pause-actions.ts",
-     "supabase/functions/evolution-api/index.test.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/functions/message-delivery/index.test.ts",
-     "supabase/functions/message-delivery/index.ts",
-     "supabase/functions/multiplix-send/index.test.ts",
-     "supabase/functions/multiplix-send/index.ts",
-     "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts",
-     "supabase/functions/talkx-send/process-recipient.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
-    3
-   ],
-   [
-    "supabase/deployment-manifest.json",
     3
    ],
    [
@@ -403230,47 +403359,51 @@
     2
    ],
    [
+    "supabase/deployment-manifest.json",
+    2
+   ],
+   [
+    "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/delivery/useUnconfirmedMessages.ts",
+    1
+   ],
+   [
+    "analise-prs/RECUPERACAO-261116-DELECOES.md",
+    1
+   ],
+   [
+    "analise-prs/RECUPERACAO-TOTAL-261116.md",
+    1
+   ],
+   [
+    "analise-prs/recuperacao-261116-branches.tsv",
+    1
+   ],
+   [
+    "analise-prs/recuperacao-261116-delecoes.tsv",
+    1
+   ],
+   [
+    "analise-prs/recuperacao-261116-remocoes-de-linha.tsv",
+    1
+   ],
+   [
+    "scripts/recuperacao-branches/01-gate-blob.sh",
+    1
+   ],
+   [
+    "scripts/recuperacao-branches/02-contencao-linha.py",
+    1
+   ],
+   [
+    "scripts/recuperacao-branches/README.md",
+    1
+   ],
+   [
     "analise-prs/VEREDITOS-RECUPERACAO-261116.md",
-    1
-   ],
-   [
-    "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
-    1
-   ],
-   [
-    "docs/_arquivo/copilot-presence-261108/README.md",
-    1
-   ],
-   [
-    "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
-    1
-   ],
-   [
-    "src/main.tsx",
-    1
-   ],
-   [
-    "scripts/edge-deploy/health-check.mjs",
-    1
-   ],
-   [
-    "scripts/edge-deploy/health-check.unit.mjs",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXOverview.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXTemplates.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/TalkXView.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
     1
    ]
   ]
