@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "714e2b659db2b19a539b1651d0b0c3be25a7ffc5",
+  "sha": "d5803dbe6545b6f7a37a95073ec8b4d65158d002",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 22:12 UTC",
-  "files_total": 10564,
+  "generated_at": "2026-11-16 23:11 UTC",
+  "files_total": 10565,
   "code_files": 6334,
   "code_lines": 1102531
  },
@@ -401112,10 +401112,19 @@
   }
  },
  "git": {
-  "sha": "714e2b659db2b19a539b1651d0b0c3be25a7ffc5",
+  "sha": "d5803dbe6545b6f7a37a95073ec8b4d65158d002",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d5803db",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)",
+    "files": [
+     "analise-prs/VEREDITOS-RECUPERACAO-261116.md"
+    ]
+   },
    {
     "sha": "714e2b6",
     "date": "2026-11-16",
@@ -403181,33 +403190,12 @@
      "supabase/functions/talkx-send/c121-auto-pausa-limite-envio.test.ts",
      "supabase/functions/talkx-send/process-recipient.ts"
     ]
-   },
-   {
-    "sha": "0b8a51a",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(busca,talkx): corrige contagem de buscas, trava wizard sem audiência e mostra insights reais (#3147)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "scripts/ci/talkx-status-regen-workflow.unit.mjs",
-     "src/components/admin/SearchInsightsView.tsx",
-     "src/components/admin/__tests__/SearchInsightsView.test.tsx",
-     "src/components/inbox/GlobalSearch.tsx",
-     "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
-     "src/components/inbox/useGlobalSearchData.ts",
-     "src/components/talkx/TalkXCampaignWizard.tsx",
-     "src/components/talkx/TalkXContactSelector.tsx",
-     "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-     "src/components/talkx/useCampaignEditor.ts",
-     "src/hooks/admin/__tests__/useSearchInsights.test.ts",
-     "src/hooks/admin/useSearchInsights.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
-    4
+    3
    ],
    [
     "supabase/deployment-manifest.json",
@@ -403240,6 +403228,10 @@
    [
     "analise-prs/resgate-261115/RELATORIO-SESSAO-261115-261116.md",
     2
+   ],
+   [
+    "analise-prs/VEREDITOS-RECUPERACAO-261116.md",
+    1
    ],
    [
     "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
@@ -403279,10 +403271,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
     1
    ]
   ]

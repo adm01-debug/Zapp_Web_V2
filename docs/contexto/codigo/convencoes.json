@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)",
    "copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)",
    "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)",
    "Recibo das branches: os 4 \"trabalhos perdidos\" eram falso achado (#3189)",
-   "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)",
-   "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)"
+   "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
