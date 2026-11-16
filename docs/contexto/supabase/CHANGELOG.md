@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-16 15:21 UTC
+
+- **functions** adicionado (1): `public.commit_copilot_tick(p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb)`
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+- **migrations** adicionado (2): `20261115030000_commit_copilot_tick`, `20261115040000_copilot_rls_supervisor`
+- **policies (RLS)** alterado (6): `public.copilot_conversation_scores.copilot_conversation_scores_insert`, `public.copilot_conversation_scores.copilot_conversation_scores_select`, `public.copilot_conversation_scores.copilot_conversation_scores_update`, `public.copilot_help_requests.copilot_help_requests_select`, `public.copilot_learning_moments.copilot_learning_moments_insert`, `public.copilot_learning_moments.copilot_learning_moments_select`
+
 ## 2026-11-16 04:17 UTC
 
 - **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_12`

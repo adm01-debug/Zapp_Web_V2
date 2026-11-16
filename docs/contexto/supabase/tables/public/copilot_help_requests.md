@@ -56,7 +56,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(seller_id = auth.uid())` |
+| USING | `((seller_id = auth.uid()) OR is_admin_or_supervisor(auth.uid()))` |
 | WITH CHECK |  |
 
 

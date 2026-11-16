@@ -50550,6 +50550,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Fecha um tick do Copiloto: UPDATE da sessao (trava otimista em state_version) + INSERT dos insights na MESMA transacao. -1 = trava barrou e nada foi escrito.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ea28f3e65cb8f7be",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "commit_copilot_tick",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_id uuid, p_lease_token uuid, p_interaction_id text, p_contact_id text, p_company_id text",
         "callers": {
           "code": [
@@ -57285,7 +57315,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 404,
+          "code_total_files": 405,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -90218,6 +90248,18 @@
         "statements": 1,
         "statements_sha": "73d96fa6b3c27a1d",
         "version": "20261115020000"
+      },
+      {
+        "name": "commit_copilot_tick",
+        "statements": 4,
+        "statements_sha": "7375b51686026e3f",
+        "version": "20261115030000"
+      },
+      {
+        "name": "copilot_rls_supervisor",
+        "statements": 12,
+        "statements_sha": "130dada0b2969235",
+        "version": "20261115040000"
       }
     ],
     "policies": [
@@ -91852,7 +91894,7 @@
         "schema": "public",
         "table": "copilot_conversation_scores",
         "using": null,
-        "with_check": "(scored_by = auth.uid())"
+        "with_check": "((scored_by = auth.uid()) AND is_admin_or_supervisor(auth.uid()))"
       },
       {
         "cmd": "SELECT",
@@ -91863,7 +91905,7 @@
         ],
         "schema": "public",
         "table": "copilot_conversation_scores",
-        "using": "((scored_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id\n   FROM copilot_sessions\n  WHERE (copilot_sessions.profile_id = auth.uid()))))",
+        "using": "((scored_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id\n   FROM copilot_sessions\n  WHERE (copilot_sessions.profile_id = auth.uid()))) OR is_admin_or_supervisor(auth.uid()))",
         "with_check": null
       },
       {
@@ -91875,8 +91917,8 @@
         ],
         "schema": "public",
         "table": "copilot_conversation_scores",
-        "using": "(scored_by = auth.uid())",
-        "with_check": "(scored_by = auth.uid())"
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "((scored_by = auth.uid()) AND is_admin_or_supervisor(auth.uid()))"
       },
       {
         "cmd": "INSERT",
@@ -91923,7 +91965,7 @@
         ],
         "schema": "public",
         "table": "copilot_help_requests",
-        "using": "(seller_id = auth.uid())",
+        "using": "((seller_id = auth.uid()) OR is_admin_or_supervisor(auth.uid()))",
         "with_check": null
       },
       {
@@ -91960,7 +92002,7 @@
         "schema": "public",
         "table": "copilot_learning_moments",
         "using": null,
-        "with_check": "(tagged_by = auth.uid())"
+        "with_check": "((tagged_by = auth.uid()) AND is_admin_or_supervisor(auth.uid()))"
       },
       {
         "cmd": "SELECT",
@@ -91971,7 +92013,7 @@
         ],
         "schema": "public",
         "table": "copilot_learning_moments",
-        "using": "((tagged_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id\n   FROM copilot_sessions\n  WHERE (copilot_sessions.profile_id = auth.uid()))))",
+        "using": "((tagged_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id\n   FROM copilot_sessions\n  WHERE (copilot_sessions.profile_id = auth.uid()))) OR is_admin_or_supervisor(auth.uid()))",
         "with_check": null
       },
       {

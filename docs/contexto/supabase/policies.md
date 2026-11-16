@@ -140,17 +140,17 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.conversation_tasks | tasks_select_contact_visible | SELECT | PERMISSIVE | authenticated | `((contact_id IS NOT NULL) AND is_contact_visible_to_user(contact_id, auth.uid()))` |  |
 | public.conversation_tasks | tasks_select_own | SELECT | PERMISSIVE | authenticated | `((created_by = current_profile_id()) OR is_admin_or_supervisor(auth.uid()))` |  |
 | public.conversation_tasks | tasks_update_own | UPDATE | PERMISSIVE | authenticated | `((created_by = current_profile_id()) OR is_admin_or_supervisor(auth.uid()))` | `((created_by = current_profile_id()) OR is_admin_or_supervisor(auth.uid()))` |
-| public.copilot_conversation_scores | copilot_conversation_scores_insert | INSERT | PERMISSIVE | authenticated |  | `(scored_by = auth.uid())` |
-| public.copilot_conversation_scores | copilot_conversation_scores_select | SELECT | PERMISSIVE | authenticated | `((scored_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id    FROM copilot_sessions   WHERE (copilot_sessions.profile_id = auth.uid()))))` |  |
-| public.copilot_conversation_scores | copilot_conversation_scores_update | UPDATE | PERMISSIVE | authenticated | `(scored_by = auth.uid())` | `(scored_by = auth.uid())` |
+| public.copilot_conversation_scores | copilot_conversation_scores_insert | INSERT | PERMISSIVE | authenticated |  | `((scored_by = auth.uid()) AND is_admin_or_supervisor(auth.uid()))` |
+| public.copilot_conversation_scores | copilot_conversation_scores_select | SELECT | PERMISSIVE | authenticated | `((scored_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id    FROM copilot_sessions   WHERE (copilot_sessions.profile_id = auth.uid()))) OR is_admin_or_supervisor(auth.uid()))` |  |
+| public.copilot_conversation_scores | copilot_conversation_scores_update | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `((scored_by = auth.uid()) AND is_admin_or_supervisor(auth.uid()))` |
 | public.copilot_feedback | copilot_feedback_insert | INSERT | PERMISSIVE | authenticated |  | `(created_by = auth.uid())` |
 | public.copilot_feedback | copilot_feedback_select | SELECT | PERMISSIVE | authenticated | `(created_by = auth.uid())` |  |
 | public.copilot_help_requests | copilot_help_requests_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = auth.uid())` |
-| public.copilot_help_requests | copilot_help_requests_select | SELECT | PERMISSIVE | authenticated | `(seller_id = auth.uid())` |  |
+| public.copilot_help_requests | copilot_help_requests_select | SELECT | PERMISSIVE | authenticated | `((seller_id = auth.uid()) OR is_admin_or_supervisor(auth.uid()))` |  |
 | public.copilot_insights | service_role_insights | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.copilot_insights | vendor_own_insights | ALL | PERMISSIVE | public | `(profile_id = auth.uid())` |  |
-| public.copilot_learning_moments | copilot_learning_moments_insert | INSERT | PERMISSIVE | authenticated |  | `(tagged_by = auth.uid())` |
-| public.copilot_learning_moments | copilot_learning_moments_select | SELECT | PERMISSIVE | authenticated | `((tagged_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id    FROM copilot_sessions   WHERE (copilot_sessions.profile_id = auth.uid()))))` |  |
+| public.copilot_learning_moments | copilot_learning_moments_insert | INSERT | PERMISSIVE | authenticated |  | `((tagged_by = auth.uid()) AND is_admin_or_supervisor(auth.uid()))` |
+| public.copilot_learning_moments | copilot_learning_moments_select | SELECT | PERMISSIVE | authenticated | `((tagged_by = auth.uid()) OR (conversation_id IN ( SELECT copilot_sessions.conversation_id    FROM copilot_sessions   WHERE (copilot_sessions.profile_id = auth.uid()))) OR is_admin_or_supervisor(auth.uid()))` |  |
 | public.copilot_objection_catalog | copilot_objection_catalog_insert | INSERT | PERMISSIVE | authenticated |  | `(submitted_by = auth.uid())` |
 | public.copilot_objection_catalog | copilot_objection_catalog_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.copilot_outcomes | copilot_outcomes_insert | INSERT | PERMISSIVE | authenticated |  | `(seller_id = auth.uid())` |
