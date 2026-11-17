@@ -13815,7 +13815,7 @@
     "Label"
    ],
    "export_default": null,
-   "linhas": 18,
+   "linhas": 21,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -14360,7 +14360,7 @@
     "TabsTrigger"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 109,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

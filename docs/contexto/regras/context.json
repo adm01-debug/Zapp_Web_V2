@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "09ee76dc6be355bdf41a705d454fa1ed25e66378",
+  "sha": "ac2daa1846d64e51ad0cfc171bab8d4d65857ab5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 17:09 UTC",
-  "files_total": 10618,
-  "code_files": 6358,
-  "code_lines": 1105670
+  "generated_at": "2026-11-17 17:52 UTC",
+  "files_total": 10619,
+  "code_files": 6359,
+  "code_lines": 1105937
  },
  "version": "1.3.2",
- "facts_hash": "9ebd123cc08ebfb3",
+ "facts_hash": "c532387d167e9f94",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2431,
+   ".tsx": 2432,
    ".ts": 1975,
    ".sql": 1370,
    ".mjs": 455,
@@ -66646,7 +66646,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2268,
+  "components_count": 2269,
   "hooks": [
    {
     "name": "useContacts",
@@ -69850,8 +69850,8 @@
   },
   {
    "module": "src/components",
-   "files": 2268,
-   "lines": 385759,
+   "files": 2269,
+   "lines": 386026,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -92718,6 +92718,10 @@
    {
     "file": "src/components/ui/supabase-connectivity-banner.tsx",
     "text": "* Regra de convivência: navegador offline continua sendo do `OfflineIndicator`;"
+   },
+   {
+    "file": "src/components/ui/tabs.tsx",
+    "text": "envolvendo apenas string/numero, o ellipsis funciona e o layout nao muda."
    },
    {
     "file": "src/components/ui/motion/effects.tsx",
@@ -175405,6 +175409,54 @@
    {
     "file": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
     "name": "desmontar antes do prazo não deixa o timer disparar"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "primitivos de UI com texto longo (120 caracteres)"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "o texto de prova tem 120 caracteres"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "Badge: o div raiz retém truncate + min-w-0 e o title guarda o texto inteiro"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "Badge: rótulo curto renderiza o mesmo className (nenhuma classe depende do tamanho)"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "TabsTrigger: o trigger retém min-w-0 + whitespace-nowrap e o inner span trunca o texto"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "TabsTrigger: ícone e badge absoluto ficam filhos DIRETOS do trigger, fora do span que trunca"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "TabsTrigger: rótulo interpolado vira UM só span, sem gap extra dentro do texto"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "TabsTrigger com asChild entrega role e atributos ao elemento do consumidor, sem span nosso"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "Card: a caixa do pai encolhe (min-w-0) e o título/descrição quebram linha"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "CardTitle: usa leading-tight (não leading-none) para não colar as linhas"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "Label: usa leading-snug, não leading-none"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    "name": "Label: rótulo curto e rótulo longo renderizam o mesmo className"
    },
    {
     "file": "src/components/ui/__tests__/progress.test.tsx",
@@ -328100,7 +328152,7 @@
   },
   "src/components/ui/label.tsx": {
    "path": "src/components/ui/label.tsx",
-   "lines": 18
+   "lines": 21
   },
   "src/components/ui/liquid-metal-button.tsx": {
    "path": "src/components/ui/liquid-metal-button.tsx",
@@ -328340,7 +328392,10 @@
   },
   "src/components/ui/tabs.tsx": {
    "path": "src/components/ui/tabs.tsx",
-   "lines": 54
+   "lines": 109,
+   "rule_comments": [
+    "envolvendo apenas string/numero, o ellipsis funciona e o layout nao muda."
+   ]
   },
   "src/components/ui/textarea.tsx": {
    "path": "src/components/ui/textarea.tsx",
@@ -328842,6 +328897,34 @@
     "useAnnounce — o timer do anúncio é limpo",
     "um anúncio novo cancela o anterior: vence o último, não o primeiro",
     "desmontar antes do prazo não deixa o timer disparar"
+   ]
+  },
+  "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx": {
+   "path": "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+   "lines": 209,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TEXTO_120",
+     "value": "'Relatório consolidado de atendimentos'"
+    }
+   ],
+   "rule_comments": [
+    "Inner span deve ter truncate + min-w-0"
+   ],
+   "tests": [
+    "primitivos de UI com texto longo (120 caracteres)",
+    "o texto de prova tem 120 caracteres",
+    "Badge: o div raiz retém truncate + min-w-0 e o title guarda o texto inteiro",
+    "Badge: rótulo curto renderiza o mesmo className (nenhuma classe depende do tamanho)",
+    "TabsTrigger: o trigger retém min-w-0 + whitespace-nowrap e o inner span trunca o texto",
+    "TabsTrigger: ícone e badge absoluto ficam filhos DIRETOS do trigger, fora do span que trunca",
+    "TabsTrigger: rótulo interpolado vira UM só span, sem gap extra dentro do texto",
+    "TabsTrigger com asChild entrega role e atributos ao elemento do consumidor, sem span nosso",
+    "Card: a caixa do pai encolhe (min-w-0) e o título/descrição quebram linha",
+    "CardTitle: usa leading-tight (não leading-none) para não colar as linhas",
+    "Label: usa leading-snug, não leading-none",
+    "Label: rótulo curto e rótulo longo renderizam o mesmo className"
    ]
   },
   "src/components/ui/__tests__/progress.test.tsx": {
@@ -402089,10 +402172,23 @@
   }
  },
  "git": {
-  "sha": "09ee76dc6be355bdf41a705d454fa1ed25e66378",
+  "sha": "ac2daa1846d64e51ad0cfc171bab8d4d65857ab5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ac2daa1",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(ui): nome longo deixa de estourar a aba e de colar as linhas do titulo (#3235)",
+    "files": [
+     "src/components/ui/__tests__/card.test.tsx",
+     "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+     "src/components/ui/card.tsx",
+     "src/components/ui/label.tsx",
+     "src/components/ui/tabs.tsx"
+    ]
+   },
    {
     "sha": "09ee76d",
     "date": "2026-11-17",
@@ -402423,15 +402519,6 @@
      "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
      "src/components/talkx/kit/states.tsx"
     ]
-   },
-   {
-    "sha": "6dd7d2f",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)",
-    "files": [
-     "analise-prs/VEREDITOS-A2-CODIGO-261117.md"
-    ]
    }
   ],
   "hot_files": [
@@ -402468,12 +402555,28 @@
     2
    ],
    [
-    "analise-prs/VEREDITOS-A2-CODIGO-261117.md",
+    "analise-prs/VEREDITOS-BLOCO-C-261117.md",
     2
    ],
    [
-    "analise-prs/VEREDITOS-BLOCO-C-261117.md",
-    2
+    "src/components/ui/__tests__/card.test.tsx",
+    1
+   ],
+   [
+    "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
+    1
+   ],
+   [
+    "src/components/ui/card.tsx",
+    1
+   ],
+   [
+    "src/components/ui/label.tsx",
+    1
+   ],
+   [
+    "src/components/ui/tabs.tsx",
+    1
    ],
    [
     "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql",
@@ -402497,22 +402600,6 @@
    ],
    [
     ".github/workflows/db-guard.yml",
-    1
-   ],
-   [
-    "scripts/db-audit/secdef-guard-check.test.sh",
-    1
-   ],
-   [
-    "scripts/db-audit/talkx-suppression-reasons.test.sh",
-    1
-   ],
-   [
-    "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
     1
    ]
   ]

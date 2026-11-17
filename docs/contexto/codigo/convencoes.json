@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2054)",
+   "co-localizado (__tests__) (2055)",
    "outro (240)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(ui): nome longo deixa de estourar a aba e de colar as linhas do titulo (#3235)",
    "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)",
    "test(ci): duas guardas de CI resgatadas de outros agentes (#3234)",
    "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)",
-   "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)",
-   "fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)"
+   "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

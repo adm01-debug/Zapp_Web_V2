@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 224
+   "importado_por": 225
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 195
+   "importado_por": 196
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -49,12 +49,12 @@
    "importado_por": 116
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
+   "arquivo": "src/components/ui/label.tsx",
    "importado_por": 115
   },
   {
-   "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 114
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 115
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -142,7 +142,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
