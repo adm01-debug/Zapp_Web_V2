@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c55e98cfe4` · branch `main` · 2026-11-17 14:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `472810a41d` · branch `main` · 2026-11-17 15:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4140,7 +4140,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `count(*) FILTER (WHERE replied_at >= v_now - interval '10 minutes'),` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
 | `count(*) FILTER (WHERE replied_at >= v_now - interval '20 minutes'` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
 | `count(*) FILTER (WHERE sent_at < v_now - interval '10 minutes' AND delivered_at IS NOT NULL),` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
-| … +79 linhas — lista completa em `context.json` | |
+| … +81 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5152,6 +5152,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify` | `supabase/migrations/20261011205122_tasks_rearm_on_remind_change.sql` |
 | `notify_due_tasks` | `supabase/migrations/20261011205122_tasks_rearm_on_remind_change.sql` |
 | `messages.create` | `supabase/migrations/20261014133908_agent_workload.sql` |
+| `notify` | `supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_01_schema_completo.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_04_functions.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_05_triggers.sql` |

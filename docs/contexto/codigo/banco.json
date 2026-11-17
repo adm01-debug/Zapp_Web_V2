@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1140,
+ "migrations": 1142,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -16,7 +16,7 @@
   "supabase/migrations/_foreign/seed-talkx-connection.sql"
  ],
  "avisos": [
-  "57 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -1802,6 +1802,11 @@
    "agenda": "0 * * * *",
    "migration": "20260828200100_cron_avatars_refresh_hourly.sql",
    "chama_edge": "batch-fetch-avatars"
+  },
+  {
+   "nome": "cleanup-cron-run-details-7d",
+   "agenda": "0 4 * * *",
+   "migration": "20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql"
   },
   {
    "nome": "cleanup-edge-rate-limits",
@@ -11365,6 +11370,25 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "cron.job_run_details": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_job_run_details_jobid_start",
+     "colunas": "jobid, start_time DESC, runid DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "csat_auto_config": {
    "colunas": {

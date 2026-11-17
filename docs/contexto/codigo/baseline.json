@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c55e98cfe4eb17aa6ef0b3e4150094dbe6b8fafb",
+  "commit": "472810a41d250f78b25d486852c1096f9d326222",
   "branch": "main",
-  "data_commit": "2026-11-17T11:39:27-03:00",
+  "data_commit": "2026-11-17T12:32:18-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "472810a",
+    "data": "2026-11-17",
+    "assunto": "fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)"
+   },
    {
     "sha": "c55e98c",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "deee9f9",
     "data": "2026-11-17",
     "assunto": "Talk X: o botão \"Ver status dos serviços\" passa a existir de verdade — painel X048 entregue (#3201)"
-   },
-   {
-    "sha": "6dd7d2f",
-    "data": "2026-11-17",
-    "assunto": "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)"
    }
   ],
-  "arquivos_mudados_7d": 2960,
+  "arquivos_mudados_7d": 2961,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 245
+    "mudancas": 226
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -282,7 +278,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/message-delivery/index.ts",
+    "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/ci/vercel-env-cleanup.unit.mjs",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10769,
+  "arquivos_total": 10771,
   "arquivos_codigo": 5012,
   "linhas_codigo": 928098,
   "rotas": 18,
@@ -325,9 +325,9 @@
   "componentes": 919,
   "hooks": 503,
   "edge_functions": 92,
-  "tabelas": 220,
-  "migrations": 1140,
-  "cron_jobs": 28,
+  "tabelas": 221,
+  "migrations": 1142,
+  "cron_jobs": 29,
   "testes": 2750,
   "workflows": 21,
   "scripts": 440,
