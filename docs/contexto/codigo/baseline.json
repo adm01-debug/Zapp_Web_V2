@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "917b56b89c3e6cf7310aee7118a5829c68527263",
+  "commit": "c4b0834b67c6360e0ff1a1dc8b30785198f7822d",
   "branch": "main",
-  "data_commit": "2026-11-17T09:58:42Z",
+  "data_commit": "2026-11-17T10:18:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c4b0834",
+    "data": "2026-11-17",
+    "assunto": "Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)"
+   },
    {
     "sha": "917b56b",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "714e2b6",
     "data": "2026-11-16",
     "assunto": "copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)"
-   },
-   {
-    "sha": "990e664",
-    "data": "2026-11-16",
-    "assunto": "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)"
    }
   ],
-  "arquivos_mudados_7d": 2959,
+  "arquivos_mudados_7d": 2965,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 698
+    "mudancas": 697
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,18 +173,18 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 140
+    "mudancas": 139
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 128
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 119
+    "pasta": "src/hooks/chat",
+    "mudancas": 117
    },
    {
-    "pasta": "src/hooks/chat",
+    "pasta": "src/lib/__tests__",
     "mudancas": 117
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "ESTADO.md",
@@ -218,15 +218,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "PENDENCIAS.md",
     "mudancas": 10
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 10
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/e2e-isolated/run.mjs",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/edge-deploy/health-check.mjs",
     "mudancas": 8
    },
@@ -266,11 +262,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
+    "arquivo": "scripts/e2e-isolated/run.mjs",
     "mudancas": 7
    },
    {
@@ -294,7 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10765,
   "arquivos_codigo": 5008,
-  "linhas_codigo": 927357,
+  "linhas_codigo": 927403,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -784,7 +784,7 @@
   },
   "supabase/functions": {
    "arquivos": 421,
-   "linhas": 126712
+   "linhas": 126758
   },
   "tailwind.config.ts": {
    "arquivos": 1,

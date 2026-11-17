@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "917b56b89c3e6cf7310aee7118a5829c68527263",
+  "sha": "c4b0834b67c6360e0ff1a1dc8b30785198f7822d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 10:14 UTC",
+  "generated_at": "2026-11-17 10:19 UTC",
   "files_total": 10607,
   "code_files": 6349,
-  "code_lines": 1104265
+  "code_lines": 1104311
  },
  "version": "1.3.2",
- "facts_hash": "d284e001cdc3439c",
+ "facts_hash": "071da4cb071b7696",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71236,7 +71236,7 @@
   {
    "module": "supabase/functions",
    "files": 421,
-   "lines": 126712,
+   "lines": 126758,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -97409,6 +97409,10 @@
     "text": "Capacidade desligada → 503 e NÃO consome rate limit; leitura não confiável"
    },
    {
+    "file": "supabase/functions/elevenlabs-dialogue/index.ts",
+    "text": "S08-004: prazo na geracao de dialogo."
+   },
+   {
     "file": "supabase/functions/elevenlabs-scribe-token/index.ts",
     "text": "chave do rate limit persistente — cota paga (ElevenLabs/Mapbox) por usuario."
    },
@@ -97421,8 +97425,16 @@
     "text": "chave do rate limit persistente — cota paga (ElevenLabs/Mapbox) por usuario."
    },
    {
+    "file": "supabase/functions/elevenlabs-sts/index.ts",
+    "text": "S08-004: prazo na conversao de voz."
+   },
+   {
     "file": "supabase/functions/elevenlabs-tts/index.ts",
     "text": "F16: sem trecho do texto — o roteiro e conteudo do cliente e nao pode"
+   },
+   {
+    "file": "supabase/functions/elevenlabs-tts/index.ts",
+    "text": "S08-004: sintese de voz tem prazo. Sem ele o usuario espera sem"
    },
    {
     "file": "supabase/functions/elevenlabs-tts-stream/index.ts",
@@ -97569,6 +97581,14 @@
     "text": "teste exercitar o gate de rate limit sem tocar rede."
    },
    {
+    "file": "supabase/functions/gmail-cron-sync/index.ts",
+    "text": "* S08-003: prazo da history API do Gmail. */"
+   },
+   {
+    "file": "supabase/functions/gmail-cron-sync/index.ts",
+    "text": "S08-003: prazo na history API; sem ele o cron de 1 min fica pendurado."
+   },
+   {
     "file": "supabase/functions/gmail-oauth/index.ts",
     "text": "validação do `state` no servidor SEM tocar banco nem a API do Google."
    },
@@ -97590,11 +97610,39 @@
    },
    {
     "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "* S08-003: toda chamada a Gmail API aqui tem prazo. O laco de history vai a"
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "HISTORY_MAX_PAGES paginas e o de mensagens percorre cada id novo; sem prazo,"
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
     "text": "Token revogado não pode virar \"Failed to refresh token\" genérico: a conta"
    },
    {
     "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "S08-003: prazo POR PAGINA. O laco vai a HISTORY_MAX_PAGES paginas; sem"
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "prazo uma pagina presa pendura a entrega do Pub/Sub inteira."
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
     "text": "cursor, o 404 atrasado não pode limpar/retroceder o cursor novo."
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "S08-003 (revisao da PR #3215): mensagem que nao foi persistida NAO pode"
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "deixar o cursor avancar. O prazo de 15 s criou um caminho novo para o"
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "nem pelo cron, que parte do mesmo cursor. Mesma regra que o cron ja"
    },
    {
     "file": "supabase/functions/gmail-webhook/index.ts",
@@ -98001,6 +98049,10 @@
     "text": "* Cliente mínimo para resolver o papel efetivo (a service role real satisfaz). */"
    },
    {
+    "file": "supabase/functions/searchbox-budget-alert/index.ts",
+    "text": "S08-005: prazo no envio do alerta de custo."
+   },
+   {
     "file": "supabase/functions/send-email/index.ts",
     "text": "// Correcao (somente este relay): o unico fluxo e o convite de membro. O cliente informa apenas"
    },
@@ -98079,6 +98131,10 @@
    {
     "file": "supabase/functions/sync-call-records/index.ts",
     "text": "nao pode subir um servidor na porta 8000.)"
+   },
+   {
+    "file": "supabase/functions/sync-call-records/index.ts",
+    "text": "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
    },
    {
     "file": "supabase/functions/talkx-ai/index.ts",
@@ -111248,6 +111304,11 @@
     "value": "3"
    },
    {
+    "file": "supabase/functions/gmail-cron-sync/index.ts",
+    "name": "GMAIL_HISTORY_TIMEOUT_MS",
+    "value": "15"
+   },
+   {
     "file": "supabase/functions/gmail-send/index.ts",
     "name": "GMAIL_API",
     "value": "\"https://gmail.googleapis.com/gmail/v1/users/me\""
@@ -111261,6 +111322,11 @@
     "file": "supabase/functions/gmail-webhook/index.ts",
     "name": "GMAIL_API",
     "value": "\"https://gmail.googleapis.com/gmail/v1/users/me\""
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
+    "name": "GMAIL_TIMEOUT_MS",
+    "value": "15"
    },
    {
     "file": "supabase/functions/gmail-webhook/index.ts",
@@ -383224,7 +383290,7 @@
   },
   "supabase/functions/elevenlabs-dialogue/index.ts": {
    "path": "supabase/functions/elevenlabs-dialogue/index.ts",
-   "lines": 145,
+   "lines": 147,
    "exports": [
     "const MAX_DIALOGUE_VOICES",
     "const MAX_DIALOGUE_CHARS",
@@ -383250,7 +383316,8 @@
     "* Contrato do provedor: no máximo 10 voice_ids distintos por requisição. */",
     "chave do rate limit persistente — cota paga (ElevenLabs/Mapbox) por usuario.",
     "reservar limite e de tocar o provedor pago. A família de voz/áudio da",
-    "Capacidade desligada → 503 e NÃO consome rate limit; leitura não confiável"
+    "Capacidade desligada → 503 e NÃO consome rate limit; leitura não confiável",
+    "S08-004: prazo na geracao de dialogo."
    ]
   },
   "supabase/functions/elevenlabs-scribe-token/index.test.ts": {
@@ -383384,7 +383451,7 @@
   },
   "supabase/functions/elevenlabs-sts/index.ts": {
    "path": "supabase/functions/elevenlabs-sts/index.ts",
-   "lines": 170,
+   "lines": 172,
    "exports": [
     "function handleElevenLabsSts"
    ],
@@ -383395,7 +383462,8 @@
     "ElevenLabs STS error: ${response.status}"
    ],
    "rule_comments": [
-    "chave do rate limit persistente — cota paga (ElevenLabs/Mapbox) por usuario."
+    "chave do rate limit persistente — cota paga (ElevenLabs/Mapbox) por usuario.",
+    "S08-004: prazo na conversao de voz."
    ]
   },
   "supabase/functions/elevenlabs-tts/index.test.ts": {
@@ -383420,7 +383488,7 @@
   },
   "supabase/functions/elevenlabs-tts/index.ts": {
    "path": "supabase/functions/elevenlabs-tts/index.ts",
-   "lines": 120,
+   "lines": 123,
    "exports": [
     "function handleElevenLabsTts"
    ],
@@ -383431,7 +383499,8 @@
     "ElevenLabs API error: ${response.status}"
    ],
    "rule_comments": [
-    "F16: sem trecho do texto — o roteiro e conteudo do cliente e nao pode"
+    "F16: sem trecho do texto — o roteiro e conteudo do cliente e nao pode",
+    "S08-004: sintese de voz tem prazo. Sem ele o usuario espera sem"
    ]
   },
   "supabase/functions/elevenlabs-tts-stream/index.test.ts": {
@@ -384769,7 +384838,7 @@
   },
   "supabase/functions/gmail-cron-sync/index.ts": {
    "path": "supabase/functions/gmail-cron-sync/index.ts",
-   "lines": 143,
+   "lines": 147,
    "exports": [
     "function runGmailCronIncrementalSync",
     "function handleGmailCronSync"
@@ -384813,6 +384882,10 @@
     {
      "name": "BATCH",
      "value": "3"
+    },
+    {
+     "name": "GMAIL_HISTORY_TIMEOUT_MS",
+     "value": "15"
     }
    ],
    "status_values": [
@@ -384826,6 +384899,10 @@
      "value": "fulfilled",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "* S08-003: prazo da history API do Gmail. */",
+    "S08-003: prazo na history API; sem ele o cron de 1 min fica pendurado."
    ],
    "uses_service_role": true
   },
@@ -385530,7 +385607,7 @@
   },
   "supabase/functions/gmail-webhook/index.ts": {
    "path": "supabase/functions/gmail-webhook/index.ts",
-   "lines": 346,
+   "lines": 376,
    "exports": [
     "function handleGmailWebhook"
    ],
@@ -385619,13 +385696,24 @@
      "value": "\"https://gmail.googleapis.com/gmail/v1/users/me\""
     },
     {
+     "name": "GMAIL_TIMEOUT_MS",
+     "value": "15"
+    },
+    {
      "name": "HISTORY_MAX_PAGES",
      "value": "100"
     }
    ],
    "rule_comments": [
+    "* S08-003: toda chamada a Gmail API aqui tem prazo. O laco de history vai a",
+    "HISTORY_MAX_PAGES paginas e o de mensagens percorre cada id novo; sem prazo,",
     "Token revogado não pode virar \"Failed to refresh token\" genérico: a conta",
+    "S08-003: prazo POR PAGINA. O laco vai a HISTORY_MAX_PAGES paginas; sem",
+    "prazo uma pagina presa pendura a entrega do Pub/Sub inteira.",
     "cursor, o 404 atrasado não pode limpar/retroceder o cursor novo.",
+    "S08-003 (revisao da PR #3215): mensagem que nao foi persistida NAO pode",
+    "deixar o cursor avancar. O prazo de 15 s criou um caminho novo para o",
+    "nem pelo cron, que parte do mesmo cursor. Mesma regra que o cron ja",
     "moveu o cursor, esta escrita não pode retroceder o cursor novo e"
    ],
    "uses_service_role": true
@@ -389113,7 +389201,7 @@
   },
   "supabase/functions/searchbox-budget-alert/index.ts": {
    "path": "supabase/functions/searchbox-budget-alert/index.ts",
-   "lines": 77,
+   "lines": 79,
    "exports": [
     "function handleSearchboxBudgetAlert"
    ],
@@ -389146,6 +389234,9 @@
      "name": "LIMITE",
      "value": "400"
     }
+   ],
+   "rule_comments": [
+    "S08-005: prazo no envio do alerta de custo."
    ],
    "doc": "Edge: searchbox-budget-alert (E91) Canal 2 do alerta de custo do autocomplete de endereco: e-mail para o responsavel. Chamada 1x/dia pelo cron pg_cron `searchbox-budget-alert` (net.http_post), nunca pelo app. O canal 1 (notificacao no app) e feito em SQL pela funcao notify_searchbox_budget(). Autori …",
    "side_effects": [
@@ -389652,7 +389743,7 @@
   },
   "supabase/functions/sync-call-records/index.ts": {
    "path": "supabase/functions/sync-call-records/index.ts",
-   "lines": 239,
+   "lines": 242,
    "exports": [
     "function janelaDoCasamento",
     "function identidadeDoNumero",
@@ -389691,7 +389782,8 @@
    "rule_comments": [
     "- **Identidade com DDD**, nao apenas os ultimos 9 digitos: um numero de outro DDD nao",
     "nacional plausivel (10 ou 11 digitos). Mantem o **DDD** — casar apenas pelos ultimos digitos",
-    "nao pode subir um servidor na porta 8000.)"
+    "nao pode subir um servidor na porta 8000.)",
+    "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
    ],
    "temporal": [
     "const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
@@ -401728,10 +401820,26 @@
   }
  },
  "git": {
-  "sha": "917b56b89c3e6cf7310aee7118a5829c68527263",
+  "sha": "c4b0834b67c6360e0ff1a1dc8b30785198f7822d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c4b0834",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/elevenlabs-dialogue/index.ts",
+     "supabase/functions/elevenlabs-sts/index.ts",
+     "supabase/functions/elevenlabs-tts/index.ts",
+     "supabase/functions/gmail-cron-sync/index.ts",
+     "supabase/functions/gmail-webhook/index.ts",
+     "supabase/functions/searchbox-budget-alert/index.ts",
+     "supabase/functions/sync-call-records/index.ts"
+    ]
+   },
    {
     "sha": "917b56b",
     "date": "2026-11-17",
@@ -402052,39 +402160,13 @@
     "files": [
      "analise-prs/BRANCHES-FECHADAS-261116.md"
     ]
-   },
-   {
-    "sha": "051530b",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): importação de templates e ações em massa na visão geral (#3175)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXOverview.tsx",
-     "src/components/talkx/TalkXTemplateImportDialog.tsx",
-     "src/components/talkx/TalkXTemplates.tsx",
-     "src/components/talkx/TalkXView.tsx",
-     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-     "src/components/talkx/__tests__/TalkXOverview.bulk.test.tsx",
-     "src/components/talkx/__tests__/TalkXOverview.rail.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx",
-     "src/components/talkx/__tests__/TalkXView.templates.test.tsx",
-     "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
-     "src/components/talkx/kit/__tests__/barrel.test.ts",
-     "src/components/talkx/kit/constants.ts",
-     "src/components/talkx/kit/rail.tsx",
-     "src/components/talkx/talkxTemplateFile.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    3
+   ],
    [
     "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
     3
@@ -402099,10 +402181,6 @@
    ],
    [
     "analise-prs/vereditos-96-caminhos/lote-6.md",
-    2
-   ],
-   [
-    "supabase/deployment-manifest.json",
     2
    ],
    [
@@ -402122,28 +402200,36 @@
     2
    ],
    [
-    "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
     "analise-prs/BRANCHES-FECHADAS-261116.md",
     2
    ],
    [
-    "src/components/talkx/TalkXTemplateImportDialog.tsx",
-    2
+    "supabase/functions/elevenlabs-dialogue/index.ts",
+    1
    ],
    [
-    "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
-    2
+    "supabase/functions/elevenlabs-sts/index.ts",
+    1
    ],
    [
-    "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
-    2
+    "supabase/functions/elevenlabs-tts/index.ts",
+    1
    ],
    [
-    "src/components/talkx/talkxTemplateFile.ts",
-    2
+    "supabase/functions/gmail-cron-sync/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/gmail-webhook/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/searchbox-budget-alert/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/sync-call-records/index.ts",
+    1
    ],
    [
     "analise-prs/BRANCHES-APAGADAS-261117-LOTE2.md",
@@ -402155,14 +402241,6 @@
    ],
    [
     "analise-prs/BRANCHES-APAGADAS-261117.md",
-    1
-   ],
-   [
-    "analise-prs/VARREDURA-CONTEUDO-381-DOCS-261117.md",
-    1
-   ],
-   [
-    "src/components/settings/AvatarUpload.tsx",
     1
    ]
   ]

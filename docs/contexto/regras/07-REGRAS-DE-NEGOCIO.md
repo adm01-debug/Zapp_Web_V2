@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `917b56b89c` · branch `main` · 2026-11-17 10:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c4b0834b67` · branch `main` · 2026-11-17 10:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3834,7 +3834,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MAX_LOGIN_ATTEMPTS` | `5` | `src/hooks/auth/useAuthForm.ts` |
 | `SESSION_SILENCE_MS` | `4` | `src/hooks/business/useAbandonmentRate.ts` |
 | `CSAT_PAGE_SIZE` | `1000` | `src/hooks/business/useCSAT.ts` |
-| … +681 linhas — lista completa em `context.json` | | |
+| … +683 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5462,4 +5462,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Item sem nome fica com o rótulo genérico de antes; nome longo é truncado no mesmo limite | `src/components/inbox/tabs/AudioPlayButton.tsx` |
 | com a permissao concedida — sem ela o botao e o cadeado com o motivo a vista. | `src/components/inbox/tabs/FileDetailPanel.tsx` |
 | de `onError`. A imagem usa `object-contain` no cartao (print de planilha nao pode ser cortado), | `src/components/inbox/tabs/FileThumb.tsx` |
-| … +1755 linhas — lista completa em `context.json` | |
+| … +1769 linhas — lista completa em `context.json` | |

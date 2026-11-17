@@ -1453,7 +1453,7 @@
    "nome": "elevenlabs-dialogue",
    "entrada": "supabase/functions/elevenlabs-dialogue/index.ts",
    "arquivos": 1,
-   "linhas": 145,
+   "linhas": 147,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -1540,7 +1540,7 @@
    "nome": "elevenlabs-sts",
    "entrada": "supabase/functions/elevenlabs-sts/index.ts",
    "arquivos": 1,
-   "linhas": 170,
+   "linhas": 172,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -1570,7 +1570,7 @@
    "nome": "elevenlabs-tts",
    "entrada": "supabase/functions/elevenlabs-tts/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 123,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -2000,7 +2000,7 @@
    "nome": "gmail-cron-sync",
    "entrada": "supabase/functions/gmail-cron-sync/index.ts",
    "arquivos": 1,
-   "linhas": 143,
+   "linhas": 147,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -2132,7 +2132,7 @@
    "nome": "gmail-webhook",
    "entrada": "supabase/functions/gmail-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 346,
+   "linhas": 376,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2677,7 +2677,7 @@
    "nome": "searchbox-budget-alert",
    "entrada": "supabase/functions/searchbox-budget-alert/index.ts",
    "arquivos": 1,
-   "linhas": 77,
+   "linhas": 79,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -2873,7 +2873,7 @@
    "nome": "sync-call-records",
    "entrada": "supabase/functions/sync-call-records/index.ts",
    "arquivos": 1,
-   "linhas": 239,
+   "linhas": 242,
    "verify_jwt": false,
    "metodos": [
     "POST"

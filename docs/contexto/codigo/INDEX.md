@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `917b56b89c3e6cf7310aee7118a5829c68527263` (2026-11-17T09:58:42Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c4b0834b67c6360e0ff1a1dc8b30785198f7822d` (2026-11-17T10:18:36Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 10765 |
 | arquivos_codigo | 5008 |
-| linhas_codigo | 927357 |
+| linhas_codigo | 927403 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -394,27 +394,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66768 nós · 131604 arestas · 4960 comunidades · grafo do commit `917b56b8`
+- 66768 nós · 131604 arestas · 4960 comunidades · grafo do commit `c4b0834b`
 - comunidades maiores: lucide-react (1089), react (984), vitest (972), ExternalProductManagement.tsx (715), TalkXCampaignWizard.tsx (712), DashboardView.tsx (655), ref_node_fs (625), chat.ts (453), hooks/copilot/index.ts (449), ref_https (439), validation.ts (437), cn (399)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (28)
+- supabase/deployment-manifest.json (29)
 - ESTADO.md (15)
 - docs/talkx/ESTADOS.md (15)
 - scripts/db-audit/grants-baseline.json (12)
 - src/integrations/supabase/types.ts (12)
-- e2e/navegacao-modulos.spec.ts (11)
 - PENDENCIAS.md (10)
 - docs/DB-INVENTORY.md (10)
+- e2e/navegacao-modulos.spec.ts (10)
 - supabase/schema-catalog.json (10)
 - supabase/schema-manifest.json (10)
 - .github/workflows/ci.yml (9)
 - .github/workflows/db-guard.yml (9)
 - scripts/db-audit/migration-evidence.json (8)
-- scripts/e2e-isolated/run.mjs (8)
 - scripts/edge-deploy/health-check.mjs (8)
+- supabase/functions/evolution-api/index.ts (8)
 
 ## Workflows
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `c4b0834` Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)
 - 2026-11-17 `917b56b` Registro para restaurar as 101 branches do lote 2, e os 10 itens de trabalho que NÃO podem ser perdidos (#3218)
 - 2026-11-17 `1fffbb1` Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)
 - 2026-11-17 `91cef5e` Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `c3c275a` Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta t
 - 2026-11-17 `5b1e3a2` Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)
 - 2026-11-17 `420e211` Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)
-- 2026-11-17 `de5c201` A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o st
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
