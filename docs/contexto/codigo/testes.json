@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2755,
+ "total": 2756,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2461
+  "unit": 2462
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2057
+   "arquivos": 2058
   },
   {
    "padrao": "outro",
@@ -23755,6 +23755,16 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "supabase/functions/_shared/crm-integration-contract.ts",
+    "supabase/functions/multiplix-audience/index.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/multiplix-audience/index.test.ts",
    "tipo": "unit",
    "linhas": 775,
@@ -26625,7 +26635,7 @@
   "supabase/functions/_shared/contracts.ts": 1,
   "supabase/functions/_shared/copilot-tick.ts": 2,
   "supabase/functions/_shared/cors-origins.ts": 2,
-  "supabase/functions/_shared/crm-integration-contract.ts": 3,
+  "supabase/functions/_shared/crm-integration-contract.ts": 4,
   "supabase/functions/_shared/edge-boot.ts": 1,
   "supabase/functions/_shared/effect-reconcile.ts": 1,
   "supabase/functions/_shared/evolution-api-proxy.ts": 4,
@@ -26739,7 +26749,7 @@
   "supabase/functions/message-delivery/index.ts": 1,
   "supabase/functions/metrics/index.ts": 1,
   "supabase/functions/migrate-media-storage/index.ts": 1,
-  "supabase/functions/multiplix-audience/index.ts": 1,
+  "supabase/functions/multiplix-audience/index.ts": 2,
   "supabase/functions/multiplix-dispatch/actions/audience.ts": 3,
   "supabase/functions/multiplix-dispatch/actions/blocks.ts": 1,
   "supabase/functions/multiplix-dispatch/actions/inspect.ts": 1,

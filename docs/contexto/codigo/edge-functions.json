@@ -2331,7 +2331,7 @@
    "nome": "multiplix-audience",
    "entrada": "supabase/functions/multiplix-audience/index.ts",
    "arquivos": 1,
-   "linhas": 677,
+   "linhas": 699,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2366,7 +2366,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "multiplix-dispatch",

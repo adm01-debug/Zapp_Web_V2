@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3e908789cf50af5e7b31776d2ffb5615a217f572",
+  "sha": "b3f1c7a48dc6536eba58f8f2bd9b97791c059904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 18:56 UTC",
-  "files_total": 10840,
-  "code_files": 6361,
-  "code_lines": 1106134
+  "generated_at": "2026-11-17 19:29 UTC",
+  "files_total": 10841,
+  "code_files": 6362,
+  "code_lines": 1106272
  },
  "version": "1.3.2",
- "facts_hash": "8f5a04d2dffd7623",
+ "facts_hash": "0549fd99ac19de82",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,7 +318,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 2433,
-   ".ts": 1976,
+   ".ts": 1977,
    ".sql": 1370,
    ".mjs": 455,
    ".py": 125,
@@ -71246,8 +71246,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 422,
-   "lines": 126927,
+   "files": 423,
+   "lines": 127065,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -213727,6 +213727,10 @@
     "name": "R2-DB-003 handler: resolve redige a linha fora do escopo na resposta ao cliente"
    },
    {
+    "file": "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
+    "name": "502 do Singu nomeia o codigo no corpo (e nao vira "
+   },
+   {
     "file": "supabase/functions/multiplix-dispatch/__tests__/draft.test.ts",
     "name": "MX08 draft.create: "
    },
@@ -250787,6 +250791,7 @@
    "supabase/functions/metrics/index.ts",
    "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
    "supabase/functions/migrate-media-storage/index.ts",
+   "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
    "supabase/functions/multiplix-audience/index.test.ts",
    "supabase/functions/multiplix-audience/index.ts",
    "supabase/functions/multiplix-dispatch/actions/audience.ts",
@@ -386823,7 +386828,7 @@
   },
   "supabase/functions/multiplix-audience/index.ts": {
    "path": "supabase/functions/multiplix-audience/index.ts",
-   "lines": 677,
+   "lines": 699,
    "exports": [
     "const AUDIENCE_CACHE_TTL_MS",
     "function fetchAudienceList",
@@ -386970,6 +386975,22 @@
     "* Reparte os ids recebidos em lotes de no maximo `batchSize` ids somando",
     "assinatura HMAC valida e dentro do prazo — a chave fica so nas edges do Zapp",
     "Singu levam a mesma assinatura/prazo. Sem o secret na env a edge NAO"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts": {
+   "path": "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "errors": [
+    "rota nao stubada"
+   ],
+   "rule_comments": [
+    "3. `errorResponse` (_shared/validation.ts) troca a mensagem por",
+    "// Controle negativo: o corpo do 502 tem de NOMEAR o codigo do Singu e nao pode"
+   ],
+   "tests": [
+    "502 do Singu nomeia o codigo no corpo (e nao vira "
    ],
    "uses_service_role": true
   },
@@ -402240,10 +402261,21 @@
   }
  },
  "git": {
-  "sha": "3e908789cf50af5e7b31776d2ffb5615a217f572",
+  "sha": "b3f1c7a48dc6536eba58f8f2bd9b97791c059904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b3f1c7a",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
+     "supabase/functions/multiplix-audience/index.ts"
+    ]
+   },
    {
     "sha": "3e90878",
     "date": "2026-11-17",
@@ -402788,17 +402820,6 @@
      "analise-prs/VEREDITOS-BLOCO-C-261117.md",
      "scripts/recuperacao-branches/01-gate-blob.sh"
     ]
-   },
-   {
-    "sha": "5b1e3a2",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts",
-     "supabase/functions/_shared/copilot-tick.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -402831,8 +402852,12 @@
     2
    ],
    [
-    "supabase/functions/_shared/copilot-tick.ts",
-    2
+    "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/multiplix-audience/index.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useMessageStatus.test.tsx",
@@ -402876,10 +402901,6 @@
    ],
    [
     "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2125.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2126.md",
     1
    ]
   ]

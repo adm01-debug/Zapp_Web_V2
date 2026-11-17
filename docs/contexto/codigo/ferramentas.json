@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4413)",
+   "TypeScript (4414)",
    "Markdown (2070)",
    "JSON (1914)",
    "SQL (1370)",
@@ -1666,12 +1666,12 @@
     "arquivos": 24
    },
    {
-    "host": "example.invalid",
+    "host": "edge.test",
     "arquivos": 21
    },
    {
-    "host": "edge.test",
-    "arquivos": 20
+    "host": "example.invalid",
+    "arquivos": 21
    },
    {
     "host": "tnnnlkbymytvtqngbbqh.supabase.co",
@@ -2075,6 +2075,10 @@
    },
    {
     "host": "x.test",
+    "arquivos": 2
+   },
+   {
+    "host": "zapp-test.supabase.co",
     "arquivos": 2
    },
    {
@@ -2614,10 +2618,6 @@
     "arquivos": 1
    },
    {
-    "host": "zapp-test.supabase.co",
-    "arquivos": 1
-   },
-   {
     "host": "zapp-web-v2.vercel.app.example.invalid",
     "arquivos": 1
    },
@@ -2760,11 +2760,15 @@
    },
    {
     "papel": "authenticated",
-    "ocorrencias": 17
+    "ocorrencias": 18
    },
    {
     "papel": "group",
     "ocorrencias": 16
+   },
+   {
+    "papel": "service_role",
+    "ocorrencias": 15
    },
    {
     "papel": "tab",
@@ -2776,10 +2780,6 @@
    },
    {
     "papel": "radiogroup",
-    "ocorrencias": 14
-   },
-   {
-    "papel": "service_role",
     "ocorrencias": 14
    },
    {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3e908789cf50af5e7b31776d2ffb5615a217f572",
+  "commit": "b3f1c7a48dc6536eba58f8f2bd9b97791c059904",
   "branch": "main",
-  "data_commit": "2026-11-17T15:54:54-03:00",
+  "data_commit": "2026-11-17T16:21:07-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b3f1c7a",
+    "data": "2026-11-17",
+    "assunto": "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)"
+   },
    {
     "sha": "3e90878",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "a9ce62a",
     "data": "2026-11-17",
     "assunto": "Público \"zero\" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)"
-   },
-   {
-    "sha": "0d20e66",
-    "data": "2026-11-17",
-    "assunto": "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)"
    }
   ],
-  "arquivos_mudados_7d": 3164,
+  "arquivos_mudados_7d": 3166,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10998,
-  "arquivos_codigo": 5017,
-  "linhas_codigo": 928786,
+  "arquivos_total": 10999,
+  "arquivos_codigo": 5018,
+  "linhas_codigo": 928924,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2755,
+  "testes": 2756,
   "workflows": 21,
   "scripts": 442,
   "docs_md": 2070
@@ -783,8 +783,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 422,
-   "linhas": 126927
+   "arquivos": 423,
+   "linhas": 127065
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -910,7 +910,7 @@
   }
  ],
  "qualidade": {
-  "any": 388,
+  "any": 390,
   "console_log": 428,
   "ts_ignore": 0,
   "eslint_disable": 1,
