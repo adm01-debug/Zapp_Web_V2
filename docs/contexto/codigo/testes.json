@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 2750,
+ "total": 2752,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2456
+  "unit": 2458
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 238
+   "arquivos": 240
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1510,6 +1510,13 @@
    "casos": 10
   },
   {
+   "arquivo": "scripts/ci/ga04-runtime-stdout.unit.mjs",
+   "tipo": "unit",
+   "linhas": 109,
+   "testa": [],
+   "casos": 11
+  },
+  {
    "arquivo": "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
    "tipo": "unit",
    "linhas": 38,
@@ -1676,6 +1683,13 @@
    "linhas": 109,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/migration-drift-stdout.unit.mjs",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "scripts/ci/multiplix-retoma-instance-paused.unit.mjs",

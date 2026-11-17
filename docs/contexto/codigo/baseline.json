@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32",
+  "commit": "09ee76dc6be355bdf41a705d454fa1ed25e66378",
   "branch": "main",
-  "data_commit": "2026-11-17T13:34:50-03:00",
+  "data_commit": "2026-11-17T14:08:35-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "09ee76d",
+    "data": "2026-11-17",
+    "assunto": "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)"
+   },
+   {
+    "sha": "bc525da",
+    "data": "2026-11-17",
+    "assunto": "test(ci): duas guardas de CI resgatadas de outros agentes (#3234)"
+   },
    {
     "sha": "b6bd25d",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "c3c275a",
     "data": "2026-11-17",
     "assunto": "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta t"
-   },
-   {
-    "sha": "5b1e3a2",
-    "data": "2026-11-17",
-    "assunto": "Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)"
-   },
-   {
-    "sha": "420e211",
-    "data": "2026-11-17",
-    "assunto": "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)"
    }
   ],
-  "arquivos_mudados_7d": 2960,
+  "arquivos_mudados_7d": 2957,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 704
+    "mudancas": 701
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 155
+    "mudancas": 154
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 143
+    "mudancas": 141
    },
    {
     "pasta": "src/components/dashboard",
@@ -177,15 +177,15 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 127
-   },
-   {
-    "pasta": "src/hooks/chat",
-    "mudancas": 117
+    "mudancas": 120
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 117
+    "mudancas": 116
+   },
+   {
+    "pasta": "src/hooks/chat",
+    "mudancas": 115
    },
    {
     "pasta": "src/components/tasks",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 9
    },
    {
@@ -259,10 +259,6 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-evidence.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/e2e-isolated/run.mjs",
     "mudancas": 7
    },
    {
@@ -286,7 +282,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
+    "arquivo": "scripts/e2e-isolated/run.mjs",
     "mudancas": 6
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "supabase/functions/message-delivery/index.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/message-delivery/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10773,
-  "arquivos_codigo": 5012,
-  "linhas_codigo": 928131,
+  "arquivos_total": 10776,
+  "arquivos_codigo": 5014,
+  "linhas_codigo": 928322,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -326,9 +326,9 @@
   "hooks": 503,
   "edge_functions": 92,
   "tabelas": 221,
-  "migrations": 1142,
+  "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2750,
+  "testes": 2752,
   "workflows": 21,
   "scripts": 442,
   "docs_md": 1851
@@ -611,8 +611,8 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 221,
-   "linhas": 48853
+   "arquivos": 223,
+   "linhas": 49044
   },
   "scripts/db-audit": {
    "arquivos": 90,
@@ -911,7 +911,7 @@
  ],
  "qualidade": {
   "any": 388,
-  "console_log": 426,
+  "console_log": 428,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32",
+  "sha": "09ee76dc6be355bdf41a705d454fa1ed25e66378",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 16:37 UTC",
-  "files_total": 10615,
-  "code_files": 6355,
-  "code_lines": 1105370
+  "generated_at": "2026-11-17 17:09 UTC",
+  "files_total": 10618,
+  "code_files": 6358,
+  "code_lines": 1105670
  },
  "version": "1.3.2",
- "facts_hash": "264a5b025614c5d0",
+ "facts_hash": "9ebd123cc08ebfb3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -319,8 +319,8 @@
   "languages": {
    ".tsx": 2431,
    ".ts": 1975,
-   ".sql": 1369,
-   ".mjs": 453,
+   ".sql": 1370,
+   ".mjs": 455,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -22142,26 +22142,6 @@
     "src": "supabase/migrations/20260928430000_team_chat_fix_policies_to_authenticated.sql"
    },
    {
-    "name": "Conversation members can read receipts",
-    "table": "team_message_receipts",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_team_conversation_member(auth.uid(), conversation_id)",
-    "check": "",
-    "src": "supabase/migrations/20260928430000_team_chat_fix_policies_to_authenticated.sql"
-   },
-   {
-    "name": "Members can insert own receipts",
-    "table": "team_message_receipts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "profile_id = current_profile_id()",
-    "src": "supabase/migrations/20260928430000_team_chat_fix_policies_to_authenticated.sql"
-   },
-   {
     "name": "team_messages_update_own",
     "table": "team_messages",
     "cmd": "UPDATE",
@@ -23610,6 +23590,26 @@
     "using": "user_id = (SELECT auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261016150000_connection_alert_preferences_delete_policy.sql"
+   },
+   {
+    "name": "Members can insert own receipts",
+    "table": "team_message_receipts",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(profile_id = public.current_profile_id()) AND EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_messages tm ON tm.id = team_message_receipts.message_id WHERE mem.conversation_id = tm.conversation_id AND mem.profile_id = team_message_receipts.profile_id )",
+    "src": "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql"
+   },
+   {
+    "name": "Conversation members can read receipts",
+    "table": "team_message_receipts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid()) OR EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_messages tm ON tm.id = team_message_receipts.message_id WHERE mem.conversation_id = tm.conversation_id AND mem.profile_id = public.current_profile_id() )",
+    "check": "",
+    "src": "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql"
    },
    {
     "name": "copilot_feedback_insert",
@@ -43723,6 +43723,7 @@
    "supabase/migrations/20261019000001_grant_multiplix_audiences_validate_shared_roles.sql",
    "supabase/migrations/20261019010001_grant_multiplix_audiences_validate_shared_roles.sql",
    "supabase/migrations/20261020190001_talk_me_search_hardening.sql",
+   "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql",
    "supabase/migrations/20261026090300_revoke_multiplix_anon_public_execute.sql",
    "supabase/migrations/20261026130300_copilot_feedback.sql",
    "supabase/migrations/20261026140300_copilot_feedback_rls_fix.sql",
@@ -69516,8 +69517,8 @@
   },
   {
    "module": "scripts",
-   "files": 484,
-   "lines": 99583,
+   "files": 486,
+   "lines": 99774,
    "tables": [
     "a",
     "alem_do_limite",
@@ -71482,8 +71483,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1142,
-   "lines": 113734,
+   "files": 1143,
+   "lines": 113843,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -224966,26 +224967,6 @@
     "src": "supabase/migrations/20260928430000_team_chat_fix_policies_to_authenticated.sql"
    },
    {
-    "name": "Conversation members can read receipts",
-    "table": "team_message_receipts",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_team_conversation_member(auth.uid(), conversation_id)",
-    "check": "",
-    "src": "supabase/migrations/20260928430000_team_chat_fix_policies_to_authenticated.sql"
-   },
-   {
-    "name": "Members can insert own receipts",
-    "table": "team_message_receipts",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "profile_id = current_profile_id()",
-    "src": "supabase/migrations/20260928430000_team_chat_fix_policies_to_authenticated.sql"
-   },
-   {
     "name": "team_messages_update_own",
     "table": "team_messages",
     "cmd": "UPDATE",
@@ -226434,6 +226415,26 @@
     "using": "user_id = (SELECT auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261016150000_connection_alert_preferences_delete_policy.sql"
+   },
+   {
+    "name": "Members can insert own receipts",
+    "table": "team_message_receipts",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(profile_id = public.current_profile_id()) AND EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_messages tm ON tm.id = team_message_receipts.message_id WHERE mem.conversation_id = tm.conversation_id AND mem.profile_id = team_message_receipts.profile_id )",
+    "src": "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql"
+   },
+   {
+    "name": "Conversation members can read receipts",
+    "table": "team_message_receipts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid()) OR EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_messages tm ON tm.id = team_message_receipts.message_id WHERE mem.conversation_id = tm.conversation_id AND mem.profile_id = public.current_profile_id() )",
+    "check": "",
+    "src": "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql"
    },
    {
     "name": "copilot_feedback_insert",
@@ -250097,10 +250098,10 @@
    "team_message_receipts": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: is_team_conversation_member(auth.uid(), conversation_id)"
+     "authenticated: public.is_admin_or_supervisor(auth.uid()) OR EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_mes"
     ],
     "INSERT": [
-     "authenticated: profile_id = current_profile_id()"
+     "authenticated: (profile_id = public.current_profile_id()) AND EXISTS ( SELECT 1 FROM public.team_conversation_members mem JOIN public.team_m"
     ],
     "UPDATE": [
      "authenticated: profile_id = public.current_profile_id()"
@@ -275874,6 +275875,21 @@
     "notify"
    ]
   },
+  "scripts/ci/ga04-runtime-stdout.unit.mjs": {
+   "path": "scripts/ci/ga04-runtime-stdout.unit.mjs",
+   "lines": 109,
+   "rule_comments": [
+    "// validate-runtime-proof.mjs: stdout deve conter SOMENTE o hash SHA-256 de",
+    "64 caracteres hexadecimais + '\\n'. Qualquer mensagem informativa deve ir",
+    "// run-runtime-contract.mjs: stdout deve ser SOMENTE o JSON bruto da prova",
+    "Deve haver exatamente 1 process.stdout.write — o do hash de confirmação.",
+    "O único write deve incluir a variável confirmacao seguida de '\\n'.",
+    "A descrição do hash de confirmação deve ir para stderr.",
+    "O informe do contrato genérico também deve ir para stderr.",
+    "Deve haver exatamente 1 process.stdout.write — o repasse de r.stdout."
+   ],
+   "doc": "GA04: garante separação stdout/stderr nos scripts do db-migrate. validate-runtime-proof.mjs: stdout deve conter SOMENTE o hash SHA-256 de 64 caracteres hexadecimais + '\\n'. Qualquer mensagem informativa deve ir para stderr — senão o bash não consegue capturar CONFIRMATION_HASH limpo. run-runtime-con …"
+  },
   "scripts/ci/gerar-matriz-edge-tabela.mjs": {
    "path": "scripts/ci/gerar-matriz-edge-tabela.mjs",
    "lines": 87,
@@ -276536,6 +276552,16 @@
    "path": "scripts/ci/message-delivery-phase1-rollout.unit.mjs",
    "lines": 109,
    "uses_service_role": true
+  },
+  "scripts/ci/migration-drift-stdout.unit.mjs": {
+   "path": "scripts/ci/migration-drift-stdout.unit.mjs",
+   "lines": 82,
+   "rule_comments": [
+    "O script deve falhar (exit 1 = drift real)",
+    "E53: stdout deve conter a linha de divergência (before detailed stderr output).",
+    "A linha de divergência NÃO pode aparecer no stderr antes do stdout (não testável"
+   ],
+   "doc": "E53: prova que as linhas de resumo de divergência aparecem no stdout ANTES de qualquer saída de log no stderr, permitindo `grep '^[0-9]'` no stdout para triagem rápida em CI. Formato garantido: `AAAAAAAAAAAAAA | disco | ledger | motivo` (14 dígitos, espaço-pipe-espaço, três colunas)"
   },
   "scripts/ci/multiplix-retoma-instance-paused.unit.mjs": {
    "path": "scripts/ci/multiplix-retoma-instance-paused.unit.mjs",
@@ -397698,6 +397724,10 @@
    "path": "supabase/migrations/20261020190001_talk_me_search_hardening.sql",
    "lines": 154
   },
+  "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql": {
+   "path": "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql",
+   "lines": 109
+  },
   "supabase/migrations/20261026090300_revoke_multiplix_anon_public_execute.sql": {
    "path": "supabase/migrations/20261026090300_revoke_multiplix_anon_public_execute.sql",
    "lines": 17,
@@ -402059,10 +402089,29 @@
   }
  },
  "git": {
-  "sha": "b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32",
+  "sha": "09ee76dc6be355bdf41a705d454fa1ed25e66378",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "09ee76d",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)",
+    "files": [
+     "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql"
+    ]
+   },
+   {
+    "sha": "bc525da",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "test(ci): duas guardas de CI resgatadas de outros agentes (#3234)",
+    "files": [
+     "scripts/ci/ga04-runtime-stdout.unit.mjs",
+     "scripts/ci/migration-drift-stdout.unit.mjs"
+    ]
+   },
    {
     "sha": "b6bd25d",
     "date": "2026-11-17",
@@ -402383,25 +402432,6 @@
     "files": [
      "analise-prs/VEREDITOS-A2-CODIGO-261117.md"
     ]
-   },
-   {
-    "sha": "db59ce1",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)",
-    "files": [
-     "analise-prs/VEREDITOS-A1-MIGRATIONS-261117.md"
-    ]
-   },
-   {
-    "sha": "6e39441",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)",
-    "files": [
-     "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
-     "analise-prs/recuperacao-261116-parcial-71-fechadas.tsv"
-    ]
    }
   ],
   "hot_files": [
@@ -402438,16 +402468,24 @@
     2
    ],
    [
-    "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
-    2
-   ],
-   [
     "analise-prs/VEREDITOS-A2-CODIGO-261117.md",
     2
    ],
    [
     "analise-prs/VEREDITOS-BLOCO-C-261117.md",
     2
+   ],
+   [
+    "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql",
+    1
+   ],
+   [
+    "scripts/ci/ga04-runtime-stdout.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/migration-drift-stdout.unit.mjs",
+    1
    ],
    [
     "src/lib/calls/__tests__/sipProvisioning.test.ts",
@@ -402475,14 +402513,6 @@
    ],
    [
     "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/gmail-helpers.ts",
     1
    ]
   ]

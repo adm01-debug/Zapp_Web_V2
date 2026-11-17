@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32` (2026-11-17T13:34:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `09ee76dc6be355bdf41a705d454fa1ed25e66378` (2026-11-17T14:08:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4410), JSON (1914), Markdown (1851), SQL (1369), JavaScript (481), Shell (246), Python (125), YAML (29)
+- linguagens: TypeScript (4410), JSON (1914), Markdown (1851), SQL (1370), JavaScript (483), Shell (246), Python (125), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 10773 |
-| arquivos_codigo | 5012 |
-| linhas_codigo | 928131 |
+| arquivos_total | 10776 |
+| arquivos_codigo | 5014 |
+| linhas_codigo | 928322 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 503 |
 | edge_functions | 92 |
 | tabelas | 221 |
-| migrations | 1142 |
+| migrations | 1143 |
 | cron_jobs | 29 |
-| testes | 2750 |
+| testes | 2752 |
 | workflows | 21 |
 | scripts | 442 |
 | docs_md | 1851 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (26), src/features (2)
 - hooks: src/hooks (420), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (153), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2054), outro (238), co-localizado (*.test) (195)
+- testes: co-localizado (__tests__) (2054), outro (240), co-localizado (*.test) (195)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (298), scripts/ci (41), scripts/e2e-isolated (41)
@@ -395,8 +395,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66806 nós · 131684 arestas · 4866 comunidades · grafo do commit `b6bd25d2`
-- comunidades maiores: lucide-react (1021), vitest (962), react (929), TalkXSuppression.tsx (905), client.ts (717), useReducedMotion (677), ExternalProductManagement.tsx (532), chat.ts (524), ref_node_fs (478), useTeamChatPanel.ts (466), DashboardView.tsx (454), @tanstack/react-query (389)
+- 66814 nós · 131700 arestas · 4851 comunidades · grafo do commit `09ee76dc`
+- comunidades maiores: react (846), cn (816), lucide-react (760), vitest (732), framer-motion (704), ref_node_fs (630), @tanstack/react-query (539), useMyWorkItems.ts (465), DashboardView.tsx (459), e2e-isolated-runtime.unit.mjs (427), validationErrorResponse (396), validation.ts (364)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -405,14 +405,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ESTADO.md (15)
 - docs/talkx/ESTADOS.md (15)
 - scripts/db-audit/grants-baseline.json (12)
-- src/integrations/supabase/types.ts (12)
+- src/integrations/supabase/types.ts (11)
 - .github/workflows/db-guard.yml (10)
 - PENDENCIAS.md (10)
 - docs/DB-INVENTORY.md (10)
-- e2e/navegacao-modulos.spec.ts (10)
 - supabase/schema-catalog.json (10)
 - supabase/schema-manifest.json (10)
 - .github/workflows/ci.yml (9)
+- e2e/navegacao-modulos.spec.ts (9)
 - scripts/edge-deploy/health-check.mjs (8)
 - package.json (7)
 - scripts/db-audit/known-violations.json (7)
@@ -519,6 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `09ee76d` fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)
+- 2026-11-17 `bc525da` test(ci): duas guardas de CI resgatadas de outros agentes (#3234)
 - 2026-11-17 `b6bd25d` Log da telefonia para de acusar "senha SIP não configurada" quando o problema é outro (#3230)
 - 2026-11-17 `d712d26` Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)
 - 2026-11-17 `472810a` fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)
@@ -532,8 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `c4b0834` Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)
 - 2026-11-17 `917b56b` Registro para restaurar as 101 branches do lote 2, e os 10 itens de trabalho que NÃO podem ser perdidos (#3218)
 - 2026-11-17 `1fffbb1` Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)
-- 2026-11-17 `91cef5e` Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)
-- 2026-11-17 `162bc94` Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
