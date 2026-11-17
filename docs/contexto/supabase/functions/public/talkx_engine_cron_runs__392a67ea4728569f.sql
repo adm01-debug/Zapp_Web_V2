@@ -21,11 +21,15 @@ BEGIN
     RETURN;
   END IF;
 
+  -- `ORDER BY runid DESC` primeiro: runid e a PRIMARY KEY de cron.job_run_details, entao o
+  -- plano usa o indice que ja existe em vez de varrer a tabela. A janela de 14 dias limita o
+  -- que precisa ser lido mesmo quando o historico volta a crescer.
   RETURN QUERY EXECUTE format(
     'SELECT runid, jobid, status, return_message, start_time, end_time
        FROM cron.job_run_details
       WHERE jobid = %L
-      ORDER BY start_time DESC NULLS LAST, runid DESC
+        AND start_time > now() - interval ''14 days''
+      ORDER BY runid DESC
       LIMIT %s', v_jobid, v_limit);
 END;
 $function$

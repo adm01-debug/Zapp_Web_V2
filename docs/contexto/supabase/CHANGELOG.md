@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-17 16:18 UTC
+
+- **functions** alterado (9): `public.complete_talkx_campaign_if_drained(p_campaign_id uuid)`, `public.get_talkx_cron_secret()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.kick_talkx_campaign(p_campaign_id uuid)`, `public.purge_talkx_expired_data(p_limit integer)`, `public.sweep_talkx_stuck_recipients(p_limit integer)`, `public.talkx_engine_alerts()`, `public.talkx_engine_cron_runs(p_limit integer)`, `public.trigger_talkx_engine_tick()`
+- **migrations** adicionado (1): `20261117110000_talkx_cron_tick_lock_e_janela`
+
 ## 2026-11-17 04:15 UTC
 
 - **functions** alterado (1): `public.commit_copilot_tick(p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb)`

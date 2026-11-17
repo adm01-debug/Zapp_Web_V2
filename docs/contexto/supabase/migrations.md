@@ -1144,3 +1144,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261115030000 | [commit_copilot_tick](migrations/20261115030000_commit_copilot_tick.sql) | 4 |
 | 20261115040000 | [copilot_rls_supervisor](migrations/20261115040000_copilot_rls_supervisor.sql) | 12 |
 | 20261115050000 | [copilot_retention_aggregates](migrations/20261115050000_copilot_retention_aggregates.sql) | 14 |
+| 20261117110000 | [talkx_cron_tick_lock_e_janela](migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql) | 2 |

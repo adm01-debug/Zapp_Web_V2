@@ -17,6 +17,14 @@ BEGIN
   -- O tick é chamador privilegiado (EXECUTE só para service_role + pg_cron).
   PERFORM set_config('request.jwt.claim.role', 'service_role', true);
 
+  -- Lock transacional contra tick SOBREPOSTO: se o tick anterior ainda estiver rodando, este
+  -- sai sem fazer nada. Sem isto, dois ticks simultaneos chamam kick_talkx_campaign para a
+  -- mesma campanha e o contato recebe a mensagem em dobro. O lock e liberado no fim da
+  -- transacao, inclusive quando o tick e cancelado por timeout.
+  IF NOT pg_try_advisory_xact_lock(hashtext('trigger_talkx_engine_tick')) THEN
+    RETURN;
+  END IF;
+
   -- X032: expurgo LGPD — a propria funcao se limita a 1x/dia (last_purge_at).
   -- M-DB-01: falha no expurgo nunca derruba o tick. Vira alerta 'purge_failed', grava
   -- last_purge_attempt_at e so tenta de novo depois de 1 h. Expurgo ok fecha o alerta.
@@ -34,7 +42,16 @@ BEGIN
        WHERE alert.kind = 'purge_failed'
          AND alert.resolved_at IS NULL;
     END IF;
-  EXCEPTION WHEN OTHERS THEN
+  EXCEPTION
+  -- 57014 nao e capturado por WHEN OTHERS sozinho, por isso vem nomeado aqui. Antes ele
+  -- caia num `NULL`: o expurgo cancelado por timeout era engolido E o rollback do bloco
+  -- descartava last_purge_attempt_at, entao o tick se declarava bem-sucedido e retentava o
+  -- expurgo a cada minuto, para sempre, sem nunca abrir alerta de retencao (revisao do
+  -- Codex nesta PR). Agora 57014 segue o mesmo caminho de registro do M-DB-01: grava a
+  -- tentativa, abre 'purge_failed' e so tenta de novo depois de 1 h.
+  -- Provado em Postgres 16 descartavel: mesmo depois do statement_timeout disparar, o
+  -- handler ainda consegue gravar (57014 capturado, INSERT aplicado).
+  WHEN query_canceled OR OTHERS THEN
     GET STACKED DIAGNOSTICS
       v_purge_sqlstate = RETURNED_SQLSTATE,
       v_purge_message  = MESSAGE_TEXT;
@@ -73,7 +90,10 @@ BEGIN
   IF EXTRACT(minute FROM now())::integer % 5 = 0 THEN
     BEGIN
       PERFORM public.talkx_engine_alerts();
-    EXCEPTION WHEN OTHERS THEN
+    EXCEPTION
+    WHEN query_canceled THEN
+      NULL;
+    WHEN OTHERS THEN
       NULL;
     END;
   END IF;
@@ -97,7 +117,10 @@ BEGIN
   LOOP
     BEGIN
       PERFORM public.complete_talkx_campaign_if_drained(v_campaign_id);
-    EXCEPTION WHEN OTHERS THEN
+    EXCEPTION
+    WHEN query_canceled THEN
+      NULL;
+    WHEN OTHERS THEN
       -- Uma campanha inválida não pode travar o tick.
       NULL;
     END;
@@ -123,7 +146,10 @@ BEGIN
   LOOP
     BEGIN
       PERFORM public.kick_talkx_campaign(v_campaign_id);
-    EXCEPTION WHEN OTHERS THEN
+    EXCEPTION
+    WHEN query_canceled THEN
+      NULL;
+    WHEN OTHERS THEN
       NULL;
     END;
   END LOOP;
@@ -155,7 +181,7 @@ BEGIN
   -- producao e sem segredo novo no Vault): se talkx_scheduler_url nao terminar
   -- em /talkx-scheduler o regexp nao casa, o resultado fica igual ao original e
   -- a chamada e pulada (fail-safe). Mesmos headers/segredo/timeout do POST ao
-  -- scheduler. EXCEPTION WHEN OTHERS: a drenagem nunca pode derrubar o tick.
+  -- scheduler. EXCEPTION: a drenagem nunca pode derrubar o tick.
   v_purge_url := regexp_replace(v_scheduler_url, '/talkx-scheduler$', '/talkx-storage-purge');
   IF v_purge_url IS NOT NULL
      AND v_purge_url <> v_scheduler_url
@@ -172,7 +198,10 @@ BEGIN
         ),
         timeout_milliseconds := 30000
       );
-    EXCEPTION WHEN OTHERS THEN
+    EXCEPTION
+    WHEN query_canceled THEN
+      NULL;
+    WHEN OTHERS THEN
       NULL;
     END;
   END IF;

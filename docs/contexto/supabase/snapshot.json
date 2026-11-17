@@ -51024,9 +51024,13 @@
             {
               "file": "supabase/migrations/20261009160000_talkx_storage_purge_drain.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.trigger_talkx_engine_tick"
@@ -55350,9 +55354,13 @@
             {
               "file": "supabase/migrations/20261009160000_talkx_storage_purge_drain.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.kick_talkx_campaign",
@@ -57504,7 +57512,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 405,
+          "code_total_files": 406,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -58393,9 +58401,13 @@
             {
               "file": "supabase/migrations/20261009160000_talkx_storage_purge_drain.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.trigger_talkx_engine_tick"
@@ -60890,9 +60902,13 @@
             {
               "file": "supabase/migrations/20261009160000_talkx_storage_purge_drain.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.trigger_talkx_engine_tick"
@@ -64894,9 +64910,13 @@
             {
               "file": "supabase/migrations/20261009160000_talkx_storage_purge_drain.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.trigger_talkx_engine_tick"
@@ -66215,9 +66235,13 @@
             {
               "file": "supabase/migrations/20261009190000_talkx_mdb01_outcome_unknown_fix.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.trigger_talkx_engine_tick"
@@ -66289,7 +66313,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c37ff0a7c15acafa",
+        "definition_sha": "6a2fc4f24e087feb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -68453,7 +68477,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f026aefeaa323474",
+        "definition_sha": "1143c905df872846",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -90554,6 +90578,12 @@
         "statements": 14,
         "statements_sha": "054bb255e2d8c541",
         "version": "20261115050000"
+      },
+      {
+        "name": "talkx_cron_tick_lock_e_janela",
+        "statements": 2,
+        "statements_sha": "4c6133ae25fca263",
+        "version": "20261117110000"
       }
     ],
     "policies": [
