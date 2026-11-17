@@ -51970,7 +51970,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 58,
+          "code_total_files": 59,
           "cron": [],
           "db": [
             "public.accept_department_invite",
@@ -57512,7 +57512,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 406,
+          "code_total_files": 407,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -58181,11 +58181,15 @@
               "hits": 3
             },
             {
+              "file": "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261030160000_tcm_insert_member_conversation_authorization.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -90046,6 +90050,12 @@
         "statements": 3,
         "statements_sha": "072b6c646bcf6eed",
         "version": "20261020190001"
+      },
+      {
+        "name": "recreate_team_message_receipt_policies_canonical",
+        "statements": 4,
+        "statements_sha": "12774720bf599231",
+        "version": "20261021000000"
       },
       {
         "name": "revoke_multiplix_anon_public_execute",

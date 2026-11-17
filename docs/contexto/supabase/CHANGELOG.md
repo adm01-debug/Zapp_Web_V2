@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-17 17:18 UTC
+
+- **functions** alterado (3): `public.current_profile_id()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_team_conversation_member(_user_id uuid, _conversation_id uuid)`
+- **migrations** adicionado (1): `20261021000000_recreate_team_message_receipt_policies_canonical`
+
 ## 2026-11-17 16:18 UTC
 
 - **functions** alterado (9): `public.complete_talkx_campaign_if_drained(p_campaign_id uuid)`, `public.get_talkx_cron_secret()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.kick_talkx_campaign(p_campaign_id uuid)`, `public.purge_talkx_expired_data(p_limit integer)`, `public.sweep_talkx_stuck_recipients(p_limit integer)`, `public.talkx_engine_alerts()`, `public.talkx_engine_cron_runs(p_limit integer)`, `public.trigger_talkx_engine_tick()`

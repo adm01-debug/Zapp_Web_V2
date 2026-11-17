@@ -1055,6 +1055,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261019000001 | [grant_multiplix_audiences_validate_shared_roles](migrations/20261019000001_grant_multiplix_audiences_validate_shared_roles.sql) | 1 |
 | 20261019010001 | [grant_multiplix_audiences_validate_shared_roles](migrations/20261019010001_grant_multiplix_audiences_validate_shared_roles.sql) | 1 |
 | 20261020190001 | [talk_me_search_hardening](migrations/20261020190001_talk_me_search_hardening.sql) | 3 |
+| 20261021000000 | [recreate_team_message_receipt_policies_canonical](migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql) | 4 |
 | 20261026090300 | [revoke_multiplix_anon_public_execute](migrations/20261026090300_revoke_multiplix_anon_public_execute.sql) | 1 |
 | 20261026130300 | [copilot_feedback](migrations/20261026130300_copilot_feedback.sql) | 4 |
 | 20261026140300 | [copilot_feedback_rls_fix](migrations/20261026140300_copilot_feedback_rls_fix.sql) | 5 |
