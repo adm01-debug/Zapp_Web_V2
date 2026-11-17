@@ -41,7 +41,8 @@ for br in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin | g
   # mudanca nao entra nem no filtro nem na passada de delecoes, e a branch sai zerada.
   # Achado do Codex na PR #3192; medido nesta base: 0 pares, e a main nao tem symlink nenhum.
   # ATENCAO (corrigido em 17/11): o `T` cobre so a DETECCAO. A classificacao seguinte decide
-  # por CONTEUDO -- a linha 72 aceita qualquer blob presente na main sem olhar modo, e o
+  # por CONTEUDO -- o caminho do "arquivo movido" abaixo (o `grep -qxF` em main-blobs.txt)
+  # aceita qualquer blob presente na main sem olhar modo, e o
   # 02-contencao-linha.py nunca recebe o modo (unicos.tsv tem so branch/caminho/blob). Logo
   # uma troca de tipo com o mesmo texto ainda sai CONTIDO. Reproduzido em repo descartavel;
   # sem efeito nesta base. Para corrigir: indexar main-blobs.txt como `modo<TAB>sha` e levar
