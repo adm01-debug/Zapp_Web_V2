@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e39441d35cfaff0a2fafa677dc2a5619ced64ca",
+  "commit": "6dd7d2f1a797fffd41123e609a45d3650be8a42a",
   "branch": "main",
-  "data_commit": "2026-11-17T00:14:26Z",
+  "data_commit": "2026-11-17T01:03:47Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6dd7d2f",
+    "data": "2026-11-17",
+    "assunto": "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)"
+   },
+   {
+    "sha": "db59ce1",
+    "data": "2026-11-17",
+    "assunto": "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)"
+   },
    {
     "sha": "6e39441",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "4bc94cb",
     "data": "2026-11-16",
     "assunto": "Trilha bruta da auditoria: o que produziu as 226 evidências sai do contêiner e vai para o repositório (#3162)"
-   },
-   {
-    "sha": "b7c27b0",
-    "data": "2026-11-15",
-    "assunto": "Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)"
-   },
-   {
-    "sha": "970c615",
-    "data": "2026-11-15",
-    "assunto": "Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)"
    }
   ],
-  "arquivos_mudados_7d": 2945,
+  "arquivos_mudados_7d": 2946,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -222,10 +222,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 11
    },
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
     "mudancas": 10
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10734,
+  "arquivos_total": 10736,
   "arquivos_codigo": 4995,
   "linhas_codigo": 925900,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2734,
   "workflows": 21,
   "scripts": 440,
-  "docs_md": 1835
+  "docs_md": 1837
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

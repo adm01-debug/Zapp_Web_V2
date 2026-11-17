@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "6e39441d35cfaff0a2fafa677dc2a5619ced64ca",
+  "sha": "6dd7d2f1a797fffd41123e609a45d3650be8a42a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 00:35 UTC",
-  "files_total": 10576,
+  "generated_at": "2026-11-17 01:15 UTC",
+  "files_total": 10578,
   "code_files": 6336,
   "code_lines": 1102808
  },
@@ -401261,10 +401261,28 @@
   }
  },
  "git": {
-  "sha": "6e39441d35cfaff0a2fafa677dc2a5619ced64ca",
+  "sha": "6dd7d2f1a797fffd41123e609a45d3650be8a42a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6dd7d2f",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)",
+    "files": [
+     "analise-prs/VEREDITOS-A2-CODIGO-261117.md"
+    ]
+   },
+   {
+    "sha": "db59ce1",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)",
+    "files": [
+     "analise-prs/VEREDITOS-A1-MIGRATIONS-261117.md"
+    ]
+   },
    {
     "sha": "6e39441",
     "date": "2026-11-16",
@@ -403288,38 +403306,6 @@
      "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
      "supabase/functions/_shared/ai-feature-flags.ts"
     ]
-   },
-   {
-    "sha": "6772ed4",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(db-audit): guarda de drift distingue apply pendente de divergencia real (#3143)",
-    "files": [
-     "scripts/db-audit/check-migration-drift.mjs",
-     "scripts/db-audit/check-migration-drift.test.mjs"
-    ]
-   },
-   {
-    "sha": "801b748",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "docs(resgate): auditoria adversarial das 329 branches e PRs fechadas (#3153)",
-    "files": [
-     "analise-prs/resgate-261115/auditoria/README.md",
-     "analise-prs/resgate-261115/auditoria/apagadas-9.json",
-     "analise-prs/resgate-261115/auditoria/incorp-c1-65.json",
-     "analise-prs/resgate-261115/auditoria/incorp-c2-65.json",
-     "analise-prs/resgate-261115/auditoria/itens-confirmados.json",
-     "analise-prs/resgate-261115/auditoria/obs-lote1.json",
-     "analise-prs/resgate-261115/auditoria/obs-lote3.json",
-     "analise-prs/resgate-261115/auditoria/obs-lote4.json",
-     "analise-prs/resgate-261115/auditoria/obs-wdnl8q6md.json",
-     "analise-prs/resgate-261115/auditoria/obs-wtw0p5nzz.json",
-     "analise-prs/resgate-261115/auditoria/pend-lote1.json",
-     "analise-prs/resgate-261115/auditoria/pend-lote2.json",
-     "analise-prs/resgate-261115/auditoria/prs-incorporada-23.json",
-     "analise-prs/resgate-261115/auditoria/prs-obsoleta-13.json"
-    ]
    }
   ],
   "hot_files": [
@@ -403364,6 +403350,14 @@
     2
    ],
    [
+    "analise-prs/VEREDITOS-A2-CODIGO-261117.md",
+    1
+   ],
+   [
+    "analise-prs/VEREDITOS-A1-MIGRATIONS-261117.md",
+    1
+   ],
+   [
     "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
     1
    ],
@@ -403393,14 +403387,6 @@
    ],
    [
     "analise-prs/recuperacao-261116-remocoes-de-linha.tsv",
-    1
-   ],
-   [
-    "scripts/recuperacao-branches/02-contencao-linha.py",
-    1
-   ],
-   [
-    "scripts/recuperacao-branches/README.md",
     1
    ]
   ]

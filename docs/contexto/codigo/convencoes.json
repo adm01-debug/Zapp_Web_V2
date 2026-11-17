@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)",
+   "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)",
    "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)",
    "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)",
-   "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)",
-   "Recuperação total: inventário byte a byte das 221 branches, e a colisão de versão de migration no ledger (#3192)",
-   "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)"
+   "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
