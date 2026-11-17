@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d712d26efa9128ee0f992caf568f07b3372445fa` (2026-11-17T13:14:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32` (2026-11-17T13:34:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 10773 |
 | arquivos_codigo | 5012 |
-| linhas_codigo | 928098 |
+| linhas_codigo | 928131 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -395,7 +395,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66806 nós · 131684 arestas · 4866 comunidades · grafo do commit `d712d26e`
+- 66806 nós · 131684 arestas · 4866 comunidades · grafo do commit `b6bd25d2`
 - comunidades maiores: lucide-react (1021), vitest (962), react (929), TalkXSuppression.tsx (905), client.ts (717), useReducedMotion (677), ExternalProductManagement.tsx (532), chat.ts (524), ref_node_fs (478), useTeamChatPanel.ts (466), DashboardView.tsx (454), @tanstack/react-query (389)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -519,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `b6bd25d` Log da telefonia para de acusar "senha SIP não configurada" quando o problema é outro (#3230)
 - 2026-11-17 `d712d26` Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)
 - 2026-11-17 `472810a` fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)
 - 2026-11-17 `c55e98c` fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)
@@ -533,7 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `1fffbb1` Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)
 - 2026-11-17 `91cef5e` Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)
 - 2026-11-17 `162bc94` Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)
-- 2026-11-17 `18710af` Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

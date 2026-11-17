@@ -20960,13 +20960,13 @@
   {
    "arquivo": "src/lib/calls/__tests__/sipProvisioning.test.ts",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 206,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/lib/calls/sipProvisioning.ts",
     "src/lib/lazyToast.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/lib/calls/__tests__/tabLeaderStore.test.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d712d26efa9128ee0f992caf568f07b3372445fa",
+  "sha": "b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 16:15 UTC",
+  "generated_at": "2026-11-17 16:37 UTC",
   "files_total": 10615,
   "code_files": 6355,
-  "code_lines": 1105337
+  "code_lines": 1105370
  },
  "version": "1.3.2",
- "facts_hash": "7ffeaefdd585eb64",
+ "facts_hash": "264a5b025614c5d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -70516,7 +70516,7 @@
   {
    "module": "src/lib",
    "files": 295,
-   "lines": 39975,
+   "lines": 40008,
    "tables": [
     "contacts",
     "security_alerts"
@@ -202600,6 +202600,10 @@
    {
     "file": "src/lib/calls/__tests__/sipProvisioning.test.ts",
     "name": "503 sem corpo legível não trava (mas segue com o aviso ao administrador)"
+   },
+   {
+    "file": "src/lib/calls/__tests__/sipProvisioning.test.ts",
+    "name": "503 sem código no corpo NÃO afirma no log que o segredo falta"
    },
    {
     "file": "src/lib/calls/__tests__/sipProvisioning.test.ts",
@@ -364997,7 +365001,7 @@
   },
   "src/lib/calls/sipProvisioning.ts": {
    "path": "src/lib/calls/sipProvisioning.ts",
-   "lines": 125,
+   "lines": 138,
    "exports": [
     "interface SipProvisioning",
     "const SIP_NOT_CONFIGURED_STORAGE_KEY",
@@ -365595,7 +365599,7 @@
   },
   "src/lib/calls/__tests__/sipProvisioning.test.ts": {
    "path": "src/lib/calls/__tests__/sipProvisioning.test.ts",
-   "lines": 186,
+   "lines": 206,
    "is_test": true,
    "tests": [
     "provisionarSip — mensagem de erro sem jargão técnico",
@@ -365610,6 +365614,7 @@
     "503 SIP_NOT_CONFIGURED lido do corpo da Response trava",
     "503 passageiro (BOOT_ERROR da Edge) NÃO trava: a próxima tentativa conecta",
     "503 sem corpo legível não trava (mas segue com o aviso ao administrador)",
+    "503 sem código no corpo NÃO afirma no log que o segredo falta",
     "valor não numérico na trava é ignorado",
     "ignorarTrava (pedido explícito) chama a função mesmo travado e solta a trava no sucesso"
    ]
@@ -402054,10 +402059,20 @@
   }
  },
  "git": {
-  "sha": "d712d26efa9128ee0f992caf568f07b3372445fa",
+  "sha": "b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b6bd25d",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)",
+    "files": [
+     "src/lib/calls/__tests__/sipProvisioning.test.ts",
+     "src/lib/calls/sipProvisioning.ts"
+    ]
+   },
    {
     "sha": "d712d26",
     "date": "2026-11-17",
@@ -402387,16 +402402,6 @@
      "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
      "analise-prs/recuperacao-261116-parcial-71-fechadas.tsv"
     ]
-   },
-   {
-    "sha": "fb29970",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)",
-    "files": [
-     "analise-prs/RECUPERACAO-TOTAL-261116.md",
-     "scripts/recuperacao-branches/01-gate-blob.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -402433,10 +402438,6 @@
     2
    ],
    [
-    "analise-prs/RECUPERACAO-TOTAL-261116.md",
-    2
-   ],
-   [
     "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
     2
    ],
@@ -402449,8 +402450,12 @@
     2
    ],
    [
-    "scripts/recuperacao-branches/01-gate-blob.sh",
-    2
+    "src/lib/calls/__tests__/sipProvisioning.test.ts",
+    1
+   ],
+   [
+    "src/lib/calls/sipProvisioning.ts",
+    1
    ],
    [
     ".github/workflows/db-guard.yml",

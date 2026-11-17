@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d712d26efa9128ee0f992caf568f07b3372445fa",
+  "commit": "b6bd25d26319c31b4e9fd77ff5bd03b5755e4b32",
   "branch": "main",
-  "data_commit": "2026-11-17T13:14:03-03:00",
+  "data_commit": "2026-11-17T13:34:50-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b6bd25d",
+    "data": "2026-11-17",
+    "assunto": "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)"
+   },
    {
     "sha": "d712d26",
     "data": "2026-11-17",
@@ -126,11 +131,6 @@
     "sha": "420e211",
     "data": "2026-11-17",
     "assunto": "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)"
-   },
-   {
-    "sha": "de5c201",
-    "data": "2026-11-17",
-    "assunto": "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o st"
    }
   ],
   "arquivos_mudados_7d": 2960,
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
+    "arquivo": "src/components/talkx/TalkXView.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/vercel-env-cleanup.unit.mjs",
+    "arquivo": "supabase/functions/message-delivery/index.test.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10773,
   "arquivos_codigo": 5012,
-  "linhas_codigo": 928098,
+  "linhas_codigo": 928131,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -740,7 +740,7 @@
   },
   "src/lib": {
    "arquivos": 295,
-   "linhas": 39975
+   "linhas": 40008
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)",
    "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)",
    "fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)",
    "fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)",
-   "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)",
-   "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)"
+   "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
