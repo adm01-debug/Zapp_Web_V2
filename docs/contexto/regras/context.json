@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c2c421996b66b275a394ad7e0d902fa86e24a8f8",
+  "sha": "a56d9cb70f258847d76474274917e6fc66bef912",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 04:52 UTC",
-  "files_total": 10589,
-  "code_files": 6343,
-  "code_lines": 1103651
+  "generated_at": "2026-11-17 05:04 UTC",
+  "files_total": 10592,
+  "code_files": 6346,
+  "code_lines": 1103921
  },
  "version": "1.3.2",
- "facts_hash": "85caaf6b854a0d5e",
+ "facts_hash": "2e89edafe75ec9eb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,8 +317,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2426,
-   ".ts": 1971,
+   ".tsx": 2428,
+   ".ts": 1972,
    ".sql": 1367,
    ".mjs": 452,
    ".py": 125,
@@ -66635,7 +66635,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2264,
+  "components_count": 2266,
   "hooks": [
    {
     "name": "useContacts",
@@ -69839,8 +69839,8 @@
   },
   {
    "module": "src/components",
-   "files": 2264,
-   "lines": 385204,
+   "files": 2266,
+   "lines": 385400,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -70187,8 +70187,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1012,
-   "lines": 165084,
+   "files": 1013,
+   "lines": 165158,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -156112,6 +156112,18 @@
     "name": "sem message_type cai no fallback por extensao (registros legados)"
    },
    {
+    "file": "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
+    "name": "QuickReplyCardList — nome acessível do botão de excluir"
+   },
+   {
+    "file": "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
+    "name": "o botão de excluir tem nome acessível com o título do modelo"
+   },
+   {
+    "file": "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
+    "name": "o clique entrega o id ao pai e não seleciona a resposta"
+   },
+   {
     "file": "src/components/inbox/quick-replies/__tests__/QuickReplyDialog.item347.test.tsx",
     "name": "QuickRepliesManager — edição de resposta rápida (item 347)"
    },
@@ -175190,6 +175202,30 @@
    {
     "file": "src/components/ui/__tests__/primitivos-a11y-pt.test.tsx",
     "name": "ToastClose expõe o botão de fechar como "
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+    "name": "TableHead — scope da coluna (acessibilidade)"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+    "name": "traz scope="
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+    "name": "o padrão não impede o cabeçalho de LINHA de usar scope="
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+    "name": "useAnnounce — o timer do anúncio é limpo"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+    "name": "um anúncio novo cancela o anterior: vence o último, não o primeiro"
+   },
+   {
+    "file": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+    "name": "desmontar antes do prazo não deixa o timer disparar"
    },
    {
     "file": "src/components/ui/__tests__/progress.test.tsx",
@@ -195770,6 +195806,22 @@
    {
     "file": "src/hooks/ui/__tests__/useAriaAnnouncer.test.tsx",
     "name": "remove a região do body ao desmontar"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
+    "name": "useCustomShortcuts — rótulo do modificador por plataforma"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
+    "name": "no Mac mostra ⌘ em vez de Ctrl"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
+    "name": "fora do Mac segue mostrando Ctrl"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
+    "name": "plataforma vazia (SSR, nó) cai em Ctrl, como antes"
    },
    {
     "file": "src/hooks/ui/__tests__/useDeviceDetection.select.test.ts",
@@ -306587,7 +306639,7 @@
   },
   "src/components/inbox/quick-replies/QuickReplyCardList.tsx": {
    "path": "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
-   "lines": 117,
+   "lines": 122,
    "exports": [
     "function QuickReplyCardList"
    ]
@@ -306597,6 +306649,16 @@
    "lines": 113,
    "exports": [
     "function QuickReplyDialog"
+   ]
+  },
+  "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx": {
+   "path": "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "QuickReplyCardList — nome acessível do botão de excluir",
+    "o botão de excluir tem nome acessível com o título do modelo",
+    "o clique entrega o id ao pai e não seleciona a resposta"
    ]
   },
   "src/components/inbox/quick-replies/__tests__/QuickReplyDialog.item347.test.tsx": {
@@ -327907,7 +327969,7 @@
   },
   "src/components/ui/table.tsx": {
    "path": "src/components/ui/table.tsx",
-   "lines": 73
+   "lines": 79
   },
   "src/components/ui/tabs.tsx": {
    "path": "src/components/ui/tabs.tsx",
@@ -327949,7 +328011,7 @@
   },
   "src/components/ui/visually-hidden.tsx": {
    "path": "src/components/ui/visually-hidden.tsx",
-   "lines": 78,
+   "lines": 90,
    "exports": [
     "function VisuallyHidden",
     "function useAnnounce",
@@ -328400,6 +328462,19 @@
     "Sheet expõe o botão de fechar como ",
     "BreadcrumbEllipsis anuncia ",
     "ToastClose expõe o botão de fechar como "
+   ]
+  },
+  "src/components/ui/__tests__/primitivos-recuperados.test.tsx": {
+   "path": "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "tests": [
+    "TableHead — scope da coluna (acessibilidade)",
+    "traz scope=",
+    "o padrão não impede o cabeçalho de LINHA de usar scope=",
+    "useAnnounce — o timer do anúncio é limpo",
+    "um anúncio novo cancela o anterior: vence o último, não o primeiro",
+    "desmontar antes do prazo não deixa o timer disparar"
    ]
   },
   "src/components/ui/__tests__/progress.test.tsx": {
@@ -357284,7 +357359,7 @@
   },
   "src/hooks/ui/useCustomShortcuts.ts": {
    "path": "src/hooks/ui/useCustomShortcuts.ts",
-   "lines": 298,
+   "lines": 313,
    "exports": [
     "interface ShortcutBinding",
     "function useCustomShortcuts"
@@ -357913,6 +357988,17 @@
     "cria a região viva acessível uma única vez no body",
     "anuncia a mensagem e re-anuncia limpando o texto antes",
     "remove a região do body ao desmontar"
+   ]
+  },
+  "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts": {
+   "path": "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "useCustomShortcuts — rótulo do modificador por plataforma",
+    "no Mac mostra ⌘ em vez de Ctrl",
+    "fora do Mac segue mostrando Ctrl",
+    "plataforma vazia (SSR, nó) cai em Ctrl, como antes"
    ]
   },
   "src/hooks/ui/__tests__/useDeviceDetection.select.test.ts": {
@@ -401512,10 +401598,25 @@
   }
  },
  "git": {
-  "sha": "c2c421996b66b275a394ad7e0d902fa86e24a8f8",
+  "sha": "a56d9cb70f258847d76474274917e6fc66bef912",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a56d9cb",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível na lixeira) (#3204)",
+    "files": [
+     "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
+     "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
+     "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
+     "src/components/ui/table.tsx",
+     "src/components/ui/visually-hidden.tsx",
+     "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
+     "src/hooks/ui/useCustomShortcuts.ts"
+    ]
+   },
    {
     "sha": "c2c4219",
     "date": "2026-11-17",
@@ -401920,30 +402021,6 @@
     "files": [
      "analise-prs/INVENTARIO-RESGATE-261116.md"
     ]
-   },
-   {
-    "sha": "75fbec3",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "chore(ci): destrava em lote as PRs #3164, #3165, #3166 e #3167 (#3170)",
-    "files": [
-     ".github/toolchain.json",
-     ".github/workflows/ci.yml",
-     ".github/workflows/e2e-talkx.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/talkx-status-regen.yml",
-     ".github/workflows/types-sync.yml",
-     "analise-prs/RELATORIO-VARREDURA-261116.md",
-     "analise-prs/resgate-261115/HANDOFF-SESSAO-2026-11-16.md",
-     "analise-prs/resgate-261115/RELATORIO-SESSAO-261115-261116.md",
-     "bun.lock",
-     "package.json",
-     "scripts/ci/e2e-isolated-runtime.unit.mjs",
-     "scripts/e2e-isolated/images.lock.json",
-     "scripts/e2e-isolated/network-proof-policy.mjs",
-     "scripts/e2e-isolated/run.mjs",
-     "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -402000,31 +402077,31 @@
     2
    ],
    [
-    ".github/workflows/types-sync.yml",
-    2
-   ],
-   [
-    "src/components/multiplix/MultiplixMonitor.tsx",
+    "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
     1
    ],
    [
-    "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
+    "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
     1
    ],
    [
-    "src/components/talkx/TalkXCampaignWizard.tsx",
+    "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
+    "src/components/ui/table.tsx",
     1
    ],
    [
-    "src/components/talkx/help/TalkXHelpCenter.tsx",
+    "src/components/ui/visually-hidden.tsx",
     1
    ],
    [
-    "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx",
+    "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
+    1
+   ],
+   [
+    "src/hooks/ui/useCustomShortcuts.ts",
     1
    ]
   ]

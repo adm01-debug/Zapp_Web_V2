@@ -6993,7 +6993,7 @@
     "QuickReplyCardList"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 122,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -14343,7 +14343,7 @@
     "TableRow"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 79,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -14474,7 +14474,7 @@
     "VisuallyHidden"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 90,
    "dominio": "components/ui",
    "hooks_locais": [
     "useAnnounce"

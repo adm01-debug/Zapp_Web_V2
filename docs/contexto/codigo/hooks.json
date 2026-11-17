@@ -1826,13 +1826,14 @@
    "hooks_exportados": [
     "useAnnounce"
    ],
-   "linhas": 78,
+   "linhas": 90,
    "dominio": "components/ui",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
+    "useEffect",
     "useMemo",
     "useState"
    ],
@@ -1841,7 +1842,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/voice/usePhaseColors.ts",
@@ -4037,7 +4038,7 @@
     "src/hooks/chat/index.ts",
     "src/hooks/copilot/useSmartTemplates.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
@@ -11976,7 +11977,7 @@
    "hooks_exportados": [
     "useCustomShortcuts"
    ],
-   "linhas": 298,
+   "linhas": 313,
    "dominio": "hooks/ui",
    "tabelas": [],
    "rpcs": [],
@@ -11996,7 +11997,7 @@
     "src/hooks/ui/index.ts",
     "src/hooks/ui/useGlobalKeyboardShortcuts.ts"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/ui/useDeepLinks.ts",

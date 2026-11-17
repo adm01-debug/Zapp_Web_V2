@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c2c421996b66b275a394ad7e0d902fa86e24a8f8",
+  "commit": "a56d9cb70f258847d76474274917e6fc66bef912",
   "branch": "main",
-  "data_commit": "2026-11-17T04:51:21Z",
+  "data_commit": "2026-11-17T05:03:20Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a56d9cb",
+    "data": "2026-11-17",
+    "assunto": "Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível n"
+   },
    {
     "sha": "c2c4219",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "9bc6501",
     "data": "2026-11-16",
     "assunto": "docs(auditoria): resgata a auditoria Supabase de 22/10 da branch que nunca entrou (#3183)"
-   },
-   {
-    "sha": "106b44f",
-    "data": "2026-11-16",
-    "assunto": "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)"
    }
   ],
-  "arquivos_mudados_7d": 2932,
+  "arquivos_mudados_7d": 2939,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 696
+    "mudancas": 698
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 125
+    "mudancas": 128
    },
    {
     "pasta": "src/lib/__tests__",
@@ -226,10 +226,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "PENDENCIAS.md",
     "mudancas": 10
    },
@@ -244,6 +240,10 @@
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/migration-evidence.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10747,
-  "arquivos_codigo": 5002,
-  "linhas_codigo": 926743,
+  "arquivos_total": 10750,
+  "arquivos_codigo": 5005,
+  "linhas_codigo": 927013,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2740,
+  "testes": 2743,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1840
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2264,
-   "linhas": 385204
+   "arquivos": 2266,
+   "linhas": 385400
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1012,
-   "linhas": 165084
+   "arquivos": 1013,
+   "linhas": 165158
   },
   "src/i18n": {
    "arquivos": 2,
