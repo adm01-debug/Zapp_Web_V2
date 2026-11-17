@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "91cef5e5868546ce4abef03a2019ad65d11cb7bc",
+  "commit": "917b56b89c3e6cf7310aee7118a5829c68527263",
   "branch": "main",
-  "data_commit": "2026-11-17T08:47:35Z",
+  "data_commit": "2026-11-17T09:58:42Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "917b56b",
+    "data": "2026-11-17",
+    "assunto": "Registro para restaurar as 101 branches do lote 2, e os 10 itens de trabalho que NÃO podem ser perdidos (#3218)"
+   },
+   {
+    "sha": "1fffbb1",
+    "data": "2026-11-17",
+    "assunto": "Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)"
+   },
    {
     "sha": "91cef5e",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "990e664",
     "data": "2026-11-16",
     "assunto": "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)"
-   },
-   {
-    "sha": "4df33a3",
-    "data": "2026-11-16",
-    "assunto": "Recibo das branches: os 4 \"trabalhos perdidos\" eram falso achado (#3189)"
-   },
-   {
-    "sha": "56513cf",
-    "data": "2026-11-16",
-    "assunto": "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)"
    }
   ],
-  "arquivos_mudados_7d": 2957,
+  "arquivos_mudados_7d": 2959,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10762,
+  "arquivos_total": 10765,
   "arquivos_codigo": 5008,
   "linhas_codigo": 927357,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2746,
   "workflows": 21,
   "scripts": 440,
-  "docs_md": 1848
+  "docs_md": 1851
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
