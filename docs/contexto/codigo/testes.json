@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2744,
+ "total": 2746,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2450
+  "unit": 2452
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2049
+   "arquivos": 2051
   },
   {
    "padrao": "outro",
@@ -16124,6 +16124,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/hooks/business/useWarRoomAlerts.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
    "tipo": "unit",
    "linhas": 447,
@@ -18633,6 +18642,15 @@
     "src/hooks/integrations/useTalkXSegments.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/hooks/integrations/useTalkXSegments.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useTalkXSegments.dia-calendario.test.ts",
@@ -25966,7 +25984,7 @@
   "src/hooks/business/useQueueGoals.ts": 5,
   "src/hooks/business/useQueues.ts": 2,
   "src/hooks/business/useQueuesComparison.ts": 2,
-  "src/hooks/business/useWarRoomAlerts.ts": 3,
+  "src/hooks/business/useWarRoomAlerts.ts": 4,
   "src/hooks/business/useWarRoomData.ts": 2,
   "src/hooks/calls/useAcoesDoAlerta.ts": 1,
   "src/hooks/calls/useCallChannels.ts": 4,
@@ -26155,7 +26173,7 @@
   "src/hooks/integrations/useTalkXMonitor.ts": 1,
   "src/hooks/integrations/useTalkXOverviewStats.ts": 1,
   "src/hooks/integrations/useTalkXResumeChecklist.ts": 2,
-  "src/hooks/integrations/useTalkXSegments.ts": 30,
+  "src/hooks/integrations/useTalkXSegments.ts": 31,
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": 1,
   "src/hooks/integrations/useTalkXServiceStatus.ts": 1,
   "src/hooks/integrations/useTalkXSuppression.ts": 2,

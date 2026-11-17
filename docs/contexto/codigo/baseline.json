@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0d20e66d0f73b5d33c461bcf5fa8c2d9df9da1e6",
+  "commit": "a9ce62a7a9b591fdb1eb67d909f2a5f5b0c36bf6",
   "branch": "main",
-  "data_commit": "2026-11-17T05:36:40Z",
+  "data_commit": "2026-11-17T05:46:00Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9ce62a",
+    "data": "2026-11-17",
+    "assunto": "Público \"zero\" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)"
+   },
    {
     "sha": "0d20e66",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "3ac7e13",
     "data": "2026-11-16",
     "assunto": "test(resgate): cinco suites de outras branches que nunca entraram na main (#3176)"
-   },
-   {
-    "sha": "67b0d59",
-    "data": "2026-11-16",
-    "assunto": "docs(resgate): veredito por branch das 293 branches remotas (#3178)"
    }
   ],
-  "arquivos_mudados_7d": 2943,
+  "arquivos_mudados_7d": 2946,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 356
+    "mudancas": 355
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 141
+    "mudancas": 143
    },
    {
     "pasta": "src/components/dashboard",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10751,
-  "arquivos_codigo": 5006,
-  "linhas_codigo": 927099,
+  "arquivos_total": 10753,
+  "arquivos_codigo": 5008,
+  "linhas_codigo": 927333,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2744,
+  "testes": 2746,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1840
@@ -727,8 +727,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1013,
-   "linhas": 165158
+   "arquivos": 1015,
+   "linhas": 165392
   },
   "src/i18n": {
    "arquivos": 2,

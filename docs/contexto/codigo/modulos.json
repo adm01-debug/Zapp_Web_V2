@@ -8403,7 +8403,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 144,
+   "testes": 145,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10890,8 +10890,8 @@
   {
    "modulo": "hooks/integrations",
    "arquivos": 59,
-   "testes": 59,
-   "linhas": 11553,
+   "testes": 60,
+   "linhas": 11577,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

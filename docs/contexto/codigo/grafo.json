@@ -125,12 +125,12 @@
    "importado_por": 45
   },
   {
-   "arquivo": "src/hooks/system/useUserRole.ts",
+   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
    "importado_por": 44
   },
   {
-   "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
-   "importado_por": 43
+   "arquivo": "src/hooks/system/useUserRole.ts",
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",

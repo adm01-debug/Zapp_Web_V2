@@ -2957,7 +2957,7 @@
     "src/components/dashboard/WarRoomDashboard.tsx",
     "src/hooks/business/index.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/business/useWarRoomData.ts",
@@ -9057,7 +9057,7 @@
     "useSegmentLibraryStats",
     "useTalkXSegments"
    ],
-   "linhas": 866,
+   "linhas": 890,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -9085,7 +9085,7 @@
     "src/components/talkx/useCampaignEditor.ts",
     "src/hooks/integrations/useTalkXCampaignSummary.ts"
    ],
-   "coberto_por_testes": 30
+   "coberto_por_testes": 31
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXServerResumePrecheck.ts",

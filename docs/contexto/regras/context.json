@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0d20e66d0f73b5d33c461bcf5fa8c2d9df9da1e6",
+  "sha": "a9ce62a7a9b591fdb1eb67d909f2a5f5b0c36bf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 05:37 UTC",
-  "files_total": 10593,
-  "code_files": 6347,
-  "code_lines": 1104007
+  "generated_at": "2026-11-17 05:47 UTC",
+  "files_total": 10595,
+  "code_files": 6349,
+  "code_lines": 1104241
  },
  "version": "1.3.2",
- "facts_hash": "92f0490dcbec43f0",
+ "facts_hash": "77b3b5f13bcd0dd2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,8 +317,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2429,
-   ".ts": 1972,
+   ".tsx": 2430,
+   ".ts": 1973,
    ".sql": 1367,
    ".mjs": 452,
    ".py": 125,
@@ -70187,8 +70187,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1013,
-   "lines": 165158,
+   "files": 1015,
+   "lines": 165392,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -87578,6 +87578,10 @@
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "msg": "Contagem inválida (eligible) na resposta da audiência."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
     "msg": "Erro ao atualizar segmento: ${e.message}"
    },
    {
@@ -87598,6 +87602,10 @@
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "msg": "Modo inválido na resposta da consulta de audiência."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
     "msg": "Perfil ainda não carregado"
    },
    {
@@ -87607,6 +87615,10 @@
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
     "msg": "Regra de segmento inválida: ${rule.field}"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "msg": "Resposta inválida da consulta de audiência."
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
@@ -127954,6 +127966,12 @@
     "name": "invalidate",
     "params": "",
     "body": "qc.invalidateQueries({ queryKey });"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXSegments.ts",
+    "name": "eligibleFromRpc",
+    "params": "value: unknown",
+    "body": "if (!value || typeof value !== 'object' || Array.isArray(value)) { throw new Error('Resposta inválida da consulta de audiência.'); } const raw = value as Record<string, unknown>; if (raw.mode !== undefined && raw.mode !== 'count') { throw new Error('Modo inválido na resposta da consulta de audiência.'); } // `typeof === 'number'` antes do inteiro: sem isso, `Number(null)`, // `Number('')`, `Number(false)` e `Number([])` são todos 0, e um `eligible` // nulo — o caso provável num jsonb — voltaria …"
    },
    {
     "file": "src/hooks/integrations/useTalkXSegments.ts",
@@ -181712,6 +181730,18 @@
     "name": "respeita o "
    },
    {
+    "file": "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+    "name": "useWarRoomAlerts — horário de silêncio no aviso de desktop"
+   },
+   {
+    "file": "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+    "name": "não mostra pop-up de desktop durante o horário de silêncio"
+   },
+   {
+    "file": "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+    "name": "mostra pop-up de desktop fora do horário de silêncio"
+   },
+   {
     "file": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
     "name": "useWarRoomAlerts"
    },
@@ -191578,6 +191608,34 @@
    {
     "file": "src/hooks/integrations/__tests__/useTalkXSegments.acoesEmMassa.test.tsx",
     "name": "falha de transporte de uma chamada vira falha item a item e não descarta as outras chamadas"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "name": "countAudience valida a resposta da RPC em vez de assumir público zero"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "name": "resposta nula não vira 0"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "name": "resposta em array não vira 0"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "name": "resposta sem "
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "name": "modo diferente de count é recusado (a resposta não é a contagem pedida)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "name": "público realmente vazio continua devolvendo 0"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "name": "contagem válida continua passando (sem "
    },
    {
     "file": "src/hooks/integrations/__tests__/useTalkXSegments.dia-calendario.test.ts",
@@ -332774,6 +332832,16 @@
     "respeita o "
    ]
   },
+  "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx": {
+   "path": "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+   "lines": 124,
+   "is_test": true,
+   "tests": [
+    "useWarRoomAlerts — horário de silêncio no aviso de desktop",
+    "não mostra pop-up de desktop durante o horário de silêncio",
+    "mostra pop-up de desktop fora do horário de silêncio"
+   ]
+  },
   "src/hooks/__tests__/useWarRoomAlerts.test.tsx": {
    "path": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
    "lines": 447,
@@ -348509,7 +348577,7 @@
   },
   "src/hooks/integrations/useTalkXSegments.ts": {
    "path": "src/hooks/integrations/useTalkXSegments.ts",
-   "lines": 866,
+   "lines": 890,
    "exports": [
     "type RuleField",
     "type RuleOp",
@@ -348560,14 +348628,17 @@
    "errors": [
     "${falhas} de ${segments.length} segmento(s) não recalculado(s)",
     "Campo ${rule.field} requer pré-resolução via p_contact_ids",
+    "Contagem inválida (eligible) na resposta da audiência.",
     "Erro ao atualizar segmento: ${e.message}",
     "Erro ao excluir: ${e.message}",
     "Erro ao salvar segmento: ${e.message}",
     "Grupo de segmento inválido",
     "Informe a tag para aplicar em massa.",
+    "Modo inválido na resposta da consulta de audiência.",
     "Perfil ainda não carregado",
     "Recontagem incompleta: ${e.message}",
     "Regra de segmento inválida: ${rule.field}",
+    "Resposta inválida da consulta de audiência.",
     "Selecione ao menos um segmento."
    ],
    "enums": [
@@ -348666,6 +348737,11 @@
     "useTalkXSegments"
    ],
    "calc_fns": [
+    {
+     "name": "eligibleFromRpc",
+     "params": "value: unknown",
+     "body": "if (!value || typeof value !== 'object' || Array.isArray(value)) { throw new Error('Resposta inválida da consulta de audiência.'); } const raw = value as Record<string, unknown>; if (raw.mode !== undefined && raw.mode !== 'count') { throw new Error('Modo inválido na resposta da consulta de audiência.'); } // `typeof === 'number'` antes do inteiro: sem isso, `Number(null)`, // `Number('')`, `Number(false)` e `Number([])` são todos 0, e um `eligible` // nulo — o caso provável num jsonb — voltaria …"
+    },
     {
      "name": "valorDoDominio",
      "params": "valor: string | null, dominio: readonly string[]",
@@ -350315,6 +350391,24 @@
     "divide o lote acima do teto em vez de abortar tudo, e soma os resultados",
     "segmento sem linha na resposta do servidor nunca vira sucesso",
     "falha de transporte de uma chamada vira falha item a item e não descarta as outras chamadas"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts": {
+   "path": "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+   "lines": 86,
+   "is_test": true,
+   "rule_comments": [
+    "Os quatro valores abaixo são o ponto cego de uma validação feita com"
+   ],
+   "doc": "Defeito: `countAudience` aceitava qualquer resposta da RPC de audiência e tratava o que não entendia como público ZERO (`Number(undefined ?? 0)`). Esse zero ia para a tela e era salvo no segmento, sem o operador ter como saber se o público é realmente vazio ou se a consulta falhou. Agora a resposta …",
+   "tests": [
+    "countAudience valida a resposta da RPC em vez de assumir público zero",
+    "resposta nula não vira 0",
+    "resposta em array não vira 0",
+    "resposta sem ",
+    "modo diferente de count é recusado (a resposta não é a contagem pedida)",
+    "público realmente vazio continua devolvendo 0",
+    "contagem válida continua passando (sem "
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXSegments.dia-calendario.test.ts": {
@@ -401630,10 +401724,22 @@
   }
  },
  "git": {
-  "sha": "0d20e66d0f73b5d33c461bcf5fa8c2d9df9da1e6",
+  "sha": "a9ce62a7a9b591fdb1eb67d909f2a5f5b0c36bf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a9ce62a",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Público \"zero\" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)",
+    "files": [
+     "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+     "src/hooks/business/useWarRoomAlerts.ts",
+     "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+     "src/hooks/integrations/useTalkXSegments.ts"
+    ]
+   },
    {
     "sha": "0d20e66",
     "date": "2026-11-17",
@@ -402043,19 +402149,6 @@
      ".github/workflows/types-sync.yml",
      "scripts/ci/types-sync-workflow.unit.mjs"
     ]
-   },
-   {
-    "sha": "1547f03",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "scripts/db-audit/commit-copilot-tick.test.sh",
-     "scripts/db-audit/copilot-rls-supervisor.test.sh",
-     "supabase/migrations/20261115030000_commit_copilot_tick.sql",
-     "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -402112,6 +402205,22 @@
     2
    ],
    [
+    "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/business/useWarRoomAlerts.ts",
+    1
+   ],
+   [
+    "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    1
+   ],
+   [
+    "src/hooks/integrations/useTalkXSegments.ts",
+    1
+   ],
+   [
     "src/components/queues/QueueAlertsDisplay.tsx",
     1
    ],
@@ -402121,22 +402230,6 @@
    ],
    [
     "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
-    1
-   ],
-   [
-    "src/components/queues/__tests__/QueuesView.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
     1
    ]
   ]
