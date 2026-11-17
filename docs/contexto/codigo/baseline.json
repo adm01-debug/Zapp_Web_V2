@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9ce62a7a9b591fdb1eb67d909f2a5f5b0c36bf6",
+  "commit": "ea7033e64e0a94fa43fe5c5835006fa2ad952c98",
   "branch": "main",
-  "data_commit": "2026-11-17T05:46:00Z",
+  "data_commit": "2026-11-17T07:06:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ea7033e",
+    "data": "2026-11-17",
+    "assunto": "Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)"
+   },
    {
     "sha": "a9ce62a",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "051530b",
     "data": "2026-11-16",
     "assunto": "feat(talkx): importação de templates e ações em massa na visão geral (#3175)"
-   },
-   {
-    "sha": "3ac7e13",
-    "data": "2026-11-16",
-    "assunto": "test(resgate): cinco suites de outras branches que nunca entraram na main (#3176)"
    }
   ],
-  "arquivos_mudados_7d": 2946,
+  "arquivos_mudados_7d": 2954,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/message-delivery/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10753,
+  "arquivos_total": 10761,
   "arquivos_codigo": 5008,
   "linhas_codigo": 927333,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2746,
   "workflows": 21,
   "scripts": 440,
-  "docs_md": 1840
+  "docs_md": 1847
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a9ce62a7a9b591fdb1eb67d909f2a5f5b0c36bf6",
+  "sha": "ea7033e64e0a94fa43fe5c5835006fa2ad952c98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 05:47 UTC",
-  "files_total": 10595,
+  "generated_at": "2026-11-17 07:15 UTC",
+  "files_total": 10603,
   "code_files": 6349,
   "code_lines": 1104241
  },
@@ -401724,10 +401724,26 @@
   }
  },
  "git": {
-  "sha": "a9ce62a7a9b591fdb1eb67d909f2a5f5b0c36bf6",
+  "sha": "ea7033e64e0a94fa43fe5c5835006fa2ad952c98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ea7033e",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)",
+    "files": [
+     "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
+     "analise-prs/fechamento-261117-por-branch.tsv",
+     "analise-prs/vereditos-96-caminhos/lote-1.md",
+     "analise-prs/vereditos-96-caminhos/lote-2.md",
+     "analise-prs/vereditos-96-caminhos/lote-3.md",
+     "analise-prs/vereditos-96-caminhos/lote-4.md",
+     "analise-prs/vereditos-96-caminhos/lote-5.md",
+     "analise-prs/vereditos-96-caminhos/lote-6.md"
+    ]
+   },
    {
     "sha": "a9ce62a",
     "date": "2026-11-17",
@@ -402139,16 +402155,6 @@
     "files": [
      "playwright.config.ts"
     ]
-   },
-   {
-    "sha": "c64b473",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)",
-    "files": [
-     ".github/workflows/types-sync.yml",
-     "scripts/ci/types-sync-workflow.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -402205,31 +402211,31 @@
     2
    ],
    [
-    "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
+    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
     1
    ],
    [
-    "src/hooks/business/useWarRoomAlerts.ts",
+    "analise-prs/fechamento-261117-por-branch.tsv",
     1
    ],
    [
-    "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
+    "analise-prs/vereditos-96-caminhos/lote-1.md",
     1
    ],
    [
-    "src/hooks/integrations/useTalkXSegments.ts",
+    "analise-prs/vereditos-96-caminhos/lote-2.md",
     1
    ],
    [
-    "src/components/queues/QueueAlertsDisplay.tsx",
+    "analise-prs/vereditos-96-caminhos/lote-3.md",
     1
    ],
    [
-    "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+    "analise-prs/vereditos-96-caminhos/lote-4.md",
     1
    ],
    [
-    "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
+    "analise-prs/vereditos-96-caminhos/lote-5.md",
     1
    ]
   ]

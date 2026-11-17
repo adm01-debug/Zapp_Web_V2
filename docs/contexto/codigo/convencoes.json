@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)",
    "Público \"zero\" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)",
    "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)",
    "Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível na lixeira) (#3204)",
-   "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico decorativo (#3209)",
-   "Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)"
+   "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico decorativo (#3209)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
