@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a56d9cb70f258847d76474274917e6fc66bef912",
+  "sha": "0d20e66d0f73b5d33c461bcf5fa8c2d9df9da1e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 05:04 UTC",
-  "files_total": 10592,
-  "code_files": 6346,
-  "code_lines": 1103921
+  "generated_at": "2026-11-17 05:37 UTC",
+  "files_total": 10593,
+  "code_files": 6347,
+  "code_lines": 1104007
  },
  "version": "1.3.2",
- "facts_hash": "2e89edafe75ec9eb",
+ "facts_hash": "92f0490dcbec43f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2428,
+   ".tsx": 2429,
    ".ts": 1972,
    ".sql": 1367,
    ".mjs": 452,
@@ -66635,7 +66635,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2266,
+  "components_count": 2267,
   "hooks": [
    {
     "name": "useContacts",
@@ -69839,8 +69839,8 @@
   },
   {
    "module": "src/components",
-   "files": 2266,
-   "lines": 385400,
+   "files": 2267,
+   "lines": 385486,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -161792,6 +161792,26 @@
     "name": "continua aceitando início anterior ao fim"
    },
    {
+    "file": "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+    "name": "QueueAlertsDisplay — nome acessivel do botao de dispensar"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+    "name": "inclui o nome da fila no aria-label"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+    "name": "duas filas no mesmo tipo de alerta geram botoes de nome DISTINTO"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+    "name": "mantem o tipo do alerta no nome, para cada tipo"
+   },
+   {
+    "file": "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+    "name": "sem onDismiss nao renderiza botao nenhum"
+   },
+   {
     "file": "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
     "name": "QueueCard — botões de ação com nome acessível e alvo de toque"
    },
@@ -161813,7 +161833,7 @@
    },
    {
     "file": "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
-    "name": "o botão X anuncia "
+    "name": "o botão X anuncia a fila E o tipo: "
    },
    {
     "file": "src/components/queues/__tests__/QueueGoalsDialog.salvarMetas.test.tsx",
@@ -161889,7 +161909,7 @@
    },
    {
     "file": "src/components/queues/__tests__/QueuesView.test.tsx",
-    "name": "mantem a ordem de cabecalhos (h1->h2->h3) e da nome ao botao de dispensar por tipo"
+    "name": "mantem a ordem de cabecalhos (h1->h2->h3) e da nome ao botao de dispensar por fila e tipo"
    },
    {
     "file": "src/components/queues/__tests__/SLADashboard.redundancia.test.tsx",
@@ -313436,6 +313456,18 @@
     "continua aceitando início anterior ao fim"
    ]
   },
+  "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx": {
+   "path": "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "QueueAlertsDisplay — nome acessivel do botao de dispensar",
+    "inclui o nome da fila no aria-label",
+    "duas filas no mesmo tipo de alerta geram botoes de nome DISTINTO",
+    "mantem o tipo do alerta no nome, para cada tipo",
+    "sem onDismiss nao renderiza botao nenhum"
+   ]
+  },
   "src/components/queues/__tests__/QueueCard.a11y.test.tsx": {
    "path": "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
    "lines": 153,
@@ -313460,7 +313492,7 @@
     "o botão de remover anuncia o atendente e fica visível no toque e por foco",
     "a área de toque ampliada tem 44 px de altura e não invade o avatar vizinho",
     "QueueAlertsDisplay — nome do botão de dispensar (já integrado)",
-    "o botão X anuncia "
+    "o botão X anuncia a fila E o tipo: "
    ]
   },
   "src/components/queues/__tests__/QueueGoalsDialog.salvarMetas.test.tsx": {
@@ -313527,7 +313559,7 @@
   },
   "src/components/queues/__tests__/QueuesView.test.tsx": {
    "path": "src/components/queues/__tests__/QueuesView.test.tsx",
-   "lines": 187,
+   "lines": 197,
    "is_test": true,
    "rule_comments": [
     "limite e nao dispara para a fila zerada.",
@@ -313536,7 +313568,7 @@
    "tests": [
     "QueuesView — alertas de fila usam a contagem real de espera (R2-QUE-002)",
     "dispara o alerta de espera para a fila acima do limite e ignora a fila zerada",
-    "mantem a ordem de cabecalhos (h1->h2->h3) e da nome ao botao de dispensar por tipo"
+    "mantem a ordem de cabecalhos (h1->h2->h3) e da nome ao botao de dispensar por fila e tipo"
    ]
   },
   "src/components/queues/__tests__/SLADashboard.redundancia.test.tsx": {
@@ -401598,10 +401630,22 @@
   }
  },
  "git": {
-  "sha": "a56d9cb70f258847d76474274917e6fc66bef912",
+  "sha": "0d20e66d0f73b5d33c461bcf5fa8c2d9df9da1e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0d20e66",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)",
+    "files": [
+     "src/components/queues/QueueAlertsDisplay.tsx",
+     "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+     "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
+     "src/components/queues/__tests__/QueuesView.test.tsx"
+    ]
+   },
    {
     "sha": "a56d9cb",
     "date": "2026-11-17",
@@ -402012,15 +402056,6 @@
      "supabase/migrations/20261115030000_commit_copilot_tick.sql",
      "supabase/migrations/20261115040000_copilot_rls_supervisor.sql"
     ]
-   },
-   {
-    "sha": "5a814ce",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)",
-    "files": [
-     "analise-prs/INVENTARIO-RESGATE-261116.md"
-    ]
    }
   ],
   "hot_files": [
@@ -402077,6 +402112,22 @@
     2
    ],
    [
+    "src/components/queues/QueueAlertsDisplay.tsx",
+    1
+   ],
+   [
+    "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
+    1
+   ],
+   [
+    "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
+    1
+   ],
+   [
+    "src/components/queues/__tests__/QueuesView.test.tsx",
+    1
+   ],
+   [
     "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
     1
    ],
@@ -402086,22 +402137,6 @@
    ],
    [
     "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/table.tsx",
-    1
-   ],
-   [
-    "src/components/ui/visually-hidden.tsx",
-    1
-   ],
-   [
-    "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
-    1
-   ],
-   [
-    "src/hooks/ui/useCustomShortcuts.ts",
     1
    ]
   ]

@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2048)",
+   "co-localizado (__tests__) (2049)",
    "outro (237)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)",
    "Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível na lixeira) (#3204)",
    "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico decorativo (#3209)",
    "Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)",
-   "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta troca de tipo (#3205)",
-   "Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)"
+   "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta troca de tipo (#3205)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

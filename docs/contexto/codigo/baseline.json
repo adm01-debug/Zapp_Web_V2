@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a56d9cb70f258847d76474274917e6fc66bef912",
+  "commit": "0d20e66d0f73b5d33c461bcf5fa8c2d9df9da1e6",
   "branch": "main",
-  "data_commit": "2026-11-17T05:03:20Z",
+  "data_commit": "2026-11-17T05:36:40Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d20e66",
+    "data": "2026-11-17",
+    "assunto": "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)"
+   },
    {
     "sha": "a56d9cb",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "67b0d59",
     "data": "2026-11-16",
     "assunto": "docs(resgate): veredito por branch das 293 branches remotas (#3178)"
-   },
-   {
-    "sha": "9bc6501",
-    "data": "2026-11-16",
-    "assunto": "docs(auditoria): resgata a auditoria Supabase de 22/10 da branch que nunca entrou (#3183)"
    }
   ],
-  "arquivos_mudados_7d": 2939,
+  "arquivos_mudados_7d": 2943,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -250,10 +250,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/e2e-isolated/run.mjs",
     "mudancas": 8
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "scripts/ci/e2e-isolated-runtime.unit.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/ci/vercel-env-cleanup.mjs",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10750,
-  "arquivos_codigo": 5005,
-  "linhas_codigo": 927013,
+  "arquivos_total": 10751,
+  "arquivos_codigo": 5006,
+  "linhas_codigo": 927099,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2743,
+  "testes": 2744,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1840
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2266,
-   "linhas": 385400
+   "arquivos": 2267,
+   "linhas": 385486
   },
   "src/config": {
    "arquivos": 3,
