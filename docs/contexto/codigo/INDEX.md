@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fd5a4609e3246f1ed7715833162b73fbb230032` (2026-11-17T11:09:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c384cce4bf58ebfcfec0beadf393d0528d43adf2` (2026-11-17T12:23:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 10767 |
 | arquivos_codigo | 5010 |
-| linhas_codigo | 927633 |
+| linhas_codigo | 927650 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -394,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66764 nós · 131607 arestas · 4874 comunidades · grafo do commit `3fd5a460`
-- comunidades maiores: lucide-react (974), TalkXSuppression.tsx (941), vitest (921), react (909), utils.ts (759), cn (514), @tanstack/react-query (500), DashboardView.tsx (471), ref_node_assert (458), getAvatarColor (450), ref_node_fs (410), e2e-isolated-runtime.unit.mjs (409)
+- 66765 nós · 131608 arestas · 4914 comunidades · grafo do commit `c384cce4`
+- comunidades maiores: TalkXSuppression.tsx (1046), react (928), lucide-react (925), vitest (873), button.tsx (804), DashboardView.tsx (515), ref_node_fs (460), cn (444), WorkItemSheet.tsx (401), useAuth (370), getAvatarColor (354), validation.ts (315)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `c384cce` Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)
 - 2026-11-17 `3fd5a46` O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)
 - 2026-11-17 `748b571` A documentação dos workflows some com itens sem avisar — resgate do parser (#3220)
 - 2026-11-17 `c4b0834` Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `a56d9cb` Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível n
 - 2026-11-17 `c2c4219` Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico deco
 - 2026-11-17 `770d19c` Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)
-- 2026-11-17 `c3c275a` Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta t
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

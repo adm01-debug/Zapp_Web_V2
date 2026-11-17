@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3fd5a4609e3246f1ed7715833162b73fbb230032",
+  "commit": "c384cce4bf58ebfcfec0beadf393d0528d43adf2",
   "branch": "main",
-  "data_commit": "2026-11-17T11:09:32Z",
+  "data_commit": "2026-11-17T12:23:20Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c384cce",
+    "data": "2026-11-17",
+    "assunto": "Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)"
+   },
    {
     "sha": "3fd5a46",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "005ef1c",
     "data": "2026-11-16",
     "assunto": "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)"
-   },
-   {
-    "sha": "ef5faf9",
-    "data": "2026-11-16",
-    "assunto": "Recuperação total: inventário byte a byte das 221 branches, e a colisão de versão de migration no ledger (#3192)"
    }
   ],
-  "arquivos_mudados_7d": 2968,
+  "arquivos_mudados_7d": 2959,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 698
+    "mudancas": 699
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10767,
   "arquivos_codigo": 5010,
-  "linhas_codigo": 927633,
+  "linhas_codigo": 927650,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 2267,
-   "linhas": 385543
+   "linhas": 385547
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 1016,
-   "linhas": 165534
+   "linhas": 165547
   },
   "src/i18n": {
    "arquivos": 2,

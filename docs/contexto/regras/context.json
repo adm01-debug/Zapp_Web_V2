@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3fd5a4609e3246f1ed7715833162b73fbb230032",
+  "sha": "c384cce4bf58ebfcfec0beadf393d0528d43adf2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 11:11 UTC",
+  "generated_at": "2026-11-17 12:24 UTC",
   "files_total": 10609,
   "code_files": 6351,
-  "code_lines": 1104541
+  "code_lines": 1104558
  },
  "version": "1.3.2",
- "facts_hash": "a82ada8eb059fb83",
+ "facts_hash": "f891083b347ca707",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69840,7 +69840,7 @@
   {
    "module": "src/components",
    "files": 2267,
-   "lines": 385543,
+   "lines": 385547,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -70188,7 +70188,7 @@
   {
    "module": "src/hooks",
    "files": 1016,
-   "lines": 165534,
+   "lines": 165547,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -93418,7 +93418,7 @@
    },
    {
     "file": "src/hooks/copilot/useRadarPanel.ts",
-    "text": "Trocar de conversa zera o historico: insight da conversa A nao pode aparecer na B."
+    "text": "Insight da conversa A nao pode aparecer na B em nenhum frame."
    },
    {
     "file": "src/hooks/copilot/useSmartTemplates.ts",
@@ -305817,7 +305817,7 @@
   },
   "src/components/inbox/copilot/RadarLive.tsx": {
    "path": "src/components/inbox/copilot/RadarLive.tsx",
-   "lines": 114,
+   "lines": 118,
    "exports": [
     "interface RadarLiveProps",
     "function RadarLive"
@@ -341524,7 +341524,7 @@
   },
   "src/hooks/copilot/useRadarPanel.ts": {
    "path": "src/hooks/copilot/useRadarPanel.ts",
-   "lines": 184,
+   "lines": 197,
    "exports": [
     "type RadarMode",
     "interface RadarInsight",
@@ -341545,7 +341545,7 @@
    ],
    "rule_comments": [
     "Relógio do \"não perturbe\" por tempo: atualizado no clique e quando o prazo vence.",
-    "Trocar de conversa zera o historico: insight da conversa A nao pode aparecer na B."
+    "Insight da conversa A nao pode aparecer na B em nenhum frame."
    ],
    "doc": "CV-051–058 — Estado do painel RADAR flutuante. Gerencia modo de exibição, collapsed, DND, posição e cards recolhíveis. Persiste por vendedor em localStorage.",
    "hooks": [
@@ -401881,10 +401881,20 @@
   }
  },
  "git": {
-  "sha": "3fd5a4609e3246f1ed7715833162b73fbb230032",
+  "sha": "c384cce4bf58ebfcfec0beadf393d0528d43adf2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c384cce",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)",
+    "files": [
+     "src/components/inbox/copilot/RadarLive.tsx",
+     "src/hooks/copilot/useRadarPanel.ts"
+    ]
+   },
    {
     "sha": "3fd5a46",
     "date": "2026-11-17",
@@ -402211,16 +402221,6 @@
     "files": [
      "analise-prs/BRANCHES-FECHADAS-261116.md"
     ]
-   },
-   {
-    "sha": "56513cf",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)",
-    "files": [
-     "scripts/edge-deploy/health-check.mjs",
-     "scripts/edge-deploy/health-check.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -402239,6 +402239,14 @@
    [
     "scripts/recuperacao-branches/01-gate-blob.sh",
     3
+   ],
+   [
+    "src/components/inbox/copilot/RadarLive.tsx",
+    2
+   ],
+   [
+    "src/hooks/copilot/useRadarPanel.ts",
+    2
    ],
    [
     "analise-prs/vereditos-96-caminhos/lote-6.md",
@@ -402261,15 +402269,7 @@
     2
    ],
    [
-    "src/components/inbox/copilot/RadarLive.tsx",
-    1
-   ],
-   [
     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
-    1
-   ],
-   [
-    "src/hooks/copilot/useRadarPanel.ts",
     1
    ],
    [

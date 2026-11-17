@@ -5980,7 +5980,7 @@
    "hooks_exportados": [
     "useRadarPanel"
    ],
-   "linhas": 184,
+   "linhas": 197,
    "dominio": "hooks/copilot",
    "tabelas": [],
    "rpcs": [],
