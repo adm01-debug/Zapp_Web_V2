@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d9dc74c5d17461b7e4c6a3daa05722c10481bfe` (2026-11-17T16:42:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4cc47fdcf5e59b4b3414d9f25f35c7f954ce1134` (2026-11-17T20:10:48Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 11000 |
 | arquivos_codigo | 5019 |
-| linhas_codigo | 929047 |
+| linhas_codigo | 929087 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -395,7 +395,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 68068 nós · 132810 arestas · 5124 comunidades · grafo do commit `6d9dc74c`
+- 68068 nós · 132810 arestas · 5124 comunidades · grafo do commit `4cc47fdc`
 - comunidades maiores: cn (1123), lucide-react (998), TalkXSuppression.tsx (943), react (897), vitest (784), ref_node_fs (616), input.tsx (582), useMyWorkItems.ts (525), @tanstack/react-query (508), validation.ts (374), e2e-isolated-runtime.unit.mjs (370), copilot-tick.ts (340)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -405,11 +405,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - ESTADO.md (15)
 - docs/talkx/ESTADOS.md (15)
 - scripts/db-audit/grants-baseline.json (11)
+- .github/workflows/ci.yml (10)
 - .github/workflows/db-guard.yml (10)
 - PENDENCIAS.md (10)
 - src/integrations/supabase/types.ts (10)
 - supabase/schema-manifest.json (10)
-- .github/workflows/ci.yml (9)
 - docs/DB-INVENTORY.md (9)
 - e2e/navegacao-modulos.spec.ts (9)
 - supabase/schema-catalog.json (9)
@@ -519,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `4cc47fd` O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)
 - 2026-11-17 `6d9dc74` Atalho "Pular para navegação" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)
 - 2026-11-17 `b3f1c7a` fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)
 - 2026-11-17 `3e90878` test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)
@@ -533,7 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `c55e98c` fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)
 - 2026-11-17 `e06ab35` fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)
 - 2026-11-17 `f9a11a5` A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)
-- 2026-11-17 `2b3738d` CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

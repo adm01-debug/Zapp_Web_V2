@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d9dc74c5d17461b7e4c6a3daa05722c10481bfe",
+  "commit": "4cc47fdcf5e59b4b3414d9f25f35c7f954ce1134",
   "branch": "main",
-  "data_commit": "2026-11-17T16:42:59-03:00",
+  "data_commit": "2026-11-17T20:10:48Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4cc47fd",
+    "data": "2026-11-17",
+    "assunto": "O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)"
+   },
    {
     "sha": "6d9dc74",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "18710af",
     "data": "2026-11-17",
     "assunto": "Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)"
-   },
-   {
-    "sha": "ea7033e",
-    "data": "2026-11-17",
-    "assunto": "Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)"
    }
   ],
-  "arquivos_mudados_7d": 3169,
+  "arquivos_mudados_7d": 3171,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -214,6 +214,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
    },
@@ -228,10 +232,6 @@
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 11000,
   "arquivos_codigo": 5019,
-  "linhas_codigo": 929047,
+  "linhas_codigo": 929087,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -612,7 +612,7 @@
   },
   "scripts/ci": {
    "arquivos": 223,
-   "linhas": 49044
+   "linhas": 49084
   },
   "scripts/db-audit": {
    "arquivos": 90,

@@ -866,9 +866,9 @@
   {
    "arquivo": "scripts/ci/ci-e2e-projects.unit.mjs",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 225,
    "testa": [],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "scripts/ci/ci-gate.unit.mjs",
@@ -1450,7 +1450,7 @@
   {
    "arquivo": "scripts/ci/e2e-tarefas-project.unit.mjs",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 63,
    "testa": [
     "scripts/ci/workflow-test-support.mjs"
    ],
