@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 128
+   "importado_por": 129
   },
   {
    "arquivo": "src/types/chat.ts",

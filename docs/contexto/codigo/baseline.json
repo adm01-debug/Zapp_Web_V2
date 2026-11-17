@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e06ab357311e1caeecf17715715f2a3d5d766816",
+  "commit": "c55e98cfe4eb17aa6ef0b3e4150094dbe6b8fafb",
   "branch": "main",
-  "data_commit": "2026-11-17T11:20:41-03:00",
+  "data_commit": "2026-11-17T11:39:27-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c55e98c",
+    "data": "2026-11-17",
+    "assunto": "fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)"
+   },
    {
     "sha": "e06ab35",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "6dd7d2f",
     "data": "2026-11-17",
     "assunto": "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)"
-   },
-   {
-    "sha": "db59ce1",
-    "data": "2026-11-17",
-    "assunto": "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)"
    }
   ],
-  "arquivos_mudados_7d": 2958,
+  "arquivos_mudados_7d": 2960,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 243
+    "mudancas": 245
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10768,
-  "arquivos_codigo": 5011,
-  "linhas_codigo": 927929,
+  "arquivos_total": 10769,
+  "arquivos_codigo": 5012,
+  "linhas_codigo": 928098,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2749,
+  "testes": 2750,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1851
@@ -783,8 +783,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 421,
-   "linhas": 126758
+   "arquivos": 422,
+   "linhas": 126927
   },
   "tailwind.config.ts": {
    "arquivos": 1,

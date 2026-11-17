@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e06ab357311e1caeecf17715715f2a3d5d766816",
+  "sha": "c55e98cfe4eb17aa6ef0b3e4150094dbe6b8fafb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 14:26 UTC",
-  "files_total": 10610,
-  "code_files": 6352,
-  "code_lines": 1104837
+  "generated_at": "2026-11-17 14:41 UTC",
+  "files_total": 10611,
+  "code_files": 6353,
+  "code_lines": 1105006
  },
  "version": "1.3.2",
- "facts_hash": "5a751d9dc4aff9f9",
+ "facts_hash": "f789629f0ab72d85",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,7 +318,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 2431,
-   ".ts": 1974,
+   ".ts": 1975,
    ".sql": 1367,
    ".mjs": 453,
    ".py": 125,
@@ -71235,8 +71235,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 421,
-   "lines": 126758,
+   "files": 422,
+   "lines": 126927,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -88607,10 +88607,6 @@
    {
     "file": "supabase/functions/_shared/gmail-helpers.ts",
     "msg": "Failed to update local thread ${threadId}"
-   },
-   {
-    "file": "supabase/functions/_shared/gmail-helpers.ts",
-    "msg": "Gmail API error (${response.status}): ${await response.text()}"
    },
    {
     "file": "supabase/functions/_shared/gmail-helpers.ts",
@@ -208886,6 +208882,26 @@
    {
     "file": "supabase/functions/_shared/__tests__/gmail-history-cas-db.test.ts",
     "name": "resetGmailHistoryCursor: 404 atrasado não sobrescreve cursor movido por outro fluxo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+    "name": "isGmailMessageGone separa 404 de falha recuperavel"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+    "name": "mensagem apagada (404) nao entra em failed: o cursor pode avancar"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+    "name": "falha recuperavel (500) continua em failed: o cursor fica parado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+    "name": "429 tambem fica em failed, e nao como ausente"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+    "name": "so mensagens apagadas: nada falhou, nada sincronizou, cursor livre"
    },
    {
     "file": "supabase/functions/_shared/__tests__/gmail-mime.test.ts",
@@ -375281,7 +375297,7 @@
   },
   "supabase/functions/_shared/gmail-helpers.ts": {
    "path": "supabase/functions/_shared/gmail-helpers.ts",
-   "lines": 533,
+   "lines": 561,
    "exports": [
     "interface GmailMessagePart",
     "interface GmailMessage",
@@ -375307,6 +375323,8 @@
     "function getTokens",
     "function storeTokens",
     "function ensureValidToken",
+    "class GmailHttpError",
+    "function isGmailMessageGone",
     "function gmailFetch",
     "function syncLabels",
     "function reconcileEmailThreads",
@@ -375449,7 +375467,6 @@
     "Failed to reset Gmail history cursor",
     "Failed to retrieve tokens",
     "Failed to update local thread ${threadId}",
-    "Gmail API error (${response.status}): ${await response.text()}",
     "Gmail account address unavailable during sync",
     "Gmail messages sync exceeded the safe pagination limit",
     "Gmail messages sync received a repeated page token",
@@ -377992,6 +378009,19 @@
     "resetGmailHistoryCursor: 404 atrasado não sobrescreve cursor movido por outro fluxo"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+   "lines": 126,
+   "is_test": true,
+   "doc": "Revisao do Devin e do Codex na PR #3215: uma mensagem apagada entre o history e a leitura devolve 404, e tratar isso como falha PRENDE o cursor para sempre -- nem o webhook nem o cron de 1 minuto veem os e-mails seguintes enquanto o history continuar valido. Aqui esta a separacao: 404 e ausencia DEF …",
+   "tests": [
+    "isGmailMessageGone separa 404 de falha recuperavel",
+    "mensagem apagada (404) nao entra em failed: o cursor pode avancar",
+    "falha recuperavel (500) continua em failed: o cursor fica parado",
+    "429 tambem fica em failed, e nao como ausente",
+    "so mensagens apagadas: nada falhou, nada sincronizou, cursor livre"
+   ]
   },
   "supabase/functions/_shared/__tests__/gmail-mime.test.ts": {
    "path": "supabase/functions/_shared/__tests__/gmail-mime.test.ts",
@@ -385770,7 +385800,7 @@
   },
   "supabase/functions/gmail-webhook/index.ts": {
    "path": "supabase/functions/gmail-webhook/index.ts",
-   "lines": 376,
+   "lines": 391,
    "exports": [
     "function handleGmailWebhook"
    ],
@@ -401983,10 +402013,22 @@
   }
  },
  "git": {
-  "sha": "e06ab357311e1caeecf17715715f2a3d5d766816",
+  "sha": "c55e98cfe4eb17aa6ef0b3e4150094dbe6b8fafb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c55e98c",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+     "supabase/functions/_shared/gmail-helpers.ts",
+     "supabase/functions/gmail-webhook/index.ts"
+    ]
+   },
    {
     "sha": "e06ab35",
     "date": "2026-11-17",
@@ -402319,28 +402361,19 @@
      "scripts/recuperacao-branches/02-contencao-linha.py",
      "scripts/recuperacao-branches/README.md"
     ]
-   },
-   {
-    "sha": "d5803db",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)",
-    "files": [
-     "analise-prs/VEREDITOS-RECUPERACAO-261116.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    4
+   ],
    [
     "src/components/inbox/copilot/RadarLive.tsx",
     3
    ],
    [
     "src/hooks/copilot/useRadarPanel.ts",
-    3
-   ],
-   [
-    "supabase/deployment-manifest.json",
     3
    ],
    [
@@ -402354,6 +402387,10 @@
    [
     "scripts/recuperacao-branches/01-gate-blob.sh",
     3
+   ],
+   [
+    "supabase/functions/gmail-webhook/index.ts",
+    2
    ],
    [
     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
@@ -402380,6 +402417,14 @@
     2
    ],
    [
+    "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/gmail-helpers.ts",
+    1
+   ],
+   [
     "src/components/inbox/copilot/RadarPanel.tsx",
     1
    ],
@@ -402397,18 +402442,6 @@
    ],
    [
     "src/components/inbox/AISuggestions.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/copilot/useDataMasking.ts",
-    1
-   ],
-   [
-    "scripts/ci/render-workflow-docs.mjs",
     1
    ]
   ]

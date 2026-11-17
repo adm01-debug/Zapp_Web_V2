@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2053)",
+   "co-localizado (__tests__) (2054)",
    "outro (238)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)",
    "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)",
    "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)",
    "CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)",
-   "Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)",
-   "O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)"
+   "Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2749,
+ "total": 2750,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2455
+  "unit": 2456
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2053
+   "arquivos": 2054
   },
   {
    "padrao": "outro",
@@ -22512,6 +22512,16 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/gmail-mensagem-apagada.test.ts",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "supabase/functions/_shared/gmail-helpers.ts",
+    "supabase/functions/_shared/validation.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/gmail-mime.test.ts",
    "tipo": "unit",
    "linhas": 42,
@@ -26587,7 +26597,7 @@
   "supabase/functions/_shared/evolution-webhook-handlers.ts": 11,
   "supabase/functions/_shared/evolution-webhook-messages.ts": 10,
   "supabase/functions/_shared/evolution-webhook-msg-handlers.ts": 7,
-  "supabase/functions/_shared/gmail-helpers.ts": 5,
+  "supabase/functions/_shared/gmail-helpers.ts": 6,
   "supabase/functions/_shared/gmail-mime.ts": 1,
   "supabase/functions/_shared/hmac-validation.ts": 3,
   "supabase/functions/_shared/instance-pause-actions.ts": 1,
@@ -26620,7 +26630,7 @@
   "supabase/functions/_shared/talkx-resume-policy.ts": 2,
   "supabase/functions/_shared/talkx-tracking-token.ts": 1,
   "supabase/functions/_shared/talkx-window.ts": 2,
-  "supabase/functions/_shared/validation.ts": 21,
+  "supabase/functions/_shared/validation.ts": 22,
   "supabase/functions/_shared/voice-copilot-authz.ts": 1,
   "supabase/functions/_shared/webhook-signature.ts": 2,
   "supabase/functions/ai-auto-tag/index.ts": 2,
