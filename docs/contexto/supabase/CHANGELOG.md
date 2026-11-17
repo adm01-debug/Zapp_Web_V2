@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-17 00:35 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_20`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_13`
+
 ## 2026-11-16 16:18 UTC
 
 - **colunas** adicionado (10): `public.copilot_retention_aggregates.agg_date`, `public.copilot_retention_aggregates.avg_temperature`, `public.copilot_retention_aggregates.brinde_complete`, `public.copilot_retention_aggregates.created_at`, `public.copilot_retention_aggregates.id`, `public.copilot_retention_aggregates.insights_gen`, `public.copilot_retention_aggregates.profile_id`, `public.copilot_retention_aggregates.sessions_opened`, `public.copilot_retention_aggregates.ticks_processed`, `public.copilot_retention_aggregates.updated_at`

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "005ef1cc87930853d8ee9daecc6e708f99cb7536",
+  "commit": "6e39441d35cfaff0a2fafa677dc2a5619ced64ca",
   "branch": "main",
-  "data_commit": "2026-11-16T23:41:34Z",
+  "data_commit": "2026-11-17T00:14:26Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6e39441",
+    "data": "2026-11-17",
+    "assunto": "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)"
+   },
+   {
+    "sha": "fb29970",
+    "data": "2026-11-16",
+    "assunto": "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)"
+   },
    {
     "sha": "005ef1c",
     "data": "2026-11-16",
@@ -121,19 +131,9 @@
     "sha": "970c615",
     "data": "2026-11-15",
     "assunto": "Recriar o banco pelos arquivos deixa de apagar reação de cliente (#3157)"
-   },
-   {
-    "sha": "725dab4",
-    "data": "2026-11-15",
-    "assunto": "Relatório de campanha: três defeitos que hoje passariam sem ninguém ver (#3156)"
-   },
-   {
-    "sha": "fd2a19f",
-    "data": "2026-11-15",
-    "assunto": "fix(talkx): negacao do banco deixa de virar erro generico com \"tentar de novo\" (#3154)"
    }
   ],
-  "arquivos_mudados_7d": 2944,
+  "arquivos_mudados_7d": 2945,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10732,
+  "arquivos_total": 10734,
   "arquivos_codigo": 4995,
   "linhas_codigo": 925900,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2734,
   "workflows": 21,
   "scripts": 440,
-  "docs_md": 1834
+  "docs_md": 1835
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

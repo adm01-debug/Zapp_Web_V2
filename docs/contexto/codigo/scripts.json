@@ -4584,7 +4584,7 @@
   {
    "arquivo": "scripts/recuperacao-branches/01-gate-blob.sh",
    "descricao": "Gate byte a byte: para cada branch, quais arquivos ela INTRODUZ que nao existem em lugar nenhum da main (nem no mesmo caminho, nem em outro).",
-   "linhas": 74,
+   "linhas": 78,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

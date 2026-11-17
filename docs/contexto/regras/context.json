@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "005ef1cc87930853d8ee9daecc6e708f99cb7536",
+  "sha": "6e39441d35cfaff0a2fafa677dc2a5619ced64ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-16 23:42 UTC",
-  "files_total": 10574,
+  "generated_at": "2026-11-17 00:35 UTC",
+  "files_total": 10576,
   "code_files": 6336,
   "code_lines": 1102808
  },
@@ -401261,10 +401261,30 @@
   }
  },
  "git": {
-  "sha": "005ef1cc87930853d8ee9daecc6e708f99cb7536",
+  "sha": "6e39441d35cfaff0a2fafa677dc2a5619ced64ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6e39441",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)",
+    "files": [
+     "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
+     "analise-prs/recuperacao-261116-parcial-71-fechadas.tsv"
+    ]
+   },
+   {
+    "sha": "fb29970",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)",
+    "files": [
+     "analise-prs/RECUPERACAO-TOTAL-261116.md",
+     "scripts/recuperacao-branches/01-gate-blob.sh"
+    ]
+   },
    {
     "sha": "005ef1c",
     "date": "2026-11-16",
@@ -403300,35 +403320,20 @@
      "analise-prs/resgate-261115/auditoria/prs-incorporada-23.json",
      "analise-prs/resgate-261115/auditoria/prs-obsoleta-13.json"
     ]
-   },
-   {
-    "sha": "5f64633",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(copilot): embute a imagem antes de mandar para o modelo de visao (#3151)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/ai-generate.ts",
-     "supabase/functions/ai-multimodal-analysis/index.test.ts",
-     "supabase/functions/ai-multimodal-analysis/index.ts",
-     "tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts"
-    ]
-   },
-   {
-    "sha": "e075251",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "fix(db-audit): confina o -f do contrato de runtime dentro do repo (#3150)",
-    "files": [
-     "scripts/ci/db-migrate-contratos.unit.mjs",
-     "scripts/db-audit/run-runtime-contract.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/talkx/ESTADOS.md",
     3
+   ],
+   [
+    "analise-prs/RECUPERACAO-TOTAL-261116.md",
+    2
+   ],
+   [
+    "scripts/recuperacao-branches/01-gate-blob.sh",
+    2
    ],
    [
     "analise-prs/BRANCHES-FECHADAS-261116.md",
@@ -403359,8 +403364,12 @@
     2
    ],
    [
-    "supabase/deployment-manifest.json",
-    2
+    "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
+    1
+   ],
+   [
+    "analise-prs/recuperacao-261116-parcial-71-fechadas.tsv",
+    1
    ],
    [
     "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
@@ -403372,10 +403381,6 @@
    ],
    [
     "analise-prs/RECUPERACAO-261116-DELECOES.md",
-    1
-   ],
-   [
-    "analise-prs/RECUPERACAO-TOTAL-261116.md",
     1
    ],
    [
@@ -403391,19 +403396,11 @@
     1
    ],
    [
-    "scripts/recuperacao-branches/01-gate-blob.sh",
-    1
-   ],
-   [
     "scripts/recuperacao-branches/02-contencao-linha.py",
     1
    ],
    [
     "scripts/recuperacao-branches/README.md",
-    1
-   ],
-   [
-    "analise-prs/VEREDITOS-RECUPERACAO-261116.md",
     1
    ]
   ]

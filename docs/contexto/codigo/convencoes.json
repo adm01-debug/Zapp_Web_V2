@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)",
+   "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)",
    "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)",
    "Recuperação total: inventário byte a byte das 221 branches, e a colisão de versão de migration no ledger (#3192)",
-   "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)",
-   "copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)",
-   "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)"
+   "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
