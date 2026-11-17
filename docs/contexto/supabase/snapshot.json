@@ -50736,8 +50736,13 @@
       {
         "args": "p_session_id uuid, p_state_version integer, p_patch jsonb, p_insights jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/copilot-tick.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
