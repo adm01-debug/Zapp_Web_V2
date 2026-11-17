@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ea7033e64e0a94fa43fe5c5835006fa2ad952c98",
+  "sha": "162bc94dcbdd93763bfd77cf9f2f7fa256d4becc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 07:15 UTC",
+  "generated_at": "2026-11-17 07:33 UTC",
   "files_total": 10603,
   "code_files": 6349,
-  "code_lines": 1104241
+  "code_lines": 1104265
  },
  "version": "1.3.2",
- "facts_hash": "77b3b5f13bcd0dd2",
+ "facts_hash": "d284e001cdc3439c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -69840,7 +69840,7 @@
   {
    "module": "src/components",
    "files": 2267,
-   "lines": 385486,
+   "lines": 385510,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -163124,6 +163124,10 @@
    {
     "file": "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx",
     "name": "não remove nada quando a extensão continua a mesma"
+   },
+   {
+    "file": "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx",
+    "name": "remover a foto invalida team-profiles-rpc e user-profile"
    },
    {
     "file": "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx",
@@ -315262,7 +315266,7 @@
   },
   "src/components/settings/AvatarUpload.tsx": {
    "path": "src/components/settings/AvatarUpload.tsx",
-   "lines": 203,
+   "lines": 210,
    "exports": [
     "function AvatarUpload"
    ],
@@ -315761,13 +315765,13 @@
   },
   "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx": {
    "path": "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx",
-   "lines": 126,
+   "lines": 143,
    "is_test": true,
-   "doc": "C-1 — a foto nova ficava só no perfil local: o cache do react-query que alimenta a lista de membros (`team-profiles-rpc`) e o perfil do usuário (`user-profile`) não era invalidado, então o app inteiro seguia mostrando a foto antiga. O upload troca `<user_id>/avatar.<ext>`; se a extensão muda (jpg -> …",
    "tests": [
     "AvatarUpload — foto nova visível no app inteiro",
     "invalida team-profiles-rpc e user-profile e apaga o formato antigo",
     "não remove nada quando a extensão continua a mesma",
+    "remover a foto invalida team-profiles-rpc e user-profile",
     "se a listagem falha, usa a extensão da URL do perfil como candidata"
    ]
   },
@@ -401724,10 +401728,30 @@
   }
  },
  "git": {
-  "sha": "ea7033e64e0a94fa43fe5c5835006fa2ad952c98",
+  "sha": "162bc94dcbdd93763bfd77cf9f2f7fa256d4becc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "162bc94",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)",
+    "files": [
+     "src/components/settings/AvatarUpload.tsx",
+     "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx"
+    ]
+   },
+   {
+    "sha": "18710af",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)",
+    "files": [
+     "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
+     "analise-prs/vereditos-96-caminhos/lote-6.md"
+    ]
+   },
    {
     "sha": "ea7033e",
     "date": "2026-11-17",
@@ -402137,24 +402161,6 @@
      "docs/_arquivo/auditoria-supabase-261022/testes/s11_rls_matrix.md",
      "docs/_arquivo/auditoria-supabase-261022/testes/s11_rls_matrix_RESULTADO.md"
     ]
-   },
-   {
-    "sha": "106b44f",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)",
-    "files": [
-     "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
-    ]
-   },
-   {
-    "sha": "177bae9",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)",
-    "files": [
-     "playwright.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -402165,6 +402171,14 @@
    [
     "scripts/recuperacao-branches/01-gate-blob.sh",
     3
+   ],
+   [
+    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
+    2
+   ],
+   [
+    "analise-prs/vereditos-96-caminhos/lote-6.md",
+    2
    ],
    [
     "supabase/deployment-manifest.json",
@@ -402211,7 +402225,11 @@
     2
    ],
    [
-    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
+    "src/components/settings/AvatarUpload.tsx",
+    1
+   ],
+   [
+    "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx",
     1
    ],
    [
@@ -402224,18 +402242,6 @@
    ],
    [
     "analise-prs/vereditos-96-caminhos/lote-2.md",
-    1
-   ],
-   [
-    "analise-prs/vereditos-96-caminhos/lote-3.md",
-    1
-   ],
-   [
-    "analise-prs/vereditos-96-caminhos/lote-4.md",
-    1
-   ],
-   [
-    "analise-prs/vereditos-96-caminhos/lote-5.md",
     1
    ]
   ]

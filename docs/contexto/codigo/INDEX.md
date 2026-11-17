@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ea7033e64e0a94fa43fe5c5835006fa2ad952c98` (2026-11-17T07:06:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `162bc94dcbdd93763bfd77cf9f2f7fa256d4becc` (2026-11-17T07:32:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 10761 |
 | arquivos_codigo | 5008 |
-| linhas_codigo | 927333 |
+| linhas_codigo | 927357 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -394,7 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66732 nós · 131564 arestas · 4859 comunidades · grafo do commit `ea7033e6`
+- 66732 nós · 131564 arestas · 4859 comunidades · grafo do commit `162bc94d`
 - comunidades maiores: cn (1014), lucide-react (971), react (919), TalkXSuppression.tsx (879), vitest (726), ref_node_fs (628), @tanstack/react-query (522), DashboardView.tsx (511), ExternalProductManagement.tsx (462), schemas.ts (416), validation.ts (350), e2e-isolated-runtime.unit.mjs (346)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -406,13 +406,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db-audit/grants-baseline.json (12)
 - src/integrations/supabase/types.ts (12)
 - e2e/navegacao-modulos.spec.ts (11)
-- .github/workflows/ci.yml (10)
 - PENDENCIAS.md (10)
 - docs/DB-INVENTORY.md (10)
 - supabase/schema-catalog.json (10)
 - supabase/schema-manifest.json (10)
+- .github/workflows/ci.yml (9)
 - .github/workflows/db-guard.yml (9)
-- scripts/db-audit/migration-evidence.json (9)
+- scripts/db-audit/migration-evidence.json (8)
 - scripts/e2e-isolated/run.mjs (8)
 - scripts/edge-deploy/health-check.mjs (8)
 
@@ -518,6 +518,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `162bc94` Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)
+- 2026-11-17 `18710af` Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)
 - 2026-11-17 `ea7033e` Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)
 - 2026-11-17 `a9ce62a` Público "zero" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)
 - 2026-11-17 `0d20e66` Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)
@@ -531,8 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `deee9f9` Talk X: o botão "Ver status dos serviços" passa a existir de verdade — painel X048 entregue (#3201)
 - 2026-11-17 `6dd7d2f` Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)
 - 2026-11-17 `db59ce1` Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)
-- 2026-11-17 `6e39441` Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)
-- 2026-11-16 `fb29970` Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

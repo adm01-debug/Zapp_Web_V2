@@ -11394,11 +11394,11 @@
   {
    "arquivo": "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx",
    "tipo": "unit",
-   "linhas": 126,
+   "linhas": 143,
    "testa": [
     "src/components/settings/AvatarUpload.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/settings/__tests__/AvatarUpload.test.tsx",

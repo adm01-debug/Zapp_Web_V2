@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea7033e64e0a94fa43fe5c5835006fa2ad952c98",
+  "commit": "162bc94dcbdd93763bfd77cf9f2f7fa256d4becc",
   "branch": "main",
-  "data_commit": "2026-11-17T07:06:56Z",
+  "data_commit": "2026-11-17T07:32:25Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "162bc94",
+    "data": "2026-11-17",
+    "assunto": "Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)"
+   },
+   {
+    "sha": "18710af",
+    "data": "2026-11-17",
+    "assunto": "Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)"
+   },
    {
     "sha": "ea7033e",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "9dd4afa",
     "data": "2026-11-16",
     "assunto": "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)"
-   },
-   {
-    "sha": "f906962",
-    "data": "2026-11-16",
-    "assunto": "Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)"
-   },
-   {
-    "sha": "051530b",
-    "data": "2026-11-16",
-    "assunto": "feat(talkx): importação de templates e ações em massa na visão geral (#3175)"
    }
   ],
-  "arquivos_mudados_7d": 2954,
+  "arquivos_mudados_7d": 2956,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -222,10 +222,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "PENDENCIAS.md",
     "mudancas": 10
    },
@@ -242,12 +238,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/migration-evidence.json",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10761,
   "arquivos_codigo": 5008,
-  "linhas_codigo": 927333,
+  "linhas_codigo": 927357,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 2267,
-   "linhas": 385486
+   "linhas": 385510
   },
   "src/config": {
    "arquivos": 3,

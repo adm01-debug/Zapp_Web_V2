@@ -10432,7 +10432,7 @@
     "AvatarUpload"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 210,
    "dominio": "components/settings",
    "hooks_locais": [
     "useActionFeedback",
