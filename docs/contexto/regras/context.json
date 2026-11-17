@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5b1e3a25b58d18425d07ab93226572508f1d3eb2",
+  "sha": "c3c275a79d3f69bcdb3563072c04548c325dfcb7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 02:15 UTC",
+  "generated_at": "2026-11-17 03:16 UTC",
   "files_total": 10585,
   "code_files": 6339,
   "code_lines": 1103254
@@ -401406,10 +401406,23 @@
   }
  },
  "git": {
-  "sha": "5b1e3a25b58d18425d07ab93226572508f1d3eb2",
+  "sha": "c3c275a79d3f69bcdb3563072c04548c325dfcb7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c3c275a",
+    "date": "2026-11-16",
+    "author": "adm01-debug",
+    "subject": "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta troca de tipo (#3205)",
+    "files": [
+     "analise-prs/RECUPERACAO-TOTAL-261116.md",
+     "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
+     "analise-prs/VEREDITOS-A2-CODIGO-261117.md",
+     "analise-prs/VEREDITOS-BLOCO-C-261117.md",
+     "scripts/recuperacao-branches/01-gate-blob.sh"
+    ]
+   },
    {
     "sha": "5b1e3a2",
     "date": "2026-11-16",
@@ -403439,34 +403452,31 @@
      "analise-prs/resgate-261115/auditoria/ferramentas/line-check.py",
      "analise-prs/resgate-261115/auditoria/ferramentas/serve-shim.ts"
     ]
-   },
-   {
-    "sha": "b7c27b0",
-    "date": "2026-11-15",
-    "author": "adm01-debug",
-    "subject": "Segmentos: oito defeitos da biblioteca, incluindo público estimado que mostrava a base inteira (#3159)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/dashboard/overview/DashboardCard.tsx",
-     "src/components/talkx/TalkXSegments.tsx",
-     "src/components/talkx/__tests__/TalkXSegments.gradeEPainel.test.tsx",
-     "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
-     "src/hooks/integrations/__tests__/useTalkXSegments.estimativaERecontagem.test.tsx",
-     "src/hooks/integrations/useTalkXSegments.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/talkx/ESTADOS.md",
+    "analise-prs/RECUPERACAO-TOTAL-261116.md",
     3
    ],
    [
-    "analise-prs/RECUPERACAO-TOTAL-261116.md",
+    "scripts/recuperacao-branches/01-gate-blob.sh",
+    3
+   ],
+   [
+    "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
     2
    ],
    [
-    "scripts/recuperacao-branches/01-gate-blob.sh",
+    "analise-prs/VEREDITOS-A2-CODIGO-261117.md",
+    2
+   ],
+   [
+    "analise-prs/VEREDITOS-BLOCO-C-261117.md",
+    2
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
     2
    ],
    [
@@ -403510,10 +403520,6 @@
     1
    ],
    [
-    "analise-prs/VEREDITOS-BLOCO-C-261117.md",
-    1
-   ],
-   [
     "analise-prs/VEREDITOS-REMOCOES-DE-LINHA-261117.md",
     1
    ],
@@ -403527,14 +403533,6 @@
    ],
    [
     "src/components/talkx/__tests__/TalkXView.whatsapp-band.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/kit/ServiceStatusSheet.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx",
     1
    ]
   ]

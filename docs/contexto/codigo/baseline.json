@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b1e3a25b58d18425d07ab93226572508f1d3eb2",
+  "commit": "c3c275a79d3f69bcdb3563072c04548c325dfcb7",
   "branch": "main",
-  "data_commit": "2026-11-17T02:14:00Z",
+  "data_commit": "2026-11-17T02:26:29Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c3c275a",
+    "data": "2026-11-17",
+    "assunto": "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta t"
+   },
    {
     "sha": "5b1e3a2",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "c64b473",
     "data": "2026-11-16",
     "assunto": "ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)"
-   },
-   {
-    "sha": "1547f03",
-    "data": "2026-11-16",
-    "assunto": "feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)"
    }
   ],
-  "arquivos_mudados_7d": 2952,
+  "arquivos_mudados_7d": 2931,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "ESTADO.md",

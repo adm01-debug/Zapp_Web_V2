@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b1e3a25b58d18425d07ab93226572508f1d3eb2` (2026-11-17T02:14:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c3c275a79d3f69bcdb3563072c04548c325dfcb7` (2026-11-17T02:26:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -394,13 +394,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66576 nós · 131278 arestas · 4960 comunidades · grafo do commit `5b1e3a25`
-- comunidades maiores: lucide-react (764), vitest (606), utils.ts (591), validation.ts (462), cn (447), ref_node_assert (443), CatalogRail.tsx (438), ref_node_fs (432), useAuth (426), @tanstack/react-query (404), react-router-dom (373), useTalkXSegments.ts (354)
+- 66578 nós · 131282 arestas · 4897 comunidades · grafo do commit `c3c275a7`
+- comunidades maiores: cn (1082), lucide-react (1055), TalkXSuppression.tsx (1029), react (916), vitest (640), ref_node_fs (607), validation.ts (504), @tanstack/react-query (439), e2e-isolated-runtime.unit.mjs (431), ref_https (412), DashboardView.tsx (389), react-router-dom (352)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (28)
+- supabase/deployment-manifest.json (27)
 - ESTADO.md (15)
 - docs/talkx/ESTADOS.md (15)
 - scripts/db-audit/grants-baseline.json (12)
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `c3c275a` Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta t
 - 2026-11-17 `5b1e3a2` Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)
 - 2026-11-17 `420e211` Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)
 - 2026-11-17 `de5c201` A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o st
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-16 `714e2b6` copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)
 - 2026-11-16 `990e664` E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)
 - 2026-11-16 `4df33a3` Recibo das branches: os 4 "trabalhos perdidos" eram falso achado (#3189)
-- 2026-11-16 `56513cf` Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
