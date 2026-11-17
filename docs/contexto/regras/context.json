@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "770d19c274f985fff290c09a7dc93fce939b3c0f",
+  "sha": "c2c421996b66b275a394ad7e0d902fa86e24a8f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 03:47 UTC",
-  "files_total": 10585,
-  "code_files": 6339,
-  "code_lines": 1103332
+  "generated_at": "2026-11-17 04:52 UTC",
+  "files_total": 10589,
+  "code_files": 6343,
+  "code_lines": 1103651
  },
  "version": "1.3.2",
- "facts_hash": "2aa20524c357c30b",
+ "facts_hash": "85caaf6b854a0d5e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2422,
+   ".tsx": 2426,
    ".ts": 1971,
    ".sql": 1367,
    ".mjs": 452,
@@ -66635,7 +66635,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2260,
+  "components_count": 2264,
   "hooks": [
    {
     "name": "useContacts",
@@ -69839,8 +69839,8 @@
   },
   {
    "module": "src/components",
-   "files": 2260,
-   "lines": 384885,
+   "files": 2264,
+   "lines": 385204,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -160280,6 +160280,18 @@
     "name": "mudanca no dado de uma linha re-renderiza so ela"
    },
    {
+    "file": "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
+    "name": "MultiplixMonitor — pausa por instancia pausada (C121)"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
+    "name": "explica em portugues que a instancia foi pausada e que a retomada e automatica"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
+    "name": "mantem o texto generico para um motivo desconhecido"
+   },
+   {
     "file": "src/components/multiplix/__tests__/MultiplixMonitor.recipients.test.tsx",
     "name": "MultiplixMonitor — falha x vazio na lista de destinatarios (R2-MOD-022)"
    },
@@ -165792,6 +165804,18 @@
     "name": "voltar para "
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
+    "name": "TalkXCampaignWizard — acessibilidade do passo "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
+    "name": "anuncia qual origem do público está selecionada"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
+    "name": "liga os campos "
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
     "name": "TalkXCampaignWizard — encaixe no shell (TL-138)"
    },
@@ -170066,6 +170090,14 @@
    {
     "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.ctrlKGlobal.test.tsx",
     "name": "busca global remapeada (Ctrl+P) segue abrindo a paleta com a Ajuda aberta"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx",
+    "name": "Ajuda do Talk X — foco depois do Esc que limpa a busca"
+   },
+   {
+    "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx",
+    "name": "Esc a partir de um resultado limpa a busca e devolve o foco ao campo"
    },
    {
     "file": "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx",
@@ -175302,6 +175334,18 @@
    {
     "file": "src/components/ui/__tests__/sonner-offset-mobile.test.tsx",
     "name": "no desktop o offset continua o padrão do sonner (24px nas laterais e no rodapé)"
+   },
+   {
+    "file": "src/components/ui/__tests__/sparkline.a11y.test.tsx",
+    "name": "Sparkline (acessibilidade)"
+   },
+   {
+    "file": "src/components/ui/__tests__/sparkline.a11y.test.tsx",
+    "name": "marca o svg como decorativo"
+   },
+   {
+    "file": "src/components/ui/__tests__/sparkline.a11y.test.tsx",
+    "name": "no cartão de SLA o gráfico fica oculto e a taxa continua em texto"
    },
    {
     "file": "src/components/ui/__tests__/supabase-connectivity-banner.test.tsx",
@@ -311180,7 +311224,7 @@
   },
   "src/components/multiplix/MultiplixMonitor.tsx": {
    "path": "src/components/multiplix/MultiplixMonitor.tsx",
-   "lines": 610,
+   "lines": 612,
    "exports": [
     "function MultiplixMonitor"
    ],
@@ -311427,6 +311471,17 @@
     "MultiplixMonitor — render isolado por linha (F87)",
     "re-render da tela sem mudar as linhas nao re-renderiza nenhuma linha",
     "mudanca no dado de uma linha re-renderiza so ela"
+   ]
+  },
+  "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx": {
+   "path": "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "doc": "C121 — motivo de pausa `instance_paused` em portugues no monitor. DEFEITO: quando o worker pausava o disparo porque a instancia do WhatsApp estava pausada, ele gravava `pause_reason = 'instance_paused'` (supabase/functions/multiplix-send/index.ts) e o monitor caia no texto generico `Pausado automati …",
+   "tests": [
+    "MultiplixMonitor — pausa por instancia pausada (C121)",
+    "explica em portugues que a instancia foi pausada e que a retomada e automatica",
+    "mantem o texto generico para um motivo desconhecido"
    ]
   },
   "src/components/multiplix/__tests__/MultiplixMonitor.recipients.test.tsx": {
@@ -319514,6 +319569,19 @@
     "voltar para "
    ]
   },
+  "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
+   "lines": 136,
+   "is_test": true,
+   "rule_comments": [
+    "* Estado mínimo para o passo 1 (\"Público\") renderizar. */"
+   ],
+   "tests": [
+    "TalkXCampaignWizard — acessibilidade do passo ",
+    "anuncia qual origem do público está selecionada",
+    "liga os campos "
+   ]
+  },
   "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
    "lines": 280,
@@ -321855,7 +321923,7 @@
   },
   "src/components/talkx/help/TalkXHelpCenter.tsx": {
    "path": "src/components/talkx/help/TalkXHelpCenter.tsx",
-   "lines": 415,
+   "lines": 416,
    "exports": [
     "interface TalkXHelpCenterProps",
     "function TalkXHelpCenter"
@@ -321999,6 +322067,21 @@
     "com a Ajuda montada depois do registry, Ctrl+K foca a busca e NÃO abre a paleta",
     "ao sair da Ajuda, o Ctrl+K volta a abrir a paleta",
     "busca global remapeada (Ctrl+P) segue abrindo a paleta com a Ajuda aberta"
+   ]
+  },
+  "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx": {
+   "path": "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "params": [
+    {
+     "name": "BUSCA_PLACEHOLDER",
+     "value": "'O que você precisa de ajuda hoje?'"
+    }
+   ],
+   "tests": [
+    "Ajuda do Talk X — foco depois do Esc que limpa a busca",
+    "Esc a partir de um resultado limpa a busca e devolve o foco ao campo"
    ]
   },
   "src/components/talkx/help/__tests__/TalkXHelpCenter.test.tsx": {
@@ -328408,6 +328491,17 @@
     "aplica --mobile-offset-bottom em calc() com a área segura e preserva as laterais",
     "não sobrepõe a BottomNavigation (h-[60px] + borda) nem o MobileFAB",
     "no desktop o offset continua o padrão do sonner (24px nas laterais e no rodapé)"
+   ]
+  },
+  "src/components/ui/__tests__/sparkline.a11y.test.tsx": {
+   "path": "src/components/ui/__tests__/sparkline.a11y.test.tsx",
+   "lines": 40,
+   "is_test": true,
+   "doc": "Defeito: o <svg> do mini-gráfico não era marcado como decorativo, então o leitor de tela anunciava um gráfico sem rótulo nos cartões de SLA. O número que o gráfico ilustra já está em texto no cartão, logo o svg é decoração: aria-hidden.",
+   "tests": [
+    "Sparkline (acessibilidade)",
+    "marca o svg como decorativo",
+    "no cartão de SLA o gráfico fica oculto e a taxa continua em texto"
    ]
   },
   "src/components/ui/__tests__/supabase-connectivity-banner.test.tsx": {
@@ -401418,10 +401512,26 @@
   }
  },
  "git": {
-  "sha": "770d19c274f985fff290c09a7dc93fce939b3c0f",
+  "sha": "c2c421996b66b275a394ad7e0d902fa86e24a8f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c2c4219",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico decorativo (#3209)",
+    "files": [
+     "src/components/multiplix/MultiplixMonitor.tsx",
+     "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
+     "src/components/talkx/TalkXCampaignWizard.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
+     "src/components/talkx/help/TalkXHelpCenter.tsx",
+     "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx",
+     "src/components/ui/__tests__/sparkline.a11y.test.tsx",
+     "src/components/ui/sparkline.tsx"
+    ]
+   },
    {
     "sha": "770d19c",
     "date": "2026-11-17",
@@ -401834,15 +401944,6 @@
      "scripts/e2e-isolated/run.mjs",
      "src/components/talkx/__tests__/TalkXView.rascunhoNaoRemonta.test.tsx"
     ]
-   },
-   {
-    "sha": "fb1b4a6",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)",
-    "files": [
-     "tests/contracts/ai-copilot-radar-guards.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -401903,27 +402004,27 @@
     2
    ],
    [
-    "supabase/functions/_shared/__tests__/copilot-tick.test.ts",
+    "src/components/multiplix/MultiplixMonitor.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts",
+    "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
     1
    ],
    [
-    "analise-prs/VEREDITOS-REMOCOES-DE-LINHA-261117.md",
+    "src/components/talkx/TalkXCampaignWizard.tsx",
     1
    ],
    [
-    "analise-prs/recuperacao-261117-fila-bloco-c.tsv",
+    "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
     1
    ],
    [
-    "analise-prs/VEREDITOS-A3-E-DELECOES-261117.md",
+    "src/components/talkx/help/TalkXHelpCenter.tsx",
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXView.whatsapp-band.test.tsx",
+    "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx",
     1
    ]
   ]

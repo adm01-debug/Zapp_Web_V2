@@ -8545,7 +8545,7 @@
     "src/components/multiplix/MultiplixView.tsx",
     "src/hooks/integrations/useMultiplixReplies.ts"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/integrations/useMultiplixReplies.ts",
@@ -8934,7 +8934,7 @@
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/links/TalkXLinksManager.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXLiveChannel.ts",

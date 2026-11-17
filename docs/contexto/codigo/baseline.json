@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "770d19c274f985fff290c09a7dc93fce939b3c0f",
+  "commit": "c2c421996b66b275a394ad7e0d902fa86e24a8f8",
   "branch": "main",
-  "data_commit": "2026-11-17T03:46:09Z",
+  "data_commit": "2026-11-17T04:51:21Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c2c4219",
+    "data": "2026-11-17",
+    "assunto": "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico deco"
+   },
    {
     "sha": "770d19c",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "106b44f",
     "data": "2026-11-16",
     "assunto": "feat(copiloto): agregados diarios de uso do RADAR por atendente (#3179)"
-   },
-   {
-    "sha": "177bae9",
-    "data": "2026-11-16",
-    "assunto": "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)"
    }
   ],
-  "arquivos_mudados_7d": 2929,
+  "arquivos_mudados_7d": 2932,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 352
+    "mudancas": 356
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 123
+    "mudancas": 125
    },
    {
     "pasta": "src/lib/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10743,
-  "arquivos_codigo": 4998,
-  "linhas_codigo": 926424,
+  "arquivos_total": 10747,
+  "arquivos_codigo": 5002,
+  "linhas_codigo": 926743,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2736,
+  "testes": 2740,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1840
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2260,
-   "linhas": 384885
+   "arquivos": 2264,
+   "linhas": 385204
   },
   "src/config": {
    "arquivos": 3,

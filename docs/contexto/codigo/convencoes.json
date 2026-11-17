@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2041)",
+   "co-localizado (__tests__) (2045)",
    "outro (237)",
    "co-localizado (*.test) (195)"
   ],
@@ -64,13 +64,13 @@
   }
  },
  "commits": {
-  "convencao": "conventional commits (observado)",
+  "convencao": "livre",
   "exemplos": [
+   "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico decorativo (#3209)",
    "Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)",
    "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta troca de tipo (#3205)",
    "Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)",
-   "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)",
-   "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o strict=true (#3200)"
+   "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
