@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)",
    "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta troca de tipo (#3205)",
    "Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)",
    "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)",
-   "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o strict=true (#3200)",
-   "Talk X: o botão \"Ver status dos serviços\" passa a existir de verdade — painel X048 entregue (#3201)"
+   "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o strict=true (#3200)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

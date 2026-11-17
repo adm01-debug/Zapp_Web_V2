@@ -10078,7 +10078,6 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "_shared",
     "copilot-live"
    ],
    "triggers": [],
@@ -32006,6 +32005,11 @@
   },
   {
    "nome": "close_conversation_atomic",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "commit_copilot_tick",
    "definida": true,
    "usada_em": 1
   },

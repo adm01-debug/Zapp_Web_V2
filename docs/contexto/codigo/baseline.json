@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3c275a79d3f69bcdb3563072c04548c325dfcb7",
+  "commit": "770d19c274f985fff290c09a7dc93fce939b3c0f",
   "branch": "main",
-  "data_commit": "2026-11-17T02:26:29Z",
+  "data_commit": "2026-11-17T03:46:09Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "770d19c",
+    "data": "2026-11-17",
+    "assunto": "Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)"
+   },
    {
     "sha": "c3c275a",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "177bae9",
     "data": "2026-11-16",
     "assunto": "fix(e2e): Firefox do email-navy em um unico processo de conteudo (#3180)"
-   },
-   {
-    "sha": "c64b473",
-    "data": "2026-11-16",
-    "assunto": "ci(types-sync): Gate 3 compara o catalogo antigo, nao ele mesmo (#3174)"
    }
   ],
-  "arquivos_mudados_7d": 2931,
+  "arquivos_mudados_7d": 2929,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 241
+    "mudancas": 243
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10743,
   "arquivos_codigo": 4998,
-  "linhas_codigo": 926346,
+  "linhas_codigo": 926424,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -784,7 +784,7 @@
   },
   "supabase/functions": {
    "arquivos": 421,
-   "linhas": 126634
+   "linhas": 126712
   },
   "tailwind.config.ts": {
    "arquivos": 1,

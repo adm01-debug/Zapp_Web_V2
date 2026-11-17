@@ -22024,11 +22024,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/copilot-tick.test.ts",
    "tipo": "unit",
-   "linhas": 219,
+   "linhas": 282,
    "testa": [
     "supabase/functions/_shared/copilot-tick.ts"
    ],
-   "casos": 11
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
