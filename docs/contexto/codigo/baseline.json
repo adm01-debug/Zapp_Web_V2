@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c4b0834b67c6360e0ff1a1dc8b30785198f7822d",
+  "commit": "3fd5a4609e3246f1ed7715833162b73fbb230032",
   "branch": "main",
-  "data_commit": "2026-11-17T10:18:36Z",
+  "data_commit": "2026-11-17T11:09:32Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3fd5a46",
+    "data": "2026-11-17",
+    "assunto": "O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)"
+   },
+   {
+    "sha": "748b571",
+    "data": "2026-11-17",
+    "assunto": "A documentação dos workflows some com itens sem avisar — resgate do parser (#3220)"
+   },
    {
     "sha": "c4b0834",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "ef5faf9",
     "data": "2026-11-16",
     "assunto": "Recuperação total: inventário byte a byte das 221 branches, e a colisão de versão de migration no ledger (#3192)"
-   },
-   {
-    "sha": "d5803db",
-    "data": "2026-11-16",
-    "assunto": "Vereditos da recuperação, lote 1: a fila cai de 2.231 para 211, e a maior branch é julgada (#3193)"
-   },
-   {
-    "sha": "714e2b6",
-    "data": "2026-11-16",
-    "assunto": "copilot_presence: decisão de não aplicar, com o SQL arquivado byte a byte (#3191)"
    }
   ],
-  "arquivos_mudados_7d": 2965,
+  "arquivos_mudados_7d": 2968,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 697
+    "mudancas": 698
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 128
+    "mudancas": 127
    },
    {
     "pasta": "src/hooks/chat",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10765,
-  "arquivos_codigo": 5008,
-  "linhas_codigo": 927403,
+  "arquivos_total": 10767,
+  "arquivos_codigo": 5010,
+  "linhas_codigo": 927633,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2746,
+  "testes": 2748,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1851
@@ -611,8 +611,8 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 220,
-   "linhas": 48798
+   "arquivos": 221,
+   "linhas": 48853
   },
   "scripts/db-audit": {
    "arquivos": 90,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 2267,
-   "linhas": 385510
+   "linhas": 385543
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1015,
-   "linhas": 165392
+   "arquivos": 1016,
+   "linhas": 165534
   },
   "src/i18n": {
    "arquivos": 2,

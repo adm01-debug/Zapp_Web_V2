@@ -6420,7 +6420,7 @@
     "RadarLiveProps"
    ],
    "export_default": "RadarLive",
-   "linhas": 81,
+   "linhas": 114,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",

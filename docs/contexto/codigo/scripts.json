@@ -413,7 +413,7 @@
   {
    "arquivo": "scripts/ci/render-workflow-docs.mjs",
    "descricao": "* W96: gera `docs/ci/README.md` a partir dos blocos `# docs:` e `# nao-e-bug:` de cada workflow.",
-   "linhas": 217,
+   "linhas": 229,
    "env": [],
    "npm_scripts": [],
    "workflows": [

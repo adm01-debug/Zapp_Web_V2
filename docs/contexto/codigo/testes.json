@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 2746,
+ "total": 2748,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2452
+  "unit": 2454
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2051
+   "arquivos": 2052
   },
   {
    "padrao": "outro",
-   "arquivos": 237
+   "arquivos": 238
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1791,6 +1791,15 @@
    "linhas": 288,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/render-workflow-docs.multiline.unit.mjs",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "scripts/ci/render-workflow-docs.mjs"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "scripts/ci/replay-migrations-guard.unit.mjs",
@@ -17387,6 +17396,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/hooks/copilot/useRadarPanel.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/copilot/__tests__/useSmartTemplates.test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -25078,6 +25096,7 @@
   "scripts/ci/lint-ratchet.mjs": 1,
   "scripts/ci/marcador-specs.mjs": 1,
   "scripts/ci/redigir-relatorio.mjs": 1,
+  "scripts/ci/render-workflow-docs.mjs": 1,
   "scripts/ci/reuso-arvore.mjs": 1,
   "scripts/ci/sla-code-scanning.mjs": 1,
   "scripts/ci/typecheck-ratchet.mjs": 1,
@@ -26071,7 +26090,7 @@
   "src/hooks/copilot/useOccasionKits.ts": 1,
   "src/hooks/copilot/usePostRejection.ts": 1,
   "src/hooks/copilot/useQuoteDraft.ts": 2,
-  "src/hooks/copilot/useRadarPanel.ts": 1,
+  "src/hooks/copilot/useRadarPanel.ts": 2,
   "src/hooks/copilot/useSmartTemplates.ts": 1,
   "src/hooks/copilot/useUpsellSuggestion.ts": 1,
   "src/hooks/crm/contactsAggregates.ts": 1,

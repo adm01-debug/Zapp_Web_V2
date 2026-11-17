@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c4b0834b67c6360e0ff1a1dc8b30785198f7822d",
+  "sha": "3fd5a4609e3246f1ed7715833162b73fbb230032",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 10:19 UTC",
-  "files_total": 10607,
-  "code_files": 6349,
-  "code_lines": 1104311
+  "generated_at": "2026-11-17 11:11 UTC",
+  "files_total": 10609,
+  "code_files": 6351,
+  "code_lines": 1104541
  },
  "version": "1.3.2",
- "facts_hash": "071da4cb071b7696",
+ "facts_hash": "a82ada8eb059fb83",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,9 +318,9 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 2430,
-   ".ts": 1973,
+   ".ts": 1974,
    ".sql": 1367,
-   ".mjs": 452,
+   ".mjs": 453,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -69506,8 +69506,8 @@
   },
   {
    "module": "scripts",
-   "files": 483,
-   "lines": 99528,
+   "files": 484,
+   "lines": 99583,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69840,7 +69840,7 @@
   {
    "module": "src/components",
    "files": 2267,
-   "lines": 385510,
+   "lines": 385543,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -70187,8 +70187,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1015,
-   "lines": 165392,
+   "files": 1016,
+   "lines": 165534,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -93415,6 +93415,10 @@
    {
     "file": "src/hooks/copilot/useRadarPanel.ts",
     "text": "Relógio do \"não perturbe\" por tempo: atualizado no clique e quando o prazo vence."
+   },
+   {
+    "file": "src/hooks/copilot/useRadarPanel.ts",
+    "text": "Trocar de conversa zera o historico: insight da conversa A nao pode aparecer na B."
    },
    {
     "file": "src/hooks/copilot/useSmartTemplates.ts",
@@ -186792,6 +186796,38 @@
     "name": "validade é 5 dias"
    },
    {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "useRadarPanel: historico de insights (CV-055)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "guarda os insights na ordem em que chegaram"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "o mesmo insight empurrado de novo nao duplica"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "mesmo texto em mensagem diferente conta como insight novo"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "texto vazio nao entra no historico"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "trocar de conversa zera o historico: insight da conversa A nao aparece na B"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "o historico nao vaza para o localStorage (e conteudo de conversa)"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    "name": "as preferencias que a main ja tinha continuam funcionando"
+   },
+   {
     "file": "src/hooks/copilot/__tests__/useSmartTemplates.test.ts",
     "name": "useSmartTemplates"
    },
@@ -276620,8 +276656,15 @@
   },
   "scripts/ci/render-workflow-docs.mjs": {
    "path": "scripts/ci/render-workflow-docs.mjs",
-   "lines": 217,
+   "lines": 229,
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/render-workflow-docs.multiline.unit.mjs": {
+   "path": "scripts/ci/render-workflow-docs.multiline.unit.mjs",
+   "lines": 43,
+   "rule_comments": [
+    "- segundo: nao pode desaparecer',"
+   ]
   },
   "scripts/ci/replay-migrations-guard.unit.mjs": {
    "path": "scripts/ci/replay-migrations-guard.unit.mjs",
@@ -305774,7 +305817,7 @@
   },
   "src/components/inbox/copilot/RadarLive.tsx": {
    "path": "src/components/inbox/copilot/RadarLive.tsx",
-   "lines": 81,
+   "lines": 114,
    "exports": [
     "interface RadarLiveProps",
     "function RadarLive"
@@ -341481,9 +341524,10 @@
   },
   "src/hooks/copilot/useRadarPanel.ts": {
    "path": "src/hooks/copilot/useRadarPanel.ts",
-   "lines": 143,
+   "lines": 184,
    "exports": [
     "type RadarMode",
+    "interface RadarInsight",
     "const RADAR_CARD_IDS",
     "type RadarCardId",
     "interface UseRadarPanelResult",
@@ -341500,7 +341544,8 @@
     }
    ],
    "rule_comments": [
-    "Relógio do \"não perturbe\" por tempo: atualizado no clique e quando o prazo vence."
+    "Relógio do \"não perturbe\" por tempo: atualizado no clique e quando o prazo vence.",
+    "Trocar de conversa zera o historico: insight da conversa A nao pode aparecer na B."
    ],
    "doc": "CV-051–058 — Estado do painel RADAR flutuante. Gerencia modo de exibição, collapsed, DND, posição e cards recolhíveis. Persiste por vendedor em localStorage.",
    "hooks": [
@@ -341985,6 +342030,22 @@
     "draft não está ready com items vazio",
     "textSummary contém o nome do cliente",
     "validade é 5 dias"
+   ]
+  },
+  "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts": {
+   "path": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "doc": "CV-055 — historico de insights do painel RADAR. Resgate da branch claude/feat-radar-fase6-261108-1933 (nunca mergeada): a `main` so mostrava a sugestao mais recente, e o que a IA disse antes saia da tela sem deixar rastro. Aqui entram `timeline` e `pushInsight`. A deduplicacao e o reset por conversa …",
+   "tests": [
+    "useRadarPanel: historico de insights (CV-055)",
+    "guarda os insights na ordem em que chegaram",
+    "o mesmo insight empurrado de novo nao duplica",
+    "mesmo texto em mensagem diferente conta como insight novo",
+    "texto vazio nao entra no historico",
+    "trocar de conversa zera o historico: insight da conversa A nao aparece na B",
+    "o historico nao vaza para o localStorage (e conteudo de conversa)",
+    "as preferencias que a main ja tinha continuam funcionando"
    ]
   },
   "src/hooks/copilot/__tests__/useSmartTemplates.test.ts": {
@@ -401820,10 +401881,31 @@
   }
  },
  "git": {
-  "sha": "c4b0834b67c6360e0ff1a1dc8b30785198f7822d",
+  "sha": "3fd5a4609e3246f1ed7715833162b73fbb230032",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3fd5a46",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)",
+    "files": [
+     "src/components/inbox/copilot/RadarLive.tsx",
+     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+     "src/hooks/copilot/useRadarPanel.ts"
+    ]
+   },
+   {
+    "sha": "748b571",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "A documentação dos workflows some com itens sem avisar — resgate do parser (#3220)",
+    "files": [
+     "scripts/ci/render-workflow-docs.mjs",
+     "scripts/ci/render-workflow-docs.multiline.unit.mjs"
+    ]
+   },
    {
     "sha": "c4b0834",
     "date": "2026-11-17",
@@ -402139,27 +402221,6 @@
      "scripts/edge-deploy/health-check.mjs",
      "scripts/edge-deploy/health-check.unit.mjs"
     ]
-   },
-   {
-    "sha": "9dd4afa",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)",
-    "files": [
-     "src/components/talkx/TalkXTemplateImportDialog.tsx",
-     "src/components/talkx/__tests__/TalkXTemplateImportDialog.test.tsx",
-     "src/components/talkx/__tests__/talkxTemplateFile.test.ts",
-     "src/components/talkx/talkxTemplateFile.ts"
-    ]
-   },
-   {
-    "sha": "f906962",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Recibo das branches fechadas em 16/11, com SHA e prova por branch (#3184)",
-    "files": [
-     "analise-prs/BRANCHES-FECHADAS-261116.md"
-    ]
    }
   ],
   "hot_files": [
@@ -402200,8 +402261,24 @@
     2
    ],
    [
-    "analise-prs/BRANCHES-FECHADAS-261116.md",
-    2
+    "src/components/inbox/copilot/RadarLive.tsx",
+    1
+   ],
+   [
+    "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
+    1
+   ],
+   [
+    "src/hooks/copilot/useRadarPanel.ts",
+    1
+   ],
+   [
+    "scripts/ci/render-workflow-docs.mjs",
+    1
+   ],
+   [
+    "scripts/ci/render-workflow-docs.multiline.unit.mjs",
+    1
    ],
    [
     "supabase/functions/elevenlabs-dialogue/index.ts",
@@ -402225,22 +402302,6 @@
    ],
    [
     "supabase/functions/searchbox-budget-alert/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/sync-call-records/index.ts",
-    1
-   ],
-   [
-    "analise-prs/BRANCHES-APAGADAS-261117-LOTE2.md",
-    1
-   ],
-   [
-    "analise-prs/vereditos-133-caminhos-261117.md",
-    1
-   ],
-   [
-    "analise-prs/BRANCHES-APAGADAS-261117.md",
     1
    ]
   ]

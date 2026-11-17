@@ -22,8 +22,8 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2051)",
-   "outro (237)",
+   "co-localizado (__tests__) (2052)",
+   "outro (238)",
    "co-localizado (*.test) (195)"
   ],
   "edge_functions": "supabase/functions",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)",
+   "A documentação dos workflows some com itens sem avisar — resgate do parser (#3220)",
    "Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)",
    "Registro para restaurar as 101 branches do lote 2, e os 10 itens de trabalho que NÃO podem ser perdidos (#3218)",
-   "Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)",
-   "Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)",
-   "Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)"
+   "Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

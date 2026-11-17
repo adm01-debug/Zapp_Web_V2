@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c4b0834b67c6360e0ff1a1dc8b30785198f7822d` (2026-11-17T10:18:36Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fd5a4609e3246f1ed7715833162b73fbb230032` (2026-11-17T11:09:32Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4407), JSON (1914), Markdown (1851), SQL (1367), JavaScript (480), Shell (244), Python (125), YAML (29)
+- linguagens: TypeScript (4408), JSON (1914), Markdown (1851), SQL (1367), JavaScript (481), Shell (244), Python (125), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 10765 |
-| arquivos_codigo | 5008 |
-| linhas_codigo | 927403 |
+| arquivos_total | 10767 |
+| arquivos_codigo | 5010 |
+| linhas_codigo | 927633 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 220 |
 | migrations | 1140 |
 | cron_jobs | 28 |
-| testes | 2746 |
+| testes | 2748 |
 | workflows | 21 |
 | scripts | 440 |
 | docs_md | 1851 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (26), src/features (2)
 - hooks: src/hooks (420), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (153), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2051), outro (237), co-localizado (*.test) (195)
+- testes: co-localizado (__tests__) (2052), outro (238), co-localizado (*.test) (195)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (296), scripts/ci (41), scripts/e2e-isolated (41)
@@ -394,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66768 nós · 131604 arestas · 4960 comunidades · grafo do commit `c4b0834b`
-- comunidades maiores: lucide-react (1089), react (984), vitest (972), ExternalProductManagement.tsx (715), TalkXCampaignWizard.tsx (712), DashboardView.tsx (655), ref_node_fs (625), chat.ts (453), hooks/copilot/index.ts (449), ref_https (439), validation.ts (437), cn (399)
+- 66764 nós · 131607 arestas · 4874 comunidades · grafo do commit `3fd5a460`
+- comunidades maiores: lucide-react (974), TalkXSuppression.tsx (941), vitest (921), react (909), utils.ts (759), cn (514), @tanstack/react-query (500), DashboardView.tsx (471), ref_node_assert (458), getAvatarColor (450), ref_node_fs (410), e2e-isolated-runtime.unit.mjs (409)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -518,6 +518,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `3fd5a46` O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)
+- 2026-11-17 `748b571` A documentação dos workflows some com itens sem avisar — resgate do parser (#3220)
 - 2026-11-17 `c4b0834` Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)
 - 2026-11-17 `917b56b` Registro para restaurar as 101 branches do lote 2, e os 10 itens de trabalho que NÃO podem ser perdidos (#3218)
 - 2026-11-17 `1fffbb1` Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)
@@ -531,8 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `c2c4219` Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico deco
 - 2026-11-17 `770d19c` Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)
 - 2026-11-17 `c3c275a` Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta t
-- 2026-11-17 `5b1e3a2` Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)
-- 2026-11-17 `420e211` Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
