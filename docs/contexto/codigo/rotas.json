@@ -160,6 +160,7 @@
     "useDashboardStats",
     "useDashboardUrlFilters",
     "useDashboardWidgets",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDebounce",
     "useDebouncedCallback",
@@ -656,6 +657,7 @@
     "useDashboardStats",
     "useDashboardUrlFilters",
     "useDashboardWidgets",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDebounce",
     "useDebouncedCallback",
@@ -1321,7 +1323,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 1500
+   "arquivos_puxados": 1502
   },
   {
    "protegida": false,
@@ -1809,6 +1811,7 @@
     "useCopilotFeedback",
     "useCopilotSession",
     "useCustomEmojis",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
     "useDownloadPermission",
@@ -1964,6 +1967,7 @@
     "useCopilotFeedback",
     "useCopilotSession",
     "useCustomEmojis",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
     "useDownloadPermission",
@@ -2188,7 +2192,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 415
+   "arquivos_puxados": 417
   },
   {
    "protegida": false,
@@ -4922,6 +4926,7 @@
     "useCountUp",
     "useCustomEmojis",
     "useCustomShortcuts",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDebounce",
     "useDebouncedValue",
@@ -5148,6 +5153,7 @@
     "useCountUp",
     "useCustomEmojis",
     "useCustomShortcuts",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDebounce",
     "useDebouncedValue",
@@ -5436,7 +5442,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 641
+   "arquivos_puxados": 643
   },
   {
    "id": "integrations",
@@ -5818,6 +5824,7 @@
     "useCopilotFeedback",
     "useCopilotSession",
     "useCustomEmojis",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
     "useDownloadPermission",
@@ -5980,6 +5987,7 @@
     "useCopilotFeedback",
     "useCopilotSession",
     "useCustomEmojis",
+    "useDataMasking",
     "useDeadlineCalculator",
     "useDiscountGuardrail",
     "useDownloadPermission",
@@ -6218,7 +6226,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 449
+   "arquivos_puxados": 451
   },
   {
    "id": "omnichannel",

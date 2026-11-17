@@ -2888,7 +2888,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -4778,7 +4778,7 @@
     "AISuggestions"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 300,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAiRequestGeneration",

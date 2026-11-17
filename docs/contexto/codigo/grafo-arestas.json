@@ -2768,9 +2768,11 @@
    "src/lib/retry.ts"
   ],
   "src/components/inbox/AISuggestions.tsx": [
+   "src/components/copilot/TransparencyLabel.tsx",
    "src/components/inbox/hoverActions.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/hooks/copilot/useDataMasking.ts",
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/aiRequest/context.ts",

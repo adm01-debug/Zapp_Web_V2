@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c384cce4bf58ebfcfec0beadf393d0528d43adf2",
+  "commit": "2b3738dca75f2fdab5049d71bbb6ef507a84d392",
   "branch": "main",
-  "data_commit": "2026-11-17T12:23:20Z",
+  "data_commit": "2026-11-17T12:50:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2b3738d",
+    "data": "2026-11-17",
+    "assunto": "CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)"
+   },
    {
     "sha": "c384cce",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "fb29970",
     "data": "2026-11-16",
     "assunto": "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)"
-   },
-   {
-    "sha": "005ef1c",
-    "data": "2026-11-16",
-    "assunto": "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)"
    }
   ],
-  "arquivos_mudados_7d": 2959,
+  "arquivos_mudados_7d": 2962,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 699
+    "mudancas": 701
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10767,
-  "arquivos_codigo": 5010,
-  "linhas_codigo": 927650,
+  "arquivos_total": 10768,
+  "arquivos_codigo": 5011,
+  "linhas_codigo": 927819,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2748,
+  "testes": 2749,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1851
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2267,
-   "linhas": 385547
+   "arquivos": 2268,
+   "linhas": 385678
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 1016,
-   "linhas": 165547
+   "linhas": 165585
   },
   "src/i18n": {
    "arquivos": 2,
@@ -910,7 +910,7 @@
   }
  ],
  "qualidade": {
-  "any": 387,
+  "any": 388,
   "console_log": 426,
   "ts_ignore": 0,
   "eslint_disable": 1,

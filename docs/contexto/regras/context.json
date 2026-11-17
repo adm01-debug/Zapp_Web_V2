@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c384cce4bf58ebfcfec0beadf393d0528d43adf2",
+  "sha": "2b3738dca75f2fdab5049d71bbb6ef507a84d392",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 12:24 UTC",
-  "files_total": 10609,
-  "code_files": 6351,
-  "code_lines": 1104558
+  "generated_at": "2026-11-17 12:54 UTC",
+  "files_total": 10610,
+  "code_files": 6352,
+  "code_lines": 1104727
  },
  "version": "1.3.2",
- "facts_hash": "f891083b347ca707",
+ "facts_hash": "8c4e0dac954e01d9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2430,
+   ".tsx": 2431,
    ".ts": 1974,
    ".sql": 1367,
    ".mjs": 453,
@@ -66635,7 +66635,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2267,
+  "components_count": 2268,
   "hooks": [
    {
     "name": "useContacts",
@@ -69839,8 +69839,8 @@
   },
   {
    "module": "src/components",
-   "files": 2267,
-   "lines": 385547,
+   "files": 2268,
+   "lines": 385678,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -70188,7 +70188,7 @@
   {
    "module": "src/hooks",
    "files": 1016,
-   "lines": 165547,
+   "lines": 165585,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -93351,6 +93351,10 @@
    {
     "file": "src/hooks/copilot/useBiasChecker.ts",
     "text": "h/i, /\\b100%\\s+certeza\\b/i, /nunca\\s+atrasa/i], suggestion: 'Evite promessas de prazo sem confirmar com a produção.' },"
+   },
+   {
+    "file": "src/hooks/copilot/useDataMasking.ts",
+    "text": "* Atalho de egresso para IA: mascara só o que não deve sair do sistema. */"
    },
    {
     "file": "src/hooks/copilot/useDeadlineCalculator.ts",
@@ -146378,6 +146382,38 @@
    {
     "file": "src/components/inbox/__tests__/AISuggestions.ia048.test.tsx",
     "name": "NÃO descarta por mensagem viva: novas mensagens no mesmo contato mantêm a requisição"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "mascararParaIA — escopo do que nao sai do sistema"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "mascara CPF, CNPJ e cartao"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "NAO mascara e-mail, telefone e CEP — a IA precisa deles para contexto"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "a funcao pura segue detectando tudo quando ninguem restringe o tipo"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "texto sem dado pessoal volta igual"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "AISuggestions — LGPD em transito e selo de IA"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "o CPF do cliente NAO sai no corpo que vai para o provedor de IA"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    "name": "o painel mostra o selo de que a sugestao e de IA"
    },
    {
     "file": "src/components/inbox/__tests__/AISuggestions.tom.test.tsx",
@@ -296625,7 +296661,7 @@
   },
   "src/components/inbox/AISuggestions.tsx": {
    "path": "src/components/inbox/AISuggestions.tsx",
-   "lines": 291,
+   "lines": 300,
    "exports": [
     "function AISuggestions"
    ],
@@ -298761,6 +298797,40 @@
     "mostra as sugestões quando o contato não muda durante a requisição",
     "DESCARTA sugestões em voo ao trocar de contato (não vazam para o rascunho do novo)",
     "NÃO descarta por mensagem viva: novas mensagens no mesmo contato mantêm a requisição"
+   ]
+  },
+  "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx": {
+   "path": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+   "lines": 122,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CPF",
+     "value": "'123.456.789-09'"
+    },
+    {
+     "name": "CNPJ",
+     "value": "'12.345.678/0001-95'"
+    },
+    {
+     "name": "CARTAO",
+     "value": "'4111 1111 1111 1111'"
+    },
+    {
+     "name": "EMAIL",
+     "value": "'ana.souza@example.com'"
+    }
+   ],
+   "doc": "CV-114 / CV-118 — LGPD em trânsito e transparência de IA. O que faltava: `useDataMasking` (mascaramento de dado pessoal) e `TransparencyLabel` (selo \"gerado por IA\") existiam prontos e testados, com ZERO consumidores, enquanto o painel mandava o texto da conversa cru para o provedor de IA e nada na …",
+   "tests": [
+    "mascararParaIA — escopo do que nao sai do sistema",
+    "mascara CPF, CNPJ e cartao",
+    "NAO mascara e-mail, telefone e CEP — a IA precisa deles para contexto",
+    "a funcao pura segue detectando tudo quando ninguem restringe o tipo",
+    "texto sem dado pessoal volta igual",
+    "AISuggestions — LGPD em transito e selo de IA",
+    "o CPF do cliente NAO sai no corpo que vai para o provedor de IA",
+    "o painel mostra o selo de que a sugestao e de IA"
    ]
   },
   "src/components/inbox/__tests__/AISuggestions.tom.test.tsx": {
@@ -340811,10 +340881,14 @@
   },
   "src/hooks/copilot/useDataMasking.ts": {
    "path": "src/hooks/copilot/useDataMasking.ts",
-   "lines": 75,
+   "lines": 113,
    "exports": [
     "interface MaskedField",
     "interface DataMaskingResult",
+    "const TIPOS_SENSIVEIS_PARA_IA",
+    "interface OpcoesDeMascaramento",
+    "function mascararDadosPessoais",
+    "function mascararParaIA",
     "function useDataMasking"
    ],
    "status_values": [
@@ -340854,7 +340928,10 @@
      "kind": "escreve"
     }
    ],
-   "doc": "CV-114 — Mascaramento de dados pessoais no rascunho.",
+   "rule_comments": [
+    "* Atalho de egresso para IA: mascara só o que não deve sair do sistema. */"
+   ],
+   "doc": "CV-114 — Mascaramento de dados pessoais no rascunho. A lógica vive em `mascararDadosPessoais`, função PURA, porque o mascaramento também precisa acontecer FORA de componente: antes de mandar texto de conversa para um provedor de IA (LGPD em trânsito), onde não há como chamar um hook. O hook continua …",
    "hooks": [
     "useDataMasking"
    ]
@@ -401881,10 +401958,22 @@
   }
  },
  "git": {
-  "sha": "c384cce4bf58ebfcfec0beadf393d0528d43adf2",
+  "sha": "2b3738dca75f2fdab5049d71bbb6ef507a84d392",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2b3738d",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)",
+    "files": [
+     "ESTADO.md",
+     "src/components/inbox/AISuggestions.tsx",
+     "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+     "src/hooks/copilot/useDataMasking.ts"
+    ]
+   },
    {
     "sha": "c384cce",
     "date": "2026-11-17",
@@ -402212,15 +402301,6 @@
      "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
      "src/main.tsx"
     ]
-   },
-   {
-    "sha": "4df33a3",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Recibo das branches: os 4 \"trabalhos perdidos\" eram falso achado (#3189)",
-    "files": [
-     "analise-prs/BRANCHES-FECHADAS-261116.md"
-    ]
    }
   ],
   "hot_files": [
@@ -402269,6 +402349,22 @@
     2
    ],
    [
+    "ESTADO.md",
+    1
+   ],
+   [
+    "src/components/inbox/AISuggestions.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/copilot/useDataMasking.ts",
+    1
+   ],
+   [
     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
     1
    ],
@@ -402286,22 +402382,6 @@
    ],
    [
     "supabase/functions/elevenlabs-sts/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/elevenlabs-tts/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gmail-cron-sync/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gmail-webhook/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/searchbox-budget-alert/index.ts",
     1
    ]
   ]
