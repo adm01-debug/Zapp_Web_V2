@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 440,
+ "total": 442,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2362,6 +2362,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/secdef-guard-check.test.sh",
+   "descricao": "Contrato de segurança: update_agent_streak e increment_agent_resolutions devem usar o guard canônico (auth.role() = 'anon' OR (auth.uid() IS NOT NULL AND NOT ...))",
+   "linhas": 164,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/send-messages-permission-authorization.test.sh",
    "descricao": "Contrato de autorizacao do envio: a permissao send_messages imposta no banco (L9 da matriz docs/ia/IA-004-matriz-autorizacao.md).",
    "linhas": 471,
@@ -3187,6 +3198,17 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/talkx-suppression-reasons.test.sh",
+   "descricao": "X070: behavioral contract de talkx_suppression_reasons. Resgate da branch claude/feat-talkx-x070-suppression-reasons-261101-2230 (nunca mergeada).",
+   "linhas": 206,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {

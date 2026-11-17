@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `472810a41d250f78b25d486852c1096f9d326222` (2026-11-17T12:32:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d712d26efa9128ee0f992caf568f07b3372445fa` (2026-11-17T13:14:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4410), JSON (1914), Markdown (1851), SQL (1369), JavaScript (481), Shell (244), Python (125), YAML (29)
+- linguagens: TypeScript (4410), JSON (1914), Markdown (1851), SQL (1369), JavaScript (481), Shell (246), Python (125), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 10771 |
+| arquivos_total | 10773 |
 | arquivos_codigo | 5012 |
 | linhas_codigo | 928098 |
 | rotas | 18 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 29 |
 | testes | 2750 |
 | workflows | 21 |
-| scripts | 440 |
+| scripts | 442 |
 | docs_md | 1851 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (__tests__) (2054), outro (238), co-localizado (*.test) (195)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-audit (296), scripts/ci (41), scripts/e2e-isolated (41)
+- scripts: scripts/db-audit (298), scripts/ci (41), scripts/e2e-isolated (41)
 - docs: docs (32), (raiz) (12), .github (1)
 - nomenclatura: {"componentes":"PascalCase (90%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -395,8 +395,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66792 nós · 131660 arestas · 4988 comunidades · grafo do commit `472810a4`
-- comunidades maiores: TalkXSuppression.tsx (1076), lucide-react (961), cn (809), react (736), vitest (705), react-router-dom (468), ref_node_assert (421), chat.ts (420), ref_node_fs (393), validation.ts (364), avatar.tsx (330), schemas.ts (272)
+- 66806 nós · 131684 arestas · 4866 comunidades · grafo do commit `d712d26e`
+- comunidades maiores: lucide-react (1021), vitest (962), react (929), TalkXSuppression.tsx (905), client.ts (717), useReducedMotion (677), ExternalProductManagement.tsx (532), chat.ts (524), ref_node_fs (478), useTeamChatPanel.ts (466), DashboardView.tsx (454), @tanstack/react-query (389)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -406,16 +406,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/talkx/ESTADOS.md (15)
 - scripts/db-audit/grants-baseline.json (12)
 - src/integrations/supabase/types.ts (12)
+- .github/workflows/db-guard.yml (10)
 - PENDENCIAS.md (10)
 - docs/DB-INVENTORY.md (10)
 - e2e/navegacao-modulos.spec.ts (10)
 - supabase/schema-catalog.json (10)
 - supabase/schema-manifest.json (10)
 - .github/workflows/ci.yml (9)
-- .github/workflows/db-guard.yml (9)
-- scripts/db-audit/migration-evidence.json (8)
 - scripts/edge-deploy/health-check.mjs (8)
 - package.json (7)
+- scripts/db-audit/known-violations.json (7)
 
 ## Workflows
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
@@ -519,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `d712d26` Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)
 - 2026-11-17 `472810a` fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)
 - 2026-11-17 `c55e98c` fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)
 - 2026-11-17 `e06ab35` fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)
@@ -533,7 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `91cef5e` Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)
 - 2026-11-17 `162bc94` Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)
 - 2026-11-17 `18710af` Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)
-- 2026-11-17 `ea7033e` Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

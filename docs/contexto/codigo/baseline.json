@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "472810a41d250f78b25d486852c1096f9d326222",
+  "commit": "d712d26efa9128ee0f992caf568f07b3372445fa",
   "branch": "main",
-  "data_commit": "2026-11-17T12:32:18-03:00",
+  "data_commit": "2026-11-17T13:14:03-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d712d26",
+    "data": "2026-11-17",
+    "assunto": "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)"
+   },
    {
     "sha": "472810a",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "de5c201",
     "data": "2026-11-17",
     "assunto": "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o st"
-   },
-   {
-    "sha": "deee9f9",
-    "data": "2026-11-17",
-    "assunto": "Talk X: o botão \"Ver status dos serviços\" passa a existir de verdade — painel X048 entregue (#3201)"
    }
   ],
-  "arquivos_mudados_7d": 2961,
+  "arquivos_mudados_7d": 2960,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -218,6 +218,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 10
+   },
+   {
     "arquivo": "PENDENCIAS.md",
     "mudancas": 10
    },
@@ -242,14 +246,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-evidence.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/edge-deploy/health-check.mjs",
     "mudancas": 8
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "scripts/db-audit/known-violations.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/db-audit/migration-evidence.json",
     "mudancas": 7
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10771,
+  "arquivos_total": 10773,
   "arquivos_codigo": 5012,
   "linhas_codigo": 928098,
   "rotas": 18,
@@ -330,7 +330,7 @@
   "cron_jobs": 29,
   "testes": 2750,
   "workflows": 21,
-  "scripts": 440,
+  "scripts": 442,
   "docs_md": 1851
  },
  "por_pasta": {

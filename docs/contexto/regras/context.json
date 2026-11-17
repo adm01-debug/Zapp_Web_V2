@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "472810a41d250f78b25d486852c1096f9d326222",
+  "sha": "d712d26efa9128ee0f992caf568f07b3372445fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 15:33 UTC",
-  "files_total": 10613,
+  "generated_at": "2026-11-17 16:15 UTC",
+  "files_total": 10615,
   "code_files": 6355,
   "code_lines": 1105337
  },
@@ -402054,10 +402054,21 @@
   }
  },
  "git": {
-  "sha": "472810a41d250f78b25d486852c1096f9d326222",
+  "sha": "d712d26efa9128ee0f992caf568f07b3372445fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d712d26",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/db-audit/secdef-guard-check.test.sh",
+     "scripts/db-audit/talkx-suppression-reasons.test.sh"
+    ]
+   },
    {
     "sha": "472810a",
     "date": "2026-11-17",
@@ -402386,16 +402397,6 @@
      "analise-prs/RECUPERACAO-TOTAL-261116.md",
      "scripts/recuperacao-branches/01-gate-blob.sh"
     ]
-   },
-   {
-    "sha": "005ef1c",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)",
-    "files": [
-     "src/hooks/delivery/__tests__/useUnconfirmedMessages.backoff.test.tsx",
-     "src/hooks/delivery/useUnconfirmedMessages.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -402452,6 +402453,18 @@
     2
    ],
    [
+    ".github/workflows/db-guard.yml",
+    1
+   ],
+   [
+    "scripts/db-audit/secdef-guard-check.test.sh",
+    1
+   ],
+   [
+    "scripts/db-audit/talkx-suppression-reasons.test.sh",
+    1
+   ],
+   [
     "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
     1
    ],
@@ -402465,18 +402478,6 @@
    ],
    [
     "supabase/functions/_shared/gmail-helpers.ts",
-    1
-   ],
-   [
-    "src/components/inbox/copilot/RadarPanel.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/copilot/__tests__/RadarPanel.test.tsx",
-    1
-   ],
-   [
-    "scripts/db-audit/docker-shim",
     1
    ]
   ]

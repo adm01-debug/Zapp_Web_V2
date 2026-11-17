@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (296)",
+   "scripts/db-audit (298)",
    "scripts/ci (41)",
    "scripts/e2e-isolated (41)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)",
    "fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)",
    "fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)",
    "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)",
-   "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)",
-   "CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)"
+   "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
