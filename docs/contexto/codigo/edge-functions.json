@@ -39,6 +39,7 @@
   "supabase/functions/_shared/__tests__/chatbot-l1-output.test.ts",
   "supabase/functions/_shared/__tests__/client-wallet-inbound.test.ts",
   "supabase/functions/_shared/__tests__/consumo-pago-no-ledger.test.ts",
+  "supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts",
   "supabase/functions/_shared/__tests__/copilot-tick.test.ts",
   "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
   "supabase/functions/_shared/__tests__/cron-secret-authz-l5.test.ts",

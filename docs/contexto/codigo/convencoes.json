@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2040)",
+   "co-localizado (__tests__) (2041)",
    "outro (237)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)",
+   "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)",
+   "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o strict=true (#3200)",
    "Talk X: o botão \"Ver status dos serviços\" passa a existir de verdade — painel X048 entregue (#3201)",
-   "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)",
-   "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)",
-   "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)",
-   "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)"
+   "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

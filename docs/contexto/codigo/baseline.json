@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "deee9f91fe63a3eb9444f23aae7bac38cf82a419",
+  "commit": "5b1e3a25b58d18425d07ab93226572508f1d3eb2",
   "branch": "main",
-  "data_commit": "2026-11-17T01:23:05Z",
+  "data_commit": "2026-11-17T02:14:00Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "5b1e3a2",
+    "data": "2026-11-17",
+    "assunto": "Copiloto: o texto do contato deixa de poder forjar turno dentro do prompt do RADAR (#3202)"
+   },
+   {
+    "sha": "420e211",
+    "data": "2026-11-17",
+    "assunto": "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)"
+   },
+   {
+    "sha": "de5c201",
+    "data": "2026-11-17",
+    "assunto": "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o st"
+   },
    {
     "sha": "deee9f9",
     "data": "2026-11-17",
@@ -116,24 +131,9 @@
     "sha": "1547f03",
     "data": "2026-11-16",
     "assunto": "feat(copiloto): RLS do supervisor e tick transacional do Copiloto (#3173)"
-   },
-   {
-    "sha": "5a814ce",
-    "data": "2026-11-16",
-    "assunto": "docs(analise-prs): inventário do que existe só em branch, com veredito por arquivo (#3172)"
-   },
-   {
-    "sha": "75fbec3",
-    "data": "2026-11-16",
-    "assunto": "chore(ci): destrava em lote as PRs #3164, #3165, #3166 e #3167 (#3170)"
-   },
-   {
-    "sha": "fb1b4a6",
-    "data": "2026-11-16",
-    "assunto": "Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)"
    }
   ],
-  "arquivos_mudados_7d": 2949,
+  "arquivos_mudados_7d": 2952,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 239
+    "mudancas": 241
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
@@ -208,10 +208,6 @@
    {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 15
-   },
-   {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 12
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -234,6 +230,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 10
    },
@@ -244,10 +244,6 @@
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 10
-   },
-   {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/migration-evidence.json",
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/message-delivery/index.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10738,
-  "arquivos_codigo": 4997,
-  "linhas_codigo": 926216,
+  "arquivos_total": 10743,
+  "arquivos_codigo": 4998,
+  "linhas_codigo": 926346,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,10 +328,10 @@
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2735,
+  "testes": 2736,
   "workflows": 21,
   "scripts": 440,
-  "docs_md": 1837
+  "docs_md": 1840
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -783,8 +783,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 420,
-   "linhas": 126504
+   "arquivos": 421,
+   "linhas": 126634
   },
   "tailwind.config.ts": {
    "arquivos": 1,

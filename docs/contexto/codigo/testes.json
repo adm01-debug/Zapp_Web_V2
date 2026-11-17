@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2735,
+ "total": 2736,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2441
+  "unit": 2442
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2040
+   "arquivos": 2041
   },
   {
    "padrao": "outro",
@@ -22013,6 +22013,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "supabase/functions/_shared/copilot-tick.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/copilot-tick.test.ts",
    "tipo": "unit",
    "linhas": 219,
@@ -26429,7 +26438,7 @@
   "supabase/functions/_shared/ai-vocabulary.ts": 7,
   "supabase/functions/_shared/contract-kit.ts": 1,
   "supabase/functions/_shared/contracts.ts": 1,
-  "supabase/functions/_shared/copilot-tick.ts": 1,
+  "supabase/functions/_shared/copilot-tick.ts": 2,
   "supabase/functions/_shared/cors-origins.ts": 2,
   "supabase/functions/_shared/crm-integration-contract.ts": 3,
   "supabase/functions/_shared/edge-boot.ts": 1,
