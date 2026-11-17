@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "162bc94dcbdd93763bfd77cf9f2f7fa256d4becc",
+  "sha": "91cef5e5868546ce4abef03a2019ad65d11cb7bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 07:33 UTC",
-  "files_total": 10603,
+  "generated_at": "2026-11-17 09:16 UTC",
+  "files_total": 10604,
   "code_files": 6349,
   "code_lines": 1104265
  },
@@ -401728,10 +401728,20 @@
   }
  },
  "git": {
-  "sha": "162bc94dcbdd93763bfd77cf9f2f7fa256d4becc",
+  "sha": "91cef5e5868546ce4abef03a2019ad65d11cb7bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "91cef5e",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)",
+    "files": [
+     "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
+     "analise-prs/VARREDURA-CONTEUDO-381-DOCS-261117.md"
+    ]
+   },
    {
     "sha": "162bc94",
     "date": "2026-11-17",
@@ -402075,95 +402085,13 @@
     "files": [
      "analise-prs/INVENTARIO-RESGATE-FINAL-261116.md"
     ]
-   },
-   {
-    "sha": "9bc6501",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): resgata a auditoria Supabase de 22/10 da branch que nunca entrou (#3183)",
-    "files": [
-     "docs/_arquivo/auditoria-supabase-261022/PENDENCIAS.md",
-     "docs/_arquivo/auditoria-supabase-261022/README.md",
-     "docs/_arquivo/auditoria-supabase-261022/RELATORIO_AUDITORIA_SUPABASE.md",
-     "docs/_arquivo/auditoria-supabase-261022/antes-depois.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/01_schemas_e_tabelas.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/02_funcoes.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/03_policies.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/04_grants.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/05_buckets.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/06_crons.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/07_auth.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/08_edge_functions.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/crons-detalhado.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/drift-types-schema.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/edge-functions.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/funcoes-chave.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/logs-7d.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/migrations-ledger.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/performance-top20.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s1-inventario.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s10_logs.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s10s11s12-logs-rls-lacunas.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s11_rls_tenant.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s12_lacunas.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s1_inventario_completo.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s2-drift.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s2_drift.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s3-seguranca-rls.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s3-seguranca.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s3_seguranca.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s4-integridade.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s4-vault-fks-integridade.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s4_integridade.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s5-performance.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s5_performance.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s5s6-performance-cron.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s6_crons.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s6s7-crons-functions.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s7_db_functions.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s8_edge_functions.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s8s9-edges-auth.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s8s9s10s12-authn-logs-pii.json",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/s9_auth_storage_realtime.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/tabelas-producao.md",
-     "docs/_arquivo/auditoria-supabase-261022/inventario/tabelas-rls.md",
-     "docs/_arquivo/auditoria-supabase-261022/progresso.json",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/01_revogar_grants_anon.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/02_rls_with_check.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/03_drop_unused_indexes.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/04_fk_indexes.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/05_drop_duplicate_indexes.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P001-department-invites-ownership.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P001_dept_invites_ownership.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P002-get-search-insights-wrapper.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P003-fk-indexes-sem-indice.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P003_log_search_event_rpc.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P004-duplicate-index-department-invites.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P005-multiplix-voice-file-size-limit.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P006-storage-policy-role-authenticated.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P007-messages-performance-indexes.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P008-vacuum-messages-cron-deactivate.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P009-cron-autovacuum-pequenas-tabelas.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P010-login-attempts-retencao-ttl.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P010_login_attempts_ttl.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P01_add_with_check_update_policies.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P02_enable_mfa.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P03_fix_null_statements.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P04_drop_unused_indexes.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P05_fix_pgcron_pool.sql",
-     "docs/_arquivo/auditoria-supabase-261022/propostas/P06_add_auth_audit_retention.sql",
-     "docs/_arquivo/auditoria-supabase-261022/testes/01_rls_matrix.sql",
-     "docs/_arquivo/auditoria-supabase-261022/testes/rls-producao-s11.md",
-     "docs/_arquivo/auditoria-supabase-261022/testes/rls_matrix_roteiro.md",
-     "docs/_arquivo/auditoria-supabase-261022/testes/roteiro-rls-s11.md",
-     "docs/_arquivo/auditoria-supabase-261022/testes/roteiro-rls.md",
-     "docs/_arquivo/auditoria-supabase-261022/testes/s11-rls-matrix.sql",
-     "docs/_arquivo/auditoria-supabase-261022/testes/s11_rls_matrix.md",
-     "docs/_arquivo/auditoria-supabase-261022/testes/s11_rls_matrix_RESULTADO.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
+    3
+   ],
    [
     "analise-prs/RECUPERACAO-TOTAL-261116.md",
     3
@@ -402171,10 +402099,6 @@
    [
     "scripts/recuperacao-branches/01-gate-blob.sh",
     3
-   ],
-   [
-    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
-    2
    ],
    [
     "analise-prs/vereditos-96-caminhos/lote-6.md",
@@ -402225,6 +402149,10 @@
     2
    ],
    [
+    "analise-prs/VARREDURA-CONTEUDO-381-DOCS-261117.md",
+    1
+   ],
+   [
     "src/components/settings/AvatarUpload.tsx",
     1
    ],
@@ -402238,10 +402166,6 @@
    ],
    [
     "analise-prs/vereditos-96-caminhos/lote-1.md",
-    1
-   ],
-   [
-    "analise-prs/vereditos-96-caminhos/lote-2.md",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `162bc94dcbdd93763bfd77cf9f2f7fa256d4becc` (2026-11-17T07:32:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91cef5e5868546ce4abef03a2019ad65d11cb7bc` (2026-11-17T08:47:35Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4407), JSON (1914), Markdown (1847), SQL (1367), JavaScript (480), Shell (244), Python (125), YAML (29)
+- linguagens: TypeScript (4407), JSON (1914), Markdown (1848), SQL (1367), JavaScript (480), Shell (244), Python (125), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 10761 |
+| arquivos_total | 10762 |
 | arquivos_codigo | 5008 |
 | linhas_codigo | 927357 |
 | rotas | 18 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 2746 |
 | workflows | 21 |
 | scripts | 440 |
-| docs_md | 1847 |
+| docs_md | 1848 |
 
 ## Onde ficam as coisas
 - telas: src/components (54), src/pages (18)
@@ -394,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66732 nós · 131564 arestas · 4859 comunidades · grafo do commit `162bc94d`
-- comunidades maiores: cn (1014), lucide-react (971), react (919), TalkXSuppression.tsx (879), vitest (726), ref_node_fs (628), @tanstack/react-query (522), DashboardView.tsx (511), ExternalProductManagement.tsx (462), schemas.ts (416), validation.ts (350), e2e-isolated-runtime.unit.mjs (346)
+- 66740 nós · 131574 arestas · 4992 comunidades · grafo do commit `91cef5e5`
+- comunidades maiores: lucide-react (802), react (793), ExternalProductManagement.tsx (693), vitest (639), RealtimeInboxView.tsx (617), input.tsx (563), DashboardView.tsx (537), utils.ts (535), cn (531), ref_node_fs (461), generateWithRouting (369), chat.ts (366)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `91cef5e` Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)
 - 2026-11-17 `162bc94` Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)
 - 2026-11-17 `18710af` Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)
 - 2026-11-17 `ea7033e` Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `de5c201` A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o st
 - 2026-11-17 `deee9f9` Talk X: o botão "Ver status dos serviços" passa a existir de verdade — painel X048 entregue (#3201)
 - 2026-11-17 `6dd7d2f` Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)
-- 2026-11-17 `db59ce1` Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

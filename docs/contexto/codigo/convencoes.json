@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)",
    "Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)",
    "Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)",
    "Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)",
-   "Público \"zero\" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)",
-   "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)"
+   "Público \"zero\" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

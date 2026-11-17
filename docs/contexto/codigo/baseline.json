@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "162bc94dcbdd93763bfd77cf9f2f7fa256d4becc",
+  "commit": "91cef5e5868546ce4abef03a2019ad65d11cb7bc",
   "branch": "main",
-  "data_commit": "2026-11-17T07:32:25Z",
+  "data_commit": "2026-11-17T08:47:35Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "91cef5e",
+    "data": "2026-11-17",
+    "assunto": "Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)"
+   },
    {
     "sha": "162bc94",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "56513cf",
     "data": "2026-11-16",
     "assunto": "Health-check das edges: URL dos logs cabe no limite e deixa de virar 414 (#3186)"
-   },
-   {
-    "sha": "9dd4afa",
-    "data": "2026-11-16",
-    "assunto": "Importação de templates: linha que o banco recusa não é mais marcada como válida (#3185)"
    }
   ],
-  "arquivos_mudados_7d": 2956,
+  "arquivos_mudados_7d": 2957,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "RELATORIO_CI.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10761,
+  "arquivos_total": 10762,
   "arquivos_codigo": 5008,
   "linhas_codigo": 927357,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2746,
   "workflows": 21,
   "scripts": 440,
-  "docs_md": 1847
+  "docs_md": 1848
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
