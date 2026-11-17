@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b3f1c7a48dc6536eba58f8f2bd9b97791c059904",
+  "sha": "6d9dc74c5d17461b7e4c6a3daa05722c10481bfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 19:29 UTC",
-  "files_total": 10841,
-  "code_files": 6362,
-  "code_lines": 1106272
+  "generated_at": "2026-11-17 19:53 UTC",
+  "files_total": 10842,
+  "code_files": 6363,
+  "code_lines": 1106395
  },
  "version": "1.3.2",
- "facts_hash": "0549fd99ac19de82",
+ "facts_hash": "84f0c1e885bdbd0d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2433,
+   ".tsx": 2434,
    ".ts": 1977,
    ".sql": 1370,
    ".mjs": 455,
@@ -66646,7 +66646,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2269,
+  "components_count": 2270,
   "hooks": [
    {
     "name": "useContacts",
@@ -69850,8 +69850,8 @@
   },
   {
    "module": "src/components",
-   "files": 2269,
-   "lines": 386026,
+   "files": 2270,
+   "lines": 386149,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -175477,6 +175477,38 @@
    {
     "file": "src/components/ui/__tests__/progress.test.tsx",
     "name": "prende a barra visual à mesma medida que o Root anuncia"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "(b) SkipLink — alvo não focável"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "poe tabindex=-1 no alvo sem tabindex e move o foco para ele"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "alvo que JÁ tem tabindex não e sobrescrito"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "(g) SkipLinks — alvo que aparece ou sai depois da primeira pintura"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "alvo montado DEPOIS ganha o link"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "alvo removido do DOM perde o link"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "(f) AvatarGroup — chave estável"
+   },
+   {
+    "file": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    "name": "usa chave derivada do conteúdo: trocar o avatar recria o nó em vez de reusar o índice"
    },
    {
     "file": "src/components/ui/__tests__/skeleton-regiao-carregamento.test.tsx",
@@ -328360,7 +328392,7 @@
   },
   "src/components/ui/skip-link.tsx": {
    "path": "src/components/ui/skip-link.tsx",
-   "lines": 151,
+   "lines": 156,
    "exports": [
     "const SkipLink",
     "function SkipLinks"
@@ -328982,6 +329014,24 @@
     "preserva o estado indeterminado quando value não é informado",
     "encaminha value ao Root quando o consumidor espalha outras props",
     "prende a barra visual à mesma medida que o Root anuncia"
+   ]
+  },
+  "src/components/ui/__tests__/robustez-primitivos.test.tsx": {
+   "path": "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+   "lines": 118,
+   "is_test": true,
+   "rule_comments": [
+    "form que renderiza a descrição). Em efeito, a decisão cai na regra de lint"
+   ],
+   "tests": [
+    "(b) SkipLink — alvo não focável",
+    "poe tabindex=-1 no alvo sem tabindex e move o foco para ele",
+    "alvo que JÁ tem tabindex não e sobrescrito",
+    "(g) SkipLinks — alvo que aparece ou sai depois da primeira pintura",
+    "alvo montado DEPOIS ganha o link",
+    "alvo removido do DOM perde o link",
+    "(f) AvatarGroup — chave estável",
+    "usa chave derivada do conteúdo: trocar o avatar recria o nó em vez de reusar o índice"
    ]
   },
   "src/components/ui/__tests__/skeleton-regiao-carregamento.test.tsx": {
@@ -402261,10 +402311,21 @@
   }
  },
  "git": {
-  "sha": "b3f1c7a48dc6536eba58f8f2bd9b97791c059904",
+  "sha": "6d9dc74c5d17461b7e4c6a3daa05722c10481bfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6d9dc74",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Atalho \"Pular para navegação\" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)",
+    "files": [
+     "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+     "src/components/ui/avatar.tsx",
+     "src/components/ui/skip-link.tsx"
+    ]
+   },
    {
     "sha": "b3f1c7a",
     "date": "2026-11-17",
@@ -402807,19 +402868,6 @@
      "supabase/functions/_shared/__tests__/copilot-tick.test.ts",
      "supabase/functions/_shared/copilot-tick.ts"
     ]
-   },
-   {
-    "sha": "c3c275a",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Corrige três vereditos: compras do contato foi remoção decidida, não lacuna; totais das 71 fechadas; o gate só detecta troca de tipo (#3205)",
-    "files": [
-     "analise-prs/RECUPERACAO-TOTAL-261116.md",
-     "analise-prs/VEREDITOS-71-FECHADAS-261116.md",
-     "analise-prs/VEREDITOS-A2-CODIGO-261117.md",
-     "analise-prs/VEREDITOS-BLOCO-C-261117.md",
-     "scripts/recuperacao-branches/01-gate-blob.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -402850,6 +402898,18 @@
    [
     "analise-prs/vereditos-96-caminhos/lote-6.md",
     2
+   ],
+   [
+    "src/components/ui/__tests__/robustez-primitivos.test.tsx",
+    1
+   ],
+   [
+    "src/components/ui/avatar.tsx",
+    1
+   ],
+   [
+    "src/components/ui/skip-link.tsx",
+    1
    ],
    [
     "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
@@ -402889,18 +402949,6 @@
    ],
    [
     "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2121.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2123.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2124.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2125.md",
     1
    ]
   ]

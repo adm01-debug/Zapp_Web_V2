@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2058)",
+   "co-localizado (__tests__) (2059)",
    "outro (240)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Atalho \"Pular para navegação\" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)",
    "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)",
    "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)",
    "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)",
-   "docs(dossies): resgatar 217 dossies de PR de 3 branches historicas (#3236)",
-   "fix(ui): nome longo deixa de estourar a aba e de colar as linhas do titulo (#3235)"
+   "docs(dossies): resgatar 217 dossies de PR de 3 branches historicas (#3236)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

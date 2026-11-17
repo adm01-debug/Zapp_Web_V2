@@ -7784,8 +7784,8 @@
   {
    "modulo": "components/ui",
    "arquivos": 82,
-   "testes": 35,
-   "linhas": 9164,
+   "testes": 36,
+   "linhas": 9169,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
