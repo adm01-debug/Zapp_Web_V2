@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5fb9d3c13944410fec52a621d38bd277006cb07",
+  "commit": "3e908789cf50af5e7b31776d2ffb5615a217f572",
   "branch": "main",
-  "data_commit": "2026-11-17T15:14:28-03:00",
+  "data_commit": "2026-11-17T15:54:54-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3e90878",
+    "data": "2026-11-17",
+    "assunto": "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)"
+   },
+   {
+    "sha": "761d42e",
+    "data": "2026-11-17",
+    "assunto": "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)"
+   },
    {
     "sha": "f5fb9d3",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "0d20e66",
     "data": "2026-11-17",
     "assunto": "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)"
-   },
-   {
-    "sha": "a56d9cb",
-    "data": "2026-11-17",
-    "assunto": "Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível n"
-   },
-   {
-    "sha": "c2c4219",
-    "data": "2026-11-17",
-    "assunto": "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico deco"
    }
   ],
-  "arquivos_mudados_7d": 3161,
+  "arquivos_mudados_7d": 3164,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 141
+    "mudancas": 142
    },
    {
     "pasta": "src/components/dashboard",
@@ -211,10 +211,6 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
@@ -226,11 +222,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
@@ -242,7 +234,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10995,
-  "arquivos_codigo": 5015,
-  "linhas_codigo": 928589,
+  "arquivos_total": 10998,
+  "arquivos_codigo": 5017,
+  "linhas_codigo": 928786,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,10 +328,10 @@
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2753,
+  "testes": 2755,
   "workflows": 21,
   "scripts": 442,
-  "docs_md": 2069
+  "docs_md": 2070
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -727,8 +727,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1016,
-   "linhas": 165614
+   "arquivos": 1018,
+   "linhas": 165811
   },
   "src/i18n": {
    "arquivos": 2,

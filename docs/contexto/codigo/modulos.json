@@ -8407,7 +8407,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 145,
+   "testes": 146,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10894,7 +10894,7 @@
   {
    "modulo": "hooks/integrations",
    "arquivos": 59,
-   "testes": 60,
+   "testes": 61,
    "linhas": 11577,
    "itens_menu": [],
    "telas": [],

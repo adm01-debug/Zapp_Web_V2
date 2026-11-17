@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2055)",
+   "co-localizado (__tests__) (2057)",
    "outro (240)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)",
+   "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)",
    "docs(dossies): resgatar 217 dossies de PR de 3 branches historicas (#3236)",
    "fix(ui): nome longo deixa de estourar a aba e de colar as linhas do titulo (#3235)",
-   "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)",
-   "test(ci): duas guardas de CI resgatadas de outros agentes (#3234)",
-   "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)"
+   "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

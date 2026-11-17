@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4411)",
-   "Markdown (2069)",
+   "TypeScript (4413)",
+   "Markdown (2070)",
    "JSON (1914)",
    "SQL (1370)",
    "JavaScript (483)",
@@ -1312,7 +1312,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 177
+   "arquivos_md": 178
   },
   {
    "pasta": "docs/reconciliation",

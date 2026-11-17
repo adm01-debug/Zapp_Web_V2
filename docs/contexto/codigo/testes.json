@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2753,
+ "total": 2755,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2459
+  "unit": 2461
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2055
+   "arquivos": 2057
   },
   {
    "padrao": "outro",
@@ -15524,6 +15524,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/hooks/__tests__/useMessageStatus.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/hooks/chat/useMessageStatus.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/useMFA.test.tsx",
    "tipo": "unit",
    "linhas": 257,
@@ -18751,6 +18760,15 @@
     "src/hooks/integrations/useTalkXSegments.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/hooks/integrations/useTalkXServiceStatus.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useTalkXSuppression.hook-morto.test.ts",
@@ -26088,6 +26106,7 @@
   "src/hooks/chat/useMediaSenderProfiles.ts": 2,
   "src/hooks/chat/useMessageReactions.ts": 4,
   "src/hooks/chat/useMessageSignature.ts": 2,
+  "src/hooks/chat/useMessageStatus.ts": 1,
   "src/hooks/chat/useMessageTemplates.ts": 1,
   "src/hooks/chat/useMessages.ts": 6,
   "src/hooks/chat/useNewConversation.ts": 2,
@@ -26241,7 +26260,7 @@
   "src/hooks/integrations/useTalkXResumeChecklist.ts": 2,
   "src/hooks/integrations/useTalkXSegments.ts": 31,
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": 1,
-  "src/hooks/integrations/useTalkXServiceStatus.ts": 1,
+  "src/hooks/integrations/useTalkXServiceStatus.ts": 2,
   "src/hooks/integrations/useTalkXSuppression.ts": 2,
   "src/hooks/integrations/useTalkXTemplateStats.ts": 1,
   "src/hooks/integrations/useTalkXTemplates.ts": 6,
@@ -26788,7 +26807,6 @@
    "src/hooks/business/useDemandPrediction.ts",
    "src/hooks/calls/useFotoDoContato.ts",
    "src/hooks/chat/useGroupsManager.ts",
-   "src/hooks/chat/useMessageStatus.ts",
    "src/hooks/communication/useMicrophoneGuard.ts",
    "src/hooks/communication/useTabLeaderRole.ts",
    "src/hooks/connections/useConnectionOptions.ts",

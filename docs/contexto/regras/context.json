@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5fb9d3c13944410fec52a621d38bd277006cb07",
+  "sha": "3e908789cf50af5e7b31776d2ffb5615a217f572",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 18:16 UTC",
-  "files_total": 10837,
-  "code_files": 6359,
-  "code_lines": 1105937
+  "generated_at": "2026-11-17 18:56 UTC",
+  "files_total": 10840,
+  "code_files": 6361,
+  "code_lines": 1106134
  },
  "version": "1.3.2",
- "facts_hash": "c532387d167e9f94",
+ "facts_hash": "8f5a04d2dffd7623",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,8 +317,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2432,
-   ".ts": 1975,
+   ".tsx": 2433,
+   ".ts": 1976,
    ".sql": 1370,
    ".mjs": 455,
    ".py": 125,
@@ -70198,8 +70198,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1016,
-   "lines": 165614,
+   "files": 1018,
+   "lines": 165811,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -70449,6 +70449,7 @@
     "src/hooks/__tests__/useLoadingState.test.tsx",
     "src/hooks/__tests__/useMFA.test.tsx",
     "src/hooks/__tests__/useMessageReactions.test.tsx",
+    "src/hooks/__tests__/useMessageStatus.test.tsx",
     "src/hooks/__tests__/useMessages.test.tsx",
     "src/hooks/__tests__/useMfaFactors.test.tsx",
     "src/hooks/__tests__/useNotificationSettings.test.tsx",
@@ -70461,8 +70462,7 @@
     "src/hooks/__tests__/usePerformance.test.ts",
     "src/hooks/__tests__/usePerformanceOptimizations.test.ts",
     "src/hooks/__tests__/usePermissions.test.tsx",
-    "src/hooks/__tests__/usePushNotifications.sem-assinatura.test.ts",
-    "src/hooks/__tests__/usePushNotifications.test.ts"
+    "src/hooks/__tests__/usePushNotifications.sem-assinatura.test.ts"
    ]
   },
   {
@@ -178947,6 +178947,30 @@
     "name": "requires user to be logged in for reactions"
    },
    {
+    "file": "src/hooks/__tests__/useMessageStatus.test.tsx",
+    "name": "useMessageStatus"
+   },
+   {
+    "file": "src/hooks/__tests__/useMessageStatus.test.tsx",
+    "name": "initializes with empty status map when no contactId"
+   },
+   {
+    "file": "src/hooks/__tests__/useMessageStatus.test.tsx",
+    "name": "fetches statuses when contactId provided"
+   },
+   {
+    "file": "src/hooks/__tests__/useMessageStatus.test.tsx",
+    "name": "exposes getMessageStatus function"
+   },
+   {
+    "file": "src/hooks/__tests__/useMessageStatus.test.tsx",
+    "name": "handles fetch error gracefully"
+   },
+   {
+    "file": "src/hooks/__tests__/useMessageStatus.test.tsx",
+    "name": "clears status when contactId changes to undefined"
+   },
+   {
     "file": "src/hooks/__tests__/useMessages.test.tsx",
     "name": "useMessages"
    },
@@ -192133,6 +192157,22 @@
    {
     "file": "src/hooks/integrations/__tests__/useTalkXSegments.viewMode.test.tsx",
     "name": "trocar o modo não mexe na seleção em massa"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "useTalkXServiceStatus"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "whatsapp.connected = true quando existe conexão ativa"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "whatsapp.connected = false quando não existe conexão ativa"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    "name": "whatsapp.connected = null quando a consulta falha (não acusa "
    },
    {
     "file": "src/hooks/integrations/__tests__/useTalkXSuppression.hook-morto.test.ts",
@@ -331722,6 +331762,22 @@
     "requires user to be logged in for reactions"
    ]
   },
+  "src/hooks/__tests__/useMessageStatus.test.tsx": {
+   "path": "src/hooks/__tests__/useMessageStatus.test.tsx",
+   "lines": 113,
+   "is_test": true,
+   "rule_comments": [
+    "Erro de consulta nao pode virar estado: o mapa fica vazio em vez de"
+   ],
+   "tests": [
+    "useMessageStatus",
+    "initializes with empty status map when no contactId",
+    "fetches statuses when contactId provided",
+    "exposes getMessageStatus function",
+    "handles fetch error gracefully",
+    "clears status when contactId changes to undefined"
+   ]
+  },
   "src/hooks/__tests__/useMessages.test.tsx": {
    "path": "src/hooks/__tests__/useMessages.test.tsx",
    "lines": 290,
@@ -350918,6 +350974,18 @@
     "X114/TL-135 — alternância lista/grade no hook",
     "começa em lista e alterna para grade e de volta",
     "trocar o modo não mexe na seleção em massa"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts": {
+   "path": "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+   "lines": 84,
+   "is_test": true,
+   "doc": "X048 (TL-106) — testes do hook useTalkXServiceStatus. Cobre as 3 combinações do campo whatsapp.connected.",
+   "tests": [
+    "useTalkXServiceStatus",
+    "whatsapp.connected = true quando existe conexão ativa",
+    "whatsapp.connected = false quando não existe conexão ativa",
+    "whatsapp.connected = null quando a consulta falha (não acusa "
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXSuppression.hook-morto.test.ts": {
@@ -402172,10 +402240,29 @@
   }
  },
  "git": {
-  "sha": "f5fb9d3c13944410fec52a621d38bd277006cb07",
+  "sha": "3e908789cf50af5e7b31776d2ffb5615a217f572",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3e90878",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)",
+    "files": [
+     "src/hooks/__tests__/useMessageStatus.test.tsx",
+     "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts"
+    ]
+   },
+   {
+    "sha": "761d42e",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)",
+    "files": [
+     "docs/audits/LAUDO-BRANCHES-2026-11-17.md"
+    ]
+   },
    {
     "sha": "f5fb9d3",
     "date": "2026-11-17",
@@ -402712,26 +402799,6 @@
      "supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts",
      "supabase/functions/_shared/copilot-tick.ts"
     ]
-   },
-   {
-    "sha": "420e211",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "Bloco C e as remoções de linha adjudicados: 873 versões viram 16 itens, 4 são melhoria real — inventário fechado (#3203)",
-    "files": [
-     "analise-prs/VEREDITOS-BLOCO-C-261117.md",
-     "analise-prs/VEREDITOS-REMOCOES-DE-LINHA-261117.md",
-     "analise-prs/recuperacao-261117-fila-bloco-c.tsv"
-    ]
-   },
-   {
-    "sha": "de5c201",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "A3 e bloco D adjudicados: 38 scripts órfãos, 12 deleções obsoletas (3 seriam regressão) e o workflow que falta para o strict=true (#3200)",
-    "files": [
-     "analise-prs/VEREDITOS-A3-E-DELECOES-261117.md"
-    ]
    }
   ],
   "hot_files": [
@@ -402768,8 +402835,16 @@
     2
    ],
    [
-    "analise-prs/VEREDITOS-BLOCO-C-261117.md",
-    2
+    "src/hooks/__tests__/useMessageStatus.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
+    1
+   ],
+   [
+    "docs/audits/LAUDO-BRANCHES-2026-11-17.md",
+    1
    ],
    [
     "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2111.md",
@@ -402805,14 +402880,6 @@
    ],
    [
     "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2126.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2127.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2128.md",
     1
    ]
   ]
