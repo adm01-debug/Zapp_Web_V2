@@ -1321,7 +1321,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 1499
+   "arquivos_puxados": 1500
   },
   {
    "protegida": false,
@@ -1905,6 +1905,7 @@
     "useSyncExternalStore",
     "useSyncToCRM",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useTextToSpeech",
     "useTheme",
@@ -2035,6 +2036,7 @@
     "useSupabaseRealtime",
     "useSyncToCRM",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useTextToSpeech",
     "useTheme",
@@ -2186,7 +2188,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 413
+   "arquivos_puxados": 415
   },
   {
    "protegida": false,
@@ -3583,6 +3585,7 @@
     "useState",
     "useSyncExternalStore",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useToast"
    ],
@@ -3611,6 +3614,7 @@
     "useReducedMotion",
     "useSendToContact",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useToast"
    ],
@@ -3650,7 +3654,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 125
   },
   {
    "id": "chatbot",
@@ -3917,6 +3921,7 @@
     "useState",
     "useSyncExternalStore",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useToast",
     "useTransform",
@@ -3973,6 +3978,7 @@
     "useResolvedMergeContacts",
     "useSendToContact",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useToast",
     "useUserRole"
@@ -4052,7 +4058,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 218
+   "arquivos_puxados": 220
   },
   {
    "id": "crm360",
@@ -5054,6 +5060,7 @@
     "useSyncToCRM",
     "useTalkMeQueue",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTasksUi",
     "useTasksUiOptional",
     "useTeamAlertsPreference",
@@ -5251,6 +5258,7 @@
     "useSyncToCRM",
     "useTalkMeQueue",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTasksUi",
     "useTasksUiOptional",
     "useTeamAlertsPreference",
@@ -5428,7 +5436,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 639
+   "arquivos_puxados": 641
   },
   {
    "id": "integrations",
@@ -5667,6 +5675,7 @@
     "useSendToContact",
     "useState",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useVirtualizer"
    ],
    "hooks_locais": [
@@ -5692,11 +5701,13 @@
     "useNavigationHistory",
     "useReducedMotion",
     "useSendToContact",
-    "useTalkXMediaUrl"
+    "useTalkXMediaUrl",
+    "useTalkXServiceStatus"
    ],
    "tabelas": [
     "catalog_send_events",
-    "contacts"
+    "contacts",
+    "whatsapp_connections"
    ],
    "rpcs": [
     "enqueue_outbound_message",
@@ -5723,7 +5734,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 69
   },
   {
    "id": "nps",
@@ -5909,6 +5920,7 @@
     "useSyncExternalStore",
     "useSyncToCRM",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useTextToSpeech",
     "useTheme",
@@ -6045,6 +6057,7 @@
     "useSupabaseRealtime",
     "useSyncToCRM",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useTextToSpeech",
     "useTheme",
@@ -6205,7 +6218,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 447
+   "arquivos_puxados": 449
   },
   {
    "id": "omnichannel",
@@ -7355,7 +7368,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 250
+   "arquivos_puxados": 251
   },
   {
    "id": "talkx-kit",
@@ -7370,14 +7383,18 @@
     "useRef",
     "useState",
     "useTalkXMediaUrl",
-    "useTalkXOverviewStats"
+    "useTalkXOverviewStats",
+    "useTalkXServiceStatus"
    ],
    "hooks_locais": [
     "useReducedMotion",
     "useTalkXMediaUrl",
-    "useTalkXOverviewStats"
+    "useTalkXOverviewStats",
+    "useTalkXServiceStatus"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "whatsapp_connections"
+   ],
    "rpcs": [
     "talkx_overview_stats"
    ],
@@ -7394,7 +7411,7 @@
     "menuitem",
     "status"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "id": "tasks",

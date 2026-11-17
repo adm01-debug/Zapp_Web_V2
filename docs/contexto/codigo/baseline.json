@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6dd7d2f1a797fffd41123e609a45d3650be8a42a",
+  "commit": "deee9f91fe63a3eb9444f23aae7bac38cf82a419",
   "branch": "main",
-  "data_commit": "2026-11-17T01:03:47Z",
+  "data_commit": "2026-11-17T01:23:05Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "deee9f9",
+    "data": "2026-11-17",
+    "assunto": "Talk X: o botão \"Ver status dos serviços\" passa a existir de verdade — painel X048 entregue (#3201)"
+   },
    {
     "sha": "6dd7d2f",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "fb1b4a6",
     "data": "2026-11-16",
     "assunto": "Resgata o contrato das guardas do Copiloto RADAR (kill switch e imagem privada) (#3168)"
-   },
-   {
-    "sha": "4bc94cb",
-    "data": "2026-11-16",
-    "assunto": "Trilha bruta da auditoria: o que produziu as 226 evidências sai do contêiner e vai para o repositório (#3162)"
    }
   ],
-  "arquivos_mudados_7d": 2946,
+  "arquivos_mudados_7d": 2949,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 348
+    "mudancas": 352
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -234,10 +234,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 10
    },
@@ -248,6 +244,10 @@
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/migration-evidence.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10736,
-  "arquivos_codigo": 4995,
-  "linhas_codigo": 925900,
+  "arquivos_total": 10738,
+  "arquivos_codigo": 4997,
+  "linhas_codigo": 926216,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 918,
+  "componentes": 919,
   "hooks": 503,
   "edge_functions": 92,
   "tabelas": 220,
   "migrations": 1140,
   "cron_jobs": 28,
-  "testes": 2734,
+  "testes": 2735,
   "workflows": 21,
   "scripts": 440,
   "docs_md": 1837
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2258,
-   "linhas": 384569
+   "arquivos": 2260,
+   "linhas": 384885
   },
   "src/config": {
    "arquivos": 3,

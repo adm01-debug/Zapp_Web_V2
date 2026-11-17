@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 918,
+ "total": 919,
  "orfaos": 50,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -11196,6 +11196,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/talkx/kit/ServiceStatusSheet.tsx",
+   "exports": [
+    "ServiceState",
+    "ServiceStatusSheet",
+    "StatusRow"
+   ],
+   "export_default": null,
+   "linhas": 132,
+   "dominio": "components/talkx",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/talkx/kit/states.tsx",
    "exports": [
     "StateShell",
@@ -11214,7 +11230,7 @@
     "WhatsAppLogo"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 429,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
@@ -14170,7 +14186,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {

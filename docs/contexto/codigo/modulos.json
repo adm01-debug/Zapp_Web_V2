@@ -1087,6 +1087,7 @@
     "useReducedMotion",
     "useSendToContact",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useToast",
     "useUserRole",
@@ -1560,6 +1561,7 @@
     "useResolvedMergeContacts",
     "useSendToContact",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useToast",
     "useUserRole"
@@ -2957,6 +2959,7 @@
     "useSyncToCRM",
     "useTalkMeQueue",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTasksUi",
     "useTasksUiOptional",
     "useTeamAlertsPreference",
@@ -3416,6 +3419,7 @@
     "useTalkXMediaUrl",
     "useTalkXOverviewStats",
     "useTalkXSegments",
+    "useTalkXServiceStatus",
     "useTalkXTemplates",
     "useTeamAlertsPreference",
     "useToast",
@@ -4842,7 +4846,8 @@
     "useNavigationHistory",
     "useReducedMotion",
     "useSendToContact",
-    "useTalkXMediaUrl"
+    "useTalkXMediaUrl",
+    "useTalkXServiceStatus"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -4852,7 +4857,8 @@
    ],
    "tabelas": [
     "catalog_send_events",
-    "contacts"
+    "contacts",
+    "whatsapp_connections"
    ],
    "rpcs": [
     "enqueue_outbound_message",
@@ -5202,6 +5208,7 @@
     "useSupabaseRealtime",
     "useSyncToCRM",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTeamAlertsPreference",
     "useTextToSpeech",
     "useTheme",
@@ -5848,6 +5855,7 @@
     "useSystemHealthSignals",
     "useTalkMeQueue",
     "useTalkXMediaUrl",
+    "useTalkXServiceStatus",
     "useTarefasAgendadas",
     "useTasksUi",
     "useTasksUiOptional",
@@ -7012,9 +7020,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 102,
-   "testes": 162,
-   "linhas": 25212,
+   "arquivos": 103,
+   "testes": 163,
+   "linhas": 25374,
    "itens_menu": [
     "Campanhas"
    ],
@@ -7023,7 +7031,7 @@
     "talkx-kit"
    ],
    "rotas_http": [],
-   "componentes": 64,
+   "componentes": 65,
    "hooks_locais": [
     "useActiveDepartments",
     "useAnimationFrame",

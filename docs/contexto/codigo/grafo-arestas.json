@@ -6691,6 +6691,11 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/talkx/kit/ServiceStatusSheet.tsx": [
+   "src/components/ui/sheet.tsx",
+   "src/hooks/integrations/useTalkXServiceStatus.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/talkx/kit/cells.tsx": [
    "src/components/talkx/kit/constants.ts",
    "src/components/talkx/kit/format.ts",
@@ -6741,7 +6746,9 @@
   ],
   "src/components/talkx/kit/states.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
+   "src/components/talkx/kit/ServiceStatusSheet.tsx",
    "src/components/talkx/kit/forcedState.ts",
+   "src/hooks/integrations/useTalkXServiceStatus.ts",
    "src/lib/utils.ts"
   ],
   "src/components/talkx/kit/table.tsx": [

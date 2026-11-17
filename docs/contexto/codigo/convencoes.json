@@ -7,7 +7,7 @@
    "src/pages (18)"
   ],
   "componentes": [
-   "src/components (884)",
+   "src/components (885)",
    "src/pages (26)",
    "src/features (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2039)",
+   "co-localizado (__tests__) (2040)",
    "outro (237)",
    "co-localizado (*.test) (195)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 71,
  "extensao_componentes": [
-  ".tsx (918)"
+  ".tsx (919)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Talk X: o botão \"Ver status dos serviços\" passa a existir de verdade — painel X048 entregue (#3201)",
    "Bloco A2 adjudicado: 50 dos 53 já estão na main sob outro nome, e 3 features que a main nunca ligou (#3199)",
    "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)",
    "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)",
-   "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)",
-   "Mensagens ambíguas: o painel para de insistir a cada 30 s quando a consulta falha (#3194)"
+   "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

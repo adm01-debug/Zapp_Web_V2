@@ -9125,11 +9125,13 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/talkx/TalkXView.tsx"
+    "src/components/talkx/TalkXView.tsx",
+    "src/components/talkx/kit/ServiceStatusSheet.tsx",
+    "src/components/talkx/kit/states.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSettings.ts",
