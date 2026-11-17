@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac2daa1846d64e51ad0cfc171bab8d4d65857ab5",
+  "commit": "f5fb9d3c13944410fec52a621d38bd277006cb07",
   "branch": "main",
-  "data_commit": "2026-11-17T14:51:12-03:00",
+  "data_commit": "2026-11-17T15:14:28-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5fb9d3",
+    "data": "2026-11-17",
+    "assunto": "docs(dossies): resgatar 217 dossies de PR de 3 branches historicas (#3236)"
+   },
    {
     "sha": "ac2daa1",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "c2c4219",
     "data": "2026-11-17",
     "assunto": "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico deco"
-   },
-   {
-    "sha": "770d19c",
-    "data": "2026-11-17",
-    "assunto": "Copiloto: o tick fecha numa transação só — a função já estava no banco, sem ninguém chamando (#3206)"
    }
   ],
-  "arquivos_mudados_7d": 2948,
+  "arquivos_mudados_7d": 3161,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -148,6 +148,10 @@
     "mudancas": 538
    },
    {
+    "pasta": "docs/_arquivo/analise-prs",
+    "mudancas": 429
+   },
+   {
     "pasta": "src/components/talkx",
     "mudancas": 355
    },
@@ -158,10 +162,6 @@
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 226
-   },
-   {
-    "pasta": "docs/_arquivo/analise-prs",
-    "mudancas": 211
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 10777,
+  "arquivos_total": 10995,
   "arquivos_codigo": 5015,
   "linhas_codigo": 928589,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2753,
   "workflows": 21,
   "scripts": 442,
-  "docs_md": 1851
+  "docs_md": 2069
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

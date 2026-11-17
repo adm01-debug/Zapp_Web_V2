@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "docs(dossies): resgatar 217 dossies de PR de 3 branches historicas (#3236)",
    "fix(ui): nome longo deixa de estourar a aba e de colar as linhas do titulo (#3235)",
    "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)",
    "test(ci): duas guardas de CI resgatadas de outros agentes (#3234)",
-   "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)",
-   "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)"
+   "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
