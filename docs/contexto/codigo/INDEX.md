@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b3738dca75f2fdab5049d71bbb6ef507a84d392` (2026-11-17T12:50:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9a11a5059f388dbaa5bed7aa3013c4fe9b221a2` (2026-11-17T13:16:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -394,14 +394,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 66773 nós · 131631 arestas · 4909 comunidades · grafo do commit `2b3738dc`
+- 66773 nós · 131631 arestas · 4909 comunidades · grafo do commit `f9a11a50`
 - comunidades maiores: lucide-react (924), client.ts (830), sonner (750), vitest (689), DashboardView.tsx (590), validation.ts (537), ref_node_assert (508), ref_https (466), cn (464), react (440), lazyViews.ts (432), e2e-isolated-runtime.unit.mjs (430)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (29)
-- ESTADO.md (16)
+- supabase/deployment-manifest.json (28)
+- ESTADO.md (15)
 - docs/talkx/ESTADOS.md (15)
 - scripts/db-audit/grants-baseline.json (12)
 - src/integrations/supabase/types.ts (12)
@@ -518,6 +518,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-17 `f9a11a5` A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)
 - 2026-11-17 `2b3738d` CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)
 - 2026-11-17 `c384cce` Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)
 - 2026-11-17 `3fd5a46` O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)
@@ -532,7 +533,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `a9ce62a` Público "zero" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)
 - 2026-11-17 `0d20e66` Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)
 - 2026-11-17 `a56d9cb` Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível n
-- 2026-11-17 `c2c4219` Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico deco
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

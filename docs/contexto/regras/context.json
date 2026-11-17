@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2b3738dca75f2fdab5049d71bbb6ef507a84d392",
+  "sha": "f9a11a5059f388dbaa5bed7aa3013c4fe9b221a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 12:54 UTC",
+  "generated_at": "2026-11-17 14:14 UTC",
   "files_total": 10610,
   "code_files": 6352,
   "code_lines": 1104727
@@ -401958,10 +401958,19 @@
   }
  },
  "git": {
-  "sha": "2b3738dca75f2fdab5049d71bbb6ef507a84d392",
+  "sha": "f9a11a5059f388dbaa5bed7aa3013c4fe9b221a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f9a11a5",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)",
+    "files": [
+     "scripts/db-audit/docker-shim"
+    ]
+   },
    {
     "sha": "2b3738d",
     "date": "2026-11-17",
@@ -402291,16 +402300,6 @@
      "docs/_arquivo/copilot-presence-261108/20261108180100_copilot_presence.sql",
      "docs/_arquivo/copilot-presence-261108/README.md"
     ]
-   },
-   {
-    "sha": "990e664",
-    "date": "2026-11-16",
-    "author": "adm01-debug",
-    "subject": "E2E: a auditoria contínua do axe sai da automação — 4,3 MB por teste fora da página (#3190)",
-    "files": [
-     "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
-     "src/main.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -402349,6 +402348,10 @@
     2
    ],
    [
+    "scripts/db-audit/docker-shim",
+    1
+   ],
+   [
     "ESTADO.md",
     1
    ],
@@ -402378,10 +402381,6 @@
    ],
    [
     "supabase/functions/elevenlabs-dialogue/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/elevenlabs-sts/index.ts",
     1
    ]
   ]

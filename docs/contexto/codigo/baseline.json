@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2b3738dca75f2fdab5049d71bbb6ef507a84d392",
+  "commit": "f9a11a5059f388dbaa5bed7aa3013c4fe9b221a2",
   "branch": "main",
-  "data_commit": "2026-11-17T12:50:14Z",
+  "data_commit": "2026-11-17T13:16:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9a11a5",
+    "data": "2026-11-17",
+    "assunto": "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)"
+   },
    {
     "sha": "2b3738d",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "6e39441",
     "data": "2026-11-17",
     "assunto": "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)"
-   },
-   {
-    "sha": "fb29970",
-    "data": "2026-11-16",
-    "assunto": "Gate de recuperação: conta troca de tipo de arquivo, e o recibo para de somar as 7 remoções como incorporadas (#3195)"
    }
   ],
-  "arquivos_mudados_7d": 2962,
+  "arquivos_mudados_7d": 2957,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
