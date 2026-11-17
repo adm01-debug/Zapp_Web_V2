@@ -5981,7 +5981,7 @@
    "hooks_exportados": [
     "useRadarPanel"
    ],
-   "linhas": 197,
+   "linhas": 206,
    "dominio": "hooks/copilot",
    "tabelas": [],
    "rpcs": [],
@@ -5989,7 +5989,6 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
-    "useRef",
     "useState"
    ],
    "canais_realtime": [],

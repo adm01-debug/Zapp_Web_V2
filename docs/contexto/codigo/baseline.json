@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9a11a5059f388dbaa5bed7aa3013c4fe9b221a2",
+  "commit": "e06ab357311e1caeecf17715715f2a3d5d766816",
   "branch": "main",
-  "data_commit": "2026-11-17T13:16:06Z",
+  "data_commit": "2026-11-17T11:20:41-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e06ab35",
+    "data": "2026-11-17",
+    "assunto": "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)"
+   },
    {
     "sha": "f9a11a5",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "db59ce1",
     "data": "2026-11-17",
     "assunto": "Bloco A1 adjudicado: as 33 migrations são obsoletas, nenhuma DDL a aplicar, 22 branches desobrigadas (#3198)"
-   },
-   {
-    "sha": "6e39441",
-    "data": "2026-11-17",
-    "assunto": "Veredito dos 58 pares pendentes das 71 branches já fechadas: 57 obsoletos com prova, 1 melhoria a recuperar (#3196)"
    }
   ],
-  "arquivos_mudados_7d": 2957,
+  "arquivos_mudados_7d": 2958,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 701
+    "mudancas": 704
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 10768,
   "arquivos_codigo": 5011,
-  "linhas_codigo": 927819,
+  "linhas_codigo": 927929,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 2268,
-   "linhas": 385678
+   "linhas": 385759
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 1016,
-   "linhas": 165585
+   "linhas": 165614
   },
   "src/i18n": {
    "arquivos": 2,
@@ -915,7 +915,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 104
+  "arquivos_acima_500_linhas": 105
  },
  "todos": [
   {

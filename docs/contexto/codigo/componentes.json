@@ -6420,7 +6420,7 @@
     "RadarLiveProps"
    ],
    "export_default": "RadarLive",
-   "linhas": 118,
+   "linhas": 110,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",
@@ -6440,7 +6440,7 @@
     "RadarPanelProps"
    ],
    "export_default": null,
-   "linhas": 462,
+   "linhas": 511,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],

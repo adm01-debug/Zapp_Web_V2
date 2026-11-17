@@ -2772,7 +2772,7 @@
    "modulo": "components/inbox",
    "arquivos": 262,
    "testes": 335,
-   "linhas": 45241,
+   "linhas": 45282,
    "itens_menu": [
     "Chat"
    ],
@@ -9727,7 +9727,7 @@
    "modulo": "hooks/copilot",
    "arquivos": 63,
    "testes": 12,
-   "linhas": 4571,
+   "linhas": 4580,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

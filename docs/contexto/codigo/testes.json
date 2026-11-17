@@ -9089,12 +9089,12 @@
   {
    "arquivo": "src/components/inbox/copilot/__tests__/RadarPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 180,
+   "linhas": 220,
    "testa": [
     "src/components/inbox/copilot/RadarPanel.tsx",
     "src/hooks/copilot/useRadarPanel.ts"
    ],
-   "casos": 21
+   "casos": 25
   },
   {
    "arquivo": "src/components/inbox/location-picker/__tests__/LocationPicker.gpsAtrasado.test.tsx",
@@ -17408,11 +17408,11 @@
   {
    "arquivo": "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 121,
    "testa": [
     "src/hooks/copilot/useRadarPanel.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/copilot/__tests__/useSmartTemplates.test.ts",
