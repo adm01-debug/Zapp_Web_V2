@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4cc47fdcf5e59b4b3414d9f25f35c7f954ce1134",
+  "commit": "36efbf14deadc6d4b92f3565c4fb78345c80424e",
   "branch": "main",
-  "data_commit": "2026-11-17T20:10:48Z",
+  "data_commit": "2026-11-17T20:30:46Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "36efbf1",
+    "data": "2026-11-17",
+    "assunto": "Os 5 arquivos que existiam só nas branches a fechar, guardados antes de fechar (#3243)"
+   },
    {
     "sha": "4cc47fd",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "162bc94",
     "data": "2026-11-17",
     "assunto": "Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)"
-   },
-   {
-    "sha": "18710af",
-    "data": "2026-11-17",
-    "assunto": "Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)"
    }
   ],
-  "arquivos_mudados_7d": 3171,
+  "arquivos_mudados_7d": 3177,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/db-audit/migration-evidence.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/edge-deploy/health-check.unit.mjs",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "RELATORIO_CI.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/db-audit/migration-evidence.json",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11000,
+  "arquivos_total": 11006,
   "arquivos_codigo": 5019,
   "linhas_codigo": 929087,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 2757,
   "workflows": 21,
   "scripts": 442,
-  "docs_md": 2070
+  "docs_md": 2073
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

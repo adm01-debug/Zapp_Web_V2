@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "4cc47fdcf5e59b4b3414d9f25f35c7f954ce1134",
+  "sha": "36efbf14deadc6d4b92f3565c4fb78345c80424e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 20:16 UTC",
-  "files_total": 10842,
+  "generated_at": "2026-11-17 21:13 UTC",
+  "files_total": 10848,
   "code_files": 6363,
   "code_lines": 1106435
  },
@@ -402311,10 +402311,24 @@
   }
  },
  "git": {
-  "sha": "4cc47fdcf5e59b4b3414d9f25f35c7f954ce1134",
+  "sha": "36efbf14deadc6d4b92f3565c4fb78345c80424e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "36efbf1",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Os 5 arquivos que existiam só nas branches a fechar, guardados antes de fechar (#3243)",
+    "files": [
+     "docs/_arquivo/branches-fechadas-261117/README.md",
+     "docs/_arquivo/branches-fechadas-261117/analise-prs/MISSAO.md",
+     "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/BASELINE.md",
+     "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/build.txt",
+     "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/lint.txt",
+     "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/typecheck.txt"
+    ]
+   },
    {
     "sha": "4cc47fd",
     "date": "2026-11-17",
@@ -402852,22 +402866,6 @@
      "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
      "src/hooks/ui/useCustomShortcuts.ts"
     ]
-   },
-   {
-    "sha": "c2c4219",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Recupera quatro melhorias de interface e acessibilidade: texto da pausa, rótulos do wizard, foco na Ajuda e gráfico decorativo (#3209)",
-    "files": [
-     "src/components/multiplix/MultiplixMonitor.tsx",
-     "src/components/multiplix/__tests__/MultiplixMonitor.pausa-instancia.test.tsx",
-     "src/components/talkx/TalkXCampaignWizard.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignWizard.acessibilidade.test.tsx",
-     "src/components/talkx/help/TalkXHelpCenter.tsx",
-     "src/components/talkx/help/__tests__/TalkXHelpCenter.escFoco.test.tsx",
-     "src/components/ui/__tests__/sparkline.a11y.test.tsx",
-     "src/components/ui/sparkline.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -402900,6 +402898,30 @@
     2
    ],
    [
+    "docs/_arquivo/branches-fechadas-261117/README.md",
+    1
+   ],
+   [
+    "docs/_arquivo/branches-fechadas-261117/analise-prs/MISSAO.md",
+    1
+   ],
+   [
+    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/BASELINE.md",
+    1
+   ],
+   [
+    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/build.txt",
+    1
+   ],
+   [
+    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/lint.txt",
+    1
+   ],
+   [
+    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/typecheck.txt",
+    1
+   ],
+   [
     ".github/workflows/ci.yml",
     1
    ],
@@ -402925,30 +402947,6 @@
    ],
    [
     "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/multiplix-audience/index.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useMessageStatus.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts",
-    1
-   ],
-   [
-    "docs/audits/LAUDO-BRANCHES-2026-11-17.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2111.md",
-    1
-   ],
-   [
-    "docs/_arquivo/analise-prs/dossies-analise-261116/PR-2112.md",
     1
    ]
   ]

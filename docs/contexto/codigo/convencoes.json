@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Os 5 arquivos que existiam só nas branches a fechar, guardados antes de fechar (#3243)",
    "O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)",
    "Atalho \"Pular para navegação\" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)",
    "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)",
-   "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)",
-   "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)"
+   "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
