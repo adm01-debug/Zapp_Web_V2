@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Migration do índice do agendador substituída por uma que tolera falta de permissão (#3265)",
    "Redator do relatório volta a apagar token por padrão, não só por valor (#3263)",
    "Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)",
    "Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)",
-   "Liga a recomendação de produto por IA, que estava paga e desligada (#3260)",
-   "Aproveita 5 melhorias que estavam presas em branches nunca mergeadas (#3258)"
+   "Liga a recomendação de produto por IA, que estava paga e desligada (#3260)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8724c09b3d2d0a622d182bea569687cd9d5fbf4f",
+  "sha": "0116fcc07cfbff60d01bcc71f323f0aa16ca8cd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 20:15 UTC",
+  "generated_at": "2026-11-18 20:30 UTC",
   "files_total": 12527,
   "code_files": 7205,
-  "code_lines": 1309860
+  "code_lines": 1309856
  },
  "version": "1.3.2",
- "facts_hash": "49dd25b837e62571",
+ "facts_hash": "092ff9858644bc83",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42810,14 +42810,6 @@
     "src": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql"
    },
    {
-    "name": "idx_job_run_details_jobid_start",
-    "table": "cron.job_run_details",
-    "columns": "jobid, start_time DESC, runid DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql"
-   },
-   {
     "name": "idx_ai_conversation_tags_contact_id",
     "table": "ai_conversation_tags",
     "columns": "contact_id",
@@ -44240,7 +44232,7 @@
    "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
    "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
    "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
-   "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
+   "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -73647,7 +73639,7 @@
   {
    "module": "supabase/migrations",
    "files": 1144,
-   "lines": 114147,
+   "lines": 114143,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -460169,9 +460161,9 @@
     "WHERE created_at >= date_trunc('month', v_now) - interval '1 month'"
    ]
   },
-  "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql": {
-   "path": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
-   "lines": 54
+  "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql": {
+   "path": "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql",
+   "lines": 50
   },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
@@ -464079,10 +464071,20 @@
   }
  },
  "git": {
-  "sha": "8724c09b3d2d0a622d182bea569687cd9d5fbf4f",
+  "sha": "0116fcc07cfbff60d01bcc71f323f0aa16ca8cd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0116fcc",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "Migration do índice do agendador substituída por uma que tolera falta de permissão (#3265)",
+    "files": [
+     "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
+     "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql"
+    ]
+   },
    {
     "sha": "8724c09",
     "date": "2026-11-18",
@@ -466052,21 +466054,16 @@
      "src/hooks/__tests__/useMessageStatus.test.tsx",
      "src/hooks/integrations/__tests__/useTalkXServiceStatus.test.ts"
     ]
-   },
-   {
-    "sha": "761d42e",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)",
-    "files": [
-     "docs/audits/LAUDO-BRANCHES-2026-11-17.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/audits/LAUDO-BRANCHES-2026-11-17.md",
+    "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql",
+    1
    ],
    [
     "scripts/ci/redigir-relatorio.mjs",
@@ -466074,10 +466071,6 @@
    ],
    [
     "scripts/ci/redigir-relatorio.unit.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
     1
    ],
    [

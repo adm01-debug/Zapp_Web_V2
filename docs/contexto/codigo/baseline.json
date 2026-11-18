@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8724c09b3d2d0a622d182bea569687cd9d5fbf4f",
+  "commit": "0116fcc07cfbff60d01bcc71f323f0aa16ca8cd1",
   "branch": "main",
-  "data_commit": "2026-11-18T16:54:15-03:00",
+  "data_commit": "2026-11-18T17:13:02-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0116fcc0",
+    "data": "2026-11-18",
+    "assunto": "Migration do índice do agendador substituída por uma que tolera falta de permissão (#3265)"
+   },
    {
     "sha": "8724c09b",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "6e506998",
     "data": "2026-11-17",
     "assunto": "Resgata a prova de runtime do lote de migrations — descarte anterior estava errado (#3245)"
-   },
-   {
-    "sha": "36efbf14",
-    "data": "2026-11-17",
-    "assunto": "Os 5 arquivos que existiam só nas branches a fechar, guardados antes de fechar (#3243)"
    }
   ],
-  "arquivos_mudados_7d": 4828,
+  "arquivos_mudados_7d": 4829,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
