@@ -7242,6 +7242,7 @@
     "usePdfExtraction",
     "usePostRejection",
     "usePriceAnchoring",
+    "useProductRecommendation",
     "usePromptVersioning",
     "usePurchaseSignals",
     "useQuoteDraft",
@@ -7259,7 +7260,7 @@
     "useVouPensarDetector",
     "useWhisperChannel"
    ],
-   "linhas": 131,
+   "linhas": 134,
    "dominio": "hooks/copilot",
    "tabelas": [],
    "rpcs": [],
@@ -8246,9 +8247,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/copilot/ProductRecommendationCard.tsx",
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
+    "src/hooks/copilot/index.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/copilot/usePromptVersioning.ts",

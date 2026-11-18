@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1052,
+ "total": 1053,
  "orfaos": 144,
  "nomes_duplicados": {
   "AIAutoTagsConfig": [
@@ -5643,6 +5643,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/copilot/ProductRecommendationCard.tsx",
+   "exports": [
+    "ProductRecommendationCard",
+    "ProductRecommendationCardProps"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "dominio": "components/copilot",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/copilot/PurchaseSignalAlert.tsx",
    "exports": [
     "PurchaseSignalAlert"
@@ -5736,7 +5751,7 @@
     "RadarPhase8to15Panel"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 229,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useCoachingTip",
@@ -5746,6 +5761,7 @@
     "useLeadThermometer",
     "useLossRiskDetector",
     "useObjectionHandler",
+    "useProductRecommendation",
     "usePurchaseSignals",
     "useQuoteDraft",
     "useUpsellSuggestion"

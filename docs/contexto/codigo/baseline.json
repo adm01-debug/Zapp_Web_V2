@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77d0316bdc10612bf8b61d8ecf3ca7b153e061d3",
+  "commit": "6a23f0f1c971d8a1f98bcb3a53c3e9ce155febc6",
   "branch": "main",
-  "data_commit": "2026-11-18T14:47:13-03:00",
+  "data_commit": "2026-11-18T15:09:41-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a23f0f1",
+    "data": "2026-11-18",
+    "assunto": "Liga a recomendação de produto por IA, que estava paga e desligada (#3260)"
+   },
    {
     "sha": "77d0316b",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "b3f1c7a4",
     "data": "2026-11-17",
     "assunto": "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)"
-   },
-   {
-    "sha": "3e908789",
-    "data": "2026-11-17",
-    "assunto": "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)"
    }
   ],
-  "arquivos_mudados_7d": 4820,
+  "arquivos_mudados_7d": 4824,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -250,14 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/edge-deploy/health-check.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/edge-deploy/health-check.unit.mjs",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
     "mudancas": 7
    },
@@ -274,7 +266,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/e2e-isolated/run.mjs",
+    "arquivo": "scripts/edge-deploy/health-check.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/edge-deploy/health-check.unit.mjs",
     "mudancas": 6
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/contexto/regras/manual/regras.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 12680,
-  "arquivos_codigo": 5827,
-  "linhas_codigo": 1127882,
+  "arquivos_total": 12683,
+  "arquivos_codigo": 5830,
+  "linhas_codigo": 1128296,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 1052,
+  "componentes": 1053,
   "hooks": 598,
   "edge_functions": 92,
   "tabelas": 221,
   "migrations": 1144,
   "cron_jobs": 29,
-  "testes": 3192,
+  "testes": 3194,
   "workflows": 21,
   "scripts": 449,
   "docs_md": 2729
@@ -723,8 +723,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2279,
-   "linhas": 387710
+   "arquivos": 2282,
+   "linhas": 388121
   },
   "src/config": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "src/hooks": {
    "arquivos": 1019,
-   "linhas": 165932
+   "linhas": 165935
   },
   "src/i18n": {
    "arquivos": 2,
