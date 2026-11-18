@@ -26084,6 +26084,84 @@
         "type": "boolean"
       },
       {
+        "comment": "X065 — quando true, o snapshot de audiencia grava a variante de cada destinatario.",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ab_enabled",
+        "nullable": false,
+        "position": 73,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "boolean"
+      },
+      {
+        "comment": "X065 — metrica que decide a vencedora: reply_rate, click_rate ou delivery_rate.",
+        "default": "'reply_rate'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ab_metric",
+        "nullable": false,
+        "position": 74,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "text"
+      },
+      {
+        "comment": "X065 — amostra minima POR VARIANTE para a decisao automatica aceitar um vencedor.",
+        "default": "50",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ab_min_sample",
+        "nullable": false,
+        "position": 75,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ab_winner_variant_id",
+        "nullable": true,
+        "position": 76,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ab_winner_decided_at",
+        "nullable": true,
+        "position": 77,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ab_winner_decided_by",
+        "nullable": true,
+        "position": 78,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -43763,7 +43841,7 @@
           "event_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (event_type = ANY (ARRAY['created'::text, 'updated'::text, 'scheduled'::text, 'started'::text, 'paused'::text, 'resumed'::text, 'cancelled'::text, 'completed'::text, 'note'::text, 'scheduled_updated'::text, 'limits_updated'::text, 'connection_failed'::text, 'resumed_auto'::text, 'skipped_suppressed'::text, 'suppression_add'::text, 'suppression_remove'::text, 'suppression_update'::text, 'segments_reviewed'::text, 'checklist'::text, 'link_created'::text, 'link_updated'::text, 'link_deleted'::text, 'investment_updated'::text, 'report_exported'::text, 'report_shared'::text, 'import_created'::text, 'import_completed'::text]))",
+        "definition": "CHECK (event_type = ANY (ARRAY['created'::text, 'updated'::text, 'scheduled'::text, 'started'::text, 'paused'::text, 'resumed'::text, 'cancelled'::text, 'completed'::text, 'note'::text, 'scheduled_updated'::text, 'limits_updated'::text, 'connection_failed'::text, 'resumed_auto'::text, 'skipped_suppressed'::text, 'suppression_add'::text, 'suppression_remove'::text, 'suppression_update'::text, 'segments_reviewed'::text, 'checklist'::text, 'link_created'::text, 'link_updated'::text, 'link_deleted'::text, 'investment_updated'::text, 'report_exported'::text, 'report_shared'::text, 'import_created'::text, 'import_completed'::text, 'ab_winner_decided'::text]))",
         "name": "talkx_campaign_events_type_check",
         "on_delete": null,
         "on_update": null,
@@ -43881,6 +43959,78 @@
         "schema": "public",
         "table": "talkx_campaign_segments",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "ab_metric"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (ab_metric = ANY (ARRAY['reply_rate'::text, 'click_rate'::text, 'delivery_rate'::text]))",
+        "name": "talkx_campaigns_ab_metric_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "ab_min_sample"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (ab_min_sample >= 1 AND ab_min_sample <= 1000000)",
+        "name": "talkx_campaigns_ab_min_sample_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "ab_winner_decided_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (ab_winner_decided_by) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "talkx_campaigns_ab_winner_decided_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "ab_winner_variant_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (ab_winner_variant_id) REFERENCES talkx_template_variants(id) ON DELETE SET NULL",
+        "name": "talkx_campaigns_ab_winner_variant_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "talkx_template_variants",
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -52325,6 +52475,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_campaign_id uuid, p_variant_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "X065 — elege a variante vencedora: manual (admin/supervisor) ou automatica com amostra minima e diferenca de 2 erros-padrao.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "7905948f2630236e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "decide_talkx_ab_winner",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_encrypted bytea",
         "callers": {
           "code": [
@@ -57512,7 +57692,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 407,
+          "code_total_files": 408,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -57539,6 +57719,7 @@
             "public.dashboard_kpi",
             "public.dashboard_leaderboard",
             "public.dashboard_sentiment_alerts",
+            "public.decide_talkx_ab_winner",
             "public.delete_contact",
             "public.delete_contacts",
             "public.delete_talkx_campaign",
@@ -57616,6 +57797,7 @@
             "public.talkx_campaign_reply_stats",
             "public.talkx_campaign_resume_precheck",
             "public.talkx_campaign_segment_progress",
+            "public.talkx_campaign_variant_stats",
             "public.talkx_campaign_window_open",
             "public.talkx_delete_link",
             "public.talkx_engine_cron_runs",
@@ -64654,12 +64836,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Talk X (X057b + X017): gera talkx_recipients/total_recipients/audience_snapshot_at a partir do proprio rascunho; resolve os segmentos NA ORDEM de position e grava em cada destinatario o PRIMEIRO segmento que o contem, sem duplicar contato. Devolve {eligible, suppressed, skipped_invalid}. Exige admin/supervisor (42501) e a revisao atual (40001).",
+        "comment": "X057b + X065 — congela a audiencia da campanha e, com ab_enabled, grava a variante de cada destinatario por hash estavel.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "4852ad036b007578",
+        "definition_sha": "f4afab09f91b1bc2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65315,10 +65497,17 @@
       {
         "args": "p_contact_id uuid, p_template_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.snapshot_talkx_campaign_audience"
+          ],
           "triggers": [],
           "views": []
         },
@@ -65373,9 +65562,13 @@
             {
               "file": "supabase/migrations/20261011003026_talkx_audience_contact_ids_pre_resolvidos.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.schedule_next_talkx_recurrence",
@@ -66037,6 +66230,43 @@
         "name": "talkx_campaign_segment_progress",
         "owner": "postgres",
         "returns": "TABLE(segment_id uuid, \"position\" smallint, total bigint, sent bigint, delivered bigint, failed bigint, remaining bigint, percent numeric, status text, total_segments bigint, pending_segments bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_campaign_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.decide_talkx_ab_winner"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "X065 — destinatarios, enviadas, entregues, lidas, respostas, cliques e taxas por variante da campanha.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "95658811777382e8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_campaign_variant_stats",
+        "owner": "postgres",
+        "returns": "TABLE(variant_id uuid, label text, weight integer, total bigint, sent bigint, deliveries bigint, reads bigint, replies bigint, clicks bigint, reply_rate numeric, click_rate numeric, delivery_rate numeric)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -81154,6 +81384,18 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['ab_winner_decided_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.talkx_campaigns.talkx_campaigns_ab_winner_decided_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['ab_winner_variant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.talkx_campaigns.talkx_campaigns_ab_winner_variant_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['profile_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.team_message_receipts.team_message_receipts_profile_id_fkey",
         "severity": "BAIXA"
@@ -90670,6 +90912,12 @@
         "statements": 6,
         "statements_sha": "f7cd36e4e3a0343d",
         "version": "20261117120000"
+      },
+      {
+        "name": "talkx_x065_ab_campanha",
+        "statements": 17,
+        "statements_sha": "75d2cc26a07956a0",
+        "version": "20261118190000"
       },
       {
         "name": "talkx_cron_indice_falha_suave",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33359709a65825ea38d01057ea9fd5b69e4c55b6` (2026-11-18T17:35:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f058a63ec242185d353074ecc9f0b50030fb38fd` (2026-11-18T18:02:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5032), Markdown (2729), JSON (1963), SQL (1402), JavaScript (680), Shell (264), Python (125), YAML (110)
+- linguagens: TypeScript (5032), Markdown (2730), JSON (1963), SQL (1402), JavaScript (680), Shell (264), Python (125), YAML (110)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 12689 |
+| arquivos_total | 12690 |
 | arquivos_codigo | 5833 |
 | linhas_codigo | 1128728 |
 | rotas | 18 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 3195 |
 | workflows | 22 |
 | scripts | 450 |
-| docs_md | 2729 |
+| docs_md | 2730 |
 
 ## Onde ficam as coisas
 - telas: src/components (54), src/pages (18)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (303), scripts/ci (44), scripts/e2e-isolated (41)
-- docs: docs (32), (raiz) (12), .github (1)
+- docs: docs (33), (raiz) (12), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -394,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 80704 nós · 153242 arestas · 5957 comunidades · grafo do commit `33359709`
-- comunidades maiores: lucide-react (1322), react (912), TalkXSuppression.tsx (896), ref_node_fs (737), utils.ts (656), cn (542), DashboardView.tsx (529), @tanstack/react-query (424), avatar.tsx (422), scripts/ci/e2e-isolated-runtime.unit.mjs (402), chat.ts (397), errorResponse (374)
+- 80710 nós · 153247 arestas · 6005 comunidades · grafo do commit `f058a63e`
+- comunidades maiores: utils.ts (997), TalkXSuppression.tsx (978), lucide-react (902), vitest (793), ref_node_fs (735), button.tsx (709), @tanstack/react-query (656), DashboardView.tsx (607), cn (524), validation.ts (521), ref_https (443), react (428)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -512,6 +512,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/WEBHOOK_EVENTS.md` — 📡 ZAPP-WEB — WEBHOOK EVENTS DOCUMENTATION (401 linhas)
 - `docs/WEBHOOK_SECURITY.md` — Webhook Security - HMAC Signature Validation (207 linhas)
 - `docs/audit_report.md` — 🛡️ Relatório de Auditoria Enterprise: Pronto Talk Suite (ZAPP-WEB) (108 linhas)
+- `docs/auditoria-liquidação-branches.md` — Auditoria de Liquidação de Branches — Zapp_Web_V2 (44 linhas)
 - `docs/contracts.md` — Contratos das Edge Functions (51 linhas)
 - `docs/crm-external-grants.md` — GRANTs Externos — CRM pgxfvjmuubtbowutlide (111 linhas)
 - `docs/prod-readiness.md` — Prontidão de produção — Zapp Web V2 (main @ `ab657aa34`) (1858 linhas)
@@ -519,6 +520,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `f058a63e` Registra a auditoria de liquidação de branches, PEND=0 (#3264)
 - 2026-11-18 `33359709` Teste A/B de campanha: termina o X065, que estava parado na metade (#3262)
 - 2026-11-18 `0116fcc0` Migration do índice do agendador substituída por uma que tolera falta de permissão (#3265)
 - 2026-11-18 `8724c09b` Redator do relatório volta a apagar token por padrão, não só por valor (#3263)
@@ -533,7 +535,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `2b671e64` Envio de localização para de disparar três vezes no mesmo clique (#3253)
 - 2026-11-18 `95f67165` Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)
 - 2026-11-18 `f9c29173` chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)
-- 2026-11-18 `6095e644` chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

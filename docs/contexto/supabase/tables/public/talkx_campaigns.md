@@ -89,12 +89,22 @@
 | 70 | `launch_confirmed_at` | `timestamp with time zone` | sim |  |  |  |
 | 71 | `send_weekdays` | `smallint[]` | sim |  |  |  |
 | 72 | `respect_dnd` | `boolean` | não | `true` |  |  |
+| 73 | `ab_enabled` | `boolean` | não | `false` |  | X065 — quando true, o snapshot de audiencia grava a variante de cada destinatario. |
+| 74 | `ab_metric` | `text` | não | `'reply_rate'::text` |  | X065 — metrica que decide a vencedora: reply_rate, click_rate ou delivery_rate. |
+| 75 | `ab_min_sample` | `integer` | não | `50` |  | X065 — amostra minima POR VARIANTE para a decisao automatica aceitar um vencedor. |
+| 76 | `ab_winner_variant_id` | `uuid` | sim |  |  |  |
+| 77 | `ab_winner_decided_at` | `timestamp with time zone` | sim |  |  |  |
+| 78 | `ab_winner_decided_by` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| talkx_campaigns_ab_metric_check | CHECK | `CHECK (ab_metric = ANY (ARRAY['reply_rate'::text, 'click_rate'::text, 'delivery_rate'::text]))` |  |  | sim |
+| talkx_campaigns_ab_min_sample_check | CHECK | `CHECK (ab_min_sample >= 1 AND ab_min_sample <= 1000000)` |  |  | sim |
+| talkx_campaigns_ab_winner_decided_by_fkey | FOREIGN KEY | `FOREIGN KEY (ab_winner_decided_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| talkx_campaigns_ab_winner_variant_id_fkey | FOREIGN KEY | `FOREIGN KEY (ab_winner_variant_id) REFERENCES talkx_template_variants(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | talkx_campaigns_audience_source_check | CHECK | `CHECK (audience_source = ANY (ARRAY['contacts'::text, 'segment'::text, 'crm360'::text]))` |  |  | sim |
 | talkx_campaigns_cancelled_by_fkey | FOREIGN KEY | `FOREIGN KEY (cancelled_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | talkx_campaigns_consent_confirmed_by_fkey | FOREIGN KEY | `FOREIGN KEY (consent_confirmed_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |

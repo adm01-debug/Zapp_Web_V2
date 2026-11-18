@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "33359709a65825ea38d01057ea9fd5b69e4c55b6",
+  "sha": "f058a63ec242185d353074ecc9f0b50030fb38fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 20:37 UTC",
-  "files_total": 12532,
+  "generated_at": "2026-11-18 21:13 UTC",
+  "files_total": 12533,
   "code_files": 7209,
   "code_lines": 1310709
  },
@@ -464451,10 +464451,19 @@
   }
  },
  "git": {
-  "sha": "33359709a65825ea38d01057ea9fd5b69e4c55b6",
+  "sha": "f058a63ec242185d353074ecc9f0b50030fb38fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f058a63",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "Registra a auditoria de liquidação de branches, PEND=0 (#3264)",
+    "files": [
+     "\"docs/auditoria-liquida\\303\\247\\303\\243o-branches.md\""
+    ]
+   },
    {
     "sha": "3335970",
     "date": "2026-11-18",
@@ -466432,23 +466441,16 @@
      "src/components/ui/avatar.tsx",
      "src/components/ui/skip-link.tsx"
     ]
-   },
-   {
-    "sha": "b3f1c7a",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
-     "supabase/functions/multiplix-audience/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
     2
+   ],
+   [
+    "\"docs/auditoria-liquida\\303\\247\\303\\243o-branches.md\"",
+    1
    ],
    [
     ".github/workflows/db-guard.yml",
@@ -466520,10 +466522,6 @@
    ],
    [
     "docs/ci/README.md",
-    1
-   ],
-   [
-    "scripts/ci/ci-docs-baseline.unit.mjs",
     1
    ]
   ]

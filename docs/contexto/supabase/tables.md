@@ -181,7 +181,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.talkx_blacklist](tables/public/talkx_blacklist.md) | table | sim | 4 | 15 | sim |  |
 | [public.talkx_campaign_events](tables/public/talkx_campaign_events.md) | table | sim | 2 | 8 | sim |  |
 | [public.talkx_campaign_segments](tables/public/talkx_campaign_segments.md) | table | sim | 5 | 7 | sim | Talk X (X057): segmentos de uma campanha, em ordem (position 1..10). A ordem define qual segmento "ganha" quando o mesmo contato aparece em mais de um. |
-| [public.talkx_campaigns](tables/public/talkx_campaigns.md) | table | sim | 5 | 72 | sim |  |
+| [public.talkx_campaigns](tables/public/talkx_campaigns.md) | table | sim | 5 | 78 | sim |  |
 | [public.talkx_contact_attributes](tables/public/talkx_contact_attributes.md) | table | sim | 1 | 11 | não | Talk X · projeção de atributos comerciais por contato (X037). Nesta leva só as colunas de compra/RFM (X040); as colunas de CRM entram por ALTER nas ondas de banco. |
 | [public.talkx_conversions](tables/public/talkx_conversions.md) | table | sim | 1 | 11 | não |  |
 | [public.talkx_data_jobs](tables/public/talkx_data_jobs.md) | table | sim | 1 | 7 | não | Talk X · trilha de dados: catálogo dos jobs (X036). Leitura só admin/supervisor; escrita só service_role. |

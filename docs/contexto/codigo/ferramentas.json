@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (5032)",
-   "Markdown (2729)",
+   "Markdown (2730)",
    "JSON (1963)",
    "SQL (1402)",
    "JavaScript (680)",
@@ -1322,6 +1322,11 @@
    "arquivo": "docs/audit_report.md",
    "titulo": "🛡️ Relatório de Auditoria Enterprise: Pronto Talk Suite (ZAPP-WEB)",
    "linhas": 108
+  },
+  {
+   "arquivo": "docs/auditoria-liquidação-branches.md",
+   "titulo": "Auditoria de Liquidação de Branches — Zapp_Web_V2",
+   "linhas": 44
   },
   {
    "arquivo": "docs/contracts.md",

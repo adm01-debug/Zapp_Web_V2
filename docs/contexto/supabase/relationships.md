@@ -222,6 +222,8 @@
 | public.talkx_campaign_events | campaign_id | public.talkx_campaigns | id | CASCADE | NO ACTION |
 | public.talkx_campaign_segments | campaign_id | public.talkx_campaigns | id | CASCADE | NO ACTION |
 | public.talkx_campaign_segments | segment_id | public.talkx_segments | id | CASCADE | NO ACTION |
+| public.talkx_campaigns | ab_winner_decided_by | public.profiles | id | SET NULL | NO ACTION |
+| public.talkx_campaigns | ab_winner_variant_id | public.talkx_template_variants | id | SET NULL | NO ACTION |
 | public.talkx_campaigns | cancelled_by | public.profiles | id | SET NULL | NO ACTION |
 | public.talkx_campaigns | consent_confirmed_by | public.profiles | id | SET NULL | NO ACTION |
 | public.talkx_campaigns | created_by | public.profiles | id | NO ACTION | NO ACTION |

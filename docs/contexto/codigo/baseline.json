@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33359709a65825ea38d01057ea9fd5b69e4c55b6",
+  "commit": "f058a63ec242185d353074ecc9f0b50030fb38fd",
   "branch": "main",
-  "data_commit": "2026-11-18T17:35:57-03:00",
+  "data_commit": "2026-11-18T18:02:52-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f058a63e",
+    "data": "2026-11-18",
+    "assunto": "Registra a auditoria de liquidação de branches, PEND=0 (#3264)"
+   },
    {
     "sha": "33359709",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "3746e817",
     "data": "2026-11-18",
     "assunto": "Reauditoria dos 21 descartes: 17 estavam errados (#3249)"
-   },
-   {
-    "sha": "4d03cd2c",
-    "data": "2026-11-17",
-    "assunto": "Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)"
    }
   ],
-  "arquivos_mudados_7d": 4836,
+  "arquivos_mudados_7d": 4837,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 12689,
+  "arquivos_total": 12690,
   "arquivos_codigo": 5833,
   "linhas_codigo": 1128728,
   "rotas": 18,
@@ -331,7 +331,7 @@
   "testes": 3195,
   "workflows": 22,
   "scripts": 450,
-  "docs_md": 2729
+  "docs_md": 2730
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

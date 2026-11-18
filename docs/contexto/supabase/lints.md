@@ -29,6 +29,8 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.message_pins.message_pins_message_id_fkey | FK sem índice nas colunas ['message_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.message_reports.message_reports_reporter_id_fkey | FK sem índice nas colunas ['reporter_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.talkx_campaign_segments.talkx_campaign_segments_segment_id_fkey | FK sem índice nas colunas ['segment_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.talkx_campaigns.talkx_campaigns_ab_winner_decided_by_fkey | FK sem índice nas colunas ['ab_winner_decided_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.talkx_campaigns.talkx_campaigns_ab_winner_variant_id_fkey | FK sem índice nas colunas ['ab_winner_variant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.team_message_receipts.team_message_receipts_profile_id_fkey | FK sem índice nas colunas ['profile_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | policy_auth_fn_not_wrapped | public.agent_achievements.Only admins can insert achievements directly | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.agent_achievements.Users can view own or admin all achievements | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

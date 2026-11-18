@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-18 21:12 UTC
+
+- **colunas** adicionado (6): `public.talkx_campaigns.ab_enabled`, `public.talkx_campaigns.ab_metric`, `public.talkx_campaigns.ab_min_sample`, `public.talkx_campaigns.ab_winner_decided_at`, `public.talkx_campaigns.ab_winner_decided_by`, `public.talkx_campaigns.ab_winner_variant_id`
+- **constraints** adicionado (4): `public.talkx_campaigns.talkx_campaigns_ab_metric_check`, `public.talkx_campaigns.talkx_campaigns_ab_min_sample_check`, `public.talkx_campaigns.talkx_campaigns_ab_winner_decided_by_fkey`, `public.talkx_campaigns.talkx_campaigns_ab_winner_variant_id_fkey`
+- **constraints** alterado (1): `public.talkx_campaign_events.talkx_campaign_events_type_check`
+- **functions** adicionado (2): `public.decide_talkx_ab_winner(p_campaign_id uuid, p_variant_id uuid)`, `public.talkx_campaign_variant_stats(p_campaign_id uuid)`
+- **functions** alterado (4): `public.is_admin_or_supervisor(_user_id uuid)`, `public.snapshot_talkx_campaign_audience(p_campaign_id uuid, p_expected_revision bigint)`, `public.talkx_assign_variant(p_contact_id uuid, p_template_id uuid)`, `public.talkx_audience_query(p_rules jsonb, p_contact_ids uuid[], p_respect_suppression boolean)`
+- **lints** adicionado (2): `fk_without_index:public.talkx_campaigns.talkx_campaigns_ab_winner_decided_by_fkey`, `fk_without_index:public.talkx_campaigns.talkx_campaigns_ab_winner_variant_id_fkey`
+- **migrations** adicionado (1): `20261118190000_talkx_x065_ab_campanha`
+
 ## 2026-11-18 20:14 UTC
 
 - **migrations** adicionado (1): `20261118200000_talkx_cron_indice_falha_suave`

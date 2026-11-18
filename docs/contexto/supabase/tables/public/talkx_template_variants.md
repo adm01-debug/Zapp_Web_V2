@@ -45,6 +45,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.talkx_campaigns | talkx_campaigns_ab_winner_variant_id_fkey | ab_winner_variant_id | SET NULL |
 | public.talkx_recipients | talkx_recipients_variant_id_fkey | variant_id | SET NULL |
 
 

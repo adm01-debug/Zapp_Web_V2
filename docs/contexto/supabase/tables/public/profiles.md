@@ -118,6 +118,7 @@
 | public.talkx_blacklist | talkx_blacklist_blocked_by_fkey | blocked_by | SET NULL |
 | public.talkx_blacklist | talkx_blacklist_removed_by_fkey | removed_by | SET NULL |
 | public.talkx_campaign_events | talkx_campaign_events_actor_id_fkey | actor_id | SET NULL |
+| public.talkx_campaigns | talkx_campaigns_ab_winner_decided_by_fkey | ab_winner_decided_by | SET NULL |
 | public.talkx_campaigns | talkx_campaigns_cancelled_by_fkey | cancelled_by | SET NULL |
 | public.talkx_campaigns | talkx_campaigns_consent_confirmed_by_fkey | consent_confirmed_by | SET NULL |
 | public.talkx_campaigns | talkx_campaigns_created_by_fkey | created_by | NO ACTION |

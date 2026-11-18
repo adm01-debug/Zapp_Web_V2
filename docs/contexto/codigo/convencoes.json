@@ -34,7 +34,7 @@
    "scripts/e2e-isolated (41)"
   ],
   "docs": [
-   "docs (32)",
+   "docs (33)",
    "(raiz) (12)",
    ".github (1)"
   ]
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Registra a auditoria de liquidação de branches, PEND=0 (#3264)",
    "Teste A/B de campanha: termina o X065, que estava parado na metade (#3262)",
    "Migration do índice do agendador substituída por uma que tolera falta de permissão (#3265)",
    "Redator do relatório volta a apagar token por padrão, não só por valor (#3263)",
-   "Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)",
-   "Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)"
+   "Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
