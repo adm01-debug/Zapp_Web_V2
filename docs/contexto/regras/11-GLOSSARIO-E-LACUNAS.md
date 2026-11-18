@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0116fcc07c` · branch `main` · 2026-11-18 20:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33359709a6` · branch `main` · 2026-11-18 20:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `HealthLevel` (TS) | healthy \| degraded \| disconnected |  | `analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/supabase/functions/connection-health-check/index.ts` |
 | `GmailHistoryResetOutcome` (TS) | reset \| conflict |  | `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/_shared/gmail-helpers.ts` |
 | `GmailAccountFailure` (TS) | reauth_required \| error |  | `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/_shared/gmail-helpers.ts` |
-| … +440 linhas — lista completa em `context.json` | | | |
+| … +441 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

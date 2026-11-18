@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0116fcc07cfbff60d01bcc71f323f0aa16ca8cd1",
+  "commit": "33359709a65825ea38d01057ea9fd5b69e4c55b6",
   "branch": "main",
-  "data_commit": "2026-11-18T17:13:02-03:00",
+  "data_commit": "2026-11-18T17:35:57-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "33359709",
+    "data": "2026-11-18",
+    "assunto": "Teste A/B de campanha: termina o X065, que estava parado na metade (#3262)"
+   },
    {
     "sha": "0116fcc0",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "4d03cd2c",
     "data": "2026-11-17",
     "assunto": "Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)"
-   },
-   {
-    "sha": "6e506998",
-    "data": "2026-11-17",
-    "assunto": "Resgata a prova de runtime do lote de migrations — descarte anterior estava errado (#3245)"
    }
   ],
-  "arquivos_mudados_7d": 4829,
+  "arquivos_mudados_7d": 4836,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 722
+    "mudancas": 719
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 141
+    "mudancas": 143
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -215,6 +215,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
    },
    {
@@ -228,10 +232,6 @@
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 12684,
-  "arquivos_codigo": 5830,
-  "linhas_codigo": 1128411,
+  "arquivos_total": 12689,
+  "arquivos_codigo": 5833,
+  "linhas_codigo": 1128728,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 1053,
-  "hooks": 598,
+  "componentes": 1054,
+  "hooks": 599,
   "edge_functions": 92,
   "tabelas": 221,
-  "migrations": 1144,
+  "migrations": 1145,
   "cron_jobs": 28,
-  "testes": 3194,
+  "testes": 3195,
   "workflows": 22,
-  "scripts": 449,
+  "scripts": 450,
   "docs_md": 2729
  },
  "por_pasta": {
@@ -723,8 +723,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2282,
-   "linhas": 388121
+   "arquivos": 2284,
+   "linhas": 388352
   },
   "src/config": {
    "arquivos": 3,
@@ -743,8 +743,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1019,
-   "linhas": 165935
+   "arquivos": 1020,
+   "linhas": 166021
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1353,6 +1353,7 @@
    "edge_rate_limits",
    "feature_flags",
    "global_settings",
+   "talkx_campaigns",
    "talkx_contact_attributes",
    "talkx_settings"
   ],

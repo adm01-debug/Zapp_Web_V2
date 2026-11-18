@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1144,
+ "migrations": 1145,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -225,6 +225,7 @@
   "dashboard_kpi",
   "dashboard_leaderboard",
   "dashboard_sentiment_alerts",
+  "decide_talkx_ab_winner",
   "decrypt_gmail_token",
   "delete_contact",
   "delete_contacts",
@@ -546,6 +547,7 @@
   "talkx_campaign_revenue",
   "talkx_campaign_segment_progress",
   "talkx_campaign_timeline_page",
+  "talkx_campaign_variant_stats",
   "talkx_campaign_window_open",
   "talkx_compile_segment_rules",
   "talkx_connection_send_budget",
@@ -24675,6 +24677,48 @@
   },
   "talkx_campaigns": {
    "colunas": {
+    "ab_enabled": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "ab_metric": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'reply_rate'",
+     "ref": null
+    },
+    "ab_min_sample": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "50",
+     "ref": null
+    },
+    "ab_winner_decided_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ab_winner_decided_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "ab_winner_variant_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "talkx_template_variants"
+    },
     "audience_filters": {
      "tipo": "jsonb",
      "nn": true,
@@ -25311,6 +25355,8 @@
     }
    ],
    "fks": [
+    "ab_winner_decided_by->profiles",
+    "ab_winner_variant_id->talkx_template_variants",
     "cancelled_by->profiles",
     "consent_confirmed_by->profiles",
     "created_by->profiles",
@@ -25401,7 +25447,14 @@
     "worker_lease_expires_at": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "ab_enabled",
+     "ab_metric",
+     "ab_min_sample",
+     "ab_winner_variant_id",
+     "ab_winner_decided_at",
+     "ab_winner_decided_by"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 5,

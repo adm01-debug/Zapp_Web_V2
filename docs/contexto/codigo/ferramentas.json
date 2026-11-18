@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5029)",
+   "TypeScript (5032)",
    "Markdown (2729)",
    "JSON (1963)",
-   "SQL (1401)",
+   "SQL (1402)",
    "JavaScript (680)",
-   "Shell (263)",
+   "Shell (264)",
    "Python (125)",
    "YAML (110)"
   ],
@@ -479,6 +479,7 @@
     "scripts/db-audit/supabase-usage-guard.mjs",
     "scripts/db-audit/talk-me-queue-contract.test.sh",
     "scripts/db-audit/talkx-ab-weights.test.sh",
+    "scripts/db-audit/talkx-ab.test.sh",
     "scripts/db-audit/talkx-alerts-outcome-unknown-lote.test.sh",
     "scripts/db-audit/talkx-audience-rpc.test.sh",
     "scripts/db-audit/talkx-audience-snapshot.test.sh",
@@ -2817,7 +2818,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 124
+    "ocorrencias": 125
    },
    {
     "papel": "admin",
@@ -2852,11 +2853,11 @@
     "ocorrencias": 23
    },
    {
-    "papel": "authenticated",
-    "ocorrencias": 21
+    "papel": "img",
+    "ocorrencias": 22
    },
    {
-    "papel": "img",
+    "papel": "authenticated",
     "ocorrencias": 21
    },
    {

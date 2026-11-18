@@ -7994,6 +7994,7 @@
    "src/components/talkx/talkxMessageSnapshot.ts",
    "src/components/talkx/talkxRunningHistory.ts",
    "src/components/talkx/talkxShared.ts",
+   "src/components/talkx/tracking/TalkXAbTestResults.tsx",
    "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx",
    "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
    "src/components/talkx/tracking/TalkXLiveKpiRow.tsx",
@@ -8004,6 +8005,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXAbStats.ts",
    "src/hooks/integrations/useTalkXResumeChecklist.ts",
    "src/lib/chart-theme.ts",
    "src/lib/supabaseHelpers.ts"
@@ -8512,6 +8514,10 @@
   ],
   "src/components/talkx/talkxWizardRoute.ts": [
    "src/components/talkx/useCampaignEditor.ts"
+  ],
+  "src/components/talkx/tracking/TalkXAbTestResults.tsx": [
+   "src/hooks/integrations/useTalkXAbStats.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx": [
    "src/components/talkx/talkxShared.ts",
@@ -10903,6 +10909,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/realtimeTopic.ts",
    "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXAbStats.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXAnalytics.ts": [
    "src/integrations/supabase/client.ts"

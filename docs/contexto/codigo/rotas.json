@@ -440,6 +440,7 @@
     "useTabLeaderRole",
     "useTalkMeQueue",
     "useTalkX",
+    "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignSummary",
     "useTalkXCommandItems",
@@ -902,6 +903,7 @@
     "useTabLeaderRole",
     "useTalkMeQueue",
     "useTalkX",
+    "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignSummary",
     "useTalkXCommandItems",
@@ -1327,7 +1329,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 1509
+   "arquivos_puxados": 1511
   },
   {
    "protegida": false,
@@ -7187,6 +7189,7 @@
     "useState",
     "useSyncExternalStore",
     "useTalkX",
+    "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignSummary",
     "useTalkXCommandItems",
@@ -7263,6 +7266,7 @@
     "useSegmentLibraryStats",
     "useSendToContact",
     "useTalkX",
+    "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignSummary",
     "useTalkXCommandItems",
@@ -7392,7 +7396,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 251
+   "arquivos_puxados": 253
   },
   {
    "id": "talkx-kit",

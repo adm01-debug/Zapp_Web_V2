@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 598,
+ "total": 599,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -11097,7 +11097,7 @@
    "hooks_exportados": [
     "useTalkX"
    ],
-   "linhas": 579,
+   "linhas": 587,
    "dominio": "hooks/integrations",
    "tabelas": [
     "talkx_campaigns",
@@ -11150,6 +11150,27 @@
     "src/components/talkx/useTalkXLifecycle.tsx"
    ],
    "coberto_por_testes": 31
+  },
+  {
+   "arquivo": "src/hooks/integrations/useTalkXAbStats.ts",
+   "hooks_exportados": [
+    "useTalkXAbStats"
+   ],
+   "linhas": 78,
+   "dominio": "hooks/integrations",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/talkx/TalkXCampaignRunning.tsx",
+    "src/components/talkx/tracking/TalkXAbTestResults.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXAnalytics.ts",

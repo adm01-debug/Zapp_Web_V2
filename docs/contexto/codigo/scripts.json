@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 449,
+ "total": 450,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2552,6 +2552,17 @@
    "arquivo": "scripts/db-audit/talkx-ab-weights.test.sh",
    "descricao": "N-103 Talk X: pesos das variantes somam 100 e atribuicao estável. Contrato num PostgreSQL 17 descartavel, no mesmo formato dos testes irmaos",
    "linhas": 323,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/talkx-ab.test.sh",
+   "descricao": "X065 Talk X: teste A/B de campanha — colunas, atribuicao no snapshot, estatistica por variante e decisao da vencedora.",
+   "linhas": 329,
    "env": [],
    "npm_scripts": [],
    "workflows": [

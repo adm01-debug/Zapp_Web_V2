@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1053,
+ "total": 1054,
  "orfaos": 144,
  "nomes_duplicados": {
   "AIAutoTagsConfig": [
@@ -14493,10 +14493,11 @@
     "TalkXCampaignRunning"
    ],
    "export_default": null,
-   "linhas": 927,
+   "linhas": 943,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkX",
+    "useTalkXAbStats",
     "useTalkXLifecycleWith",
     "useTalkXResumeChecklist"
    ],
@@ -14852,6 +14853,21 @@
     "useTalkXInsights",
     "useTalkXLifecycle"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+   "exports": [
+    "TalkXAbTestResults",
+    "TalkXAbTestResultsProps"
+   ],
+   "export_default": null,
+   "linhas": 107,
+   "dominio": "components/talkx",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
