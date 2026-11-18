@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4366aa60a5c3f73ca06693a582feb4eabfd2d2b8",
+  "sha": "35d701970e6862a726b9018be8cc1777bf094ef7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 21:23 UTC",
+  "generated_at": "2026-11-18 21:56 UTC",
   "files_total": 12535,
   "code_files": 7211,
   "code_lines": 1310851
@@ -464479,10 +464479,19 @@
   }
  },
  "git": {
-  "sha": "4366aa60a5c3f73ca06693a582feb4eabfd2d2b8",
+  "sha": "35d701970e6862a726b9018be8cc1777bf094ef7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "35d7019",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "O types-sync passa a commitar o DB-INVENTORY que ele regenera (#3267)",
+    "files": [
+     ".github/workflows/types-sync.yml"
+    ]
+   },
    {
     "sha": "4366aa6",
     "date": "2026-11-18",
@@ -466461,22 +466470,11 @@
      "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/lint.txt",
      "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/typecheck.txt"
     ]
-   },
-   {
-    "sha": "4cc47fd",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/ci/ci-e2e-projects.unit.mjs",
-     "scripts/ci/e2e-tarefas-project.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/ci.yml",
+    ".github/workflows/types-sync.yml",
     2
    ],
    [
@@ -466484,7 +466482,7 @@
     2
    ],
    [
-    ".github/workflows/types-sync.yml",
+    ".github/workflows/ci.yml",
     1
    ],
    [

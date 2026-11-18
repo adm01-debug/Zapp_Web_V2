@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4366aa60a5c3f73ca06693a582feb4eabfd2d2b8",
+  "commit": "35d701970e6862a726b9018be8cc1777bf094ef7",
   "branch": "main",
-  "data_commit": "2026-11-18T18:20:45-03:00",
+  "data_commit": "2026-11-18T18:52:26-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "35d70197",
+    "data": "2026-11-18",
+    "assunto": "O types-sync passa a commitar o DB-INVENTORY que ele regenera (#3267)"
+   },
    {
     "sha": "4366aa60",
     "data": "2026-11-18",
@@ -126,11 +131,6 @@
     "sha": "80ff6cf3",
     "data": "2026-11-18",
     "assunto": "Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)"
-   },
-   {
-    "sha": "2602b170",
-    "data": "2026-11-18",
-    "assunto": "Adjudicação dos 233 caminhos que só existem em branch: 27 branches liberadas com prova, 15 ainda seguram trabalho (#3241"
    }
   ],
   "arquivos_mudados_7d": 4836,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 353
+    "mudancas": 351
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -246,12 +246,12 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
-    "mudancas": 7
+    "arquivo": ".github/workflows/types-sync.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "RELATORIO_CI.md",
@@ -274,16 +274,16 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/message-delivery/index.test.ts",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/message-delivery/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/types-sync.yml",
-    "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
