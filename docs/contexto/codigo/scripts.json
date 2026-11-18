@@ -440,7 +440,7 @@
   {
    "arquivo": "scripts/ci/redigir-relatorio.mjs",
    "descricao": "E82: redige o relatório do Playwright ANTES de virar artifact. `::add-mask::` protege o LOG do run -- não o arquivo. Dois motivos, ambos medidos:",
-   "linhas": 411,
+   "linhas": 473,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

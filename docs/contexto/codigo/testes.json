@@ -5417,12 +5417,12 @@
   {
    "arquivo": "scripts/ci/redigir-relatorio.unit.mjs",
    "tipo": "unit",
-   "linhas": 254,
+   "linhas": 307,
    "testa": [
     "scripts/ci/redigir-relatorio.mjs",
     "scripts/ci/workflow-test-support.mjs"
    ],
-   "casos": 15
+   "casos": 19
   },
   {
    "arquivo": "scripts/ci/regras-negocio.unit.mjs",

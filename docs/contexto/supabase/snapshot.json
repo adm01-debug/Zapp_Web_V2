@@ -90670,6 +90670,11 @@
         "statements": 6,
         "statements_sha": "f7cd36e4e3a0343d",
         "version": "20261117120000"
+      },
+      {
+        "name": "talkx_cron_indice_falha_suave",
+        "statements": null,
+        "version": "20261118200000"
       }
     ],
     "policies": [

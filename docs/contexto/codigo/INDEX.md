@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6404cc4f9f722a554d98148ee3fb768d259767a` (2026-11-18T16:28:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8724c09b3d2d0a622d182bea569687cd9d5fbf4f` (2026-11-18T16:54:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 12684 |
 | arquivos_codigo | 5830 |
-| linhas_codigo | 1128296 |
+| linhas_codigo | 1128411 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -394,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 80671 nós · 153172 arestas · 6018 comunidades · grafo do commit `e6404cc4`
-- comunidades maiores: lucide-react (1219), react (1161), cn (1114), TalkXSuppression.tsx (793), vitest (787), errorResponse (651), ref_node_fs (621), ExternalProductManagement.tsx (586), @tanstack/react-query (554), DashboardView.tsx (508), avatar.tsx (465), ref_https (464)
+- 80673 nós · 153177 arestas · 6028 comunidades · grafo do commit `8724c09b`
+- comunidades maiores: input.tsx (1027), lucide-react (1001), utils.ts (925), react (831), vitest (784), ref_node_assert (609), ExternalProductManagement.tsx (572), DashboardView.tsx (531), @tanstack/react-query (518), validation.ts (516), ref_https (471), useUserRole (465)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -519,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `8724c09b` Redator do relatório volta a apagar token por padrão, não só por valor (#3263)
 - 2026-11-18 `e6404cc4` Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)
 - 2026-11-18 `4c32726f` Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)
 - 2026-11-18 `6a23f0f1` Liga a recomendação de produto por IA, que estava paga e desligada (#3260)
@@ -533,7 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `6095e644` chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)
 - 2026-11-18 `cfd64128` Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)
 - 2026-11-18 `aab80996` Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)
-- 2026-11-18 `c2a7dbcb` Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

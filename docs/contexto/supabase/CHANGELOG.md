@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-18 20:14 UTC
+
+- **migrations** adicionado (1): `20261118200000_talkx_cron_indice_falha_suave`
+
 ## 2026-11-18 15:13 UTC
 
 - **functions** adicionado (2): `public.talkx_template_library_stats(p_days integer, p_top integer)`, `public.talkx_template_stats(p_template_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)`
