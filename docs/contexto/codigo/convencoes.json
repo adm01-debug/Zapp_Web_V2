@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)",
    "Liga a recomendação de produto por IA, que estava paga e desligada (#3260)",
    "Aproveita 5 melhorias que estavam presas em branches nunca mergeadas (#3258)",
    "Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)",
-   "Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)",
-   "Resgate lote 3 — os 1.009 arquivos que só existem em branch, pelos três eixos (#3255)"
+   "Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

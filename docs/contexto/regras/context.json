@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a23f0f1c971d8a1f98bcb3a53c3e9ce155febc6",
+  "sha": "4c32726f527e93844b966bf854f675ffadf8c840",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 18:11 UTC",
-  "files_total": 12526,
+  "generated_at": "2026-11-18 19:17 UTC",
+  "files_total": 12527,
   "code_files": 7205,
   "code_lines": 1309738
  },
  "version": "1.3.2",
- "facts_hash": "69c64ec41b687809",
+ "facts_hash": "e4588f4dfca8245c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,6 +277,15 @@
     "file": ".github/workflows/notifica-falha-main.yml",
     "name": "Notifica falha na main",
     "triggers": []
+   },
+   {
+    "file": ".github/workflows/scorecard.yml",
+    "name": "OpenSSF Scorecard",
+    "triggers": [
+     "push",
+     "schedule",
+     "workflow_dispatch"
+    ]
    },
    {
     "file": ".github/workflows/settings-guard.yml",
@@ -68104,6 +68113,11 @@
     "kind": "GitHub Actions cron",
     "detail": "23 10 * * 1",
     "file": ".github/workflows/inventario-estado-semanal.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
+    "detail": "17 7 * * 1",
+    "file": ".github/workflows/scorecard.yml"
    },
    {
     "kind": "GitHub Actions cron",
@@ -464078,10 +464092,22 @@
   }
  },
  "git": {
-  "sha": "6a23f0f1c971d8a1f98bcb3a53c3e9ce155febc6",
+  "sha": "4c32726f527e93844b966bf854f675ffadf8c840",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4c32726",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)",
+    "files": [
+     ".github/workflows/scorecard.yml",
+     "docs/agentes/github-ci.md",
+     "docs/ci/README.md",
+     "scripts/ci/ci-docs-baseline.unit.mjs"
+    ]
+   },
    {
     "sha": "6a23f0f",
     "date": "2026-11-18",
@@ -466267,21 +466293,28 @@
      "src/components/ui/label.tsx",
      "src/components/ui/tabs.tsx"
     ]
-   },
-   {
-    "sha": "09ee76d",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)",
-    "files": [
-     "supabase/migrations/20261021000000_recreate_team_message_receipt_policies_canonical.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/LAUDO-BRANCHES-2026-11-17.md",
     2
+   ],
+   [
+    ".github/workflows/scorecard.yml",
+    1
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
+   ],
+   [
+    "scripts/ci/ci-docs-baseline.unit.mjs",
+    1
    ],
    [
     "src/components/copilot/ProductRecommendationCard.tsx",
@@ -466341,22 +466374,6 @@
    ],
    [
     "src/services/chat.service.ts",
-    1
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    1
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "supabase/schema-catalog.json",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6a23f0f1c971d8a1f98bcb3a53c3e9ce155febc6` (2026-11-18T15:09:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c32726f527e93844b966bf854f675ffadf8c840` (2026-11-18T16:16:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5029), Markdown (2729), JSON (1963), SQL (1401), JavaScript (680), Shell (263), Python (125), YAML (109)
+- linguagens: TypeScript (5029), Markdown (2729), JSON (1963), SQL (1401), JavaScript (680), Shell (263), Python (125), YAML (110)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 12683 |
+| arquivos_total | 12684 |
 | arquivos_codigo | 5830 |
 | linhas_codigo | 1128296 |
 | rotas | 18 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 1144 |
 | cron_jobs | 29 |
 | testes | 3194 |
-| workflows | 21 |
+| workflows | 22 |
 | scripts | 449 |
 | docs_md | 2729 |
 
@@ -395,8 +395,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 80670 nós · 153171 arestas · 5938 comunidades · grafo do commit `6a23f0f1`
-- comunidades maiores: TalkXSuppression.tsx (1144), react (1070), cn (1008), button.tsx (896), lucide-react (883), vitest (877), chat.ts (776), WorkItemSheet.tsx (624), validation.ts (609), @tanstack/react-query (608), ref_node_assert (548), ref_node_fs (457)
+- 80671 nós · 153172 arestas · 6018 comunidades · grafo do commit `4c32726f`
+- comunidades maiores: lucide-react (1219), react (1161), cn (1114), TalkXSuppression.tsx (793), vitest (787), errorResponse (651), ref_node_fs (621), ExternalProductManagement.tsx (586), @tanstack/react-query (554), DashboardView.tsx (508), avatar.tsx (465), ref_https (464)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -434,6 +434,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `front-release-targets.yml` — Front release targets (V2/V3) (push, schedule, workflow_dispatch; cron 17 * * * *)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 23 10 * * 1)
 - `notifica-falha-main.yml` — Notifica falha na main (workflow_run)
+- `scorecard.yml` — OpenSSF Scorecard (push, schedule, workflow_dispatch; cron 17 7 * * 1)
 - `settings-guard.yml` — Settings Guard (schedule, workflow_dispatch; cron 15 7 * * *)
 - `talkx-status-regen.yml` — Talk X V4 placar regen (push + semanal) (push, schedule, workflow_dispatch; cron 45 7 * * 1)
 - `targeted-ledger-evidence.yml` — Targeted Ledger Evidence (workflow_dispatch)
@@ -519,6 +520,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `4c32726f` Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)
 - 2026-11-18 `6a23f0f1` Liga a recomendação de produto por IA, que estava paga e desligada (#3260)
 - 2026-11-18 `77d0316b` Aproveita 5 melhorias que estavam presas em branches nunca mergeadas (#3258)
 - 2026-11-18 `8486d56b` Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)
@@ -533,7 +535,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `aab80996` Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)
 - 2026-11-18 `c2a7dbcb` Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)
 - 2026-11-18 `bbf1295f` Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)
-- 2026-11-18 `97ef722f` A documentação de CI lia um kpi.json que ninguém gerava — agora alguém gera (#3237)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a23f0f1c971d8a1f98bcb3a53c3e9ce155febc6",
+  "commit": "4c32726f527e93844b966bf854f675ffadf8c840",
   "branch": "main",
-  "data_commit": "2026-11-18T15:09:41-03:00",
+  "data_commit": "2026-11-18T16:16:21-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c32726f",
+    "data": "2026-11-18",
+    "assunto": "Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)"
+   },
    {
     "sha": "6a23f0f1",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "6d9dc74c",
     "data": "2026-11-17",
     "assunto": "Atalho \"Pular para navegação\" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)"
-   },
-   {
-    "sha": "b3f1c7a4",
-    "data": "2026-11-17",
-    "assunto": "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)"
    }
   ],
-  "arquivos_mudados_7d": 4824,
+  "arquivos_mudados_7d": 4825,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/contexto/regras/manual/regras.md",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 5
    },
    {
-    "arquivo": "docs/prod-readiness.md",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 12683,
+  "arquivos_total": 12684,
   "arquivos_codigo": 5830,
   "linhas_codigo": 1128296,
   "rotas": 18,
@@ -329,7 +329,7 @@
   "migrations": 1144,
   "cron_jobs": 29,
   "testes": 3194,
-  "workflows": 21,
+  "workflows": 22,
   "scripts": 449,
   "docs_md": 2729
  },

@@ -10,7 +10,7 @@
    "JavaScript (680)",
    "Shell (263)",
    "Python (125)",
-   "YAML (109)"
+   "YAML (110)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -887,6 +887,33 @@
    "secrets": [],
    "actions": [
     "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/scorecard.yml",
+   "nome": "OpenSSF Scorecard",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 7 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "analyze"
+   ],
+   "permissoes": [],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "github/codeql-action/upload-sarif",
+    "ossf/scorecard-action"
    ]
   },
   {
