@@ -5468,7 +5468,7 @@
         "f:purge_gmail_account_data(p_account_id uuid, p_confirm text)": "bd4f1f2564c220cea32255f790302d7a",
         "f:talkx_assign_variant(p_contact_id uuid, p_template_id uuid)": "e3ae5fe631074e2d82f74dd89e8553fe",
         "f:talkx_compile_segment_rules(p_rules jsonb, p_depth integer)": "a546b9918f5b5fb388642508efac5bee",
-        "f:talkx_template_library_stats(p_days integer, p_top integer)": "d483dc2ad2a45d8e59728200ad3a6d31",
+        "f:talkx_template_library_stats(p_days integer, p_top integer)": "0997c26adf36ad2723c86aa1f385c76c",
         "f:update_agent_streak(p_profile_id uuid, p_increment boolean)": "ee0c5763d4de919200889debd3f61d2a",
         "f:dashboard_sentiment_alerts(p_since timestamp with time zone)": "97db5727db47dd5aa34379aa3ed6ab21",
         "f:record_away_message(p_contact_id uuid, p_connection_id uuid)": "1725ebb4ff67236a59cfbf6a1c874d3e",
@@ -5585,7 +5585,7 @@
         "f:complete_talkx_recipient(p_recipient_id uuid, p_claim_token uuid, p_status text, p_error_message text)": "996c3322b73faeec0393c78d95b2a04c",
         "f:log_audit_event(p_action text, p_entity_type text, p_entity_id text, p_details jsonb, p_user_agent text)": "1b12d777441313d787b6b301e8ccdda9",
         "f:persist_multiplix_item_message_snapshot(p_item_id uuid, p_claim_token uuid, p_personalized_message text)": "d815eee7b4a3fc8b5410fb399723ca63",
-        "f:talkx_template_stats(p_template_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)": "df0411694c3bdbda8f06146f87a44a20",
+        "f:talkx_template_stats(p_template_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)": "2a44d09c066dd01c5c66482524c1c06a",
         "f:claim_multiplix_recipient(p_dispatch_id uuid, p_recipient_id uuid, p_worker text, p_lease_seconds integer)": "fe284e42fab23b579d53414acbc6b9a1",
         "f:complete_multiplix_recipient(p_recipient_id uuid, p_claim_token uuid, p_status text, p_error_message text)": "f7d0cd7fa4b21a442e9eedbfe3a39156",
         "f:my_calls_kpi(p_scope text, p_channel text, p_from timestamp with time zone, p_to timestamp with time zone)": "1afc157c52803c99c3343064ad946903",
@@ -6503,7 +6503,7 @@
         "e:public.multiplix_dispatch_status|postgres|USAGE|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "e:public.multiplix_recipient_status|postgres|USAGE|grantor=postgres": "68934a3e9455fa72420237eb05902327"
     },
-    "generated_at": "2026-11-18T14:19:40Z",
+    "generated_at": "2026-11-18T20:14:50Z",
     "column_grants": {
         "r:public.departments.id|authenticated|INSERT|grantor=postgres": "68934a3e9455fa72420237eb05902327",
         "r:public.departments.id|authenticated|SELECT|grantor=postgres": "68934a3e9455fa72420237eb05902327",
