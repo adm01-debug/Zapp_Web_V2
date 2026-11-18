@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36efbf14de` · branch `main` · 2026-11-17 21:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d03cd2ccf` · branch `main` · 2026-11-17 23:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -243,7 +243,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 792 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 793 arquivo(s)
 
 - `docs/_arquivo/auditoria-supabase-261022/propostas/01_revogar_grants_anon.sql`
 - `docs/_arquivo/auditoria-supabase-261022/propostas/P003_log_search_event_rpc.sql`
@@ -306,6 +306,7 @@
 - `scripts/ci/vercel-env-baseline.unit.mjs`
 - `scripts/ci/vercel-env-cleanup.mjs`
 - `scripts/db-audit/ai-projection-version-guard.test.mjs`
+- `scripts/db-audit/assert-runtime-proof.mjs`
 - `scripts/db-audit/check-grants-fresh.mjs`
 - `scripts/db-audit/check-grants-fresh.test.mjs`
 - `scripts/db-audit/check-live-invariants.sql`
@@ -394,8 +395,7 @@
 - `supabase/functions/_shared/edge-boot.ts`
 - `supabase/functions/_shared/effect-reconcile.ts`
 - `supabase/functions/_shared/evolution-instance-token.ts`
-- `supabase/functions/_shared/evolution-types.ts`
-- … +642 (lista completa em `context.json`)
+- … +643 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

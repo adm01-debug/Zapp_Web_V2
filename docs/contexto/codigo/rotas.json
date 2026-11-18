@@ -1323,7 +1323,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 1502
+   "arquivos_puxados": 1503
   },
   {
    "protegida": false,
@@ -1824,6 +1824,7 @@
     "useEvolutionMessaging",
     "useExclusiveAudio",
     "useExternalCatalog",
+    "useExternalContact360",
     "useExternalProduct",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -1978,6 +1979,7 @@
     "useEvolutionMessaging",
     "useExclusiveAudio",
     "useExternalCatalog",
+    "useExternalContact360",
     "useExternalProduct",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -2192,7 +2194,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 417
+   "arquivos_puxados": 424
   },
   {
    "protegida": false,
@@ -5442,7 +5444,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 643
+   "arquivos_puxados": 644
   },
   {
    "id": "integrations",
@@ -5841,6 +5843,7 @@
     "useEvolutionMessaging",
     "useExclusiveAudio",
     "useExternalCatalog",
+    "useExternalContact360",
     "useExternalProduct",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -6001,6 +6004,7 @@
     "useEvolutionMessaging",
     "useExclusiveAudio",
     "useExternalCatalog",
+    "useExternalContact360",
     "useExternalProduct",
     "useFeatureFlag",
     "useFeatureFlags",
@@ -6226,7 +6230,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 451
+   "arquivos_puxados": 458
   },
   {
    "id": "omnichannel",

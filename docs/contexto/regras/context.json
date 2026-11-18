@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "36efbf14deadc6d4b92f3565c4fb78345c80424e",
+  "sha": "4d03cd2ccf5ee09de5646caf1cde5c202686135a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 21:13 UTC",
-  "files_total": 10848,
-  "code_files": 6363,
-  "code_lines": 1106435
+  "generated_at": "2026-11-17 23:57 UTC",
+  "files_total": 10854,
+  "code_files": 6368,
+  "code_lines": 1107413
  },
  "version": "1.3.2",
- "facts_hash": "f3847ec7630153cc",
+ "facts_hash": "ff06704be4f96248",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,10 +317,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2434,
+   ".tsx": 2437,
    ".ts": 1977,
    ".sql": 1370,
-   ".mjs": 455,
+   ".mjs": 457,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -66646,7 +66646,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2270,
+  "components_count": 2273,
   "hooks": [
    {
     "name": "useContacts",
@@ -69517,8 +69517,8 @@
   },
   {
    "module": "scripts",
-   "files": 486,
-   "lines": 99814,
+   "files": 488,
+   "lines": 100495,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69669,6 +69669,7 @@
     "scripts/ci/actions-kpi.unit.mjs",
     "scripts/ci/ai-context-generator.unit.mjs",
     "scripts/ci/arquitetura-sem-desperdicio.unit.mjs",
+    "scripts/ci/assert-runtime-proof.unit.mjs",
     "scripts/ci/audit-prod.mjs",
     "scripts/ci/audit-prod.unit.mjs",
     "scripts/ci/branch-hygiene-runtime.unit.mjs",
@@ -69735,8 +69736,7 @@
     "scripts/ci/docs-deploy-coerencia.unit.mjs",
     "scripts/ci/docs-design-drift.unit.mjs",
     "scripts/ci/docs-estado-registry-convention.unit.mjs",
-    "scripts/ci/docs-realtime-citations.unit.mjs",
-    "scripts/ci/dry-run-plan.unit.mjs"
+    "scripts/ci/docs-realtime-citations.unit.mjs"
    ]
   },
   {
@@ -69850,8 +69850,8 @@
   },
   {
    "module": "src/components",
-   "files": 2270,
-   "lines": 386149,
+   "files": 2273,
+   "lines": 386446,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -75348,6 +75348,7 @@
     "scripts/e2e-isolated/seed-login.mjs"
    ],
    "APPLY_BUNDLE": [
+    "scripts/db-audit/assert-runtime-proof.mjs",
     "scripts/db-audit/validate-runtime-proof.mjs"
    ],
    "APP_URL": [
@@ -75858,6 +75859,7 @@
     "scripts/db-audit/n011-storage-policies-dedup.test.mjs"
    ],
    "NEEDS_APPLY": [
+    "scripts/db-audit/assert-runtime-proof.mjs",
     "scripts/db-audit/validate-runtime-proof.mjs"
    ],
    "NODE_ENV": [
@@ -76083,6 +76085,7 @@
     "scripts/edge-deploy/redigir-log.mjs"
    ],
    "RUNTIME_JSON": [
+    "scripts/db-audit/assert-runtime-proof.mjs",
     "scripts/db-audit/validate-runtime-proof.mjs",
     "scripts/db-audit/validate-talkx-runtime.mjs"
    ],
@@ -76319,6 +76322,7 @@
     "scripts/db-audit/verify-ledger-statements.mjs"
    ],
    "TARGET_VERSION": [
+    "scripts/db-audit/assert-runtime-proof.mjs",
     "scripts/db-audit/extrair-contratos-runtime.mjs",
     "scripts/db-audit/validate-runtime-proof.mjs",
     "scripts/db-audit/verify-ledger-statements.mjs"
@@ -127587,6 +127591,12 @@
     "body": "if (!canGenerateSummary) { toast.error('O período selecionado precisa ter pelo menos 10 mensagens.'); return; } const request = beginRequest(); setIsLoading(true); try { const { data, error } = await supabase.functions.invoke('ai-conversation-summary', { body: { messages: filteredMessages.map(m => ({ sender: m.sender, content: m.content, created_at: m.created_at })), contactName, contactId, requestId: request.requestId }, }); // IA-048 — a resposta só vale se contato/período ainda forem os do cl …"
    },
    {
+    "file": "src/components/inbox/chat/CrmBadges.tsx",
+    "name": "formatCurrency",
+    "params": "v: number | null",
+    "body": ""
+   },
+   {
     "file": "src/components/inbox/chat/RichTextToolbar.tsx",
     "name": "applyFormat",
     "params": "type: FormatType",
@@ -152203,6 +152213,22 @@
     "name": "C110: painel de entrega ambígua recebe o contato da conversa"
    },
    {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+    "name": "ChatPanelHeader: selos do CRM"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+    "name": "mostra empresa, vendedor, segmento e situacao quando o CRM tem o contato"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+    "name": "contato que o CRM nao achou nao mostra selo nenhum"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+    "name": "integracao de CRM desligada nao quebra o cabecalho"
+   },
+   {
     "file": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
     "name": "ChatPanelHeader — reabrir/desarquivar"
    },
@@ -152733,6 +152759,34 @@
    {
     "file": "src/components/inbox/chat/__tests__/ConversationTabs.test.tsx",
     "name": "mantém a ação no extremo direito sem deslocar abas nem contadores"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    "name": "CrmBadges"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    "name": "mostra empresa, vendedor, segmento e situacao do cliente"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    "name": "sem dados de CRM nao renderiza selo nenhum"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    "name": "cliente desativado aparece como Inativo"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    "name": "cai no nome do CRM quando nao existe nome fantasia"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    "name": "segmento desconhecido ainda aparece, sem quebrar"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    "name": "nao introduz violacao de acessibilidade"
    },
    {
     "file": "src/components/inbox/chat/__tests__/EmailUnreadChip.a11y.test.tsx",
@@ -250640,6 +250694,7 @@
    "scripts/ci/vercel-env-baseline.unit.mjs",
    "scripts/ci/vercel-env-cleanup.mjs",
    "scripts/db-audit/ai-projection-version-guard.test.mjs",
+   "scripts/db-audit/assert-runtime-proof.mjs",
    "scripts/db-audit/check-grants-fresh.mjs",
    "scripts/db-audit/check-grants-fresh.test.mjs",
    "scripts/db-audit/check-live-invariants.sql",
@@ -273760,6 +273815,17 @@
     }
    ]
   },
+  "scripts/ci/assert-runtime-proof.unit.mjs": {
+   "path": "scripts/ci/assert-runtime-proof.unit.mjs",
+   "lines": 68,
+   "params": [
+    {
+     "name": "RUNTIME",
+     "value": "'a'"
+    }
+   ],
+   "doc": "GA16: a assercao de runtime pre-push extraida para assert-runtime-proof.mjs mantem a semantica do YAML original (mesmo fail-closed, mesmo exit 1)."
+  },
   "scripts/ci/audit-prod.mjs": {
    "path": "scripts/ci/audit-prod.mjs",
    "lines": 221,
@@ -277803,6 +277869,21 @@
     "unexpected JUnit root"
    ],
    "doc": "!/usr/bin/env python3"
+  },
+  "scripts/db-audit/assert-runtime-proof.mjs": {
+   "path": "scripts/db-audit/assert-runtime-proof.mjs",
+   "lines": 613,
+   "env": [
+    "APPLY_BUNDLE",
+    "NEEDS_APPLY",
+    "RUNTIME_JSON",
+    "TARGET_VERSION"
+   ],
+   "rule_comments": [
+    "Estes testes apenas rejeitam um payload truncado ou vazio."
+   ],
+   "doc": "GA16 (plano 2026-10-15): assercao de runtime pre-push extraida do `.github/workflows/db-migrate.yml` (etapa \"Provar estado runtime antes do push\"). Mesma semantica, mesmo fail-closed: estado inesperado => exit 1. Entrada por ambiente (como o workflow fazia): RUNTIME_JSON JSON impresso por run-runtim …",
+   "uses_service_role": true
   },
   "scripts/db-audit/catalog.sql": {
    "path": "scripts/db-audit/catalog.sql",
@@ -302456,7 +302537,7 @@
   },
   "src/components/inbox/chat/ChatPanelHeader.tsx": {
    "path": "src/components/inbox/chat/ChatPanelHeader.tsx",
-   "lines": 266,
+   "lines": 285,
    "exports": [
     "const ChatPanelHeader"
    ],
@@ -302602,6 +302683,20 @@
    "rule_comments": [
     "`event.key` comparado direto esbarra na regra local/no-secret-compare (o nome",
     "do membro tem \"key\"); o alias mantém a leitura e passa a regra."
+   ]
+  },
+  "src/components/inbox/chat/CrmBadges.tsx": {
+   "path": "src/components/inbox/chat/CrmBadges.tsx",
+   "lines": 71,
+   "exports": [
+    "function CrmBadges"
+   ],
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "v: number | null",
+     "body": ""
+    }
    ]
   },
   "src/components/inbox/chat/EmailUnreadChip.tsx": {
@@ -303579,9 +303674,20 @@
     "C110: painel de entrega ambígua recebe o contato da conversa"
    ]
   },
+  "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+   "lines": 113,
+   "is_test": true,
+   "tests": [
+    "ChatPanelHeader: selos do CRM",
+    "mostra empresa, vendedor, segmento e situacao quando o CRM tem o contato",
+    "contato que o CRM nao achou nao mostra selo nenhum",
+    "integracao de CRM desligada nao quebra o cabecalho"
+   ]
+  },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
-   "lines": 175,
+   "lines": 182,
    "is_test": true,
    "errors": [
     ")).toBeInTheDocument());\n    expect(screen.getByRole("
@@ -303601,7 +303707,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
-   "lines": 411,
+   "lines": 418,
    "is_test": true,
    "rule_comments": [
     "R2-SLA-003: o cabeçalho deve resolver o prazo granular de primeira resposta",
@@ -303799,6 +303905,20 @@
     "rotula orders como SalesView e history como Journey",
     "cada aba tem nome acessível igual ao rótulo abaixo de 1536px (rótulo visual oculto)",
     "mantém a ação no extremo direito sem deslocar abas nem contadores"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/CrmBadges.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "CrmBadges",
+    "mostra empresa, vendedor, segmento e situacao do cliente",
+    "sem dados de CRM nao renderiza selo nenhum",
+    "cliente desativado aparece como Inativo",
+    "cai no nome do CRM quando nao existe nome fantasia",
+    "segmento desconhecido ainda aparece, sem quebrar",
+    "nao introduz violacao de acessibilidade"
    ]
   },
   "src/components/inbox/chat/__tests__/EmailUnreadChip.a11y.test.tsx": {
@@ -304214,7 +304334,7 @@
   },
   "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
-   "lines": 259,
+   "lines": 266,
    "is_test": true,
    "tests": [
     "menu do balão — R2-INB-021",
@@ -402311,10 +402431,36 @@
   }
  },
  "git": {
-  "sha": "36efbf14deadc6d4b92f3565c4fb78345c80424e",
+  "sha": "4d03cd2ccf5ee09de5646caf1cde5c202686135a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4d03cd2",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)",
+    "files": [
+     "src/components/inbox/chat/ChatPanelHeader.tsx",
+     "src/components/inbox/chat/CrmBadges.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+     "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+     "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx"
+    ]
+   },
+   {
+    "sha": "6e50699",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Resgata a prova de runtime do lote de migrations — descarte anterior estava errado (#3245)",
+    "files": [
+     "scripts/ci/assert-runtime-proof.unit.mjs",
+     "scripts/db-audit/assert-runtime-proof.mjs",
+     "scripts/db-audit/provar-lote.sh"
+    ]
+   },
    {
     "sha": "36efbf1",
     "date": "2026-11-17",
@@ -402839,33 +402985,6 @@
      "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
      "src/hooks/integrations/useTalkXSegments.ts"
     ]
-   },
-   {
-    "sha": "0d20e66",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Filas: o botão de dispensar alerta volta a dizer de qual fila é (#3197)",
-    "files": [
-     "src/components/queues/QueueAlertsDisplay.tsx",
-     "src/components/queues/__tests__/QueueAlertsDisplay.aria-fila.test.tsx",
-     "src/components/queues/__tests__/QueueCard.a11y.test.tsx",
-     "src/components/queues/__tests__/QueuesView.test.tsx"
-    ]
-   },
-   {
-    "sha": "a56d9cb",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Recupera 3 melhorias de branches de outros agentes: scope de tabela, timer de anúncio e tecla do Mac (+ nome acessível na lixeira) (#3204)",
-    "files": [
-     "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
-     "src/components/inbox/quick-replies/__tests__/QuickReplyCardList.nome-acessivel.test.tsx",
-     "src/components/ui/__tests__/primitivos-recuperados.test.tsx",
-     "src/components/ui/table.tsx",
-     "src/components/ui/visually-hidden.tsx",
-     "src/hooks/ui/__tests__/useCustomShortcuts.rotulo-mac.test.ts",
-     "src/hooks/ui/useCustomShortcuts.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -402898,6 +403017,46 @@
     2
    ],
    [
+    "src/components/inbox/chat/ChatPanelHeader.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/CrmBadges.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.crm.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.reabrir.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
+    1
+   ],
+   [
+    "scripts/ci/assert-runtime-proof.unit.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/assert-runtime-proof.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/provar-lote.sh",
+    1
+   ],
+   [
     "docs/_arquivo/branches-fechadas-261117/README.md",
     1
    ],
@@ -402907,46 +403066,6 @@
    ],
    [
     "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/BASELINE.md",
-    1
-   ],
-   [
-    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/build.txt",
-    1
-   ],
-   [
-    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/lint.txt",
-    1
-   ],
-   [
-    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/typecheck.txt",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "scripts/ci/ci-e2e-projects.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/e2e-tarefas-project.unit.mjs",
-    1
-   ],
-   [
-    "src/components/ui/__tests__/robustez-primitivos.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/avatar.tsx",
-    1
-   ],
-   [
-    "src/components/ui/skip-link.tsx",
-    1
-   ],
-   [
-    "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
     1
    ]
   ]

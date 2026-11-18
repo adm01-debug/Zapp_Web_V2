@@ -2770,9 +2770,9 @@
   },
   {
    "modulo": "components/inbox",
-   "arquivos": 262,
-   "testes": 335,
-   "linhas": 45282,
+   "arquivos": 263,
+   "testes": 337,
+   "linhas": 45372,
    "itens_menu": [
     "Chat"
    ],
@@ -2780,7 +2780,7 @@
     "inbox"
    ],
    "rotas_http": [],
-   "componentes": 220,
+   "componentes": 221,
    "hooks_locais": [
     "useAddressAutocomplete",
     "useAdvanceDealStage",
@@ -5147,6 +5147,7 @@
     "useEvolutionMessaging",
     "useExclusiveAudio",
     "useExternalCatalog",
+    "useExternalContact360",
     "useExternalProduct",
     "useFeatureFlag",
     "useFeatureFlags",

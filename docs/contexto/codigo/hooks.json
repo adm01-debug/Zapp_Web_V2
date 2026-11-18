@@ -6795,8 +6795,9 @@
     "useCRMIntegrationEnabled"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
     "src/hooks/crm/index.ts"
    ],

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 919,
+ "total": 920,
  "orfaos": 50,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -5066,10 +5066,11 @@
     "ChatPanelHeader"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 285,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useApplicableSLA",
+    "useExternalContact360",
     "useIsMobile"
    ],
    "tabelas": [],
@@ -5239,6 +5240,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 7,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/inbox/chat/CrmBadges.tsx",
+   "exports": [
+    "CrmBadges"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "dominio": "components/inbox",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -13318,7 +13333,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 223,
+   "usado_por": 224,
    "orfao": false
   },
   {
@@ -14464,7 +14479,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 98,
+   "usado_por": 99,
    "orfao": false
   },
   {

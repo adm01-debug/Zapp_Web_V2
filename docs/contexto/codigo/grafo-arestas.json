@@ -3664,6 +3664,7 @@
    "src/components/inbox/TypingIndicator.tsx",
    "src/components/inbox/ai-tools/VisionIcon.tsx",
    "src/components/inbox/chat/ContactPresenceIndicator.tsx",
+   "src/components/inbox/chat/CrmBadges.tsx",
    "src/components/inbox/chat/PinnedConversationsStack.tsx",
    "src/components/inbox/chat/contactPresence.ts",
    "src/components/inbox/conversation-list/ConversationReopenDialog.tsx",
@@ -3672,6 +3673,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/crm/useExternalContact360.ts",
    "src/hooks/inbox/conversationArchive.ts",
    "src/hooks/sla/useApplicableSLA.ts",
    "src/hooks/ui/use-mobile.tsx",
@@ -3746,6 +3748,11 @@
   "src/components/inbox/chat/ConversationTabs.tsx": [
    "src/components/inbox/chat/EmailUnreadChip.tsx",
    "src/hooks/chat/useConversationTabCounts.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/inbox/chat/CrmBadges.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/EmailUnreadChip.tsx": [

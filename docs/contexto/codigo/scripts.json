@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 442,
+ "total": 444,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -571,6 +571,20 @@
    "descricao": "Valida a contagem real de um relatório Deno JUnit, sem falhas ou ignorados.",
    "linhas": 88,
    "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/assert-runtime-proof.mjs",
+   "descricao": "GA16 (plano 2026-10-15): assercao de runtime pre-push extraida do `.github/workflows/db-migrate.yml` (etapa \"Provar estado runtime antes do push\").",
+   "linhas": 613,
+   "env": [
+    "APPLY_BUNDLE",
+    "NEEDS_APPLY",
+    "RUNTIME_JSON",
+    "TARGET_VERSION"
+   ],
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
@@ -2040,6 +2054,15 @@
    "workflows": [
     "db-guard.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/provar-lote.sh",
+   "descricao": "GA14/GA16: prova o lote de migrations (runtime + hash de confirmacao). Para cada versao do CSV: executa o contrato de runtime generico, valida a",
+   "linhas": 39,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {

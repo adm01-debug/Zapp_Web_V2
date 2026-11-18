@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2353,
- "arestas": 8162,
+ "nos": 2355,
+ "arestas": 8167,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 476
+   "importado_por": 477
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -18,19 +18,19 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 225
+   "importado_por": 226
   },
   {
    "arquivo": "src/lib/logger.ts",
    "importado_por": 222
   },
   {
-   "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 196
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 197
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 194
+   "arquivo": "src/components/ui/card.tsx",
+   "importado_por": 196
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/types/chat.ts",
-   "importado_por": 127
+   "importado_por": 128
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36efbf14deadc6d4b92f3565c4fb78345c80424e",
+  "commit": "4d03cd2ccf5ee09de5646caf1cde5c202686135a",
   "branch": "main",
-  "data_commit": "2026-11-17T20:30:46Z",
+  "data_commit": "2026-11-17T23:54:35Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d03cd2",
+    "data": "2026-11-17",
+    "assunto": "Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)"
+   },
+   {
+    "sha": "6e50699",
+    "data": "2026-11-17",
+    "assunto": "Resgata a prova de runtime do lote de migrations — descarte anterior estava errado (#3245)"
+   },
    {
     "sha": "36efbf1",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "1fffbb1",
     "data": "2026-11-17",
     "assunto": "Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)"
-   },
-   {
-    "sha": "91cef5e",
-    "data": "2026-11-17",
-    "assunto": "Varredura do conteúdo dos 381 documentos: 4 módulos de LGPD prontos e ligados a nada (#3214)"
-   },
-   {
-    "sha": "162bc94",
-    "data": "2026-11-17",
-    "assunto": "Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)"
    }
   ],
-  "arquivos_mudados_7d": 3177,
+  "arquivos_mudados_7d": 3184,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 701
+    "mudancas": 708
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11006,
-  "arquivos_codigo": 5019,
-  "linhas_codigo": 929087,
+  "arquivos_total": 11012,
+  "arquivos_codigo": 5024,
+  "linhas_codigo": 930065,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 919,
+  "componentes": 920,
   "hooks": 503,
   "edge_functions": 92,
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2757,
+  "testes": 2760,
   "workflows": 21,
-  "scripts": 442,
+  "scripts": 444,
   "docs_md": 2073
  },
  "por_pasta": {
@@ -611,12 +611,12 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 223,
-   "linhas": 49084
+   "arquivos": 224,
+   "linhas": 49152
   },
   "scripts/db-audit": {
-   "arquivos": 90,
-   "linhas": 16709
+   "arquivos": 91,
+   "linhas": 17322
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2270,
-   "linhas": 386149
+   "arquivos": 2273,
+   "linhas": 386446
   },
   "src/config": {
    "arquivos": 3,
@@ -911,11 +911,11 @@
  ],
  "qualidade": {
   "any": 390,
-  "console_log": 428,
+  "console_log": 429,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 105
+  "arquivos_acima_500_linhas": 106
  },
  "todos": [
   {
