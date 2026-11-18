@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2355,
- "arestas": 8167,
+ "nos": 2356,
+ "arestas": 8174,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 417
+   "importado_por": 418
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 406
+   "importado_por": 407
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 222
+   "importado_por": 223
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 169
+   "importado_por": 170
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 48
+   "importado_por": 49
   },
   {
    "arquivo": "src/components/ui/popover.tsx",

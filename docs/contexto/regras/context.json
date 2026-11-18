@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2602b170196592cddb0096b223880f0bf69b4cd6",
+  "sha": "53cb60067cc86cac428ad1f84c4a91bbba13d161",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 00:34 UTC",
-  "files_total": 10859,
-  "code_files": 6368,
-  "code_lines": 1107413
+  "generated_at": "2026-11-18 00:46 UTC",
+  "files_total": 10861,
+  "code_files": 6370,
+  "code_lines": 1107906
  },
  "version": "1.3.2",
- "facts_hash": "ff06704be4f96248",
+ "facts_hash": "79a27640688dc760",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,8 +317,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2437,
-   ".ts": 1977,
+   ".tsx": 2438,
+   ".ts": 1978,
    ".sql": 1370,
    ".mjs": 457,
    ".py": 125,
@@ -66646,7 +66646,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2273,
+  "components_count": 2274,
   "hooks": [
    {
     "name": "useContacts",
@@ -67835,6 +67835,10 @@
    {
     "name": "useExternalContact360Batch",
     "file": "src/hooks/crm/useExternalContact360Batch.ts"
+   },
+   {
+    "name": "useSalvarConversationMemory",
+    "file": "src/hooks/crm/useSalvarConversationMemory.ts"
    },
    {
     "name": "useTeamProfiles",
@@ -69850,8 +69854,8 @@
   },
   {
    "module": "src/components",
-   "files": 2273,
-   "lines": 386446,
+   "files": 2274,
+   "lines": 386828,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -70198,8 +70202,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1018,
-   "lines": 165811,
+   "files": 1019,
+   "lines": 165922,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -72431,6 +72435,12 @@
     "select": [
      "src/hooks/chat/useNextBestAction.ts",
      "src/hooks/crm/useConversationMemory.ts"
+    ],
+    "update": [
+     "src/hooks/crm/useSalvarConversationMemory.ts"
+    ],
+    "insert": [
+     "src/hooks/crm/useSalvarConversationMemory.ts"
     ]
    },
    "conversation_sla": {
@@ -74507,6 +74517,7 @@
     "contact_id",
     "cumulative_summary",
     "facts",
+    "id",
     "objections_handled",
     "pending_items",
     "promises_made",
@@ -80270,6 +80281,11 @@
     "file": "src/hooks/crm/useEmailContactContext.ts",
     "name": "EmailContactContextStatus",
     "values": "disabled | loading | not_linked | ambiguous | permission_denied | error | available"
+   },
+   {
+    "file": "src/hooks/crm/useSalvarConversationMemory.ts",
+    "name": "EstadoSalvamento",
+    "values": "parado | salvando | erro"
    },
    {
     "file": "src/hooks/dashboard/useDailyMetricsKpis.ts",
@@ -91297,10 +91313,6 @@
    },
    {
     "file": "src/components/inbox/contact-details/ConversationMemorySection.tsx",
-    "text": "* ConversationMemorySection — \"Memória da conversa\" (somente leitura)."
-   },
-   {
-    "file": "src/components/inbox/contact-details/ConversationMemorySection.tsx",
     "text": "* Cada grupo é renderizado em no máximo 5 linhas (o resto é contado). */"
    },
    {
@@ -93469,7 +93481,7 @@
    },
    {
     "file": "src/hooks/crm/useConversationMemory.ts",
-    "text": "* useConversationMemory — memória viva da conversa (somente leitura)."
+    "text": "na regra react-hooks/set-state-in-effect."
    },
    {
     "file": "src/hooks/dashboard/useDailyMetricsKpis.ts",
@@ -120578,6 +120590,18 @@
     "file": "src/hooks/crm/useEmailContactContext.ts",
     "field": "status",
     "value": "ambiguous",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/crm/useSalvarConversationMemory.ts",
+    "field": "estado",
+    "value": "salvando",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/crm/useSalvarConversationMemory.ts",
+    "field": "estado",
+    "value": "erro",
     "kind": "compara"
    },
    {
@@ -154659,6 +154683,34 @@
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactIntelligencePanel.test.tsx",
     "name": "enquanto carrega não mostra briefing"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "memória da conversa — escrita"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "o UPDATE sempre carrega o filtro por contact_id, nunca só por id"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "memória cujo contact_id não é o atual não é atualizada: grava INSERT, não UPDATE"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "contato sem memória: dá para registrar a primeira, e vira INSERT"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "remover item tira da lista que vai ao banco"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "falha ao salvar mantém o que foi escrito na tela e avisa"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    "name": "falha de LEITURA não abre edição: oferece tentar novamente"
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.test.tsx",
@@ -247131,6 +247183,12 @@
      "loading": [
       "compara:src/components/inbox/tabs/FileThumb.tsx"
      ],
+     "salvando": [
+      "compara:src/hooks/crm/useSalvarConversationMemory.ts"
+     ],
+     "erro": [
+      "compara:src/hooks/crm/useSalvarConversationMemory.ts"
+     ],
      "tocando": [
       "compara:src/lib/calls/toqueDaChamada.ts"
      ]
@@ -305124,7 +305182,7 @@
   },
   "src/components/inbox/contact-details/ConversationMemorySection.tsx": {
    "path": "src/components/inbox/contact-details/ConversationMemorySection.tsx",
-   "lines": 152,
+   "lines": 362,
    "exports": [
     "function ConversationMemorySection"
    ],
@@ -305145,10 +305203,8 @@
     }
    ],
    "rule_comments": [
-    "* ConversationMemorySection — \"Memória da conversa\" (somente leitura).",
     "* Cada grupo é renderizado em no máximo 5 linhas (o resto é contado). */"
-   ],
-   "doc": "ConversationMemorySection — \"Memória da conversa\" (somente leitura). Paridade com a V3 (ConversationMemoryPanel): o atendente enxerga os fatos que o app lembra do contato em `conversation_memory` — fatos relevantes, objeções tratadas, promessas feitas, pendências e os dois resumos — com a data do re …"
+   ]
   },
   "src/components/inbox/contact-details/EditContactDialog.tsx": {
    "path": "src/components/inbox/contact-details/EditContactDialog.tsx",
@@ -305508,6 +305564,23 @@
     "ficha sem bloco de briefing mostra vazio honesto",
     "erro na consulta ao CRM (hook devolve null) não mostra briefing",
     "enquanto carrega não mostra briefing"
+   ]
+  },
+  "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx": {
+   "path": "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+   "lines": 172,
+   "is_test": true,
+   "rule_comments": [
+    "Linha de OUTRO contato (resposta atrasada): o id dela não pode virar alvo."
+   ],
+   "tests": [
+    "memória da conversa — escrita",
+    "o UPDATE sempre carrega o filtro por contact_id, nunca só por id",
+    "memória cujo contact_id não é o atual não é atualizada: grava INSERT, não UPDATE",
+    "contato sem memória: dá para registrar a primeira, e vira INSERT",
+    "remover item tira da lista que vai ao banco",
+    "falha ao salvar mantém o que foi escrito na tela e avisa",
+    "falha de LEITURA não abre edição: oferece tentar novamente"
    ]
   },
   "src/components/inbox/contact-details/__tests__/ConversationMemorySection.test.tsx": {
@@ -343234,7 +343307,7 @@
   },
   "src/hooks/crm/useConversationMemory.ts": {
    "path": "src/hooks/crm/useConversationMemory.ts",
-   "lines": 115,
+   "lines": 135,
    "exports": [
     "interface ConversationMemoryData",
     "type ConversationMemoryStatus",
@@ -343254,6 +343327,7 @@
      "contact_id",
      "cumulative_summary",
      "facts",
+     "id",
      "objections_handled",
      "pending_items",
      "promises_made",
@@ -343274,9 +343348,8 @@
     }
    ],
    "rule_comments": [
-    "* useConversationMemory — memória viva da conversa (somente leitura)."
+    "na regra react-hooks/set-state-in-effect."
    ],
-   "doc": "useConversationMemory — memória viva da conversa (somente leitura). Lê `conversation_memory` do contato. É a MESMA fonte e a MESMA cadeia de consulta que `useNextBestAction` já usa (select → eq → maybeSingle); sem Realtime (o painel relê ao montar) e sem escrita — a tela é só de leitura. `status` di …",
    "hooks": [
     "useConversationMemory"
    ]
@@ -343349,6 +343422,52 @@
    "doc": "useExternalEmpresas Fetches unique company names for the contact form autocomplete through the narrow `companyNames` action of the crm-integration Edge Function, which is allowed to `view_contacts` (attendants included) and returns only strings. The old admin-only `search_contacts_advanced` RPC path …",
    "temporal": [
     "gcTime: 1000 * 60 * 60,"
+   ]
+  },
+  "src/hooks/crm/useSalvarConversationMemory.ts": {
+   "path": "src/hooks/crm/useSalvarConversationMemory.ts",
+   "lines": 91,
+   "exports": [
+    "type EstadoSalvamento",
+    "type MemoriaEditavel",
+    "function useSalvarConversationMemory"
+   ],
+   "tables": [
+    {
+     "table": "conversation_memory",
+     "op": "update"
+    },
+    {
+     "table": "conversation_memory",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "conversation_memory": [
+     "contact_id",
+     "id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "EstadoSalvamento",
+     "values": "parado | salvando | erro"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "salvando",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "erro",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useSalvarConversationMemory"
    ]
   },
   "src/hooks/crm/useTeamProfiles.ts": {
@@ -402431,10 +402550,31 @@
   }
  },
  "git": {
-  "sha": "2602b170196592cddb0096b223880f0bf69b4cd6",
+  "sha": "53cb60067cc86cac428ad1f84c4a91bbba13d161",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "53cb600",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "O atendente passa a corrigir a memória da conversa, não só ler (#3242)",
+    "files": [
+     "src/components/inbox/contact-details/ConversationMemorySection.tsx",
+     "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+     "src/hooks/crm/useConversationMemory.ts",
+     "src/hooks/crm/useSalvarConversationMemory.ts"
+    ]
+   },
+   {
+    "sha": "80ff6cf",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)",
+    "files": [
+     "docs/audits/LAUDO-BRANCHES-2026-11-17.md"
+    ]
+   },
    {
     "sha": "2602b17",
     "date": "2026-11-17",
@@ -402958,26 +403098,6 @@
      "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
      "analise-prs/VARREDURA-CONTEUDO-381-DOCS-261117.md"
     ]
-   },
-   {
-    "sha": "162bc94",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Remover a foto do perfil passa a sumir também para o resto da equipe (#3212)",
-    "files": [
-     "src/components/settings/AvatarUpload.tsx",
-     "src/components/settings/__tests__/AvatarUpload.invalidacao.test.tsx"
-    ]
-   },
-   {
-    "sha": "18710af",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Corrige o veredito do AvatarUpload: era melhoria perdida, não troca — 95 obsoletos + 1 recuperado (#3213)",
-    "files": [
-     "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
-     "analise-prs/vereditos-96-caminhos/lote-6.md"
-    ]
    }
   ],
   "hot_files": [
@@ -402994,6 +403114,10 @@
     3
    ],
    [
+    "docs/audits/LAUDO-BRANCHES-2026-11-17.md",
+    2
+   ],
+   [
     "supabase/functions/gmail-webhook/index.ts",
     2
    ],
@@ -403002,8 +403126,20 @@
     2
    ],
    [
-    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
-    2
+    "src/components/inbox/contact-details/ConversationMemorySection.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/crm/useConversationMemory.ts",
+    1
+   ],
+   [
+    "src/hooks/crm/useSalvarConversationMemory.ts",
+    1
    ],
    [
     "docs/audits/ADJUDICACAO-233-CAMINHOS-2026-11-17.md",
@@ -403043,22 +403179,6 @@
    ],
    [
     "src/components/inbox/chat/__tests__/ChatPanelHeader.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/CrmBadges.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
-    1
-   ],
-   [
-    "scripts/ci/assert-runtime-proof.unit.mjs",
-    1
-   ],
-   [
-    "scripts/db-audit/assert-runtime-proof.mjs",
     1
    ]
   ]

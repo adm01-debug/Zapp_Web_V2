@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2602b170196592cddb0096b223880f0bf69b4cd6",
+  "commit": "53cb60067cc86cac428ad1f84c4a91bbba13d161",
   "branch": "main",
-  "data_commit": "2026-11-18T00:22:05Z",
+  "data_commit": "2026-11-18T00:44:59Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "53cb600",
+    "data": "2026-11-18",
+    "assunto": "O atendente passa a corrigir a memória da conversa, não só ler (#3242)"
+   },
+   {
+    "sha": "80ff6cf",
+    "data": "2026-11-18",
+    "assunto": "Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)"
+   },
    {
     "sha": "2602b17",
     "data": "2026-11-18",
@@ -121,19 +131,9 @@
     "sha": "3fd5a46",
     "data": "2026-11-17",
     "assunto": "O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)"
-   },
-   {
-    "sha": "748b571",
-    "data": "2026-11-17",
-    "assunto": "A documentação dos workflows some com itens sem avisar — resgate do parser (#3220)"
-   },
-   {
-    "sha": "c4b0834",
-    "data": "2026-11-17",
-    "assunto": "Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)"
    }
   ],
-  "arquivos_mudados_7d": 3189,
+  "arquivos_mudados_7d": 3191,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 708
+    "mudancas": 710
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -238,15 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/edge-deploy/health-check.mjs",
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 8
    },
    {
@@ -258,11 +254,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/edge-deploy/health-check.unit.mjs",
+    "arquivo": "scripts/edge-deploy/health-check.mjs",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/vercel/verify-release-targets.mjs",
+    "arquivo": "scripts/edge-deploy/health-check.unit.mjs",
     "mudancas": 7
    },
    {
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "scripts/e2e-isolated/run.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/vercel/verify-release-targets.mjs",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11017,
-  "arquivos_codigo": 5024,
-  "linhas_codigo": 930065,
+  "arquivos_total": 11019,
+  "arquivos_codigo": 5026,
+  "linhas_codigo": 930558,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
   "componentes": 920,
-  "hooks": 503,
+  "hooks": 504,
   "edge_functions": 92,
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2760,
+  "testes": 2761,
   "workflows": 21,
   "scripts": 444,
   "docs_md": 2078
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2273,
-   "linhas": 386446
+   "arquivos": 2274,
+   "linhas": 386828
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1018,
-   "linhas": 165811
+   "arquivos": 1019,
+   "linhas": 165922
   },
   "src/i18n": {
    "arquivos": 2,

@@ -5923,10 +5923,11 @@
     "ConversationMemorySection"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 362,
    "dominio": "components/inbox",
    "hooks_locais": [
-    "useConversationMemory"
+    "useConversationMemory",
+    "useSalvarConversationMemory"
    ],
    "tabelas": [],
    "edges": [],
@@ -13370,7 +13371,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 402,
+   "usado_por": 403,
    "orfao": false
   },
   {
@@ -13821,7 +13822,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 170,
    "orfao": false
   },
   {
@@ -14395,7 +14396,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "orfao": false
   },
   {

@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (420)",
+   "src/hooks (421)",
    "src/components (74)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2061)",
+   "co-localizado (__tests__) (2062)",
    "outro (241)",
    "co-localizado (*.test) (195)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "O atendente passa a corrigir a memória da conversa, não só ler (#3242)",
+   "Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)",
    "Adjudicação dos 233 caminhos que só existem em branch: 27 branches liberadas com prova, 15 ainda seguram trabalho (#3241)",
    "Reauditoria dos 21 descartes: 17 estavam errados (#3249)",
-   "Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)",
-   "Resgata a prova de runtime do lote de migrations — descarte anterior estava errado (#3245)",
-   "Os 5 arquivos que existiam só nas branches a fechar, guardados antes de fechar (#3243)"
+   "Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

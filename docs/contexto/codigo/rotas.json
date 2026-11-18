@@ -404,6 +404,7 @@
     "useSLARules",
     "useSLARulesCounts",
     "useSLAScopeNames",
+    "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
@@ -869,6 +870,7 @@
     "useSLARules",
     "useSLARulesCounts",
     "useSLAScopeNames",
+    "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
     "useSaveDepartmentWhatsApp",
     "useScheduledMessages",
@@ -1323,7 +1325,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 1503
+   "arquivos_puxados": 1504
   },
   {
    "protegida": false,
@@ -5050,6 +5052,7 @@
     "useRef",
     "useResolvedStorageUrl",
     "useSLACalculation",
+    "useSalvarConversationMemory",
     "useScheduledMessages",
     "useScribe",
     "useSearchHistory",
@@ -5254,6 +5257,7 @@
     "useReducedMotion",
     "useResolvedStorageUrl",
     "useSLACalculation",
+    "useSalvarConversationMemory",
     "useScheduledMessages",
     "useSearchHistory",
     "useSendToContact",
@@ -5444,7 +5448,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 644
+   "arquivos_puxados": 645
   },
   {
    "id": "integrations",

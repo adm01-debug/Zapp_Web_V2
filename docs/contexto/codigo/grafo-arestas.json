@@ -4059,8 +4059,12 @@
   "src/components/inbox/contact-details/ConversationMemorySection.tsx": [
    "src/components/inbox/contact-details/sidebar/SidebarEmpty.tsx",
    "src/components/inbox/contact-details/sidebar/SidebarSection.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/crm/useConversationMemory.ts"
+   "src/components/ui/textarea.tsx",
+   "src/hooks/crm/useConversationMemory.ts",
+   "src/hooks/crm/useSalvarConversationMemory.ts"
   ],
   "src/components/inbox/contact-details/EditContactDialog.tsx": [
    "src/components/contacts/ContactForm.tsx",
@@ -8847,6 +8851,11 @@
   "src/hooks/crm/useExternalEmpresas.ts": [
    "src/hooks/system/useCRMIntegrationEnabled.ts",
    "src/services/crm/external-crm.service.ts"
+  ],
+  "src/hooks/crm/useSalvarConversationMemory.ts": [
+   "src/hooks/crm/useConversationMemory.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/crm/useTeamProfiles.ts": [
    "src/integrations/supabase/client.ts"

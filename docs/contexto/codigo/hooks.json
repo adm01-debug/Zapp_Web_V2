@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 503,
+ "total": 504,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -6693,7 +6693,7 @@
    "hooks_exportados": [
     "useConversationMemory"
    ],
-   "linhas": 115,
+   "linhas": 135,
    "dominio": "hooks/crm",
    "tabelas": [
     "conversation_memory"
@@ -6701,12 +6701,15 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useEffect"
+    "useCallback",
+    "useEffect",
+    "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/inbox/contact-details/ConversationMemorySection.tsx"
+    "src/components/inbox/contact-details/ConversationMemorySection.tsx",
+    "src/hooks/crm/useSalvarConversationMemory.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -6848,6 +6851,28 @@
     "src/hooks/crm/index.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/crm/useSalvarConversationMemory.ts",
+   "hooks_exportados": [
+    "useSalvarConversationMemory"
+   ],
+   "linhas": 91,
+   "dominio": "hooks/crm",
+   "tabelas": [
+    "conversation_memory"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/contact-details/ConversationMemorySection.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/crm/useTeamProfiles.ts",
