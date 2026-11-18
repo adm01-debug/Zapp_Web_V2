@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2b671e64521d9e391eec1eda202f2e5cb3382a56",
+  "commit": "6131ecf032709d6d09d4498198e39a64ae719f85",
   "branch": "main",
-  "data_commit": "2026-11-18T10:54:17-03:00",
+  "data_commit": "2026-11-18T11:17:30-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6131ecf",
+    "data": "2026-11-18",
+    "assunto": "As duas RPCs que o Talk X chama com 404, e a cegueira do guard que deixou passar (#3254)"
+   },
    {
     "sha": "2b671e6",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "09ee76d",
     "data": "2026-11-17",
     "assunto": "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)"
-   },
-   {
-    "sha": "bc525da",
-    "data": "2026-11-17",
-    "assunto": "test(ci): duas guardas de CI resgatadas de outros agentes (#3234)"
    }
   ],
-  "arquivos_mudados_7d": 3793,
+  "arquivos_mudados_7d": 3796,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -242,10 +242,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "RELATORIO_CI.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11651,
-  "arquivos_codigo": 5069,
-  "linhas_codigo": 936007,
+  "arquivos_total": 11653,
+  "arquivos_codigo": 5070,
+  "linhas_codigo": 936117,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -326,9 +326,9 @@
   "hooks": 506,
   "edge_functions": 92,
   "tabelas": 221,
-  "migrations": 1143,
+  "migrations": 1144,
   "cron_jobs": 29,
-  "testes": 2781,
+  "testes": 2782,
   "workflows": 21,
   "scripts": 449,
   "docs_md": 2615
@@ -627,8 +627,8 @@
    "linhas": 50153
   },
   "scripts/db-audit": {
-   "arquivos": 93,
-   "linhas": 17412
+   "arquivos": 94,
+   "linhas": 17522
   },
   "scripts/db-tests": {
    "arquivos": 3,

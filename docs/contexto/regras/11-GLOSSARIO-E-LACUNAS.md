@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2b671e6452` · branch `main` · 2026-11-18 13:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6131ecf032` · branch `main` · 2026-11-18 14:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -419,6 +419,7 @@
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ignorada` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `inventado` usada no código não existe nas migrations/types do repo | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
+| tabela | tabela `jobs` usada no código não existe nas migrations/types do repo | `scripts/db-audit/supabase-usage-guard.test.mjs` |
 | tabela | tabela `mv` usada no código não existe nas migrations/types do repo | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
 | tabela | tabela `nao_e_da_feature` usada no código não existe nas migrations/types do repo | `scripts/ci/inventario-rotas.unit.mjs` |
 | tabela | tabela `nao_existe` usada no código não existe nas migrations/types do repo | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
@@ -432,7 +433,7 @@
 | tabela | tabela `so_no_teste` usada no código não existe nas migrations/types do repo | `scripts/ci/inventario-rotas.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `suppliers` usada no código não existe nas migrations/types do repo | `supabase/functions/crm-integration/index.ts`<br>`supabase/functions/promogifts-catalog/index.ts` |
-| tabela | tabela `t` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs`<br>`scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
+| tabela | tabela `t` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs`<br>`scripts/ci/supabase-usage-guard-forward-projection.unit.mjs`<br>`scripts/db-audit/supabase-usage-guard.test.mjs` |
 | tabela | tabela `t1` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs`<br>`scripts/ci/inventario-rotas.unit.mjs` |
 | tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.mjs`<br>`scripts/inventario/gerar-banco.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tabela_depois_da_url` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -469,6 +470,7 @@
 | rpc | RPC `f` chamada mas não definida nas migrations/types | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs`<br>`scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `fn_literal` chamada mas não definida nas migrations/types | `scripts/db-audit/supabase-usage-guard.test.mjs` |
 | rpc | RPC `fn_servico` chamada mas não definida nas migrations/types | `scripts/ci/inventario-rotas.unit.mjs` |
 | rpc | RPC `get_companies_by_phones_batch` chamada mas não definida nas migrations/types | `supabase/functions/crm-integration/index.ts` |
 | rpc | RPC `get_contact_360_by_phone` chamada mas não definida nas migrations/types | `scripts/ci/crm-integration-contract.unit.mjs`<br>`supabase/functions/crm-integration/index.ts` |
@@ -486,7 +488,7 @@
 | rpc | RPC `same_day_rpc` chamada mas não definida nas migrations/types | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
 | rpc | RPC `sync_interaction_from_zapp` chamada mas não definida nas migrations/types | `scripts/ci/crm-integration-contract.unit.mjs`<br>`supabase/functions/crm-integration/index.ts` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `x` chamada mas não definida nas migrations/types | `scripts/inventario/gerar-rotas.mjs` |
+| rpc | RPC `x` chamada mas não definida nas migrations/types | `scripts/db-audit/supabase-usage-guard.mjs`<br>`scripts/db-audit/supabase-usage-guard.test.mjs`<br>`scripts/inventario/gerar-rotas.mjs` |
 | rpc | RPC `y` chamada mas não definida nas migrations/types | `scripts/db-audit/supabase-usage-guard.mjs` |
 | rpc | RPC `zapp_catalog_stats` chamada mas não definida nas migrations/types | `supabase/functions/promogifts-catalog/index.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/ci/inventario-rotas.unit.mjs` |

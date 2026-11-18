@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2b671e64521d9e391eec1eda202f2e5cb3382a56",
+  "sha": "6131ecf032709d6d09d4498198e39a64ae719f85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 13:55 UTC",
-  "files_total": 11493,
-  "code_files": 6432,
-  "code_lines": 1115006
+  "generated_at": "2026-11-18 14:18 UTC",
+  "files_total": 11495,
+  "code_files": 6434,
+  "code_lines": 1115413
  },
  "version": "1.3.2",
- "facts_hash": "1994715e7d406e91",
+ "facts_hash": "7d35076b3efe77d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -319,8 +319,8 @@
   "languages": {
    ".tsx": 2445,
    ".ts": 1983,
-   ".sql": 1389,
-   ".mjs": 488,
+   ".sql": 1390,
+   ".mjs": 489,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -34878,6 +34878,59 @@
      "linha"
     ]
    },
+   "talkx_template_stats": {
+    "args": "p_template_id uuid, p_from timestamptz, p_to timestamptz",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dur interval; v_cur jsonb; v_prev jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'authentication required' USING ERRCODE = '42501'; END IF; IF p_template_id IS NULL OR p_from IS NULL OR p_to IS NULL OR p_to <= p_from THEN RAISE EXCEPTION 'invalid window' USING ERRCODE = '22023'; END IF; v_dur := p_to - p_from; WITH janelas(idx, ini, fim) AS ( VALUES (1, p_from, p_to), (2, p_from - v_dur, p_from) ), envios AS ( SELECT j.idx, COUNT(r.id) FILTER (WHERE r.sent_at IS NOT NULL) AS sent, COUNT(r.id) FILTER (WHERE r.replied_at IS NOT NULL) AS replied FROM janelas j LEFT JOIN public.talkx_campaigns c ON c.template_id = p_template_id LEFT JOIN public.talkx_recipients r ON r.campaign …",
+    "raises": [
+     "authentication required",
+     "invalid window"
+    ],
+    "tables": [
+     "agregados",
+     "conv",
+     "envios",
+     "janelas",
+     "opt",
+     "talkx_campaign_optouts",
+     "talkx_campaigns",
+     "talkx_conversions",
+     "talkx_recipients",
+     "v_cur"
+    ]
+   },
+   "talkx_template_library_stats": {
+    "args": "p_days integer DEFAULT 30, p_top integer DEFAULT 3",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_days integer := GREATEST(1, COALESCE(p_days, 30)); v_top integer := GREATEST(1, LEAST(COALESCE(p_top, 3), 20)); v_now timestamptz := now(); v_cur_from timestamptz; v_prev_from timestamptz; v_result jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'authentication required' USING ERRCODE = '42501'; END IF; v_cur_from := v_now - make_interval(days => v_days); v_prev_from := v_now - make_interval(days => v_days * 2); WITH meses AS ( SELECT date_trunc('month', v_now) - make_interval(months => g) AS ini, date_trunc('month', v_now) - make_interval(months => g - 1) AS fim, 7 - g AS ord FROM generate_series(7, 0, -1) AS g ), vivos AS ( SELECT * FROM public.talkx_templates WHERE archi …",
+    "raises": [
+     "authentication required"
+    ],
+    "tables": [
+     "base_anterior",
+     "base_atual",
+     "envios",
+     "generate_series",
+     "lider",
+     "melhor_resposta",
+     "meses",
+     "ranking",
+     "talkx_campaigns",
+     "talkx_recipients",
+     "talkx_template_versions",
+     "talkx_templates",
+     "v_result",
+     "vivos"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -44166,6 +44219,7 @@
    "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
    "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
    "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+   "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
    "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
@@ -57999,6 +58053,22 @@
    },
    {
     "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_template_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_template_library_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select",
     "object": "profiles",
     "objkind": "table",
@@ -63279,6 +63349,21 @@
     "function": "talkx_engine_cron_runs",
     "msg": "talkx_admin_required",
     "src": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql"
+   },
+   {
+    "function": "talkx_template_stats",
+    "msg": "authentication required",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "function": "talkx_template_stats",
+    "msg": "invalid window",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "function": "talkx_template_library_stats",
+    "msg": "authentication required",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
    },
    {
     "function": "espera_contem",
@@ -70110,8 +70195,8 @@
   },
   {
    "module": "scripts",
-   "files": 497,
-   "lines": 101586,
+   "files": 498,
+   "lines": 101696,
    "tables": [
     "a",
     "alem_do_limite",
@@ -70128,6 +70213,7 @@
     "ghost_table",
     "ignorada",
     "inventado",
+    "jobs",
     "mv",
     "nao_e_da_feature",
     "nao_existe",
@@ -72076,8 +72162,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1143,
-   "lines": 113843,
+   "files": 1144,
+   "lines": 114140,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -72849,6 +72935,7 @@
      "scripts/ai-context/gerar.unit.mjs",
      "scripts/ci/db-inventory-doc.unit.mjs",
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
+     "scripts/db-audit/supabase-usage-guard.test.mjs",
      "src/components/ai/ChurnPredictionDashboard.tsx",
      "src/components/calls/__tests__/calls-access.test.ts",
      "src/components/contacts/ContactCRMDialog.tsx",
@@ -73451,6 +73538,11 @@
     ],
     "delete": [
      "src/components/security/IPWhitelistPanel.tsx"
+    ]
+   },
+   "jobs": {
+    "select": [
+     "scripts/db-audit/supabase-usage-guard.test.mjs"
     ]
    },
    "knowledge_base_articles": {
@@ -74300,7 +74392,8 @@
    },
    "t": {
     "ref": [
-     "scripts/ai-context/cenarios.mjs"
+     "scripts/ai-context/cenarios.mjs",
+     "scripts/db-audit/supabase-usage-guard.test.mjs"
     ],
     "select": [
      "scripts/ci/supabase-usage-guard-forward-projection.unit.mjs"
@@ -75300,6 +75393,9 @@
     "description",
     "id",
     "ip_address"
+   ],
+   "jobs": [
+    "id"
    ],
    "knowledge_base_articles": [
     "category",
@@ -77328,6 +77424,9 @@
    "fn_list_audio_memes_for_user": [
     "src/hooks/communication/useAudioMemes.ts"
    ],
+   "fn_literal": [
+    "scripts/db-audit/supabase-usage-guard.test.mjs"
+   ],
    "fn_send_audio_meme": [
     "src/hooks/communication/useAudioMemes.ts"
    ],
@@ -77905,6 +78004,8 @@
     "src/hooks/business/useWarRoomData.ts"
    ],
    "x": [
+    "scripts/db-audit/supabase-usage-guard.mjs",
+    "scripts/db-audit/supabase-usage-guard.test.mjs",
     "scripts/inventario/gerar-rotas.mjs"
    ],
    "y": [
@@ -78705,6 +78806,7 @@
    "ghost_table",
    "ignorada",
    "inventado",
+   "jobs",
    "mv",
    "nao_e_da_feature",
    "nao_existe",
@@ -99272,6 +99374,10 @@
    {
     "file": "supabase/migrations/20261016002012_my_network_status.sql",
     "text": "ip_seen  — do MESMO par de cabecalhos de getClientIP (validation.ts):"
+   },
+   {
+    "file": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+    "text": "*somente agregados**: nenhum `contact_id`, telefone ou conteudo de"
    }
   ],
   "db_constraints": [
@@ -131169,6 +131275,10 @@
     "line": "IF v_purge_attempt_at IS NULL OR v_purge_attempt_at <= now() - interval '1 hour' THEN"
    },
    {
+    "file": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+    "line": "WHERE created_at >= date_trunc('month', v_now) - interval '1 month'"
+   },
+   {
     "file": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
     "line": "$cmd$DELETE FROM cron.job_run_details WHERE end_time < now() - interval '7 days' AND end_time IS NOT NULL$cmd$"
    },
@@ -134579,6 +134689,30 @@
    {
     "file": "scripts/db-audit/storage-buckets-baseline.test.mjs",
     "name": "validateStorageBuckets: reprova bucket removido"
+   },
+   {
+    "file": "scripts/db-audit/supabase-usage-guard.test.mjs",
+    "name": "alias de .rpc e detectado e o alvo da chamada entra"
+   },
+   {
+    "file": "scripts/db-audit/supabase-usage-guard.test.mjs",
+    "name": "atribuicao direta (sem bind) tambem conta como alias"
+   },
+   {
+    "file": "scripts/db-audit/supabase-usage-guard.test.mjs",
+    "name": ".rpc() literal continua detectado, uma vez so"
+   },
+   {
+    "file": "scripts/db-audit/supabase-usage-guard.test.mjs",
+    "name": "alias de cliente que nao e o principal nao vira alvo do catalogo public"
+   },
+   {
+    "file": "scripts/db-audit/supabase-usage-guard.test.mjs",
+    "name": ".from() segue detectado, com o schema explicito quando houver"
+   },
+   {
+    "file": "scripts/db-audit/supabase-usage-guard.test.mjs",
+    "name": "chamada de funcao homonima sem alias declarado nao inventa alvo"
    },
    {
     "file": "scripts/db-audit/talkx-analytics-contract.test.mjs",
@@ -238899,6 +239033,59 @@
      "linha"
     ]
    },
+   "talkx_template_stats": {
+    "args": "p_template_id uuid, p_from timestamptz, p_to timestamptz",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dur interval; v_cur jsonb; v_prev jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'authentication required' USING ERRCODE = '42501'; END IF; IF p_template_id IS NULL OR p_from IS NULL OR p_to IS NULL OR p_to <= p_from THEN RAISE EXCEPTION 'invalid window' USING ERRCODE = '22023'; END IF; v_dur := p_to - p_from; WITH janelas(idx, ini, fim) AS ( VALUES (1, p_from, p_to), (2, p_from - v_dur, p_from) ), envios AS ( SELECT j.idx, COUNT(r.id) FILTER (WHERE r.sent_at IS NOT NULL) AS sent, COUNT(r.id) FILTER (WHERE r.replied_at IS NOT NULL) AS replied FROM janelas j LEFT JOIN public.talkx_campaigns c ON c.template_id = p_template_id LEFT JOIN public.talkx_recipients r ON r.campaign …",
+    "raises": [
+     "authentication required",
+     "invalid window"
+    ],
+    "tables": [
+     "agregados",
+     "conv",
+     "envios",
+     "janelas",
+     "opt",
+     "talkx_campaign_optouts",
+     "talkx_campaigns",
+     "talkx_conversions",
+     "talkx_recipients",
+     "v_cur"
+    ]
+   },
+   "talkx_template_library_stats": {
+    "args": "p_days integer DEFAULT 30, p_top integer DEFAULT 3",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_days integer := GREATEST(1, COALESCE(p_days, 30)); v_top integer := GREATEST(1, LEAST(COALESCE(p_top, 3), 20)); v_now timestamptz := now(); v_cur_from timestamptz; v_prev_from timestamptz; v_result jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'authentication required' USING ERRCODE = '42501'; END IF; v_cur_from := v_now - make_interval(days => v_days); v_prev_from := v_now - make_interval(days => v_days * 2); WITH meses AS ( SELECT date_trunc('month', v_now) - make_interval(months => g) AS ini, date_trunc('month', v_now) - make_interval(months => g - 1) AS fim, 7 - g AS ord FROM generate_series(7, 0, -1) AS g ), vivos AS ( SELECT * FROM public.talkx_templates WHERE archi …",
+    "raises": [
+     "authentication required"
+    ],
+    "tables": [
+     "base_anterior",
+     "base_atual",
+     "envios",
+     "generate_series",
+     "lider",
+     "melhor_resposta",
+     "meses",
+     "ranking",
+     "talkx_campaigns",
+     "talkx_recipients",
+     "talkx_template_versions",
+     "talkx_templates",
+     "v_result",
+     "vivos"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -244508,6 +244695,21 @@
     "function": "talkx_engine_cron_runs",
     "msg": "talkx_admin_required",
     "src": "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql"
+   },
+   {
+    "function": "talkx_template_stats",
+    "msg": "authentication required",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "function": "talkx_template_stats",
+    "msg": "invalid window",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "function": "talkx_template_library_stats",
+    "msg": "authentication required",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
    },
    {
     "function": "espera_contem",
@@ -253155,7 +253357,9 @@
    "talkx_suppress_contact",
    "talkx_sync_campaign_segments",
    "talkx_template_library_kpis",
+   "talkx_template_library_stats",
    "talkx_template_metrics",
+   "talkx_template_stats",
    "talkx_top_segments",
    "talkx_upsert_link",
    "talkx_validate_template_variant_weights",
@@ -266733,6 +266937,22 @@
    },
    {
     "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_template_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_template_library_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select",
     "object": "profiles",
     "objkind": "table",
@@ -269088,6 +269308,13 @@
    },
    {
     "kind": "tabela",
+    "msg": "tabela `jobs` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "scripts/db-audit/supabase-usage-guard.test.mjs"
+    ]
+   },
+   {
+    "kind": "tabela",
     "msg": "tabela `mv` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ci/supabase-usage-guard-forward-projection.unit.mjs"
@@ -269183,7 +269410,8 @@
     "msg": "tabela `t` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ai-context/cenarios.mjs",
-     "scripts/ci/supabase-usage-guard-forward-projection.unit.mjs"
+     "scripts/ci/supabase-usage-guard-forward-projection.unit.mjs",
+     "scripts/db-audit/supabase-usage-guard.test.mjs"
     ]
    },
    {
@@ -269437,6 +269665,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `fn_literal` chamada mas não definida nas migrations/types",
+    "where": [
+     "scripts/db-audit/supabase-usage-guard.test.mjs"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `fn_servico` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ci/inventario-rotas.unit.mjs"
@@ -269569,6 +269804,8 @@
     "kind": "rpc",
     "msg": "RPC `x` chamada mas não definida nas migrations/types",
     "where": [
+     "scripts/db-audit/supabase-usage-guard.mjs",
+     "scripts/db-audit/supabase-usage-guard.test.mjs",
      "scripts/inventario/gerar-rotas.mjs"
     ]
    },
@@ -281750,9 +281987,11 @@
   },
   "scripts/db-audit/supabase-usage-guard.mjs": {
    "path": "scripts/db-audit/supabase-usage-guard.mjs",
-   "lines": 366,
+   "lines": 402,
    "exports": [
     "function walk",
+    "function aliasesDeRpc",
+    "function detectarAlvos",
     "function scan"
    ],
    "tables": [
@@ -281766,12 +282005,59 @@
     }
    ],
    "rpc": [
+    "x",
     "y"
    ],
    "rule_comments": [
+    "Limite conhecido: a declaracao tem de caber numa linha (o padrao nao atravessa",
+    "`;` nem quebra de linha) e o alias nao pode vir de cliente que nao e o principal.",
+    "public -- mesma regra do NON_MAIN aplicada ao `.rpc()` literal.",
     "so same-day files must remain in the forward-only projection."
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/db-audit/supabase-usage-guard.test.mjs": {
+   "path": "scripts/db-audit/supabase-usage-guard.test.mjs",
+   "lines": 74,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "t",
+     "op": "ref"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "jobs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contacts": [
+     "id"
+    ],
+    "jobs": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "fn_literal",
+    "x"
+   ],
+   "rule_comments": [
+    "`rpc(...)` sem a declaracao do alias no mesmo arquivo nao pode ser lido como RPC:"
+   ],
+   "doc": "`.rpc()` guardado numa variavel era invisivel para o guard. `src/hooks/integrations/useTalkXTemplateStats.ts` faz `const rpc = supabase.rpc.bind(supabase) as unknown as PendingDatabaseRpc` e chama `rpc('talkx_template_library_stats', {...})`. Sem `.rpc(` literal, a varredura do guard nao via alvo ne …",
+   "tests": [
+    "alias de .rpc e detectado e o alvo da chamada entra",
+    "atribuicao direta (sem bind) tambem conta como alias",
+    ".rpc() literal continua detectado, uma vez so",
+    "alias de cliente que nao e o principal nao vira alvo do catalogo public",
+    ".from() segue detectado, com o schema explicito quando houver",
+    "chamada de funcao homonima sem alias declarado nao inventa alvo"
+   ]
   },
   "scripts/db-audit/talkx-analytics-contract.test.mjs": {
    "path": "scripts/db-audit/talkx-analytics-contract.test.mjs",
@@ -400762,6 +401048,16 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql": {
+   "path": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+   "lines": 297,
+   "rule_comments": [
+    "*somente agregados**: nenhum `contact_id`, telefone ou conteudo de"
+   ],
+   "temporal": [
+    "WHERE created_at >= date_trunc('month', v_now) - interval '1 month'"
+   ]
+  },
   "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql": {
    "path": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
    "lines": 47,
@@ -404678,10 +404974,21 @@
   }
  },
  "git": {
-  "sha": "2b671e64521d9e391eec1eda202f2e5cb3382a56",
+  "sha": "6131ecf032709d6d09d4498198e39a64ae719f85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6131ecf",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "As duas RPCs que o Talk X chama com 404, e a cegueira do guard que deixou passar (#3254)",
+    "files": [
+     "scripts/db-audit/supabase-usage-guard.mjs",
+     "scripts/db-audit/supabase-usage-guard.test.mjs",
+     "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
+    ]
+   },
    {
     "sha": "2b671e6",
     "date": "2026-11-18",
@@ -405829,19 +406136,6 @@
      "supabase/functions/_shared/gmail-helpers.ts",
      "supabase/functions/gmail-webhook/index.ts"
     ]
-   },
-   {
-    "sha": "e06ab35",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)",
-    "files": [
-     "src/components/inbox/copilot/RadarLive.tsx",
-     "src/components/inbox/copilot/RadarPanel.tsx",
-     "src/components/inbox/copilot/__tests__/RadarPanel.test.tsx",
-     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
-     "src/hooks/copilot/useRadarPanel.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -405852,6 +406146,18 @@
    [
     "supabase/deployment-manifest.json",
     2
+   ],
+   [
+    "scripts/db-audit/supabase-usage-guard.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/supabase-usage-guard.test.mjs",
+    1
+   ],
+   [
+    "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+    1
    ],
    [
     "src/components/inbox/LocationPicker.tsx",
@@ -405911,18 +406217,6 @@
    ],
    [
     "analise-prs/baseline/merge-trees.txt",
-    1
-   ],
-   [
-    "analise-prs/baseline/meta.txt",
-    1
-   ],
-   [
-    "analise-prs/baseline/tests.txt",
-    1
-   ],
-   [
-    "analise-prs/baseline/typecheck.txt",
     1
    ]
   ]

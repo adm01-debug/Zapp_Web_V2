@@ -2517,7 +2517,7 @@
   {
    "arquivo": "scripts/db-audit/supabase-usage-guard.mjs",
    "descricao": "* Guard de acoplamento codigo <-> banco.",
-   "linhas": 366,
+   "linhas": 402,
    "env": [],
    "npm_scripts": [
     "db:guard"

@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (2067)",
    "outro (255)",
-   "co-localizado (*.test) (195)"
+   "co-localizado (*.test) (196)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "As duas RPCs que o Talk X chama com 404, e a cegueira do guard que deixou passar (#3254)",
    "Envio de localização para de disparar três vezes no mesmo clique (#3253)",
    "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)",
    "chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)",
-   "chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)",
-   "Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)"
+   "chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

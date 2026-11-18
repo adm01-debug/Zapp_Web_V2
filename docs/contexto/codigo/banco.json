@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1143,
+ "migrations": 1144,
  "seeds": [
   "e2e/fixtures/seed-talk-me.sql",
   "e2e/fixtures/seed-talkx-segment.sql",
@@ -582,7 +582,9 @@
   "talkx_suppression_stats",
   "talkx_sync_campaign_segments",
   "talkx_template_library_kpis",
+  "talkx_template_library_stats",
   "talkx_template_metrics",
+  "talkx_template_stats",
   "talkx_top_segments",
   "talkx_upsert_link",
   "talkx_validate_template_variant_weights",

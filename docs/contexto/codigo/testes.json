@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 2781,
+ "total": 2782,
  "por_tipo": {
   "contrato": 116,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2486
+  "unit": 2487
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 195
+   "arquivos": 196
   },
   {
    "padrao": "tests/",
@@ -2536,6 +2536,15 @@
     "scripts/db-audit/storage-buckets-baseline.js"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/db-audit/supabase-usage-guard.test.mjs",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "scripts/db-audit/supabase-usage-guard.mjs"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "scripts/db-audit/talkx-analytics-contract.test.mjs",
@@ -25407,6 +25416,7 @@
   "scripts/db-audit/run-runtime-contract.mjs": 1,
   "scripts/db-audit/sql-lexer.mjs": 1,
   "scripts/db-audit/storage-buckets-baseline.js": 1,
+  "scripts/db-audit/supabase-usage-guard.mjs": 1,
   "scripts/db-audit/verify-ledger-statements.mjs": 2,
   "scripts/db-tests/rpc-envelope.mjs": 1,
   "scripts/docs/publication.mjs": 1,
