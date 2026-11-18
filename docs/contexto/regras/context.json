@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f9c2917312d15afdc44471de10a0961f6ac81319",
+  "sha": "2b671e64521d9e391eec1eda202f2e5cb3382a56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 02:19 UTC",
-  "files_total": 11492,
-  "code_files": 6431,
-  "code_lines": 1114859
+  "generated_at": "2026-11-18 13:55 UTC",
+  "files_total": 11493,
+  "code_files": 6432,
+  "code_lines": 1115006
  },
  "version": "1.3.2",
- "facts_hash": "c364eaa6a0d6cb3e",
+ "facts_hash": "1994715e7d406e91",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,7 +317,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2444,
+   ".tsx": 2445,
    ".ts": 1983,
    ".sql": 1389,
    ".mjs": 488,
@@ -67142,7 +67142,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2280,
+  "components_count": 2281,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -69629,7 +69629,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1265,
+   "lines": 1272,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -70443,8 +70443,8 @@
   },
   {
    "module": "src/components",
-   "files": 2278,
-   "lines": 387500,
+   "files": 2279,
+   "lines": 387640,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -149527,6 +149527,18 @@
    {
     "file": "src/components/inbox/__tests__/LocationPicker.buscaManual.test.tsx",
     "name": "com a lista manual na tela, o teclado não aplica a sugestão escondida do autocomplete"
+   },
+   {
+    "file": "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx",
+    "name": "LocationPicker — envio concorrente"
+   },
+   {
+    "file": "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx",
+    "name": "três cliques seguidos enviam UMA vez"
+   },
+   {
+    "file": "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx",
+    "name": "envio que falha devolve o botão para o operador tentar de novo"
    },
    {
     "file": "src/components/inbox/__tests__/LocationPicker.integration.test.tsx",
@@ -269985,7 +269997,7 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 74,
+   "lines": 81,
    "exports": [
     "default tseslint"
    ],
@@ -299881,7 +299893,7 @@
   },
   "src/components/inbox/LocationPicker.tsx": {
    "path": "src/components/inbox/LocationPicker.tsx",
-   "lines": 327,
+   "lines": 339,
    "exports": [
     "function LocationPicker"
    ],
@@ -302384,6 +302396,16 @@
     "candidato único continua sendo aplicado direto, sem lista",
     "nenhum candidato: não inventa lista e avisa que não encontrou",
     "com a lista manual na tela, o teclado não aplica a sugestão escondida do autocomplete"
+   ]
+  },
+  "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx": {
+   "path": "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx",
+   "lines": 128,
+   "is_test": true,
+   "tests": [
+    "LocationPicker — envio concorrente",
+    "três cliques seguidos enviam UMA vez",
+    "envio que falha devolve o botão para o operador tentar de novo"
    ]
   },
   "src/components/inbox/__tests__/LocationPicker.integration.test.tsx": {
@@ -404656,10 +404678,30 @@
   }
  },
  "git": {
-  "sha": "f9c2917312d15afdc44471de10a0961f6ac81319",
+  "sha": "2b671e64521d9e391eec1eda202f2e5cb3382a56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2b671e6",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "Envio de localização para de disparar três vezes no mesmo clique (#3253)",
+    "files": [
+     "src/components/inbox/LocationPicker.tsx",
+     "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx"
+    ]
+   },
+   {
+    "sha": "95f6716",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)",
+    "files": [
+     "eslint.config.js",
+     "scripts/ci/eslint-baseline.json"
+    ]
+   },
    {
     "sha": "f9c2917",
     "date": "2026-11-17",
@@ -405800,27 +405842,6 @@
      "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
      "src/hooks/copilot/useRadarPanel.ts"
     ]
-   },
-   {
-    "sha": "f9a11a5",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)",
-    "files": [
-     "scripts/db-audit/docker-shim"
-    ]
-   },
-   {
-    "sha": "2b3738d",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)",
-    "files": [
-     "ESTADO.md",
-     "src/components/inbox/AISuggestions.tsx",
-     "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
-     "src/hooks/copilot/useDataMasking.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -405831,6 +405852,22 @@
    [
     "supabase/deployment-manifest.json",
     2
+   ],
+   [
+    "src/components/inbox/LocationPicker.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx",
+    1
+   ],
+   [
+    "eslint.config.js",
+    1
+   ],
+   [
+    "scripts/ci/eslint-baseline.json",
+    1
    ],
    [
     "analise-prs/RELATORIO_FINAL.md",
@@ -405886,22 +405923,6 @@
    ],
    [
     "analise-prs/baseline/typecheck.txt",
-    1
-   ],
-   [
-    "analise-prs/dossies/BLOQUEADAS_CONFLITO.md",
-    1
-   ],
-   [
-    "analise-prs/dossies/FECHADAS_SEM_MERGE.md",
-    1
-   ],
-   [
-    "analise-prs/dossies/MERGEADAS.md",
-    1
-   ],
-   [
-    "analise-prs/dossies/PR-1922.md",
     1
    ]
   ]

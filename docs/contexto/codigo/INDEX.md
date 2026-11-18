@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f9c2917312d15afdc44471de10a0961f6ac81319` (2026-11-18T01:57:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b671e64521d9e391eec1eda202f2e5cb3382a56` (2026-11-18T10:54:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4431), Markdown (2615), JSON (1929), SQL (1389), JavaScript (516), Shell (250), Python (125), YAML (38)
+- linguagens: TypeScript (4432), Markdown (2615), JSON (1929), SQL (1389), JavaScript (516), Shell (250), Python (125), YAML (38)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 11650 |
-| arquivos_codigo | 5068 |
-| linhas_codigo | 935860 |
+| arquivos_total | 11651 |
+| arquivos_codigo | 5069 |
+| linhas_codigo | 936007 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 221 |
 | migrations | 1143 |
 | cron_jobs | 29 |
-| testes | 2780 |
+| testes | 2781 |
 | workflows | 21 |
 | scripts | 449 |
 | docs_md | 2615 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (888), src/pages (26), src/features (2)
 - hooks: src/hooks (421), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (153), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2066), outro (255), co-localizado (*.test) (195)
+- testes: co-localizado (__tests__) (2067), outro (255), co-localizado (*.test) (195)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (302), scripts/ci (44), scripts/e2e-isolated (41)
@@ -395,15 +395,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 71726 nós · 136299 arestas · 5643 comunidades · grafo do commit `f9c29173`
-- comunidades maiores: react (1024), lucide-react (1014), vitest (908), TalkXSuppression.tsx (848), cn (821), DashboardView.tsx (601), WorkItemSheet.tsx (507), ref_https (441), validation.ts (440), ref_node_fs (408), inspect.ts (329), framer-motion (318)
+- 71731 nós · 136307 arestas · 5694 comunidades · grafo do commit `2b671e64`
+- comunidades maiores: TalkXSuppression.tsx (1034), cn (1024), react (999), lucide-react (804), button.tsx (661), ref_node_fs (633), validation.ts (522), DashboardView.tsx (514), ExternalProductManagement.tsx (509), ref_https (485), e2e-isolated-runtime.unit.mjs (351), schemas.ts (313)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (29)
 - ESTADO.md (15)
-- docs/talkx/ESTADOS.md (14)
+- docs/talkx/ESTADOS.md (13)
 - scripts/db-audit/grants-baseline.json (11)
 - .github/workflows/ci.yml (10)
 - PENDENCIAS.md (10)
@@ -519,6 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `2b671e6` Envio de localização para de disparar três vezes no mesmo clique (#3253)
+- 2026-11-18 `95f6716` Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)
 - 2026-11-18 `f9c2917` chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)
 - 2026-11-18 `6095e64` chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)
 - 2026-11-18 `cfd6412` Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)
@@ -532,8 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `3746e81` Reauditoria dos 21 descartes: 17 estavam errados (#3249)
 - 2026-11-17 `4d03cd2` Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)
 - 2026-11-17 `6e50699` Resgata a prova de runtime do lote de migrations — descarte anterior estava errado (#3245)
-- 2026-11-17 `36efbf1` Os 5 arquivos que existiam só nas branches a fechar, guardados antes de fechar (#3243)
-- 2026-11-17 `4cc47fd` O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

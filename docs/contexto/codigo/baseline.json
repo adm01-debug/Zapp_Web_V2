@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9c2917312d15afdc44471de10a0961f6ac81319",
+  "commit": "2b671e64521d9e391eec1eda202f2e5cb3382a56",
   "branch": "main",
-  "data_commit": "2026-11-18T01:57:44Z",
+  "data_commit": "2026-11-18T10:54:17-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2b671e6",
+    "data": "2026-11-18",
+    "assunto": "Envio de localização para de disparar três vezes no mesmo clique (#3253)"
+   },
+   {
+    "sha": "95f6716",
+    "data": "2026-11-18",
+    "assunto": "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)"
+   },
    {
     "sha": "f9c2917",
     "data": "2026-11-18",
@@ -121,19 +131,9 @@
     "sha": "bc525da",
     "data": "2026-11-17",
     "assunto": "test(ci): duas guardas de CI resgatadas de outros agentes (#3234)"
-   },
-   {
-    "sha": "b6bd25d",
-    "data": "2026-11-17",
-    "assunto": "Log da telefonia para de acusar \"senha SIP não configurada\" quando o problema é outro (#3230)"
-   },
-   {
-    "sha": "d712d26",
-    "data": "2026-11-17",
-    "assunto": "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)"
    }
   ],
-  "arquivos_mudados_7d": 3824,
+  "arquivos_mudados_7d": 3793,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 717
+    "mudancas": 719
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/vercel/verify-release-targets.mjs",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/talkx/TalkXView.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "TESTING_CONVENTION.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11650,
-  "arquivos_codigo": 5068,
-  "linhas_codigo": 935860,
+  "arquivos_total": 11651,
+  "arquivos_codigo": 5069,
+  "linhas_codigo": 936007,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2780,
+  "testes": 2781,
   "workflows": 21,
   "scripts": 449,
   "docs_md": 2615
@@ -600,7 +600,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 74
+   "linhas": 81
   },
   "generate_audit_pdf.ts": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2278,
-   "linhas": 387500
+   "arquivos": 2279,
+   "linhas": 387640
   },
   "src/config": {
    "arquivos": 3,
