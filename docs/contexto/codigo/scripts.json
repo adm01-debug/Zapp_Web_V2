@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 444,
+ "total": 445,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -295,6 +295,19 @@
    "descricao": "E25 (docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md, achado G-09): limpeza da fixture do E2E logado SEM a chave mestra do banco.",
    "linhas": 108,
    "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/fila-merge.mjs",
+   "descricao": "Fila de merge serial (substitui a fila nativa, indisponível em conta `User`). Problema medido em 15/10/2026: com `strict=true`, cada merge na `main` deixava",
+   "linhas": 225,
+   "env": [
+    "GITHUB_OUTPUT",
+    "GITHUB_REPOSITORY",
+    "GITHUB_STEP_SUMMARY"
+   ],
    "npm_scripts": [],
    "workflows": [],
    "orfao": false

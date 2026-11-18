@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 2761,
+ "total": 2762,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2467
+  "unit": 2468
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 241
+   "arquivos": 242
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1506,6 +1506,15 @@
    "linhas": 297,
    "testa": [],
    "casos": 14
+  },
+  {
+   "arquivo": "scripts/ci/fila-merge.unit.mjs",
+   "tipo": "unit",
+   "linhas": 213,
+   "testa": [
+    "scripts/ci/fila-merge.mjs"
+   ],
+   "casos": 21
   },
   {
    "arquivo": "scripts/ci/front-release-targets.unit.mjs",
@@ -25212,6 +25221,7 @@
   "scripts/ci/check-workflow-pins.mjs": 2,
   "scripts/ci/ci-local-lib.mjs": 1,
   "scripts/ci/commit-msg-lint.mjs": 1,
+  "scripts/ci/fila-merge.mjs": 1,
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,
   "scripts/ci/issue-rotativa.mjs": 1,

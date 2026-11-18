@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "97ef722f11cd173613b9c63ca8e21cd55b83dfcd",
+  "commit": "bbf1295fb730348122b631073edfd09832e48335",
   "branch": "main",
-  "data_commit": "2026-11-18T00:57:40Z",
+  "data_commit": "2026-11-18T01:08:30Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bbf1295",
+    "data": "2026-11-18",
+    "assunto": "Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)"
+   },
    {
     "sha": "97ef722",
     "data": "2026-11-18",
@@ -126,11 +131,6 @@
     "sha": "2b3738d",
     "data": "2026-11-17",
     "assunto": "CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)"
-   },
-   {
-    "sha": "c384cce",
-    "data": "2026-11-17",
-    "assunto": "Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)"
    }
   ],
   "arquivos_mudados_7d": 3194,
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11019,
-  "arquivos_codigo": 5026,
-  "linhas_codigo": 930681,
+  "arquivos_total": 11021,
+  "arquivos_codigo": 5028,
+  "linhas_codigo": 931119,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,9 +328,9 @@
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2761,
+  "testes": 2762,
   "workflows": 21,
-  "scripts": 444,
+  "scripts": 445,
   "docs_md": 2078
  },
  "por_pasta": {
@@ -611,8 +611,8 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 224,
-   "linhas": 49275
+   "arquivos": 226,
+   "linhas": 49713
   },
   "scripts/db-audit": {
    "arquivos": 91,
@@ -911,7 +911,7 @@
  ],
  "qualidade": {
   "any": 390,
-  "console_log": 430,
+  "console_log": 432,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,

@@ -68,6 +68,9 @@
   "scripts/ci/check-workflow-pins-resolvem.mjs": [
    "scripts/lib/seguranca-processo.mjs"
   ],
+  "scripts/ci/fila-merge.mjs": [
+   "scripts/lib/seguranca-processo.mjs"
+  ],
   "scripts/ci/lint-ratchet.mjs": [
    "scripts/lib/seguranca-processo.mjs"
   ],

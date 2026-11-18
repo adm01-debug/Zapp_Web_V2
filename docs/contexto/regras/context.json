@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "97ef722f11cd173613b9c63ca8e21cd55b83dfcd",
+  "sha": "bbf1295fb730348122b631073edfd09832e48335",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 00:58 UTC",
-  "files_total": 10861,
-  "code_files": 6370,
-  "code_lines": 1108029
+  "generated_at": "2026-11-18 01:15 UTC",
+  "files_total": 10863,
+  "code_files": 6372,
+  "code_lines": 1108467
  },
  "version": "1.3.2",
- "facts_hash": "91f469a687e18c95",
+ "facts_hash": "adf89f6a088cb5d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -320,7 +320,7 @@
    ".tsx": 2438,
    ".ts": 1978,
    ".sql": 1370,
-   ".mjs": 457,
+   ".mjs": 459,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -69521,8 +69521,8 @@
   },
   {
    "module": "scripts",
-   "files": 488,
-   "lines": 100618,
+   "files": 490,
+   "lines": 101056,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69595,6 +69595,7 @@
     "db-inventory-doc.unit.mjs: DOC, CATALOGO, DIRS_PRODUTO, DIRS_FERRAMENTA, DIRS, LIMITE_ESPELHO",
     "e2e-teardown.mjs: VARIAVEIS_NECESSARIAS, RPC_PADRAO, limparFixture, principal",
     "edge-coverage-authz.unit.mjs: MIN_LINE_COVERAGE_PCT, HELPERS, TEST_FILES, TESTES_AUTH_FORA_DA_MEDICAO, SHARED_DIR_REL, TESTS_DIR_REL",
+    "fila-merge.mjs: checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato, resolverDesconhecidos",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, montarMatriz, renderizar, main",
     "github-settings-guard.mjs: assinaturaDe",
     "ia-metas-qualidade-docs.unit.mjs: cumpridasSemMedicao",
@@ -69607,8 +69608,7 @@
     "matriz-oth013-validar.py: fail, no_duplicate_keys, walk, pending_entry, matrix_row, main",
     "multiplix-send-mutation-ci.unit.mjs: RUNNER, passos, comandos, violacoes",
     "playwright-version-lock.unit.mjs: versaoPlaywrightDoLock, pinsDivergentes",
-    "redigir-relatorio.mjs: TAMANHO_MINIMO, extensaoDe, normalizarSegredos, arquivosDeTexto, redigirConteudo, formasDoSegredo",
-    "reuso-arvore.mjs: JOB_REUSO, WORKFLOWS_COM_REUSO, validarEntrada, limparParaLog, decidirReuso, urlDaApi"
+    "redigir-relatorio.mjs: TAMANHO_MINIMO, extensaoDe, normalizarSegredos, arquivosDeTexto, redigirConteudo, formasDoSegredo"
    ],
    "docs": [
     "cenarios.mjs: Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere: não trava, erros_do_gerador vazio, saída determinística e extração esperada. Rodar: node scripts/ai-context/cenarios …",
@@ -75686,6 +75686,7 @@
    ],
    "GITHUB_OUTPUT": [
     "scripts/ci/e2e-isolated-runtime.unit.mjs",
+    "scripts/ci/fila-merge.mjs",
     "scripts/ci/reuso-arvore.mjs",
     "scripts/db-audit/gate1-pendente.mjs",
     "scripts/e2e-isolated/resolve-images.mjs",
@@ -75694,6 +75695,7 @@
    ],
    "GITHUB_REPOSITORY": [
     "scripts/ci/actions-kpi.mjs",
+    "scripts/ci/fila-merge.mjs",
     "scripts/ci/github-settings-guard.mjs",
     "scripts/ci/reuso-arvore.mjs",
     "scripts/edge-deploy/resolve-rollback-ref.mjs"
@@ -75725,6 +75727,7 @@
    "GITHUB_STEP_SUMMARY": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs",
+    "scripts/ci/fila-merge.mjs",
     "scripts/ci/reuso-arvore.mjs",
     "scripts/db-audit/lote-pendente.mjs",
     "scripts/db-audit/lote-pendente.test.mjs"
@@ -82765,6 +82768,14 @@
    {
     "file": "scripts/ci/edge-coverage-authz.unit.mjs",
     "msg": "não gero docs com teste vermelho: ${falhas.join("
+   },
+   {
+    "file": "scripts/ci/fila-merge.mjs",
+    "msg": "fila-merge: ${lista.length} PRs abertas atingem o limite de ${LIMITE_PRS}; pagine a consulta antes de decidir"
+   },
+   {
+    "file": "scripts/ci/fila-merge.unit.mjs",
+    "msg": "HTTP 502"
    },
    {
     "file": "scripts/ci/github-settings-guard.mjs",
@@ -276118,6 +276129,47 @@
     "=/, \"stripInstanceToken não pode estar dentro de create-connection\");"
    ]
   },
+  "scripts/ci/fila-merge.mjs": {
+   "path": "scripts/ci/fila-merge.mjs",
+   "lines": 225,
+   "exports": [
+    "function checksObrigatorios",
+    "function estadoDoCheck",
+    "function classificar",
+    "function decidir",
+    "function confirmarCandidato",
+    "function resolverDesconhecidos",
+    "const LIMITE_PRS",
+    "function listaSaturada"
+   ],
+   "env": [
+    "GITHUB_OUTPUT",
+    "GITHUB_REPOSITORY",
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "errors": [
+    "fila-merge: ${lista.length} PRs abertas atingem o limite de ${LIMITE_PRS}; pagine a consulta antes de decidir"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_PRS",
+     "value": "300"
+    }
+   ],
+   "rule_comments": [
+    "// Regra desta fila:",
+    "`gh pr list --limit N` corta ANTES de qualquer filtro de elegibilidade: draft e PR sem",
+    "auto-merge gastam o mesmo limite. Com a lista cortada, `decidir` pode não ver a PR em"
+   ],
+   "doc": "!/usr/bin/env node Fila de merge serial (substitui a fila nativa, indisponível em conta `User`). Problema medido em 15/10/2026: com `strict=true`, cada merge na `main` deixava todas as PRs com auto-merge BEHIND, e o auto-update-pr-branch atualizava TODAS de uma vez. As N PRs recomeçavam a CI complet …"
+  },
+  "scripts/ci/fila-merge.unit.mjs": {
+   "path": "scripts/ci/fila-merge.unit.mjs",
+   "lines": 213,
+   "errors": [
+    "HTTP 502"
+   ]
+  },
   "scripts/ci/front-release-targets.unit.mjs": {
    "path": "scripts/ci/front-release-targets.unit.mjs",
    "lines": 173,
@@ -402557,10 +402609,20 @@
   }
  },
  "git": {
-  "sha": "97ef722f11cd173613b9c63ca8e21cd55b83dfcd",
+  "sha": "bbf1295fb730348122b631073edfd09832e48335",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bbf1295",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)",
+    "files": [
+     "scripts/ci/fila-merge.mjs",
+     "scripts/ci/fila-merge.unit.mjs"
+    ]
+   },
    {
     "sha": "97ef722",
     "date": "2026-11-17",
@@ -403097,15 +403159,6 @@
      "analise-prs/BRANCHES-APAGADAS-261117-LOTE2.md",
      "analise-prs/vereditos-133-caminhos-261117.md"
     ]
-   },
-   {
-    "sha": "1fffbb1",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Registro de restauração das 5 branches a fechar, e correção de uma afirmação falsa do fechamento (#3216)",
-    "files": [
-     "analise-prs/BRANCHES-APAGADAS-261117.md"
-    ]
    }
   ],
   "hot_files": [
@@ -403132,6 +403185,14 @@
    [
     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
     2
+   ],
+   [
+    "scripts/ci/fila-merge.mjs",
+    1
+   ],
+   [
+    "scripts/ci/fila-merge.unit.mjs",
+    1
    ],
    [
     ".github/workflows/branch-hygiene-audit.yml",
@@ -403179,14 +403240,6 @@
    ],
    [
     "docs/audits/adjudicacao-261117/reauditoria-dos-descartes.md",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatPanelHeader.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/CrmBadges.tsx",
     1
    ]
   ]
