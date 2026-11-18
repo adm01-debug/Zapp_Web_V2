@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6131ecf032` · branch `main` · 2026-11-18 14:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fbba175b83` · branch `main` · 2026-11-18 15:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `agent`, `anon`, `boolean`, `bwp`, `customer`, `customers_own`, `denied`, `granted`, `intermediary`, `leader`, `next`, `owner`, `postgres`, `role`, `service_role`, `special_agent`, `string`, `supervisor`, `unknown`, `value`
+`admin`, `agent`, `anon`, `boolean`, `bwp`, `customer`, `customers_own`, `denied`, `driver`, `edge`, `gateway`, `granted`, `intermediary`, `leader`, `next`, `owner`, `positive`, `postgres`, `role`, `service_role`, `spec`, `special_agent`, `string`, `supervisor`, `unknown`, `untrusted`, `value`
 
 - Tabelas de perfil/permissão: `permissions`, `team_conversation_members`, `queue_members`, `role_permissions`, `user_roles`, `multiplix_audience_members`
 - Colunas de perfil: `whatsapp_groups.is_admin` (boolean | null), `role_permissions.role` (Database["public"]["Enums"]["app_role"] not null), `user_roles.role` (app_role NOT NULL), `profiles.role` (text DEFAULT 'agent'), `department_invitations.role` (text NOT NULL DEFAULT 'agent')
@@ -245,13 +245,65 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 806 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 858 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193400_copilot_presence.sql`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016250000_e2e_fixture_message_rpc.sql`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261101133000_outbound_post_started.sql`
+- `analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/scripts/team-chat-db-validate.mjs`
+- `analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/supabase/tests/contact_purchases_rls_author.sql`
+- `analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/supabase/tests/special_agent_visibility.sql`
+- `analise-prs/resgate-261118-lote3/claude/feat-e75-toolchain-env-281028-0600/scripts/ci/message-delivery-phase1-rollout.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/feat-message-delivery-post-iniciado-261101-1937/supabase/functions/_shared/evolution-webhook-messages.ts`
+- `analise-prs/resgate-261118-lote3/claude/feat-message-delivery-post-iniciado-261101-1937/supabase/functions/message-delivery/index.test.ts`
+- `analise-prs/resgate-261118-lote3/claude/feat-message-delivery-post-iniciado-261101-1937/supabase/functions/message-delivery/index.ts`
+- `analise-prs/resgate-261118-lote3/claude/feat-pausa-entrega-campanhas-261101-1400/supabase/functions/message-delivery/index.test.ts`
+- `analise-prs/resgate-261118-lote3/claude/fix-codex-findings-161016-1906/scripts/db-audit/ai-projection-version-guard.test.mjs`
+- `analise-prs/resgate-261118-lote3/claude/fix-ga-fase23-edge-e2e-261020-2200/scripts/ci/e2e-teardown.mjs`
+- `analise-prs/resgate-261118-lote3/claude/fix-ga-fase23-edge-e2e-261020-2200/scripts/ci/e2e-teardown.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/fix-ga-resto-dbmigrate-20261021-0729/scripts/ci/secrets-environments.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/fix-ga-resto-sonar-contracts-20261021-0726/scripts/ci/check-test-inventory.mjs`
+- `analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/scripts/ci/check-test-inventory.mjs`
+- `analise-prs/resgate-261118-lote3/claude/magical-pasteur-iz2pgy/supabase/migrations/20261010062941_talkx_campaign_recipients_page.sql`
+- `analise-prs/resgate-261118-lote3/claude/radar-motor-copilot-live-301030/supabase/functions/ai-jobs-worker/index.ts`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/e2e/fixtures/onboarding-isolated.ts`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/ci/e2e-isolated-provider-readiness.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/ci/e2e-isolated-runtime.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/ci/e2e-isolated-suite.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/ci/e2e-isolated-tls.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/e2e-isolated/providers.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/e2e-isolated/stack.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/supabase/functions/detect-new-device/index.test.ts`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-tls-diagnostico-261104-1340/scripts/ci/e2e-isolated-runtime.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-tls-diagnostico-261104-1340/scripts/ci/e2e-isolated-tls.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-tls-diagnostico-261104-1340/scripts/e2e-isolated/runtime-contract.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-webkit-tls-261104-1430/scripts/ci/e2e-isolated-runtime.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-webkit-tls-261104-1430/scripts/ci/e2e-isolated-tls.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude/test-e2e-webkit-tls-261104-1430/scripts/e2e-isolated/runtime-contract.mjs`
+- `analise-prs/resgate-261118-lote3/claude_04/clever-ramanujan-xllbpo/supabase/migrations/20261026220300_classificar_rls_sem_policy.sql`
+- `analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/secrets-environments.unit.mjs`
+- `analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/db-audit/validate-runtime-proof.mjs`
+- `analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/supabase/functions/connection-health-check/index.ts`
+- `analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/supabase/tests/search_events.sql`
+- `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/auth-login/index.test.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/auth-login/index.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/connection-health-check/index.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/evolution-api/index.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/gmail-cron-sync/index.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/gmail-oauth/index.test.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/revoke-auth-sessions/index.test.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-workflows-vermelhos/scripts/ci/check-test-inventory.mjs`
+- `analise-prs/resgate-261118-lote3/fix/ci-workflows-vermelhos/src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx`
+- `analise-prs/resgate-261118-lote3/fix/ci-workflows-vermelhos/supabase/functions/auth-login/index.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-workflows-vermelhos/supabase/functions/connection-health-check/index.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-workflows-vermelhos/supabase/functions/gmail-cron-sync/index.ts`
+- `analise-prs/resgate-261118-lote3/fix/ci-workflows-vermelhos/supabase/functions/webauthn/index.ts`
+- `analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/scripts/team-chat-db-validate.mjs`
+- `analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/scripts/team-chat-db-validate.unit.mjs`
+- `analise-prs/resgate-261118-lote3/resolve-2381-from-main/supabase/functions/ai-jobs-worker/index.ts`
 - `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193000_copilot_sessions.sql`
 - `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193100_copilot_insights.sql`
 - `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193200_copilot_feedback.sql`
@@ -345,59 +397,7 @@
 - `scripts/e2e-isolated/platform/webhooks.sql`
 - `scripts/e2e-isolated/provider-diagnostics.mjs`
 - `scripts/e2e-isolated/providers.mjs`
-- `scripts/e2e-isolated/runtime-contract.mjs`
-- `scripts/e2e-isolated/seed-login.mjs`
-- `scripts/e2e-isolated/seed-qr.mjs`
-- `scripts/e2e-isolated/seed-suite.mjs`
-- `scripts/e2e-isolated/stack.mjs`
-- `scripts/e2e-isolated/tls-edge-probe.ts`
-- `scripts/edge-deploy/secrets-scope.mjs`
-- `scripts/edge-deploy/secrets-scope.unit.mjs`
-- `scripts/eslint/no-secret-compare.js`
-- `scripts/eslint/no-secret-compare.unit.mjs`
-- `scripts/inventario/gerar-banco.mjs`
-- `scripts/qa/prova-visao-classificadores.mjs`
-- `scripts/regras_negocio/generate.py`
-- `scripts/supabase_snapshot/snapshot.py`
-- `scripts/tarefas/seed-local-imagens.ts`
-- `scripts/tarefas/seed-local-imagens.unit.mjs`
-- `scripts/team-chat/team-chat-db-validate.mjs`
-- `scripts/team-chat/team-chat-db-validate.unit.mjs`
-- `src/__tests__/rls-boundary.test.ts`
-- `src/components/calls/__tests__/calls-access.test.ts`
-- `src/components/inbox/AudioMessagePlayer.tsx`
-- `src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx`
-- `src/hooks/gamification/__tests__/gamificacaoSemEscritaNoCliente.test.ts`
-- `src/hooks/gamification/useAgentGamification.ts`
-- `src/hooks/integrations/useTalkXResumeChecklist.ts`
-- `src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx`
-- `src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx`
-- `src/hooks/team-chat/useDepartmentManagement.ts`
-- `supabase-export/BLOCO_01_schema_completo.sql`
-- `supabase-export/BLOCO_03_rls_policies.sql`
-- `supabase-export/BLOCO_04_functions.sql`
-- `supabase-export/BLOCO_09_rls_policies.sql`
-- `supabase-export/BLOCO_10_functions.sql`
-- `supabase-export/BLOCO_14_rls_policies.sql`
-- `supabase-export/BLOCO_15_triggers.sql`
-- `supabase/functions/_shared/__tests__/ai-audio-authz.test.ts`
-- `supabase/functions/_shared/__tests__/ai-auth-service-path.test.ts`
-- `supabase/functions/_shared/__tests__/ai-auth.test.ts`
-- `supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts`
-- `supabase/functions/_shared/__tests__/crm-integration-contract.test.ts`
-- `supabase/functions/_shared/__tests__/evolution-typebot-events.test.ts`
-- `supabase/functions/_shared/__tests__/evolution-webhook-event-coverage.test.ts`
-- `supabase/functions/_shared/__tests__/gmail-cursor-cas-db.test.ts`
-- `supabase/functions/_shared/__tests__/gmail-history-cas-db.test.ts`
-- `supabase/functions/_shared/__tests__/talkx-reply-window.test.ts`
-- `supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts`
-- `supabase/functions/_shared/ai-audio-authz.ts`
-- `supabase/functions/_shared/ai-audio-input.ts`
-- `supabase/functions/_shared/ai-auth.ts`
-- `supabase/functions/_shared/ai-budget.ts`
-- `supabase/functions/_shared/ai-circuit.test.ts`
-- `supabase/functions/_shared/ai-circuit.ts`
-- … +656 (lista completa em `context.json`)
+- … +708 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -884,7 +884,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, anon, service_role | execute | `pg_temp.assert_permitido`, `pg_temp.assert_negado`, `is_contact_visible_to_user`, `get_visible_agent_ids`, `get_profile_id_for_user`, `is_admin_or_supervisor` |
 | grant | authenticated, anon, service_role | insert | `prova_hz503_asserts` |
 | grant | authenticated, anon, service_role | select, insert, update, delete | `password_reset_requests`, `conversation_analyses` |
-| grant | authenticated, service_role | execute | `get_department_whatsapp_credentials`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `close_conversation_atomic`, `is_valid_talkx_schedule_timezone`, `is_valid_talkx_schedule_timezone`, `set_conversation_status`, `get_last_message_dates`, `dashboard_leaderboard`, `search_contacts`, `search_contacts` … +121 |
+| grant | authenticated, service_role | execute | `talkx_campaign_recipients_page`, `get_department_whatsapp_credentials`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `close_conversation_atomic`, `is_valid_talkx_schedule_timezone`, `is_valid_talkx_schedule_timezone`, `set_conversation_status`, `get_last_message_dates`, `dashboard_leaderboard`, `search_contacts` … +122 |
 | grant | authenticated, service_role | select | `talkx_campaign_optouts`, `talkx_engine_health`, `talkx_engine_health`, `talkx_ddd_regions`, `security_acl_alerts`, `talkx_campaign_optouts`, `profiles`, `user_roles`, `t88_ids`, `profiles`, `profiles` |
 | grant | authenticated, service_role | select, insert, update | `messages` |
 | grant | authenticated, service_role | select, insert, update, delete | `contact_notes`, `contact_protection_policy` |
@@ -901,7 +901,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role, postgres | execute | `mcp_exec`, `mcp_exec_many` |
 | revoke | PUBLIC | all | `run_copilot_retention`, `get_identity_matrix`, `enqueue_crm_sync_from_closure`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `is_valid_talkx_schedule_timezone`, `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks`, `talkx_links`, `talkx_link_clicks` … +47 |
 | revoke | PUBLIC | execute | `record_failed_login`, `messages_sla_first_response_trigger`, `calculate_level`, `normalize_contact_phone`, `dashboard_kpi`, `dashboard_contact_counts`, `dashboard_hourly_volume`, `grant_agent_achievement`, `grant_agent_achievement`, `add_agent_xp`, `update_agent_streak`, `increment_agent_messages`, `increment_agent_resolutions`, `set_conversation_status`, `accept_department_invite` … +27 |
-| revoke | PUBLIC, anon | all | `resolve_unconfirmed_message`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `get_conversation_tab_counts`, `update_talkx_template_with_snapshot`, `increment_talkx_template_use`, `enqueue_outbound_message`, `close_conversation_atomic` … +126 |
+| revoke | PUBLIC, anon | all | `resolve_unconfirmed_message`, `talkx_campaign_recipients_page`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `get_conversation_tab_counts`, `update_talkx_template_with_snapshot`, `increment_talkx_template_use`, `enqueue_outbound_message` … +127 |
 | revoke | PUBLIC, anon | execute | `clear_login_attempts`, `get_department_whatsapp_credentials`, `get_identity_matrix`, `get_own_lockout_status`, `effective_role`, `is_admin`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `is_country_blocked`, `audit_role_permissions_changes`, `sync_profile_role_from_user_roles`, `sync_thread_last_sender`, `update_device_last_seen`, `update_global_settings_updated_at` … +68 |
 | revoke | PUBLIC, anon, authenticated | all | `enqueue_copilot_tick_on_contact_message`, `mark_outbound_post_started`, `claim_outbound_message`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `register_first_response_internal`, `register_first_response_internal`, `claim_crm_sync_outbox`, `claim_crm_sync_outbox_by_id`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox` … +220 |
 | revoke | PUBLIC, anon, authenticated | all privileges | `webhook_failures` |
@@ -911,7 +911,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC, anon, authenticated, service_role | execute | `audit_contact_deletion_change`, `audit_contact_address_change`, `audit_role_changes`, `audit_role_permissions_changes`, `department_audit_logs_fill_profile_name`, `record_talkx_campaign_lifecycle_event`, `set_talkx_recipient_status_changed_at`, `conversation_task_rearm_on_remind_change`, `audit_contact_block_change`, `sanitize_reset_request`, `rate_limit_reset_requests` |
 | revoke | PUBLIC, anon, service_role | all | `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `replace_talkx_draft_recipients`, `save_talkx_campaign_draft`, `enqueue_outbound_message`, `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `enqueue_outbound_message`, `log_unauthorized_inbox_scope`, `enqueue_group_outbound_message`, `admin_list_cron_jobs`, `admin_toggle_cron_job`, `set_contact_blocked`, `crisis_room_snapshot`, `talkx_block_recipient` … +3 |
 | revoke | PUBLIC, authenticated | execute | `run_copilot_retention` |
-| revoke | anon | all | `feature_flags`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `team_conversations`, `team_conversation_members`, `team_messages`, `team_message_reactions`, `team_message_receipts`, `departments`, `department_invitations`, `department_invites`, `department_audit_logs`, `multiplix_dispatches` … +30 |
+| revoke | anon | all | `link_preview_cache`, `feature_flags`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `team_conversations`, `team_conversation_members`, `team_messages`, `team_message_reactions`, `team_message_receipts`, `departments`, `department_invitations`, `department_invites`, `department_audit_logs` … +31 |
 | revoke | anon | all privileges | `contact_notes` |
 | revoke | anon | delete | `passkey_credentials` |
 | revoke | anon | execute | `is_account_locked`, `is_account_locked`, `record_failed_login`, `talkx_benchmarks`, `talkx_benchmarks`, `set_conversation_status`, `get_last_message_dates`, `dashboard_kpi`, `dashboard_contact_counts`, `dashboard_hourly_volume`, `dashboard_leaderboard`, `grant_agent_achievement`, `talkx_campaign_report`, `talkx_overview_stats`, `talkx_segment_tags` … +44 |
@@ -931,7 +931,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon, authenticated | truncate, delete, update, trigger, references | `talkx_campaign_events` |
 | revoke | anon, authenticated | truncate, trigger, references | `team_conversations`, `team_conversation_members`, `team_messages`, `team_message_reactions`, `team_message_receipts`, `departments`, `department_invitations`, `department_invites`, `department_audit_logs` |
 | revoke | anon, public | execute | `notify_due_tasks` |
-| revoke | authenticated | all | `persist_conversation_analysis`, `replace_ai_conversation_tags`, `persist_conversation_analysis`, `agent_mini_game_xp_daily`, `ai_usage_outbox`, `outbox_events`, `log_login_block`, `connection_alert_preferences`, `whisper_messages_somente_is_read`, `link_preview_cache` |
+| revoke | authenticated | all | `link_preview_cache`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `persist_conversation_analysis`, `agent_mini_game_xp_daily`, `ai_usage_outbox`, `outbox_events`, `log_login_block`, `connection_alert_preferences`, `whisper_messages_somente_is_read`, `link_preview_cache` |
 | revoke | authenticated | all privileges | `audit_logs` |
 | revoke | authenticated | delete | `team_message_receipts`, `departments` |
 | revoke | authenticated | execute | `encrypt_gmail_token`, `decrypt_gmail_token`, `decrypt_gmail_token`, `encrypt_gmail_token`, `get_channel_credentials`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `is_account_locked`, `record_failed_login`, `set_conversation_status`, `get_own_lockout_status`, `grant_agent_achievement`, `merge_brinde_state` |
@@ -963,12 +963,13 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Problema | Arquivos |
 |---|---|---|
 | `ai_jobs` | RLS ligado sem nenhuma política → só service_role acessa |  |
+| `email_threads` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/supabase/functions/_shared/gmail-helpers.ts`<br>`analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/_shared/gmail-helpers.ts`<br>`analise-prs/resgate-261118-lote3/fix/ci-workflows-vermelhos/supabase/functions/_shared/gmail-helpers.ts` |
 | `gmail_oauth_states` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `link_preview_cache` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `messages` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/monitoring/hooks/useMonitoringActions.ts` |
 | `query_telemetry` | front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/pages/AdminTelemetriaPage.tsx` |
 | `talkx_test_send_claims` | RLS ligado sem nenhuma política → só service_role acessa |  |
-| `whisper_messages` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/inbox/WhisperMode.tsx` |
+| `whisper_messages` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/WhisperMode.tsx`<br>`src/components/inbox/WhisperMode.tsx` |
 
 ## Multi-tenancy
 

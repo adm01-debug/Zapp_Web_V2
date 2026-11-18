@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4432)",
-   "Markdown (2615)",
-   "JSON (1929)",
-   "SQL (1390)",
-   "JavaScript (517)",
-   "Shell (250)",
+   "TypeScript (5026)",
+   "Markdown (2729)",
+   "JSON (1963)",
+   "SQL (1401)",
+   "JavaScript (680)",
+   "Shell (263)",
    "Python (125)",
-   "YAML (38)"
+   "YAML (109)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -1589,6 +1589,16 @@
   ],
   "dockerfiles": [
    {
+    "arquivo": "analise-prs/resgate-261118-lote3/claude/fix-ga-fase78-perimetro-custo-261020-2200/infrastructure/preview-egress-proxy/Dockerfile",
+    "base": [
+     "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
+     "golang:1.24-alpine@sha256:8bee1901f1e530bfb4a7850aa7a479d17ae3a18beb6e09064ed54cfd245b7191"
+    ],
+    "portas": [
+     "8080"
+    ]
+   },
+   {
     "arquivo": "infrastructure/preview-egress-proxy/Dockerfile",
     "base": [
      "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
@@ -1653,43 +1663,55 @@
   "hosts_externos": [
    {
     "host": "stub.supabase.co",
-    "arquivos": 38
+    "arquivos": 40
    },
    {
     "host": "edge.invalid",
-    "arquivos": 37
+    "arquivos": 39
    },
    {
     "host": "cdn.test",
-    "arquivos": 25
+    "arquivos": 31
    },
    {
     "host": "proj.supabase.co",
-    "arquivos": 24
+    "arquivos": 29
    },
    {
     "host": "zapp-web-v2.vercel.app",
-    "arquivos": 24
-   },
-   {
-    "host": "edge.test",
-    "arquivos": 21
+    "arquivos": 26
    },
    {
     "host": "example.invalid",
-    "arquivos": 21
+    "arquivos": 23
+   },
+   {
+    "host": "edge.test",
+    "arquivos": 22
    },
    {
     "host": "tnnnlkbymytvtqngbbqh.supabase.co",
-    "arquivos": 18
-   },
-   {
-    "host": "projeto.supabase.co",
-    "arquivos": 14
+    "arquivos": 21
    },
    {
     "host": "example.supabase.co",
-    "arquivos": 13
+    "arquivos": 16
+   },
+   {
+    "host": "exemplo.com",
+    "arquivos": 16
+   },
+   {
+    "host": "projeto.supabase.co",
+    "arquivos": 16
+   },
+   {
+    "host": "api.resend.com",
+    "arquivos": 15
+   },
+   {
+    "host": "gmail.googleapis.com",
+    "arquivos": 14
    },
    {
     "host": "exemplo.test",
@@ -1700,7 +1722,7 @@
     "arquivos": 12
    },
    {
-    "host": "exemplo.com",
+    "host": "local.test",
     "arquivos": 12
    },
    {
@@ -1712,15 +1734,15 @@
     "arquivos": 12
    },
    {
-    "host": "api.resend.com",
-    "arquivos": 11
-   },
-   {
-    "host": "local.test",
-    "arquivos": 11
-   },
-   {
     "host": "evolution.test",
+    "arquivos": 11
+   },
+   {
+    "host": "cdn.exemplo",
+    "arquivos": 10
+   },
+   {
+    "host": "projeto-de-teste.supabase.co",
     "arquivos": 10
    },
    {
@@ -1728,11 +1750,27 @@
     "arquivos": 9
    },
    {
-    "host": "gmail.googleapis.com",
+    "host": "mmg.whatsapp.net",
     "arquivos": 9
    },
    {
+    "host": "pps.whatsapp.net",
+    "arquivos": 9
+   },
+   {
+    "host": "api.mapbox.com",
+    "arquivos": 8
+   },
+   {
     "host": "evil.example",
+    "arquivos": 8
+   },
+   {
+    "host": "project.test",
+    "arquivos": 8
+   },
+   {
+    "host": "test.supabase.co",
     "arquivos": 8
    },
    {
@@ -1740,23 +1778,15 @@
     "arquivos": 8
    },
    {
-    "host": "cdn.exemplo",
+    "host": "zappweb.app.br",
+    "arquivos": 8
+   },
+   {
+    "host": "api.supabase.com",
     "arquivos": 7
    },
    {
     "host": "evolution-test.example",
-    "arquivos": 7
-   },
-   {
-    "host": "mmg.whatsapp.net",
-    "arquivos": 7
-   },
-   {
-    "host": "pps.whatsapp.net",
-    "arquivos": 7
-   },
-   {
-    "host": "projeto-de-teste.supabase.co",
     "arquivos": 7
    },
    {
@@ -1765,10 +1795,6 @@
    },
    {
     "host": "x.supabase.co",
-    "arquivos": 7
-   },
-   {
-    "host": "zappweb.app.br",
     "arquivos": 7
    },
    {
@@ -1784,15 +1810,15 @@
     "arquivos": 6
    },
    {
+    "host": "oauth2.googleapis.com",
+    "arquivos": 6
+   },
+   {
     "host": "projeto.teste.supabase.co",
     "arquivos": 6
    },
    {
     "host": "provider.invalid",
-    "arquivos": 6
-   },
-   {
-    "host": "test.supabase.co",
     "arquivos": 6
    },
    {
@@ -1804,7 +1830,19 @@
     "arquivos": 5
    },
    {
+    "host": "evolution.invalid",
+    "arquivos": 5
+   },
+   {
+    "host": "exemplo.invalid",
+    "arquivos": 5
+   },
+   {
     "host": "imagedelivery.net",
+    "arquivos": 5
+   },
+   {
+    "host": "loja.example",
     "arquivos": 5
    },
    {
@@ -1812,24 +1850,16 @@
     "arquivos": 5
    },
    {
-    "host": "x.com",
+    "host": "supabase.invalid",
     "arquivos": 5
    },
    {
-    "host": "api.mapbox.com",
-    "arquivos": 4
+    "host": "test.com",
+    "arquivos": 5
    },
    {
-    "host": "api.supabase.com",
-    "arquivos": 4
-   },
-   {
-    "host": "evolution.invalid",
-    "arquivos": 4
-   },
-   {
-    "host": "exemplo.invalid",
-    "arquivos": 4
+    "host": "x.com",
+    "arquivos": 5
    },
    {
     "host": "external.invalid",
@@ -1848,15 +1878,27 @@
     "arquivos": 4
    },
    {
+    "host": "local.invalid",
+    "arquivos": 4
+   },
+   {
     "host": "pgxfvjmuubtbowutlide.supabase.co",
     "arquivos": 4
    },
    {
-    "host": "project.test",
+    "host": "project.supabase.co",
     "arquivos": 4
    },
    {
-    "host": "supabase.invalid",
+    "host": "storage.invalid",
+    "arquivos": 4
+   },
+   {
+    "host": "stub.invalid",
+    "arquivos": 4
+   },
+   {
+    "host": "www.google.com",
     "arquivos": 4
    },
    {
@@ -1876,7 +1918,19 @@
     "arquivos": 3
    },
    {
+    "host": "edge.local",
+    "arquivos": 3
+   },
+   {
+    "host": "empresa.example.test",
+    "arquivos": 3
+   },
+   {
     "host": "evolution.exemplo.com",
+    "arquivos": 3
+   },
+   {
+    "host": "exemplo.invalido",
     "arquivos": 3
    },
    {
@@ -1896,10 +1950,6 @@
     "arquivos": 3
    },
    {
-    "host": "oauth2.googleapis.com",
-    "arquivos": 3
-   },
-   {
     "host": "offline.invalid",
     "arquivos": 3
    },
@@ -1909,10 +1959,6 @@
    },
    {
     "host": "outro.supabase.co",
-    "arquivos": 3
-   },
-   {
-    "host": "project.supabase.co",
     "arquivos": 3
    },
    {
@@ -1928,19 +1974,15 @@
     "arquivos": 3
    },
    {
+    "host": "signed.invalid",
+    "arquivos": 3
+   },
+   {
     "host": "storage.local",
     "arquivos": 3
    },
    {
-    "host": "stub.invalid",
-    "arquivos": 3
-   },
-   {
-    "host": "test.com",
-    "arquivos": 3
-   },
-   {
-    "host": "www.google.com",
+    "host": "typebot.io",
     "arquivos": 3
    },
    {
@@ -1949,6 +1991,10 @@
    },
    {
     "host": "api.deepseek.test",
+    "arquivos": 2
+   },
+   {
+    "host": "api.dify.ai",
     "arquivos": 2
    },
    {
@@ -1968,19 +2014,27 @@
     "arquivos": 2
    },
    {
+    "host": "app.test",
+    "arquivos": 2
+   },
+   {
+    "host": "audio.ogg",
+    "arquivos": 2
+   },
+   {
+    "host": "bot.empresa.com",
+    "arquivos": 2
+   },
+   {
+    "host": "chatwoot.empresa.com",
+    "arquivos": 2
+   },
+   {
     "host": "edge-smoke.invalid",
     "arquivos": 2
    },
    {
-    "host": "edge.local",
-    "arquivos": 2
-   },
-   {
     "host": "egress.proxy.test",
-    "arquivos": 2
-   },
-   {
-    "host": "empresa.example.test",
     "arquivos": 2
    },
    {
@@ -1992,15 +2046,15 @@
     "arquivos": 2
    },
    {
-    "host": "exemplo.invalido",
-    "arquivos": 2
-   },
-   {
     "host": "facebook.com",
     "arquivos": 2
    },
    {
     "host": "facebook.example",
+    "arquivos": 2
+   },
+   {
+    "host": "flowise.empresa.com",
     "arquivos": 2
    },
    {
@@ -2012,11 +2066,11 @@
     "arquivos": 2
    },
    {
-    "host": "linkedin.com",
+    "host": "img.jpg",
     "arquivos": 2
    },
    {
-    "host": "local.invalid",
+    "host": "linkedin.com",
     "arquivos": 2
    },
    {
@@ -2024,7 +2078,7 @@
     "arquivos": 2
    },
    {
-    "host": "loja.example",
+    "host": "outro.exemplo.com",
     "arquivos": 2
    },
    {
@@ -2036,11 +2090,15 @@
     "arquivos": 2
    },
    {
+    "host": "projeto-teste.local",
+    "arquivos": 2
+   },
+   {
     "host": "provedor-ia.test",
     "arquivos": 2
    },
    {
-    "host": "storage.invalid",
+    "host": "sticker.webp",
     "arquivos": 2
    },
    {
@@ -2049,6 +2107,14 @@
    },
    {
     "host": "supabase.test",
+    "arquivos": 2
+   },
+   {
+    "host": "teste.local",
+    "arquivos": 2
+   },
+   {
+    "host": "tnnnlkbymytvtqngbbqh.functions.supabase.co",
     "arquivos": 2
    },
    {
@@ -2061,6 +2127,10 @@
    },
    {
     "host": "va.vercel-scripts.com",
+    "arquivos": 2
+   },
+   {
+    "host": "vpkmqeumtxhrwgawxdrl.supabase.co",
     "arquivos": 2
    },
    {
@@ -2136,19 +2206,11 @@
     "arquivos": 1
    },
    {
-    "host": "app.test",
-    "arquivos": 1
-   },
-   {
     "host": "atacante.local",
     "arquivos": 1
    },
    {
     "host": "atomicabr.com.br",
-    "arquivos": 1
-   },
-   {
-    "host": "audio.ogg",
     "arquivos": 1
    },
    {
@@ -2169,6 +2231,10 @@
    },
    {
     "host": "blog.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "bot.exemplo",
     "arquivos": 1
    },
    {
@@ -2196,6 +2262,10 @@
     "arquivos": 1
    },
    {
+    "host": "chat.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "cid.mmg.whatsapp.net",
     "arquivos": 1
    },
@@ -2205,6 +2275,10 @@
    },
    {
     "host": "db.interno.test",
+    "arquivos": 1
+   },
+   {
+    "host": "dify.exemplo",
     "arquivos": 1
    },
    {
@@ -2232,6 +2306,10 @@
     "arquivos": 1
    },
    {
+    "host": "evoai.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "evolution.example",
     "arquivos": 1
    },
@@ -2249,6 +2327,10 @@
    },
    {
     "host": "exemplo.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "flowise.exemplo",
     "arquivos": 1
    },
    {
@@ -2296,10 +2378,6 @@
     "arquivos": 1
    },
    {
-    "host": "img.jpg",
-    "arquivos": 1
-   },
-   {
     "host": "img.remoto.test",
     "arquivos": 1
    },
@@ -2340,6 +2418,10 @@
     "arquivos": 1
    },
    {
+    "host": "n8n.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "noticia.test",
     "arquivos": 1
    },
@@ -2369,10 +2451,6 @@
    },
    {
     "host": "outro.com",
-    "arquivos": 1
-   },
-   {
-    "host": "outro.exemplo.com",
     "arquivos": 1
    },
    {
@@ -2421,10 +2499,6 @@
    },
    {
     "host": "projeto-errado.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "projeto-teste.local",
     "arquivos": 1
    },
    {
@@ -2492,14 +2566,6 @@
     "arquivos": 1
    },
    {
-    "host": "signed.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "sticker.webp",
-    "arquivos": 1
-   },
-   {
     "host": "suaempresa.com",
     "arquivos": 1
    },
@@ -2524,14 +2590,6 @@
     "arquivos": 1
    },
    {
-    "host": "teste.local",
-    "arquivos": 1
-   },
-   {
-    "host": "tnnnlkbymytvtqngbbqh.functions.supabase.co",
-    "arquivos": 1
-   },
-   {
     "host": "tnnnlkbymytvtqngbbqh.supabase.co.evil.test",
     "arquivos": 1
    },
@@ -2544,15 +2602,15 @@
     "arquivos": 1
    },
    {
+    "host": "typebot.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "untrusted.example.invalid",
     "arquivos": 1
    },
    {
     "host": "vimeo.com",
-    "arquivos": 1
-   },
-   {
-    "host": "vpkmqeumtxhrwgawxdrl.supabase.co",
     "arquivos": 1
    },
    {
@@ -2709,12 +2767,14 @@
    "smoke-messages",
    "talkx-logs-${campaignId}",
    "talkx-mon-${campaignId}",
+   "team-chat-notifications:${profile.id}",
    "team-chat-updates",
    "team-messages-${conversationId}",
    "team-presence-${conversationId}",
    "team-reactions-${conversationId}",
    "team-read-state-${conversationId}",
    "team-typing-${conversationId}",
+   "team-unread-${conversationId}",
    "termino-remoto-${callIdEmCurso}",
    "typing:${contact.id}",
    "warroom-alerts-realtime",
@@ -2726,50 +2786,66 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 120
+    "ocorrencias": 138
    },
    {
     "papel": "status",
-    "ocorrencias": 106
+    "ocorrencias": 123
    },
    {
     "papel": "admin",
-    "ocorrencias": 71
+    "ocorrencias": 79
    },
    {
     "papel": "agent",
-    "ocorrencias": 63
-   },
-   {
-    "papel": "supervisor",
-    "ocorrencias": 39
+    "ocorrencias": 73
    },
    {
     "papel": "user",
-    "ocorrencias": 37
+    "ocorrencias": 60
+   },
+   {
+    "papel": "supervisor",
+    "ocorrencias": 43
    },
    {
     "papel": "dialog",
-    "ocorrencias": 30
-   },
-   {
-    "papel": "region",
-    "ocorrencias": 21
+    "ocorrencias": 36
    },
    {
     "papel": "button",
-    "ocorrencias": 20
+    "ocorrencias": 26
    },
    {
-    "papel": "img",
-    "ocorrencias": 20
-   },
-   {
-    "papel": "authenticated",
-    "ocorrencias": 18
+    "papel": "region",
+    "ocorrencias": 26
    },
    {
     "papel": "group",
+    "ocorrencias": 23
+   },
+   {
+    "papel": "authenticated",
+    "ocorrencias": 21
+   },
+   {
+    "papel": "img",
+    "ocorrencias": 21
+   },
+   {
+    "papel": "tab",
+    "ocorrencias": 19
+   },
+   {
+    "papel": "tablist",
+    "ocorrencias": 18
+   },
+   {
+    "papel": "listbox",
+    "ocorrencias": 17
+   },
+   {
+    "papel": "option",
     "ocorrencias": 16
    },
    {
@@ -2777,27 +2853,27 @@
     "ocorrencias": 15
    },
    {
-    "papel": "tab",
-    "ocorrencias": 15
-   },
-   {
-    "papel": "listbox",
-    "ocorrencias": 14
-   },
-   {
     "papel": "radiogroup",
     "ocorrencias": 14
    },
    {
-    "papel": "tablist",
-    "ocorrencias": 14
+    "papel": "combobox",
+    "ocorrencias": 12
    },
    {
-    "papel": "menuitem",
+    "papel": "progressbar",
+    "ocorrencias": 12
+   },
+   {
+    "papel": "alertdialog",
     "ocorrencias": 11
    },
    {
-    "papel": "option",
+    "papel": "anon",
+    "ocorrencias": 11
+   },
+   {
+    "papel": "menuitem",
     "ocorrencias": 11
    },
    {
@@ -2805,16 +2881,12 @@
     "ocorrencias": 11
    },
    {
-    "papel": "anon",
+    "papel": "toolbar",
     "ocorrencias": 10
    },
    {
-    "papel": "progressbar",
-    "ocorrencias": 10
-   },
-   {
-    "papel": "combobox",
-    "ocorrencias": 9
+    "papel": "log",
+    "ocorrencias": 8
    },
    {
     "papel": "note",
@@ -2825,32 +2897,36 @@
     "ocorrencias": 8
    },
    {
-    "papel": "alertdialog",
-    "ocorrencias": 7
-   },
-   {
-    "papel": "toolbar",
-    "ocorrencias": 7
-   },
-   {
     "papel": "list",
-    "ocorrencias": 6
-   },
-   {
-    "papel": "log",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "complementary",
-    "ocorrencias": 4
+    "ocorrencias": 7
    },
    {
     "papel": "menu",
-    "ocorrencias": 4
+    "ocorrencias": 7
+   },
+   {
+    "papel": "complementary",
+    "ocorrencias": 6
    },
    {
     "papel": "tabpanel",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "navigation",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "string",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "presentation",
     "ocorrencias": 4
+   },
+   {
+    "papel": "RH",
+    "ocorrencias": 3
    },
    {
     "papel": "article",
@@ -2877,14 +2953,6 @@
     "ocorrencias": 3
    },
    {
-    "papel": "navigation",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "presentation",
-    "ocorrencias": 3
-   },
-   {
     "papel": "row",
     "ocorrencias": 3
    },
@@ -2901,11 +2969,23 @@
     "ocorrencias": 3
    },
    {
+    "papel": "driver",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "edge",
+    "ocorrencias": 2
+   },
+   {
     "papel": "follower",
     "ocorrencias": 2
    },
    {
     "papel": "fornecedor",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "gateway",
     "ocorrencias": 2
    },
    {
@@ -2917,11 +2997,19 @@
     "ocorrencias": 2
    },
    {
-    "papel": "string",
+    "papel": "positive",
     "ocorrencias": 2
    },
    {
     "papel": "switch",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "timer",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "untrusted",
     "ocorrencias": 2
    },
    {
@@ -2930,10 +3018,6 @@
    },
    {
     "papel": "B",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "RH",
     "ocorrencias": 1
    },
    {
@@ -2957,23 +3041,11 @@
     "ocorrencias": 1
    },
    {
-    "papel": "driver",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "edge",
-    "ocorrencias": 1
-   },
-   {
     "papel": "form",
     "ocorrencias": 1
    },
    {
     "papel": "fundo",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "gateway",
     "ocorrencias": 1
    },
    {
@@ -2998,10 +3070,6 @@
    },
    {
     "papel": "parent",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "positive",
     "ocorrencias": 1
    },
    {
@@ -3041,15 +3109,7 @@
     "ocorrencias": 1
    },
    {
-    "papel": "timer",
-    "ocorrencias": 1
-   },
-   {
     "papel": "unknown",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "untrusted",
     "ocorrencias": 1
    }
   ],
@@ -3387,6 +3447,18 @@
   "total": 16,
   "flags": [
    {
+    "flag": "ENABLE_IMAGE_TRANSFORMATION",
+    "arquivos": 2
+   },
+   {
+    "flag": "FEATURE_REGISTRY",
+    "arquivos": 2
+   },
+   {
+    "flag": "inbox.talk-me",
+    "arquivos": 2
+   },
+   {
     "flag": "ENABLE_ANALYTICS",
     "arquivos": 1
    },
@@ -3400,10 +3472,6 @@
    },
    {
     "flag": "ENABLE_GMAIL_INTEGRATION",
-    "arquivos": 1
-   },
-   {
-    "flag": "ENABLE_IMAGE_TRANSFORMATION",
     "arquivos": 1
    },
    {
@@ -3423,10 +3491,6 @@
     "arquivos": 1
    },
    {
-    "flag": "FEATURE_REGISTRY",
-    "arquivos": 1
-   },
-   {
     "flag": "FEATURE_TILE",
     "arquivos": 1
    },
@@ -3436,10 +3500,6 @@
    },
    {
     "flag": "crm.integration",
-    "arquivos": 1
-   },
-   {
-    "flag": "inbox.talk-me",
     "arquivos": 1
    },
    {

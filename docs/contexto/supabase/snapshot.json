@@ -67344,8 +67344,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -67372,10 +67377,45 @@
         "volatility": "stable"
       },
       {
-        "args": "p_template_id uuid",
+        "args": "p_days integer, p_top integer",
         "callers": {
           "code": [],
           "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "54eed0f678abeeb5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_template_library_stats",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_template_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -67394,6 +67434,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "talkx_template_metrics",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_template_id uuid, p_from timestamp with time zone, p_to timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d3605d18c577047d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_template_stats",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -90594,6 +90664,12 @@
         "statements": 2,
         "statements_sha": "4c6133ae25fca263",
         "version": "20261117110000"
+      },
+      {
+        "name": "talkx_x091_template_stats_rpcs",
+        "statements": 6,
+        "statements_sha": "f7cd36e4e3a0343d",
+        "version": "20261117120000"
       }
     ],
     "policies": [

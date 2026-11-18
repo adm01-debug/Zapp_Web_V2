@@ -655,7 +655,7 @@
     "integrations/supabase",
     "lib"
    ],
-   "coberto_por_testes": 19,
+   "coberto_por_testes": 22,
    "orfao": false
   },
   {
@@ -736,7 +736,7 @@
    "usado_por_modulos": [
     "components/inbox"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -785,7 +785,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/inbox",
     "data/copilot",
@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 380,
+   "usado_por": 459,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -937,7 +937,7 @@
     "pages/admin",
     "services"
    ],
-   "coberto_por_testes": 38,
+   "coberto_por_testes": 50,
    "orfao": false
   },
   {
@@ -989,7 +989,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 33,
+   "usado_por": 37,
    "usado_por_modulos": [
     "components/admin",
     "components/automations",
@@ -1051,7 +1051,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/ai",
     "components/dashboard",
@@ -1076,7 +1076,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 17,
    "usado_por_modulos": [
     "adapters",
     "components/ai",
@@ -1194,10 +1194,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
+   "usado_por": 1,
    "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/audio/pttLimits.ts",
@@ -1227,7 +1227,7 @@
     "hooks/communication",
     "hooks/inbox"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -1285,7 +1285,7 @@
    "usado_por_modulos": [
     "hooks/communication"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1360,7 +1360,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/agents",
     "components/calls",
@@ -1395,7 +1395,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 6,
    "usado_por_modulos": [
     "hooks/auth",
     "hooks/ui"
@@ -1480,7 +1480,7 @@
     "hooks/communication",
     "lib/calls"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1573,7 +1573,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/calls",
     "hooks/calls",
@@ -1611,7 +1611,7 @@
     "hooks/sip",
     "lib/calls"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -1635,7 +1635,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/calls",
     "lib/journey"
@@ -1669,7 +1669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/calls",
     "components/inbox",
@@ -1694,7 +1694,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/calls"
    ],
@@ -1719,7 +1719,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/calls"
    ],
@@ -1831,7 +1831,7 @@
     "lib/calls",
     "providers"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 13,
    "orfao": false
   },
   {
@@ -1972,7 +1972,7 @@
     "follower",
     "leader"
    ],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/calls",
     "hooks/communication",
@@ -2026,7 +2026,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/calls"
    ],
@@ -2060,7 +2060,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/calls",
     "hooks/calls"
@@ -2138,7 +2138,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/admin",
     "components/catalog",
@@ -2242,7 +2242,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/copilot",
     "components/email",
@@ -2411,7 +2411,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/admin",
     "services"
@@ -2517,7 +2517,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/communication",
@@ -2675,7 +2675,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/email",
     "components/gmail",
@@ -2865,7 +2865,7 @@
     "hooks/team-chat",
     "lib"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -2991,7 +2991,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 28,
+   "usado_por": 30,
    "usado_por_modulos": [
     "components/dashboard",
     "components/reports",
@@ -3052,7 +3052,7 @@
     "components/inbox",
     "hooks/chat"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -3077,7 +3077,7 @@
    "usado_por_modulos": [
     "components/inbox"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -3110,7 +3110,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/calls",
     "components/inbox",
@@ -3118,7 +3118,7 @@
     "components/talkx",
     "lib/calls"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -3234,7 +3234,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/auth"
@@ -3300,7 +3300,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 21,
+   "usado_por": 39,
    "usado_por_modulos": [
     "components/admin",
     "components/inbox",
@@ -3599,7 +3599,7 @@
     "lib/calls",
     "providers"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -3620,7 +3620,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/keyboard",
     "components/talkx",
@@ -3669,7 +3669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 44,
    "usado_por_modulos": [
     "components/contacts",
     "components/dashboard",
@@ -3713,7 +3713,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 208,
+   "usado_por": 245,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -3777,7 +3777,7 @@
     "services/crm",
     "utils"
    ],
-   "coberto_por_testes": 15,
+   "coberto_por_testes": 18,
    "orfao": false
   },
   {
@@ -3879,7 +3879,7 @@
     "components/inbox",
     "lib"
    ],
-   "coberto_por_testes": 13,
+   "coberto_por_testes": 16,
    "orfao": false
   },
   {
@@ -3937,7 +3937,7 @@
    "usado_por_modulos": [
     "components/inbox"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -3972,7 +3972,7 @@
     "components/contacts",
     "components/inbox"
    ],
-   "coberto_por_testes": 14,
+   "coberto_por_testes": 20,
    "orfao": false
   },
   {
@@ -3999,7 +3999,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/communication",
@@ -4038,13 +4038,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/communication",
     "lib"
    ],
-   "coberto_por_testes": 12,
+   "coberto_por_testes": 16,
    "orfao": false
   },
   {
@@ -4096,7 +4096,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/contacts",
     "components/inbox",
@@ -4150,7 +4150,7 @@
     "hooks/realtime",
     "hooks/sla"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -4187,7 +4187,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 7,
    "usado_por_modulos": [
     "hooks/auth",
     "services"
@@ -4311,7 +4311,7 @@
    "usado_por_modulos": [
     "hooks/chat"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4380,7 +4380,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/contacts",
     "components/inbox",
@@ -4467,7 +4467,7 @@
     "hooks/integrations",
     "providers"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -4536,7 +4536,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/analytics",
@@ -4624,7 +4624,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/admin",
     "components/security",
@@ -4737,7 +4737,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/contacts",
     "components/dashboard",
@@ -4805,7 +4805,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "services"
    ],
@@ -4856,7 +4856,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "adapters",
     "components/inbox",
@@ -5076,7 +5076,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/admin",
     "components/inbox",
@@ -5109,7 +5109,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/inbox",
     "components/settings",
@@ -5138,7 +5138,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 30,
+   "usado_por": 43,
    "usado_por_modulos": [
     "components/admin",
     "components/security",
@@ -5149,7 +5149,7 @@
     "pages",
     "pages/admin"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -5301,7 +5301,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 6,
    "usado_por_modulos": [
     "hooks/auth",
     "hooks/chat"
@@ -5330,12 +5330,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/team-chat",
     "hooks/chat"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -5357,7 +5357,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/inbox",
     "components/tasks",
@@ -5365,7 +5365,7 @@
     "hooks/inbox",
     "hooks/tasks"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -5412,7 +5412,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 477,
+   "usado_por": 554,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -5485,7 +5485,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/inbox"
    ],
@@ -5518,7 +5518,7 @@
     "components/inbox",
     "components/notifications"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -5766,7 +5766,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/auth",
     "components/inbox",
@@ -5774,7 +5774,7 @@
     "hooks/crm",
     "services"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -5795,7 +5795,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/inbox",
     "components/omnichannel",
@@ -5803,7 +5803,7 @@
     "hooks/inbox",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6069,11 +6069,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/monitoring"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6319,7 +6319,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/inbox",
     "components/omnichannel",
@@ -6382,7 +6382,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/settings",
     "hooks/communication"
@@ -6407,7 +6407,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/inbox",
     "components/team-chat",
@@ -6487,7 +6487,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/notifications",
     "components/settings",
@@ -6499,7 +6499,7 @@
     "hooks/realtime",
     "hooks/sla"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -6585,7 +6585,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/contacts",
     "components/inbox",

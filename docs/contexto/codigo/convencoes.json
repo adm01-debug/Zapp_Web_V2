@@ -8,13 +8,13 @@
   ],
   "componentes": [
    "src/components (888)",
-   "src/pages (26)",
-   "src/features (2)"
+   "analise-prs/resgate-261118-lote3 (129)",
+   "src/pages (26)"
   ],
   "hooks": [
    "src/hooks (421)",
-   "src/components (74)",
-   "src/contexts (2)"
+   "analise-prs/resgate-261118-lote3 (92)",
+   "src/components (74)"
   ],
   "servicos_logica": [
    "src/lib (153)",
@@ -22,9 +22,9 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2067)",
-   "outro (255)",
-   "co-localizado (*.test) (196)"
+   "co-localizado (__tests__) (2350)",
+   "outro (347)",
+   "co-localizado (*.test) (231)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -40,15 +40,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (90%)",
+  "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (91%)"
  },
- "barrels_index": 71,
+ "barrels_index": 85,
  "extensao_componentes": [
-  ".tsx (923)"
+  ".tsx (1052)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)",
+   "Resgate lote 3 — os 1.009 arquivos que só existem em branch, pelos três eixos (#3255)",
    "As duas RPCs que o Talk X chama com 404, e a cegueira do guard que deixou passar (#3254)",
    "Envio de localização para de disparar três vezes no mesmo clique (#3253)",
-   "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)",
-   "chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)",
-   "chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)"
+   "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

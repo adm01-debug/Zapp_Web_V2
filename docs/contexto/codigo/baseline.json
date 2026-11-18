@@ -2,138 +2,138 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6131ecf032709d6d09d4498198e39a64ae719f85",
+  "commit": "fbba175b83c26f02f9715f138c3b3d79ea8353b4",
   "branch": "main",
-  "data_commit": "2026-11-18T11:17:30-03:00",
+  "data_commit": "2026-11-18T12:03:53-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
    {
-    "sha": "6131ecf",
+    "sha": "fbba175b",
+    "data": "2026-11-18",
+    "assunto": "Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)"
+   },
+   {
+    "sha": "1a009b1e",
+    "data": "2026-11-18",
+    "assunto": "Resgate lote 3 — os 1.009 arquivos que só existem em branch, pelos três eixos (#3255)"
+   },
+   {
+    "sha": "6131ecf0",
     "data": "2026-11-18",
     "assunto": "As duas RPCs que o Talk X chama com 404, e a cegueira do guard que deixou passar (#3254)"
    },
    {
-    "sha": "2b671e6",
+    "sha": "2b671e64",
     "data": "2026-11-18",
     "assunto": "Envio de localização para de disparar três vezes no mesmo clique (#3253)"
    },
    {
-    "sha": "95f6716",
+    "sha": "95f67165",
     "data": "2026-11-18",
     "assunto": "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)"
    },
    {
-    "sha": "f9c2917",
+    "sha": "f9c29173",
     "data": "2026-11-18",
     "assunto": "chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)"
    },
    {
-    "sha": "6095e64",
+    "sha": "6095e644",
     "data": "2026-11-18",
     "assunto": "chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)"
    },
    {
-    "sha": "cfd6412",
+    "sha": "cfd64128",
     "data": "2026-11-18",
     "assunto": "Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)"
    },
    {
-    "sha": "aab8099",
+    "sha": "aab80996",
     "data": "2026-11-18",
     "assunto": "Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)"
    },
    {
-    "sha": "c2a7dbc",
+    "sha": "c2a7dbcb",
     "data": "2026-11-18",
     "assunto": "Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)"
    },
    {
-    "sha": "bbf1295",
+    "sha": "bbf1295f",
     "data": "2026-11-18",
     "assunto": "Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)"
    },
    {
-    "sha": "97ef722",
+    "sha": "97ef722f",
     "data": "2026-11-18",
     "assunto": "A documentação de CI lia um kpi.json que ninguém gerava — agora alguém gera (#3237)"
    },
    {
-    "sha": "53cb600",
+    "sha": "53cb6006",
     "data": "2026-11-18",
     "assunto": "O atendente passa a corrigir a memória da conversa, não só ler (#3242)"
    },
    {
-    "sha": "80ff6cf",
+    "sha": "80ff6cf3",
     "data": "2026-11-18",
     "assunto": "Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)"
    },
    {
-    "sha": "2602b17",
+    "sha": "2602b170",
     "data": "2026-11-18",
     "assunto": "Adjudicação dos 233 caminhos que só existem em branch: 27 branches liberadas com prova, 15 ainda seguram trabalho (#3241"
    },
    {
-    "sha": "3746e81",
+    "sha": "3746e817",
     "data": "2026-11-18",
     "assunto": "Reauditoria dos 21 descartes: 17 estavam errados (#3249)"
    },
    {
-    "sha": "4d03cd2",
+    "sha": "4d03cd2c",
     "data": "2026-11-17",
     "assunto": "Selos de empresa, vendedor e segmento no cabeçalho da conversa (#3247)"
    },
    {
-    "sha": "6e50699",
+    "sha": "6e506998",
     "data": "2026-11-17",
     "assunto": "Resgata a prova de runtime do lote de migrations — descarte anterior estava errado (#3245)"
    },
    {
-    "sha": "36efbf1",
+    "sha": "36efbf14",
     "data": "2026-11-17",
     "assunto": "Os 5 arquivos que existiam só nas branches a fechar, guardados antes de fechar (#3243)"
    },
    {
-    "sha": "4cc47fd",
+    "sha": "4cc47fdc",
     "data": "2026-11-17",
     "assunto": "O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)"
    },
    {
-    "sha": "6d9dc74",
+    "sha": "6d9dc74c",
     "data": "2026-11-17",
     "assunto": "Atalho \"Pular para navegação\" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)"
    },
    {
-    "sha": "b3f1c7a",
+    "sha": "b3f1c7a4",
     "data": "2026-11-17",
     "assunto": "fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)"
    },
    {
-    "sha": "3e90878",
+    "sha": "3e908789",
     "data": "2026-11-17",
     "assunto": "test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)"
    },
    {
-    "sha": "761d42e",
+    "sha": "761d42e9",
     "data": "2026-11-17",
     "assunto": "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)"
    },
    {
-    "sha": "f5fb9d3",
+    "sha": "f5fb9d3c",
     "data": "2026-11-17",
     "assunto": "docs(dossies): resgatar 217 dossies de PR de 3 branches historicas (#3236)"
-   },
-   {
-    "sha": "ac2daa1",
-    "data": "2026-11-17",
-    "assunto": "fix(ui): nome longo deixa de estourar a aba e de colar as linhas do titulo (#3235)"
-   },
-   {
-    "sha": "09ee76d",
-    "data": "2026-11-17",
-    "assunto": "fix(db): recibo de leitura deixa de ser gravavel em conversa alheia em banco novo (#3225)"
    }
   ],
-  "arquivos_mudados_7d": 3796,
+  "arquivos_mudados_7d": 4825,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -146,6 +146,10 @@
    {
     "pasta": "docs/reconciliation/reaudit",
     "mudancas": 538
+   },
+   {
+    "pasta": "analise-prs/resgate-261118-lote3/claude",
+    "mudancas": 511
    },
    {
     "pasta": "docs/_arquivo/analise-prs",
@@ -164,6 +168,10 @@
     "mudancas": 226
    },
    {
+    "pasta": "analise-prs/resgate-261118-lote3/fix",
+    "mudancas": 212
+   },
+   {
     "pasta": "src/hooks/__tests__",
     "mudancas": 155
    },
@@ -180,26 +188,18 @@
     "mudancas": 128
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "analise-prs/resgate-261118-lote3/hermes",
     "mudancas": 116
    },
    {
-    "pasta": "src/hooks/chat",
-    "mudancas": 115
-   },
-   {
-    "pasta": "src/components/tasks",
-    "mudancas": 107
-   },
-   {
-    "pasta": "docs/audits/adversarial-f1-f2-f3-onda2-2026-09-29",
-    "mudancas": 105
+    "pasta": "src/lib/__tests__",
+    "mudancas": 116
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11653,
-  "arquivos_codigo": 5070,
-  "linhas_codigo": 936117,
+  "arquivos_total": 12680,
+  "arquivos_codigo": 5827,
+  "linhas_codigo": 1127723,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 923,
-  "hooks": 506,
+  "componentes": 1052,
+  "hooks": 598,
   "edge_functions": 92,
   "tabelas": 221,
   "migrations": 1144,
   "cron_jobs": 29,
-  "testes": 2782,
+  "testes": 3192,
   "workflows": 21,
   "scripts": 449,
-  "docs_md": 2615
+  "docs_md": 2729
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -341,6 +341,10 @@
   "analise-prs/resgate-261118-lote2": {
    "arquivos": 15,
    "linhas": 1658
+  },
+  "analise-prs/resgate-261118-lote3": {
+   "arquivos": 757,
+   "linhas": 191606
   },
   "analise-prs/resgate-regra8-261118": {
    "arquivos": 11,
@@ -849,12 +853,24 @@
    "linhas": 1483
   },
   {
+   "arquivo": "analise-prs/resgate-261118-lote3/claude/feat-message-delivery-post-iniciado-261101-1937/supabase/functions/_shared/evolution-webhook-messages.ts",
+   "linhas": 1446
+  },
+  {
    "arquivo": "supabase/functions/_shared/ai-usage.ts",
    "linhas": 1364
   },
   {
+   "arquivo": "analise-prs/resgate-261118-lote3/fix/ci-verde-261021/supabase/functions/evolution-api/index.ts",
+   "linhas": 1311
+  },
+  {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
    "linhas": 1298
+  },
+  {
+   "arquivo": "analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/src/components/talkx/useCampaignEditor.ts",
+   "linhas": 1282
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
@@ -867,6 +883,10 @@
   {
    "arquivo": "src/components/catalog/ExternalProductManagement.tsx",
    "linhas": 1228
+  },
+  {
+   "arquivo": "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/talkx/useCampaignEditor.ts",
+   "linhas": 1190
   },
   {
    "arquivo": "supabase/functions/connection-health-check/index.ts",
@@ -901,35 +921,49 @@
    "linhas": 1040
   },
   {
-   "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/providers/build_report.py",
-   "linhas": 1024
-  },
-  {
-   "arquivo": "supabase/functions/crm-integration/index.ts",
-   "linhas": 998
-  },
-  {
-   "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/auth/extend-second-pass.py",
-   "linhas": 975
-  },
-  {
-   "arquivo": "src/components/multiplix/MultiplixView.tsx",
-   "linhas": 957
-  },
-  {
-   "arquivo": "src/features/talk-me/TalkMeView.tsx",
-   "linhas": 955
+   "arquivo": "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/talkx/TalkXCampaignRunning.tsx",
+   "linhas": 1030
   }
  ],
  "qualidade": {
-  "any": 390,
-  "console_log": 490,
+  "any": 421,
+  "console_log": 759,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 53,
-  "arquivos_acima_500_linhas": 107
+  "todos": 58,
+  "arquivos_acima_500_linhas": 162
  },
  "todos": [
+  {
+   "arquivo": "analise-prs/resgate-261118-lote3/claude/fix-unit-tests-src-261024-1630/src/components/agents/__tests__/AgentsView.capacidade.test.tsx",
+   "linha": 2,
+   "tipo": "TODO",
+   "texto": "contato com"
+  },
+  {
+   "arquivo": "analise-prs/resgate-261118-lote3/claude/radar-motor-copilot-live-301030/supabase/functions/ai-jobs-worker/index.ts",
+   "linha": 423,
+   "tipo": "TODO",
+   "texto": "caminho — inclusive erro e infra."
+  },
+  {
+   "arquivo": "analise-prs/resgate-261118-lote3/claude/w85-w86-w87-ossf-scorecard/scripts/ci/security-workflow.unit.mjs",
+   "linha": 36,
+   "tipo": "XXX",
+   "texto": "}} — evita falso positivo em comentários"
+  },
+  {
+   "arquivo": "analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/scripts/ci/ci-artifacts.unit.mjs",
+   "linha": 11,
+   "tipo": "TODO",
+   "texto": "PR"
+  },
+  {
+   "arquivo": "analise-prs/resgate-261118-lote3/resolve-2381-from-main/supabase/functions/ai-jobs-worker/index.ts",
+   "linha": 423,
+   "tipo": "TODO",
+   "texto": "caminho — inclusive erro e infra."
+  },
   {
    "arquivo": "e2e/onboarding-tour.spec.ts",
    "linha": 12,
@@ -1263,7 +1297,6 @@
    "Spam -> SPAM"
   ],
   "edges_orfas": [
-   "ai-auto-tag",
    "ai-deadline-calculator",
    "ai-lead-temperature",
    "ai-loss-risk",
@@ -1277,11 +1310,9 @@
    "create-user",
    "elevenlabs-agent-token",
    "external-db-bridge",
-   "fetch-link-preview",
    "gmail-send",
    "gmail-sync",
    "health",
-   "message-delivery",
    "metrics",
    "migrate-media-storage",
    "multiplix-voices",
@@ -1306,6 +1337,7 @@
    "company_addresses",
    "company_social_media",
    "contact_phones",
+   "contact_purchases",
    "customers",
    "product_variants",
    "suppliers"
@@ -1335,6 +1367,99 @@
   ],
   "componentes_orfaos": [
    "analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx",
+   "analise-prs/resgate-261118-lote3/claude_05/festive-carson-ub43wu/src/components/ui/command-palette.tsx",
+   "analise-prs/resgate-261118-lote3/claude_05/festive-carson-ub43wu/src/hooks/auth/useAuth.tsx",
+   "analise-prs/resgate-261118-lote3/claude_05/serene-feynman-3uuurw/src/components/admin/SearchInsightsView.tsx",
+   "analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/src/components/inbox/chat/ChatMessagesArea.tsx",
+   "analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/src/components/contacts/ContactPurchaseHistory.tsx",
+   "analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/src/components/inbox/ContactPurchasesPanel.tsx",
+   "analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/src/components/talkx/kit/dialogs.tsx",
+   "analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/src/components/ui/dialog.tsx",
+   "analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/src/components/ui/sheet.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-message-delivery-post-iniciado-261101-1937/src/components/inbox/chat/SendErrorBanner.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-message-delivery-post-iniciado-261101-1937/src/components/inbox/chat/UnconfirmedMessagesPanel.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-pausa-entrega-campanhas-261101-1400/src/components/multiplix/MultiplixMonitor.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-radar-motor-telas-261101-1330/src/components/inbox/chat/ChatInputArea.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-radar-motor-telas-261101-1330/src/components/inbox/copilot/RadarCards.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-radar-motor-telas-261101-1330/src/components/inbox/copilot/RadarLive.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-talkx-x048-estados-servico-261101-2100/src/components/talkx/kit/ServiceStatusSheet.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-talkx-x054-cmdk-261108-0100/src/components/keyboard/CommandPaletteHost.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-talkx-x054-cmdk-261108-0100/src/components/talkx/TalkXView.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-ui-visual-texto-longo-261101-1445/src/components/ui/badge.tsx",
+   "analise-prs/resgate-261118-lote3/claude/feat-ui-visual-texto-longo-261101-1445/src/components/ui/tabs.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-codex-findings-161016-1906/src/components/inbox/chat/ChatMessagesArea.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-codex-findings-161016-1906/src/components/talkx/TalkXTemplates.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-radar-fase6-cv056-shortcuts-261108-2335/src/components/inbox/ChatPanel.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-talkx-segmentos-regressao-261101-1944/src/components/talkx/TalkXSegments.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-unit-tests-src-261024-1630/src/components/admin/AdminView.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-unit-tests-src-261024-1630/src/components/admin/MediaMigrationTool.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-unit-tests-src-261024-1630/src/components/talkx/TalkXOverview.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-unit-tests-src-261024-1630/src/components/talkx/TalkXTemplateEditor.tsx",
+   "analise-prs/resgate-261118-lote3/claude/fix-unit-tests-src-261024-1630/src/hooks/auth/useAuth.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/admin/MediaMigrationTool.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/catalog/WhatsAppTemplatesManager.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/gamification/MiniGameDialogs.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/conversation-list/StatusChips.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/CRMAutoSync.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/MessageReactions.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/quick-replies/QuickReplyCardList.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/RealtimeInboxView.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/VirtualizedRealtimeList.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/VoiceChangerPicker.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/VoiceSelector.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/WhisperMode.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/security/AuditLogDashboard.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/settings/SettingsView.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/talkx/TalkXTemplateEditor.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/talkx/TalkXView.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/team-chat/TeamChatPanel.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/ui/command-palette.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/ui/phone-input.tsx",
+   "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/hooks/auth/useAuth.tsx",
+   "analise-prs/resgate-261118-lote3/claude/kind-gates-87mwoe/src/components/knowledge/KnowledgeBaseView.tsx",
+   "analise-prs/resgate-261118-lote3/claude/magical-pasteur-iz2pgy/src/components/ui/command-palette.tsx",
+   "analise-prs/resgate-261118-lote3/claude/magical-pasteur-iz2pgy/src/hooks/auth/useAuth.tsx",
+   "analise-prs/resgate-261118-lote3/claude/radar-motor-copilot-live-301030/src/components/inbox/chat/ChatInputArea.tsx",
+   "analise-prs/resgate-261118-lote3/claude/radar-motor-copilot-live-301030/src/components/inbox/copilot/RadarLive.tsx",
+   "analise-prs/resgate-261118-lote3/codex/fix-failed-workflows-20261020/src/components/admin/AdminView.tsx",
+   "analise-prs/resgate-261118-lote3/codex/fix-failed-workflows-20261020/src/components/shared/ConversationEmptyState.tsx",
+   "analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/src/components/admin/SearchInsightsView.tsx",
+   "analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/src/components/connections/ConnectionCard.tsx",
+   "analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/src/components/talkx/TalkXCampaignWizard.tsx",
+   "analise-prs/resgate-261118-lote3/fix/ci-verde-261021/src/components/inbox/ChatPanel.tsx",
+   "analise-prs/resgate-261118-lote3/fix/ci-verde-261021/src/components/inbox/RealtimeCollaboration.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/BulkActionsBar.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/campaigns/CampaignsView.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/connections/IntegrationsPanel.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/dashboard/MetricComparison.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/dashboard/MiniSparkline.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/dashboard/TrendIndicator.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/gamification/GamificationProvider.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/inbox/chat/ChatHeader.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/inbox/ContactPurchasesPanel.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/inbox/MessageContextMenu.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/inbox/SwipeableListItem.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/mobile/InAppNotificationProvider.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/multiplix/MultiplixComposerDialog.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/reports/AutoExportManager.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/settings/AIAutoTagsConfig.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/ui/dialog.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/ui/hover-card.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/ui/menubar.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/ui/offline-indicator.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/ui/pagination.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/ui/resizable.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/robustez-primitivos-ui-2610121626bec5-2610141859e423/src/components/ui/skip-link.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/calls/IncomingCallAlert.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/calls/Keypad.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/campaigns/CampaignsView.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/connections/IntegrationsPanel.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/dashboard/RealtimeMetricsPanel.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/inbox/contact-details/ContactAccordionSections.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/multiplix/MultiplixComposerDialog.tsx",
+   "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/settings/AIAutoTagsConfig.tsx",
+   "analise-prs/resgate-261118-lote3/resolve-2381-from-main/src/components/inbox/chat/ChatInputArea.tsx",
+   "analise-prs/resgate-261118-lote3/resolve-2381-from-main/src/components/inbox/copilot/RadarLive.tsx",
    "src/components/calls/DialPad.tsx",
    "src/components/cognitive/ProgressiveDisclosure.tsx",
    "src/components/CommandPalette.tsx",
@@ -1387,48 +1512,184 @@
    "src/components/ui/SkeletonList.tsx"
   ],
   "componentes_com_nome_duplicado": [
+   "AIAutoTagsConfig",
    "AchievementBadge",
+   "AdminView",
+   "AlertsCard",
+   "AuditLogDashboard",
+   "AuthProvider",
+   "Badge",
+   "BadgeProps",
    "BreadcrumbItem",
+   "BrindeCard",
+   "BulkActionsBar",
+   "CRMAutoSync",
+   "CRMSyncButton",
+   "CallHistoryTable",
+   "CallsKpiGrid",
+   "CampaignCreateDialog",
+   "CampaignsView",
+   "ChatInputArea",
+   "ChatMessagesArea",
+   "ChatMessagesAreaRef",
+   "ChatPanel",
+   "ChipTab",
    "CommandGroup",
    "CommandItem",
    "CommandPalette",
+   "CommandPaletteHost",
+   "ConfirmCheck",
+   "ConfirmDetail",
+   "ConfirmReasonField",
+   "ConnectionCard",
+   "ConnectionToast",
+   "ContactPurchasesPanel",
    "ContactsEmptyState",
+   "ConversationEmptyState",
+   "ConversationEmptyStateProps",
    "ConversationHeatmap",
    "DashboardEmptyState",
+   "DecisionMakerCard",
+   "Dialog",
+   "DialogClose",
+   "DialogContent",
+   "DialogDescription",
+   "DialogFooter",
+   "DialogHeader",
+   "DialogOverlay",
+   "DialogPortal",
+   "DialogTitle",
+   "DialogTrigger",
+   "ELEVENLABS_VOICES",
+   "ENTITY_TYPES_BY_FILTER",
+   "ElevenLabsVoice",
+   "EmojiDecodeGame",
    "EmptyState",
    "FeatureSpotlight",
    "FilterOption",
+   "FloatingActionButton",
    "FloatingParticles",
    "HandoffDialog",
    "HighContrastProvider",
+   "InboxEmptyChat",
    "InboxEmptyState",
+   "IncomingCallAlert",
    "InfoBanner",
    "InfoRow",
    "InsightCard",
+   "IntegrationsPanel",
    "InternalNotesPanel",
+   "KeyboardAwareContainer",
+   "Keypad",
+   "KnowledgeBaseView",
+   "LeadRiskScorePanel",
    "LiveRegion",
+   "LongPressMenu",
    "MagneticButton",
+   "MainTab",
+   "MediaMigrationTool",
    "MessagePreview",
+   "MessageReactions",
+   "MetricComparison",
+   "MiniSparkline",
    "MotionButton",
+   "MultiplixComposerDialog",
+   "MultiplixMonitor",
+   "NextStepCard",
    "NotificationsEmptyState",
+   "OfflineIndicator",
+   "PhoneInput",
+   "PinchZoom",
+   "ProductsCard",
+   "QuickReactionBar",
+   "QuickReplyCardList",
+   "QuizGame",
+   "ROLE_ACTION_PREFIX",
+   "ROLE_FILTER_VALUE",
+   "RadarLive",
+   "RadarLiveProps",
+   "RadarPanel",
+   "RadarPanelProps",
+   "RealtimeCollaboration",
+   "RealtimeInboxView",
+   "RecipientKpis",
+   "RecipientRow",
+   "RecipientsPage",
    "RippleButton",
    "SLAAgentTable",
    "ScheduledReportsManager",
    "SearchEmptyState",
+   "SearchInsightsView",
    "SectionCard",
    "SectionHeader",
+   "SegmentLike",
+   "SegmentSideList",
+   "SegmentSideListProps",
+   "SendErrorBanner",
+   "SendErrorBannerProps",
+   "ServiceStatusSheet",
+   "SettingsView",
+   "Sheet",
+   "SheetClose",
+   "SheetContent",
+   "SheetDescription",
+   "SheetFooter",
+   "SheetHeader",
+   "SheetOverlay",
+   "SheetPortal",
+   "SheetTitle",
+   "SheetTrigger",
+   "Sidebar",
    "SkeletonList",
+   "SkipLink",
    "SkipLinks",
+   "SlideOverPanel",
+   "SpeedDialFAB",
+   "SpeedTypingGame",
+   "StageCard",
    "StaggerList",
+   "StatusChips",
    "StatusPill",
+   "SubTab",
+   "SuggestionsCard",
+   "Tabs",
+   "TabsContent",
+   "TabsList",
+   "TabsTrigger",
+   "TalkXCampaignRunning",
+   "TalkXCampaignWizard",
+   "TalkXConfirmDialog",
+   "TalkXDialogShell",
    "TalkXNoData",
+   "TalkXOverview",
+   "TalkXRecipientsTable",
+   "TalkXSegments",
+   "TalkXTemplateEditor",
+   "TalkXTemplates",
+   "TalkXTone",
+   "TalkXTopView",
+   "TalkXView",
+   "TalkXWizardDelivery",
+   "TalkXWizardReview",
+   "TeamChatPanel",
+   "TelefoniaView",
+   "TemplateListItem",
    "TemplatePreview",
    "Toaster",
+   "TouchRipple",
    "TranscriptionsEmptyState",
    "TrendIndicator",
+   "UnconfirmedMessagesPanel",
+   "UnconfirmedMessagesPanelProps",
    "VariableInserter",
    "ViewersIndicator",
-   "VoiceDictationButton"
+   "VirtualizedRealtimeList",
+   "VoiceChangerPicker",
+   "VoiceDictationButton",
+   "VoiceSelector",
+   "WhatsAppTemplatesManager",
+   "WhisperMode",
+   "WizardState"
   ],
   "scripts_orfaos": [
    "scripts/db-audit/n118-window-open-proof.test.sql"
@@ -1443,8 +1704,10 @@
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
-  "ciclos_de_import": 11,
+  "ciclos_de_import": 12,
   "possiveis_segredos_no_codigo": [
+   "analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397",
+   "analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38",
    "scripts/ai-context/cenarios.mjs:102",
    "scripts/ci/edge-coverage-authz.unit.mjs:398",
    "scripts/ci/inventario-banco.unit.mjs:147",
