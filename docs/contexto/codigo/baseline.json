@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "35d701970e6862a726b9018be8cc1777bf094ef7",
+  "commit": "b24f12cf0424edc8e453e2e59b4507a18fc98aa4",
   "branch": "main",
-  "data_commit": "2026-11-18T18:52:26-03:00",
+  "data_commit": "2026-11-18T19:57:53-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b24f12cf",
+    "data": "2026-11-18",
+    "assunto": "chore(perf): fechar a decisão do teto de assets com medição limpa (#3269)"
+   },
+   {
+    "sha": "7d2e76d8",
+    "data": "2026-11-18",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3228)"
+   },
    {
     "sha": "35d70197",
     "data": "2026-11-18",
@@ -121,19 +131,9 @@
     "sha": "97ef722f",
     "data": "2026-11-18",
     "assunto": "A documentação de CI lia um kpi.json que ninguém gerava — agora alguém gera (#3237)"
-   },
-   {
-    "sha": "53cb6006",
-    "data": "2026-11-18",
-    "assunto": "O atendente passa a corrigir a memória da conversa, não só ler (#3242)"
-   },
-   {
-    "sha": "80ff6cf3",
-    "data": "2026-11-18",
-    "assunto": "Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)"
    }
   ],
-  "arquivos_mudados_7d": 4836,
+  "arquivos_mudados_7d": 4834,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 351
+    "mudancas": 350
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -211,10 +211,18 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 11
    },
    {
@@ -226,20 +234,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/db-audit/known-violations.json",
@@ -274,10 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/message-delivery/index.test.ts",
     "mudancas": 6
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "docs/contexto/regras/manual/regras.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 292
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 5
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 12692,
   "arquivos_codigo": 5835,
-  "linhas_codigo": 1128870,
+  "linhas_codigo": 1128936,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -756,7 +756,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 15870
+   "linhas": 15936
   },
   "src/lib": {
    "arquivos": 295,
@@ -830,7 +830,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 15797
+   "linhas": 15863
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1357,7 +1357,6 @@
    "edge_rate_limits",
    "feature_flags",
    "global_settings",
-   "talkx_campaigns",
    "talkx_contact_attributes",
    "talkx_settings"
   ],

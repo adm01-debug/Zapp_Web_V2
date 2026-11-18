@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35d701970e` · branch `main` · 2026-11-18 21:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b24f12cf04` · branch `main` · 2026-11-18 23:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `contacts` | `name` | obrigatório |
 | `contacts` | `phone` | obrigatório |
 | `contacts` | `updated_at` | obrigatório |
-| … +1388 linhas — lista completa em `context.json` | | |
+| … +1391 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

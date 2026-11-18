@@ -25373,6 +25373,12 @@
    ],
    "criada_em": "20260409000457_96ecc54a-a807-45af-8812-cea1f4a75df1.sql",
    "colunas_types": {
+    "ab_enabled": "boolean",
+    "ab_metric": "string",
+    "ab_min_sample": "number",
+    "ab_winner_decided_at": "string | null",
+    "ab_winner_decided_by": "string | null",
+    "ab_winner_variant_id": "string | null",
     "audience_filters": "Json",
     "audience_snapshot_at": "string | null",
     "audience_source": "string",
@@ -25447,14 +25453,7 @@
     "worker_lease_expires_at": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "ab_enabled",
-     "ab_metric",
-     "ab_min_sample",
-     "ab_winner_variant_id",
-     "ab_winner_decided_at",
-     "ab_winner_decided_by"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 5,

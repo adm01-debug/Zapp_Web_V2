@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `35d701970e6862a726b9018be8cc1777bf094ef7` (2026-11-18T18:52:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b24f12cf0424edc8e453e2e59b4507a18fc98aa4` (2026-11-18T19:57:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 12692 |
 | arquivos_codigo | 5835 |
-| linhas_codigo | 1128870 |
+| linhas_codigo | 1128936 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -384,7 +384,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 11 — ex.: avatars, carriers, categories
-- tabelas_com_drift_migration_vs_types: 7 — ex.: app_settings, edge_rate_limits, feature_flags
+- tabelas_com_drift_migration_vs_types: 6 — ex.: app_settings, edge_rate_limits, feature_flags
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 144 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, analise-prs/resgate-261118-lote3/claude_05/festive-carson-ub43wu/src/components/ui/command-palette.tsx, analise-prs/resgate-261118-lote3/claude_05/festive-carson-ub43wu/src/hooks/auth/useAuth.tsx
 - componentes_com_nome_duplicado: 178 — ex.: AIAutoTagsConfig, AchievementBadge, AdminView
@@ -394,7 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 80723 nós · 153273 arestas · 5953 comunidades · grafo do commit `35d70197`
+- 80723 nós · 153273 arestas · 5953 comunidades · grafo do commit `b24f12cf`
 - comunidades maiores: react (1158), lucide-react (1103), TalkXSuppression.tsx (1000), vitest (961), client.ts (890), sonner (784), useMyWorkItems.ts (631), ref_node_fs (602), @tanstack/react-query (556), DashboardView.tsx (495), ExternalProductManagement.tsx (490), src/hooks/integrations/useTalkXSegments.ts (435)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -403,14 +403,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/deployment-manifest.json (28)
 - ESTADO.md (16)
 - docs/talkx/ESTADOS.md (13)
-- scripts/db-audit/grants-baseline.json (12)
+- scripts/db-audit/grants-baseline.json (13)
 - .github/workflows/ci.yml (11)
+- src/integrations/supabase/types.ts (11)
+- supabase/schema-manifest.json (11)
 - .github/workflows/db-guard.yml (10)
 - PENDENCIAS.md (10)
-- src/integrations/supabase/types.ts (10)
-- supabase/schema-manifest.json (10)
-- docs/DB-INVENTORY.md (9)
-- supabase/schema-catalog.json (9)
+- docs/DB-INVENTORY.md (10)
+- supabase/schema-catalog.json (10)
 - scripts/db-audit/known-violations.json (7)
 - supabase/functions/evolution-api/index.ts (7)
 - .github/workflows/types-sync.yml (6)
@@ -520,6 +520,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `b24f12cf` chore(perf): fechar a decisão do teto de assets com medição limpa (#3269)
+- 2026-11-18 `7d2e76d8` chore(db): sincronizar artefatos derivados do banco (#3228)
 - 2026-11-18 `35d70197` O types-sync passa a commitar o DB-INVENTORY que ele regenera (#3267)
 - 2026-11-18 `4366aa60` DB-INVENTORY ganha gerador, e o types-sync para de congelar a cada objeto novo (#3266)
 - 2026-11-18 `f058a63e` Registra a auditoria de liquidação de branches, PEND=0 (#3264)
@@ -533,8 +535,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `8486d56b` Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)
 - 2026-11-18 `fbba175b` Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)
 - 2026-11-18 `1a009b1e` Resgate lote 3 — os 1.009 arquivos que só existem em branch, pelos três eixos (#3255)
-- 2026-11-18 `6131ecf0` As duas RPCs que o Talk X chama com 404, e a cegueira do guard que deixou passar (#3254)
-- 2026-11-18 `2b671e64` Envio de localização para de disparar três vezes no mesmo clique (#3253)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

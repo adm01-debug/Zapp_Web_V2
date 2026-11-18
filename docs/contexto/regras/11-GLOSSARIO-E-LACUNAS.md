@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35d701970e` · branch `main` · 2026-11-18 21:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b24f12cf04` · branch `main` · 2026-11-18 23:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -185,7 +185,7 @@
 | `talkx_blacklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `talkx_campaign_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `talkx_campaign_segments` | Talk X (X057): segmentos de uma campanha, em ordem (position 1..10). A ordem define qual segmento "ganha" quando o mesmo contato aparece em mais de um. | 7 colunas | migration |
-| `talkx_campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 72 colunas | migration |
+| `talkx_campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 78 colunas | migration |
 | `talkx_contact_attributes` | Talk X · projeção de atributos comerciais por contato (X037). Nesta leva só as colunas de compra/RFM (X040); as colunas de CRM entram por ALTER nas ondas de banco. | 23 colunas | migration |
 | `talkx_conversions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `talkx_data_jobs` | Talk X · trilha de dados: catálogo dos jobs (X036). Leitura só admin/supervisor; escrita só service_role. | 7 colunas | migration |
