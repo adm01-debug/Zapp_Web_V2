@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3195,
+ "total": 3196,
  "por_tipo": {
   "contrato": 130,
   "e2e": 89,
   "pytest": 3,
   "qa": 9,
-  "unit": 2873
+  "unit": 2874
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 347
+   "arquivos": 348
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6151,6 +6151,15 @@
     "scripts/db-tests/rpc-envelope.mjs"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "scripts/db/gen-db-inventory.unit.mjs",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "scripts/db/gen-db-inventory.mjs"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "scripts/docs/publication.test.mjs",
@@ -28999,6 +29008,7 @@
   "scripts/db-audit/supabase-usage-guard.mjs": 1,
   "scripts/db-audit/verify-ledger-statements.mjs": 2,
   "scripts/db-tests/rpc-envelope.mjs": 1,
+  "scripts/db/gen-db-inventory.mjs": 1,
   "scripts/docs/publication.mjs": 1,
   "scripts/e2e-isolated/admission.mjs": 5,
   "scripts/e2e-isolated/collection.mjs": 1,

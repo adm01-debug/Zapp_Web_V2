@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (2353)",
-   "outro (347)",
+   "outro (348)",
    "co-localizado (*.test) (231)"
   ],
   "edge_functions": "supabase/functions",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "DB-INVENTORY ganha gerador, e o types-sync para de congelar a cada objeto novo (#3266)",
    "Registra a auditoria de liquidação de branches, PEND=0 (#3264)",
    "Teste A/B de campanha: termina o X065, que estava parado na metade (#3262)",
    "Migration do índice do agendador substituída por uma que tolera falta de permissão (#3265)",
-   "Redator do relatório volta a apagar token por padrão, não só por valor (#3263)",
-   "Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)"
+   "Redator do relatório volta a apagar token por padrão, não só por valor (#3263)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

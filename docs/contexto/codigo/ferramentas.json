@@ -7,7 +7,7 @@
    "Markdown (2730)",
    "JSON (1963)",
    "SQL (1402)",
-   "JavaScript (680)",
+   "JavaScript (682)",
    "Shell (264)",
    "Python (125)",
    "YAML (110)"
@@ -1039,7 +1039,8 @@
     "scripts/db-audit/check-remocoes-destrutivas.mjs",
     "scripts/db-audit/gen-types.sh",
     "scripts/db-audit/lote-pendente.mjs",
-    "scripts/db-audit/supabase-usage-guard.mjs"
+    "scripts/db-audit/supabase-usage-guard.mjs",
+    "scripts/db/gen-db-inventory.mjs"
    ],
    "npm_scripts": [],
    "secrets": [

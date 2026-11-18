@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f058a63ec242185d353074ecc9f0b50030fb38fd",
+  "commit": "4366aa60a5c3f73ca06693a582feb4eabfd2d2b8",
   "branch": "main",
-  "data_commit": "2026-11-18T18:02:52-03:00",
+  "data_commit": "2026-11-18T18:20:45-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4366aa60",
+    "data": "2026-11-18",
+    "assunto": "DB-INVENTORY ganha gerador, e o types-sync para de congelar a cada objeto novo (#3266)"
+   },
    {
     "sha": "f058a63e",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "2602b170",
     "data": "2026-11-18",
     "assunto": "Adjudicação dos 233 caminhos que só existem em branch: 27 branches liberadas com prova, 15 ainda seguram trabalho (#3241"
-   },
-   {
-    "sha": "3746e817",
-    "data": "2026-11-18",
-    "assunto": "Reauditoria dos 21 descartes: 17 estavam errados (#3249)"
    }
   ],
-  "arquivos_mudados_7d": 4837,
+  "arquivos_mudados_7d": 4836,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -258,6 +258,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "TESTING_CONVENTION.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 6
    },
@@ -278,7 +282,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "TESTING_CONVENTION.md",
+    "arquivo": ".github/workflows/types-sync.yml",
     "mudancas": 5
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/contexto/regras/manual/regras.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 12690,
-  "arquivos_codigo": 5833,
-  "linhas_codigo": 1128728,
+  "arquivos_total": 12692,
+  "arquivos_codigo": 5835,
+  "linhas_codigo": 1128870,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,9 +328,9 @@
   "tabelas": 221,
   "migrations": 1145,
   "cron_jobs": 28,
-  "testes": 3195,
+  "testes": 3196,
   "workflows": 22,
-  "scripts": 450,
+  "scripts": 451,
   "docs_md": 2730
  },
  "por_pasta": {
@@ -630,6 +630,10 @@
    "arquivos": 231,
    "linhas": 50268
   },
+  "scripts/db": {
+   "arquivos": 2,
+   "linhas": 142
+  },
   "scripts/db-audit": {
    "arquivos": 94,
    "linhas": 17522
@@ -927,7 +931,7 @@
  ],
  "qualidade": {
   "any": 421,
-  "console_log": 759,
+  "console_log": 762,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 59,

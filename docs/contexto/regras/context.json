@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f058a63ec242185d353074ecc9f0b50030fb38fd",
+  "sha": "4366aa60a5c3f73ca06693a582feb4eabfd2d2b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 21:13 UTC",
-  "files_total": 12533,
-  "code_files": 7209,
-  "code_lines": 1310709
+  "generated_at": "2026-11-18 21:23 UTC",
+  "files_total": 12535,
+  "code_files": 7211,
+  "code_lines": 1310851
  },
  "version": "1.3.2",
- "facts_hash": "106fb9f727e7c080",
+ "facts_hash": "9bf41ffee04d902e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -333,7 +333,7 @@
    ".tsx": 2801,
    ".ts": 2227,
    ".sql": 1402,
-   ".mjs": 650,
+   ".mjs": 652,
    ".py": 125,
    ".cjs": 19,
    ".js": 11,
@@ -71813,8 +71813,8 @@
   },
   {
    "module": "scripts",
-   "files": 498,
-   "lines": 101811,
+   "files": 500,
+   "lines": 101953,
    "tables": [
     "a",
     "alem_do_limite",
@@ -89377,6 +89377,14 @@
    {
     "file": "scripts/ci/volume-e2e-evidence-honesty.unit.mjs",
     "msg": ", SOUND_VOLUME_LABEL_MUTED: "
+   },
+   {
+    "file": "scripts/db/gen-db-inventory.mjs",
+    "msg": "seção "
+   },
+   {
+    "file": "scripts/db/gen-db-inventory.mjs",
+    "msg": "tabela de contagens não encontrada na seção "
    },
    {
     "file": "scripts/db-audit/assert-deno-junit.py",
@@ -339475,6 +339483,26 @@
    ],
    "doc": "Leitores restritos ao formato em blocos dos workflows deste repositorio. Nao sao um parser YAML geral: formatos nao reconhecidos falham nos contratos. Isolar job/step evita que comentarios e passos vizinhos satisfaçam garantias."
   },
+  "scripts/db/gen-db-inventory.mjs": {
+   "path": "scripts/db/gen-db-inventory.mjs",
+   "lines": 100,
+   "exports": [
+    "const CATALOGO",
+    "const DOC",
+    "const LINHAS",
+    "function tabelaDeContagens",
+    "function documentoAtualizado"
+   ],
+   "errors": [
+    "seção ",
+    "tabela de contagens não encontrada na seção "
+   ],
+   "doc": "!/usr/bin/env node Gerador do bloco \"Objetos por tipo\" de docs/DB-INVENTORY.md. POR QUE ELE EXISTE: a guarda `scripts/ci/db-inventory-doc.unit.mjs` compara as contagens do documento com `supabase/schema-catalog.json`. O catálogo é REGENERADO pelo bot do types-sync; o documento, não — ele era escrito …"
+  },
+  "scripts/db/gen-db-inventory.unit.mjs": {
+   "path": "scripts/db/gen-db-inventory.unit.mjs",
+   "lines": 42
+  },
   "scripts/db/seed-contatos-redesign-local.sql": {
    "path": "scripts/db/seed-contatos-redesign-local.sql",
    "lines": 138
@@ -464451,10 +464479,24 @@
   }
  },
  "git": {
-  "sha": "f058a63ec242185d353074ecc9f0b50030fb38fd",
+  "sha": "4366aa60a5c3f73ca06693a582feb4eabfd2d2b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4366aa6",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "DB-INVENTORY ganha gerador, e o types-sync para de congelar a cada objeto novo (#3266)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/types-sync.yml",
+     "TESTING_CONVENTION.md",
+     "scripts/db/README.md",
+     "scripts/db/gen-db-inventory.mjs",
+     "scripts/db/gen-db-inventory.unit.mjs"
+    ]
+   },
    {
     "sha": "f058a63",
     "date": "2026-11-18",
@@ -466430,23 +466472,36 @@
      "scripts/ci/ci-e2e-projects.unit.mjs",
      "scripts/ci/e2e-tarefas-project.unit.mjs"
     ]
-   },
-   {
-    "sha": "6d9dc74",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Atalho \"Pular para navegação\" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)",
-    "files": [
-     "src/components/ui/__tests__/robustez-primitivos.test.tsx",
-     "src/components/ui/avatar.tsx",
-     "src/components/ui/skip-link.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
     "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
     2
+   ],
+   [
+    ".github/workflows/types-sync.yml",
+    1
+   ],
+   [
+    "TESTING_CONVENTION.md",
+    1
+   ],
+   [
+    "scripts/db/README.md",
+    1
+   ],
+   [
+    "scripts/db/gen-db-inventory.mjs",
+    1
+   ],
+   [
+    "scripts/db/gen-db-inventory.unit.mjs",
+    1
    ],
    [
     "\"docs/auditoria-liquida\\303\\247\\303\\243o-branches.md\"",
@@ -466498,30 +466553,6 @@
    ],
    [
     "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql",
-    1
-   ],
-   [
-    "scripts/ci/redigir-relatorio.mjs",
-    1
-   ],
-   [
-    "scripts/ci/redigir-relatorio.unit.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
-    1
-   ],
-   [
-    ".github/workflows/scorecard.yml",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "docs/ci/README.md",
     1
    ]
   ]

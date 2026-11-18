@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 450,
+ "total": 451,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -3890,6 +3890,17 @@
    ],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/gen-db-inventory.mjs",
+   "descricao": "Gerador do bloco \"Objetos por tipo\" de docs/DB-INVENTORY.md. POR QUE ELE EXISTE: a guarda `scripts/ci/db-inventory-doc.unit.mjs` compara as",
+   "linhas": 100,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "types-sync.yml"
+   ],
    "orfao": false
   },
   {
