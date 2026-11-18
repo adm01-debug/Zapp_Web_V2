@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fbba175b83c26f02f9715f138c3b3d79ea8353b4",
+  "commit": "8486d56bf3caeba3cecc0609d03e31f7d44abec7",
   "branch": "main",
-  "data_commit": "2026-11-18T12:03:53-03:00",
+  "data_commit": "2026-11-18T12:19:18-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8486d56b",
+    "data": "2026-11-18",
+    "assunto": "Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)"
+   },
    {
     "sha": "fbba175b",
     "data": "2026-11-18",
@@ -126,11 +131,6 @@
     "sha": "761d42e9",
     "data": "2026-11-17",
     "assunto": "docs(audits): laudo byte-exato das 114 branches vivas e das 4 apagadas com prova (#3233)"
-   },
-   {
-    "sha": "f5fb9d3c",
-    "data": "2026-11-17",
-    "assunto": "docs(dossies): resgatar 217 dossies de PR de 3 branches historicas (#3236)"
    }
   ],
   "arquivos_mudados_7d": 4825,
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -222,24 +222,24 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "package.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 12680,
   "arquivos_codigo": 5827,
-  "linhas_codigo": 1127723,
+  "linhas_codigo": 1127780,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -752,7 +752,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 15813
+   "linhas": 15870
   },
   "src/lib": {
    "arquivos": 295,
@@ -826,7 +826,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 15740
+   "linhas": 15797
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

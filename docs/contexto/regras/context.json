@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fbba175b83c26f02f9715f138c3b3d79ea8353b4",
+  "sha": "8486d56bf3caeba3cecc0609d03e31f7d44abec7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 15:13 UTC",
+  "generated_at": "2026-11-18 15:22 UTC",
   "files_total": 12523,
   "code_files": 7202,
-  "code_lines": 1309165
+  "code_lines": 1309222
  },
  "version": "1.3.2",
- "facts_hash": "2829c229e49b7800",
+ "facts_hash": "d2910b0ef7f1aab3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72639,7 +72639,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 15813,
+   "lines": 15870,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -420649,7 +420649,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 15740,
+   "lines": 15797,
    "exports": [
     "type Json",
     "type Database",
@@ -463940,10 +463940,23 @@
   }
  },
  "git": {
-  "sha": "fbba175b83c26f02f9715f138c3b3d79ea8353b4",
+  "sha": "8486d56bf3caeba3cecc0609d03e31f7d44abec7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8486d56",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "scripts/db-audit/grants-baseline.json",
+     "src/integrations/supabase/types.ts",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "fbba175",
     "date": "2026-11-18",
@@ -466114,23 +466127,32 @@
      "src/lib/calls/__tests__/sipProvisioning.test.ts",
      "src/lib/calls/sipProvisioning.ts"
     ]
-   },
-   {
-    "sha": "d712d26",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "scripts/db-audit/secdef-guard-check.test.sh",
-     "scripts/db-audit/talkx-suppression-reasons.test.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/LAUDO-BRANCHES-2026-11-17.md",
     2
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    1
+   ],
+   [
+    "scripts/db-audit/grants-baseline.json",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
+    "supabase/schema-catalog.json",
+    1
+   ],
+   [
+    "supabase/schema-manifest.json",
+    1
    ],
    [
     "analise-prs/resgate-261118-lote3/claude/busy-cannon-40szm9/analise-prs/baseline/lint.ea686900.txt",
@@ -466186,26 +466208,6 @@
    ],
    [
     "analise-prs/resgate-261118-lote3/claude_05/awesome-ramanujan-ufxolu/analise-prs/dossies/PR-2489.ca99f67a.md",
-    1
-   ],
-   [
-    "analise-prs/resgate-261118-lote3/claude_05/awesome-ramanujan-ufxolu/analise-prs/dossies/PR-2493.04ed9307.md",
-    1
-   ],
-   [
-    "analise-prs/resgate-261118-lote3/claude_05/awesome-ramanujan-ufxolu/analise-prs/prs.27ba545c.csv",
-    1
-   ],
-   [
-    "analise-prs/resgate-261118-lote3/MANIFESTO.tsv",
-    1
-   ],
-   [
-    "analise-prs/resgate-261118-lote3/README.md",
-    1
-   ],
-   [
-    "analise-prs/resgate-261118-lote3/automation/types-sync/scripts/db-audit/grants-baseline.json",
     1
    ]
   ]

@@ -10465,6 +10465,22 @@
     "profile_id->auth"
    ],
    "criada_em": "20261115050000_copilot_retention_aggregates.sql",
+   "colunas_types": {
+    "agg_date": "string",
+    "avg_temperature": "number | null",
+    "brinde_complete": "number",
+    "created_at": "string",
+    "id": "string",
+    "insights_gen": "number",
+    "profile_id": "string",
+    "sessions_opened": "number",
+    "ticks_processed": "number",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
