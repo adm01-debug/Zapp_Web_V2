@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aab809961ec4bc5f4b5c673b0015d68c6de367b5` (2026-11-18T01:26:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfd641281703533b895e4317c64c34fb0d74006c` (2026-11-18T01:35:42Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4421), Markdown (2078), JSON (1915), SQL (1370), JavaScript (494), Shell (247), Python (125), YAML (29)
+- linguagens: TypeScript (4425), Markdown (2078), JSON (1915), SQL (1370), JavaScript (494), Shell (247), Python (125), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 11030 |
-| arquivos_codigo | 5036 |
-| linhas_codigo | 931789 |
+| arquivos_total | 11034 |
+| arquivos_codigo | 5040 |
+| linhas_codigo | 932398 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
 | itens_menu | 61 |
 | modulos | 147 |
-| componentes | 920 |
+| componentes | 922 |
 | hooks | 504 |
 | edge_functions | 92 |
 | tabelas | 221 |
 | migrations | 1143 |
 | cron_jobs | 29 |
-| testes | 2766 |
+| testes | 2768 |
 | workflows | 21 |
 | scripts | 449 |
 | docs_md | 2078 |
 
 ## Onde ficam as coisas
 - telas: src/components (54), src/pages (18)
-- componentes: src/components (886), src/pages (26), src/features (2)
+- componentes: src/components (888), src/pages (26), src/features (2)
 - hooks: src/hooks (421), src/components (74), src/contexts (2)
 - servicos_logica: src/lib (153), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2063), outro (245), co-localizado (*.test) (195)
+- testes: co-localizado (__tests__) (2064), outro (245), co-localizado (*.test) (195)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (302), scripts/ci (44), scripts/e2e-isolated (41)
@@ -90,7 +90,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/gamification | 1 | 1 | 10 | 16 | 2 | 6 |
 | components/gmail | 1 | 1 | 6 | 15 | 2 | 8 |
 | components/groups | 1 | 1 | 3 | 11 | 1 | 3 |
-| components/inbox | 1 | 1 | 263 | 200 | 22 | 47 |
+| components/inbox | 1 | 1 | 265 | 200 | 22 | 47 |
 | components/integrations | 2 | 2 | 6 | 20 | 3 | 9 |
 | components/knowledge | 1 | 1 | 1 | 4 | 1 | 2 |
 | components/layout | 0 | 0 | 18 | 440 | 48 | 121 |
@@ -388,15 +388,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_com_drift_migration_vs_types: 6 — ex.: app_settings, edge_rate_limits, feature_flags
 - rpcs_sem_definicao: 13 — ex.: admin_set_role, complete_crm_sync_outbox, get_companies_by_phones_batch
 - componentes_orfaos: 50 — ex.: src/components/calls/DialPad.tsx, src/components/cognitive/ProgressiveDisclosure.tsx, src/components/CommandPalette.tsx
-- componentes_com_nome_duplicado: 41 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
+- componentes_com_nome_duplicado: 42 — ex.: AchievementBadge, BreadcrumbItem, CommandGroup
 - scripts_orfaos: 1 — ex.: scripts/db-audit/n118-window-open-proof.test.sql
 - env_usadas_nao_declaradas: 8 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 11
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 68481 nós · 133419 arestas · 5070 comunidades · grafo do commit `aab80996`
-- comunidades maiores: lucide-react (1015), vitest (865), TalkXSuppression.tsx (845), react (791), @tanstack/react-query (670), ExternalProductManagement.tsx (618), ref_node_assert (615), validation.ts (485), vitest-axe (470), e2e-isolated-runtime.unit.mjs (430), cn (427), ref_https (423)
+- 68505 nós · 133504 arestas · 5102 comunidades · grafo do commit `cfd64128`
+- comunidades maiores: TalkXSuppression.tsx (929), react (876), vitest (627), ref_node_fs (607), ExternalProductManagement.tsx (575), date-fns (544), tooltip.tsx (520), schemas.ts (469), badge.tsx (450), validation.ts (445), ref_https (434), e2e-isolated-runtime.unit.mjs (426)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -519,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `cfd6412` Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)
 - 2026-11-18 `aab8099` Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)
 - 2026-11-18 `c2a7dbc` Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)
 - 2026-11-18 `bbf1295` Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)
@@ -533,7 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `4cc47fd` O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)
 - 2026-11-17 `6d9dc74` Atalho "Pular para navegação" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)
 - 2026-11-17 `b3f1c7a` fix(multiplix): nomear o codigo do Singu no 502 em vez de apaga-lo (#3232)
-- 2026-11-17 `3e90878` test(hooks): resgatar cobertura de useMessageStatus e useTalkXServiceStatus (#3238)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aab809961ec4bc5f4b5c673b0015d68c6de367b5",
+  "sha": "cfd641281703533b895e4317c64c34fb0d74006c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 01:28 UTC",
-  "files_total": 10872,
-  "code_files": 6380,
-  "code_lines": 1109137
+  "generated_at": "2026-11-18 01:37 UTC",
+  "files_total": 10876,
+  "code_files": 6384,
+  "code_lines": 1109746
  },
  "version": "1.3.2",
- "facts_hash": "24579c007e834c6d",
+ "facts_hash": "1ef5ad980ce227a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,8 +317,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2439,
-   ".ts": 1978,
+   ".tsx": 2442,
+   ".ts": 1979,
    ".sql": 1370,
    ".mjs": 466,
    ".py": 125,
@@ -66646,7 +66646,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2275,
+  "components_count": 2278,
   "hooks": [
    {
     "name": "useContacts",
@@ -69854,8 +69854,8 @@
   },
   {
    "module": "src/components",
-   "files": 2275,
-   "lines": 386968,
+   "files": 2278,
+   "lines": 387500,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -71676,8 +71676,8 @@
   },
   {
    "module": "tests",
-   "files": 96,
-   "lines": 21172,
+   "files": 97,
+   "lines": 21249,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -71771,6 +71771,7 @@
     "tests/contracts/contraste-cores-categoria.contract.test.ts",
     "tests/contracts/cors-origins.contract.test.ts",
     "tests/contracts/crm-sentiment-boundary.contract.test.ts",
+    "tests/contracts/crm360-secao-ligada.contract.test.ts",
     "tests/contracts/departments-admin-management.contract.test.ts",
     "tests/contracts/e2e-reactions-cleanup-escopo.contract.test.ts",
     "tests/contracts/e65-prints.contract.test.ts",
@@ -71806,8 +71807,7 @@
     "tests/contracts/notification-events.contract.test.ts",
     "tests/contracts/notification-permission-gesto.contract.test.ts",
     "tests/contracts/notification-sound-persistence.contract.test.ts",
-    "tests/contracts/pdfjs-sob-demanda.contract.test.ts",
-    "tests/contracts/requireauth-network-policy.contract.test.ts"
+    "tests/contracts/pdfjs-sob-demanda.contract.test.ts"
    ]
   }
  ],
@@ -76370,6 +76370,7 @@
     "docs/reconciliation/reaudit/2026-10-03/reports/modules/final_frontend_probes.cjs",
     "docs/reconciliation/reaudit/2026-10-03/reports/modules/offline_probes.cjs",
     "src/components/admin/__tests__/useAdminData.erros-auditoria.test.ts",
+    "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
     "src/components/monitoring/__tests__/useConnectionIncidents.test.ts",
     "src/components/monitoring/__tests__/useMonitoringData.buckets.test.ts",
     "src/components/talkx/__tests__/TalkXCampaignScheduled.calendario.test.tsx",
@@ -79613,7 +79614,7 @@
    {
     "file": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
     "name": "SIDEBAR_SECTIONS",
-    "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento'"
+    "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360'"
    },
    {
     "file": "src/components/inbox/conversation-list/ConversationReopenDialog.tsx",
@@ -91387,6 +91388,10 @@
    {
     "file": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
     "text": "2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais,"
+   },
+   {
+    "file": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
+    "text": "interações, canais e redes) entrou em 2026-11-17, pela mesma regra de"
    },
    {
     "file": "src/components/inbox/copilot/InsightCard.tsx",
@@ -127682,6 +127687,18 @@
     "body": "return !!mensagem && mensagem.type === 'text';"
    },
    {
+    "file": "src/components/inbox/contact-details/Contact360Helpers.tsx",
+    "name": "formatCurrency",
+    "params": "v: number | null",
+    "body": "v != null ? `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : null;"
+   },
+   {
+    "file": "src/components/inbox/contact-details/Contact360Helpers.tsx",
+    "name": "formatCurrency",
+    "params": "v: number | null",
+    "body": "v != null ? `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '—';"
+   },
+   {
     "file": "src/components/inbox/contact-details/ContactHeaderSection.tsx",
     "name": "engagementScore",
     "params": "(",
@@ -154244,6 +154261,22 @@
    {
     "file": "src/components/inbox/contact-details/__tests__/AIInsightsWidget.test.tsx",
     "name": "integração do CRM desligada não consulta nada"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+    "name": "Contact360 — data sem hora mostrada no dia gravado (SL-004)"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+    "name": "fundação gravada como yyyy-MM-dd aparece no dia gravado, não no anterior"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+    "name": "nascimento gravado como yyyy-MM-dd aparece no dia gravado, não no anterior"
+   },
+   {
+    "file": "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+    "name": "data gravada como meia-noite UTC (formato do banco) mantém o dia; instante com hora usa o dia local"
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx",
@@ -219336,6 +219369,30 @@
    {
     "file": "tests/contracts/crm-sentiment-boundary.contract.test.ts",
     "name": "os demais parâmetros seguem intactos e a identidade vem da linha da fila"
+   },
+   {
+    "file": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+    "name": "Visão 360 do CRM: seção ligada no painel do contato"
+   },
+   {
+    "file": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+    "name": "o painel é importado E renderizado (não basta o import)"
+   },
+   {
+    "file": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+    "name": "o painel fica dentro de uma SidebarSection com value="
+   },
+   {
+    "file": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+    "name": "crm360 é um valor conhecido do acordeão"
+   },
+   {
+    "file": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+    "name": "crm360 começa RECOLHIDA: sem isso toda conversa aberta consultaria o CRM externo"
+   },
+   {
+    "file": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+    "name": "o painel e o helper que ele usa existem de fato"
    },
    {
     "file": "tests/contracts/departments-admin-management.contract.test.ts",
@@ -297565,7 +297622,7 @@
   },
   "src/components/inbox/ContactDetails.tsx": {
    "path": "src/components/inbox/ContactDetails.tsx",
-   "lines": 154,
+   "lines": 166,
    "exports": [
     "function ContactDetails"
    ],
@@ -305324,6 +305381,37 @@
     "function CompactContactHeader"
    ]
   },
+  "src/components/inbox/contact-details/Contact360Helpers.tsx": {
+   "path": "src/components/inbox/contact-details/Contact360Helpers.tsx",
+   "lines": 318,
+   "exports": [
+    "function SectionTitle",
+    "function InfoRow",
+    "function RFMBadge",
+    "function CompanyCard",
+    "function CustomerProfile",
+    "function ContactDetailCard",
+    "function StakeholderCard",
+    "function InteractionsTimeline",
+    "function SocialLinks",
+    "function AddressLine",
+    "function ContactChannels",
+    "function BehaviorRadar"
+   ],
+   "doc": "ExternalContact360Panel — Helper sub-components Extracted from the main panel to reduce file size.",
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "v: number | null",
+     "body": "v != null ? `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : null;"
+    },
+    {
+     "name": "formatCurrency",
+     "params": "v: number | null",
+     "body": "v != null ? `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '—';"
+    }
+   ]
+  },
   "src/components/inbox/contact-details/ContactActionButtons.tsx": {
    "path": "src/components/inbox/contact-details/ContactActionButtons.tsx",
    "lines": 245,
@@ -305468,6 +305556,14 @@
    ],
    "doc": "EvolutionContactProfileSection — perfil do WhatsApp do contato (foto HD, recado, conta comercial, dispositivo e visto por último), lido de `evolution_contacts` na VPS da Evolution. Restaurado (2026-11-12) do componente que saiu como órfão na #1886. A edge `external-db-proxy` só libera a leitura para …"
   },
+  "src/components/inbox/contact-details/ExternalContact360Panel.tsx": {
+   "path": "src/components/inbox/contact-details/ExternalContact360Panel.tsx",
+   "lines": 98,
+   "exports": [
+    "const ExternalContact360Panel"
+   ],
+   "doc": "ExternalContact360Panel — 360° CRM view of a contact"
+  },
   "src/components/inbox/contact-details/LeadRiskScorePanel.tsx": {
    "path": "src/components/inbox/contact-details/LeadRiskScorePanel.tsx",
    "lines": 226,
@@ -305588,6 +305684,21 @@
     "sem ficha (ou falha do CRM, que o hook devolve como null) mostra vazio honesto",
     "ficha só com o que já aparece em outro lugar é vazio (não repete nem inventa)",
     "integração do CRM desligada não consulta nada"
+   ]
+  },
+  "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx": {
+   "path": "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+   "lines": 97,
+   "is_test": true,
+   "env": [
+    "TZ"
+   ],
+   "doc": "SL-004 (R3-04) — data de nascimento e data de fundação apareciam um dia antes. Os dois campos vêm de coluna `date` do CRM (`'1985-03-14'`), e o JS lê essa string como meia-noite **UTC**: `format(new Date('1985-03-14'), 'dd/MM/yyyy')` devolve `13/03/1985` em UTC-3. Fuso do aparelho forçado a São Paul …",
+   "tests": [
+    "Contact360 — data sem hora mostrada no dia gravado (SL-004)",
+    "fundação gravada como yyyy-MM-dd aparece no dia gravado, não no anterior",
+    "nascimento gravado como yyyy-MM-dd aparece no dia gravado, não no anterior",
+    "data gravada como meia-noite UTC (formato do banco) mantém o dia; instante com hora usa o dia local"
    ]
   },
   "src/components/inbox/contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx": {
@@ -306145,7 +306256,7 @@
   },
   "src/components/inbox/contact-details/sidebar/sidebarSections.ts": {
    "path": "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
-   "lines": 83,
+   "lines": 90,
    "exports": [
     "const SIDEBAR_SECTIONS",
     "type SidebarSectionValue",
@@ -306157,12 +306268,13 @@
    "enums": [
     {
      "name": "SIDEBAR_SECTIONS",
-     "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento'"
+     "values": "'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360'"
     }
    ],
    "rule_comments": [
     "apenas mais um valor conhecido: a chave de storage NÃO muda, então a",
-    "2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais,"
+    "2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais,",
+    "interações, canais e redes) entrou em 2026-11-17, pela mesma regra de"
    ],
    "calc_fns": [
     {
@@ -401406,6 +401518,22 @@
     "os demais parâmetros seguem intactos e a identidade vem da linha da fila"
    ]
   },
+  "tests/contracts/crm360-secao-ligada.contract.test.ts": {
+   "path": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+   "lines": 77,
+   "is_test": true,
+   "errors": [
+    "não achei export const ${nome} em sidebarSections.ts"
+   ],
+   "tests": [
+    "Visão 360 do CRM: seção ligada no painel do contato",
+    "o painel é importado E renderizado (não basta o import)",
+    "o painel fica dentro de uma SidebarSection com value=",
+    "crm360 é um valor conhecido do acordeão",
+    "crm360 começa RECOLHIDA: sem isso toda conversa aberta consultaria o CRM externo",
+    "o painel e o helper que ele usa existem de fato"
+   ]
+  },
   "tests/contracts/departments-admin-management.contract.test.ts": {
    "path": "tests/contracts/departments-admin-management.contract.test.ts",
    "lines": 93,
@@ -402777,10 +402905,24 @@
   }
  },
  "git": {
-  "sha": "aab809961ec4bc5f4b5c673b0015d68c6de367b5",
+  "sha": "cfd641281703533b895e4317c64c34fb0d74006c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "cfd6412",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)",
+    "files": [
+     "src/components/inbox/ContactDetails.tsx",
+     "src/components/inbox/contact-details/Contact360Helpers.tsx",
+     "src/components/inbox/contact-details/ExternalContact360Panel.tsx",
+     "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+     "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
+     "tests/contracts/crm360-secao-ligada.contract.test.ts"
+    ]
+   },
    {
     "sha": "aab8099",
     "date": "2026-11-17",
@@ -403317,16 +403459,6 @@
      "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
      "src/hooks/copilot/useRadarPanel.ts"
     ]
-   },
-   {
-    "sha": "748b571",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "A documentação dos workflows some com itens sem avisar — resgate do parser (#3220)",
-    "files": [
-     "scripts/ci/render-workflow-docs.mjs",
-     "scripts/ci/render-workflow-docs.multiline.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -403349,6 +403481,30 @@
    [
     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
     2
+   ],
+   [
+    "src/components/inbox/ContactDetails.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/Contact360Helpers.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/ExternalContact360Panel.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/contact-details/sidebar/sidebarSections.ts",
+    1
+   ],
+   [
+    "tests/contracts/crm360-secao-ligada.contract.test.ts",
+    1
    ],
    [
     "src/components/inbox/ImagePreview.tsx",
@@ -403384,30 +403540,6 @@
    ],
    [
     "scripts/db-audit/compose-confirm-hash.mjs",
-    1
-   ],
-   [
-    "scripts/db-audit/proof-sha.mjs",
-    1
-   ],
-   [
-    "scripts/ci/fila-merge.mjs",
-    1
-   ],
-   [
-    "scripts/ci/fila-merge.unit.mjs",
-    1
-   ],
-   [
-    ".github/workflows/branch-hygiene-audit.yml",
-    1
-   ],
-   [
-    "scripts/ci/actions-kpi.mjs",
-    1
-   ],
-   [
-    "scripts/ci/actions-kpi.unit.mjs",
     1
    ]
   ]

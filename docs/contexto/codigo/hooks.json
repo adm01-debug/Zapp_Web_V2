@@ -6798,10 +6798,11 @@
     "useCRMIntegrationEnabled"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
+    "src/components/inbox/contact-details/ExternalContact360Panel.tsx",
     "src/hooks/crm/index.ts"
    ],
    "coberto_por_testes": 0

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2361,
- "arestas": 8176,
+ "nos": 2363,
+ "arestas": 8186,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 477
+   "importado_por": 478
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 226
+   "importado_por": 228
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 81
+   "importado_por": 82
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -117,11 +117,11 @@
    "importado_por": 47
   },
   {
-   "arquivo": "src/hooks/integrations/useGmail.ts",
-   "importado_por": 45
+   "arquivo": "src/lib/localDay.ts",
+   "importado_por": 46
   },
   {
-   "arquivo": "src/lib/localDay.ts",
+   "arquivo": "src/hooks/integrations/useGmail.ts",
    "importado_por": 45
   },
   {

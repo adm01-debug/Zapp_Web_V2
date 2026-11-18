@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aab809961ec4bc5f4b5c673b0015d68c6de367b5",
+  "commit": "cfd641281703533b895e4317c64c34fb0d74006c",
   "branch": "main",
-  "data_commit": "2026-11-18T01:26:56Z",
+  "data_commit": "2026-11-18T01:35:42Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfd6412",
+    "data": "2026-11-18",
+    "assunto": "Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)"
+   },
    {
     "sha": "aab8099",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "c55e98c",
     "data": "2026-11-17",
     "assunto": "fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)"
-   },
-   {
-    "sha": "e06ab35",
-    "data": "2026-11-17",
-    "assunto": "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)"
    }
   ],
-  "arquivos_mudados_7d": 3204,
+  "arquivos_mudados_7d": 3208,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 712
+    "mudancas": 717
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11030,
-  "arquivos_codigo": 5036,
-  "linhas_codigo": 931789,
+  "arquivos_total": 11034,
+  "arquivos_codigo": 5040,
+  "linhas_codigo": 932398,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 920,
+  "componentes": 922,
   "hooks": 504,
   "edge_functions": 92,
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2766,
+  "testes": 2768,
   "workflows": 21,
   "scripts": 449,
   "docs_md": 2078
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2275,
-   "linhas": 386968
+   "arquivos": 2278,
+   "linhas": 387500
   },
   "src/config": {
    "arquivos": 3,
@@ -791,8 +791,8 @@
    "linhas": 441
   },
   "tests/contracts": {
-   "arquivos": 96,
-   "linhas": 21172
+   "arquivos": 97,
+   "linhas": 21249
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -1390,6 +1390,7 @@
    "HighContrastProvider",
    "InboxEmptyState",
    "InfoBanner",
+   "InfoRow",
    "InsightCard",
    "InternalNotesPanel",
    "LiveRegion",

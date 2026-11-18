@@ -7,7 +7,7 @@
    "src/pages (18)"
   ],
   "componentes": [
-   "src/components (886)",
+   "src/components (888)",
    "src/pages (26)",
    "src/features (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2063)",
+   "co-localizado (__tests__) (2064)",
    "outro (245)",
    "co-localizado (*.test) (195)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 71,
  "extensao_componentes": [
-  ".tsx (920)"
+  ".tsx (922)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)",
    "Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)",
    "Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)",
    "Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)",
-   "A documentação de CI lia um kpi.json que ninguém gerava — agora alguém gera (#3237)",
-   "O atendente passa a corrigir a memória da conversa, não só ler (#3242)"
+   "A documentação de CI lia um kpi.json que ninguém gerava — agora alguém gera (#3237)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

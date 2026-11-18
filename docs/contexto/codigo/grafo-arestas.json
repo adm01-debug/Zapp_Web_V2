@@ -2916,6 +2916,7 @@
    "src/components/inbox/contact-details/ContactIntelligencePanel.tsx",
    "src/components/inbox/contact-details/ConversationMemorySection.tsx",
    "src/components/inbox/contact-details/EditContactDialog.tsx",
+   "src/components/inbox/contact-details/ExternalContact360Panel.tsx",
    "src/components/inbox/contact-details/editContactShape.ts",
    "src/components/inbox/contact-details/sidebar/ContactSidebarSections.tsx",
    "src/components/inbox/contact-details/sidebar/SidebarSection.tsx",
@@ -4012,6 +4013,12 @@
    "src/components/ui/avatar.tsx",
    "src/lib/formatters.ts"
   ],
+  "src/components/inbox/contact-details/Contact360Helpers.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/lib/localDay.ts",
+   "src/lib/utils.ts",
+   "src/types/contact360.ts"
+  ],
   "src/components/inbox/contact-details/ContactActionButtons.tsx": [
    "src/components/inbox/RealtimeCollaboration.tsx",
    "src/components/ui/dropdown-menu.tsx",
@@ -4087,6 +4094,13 @@
    "src/hooks/integrations/useEvolutionContactProfile.ts",
    "src/hooks/system/useUserRole.ts",
    "src/lib/formatters.ts"
+  ],
+  "src/components/inbox/contact-details/ExternalContact360Panel.tsx": [
+   "src/components/inbox/contact-details/Contact360Helpers.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/crm/useExternalContact360.ts",
+   "src/types/contact360.ts"
   ],
   "src/components/inbox/contact-details/LeadRiskScorePanel.tsx": [
    "src/components/ui/button.tsx",

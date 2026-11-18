@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 920,
+ "total": 922,
  "orfaos": 50,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -68,6 +68,10 @@
   "InfoBanner": [
    "src/components/cognitive/FeatureSpotlight.tsx",
    "src/components/cognitive/ProgressiveDisclosure.tsx"
+  ],
+  "InfoRow": [
+   "src/components/inbox/contact-details/Contact360Helpers.tsx",
+   "src/components/team-chat/TeamMemberProfileHeader.tsx"
   ],
   "InsightCard": [
    "src/components/inbox/copilot/InsightCard.tsx",
@@ -5830,6 +5834,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/inbox/contact-details/Contact360Helpers.tsx",
+   "exports": [
+    "AddressLine",
+    "BehaviorRadar",
+    "CompanyCard",
+    "ContactChannels",
+    "ContactDetailCard",
+    "CustomerProfile",
+    "InfoRow",
+    "InteractionsTimeline",
+    "RFMBadge",
+    "SectionTitle",
+    "SocialLinks",
+    "StakeholderCard"
+   ],
+   "export_default": null,
+   "linhas": 318,
+   "dominio": "components/inbox",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/inbox/contact-details/ContactActionButtons.tsx",
    "exports": [
     "ContactActionButtons"
@@ -5961,6 +5990,22 @@
    "hooks_locais": [
     "useEvolutionContactProfile",
     "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/inbox/contact-details/ExternalContact360Panel.tsx",
+   "exports": [
+    "ExternalContact360Panel"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "dominio": "components/inbox",
+   "hooks_locais": [
+    "useExternalContact360"
    ],
    "tabelas": [],
    "edges": [],
@@ -6176,7 +6221,7 @@
     "ContactDetails"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 166,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactEnrichedData",
@@ -13334,7 +13379,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 224,
+   "usado_por": 226,
    "orfao": false
   },
   {
@@ -14222,7 +14267,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "orfao": false
   },
   {

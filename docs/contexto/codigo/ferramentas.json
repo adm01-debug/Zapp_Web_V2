@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4421)",
+   "TypeScript (4425)",
    "Markdown (2078)",
    "JSON (1915)",
    "SQL (1370)",
@@ -1940,6 +1940,10 @@
     "arquivos": 3
    },
    {
+    "host": "www.google.com",
+    "arquivos": 3
+   },
+   {
     "host": "a.com",
     "arquivos": 2
    },
@@ -2057,10 +2061,6 @@
    },
    {
     "host": "va.vercel-scripts.com",
-    "arquivos": 2
-   },
-   {
-    "host": "www.google.com",
     "arquivos": 2
    },
    {

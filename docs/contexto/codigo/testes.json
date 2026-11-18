@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2766,
+ "total": 2768,
  "por_tipo": {
-  "contrato": 115,
+  "contrato": 116,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2472
+  "unit": 2473
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2063
+   "arquivos": 2064
   },
   {
    "padrao": "outro",
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 96
+   "arquivos": 97
   },
   {
    "padrao": "e2e/",
@@ -8869,6 +8869,16 @@
    "linhas": 87,
    "testa": [],
    "casos": 10
+  },
+  {
+   "arquivo": "src/components/inbox/contact-details/__tests__/Contact360Helpers.fuso.test.tsx",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/components/inbox/contact-details/Contact360Helpers.tsx",
+    "src/types/contact360.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx",
@@ -24725,6 +24735,13 @@
    "casos": 14
   },
   {
+   "arquivo": "tests/contracts/crm360-secao-ligada.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 77,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/contracts/departments-admin-management.contract.test.ts",
    "tipo": "contrato",
    "linhas": 93,
@@ -25688,6 +25705,7 @@
   "src/components/inbox/collaboration/ViewersIndicator.tsx": 3,
   "src/components/inbox/contact-details/AIInsightsWidget.tsx": 1,
   "src/components/inbox/contact-details/CompactContactHeader.tsx": 1,
+  "src/components/inbox/contact-details/Contact360Helpers.tsx": 1,
   "src/components/inbox/contact-details/ContactActionButtons.tsx": 3,
   "src/components/inbox/contact-details/ContactDeliveryPanel.tsx": 1,
   "src/components/inbox/contact-details/ContactFirstResponseSLA.tsx": 1,
@@ -26696,6 +26714,7 @@
   "src/services/role.service.ts": 1,
   "src/types/chat.ts": 74,
   "src/types/contact.ts": 1,
+  "src/types/contact360.ts": 1,
   "src/types/contactSearch.ts": 3,
   "src/types/contactSidebar.ts": 5,
   "src/types/emailContactContext.ts": 1,
