@@ -61,14 +61,15 @@
   {
    "arquivo": "scripts/ci/actions-kpi.mjs",
    "descricao": "E79: KPI de uso do GitHub Actions, para o branch-hygiene-audit semanal. Medido antes de escrever (03/10/2026): a API devolve `run_started_at` e",
-   "linhas": 246,
+   "linhas": 323,
    "env": [
     "GH_TOKEN",
     "GITHUB_API_URL",
     "GITHUB_REPOSITORY",
     "GITHUB_STEP_SUMMARY",
     "GITHUB_TOKEN",
-    "JANELA_DIAS"
+    "JANELA_DIAS",
+    "KPI_JSON_PATH"
    ],
    "npm_scripts": [],
    "workflows": [
@@ -417,6 +418,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [
+    "branch-hygiene-audit.yml",
     "ci.yml"
    ],
    "orfao": false

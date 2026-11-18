@@ -146,7 +146,8 @@
    ],
    "branches": [],
    "jobs": [
-    "audit"
+    "audit",
+    "publicar-kpi"
    ],
    "permissoes": [
     "contents: read",
@@ -156,12 +157,17 @@
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/branch-podaveis.mjs",
     "scripts/ci/bump-toolchain.mjs",
+    "scripts/ci/render-workflow-docs.mjs",
     "scripts/ci/sla-code-scanning.mjs"
    ],
    "npm_scripts": [],
    "secrets": [],
    "actions": [
-    "actions/checkout"
+    "actions/checkout",
+    "actions/download-artifact",
+    "actions/github-script",
+    "actions/upload-artifact",
+    "peter-evans/create-pull-request"
    ]
   },
   {

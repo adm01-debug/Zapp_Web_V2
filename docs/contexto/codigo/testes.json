@@ -643,12 +643,12 @@
   {
    "arquivo": "scripts/ci/actions-kpi.unit.mjs",
    "tipo": "unit",
-   "linhas": 195,
+   "linhas": 241,
    "testa": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/workflow-test-support.mjs"
    ],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "scripts/ci/ai-context-generator.unit.mjs",

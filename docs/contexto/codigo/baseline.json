@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53cb60067cc86cac428ad1f84c4a91bbba13d161",
+  "commit": "97ef722f11cd173613b9c63ca8e21cd55b83dfcd",
   "branch": "main",
-  "data_commit": "2026-11-18T00:44:59Z",
+  "data_commit": "2026-11-18T00:57:40Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "97ef722",
+    "data": "2026-11-18",
+    "assunto": "A documentação de CI lia um kpi.json que ninguém gerava — agora alguém gera (#3237)"
+   },
    {
     "sha": "53cb600",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "c384cce",
     "data": "2026-11-17",
     "assunto": "Corrige regressão de lint que eu introduzi no histórico do RADAR (#3223)"
-   },
-   {
-    "sha": "3fd5a46",
-    "data": "2026-11-17",
-    "assunto": "O painel RADAR passa a mostrar o que a IA já disse antes na mesma conversa (#3222)"
    }
   ],
-  "arquivos_mudados_7d": 3191,
+  "arquivos_mudados_7d": 3194,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -222,27 +222,27 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 8
    },
    {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 11019,
   "arquivos_codigo": 5026,
-  "linhas_codigo": 930558,
+  "linhas_codigo": 930681,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -612,7 +612,7 @@
   },
   "scripts/ci": {
    "arquivos": 224,
-   "linhas": 49152
+   "linhas": 49275
   },
   "scripts/db-audit": {
    "arquivos": 91,
@@ -911,7 +911,7 @@
  ],
  "qualidade": {
   "any": 390,
-  "console_log": 429,
+  "console_log": 430,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
