@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4425)",
-   "Markdown (2078)",
-   "JSON (1915)",
-   "SQL (1370)",
-   "JavaScript (494)",
-   "Shell (247)",
+   "TypeScript (4431)",
+   "Markdown (2615)",
+   "JSON (1929)",
+   "SQL (1389)",
+   "JavaScript (516)",
+   "Shell (250)",
    "Python (125)",
-   "YAML (29)"
+   "YAML (38)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -1361,11 +1361,11 @@
    "arquivos_md": 10
   },
   {
-   "pasta": "docs/ci",
-   "arquivos_md": 8
+   "pasta": "docs/copiloto",
+   "arquivos_md": 9
   },
   {
-   "pasta": "docs/copiloto",
+   "pasta": "docs/ci",
    "arquivos_md": 8
   },
   {
@@ -2746,7 +2746,7 @@
    },
    {
     "papel": "user",
-    "ocorrencias": 36
+    "ocorrencias": 37
    },
    {
     "papel": "dialog",
@@ -2841,6 +2841,10 @@
     "ocorrencias": 5
    },
    {
+    "papel": "complementary",
+    "ocorrencias": 4
+   },
+   {
     "papel": "menu",
     "ocorrencias": 4
    },
@@ -2858,10 +2862,6 @@
    },
    {
     "papel": "cliente",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "complementary",
     "ocorrencias": 3
    },
    {

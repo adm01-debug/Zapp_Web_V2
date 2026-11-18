@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cfd6412817` · branch `main` · 2026-11-18 01:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9c2917312` · branch `main` · 2026-11-18 02:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -123,6 +123,15 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 
 | Tabela | Política | Comando | Roles | Modo | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
+| `copilot_presence` | copilot_presence_own | ALL | authenticated | permissive | `profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())` | `profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()) AND session_id IN ( SELECT id FROM public.copilot_sessions WHERE profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()) ) AND expires_at <= now() + interval '5 minutes'` |
+| `copilot_presence` | copilot_presence_service | ALL | service_role | permissive | `true` | `true` |
+| `copilot_sessions` | copilot_sessions_own | ALL | authenticated | permissive | `profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )` |  |
+| `copilot_sessions` | copilot_sessions_service | ALL | service_role | permissive | `true` | `true` |
+| `copilot_insights` | copilot_insights_own | SELECT | authenticated | permissive | `session_id IN ( SELECT id FROM public.copilot_sessions WHERE profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()) )` |  |
+| `copilot_insights` | copilot_insights_service | ALL | service_role | permissive | `true` | `true` |
+| `copilot_insight_feedback` | copilot_insight_feedback_own | ALL | authenticated | permissive | `profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )` | `profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()) AND session_id IN ( SELECT id FROM public.copilot_sessions WHERE profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid()) ) AND ( insight_id IS NULL OR insight_id IN ( SELECT id FROM public.copilot_insights WH …` |
+| `copilot_insight_feedback` | copilot_insight_feedback_service | ALL | service_role | permissive | `true` | `true` |
+| `copilot_retention_aggregates` | copilot_retention_aggregates_service | ALL | service_role | permissive | `true` | `true` |
 | `client_wallet_rules` | Authenticated users can view wallet rules | SELECT | authenticated | permissive | `true` |  |
 | `calls` | Users can update their calls | UPDATE | authenticated | permissive | `agent_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())` |  |
 | `whatsapp_groups` | Authenticated users can view groups | SELECT | public | permissive | `true` |  |
@@ -414,21 +423,67 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `email_attachments` | service_role inserts email attachments | INSERT | service_role | permissive |  | `true` |
 | `permissions` | Admins can manage permissions | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
 | `role_permissions` | Admins can manage role permissions | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
-| `permissions` | Admin supervisor can view permissions | SELECT | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` |  |
-| `role_permissions` | Admin supervisor can view role permissions | SELECT | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` |  |
-| `conversation_sla` | conversation_sla_select_policy | SELECT | authenticated | permissive | `is_admin_or_supervisor(auth.uid()) OR contact_id IN ( SELECT c.id FROM public.contacts c WHERE c.assigned_to IN (SELECT get_visible_agent_ids(auth.uid())) )` |  |
-| `blocked_ips` | Admins can insert blocked IPs | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
-| `blocked_ips` | Admins can update blocked IPs | UPDATE | authenticated | permissive | `is_admin(auth.uid())` |  |
-| `blocked_ips` | Admins can delete blocked IPs | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
-| `blocked_countries` | Admins can insert blocked countries | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
-| `blocked_countries` | Admins can delete blocked countries | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
-| `allowed_countries` | Admins can insert allowed countries | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
-| … +274 linhas — lista completa em `context.json` | | | | | | |
+| … +283 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
 | Tabela | Coluna | Regra |
 |---|---|---|
+| `copilot_presence` | `session_id` | obrigatório; FK → copilot_sessions.id ON DELETE CASCADE |
+| `copilot_presence` | `profile_id` | obrigatório; FK → profiles.id |
+| `copilot_presence` | `expires_at` | default now() |
+| `copilot_presence` | `(tabela)` | PRIMARY KEY (session_id, profile_id) |
+| `copilot_sessions` | `id` | PK; default gen_random_uuid() |
+| `copilot_sessions` | `conversation_id` | obrigatório |
+| `copilot_sessions` | `contact_id` | obrigatório |
+| `copilot_sessions` | `profile_id` | obrigatório; FK → users.id |
+| `copilot_sessions` | `brinde_meter` | default 0; CHECK brinde_meter >= 0 AND brinde_meter <= 6 |
+| `copilot_sessions` | `sale_stage` | default 'novo_contato'; CHECK sale_stage IN ( 'novo_contato','qualificando','apresentando','negociando', 'fechando','pos_venda','perdido' ) |
+| `copilot_sessions` | `temperature` | default 0; CHECK temperature >= 0 AND temperature <= 100 |
+| `copilot_sessions` | `state_version` | default 1 |
+| `copilot_sessions` | `started_at` | default now() |
+| `copilot_sessions` | `created_at` | default now() |
+| `copilot_sessions` | `updated_at` | default now() |
+| `copilot_sessions` | `brinde_evidence` | default '{"B":null |
+| `copilot_sessions` | `comm_style` | default '{}' |
+| `copilot_sessions` | `decision_role` | CHECK decision_role IN ('buyer','user','approver','intermediary','unknown') |
+| `copilot_sessions` | `stakeholders` | default '[]' |
+| `copilot_sessions` | `brinde_state` | default '{}'::jsonb |
+| `copilot_sessions` | `(tabela)` | UNIQUE (conversation_id) |
+| `copilot_insights` | `id` | PK; default gen_random_uuid() |
+| `copilot_insights` | `session_id` | obrigatório; FK → copilot_sessions.id ON DELETE CASCADE |
+| `copilot_insights` | `profile_id` | obrigatório; FK → users.id |
+| `copilot_insights` | `insight_type` | obrigatório; CHECK insight_type IN ( 'suggestion','alert','next_action','objection','brinde_field', 'temperature_change','stage_change','attachment','follow_up','other' ) |
+| `copilot_insights` | `content` | obrigatório |
+| `copilot_insights` | `source` | default 'local'; CHECK source IN ('local','edge','cache') |
+| `copilot_insights` | `state_version` | default 1 |
+| `copilot_insights` | `created_at` | default now() |
+| `copilot_insights` | `tier` | default 1; CHECK tier IN (1, 2) |
+| `messages` | `id` | PK; default gen_random_uuid() |
+| `messages` | `contact_id` | FK → contacts.id ON DELETE CASCADE |
+| `messages` | `content` | obrigatório |
+| `messages` | `created_at` | obrigatório |
+| `messages` | `delivery_attempt_count` | obrigatório |
+| `messages` | `is_edited` | obrigatório |
+| `messages` | `message_type` | obrigatório |
+| `messages` | `sender` | obrigatório |
+| `messages` | `updated_at` | obrigatório |
+| `copilot_insight_feedback` | `id` | PK; default gen_random_uuid() |
+| `copilot_insight_feedback` | `insight_id` | FK → copilot_insights.id ON DELETE SET NULL |
+| `copilot_insight_feedback` | `session_id` | obrigatório; FK → copilot_sessions.id ON DELETE CASCADE |
+| `copilot_insight_feedback` | `profile_id` | obrigatório; FK → profiles.id |
+| `copilot_insight_feedback` | `action` | obrigatório; CHECK action IN ('used_as_is','edited_and_used','discarded','marked_wrong') |
+| `copilot_insight_feedback` | `created_at` | default now() |
+| `copilot_retention_aggregates` | `id` | PK; default gen_random_uuid() |
+| `copilot_retention_aggregates` | `profile_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `copilot_retention_aggregates` | `agg_date` | obrigatório |
+| `copilot_retention_aggregates` | `sessions_opened` | default 0 |
+| `copilot_retention_aggregates` | `ticks_processed` | default 0 |
+| `copilot_retention_aggregates` | `insights_gen` | default 0 |
+| `copilot_retention_aggregates` | `brinde_complete` | default 0 |
+| `copilot_retention_aggregates` | `created_at` | default now() |
+| `copilot_retention_aggregates` | `updated_at` | default now() |
+| `copilot_retention_aggregates` | `(tabela)` | UNIQUE (profile_id, agg_date) |
 | `ai_conversation_tags` | `id` | PK; default gen_random_uuid() |
 | `ai_conversation_tags` | `contact_id` | obrigatório; FK → contacts.id |
 | `ai_conversation_tags` | `created_at` | default now() |
@@ -576,15 +631,6 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `message_reactions` | `created_at` | obrigatório |
 | `message_reactions` | `emoji` | obrigatório |
 | `message_reactions` | `message_id` | obrigatório |
-| `messages` | `id` | PK; default gen_random_uuid() |
-| `messages` | `contact_id` | FK → contacts.id ON DELETE CASCADE |
-| `messages` | `content` | obrigatório |
-| `messages` | `created_at` | obrigatório |
-| `messages` | `delivery_attempt_count` | obrigatório |
-| `messages` | `is_edited` | obrigatório |
-| `messages` | `message_type` | obrigatório |
-| `messages` | `sender` | obrigatório |
-| `messages` | `updated_at` | obrigatório |
 | `meta_capi_events` | `id` | PK; default gen_random_uuid() |
 | `meta_capi_events` | `event_name` | obrigatório |
 | `meta_capi_events` | `event_time` | default now() |
@@ -683,58 +729,14 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `contacts` | `name` | obrigatório |
 | `contacts` | `phone` | obrigatório |
 | `contacts` | `updated_at` | obrigatório |
-| `email_labels` | `id` | PK; default gen_random_uuid() |
-| `email_labels` | `gmail_account_id` | obrigatório; FK → gmail_accounts.id ON DELETE CASCADE |
-| `email_labels` | `gmail_label_id` | obrigatório |
-| `email_labels` | `name` | obrigatório |
-| `email_labels` | `label_type` | default 'user' |
-| `email_labels` | `message_count` | default 0 |
-| `email_labels` | `unread_count` | default 0 |
-| `email_labels` | `created_at` | default now() |
-| `email_labels` | `(tabela)` | UNIQUE(gmail_account_id, gmail_label_id) |
-| `email_messages` | `id` | PK; default gen_random_uuid() |
-| `email_messages` | `thread_id` | obrigatório; FK → email_threads.id ON DELETE CASCADE |
-| `email_messages` | `gmail_message_id` | obrigatório |
-| `email_messages` | `gmail_account_id` | obrigatório; FK → gmail_accounts.id ON DELETE CASCADE |
-| `email_messages` | `from_address` | default '' |
-| `email_messages` | `to_addresses` | default '{}' |
-| `email_messages` | `cc_addresses` | default '{}' |
-| `email_messages` | `bcc_addresses` | default '{}' |
-| `email_messages` | `subject` | default '' |
-| `email_messages` | `body_text` | default '' |
-| `email_messages` | `body_html` | default '' |
-| `email_messages` | `snippet` | default '' |
-| `email_messages` | `label_ids` | default '{}' |
-| `email_messages` | `is_read` | default false |
-| `email_messages` | `is_starred` | default false |
-| `email_messages` | `has_attachments` | default false |
-| `email_messages` | `internal_date` | default now() |
-| `email_messages` | `direction` | default 'inbound' |
-| `email_messages` | `created_at` | default now() |
-| `email_messages` | `(tabela)` | UNIQUE(gmail_account_id, gmail_message_id) |
-| `email_messages` | `(tabela)` | constraint email_messages_from_format CHECK ( from_address ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' ) |
-| `email_messages` | `(tabela)` | constraint email_messages_direction_check CHECK ( direction IN ('inbound', 'outbound') ) |
-| `entity_versions` | `id` | PK; default gen_random_uuid() |
-| `entity_versions` | `entity_type` | obrigatório |
-| `entity_versions` | `entity_id` | obrigatório |
-| `entity_versions` | `version_number` | obrigatório |
-| `entity_versions` | `data` | default '{}'::jsonb |
-| `entity_versions` | `created_at` | default now() |
-| `entity_versions` | `(tabela)` | UNIQUE(entity_type, entity_id, version_number) |
-| `gmail_accounts` | `id` | PK; default gen_random_uuid() |
-| `gmail_accounts` | `created_at` | obrigatório |
-| `gmail_accounts` | `email_address` | obrigatório |
-| `gmail_accounts` | `error_count` | obrigatório |
-| `gmail_accounts` | `is_active` | obrigatório |
-| `gmail_accounts` | `sync_status` | obrigatório |
-| `gmail_accounts` | `updated_at` | obrigatório |
-| `saved_filters` | `id` | PK; default gen_random_uuid() |
-| … +1378 linhas — lista completa em `context.json` | | |
+| … +1388 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
 | Trigger | Quando | Tabela | Executa | Condição |
 |---|---|---|---|---|
+| trg_touch_copilot_sessions | BEFORE UPDATE | `copilot_sessions` | `touch_copilot_sessions_updated_at` |  |
+| copilot_insight_feedback_retention_guard | BEFORE INSERT OR UPDATE | `copilot_insight_feedback` | `guard_copilot_insight_feedback_retained_at` |  |
 | on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | on_auth_user_created_role | AFTER INSERT | `auth.users` | `handle_new_user_role` |  |
 | on_contact_created_auto_assign | BEFORE INSERT | `contacts` | `auto_assign_contact` |  |
@@ -1209,6 +1211,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
+| `copilot_sessions` | `sale_stage` | `apresentando`, `fechando`, `negociando`, `novo_contato`, `perdido`, `pos_venda`, `qualificando` | `novo_contato` |
+| `copilot_sessions` | `state_version` | **livre (sem enum/CHECK)** | `1` |
+| `copilot_sessions` | `brinde_state` | **livre (sem enum/CHECK)** |  |
+| `copilot_insights` | `state_version` | **livre (sem enum/CHECK)** | `1` |
+| `messages` | `status` | **livre (sem enum/CHECK)** |  |
+| `messages` | `transcription_status` | **livre (sem enum/CHECK)** |  |
 | `calls` | `status` | `answered`, `busy`, `cancelled`, `declined`, `ended`, `failed`, `missed`, `ringing` | `ringing` |
 | `calls` | `recording_status` | `available`, `failed`, `none`, `pending` |  |
 | `campaign_contacts` | `status` | `delivered`, `failed`, `pending`, `read`, `sent` | `pending` |
@@ -1219,8 +1227,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `email_threads` | `status` | **livre (sem enum/CHECK)** | `open` |
 | `followup_executions` | `current_step` | **livre (sem enum/CHECK)** | `0` |
 | `followup_executions` | `status` | **livre (sem enum/CHECK)** | `pending` |
-| `messages` | `status` | **livre (sem enum/CHECK)** |  |
-| `messages` | `transcription_status` | **livre (sem enum/CHECK)** |  |
 | `sales_deals` | `status` | **livre (sem enum/CHECK)** | `open` |
 | `scheduled_messages` | `status` | **livre (sem enum/CHECK)** |  |
 | `talkx_recipients` | `status` | **livre (sem enum/CHECK)** | `pending` |
@@ -1273,10 +1279,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `message_attempts` | `provider_status` | **livre (sem enum/CHECK)** |  |
 | `message_reports` | `status` | `dismissed`, `open`, `resolved` | `open` |
 | `qr_attempts` | `status` | `connected`, `error`, `expired`, `pending` |  |
-| `copilot_sessions` | `sale_stage` | `apresentando`, `fechando`, `negociando`, `novo_contato`, `perdido`, `pos_venda`, `qualificando` | `novo_contato` |
-| `copilot_sessions` | `state_version` | **livre (sem enum/CHECK)** | `1` |
-| `copilot_sessions` | `brinde_state` | **livre (sem enum/CHECK)** |  |
-| `copilot_insights` | `state_version` | **livre (sem enum/CHECK)** | `1` |
 | `copilot_objection_catalog` | `status` | **livre (sem enum/CHECK)** | `pending_review` |
 | `_zapp_mig133_log` | `status` | **livre (sem enum/CHECK)** |  |
 
@@ -1466,7 +1468,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `hydrate` | compara, escreve | `src/hooks/tasks/useTasksFilters.ts` |
 | `type` | `idle` | compara, escreve | `src/hooks/ui/useLoadingState.ts` |
 | `type` | `image` | compara, escreve | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/LinkPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>… +12 |
-| `type` | `image_url` | compara, escreve | `supabase/functions/_shared/ai-generate.ts`<br>`supabase/functions/_shared/ai-image-input.ts`<br>`supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/classify-emoji/index.ts`<br>`supabase/functions/classify-sticker/index.ts` |
+| `type` | `image_url` | compara, escreve | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/_shared/ai-generate.ts`<br>`supabase/functions/_shared/ai-image-input.ts`<br>`supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/classify-emoji/index.ts`<br>… +1 |
 | `type` | `implicit` | escreve | `src/hooks/copilot/usePurchaseSignals.ts` |
 | `type` | `incoming_call` | compara, escreve | `src/hooks/communication/useIncomingCallListener.ts`<br>`supabase/functions/_shared/notification-events.ts` |
 | `type` | `info` | escreve | `src/hooks/system/useNotifications.ts` |
@@ -1568,7 +1570,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `task` | escreve | `src/lib/journey/mappers.ts` |
 | `type` | `team_chat` | compara, escreve | `src/hooks/chat/useTeamChatNotifications.ts` |
 | `type` | `template` | escreve | `src/hooks/integrations/useTalkXInsights.ts` |
-| `type` | `text` | compara, escreve | `src/components/catalog/sendTemplatePayload.ts`<br>`src/components/inbox/AdvancedMessageMenu.tsx`<br>`src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/MessageContextActions.tsx`<br>… +14 |
+| `type` | `text` | compara, escreve | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts`<br>`src/components/catalog/sendTemplatePayload.ts`<br>`src/components/inbox/AdvancedMessageMenu.tsx`<br>`src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>… +15 |
 | `type` | `time_inactive` | escreve | `src/components/automations/automationConstants.ts` |
 | `type` | `timing` | escreve | `src/hooks/integrations/useTalkXInsights.ts` |
 | `type` | `toggleAlarm` | compara, escreve | `src/hooks/tasks/useTasksFilters.ts` |
@@ -1598,28 +1600,28 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `phase` | `listening` | compara | `src/components/voice/AudioFrequencyVisualizer.tsx`<br>`src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/usePhaseColors.ts` |
 | `phase` | `processing` | compara | `src/components/voice/AudioFrequencyVisualizer.tsx`<br>`src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/VoiceTranscriptArea.tsx`<br>`src/components/voice/usePhaseColors.ts` |
 | `phase` | `speaking` | compara | `src/components/voice/AudioFrequencyVisualizer.tsx`<br>`src/components/voice/VoiceOrb.tsx`<br>`src/components/voice/VoiceSearchOverlay.tsx`<br>`src/components/voice/usePhaseColors.ts` |
-| `consent_status` | `opt_in` | escreve | `src/adapters/evolutionAdapter.ts` |
-| `conversation_status` | `archived` | compara, escreve | `src/components/inbox/ContactDetails.tsx`<br>`src/components/inbox/VirtualizedRealtimeList.tsx`<br>`src/components/inbox/conversation-list/StatusChips.tsx`<br>`src/hooks/inbox/chipCounts.ts`<br>`src/hooks/inbox/conversationArchive.ts` |
-| `conversation_status` | `open` | compara, escreve, filtra | `src/adapters/evolutionAdapter.ts`<br>`src/components/omnichannel/OmnichannelInbox.tsx`<br>`src/features/talk-me/useTalkMeQueue.ts`<br>`src/hooks/analytics/useDashboardData.ts`<br>`src/hooks/business/useQueueAnalytics.ts`<br>… +3 |
-| `conversation_status` | `resolved` | compara, filtra | `src/components/inbox/CloseConversationDialog.tsx`<br>`src/components/inbox/VirtualizedRealtimeList.tsx`<br>`src/hooks/analytics/useGoalNotifications.ts`<br>`src/hooks/analytics/useGoalsDashboard.ts`<br>`src/hooks/business/useQueueAnalytics.ts`<br>… +2 |
-| `conversation_status` | `waiting` | compara, filtra | `src/features/talk-me/useTalkMeQueue.ts`<br>`src/hooks/agents/useAgentPendingCounts.ts`<br>`src/hooks/inbox/chipCounts.ts` |
-| `status` | `403` | compara | `src/lib/rlsError.ts` |
-| `status` | `CHANNEL_ERROR` | compara | `src/hooks/communication/useAudioMemes.ts`<br>`src/hooks/realtime/useSupabaseRealtime.ts`<br>`src/hooks/team-chat/useTeamConversations.ts`<br>`src/hooks/team-chat/useTeamMessageReactions.ts`<br>`src/hooks/team-chat/useTeamMessages.ts`<br>… +1 |
-| `status` | `CLOSED` | compara | `src/hooks/realtime/useSupabaseRealtime.ts` |
-| `status` | `SUBSCRIBED` | compara | `src/components/inbox/collaboration/ViewersIndicator.tsx`<br>`src/hooks/analytics/useRealtimeDashboard.ts`<br>`src/hooks/chat/useTypingPresence.ts`<br>`src/hooks/communication/useAudioMemes.ts`<br>`src/hooks/gamification/useAgentCelebrations.ts`<br>… +6 |
-| `status` | `TIMED_OUT` | compara | `src/hooks/communication/useAudioMemes.ts`<br>`src/hooks/realtime/useSupabaseRealtime.ts`<br>`src/hooks/team-chat/useTeamConversations.ts`<br>`src/hooks/team-chat/useTeamMessageReactions.ts`<br>`src/hooks/team-chat/useTeamMessages.ts`<br>… +1 |
-| `status` | `action` | escreve | `src/components/security/SecuritySettingsPanel.tsx` |
-| `status` | `active` | compara, escreve | `src/components/calls/CallDialog.tsx`<br>`src/components/calls/NewCallPanel.tsx`<br>`src/components/payments/PaymentLinksView.tsx`<br>`src/components/talkx/TalkXCampaignWizard.tsx`<br>`src/components/talkx/TalkXSegments.tsx`<br>… +7 |
-| `status` | `all` | compara, escreve | `src/components/talkx/TalkXOverview.tsx`<br>`src/components/talkx/segments/SegmentSideList.tsx`<br>`src/hooks/integrations/useTalkXSegments.ts` |
-| `status` | `ambiguous` | compara, escreve | `src/components/email/EmailContactPanel.tsx`<br>`src/hooks/crm/useEmailContactContext.ts`<br>`src/types/emailContactContext.ts`<br>`supabase/functions/crm-integration/index.ts` |
-| `status` | `answered` | compara, escreve | `src/components/calls/CallDialog.tsx`<br>`src/hooks/communication/useCallEngineSink.ts`<br>`src/lib/calls/WhatsAppCallAdapter.ts`<br>`src/lib/calls/callStatus.ts` |
-| `status` | `approved` | compara, escreve | `src/components/catalog/WhatsAppTemplatesManager.tsx`<br>`src/components/security/PasswordResetRequestsPanel.tsx`<br>`src/components/talkx/TalkXCampaignWizard.tsx`<br>`src/components/talkx/TalkXTemplates.tsx`<br>`src/components/talkx/TalkXWizardDelivery.tsx`<br>… +1 |
-| `status` | `approved_email_failed` | escreve | `supabase/functions/approve-password-reset/index.ts` |
-| `status` | `archived` | compara, escreve | `src/hooks/inbox/conversationArchive.ts`<br>`supabase/functions/gmail-send/index.ts` |
-| `status` | `atencao` | compara | `src/components/dashboard/overview/QueueHealthTable.tsx` |
-| `status` | `ativo` | escreve | `src/components/crm360/CompanyFormDialog.tsx` |
-| `status` | `attention` | compara, escreve | `src/components/talkx/tracking/TalkXResumeChecklist.tsx`<br>`src/hooks/integrations/useTalkXResumeChecklist.ts` |
-| … +249 linhas — lista completa em `context.json` | | | |
+| `state` | `CHANNEL_ERROR` | compara | `src/hooks/system/useDiagnosticsData.ts` |
+| `state` | `CLOSED` | compara | `src/hooks/system/useDiagnosticsData.ts` |
+| `state` | `Established` | compara | `src/lib/calls/adapters/CallEngine.ts`<br>`src/lib/calls/adapters/SipCallAdapter.ts` |
+| `state` | `Establishing` | compara | `src/lib/calls/adapters/CallEngine.ts` |
+| `state` | `Registered` | compara | `src/hooks/sip/useSipConnection.ts` |
+| `state` | `SUBSCRIBED` | compara | `src/hooks/system/useDiagnosticsData.ts` |
+| `state` | `TIMED_OUT` | compara | `src/hooks/system/useDiagnosticsData.ts` |
+| `state` | `Terminated` | compara | `src/hooks/sip/useSipConnection.ts`<br>`src/lib/calls/adapters/CallEngine.ts` |
+| `state` | `Unregistered` | compara | `src/hooks/sip/useSipConnection.ts` |
+| `state` | `active` | compara | `src/components/inbox/contact-details/StoryViewer.tsx` |
+| `state` | `after_due` | escreve | `src/hooks/tasks/useWorkItemDraft.ts`<br>`src/hooks/tasks/workItemPresets.ts` |
+| `state` | `ativa` | compara | `src/components/monitoring/MonitoringInstancePauses.tsx` |
+| `state` | `available` | compara | `supabase/functions/_shared/evolution-webhook-handlers.ts` |
+| `state` | `close` | compara | `supabase/functions/connection-health-check/index.ts`<br>`supabase/functions/evolution-api/index.ts` |
+| `state` | `closed` | compara, escreve | `src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`src/hooks/chat/useTypingPresence.ts`<br>`supabase/functions/_shared/ai-circuit.ts` |
+| `state` | `confirmed` | compara, escreve | `supabase/functions/_shared/effect-reconcile.ts` |
+| `state` | `connected` | compara | `src/components/omnichannel/OmnichannelInbox.tsx`<br>`supabase/functions/webhook-diagnostic/index.ts` |
+| `state` | `current` | compara, escreve | `src/components/inbox/chat/MessageSendHistorySheet.tsx`<br>`src/components/inbox/chat/messageSendTimeline.ts` |
+| `state` | `done` | compara, escreve | `src/components/inbox/chat/messageSendTimeline.ts`<br>`src/components/inbox/contact-details/StoryViewer.tsx` |
+| `state` | `error` | compara, escreve | `src/components/copilot/VoiceDictation.tsx`<br>`src/components/inbox/chat/MessageSendHistorySheet.tsx`<br>`src/components/inbox/chat/messageSendTimeline.ts`<br>`src/hooks/copilot/useVoiceDictation.ts` |
+| `state` | `generating` | compara | `src/components/copilot/VoiceDictation.tsx` |
+| … +250 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2487,6 +2489,30 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **generateBundle()** — `vite.config.ts`
   ```
   (this as unknown as import('vite').Rollup.PluginContext).emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ buildId }), });
+  ```
+- **valor(nome)** — `analise-prs/resgate-261118-lote2/scripts/db-audit/compose-confirm-hash.mjs`
+  ```
+  const i = args.indexOf(nome); return i === -1 ? undefined : args[i + 1];
+  ```
+- **valor(nome)** — `analise-prs/resgate-regra8-261118/scripts/db-audit/dry-run-plan.mjs`
+  ```
+  const i = args.indexOf(nome); return i === -1 ? undefined : args[i + 1];
+  ```
+- **aplicarBranchProtection()** — `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs`
+  ```
+  const bl = baseline.branch_protection_main; const body = { required_status_checks: { strict: bl.strict, checks: bl.required_status_checks.map(i => typeof i === 'string' ? { context: i } : { context: i.context, app_id: i.app_id } ), }, enforce_admins: bl.enforce_admins, required_pull_request_reviews: null, restrictions: null, allow_force_pushes: bl.allow_force_pushes ?? false, required_linear_history: bl.required_linear_history ?? false, }; await gh('PUT', `/repos/${OWNER}/${REPO_NAME}/branches/m …
+  ```
+- **aplicarMerge()** — `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs`
+  ```
+  const bl = baseline.merge; const body = { allow_squash_merge: bl.allow_squash_merge, allow_merge_commit: bl.allow_merge_commit, allow_rebase_merge: bl.allow_rebase_merge, allow_auto_merge: bl.allow_auto_merge, delete_branch_on_merge: bl.delete_branch_on_merge, squash_merge_commit_message: bl.squash_merge_commit_message, squash_merge_commit_title: bl.squash_merge_commit_title, }; await gh('PATCH', `/repos/${OWNER}/${REPO_NAME}`, body); console.log(' ✓ configurações de merge aplicadas');
+  ```
+- **aplicarActions()** — `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs`
+  ```
+  const bl = baseline.actions; await gh('PUT', `/repos/${OWNER}/${REPO_NAME}/actions/permissions`, { enabled: bl.enabled, allowed_actions: bl.allowed_actions, }); console.log(' ✓ actions permissions aplicadas');
+  ```
+- **aplicarWorkflowPermissions()** — `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs`
+  ```
+  const bwp = baseline.workflow_permissions; await gh('PUT', `/repos/${OWNER}/${REPO_NAME}/actions/permissions/workflow`, { default_workflow_permissions: bwp.default_workflow_permissions, can_approve_pull_request_reviews: bwp.can_approve_pull_request_reviews, }); console.log(' ✓ workflow permissions aplicadas');
   ```
 - **applyServerClassifications(list: ClassifiedTicket[], results: ServerClassification[],)** — `src/components/ai/AutoTicketClassifier.tsx`
   ```
@@ -3373,6 +3399,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `// Skip gzip size reporting to speed up production builds by ~15-25%.` | `vite.config.ts` |
 | `// mapboxLoader.ts: era 0% (os testes de UI mockam o módulo inteiro); 100% com` | `vitest.config.ts` |
 | `// que não têm teste e entram a 0% na rodada completa.` | `vitest.config.ts` |
+| `// Verifica que o CLAUDE.md contém as seções obrigatórias e não encolheu >30%.` | `analise-prs/resgate-261118-lote2/scripts/ci/claude-md-guard.mjs` |
+| `/** Stagger do plano: `i * 0.03` com teto de 5 itens (o resto entra junto, sem fila). */` | `analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts` |
+| `atraso: (indice) => (anima ? Math.min(indice, 4) * 0.03 : 0),` | `analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts` |
 | `transition={{ duration: 0.3, delay: index * 0.1 }}` | `src/components/agents/AgentsView.tsx` |
 | `{...enter(reduceMotion ? 0 : 0.9 + index * 0.1)}` | `src/components/auth/HeroBenefits.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/auth/PasswordStrengthMeter.tsx` |
@@ -3548,6 +3577,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 |---|---|---|
 | `DOS` | `'/home/user/Zapp_Web_V2/analise-prs/resgate-261115/dossies'` | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js` |
 | `DOS` | `'/home/user/Zapp_Web_V2/analise-prs/resgate-261115/dossies'` | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
+| `COMMIT` | `'d7af7a671c'` | `analise-prs/resgate-261118-lote2/scripts/ci/compose-confirm-hash.unit.mjs` |
+| `RUNTIME` | `'b'` | `analise-prs/resgate-261118-lote2/scripts/ci/proof-sha.unit.mjs` |
+| `CORTE` | `'20261016000000'` | `analise-prs/resgate-regra8-261118/scripts/db-audit/check-ddl-deployments.mjs` |
+| `BRANCH` | `'main'` | `analise-prs/variantes-261118/claude__fix-ga-fase78-perimetro-custo-261020-2200/scripts/ci/aplicar-perimetro.mjs` |
 | `MAX_RECENT` | `5` | `src/components/CommandPalette.tsx` |
 | `LIMITE_CHATS_MIN` | `1` | `src/components/admin/AdminView.tsx` |
 | `LIMITE_CHATS_MAX` | `50` | `src/components/admin/AdminView.tsx` |
@@ -3842,16 +3875,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MAX_HISTORY` | `60` | `src/hooks/analytics/useRealtimeDashboard.ts` |
 | `JANELA_HORA_MS` | `60` | `src/hooks/analytics/useRealtimeDashboard.ts` |
 | `MAX_IDS_CONTABILIZADOS` | `500` | `src/hooks/analytics/useRealtimeDashboard.ts` |
-| `FLUSH_MS` | `4000` | `src/hooks/analytics/useRealtimeDashboard.ts` |
-| `MAX_LOGIN_ATTEMPTS` | `5` | `src/hooks/auth/useAuthForm.ts` |
-| `SESSION_SILENCE_MS` | `4` | `src/hooks/business/useAbandonmentRate.ts` |
-| `CSAT_PAGE_SIZE` | `1000` | `src/hooks/business/useCSAT.ts` |
-| … +683 linhas — lista completa em `context.json` | | |
+| … +687 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
 | Trecho | Arquivo |
 |---|---|
+| `SET available_at = now() + interval '4 seconds',` | `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql` |
+| `now() + interval '4 seconds',` | `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql` |
+| `AND expires_at <= now() + interval '5 minutes'` | `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193400_copilot_presence.sql` |
+| `ON CONFLICT (session_id, profile_id) DO UPDATE SET expires_at = now() + interval '90 seconds';` | `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193400_copilot_presence.sql` |
+| `VALUES (p_session_id, v_profile_id, now() + interval '90 seconds')` | `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193400_copilot_presence.sql` |
+| `expires_at timestamptz NOT NULL DEFAULT now() + interval '90 seconds',` | `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193400_copilot_presence.sql` |
+| `now() + interval '4 seconds',` | `analise-prs/resgate-261118-lote2/supabase/migrations/20261030200000_copilot_live_motor.sql` |
+| `WHERE created_at < now() - interval '30 days'` | `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193500_copilot_retention.sql` |
+| `WHERE created_at < now() - interval '90 days';` | `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193500_copilot_retention.sql` |
+| `WHERE f.created_at < now() - interval '30 days'` | `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193500_copilot_retention.sql` |
+| `WHERE i.created_at < now() - interval '90 days'` | `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193500_copilot_retention.sql` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/admin/AdminCRMDashboard.tsx` |
 | `staleTime: 15 * 60 * 1000,` | `src/components/admin/AdminCRMDashboard.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/admin/AdminCRMDashboard.tsx` |
@@ -4141,18 +4181,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `-- create or replace function public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text default 'B …` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| `IF p_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
-| `AND hh.counted_on < (m.month_start + interval '1 month')::date` | `supabase/migrations/20261009063248_talkx_segment_library_stats.sql` |
-| `v_end := (v_start + interval '1 month')::date;` | `supabase/migrations/20261009063248_talkx_segment_library_stats.sql` |
-| `v_previous := (v_month - interval '1 month')::date;` | `supabase/migrations/20261009063248_talkx_segment_library_stats.sql` |
-| `v_to := ((p_month_start + interval '1 month')::timestamp AT TIME ZONE v_tz);` | `supabase/migrations/20261009063248_talkx_segment_library_stats.sql` |
-| `IF v_purge_attempt_at IS NULL OR v_purge_attempt_at <= now() - interval '1 hour' THEN` | `supabase/migrations/20261009160000_talkx_storage_purge_drain.sql` |
-| `AND replied_at < v_now - interval '10 minutes'),` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
-| `LEAST(((p_day + 1)::timestamp AT TIME ZONE v_tz) - interval '1 microsecond', v_now), v_tz);` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
-| `count(*) FILTER (WHERE replied_at >= v_now - interval '10 minutes'),` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
-| `count(*) FILTER (WHERE replied_at >= v_now - interval '20 minutes'` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
-| `count(*) FILTER (WHERE sent_at < v_now - interval '10 minutes' AND delivered_at IS NOT NULL),` | `supabase/migrations/20261010060000_talkx_monitor_panel.sql` |
-| … +81 linhas — lista completa em `context.json` | |
+| … +92 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4295,6 +4324,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Mensagem | Arquivo |
 |---|---|
+| componente sha256 fora de forma no lote | `analise-prs/resgate-261118-lote2/scripts/db-audit/compose-confirm-hash.mjs` |
+| lote fora de ordem estrita: ${versions[i - 1]} antes de ${versions[i]} | `analise-prs/resgate-261118-lote2/scripts/db-audit/compose-confirm-hash.mjs` |
+| lote vazio: sem versions nao ha o que confirmar | `analise-prs/resgate-261118-lote2/scripts/db-audit/compose-confirm-hash.mjs` |
+| versao fora de forma: ${v} | `analise-prs/resgate-261118-lote2/scripts/db-audit/compose-confirm-hash.mjs` |
+| versions, runtimeShas e arquivoShas precisam ter o mesmo tamanho | `analise-prs/resgate-261118-lote2/scripts/db-audit/compose-confirm-hash.mjs` |
+| sem runtime_sha256 | `analise-prs/resgate-261118-lote2/scripts/db-audit/proof-sha.mjs` |
+| GitHub Deployments API → ${res.status}: ${text.slice(0, 300)} | `analise-prs/resgate-regra8-261118/scripts/db-audit/check-ddl-deployments.mjs` |
+| AI gateway error [${response.status}] | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts` |
+| GitHub API ${metodo} ${path} → ${res.status}: ${(await res.text()).slice(0, 200)} | `analise-prs/variantes-261118/claude__fix-ga-fase78-perimetro-custo-261020-2200/scripts/ci/aplicar-perimetro.mjs` |
+| GitHub API ${method} ${path} → ${res.status}: ${text.slice(0, 300)} | `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs` |
 | ,persisted_action_present: | `docs/reconciliation/reaudit/2026-10-03/probes/auth/second-pass-probes.cjs` |
 | Unexpected import  | `docs/reconciliation/reaudit/2026-10-03/probes/auth/second-pass-probes.cjs` |
 | }];  const saveRules=expression(file, | `docs/reconciliation/reaudit/2026-10-03/probes/auth/second-pass-probes.cjs` |
@@ -4585,22 +4624,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | connection refused | `scripts/ci/e2e-isolated-tls.unit.mjs` |
 | context failed | `scripts/ci/e2e-isolated-tls.unit.mjs` |
 | controlled invalid JSON | `scripts/ci/e2e-isolated-tls.unit.mjs` |
-| frame unavailable | `scripts/ci/e2e-isolated-tls.unit.mjs` |
-| invalid peer certificate:  | `scripts/ci/e2e-isolated-tls.unit.mjs` |
-| must-not-fetch | `scripts/ci/e2e-isolated-tls.unit.mjs` |
-| operation timed out | `scripts/ci/e2e-isolated-tls.unit.mjs` |
-| ISOLATION_BROWSER | `scripts/ci/e2e-isolated-tour.unit.mjs` |
-| assertion-failed-canary | `scripts/ci/e2e-isolated-tour.unit.mjs` |
-| click blocked | `scripts/ci/e2e-isolated-tour.unit.mjs` |
-| credential-getter-reached | `scripts/ci/e2e-isolated-tour.unit.mjs` |
-| not-visible | `scripts/ci/e2e-isolated-tour.unit.mjs` |
-| private-file-canary | `scripts/ci/e2e-isolated-tour.unit.mjs` |
-| … +1822 linhas — lista completa em `context.json` | |
+| … +1832 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
 | Valor comparado | Arquivo |
 |---|---|
+| `bwp` | `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs` |
+| `undefined` | `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs` |
 | `agent` | `src/components/admin/TrainingMode.tsx` |
 | `customer` | `src/components/admin/TrainingMode.tsx` |
 | `admin` | `src/components/admin/useAdminData.ts` |
@@ -4667,7 +4698,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (22507 testes em 2391 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (22515 testes em 2393 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4971,7 +5002,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/db-audit/register-migration.test.mjs` | 16 | splitStatements respects dollar-quoted function bodies (does not split on internal semicolons) · splitStatements strips line comments but preserves them inside dollar-quoted bodies · buildInsertSql picks a dollar-quote tag that does not collide with the statement body · parseMigrationFile rejects a filename that does not match the version_name.sql convention … |
 | `scripts/db-audit/talkx-e90-links-contract.test.mjs` | 16 | Talk X {{link}} resolves to a real per-recipient tracking URL at the real send call site · Talk X personalize() resolves every placeholder in a single pass over the original template · Talk X personalize() never lets a custom field with a reserved name override a built-in placeholder · Talk X custom-fields pagination orders by a stable unique key … |
 | `src/components/calls/__tests__/CallHistoryCells.test.tsx` | 16 | CallContactCell (T48) · peer_name vence os outros dois · sem peer_name cai no contact_name · sem nome nenhum mostra o telefone formatado … |
-| … +2091 linhas — lista completa em `context.json` | | |
+| … +2093 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5188,6 +5219,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | carga 33 e mais de 5 s com a maquina em carga 46-51 — ou seja, reprovava por PRAZO e nao | `vitest.contracts.config.ts` |
 | 3139 #3140 #3141 #3142 #3144 #3145 #3147) e e exatamente o que voce deve auditar. | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js` |
 | 3139 #3140 #3141 #3142 #3144 #3145 #3147 #3149 #3150) e e exatamente o que voce deve auditar. | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
+| 100)}% vs commit base (limite: 30%)`, | `analise-prs/resgate-261118-lote2/scripts/ci/claude-md-guard.mjs` |
+| 1. ledger com cabeçalho '--' no bruto (run 37355980323) → deve passar | `analise-prs/resgate-261118-lote2/scripts/db-audit/verify-ledger-statements.unit.mjs` |
+| Se o parse falhar, o motivo deve ser claro (JSON inválido), não silencioso | `analise-prs/resgate-261118-lote2/scripts/db-audit/verify-ledger-statements.unit.mjs` |
+| Teste unitario nunca deve alcancar banco: mesmo que o runner/CI tenha | `analise-prs/resgate-regra8-261118/scripts/ci/db-migrate-contratos.unit.mjs` |
+| O aviso nao pode ir para o stdout: e' la que o workflow faz JSON.parse. | `analise-prs/resgate-regra8-261118/scripts/ci/db-migrate-contratos.unit.mjs` |
+| E os retries de conexao valem SO no preflight, que e somente leitura -- no | `analise-prs/resgate-regra8-261118/scripts/ci/db-migrate-workflow.unit.mjs` |
+| A validacao exporta SUPABASE_DB_URL no GITHUB_ENV com a MESMA string | `analise-prs/resgate-regra8-261118/scripts/ci/db-migrate-workflow.unit.mjs` |
+| versions sem Deployment sao reportadas apenas para entradas apos o corte de | `analise-prs/resgate-regra8-261118/scripts/db-audit/check-ddl-deployments.mjs` |
 | Unskewed requests must not pay the worst-case retention (nonce map capacity). | `infrastructure/preview-egress-proxy/main_test.go` |
 | the app must remain usable even if a non-critical overlay fails to load. | `src/App.tsx` |
 | Presenca real do WhatsApp: contato derivado apenas do historico nao tem | `src/adapters/evolutionAdapter.ts` |
@@ -5467,12 +5506,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | E54 · 429 do `/forward`: a rede de proteção também pode estar limitada. Pausa com prazo — | `src/components/inbox/location-picker/useAddressAutocomplete.ts` |
 | E27 · item 1: 429 não é "Falha ao buscar sugestões" — é pausa com prazo. Vai para o estado | `src/components/inbox/location-picker/useAddressAutocomplete.ts` |
 | novamente" é justamente o que a tela não pode fazer; digitação continua com o piso. | `src/components/inbox/location-picker/useAddressAutocomplete.ts` |
-| A3-03 (onda 2): o termo mudou — a resposta do termo anterior não pode mais virar estado, | `src/components/inbox/location-picker/useAddressAutocomplete.ts` |
-| E54 · 429 do `/forward` é limite de uso, não falha de rota: pausa com prazo, em vez de deixar | `src/components/inbox/location-picker/useAddressAutocomplete.ts` |
-| E54 · 429 do `/retrieve` também é limite de uso: liga o backoff de 60 s. Antes ele ficava | `src/components/inbox/location-picker/useAddressAutocomplete.ts` |
-| Sem `load` nem `error` no prazo (chunk, estilo ou tiles pendurados): vira erro com retry. | `src/components/inbox/location-picker/useLocationPicker.ts` |
-| enquanto o endereço deste ponto carrega não pode vencer o ponto que o operador marcou. | `src/components/inbox/location-picker/useLocationPicker.ts` |
-| Item sem nome fica com o rótulo genérico de antes; nome longo é truncado no mesmo limite | `src/components/inbox/tabs/AudioPlayButton.tsx` |
-| com a permissao concedida — sem ela o botao e o cadeado com o motivo a vista. | `src/components/inbox/tabs/FileDetailPanel.tsx` |
-| de `onError`. A imagem usa `object-contain` no cartao (print de planilha nao pode ser cortado), | `src/components/inbox/tabs/FileThumb.tsx` |
-| … +1771 linhas — lista completa em `context.json` | |
+| … +1779 linhas — lista completa em `context.json` | |

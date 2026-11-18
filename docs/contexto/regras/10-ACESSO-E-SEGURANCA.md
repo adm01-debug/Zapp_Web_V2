@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cfd6412817` · branch `main` · 2026-11-18 01:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9c2917312` · branch `main` · 2026-11-18 02:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `agent`, `anon`, `boolean`, `customer`, `customers_own`, `denied`, `granted`, `intermediary`, `leader`, `next`, `owner`, `postgres`, `role`, `service_role`, `special_agent`, `string`, `supervisor`, `unknown`, `value`
+`admin`, `agent`, `anon`, `boolean`, `bwp`, `customer`, `customers_own`, `denied`, `granted`, `intermediary`, `leader`, `next`, `owner`, `postgres`, `role`, `service_role`, `special_agent`, `string`, `supervisor`, `unknown`, `value`
 
 - Tabelas de perfil/permissão: `permissions`, `team_conversation_members`, `queue_members`, `role_permissions`, `user_roles`, `multiplix_audience_members`
 - Colunas de perfil: `whatsapp_groups.is_admin` (boolean | null), `role_permissions.role` (Database["public"]["Enums"]["app_role"] not null), `user_roles.role` (app_role NOT NULL), `profiles.role` (text DEFAULT 'agent'), `department_invitations.role` (text NOT NULL DEFAULT 'agent')
@@ -78,13 +78,15 @@
 | `copilot_conversation_scores` | enabled | authenticated: scored_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid | authenticated: scored_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | — |
 | `copilot_feedback` | enabled | authenticated: created_by = auth.uid() | authenticated: created_by = auth.uid() | — | — |
 | `copilot_help_requests` | enabled | authenticated: seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid()) | authenticated: seller_id = auth.uid() | — | — |
-| `copilot_insights` | enabled | public: profile_id = auth.uid()<br>service_role: true | public: profile_id = auth.uid()<br>service_role: true | public: profile_id = auth.uid()<br>service_role: true | public: profile_id = auth.uid()<br>service_role: true |
+| `copilot_insight_feedback` | enabled | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true |
+| `copilot_insights` | enabled | authenticated: session_id IN ( SELECT id FROM public.copilot_sessions WHERE profile_id IN (SELECT id FROM public.profiles WHERE user_id = au<br>service_role: true<br>public: profile_id = auth.uid()<br>service_role: true | service_role: true<br>public: profile_id = auth.uid()<br>service_role: true | service_role: true<br>public: profile_id = auth.uid()<br>service_role: true | service_role: true<br>public: profile_id = auth.uid()<br>service_role: true |
 | `copilot_learning_moments` | enabled | authenticated: tagged_by = auth.uid() OR conversation_id IN (SELECT conversation_id FROM public.copilot_sessions WHERE profile_id = auth.uid | authenticated: tagged_by = auth.uid() AND public.is_admin_or_supervisor(auth.uid()) | — | — |
 | `copilot_objection_catalog` | enabled | authenticated: true | authenticated: submitted_by = auth.uid() | — | — |
 | `copilot_outcomes` | enabled | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() | — | — |
-| `copilot_retention_aggregates` | enabled | authenticated: profile_id = auth.uid()<br>service_role: true | service_role: true | service_role: true | service_role: true |
+| `copilot_presence` | enabled | authenticated: profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())<br>service_role: true | authenticated: profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())<br>service_role: true | authenticated: profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())<br>service_role: true | authenticated: profile_id IN (SELECT id FROM public.profiles WHERE user_id = auth.uid())<br>service_role: true |
+| `copilot_retention_aggregates` | enabled | service_role: true<br>authenticated: profile_id = auth.uid()<br>service_role: true | service_role: true<br>service_role: true | service_role: true<br>service_role: true | service_role: true<br>service_role: true |
 | `copilot_seller_settings` | enabled | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() | — |
-| `copilot_sessions` | enabled | public: profile_id = auth.uid()<br>service_role: true | public: profile_id = auth.uid()<br>service_role: true | public: profile_id = auth.uid()<br>service_role: true | public: profile_id = auth.uid()<br>service_role: true |
+| `copilot_sessions` | enabled | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true<br>public: profile_id = auth.uid()<br>service_role: true | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true<br>public: profile_id = auth.uid()<br>service_role: true | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true<br>public: profile_id = auth.uid()<br>service_role: true | authenticated: profile_id IN ( SELECT id FROM public.profiles WHERE user_id = auth.uid() )<br>service_role: true<br>public: profile_id = auth.uid()<br>service_role: true |
 | `copilot_usage` | enabled | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() | — | — |
 | `crisis_room_alerts` | enabled | authenticated: auth.uid() IS NOT NULL | authenticated: is_admin_or_supervisor(auth.uid()) | authenticated: is_admin_or_supervisor(auth.uid()) | authenticated: is_admin_or_supervisor(auth.uid()) |
 | `crm_contact_links` | enabled | authenticated: public.is_contact_visible_to_user(zapp_contact_id, auth.uid())<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
@@ -243,8 +245,21 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 793 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 806 arquivo(s)
 
+- `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
+- `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
+- `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193400_copilot_presence.sql`
+- `analise-prs/resgate-261118-lote2/supabase/migrations/20261016250000_e2e_fixture_message_rpc.sql`
+- `analise-prs/resgate-261118-lote2/supabase/migrations/20261101133000_outbound_post_started.sql`
+- `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193000_copilot_sessions.sql`
+- `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193100_copilot_insights.sql`
+- `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193200_copilot_feedback.sql`
+- `analise-prs/resgate-regra8-261118/supabase/migrations/20261016193500_copilot_retention.sql`
+- `analise-prs/resgate-regra8-261118/supabase/migrations/20261108180200_copilot_retention.sql`
+- `auditoria-supabase/propostas/FIX-S03-001.sql`
+- `auditoria-supabase/propostas/FIX-S03-002.sql`
+- `auditoria-supabase/propostas/FIX-S09-002.sql`
 - `docs/_arquivo/auditoria-supabase-261022/propostas/01_revogar_grants_anon.sql`
 - `docs/_arquivo/auditoria-supabase-261022/propostas/P003_log_search_event_rpc.sql`
 - `docs/_arquivo/auditoria-supabase/propostas/01_revogar_grants_anon.sql`
@@ -382,20 +397,7 @@
 - `supabase/functions/_shared/ai-budget.ts`
 - `supabase/functions/_shared/ai-circuit.test.ts`
 - `supabase/functions/_shared/ai-circuit.ts`
-- `supabase/functions/_shared/ai-conversation-pipeline.ts`
-- `supabase/functions/_shared/ai-feature-flags.ts`
-- `supabase/functions/_shared/ai-generate.ts`
-- `supabase/functions/_shared/ai-guards.ts`
-- `supabase/functions/_shared/ai-image-input.ts`
-- `supabase/functions/_shared/ai-jobs.ts`
-- `supabase/functions/_shared/ai-usage-outbox-eventos.test.ts`
-- `supabase/functions/_shared/ai-usage.test.ts`
-- `supabase/functions/_shared/ai-usage.ts`
-- `supabase/functions/_shared/crm-integration-contract.ts`
-- `supabase/functions/_shared/edge-boot.ts`
-- `supabase/functions/_shared/effect-reconcile.ts`
-- `supabase/functions/_shared/evolution-instance-token.ts`
-- … +643 (lista completa em `context.json`)
+- … +656 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -467,6 +469,7 @@
 - `contacts_stats_series`
 - `conversation_event_assign_performed_by`
 - `conversation_events_default_performed_by`
+- `copilot_has_presence`
 - `count_multiplix_dead_letters`
 - `count_searchbox_sessions_this_month`
 - `create_department_invite`
@@ -780,6 +783,7 @@
 - `team_receipts_no_own_sender`
 - `toggle_message_favorite`
 - `toggle_team_reaction`
+- `touch_copilot_sessions_updated_at`
 - `transfer_conversation`
 - `transfer_team_conversation_department`
 - `transfer_team_conversation_ownership`
@@ -799,6 +803,7 @@
 - `update_own_profile`
 - `update_talkx_campaign_limits`
 - `update_talkx_template_with_snapshot`
+- `upsert_copilot_presence`
 - `upsert_crm_contact_link_guarded`
 - `user_has_permission`
 - `warroom_agent_today`
@@ -864,7 +869,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | all | `talkx_settings` |
 | grant | anon, authenticated, service_role | execute | `multiplix_audiences_validate_shared_roles`, `auth.uid`, `auth.uid` |
 | grant | authenticated | delete | `multiplix_recipients` |
-| grant | authenticated | execute | `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_conversation_tab_counts`, `update_talkx_template_with_snapshot`, `increment_talkx_template_use`, `enqueue_outbound_message`, `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `replace_talkx_draft_recipients` … +169 |
+| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_conversation_tab_counts`, `update_talkx_template_with_snapshot`, `increment_talkx_template_use`, `enqueue_outbound_message` … +172 |
 | grant | authenticated | insert | `search_events` |
 | grant | authenticated | insert, select | `t3_errs` |
 | grant | authenticated | insert, update, delete | `feature_flags` |
@@ -883,7 +888,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, service_role | select, insert, update, delete | `contact_notes`, `contact_protection_policy` |
 | grant | postgres | execute | `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status` |
 | grant | service_role | all | `audio_meme_favorites`, `link_preview_cache`, `link_preview_cache_metrics`, `talkx_links`, `talkx_link_clicks`, `talkx_conversions`, `talkx_settings`, `multiplix_delivery_items`, `ai_budget_reservations`, `ai_jobs`, `talkx_test_send_claims`, `talkx_optout_keywords`, `talkx_delivery_log`, `talkx_alerts`, `talkx_storage_purge_queue` … +15 |
-| grant | service_role | execute | `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `get_identity_matrix`, `consume_rate_limit`, `phone_variants`, `ingest_inbound_message`, `claim_crm_sync_outbox`, `claim_crm_sync_outbox_by_id`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox` … +224 |
+| grant | service_role | execute | `mark_outbound_post_started`, `claim_outbound_message`, `run_copilot_retention`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `get_identity_matrix`, `consume_rate_limit`, `phone_variants`, `ingest_inbound_message`, `claim_crm_sync_outbox`, `claim_crm_sync_outbox_by_id`, `complete_crm_sync_outbox` … +227 |
 | grant | service_role | select | `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `searchbox_budget_alert_cron`, `sla_alert_events` |
 | grant | service_role | select, insert | `contact_deletion_audit`, `audit_logs`, `contact_block_audit` |
 | grant | service_role | select, insert, update | `multiplix_events`, `searchbox_budget_alert_emails`, `talkx_segment_library_history`, `talkx_contact_attributes`, `public` |
@@ -892,17 +897,18 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role, authenticated | execute | `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks`, `talkx_benchmarks`, `talkx_campaign_pace`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `talkx_benchmarks`, `talkx_insights` |
 | grant | service_role, authenticated, postgres | execute | `search_contacts` |
 | grant | service_role, postgres | execute | `mcp_exec`, `mcp_exec_many` |
-| revoke | PUBLIC | all | `get_identity_matrix`, `enqueue_crm_sync_from_closure`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `is_valid_talkx_schedule_timezone`, `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks`, `talkx_links`, `talkx_link_clicks`, `talkx_conversions` … +46 |
+| revoke | PUBLIC | all | `run_copilot_retention`, `get_identity_matrix`, `enqueue_crm_sync_from_closure`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `is_valid_talkx_schedule_timezone`, `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks`, `talkx_links`, `talkx_link_clicks` … +47 |
 | revoke | PUBLIC | execute | `record_failed_login`, `messages_sla_first_response_trigger`, `calculate_level`, `normalize_contact_phone`, `dashboard_kpi`, `dashboard_contact_counts`, `dashboard_hourly_volume`, `grant_agent_achievement`, `grant_agent_achievement`, `add_agent_xp`, `update_agent_streak`, `increment_agent_messages`, `increment_agent_resolutions`, `set_conversation_status`, `accept_department_invite` … +27 |
-| revoke | PUBLIC, anon | all | `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `get_conversation_tab_counts`, `update_talkx_template_with_snapshot`, `increment_talkx_template_use`, `enqueue_outbound_message`, `close_conversation_atomic`, `replace_talkx_draft_recipients` … +125 |
+| revoke | PUBLIC, anon | all | `resolve_unconfirmed_message`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `get_conversation_tab_counts`, `update_talkx_template_with_snapshot`, `increment_talkx_template_use`, `enqueue_outbound_message`, `close_conversation_atomic` … +126 |
 | revoke | PUBLIC, anon | execute | `clear_login_attempts`, `get_department_whatsapp_credentials`, `get_identity_matrix`, `get_own_lockout_status`, `effective_role`, `is_admin`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `is_country_blocked`, `audit_role_permissions_changes`, `sync_profile_role_from_user_roles`, `sync_thread_last_sender`, `update_device_last_seen`, `update_global_settings_updated_at` … +68 |
-| revoke | PUBLIC, anon, authenticated | all | `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `register_first_response_internal`, `register_first_response_internal`, `claim_crm_sync_outbox`, `claim_crm_sync_outbox_by_id`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox`, `upsert_crm_contact_link_guarded`, `redact_crm_sync_on_contact_delete`, `claim_crm_sync_outbox` … +217 |
+| revoke | PUBLIC, anon, authenticated | all | `enqueue_copilot_tick_on_contact_message`, `mark_outbound_post_started`, `claim_outbound_message`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `register_first_response_internal`, `register_first_response_internal`, `claim_crm_sync_outbox`, `claim_crm_sync_outbox_by_id`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox`, `complete_crm_sync_outbox`, `fail_crm_sync_outbox` … +220 |
 | revoke | PUBLIC, anon, authenticated | all privileges | `webhook_failures` |
 | revoke | PUBLIC, anon, authenticated | execute | `consume_rate_limit`, `phone_variants`, `ingest_inbound_message`, `reschedule_talkx_recipient`, `transition_talkx_campaign`, `expire_stale_agent_presence`, `handle_message_gamification`, `handle_conversation_closure_gamification`, `get_department_whatsapp_credentials`, `get_department_whatsapp_api_key`, `record_incoming_call_event`, `sanitize_reset_request`, `team_receipts_fill_conversation_id`, `team_reactions_force_conversation_id`, `sanitize_reset_request` … +24 |
 | revoke | PUBLIC, anon, authenticated | truncate, references, trigger | `public` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `talkx_template_variants`, `talkx_template_versions`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `supabase_migrations.version_reservations`, `supabase_migrations.reserve_migration_version`, `contact_deletion_audit`, `apply_zapp_cron_secrets_l5`, `apply_zapp_cron_secrets_l5`, `resolve_contact_guard_actor`, `prevent_contact_queue_hijack`, `prevent_contact_assignee_hijack`, `increment_talkx_template_use`, `multiplix_events`, `message_reactions_normalize_author` … +10 |
 | revoke | PUBLIC, anon, authenticated, service_role | execute | `audit_contact_deletion_change`, `audit_contact_address_change`, `audit_role_changes`, `audit_role_permissions_changes`, `department_audit_logs_fill_profile_name`, `record_talkx_campaign_lifecycle_event`, `set_talkx_recipient_status_changed_at`, `conversation_task_rearm_on_remind_change`, `audit_contact_block_change`, `sanitize_reset_request`, `rate_limit_reset_requests` |
 | revoke | PUBLIC, anon, service_role | all | `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `replace_talkx_draft_recipients`, `save_talkx_campaign_draft`, `enqueue_outbound_message`, `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `enqueue_outbound_message`, `log_unauthorized_inbox_scope`, `enqueue_group_outbound_message`, `admin_list_cron_jobs`, `admin_toggle_cron_job`, `set_contact_blocked`, `crisis_room_snapshot`, `talkx_block_recipient` … +3 |
+| revoke | PUBLIC, authenticated | execute | `run_copilot_retention` |
 | revoke | anon | all | `feature_flags`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `team_conversations`, `team_conversation_members`, `team_messages`, `team_message_reactions`, `team_message_receipts`, `departments`, `department_invitations`, `department_invites`, `department_audit_logs`, `multiplix_dispatches` … +30 |
 | revoke | anon | all privileges | `contact_notes` |
 | revoke | anon | delete | `passkey_credentials` |
@@ -927,7 +933,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | all privileges | `audit_logs` |
 | revoke | authenticated | delete | `team_message_receipts`, `departments` |
 | revoke | authenticated | execute | `encrypt_gmail_token`, `decrypt_gmail_token`, `decrypt_gmail_token`, `encrypt_gmail_token`, `get_channel_credentials`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `is_account_locked`, `record_failed_login`, `set_conversation_status`, `get_own_lockout_status`, `grant_agent_achievement`, `merge_brinde_state` |
-| revoke | authenticated | insert | `search_events` |
+| revoke | authenticated | insert | `search_events`, `search_events` |
 | revoke | authenticated | insert, update | `multiplix_recipients`, `departments`, `multiplix_dispatches` |
 | revoke | authenticated | insert, update, delete | `department_audit_logs`, `talkx_campaign_optouts` |
 | revoke | authenticated | insert, update, delete, truncate, references, trigger | `multiplix_voice_assets`, `multiplix_voice_grants`, `reconnection_logs` |
@@ -939,9 +945,9 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon, PUBLIC | execute | `mcp_exec`, `mcp_exec_many` |
 | revoke | authenticated, service_role | truncate, references, trigger, maintain | `contact_notes` |
 | revoke | authenticated, service_role | update, delete, truncate | `audit_logs`, `department_audit_logs` |
-| revoke | public | all | `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks`, `talkx_insights`, `evaluate_feature_flags` … +5 |
+| revoke | public | all | `e2e_fixture_message`, `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks`, `talkx_insights` … +6 |
 | revoke | public, anon | all | `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights`, `inbox_wait_summary` … +3 |
-| revoke | public, anon, authenticated | all | `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job`, `finish_ai_job` … +34 |
+| revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +35 |
 | revoke | public, anon, authenticated | execute | `talkx_segment_versions_trim`, `talkx_segment_block_in_use`, `whisper_messages_valida_audio_path`, `whisper_messages_valida_audio_path` |
 | revoke | public, anon, authenticated, service_role | all | `set_default_whatsapp_connection`, `voip_profile_credentials` |
 | revoke | public, anon, service_role | all | `ai_sentiment_summary`, `app_bootstrap` |
@@ -1008,6 +1014,11 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Colunas |
 |---|---|
+| `copilot_sessions` | `created_at`, `updated_at` |
+| `copilot_insights` | `created_at` |
+| `messages` | `created_at`, `updated_at` |
+| `copilot_insight_feedback` | `created_at` |
+| `copilot_retention_aggregates` | `created_at`, `updated_at` |
 | `ai_conversation_tags` | `created_at` |
 | `calls` | `created_at` |
 | `campaign_contacts` | `created_at` |
@@ -1026,7 +1037,6 @@ Middleware matcher (Next.js): nenhum
 | `favorite_contacts` | `created_at` |
 | `followup_executions` | `created_at` |
 | `message_reactions` | `created_at` |
-| `messages` | `created_at`, `updated_at` |
 | `meta_capi_events` | `created_at` |
 | `nps_surveys` | `created_at` |
 | `pinned_conversations` | `created_at` |
@@ -1179,8 +1189,6 @@ Middleware matcher (Next.js): nenhum
 | `contact_protection_policy` | `created_at`, `updated_at` |
 | `app_settings` | `updated_at` |
 | `copilot_feedback` | `created_at`, `created_by` |
-| `copilot_sessions` | `created_at`, `updated_at` |
-| `copilot_insights` | `created_at` |
 | `copilot_outcomes` | `created_at` |
 | `copilot_objection_catalog` | `created_at` |
 | `copilot_usage` | `created_at` |
@@ -1189,7 +1197,6 @@ Middleware matcher (Next.js): nenhum
 | `copilot_learning_moments` | `created_at` |
 | `copilot_conversation_scores` | `updated_at` |
 | `talkx_suppression_reasons` | `created_at`, `created_by` |
-| `copilot_retention_aggregates` | `created_at`, `updated_at` |
 | `_rb_message_reactions_one_per_agent_20261107121000` | `created_at` |
 | `instance_pauses` | `created_at` |
 | `outbox_events` | `created_at` |

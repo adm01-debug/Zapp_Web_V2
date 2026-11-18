@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cfd641281703533b895e4317c64c34fb0d74006c",
+  "commit": "f9c2917312d15afdc44471de10a0961f6ac81319",
   "branch": "main",
-  "data_commit": "2026-11-18T01:35:42Z",
+  "data_commit": "2026-11-18T01:57:44Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9c2917",
+    "data": "2026-11-18",
+    "assunto": "chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)"
+   },
+   {
+    "sha": "6095e64",
+    "data": "2026-11-18",
+    "assunto": "chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)"
+   },
    {
     "sha": "cfd6412",
     "data": "2026-11-18",
@@ -121,19 +131,9 @@
     "sha": "d712d26",
     "data": "2026-11-17",
     "assunto": "Duas regras do banco de produção passam a ser defendidas pelo CI — resgate dos itens 5 e 6 (#3224)"
-   },
-   {
-    "sha": "472810a",
-    "data": "2026-11-17",
-    "assunto": "fix(talkx): tick do cron para de morrer inteiro e ataca a causa raiz das falhas (#3219)"
-   },
-   {
-    "sha": "c55e98c",
-    "data": "2026-11-17",
-    "assunto": "fix(gmail): mensagem apagada (404) nao trava o cursor do sync (#3227)"
    }
   ],
-  "arquivos_mudados_7d": 3208,
+  "arquivos_mudados_7d": 3824,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
@@ -238,12 +238,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 8
+    "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "mudancas": 7
    },
    {
     "arquivo": "package.json",
@@ -314,29 +314,41 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11034,
-  "arquivos_codigo": 5040,
-  "linhas_codigo": 932398,
+  "arquivos_total": 11650,
+  "arquivos_codigo": 5068,
+  "linhas_codigo": 935860,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
   "itens_menu": 61,
   "modulos": 147,
-  "componentes": 922,
-  "hooks": 504,
+  "componentes": 923,
+  "hooks": 506,
   "edge_functions": 92,
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2768,
+  "testes": 2780,
   "workflows": 21,
   "scripts": 449,
-  "docs_md": 2078
+  "docs_md": 2615
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
    "arquivos": 8,
    "linhas": 597
+  },
+  "analise-prs/resgate-261118-lote2": {
+   "arquivos": 15,
+   "linhas": 1658
+  },
+  "analise-prs/resgate-regra8-261118": {
+   "arquivos": 11,
+   "linhas": 1345
+  },
+  "analise-prs/variantes-261118": {
+   "arquivos": 2,
+   "linhas": 459
   },
   "docs/_arquivo": {
    "arquivos": 3,
@@ -911,11 +923,11 @@
  ],
  "qualidade": {
   "any": 390,
-  "console_log": 440,
+  "console_log": 490,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 106
+  "arquivos_acima_500_linhas": 107
  },
  "todos": [
   {
@@ -1322,6 +1334,7 @@
    "zapp_catalog_stats"
   ],
   "componentes_orfaos": [
+   "analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx",
    "src/components/calls/DialPad.tsx",
    "src/components/cognitive/ProgressiveDisclosure.tsx",
    "src/components/CommandPalette.tsx",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cfd6412817` · branch `main` · 2026-11-18 01:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9c2917312` · branch `main` · 2026-11-18 02:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -69,10 +69,12 @@
 | `copilot_conversation_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `copilot_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `copilot_help_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `copilot_insight_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `copilot_insights` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `copilot_learning_moments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `copilot_objection_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `copilot_outcomes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `copilot_presence` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `copilot_retention_aggregates` | CV-143 — agregados diários de uso do copiloto RADAR por atendente. | 10 colunas | migration |
 | `copilot_seller_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `copilot_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
@@ -305,9 +307,7 @@
 | `PeriodOption` (TS) | 7d \| 14d \| 30d \| custom |  | `src/components/queues/PeriodSelector.tsx` |
 | `ProviderType` (TS) | lovable_ai \| openai_compatible \| google_gemini \| custom_webhook \| custom_agent |  | `src/components/settings/ai-providers/types.ts` |
 | `MediaType` (TS) | stickers \| audio_memes \| custom_emojis |  | `src/components/settings/media-library/useMediaLibrary.ts` |
-| `PRESET_FIXED_OVERRIDES` (TS) | 'gradient-success' |  | `src/components/settings/theme/presets.ts` |
-| `AudienceFilterKey` (TS) | contact_status \| company \| funnel_stage \| seller \| rfm \| location |  | `src/components/talkx/TalkXAudienceFilters.tsx` |
-| … +363 linhas — lista completa em `context.json` | | | |
+| … +365 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -324,6 +324,28 @@
 |---|---|---|
 | status | valor `Auditar` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
 | status | valor `Confirmar` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`escreve:analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
+| status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/calls/IncomingCallAlert.tsx`<br>`compara:src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`compara:src/hooks/chat/useTeamChatNotifications.ts`<br>`compara:src/lib/mediaVolumeElement.ts` |
+| status | valor `object` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/email/EmailChatInbox.tsx`<br>`compara:src/components/team-chat/TeamChatView.tsx`<br>`compara:src/hooks/system/useNavigationHistory.ts`<br>`compara:src/lib/postLoginRedirect.ts` |
+| status | valor `ativa` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/monitoring/MonitoringInstancePauses.tsx` |
+| status | valor `retomada` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/monitoring/MonitoringInstancePauses.tsx` |
+| status | valor `leaving` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/chat/useTypingPresence.ts` |
+| status | valor `Registered` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/sip/useSipConnection.ts` |
+| status | valor `Unregistered` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/sip/useSipConnection.ts` |
+| status | valor `Terminated` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/sip/useSipConnection.ts`<br>`compara:src/lib/calls/adapters/CallEngine.ts` |
+| status | valor `SUBSCRIBED` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
+| status | valor `CHANNEL_ERROR` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
+| status | valor `TIMED_OUT` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
+| status | valor `CLOSED` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
+| status | valor `Establishing` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/calls/adapters/CallEngine.ts` |
+| status | valor `Established` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/calls/adapters/CallEngine.ts`<br>`compara:src/lib/calls/adapters/SipCallAdapter.ts` |
+| status | valor `confirmed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/effect-reconcile.ts`<br>`escreve:supabase/functions/_shared/effect-reconcile.ts` |
+| status | valor `unconfirmed` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/effect-reconcile.ts` |
+| status | valor `readself` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/evolution-go-adapter.ts` |
+| status | valor `input_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
+| status | valor `provider_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
+| status | valor `low_confidence` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
+| status | valor `unexpected_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
+| status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-api/index.ts` |
 | status | valor `opt_in` para `consent_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/adapters/evolutionAdapter.ts` |
 | status | valor `required` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/auth/ProtectedRoute.tsx` |
 | status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/crm360/CompanyFormDialog.tsx` |
@@ -358,28 +380,6 @@
 | status | valor `unblock` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/evolution-go-routes.ts` |
 | status | valor `approved_email_failed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/approve-password-reset/index.ts` |
 | status | valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/health/index.ts` |
-| status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/calls/IncomingCallAlert.tsx`<br>`compara:src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`compara:src/hooks/chat/useTeamChatNotifications.ts`<br>`compara:src/lib/mediaVolumeElement.ts` |
-| status | valor `object` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/email/EmailChatInbox.tsx`<br>`compara:src/components/team-chat/TeamChatView.tsx`<br>`compara:src/hooks/system/useNavigationHistory.ts`<br>`compara:src/lib/postLoginRedirect.ts` |
-| status | valor `ativa` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/monitoring/MonitoringInstancePauses.tsx` |
-| status | valor `retomada` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/monitoring/MonitoringInstancePauses.tsx` |
-| status | valor `leaving` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/chat/useTypingPresence.ts` |
-| status | valor `Registered` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/sip/useSipConnection.ts` |
-| status | valor `Unregistered` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/sip/useSipConnection.ts` |
-| status | valor `Terminated` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/sip/useSipConnection.ts`<br>`compara:src/lib/calls/adapters/CallEngine.ts` |
-| status | valor `SUBSCRIBED` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
-| status | valor `CHANNEL_ERROR` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
-| status | valor `TIMED_OUT` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
-| status | valor `CLOSED` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/system/useDiagnosticsData.ts` |
-| status | valor `Establishing` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/calls/adapters/CallEngine.ts` |
-| status | valor `Established` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/calls/adapters/CallEngine.ts`<br>`compara:src/lib/calls/adapters/SipCallAdapter.ts` |
-| status | valor `confirmed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/effect-reconcile.ts`<br>`escreve:supabase/functions/_shared/effect-reconcile.ts` |
-| status | valor `unconfirmed` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/effect-reconcile.ts` |
-| status | valor `readself` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/evolution-go-adapter.ts` |
-| status | valor `input_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
-| status | valor `provider_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
-| status | valor `low_confidence` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
-| status | valor `unexpected_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
-| status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-api/index.ts` |
 | status | valor `selectContact` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/catalog/CatalogBulkSendDialog.tsx`<br>`compara:src/components/catalog/SendProductDialog.tsx`<br>`compara:src/components/catalog/useSendProduct.ts` |
 | status | valor `configure` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/catalog/SendProductDialog.tsx`<br>`escreve:src/components/catalog/useSendProduct.ts` |
 | status | valor `intro` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mfa/MFAEnroll.tsx` |
@@ -542,14 +542,17 @@
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
+- `copilot_sessions.state_version` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `copilot_sessions.brinde_state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `copilot_insights.state_version` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `messages.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `messages.transcription_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `conversation_analyses.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `conversation_tasks.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `csat_surveys.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `email_threads.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `followup_executions.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `followup_executions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `messages.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `messages.transcription_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sales_deals.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `scheduled_messages.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `talkx_recipients.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -582,12 +585,9 @@
 - `talkx_test_sends.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `talkx_ddd_regions.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `copilot_sessions.state_version` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `copilot_sessions.brinde_state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `copilot_insights.state_version` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 162/224 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `ai_conversation_tags`, `calls`, `campaign_contacts`, `chatbot_executions`, `contact_custom_fields`, `contact_notes`, `conversation_analyses`, `conversation_closures`, `conversation_memory`, `conversation_snoozes`, `conversation_tasks`, `csat_surveys` …
+- 164/226 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `ai_conversation_tags`, `calls`, `campaign_contacts`, `chatbot_executions`, `contact_custom_fields`, `contact_notes`, `conversation_analyses`, `conversation_closures` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

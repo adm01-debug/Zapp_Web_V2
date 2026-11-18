@@ -2,6 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "arestas": {
+  "analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/tooltip.tsx",
+   "src/hooks/copilot/useRadarPanel.ts",
+   "src/lib/utils.ts"
+  ],
+  "analise-prs/resgate-regra8-261118/src/hooks/copilot/useMultimodalAnalysis.ts": [
+   "src/lib/invokeEdge.ts"
+  ],
   "docs/reconciliation/reaudit/2026-10-03/reports/providers/reproduce-channel-consumers.mjs": [
    "docs/reconciliation/reaudit/2026-10-03/reports/providers/verify-source.mjs"
   ],

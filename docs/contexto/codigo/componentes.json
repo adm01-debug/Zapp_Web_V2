@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 922,
- "orfaos": 50,
+ "total": 923,
+ "orfaos": 51,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -175,6 +175,23 @@
   ]
  },
  "componentes": [
+  {
+   "arquivo": "analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx",
+   "exports": [
+    "RadarPhase6Panel",
+    "RadarPhase6PanelProps"
+   ],
+   "export_default": null,
+   "linhas": 322,
+   "dominio": null,
+   "hooks_locais": [
+    "useRadarPanel"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
   {
    "arquivo": "src/App.tsx",
    "exports": [
@@ -13379,7 +13396,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 226,
+   "usado_por": 227,
    "orfao": false
   },
   {
@@ -13416,7 +13433,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 403,
+   "usado_por": 404,
    "orfao": false
   },
   {
@@ -14525,7 +14542,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {
