@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 445,
+ "total": 449,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -75,6 +75,19 @@
    "workflows": [
     "branch-hygiene-audit.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/aplicar-perimetro.mjs",
+   "descricao": "* GA80 — Perímetro só por script versionado.",
+   "linhas": 156,
+   "env": [
+    "GITHUB_REPOSITORY",
+    "GITHUB_TOKEN",
+    "PERIMETER_APPLY_TOKEN"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -163,6 +176,15 @@
    "arquivo": "scripts/ci/check-e2e-artifact-secrets.mjs",
    "descricao": "* Guarda: workflow que usa as credenciais de E2E nao pode publicar o report do",
    "linhas": 162,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-edge-envs.mjs",
+   "descricao": "GA31: verifica que todas as variaveis de ambiente usadas pelas edge functions estao declaradas no baseline. Falha com ::error:: se houver var nao declarada.",
+   "linhas": 55,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -944,6 +966,17 @@
    "workflows": [
     "db-guard.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/compose-confirm-hash.mjs",
+   "descricao": "GA14 (plano 2026-10-15): hash do LOTE para o modo apply_all_missing. A E64 amarrou (runtime, arquivo, commit) para UMA migration. No lote, cada",
+   "linhas": 76,
+   "env": [
+    "GITHUB_SHA"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2069,6 +2102,15 @@
    "workflows": [
     "db-guard.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/proof-sha.mjs",
+   "descricao": "GA14: extrai o runtime_sha256 da prova impressa por run-runtime-contract.mjs. Fail-closed: entrada invalida => exit 2, nunca string vazia como \"sha\".",
+   "linhas": 14,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {

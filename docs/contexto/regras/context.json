@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbf1295fb730348122b631073edfd09832e48335",
+  "sha": "aab809961ec4bc5f4b5c673b0015d68c6de367b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 01:15 UTC",
-  "files_total": 10863,
-  "code_files": 6372,
-  "code_lines": 1108467
+  "generated_at": "2026-11-18 01:28 UTC",
+  "files_total": 10872,
+  "code_files": 6380,
+  "code_lines": 1109137
  },
  "version": "1.3.2",
- "facts_hash": "adf89f6a088cb5d7",
+ "facts_hash": "24579c007e834c6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -317,10 +317,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".tsx": 2438,
+   ".tsx": 2439,
    ".ts": 1978,
    ".sql": 1370,
-   ".mjs": 459,
+   ".mjs": 466,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -66646,7 +66646,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2274,
+  "components_count": 2275,
   "hooks": [
    {
     "name": "useContacts",
@@ -69521,8 +69521,8 @@
   },
   {
    "module": "scripts",
-   "files": 490,
-   "lines": 101056,
+   "files": 497,
+   "lines": 101586,
    "tables": [
     "a",
     "alem_do_limite",
@@ -69573,6 +69573,7 @@
     "a11y-button-name-ratchet.mjs: readTagEnd, listSourceFiles, scanFile, scanAll, runRatchet, main",
     "a11y-button-name-ratchet.unit.mjs: IconButton, SearchSelect, TabsDemo, TabsDemo, IconButton, IconButton",
     "actions-kpi.mjs: duracaoMinutos, runsNaJanela, agregar, paginaTemMais, maisLentos, tabela",
+    "aplicar-perimetro.mjs: planejar",
     "audit-prod.mjs: parseAuditText, evaluate, validarRelatorio, lerStatusColetor, main",
     "branch-podaveis.mjs: DIAS_MINIMOS, SEMPRE_FORA, motivoNomeInseguro, nomeVisivel, selecionarPodaveis, relatorio",
     "bundle-budget.mjs: extractInitialAssets, gzipKB, measure, evaluate, main",
@@ -69607,8 +69608,7 @@
     "marcador-specs.mjs: PREFIXO, nomesDeTestResults, marcadorDe, corpoDe, eLoginFalhou, tituloDe",
     "matriz-oth013-validar.py: fail, no_duplicate_keys, walk, pending_entry, matrix_row, main",
     "multiplix-send-mutation-ci.unit.mjs: RUNNER, passos, comandos, violacoes",
-    "playwright-version-lock.unit.mjs: versaoPlaywrightDoLock, pinsDivergentes",
-    "redigir-relatorio.mjs: TAMANHO_MINIMO, extensaoDe, normalizarSegredos, arquivosDeTexto, redigirConteudo, formasDoSegredo"
+    "playwright-version-lock.unit.mjs: versaoPlaywrightDoLock, pinsDivergentes"
    ],
    "docs": [
     "cenarios.mjs: Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere: não trava, erros_do_gerador vazio, saída determinística e extração esperada. Rodar: node scripts/ai-context/cenarios …",
@@ -69672,6 +69672,8 @@
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/actions-kpi.unit.mjs",
     "scripts/ci/ai-context-generator.unit.mjs",
+    "scripts/ci/aplicar-perimetro.mjs",
+    "scripts/ci/aplicar-perimetro.unit.mjs",
     "scripts/ci/arquitetura-sem-desperdicio.unit.mjs",
     "scripts/ci/assert-runtime-proof.unit.mjs",
     "scripts/ci/audit-prod.mjs",
@@ -69694,6 +69696,7 @@
     "scripts/ci/check-disposable-pg-backoff.unit.mjs",
     "scripts/ci/check-e2e-artifact-secrets.mjs",
     "scripts/ci/check-e2e-artifact-secrets.unit.mjs",
+    "scripts/ci/check-edge-envs.mjs",
     "scripts/ci/check-edge-error-exposure.mjs",
     "scripts/ci/check-edge-error-exposure.unit.mjs",
     "scripts/ci/check-pr-workflow-secrets.mjs",
@@ -69725,6 +69728,7 @@
     "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/commit-msg-lint.unit.mjs",
     "scripts/ci/complete-system-features-doc.unit.mjs",
+    "scripts/ci/compose-confirm-hash.unit.mjs",
     "scripts/ci/confirm-hash.unit.mjs",
     "scripts/ci/contexto-indice.unit.mjs",
     "scripts/ci/contexto-publicacao.unit.mjs",
@@ -69736,11 +69740,7 @@
     "scripts/ci/db-migrate-workflow.unit.mjs",
     "scripts/ci/deno-reproducibility.unit.mjs",
     "scripts/ci/deploy-functions-workflow.unit.mjs",
-    "scripts/ci/design-system-status-honesty.unit.mjs",
-    "scripts/ci/docs-deploy-coerencia.unit.mjs",
-    "scripts/ci/docs-design-drift.unit.mjs",
-    "scripts/ci/docs-estado-registry-convention.unit.mjs",
-    "scripts/ci/docs-realtime-citations.unit.mjs"
+    "scripts/ci/design-system-status-honesty.unit.mjs"
    ]
   },
   {
@@ -69854,8 +69854,8 @@
   },
   {
    "module": "src/components",
-   "files": 2274,
-   "lines": 386828,
+   "files": 2275,
+   "lines": 386968,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -75695,6 +75695,7 @@
    ],
    "GITHUB_REPOSITORY": [
     "scripts/ci/actions-kpi.mjs",
+    "scripts/ci/aplicar-perimetro.mjs",
     "scripts/ci/fila-merge.mjs",
     "scripts/ci/github-settings-guard.mjs",
     "scripts/ci/reuso-arvore.mjs",
@@ -75716,6 +75717,7 @@
    ],
    "GITHUB_SHA": [
     "scripts/ci/reuso-arvore.mjs",
+    "scripts/db-audit/compose-confirm-hash.mjs",
     "scripts/db-audit/validate-runtime-proof.mjs",
     "scripts/e2e-isolated/gateway.mjs",
     "scripts/e2e-isolated/runtime-probe.mjs",
@@ -75734,6 +75736,7 @@
    ],
    "GITHUB_TOKEN": [
     "scripts/ci/actions-kpi.mjs",
+    "scripts/ci/aplicar-perimetro.mjs",
     "scripts/ci/bump-toolchain.mjs",
     "scripts/ci/github-settings-guard.mjs",
     "scripts/ci/reuso-arvore.mjs",
@@ -75917,6 +75920,9 @@
     "scripts/edge-deploy/secrets-scope.unit.mjs",
     "scripts/lib/seguranca-processo.mjs",
     "scripts/tarefas/seed-local-imagens.unit.mjs"
+   ],
+   "PERIMETER_APPLY_TOKEN": [
+    "scripts/ci/aplicar-perimetro.mjs"
    ],
    "PERIMETER_SNAPSHOT_PATH": [
     "scripts/ci/github-settings-guard.mjs"
@@ -77622,6 +77628,7 @@
     "supabase/functions/voice-changer/index.ts"
    ],
    "https://api.github.com${path}": [
+    "scripts/ci/aplicar-perimetro.mjs",
     "scripts/edge-deploy/serialize-scope.mjs"
    ],
    "https://api.pwnedpasswords.com": [
@@ -82338,6 +82345,10 @@
     "msg": "${metodo} ${caminho} -> ${r.status}"
    },
    {
+    "file": "scripts/ci/aplicar-perimetro.mjs",
+    "msg": "GitHub API ${metodo} ${path} → ${res.status}: ${(await res.text()).slice(0, 200)}"
+   },
+   {
     "file": "scripts/ci/audit-prod.mjs",
     "msg": "--level invalido: ${args.level}"
    },
@@ -83042,6 +83053,26 @@
     "msg": "invalid ledger aggregate"
    },
    {
+    "file": "scripts/db-audit/compose-confirm-hash.mjs",
+    "msg": "componente sha256 fora de forma no lote"
+   },
+   {
+    "file": "scripts/db-audit/compose-confirm-hash.mjs",
+    "msg": "lote fora de ordem estrita: ${versions[i - 1]} antes de ${versions[i]}"
+   },
+   {
+    "file": "scripts/db-audit/compose-confirm-hash.mjs",
+    "msg": "lote vazio: sem versions nao ha o que confirmar"
+   },
+   {
+    "file": "scripts/db-audit/compose-confirm-hash.mjs",
+    "msg": "versao fora de forma: ${v}"
+   },
+   {
+    "file": "scripts/db-audit/compose-confirm-hash.mjs",
+    "msg": "versions, runtimeShas e arquivoShas precisam ter o mesmo tamanho"
+   },
+   {
     "file": "scripts/db-audit/confirm-hash.mjs",
     "msg": "componente arquivoSha256 nao e SHA-256 lowercase de 64 hex"
    },
@@ -83164,6 +83195,10 @@
    {
     "file": "scripts/db-audit/pg-cron-jobs-baseline.js",
     "msg": "JSON sem campo cron_jobs[] nem array de jobs"
+   },
+   {
+    "file": "scripts/db-audit/proof-sha.mjs",
+    "msg": "sem runtime_sha256"
    },
    {
     "file": "scripts/db-audit/psql-environment.mjs",
@@ -148005,6 +148040,30 @@
    {
     "file": "src/components/inbox/__tests__/ImagePreviewDownload.test.tsx",
     "name": "botão fechar funciona independente da permissão de download"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+    "name": "ImagePreview: pinca de dois dedos"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+    "name": "afastar os dedos amplia a imagem"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+    "name": "aproximar os dedos nao reduz abaixo do tamanho original"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+    "name": "um dedo so nao mexe no zoom (rolar a conversa continua funcionando)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+    "name": "o botao continua ampliando e reduzindo, para quem usa teclado"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+    "name": "a pinca nao bloqueia a rolagem enquanto a imagem esta em 1x"
    },
    {
     "file": "src/components/inbox/__tests__/ImagePreviewSize.test.tsx",
@@ -273876,6 +273935,35 @@
    "lines": 3,
    "doc": "O CI obrigatório executa scripts/ci/*.unit.mjs; reutilize a suíte do produtor sem duplicá-la."
   },
+  "scripts/ci/aplicar-perimetro.mjs": {
+   "path": "scripts/ci/aplicar-perimetro.mjs",
+   "lines": 156,
+   "exports": [
+    "function planejar"
+   ],
+   "external_urls": [
+    "https://api.github.com${path}"
+   ],
+   "env": [
+    "GITHUB_REPOSITORY",
+    "GITHUB_TOKEN",
+    "PERIMETER_APPLY_TOKEN"
+   ],
+   "errors": [
+    "GitHub API ${metodo} ${path} → ${res.status}: ${(await res.text()).slice(0, 200)}"
+   ],
+   "params": [
+    {
+     "name": "BRANCH",
+     "value": "'main'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/aplicar-perimetro.unit.mjs": {
+   "path": "scripts/ci/aplicar-perimetro.unit.mjs",
+   "lines": 115
+  },
   "scripts/ci/arquitetura-sem-desperdicio.unit.mjs": {
    "path": "scripts/ci/arquitetura-sem-desperdicio.unit.mjs",
    "lines": 55,
@@ -274259,6 +274347,11 @@
   "scripts/ci/check-e2e-artifact-secrets.unit.mjs": {
    "path": "scripts/ci/check-e2e-artifact-secrets.unit.mjs",
    "lines": 130
+  },
+  "scripts/ci/check-edge-envs.mjs": {
+   "path": "scripts/ci/check-edge-envs.mjs",
+   "lines": 55,
+   "doc": "!/usr/bin/env node GA31: verifica que todas as variaveis de ambiente usadas pelas edge functions estao declaradas no baseline. Falha com ::error:: se houver var nao declarada."
   },
   "scripts/ci/check-edge-error-exposure.mjs": {
    "path": "scripts/ci/check-edge-error-exposure.mjs",
@@ -274843,6 +274936,17 @@
     }
    ],
    "doc": "!/usr/bin/env node SL-223: o `docs/COMPLETE_SYSTEM_FEATURES.md` ficou congelado nas 34 seções de 2026-03-15. O `docs/FORGOTTEN_FEATURES_REPORT.md` (2026-03-17) apontou 14 módulos que existem na navegação e 5 Edge Functions que existem em `supabase/functions/` mas que não constavam do documento — que …"
+  },
+  "scripts/ci/compose-confirm-hash.unit.mjs": {
+   "path": "scripts/ci/compose-confirm-hash.unit.mjs",
+   "lines": 82,
+   "params": [
+    {
+     "name": "COMMIT",
+     "value": "'d7af7a671c'"
+    }
+   ],
+   "doc": "GA14: hash do lote (lista ordenada + sha de cada arquivo + commit). Qualquer diferenca — versao a mais/menos, fora de ordem, arquivo editado, runtime diferente — muda o hash e o apply recusa."
   },
   "scripts/ci/confirm-hash.unit.mjs": {
    "path": "scripts/ci/confirm-hash.unit.mjs",
@@ -276950,6 +277054,17 @@
    ],
    "doc": "N-022 / E76: a versão do Playwright que os workflows instalam tem de ser a mesma que o `bun install` resolve — ou seja, a do bun.lock (linha 345, `@playwright/test@<versão>`, e linha 1159, `playwright@<versão>`). O pin literal nos workflows CONTINUA. Duas guardas existentes dependem dele: - workflow …"
   },
+  "scripts/ci/proof-sha.unit.mjs": {
+   "path": "scripts/ci/proof-sha.unit.mjs",
+   "lines": 32,
+   "params": [
+    {
+     "name": "RUNTIME",
+     "value": "'b'"
+    }
+   ],
+   "doc": "GA14: extrator de runtime_sha256 (usado pelo provar-lote.sh). Fail-closed: prova invalida => exit 2, nunca string vazia."
+  },
   "scripts/ci/prova-orcamento-argv-secrets.unit.mjs": {
    "path": "scripts/ci/prova-orcamento-argv-secrets.unit.mjs",
    "lines": 301,
@@ -278599,6 +278714,31 @@
    "lines": 142,
    "uses_service_role": true
   },
+  "scripts/db-audit/compose-confirm-hash.mjs": {
+   "path": "scripts/db-audit/compose-confirm-hash.mjs",
+   "lines": 76,
+   "exports": [
+    "function comporHashLote"
+   ],
+   "env": [
+    "GITHUB_SHA"
+   ],
+   "errors": [
+    "componente sha256 fora de forma no lote",
+    "lote fora de ordem estrita: ${versions[i - 1]} antes de ${versions[i]}",
+    "lote vazio: sem versions nao ha o que confirmar",
+    "versao fora de forma: ${v}",
+    "versions, runtimeShas e arquivoShas precisam ter o mesmo tamanho"
+   ],
+   "doc": "GA14 (plano 2026-10-15): hash do LOTE para o modo apply_all_missing. A E64 amarrou (runtime, arquivo, commit) para UMA migration. No lote, cada versao tem seu runtime_sha256 e seu sha de arquivo; o hash do lote amarra a LISTA ORDENADA inteira + o commit do dry-run: nucleo = \"v1\\n<runtime1>\\n<arquivo …",
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "nome",
+     "body": "const i = args.indexOf(nome); return i === -1 ? undefined : args[i + 1];"
+    }
+   ]
+  },
   "scripts/db-audit/confirm-hash.mjs": {
    "path": "scripts/db-audit/confirm-hash.mjs",
    "lines": 65,
@@ -279393,6 +279533,14 @@
     "def main"
    ],
    "doc": "!/usr/bin/env python3"
+  },
+  "scripts/db-audit/proof-sha.mjs": {
+   "path": "scripts/db-audit/proof-sha.mjs",
+   "lines": 14,
+   "errors": [
+    "sem runtime_sha256"
+   ],
+   "doc": "GA14: extrai o runtime_sha256 da prova impressa por run-runtime-contract.mjs. Fail-closed: entrada invalida => exit 2, nunca string vazia como \"sha\"."
   },
   "scripts/db-audit/psql-environment.integration.mjs": {
    "path": "scripts/db-audit/psql-environment.integration.mjs",
@@ -297673,7 +297821,7 @@
   },
   "src/components/inbox/ImagePreview.tsx": {
    "path": "src/components/inbox/ImagePreview.tsx",
-   "lines": 234,
+   "lines": 270,
    "exports": [
     "const ImagePreview",
     "function MessageImage"
@@ -300095,6 +300243,26 @@
     "NÃO mostra classe de bloqueio quando tem permissão de download",
     "botão de zoom funciona independente da permissão de download",
     "botão fechar funciona independente da permissão de download"
+   ]
+  },
+  "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx": {
+   "path": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "doisDedos",
+     "params": "d: number",
+     "body": "["
+    }
+   ],
+   "tests": [
+    "ImagePreview: pinca de dois dedos",
+    "afastar os dedos amplia a imagem",
+    "aproximar os dedos nao reduz abaixo do tamanho original",
+    "um dedo so nao mexe no zoom (rolar a conversa continua funcionando)",
+    "o botao continua ampliando e reduzindo, para quem usa teclado",
+    "a pinca nao bloqueia a rolagem enquanto a imagem esta em 1x"
    ]
   },
   "src/components/inbox/__tests__/ImagePreviewSize.test.tsx": {
@@ -402609,10 +402777,36 @@
   }
  },
  "git": {
-  "sha": "bbf1295fb730348122b631073edfd09832e48335",
+  "sha": "aab809961ec4bc5f4b5c673b0015d68c6de367b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "aab8099",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)",
+    "files": [
+     "src/components/inbox/ImagePreview.tsx",
+     "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx"
+    ]
+   },
+   {
+    "sha": "c2a7dbc",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)",
+    "files": [
+     "scripts/ci/aplicar-perimetro.mjs",
+     "scripts/ci/aplicar-perimetro.unit.mjs",
+     "scripts/ci/check-edge-envs.mjs",
+     "scripts/ci/compose-confirm-hash.unit.mjs",
+     "scripts/ci/edge-env-baseline.json",
+     "scripts/ci/proof-sha.unit.mjs",
+     "scripts/db-audit/compose-confirm-hash.mjs",
+     "scripts/db-audit/proof-sha.mjs"
+    ]
+   },
    {
     "sha": "bbf1295",
     "date": "2026-11-17",
@@ -403133,39 +403327,9 @@
      "scripts/ci/render-workflow-docs.mjs",
      "scripts/ci/render-workflow-docs.multiline.unit.mjs"
     ]
-   },
-   {
-    "sha": "c4b0834",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Chamada a serviço externo sem prazo: 7 edge functions deixam de pendurar o worker (#3215)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/elevenlabs-dialogue/index.ts",
-     "supabase/functions/elevenlabs-sts/index.ts",
-     "supabase/functions/elevenlabs-tts/index.ts",
-     "supabase/functions/gmail-cron-sync/index.ts",
-     "supabase/functions/gmail-webhook/index.ts",
-     "supabase/functions/searchbox-budget-alert/index.ts",
-     "supabase/functions/sync-call-records/index.ts"
-    ]
-   },
-   {
-    "sha": "917b56b",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Registro para restaurar as 101 branches do lote 2, e os 10 itens de trabalho que NÃO podem ser perdidos (#3218)",
-    "files": [
-     "analise-prs/BRANCHES-APAGADAS-261117-LOTE2.md",
-     "analise-prs/vereditos-133-caminhos-261117.md"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/deployment-manifest.json",
-    3
-   ],
    [
     "src/components/inbox/copilot/RadarLive.tsx",
     3
@@ -403179,12 +403343,52 @@
     2
    ],
    [
-    "supabase/functions/gmail-webhook/index.ts",
+    "supabase/deployment-manifest.json",
     2
    ],
    [
     "src/hooks/copilot/__tests__/useRadarPanel.timeline.test.ts",
     2
+   ],
+   [
+    "src/components/inbox/ImagePreview.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+    1
+   ],
+   [
+    "scripts/ci/aplicar-perimetro.mjs",
+    1
+   ],
+   [
+    "scripts/ci/aplicar-perimetro.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/check-edge-envs.mjs",
+    1
+   ],
+   [
+    "scripts/ci/compose-confirm-hash.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/edge-env-baseline.json",
+    1
+   ],
+   [
+    "scripts/ci/proof-sha.unit.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/compose-confirm-hash.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/proof-sha.mjs",
+    1
    ],
    [
     "scripts/ci/fila-merge.mjs",
@@ -403204,42 +403408,6 @@
    ],
    [
     "scripts/ci/actions-kpi.unit.mjs",
-    1
-   ],
-   [
-    "src/components/inbox/contact-details/ConversationMemorySection.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/contact-details/__tests__/ConversationMemorySection.escrita.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/crm/useConversationMemory.ts",
-    1
-   ],
-   [
-    "src/hooks/crm/useSalvarConversationMemory.ts",
-    1
-   ],
-   [
-    "docs/audits/ADJUDICACAO-233-CAMINHOS-2026-11-17.md",
-    1
-   ],
-   [
-    "docs/audits/adjudicacao-261117/incorporado.md",
-    1
-   ],
-   [
-    "docs/audits/adjudicacao-261117/obsoleto.md",
-    1
-   ],
-   [
-    "docs/audits/adjudicacao-261117/resgatar.md",
-    1
-   ],
-   [
-    "docs/audits/adjudicacao-261117/reauditoria-dos-descartes.md",
     1
    ]
   ]

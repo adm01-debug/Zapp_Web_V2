@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 2762,
+ "total": 2766,
  "por_tipo": {
   "contrato": 115,
   "e2e": 76,
   "pytest": 3,
   "qa": 9,
-  "unit": 2468
+  "unit": 2472
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2062
+   "arquivos": 2063
   },
   {
    "padrao": "outro",
-   "arquivos": 242
+   "arquivos": 245
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -658,6 +658,15 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/ci/aplicar-perimetro.unit.mjs",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "scripts/ci/aplicar-perimetro.mjs"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "scripts/ci/arquitetura-sem-desperdicio.unit.mjs",
    "tipo": "unit",
    "linhas": 55,
@@ -931,6 +940,15 @@
    "linhas": 170,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "scripts/ci/compose-confirm-hash.unit.mjs",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "scripts/db-audit/compose-confirm-hash.mjs"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/confirm-hash.unit.mjs",
@@ -1762,6 +1780,13 @@
    "linhas": 104,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "scripts/ci/proof-sha.unit.mjs",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "scripts/ci/prova-orcamento-argv-secrets.unit.mjs",
@@ -7026,6 +7051,15 @@
    "arquivo": "src/components/inbox/__tests__/ImagePreviewDownload.test.tsx",
    "tipo": "unit",
    "linhas": 116,
+   "testa": [
+    "src/components/inbox/ImagePreview.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
    "testa": [
     "src/components/inbox/ImagePreview.tsx"
    ],
@@ -25205,6 +25239,7 @@
  "cobertura_por_arquivo": {
   "performance-budget.json": 2,
   "scripts/ci/actions-kpi.mjs": 1,
+  "scripts/ci/aplicar-perimetro.mjs": 1,
   "scripts/ci/audit-prod.mjs": 1,
   "scripts/ci/branch-podaveis.mjs": 1,
   "scripts/ci/bundle-budget.mjs": 1,
@@ -25238,6 +25273,7 @@
   "scripts/db-audit/check-deployments-ledger.mjs": 1,
   "scripts/db-audit/check-realtime-subscriptions.mjs": 1,
   "scripts/db-audit/check-runtime-config.mjs": 1,
+  "scripts/db-audit/compose-confirm-hash.mjs": 1,
   "scripts/db-audit/confirm-hash.mjs": 1,
   "scripts/db-audit/consolidar-veredito.mjs": 1,
   "scripts/db-audit/database-identity.mjs": 4,
@@ -25565,7 +25601,7 @@
   "src/components/inbox/DeletedMessagePlaceholder.tsx": 1,
   "src/components/inbox/FileUploader.tsx": 7,
   "src/components/inbox/GlobalSearch.tsx": 5,
-  "src/components/inbox/ImagePreview.tsx": 4,
+  "src/components/inbox/ImagePreview.tsx": 5,
   "src/components/inbox/InboxEmptyChat.tsx": 4,
   "src/components/inbox/InboxFilters.tsx": 4,
   "src/components/inbox/InboxSavedFiltersMenu.tsx": 1,

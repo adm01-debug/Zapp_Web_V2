@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bbf1295fb730348122b631073edfd09832e48335",
+  "commit": "aab809961ec4bc5f4b5c673b0015d68c6de367b5",
   "branch": "main",
-  "data_commit": "2026-11-18T01:08:30Z",
+  "data_commit": "2026-11-18T01:26:56Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "aab8099",
+    "data": "2026-11-18",
+    "assunto": "Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)"
+   },
+   {
+    "sha": "c2a7dbc",
+    "data": "2026-11-18",
+    "assunto": "Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)"
+   },
    {
     "sha": "bbf1295",
     "data": "2026-11-18",
@@ -121,19 +131,9 @@
     "sha": "e06ab35",
     "data": "2026-11-17",
     "assunto": "fix(copilot): historico do RADAR dentro da area rolavel do painel (#3226)"
-   },
-   {
-    "sha": "f9a11a5",
-    "data": "2026-11-17",
-    "assunto": "A limpeza dos testes de banco não tenta mais apagar papel interno do Postgres (#3221)"
-   },
-   {
-    "sha": "2b3738d",
-    "data": "2026-11-17",
-    "assunto": "CPF e cartão param de sair para o provedor de IA, e a sugestão passa a dizer que é de IA (#3217)"
    }
   ],
-  "arquivos_mudados_7d": 3194,
+  "arquivos_mudados_7d": 3204,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 710
+    "mudancas": 712
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 11021,
-  "arquivos_codigo": 5028,
-  "linhas_codigo": 931119,
+  "arquivos_total": 11030,
+  "arquivos_codigo": 5036,
+  "linhas_codigo": 931789,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,9 +328,9 @@
   "tabelas": 221,
   "migrations": 1143,
   "cron_jobs": 29,
-  "testes": 2762,
+  "testes": 2766,
   "workflows": 21,
-  "scripts": 445,
+  "scripts": 449,
   "docs_md": 2078
  },
  "por_pasta": {
@@ -611,12 +611,12 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 226,
-   "linhas": 49713
+   "arquivos": 231,
+   "linhas": 50153
   },
   "scripts/db-audit": {
-   "arquivos": 91,
-   "linhas": 17322
+   "arquivos": 93,
+   "linhas": 17412
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2274,
-   "linhas": 386828
+   "arquivos": 2275,
+   "linhas": 386968
   },
   "src/config": {
    "arquivos": 3,
@@ -911,7 +911,7 @@
  ],
  "qualidade": {
   "any": 390,
-  "console_log": 432,
+  "console_log": 440,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,

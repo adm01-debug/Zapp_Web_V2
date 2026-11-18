@@ -6597,7 +6597,7 @@
     "MessageImage"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 270,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useDownloadPermission",

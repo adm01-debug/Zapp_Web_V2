@@ -107,6 +107,9 @@
   "scripts/db-audit/check-triple-parity.mjs": [
    "scripts/db-audit/psql-environment.mjs"
   ],
+  "scripts/db-audit/compose-confirm-hash.mjs": [
+   "scripts/db-audit/confirm-hash.mjs"
+  ],
   "scripts/db-audit/diff.mjs": [
    "scripts/db-audit/manifest-lib.mjs"
   ],
