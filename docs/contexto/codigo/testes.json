@@ -11730,11 +11730,12 @@
   {
    "arquivo": "src/components/inbox/__tests__/WhisperMode.voz.test.tsx",
    "tipo": "unit",
-   "linhas": 303,
+   "linhas": 331,
    "testa": [
-    "src/components/inbox/WhisperMode.tsx"
+    "src/components/inbox/WhisperMode.tsx",
+    "src/lib/mediaVolumeStore.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/inbox/ai-tools/__tests__/a11y-ferramentas-ia.test.tsx",
@@ -12627,13 +12628,13 @@
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/WhatsAppStatusSection.test.tsx",
    "tipo": "unit",
-   "linhas": 284,
+   "linhas": 319,
    "testa": [
     "src/components/inbox/contact-details/WhatsAppStatusSection.tsx",
     "src/components/inbox/contact-details/storyUtils.ts",
     "src/hooks/integrations/useWhatsAppStatus.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "src/components/inbox/contact-details/sidebar/__tests__/ContactSidebarSections.test.tsx",
@@ -18199,7 +18200,7 @@
   {
    "arquivo": "src/components/ui/__tests__/command-palette.a11y.test.tsx",
    "tipo": "unit",
-   "linhas": 370,
+   "linhas": 371,
    "testa": [
     "src/components/ui/command-palette.tsx",
     "src/components/ui/dialog.tsx"
@@ -21128,11 +21129,11 @@
   {
    "arquivo": "src/hooks/copilot/__tests__/useObjectionHandler.test.ts",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 87,
    "testa": [
     "src/hooks/copilot/useObjectionHandler.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/copilot/__tests__/useQuoteDraft.test.ts",
@@ -25390,11 +25391,11 @@
   {
    "arquivo": "src/services/__tests__/chat.service.test.ts",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 116,
    "testa": [
     "src/services/chat.service.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/services/__tests__/contact-bulk.service.test.ts",
@@ -30280,7 +30281,7 @@
   "src/lib/mapboxSession.ts": 7,
   "src/lib/mapboxToken.ts": 20,
   "src/lib/mediaVolumeElement.ts": 3,
-  "src/lib/mediaVolumeStore.ts": 16,
+  "src/lib/mediaVolumeStore.ts": 17,
   "src/lib/mentionText.ts": 1,
   "src/lib/motion.ts": 2,
   "src/lib/notificationDedupe.ts": 3,

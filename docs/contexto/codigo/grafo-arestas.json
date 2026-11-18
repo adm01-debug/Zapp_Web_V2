@@ -5064,6 +5064,7 @@
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/chat/useWhisperCount.ts",
    "src/hooks/communication/useAudioRecorder.ts",
+   "src/hooks/communication/useMediaElementVolume.ts",
    "src/hooks/crm/useAgents.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
@@ -12309,6 +12310,7 @@
   ],
   "src/services/chat.service.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/audio/gravacaoFormato.ts",
    "src/types/chat.ts"
   ],
   "src/services/connection-health.service.ts": [

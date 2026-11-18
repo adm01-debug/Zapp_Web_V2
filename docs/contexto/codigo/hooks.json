@@ -4007,7 +4007,7 @@
    "hooks_exportados": [
     "useCommandPalette"
    ],
-   "linhas": 376,
+   "linhas": 377,
    "dominio": "components/ui",
    "tabelas": [],
    "rpcs": [],
@@ -6838,7 +6838,7 @@
     "useMediaVolume"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/components/inbox/WhisperMode.tsx",
     "analise-prs/resgate-261118-lote3/hermes/telefonia-fase8-motion-a11y-responsivo-2610031530007c/src/components/calls/TelefoniaView.tsx",
@@ -6847,6 +6847,7 @@
     "src/components/inbox/MediaPreview.tsx",
     "src/components/inbox/VideoFullscreen.tsx",
     "src/components/inbox/WhisperAudioPlayer.tsx",
+    "src/components/inbox/WhisperMode.tsx",
     "src/components/inbox/contact-details/StoryViewer.tsx",
     "src/components/inbox/media-gallery/MediaPreviewDialog.tsx",
     "src/components/team-chat/teamChatParts.tsx",

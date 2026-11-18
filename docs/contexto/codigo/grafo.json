@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2726,
- "arestas": 9313,
+ "arestas": 9315,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -630,7 +630,7 @@
   },
   {
    "modulo": "services",
-   "depende_de": 7,
+   "depende_de": 8,
    "importado_por": 27
   },
   {

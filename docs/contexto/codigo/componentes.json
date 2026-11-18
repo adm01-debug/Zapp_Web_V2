@@ -11133,12 +11133,13 @@
     "WhisperMode"
    ],
    "export_default": null,
-   "linhas": 707,
+   "linhas": 712,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAgents",
     "useAudioRecorder",
     "useAuth",
+    "useMediaElementVolume",
     "useReducedMotion",
     "useWhisperCount"
    ],
@@ -16436,7 +16437,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 376,
+   "linhas": 377,
    "dominio": "components/ui",
    "hooks_locais": [
     "useCommandPalette",

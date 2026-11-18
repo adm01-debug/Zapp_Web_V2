@@ -1194,8 +1194,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services"
+   ],
    "coberto_por_testes": 1,
    "orfao": false
   },
@@ -4044,7 +4046,7 @@
     "hooks/communication",
     "lib"
    ],
-   "coberto_por_testes": 16,
+   "coberto_por_testes": 17,
    "orfao": false
   },
   {
@@ -5784,7 +5786,7 @@
     "ChatService"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 85,
    "tabelas": [
     "messages"
    ],

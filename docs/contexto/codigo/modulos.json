@@ -2772,7 +2772,7 @@
    "modulo": "components/inbox",
    "arquivos": 265,
    "testes": 341,
-   "linhas": 46065,
+   "linhas": 46070,
    "itens_menu": [
     "Chat"
    ],
@@ -7789,7 +7789,7 @@
    "modulo": "components/ui",
    "arquivos": 82,
    "testes": 36,
-   "linhas": 9169,
+   "linhas": 9170,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14059,7 +14059,8 @@
    },
    "importado_por_outros_modulos": [
     "hooks/communication",
-    "hooks/inbox"
+    "hooks/inbox",
+    "services"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": []
@@ -16571,7 +16572,7 @@
    "modulo": "services",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 2694,
+   "linhas": 2690,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16707,6 +16708,7 @@
     "hooks/realtime",
     "integrations/supabase",
     "lib",
+    "lib/audio",
     "lib/whatsapp",
     "services/crm",
     "types"

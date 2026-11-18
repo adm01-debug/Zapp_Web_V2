@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8486d56bf3caeba3cecc0609d03e31f7d44abec7` (2026-11-18T12:19:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77d0316bdc10612bf8b61d8ecf3ca7b153e061d3` (2026-11-18T14:47:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 12680 |
 | arquivos_codigo | 5827 |
-| linhas_codigo | 1127780 |
+| linhas_codigo | 1127882 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -395,15 +395,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 80660 nós · 153124 arestas · 5996 comunidades · grafo do commit `8486d56b`
-- comunidades maiores: react (1249), client.ts (906), vitest (904), TalkXSuppression.tsx (834), DashboardView.tsx (778), lucide-react (770), ref_node_fs (738), chat.ts (580), cn (561), validation.ts (531), @tanstack/react-query (524), ref_https (460)
+- 80660 nós · 153135 arestas · 5978 comunidades · grafo do commit `77d0316b`
+- comunidades maiores: lucide-react (1152), react (1033), TalkXSuppression.tsx (928), vitest (911), utils.ts (787), cn (678), validation.ts (658), chat.ts (563), DashboardView.tsx (530), ref_node_assert (527), @tanstack/react-query (526), src/components/team-chat/useTeamChatPanel.ts (477)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (28)
 - ESTADO.md (15)
-- docs/talkx/ESTADOS.md (13)
+- docs/talkx/ESTADOS.md (12)
 - scripts/db-audit/grants-baseline.json (12)
 - .github/workflows/ci.yml (10)
 - PENDENCIAS.md (10)
@@ -519,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `77d0316b` Aproveita 5 melhorias que estavam presas em branches nunca mergeadas (#3258)
 - 2026-11-18 `8486d56b` Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)
 - 2026-11-18 `fbba175b` Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)
 - 2026-11-18 `1a009b1e` Resgate lote 3 — os 1.009 arquivos que só existem em branch, pelos três eixos (#3255)
@@ -533,7 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `bbf1295f` Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)
 - 2026-11-18 `97ef722f` A documentação de CI lia um kpi.json que ninguém gerava — agora alguém gera (#3237)
 - 2026-11-18 `53cb6006` O atendente passa a corrigir a memória da conversa, não só ler (#3242)
-- 2026-11-18 `80ff6cf3` Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
