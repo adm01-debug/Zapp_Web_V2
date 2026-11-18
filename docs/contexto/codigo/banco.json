@@ -1806,11 +1806,6 @@
    "chama_edge": "batch-fetch-avatars"
   },
   {
-   "nome": "cleanup-cron-run-details-7d",
-   "agenda": "0 4 * * *",
-   "migration": "20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql"
-  },
-  {
    "nome": "cleanup-edge-rate-limits",
    "agenda": "*/15 * * * *",
    "migration": "20260905070000_ingest_lock_feature_flags_audit_rate_limit_cleanup.sql"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c32726f527e93844b966bf854f675ffadf8c840",
+  "sha": "e6404cc4f9f722a554d98148ee3fb768d259767a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-18 19:17 UTC",
+  "generated_at": "2026-11-18 19:29 UTC",
   "files_total": 12527,
   "code_files": 7205,
-  "code_lines": 1309738
+  "code_lines": 1309745
  },
  "version": "1.3.2",
- "facts_hash": "e4588f4dfca8245c",
+ "facts_hash": "e96c0a1613b18199",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42815,7 +42815,7 @@
     "columns": "jobid, start_time DESC, runid DESC",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql"
+    "src": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql"
    },
    {
     "name": "idx_ai_conversation_tags_contact_id",
@@ -44240,7 +44240,7 @@
    "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
    "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
    "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
-   "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
+   "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -73647,7 +73647,7 @@
   {
    "module": "supabase/migrations",
    "files": 1144,
-   "lines": 114140,
+   "lines": 114147,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -148178,10 +148178,6 @@
    {
     "file": "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
     "line": "WHERE created_at >= date_trunc('month', v_now) - interval '1 month'"
-   },
-   {
-    "file": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
-    "line": "$cmd$DELETE FROM cron.job_run_details WHERE end_time < now() - interval '7 days' AND end_time IS NOT NULL$cmd$"
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -254066,10 +254062,6 @@
    {
     "file": "supabase/migrations/20261014133908_agent_workload.sql",
     "call": "messages.create"
-   },
-   {
-    "file": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
-    "call": "notify"
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -460176,15 +460168,9 @@
     "WHERE created_at >= date_trunc('month', v_now) - interval '1 month'"
    ]
   },
-  "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql": {
-   "path": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
-   "lines": 47,
-   "temporal": [
-    "$cmd$DELETE FROM cron.job_run_details WHERE end_time < now() - interval '7 days' AND end_time IS NOT NULL$cmd$"
-   ],
-   "side_effects": [
-    "notify"
-   ]
+  "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql": {
+   "path": "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
+   "lines": 54
   },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
@@ -464092,10 +464078,20 @@
   }
  },
  "git": {
-  "sha": "4c32726f527e93844b966bf854f675ffadf8c840",
+  "sha": "e6404cc4f9f722a554d98148ee3fb768d259767a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e6404cc",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)",
+    "files": [
+     "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
+     "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql"
+    ]
+   },
    {
     "sha": "4c32726",
     "date": "2026-11-18",
@@ -466280,25 +466276,20 @@
      "docs/_arquivo/analise-prs/dossies/PR-2882.md",
      "docs/_arquivo/analise-prs/dossies/PR-2883.md"
     ]
-   },
-   {
-    "sha": "ac2daa1",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "fix(ui): nome longo deixa de estourar a aba e de colar as linhas do titulo (#3235)",
-    "files": [
-     "src/components/ui/__tests__/card.test.tsx",
-     "src/components/ui/__tests__/primitivos-texto-longo-a11y.test.tsx",
-     "src/components/ui/card.tsx",
-     "src/components/ui/label.tsx",
-     "src/components/ui/tabs.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/audits/LAUDO-BRANCHES-2026-11-17.md",
     2
+   ],
+   [
+    "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql",
+    1
    ],
    [
     ".github/workflows/scorecard.yml",
@@ -466366,14 +466357,6 @@
    ],
    [
     "src/hooks/copilot/useObjectionHandler.ts",
-    1
-   ],
-   [
-    "src/services/__tests__/chat.service.test.ts",
-    1
-   ],
-   [
-    "src/services/chat.service.ts",
     1
    ]
   ]

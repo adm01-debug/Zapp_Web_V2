@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c32726f527e93844b966bf854f675ffadf8c840",
+  "commit": "e6404cc4f9f722a554d98148ee3fb768d259767a",
   "branch": "main",
-  "data_commit": "2026-11-18T16:16:21-03:00",
+  "data_commit": "2026-11-18T16:28:15-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e6404cc4",
+    "data": "2026-11-18",
+    "assunto": "Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)"
+   },
    {
     "sha": "4c32726f",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "4cc47fdc",
     "data": "2026-11-17",
     "assunto": "O teste visual do Firefox para de derrubar a CI e travar PRs sem relação (#3229)"
-   },
-   {
-    "sha": "6d9dc74c",
-    "data": "2026-11-17",
-    "assunto": "Atalho \"Pular para navegação\" passa a levar o foco, e o avatar para de reusar o nó antigo (#3239)"
    }
   ],
-  "arquivos_mudados_7d": 4825,
+  "arquivos_mudados_7d": 4826,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -242,10 +242,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 7
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "e2e/navegacao-modulos.spec.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 6
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 5
    },
    {
     "arquivo": "docs/ci/README.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/contexto/regras/manual/regras.md",
     "mudancas": 5
    }
   ],
@@ -327,7 +327,7 @@
   "edge_functions": 92,
   "tabelas": 221,
   "migrations": 1144,
-  "cron_jobs": 29,
+  "cron_jobs": 28,
   "testes": 3194,
   "workflows": 22,
   "scripts": 449,

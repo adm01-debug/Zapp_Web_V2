@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c32726f527e93844b966bf854f675ffadf8c840` (2026-11-18T16:16:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6404cc4f9f722a554d98148ee3fb768d259767a` (2026-11-18T16:28:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -47,7 +47,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | edge_functions | 92 |
 | tabelas | 221 |
 | migrations | 1144 |
-| cron_jobs | 29 |
+| cron_jobs | 28 |
 | testes | 3194 |
 | workflows | 22 |
 | scripts | 449 |
@@ -338,7 +338,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ai-jobs-tick-1min` * * * * * (20261002371230_ia045_ia046_ai_jobs_durabilidade_e_estados.sql)
 - `ai-usage-outbox-drain` 3-53/10 * * * * → edge ai-usage-outbox-drain (20261103223000_ai_usage_outbox_drain_cron.sql)
 - `avatars-refresh` 0 * * * * → edge batch-fetch-avatars (20260828200100_cron_avatars_refresh_hourly.sql)
-- `cleanup-cron-run-details-7d` 0 4 * * * (20261117160000_talkx_cron_job_run_details_indice_e_retencao.sql)
 - `cleanup-edge-rate-limits` */15 * * * * (20260905070000_ingest_lock_feature_flags_audit_rate_limit_cleanup.sql)
 - `cleanup-link-preview-cache` 0 3 * * * (20260826210100_cron_cleanup_link_preview_cache.sql)
 - `close-stale-calls` */5 * * * * (20261014014129_close_stale_calls.sql)
@@ -395,7 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 80671 nós · 153172 arestas · 6018 comunidades · grafo do commit `4c32726f`
+- 80671 nós · 153172 arestas · 6018 comunidades · grafo do commit `e6404cc4`
 - comunidades maiores: lucide-react (1219), react (1161), cn (1114), TalkXSuppression.tsx (793), vitest (787), errorResponse (651), ref_node_fs (621), ExternalProductManagement.tsx (586), @tanstack/react-query (554), DashboardView.tsx (508), avatar.tsx (465), ref_https (464)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -412,10 +411,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/db-guard.yml (9)
 - docs/DB-INVENTORY.md (9)
 - supabase/schema-catalog.json (9)
-- package.json (7)
 - scripts/db-audit/known-violations.json (7)
 - src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx (7)
 - supabase/functions/evolution-api/index.ts (7)
+- RELATORIO_CI.md (6)
 
 ## Workflows
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
@@ -520,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-18 `e6404cc4` Índice que falta em cron.job_run_details, sem duplicar a retenção (#3259)
 - 2026-11-18 `4c32726f` Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)
 - 2026-11-18 `6a23f0f1` Liga a recomendação de produto por IA, que estava paga e desligada (#3260)
 - 2026-11-18 `77d0316b` Aproveita 5 melhorias que estavam presas em branches nunca mergeadas (#3258)
@@ -534,7 +534,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `cfd64128` Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)
 - 2026-11-18 `aab80996` Pinça de dois dedos na imagem da conversa — resgate de trabalho descartado por engano (#3246)
 - 2026-11-18 `c2a7dbcb` Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)
-- 2026-11-18 `bbf1295f` Fila de merge serial resgatada — 5 agentes tentaram, nenhum entregou (#3231)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
