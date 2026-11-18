@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "4d03cd2ccf5ee09de5646caf1cde5c202686135a",
+  "sha": "2602b170196592cddb0096b223880f0bf69b4cd6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-17 23:57 UTC",
-  "files_total": 10854,
+  "generated_at": "2026-11-18 00:34 UTC",
+  "files_total": 10859,
   "code_files": 6368,
   "code_lines": 1107413
  },
@@ -402431,10 +402431,31 @@
   }
  },
  "git": {
-  "sha": "4d03cd2ccf5ee09de5646caf1cde5c202686135a",
+  "sha": "2602b170196592cddb0096b223880f0bf69b4cd6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2602b17",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Adjudicação dos 233 caminhos que só existem em branch: 27 branches liberadas com prova, 15 ainda seguram trabalho (#3241)",
+    "files": [
+     "docs/audits/ADJUDICACAO-233-CAMINHOS-2026-11-17.md",
+     "docs/audits/adjudicacao-261117/incorporado.md",
+     "docs/audits/adjudicacao-261117/obsoleto.md",
+     "docs/audits/adjudicacao-261117/resgatar.md"
+    ]
+   },
+   {
+    "sha": "3746e81",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "Reauditoria dos 21 descartes: 17 estavam errados (#3249)",
+    "files": [
+     "docs/audits/adjudicacao-261117/reauditoria-dos-descartes.md"
+    ]
+   },
    {
     "sha": "4d03cd2",
     "date": "2026-11-17",
@@ -402957,34 +402978,6 @@
      "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
      "analise-prs/vereditos-96-caminhos/lote-6.md"
     ]
-   },
-   {
-    "sha": "ea7033e",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Fechamento de contas da recuperação: 4.997 arquivos de 231 branches, nenhum sem veredito (#3210)",
-    "files": [
-     "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
-     "analise-prs/fechamento-261117-por-branch.tsv",
-     "analise-prs/vereditos-96-caminhos/lote-1.md",
-     "analise-prs/vereditos-96-caminhos/lote-2.md",
-     "analise-prs/vereditos-96-caminhos/lote-3.md",
-     "analise-prs/vereditos-96-caminhos/lote-4.md",
-     "analise-prs/vereditos-96-caminhos/lote-5.md",
-     "analise-prs/vereditos-96-caminhos/lote-6.md"
-    ]
-   },
-   {
-    "sha": "a9ce62a",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Público \"zero\" deixa de ser salvo em silêncio, e o pop-up do War Room respeita o horário de silêncio (#3208)",
-    "files": [
-     "src/hooks/__tests__/useWarRoomAlerts.silencio-desktop.test.tsx",
-     "src/hooks/business/useWarRoomAlerts.ts",
-     "src/hooks/integrations/__tests__/useTalkXSegments.audienciaInvalida.test.ts",
-     "src/hooks/integrations/useTalkXSegments.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -403001,10 +402994,6 @@
     3
    ],
    [
-    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
-    3
-   ],
-   [
     "supabase/functions/gmail-webhook/index.ts",
     2
    ],
@@ -403013,8 +403002,28 @@
     2
    ],
    [
-    "analise-prs/vereditos-96-caminhos/lote-6.md",
+    "analise-prs/FECHAMENTO-DE-CONTAS-261117.md",
     2
+   ],
+   [
+    "docs/audits/ADJUDICACAO-233-CAMINHOS-2026-11-17.md",
+    1
+   ],
+   [
+    "docs/audits/adjudicacao-261117/incorporado.md",
+    1
+   ],
+   [
+    "docs/audits/adjudicacao-261117/obsoleto.md",
+    1
+   ],
+   [
+    "docs/audits/adjudicacao-261117/resgatar.md",
+    1
+   ],
+   [
+    "docs/audits/adjudicacao-261117/reauditoria-dos-descartes.md",
+    1
    ],
    [
     "src/components/inbox/chat/ChatPanelHeader.tsx",
@@ -403050,22 +403059,6 @@
    ],
    [
     "scripts/db-audit/assert-runtime-proof.mjs",
-    1
-   ],
-   [
-    "scripts/db-audit/provar-lote.sh",
-    1
-   ],
-   [
-    "docs/_arquivo/branches-fechadas-261117/README.md",
-    1
-   ],
-   [
-    "docs/_arquivo/branches-fechadas-261117/analise-prs/MISSAO.md",
-    1
-   ],
-   [
-    "docs/_arquivo/branches-fechadas-261117/analise-prs/baseline/BASELINE.md",
     1
    ]
   ]
