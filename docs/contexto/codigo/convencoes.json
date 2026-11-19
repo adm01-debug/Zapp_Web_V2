@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "docs(ci): o app Supabase for GitHub esta LIGADO, nao desligado (#3278)",
+   "docs(banco): indice de cron.job_run_details virou obsoleto, sem chamado a abrir (#3277)",
    "chore(db): sincronizar artefatos derivados do banco (#3276)",
    "feat(talkx): teste A/B deixa de ser inalcançável pela interface (#3272)",
-   "feat(talkx): decidir a vencedora do A/B pela tela de execução (#3274)",
-   "chore(db): sincronizar artefatos derivados do banco (#3275)",
-   "fix(talkx): variante do A/B deixa de ser re-sorteada no envio (#3271)"
+   "feat(talkx): decidir a vencedora do A/B pela tela de execução (#3274)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

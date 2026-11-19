@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `755c0a6b8ec38f4bc9d93b83b6225285c292a11b` (2026-11-19T02:11:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4e4102b5483c9c952c61e427d8e57bd1cf8ad013` (2026-11-19T00:03:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -394,7 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 92962 nós · 164533 arestas · 8087 comunidades · grafo do commit `755c0a6b`
+- 92962 nós · 164533 arestas · 8087 comunidades · grafo do commit `4e4102b5`
 - comunidades maiores: Communities (5953 total, 1987 thin omitted) (3946), vitest (1241), react (1044), TalkXSuppression.tsx (1019), lucide-react (756), useAuth (751), @tanstack/react-query (726), ref_node_fs (677), cn (603), chat.ts (595), DashboardView.tsx (536), AiTab.tsx (532)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -406,15 +406,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db-audit/grants-baseline.json (13)
 - src/integrations/supabase/types.ts (12)
 - supabase/schema-manifest.json (12)
-- .github/workflows/ci.yml (11)
+- PENDENCIAS.md (11)
 - supabase/schema-catalog.json (11)
+- .github/workflows/ci.yml (10)
 - .github/workflows/db-guard.yml (10)
-- PENDENCIAS.md (10)
 - docs/DB-INVENTORY.md (10)
+- docs/agentes/github-ci.md (7)
 - supabase/functions/evolution-api/index.ts (7)
 - .github/workflows/types-sync.yml (6)
 - RELATORIO_CI.md (6)
-- TESTING_CONVENTION.md (6)
 
 ## Workflows
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
@@ -479,7 +479,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ESTADO.md` — ESTADO.md — o que está ligado e quem chama (163 linhas)
 - `FEATURE_REGISTRY.md` — FEATURE_REGISTRY.md — registro das views do V2 (89 linhas)
 - `HANDOFF_NEXT_SESSION.md` — HANDOFF — Próxima sessão (Claude Code) (177 linhas)
-- `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (446 linhas)
+- `PENDENCIAS.md` — PENDÊNCIAS CI — 2026-11-12 (453 linhas)
 - `README.md` — 🚀 ZAPP-WEB (Pronto Talk Suite) (369 linhas)
 - `RELATORIO_CI.md` — RELATÓRIO CI — fix-ci-workflows-hxupgs / fix-ci-workflows-261112-0400 (465 linhas)
 - `SECURITY.md` — 🔒 Política de Segurança — ZAPP-WEB (95 linhas)
@@ -521,6 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-19 `4e4102b5` docs(ci): o app Supabase for GitHub esta LIGADO, nao desligado (#3278)
+- 2026-11-18 `b85934ad` docs(banco): indice de cron.job_run_details virou obsoleto, sem chamado a abrir (#3277)
 - 2026-11-19 `755c0a6b` chore(db): sincronizar artefatos derivados do banco (#3276)
 - 2026-11-18 `38c2ae41` feat(talkx): teste A/B deixa de ser inalcançável pela interface (#3272)
 - 2026-11-18 `231b0e58` feat(talkx): decidir a vencedora do A/B pela tela de execução (#3274)
@@ -534,8 +536,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `35d70197` O types-sync passa a commitar o DB-INVENTORY que ele regenera (#3267)
 - 2026-11-18 `4366aa60` DB-INVENTORY ganha gerador, e o types-sync para de congelar a cada objeto novo (#3266)
 - 2026-11-18 `f058a63e` Registra a auditoria de liquidação de branches, PEND=0 (#3264)
-- 2026-11-18 `33359709` Teste A/B de campanha: termina o X065, que estava parado na metade (#3262)
-- 2026-11-18 `0116fcc0` Migration do índice do agendador substituída por uma que tolera falta de permissão (#3265)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

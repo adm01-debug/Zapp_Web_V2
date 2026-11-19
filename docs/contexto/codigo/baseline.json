@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "755c0a6b8ec38f4bc9d93b83b6225285c292a11b",
+  "commit": "4e4102b5483c9c952c61e427d8e57bd1cf8ad013",
   "branch": "main",
-  "data_commit": "2026-11-19T02:11:53Z",
+  "data_commit": "2026-11-19T00:03:42-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4e4102b5",
+    "data": "2026-11-19",
+    "assunto": "docs(ci): o app Supabase for GitHub esta LIGADO, nao desligado (#3278)"
+   },
+   {
+    "sha": "b85934ad",
+    "data": "2026-11-18",
+    "assunto": "docs(banco): indice de cron.job_run_details virou obsoleto, sem chamado a abrir (#3277)"
+   },
    {
     "sha": "755c0a6b",
     "data": "2026-11-19",
@@ -121,19 +131,9 @@
     "sha": "1a009b1e",
     "data": "2026-11-18",
     "assunto": "Resgate lote 3 — os 1.009 arquivos que só existem em branch, pelos três eixos (#3255)"
-   },
-   {
-    "sha": "6131ecf0",
-    "data": "2026-11-18",
-    "assunto": "As duas RPCs que o Talk X chama com 404, e a cegueira do guard que deixou passar (#3254)"
-   },
-   {
-    "sha": "2b671e64",
-    "data": "2026-11-18",
-    "assunto": "Envio de localização para de disparar três vezes no mesmo clique (#3253)"
    }
   ],
-  "arquivos_mudados_7d": 6767,
+  "arquivos_mudados_7d": 6766,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 358
+    "mudancas": 357
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -222,7 +222,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 11
    },
    {
@@ -230,16 +230,20 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/evolution-api/index.ts",
@@ -258,15 +262,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 6
    },
    {
@@ -296,16 +292,20 @@
    {
     "arquivo": "supabase/functions/message-delivery/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/contexto/regras/manual/regras.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
