@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3197,
+ "total": 3198,
  "por_tipo": {
   "contrato": 130,
   "e2e": 89,
   "pytest": 3,
   "qa": 9,
-  "unit": 2875
+  "unit": 2876
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2353
+   "arquivos": 2354
   },
   {
    "padrao": "outro",
@@ -16881,6 +16881,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+   "tipo": "unit",
+   "linhas": 143,
+   "testa": [
+    "src/components/talkx/TalkXCampaignWizard.tsx",
+    "src/components/talkx/TalkXWizardDelivery.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx",
    "tipo": "unit",
    "linhas": 151,
@@ -29667,7 +29677,7 @@
   "src/components/talkx/TalkXCampaignPaused.tsx": 1,
   "src/components/talkx/TalkXCampaignRunning.tsx": 10,
   "src/components/talkx/TalkXCampaignScheduled.tsx": 9,
-  "src/components/talkx/TalkXCampaignWizard.tsx": 13,
+  "src/components/talkx/TalkXCampaignWizard.tsx": 14,
   "src/components/talkx/TalkXContactSelector.tsx": 1,
   "src/components/talkx/TalkXHelp.tsx": 1,
   "src/components/talkx/TalkXInteractiveEditor.tsx": 1,
@@ -29684,7 +29694,7 @@
   "src/components/talkx/TalkXTemplateImportDialog.tsx": 1,
   "src/components/talkx/TalkXTemplates.tsx": 12,
   "src/components/talkx/TalkXView.tsx": 12,
-  "src/components/talkx/TalkXWizardDelivery.tsx": 8,
+  "src/components/talkx/TalkXWizardDelivery.tsx": 9,
   "src/components/talkx/__dev__/TalkXKit.tsx": 1,
   "src/components/talkx/analytics/AnalyticsFunnel.tsx": 1,
   "src/components/talkx/analytics/AnalyticsPerformanceChart.tsx": 1,

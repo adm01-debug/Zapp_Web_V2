@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2353)",
+   "co-localizado (__tests__) (2354)",
    "outro (348)",
    "co-localizado (*.test) (232)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "test(talkx): travar a entrada do teste A/B no assistente (#3280)",
    "docs(ci): o app Supabase for GitHub esta LIGADO, nao desligado (#3278)",
    "docs(banco): indice de cron.job_run_details virou obsoleto, sem chamado a abrir (#3277)",
    "chore(db): sincronizar artefatos derivados do banco (#3276)",
-   "feat(talkx): teste A/B deixa de ser inalcançável pela interface (#3272)",
-   "feat(talkx): decidir a vencedora do A/B pela tela de execução (#3274)"
+   "feat(talkx): teste A/B deixa de ser inalcançável pela interface (#3272)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

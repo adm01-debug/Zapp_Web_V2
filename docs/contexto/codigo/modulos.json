@@ -7038,7 +7038,7 @@
   {
    "modulo": "components/talkx",
    "arquivos": 104,
-   "testes": 166,
+   "testes": 167,
    "linhas": 25701,
    "itens_menu": [
     "Campanhas"

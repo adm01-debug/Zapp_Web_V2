@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4e4102b5483c9c952c61e427d8e57bd1cf8ad013",
+  "commit": "d0e86ced60d7385ba3e8706e2d97f2995deca8ff",
   "branch": "main",
-  "data_commit": "2026-11-19T00:03:42-03:00",
+  "data_commit": "2026-11-19T00:33:48-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0e86ced",
+    "data": "2026-11-19",
+    "assunto": "test(talkx): travar a entrada do teste A/B no assistente (#3280)"
+   },
    {
     "sha": "4e4102b5",
     "data": "2026-11-19",
@@ -126,14 +131,9 @@
     "sha": "fbba175b",
     "data": "2026-11-18",
     "assunto": "Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)"
-   },
-   {
-    "sha": "1a009b1e",
-    "data": "2026-11-18",
-    "assunto": "Resgate lote 3 — os 1.009 arquivos que só existem em branch, pelos três eixos (#3255)"
    }
   ],
-  "arquivos_mudados_7d": 6766,
+  "arquivos_mudados_7d": 6767,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 357
+    "mudancas": 358
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14612,
-  "arquivos_codigo": 5836,
-  "linhas_codigo": 1129642,
+  "arquivos_total": 14613,
+  "arquivos_codigo": 5837,
+  "linhas_codigo": 1129785,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 221,
   "migrations": 1148,
   "cron_jobs": 28,
-  "testes": 3197,
+  "testes": 3198,
   "workflows": 23,
   "scripts": 451,
   "docs_md": 2988
@@ -727,8 +727,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2284,
-   "linhas": 388766
+   "arquivos": 2285,
+   "linhas": 388909
   },
   "src/config": {
    "arquivos": 3,

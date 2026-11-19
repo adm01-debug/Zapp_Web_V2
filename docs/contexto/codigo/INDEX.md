@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4e4102b5483c9c952c61e427d8e57bd1cf8ad013` (2026-11-19T00:03:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0e86ced60d7385ba3e8706e2d97f2995deca8ff` (2026-11-19T00:33:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5033), SQL (3057), Markdown (2988), JSON (1968), JavaScript (682), Shell (264), Python (125), YAML (111)
+- linguagens: TypeScript (5034), SQL (3057), Markdown (2988), JSON (1968), JavaScript (682), Shell (264), Python (125), YAML (111)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 14612 |
-| arquivos_codigo | 5836 |
-| linhas_codigo | 1129642 |
+| arquivos_total | 14613 |
+| arquivos_codigo | 5837 |
+| linhas_codigo | 1129785 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 221 |
 | migrations | 1148 |
 | cron_jobs | 28 |
-| testes | 3197 |
+| testes | 3198 |
 | workflows | 23 |
 | scripts | 451 |
 | docs_md | 2988 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (890), analise-prs/resgate-261118-lote3 (129), src/pages (26)
 - hooks: src/hooks (422), analise-prs/resgate-261118-lote3 (92), src/components (74)
 - servicos_logica: src/lib (153), src/services (20), src/utils (8)
-- testes: co-localizado (__tests__) (2353), outro (348), co-localizado (*.test) (232)
+- testes: co-localizado (__tests__) (2354), outro (348), co-localizado (*.test) (232)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (303), scripts/ci (44), scripts/e2e-isolated (41)
@@ -394,8 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 92962 nós · 164533 arestas · 8087 comunidades · grafo do commit `4e4102b5`
-- comunidades maiores: Communities (5953 total, 1987 thin omitted) (3946), vitest (1241), react (1044), TalkXSuppression.tsx (1019), lucide-react (756), useAuth (751), @tanstack/react-query (726), ref_node_fs (677), cn (603), chat.ts (595), DashboardView.tsx (536), AiTab.tsx (532)
+- 92964 nós · 164540 arestas · 8126 comunidades · grafo do commit `d0e86ced`
+- comunidades maiores: Communities (5953 total, 1987 thin omitted) (3946), TalkXSuppression.tsx (1302), utils.ts (1190), react (1167), lucide-react (1161), sonner (778), DashboardView.tsx (701), cn (645), ref_node_fs (578), validation.ts (512), ref_https (464), @tanstack/react-query (443)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -521,6 +521,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-19 `d0e86ced` test(talkx): travar a entrada do teste A/B no assistente (#3280)
 - 2026-11-19 `4e4102b5` docs(ci): o app Supabase for GitHub esta LIGADO, nao desligado (#3278)
 - 2026-11-18 `b85934ad` docs(banco): indice de cron.job_run_details virou obsoleto, sem chamado a abrir (#3277)
 - 2026-11-19 `755c0a6b` chore(db): sincronizar artefatos derivados do banco (#3276)
@@ -535,7 +536,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `7d2e76d8` chore(db): sincronizar artefatos derivados do banco (#3228)
 - 2026-11-18 `35d70197` O types-sync passa a commitar o DB-INVENTORY que ele regenera (#3267)
 - 2026-11-18 `4366aa60` DB-INVENTORY ganha gerador, e o types-sync para de congelar a cada objeto novo (#3266)
-- 2026-11-18 `f058a63e` Registra a auditoria de liquidação de branches, PEND=0 (#3264)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

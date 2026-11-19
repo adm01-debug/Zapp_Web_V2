@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4e4102b5483c9c952c61e427d8e57bd1cf8ad013",
+  "sha": "d0e86ced60d7385ba3e8706e2d97f2995deca8ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-19 03:16 UTC",
-  "files_total": 14468,
-  "code_files": 8867,
-  "code_lines": 1406554
+  "generated_at": "2026-11-19 03:35 UTC",
+  "files_total": 14469,
+  "code_files": 8868,
+  "code_lines": 1406697
  },
  "version": "1.3.2",
- "facts_hash": "7ee4efb09e77245c",
+ "facts_hash": "1d8488f2adae69b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -338,7 +338,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3057,
-   ".tsx": 2801,
+   ".tsx": 2802,
    ".ts": 2228,
    ".mjs": 652,
    ".py": 125,
@@ -73224,7 +73224,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2579,
+  "components_count": 2580,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77112,8 +77112,8 @@
   },
   {
    "module": "src/components",
-   "files": 2284,
-   "lines": 388766,
+   "files": 2285,
+   "lines": 388909,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -206472,6 +206472,34 @@
    {
     "file": "src/components/talkx/__tests__/TalkXView.whatsapp-band.test.tsx",
     "name": "com conexão ativa não há faixa, então não há botão de status"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    "name": "TalkXWizardDelivery — entrada do teste A/B (X065)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    "name": "sem template escolhido a seção do A/B não aparece"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    "name": "com template a seção aparece e o interruptor liga o A/B"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    "name": "métrica e amostra mínima só aparecem com o A/B ligado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    "name": "as métricas oferecidas são as três que o banco aceita"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    "name": "a troca de métrica chega no editor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    "name": "a amostra mínima respeita a faixa que a CHECK da coluna aceita"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx",
@@ -398008,6 +398036,23 @@
     "com conexão ativa não há faixa, então não há botão de status"
    ]
   },
+  "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+   "lines": 143,
+   "is_test": true,
+   "rule_comments": [
+    "* `ed` mínimo para renderizar o passo de entrega. */"
+   ],
+   "tests": [
+    "TalkXWizardDelivery — entrada do teste A/B (X065)",
+    "sem template escolhido a seção do A/B não aparece",
+    "com template a seção aparece e o interruptor liga o A/B",
+    "métrica e amostra mínima só aparecem com o A/B ligado",
+    "as métricas oferecidas são as três que o banco aceita",
+    "a troca de métrica chega no editor",
+    "a amostra mínima respeita a faixa que a CHECK da coluna aceita"
+   ]
+  },
   "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx",
    "lines": 151,
@@ -478709,10 +478754,19 @@
   }
  },
  "git": {
-  "sha": "4e4102b5483c9c952c61e427d8e57bd1cf8ad013",
+  "sha": "d0e86ced60d7385ba3e8706e2d97f2995deca8ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d0e86ce",
+    "date": "2026-11-19",
+    "author": "adm01-debug",
+    "subject": "test(talkx): travar a entrada do teste A/B no assistente (#3280)",
+    "files": [
+     "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx"
+    ]
+   },
    {
     "sha": "4e4102b",
     "date": "2026-11-19",
@@ -482593,44 +482647,6 @@
      "auditoria-supabase/propostas/FIX-S09-002.sql",
      "docs/copiloto/CV-016-coalescencia-delegada.md"
     ]
-   },
-   {
-    "sha": "6095e64",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)",
-    "files": [
-     "analise-prs/resgate-regra8-261118/.claude/CLAUDE.md",
-     "analise-prs/resgate-regra8-261118/.github/workflows/auto-update-pr-branch.yml",
-     "analise-prs/resgate-regra8-261118/.github/workflows/db-live-guard.yml",
-     "analise-prs/resgate-regra8-261118/.github/workflows/db-migrate.yml",
-     "analise-prs/resgate-regra8-261118/.github/workflows/main-failure-notify.yml",
-     "analise-prs/resgate-regra8-261118/.github/workflows/notifica-falha-main.yml",
-     "analise-prs/resgate-regra8-261118/.github/workflows/types-sync.yml",
-     "analise-prs/resgate-regra8-261118/.github/workflows/vercel-env-cleanup.yml",
-     "analise-prs/resgate-regra8-261118/README.md",
-     "analise-prs/resgate-regra8-261118/docs/LGPD-RETENTION-POLICY.md",
-     "analise-prs/resgate-regra8-261118/scripts/ci/allowed-actions.json",
-     "analise-prs/resgate-regra8-261118/scripts/ci/db-migrate-contratos.unit.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/ci/db-migrate-ga13-17.unit.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/ci/db-migrate-workflow.unit.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/ci/ga20-ga25-contratos.unit.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/ci/ga25-ddl-check.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/ci/vercel-env-cleanup-workflow.unit.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/db-audit/calcular-lote.sh",
-     "analise-prs/resgate-regra8-261118/scripts/db-audit/check-ddl-deployments.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/db-audit/contracts/post-apply.sh",
-     "analise-prs/resgate-regra8-261118/scripts/db-audit/dry-run-plan.mjs",
-     "analise-prs/resgate-regra8-261118/scripts/db-audit/talkx-attribution.test.sh",
-     "analise-prs/resgate-regra8-261118/scripts/db-migrate/register-deployments.mjs",
-     "analise-prs/resgate-regra8-261118/src/hooks/copilot/useMultimodalAnalysis.ts",
-     "analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts",
-     "analise-prs/resgate-regra8-261118/supabase/migrations/20261016193000_copilot_sessions.sql",
-     "analise-prs/resgate-regra8-261118/supabase/migrations/20261016193100_copilot_insights.sql",
-     "analise-prs/resgate-regra8-261118/supabase/migrations/20261016193200_copilot_feedback.sql",
-     "analise-prs/resgate-regra8-261118/supabase/migrations/20261016193500_copilot_retention.sql",
-     "analise-prs/resgate-regra8-261118/supabase/migrations/20261108180200_copilot_retention.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -482699,6 +482715,10 @@
     2
    ],
    [
+    "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+    1
+   ],
+   [
     "PENDENCIAS.md",
     1
    ],
@@ -482708,10 +482728,6 @@
    ],
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
     1
    ]
   ]
