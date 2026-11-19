@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "38c2ae41b1ac3ddacfaf0a45c8b3ae1610b474e8",
+  "sha": "755c0a6b8ec38f4bc9d93b83b6225285c292a11b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-19 01:58 UTC",
+  "generated_at": "2026-11-19 02:19 UTC",
   "files_total": 14468,
   "code_files": 8867,
-  "code_lines": 1406538
+  "code_lines": 1406554
  },
  "version": "1.3.2",
- "facts_hash": "2d398541c33c6286",
+ "facts_hash": "7ee4efb09e77245c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77752,7 +77752,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 15937,
+   "lines": 15953,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -435382,7 +435382,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 15864,
+   "lines": 15880,
    "exports": [
     "type Json",
     "type Database",
@@ -478709,10 +478709,23 @@
   }
  },
  "git": {
-  "sha": "38c2ae41b1ac3ddacfaf0a45c8b3ae1610b474e8",
+  "sha": "755c0a6b8ec38f4bc9d93b83b6225285c292a11b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "755c0a6",
+    "date": "2026-11-19",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar artefatos derivados do banco (#3276)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "scripts/db-audit/grants-baseline.json",
+     "src/integrations/supabase/types.ts",
+     "supabase/schema-catalog.json",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "38c2ae4",
     "date": "2026-11-18",
@@ -482623,28 +482636,32 @@
      "src/components/inbox/ImagePreview.tsx",
      "src/components/inbox/__tests__/ImagePreviewPinca.test.tsx"
     ]
-   },
-   {
-    "sha": "c2a7dbc",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Resgata 8 ferramentas de CI escritas por outros agentes que nunca entraram na main (#3244)",
-    "files": [
-     "scripts/ci/aplicar-perimetro.mjs",
-     "scripts/ci/aplicar-perimetro.unit.mjs",
-     "scripts/ci/check-edge-envs.mjs",
-     "scripts/ci/compose-confirm-hash.unit.mjs",
-     "scripts/ci/edge-env-baseline.json",
-     "scripts/ci/proof-sha.unit.mjs",
-     "scripts/db-audit/compose-confirm-hash.mjs",
-     "scripts/db-audit/proof-sha.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
+    "supabase/schema-catalog.json",
+    4
+   ],
+   [
+    "supabase/schema-manifest.json",
+    4
+   ],
+   [
     "src/hooks/integrations/useTalkXAbStats.ts",
     4
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
+    "scripts/db-audit/grants-baseline.json",
+    3
    ],
    [
     "docs/talkx/ESTADOS.md",
@@ -482663,18 +482680,6 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "supabase/schema-catalog.json",
-    3
-   ],
-   [
-    "supabase/schema-manifest.json",
-    3
-   ],
-   [
     "docs/agentes/github-ci.md",
     2
    ],
@@ -482688,14 +482693,6 @@
    ],
    [
     "performance-budget.json",
-    2
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
     2
    ],
    [

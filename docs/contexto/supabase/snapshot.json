@@ -57692,7 +57692,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 408,
+          "code_total_files": 409,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -57777,6 +57777,7 @@
             "public.set_call_agent_notes",
             "public.set_default_whatsapp_connection",
             "public.set_department_whatsapp_config",
+            "public.set_talkx_campaign_ab",
             "public.set_team_member_role",
             "public.set_voip_profile_credentials",
             "public.skill_based_assign",
@@ -64552,6 +64553,36 @@
         "name": "set_scheduled_report_config_owner",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_campaign_id uuid, p_expected_revision bigint, p_ab_enabled boolean, p_ab_metric text, p_ab_min_sample integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ef49c36e159c6301",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "set_talkx_campaign_ab",
+        "owner": "postgres",
+        "returns": "TABLE(campaign_id uuid, revision bigint, ab_enabled boolean, ab_metric text, ab_min_sample integer)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -90935,6 +90966,12 @@
         "statements": 1,
         "statements_sha": "70edb13633bb5493",
         "version": "20261118220000"
+      },
+      {
+        "name": "talkx_set_campaign_ab",
+        "statements": 3,
+        "statements_sha": "bc9ffbcc1e787aef",
+        "version": "20261119010000"
       }
     ],
     "policies": [

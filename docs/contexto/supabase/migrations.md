@@ -1151,3 +1151,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261118200000 | [talkx_cron_indice_falha_suave](migrations/20261118200000_talkx_cron_indice_falha_suave.sql) | 0 |
 | 20261118210000 | [talkx_next_recipients_variant_id](migrations/20261118210000_talkx_next_recipients_variant_id.sql) | 4 |
 | 20261118220000 | [talkx_snapshot_variante_primeiro_vale](migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql) | 1 |
+| 20261119010000 | [talkx_set_campaign_ab](migrations/20261119010000_talkx_set_campaign_ab.sql) | 3 |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "38c2ae41b1ac3ddacfaf0a45c8b3ae1610b474e8",
+  "commit": "755c0a6b8ec38f4bc9d93b83b6225285c292a11b",
   "branch": "main",
-  "data_commit": "2026-11-18T22:56:28-03:00",
+  "data_commit": "2026-11-19T02:11:53Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "755c0a6b",
+    "data": "2026-11-19",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3276)"
+   },
    {
     "sha": "38c2ae41",
     "data": "2026-11-18",
@@ -126,11 +131,6 @@
     "sha": "2b671e64",
     "data": "2026-11-18",
     "assunto": "Envio de localização para de disparar três vezes no mesmo clique (#3253)"
-   },
-   {
-    "sha": "95f67165",
-    "data": "2026-11-18",
-    "assunto": "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)"
    }
   ],
   "arquivos_mudados_7d": 6767,
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -226,6 +226,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
    },
@@ -234,16 +238,8 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/db-audit/known-violations.json",
-    "mudancas": 7
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/evolution-api/index.ts",
@@ -278,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/db-audit/known-violations.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/edge-deploy/health-check.mjs",
     "mudancas": 6
    },
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 7
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14612,
   "arquivos_codigo": 5836,
-  "linhas_codigo": 1129626,
+  "linhas_codigo": 1129642,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -756,7 +756,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 15937
+   "linhas": 15953
   },
   "src/lib": {
    "arquivos": 295,
@@ -830,7 +830,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 15864
+   "linhas": 15880
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

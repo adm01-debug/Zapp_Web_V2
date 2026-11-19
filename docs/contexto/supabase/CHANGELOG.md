@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-19 02:18 UTC
+
+- **functions** adicionado (1): `public.set_talkx_campaign_ab(p_campaign_id uuid, p_expected_revision bigint, p_ab_enabled boolean, p_ab_metric text, p_ab_min_sample integer)`
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+- **migrations** adicionado (1): `20261119010000_talkx_set_campaign_ab`
+
 ## 2026-11-19 01:17 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_22`

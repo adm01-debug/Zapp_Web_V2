@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "chore(db): sincronizar artefatos derivados do banco (#3276)",
    "feat(talkx): teste A/B deixa de ser inalcançável pela interface (#3272)",
    "feat(talkx): decidir a vencedora do A/B pela tela de execução (#3274)",
    "chore(db): sincronizar artefatos derivados do banco (#3275)",
-   "fix(talkx): variante do A/B deixa de ser re-sorteada no envio (#3271)",
-   "test(e2e): regerar a baseline de Contatos tabela/dark no ambiente do CI (#3273)"
+   "fix(talkx): variante do A/B deixa de ser re-sorteada no envio (#3271)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
