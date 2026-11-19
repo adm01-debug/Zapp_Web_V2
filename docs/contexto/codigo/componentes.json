@@ -8792,7 +8792,7 @@
     "StakeholderCard"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 335,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],

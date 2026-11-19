@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3198,
+ "total": 3199,
  "por_tipo": {
   "contrato": 130,
   "e2e": 89,
   "pytest": 3,
   "qa": 9,
-  "unit": 2876
+  "unit": 2877
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2354
+   "arquivos": 2355
   },
   {
    "padrao": "outro",
@@ -12510,6 +12510,16 @@
     "src/types/contact360.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/inbox/contact-details/__tests__/Contact360Helpers.href-seguro.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/inbox/contact-details/Contact360Helpers.tsx",
+    "src/types/contact360.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/inbox/contact-details/__tests__/ContactActionButtons.email-a11y.test.tsx",
@@ -29428,7 +29438,7 @@
   "src/components/inbox/collaboration/ViewersIndicator.tsx": 3,
   "src/components/inbox/contact-details/AIInsightsWidget.tsx": 1,
   "src/components/inbox/contact-details/CompactContactHeader.tsx": 1,
-  "src/components/inbox/contact-details/Contact360Helpers.tsx": 1,
+  "src/components/inbox/contact-details/Contact360Helpers.tsx": 2,
   "src/components/inbox/contact-details/ContactActionButtons.tsx": 3,
   "src/components/inbox/contact-details/ContactDeliveryPanel.tsx": 1,
   "src/components/inbox/contact-details/ContactFirstResponseSLA.tsx": 1,
@@ -30440,7 +30450,7 @@
   "src/services/role.service.ts": 1,
   "src/types/chat.ts": 100,
   "src/types/contact.ts": 6,
-  "src/types/contact360.ts": 1,
+  "src/types/contact360.ts": 2,
   "src/types/contactSearch.ts": 4,
   "src/types/contactSidebar.ts": 5,
   "src/types/emailContactContext.ts": 1,

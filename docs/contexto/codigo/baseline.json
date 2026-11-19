@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56442637d6f318597316827977f8baa69d6ca114",
+  "commit": "a5fd198a67b3115ce315e8fd1211e9a905ed53b4",
   "branch": "main",
-  "data_commit": "2026-11-19T01:39:42-03:00",
+  "data_commit": "2026-11-19T02:39:53-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a5fd198a",
+    "data": "2026-11-19",
+    "assunto": "fix(seguranca): URL do CRM externo deixa de virar href/src sem guard (#3281)"
+   },
    {
     "sha": "56442637",
     "data": "2026-11-19",
@@ -126,14 +131,9 @@
     "sha": "77d0316b",
     "data": "2026-11-18",
     "assunto": "Aproveita 5 melhorias que estavam presas em branches nunca mergeadas (#3258)"
-   },
-   {
-    "sha": "8486d56b",
-    "data": "2026-11-18",
-    "assunto": "Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)"
    }
   ],
-  "arquivos_mudados_7d": 6750,
+  "arquivos_mudados_7d": 6749,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 719
+    "mudancas": 721
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14613,
-  "arquivos_codigo": 5837,
-  "linhas_codigo": 1129868,
+  "arquivos_total": 14614,
+  "arquivos_codigo": 5838,
+  "linhas_codigo": 1129975,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 221,
   "migrations": 1148,
   "cron_jobs": 28,
-  "testes": 3198,
+  "testes": 3199,
   "workflows": 23,
   "scripts": 451,
   "docs_md": 2988
@@ -727,8 +727,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2285,
-   "linhas": 388909
+   "arquivos": 2286,
+   "linhas": 389016
   },
   "src/config": {
    "arquivos": 3,

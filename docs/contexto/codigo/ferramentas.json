@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5034)",
+   "TypeScript (5035)",
    "SQL (3057)",
    "Markdown (2988)",
    "JSON (1968)",
@@ -1905,6 +1905,10 @@
     "arquivos": 5
    },
    {
+    "host": "instagram.com",
+    "arquivos": 5
+   },
+   {
     "host": "loja.example",
     "arquivos": 5
    },
@@ -1934,10 +1938,6 @@
    },
    {
     "host": "img.test",
-    "arquivos": 4
-   },
-   {
-    "host": "instagram.com",
     "arquivos": 4
    },
    {
