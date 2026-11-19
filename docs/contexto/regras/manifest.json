@@ -1,0 +1,18 @@
+{
+ "produtor": "ai-context-sync",
+ "versao": "1.3.2",
+ "perfil": "regras",
+ "gerado_em": "2026-11-19 00:40 UTC",
+ "commit": "15e25fffaed04d7efbd72956da917d2916f88311",
+ "fonte": "código + migrations/types + manual/ (regras de negócio)",
+ "entrada": "07-REGRAS-DE-NEGOCIO.md",
+ "arquivos": [
+  "07-REGRAS-DE-NEGOCIO.md",
+  "10-ACESSO-E-SEGURANCA.md",
+  "11-GLOSSARIO-E-LACUNAS.md",
+  "context.json"
+ ],
+ "schema_real_em": "docs/contexto/supabase",
+ "inconsistencias": 249,
+ "lacunas": 47
+}
