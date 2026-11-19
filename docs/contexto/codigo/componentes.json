@@ -15765,7 +15765,7 @@
     "DepartmentInvitesView"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 123,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useCreateDepartmentInvite",

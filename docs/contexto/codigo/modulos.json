@@ -7428,8 +7428,8 @@
   {
    "modulo": "components/team-chat",
    "arquivos": 27,
-   "testes": 26,
-   "linhas": 4485,
+   "testes": 27,
+   "linhas": 4498,
    "itens_menu": [
     "Teams"
    ],

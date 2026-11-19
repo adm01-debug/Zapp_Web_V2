@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a5fd198a67b3115ce315e8fd1211e9a905ed53b4",
+  "commit": "a38fc63d5891d085288cc7487085cc874f152d64",
   "branch": "main",
-  "data_commit": "2026-11-19T02:39:53-03:00",
+  "data_commit": "2026-11-19T03:00:03-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a38fc63d",
+    "data": "2026-11-19",
+    "assunto": "fix(team-chat): falha ao ler convites deixa de se disfarcar de \"nenhum convite\" (#3282)"
+   },
    {
     "sha": "a5fd198a",
     "data": "2026-11-19",
@@ -126,14 +131,9 @@
     "sha": "6a23f0f1",
     "data": "2026-11-18",
     "assunto": "Liga a recomendação de produto por IA, que estava paga e desligada (#3260)"
-   },
-   {
-    "sha": "77d0316b",
-    "data": "2026-11-18",
-    "assunto": "Aproveita 5 melhorias que estavam presas em branches nunca mergeadas (#3258)"
    }
   ],
-  "arquivos_mudados_7d": 6749,
+  "arquivos_mudados_7d": 6750,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14614,
-  "arquivos_codigo": 5838,
-  "linhas_codigo": 1129975,
+  "arquivos_total": 14615,
+  "arquivos_codigo": 5839,
+  "linhas_codigo": 1130085,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 221,
   "migrations": 1148,
   "cron_jobs": 28,
-  "testes": 3199,
+  "testes": 3200,
   "workflows": 23,
   "scripts": 451,
   "docs_md": 2988
@@ -727,8 +727,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2286,
-   "linhas": 389016
+   "arquivos": 2287,
+   "linhas": 389126
   },
   "src/config": {
    "arquivos": 3,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a5fd198a67b3115ce315e8fd1211e9a905ed53b4",
+  "sha": "a38fc63d5891d085288cc7487085cc874f152d64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-19 05:41 UTC",
-  "files_total": 14470,
-  "code_files": 8869,
-  "code_lines": 1406887
+  "generated_at": "2026-11-19 06:01 UTC",
+  "files_total": 14471,
+  "code_files": 8870,
+  "code_lines": 1406997
  },
  "version": "1.3.2",
- "facts_hash": "bc7bf624b5e1f7f9",
+ "facts_hash": "4be3b4bab95ec6ff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -338,7 +338,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3057,
-   ".tsx": 2803,
+   ".tsx": 2804,
    ".ts": 2228,
    ".mjs": 652,
    ".py": 125,
@@ -73224,7 +73224,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2581,
+  "components_count": 2582,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77112,8 +77112,8 @@
   },
   {
    "module": "src/components",
-   "files": 2286,
-   "lines": 389016,
+   "files": 2287,
+   "lines": 389126,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -97927,6 +97927,10 @@
     "msg": "Erro ao excluir"
    },
    {
+    "file": "src/components/team-chat/department-management/DepartmentInvitesView.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/theme/highContrastContext.ts",
     "msg": "useHighContrast must be used within HighContrastProvider"
    },
@@ -107121,6 +107125,10 @@
    {
     "file": "src/components/team-chat/useTeamChatPanel.ts",
     "text": "Abaixo do mínimo o servidor não é consultado e a lista carregada continua na tela."
+   },
+   {
+    "file": "src/components/team-chat/department-management/DepartmentInvitesView.tsx",
+    "text": "Falha de leitura NAO pode se disfarcar de \"Nenhum convite ativo\": com a"
    },
    {
     "file": "src/components/theme/HighContrastProvider.tsx",
@@ -211977,6 +211985,30 @@
    {
     "file": "src/components/team-chat/__tests__/useTeamChatPanel.transfer-department.test.tsx",
     "name": "não libera para agente numa conversa de departamento"
+   },
+   {
+    "file": "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+    "name": "DepartmentInvitesView — erro de leitura não vira "
+   },
+   {
+    "file": "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+    "name": "erro de leitura aparece como erro, com papel de alerta"
+   },
+   {
+    "file": "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+    "name": "com erro, a tela não oferece gerar código"
+   },
+   {
+    "file": "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+    "name": "lista vazia de verdade continua dizendo que não há convite"
+   },
+   {
+    "file": "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+    "name": "carregando não é nem erro nem vazio"
+   },
+   {
+    "file": "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+    "name": "com convites, a lista aparece e não há alerta"
    },
    {
     "file": "src/components/theme/__tests__/ChatTextSize.test.tsx",
@@ -403725,9 +403757,15 @@
   },
   "src/components/team-chat/department-management/DepartmentInvitesView.tsx": {
    "path": "src/components/team-chat/department-management/DepartmentInvitesView.tsx",
-   "lines": 110,
+   "lines": 123,
    "exports": [
     "function DepartmentInvitesView"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "Falha de leitura NAO pode se disfarcar de \"Nenhum convite ativo\": com a"
    ],
    "temporal": [
     "setTimeout(() => setCopiedId(null), 2000);"
@@ -403755,6 +403793,28 @@
      "field": "official-token",
      "rules": "type=password"
     }
+   ]
+  },
+  "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx": {
+   "path": "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+   "lines": 97,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n    expect(screen.queryByText(",
+    ")).toBeNull();\n  });\n\n  it(",
+    ")).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "Falha de leitura NAO pode se disfarcar de estado vazio.",
+    "O admin nao pode receber o botao de gerar codigo enquanto a tela nao sabe o"
+   ],
+   "tests": [
+    "DepartmentInvitesView — erro de leitura não vira ",
+    "erro de leitura aparece como erro, com papel de alerta",
+    "com erro, a tela não oferece gerar código",
+    "lista vazia de verdade continua dizendo que não há convite",
+    "carregando não é nem erro nem vazio",
+    "com convites, a lista aparece e não há alerta"
    ]
   },
   "src/components/theme/ChatTextSize.tsx": {
@@ -478815,10 +478875,20 @@
   }
  },
  "git": {
-  "sha": "a5fd198a67b3115ce315e8fd1211e9a905ed53b4",
+  "sha": "a38fc63d5891d085288cc7487085cc874f152d64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a38fc63",
+    "date": "2026-11-19",
+    "author": "adm01-debug",
+    "subject": "fix(team-chat): falha ao ler convites deixa de se disfarcar de \"nenhum convite\" (#3282)",
+    "files": [
+     "src/components/team-chat/department-management/DepartmentInvitesView.tsx",
+     "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx"
+    ]
+   },
    {
     "sha": "a5fd198",
     "date": "2026-11-19",
@@ -482115,16 +482185,6 @@
      "scripts/db-audit/supabase-usage-guard.test.mjs",
      "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql"
     ]
-   },
-   {
-    "sha": "2b671e6",
-    "date": "2026-11-18",
-    "author": "adm01-debug",
-    "subject": "Envio de localização para de disparar três vezes no mesmo clique (#3253)",
-    "files": [
-     "src/components/inbox/LocationPicker.tsx",
-     "src/components/inbox/__tests__/LocationPicker.envioDuplicado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -482193,19 +482253,19 @@
     2
    ],
    [
+    "src/components/team-chat/department-management/DepartmentInvitesView.tsx",
+    1
+   ],
+   [
+    "src/components/team-chat/department-management/__tests__/DepartmentInvitesView.erro-vs-vazio.test.tsx",
+    1
+   ],
+   [
     "src/components/inbox/contact-details/Contact360Helpers.tsx",
     1
    ],
    [
     "src/components/inbox/contact-details/__tests__/Contact360Helpers.href-seguro.test.tsx",
-    1
-   ],
-   [
-    "playwright.config.ts",
-    1
-   ],
-   [
-    "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
     1
    ]
   ]
