@@ -11154,15 +11154,18 @@
   {
    "arquivo": "src/hooks/integrations/useTalkXAbStats.ts",
    "hooks_exportados": [
+    "useDecidirTalkXAbWinner",
     "useTalkXAbStats"
    ],
-   "linhas": 89,
+   "linhas": 137,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useQuery"
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,

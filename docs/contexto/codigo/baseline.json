@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d4cff9d247dc6d0cc90b869ebba0b927df97a60",
+  "commit": "231b0e58b5cd142a93b9c56ed4f377a652a6773a",
   "branch": "main",
-  "data_commit": "2026-11-18T21:34:49-03:00",
+  "data_commit": "2026-11-18T22:39:48-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "231b0e58",
+    "data": "2026-11-18",
+    "assunto": "feat(talkx): decidir a vencedora do A/B pela tela de execução (#3274)"
+   },
+   {
+    "sha": "0f3378f8",
+    "data": "2026-11-19",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3275)"
+   },
    {
     "sha": "9d4cff9d",
     "data": "2026-11-18",
@@ -121,19 +131,9 @@
     "sha": "f9c29173",
     "data": "2026-11-18",
     "assunto": "chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)"
-   },
-   {
-    "sha": "6095e644",
-    "data": "2026-11-18",
-    "assunto": "chore(resgate): preserva na main os 29 arquivos de regra 8 das branches que vão fechar (#3250)"
-   },
-   {
-    "sha": "cfd64128",
-    "data": "2026-11-18",
-    "assunto": "Visão 360 do CRM dentro da conversa — a main tinha o hook e os tipos, faltava a tela (#3248)"
    }
   ],
-  "arquivos_mudados_7d": 6769,
+  "arquivos_mudados_7d": 6765,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 352
+    "mudancas": 355
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "src/components/dashboard",
@@ -207,22 +207,22 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
@@ -234,12 +234,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 10
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/db-audit/known-violations.json",
@@ -286,16 +286,16 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/message-delivery/index.test.ts",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/message-delivery/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/contexto/regras/manual/regras.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14611,
   "arquivos_codigo": 5836,
-  "linhas_codigo": 1129215,
+  "linhas_codigo": 1129384,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -728,7 +728,7 @@
   },
   "src/components": {
    "arquivos": 2284,
-   "linhas": 388432
+   "linhas": 388552
   },
   "src/config": {
    "arquivos": 3,
@@ -748,7 +748,7 @@
   },
   "src/hooks": {
    "arquivos": 1020,
-   "linhas": 166032
+   "linhas": 166080
   },
   "src/i18n": {
    "arquivos": 2,
@@ -756,7 +756,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 15936
+   "linhas": 15937
   },
   "src/lib": {
    "arquivos": 295,
@@ -830,7 +830,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 15863
+   "linhas": 15864
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

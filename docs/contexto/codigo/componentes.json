@@ -14493,9 +14493,10 @@
     "TalkXCampaignRunning"
    ],
    "export_default": null,
-   "linhas": 945,
+   "linhas": 969,
    "dominio": "components/talkx",
    "hooks_locais": [
+    "useDecidirTalkXAbWinner",
     "useTalkX",
     "useTalkXAbStats",
     "useTalkXLifecycleWith",
@@ -14865,7 +14866,7 @@
     "TalkXAbTestResultsProps"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 177,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],

@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "feat(talkx): decidir a vencedora do A/B pela tela de execução (#3274)",
+   "chore(db): sincronizar artefatos derivados do banco (#3275)",
    "fix(talkx): variante do A/B deixa de ser re-sorteada no envio (#3271)",
    "test(e2e): regerar a baseline de Contatos tabela/dark no ambiente do CI (#3273)",
-   "docs: publicar conhecimento completo em docs/contexto na main (#3270)",
-   "ci(e2e): workflow para regerar baselines visuais no ambiente do CI (#3268)",
-   "chore(perf): fechar a decisão do teto de assets com medição limpa (#3269)"
+   "docs: publicar conhecimento completo em docs/contexto na main (#3270)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -15692,12 +15692,12 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 212,
    "testa": [
     "src/components/talkx/tracking/TalkXAbTestResults.tsx",
     "src/hooks/integrations/useTalkXAbStats.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXAnalytics.hooks.test.tsx",
