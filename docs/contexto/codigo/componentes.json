@@ -15801,7 +15801,7 @@
     "DepartmentWhatsAppView"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 148,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useDepartmentWhatsAppCredentials",

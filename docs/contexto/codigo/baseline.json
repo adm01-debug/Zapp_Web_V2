@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a38fc63d5891d085288cc7487085cc874f152d64",
+  "commit": "49640b0ae50d5b3a11127a2e572b0954e212bff3",
   "branch": "main",
-  "data_commit": "2026-11-19T03:00:03-03:00",
+  "data_commit": "2026-11-19T04:04:24-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "49640b0a",
+    "data": "2026-11-19",
+    "assunto": "fix(team-chat): erro ao ler config de WhatsApp deixa de virar formulario \"Nenhum\" (#3283)"
+   },
    {
     "sha": "a38fc63d",
     "data": "2026-11-19",
@@ -126,14 +131,9 @@
     "sha": "4c32726f",
     "data": "2026-11-18",
     "assunto": "Restaura o OpenSSF Scorecard, apagado por engano em 5721e4f50 (#3261)"
-   },
-   {
-    "sha": "6a23f0f1",
-    "data": "2026-11-18",
-    "assunto": "Liga a recomendação de produto por IA, que estava paga e desligada (#3260)"
    }
   ],
-  "arquivos_mudados_7d": 6750,
+  "arquivos_mudados_7d": 6751,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14615,
-  "arquivos_codigo": 5839,
-  "linhas_codigo": 1130085,
+  "arquivos_total": 14616,
+  "arquivos_codigo": 5840,
+  "linhas_codigo": 1130179,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -328,7 +328,7 @@
   "tabelas": 221,
   "migrations": 1148,
   "cron_jobs": 28,
-  "testes": 3200,
+  "testes": 3201,
   "workflows": 23,
   "scripts": 451,
   "docs_md": 2988
@@ -727,8 +727,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2287,
-   "linhas": 389126
+   "arquivos": 2288,
+   "linhas": 389220
   },
   "src/config": {
    "arquivos": 3,

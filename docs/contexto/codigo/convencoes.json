@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2356)",
+   "co-localizado (__tests__) (2357)",
    "outro (348)",
    "co-localizado (*.test) (232)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(team-chat): erro ao ler config de WhatsApp deixa de virar formulario \"Nenhum\" (#3283)",
    "fix(team-chat): falha ao ler convites deixa de se disfarcar de \"nenhum convite\" (#3282)",
    "fix(seguranca): URL do CRM externo deixa de virar href/src sem guard (#3281)",
    "chore(e2e): nao carregar o axe do app sob E2E, e guard com dente (#3279)",
-   "test(talkx): travar a entrada do teste A/B no assistente (#3280)",
-   "docs(ci): o app Supabase for GitHub esta LIGADO, nao desligado (#3278)"
+   "test(talkx): travar a entrada do teste A/B no assistente (#3280)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
