@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5032)",
-   "SQL (3054)",
+   "TypeScript (5033)",
+   "SQL (3056)",
    "Markdown (2988)",
    "JSON (1968)",
    "JavaScript (682)",
@@ -1779,6 +1779,10 @@
     "arquivos": 13
    },
    {
+    "host": "supabase-test.example",
+    "arquivos": 13
+   },
+   {
     "host": "api.elevenlabs.io",
     "arquivos": 12
    },
@@ -1788,10 +1792,6 @@
    },
    {
     "host": "signed.test",
-    "arquivos": 12
-   },
-   {
-    "host": "supabase-test.example",
     "arquivos": 12
    },
    {
@@ -1827,6 +1827,10 @@
     "arquivos": 8
    },
    {
+    "host": "evolution-test.example",
+    "arquivos": 8
+   },
+   {
     "host": "project.test",
     "arquivos": 8
    },
@@ -1844,10 +1848,6 @@
    },
    {
     "host": "api.supabase.com",
-    "arquivos": 7
-   },
-   {
-    "host": "evolution-test.example",
     "arquivos": 7
    },
    {
@@ -2847,7 +2847,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 139
+    "ocorrencias": 140
    },
    {
     "papel": "status",

@@ -3006,8 +3006,8 @@
   },
   {
    "arquivo": "scripts/db-audit/talkx-message-snapshot.test.sh",
-   "descricao": null,
-   "linhas": 85,
+   "descricao": "X065: a 20261118220000 SUBSTITUI a funcao acima — no primeiro snapshot a decisao do worker sobre a variante passa a valer, NULL incluso. Sem carregar",
+   "linhas": 110,
    "env": [],
    "npm_scripts": [],
    "workflows": [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15e25fffae` · branch `main` · 2026-11-19 00:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9d4cff9d24` · branch `main` · 2026-11-19 00:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -957,9 +957,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mark_talkx_recipient_dispatch_started` | service_role_required | `supabase/migrations/20260912110000_harden_talkx_delivery_receipts.sql` |
 | `mark_talkx_recipient_dispatch_started` | invalid_talkx_provider_dispatch | `supabase/migrations/20260912110000_harden_talkx_delivery_receipts.sql` |
 | `mark_talkx_recipient_dispatch_started` | talkx_delivery_claim_conflict | `supabase/migrations/20260912110000_harden_talkx_delivery_receipts.sql` |
-| `persist_talkx_recipient_message_snapshot` | service_role_required | `supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql` |
-| `persist_talkx_recipient_message_snapshot` | invalid_talkx_recipient_message_snapshot | `supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql` |
-| `persist_talkx_recipient_message_snapshot` | talkx_delivery_claim_conflict | `supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql` |
 | `reschedule_talkx_recipient` | service_role_required | `supabase/migrations/20260916210000_talkx_e91_resilience.sql` |
 | `reschedule_talkx_recipient` | talkx_delivery_claim_conflict | `supabase/migrations/20260916210000_talkx_e91_resilience.sql` |
 | `persist_sentiment_alert` | sentiment alert details do not match analysis | `supabase/migrations/20260922220000_atomic_call_and_sentiment_notifications.sql` |
@@ -1084,8 +1081,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `claim_talkx_campaign_worker` | invalid_talkx_campaign_claim | `supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql` |
 | `release_talkx_campaign_worker` | service_role_required | `supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql` |
 | `release_talkx_campaign_worker` | invalid_talkx_campaign_release | `supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql` |
-| `talkx_next_recipients` | service_role_required | `supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql` |
-| `talkx_next_recipients` | invalid_talkx_campaign_id | `supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql` |
 | `sweep_talkx_stuck_recipients` | service_role_required | `supabase/migrations/20261001391230_talkx_engine_tick.sql` |
 | `sweep_talkx_stuck_recipients` | invalid_talkx_sweep_limit | `supabase/migrations/20261001391230_talkx_engine_tick.sql` |
 | `kick_talkx_campaign` | service_role_required | `supabase/migrations/20261001391230_talkx_engine_tick.sql` |
@@ -1203,6 +1198,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `talkx_audience_query` | invalid_talkx_audience_rule_value | `supabase/migrations/20261003232707_talkx_lgpd_consentimento_expurgo.sql` |
 | `talkx_audience_query` | invalid_talkx_audience_rule_value | `supabase/migrations/20261003232707_talkx_lgpd_consentimento_expurgo.sql` |
 | `talkx_audience_query` | invalid_talkx_audience_rule_value | `supabase/migrations/20261003232707_talkx_lgpd_consentimento_expurgo.sql` |
+| `talkx_audience_query` | invalid_talkx_audience_rule_value | `supabase/migrations/20261003232707_talkx_lgpd_consentimento_expurgo.sql` |
+| `add_agent_xp` | permission denied | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `add_agent_xp` | p_xp must be a positive integer, got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `add_agent_xp` | p_xp exceeds single-call maximum of 500, got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
+| `cleanup_expired_challenges` | cleanup_expired_challenges: operacao restrita a service_role | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | … +712 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -4958,7 +4958,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | unsupported-filter-column | `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/e2e-isolated/providers.mjs` |
 | unsupported-order | `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/e2e-isolated/providers.mjs` |
 | unsupported-range | `analise-prs/resgate-261118-lote3/claude/test-e2e-suite-completa-261104-1428/scripts/e2e-isolated/providers.mjs` |
-| … +2511 linhas — lista completa em `context.json` | |
+| … +2512 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5049,7 +5049,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26049 testes em 2715 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26054 testes em 2716 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5353,7 +5353,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/chat/__tests__/useAutomationSuggestions.test.tsx` | 18 | useAutomationSuggestions · não vai à Edge quando a última mensagem é do agente (lastInboundMessageId nulo) · chama a Edge com o contact_id e expõe as sugestões do contrato, com a fonte carimbada · espera o debounce antes de chamar (mensagem que ainda está chegando não gasta IA) … |
 | `src/hooks/chat/journey/__tests__/useJourneyActors.test.tsx` | 18 | useJourneyActors — regras de quem agiu (S063) · usuário com perfil: nome e foto do perfil, em UMA consulta em lote · perfil ausente:  · erro/RLS negado não lança: o ator cai no  … |
 | `src/hooks/communication/__tests__/useTranscriptionNotifications.filtros.test.ts` | 18 | sinalDeConclusao — não depende de payload.old · sem sinal de recência, evento com old só de id não é conclusão · carimbo antigo não passa; carimbo de agora passa · fronteira da janela (~30 s): 45 s já é antigo; 5 s ainda é recente … |
-| … +2415 linhas — lista completa em `context.json` | | |
+| … +2416 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5889,4 +5889,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * R2-AUTH-005 (item 239): a resposta de uma busca de perfil nao pode repor | `analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/hooks/auth/useAuth.tsx` |
 | Identidade diferente: o perfil anterior nao pode continuar na tela e so a | `analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/hooks/auth/useAuth.tsx` |
 | Supabase pode falhar e não emitir SIGNED_OUT — a limpeza não pode depender dele). | `analise-prs/resgate-261118-lote3/claude/ga-ci-verde-261020/src/hooks/auth/useAuth.tsx` |
-| … +2491 linhas — lista completa em `context.json` | |
+| … +2492 linhas — lista completa em `context.json` | |

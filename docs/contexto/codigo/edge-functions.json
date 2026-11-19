@@ -3059,7 +3059,7 @@
    "nome": "talkx-send",
    "entrada": "supabase/functions/talkx-send/index.ts",
    "arquivos": 3,
-   "linhas": 2723,
+   "linhas": 2745,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3144,7 +3144,7 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 13
+   "testes": 14
   },
   {
    "nome": "talkx-storage-purge",

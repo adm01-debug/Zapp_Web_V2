@@ -7036,7 +7036,7 @@
    "modulo": "components/talkx",
    "arquivos": 104,
    "testes": 166,
-   "linhas": 25498,
+   "linhas": 25531,
    "itens_menu": [
     "Campanhas"
    ],
@@ -10909,7 +10909,7 @@
    "modulo": "hooks/integrations",
    "arquivos": 60,
    "testes": 61,
-   "linhas": 11663,
+   "linhas": 11674,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15e25fffaed04d7efbd72956da917d2916f88311",
+  "sha": "9d4cff9d247dc6d0cc90b869ebba0b927df97a60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-19 00:40 UTC",
-  "files_total": 14464,
-  "code_files": 8863,
-  "code_lines": 1405508
+  "generated_at": "2026-11-19 00:59 UTC",
+  "files_total": 14467,
+  "code_files": 8866,
+  "code_lines": 1406011
  },
  "version": "1.3.2",
- "facts_hash": "fe10854b46653506",
+ "facts_hash": "7147e58f82778928",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -337,9 +337,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3054,
+   ".sql": 3056,
    ".tsx": 2801,
-   ".ts": 2227,
+   ".ts": 2228,
    ".mjs": 652,
    ".py": 125,
    ".cjs": 19,
@@ -29557,10 +29557,10 @@
     ]
    },
    "persist_talkx_recipient_message_snapshot": {
-    "args": "p_recipient_id uuid, p_claim_token uuid, p_personalized_message text, p_media_url text DEFAULT NULL, p_media_type text DEFAULT NULL, p_variant_id uuid DEFAULT NULL",
-    "returns": "TABLE(\n  personalized_message text,\n  media_url_snapshot text,\n  media_type_snapshot text,\n  variant_id_snapshot uuid\n)",
+    "args": "p_recipient_id uuid, p_claim_token uuid, p_personalized_message text, p_media_url text DEFAULT NULL::text, p_media_type text DEFAULT NULL::text, p_variant_id uuid DEFAULT NULL::uuid",
+    "returns": "TABLE(personalized_message text, media_url_snapshot text, media_type_snapshot text, variant_id_snapshot uuid)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.talkx_recipients%ROWTYPE; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_recipient_id IS NULL OR p_claim_token IS NULL OR p_personalized_message IS NULL OR length(p_personalized_message) NOT BETWEEN 1 AND 65536 OR (p_media_url IS NULL) IS DISTINCT FROM (p_media_type IS NULL) OR (p_media_url IS NOT NULL AND length(btrim(p_media_url)) NOT BETWEEN 1 AND 8192) OR (p_media_type IS NOT NULL AND p_media_type NOT IN ('image', 'video', 'document', 'audio')) THEN RAISE EXCEPTION 'invalid_talkx_recipient_message_snapshot' USING ERRCODE = '22023'; END IF; UPDATE public.talkx_recipients AS recipi …",
@@ -30874,24 +30874,6 @@
     ],
     "tables": [
      "talkx_campaigns"
-    ]
-   },
-   "talkx_next_recipients": {
-    "args": "p_campaign_id uuid, p_limit integer DEFAULT 20",
-    "returns": "TABLE(\n  recipient_id          uuid,\n  contact_id            uuid,\n  status                text,\n  attempt_count         integer,\n  retry_after           timestamptz,\n  personalized_message  text,\n  contact_name          text,\n  contact_nickname      text,\n  contact_phone         text,\n  contact_company       text\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now timestamptz := statement_timestamp(); BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_campaign_id IS NULL THEN RAISE EXCEPTION 'invalid_talkx_campaign_id' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT recipient.id, recipient.contact_id, recipient.status, recipient.attempt_count, recipient.retry_after, recipient.personalized_message, contact.name, contact.nickname, contact.phone, contact.company FROM public.talkx_recipients AS recipient JOIN public.talkx_campaigns AS campaign ON campaign.id = recipient.campaign_id LEFT JOIN public.contacts AS contact ON contact.id = recipient.contact_i …",
-    "raises": [
-     "service_role_required",
-     "invalid_talkx_campaign_id"
-    ],
-    "tables": [
-     "contacts",
-     "talkx_campaigns",
-     "talkx_recipients"
     ]
    },
    "get_talkx_cron_secret": {
@@ -35043,6 +35025,24 @@
      "v_primeira",
      "v_segunda",
      "v_variantes"
+    ]
+   },
+   "talkx_next_recipients": {
+    "args": "p_campaign_id uuid, p_limit integer DEFAULT 20",
+    "returns": "TABLE(\n  recipient_id          uuid,\n  contact_id            uuid,\n  status                text,\n  attempt_count         integer,\n  retry_after           timestamptz,\n  personalized_message  text,\n  variant_id            uuid,\n  contact_name          text,\n  contact_nickname      text,\n  contact_phone         text,\n  contact_company       text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now timestamptz := statement_timestamp(); BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_campaign_id IS NULL THEN RAISE EXCEPTION 'invalid_talkx_campaign_id' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT recipient.id, recipient.contact_id, recipient.status, recipient.attempt_count, recipient.retry_after, recipient.personalized_message, recipient.variant_id, contact.name, contact.nickname, contact.phone, contact.company FROM public.talkx_recipients AS recipient JOIN public.talkx_campaigns AS campaign ON campaign.id = recipient.campaign_id LEFT JOIN public.contacts AS contact ON contact.id …",
+    "raises": [
+     "service_role_required",
+     "invalid_talkx_campaign_id"
+    ],
+    "tables": [
+     "contacts",
+     "talkx_campaigns",
+     "talkx_recipients"
     ]
    },
    "uid": {
@@ -48080,6 +48080,8 @@
    "supabase/migrations/20261117120000_talkx_x091_template_stats_rpcs.sql",
    "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql",
    "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql",
+   "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql",
+   "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -63047,6 +63049,22 @@
     "src": "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_next_recipients",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_next_recipients",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -63735,21 +63753,6 @@
     "src": "supabase/migrations/20260912110000_harden_talkx_delivery_receipts.sql"
    },
    {
-    "function": "persist_talkx_recipient_message_snapshot",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql"
-   },
-   {
-    "function": "persist_talkx_recipient_message_snapshot",
-    "msg": "invalid_talkx_recipient_message_snapshot",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql"
-   },
-   {
-    "function": "persist_talkx_recipient_message_snapshot",
-    "msg": "talkx_delivery_claim_conflict",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql"
-   },
-   {
     "function": "reschedule_talkx_recipient",
     "msg": "service_role_required",
     "src": "supabase/migrations/20260916210000_talkx_e91_resilience.sql"
@@ -64367,16 +64370,6 @@
    {
     "function": "release_talkx_campaign_worker",
     "msg": "invalid_talkx_campaign_release",
-    "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
-   },
-   {
-    "function": "talkx_next_recipients",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
-   },
-   {
-    "function": "talkx_next_recipients",
-    "msg": "invalid_talkx_campaign_id",
     "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
    },
    {
@@ -68393,6 +68386,31 @@
     "function": "snapshot_talkx_campaign_audience",
     "msg": "invalid_talkx_audience_snapshot",
     "src": "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql"
+   },
+   {
+    "function": "talkx_next_recipients",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
+   },
+   {
+    "function": "talkx_next_recipients",
+    "msg": "invalid_talkx_campaign_id",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
+   },
+   {
+    "function": "persist_talkx_recipient_message_snapshot",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
+   },
+   {
+    "function": "persist_talkx_recipient_message_snapshot",
+    "msg": "invalid_talkx_recipient_message_snapshot",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
+   },
+   {
+    "function": "persist_talkx_recipient_message_snapshot",
+    "msg": "talkx_delivery_claim_conflict",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
    },
    {
     "function": "espera_contem",
@@ -77008,7 +77026,7 @@
   {
    "module": "src/components",
    "files": 2284,
-   "lines": 388352,
+   "lines": 388432,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -77356,7 +77374,7 @@
   {
    "module": "src/hooks",
    "files": 1020,
-   "lines": 166021,
+   "lines": 166032,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -78403,8 +78421,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 423,
-   "lines": 127065,
+   "files": 424,
+   "lines": 127253,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -78640,8 +78658,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1145,
-   "lines": 114679,
+   "files": 1147,
+   "lines": 114903,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97712,6 +97730,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+    "msg": ">\n          <p className={NOTA}>Não foi possível carregar o resultado por variante.</p>\n          {onRetry && (\n            <button\n              type="
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
     "msg": "Intervalo mínimo não pode ser maior que o máximo."
    },
@@ -106554,6 +106576,10 @@
    {
     "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
     "text": "divide por tamanho de array nem reimplementa a regra."
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+    "text": "a tela libera a comparação pela mesma regra, nunca pela soma."
    },
    {
     "file": "src/components/talkx/tracking/TalkXHealthCard.tsx",
@@ -139865,6 +139891,12 @@
     "file": "src/components/talkx/TalkXCampaignRunning.tsx",
     "field": "status",
     "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/TalkXCampaignRunning.tsx",
+    "field": "status",
+    "value": "sending",
     "kind": "compara"
    },
    {
@@ -202785,6 +202817,18 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
+    "name": "distribuição desigual não libera a comparação que o banco recusaria"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
+    "name": "uma variante só não vira comparação de um lado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
+    "name": "falha da RPC aparece como erro com nova tentativa, não como amostra zero"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
     "name": "a métrica da campanha troca a taxa lida, sem a tela recalcular nada"
    },
    {
@@ -253408,6 +253452,14 @@
     "name": "X033 Logger.child: anexa campaign_id/recipient_id/attempt a toda entrada"
    },
    {
+    "file": "supabase/functions/talkx-send/x065-precedencia-texto-proprio.test.ts",
+    "name": "X065: texto proprio da campanha vence a variante ja atribuida (X020)"
+   },
+   {
+    "file": "supabase/functions/talkx-send/x065-precedencia-texto-proprio.test.ts",
+    "name": "X065: sem texto proprio divergente, a variante atribuida e honrada"
+   },
+   {
     "file": "supabase/functions/talkx-storage-purge/index.test.ts",
     "name": "QA5-05 auth: sem x-cron-secret e sem Authorization → 401"
    },
@@ -269999,10 +270051,10 @@
     ]
    },
    "persist_talkx_recipient_message_snapshot": {
-    "args": "p_recipient_id uuid, p_claim_token uuid, p_personalized_message text, p_media_url text DEFAULT NULL, p_media_type text DEFAULT NULL, p_variant_id uuid DEFAULT NULL",
-    "returns": "TABLE(\n  personalized_message text,\n  media_url_snapshot text,\n  media_type_snapshot text,\n  variant_id_snapshot uuid\n)",
+    "args": "p_recipient_id uuid, p_claim_token uuid, p_personalized_message text, p_media_url text DEFAULT NULL::text, p_media_type text DEFAULT NULL::text, p_variant_id uuid DEFAULT NULL::uuid",
+    "returns": "TABLE(personalized_message text, media_url_snapshot text, media_type_snapshot text, variant_id_snapshot uuid)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.talkx_recipients%ROWTYPE; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_recipient_id IS NULL OR p_claim_token IS NULL OR p_personalized_message IS NULL OR length(p_personalized_message) NOT BETWEEN 1 AND 65536 OR (p_media_url IS NULL) IS DISTINCT FROM (p_media_type IS NULL) OR (p_media_url IS NOT NULL AND length(btrim(p_media_url)) NOT BETWEEN 1 AND 8192) OR (p_media_type IS NOT NULL AND p_media_type NOT IN ('image', 'video', 'document', 'audio')) THEN RAISE EXCEPTION 'invalid_talkx_recipient_message_snapshot' USING ERRCODE = '22023'; END IF; UPDATE public.talkx_recipients AS recipi …",
@@ -271316,24 +271368,6 @@
     ],
     "tables": [
      "talkx_campaigns"
-    ]
-   },
-   "talkx_next_recipients": {
-    "args": "p_campaign_id uuid, p_limit integer DEFAULT 20",
-    "returns": "TABLE(\n  recipient_id          uuid,\n  contact_id            uuid,\n  status                text,\n  attempt_count         integer,\n  retry_after           timestamptz,\n  personalized_message  text,\n  contact_name          text,\n  contact_nickname      text,\n  contact_phone         text,\n  contact_company       text\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now timestamptz := statement_timestamp(); BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_campaign_id IS NULL THEN RAISE EXCEPTION 'invalid_talkx_campaign_id' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT recipient.id, recipient.contact_id, recipient.status, recipient.attempt_count, recipient.retry_after, recipient.personalized_message, contact.name, contact.nickname, contact.phone, contact.company FROM public.talkx_recipients AS recipient JOIN public.talkx_campaigns AS campaign ON campaign.id = recipient.campaign_id LEFT JOIN public.contacts AS contact ON contact.id = recipient.contact_i …",
-    "raises": [
-     "service_role_required",
-     "invalid_talkx_campaign_id"
-    ],
-    "tables": [
-     "contacts",
-     "talkx_campaigns",
-     "talkx_recipients"
     ]
    },
    "get_talkx_cron_secret": {
@@ -275487,6 +275521,24 @@
      "v_variantes"
     ]
    },
+   "talkx_next_recipients": {
+    "args": "p_campaign_id uuid, p_limit integer DEFAULT 20",
+    "returns": "TABLE(\n  recipient_id          uuid,\n  contact_id            uuid,\n  status                text,\n  attempt_count         integer,\n  retry_after           timestamptz,\n  personalized_message  text,\n  variant_id            uuid,\n  contact_name          text,\n  contact_nickname      text,\n  contact_phone         text,\n  contact_company       text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now timestamptz := statement_timestamp(); BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_campaign_id IS NULL THEN RAISE EXCEPTION 'invalid_talkx_campaign_id' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT recipient.id, recipient.contact_id, recipient.status, recipient.attempt_count, recipient.retry_after, recipient.personalized_message, recipient.variant_id, contact.name, contact.nickname, contact.phone, contact.company FROM public.talkx_recipients AS recipient JOIN public.talkx_campaigns AS campaign ON campaign.id = recipient.campaign_id LEFT JOIN public.contacts AS contact ON contact.id …",
+    "raises": [
+     "service_role_required",
+     "invalid_talkx_campaign_id"
+    ],
+    "tables": [
+     "contacts",
+     "talkx_campaigns",
+     "talkx_recipients"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -276503,21 +276555,6 @@
     "src": "supabase/migrations/20260912110000_harden_talkx_delivery_receipts.sql"
    },
    {
-    "function": "persist_talkx_recipient_message_snapshot",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql"
-   },
-   {
-    "function": "persist_talkx_recipient_message_snapshot",
-    "msg": "invalid_talkx_recipient_message_snapshot",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql"
-   },
-   {
-    "function": "persist_talkx_recipient_message_snapshot",
-    "msg": "talkx_delivery_claim_conflict",
-    "src": "supabase/migrations/20260912120000_snapshot_talkx_recipient_messages.sql"
-   },
-   {
     "function": "reschedule_talkx_recipient",
     "msg": "service_role_required",
     "src": "supabase/migrations/20260916210000_talkx_e91_resilience.sql"
@@ -277135,16 +277172,6 @@
    {
     "function": "release_talkx_campaign_worker",
     "msg": "invalid_talkx_campaign_release",
-    "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
-   },
-   {
-    "function": "talkx_next_recipients",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
-   },
-   {
-    "function": "talkx_next_recipients",
-    "msg": "invalid_talkx_campaign_id",
     "src": "supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql"
    },
    {
@@ -281161,6 +281188,31 @@
     "function": "snapshot_talkx_campaign_audience",
     "msg": "invalid_talkx_audience_snapshot",
     "src": "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql"
+   },
+   {
+    "function": "talkx_next_recipients",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
+   },
+   {
+    "function": "talkx_next_recipients",
+    "msg": "invalid_talkx_campaign_id",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
+   },
+   {
+    "function": "persist_talkx_recipient_message_snapshot",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
+   },
+   {
+    "function": "persist_talkx_recipient_message_snapshot",
+    "msg": "invalid_talkx_recipient_message_snapshot",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
+   },
+   {
+    "function": "persist_talkx_recipient_message_snapshot",
+    "msg": "talkx_delivery_claim_conflict",
+    "src": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
    },
    {
     "function": "espera_contem",
@@ -290645,6 +290697,8 @@
    "supabase/migrations/20261115040000_copilot_rls_supervisor.sql",
    "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
    "supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql",
+   "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql",
+   "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -305823,6 +305877,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261118190000_talkx_x065_ab_campanha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "talkx_next_recipients",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "talkx_next_recipients",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql"
    },
    {
     "kind": "grant",
@@ -393758,7 +393828,7 @@
   },
   "src/components/talkx/TalkXCampaignRunning.tsx": {
    "path": "src/components/talkx/TalkXCampaignRunning.tsx",
-   "lines": 943,
+   "lines": 945,
    "exports": [
     "function TalkXCampaignRunning"
    ],
@@ -393778,6 +393848,11 @@
     {
      "field": "status",
      "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sending",
      "kind": "compara"
     },
     {
@@ -395554,14 +395629,23 @@
   },
   "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
-   "lines": 108,
+   "lines": 155,
    "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "Reprova com a regra antiga (soma 100 >= 50): a divergencia que a revisao"
+   ],
    "tests": [
     "X065 — TalkXAbTestResults",
     "com o A/B desligado o painel não existe",
     "abaixo da amostra mínima mostra o quanto falta, não a comparação",
     "carregando anuncia o estado sem inventar número",
     "com amostra suficiente mostra as taxas do servidor e marca a vencedora",
+    "distribuição desigual não libera a comparação que o banco recusaria",
+    "uma variante só não vira comparação de um lado",
+    "falha da RPC aparece como erro com nova tentativa, não como amostra zero",
     "a métrica da campanha troca a taxa lida, sem a tela recalcular nada",
     "variante sem rótulo vira A/B/C pela ordem, com o id no title",
     "cada barra tem nome acessível com a taxa e a base"
@@ -399843,10 +399927,13 @@
   },
   "src/components/talkx/tracking/TalkXAbTestResults.tsx": {
    "path": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
-   "lines": 107,
+   "lines": 138,
    "exports": [
     "interface TalkXAbTestResultsProps",
     "function TalkXAbTestResults"
+   ],
+   "errors": [
+    ">\n          <p className={NOTA}>Não foi possível carregar o resultado por variante.</p>\n          {onRetry && (\n            <button\n              type="
    ],
    "params": [
     {
@@ -399855,7 +399942,8 @@
     }
    ],
    "rule_comments": [
-    "divide por tamanho de array nem reimplementa a regra."
+    "divide por tamanho de array nem reimplementa a regra.",
+    "a tela libera a comparação pela mesma regra, nunca pela soma."
    ]
   },
   "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx": {
@@ -424179,7 +424267,7 @@
   },
   "src/hooks/integrations/useTalkXAbStats.ts": {
    "path": "src/hooks/integrations/useTalkXAbStats.ts",
-   "lines": 78,
+   "lines": 89,
    "exports": [
     "interface TalkXAbVariantStat",
     "type TalkXAbMetric",
@@ -466808,7 +466896,7 @@
   },
   "supabase/functions/talkx-send/_test-utils.ts": {
    "path": "supabase/functions/talkx-send/_test-utils.ts",
-   "lines": 500,
+   "lines": 503,
    "exports": [
     "const TEST_SERVICE_KEY",
     "const CAMPAIGN_ID",
@@ -467017,7 +467105,7 @@
   },
   "supabase/functions/talkx-send/index.ts": {
    "path": "supabase/functions/talkx-send/index.ts",
-   "lines": 1484,
+   "lines": 1488,
    "exports": [
     "function hmacTokenForRecipient",
     "function buildTalkxTrackingLinkHelpers",
@@ -467381,7 +467469,7 @@
   },
   "supabase/functions/talkx-send/process-recipient.ts": {
    "path": "supabase/functions/talkx-send/process-recipient.ts",
-   "lines": 739,
+   "lines": 754,
    "exports": [
     "const TALKX_MEDIA_BUCKETS",
     "const TALKX_MEDIA_BUCKET",
@@ -467401,11 +467489,11 @@
      "op": "select"
     },
     {
-     "table": "talkx_template_variants",
+     "table": "talkx_templates",
      "op": "select"
     },
     {
-     "table": "talkx_templates",
+     "table": "talkx_template_variants",
      "op": "select"
     },
     {
@@ -467668,6 +467756,28 @@
    "tests": [
     "X033 continue: lote de 3 destinatários grava >= 3 linhas de log, nenhuma com telefone",
     "X033 Logger.child: anexa campaign_id/recipient_id/attempt a toda entrada"
+   ]
+  },
+  "supabase/functions/talkx-send/x065-precedencia-texto-proprio.test.ts": {
+   "path": "supabase/functions/talkx-send/x065-precedencia-texto-proprio.test.ts",
+   "lines": 166,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TEXTO_DO_TEMPLATE",
+     "value": "\"Oferta de outubro\""
+    },
+    {
+     "name": "TEXTO_DA_VARIANTE",
+     "value": "\"Outubro com desconto\""
+    }
+   ],
+   "rule_comments": [
+    "chegava ao worker a regra X020 era respeitada por acidente: `existingVid` era"
+   ],
+   "tests": [
+    "X065: texto proprio da campanha vence a variante ja atribuida (X020)",
+    "X065: sem texto proprio divergente, a variante atribuida e honrada"
    ]
   },
   "supabase/functions/talkx-storage-purge/index.test.ts": {
@@ -474378,6 +474488,16 @@
    "path": "supabase/migrations/20261118200000_talkx_cron_indice_falha_suave.sql",
    "lines": 50
   },
+  "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql": {
+   "path": "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql",
+   "lines": 113,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql": {
+   "path": "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql",
+   "lines": 111,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -478284,10 +478404,31 @@
   }
  },
  "git": {
-  "sha": "15e25fffaed04d7efbd72956da917d2916f88311",
+  "sha": "9d4cff9d247dc6d0cc90b869ebba0b927df97a60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9d4cff9",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): variante do A/B deixa de ser re-sorteada no envio (#3271)",
+    "files": [
+     "docs/talkx/ESTADOS.md",
+     "scripts/db-audit/talkx-message-snapshot.test.sh",
+     "src/components/talkx/TalkXCampaignRunning.tsx",
+     "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
+     "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+     "src/hooks/integrations/useTalkXAbStats.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/talkx-send/_test-utils.ts",
+     "supabase/functions/talkx-send/index.ts",
+     "supabase/functions/talkx-send/process-recipient.ts",
+     "supabase/functions/talkx-send/x065-precedencia-texto-proprio.test.ts",
+     "supabase/migrations/20261118210000_talkx_next_recipients_variant_id.sql",
+     "supabase/migrations/20261118220000_talkx_snapshot_variante_primeiro_vale.sql"
+    ]
+   },
    {
     "sha": "15e25ff",
     "date": "2026-11-18",
@@ -482189,18 +482330,29 @@
      "src/hooks/crm/useConversationMemory.ts",
      "src/hooks/crm/useSalvarConversationMemory.ts"
     ]
-   },
-   {
-    "sha": "80ff6cf",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "Errata do laudo: RLS sem policy nessas 19 tabelas é decisão implementada, não lacuna aberta (#3240)",
-    "files": [
-     "docs/audits/LAUDO-BRANCHES-2026-11-17.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/talkx/ESTADOS.md",
+    2
+   ],
+   [
+    "src/components/talkx/TalkXCampaignRunning.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+    2
+   ],
+   [
+    "src/hooks/integrations/useTalkXAbStats.ts",
+    2
+   ],
    [
     "docs/agentes/github-ci.md",
     2
@@ -482246,39 +482398,19 @@
     2
    ],
    [
-    "e2e/__screenshots__/contacts-table-dark-linux.png",
+    "scripts/db-audit/talkx-message-snapshot.test.sh",
     1
    ],
    [
-    "docs/contexto/00-INDEX.md",
+    "supabase/deployment-manifest.json",
     1
    ],
    [
-    "docs/contexto/codigo/GRAPH_REPORT.md",
+    "supabase/functions/talkx-send/_test-utils.ts",
     1
    ],
    [
-    "docs/contexto/codigo/INDEX.md",
-    1
-   ],
-   [
-    "docs/contexto/codigo/banco.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/baseline.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/componentes.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/convencoes.json",
-    1
-   ],
-   [
-    "docs/contexto/codigo/edge-functions.json",
+    "supabase/functions/talkx-send/index.ts",
     1
    ]
   ]

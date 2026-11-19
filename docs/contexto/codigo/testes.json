@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3196,
+ "total": 3197,
  "por_tipo": {
   "contrato": 130,
   "e2e": 89,
   "pytest": 3,
   "qa": 9,
-  "unit": 2874
+  "unit": 2875
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 231
+   "arquivos": 232
   },
   {
    "padrao": "tests/",
@@ -15692,12 +15692,12 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXAbTestResults.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 155,
    "testa": [
     "src/components/talkx/tracking/TalkXAbTestResults.tsx",
     "src/hooks/integrations/useTalkXAbStats.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXAnalytics.hooks.test.tsx",
@@ -27916,6 +27916,16 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/talkx-send/x065-precedencia-texto-proprio.test.ts",
+   "tipo": "unit",
+   "linhas": 166,
+   "testa": [
+    "supabase/functions/talkx-send/_test-utils.ts",
+    "supabase/functions/talkx-send/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/talkx-storage-purge/index.test.ts",
    "tipo": "unit",
    "linhas": 311,
@@ -30595,8 +30605,8 @@
   "supabase/functions/talkx-link/index.ts": 1,
   "supabase/functions/talkx-report/index.ts": 1,
   "supabase/functions/talkx-scheduler/index.ts": 1,
-  "supabase/functions/talkx-send/_test-utils.ts": 10,
-  "supabase/functions/talkx-send/index.ts": 12,
+  "supabase/functions/talkx-send/_test-utils.ts": 11,
+  "supabase/functions/talkx-send/index.ts": 13,
   "supabase/functions/talkx-send/process-recipient.ts": 3,
   "supabase/functions/talkx-storage-purge/index.ts": 1,
   "supabase/functions/voice-agent/index.ts": 1,
