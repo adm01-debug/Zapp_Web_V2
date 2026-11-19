@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-19 01:17 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_22`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_15`
+
 ## 2026-11-19 00:38 UTC
 
 - **functions** alterado (2): `public.persist_talkx_recipient_message_snapshot(p_recipient_id uuid, p_claim_token uuid, p_personalized_message text, p_media_url text, p_media_type text, p_variant_id uuid)`, `public.talkx_next_recipients(p_campaign_id uuid, p_limit integer)`
