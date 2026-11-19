@@ -8603,6 +8603,7 @@
    "src/components/talkx/talkxShared.ts",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/integrations/useTalkX.ts",
+   "src/hooks/integrations/useTalkXAbStats.ts",
    "src/hooks/integrations/useTalkXSegments.ts",
    "src/hooks/integrations/useTalkXTemplates.ts",
    "src/integrations/supabase/client.ts",

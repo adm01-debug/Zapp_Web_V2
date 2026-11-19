@@ -16932,7 +16932,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
    "tipo": "unit",
-   "linhas": 1624,
+   "linhas": 1731,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXTemplateEditor.tsx",
@@ -16943,7 +16943,7 @@
     "src/integrations/supabase/client.ts",
     "src/lib/supabaseHelpers.ts"
    ],
-   "casos": 81
+   "casos": 86
   },
   {
    "arquivo": "src/components/talkx/__tests__/useCampaignRowActions.test.tsx",

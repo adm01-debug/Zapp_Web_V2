@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "231b0e58b5cd142a93b9c56ed4f377a652a6773a",
+  "commit": "38c2ae41b1ac3ddacfaf0a45c8b3ae1610b474e8",
   "branch": "main",
-  "data_commit": "2026-11-18T22:39:48-03:00",
+  "data_commit": "2026-11-18T22:56:28-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "38c2ae41",
+    "data": "2026-11-18",
+    "assunto": "feat(talkx): teste A/B deixa de ser inalcançável pela interface (#3272)"
+   },
    {
     "sha": "231b0e58",
     "data": "2026-11-18",
@@ -126,14 +131,9 @@
     "sha": "95f67165",
     "data": "2026-11-18",
     "assunto": "Lint do pre-push para de travar em arquivo byte-exato de resgate (#3252)"
-   },
-   {
-    "sha": "f9c29173",
-    "data": "2026-11-18",
-    "assunto": "chore(resgate): preserva 585 arquivos que só existiam em branch (lote 2 — adjudicação de 88 branches) (#3251)"
    }
   ],
-  "arquivos_mudados_7d": 6765,
+  "arquivos_mudados_7d": 6767,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 355
+    "mudancas": 358
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 143
+    "mudancas": 144
    },
    {
     "pasta": "src/components/dashboard",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14611,
+  "arquivos_total": 14612,
   "arquivos_codigo": 5836,
-  "linhas_codigo": 1129384,
+  "linhas_codigo": 1129626,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -326,7 +326,7 @@
   "hooks": 599,
   "edge_functions": 92,
   "tabelas": 221,
-  "migrations": 1147,
+  "migrations": 1148,
   "cron_jobs": 28,
   "testes": 3197,
   "workflows": 23,
@@ -728,7 +728,7 @@
   },
   "src/components": {
    "arquivos": 2284,
-   "linhas": 388552
+   "linhas": 388766
   },
   "src/config": {
    "arquivos": 3,
@@ -748,7 +748,7 @@
   },
   "src/hooks": {
    "arquivos": 1020,
-   "linhas": 166080
+   "linhas": 166108
   },
   "src/i18n": {
    "arquivos": 2,
@@ -873,16 +873,16 @@
    "linhas": 1298
   },
   {
+   "arquivo": "src/components/talkx/useCampaignEditor.ts",
+   "linhas": 1286
+  },
+  {
    "arquivo": "analise-prs/resgate-261118-lote3/codex/publish-followup-20261021/src/components/talkx/useCampaignEditor.ts",
    "linhas": 1282
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
    "linhas": 1264
-  },
-  {
-   "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1232
   },
   {
    "arquivo": "src/components/catalog/ExternalProductManagement.tsx",

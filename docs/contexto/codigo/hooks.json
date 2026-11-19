@@ -3667,7 +3667,7 @@
    "hooks_exportados": [
     "useCampaignEditor"
    ],
-   "linhas": 1232,
+   "linhas": 1286,
    "dominio": "components/talkx",
    "tabelas": [
     "profiles",
@@ -11157,7 +11157,7 @@
     "useDecidirTalkXAbWinner",
     "useTalkXAbStats"
    ],
-   "linhas": 137,
+   "linhas": 165,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -11168,10 +11168,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXCampaignRunning.tsx",
-    "src/components/talkx/tracking/TalkXAbTestResults.tsx"
+    "src/components/talkx/tracking/TalkXAbTestResults.tsx",
+    "src/components/talkx/useCampaignEditor.ts"
    ],
    "coberto_por_testes": 1
   },

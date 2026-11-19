@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `231b0e58b5` · branch `main` · 2026-11-19 01:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38c2ae41b1` · branch `main` · 2026-11-19 01:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1203,7 +1203,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `add_agent_xp` | p_xp must be a positive integer, got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `add_agent_xp` | p_xp exceeds single-call maximum of 500, got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `cleanup_expired_challenges` | cleanup_expired_challenges: operacao restrita a service_role | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +712 linhas — lista completa em `context.json` | | |
+| … +720 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2513,6 +2513,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sla-notes` | min, max | `src/components/settings/sla/SLARuleFormDialog.tsx` |
 | `talkx-schedule-date` | type=date, min=minimumDate | `src/components/talkx/TalkXCampaignScheduled.tsx` |
 | `talkx-repeat-end` | type=date, min=localDate \|\| minimumDate | `src/components/talkx/TalkXCampaignScheduled.tsx` |
+| `ab-min-sample` | min, type=number, min=1, max=1000000 | `src/components/talkx/TalkXWizardDelivery.tsx` |
 | `new-ta` | type=date | `src/components/tasks/shared/new-task/PrazoField.tsx` |
 | `nt-lembrete-data` | type=date | `src/components/tasks/shared/new-task/RemindField.tsx` |
 | `id` | max | `src/components/tasks/shared/new-task/TaskTitleField.tsx` |

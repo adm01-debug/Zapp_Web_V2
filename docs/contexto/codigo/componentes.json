@@ -14847,7 +14847,7 @@
     "TalkXWizardReview"
    ],
    "export_default": null,
-   "linhas": 396,
+   "linhas": 449,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useContactCustomFields",
