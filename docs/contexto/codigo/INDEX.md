@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0e86ced60d7385ba3e8706e2d97f2995deca8ff` (2026-11-19T00:33:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56442637d6f318597316827977f8baa69d6ca114` (2026-11-19T01:39:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14613 |
 | arquivos_codigo | 5837 |
-| linhas_codigo | 1129785 |
+| linhas_codigo | 1129868 |
 | rotas | 18 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 55 |
@@ -389,13 +389,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 144 — ex.: analise-prs/resgate-261118-lote2/src/components/copilot/RadarPhase6Panel.tsx, analise-prs/resgate-261118-lote3/claude_05/festive-carson-ub43wu/src/components/ui/command-palette.tsx, analise-prs/resgate-261118-lote3/claude_05/festive-carson-ub43wu/src/hooks/auth/useAuth.tsx
 - componentes_com_nome_duplicado: 178 — ex.: AIAutoTagsConfig, AchievementBadge, AdminView
 - scripts_orfaos: 1 — ex.: scripts/db-audit/n118-window-open-proof.test.sql
-- env_usadas_nao_declaradas: 8 — ex.: DEV, MODE, NODE_ENV
+- env_usadas_nao_declaradas: 9 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 12
 - possiveis_segredos_no_codigo: 6 — ex.: analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/ci/edge-coverage-authz.unit.mjs:397, analise-prs/resgate-261118-lote3/claude_pink/cool-dijkstra-xk9ek2/scripts/edge-deploy/redigir-log.unit.mjs:38, scripts/ai-context/cenarios.mjs:102
 
 ## Grafo de código (graphify)
-- 92964 nós · 164540 arestas · 8126 comunidades · grafo do commit `d0e86ced`
-- comunidades maiores: Communities (5953 total, 1987 thin omitted) (3946), TalkXSuppression.tsx (1302), utils.ts (1190), react (1167), lucide-react (1161), sonner (778), DashboardView.tsx (701), cn (645), ref_node_fs (578), validation.ts (512), ref_https (464), @tanstack/react-query (443)
+- 92965 nós · 164542 arestas · 8084 comunidades · grafo do commit `56442637`
+- comunidades maiores: Communities (5953 total, 1987 thin omitted) (3948), react (1666), @tanstack/react-query (1179), button.tsx (1051), TalkXSuppression.tsx (922), vitest (870), select.tsx (826), ref_node_fs (776), DashboardView.tsx (566), validation.ts (504), dropdown-menu.tsx (427), ref_https (422)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), fromTable() (src/lib/supabaseHelpers.ts), useUserRole() (src/hooks/system/useUserRole.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -521,6 +521,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-19 `56442637` chore(e2e): nao carregar o axe do app sob E2E, e guard com dente (#3279)
 - 2026-11-19 `d0e86ced` test(talkx): travar a entrada do teste A/B no assistente (#3280)
 - 2026-11-19 `4e4102b5` docs(ci): o app Supabase for GitHub esta LIGADO, nao desligado (#3278)
 - 2026-11-18 `b85934ad` docs(banco): indice de cron.job_run_details virou obsoleto, sem chamado a abrir (#3277)
@@ -535,7 +536,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-18 `b24f12cf` chore(perf): fechar a decisão do teto de assets com medição limpa (#3269)
 - 2026-11-18 `7d2e76d8` chore(db): sincronizar artefatos derivados do banco (#3228)
 - 2026-11-18 `35d70197` O types-sync passa a commitar o DB-INVENTORY que ele regenera (#3267)
-- 2026-11-18 `4366aa60` DB-INVENTORY ganha gerador, e o types-sync para de congelar a cada objeto novo (#3266)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

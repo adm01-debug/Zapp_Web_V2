@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0e86ced60d7385ba3e8706e2d97f2995deca8ff",
+  "commit": "56442637d6f318597316827977f8baa69d6ca114",
   "branch": "main",
-  "data_commit": "2026-11-19T00:33:48-03:00",
+  "data_commit": "2026-11-19T01:39:42-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "56442637",
+    "data": "2026-11-19",
+    "assunto": "chore(e2e): nao carregar o axe do app sob E2E, e guard com dente (#3279)"
+   },
    {
     "sha": "d0e86ced",
     "data": "2026-11-19",
@@ -126,14 +131,9 @@
     "sha": "8486d56b",
     "data": "2026-11-18",
     "assunto": "Destrava o sync de tipos, parado desde que o inventário virou guarda sem gerador (#3256)"
-   },
-   {
-    "sha": "fbba175b",
-    "data": "2026-11-18",
-    "assunto": "Fecha o resíduo de 18 linhas que a prova de fechamento achou (lote 3b) (#3257)"
    }
   ],
-  "arquivos_mudados_7d": 6767,
+  "arquivos_mudados_7d": 6750,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14613,
   "arquivos_codigo": 5837,
-  "linhas_codigo": 1129785,
+  "linhas_codigo": 1129868,
   "rotas": 18,
   "rotas_http_backend": 11,
   "vistas_por_id": 55,
@@ -612,7 +612,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 401
+   "linhas": 407
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -628,7 +628,7 @@
   },
   "scripts/ci": {
    "arquivos": 231,
-   "linhas": 50268
+   "linhas": 50326
   },
   "scripts/db": {
    "arquivos": 2,
@@ -764,7 +764,7 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 112
+   "linhas": 131
   },
   "src/pages": {
    "arquivos": 75,
@@ -1710,6 +1710,7 @@
    "NODE_ENV",
    "PROD",
    "TZ",
+   "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"

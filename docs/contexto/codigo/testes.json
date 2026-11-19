@@ -4209,9 +4209,9 @@
   {
    "arquivo": "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 99,
    "testa": [],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/a11y-button-name-ratchet.unit.mjs",
