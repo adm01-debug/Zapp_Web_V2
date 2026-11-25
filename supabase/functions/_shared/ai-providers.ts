@@ -24,6 +24,7 @@
  * chamada. Queda de rede não vira tempestade de requisições nem reenvio cego.
  */
 
+import { validatedAiFetch, type ValidatedAiFetchOptions } from "./ai-provider-egress.ts";
 import { filterConfigBody, filterExtraBody, filterHeaders } from "./ai-routing.ts";
 import { secureRandomFloat } from "./secure-random.ts";
 
@@ -121,8 +122,12 @@ export async function callOpenAICompatible(params: {
   toolChoice?: unknown;
   stream?: boolean;
   config?: Record<string, unknown>;
-  /** Teto de tempo opcional da requisição (ms). Ausente = comportamento de hoje. */
-  options?: { timeoutMs?: number };
+  /**
+   * Teto de tempo opcional da requisição (ms) e opções de egress (IA-EGRESS-001).
+   * `egress` só é usado nos testes, que injetam o resolver de DNS (o CI roda sem
+   * resolução DNS pública); em produção o resolver é o do `Deno.resolveDns`.
+   */
+  options?: { timeoutMs?: number; egress?: ValidatedAiFetchOptions };
 }): Promise<Response> {
   const config = params.config ?? {};
 
@@ -154,12 +159,12 @@ export async function callOpenAICompatible(params: {
     : null;
 
   try {
-    const response = await fetch(params.endpoint, {
+    const response = await validatedAiFetch(params.endpoint, {
       method: "POST",
       headers,
       body: JSON.stringify(body),
       ...(timer !== null ? { signal: controller.signal } : {}),
-    });
+    }, params.options?.egress);
     if (timer === null) return response;
     return comPrazoAteOCorpo(response, () => { clearTimeout(timer); });
   } catch (erro) {
@@ -173,8 +178,12 @@ export async function callCustomWebhook(params: {
   apiKey?: string;
   messages: Array<{ role: string; content: unknown }>;
   config?: Record<string, unknown>;
-  /** Teto de tempo opcional da requisição (ms). Ausente = comportamento de hoje. */
-  options?: { timeoutMs?: number };
+  /**
+   * Teto de tempo opcional da requisição (ms) e opções de egress (IA-EGRESS-001).
+   * `egress` só é usado nos testes, que injetam o resolver de DNS (o CI roda sem
+   * resolução DNS pública); em produção o resolver é o do `Deno.resolveDns`.
+   */
+  options?: { timeoutMs?: number; egress?: ValidatedAiFetchOptions };
 }): Promise<Response> {
   const config = params.config ?? {};
 
@@ -198,7 +207,7 @@ export async function callCustomWebhook(params: {
     : null;
 
   try {
-    const response = await fetch(params.endpoint, {
+    const response = await validatedAiFetch(params.endpoint, {
       method: "POST",
       headers,
       // extra_body filtrado entra primeiro e `messages` do código por último:
@@ -208,7 +217,7 @@ export async function callCustomWebhook(params: {
         messages: params.messages,
       }),
       ...(timer !== null ? { signal: controller.signal } : {}),
-    });
+    }, params.options?.egress);
     if (timer === null) return response;
     return comPrazoAteOCorpo(response, () => { clearTimeout(timer); });
   } catch (erro) {
