@@ -1,0 +1,636 @@
+[
+ {
+  "number": 2553,
+  "titulo": "feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X050)",
+  "autor": "adm01-debug",
+  "head_inicial": "1410f8719",
+  "arquivos": [
+   "src/components/talkx/TalkXTemplateEditor.tsx",
+   "src/components/talkx/__tests__/TalkXTemplateEditor.campos.test.tsx",
+   "src/components/talkx/kit/__tests__/TalkXDialogShell.descricao.test.tsx",
+   "src/components/talkx/kit/dialogs.tsx"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2553"
+ },
+ {
+  "number": 2555,
+  "titulo": "feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)",
+  "autor": "adm01-debug",
+  "head_inicial": "372afa8ef",
+  "arquivos": [
+   "docs/talkx/ESTADOS.md",
+   "scripts/db-audit/talkx-kit-usage.test.mjs",
+   "src/components/talkx/TalkXCampaignRunning.tsx",
+   "src/components/talkx/__tests__/TalkXCampaignRunning.lifecycle.test.tsx",
+   "src/components/talkx/__tests__/TalkXCampaignRunning.remote-completion.test.tsx",
+   "src/components/talkx/useTalkXLifecycle.tsx"
+  ],
+  "veredito_dossie": "CORRIGIR+MERGEAR",
+  "veredito_verificado": "CORRIGIR+MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2555"
+ },
+ {
+  "number": 2556,
+  "titulo": "feat: E2E reload test para preservação de rota URL (X052)",
+  "autor": "adm01-debug",
+  "head_inicial": "5362867b5",
+  "arquivos": [
+   "docs/talkx/OPERACAO.md",
+   "e2e/talkx.spec.ts"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2556"
+ },
+ {
+  "number": 2811,
+  "titulo": "fix(gmail-oauth): remove exposição de access_token no refresh",
+  "autor": "adm01-debug",
+  "head_inicial": "57986f8f8",
+  "arquivos": [
+   "supabase/deployment-manifest.json",
+   "supabase/functions/gmail-oauth/index.ts"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   "supabase/functions/gmail-oauth/index.ts — edge function de e-mail/Gmail (regra 4: AGUARDANDO HUMANO)"
+  ],
+  "estado_final": "FECHADA sem merge por outro agente",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2811"
+ },
+ {
+  "number": 2813,
+  "titulo": "fix(inbox): toast neutro em RLS e undo dois passos no bulk archive",
+  "autor": "adm01-debug",
+  "head_inicial": "f5117eb27",
+  "arquivos": [
+   "ESTADO.md",
+   "src/hooks/inbox/__tests__/useInboxBulkActions.test.ts",
+   "src/hooks/inbox/useInboxBulkActions.ts"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2813"
+ },
+ {
+  "number": 2818,
+  "titulo": "fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação",
+  "autor": "adm01-debug",
+  "head_inicial": "8b666deba",
+  "arquivos": [
+   "src/components/team-chat/TeamChatView.tsx",
+   "src/components/team-chat/__tests__/TeamChatView.deeplink-react-query.test.tsx",
+   "src/components/team-chat/__tests__/TeamChatView.deeplink.test.tsx",
+   "src/hooks/chat/__tests__/useTeamChatNotifications.nome-e-clique.test.tsx",
+   "src/hooks/chat/useTeamChatNotifications.ts",
+   "src/hooks/system/useNavigationHistory.ts"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2818"
+ },
+ {
+  "number": 2835,
+  "titulo": "chore(scripts): READMEs, renomear .test→.unit, testes ausentes",
+  "autor": "adm01-debug",
+  "head_inicial": "b66baf380",
+  "arquivos": [
+   ".github/workflows/ci.yml",
+   ".github/workflows/db-guard.yml",
+   "TESTING_CONVENTION.md",
+   "scripts/catalog/README.md",
+   "scripts/catalog/validate-plan.unit.mjs",
+   "scripts/ci/README.md",
+   "scripts/db-tests/README.md",
+   "scripts/docs/README.md",
+   "scripts/docs/verificar-docs-realtime.unit.mjs",
+   "scripts/eslint/README.md",
+   "scripts/graphify/README.md",
+   "scripts/inventario/README.md",
+   "scripts/lib/README.md",
+   "scripts/lib/seguranca-processo.unit.mjs",
+   "scripts/mutation/README.md",
+   "scripts/qa/README.md",
+   "scripts/talkx/README.md",
+   "scripts/tarefas/README.md",
+   "scripts/tarefas/seed-local-imagens.unit.mjs",
+   "scripts/ui-audit/README.md"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "JÁ IMPLEMENTADA",
+  "verificador_concorda": false,
+  "regra4": [
+   ".github/workflows/ci.yml — passo 'Run Node CI scripts tests' (linhas 159-177): +9 suítes, troca seguranca-processo.test→.unit",
+   ".github/workflows/db-guard.yml:200 — validate-plan.test.mjs→validate-plan.unit.mjs",
+   "Conflito de escopo com PR #2838, que contém todos os commits desta PR (c6ec0cd8d e 3ff958c5f são ancestrais de pr/2838): exige escolher qual PR seguir"
+  ],
+  "estado_final": "MERGEADA por outro agente (daba6eb8c)",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2835"
+ },
+ {
+  "number": 2838,
+  "titulo": "chore(inventario): atualiza edges.json e rotas.json via auditoria de scripts",
+  "autor": "adm01-debug",
+  "head_inicial": "eaec829e5",
+  "arquivos": [
+   ".github/workflows/ci.yml",
+   ".github/workflows/db-guard.yml",
+   "TESTING_CONVENTION.md",
+   "scripts/catalog/README.md",
+   "scripts/catalog/validate-plan.unit.mjs",
+   "scripts/ci/README.md",
+   "scripts/db-tests/README.md",
+   "scripts/db/README.md",
+   "scripts/docs/README.md",
+   "scripts/docs/verificar-docs-realtime.unit.mjs",
+   "scripts/eslint/README.md",
+   "scripts/graphify/README.md",
+   "scripts/inventario/README.md",
+   "scripts/inventario/gerar-repo.mjs",
+   "scripts/lib/README.md",
+   "scripts/lib/seguranca-processo.unit.mjs",
+   "scripts/mutation/README.md",
+   "scripts/qa/README.md",
+   "scripts/talkx/README.md",
+   "scripts/tarefas/README.md",
+   "scripts/tarefas/seed-local-imagens.unit.mjs",
+   "scripts/team-chat/README.md",
+   "scripts/team-chat/team-chat-db-validate.mjs",
+   "scripts/team-chat/team-chat-db-validate.unit.mjs",
+   "scripts/ui-audit/README.md",
+   "tests/contracts/log-injection-sanitizacao.contract.test.ts"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   ".github/workflows/ci.yml — inclui 8 suítes no passo 'Run Node CI scripts tests' e troca os caminhos renomeados",
+   ".github/workflows/db-guard.yml:200 — validate-plan.test.mjs → validate-plan.unit.mjs",
+   "Conflito de escopo entre PRs: duplica/empilha a #2835 (mesmos 20 arquivos) e conflita em ci.yml/TESTING_CONVENTION.md com #2943 e #2932 — exige escolha de ordem/qual PR fica"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2838"
+ },
+ {
+  "number": 2846,
+  "titulo": "chore(ci): guard GA02 passa a checar referência órfã e skills idênticos",
+  "autor": "adm01-debug",
+  "head_inicial": "569b9718c",
+  "arquivos": [
+   "scripts/ci/check-claude-md-integrity.mjs",
+   "scripts/ci/check-claude-md-integrity.unit.mjs"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   "Nenhum item explícito da lista da regra 4: não toca .github/workflows, baseline, migrations, edge nem segredos.",
+   "Mas mexe em scripts/ci/check-claude-md-integrity.mjs, que é a infraestrutura de guarda do próprio pipeline (roda dentro do check obrigatório TypeCheck). O AGENTS.md ('Deixe aberta e chame o dono: ... CI/workflows') manda deixar isso para o dono, e o corpo da PR pede isso explicitamente: 'deixo esta PR aberta para o dono decidir o merge'."
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2846"
+ },
+ {
+  "number": 2847,
+  "titulo": "feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos e segmentos do relatório",
+  "autor": "adm01-debug",
+  "head_inicial": "3e621f950",
+  "arquivos": [
+   "docs/talkx/ESTADOS.md",
+   "src/components/talkx/TalkXAnalytics.tsx",
+   "src/components/talkx/__tests__/TalkXAnalytics.kpis.test.tsx",
+   "src/components/talkx/__tests__/TalkXAnalytics.performance.test.tsx",
+   "src/components/talkx/report/TalkXCampaignReport.tsx",
+   "src/components/talkx/report/__tests__/TalkXCampaignReport.segmento.test.tsx"
+  ],
+  "veredito_dossie": null,
+  "veredito_verificado": null,
+  "verificador_concorda": null,
+  "regra4": [],
+  "estado_final": "MERGEADA por outro agente (7e128bc40)",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2847"
+ },
+ {
+  "number": 2856,
+  "titulo": "feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057)",
+  "autor": "adm01-debug",
+  "head_inicial": "b01e01457",
+  "arquivos": [
+   "FEATURE_REGISTRY.md",
+   "src/components/talkx/__dev__/TalkXKit.tsx",
+   "src/components/talkx/__dev__/__tests__/TalkXKit.test.tsx"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2856"
+ },
+ {
+  "number": 2859,
+  "titulo": "fix(security): revoga 99 grants SELECT de anon em todas as tabelas públicas",
+  "autor": "adm01-debug",
+  "head_inicial": "2b004253e",
+  "arquivos": [
+   "scripts/db-audit/grants-baseline.json",
+   "supabase/migrations/20261108204000_revoke_anon_select_grants_all_tables.sql"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   "supabase/migrations/20261108204000_revoke_anon_select_grants_all_tables.sql — DDL em produção (REVOKE + ALTER DEFAULT PRIVILEGES)",
+   "scripts/db-audit/grants-baseline.json — baseline de grants de scripts/db-audit alterado (redução de anon_table_select, mas também authenticated_execute_count 230→229 sem relação com a migration)"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2859"
+ },
+ {
+  "number": 2865,
+  "titulo": "fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes",
+  "autor": "adm01-debug",
+  "head_inicial": "aefed3fa7",
+  "arquivos": [
+   "supabase/deployment-manifest.json",
+   "supabase/functions/cleanup-rate-limit-logs/index.ts",
+   "supabase/functions/external-db-proxy/index.ts"
+  ],
+  "veredito_dossie": null,
+  "veredito_verificado": null,
+  "verificador_concorda": null,
+  "regra4": [],
+  "estado_final": "MERGEADA por outro agente (71123cc07)",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2865"
+ },
+ {
+  "number": 2869,
+  "titulo": "fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning",
+  "autor": "adm01-debug",
+  "head_inicial": "f07ba3e6f",
+  "arquivos": [
+   "src/components/keyboard/__tests__/paleta-unica.test.tsx",
+   "src/hooks/integrations/__tests__/useTalkXCommandItems.test.ts",
+   "src/hooks/integrations/useTalkXCommandItems.ts"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2869"
+ },
+ {
+  "number": 2879,
+  "titulo": "fix(edge): valida coluna e operador em external-db-bridge para fechar SQL injection",
+  "autor": "adm01-debug",
+  "head_inicial": "69b6fea18",
+  "arquivos": [
+   "scripts/ci/deno.lock",
+   "supabase/deployment-manifest.json",
+   "supabase/functions/external-db-bridge/filters-validation.test.ts",
+   "supabase/functions/external-db-bridge/index.ts"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   "supabase/functions/external-db-bridge/index.ts: edge function de ponte de banco externo (service_role; item explícito da regra 4)",
+   "supabase/functions/external-db-bridge/filters-validation.test.ts: teste da mesma edge de ponte externa"
+  ],
+  "estado_final": "FECHADA sem merge por outro agente",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2879"
+ },
+ {
+  "number": 2880,
+  "titulo": "fix(security): sanitiza error.message vazado em gmail-webhook, multiplix-send e talkx-send",
+  "autor": "adm01-debug",
+  "head_inicial": "58c96756d",
+  "arquivos": [
+   "scripts/ci/check-edge-error-exposure.mjs",
+   "scripts/ci/check-edge-error-exposure.unit.mjs",
+   "supabase/deployment-manifest.json",
+   "supabase/functions/gmail-webhook/index.ts",
+   "supabase/functions/multiplix-send/index.ts",
+   "supabase/functions/multiplix-send/safe-db-error-code.test.ts",
+   "supabase/functions/talkx-send/index.ts",
+   "supabase/functions/talkx-send/safe-db-error-code.test.ts"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   "supabase/functions/talkx-send/index.ts — edge de disparo Talk X",
+   "supabase/functions/multiplix-send/index.ts — edge de disparo WhatsApp/Evolution (Multiplix)",
+   "supabase/functions/gmail-webhook/index.ts — edge de e-mail/Gmail",
+   "supabase/deployment-manifest.json — artefato derivado (não é item da regra 4, mas está em conflito)"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2880"
+ },
+ {
+  "number": 2881,
+  "titulo": "fix(e2e): aguarda requestAnimationFrame antes de medir contraste no webkit",
+  "autor": "adm01-debug",
+  "head_inicial": "933e7322c",
+  "arquivos": [
+   "e2e/email-navy-visual.spec.ts"
+  ],
+  "veredito_dossie": "CORRIGIR+MERGEAR",
+  "veredito_verificado": "CORRIGIR+MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "MERGEADA por outro agente (13a00e06a)",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2881"
+ },
+ {
+  "number": 2883,
+  "titulo": "fix: habilitar geolocation no projeto chromium-mapa do Playwright",
+  "autor": "adm01-debug",
+  "head_inicial": "13d44c072",
+  "arquivos": [
+   "playwright.config.ts"
+  ],
+  "veredito_dossie": "DESCARTAR",
+  "veredito_verificado": "DESCARTAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2883"
+ },
+ {
+  "number": 2894,
+  "titulo": "⬆️ deps: Bump the deps-semanal group across 1 directory with 16 updates",
+  "autor": "dependabot",
+  "head_inicial": "3d5fd6726",
+  "arquivos": [
+   ".github/toolchain.json",
+   ".github/workflows/ci.yml",
+   ".github/workflows/e2e-talkx.yml",
+   "bun.lock",
+   "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
+   "package.json",
+   "scripts/ci/e2e-isolated-runtime.unit.mjs",
+   "scripts/e2e-isolated/images.lock.json",
+   "scripts/e2e-isolated/network-proof-policy.mjs",
+   "scripts/e2e-isolated/run.mjs"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   ".github/workflows/ci.yml (linha 470: pin bunx playwright@1.65.0)",
+   ".github/workflows/e2e-talkx.yml (linha 94: pin bunx playwright@1.65.0)",
+   ".github/toolchain.json (perímetro de CI: pin playwright 1.65.0)",
+   "scripts/e2e-isolated/images.lock.json (troca de imagem/digest mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb5460...), infra de CI"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2894"
+ },
+ {
+  "number": 2919,
+  "titulo": "ci(talkx): ativa validação do corpo das PRs Talk X",
+  "autor": "adm01-debug",
+  "head_inicial": "bd5a5f742",
+  "arquivos": [
+   ".github/workflows/check-talkx-pr-body.yml",
+   "docs/agentes/github-ci.md",
+   "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md",
+   "docs/ci/README.md",
+   "scripts/ci/ci-docs-baseline.unit.mjs"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   ".github/workflows/check-talkx-pr-body.yml (arquivo novo em .github/workflows/*)"
+  ],
+  "estado_final": "MERGEADA por outro agente (0d65d5737)",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2919"
+ },
+ {
+  "number": 2929,
+  "titulo": "fix: evita 409 ao gravar notificação de meta duplicada (pré-check de dedupe_key)",
+  "autor": "adm01-debug",
+  "head_inicial": "0aa8ccfb0",
+  "arquivos": [
+   "src/hooks/__tests__/useGoalNotifications.test.ts",
+   "src/hooks/analytics/__tests__/useGoalNotifications.idempotencia.test.tsx",
+   "src/hooks/analytics/useGoalNotifications.ts"
+  ],
+  "veredito_dossie": "CORRIGIR+MERGEAR",
+  "veredito_verificado": "CORRIGIR+MERGEAR",
+  "verificador_concorda": false,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2929"
+ },
+ {
+  "number": 2932,
+  "titulo": "fix(eslint): no-secret-compare ignora modificadores de teclado (key/ctrlKey/...)",
+  "autor": "adm01-debug",
+  "head_inicial": "469f9797e",
+  "arquivos": [
+   ".github/workflows/ci.yml",
+   "TESTING_CONVENTION.md",
+   "scripts/ci/eslint-baseline.json",
+   "scripts/eslint/no-secret-compare.js",
+   "scripts/eslint/no-secret-compare.unit.mjs",
+   "src/components/talkx/TalkXSegments.tsx",
+   "src/features/talk-me/TalkMeView.tsx"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   ".github/workflows/ci.yml — adiciona scripts/eslint/no-secret-compare.unit.mjs ao passo 'Run Node CI scripts tests' (linha ~162). É workflow de CI e exige o dono.",
+   "scripts/ci/eslint-baseline.json — tocado, mas só REDUZ (803→544, 0 entradas novas). Não é ampliação, então este item da regra 4 não dispara."
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2932"
+ },
+ {
+  "number": 2943,
+  "titulo": "fix(inventario): edge chamada só por cron+Vault não é mais sem_chamador",
+  "autor": "adm01-debug",
+  "head_inicial": "aba2e0328",
+  "arquivos": [
+   ".github/workflows/ci.yml",
+   "TESTING_CONVENTION.md",
+   "inventario/estado/edges.json",
+   "scripts/inventario/gerar-repo.mjs",
+   "scripts/inventario/gerar-repo.unit.mjs"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   ".github/workflows/ci.yml: adiciona o step 'Instalar ripgrep' (sudo apt-get install ripgrep) e acrescenta scripts/inventario/gerar-repo.unit.mjs ao step 'Run Node CI scripts tests'"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2943"
+ },
+ {
+  "number": 2944,
+  "titulo": "fix(regras_negocio): bloco de código sem fechar em manual/ engolia o doc todo",
+  "autor": "adm01-debug",
+  "head_inicial": "f4f6db431",
+  "arquivos": [
+   "scripts/regras_negocio/generate.py",
+   "scripts/regras_negocio/test_generate.py"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2944"
+ },
+ {
+  "number": 2946,
+  "titulo": "fix(edge-deploy): contagem de valor literal redigido mentia no log do CI",
+  "autor": "adm01-debug",
+  "head_inicial": "7e2fbb2a7",
+  "arquivos": [
+   "scripts/edge-deploy/redigir-log.mjs",
+   "scripts/edge-deploy/redigir-log.unit.mjs"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "MERGEADA por outro agente (2942f2128)",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2946"
+ },
+ {
+  "number": 2968,
+  "titulo": "fix(auth): esqueci minha senha volta a entregar o pedido ao gestor",
+  "autor": "adm01-debug",
+  "head_inicial": "439641778",
+  "arquivos": [
+   "src/pages/ForgotPassword.tsx",
+   "src/pages/__tests__/ForgotPassword.test.tsx"
+  ],
+  "veredito_dossie": "MERGEAR",
+  "veredito_verificado": "MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2968"
+ },
+ {
+  "number": 2969,
+  "titulo": "fix(talkx): bloquear destinatário passa a funcionar e fica restrito ao gestor",
+  "autor": "adm01-debug",
+  "head_inicial": "428a64575",
+  "arquivos": [
+   "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
+   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
+   "src/integrations/supabase/types.ts",
+   "supabase/migrations/20261111170000_talkx_block_recipient.sql"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   "supabase/migrations/20261111170000_talkx_block_recipient.sql — migration nova (DDL em produção, só vale após o db-migrate manual)",
+   "Disparo Talk X: a supressão em talkx_blacklist bloqueia o contato em TODAS as campanhas (regra de domínio Talk X). Não é edge function, mas muda quem pode suprimir e com que efeito"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2969"
+ },
+ {
+  "number": 2970,
+  "titulo": "feat(ci): ci local roda na máquina os mesmos passos dos workflows do github",
+  "autor": "adm01-debug",
+  "head_inicial": "c8e8e4b6a",
+  "arquivos": [
+   ".env.ci.local.example",
+   ".gitignore",
+   "bun.lock",
+   "docs/ci/CI_LOCAL.md",
+   "package.json",
+   "scripts/ci/branch-hygiene-runtime.unit.mjs",
+   "scripts/ci/ci-local-integracao.unit.mjs",
+   "scripts/ci/ci-local-lib.mjs",
+   "scripts/ci/ci-local.mjs",
+   "scripts/ci/ci-local.unit.mjs"
+  ],
+  "veredito_dossie": "CORRIGIR+MERGEAR",
+  "veredito_verificado": "CORRIGIR+MERGEAR",
+  "verificador_concorda": true,
+  "regra4": [],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2970"
+ },
+ {
+  "number": 2971,
+  "titulo": "chore(db): sincronizar artefatos derivados do banco",
+  "autor": "github-actions",
+  "head_inicial": "bb4a4c393",
+  "arquivos": [
+   "scripts/db-audit/grants-baseline.json",
+   "src/integrations/supabase/types.ts"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "AGUARDANDO HUMANO",
+  "verificador_concorda": true,
+  "regra4": [
+   "scripts/db-audit/grants-baseline.json: baseline de scripts/db-audit (service_role_execute_count 400→398). É redução, não ampliação, mas está em conflito com a main",
+   "Decisão de DDL em produção pendente: supabase/migrations/20261108100000_talkx_suppression_reasons.sql (#2817) está fora do ledger e produção está com ele aplicado pela metade (a tabela existe, a coluna continua enum). A PR só faz sentido depois que o dono decidir aplicar ou não a migration"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2971"
+ },
+ {
+  "number": 2972,
+  "titulo": "fix(message-delivery): pd-79 compatível antes da migration e resolve só mensagens em envio",
+  "autor": "adm01-debug",
+  "head_inicial": "9e1cc6f8c",
+  "arquivos": [
+   "src/components/inbox/chat/SendErrorBanner.tsx",
+   "src/components/inbox/chat/__tests__/SendErrorBanner.test.tsx",
+   "src/components/inbox/chat/__tests__/UnconfirmedMessagesPanel.test.tsx",
+   "src/hooks/delivery/__tests__/useUnconfirmedMessages.test.tsx",
+   "src/hooks/delivery/useUnconfirmedMessages.ts",
+   "supabase/deployment-manifest.json",
+   "supabase/functions/_shared/__tests__/effect-reconcile.test.ts",
+   "supabase/functions/_shared/__tests__/send-message-manual-resolution-compat.test.ts",
+   "supabase/functions/_shared/effect-reconcile.ts",
+   "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
+   "supabase/functions/message-delivery/index.test.ts",
+   "supabase/functions/message-delivery/index.ts",
+   "supabase/migrations/20261111180000_resolve_unconfirmed_somente_sending.sql"
+  ],
+  "veredito_dossie": "AGUARDANDO HUMANO",
+  "veredito_verificado": "REGRESSÃO",
+  "verificador_concorda": false,
+  "regra4": [
+   "supabase/migrations/20261111180000_resolve_unconfirmed_somente_sending.sql (migration nova: CREATE OR REPLACE de resolve_unconfirmed_message, SECURITY DEFINER)",
+   "supabase/functions/_shared/evolution-webhook-msg-handlers.ts (webhook WhatsApp/Evolution, via edge evolution-webhook; source_sha256 muda no manifest)",
+   "supabase/functions/message-delivery/index.ts (edge de envio WhatsApp/Evolution)",
+   "supabase/functions/_shared/effect-reconcile.ts (muda source_sha256 de ai-jobs-worker e talkx-send, ou seja, o disparo Talk X é redeployado)"
+  ],
+  "estado_final": "ABERTA",
+  "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/2972"
+ }
+]

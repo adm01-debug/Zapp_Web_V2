@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-09-22T14:46:58Z",
+  "source_run": "https://github.com/adm01-debug/Zapp_Web_V2/actions/runs/35742672654",
+  "scope": "informational-inventory-not-a-ledger-exception-or-proof-of-application",
+  "historical_content_proven": false,
+  "entries": [
+    {
+      "version": "20260827120000",
+      "filename": "20260827120000_fk_indexes_backfill.sql",
+      "local_file_sha256": "4544b13f8c35b82206455bd7849c5d650984cb6a816a929a8908734bf5d878d8",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260827130000",
+      "filename": "20260827130000_fix_gmail_crypto_search_path_and_missing_key.sql",
+      "local_file_sha256": "ec32ba1d60244e69fe10e3604214d37d08d57f9c807f5c2aed64ea01012907f1",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260827160000",
+      "filename": "20260827160000_scope_search_contacts_to_rls_m01.sql",
+      "local_file_sha256": "32340bbb9089189537abd5dfbe0fbb7e0950b1fe6d57dfc9dc91ef4f7da440c8",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260828000000",
+      "filename": "20260828000000_guard_secdef_batch.sql",
+      "local_file_sha256": "a347b928203d40639ff2340487cb068cfaa34bee56e5adfaa8b8f5364f20ecff",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260901000002",
+      "filename": "20260901000002_messages_unique_dedup_index.sql",
+      "local_file_sha256": "2243dfa76a5400c2b73a05b055dc56ddd751f1adee01a76c41e6089f386695c3",
+      "evidence_class": "live-guard-warning-no-historical-content"
+    },
+    {
+      "version": "20260902000200",
+      "filename": "20260902000200_fix_cron_avatars_refresh_key.sql",
+      "local_file_sha256": "b24a05f478f55fd29dfa5b8f6ed2c7e733e3a04a9a89b58e22db382b65877034",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260902000700",
+      "filename": "20260902000700_fix_search_contacts_order_tiebreaker.sql",
+      "local_file_sha256": "2f8e35056034bf4914da6d05e4e4de9f6dfa2d4c719b0118d544c9a6ca2019c7",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260902023200",
+      "filename": "20260902023200_consolidate_rls_select_messages_contacts.sql",
+      "local_file_sha256": "feae2cd2c008abb3859ecf48e55bd78b827d09fb946be90ecd95cc30515f574c",
+      "evidence_class": "live-guard-warning-no-historical-content"
+    },
+    {
+      "version": "20260902023300",
+      "filename": "20260902023300_add_check_constraints_high_write_tables.sql",
+      "local_file_sha256": "08a3160aa491ebd24e494f68b3db0c151dea5ae62222cd51b4b6b84384c7ed55",
+      "evidence_class": "live-guard-warning-no-historical-content"
+    },
+    {
+      "version": "20260902120000",
+      "filename": "20260902120000_team_chat_v3_parity_reactions_status_departments.sql",
+      "local_file_sha256": "0c19508fa9cf8522cea46d22c55b0fce91aa2070db0d2abf081811d8620ec790",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260907200000",
+      "filename": "20260907200000_add_get_conversation_tab_counts_rpc.sql",
+      "local_file_sha256": "d16c976d9ea47943e46fbd9305364af1e2367945c97a8ae5043fa37890d76336",
+      "evidence_class": "live-guard-warning-no-historical-content"
+    },
+    {
+      "version": "20260924125400",
+      "filename": "20260924125400_fix_audit_role_changes_function_name_mismatch.sql",
+      "local_file_sha256": "ef95ab2630b9fc70b8649bf78421ef13e82f13a65a0820e4b6333a89d82e37e1",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20260927540000",
+      "filename": "20260927540000_security_gamification_guards_e2e_cleanup_avg_null.sql",
+      "local_file_sha256": "324f24c01f3cde3593befc86317206f8e4544c18cbbcbdb151fc248e614f19f2",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261015230338",
+      "filename": "20261015230338_voice_command_logs_lgpd.sql",
+      "local_file_sha256": "b2a32772edbd2c008dc91e22987f76c715fac6a391c04b8c6d249c0f2f8a08d9",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261015232316",
+      "filename": "20261015232316_rpc_queue_goal_metrics.sql",
+      "local_file_sha256": "0bc3bc4b7fdb4c5e5b28284658e883e683407bc19d7be40d0d48dcb2c2ad4110",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261015232546",
+      "filename": "20261015232546_profiles_self_update_sensitive_columns.sql",
+      "local_file_sha256": "7a66fd2f60c477d33741d73accf35b5f1fa91df9589b3d2cda5cb4b55b0d76d8",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016001136",
+      "filename": "20261016001136_audio_memes_bucket_limits_admin_delete.sql",
+      "local_file_sha256": "efdb0da84f1c016d6073fca73915f218ee8888d24ec2c2e017b912d3cf14f0fd",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016002012",
+      "filename": "20261016002012_my_network_status.sql",
+      "local_file_sha256": "a04dba878b2f632f5136324123084fdf99d5d213aa0bc27f8142c5c91357ef36",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016005650",
+      "filename": "20261016005650_admin_unlock_login.sql",
+      "local_file_sha256": "7b18fd29bc96e718ec5cc230fac80b255bd5042e666d7615d88a27ddecc24dc2",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016005752",
+      "filename": "20261016005752_passkey_credentials_hardening.sql",
+      "local_file_sha256": "f5c13639c3d877cb9404411c4ce3f25fbb12fab3463d98bbe54139613f469ad6",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016010011",
+      "filename": "20261016010011_set_conversation_status_waiting_para_archived.sql",
+      "local_file_sha256": "f4a96f130a0b38b8a760bdd12e3842b83a13b1e997c6a31ec7d88546213e4183",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016010744",
+      "filename": "20261016010744_consent_status_guard.sql",
+      "local_file_sha256": "34798a3398dd57bbc874a56da0c2cc845629419e2575da9b34076702edeae225",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016011302",
+      "filename": "20261016011302_crm_sync_outbox_cron.sql",
+      "local_file_sha256": "3a4a85e4ca06e79eff133c52448d1dba6274dfa1108d448b7a4cb90176113c1e",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016013134",
+      "filename": "20261016013134_search_events.sql",
+      "local_file_sha256": "ddb6cd21d88de217fd04033421af7735505df120f87e7facb5314ead94ed128a",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016013528",
+      "filename": "20261016013528_scheduled_messages_state_machine.sql",
+      "local_file_sha256": "74e97ae571e4e40790863aa1126ae59afc4b8baf21a4de5bdd20a0fa19df1d71",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016015438",
+      "filename": "20261016015438_whisper_mark_read_policy.sql",
+      "local_file_sha256": "42e06763c210227cbce9284156a7ddc3d82ec974acaea6bf5fec4b59fafc0559",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016023444",
+      "filename": "20261016023444_inbox_wait_summary.sql",
+      "local_file_sha256": "e7eb605e410708d5c796926ba55d704b40f40bed0936206b480810ca4abe36e0",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016030109",
+      "filename": "20261016030109_tasks_contact_visibility.sql",
+      "local_file_sha256": "94b91679c39142deeecfa8437083c34113f246c9c2e2b10ad073e87471db24fe",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016030211",
+      "filename": "20261016030211_messages_transcribed_at.sql",
+      "local_file_sha256": "aecab9469fd6ba6888ccd9c7ab162cf2e19a37994dbe968d39069b6636186419",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016033451",
+      "filename": "20261016033451_purge_gmail_account_data.sql",
+      "local_file_sha256": "b5c51b5132e01fa79d7d9a04d4cd028e5fa02327c7a481d830b59bcd2a19d4c2",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016050617",
+      "filename": "20261016050617_messages_trgm_busca.sql",
+      "local_file_sha256": "1703e664e22a69ce1ef51fff65b0ba22bf649e4cb73eb3c188cbae5861494f1b",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016102054",
+      "filename": "20261016102054_team_chat_files_limit.sql",
+      "local_file_sha256": "b6ff41aebb819cabffab50e3baf0eeddcde902ba63fd007461b8ba2e4c4a5378",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016102337",
+      "filename": "20261016102337_get_team_birthdays.sql",
+      "local_file_sha256": "5df1f0495d872fecee7641e9c3979b19b06194e87c2d6afc3b0d20b7530b8485",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016102541",
+      "filename": "20261016102541_delivery_stats_rpc.sql",
+      "local_file_sha256": "fb87e780df18e4d4b5de378523b513f73733434098f4145726ef0cc1c73b2c54",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016105108",
+      "filename": "20261016105108_n011_storage_drop_duplicate_avatar_policies.sql",
+      "local_file_sha256": "d990bcbd7645fd8bca65eb7dd0197be2332e95a19c8220f8daf8039f8e3184d3",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016112802",
+      "filename": "20261016112802_whisper_audio_path.sql",
+      "local_file_sha256": "57e7e0205cfad8d9836dcb8a2503013d37d6655381dc17293357cf0946325673",
+      "evidence_class": "name-and-file-pinned"
+    },
+    {
+      "version": "20261016115413",
+      "filename": "20261016115413_realtime_publication_agent_achievements.sql",
+      "local_file_sha256": "26735d3f1222f8e67b1a55a42edf18c1ef17616f5edf7931ab3fe5c1d9de5904",
+      "evidence_class": "name-and-file-pinned"
+    }
+  ]
+}
