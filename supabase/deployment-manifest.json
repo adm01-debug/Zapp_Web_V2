@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 93,
-    "source_file_count": 184,
+    "source_file_count": 185,
     "verify_jwt_true": 77,
     "verify_jwt_false": 16
   },
@@ -56,8 +56,8 @@
     },
     {
       "path": "supabase/functions/_shared/ai-generate.ts",
-      "bytes": 44560,
-      "sha256": "919fd3e1f327781ccb8e11dd0c4406bae364d861157e2b796fe01cb2ac7ecb0a"
+      "bytes": 45731,
+      "sha256": "bb904d9ff16649dc76d25e5277e88833086bdca071b5b0650e70ce04ed718b0f"
     },
     {
       "path": "supabase/functions/_shared/ai-guards.ts",
@@ -83,6 +83,11 @@
       "path": "supabase/functions/_shared/ai-kb-ingest.ts",
       "bytes": 6048,
       "sha256": "486548e47d0e797ab4068ee3d247bc64debfb96cb1f39581316c34aad994f65e"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-provider-egress.ts",
+      "bytes": 16646,
+      "sha256": "6d91fbed00fd45197104caa2f03c059deb2f7405d6eec12ea917880fe5bf8f8c"
     },
     {
       "path": "supabase/functions/_shared/ai-providers.ts",
@@ -501,8 +506,8 @@
     },
     {
       "path": "supabase/functions/ai-proxy/index.ts",
-      "bytes": 42331,
-      "sha256": "e383c9916ff94f91db549b60bac14148feb418ce4c086ed3f56847bfe8ed5e95"
+      "bytes": 43387,
+      "sha256": "e4ad15e0319bd9cdfd0278042369a0c6289647930cfd816d639c70da79658691"
     },
     {
       "path": "supabase/functions/ai-suggest-reply/index.ts",
@@ -940,7 +945,7 @@
       "name": "ai-auto-tag",
       "entrypoint": "supabase/functions/ai-auto-tag/index.ts",
       "verify_jwt": true,
-      "source_sha256": "47bfb98e0333fe48fbada7254286872236a1a713b497007423140b9e7ce7f1ce",
+      "source_sha256": "a4eda07f0fe335aba6d33bcc33eae749e31923ecdf2ae62570d7a24c6ea57013",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -949,6 +954,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -962,6 +968,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-auto-tag/index.ts"
       ]
@@ -1013,7 +1020,7 @@
       "name": "ai-conversation-analysis",
       "entrypoint": "supabase/functions/ai-conversation-analysis/index.ts",
       "verify_jwt": true,
-      "source_sha256": "e2e3599032695d01d54a3c4567569507978a84cbc683ac62ac70c0cba8af1f86",
+      "source_sha256": "8861766812fdc36c9a183fd1a283ca8cda28cc142997c3719233a9c26592180b",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1023,6 +1030,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1036,6 +1044,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-conversation-analysis/index.ts"
       ]
@@ -1044,7 +1053,7 @@
       "name": "ai-conversation-summary",
       "entrypoint": "supabase/functions/ai-conversation-summary/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ca10244192d7671f04853cdd7317325850dbf3f5f625ff3e2166792e3562b65c",
+      "source_sha256": "108f433e5d2eef815d4b2c670521cc4151c8d33bbf4345b0e184bc98bd7a0788",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1054,6 +1063,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1067,6 +1077,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-conversation-summary/contact-context.ts",
         "supabase/functions/ai-conversation-summary/index.ts"
@@ -1076,7 +1087,7 @@
       "name": "ai-deadline-calculator",
       "entrypoint": "supabase/functions/ai-deadline-calculator/index.ts",
       "verify_jwt": true,
-      "source_sha256": "70f8ba1534458549a4949b42d7b1c2cf6ff9e78291b97b9fb34a4dee3912c20f",
+      "source_sha256": "5041b133ebb7470ea4dc915649a6b3e960cc315ab558e745b82e2d5666c06193",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1085,6 +1096,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1097,6 +1109,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-deadline-calculator/index.ts"
       ]
@@ -1105,7 +1118,7 @@
       "name": "ai-enhance-message",
       "entrypoint": "supabase/functions/ai-enhance-message/index.ts",
       "verify_jwt": true,
-      "source_sha256": "5c63a2e2e1d1cb6bf10d17b810dbc325a6122e61dcf9e50dd4d8df25b0974bb0",
+      "source_sha256": "65f3428e0640f13783c591cfa270e9d8ecc4e9efa5c1c6c3c4e1ad29f78828a5",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1113,6 +1126,7 @@
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1123,6 +1137,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-enhance-message/index.ts"
       ]
@@ -1131,7 +1146,7 @@
       "name": "ai-jobs-worker",
       "entrypoint": "supabase/functions/ai-jobs-worker/index.ts",
       "verify_jwt": true,
-      "source_sha256": "7609a404eda01d61f489f8cca15015f9dd32c62792987ec2fae61ca473facf0e",
+      "source_sha256": "c42541e6ec69d46138c4dc9d105cf81a13a0976a2691c4731e89ba4c7f636916",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1140,6 +1155,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-jobs.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1154,6 +1170,7 @@
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-jobs-worker/index.ts"
       ]
@@ -1178,7 +1195,7 @@
       "name": "ai-lead-temperature",
       "entrypoint": "supabase/functions/ai-lead-temperature/index.ts",
       "verify_jwt": true,
-      "source_sha256": "fee115059dd84a2a375305b9c3577335aacfab365efebd09e30761cabff35f3d",
+      "source_sha256": "7b1a5fb59650063dd0baa077a04cc836d86d322f1740b930120fc9c6cd404550",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1187,6 +1204,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1199,6 +1217,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-lead-temperature/index.ts"
       ]
@@ -1207,7 +1226,7 @@
       "name": "ai-loss-risk",
       "entrypoint": "supabase/functions/ai-loss-risk/index.ts",
       "verify_jwt": true,
-      "source_sha256": "3b3198a41d4b92c2fafe3aaafeded3275f3573bc11380ad924fd484690eb556c",
+      "source_sha256": "dd667ed2c5a4697de1ee744dd26b21ca4f3e24f16c88408b71f19430ee336f29",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1216,6 +1235,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1228,6 +1248,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-loss-risk/index.ts"
       ]
@@ -1236,7 +1257,7 @@
       "name": "ai-multimodal-analysis",
       "entrypoint": "supabase/functions/ai-multimodal-analysis/index.ts",
       "verify_jwt": true,
-      "source_sha256": "c19dfcd6ace0c5e7e3c7ec3393dbf5e3aa5bf7f4e90dcd8c8a25047c6781b2a9",
+      "source_sha256": "bfe117c95177e514591cd2c6163ef7e6e60dd76bc7eda76303cead74861eca6c",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1246,6 +1267,7 @@
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-image-input.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1267,7 +1289,7 @@
       "name": "ai-objection-handler",
       "entrypoint": "supabase/functions/ai-objection-handler/index.ts",
       "verify_jwt": true,
-      "source_sha256": "273c55db08f3ae1f91b1ad264252aca57b75d12d059ad33dfbb8b6e49068dec2",
+      "source_sha256": "dd22fd48a734f6e0de386ebdbfeb2ce1b577d77b2a24ffe919376567a5d2659b",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1276,6 +1298,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1288,6 +1311,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-objection-handler/index.ts"
       ]
@@ -1296,7 +1320,7 @@
       "name": "ai-price-anchor",
       "entrypoint": "supabase/functions/ai-price-anchor/index.ts",
       "verify_jwt": true,
-      "source_sha256": "da9f4e6f7bc0d30e2abb6df137ceca9a48a29ac5c963d8ee2856b4a8b3931556",
+      "source_sha256": "1e72715ca2c666386797f906ead9ffab1b4057ec598a5ef9eb04376dacce8c63",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1305,6 +1329,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1317,6 +1342,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-price-anchor/index.ts"
       ]
@@ -1325,7 +1351,7 @@
       "name": "ai-product-recommendation",
       "entrypoint": "supabase/functions/ai-product-recommendation/index.ts",
       "verify_jwt": true,
-      "source_sha256": "a426131dfedce6fb33497236828b06aac01a16e7540eae54db16ea31116fb785",
+      "source_sha256": "c803bd0463d84658e7548de44be2d3b6effc381ed1463532d4952d3aacba9996",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1334,6 +1360,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1346,6 +1373,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-product-recommendation/index.ts"
       ]
@@ -1354,11 +1382,12 @@
       "name": "ai-proxy",
       "entrypoint": "supabase/functions/ai-proxy/index.ts",
       "verify_jwt": true,
-      "source_sha256": "aa4bfd65d04eb3dade5751002c05cd1359393ef2d930c99660dad5d3bdbaa392",
+      "source_sha256": "881763e5ae9bc5b00d990194dd2632a5cb78e2055e7b281fff88469c31db9e50",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-guards.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1369,6 +1398,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-proxy/index.ts"
       ]
@@ -1377,7 +1407,7 @@
       "name": "ai-suggest-reply",
       "entrypoint": "supabase/functions/ai-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "cb722c0e978351da966880bf93e10ce2ea185552ffd14a6a98fca27a876eb9b9",
+      "source_sha256": "c8e0e72c15248d551015e367f1eeb86bd697c66733bb26d52c4664a386f0d70d",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1385,6 +1415,7 @@
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1397,6 +1428,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-suggest-reply/index.ts"
       ]
@@ -1511,7 +1543,7 @@
       "name": "automation-suggest-reply",
       "entrypoint": "supabase/functions/automation-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "0bffeb21c87bf836c2bc66cb0fab40246de6a6d446b9f88c2c4dc07b832e50e8",
+      "source_sha256": "25c07c67b729066c57c00b368a47bbc9ca85ef3c105a2af1a4173a961dbe24b4",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1520,6 +1552,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1528,6 +1561,7 @@
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/automation-suggest-reply/index.ts"
       ]
@@ -1572,7 +1606,7 @@
       "name": "chatbot-l1",
       "entrypoint": "supabase/functions/chatbot-l1/index.ts",
       "verify_jwt": true,
-      "source_sha256": "9a97ab1f27c09df0e9fafa2a3a92769dd5b97e167e9d5ab90d5a99e1965a4cf8",
+      "source_sha256": "70b49e84296e9f9bec7911d5d6d31b9dbeaf4d0c5e228efab917b1786f9f524b",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1581,6 +1615,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-json.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-response-contracts.ts",
         "supabase/functions/_shared/ai-routing.ts",
@@ -1593,6 +1628,7 @@
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/chatbot-l1/index.ts"
       ]
@@ -1601,7 +1637,7 @@
       "name": "classify-audio-meme",
       "entrypoint": "supabase/functions/classify-audio-meme/index.ts",
       "verify_jwt": true,
-      "source_sha256": "0c8dd4482824aab507430a85b09f813ad8f06703a117da5c1ed10b0943a78fa7",
+      "source_sha256": "57704d17e594e3b95d6059a0071039b37139c05ccd824c9cddfd46e92ebbd226",
       "source_files": [
         "supabase/functions/_shared/ai-audio-input.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -1611,6 +1647,7 @@
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1630,7 +1667,7 @@
       "name": "classify-emoji",
       "entrypoint": "supabase/functions/classify-emoji/index.ts",
       "verify_jwt": true,
-      "source_sha256": "d73532a683e2af85fbb44dc5e96d29bb59b39d8b8fe4d2eb3842a657fa3a01d6",
+      "source_sha256": "1c40b30a48bf7e9adcc70ba58a2909469d223b0ec391a53a9c0c0223c2b2ad6e",
       "source_files": [
         "supabase/functions/_shared/ai-auth.ts",
         "supabase/functions/_shared/ai-budget.ts",
@@ -1640,6 +1677,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-image-input.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1659,7 +1697,7 @@
       "name": "classify-sticker",
       "entrypoint": "supabase/functions/classify-sticker/index.ts",
       "verify_jwt": true,
-      "source_sha256": "d00a03b1dee4154b631a5b695150553f2bcd76ac37d6ebfad387603f5891d2f9",
+      "source_sha256": "db1a03cb66f173bee4d3d2dfa3f144d3651836330ccfbca4fba87cc466ac9c29",
       "source_files": [
         "supabase/functions/_shared/ai-auth.ts",
         "supabase/functions/_shared/ai-budget.ts",
@@ -1669,6 +1707,7 @@
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-image-input.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1723,7 +1762,7 @@
       "name": "copilot-live",
       "entrypoint": "supabase/functions/copilot-live/index.ts",
       "verify_jwt": true,
-      "source_sha256": "6bfd429ad0135eb0ac2078e999c0d37c8e92c619480f4364ad5fbb698deaffc7",
+      "source_sha256": "82760f87b4970ab8b77ff1cea273f0c81550405b01f1d4ae73841d4e08842fb1",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1731,6 +1770,7 @@
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -1740,6 +1780,7 @@
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/copilot-live/index.ts"
       ]
@@ -2750,7 +2791,7 @@
       "name": "voice-agent",
       "entrypoint": "supabase/functions/voice-agent/index.ts",
       "verify_jwt": true,
-      "source_sha256": "dc36fc7f344a1da14605340f303893db59a778873c2238cb6cdaed70f5ba5018",
+      "source_sha256": "67b1fc25577ccd7a59a8988d591fa352e9dce37d15517a85f13dc65241fb572c",
       "source_files": [
         "supabase/functions/_shared/ai-auth.ts",
         "supabase/functions/_shared/ai-budget.ts",
@@ -2759,6 +2800,7 @@
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
+        "supabase/functions/_shared/ai-provider-egress.ts",
         "supabase/functions/_shared/ai-providers.ts",
         "supabase/functions/_shared/ai-routing.ts",
         "supabase/functions/_shared/ai-usage.ts",
@@ -2767,6 +2809,7 @@
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/request-policy.ts",
         "supabase/functions/_shared/secure-random.ts",
+        "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/voice-agent/index.ts"
       ]
@@ -2863,5 +2906,5 @@
       ]
     }
   ],
-  "manifest_sha256": "241d5eb93a7e348c231dc08521ce58860ff673647b8525c4385afb49a9de5ce0"
+  "manifest_sha256": "9ad4125c488462e536f3532f545d6b3232469ff38362e81e83c2f8ab07a406c7"
 }
