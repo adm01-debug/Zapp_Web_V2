@@ -40,13 +40,13 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 
 | Objeto | Quantidade |
 |---|---|
-| Tabelas (`tables`) | 215 |
+| Tabelas (`tables`) | 216 |
 | Views (`views`) | 13 |
-| Colunas (`columns`) | 2401 |
-| Funções (`functions`) | 403 |
-| Assinaturas de função (`function_signatures`) | 405 |
-| Funções de gatilho (`trigger_functions`) | 103 |
-| Restrições de verificação (`check_constraints`) | 259 |
+| Colunas (`columns`) | 2411 |
+| Funções (`functions`) | 410 |
+| Assinaturas de função (`function_signatures`) | 412 |
+| Funções de gatilho (`trigger_functions`) | 104 |
+| Restrições de verificação (`check_constraints`) | 263 |
 
 As tabelas estão inventariadas uma a uma na seção seguinte. Views, funções, colunas e restrições
 têm o inventário completo no catálogo (`supabase/schema-catalog.json`) e o manifesto com hash de
@@ -97,6 +97,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `channel_routing_rules` | Regras de roteamento por canal para fila, com prioridade e condições | ativo | `src/components/omnichannel/ChannelRoutingRules.tsx`, `src/components/omnichannel/__tests__/ChannelRoutingRules.a11y.test.tsx`, `src/components/omnichannel/__tests__/cadastroSemExecutor.test.tsx` … |
 | `chatbot_executions` | Execuções dos fluxos de chatbot, com nó atual e variáveis | ativo | `src/components/chatbot/ChatbotExecutionsDashboard.tsx`, `src/components/chatbot/ChatbotHonestNotice.tsx` |
 | `chatbot_flows` | Fluxos de chatbot (gatilho, nós e publicação) | ativo | `src/components/chatbot/ChatbotExecutionsDashboard.tsx`, `src/components/chatbot/ChatbotHonestNotice.tsx`, `src/components/settings/ChatbotL1Config.tsx` … |
+| `city_whitelist` | Cidades liberadas para operação, com quem autorizou e quando | ativo | `src/hooks/security/useCityWhitelist.ts`, `supabase/functions/_shared/request-policy.ts`, `scripts/db-audit/city-whitelist-network-policy.test.sh` |
 | `client_wallet_rules` | Regras da carteira de clientes por agente e conexão | ativo | `src/hooks/business/__tests__/useClientWallet.test.tsx`, `src/hooks/business/useClientWallet.ts` |
 | `connection_alert_preferences` | Preferências de alerta de saúde da conexão por usuário. | ativo | `src/components/alerts/__tests__/EvolutionDisconnectBanner.a11y.test.tsx`, `src/components/alerts/__tests__/EvolutionDisconnectBanner.behavior.test.tsx`, `src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-manutencao.test.tsx` … |
 | `connection_health_logs` | Histórico de saúde das conexões (latência, estado e erro) | ativo | `src/components/diagnostics/ConnectionHealthPanel.tsx`, `src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx`, `src/components/monitoring/MonitoringEventTimeline.tsx` … |
@@ -262,7 +263,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `voip_profile_credentials` | Credenciais de ramal VoIP por usuário (SIP e autenticação) | roadmap | — |
 | `warroom_alerts` | Alertas do war-room (tipo, origem e leitura) | ativo | `src/components/dashboard/__tests__/WarRoomDashboard.estado-a11y.test.tsx`, `src/hooks/__tests__/useWarRoomAlerts.test.tsx`, `src/hooks/business/useWarRoomAlerts.ts` … |
 | `webauthn_challenges` | Desafios WebAuthn pendentes, com validade | ativo | `supabase/functions/webauthn/index.test.ts`, `supabase/functions/webauthn/index.ts` |
-| `webhook_failures` | Falhas de webhook registradas (endpoint, evento e payload truncado) | parcial | `.github/workflows/db-migrate.yml`, `scripts/ci/db-migrate-contratos.unit.mjs`, `scripts/db-audit/check-webhook-failures-acl.sql` … |
+| `webhook_failures` | Falhas de webhook registradas (endpoint, evento e payload truncado) | ativo | `supabase/functions/_shared/webhook-dead-letter.ts`, `supabase/functions/evolution-webhook/index.ts`, `supabase/functions/webhook-replay/index.ts` |
 | `webhook_rate_limits` | Contador de webhooks por instância e tipo de evento, em janela | ativo | `supabase/functions/metrics/index.test.ts`, `supabase/functions/metrics/index.ts` |
 | `whatsapp_connection_queues` | Vínculo entre conexão de WhatsApp e fila de atendimento | ativo | `src/hooks/__tests__/useConnectionQueues.test.tsx`, `src/hooks/inbox/useConnectionQueues.ts`, `scripts/db-audit/dispatch-scheduled-messages.test.sh` … |
 | `whatsapp_connections` | Conexões de WhatsApp (instância, telefone, estado e QR) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/admin/__tests__/CrisisRoom.canais.test.tsx`, `src/components/agents/ConnectionsHeader.tsx` … |
@@ -285,9 +286,11 @@ inventário apura hoje:
 - `link_preview_cache_metrics` e `mfa_sessions` (§8.2, "via de escrita ausente ou acoplamento
   mínimo") também estão como `roadmap`: nenhum arquivo do repositório as cita — o efeito que a
   auditoria descrevia (limpeza por cron, policy esperando o produtor) vive no banco, não aqui.
-- `ai_budget_reservations`, `talkx_alerts`, `talkx_conversions` e
-  `webhook_failures` são `parcial`: só o ferramental (`scripts/db-audit/`, `scripts/qa/`,
-  `.github/workflows/`) as cita. `multiplix_audience_members`, `multiplix_audiences` e
+- `ai_budget_reservations`, `talkx_alerts` e `talkx_conversions` são `parcial`: só o
+  ferramental (`scripts/db-audit/`, `scripts/qa/`, `.github/workflows/`) as cita.
+  `webhook_failures` passou a `ativo` (E35): o ingest de mensagem recebida grava nela
+  (`_shared/webhook-dead-letter.ts`), o roteador responde 503 para pedir reenvio em falha
+  transitória e a Edge `webhook-replay` reprocessa a fila. `multiplix_audience_members`, `multiplix_audiences` e
   `talkx_campaign_segments` saíram dessa lista: viraram `ativo` (consumidoras de produto).
 
 As contagens de 28/08 (124 tabelas) são históricas; o catálogo de hoje tem 210.
