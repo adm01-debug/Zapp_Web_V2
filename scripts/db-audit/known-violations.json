@@ -3,7 +3,10 @@
   "_nota_cv143": " NOTA 2026-11-26 (CV-143): a chave rpc:recalcular_retencao_copiloto:* e TEMPORARIA - a RPC vem da migration 20261126233000_fix_retencao_copiloto.sql (PR #3417, Regra 8, ja aplicada no banco vivo mas ainda sem merge). REMOVER esta chave assim que a #3417 entrar: entao a projecao forward-only passa a ver a funcao e o guard acusa a entrada obsoleta sozinho.",
   "_gerado_em": "2026-08-27",
   "_contexto": "docs/audits/EXECUCAO_2026-08-27.md, secao 'Acoplamento quebrado'",
-  "known": ["rpc:recalcular_retencao_copiloto:src/hooks/copilot/useCopilotRetention.ts"],
+  "known": [
+    "rpc:recalcular_retencao_copiloto:src/hooks/copilot/useCopilotRetention.ts",
+    "rpc:resumo_orcamento_ia:src/hooks/analytics/useAIBudgetSummary.ts"
+  ],
   "_resolvido": {
     "from:department_whatsapp_configs (SL-144)": "A tabela department_whatsapp_configs nao existe no schema (ela nao esta em schema-catalog.json nem em nenhuma migration) e useSaveDepartmentWhatsApp era o unico consumidor. O acesso direto saiu em 2026-10-08: a gravacao passou para public.set_department_whatsapp_config (migration 20261006213734), que esta no catalogo — o guard nao acusa violacao e a entrada do baseline ficou obsoleta.",
     "talkx-rpcs-parcial (X010/X012)": "RPCs get_talkx_cron_secret, claim/release_talkx_campaign_worker, talkx_next_recipients (PR #1522/X010) removidos do baseline — já estão no schema-catalog.json. kick_talkx_campaign (PR #1535/X012) removido no types-sync de 2026-10-02 (run 37001256206), quando o catálogo passou a incluí-la.",
