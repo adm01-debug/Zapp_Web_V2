@@ -68720,11 +68720,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/integrations/useTalkXMonitorPanel.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261010060000_talkx_monitor_panel.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
