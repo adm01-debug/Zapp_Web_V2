@@ -1,7 +1,9 @@
 # A11Y-04 — Botões só ícone sem nome
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `SentimentAlertsDashboard.tsx:28` ganhou `aria-label="Atualizar dados"`.
+
 - **Anexo**: 02 · **Seção**: 3.8 Resíduos/débitos do Dashboard e auditoria A11Y
 
 ## Descrição e origem

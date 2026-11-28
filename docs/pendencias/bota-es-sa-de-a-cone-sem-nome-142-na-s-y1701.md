@@ -1,7 +1,9 @@
 # Y17-01 — Botões só de ícone sem nome (142 nós)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: Ja estava pronto: `QueueCard.tsx:88`, `WarRoomAlertRow.tsx:34` e o restante com aria-label.
+
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
 ## Descrição e origem
