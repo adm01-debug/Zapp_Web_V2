@@ -84,6 +84,7 @@ import { toast } from 'sonner';
 import TalkXView from '@/components/talkx/TalkXView';
 import { TalkXWizardReview } from '@/components/talkx/TalkXWizardDelivery';
 import { replaceTalkXWizardRoute } from '@/components/talkx/talkxWizardRoute';
+import { parseTalkXRoute } from '@/components/talkx/talkxRoute';
 import type { WizardState } from '@/components/talkx/TalkXCampaignWizard';
 
 const draft = {
@@ -314,9 +315,10 @@ describe('TalkXView tab deep links (X007)', () => {
     window.history.replaceState(null, '', '/?view=talkx&campaign=draft_1&screen=monitor');
     render(<TalkXView />);
 
-    const back = await screen.findByRole('button', { name: /Voltar à campanhas/ });
-    expect(back).toHaveClass('h-9');
-    expect(back).toHaveClass('hover:bg-muted/50');
+    // X145: o Monitor virou aba do módulo; a volta para a lista é a ativação da aba
+    // "Visão geral" (o cabeçalho do monitor perdeu o botão "Voltar" próprio).
+    const back = await screen.findByRole('tab', { name: /Visão geral/ });
+    expect(back.className).toContain('talkx-glow-ring');
   });
 
   // X053 — a trilha do cabeçalho é preenchida pela ROTA: mesma aba na URL, mesma
@@ -778,5 +780,41 @@ describe('TalkXView ?campaign= roteia pela situação (TL-152)', () => {
     const params = new URLSearchParams(window.location.search);
     expect(params.get('campaign')).toBe('cmp_paused');
     expect(params.get('screen')).toBe('paused');
+  });
+});
+
+describe('TalkXView — Monitor como aba (X145)', () => {
+  // ?campaign= só resolve a tela com a campanha na lista (primeira pintura).
+  const enviando = { ...draft, id: 'cmp_sending', name: 'Em andamento', status: 'sending', total_recipients: 10 };
+  beforeEach(() => {
+    f.campaigns = [enviando];
+    f.isLoading = false;
+    f.isError = false;
+  });
+
+  afterEach(() => vi.clearAllMocks());
+
+  it('abre o Monitor pela aba com a campanha do endereco', async () => {
+    // & na string quebra o seletor do findByText deste arquivo: a URL vai montada.
+    window.history.replaceState(null, '', ['/?view=talkx', 'tab=monitor', 'campaign=cmp_sending'].join('&'));
+    render(<TalkXView />);
+
+    expect(await screen.findByRole('region', { name: 'Cabeçalho do monitor' })).toBeInTheDocument();
+    expect(screen.queryByTestId('running')).toBeNull();
+  });
+
+  it('o link antigo ?campaign=&screen=monitor continua abrindo o Monitor', async () => {
+    window.history.replaceState(null, '', '/?view=talkx&campaign=cmp_sending&screen=monitor');
+    render(<TalkXView />);
+
+    expect(await screen.findByTestId('monitor')).toBeInTheDocument();
+  });
+
+  it('recarregar ?tab=monitor sem campanha mostra o vazio do Monitor dentro do módulo', async () => {
+    window.history.replaceState(null, '', '/?view=talkx&tab=monitor');
+    render(<TalkXView />);
+
+    expect(await screen.findByText('Nenhuma campanha em andamento')).toBeInTheDocument();
+    expect(screen.queryByTestId('monitor')).toBeNull();
   });
 });
