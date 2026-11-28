@@ -1,8 +1,10 @@
 # F17 — Ritmo e teto por conexão
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
+
+- **Evidência (28/11/2026)**: o "falta" da auditoria (contar `multiplix_delivery_items`) foi fechado — `20261009031223_talkx_multiplix_consumo_compartilhado.sql:58,72` e `20261006211601_mx04_cota_conexao_itens_e_legado.sql:122,233,261` contam `sent_at` dos itens e o legado sem dupla contagem.
 
 ## Descrição e origem
 
