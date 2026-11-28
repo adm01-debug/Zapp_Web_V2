@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 93,
+ "total": 94,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -33,6 +33,7 @@
   "supabase/functions/_shared/__tests__/ai-context-atomic-persist.test.ts",
   "supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts",
   "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
+  "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
   "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
   "supabase/functions/_shared/__tests__/ai-response-contracts.test.ts",
   "supabase/functions/_shared/__tests__/ai-vocabulary.test.ts",
@@ -89,6 +90,7 @@
   "supabase/functions/_shared/__tests__/postgrest-filters.test.ts",
   "supabase/functions/_shared/__tests__/r2-api-016-webhook-status-envelope.test.ts",
   "supabase/functions/_shared/__tests__/rate-limit-log.test.ts",
+  "supabase/functions/_shared/__tests__/request-policy-city.test.ts",
   "supabase/functions/_shared/__tests__/request-policy.test.ts",
   "supabase/functions/_shared/__tests__/require-auth-profile-active.test.ts",
   "supabase/functions/_shared/__tests__/secure-egress.test.ts",
@@ -107,6 +109,7 @@
   "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts",
   "supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts",
   "supabase/functions/_shared/__tests__/webhook-auth-shadow.test.ts",
+  "supabase/functions/_shared/__tests__/webhook-dead-letter.test.ts",
   "supabase/functions/_shared/__tests__/webhook-edit-reaction-connection-scope.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature.test.ts",
@@ -126,6 +129,7 @@
   "supabase/functions/_shared/ai-jobs.ts",
   "supabase/functions/_shared/ai-json.ts",
   "supabase/functions/_shared/ai-kb-ingest.ts",
+  "supabase/functions/_shared/ai-provider-egress.ts",
   "supabase/functions/_shared/ai-providers.test.ts",
   "supabase/functions/_shared/ai-providers.ts",
   "supabase/functions/_shared/ai-response-contracts.ts",
@@ -139,6 +143,7 @@
   "supabase/functions/_shared/assistant-gateway.ts",
   "supabase/functions/_shared/assistant-playbook.test.ts",
   "supabase/functions/_shared/assistant-playbook.ts",
+  "supabase/functions/_shared/connection-audit.ts",
   "supabase/functions/_shared/contract-kit.ts",
   "supabase/functions/_shared/contracts.ts",
   "supabase/functions/_shared/copilot-tick.ts",
@@ -216,6 +221,7 @@
   "supabase/functions/_shared/validation.logger.test.ts",
   "supabase/functions/_shared/validation.ts",
   "supabase/functions/_shared/voice-copilot-authz.ts",
+  "supabase/functions/_shared/webhook-dead-letter.ts",
   "supabase/functions/_shared/webhook-signature.ts"
  ],
  "edges": [
@@ -685,7 +691,7 @@
    "nome": "ai-proxy",
    "entrada": "supabase/functions/ai-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 953,
+   "linhas": 986,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -700,7 +706,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-capabilities.ts",
+    "ai-feature-flags.ts",
     "ai-guards.ts",
+    "ai-provider-egress.ts",
     "ai-providers.ts",
     "ai-routing.ts",
     "ai-usage.ts",
@@ -1739,7 +1747,7 @@
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
-   "linhas": 1610,
+   "linhas": 1749,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1773,6 +1781,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "connection-audit.ts",
     "cron-secret-auth.ts",
     "evolution-api-proxy.ts",
     "evolution-control-authz.ts",
@@ -1829,7 +1838,7 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 337,
+   "linhas": 358,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -2565,7 +2574,7 @@
    "nome": "promogifts-catalog",
    "entrada": "supabase/functions/promogifts-catalog/index.ts",
    "arquivos": 1,
-   "linhas": 574,
+   "linhas": 610,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3360,6 +3369,43 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 4
+  },
+  {
+   "nome": "webhook-replay",
+   "entrada": "supabase/functions/webhook-replay/index.ts",
+   "arquivos": 1,
+   "linhas": 176,
+   "verify_jwt": true,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [
+    "webhook_failures"
+   ],
+   "rpcs": [
+    "ingest_inbound_message",
+    "is_admin_or_supervisor"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "evolution-control-authz.ts",
+    "validation.ts",
+    "webhook-dead-letter.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/deadLetter.service.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "whatsapp-webhook",

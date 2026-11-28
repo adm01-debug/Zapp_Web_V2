@@ -4,32 +4,32 @@
  "onde_ficam": {
   "telas": [
    "src/components (54)",
-   "src/pages (18)"
+   "src/pages (22)"
   ],
   "componentes": [
-   "src/components (900)",
-   "src/pages (26)",
+   "src/components (919)",
+   "src/pages (31)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (430)",
-   "src/components (74)",
+   "src/hooks (452)",
+   "src/components (75)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (156)",
-   "src/services (20)",
+   "src/lib (157)",
+   "src/services (21)",
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2096)",
-   "outro (259)",
-   "co-localizado (*.test) (202)"
+   "co-localizado (__tests__) (2144)",
+   "outro (261)",
+   "co-localizado (*.test) (204)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (304)",
+   "scripts/db-audit (309)",
    "scripts/ci (43)",
    "scripts/e2e-isolated (41)"
   ],
@@ -40,15 +40,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (90%)",
+  "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (96%)",
-  "tabelas": "snake_case (91%)"
+  "tabelas": "snake_case (92%)"
  },
- "barrels_index": 72,
+ "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (935)"
+  ".tsx (959)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore: aposenta acervo de resgate 261118 lote3 ja triado (1.029 arquivos, zero perdas) (#3371)",
-   "feat(automacao): recupera harness local da PR #2926 sobre o main atual (#3366)",
-   "feat(ci): restaura a fila de merge serial (auto-update-pr-branch) (#3368)",
-   "feat(manutencao): porta o harness de manutencao completo da PR #2926 (#3370)",
-   "fix(ci): exige Replay local das migrations na main (#3367)"
+   "test: recupera guardas TalkX X051 e inventario de repo (#3432)",
+   "fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)",
+   "feat(journey): recupera o hook da timeline do historico (J08) (#3429)",
+   "chore(audit): reauditoria GitHub Actions 2026-11-26 (#3403)",
+   "feat(talkx): tela para arquivar, duplicar, excluir e testar template (#3426)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
