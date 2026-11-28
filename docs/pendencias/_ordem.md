@@ -432,7 +432,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 426. [CT-086](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · PARCIAL
 427. [CT-087](<lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md>) — Lixeira 30 dias + telas de lixeira/higiene de legados · **P2** · PARCIAL
 428. [SB-92](<deploy-smoke-da-edge-sb92.md>) — Deploy/smoke da edge · **P2** · PARCIAL
-429. [S084](<journeystatshero-s084.md>) — JourneyStatsHero · **P2** · PARCIAL
+429. [S084](<journeystatshero-s084.md>) — JourneyStatsHero · **P2** · CONCLUÍDO
 430. [EN-025](<lista-sa-por-pa-gina-no-servidor-en025.md>) — Lista só por página no servidor · **P2** · PARCIAL
 431. [OTH-005](<lista-sa-por-pa-gina-no-servidor-oth005.md>) — Lista só por página no servidor · **P2** · PARCIAL
 432. [ES-04](<matriz-de-permissa-es-com-atendente-real-es04.md>) — Matriz de permissões com atendente real · **P2** · PARCIAL
@@ -492,7 +492,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 486. [E-04](<slo-sli-e-alertas-aciona-veis-e04.md>) — SLO/SLI e alertas acionáveis · **P2** · PARCIAL
 487. [C-01](<team-chat-sair-renomear-grupo-e-transferir-depar-c01.md>) — Team Chat: sair/renomear grupo e transferir departamento · **P2** · PARCIAL
 488. [C-03](<convite-de-departamento-aceite-c03.md>) — Convite de departamento (aceite) · **P2** · PARCIAL
-489. [C-07](<hista-rico-journey-ligaa-a-es-e-e-mails-c07.md>) — Histórico (Journey): ligações e e-mails · **P2** · PARCIAL
+489. [C-07](<hista-rico-journey-ligaa-a-es-e-e-mails-c07.md>) — Histórico (Journey): ligações e e-mails · **P2** · CONCLUÍDO
 490. [C-11](<talk-x-pea-as-prontas-na-o-ligadas-c11.md>) — Talk X: peças prontas não ligadas · **P2** · PARCIAL
 491. [C-12](<multiplix-vozes-retornos-e-fila-de-falhas-c12.md>) — Multiplix: vozes, retornos e fila de falhas · **P2** · PARCIAL
 492. [X002](<placar-automa-tico-do-v4-x002.md>) — Placar automático do V4 · **P2** · DIVERGENTE
