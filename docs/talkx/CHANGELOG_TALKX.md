@@ -43,7 +43,8 @@
 - ⚠️ **Ação manual pendente**: revogar `ghp_RO0W…` em GitHub → Settings → Personal access tokens; gerar novo fine-grained e atualizar worker `github-mcp-server`
 
 ### E09 — Testes: useTalkXMonitor (6 novos, 37/37 verde)
-- `src/hooks/integrations/__tests__/useTalkXMonitor.test.ts`
+- `src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts (arquivo do E09, substituido no X144)
+- _Substituido no X144 pelos testes de `useTalkXRecipientsPage` e `useTalkXMonitorPanel` (a leitura por minuto passou a vir da RPC do painel)._
 - Testa: empty, null sent_at, agrupamento por minuto, janela 60 min, label HH:mm, determinismo
 
 ### E10 — Rebuild do grafo + documentação
