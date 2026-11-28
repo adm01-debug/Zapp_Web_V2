@@ -10,7 +10,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 4. [E16](<proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md>) — Proxy evolution-api resolve o token pela instância · **P0** · NAO_INICIADO
 5. [E23](<qr-connect-status-logout-e-restart-com-o-token-c-e23.md>) — QR, connect, status, logout e restart com o token certo · **P0** · NAO_INICIADO · depende: E16
 6. [SL-006](<e2e-logado-na-main-sl006.md>) — E2E logado na main · **P0** · NAO_INICIADO
-7. [LGPD-1](<purge-anonimizaa-a-o-por-prazo-lgpd1.md>) — Purge/anonimização por prazo · **P0** · NAO_INICIADO
+7. [LGPD-1](<purge-anonimizaa-a-o-por-prazo-lgpd1.md>) — Purge/anonimização por prazo · **P0** · ✅ JÁ PRONTO
 8. [X018](<limites-por-minuto-dia-conexa-o-x018.md>) — Limites por minuto/dia/conexão · **P0** · PARCIAL
 9. [X019](<envio-pela-conexa-o-escolhida-com-ritmo-x019.md>) — Envio pela conexão escolhida com ritmo · **P0** · PARCIAL · depende: X018
 10. [L-01](<envio-de-mensagem-agendada-l01.md>) — Envio de mensagem agendada · **P0** · PARCIAL
