@@ -17,13 +17,13 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXAnalytics.tsx` | `330` | `328`, `413` | `325` | — | — | — |
 | `src/components/talkx/TalkXAudienceFilters.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `166` | `163` | `159` | — | — | — |
-| `src/components/talkx/TalkXCampaignRunning.tsx` | — | `180`, `481`, `594`, `891` | `174`, `327`, `477`, `588`, `887` | — | — | — |
+| `src/components/talkx/TalkXCampaignRunning.tsx` | — | `181`, `482`, `595`, `879` | `175`, `328`, `478`, `589`, `875` | — | — | — |
 | `src/components/talkx/TalkXCampaignScheduled.tsx` | `121` | `118` | `114` | — | — | — |
 | `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `434` | — |
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXLiveMonitor.tsx` | `251`, `367` | `249`, `317`, `365`, `398` | `245`, `313`, `361`, `394` | — | — | — |
+| `src/components/talkx/TalkXLiveMonitor.tsx` | `224`, `340` | `222`, `290`, `338`, `371` | `218`, `286`, `334`, `367` | — | — | — |
 | `src/components/talkx/TalkXMediaDropzone.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessageEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessagePreview.tsx` | — | — | — | — | — | — |

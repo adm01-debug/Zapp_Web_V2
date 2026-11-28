@@ -86,6 +86,7 @@ export interface UseTalkXMonitorPanelOptions {
 export interface UseTalkXMonitorPanelResult {
   panel: TalkXMonitorPanelPayload | undefined;
   isLoading: boolean;
+  isFetching: boolean;
   isError: boolean;
   error: Error | null;
   refetch: () => void;
@@ -133,6 +134,7 @@ export function useTalkXMonitorPanel(
   return {
     panel: query.data,
     isLoading: query.isLoading,
+    isFetching: query.isFetching,
     isError: query.isError,
     error: (query.error as Error | null) ?? null,
     refetch: () => void query.refetch(),

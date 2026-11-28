@@ -22,7 +22,8 @@ import { TalkXLiveKpiRow } from './tracking/TalkXLiveKpiRow';
 import { fromTable } from '@/lib/supabaseHelpers';
 import { supabase } from '@/lib/supabaseHelpers';
 import { talkXMessageSnapshotDisplay } from './talkxMessageSnapshot';
-import { recentMinuteSeries, averageRatePerMinute, estimateMinutesToFinish, type MinuteBucket } from './talkxRunningHistory';
+import { panelSeriesToMinutes, averageRatePerMinute, estimateMinutesToFinish, type MinuteBucket } from './talkxRunningHistory';
+import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
 import { TalkXCampaignActionsCard } from './tracking/TalkXCampaignActionsCard';
 import { TalkXLimitsDialog } from './tracking/TalkXLimitsDialog';
 import { TalkXRecipientsTable } from './tracking/TalkXRecipientsTable';
@@ -745,34 +746,21 @@ export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId 
     }
   }, [campaign, sending, selectedId, closeLifecycle]);
 
-  // Histórico de envios para gráfico AreaChart (últimos 20 pontos por minuto)
-  const { data: sentHistory, isLoading: historyLoading, isFetching: historyFetching, isError: historyIsError, error: historyError, refetch: refetchHistory } = useQuery({
-    queryKey: ['talkx-running-history', selectedId],
-    queryFn: async (): Promise<{ buckets: MinuteBucket[]; replyGrowthPct: number | null }> => {
-      if (!selectedId) return { buckets: [], replyGrowthPct: null };
-      // Ordem decrescente: o teto de 2000 guarda os envios MAIS RECENTES. Com ordem
-      // crescente, o envio 2001+ ficava de fora e a série congelava no passado.
-      const { data, error } = await fromTable('talkx_recipients')
-        .select('sent_at, delivered_at, replied_at')
-        .eq('campaign_id', selectedId)
-        .not('sent_at', 'is', null)
-        .order('sent_at', { ascending: false })
-        .limit(2000);
-      // X047: sem isto a falha virava "sem envios" (o `if (!data?.length)` curto engolia o erro).
-      if (error) throw error;
-      if (!data?.length) return { buckets: [], replyGrowthPct: null };
-      const rows = data as { sent_at: string; delivered_at: string | null; replied_at: string | null }[];
-      // Buckets de minuto consecutivos (zeros incluídos), terminando no minuto atual.
-      const buckets = recentMinuteSeries(rows, { minutes: 20 });
-      // Pico de Respostas: heurística explícita sobre as respostas do período —
-      // últimos 10 min vs. os 10 min anteriores (ver replyGrowthPct).
-      const replyTimes = rows.map((r) => r.replied_at).filter((t): t is string => !!t);
-      return { buckets, replyGrowthPct: replyGrowthPct(replyTimes, Date.now()) };
-    },
-    enabled: !!selectedId,
+  // Histórico de envios para o gráfico (últimos 20 pontos por minuto).
+  // X144: a série vem do painel do servidor (`talkx_monitor_panel.series`, zeros
+  // incluídos e escopado à campanha) em vez de 2.000 linhas somadas no navegador.
+  const { panel: runningPanel, isLoading: historyLoading, isFetching: historyFetching, isError: historyIsError, error: historyError, refetch: refetchHistory } = useTalkXMonitorPanel(selectedId, {
+    windowMinutes: 20,
     refetchInterval: 30_000,
-    staleTime: 20_000,
   });
+  // Pico de Respostas: últimos 10 min × 10 min anteriores, os dois contados no banco.
+  const sentHistory = useMemo<{ buckets: MinuteBucket[]; replyGrowthPct: number | null }>(() => {
+    const peak = runningPanel?.reply_peak;
+    const grow = peak && peak.previous_10_min > 0
+      ? Math.round(((peak.last_10_min - peak.previous_10_min) / peak.previous_10_min) * 100)
+      : null;
+    return { buckets: panelSeriesToMinutes(runningPanel?.series), replyGrowthPct: grow };
+  }, [runningPanel]);
 
   // Nome dos segmentos para a coluna "Segmento" (Destinatários/Logs). talkx_recipients.segment_id
   // não tem FK no banco, então não dá para embutir no select — busca-se o mapa id->nome aqui.
