@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1153,
+ "migrations": 1169,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -144,6 +144,8 @@
   "ai_is_canonical_priority",
   "ai_is_canonical_sentiment",
   "ai_is_canonical_urgency",
+  "ai_provider_endpoint_is_safe",
+  "ai_provider_secret_name_is_safe",
   "ai_rate_limit_hit",
   "ai_rate_limit_purge",
   "ai_sentiment_summary",
@@ -154,6 +156,7 @@
   "apply_client_wallet",
   "apply_pg_cron_escalonamento",
   "apply_zapp_cron_secrets_l5",
+  "archive_talkx_template",
   "assume_conversation",
   "attribute_multiplix_item_reply",
   "attribute_talkx_reply",
@@ -232,11 +235,13 @@
   "delete_contacts",
   "delete_department",
   "delete_talkx_campaign",
+  "delete_talkx_template",
   "delivery_stats",
   "department_audit_logs_fill_profile_name",
   "departments_overview",
   "dispatch_scheduled_messages",
   "duplicate_talkx_campaign",
+  "duplicate_talkx_template",
   "edit_message",
   "effective_role",
   "encrypt_gmail_token",
@@ -319,6 +324,7 @@
   "guard_message_provenance_fields",
   "guard_multiplix_event_immutable",
   "guard_talkx_campaign_recurrence_series",
+  "guard_talkx_template_delete",
   "guard_talkx_template_update",
   "guard_talkx_template_version_immutable",
   "handle_conversation_closure_gamification",
@@ -392,6 +398,7 @@
   "my_active_sessions",
   "my_calls_kpi",
   "my_network_status",
+  "normalize_city_name",
   "normalize_contact_phone",
   "notify_due_reminders",
   "notify_due_tasks",
@@ -425,6 +432,7 @@
   "reap_ai_jobs",
   "reassign_absent_agents",
   "reassign_overloaded_agents",
+  "recalcular_retencao_copiloto",
   "record_away_message",
   "record_failed_login",
   "record_multiplix_item_delivered",
@@ -447,6 +455,7 @@
   "release_multiplix_recipient_claim",
   "release_talkx_campaign_worker",
   "release_talkx_recipient_claim",
+  "remind_me_about_message",
   "remove_contact_tag",
   "remove_team_member",
   "remove_wa_label_from_all_contacts",
@@ -472,6 +481,7 @@
   "resolve_talkx_outcome_unknown",
   "resolve_unconfirmed_message",
   "resume_instance",
+  "resumo_orcamento_ia",
   "retry_talkx_recipient",
   "retry_talkx_recipients",
   "return_conversation_to_queue",
@@ -552,6 +562,7 @@
   "talkx_campaign_window_open",
   "talkx_compile_segment_rules",
   "talkx_connection_send_budget",
+  "talkx_connection_send_budget_internal",
   "talkx_delete_link",
   "talkx_engine_alerts",
   "talkx_engine_cron_runs",
@@ -631,6 +642,7 @@
   "validate_talkx_template_input",
   "warroom_agent_today",
   "warroom_queue_stats",
+  "webhook_dead_letter_fila",
   "whisper_messages_somente_is_read",
   "whisper_messages_valida_audio_path"
  ],
@@ -1593,6 +1605,13 @@
    "evento": "insert or update or delete",
    "tabela": "talkx_template_versions",
    "funcao": "guard_talkx_template_version_immutable"
+  },
+  {
+   "nome": "trg_guard_talkx_template_delete",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "talkx_templates",
+   "funcao": "guard_talkx_template_delete"
   },
   {
    "nome": "trg_guard_talkx_template_update",
@@ -3882,11 +3901,11 @@
      "key"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "assistant_profiles": {
    "colunas": {
@@ -4335,6 +4354,7 @@
    },
    "usada_no_front": 7,
    "usada_em_edges": [
+    "_shared",
     "approve-password-reset",
     "connection-health-check",
     "create-user",
@@ -5356,7 +5376,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "get-call-recording",
     "sync-call-records"
@@ -6827,6 +6847,83 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "city_whitelist": {
+   "colunas": {
+    "city_key": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "city_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins can manage city whitelist",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "created_by->auth"
+   ],
+   "criada_em": "20261126010508_city_whitelist_network_policy.sql",
+   "colunas_types": {
+    "city_key": "string | null",
+    "city_name": "string",
+    "created_at": "string",
+    "created_by": "string | null",
+    "id": "string",
+    "is_active": "boolean"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "client_wallet_rules": {
    "colunas": {
     "agent_id": {
@@ -7778,7 +7875,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "_shared",
     "ai-suggest-reply",
@@ -7907,11 +8004,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "contacts": {
    "colunas": {
@@ -8429,7 +8526,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 59,
+   "usada_no_front": 61,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -9064,7 +9161,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "_shared"
    ],
@@ -9350,7 +9447,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "send-scheduled-report"
    ],
@@ -9531,6 +9628,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "message_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "messages"
+    },
     "migrated_from_reminder_id": {
      "tipo": "uuid",
      "nn": false,
@@ -9669,6 +9773,11 @@
      "unico": false
     },
     {
+     "nome": "idx_tasks_owner_message",
+     "colunas": "created_by, message_id",
+     "unico": false
+    },
+    {
      "nome": "idx_tasks_owner_remind_pending",
      "colunas": "created_by, remind_at",
      "unico": false
@@ -9698,6 +9807,7 @@
     "assigned_to->profiles",
     "contact_id->contacts",
     "created_by->profiles",
+    "message_id->messages",
     "migrated_from_reminder_id->reminders"
    ],
    "criada_em": "20260409014536_3a836b4b-1e37-411c-b8af-45d918304272.sql",
@@ -9711,6 +9821,7 @@
     "description": "string | null",
     "due_date": "string | null",
     "id": "string",
+    "message_id": "string | null",
     "migrated_from_reminder_id": "string | null",
     "notified_at": "string | null",
     "position": "number",
@@ -9727,7 +9838,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "assistant-gateway",
     "copilot-live",
@@ -10548,6 +10659,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "admin_supervisor_retention",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "own_retention",
      "comando": "select",
@@ -12007,7 +12124,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -12990,7 +13107,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "_shared",
     "crm-integration",
@@ -14019,6 +14136,13 @@
   },
   "geo_blocking_settings": {
    "colunas": {
+    "city_whitelist_enabled": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -14088,6 +14212,7 @@
    ],
    "criada_em": "20251231131019_8cdee99f-d19b-4efc-bdd1-7bb592007792.sql",
    "colunas_types": {
+    "city_whitelist_enabled": "boolean",
     "created_at": "string",
     "id": "string",
     "mode": "string",
@@ -14098,7 +14223,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "update_geo_blocking_settings_updated_at"
@@ -15545,11 +15670,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "message_pins": {
    "colunas": {
@@ -15622,13 +15747,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "message_pins_force_contact_id"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "message_reactions": {
    "colunas": {
@@ -15862,11 +15987,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "message_templates": {
    "colunas": {
@@ -20344,7 +20469,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 59,
+   "usada_no_front": 60,
    "usada_em_edges": [
     "_shared",
     "actions",
@@ -21967,7 +22092,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "assistant-gateway"
    ],
@@ -23417,11 +23542,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sla_alert_preferences": {
    "colunas": {
@@ -23514,13 +23639,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "sla_alert_preferences_set_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sla_configurations": {
    "colunas": {
@@ -26182,11 +26307,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "talkx_ddd_regions": {
    "colunas": {
@@ -27177,7 +27302,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "_shared",
     "talkx-link",
@@ -28525,6 +28650,7 @@
     "talkx-send"
    ],
    "triggers": [
+    "trg_guard_talkx_template_delete",
     "trg_guard_talkx_template_update",
     "trg_validate_talkx_template_input",
     "update_talkx_templates_updated_at"
@@ -31039,6 +31165,13 @@
      "default": null,
      "ref": null
     },
+    "external_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -31061,6 +31194,13 @@
      "ref": null
     },
     "payload_truncated": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "replay_payload": {
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
@@ -31105,6 +31245,11 @@
      "unico": false
     },
     {
+     "nome": "webhook_failures_replay_pendente_idx",
+     "colunas": "endpoint, error_at",
+     "unico": false
+    },
+    {
      "nome": "webhook_failures_resolved_idx",
      "colunas": "resolved, error_at DESC",
      "unico": false
@@ -31117,10 +31262,12 @@
     "error_at": "string",
     "error_message": "string",
     "event_type": "string | null",
+    "external_id": "string | null",
     "id": "string",
     "instance": "string | null",
     "payload_sha256": "string | null",
     "payload_truncated": "Json | null",
+    "replay_payload": "Json | null",
     "resolved": "boolean",
     "resolved_at": "string | null",
     "retry_count": "number"
@@ -31130,10 +31277,13 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared",
+    "webhook-replay"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "webhook_rate_limits": {
    "colunas": {
@@ -32278,6 +32428,11 @@
    "usada_em": 1
   },
   {
+   "nome": "archive_talkx_template",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "attribute_multiplix_item_reply",
    "definida": true,
    "usada_em": 1
@@ -32413,6 +32568,11 @@
    "usada_em": 1
   },
   {
+   "nome": "count_multiplix_dead_letters",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "count_searchbox_sessions_this_month",
    "definida": true,
    "usada_em": 1
@@ -32458,7 +32618,17 @@
    "usada_em": 1
   },
   {
+   "nome": "delete_talkx_template",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "delivery_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "duplicate_talkx_template",
    "definida": true,
    "usada_em": 1
   },
@@ -32588,6 +32758,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_my_protection_policy",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_own_gmail_accounts",
    "definida": true,
    "usada_em": 2
@@ -32655,7 +32830,7 @@
   {
    "nome": "ingest_inbound_message",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 3
   },
   {
    "nome": "is_account_locked",
@@ -32670,7 +32845,7 @@
   {
    "nome": "is_admin_or_supervisor",
    "definida": true,
-   "usada_em": 25
+   "usada_em": 26
   },
   {
    "nome": "is_contact_visible_to_user",
@@ -32699,6 +32874,11 @@
   },
   {
    "nome": "list_multiplix_claimable_items",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "list_multiplix_dead_letters",
    "definida": true,
    "usada_em": 1
   },
@@ -32843,6 +33023,11 @@
    "usada_em": 1
   },
   {
+   "nome": "pin_message",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "purge_gmail_account_data",
    "definida": true,
    "usada_em": 1
@@ -32893,6 +33078,11 @@
    "usada_em": 1
   },
   {
+   "nome": "record_sla_alert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "record_talkx_conversion",
    "definida": true,
    "usada_em": 1
@@ -32933,6 +33123,11 @@
    "usada_em": 1
   },
   {
+   "nome": "remind_me_about_message",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "remove_wa_label_from_all_contacts",
    "definida": true,
    "usada_em": 1
@@ -32963,6 +33158,11 @@
    "usada_em": 1
   },
   {
+   "nome": "report_message",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "reschedule_multiplix_item",
    "definida": true,
    "usada_em": 1
@@ -32974,6 +33174,11 @@
   },
   {
    "nome": "resolve_network_policy",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "resolve_sla_alert",
    "definida": true,
    "usada_em": 1
   },
@@ -33125,7 +33330,7 @@
   {
    "nome": "talkx_campaign_recipients_page",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "talkx_campaign_report",
@@ -33173,6 +33378,11 @@
    "usada_em": 1
   },
   {
+   "nome": "talkx_monitor_panel",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "talkx_next_recipients",
    "definida": true,
    "usada_em": 1
@@ -33199,6 +33409,11 @@
   },
   {
    "nome": "talkx_upsert_link",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "toggle_message_favorite",
    "definida": true,
    "usada_em": 1
   },
@@ -33231,6 +33446,11 @@
    "nome": "transition_talkx_campaign",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "unpin_message",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "update_own_profile",
