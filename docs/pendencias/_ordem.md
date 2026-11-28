@@ -291,7 +291,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 285. [X040](<rfm-calculado-localmente-x040.md>) — RFM calculado localmente · **P2** · PARCIAL · depende: X037, X039
 286. [X048](<estados-whatsapp-desconectado-crm-indispona-vel--x048.md>) — Estados WhatsApp desconectado / CRM indisponível / sem permissão · **P2** · PARCIAL
 287. [X051](<fluxo-a-nico-pausar-retomar-cancelar-nas-5-telas-x051.md>) — Fluxo único pausar/retomar/cancelar nas 5 telas · **P2** · PARCIAL
-288. [X052](<aba-e-campanha-na-url-x052.md>) — Aba e campanha na URL · **P2** · PARCIAL
+288. [X052](<aba-e-campanha-na-url-x052.md>) — Aba e campanha na URL · **P2** · JÁ PRONTO
 289. [X060](<dias-da-semana-e-na-o-perturbe-x060.md>) — Dias da semana e "não perturbe" · **P2** · PARCIAL · depende: X018
 290. [X065](<a-b-completo-com-vencedor-x065.md>) — A/B completo com vencedor · **P2** · PARCIAL
 291. [X066](<aprovaa-a-o-interna-de-template-x066.md>) — Aprovação interna de template · **P2** · PARCIAL · depende: X063
@@ -784,7 +784,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 778. [X124](<passo-1-nome-objetivo-com-a-cone-responsa-vel-x124.md>) — Passo 1: nome, objetivo com ícone, responsável · **P3** · PARCIAL
 779. [X128](<editor-a-nico-no-wizard-abas-4096-x128.md>) — Editor único no wizard (abas, 4096) · **P3** · PARCIAL · depende: X087
 780. [X132](<pra-via-em-moldura-de-celular-com-contato-real-x132.md>) — Prévia em moldura de celular com contato real · **P3** · PARCIAL
-781. [X145](<aba-monitor-no-ma-dulo-x145.md>) — Aba "Monitor" no módulo · **P3** · PARCIAL · depende: X143
+781. [X145](<aba-monitor-no-ma-dulo-x145.md>) — Aba "Monitor" no módulo · **P3** · JÁ PRONTO · depende: X143
 782. [X152](<linha-do-tempo-operacional-do-servidor-x152.md>) — Linha do tempo operacional do servidor · **P3** · PARCIAL · depende: X141
 783. [X178](<hook-a-nico-paginaa-a-o-servidor-x178.md>) — Hook único + paginação servidor · **P3** · PARCIAL · depende: X176
 784. [X184](<atividade-recente-x184.md>) — Atividade recente · **P3** · PARCIAL · depende: X071
