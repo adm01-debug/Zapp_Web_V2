@@ -1,8 +1,10 @@
 # E83 — Alerta da suíte logada
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
+
+- **Evidência (28/11/2026)**: a causa era `if: failure()`, que não cobre job encerrado por `timeout-minutes` (a conclusão vira `cancelled`) — era exatamente o caso sem alerta. Corrigido para `(failure() || cancelled()) && steps.checkout.outcome == 'success' && github.ref == 'refs/heads/main'` (PR #3442), com o contrato `scripts/ci/marcador-specs.unit.mjs` atualizado e 9/9 passando.
 
 ## Descrição e origem
 
