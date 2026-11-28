@@ -7997,6 +7997,84 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "city_whitelist",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "city_name",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "normalize_city_name(city_name)",
+        "generated": "s",
+        "identity": null,
+        "is_enum": false,
+        "name": "city_key",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_active",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "client_wallet_rules",
         "type": "uuid"
       },
@@ -10713,6 +10791,19 @@
         "name": "migrated_from_reminder_id",
         "nullable": true,
         "position": 20,
+        "schema": "public",
+        "table": "conversation_tasks",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "message_id",
+        "nullable": true,
+        "position": 21,
         "schema": "public",
         "table": "conversation_tasks",
         "type": "uuid"
@@ -15123,6 +15214,19 @@
         "schema": "public",
         "table": "geo_blocking_settings",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "city_whitelist_enabled",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "geo_blocking_settings",
+        "type": "boolean"
       },
       {
         "comment": null,
@@ -30036,7 +30140,7 @@
         "type": "integer"
       },
       {
-        "comment": null,
+        "comment": "N-127: quando nao nulo, o template esta arquivado e sai da lista ativa (archived_at IS NULL). Nao apaga conteudo, variantes nem historico.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -32636,6 +32740,32 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Id do evento no provedor (key.id). Chave de idempotencia do replay contra ux_messages_dedup.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "external_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "webhook_failures",
+        "type": "text"
+      },
+      {
+        "comment": "Argumentos validados do ingest_inbound_message para reprocessar o evento. Contem telefone, TEXTO (p_content) e URL de midia (p_media_url) — acesso restrito a service_role; anon/authenticated sem privilegio. Ao resolver, a linha e mantida para auditoria (somente resolved/resolved_at mudam); sem purga automatica nesta change.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "replay_payload",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "webhook_failures",
+        "type": "jsonb"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -34898,6 +35028,40 @@
       },
       {
         "columns": [
+          "api_endpoint"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (ai_provider_endpoint_is_safe(api_endpoint))",
+        "name": "ai_providers_api_endpoint_safe",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_providers",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "api_key_secret_name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (ai_provider_secret_name_is_safe(api_key_secret_name))",
+        "name": "ai_providers_api_key_secret_name_safe",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_providers",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "deferrable": false,
@@ -36506,6 +36670,93 @@
       },
       {
         "columns": [
+          "city_key"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (city_key)",
+        "name": "city_whitelist_city_key_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "city_key"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (city_key IS NOT NULL)",
+        "name": "city_whitelist_city_key_not_empty",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "city_name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(city_name) <> ''::text AND char_length(city_name) <= 128)",
+        "name": "city_whitelist_city_name_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "city_whitelist_created_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "city_whitelist_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "city_whitelist",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "agent_id"
         ],
         "deferrable": false,
@@ -37741,6 +37992,25 @@
         ],
         "ref_schema": "public",
         "ref_table": "profiles",
+        "schema": "public",
+        "table": "conversation_tasks",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "message_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (message_id) REFERENCES messages(id) ON DELETE SET NULL",
+        "name": "conversation_tasks_message_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "messages",
         "schema": "public",
         "table": "conversation_tasks",
         "type": "FOREIGN KEY",
@@ -49459,9 +49729,13 @@
             {
               "file": "supabase/migrations/20261011173000_admin_cron_jobs.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -49536,20 +49810,24 @@
             {
               "file": "supabase/migrations/20261011173000_admin_cron_jobs.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Painel admin (Tarefas agendadas): devolve TODOS os jobs do pg_cron com a ultima execucao; `permitido` marca os que admin_toggle_cron_job aceita ligar/desligar (allow-list fixa). SECURITY DEFINER com guarda is_admin(auth.uid()).",
         "config": [
           "search_path=pg_catalog, public, cron"
         ],
         "definition": null,
-        "definition_sha": "9279db223f71e9fc",
+        "definition_sha": "c1f619bc6e1446a1",
         "execute_api_roles": "authenticated",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49558,7 +49836,7 @@
         "leakproof": false,
         "name": "admin_list_cron_jobs",
         "owner": "postgres",
-        "returns": "TABLE(jobname text, schedule text, active boolean, last_status text, last_run_at timestamp with time zone, last_return_message text)",
+        "returns": "TABLE(jobname text, schedule text, active boolean, last_status text, last_run_at timestamp with time zone, last_return_message text, permitido boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -49622,9 +49900,13 @@
             {
               "file": "supabase/migrations/20261011173000_admin_cron_jobs.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -50069,6 +50351,72 @@
         "volatility": "immutable"
       },
       {
+        "args": "endpoint text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261125120000_ai_providers_endpoint_secret_binding.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "e9b6b177c7cbc3cc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ai_provider_endpoint_is_safe",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "secret_name text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261125120000_ai_providers_endpoint_secret_binding.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "3a81bbd98bd5477b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ai_provider_secret_name_is_safe",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_key text, p_window_start timestamp with time zone",
         "callers": {
           "code": [
@@ -50432,6 +50780,45 @@
         "name": "apply_zapp_cron_secrets_l5",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_template_id uuid, p_archived boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/integrations/useTalkXTemplates.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261126213000_talkx_template_duplicate_archive_delete.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ecb548ac938f8934",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "archive_talkx_template",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -52967,8 +53354,13 @@
       {
         "args": "p_dispatch_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/system/useMultiplixDeadLetters.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53152,8 +53544,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/components/admin/CrisisRoom.tsx",
+              "hits": 1
+            },
+            {
+              "file": "src/hooks/business/useCrisisRoomMetrics.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53342,7 +53743,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 59,
+          "code_total_files": 60,
           "cron": [],
           "db": [
             "public.accept_department_invite",
@@ -53358,6 +53759,7 @@
             "public.get_team_messages_page",
             "public.leave_team_group",
             "public.mark_team_conversation_read",
+            "public.remind_me_about_message",
             "public.remove_team_member",
             "public.request_department_access",
             "public.search_team_messages",
@@ -53928,6 +54330,49 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_template_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/integrations/useTalkXTemplates.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261126213000_talkx_template_duplicate_archive_delete.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261126213001_talkx_template_delete_atomic.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "45de2eb433335fd3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delete_talkx_template",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid, p_hours integer",
         "callers": {
           "code": [
@@ -54115,6 +54560,45 @@
         "name": "duplicate_talkx_campaign",
         "owner": "postgres",
         "returns": "talkx_campaigns",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_template_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/integrations/useTalkXTemplates.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261126213000_talkx_template_duplicate_archive_delete.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e543c47f6ea2ef55",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "duplicate_talkx_template",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56289,6 +56773,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/security/useContactProtectionPolicy.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261015225226_ct091_contact_protection_policy.sql",
               "hits": 2
             },
@@ -56297,7 +56785,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56526,9 +57014,10 @@
               "hits": 1
             }
           ],
-          "code_total_files": 72,
+          "code_total_files": 74,
           "cron": [],
           "db": [
+            "public.archive_talkx_template",
             "public.assume_conversation",
             "public.can_delete_contacts",
             "public.can_edit_contact",
@@ -56538,6 +57027,8 @@
             "public.dashboard_kpi",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.delete_talkx_template",
+            "public.duplicate_talkx_template",
             "public.force_conversation_closure_author",
             "public.get_connection_instance",
             "public.get_connection_qr_code",
@@ -57696,6 +58187,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261126213000_talkx_template_duplicate_archive_delete.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.talkx_templates.trg_guard_talkx_template_delete"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "720565c435945105",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_talkx_template_delete",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260909210000_canonicalize_talkx_template_history.sql",
               "hits": 1
             },
@@ -57717,7 +58245,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "4d4eb5ccbeae9cb1",
+        "definition_sha": "411ebcee7512255f",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -57970,6 +58498,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/trustedDomains.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20251215025014_fcc5bc79-55e3-4972-8765-6a7840fdce5a.sql",
               "hits": 1
             },
@@ -57998,7 +58530,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [
@@ -58451,6 +58983,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/webhook-replay/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/whatsapp-webhook/index.ts",
               "hits": 1
             },
@@ -58459,7 +58995,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58720,7 +59256,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 35,
+          "code_total_files": 37,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -58880,11 +59416,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20251215025014_fcc5bc79-55e3-4972-8765-6a7840fdce5a.sql",
-              "hits": 2
+              "file": "supabase/functions/webhook-replay/index.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 411,
+          "code_total_files": 422,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -58894,6 +59430,7 @@
             "public.ai_usage_cost_summary",
             "public.app_bootstrap",
             "public.apply_client_wallet",
+            "public.archive_talkx_template",
             "public.assume_conversation",
             "public.can_delete_contacts",
             "public.can_edit_contact",
@@ -58915,7 +59452,9 @@
             "public.delete_contact",
             "public.delete_contacts",
             "public.delete_talkx_campaign",
+            "public.delete_talkx_template",
             "public.duplicate_talkx_campaign",
+            "public.duplicate_talkx_template",
             "public.enforce_talkx_campaign_mutability",
             "public.enqueue_group_outbound_message",
             "public.enqueue_outbound_message",
@@ -58950,6 +59489,7 @@
             "public.prevent_profile_privilege_escalation",
             "public.reassign_absent_agents",
             "public.reassign_overloaded_agents",
+            "public.recalcular_retencao_copiloto",
             "public.record_sla_alert",
             "public.replace_talkx_draft_recipients",
             "public.require_contact_edit_permission",
@@ -58958,6 +59498,7 @@
             "public.resolve_talkx_outcome_unknown",
             "public.resolve_unconfirmed_message",
             "public.resume_instance",
+            "public.resumo_orcamento_ia",
             "public.retry_talkx_recipients",
             "public.return_conversation_to_queue",
             "public.rpc_queue_goal_metrics",
@@ -59010,7 +59551,8 @@
             "public.update_talkx_campaign_limits",
             "public.update_talkx_template_with_snapshot",
             "public.warroom_agent_today",
-            "public.warroom_queue_stats"
+            "public.warroom_queue_stats",
+            "public.webhook_dead_letter_fila"
           ],
           "triggers": [],
           "views": [
@@ -59162,7 +59704,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 56,
+          "code_total_files": 57,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -59183,6 +59725,7 @@
             "public.prevent_call_contact_redirect",
             "public.prevent_conversation_task_field_forgery",
             "public.record_sla_alert",
+            "public.remind_me_about_message",
             "public.reopen_conversation",
             "public.replace_talkx_draft_recipients",
             "public.report_message",
@@ -59982,8 +60525,13 @@
       {
         "args": "p_limit integer, p_dispatch_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/system/useMultiplixDeadLetters.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61383,6 +61931,43 @@
         "volatility": "stable"
       },
       {
+        "args": "p_city text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261126010508_city_whitelist_network_policy.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.resolve_network_policy"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4361f4fab69532ee",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "normalize_city_name",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -61481,9 +62066,13 @@
             {
               "file": "supabase/migrations/20261011205122_tasks_rearm_on_remind_change.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261126221500_remind_me_about_message.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61889,11 +62478,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/chat/useMessagePins.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011125915_message_favorites_pins_reports.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62655,6 +63248,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_dias integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261127140000_fix_retencao_copiloto.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CV-143 - recalcula a retencao do copiloto RADAR dos ultimos N dias (1 a 90); exclusivo de admin/supervisor.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5a4f2cf47136b83b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "recalcular_retencao_copiloto",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid, p_connection_id uuid",
         "callers": {
           "code": [
@@ -62928,11 +63556,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/sla/useSLANotifications.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63554,6 +64186,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_message_id uuid, p_remind_at timestamp with time zone, p_note text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/chat/useRemindMessage.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261126221500_remind_me_about_message.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "598e81817f449bbe",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "remind_me_about_message",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid, p_tag text",
         "callers": {
           "code": [],
@@ -63922,6 +64593,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/chat/useReportMessage.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011125915_message_favorites_pins_reports.sql",
               "hits": 1
             },
@@ -63930,7 +64605,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64279,7 +64954,7 @@
         "volatility": "stable"
       },
       {
-        "args": "p_ip text, p_country_code text, p_endpoint text, p_default_max_requests integer, p_default_window_seconds integer",
+        "args": "p_ip text, p_country_code text, p_city text, p_endpoint text, p_default_max_requests integer, p_default_window_seconds integer",
         "callers": {
           "code": [
             {
@@ -64297,12 +64972,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "R2-AUTH-022 (27.1): fronteira canônica de decisão de política de rede. Decide IP (whitelist isenta só bloqueio), país (geo_blocking_settings, falha fechada) e rate limit efetivo (rate_limit_configs ativo prevalece; senão, parâmetros do chamador). Chamada por Edge Functions com service_role.",
+        "comment": "R2-AUTH-022 (27.1) + cidade: fronteira canônica de decisão de política de rede. Decide IP (whitelist isenta só bloqueio), país (geo_blocking_settings, falha fechada), cidade (city_whitelist_enabled + city_whitelist, falha fechada, nasce desligado) e rate limit efetivo. Chamada por Edge Functions com service_role.",
         "config": [
-          "search_path=public, pg_temp"
+          "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "80fac9b7e89b9841",
+        "definition_sha": "d3e24bf7e6864bf5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -64361,11 +65036,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/sla/useSlaAlertEvents.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64502,6 +65181,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_dias integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Resumo agregado do ledger de orcamento de IA (reservado/consumido/devolvido) para admin e supervisor.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ee8a174432baab14",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "resumo_orcamento_ia",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_recipient_id uuid",
@@ -64708,27 +65417,33 @@
         "volatility": "stable"
       },
       {
-        "args": "",
+        "args": "p_target_date date",
         "callers": {
           "code": [
             {
               "file": "supabase/migrations/20261115050000_copilot_retention_aggregates.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261127140000_fix_retencao_copiloto.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.recalcular_retencao_copiloto"
+          ],
           "triggers": [],
           "views": []
         },
-        "comment": "CV-143 — computa e armazena métricas do dia anterior; executado pelo cron às 02:00 UTC.",
+        "comment": "CV-143 - agrega a retencao do copiloto RADAR de um dia (padrao: ontem); rodada pelo cron as 02:00 UTC.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d08876b323c8e318",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "6f67ab6e35e5eeec",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -65839,7 +66554,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "338109ed6452301f",
+        "definition_sha": "efd6f1b4c1a33d84",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -67141,8 +67856,13 @@
       {
         "args": "p_campaign_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261127150000_recover_talkx_send_budget_internal.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -67153,7 +67873,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "86153534f280cc24",
+        "definition_sha": "c6537f03837ce647",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67593,13 +68313,19 @@
             {
               "file": "supabase/migrations/20261002551230_talkx_limits_ritmo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261127001500_talkx_campaign_pace_orcamento_interno.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261127150000_recover_talkx_send_budget_internal.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
-          "db": [
-            "public.talkx_campaign_pace"
-          ],
+          "db": [],
           "triggers": [],
           "views": []
         },
@@ -67608,7 +68334,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "910d5fc833be6977",
+        "definition_sha": "cdb46897e63194d0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67616,6 +68342,48 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "talkx_connection_send_budget",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_connection_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261127001500_talkx_campaign_pace_orcamento_interno.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261127150000_recover_talkx_send_budget_internal.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.talkx_campaign_pace",
+            "public.talkx_connection_send_budget"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Orcamento por conexao (minuto/dia) sem checagem de papel; uso interno das RPCs talkx_connection_send_budget e talkx_campaign_pace.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "18da353ba42930f4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_connection_send_budget_internal",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -67989,13 +68757,21 @@
             {
               "file": "supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261127001500_talkx_campaign_pace_orcamento_interno.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261127150000_recover_talkx_send_budget_internal.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.multiplix_connection_daily_usage",
-            "public.talkx_connection_send_budget"
+            "public.talkx_connection_send_budget_internal"
           ],
           "triggers": [],
           "views": []
@@ -68473,8 +69249,13 @@
       {
         "args": "p_segment uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/integrations/useTalkXSegmentTags.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -69340,11 +70121,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/chat/useMessageFavorites.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011125915_message_favorites_pins_reports.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70064,11 +70849,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/chat/useMessagePins.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011125915_message_favorites_pins_reports.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70961,6 +71750,36 @@
         "name": "warroom_queue_stats",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Fila nao resolvida de webhook_failures para admin/supervisor (sem payload/PII). Consumida por DeadLetterReplayPanel.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1323d5579aaa52b0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "webhook_dead_letter_fila",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, external_id text, endpoint text, event_type text, retry_count integer, error_at timestamp with time zone, tem_payload boolean, total bigint)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -73268,6 +74087,34 @@
       },
       {
         "columns": [
+          "city_key"
+        ],
+        "definition": "CREATE UNIQUE INDEX city_whitelist_city_key_key ON public.city_whitelist USING btree (city_key)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "city_whitelist_city_key_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "city_whitelist"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX city_whitelist_pkey ON public.city_whitelist USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "city_whitelist_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "city_whitelist"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX client_wallet_rules_pkey ON public.client_wallet_rules USING btree (id)",
@@ -74570,6 +75417,21 @@
         "method": "btree",
         "name": "idx_tasks_contact",
         "predicate": null,
+        "schema": "public",
+        "table": "conversation_tasks"
+      },
+      {
+        "columns": [
+          "created_by",
+          "message_id"
+        ],
+        "definition": "CREATE INDEX idx_tasks_owner_message ON public.conversation_tasks USING btree (created_by, message_id) WHERE (message_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_tasks_owner_message",
+        "predicate": "(message_id IS NOT NULL)",
         "schema": "public",
         "table": "conversation_tasks"
       },
@@ -82312,6 +83174,21 @@
       },
       {
         "columns": [
+          "endpoint",
+          "error_at"
+        ],
+        "definition": "CREATE INDEX webhook_failures_replay_pendente_idx ON public.webhook_failures USING btree (endpoint, error_at) WHERE ((NOT resolved) AND (replay_payload IS NOT NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "webhook_failures_replay_pendente_idx",
+        "predicate": "((NOT resolved) AND (replay_payload IS NOT NULL))",
+        "schema": "public",
+        "table": "webhook_failures"
+      },
+      {
+        "columns": [
           "resolved",
           "error_at"
         ],
@@ -82798,6 +83675,108 @@
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.voip_profile_credentials",
         "severity": "MÉDIA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.city_whitelist.city_whitelist_created_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['message_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.conversation_tasks.conversation_tasks_message_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.campaign_contacts.Admins can insert campaign contacts",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.campaign_contacts.Admins can view campaign contacts",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.campaigns.Admins can insert campaigns",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.chatbot_flows.Admins can insert chatbot flows",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.city_whitelist.Admins can manage city whitelist",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.copilot_retention_aggregates.admin_supervisor_retention",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.followup_sequences.Admins can view followup sequences",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.followup_steps.Admins can view followup steps",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.meta_capi_events.Admins can view capi events",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.products.Admins can insert products",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.scheduled_reports.Admins can insert scheduled reports",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.scheduled_reports.Admins can view scheduled reports",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.security_alerts.Admins can insert security alerts",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.whatsapp_connections.Admins can delete connections",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.whatsapp_templates.Admins can insert templates",
+        "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
@@ -89802,6 +90781,102 @@
         "statements": 1,
         "statements_sha": "5e3d74b853976a0d",
         "version": "20261124120000"
+      },
+      {
+        "name": "ai_providers_endpoint_secret_binding",
+        "statements": 1,
+        "statements_sha": "eaa93059d855c85c",
+        "version": "20261125120000"
+      },
+      {
+        "name": "ia009_kill_switch_chaves",
+        "statements": 1,
+        "statements_sha": "57d2ce6d6e854520",
+        "version": "20261125130000"
+      },
+      {
+        "name": "webhook_failures_replay",
+        "statements": 1,
+        "statements_sha": "b60bbb08d4ad05c3",
+        "version": "20261126010000"
+      },
+      {
+        "name": "city_whitelist_network_policy",
+        "statements": 1,
+        "statements_sha": "9083335afa6df406",
+        "version": "20261126010508"
+      },
+      {
+        "name": "connections_delete_admin_only",
+        "statements": 1,
+        "statements_sha": "c1f79363df019317",
+        "version": "20261126011000"
+      },
+      {
+        "name": "talkx_template_duplicate_archive_delete",
+        "statements": 1,
+        "statements_sha": "c6a165429c074dc2",
+        "version": "20261126213000"
+      },
+      {
+        "name": "talkx_template_delete_atomic",
+        "statements": 1,
+        "statements_sha": "b92ca75bf2e7c304",
+        "version": "20261126213001"
+      },
+      {
+        "name": "remind_me_about_message",
+        "statements": 1,
+        "statements_sha": "d8df6c72836857be",
+        "version": "20261126221500"
+      },
+      {
+        "name": "paridade_policies_admin_prod",
+        "statements": 25,
+        "statements_sha": "29b1ef073ede4e7b",
+        "version": "20261126234500"
+      },
+      {
+        "name": "talkx_campaign_pace_orcamento_interno",
+        "statements": 11,
+        "statements_sha": "03be1b2fb6ae23d7",
+        "version": "20261127001500"
+      },
+      {
+        "name": "painel_tarefas_visiveis",
+        "statements": 7,
+        "statements_sha": "c82ba8995a10dd53",
+        "version": "20261127130000"
+      },
+      {
+        "name": "fix_retencao_copiloto",
+        "statements": 12,
+        "statements_sha": "4c49c7cb5e18d5d1",
+        "version": "20261127140000"
+      },
+      {
+        "name": "recover_talkx_send_budget_internal",
+        "statements": 6,
+        "statements_sha": "3d1673674decb880",
+        "version": "20261127150000"
+      },
+      {
+        "name": "talkx_test_sends_grant_read",
+        "statements": 1,
+        "statements_sha": "4636903555e41e47",
+        "version": "20261127160000"
+      },
+      {
+        "name": "rpc_resumo_orcamento_ia",
+        "statements": 4,
+        "statements_sha": "e3cd21dc5cff107e",
+        "version": "20261127170000"
+      },
+      {
+        "name": "dead_letter_fila_rpc",
+        "statements": 4,
+        "statements_sha": "e25f715e652b9735",
+        "version": "20261127180000"
       }
     ],
     "policies": [
@@ -90623,6 +91698,18 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "Admins can insert campaign contacts",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "campaign_contacts",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage campaign contacts",
         "permissive": "PERMISSIVE",
@@ -90633,6 +91720,30 @@
         "table": "campaign_contacts",
         "using": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))",
         "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins can view campaign contacts",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "campaign_contacts",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Admins can insert campaigns",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "campaigns",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -90755,6 +91866,18 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "Admins can insert chatbot flows",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "chatbot_flows",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage chatbot flows",
         "permissive": "PERMISSIVE",
@@ -90777,6 +91900,18 @@
         "table": "chatbot_flows",
         "using": "true",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "Admins can manage city whitelist",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "city_whitelist",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "is_admin_or_supervisor(auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -91596,6 +92731,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "admin_supervisor_retention",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "copilot_retention_aggregates",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "own_retention",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -92339,6 +93486,18 @@
         "with_check": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))"
       },
       {
+        "cmd": "SELECT",
+        "name": "Admins can view followup sequences",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "followup_sequences",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage followup steps",
         "permissive": "PERMISSIVE",
@@ -92349,6 +93508,18 @@
         "table": "followup_steps",
         "using": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))",
         "with_check": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins can view followup steps",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "followup_steps",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -92865,6 +94036,18 @@
         "table": "meta_capi_events",
         "using": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))",
         "with_check": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins can view capi events",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "meta_capi_events",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -93551,6 +94734,18 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "Admins can insert products",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "products",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage products",
         "permissive": "PERMISSIVE",
@@ -94139,6 +95334,18 @@
         "with_check": "(is_admin(( SELECT auth.uid() AS uid)) OR (created_by = get_profile_id_for_user(( SELECT auth.uid() AS uid))))"
       },
       {
+        "cmd": "INSERT",
+        "name": "Admins can insert scheduled reports",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "scheduled_reports",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage scheduled reports",
         "permissive": "PERMISSIVE",
@@ -94152,6 +95359,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "Admins can view scheduled reports",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "scheduled_reports",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "Admins veem alertas de ACL",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -94161,6 +95380,18 @@
         "table": "security_acl_alerts",
         "using": "is_admin(( SELECT auth.uid() AS uid))",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Admins can insert security alerts",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "security_alerts",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -95791,7 +97022,7 @@
         ],
         "schema": "public",
         "table": "whatsapp_connections",
-        "using": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))",
+        "using": "is_admin(auth.uid())",
         "with_check": null
       },
       {
@@ -95865,6 +97096,18 @@
         "table": "whatsapp_groups",
         "using": "true",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Admins can insert templates",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_templates",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -96578,21 +97821,6 @@
         {
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
-          "table": "messages_2026_11_22"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_23"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_24"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
           "table": "messages_2026_11_25"
         },
         {
@@ -96609,6 +97837,21 @@
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
           "table": "messages_2026_11_28"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_11_29"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_11_30"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_12_01"
         }
       ]
     },
@@ -97764,6 +99007,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "chatbot_flows",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "city_whitelist",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -101886,6 +103144,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "talkx_template_versions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_guard_talkx_template_delete BEFORE DELETE ON talkx_templates FOR EACH ROW EXECUTE FUNCTION guard_talkx_template_delete()",
+        "events": "DELETE",
+        "function": "public.guard_talkx_template_delete",
+        "level": "ROW",
+        "name": "trg_guard_talkx_template_delete",
+        "schema": "public",
+        "status": "enabled",
+        "table": "talkx_templates",
         "timing": "BEFORE"
       },
       {
