@@ -1,9 +1,10 @@
 // talkxHealth.ts — X148: regra pura da "Saúde da Campanha" (acompanhamento da campanha).
 //
 // O plano (docs/talkx/v4/etapas/F11-acompanhar-campanha.md, X148) prevê o estado do
-// worker vindo de `health.worker_state` da RPC `talkx_monitor_panel`. Essa RPC ainda NÃO
-// existe (`git grep talkx_monitor_panel -- supabase` = 0), então o estado é derivado
-// AQUI, no cliente, das mesmas evidências que a regra do motor usa no banco:
+// worker vindo de `health.worker_state` da RPC `talkx_monitor_panel`. A RPC existe e a
+// tela já lê `health.last_activity_at`/`health.rate_per_minute` dela (X144); o que
+// continua derivado AQUI, no cliente, é a classificação das mesmas evidências que a
+// regra do motor usa no banco (usada quando o painel ainda não chegou):
 //   • `talkx_campaigns.status` + `pause_reason` — separa a pausa automática do motor
 //     (vocabulário de `AUTO_RESUME_REASONS`, em supabase/functions/_shared/talkx-resume-policy.ts)
 //     da pausa feita pelo operador;
