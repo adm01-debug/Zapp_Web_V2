@@ -142,12 +142,16 @@ type RegistroBitrix = {
   CALL_RECORD_URL?: string;
 };
 
+// Bitrix24 desligado (onda 0): flag em vez de return direto mantém o resto do handler alcançável e tipado.
+const INTEGRACAO_DESATIVADA = true;
+
 export async function handleSyncCallRecords(req: Request) {
   // (o Deno.serve fica no fim, sob import.meta.main: importar este modulo num teste
   //  nao pode subir um servidor na porta 8000.)
   const logger = new Logger("sync-call-records");
   const preflight = handleCors(req);
   if (preflight) return preflight;
+  if (INTEGRACAO_DESATIVADA) return errorResponse('Integração Bitrix24 desativada', 410, req);
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
 
