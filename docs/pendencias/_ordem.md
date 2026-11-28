@@ -14,9 +14,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 8. [X018](<limites-por-minuto-dia-conexa-o-x018.md>) — Limites por minuto/dia/conexão · **P0** · ✅ JÁ PRONTO
 9. [X019](<envio-pela-conexa-o-escolhida-com-ritmo-x019.md>) — Envio pela conexão escolhida com ritmo · **P0** · ✅ JÁ PRONTO
 10. [L-01](<envio-de-mensagem-agendada-l01.md>) — Envio de mensagem agendada · **P0** · ✅ JÁ PRONTO
-11. [F17](<ritmo-e-teto-por-conexa-o-f17.md>) — Ritmo e teto por conexão · **P0** · DIVERGENTE
-12. [E09](<e2e-logado-verde-e09.md>) — E2E logado verde · **P0** · DIVERGENTE
-13. [E83](<alerta-da-sua-te-logada-e83.md>) — Alerta da suíte logada · **P0** · DIVERGENTE · depende: E09
+11. [F17](<ritmo-e-teto-por-conexa-o-f17.md>) — Ritmo e teto por conexão · **P0** · ✅ JÁ PRONTO
+12. [E09](<e2e-logado-verde-e09.md>) — E2E logado verde · **P0** · ✅ JÁ PRONTO
+13. [E83](<alerta-da-sua-te-logada-e83.md>) — Alerta da suíte logada · **P0** · ✅ JÁ PRONTO
 14. [X035](<ensaio-real-com-a-50-na-meros-da-equipe-e-queda--x035.md>) — Ensaio real com ≥ 50 números da equipe e queda proposital · **P0** · BLOQUEADO
 15. [T96](<homologaa-a-o-de-a-udio-9-cena-rios-0-presas-em--t96.md>) — Homologação de áudio (9 cenários) + 0 presas em ringing · **P0** · BLOQUEADO
 16. [T97](<homologaa-a-o-de-a-udio-9-cena-rios-0-presas-em--t97.md>) — Homologação de áudio (9 cenários) + 0 presas em ringing · **P0** · BLOQUEADO
