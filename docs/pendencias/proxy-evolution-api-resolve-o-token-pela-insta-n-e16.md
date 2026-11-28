@@ -1,8 +1,10 @@
 # E16 — Proxy evolution-api resolve o token pela instância
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
+
+- **Evidência (28/11/2026)**: `supabase/functions/evolution-api-proxy/index.ts` recebe `instanceToken` (TRA-002) e recusa rota de conexão sem credencial própria; o fallback `EVOLUTION_INSTANCE_TOKEN` só vale para a instância padrão.
 
 ## Descrição e origem
 

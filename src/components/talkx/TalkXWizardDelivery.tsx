@@ -19,6 +19,7 @@ import type { TalkXPreviewInteractive } from './TalkXMessagePreview';
 import { TalkXNoData } from './kit/states';
 import { TalkXTestSendCard } from './tracking/TalkXTestSendCard';
 import { useTalkXInsights } from '@/hooks/integrations/useTalkXInsights';
+import { useTalkXLaunchChecks, type TalkXLaunchCheck } from '@/hooks/integrations/useTalkXLaunchChecks';
 import { formatScheduleRelative, type WizardStep } from './useCampaignEditor';
 import { useContactCustomFields } from '@/hooks/crm/useContactCustomFields';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
@@ -345,7 +346,16 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
   const waOk = !!connection;
   const audienceOk = ed.eligibleCount > 0 || !!campaign;
   const allGood = waOk && audienceOk && (ed.messageTemplate.trim().length > 0 || (ed.hasMedia && ed.mediaUrl.trim().length > 0));
-  const launchAllowed = allGood && ed.canProceed[4] && !ed.saving;
+  // X120 — a mesma conferência feita no navegador acima também roda no SERVIDOR
+  // (`talkx_campaign_launch_checks`, sobre o rascunho gravado). O que o servidor
+  // marca como `block` desabilita o botão, mesmo que a tela diga que está tudo ok;
+  // `warn` só aparece listado.
+  const { checks: serverChecks, blockers: serverBlockers } = useTalkXLaunchChecks(campaign?.id ?? null);
+  const serverWarnings = React.useMemo(
+    () => (serverChecks ?? []).filter((c) => c.severity === 'warn'),
+    [serverChecks],
+  );
+  const launchAllowed = allGood && ed.canProceed[4] && !ed.saving && serverBlockers.length === 0;
   // T09 — CTA do template na prévia: só o que o template carrega (nunca inventado).
   const templateInteractive = templatePreviewInteractive(ed.selectedTemplate);
   // T09 — 2 recomendações REAIS do motor (horário ideal + template campeão).
@@ -441,11 +451,27 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
           ))}
         </RailCard>
 
-        <div className={cn('rounded-2xl border p-4 flex items-start gap-3', allGood ? 'border-dash-green/40 bg-dash-green/10' : 'border-dash-amber/40 bg-dash-amber/10')}>
-          <div className={cn('w-9 h-9 rounded-full flex items-center justify-center shrink-0', allGood ? 'bg-dash-green text-white' : 'bg-dash-amber text-black')}>{allGood ? <Check className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}</div>
+        {(serverBlockers.length > 0 || serverWarnings.length > 0) && (
+          <RailCard icon={ShieldAlert} color={serverBlockers.length > 0 ? 'red' : 'amber'} title="Conferência do servidor" subtitle="Checagens feitas sobre o rascunho gravado.">
+            <div className="space-y-2">
+              {[...serverBlockers, ...serverWarnings].map((check: TalkXLaunchCheck) => (
+                <div key={check.code} className="flex items-start gap-2.5">
+                  <span className={cn('mt-1 w-2 h-2 rounded-full shrink-0', check.severity === 'block' ? 'bg-dash-red' : 'bg-dash-amber')} />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-foreground">{check.severity === 'block' ? 'Bloqueio' : 'Aviso'}</p>
+                    <p className="text-xs text-foreground-secondary leading-snug">{check.message || check.code}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </RailCard>
+        )}
+
+        <div className={cn('rounded-2xl border p-4 flex items-start gap-3', allGood && serverBlockers.length === 0 ? 'border-dash-green/40 bg-dash-green/10' : 'border-dash-amber/40 bg-dash-amber/10')}>
+          <div className={cn('w-9 h-9 rounded-full flex items-center justify-center shrink-0', allGood && serverBlockers.length === 0 ? 'bg-dash-green text-white' : 'bg-dash-amber text-black')}>{allGood && serverBlockers.length === 0 ? <Check className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}</div>
           <div>
-            <p className="text-sm font-bold text-foreground">{allGood ? 'Tudo pronto para lançar!' : 'Pendências antes de lançar'}</p>
-            <p className="text-xs text-foreground-secondary">{allGood ? 'Sua campanha está configurada e em conformidade com as políticas do WhatsApp.' : !waOk ? 'Selecione uma conexão WhatsApp ativa.' : !audienceOk ? 'Nenhum contato elegível no público.' : 'Escreva a mensagem da campanha.'}</p>
+            <p className="text-sm font-bold text-foreground">{allGood && serverBlockers.length === 0 ? 'Tudo pronto para lançar!' : 'Pendências antes de lançar'}</p>
+            <p className="text-xs text-foreground-secondary">{serverBlockers.length > 0 ? serverBlockers[0].message || 'O servidor encontrou um bloqueio para o lançamento.' : allGood ? 'Sua campanha está configurada e em conformidade com as políticas do WhatsApp.' : !waOk ? 'Selecione uma conexão WhatsApp ativa.' : !audienceOk ? 'Nenhum contato elegível no público.' : 'Escreva a mensagem da campanha.'}</p>
           </div>
         </div>
 

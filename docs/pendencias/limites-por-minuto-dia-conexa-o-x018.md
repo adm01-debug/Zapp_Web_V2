@@ -1,8 +1,10 @@
 # X018 — Limites por minuto/dia/conexão
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 01 · **Seção**: 3.3 Talk X — Fase 2 · Motor seguro (X010–X023: 11 concluídos, 3 pendentes)
+
+- **Evidência (28/11/2026)**: `20261009031223_talkx_multiplix_consumo_compartilhado.sql` cria `talkx_multiplix_connection_sent_count`, contando `multiplix_delivery_items.sent_at` e o legado sem dupla contagem; `20261006211601_mx04_cota_conexao_itens_e_legado.sql` fecha a cota diária por conexão.
 
 ## Descrição e origem
 
