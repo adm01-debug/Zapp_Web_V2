@@ -531,6 +531,7 @@
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -1071,6 +1072,7 @@
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -1442,7 +1444,6 @@
     "multiplix-mon-${dispatchId}",
     "notifications-changes",
     "talkx-logs-${campaignId}",
-    "talkx-mon-${campaignId}",
     "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
@@ -1512,7 +1513,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1636
+   "arquivos_puxados": 1637
   },
   {
    "protegida": false,
@@ -8205,6 +8206,7 @@
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -8293,6 +8295,7 @@
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
     "useTalkXSegmentTags",
@@ -8385,8 +8388,7 @@
    ],
    "canais_realtime": [
     "chat-reactions:${messageId}",
-    "talkx-logs-${campaignId}",
-    "talkx-mon-${campaignId}"
+    "talkx-logs-${campaignId}"
    ],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
@@ -8414,7 +8416,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 282
+   "arquivos_puxados": 283
   },
   {
    "id": "talkx-kit",

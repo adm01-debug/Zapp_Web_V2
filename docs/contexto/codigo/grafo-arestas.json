@@ -6616,6 +6616,7 @@
    "src/components/ui/select.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXAbStats.ts",
+   "src/hooks/integrations/useTalkXMonitorPanel.ts",
    "src/hooks/integrations/useTalkXResumeChecklist.ts",
    "src/lib/chart-theme.ts",
    "src/lib/supabaseHelpers.ts"
@@ -6709,6 +6710,7 @@
    "src/hooks/integrations/useTalkXLiveChannel.ts",
    "src/hooks/integrations/useTalkXMonitor.ts",
    "src/hooks/integrations/useTalkXMonitorPanel.ts",
+   "src/hooks/integrations/useTalkXRecipientsPage.ts",
    "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/chart-theme.ts",
@@ -9731,7 +9733,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXMonitor.ts": [
-   "src/lib/supabaseHelpers.ts"
+   "src/components/talkx/talkxRunningHistory.ts",
+   "src/hooks/integrations/useTalkXMonitorPanel.ts"
   ],
   "src/hooks/integrations/useTalkXMonitorPanel.ts": [
    "src/lib/supabaseHelpers.ts"
@@ -9739,6 +9742,9 @@
   "src/hooks/integrations/useTalkXOverviewStats.ts": [
    "src/components/talkx/kit/periods.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useTalkXRecipientsPage.ts": [
+   "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXResumeChecklist.ts": [
    "src/lib/supabaseHelpers.ts"

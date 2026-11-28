@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e4f1c2ccbab5d0351a4d87b9d17acd74c9b0fd1b",
+  "sha": "de83dab8d465905d28672f3c406efdd8015f8978",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-28 19:36 UTC",
-  "files_total": 14780,
-  "code_files": 8309,
-  "code_lines": 1252521
+  "generated_at": "2026-11-28 21:12 UTC",
+  "files_total": 14781,
+  "code_files": 8310,
+  "code_lines": 1252812
  },
  "version": "1.3.2",
- "facts_hash": "ea9948c4dcbb8b24",
+ "facts_hash": "84b42d0adfa8588b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".sql": 3080,
    ".tsx": 2535,
-   ".ts": 2069,
+   ".ts": 2070,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -75184,6 +75184,10 @@
     "file": "src/hooks/integrations/useTalkXOverviewStats.ts"
    },
    {
+    "name": "useTalkXRecipientsPage",
+    "file": "src/hooks/integrations/useTalkXRecipientsPage.ts"
+   },
+   {
     "name": "useTalkXResumeChecklist",
     "file": "src/hooks/integrations/useTalkXResumeChecklist.ts"
    },
@@ -76934,7 +76938,7 @@
   {
    "module": "src/components",
    "files": 2361,
-   "lines": 401542,
+   "lines": 401713,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -77281,8 +77285,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1079,
-   "lines": 176097,
+   "files": 1080,
+   "lines": 176217,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -81010,7 +81014,6 @@
    },
    "talkx_recipients": {
     "select": [
-     "src/components/talkx/TalkXLiveMonitor.tsx",
      "src/components/talkx/useCampaignEditor.ts",
      "src/hooks/integrations/useTalkX.ts",
      "src/hooks/integrations/useTalkXInsights.ts",
@@ -84568,7 +84571,8 @@
     "src/components/talkx/TalkXAnalytics.tsx"
    ],
    "talkx_campaign_recipients_page": [
-    "src/components/talkx/tracking/TalkXRecipientsTable.tsx"
+    "src/components/talkx/tracking/TalkXRecipientsTable.tsx",
+    "src/hooks/integrations/useTalkXRecipientsPage.ts"
    ],
    "talkx_campaign_report": [
     "src/components/talkx/TalkXCampaignPaused.tsx",
@@ -84954,9 +84958,6 @@
    ],
    "talkx-logs-${campaignId}": [
     "src/components/talkx/TalkXCampaignRunning.tsx"
-   ],
-   "talkx-mon-${campaignId}": [
-    "src/components/talkx/TalkXLiveMonitor.tsx"
    ],
    "team-chat-updates": [
     "src/hooks/team-chat/useTeamConversations.ts"
@@ -99966,14 +99967,6 @@
    },
    {
     "file": "src/components/talkx/TalkXLiveMonitor.tsx",
-    "text": "X145: o recorte do dia não pode esconder quem ainda está na fila (sem `sent_at`):"
-   },
-   {
-    "file": "src/components/talkx/TalkXLiveMonitor.tsx",
-    "text": "(mesmo motivo pelo qual o gráfico de ritmo também não deve receber esse filtro)."
-   },
-   {
-    "file": "src/components/talkx/TalkXLiveMonitor.tsx",
     "text": "linha correspondente não é desenhada (regra A9: nada de \"0%\" no lugar de \"sem dado\")."
    },
    {
@@ -100454,7 +100447,7 @@
    },
    {
     "file": "src/components/talkx/tracking/talkxHealth.ts",
-    "text": "AQUI, no cliente, das mesmas evidências que a regra do motor usa no banco:"
+    "text": "regra do motor usa no banco (usada quando o painel ainda não chegou):"
    },
    {
     "file": "src/components/talkx/tracking/talkxHealth.ts",
@@ -102223,6 +102216,14 @@
    {
     "file": "src/hooks/integrations/useTalkXOverviewStats.ts",
     "text": "O \"agora\" entra uma vez por escolha de período: a chave de cache não pode mudar a cada render."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+    "text": "lugar único para a regra de paginação. Aqui:"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+    "text": "A RPC está no banco mas não no `types.ts` regenerado deste ambiente: cliente mínimo"
    },
    {
     "file": "src/hooks/integrations/useTalkXResumeChecklist.ts",
@@ -117934,6 +117935,11 @@
     "value": "'2020-01-01T00:00:00.000Z'"
    },
    {
+    "file": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+    "name": "RECIPIENTS_PAGE_SIZE",
+    "value": "50"
+   },
+   {
     "file": "src/hooks/integrations/useTalkXSegmentTags.ts",
     "name": "SEGMENT_TAGS_LIMIT",
     "value": "10"
@@ -130469,6 +130475,12 @@
     "file": "src/hooks/integrations/useTalkXLiveChannel.ts",
     "field": "status",
     "value": "connecting",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+    "field": "status",
+    "value": "all",
     "kind": "compara"
    },
    {
@@ -176611,7 +176623,7 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXCampaignRunning.janela-historico.test.tsx",
-    "name": "pede os envios MAIS RECENTES (sent_at decrescente, teto 2000) — o envio 2001+ entra na série"
+    "name": "pede a série ao painel do servidor (janela de 20 min) — o envio 2001+ entra na série"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXCampaignRunning.janela-historico.test.tsx",
@@ -203954,50 +203966,6 @@
     "name": "o selo único diferencia conexão, queda e intervalos degradados reais"
    },
    {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "buildRateByMinute"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "retorna array vazio para dados vazios"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "ignora recipients sem sent_at"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "agrupa por minuto corretamente"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "exclui recipients fora da janela de 60 minutos"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "buckets com label HH:mm correto"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "sem Math.random — resultado é determinístico"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "useTalkXMonitor — intervalo de polling configurável"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "desliga o polling quando o chamador passa false (canal ao vivo)"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "usa o intervalo do chamador no modo degradado (panelPollMs)"
-   },
-   {
-    "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-    "name": "mantém 5 s quando o chamador omite o intervalo (chamada com 2 args)"
-   },
-   {
     "file": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
     "name": "useTalkXMonitorPanel"
    },
@@ -204052,6 +204020,22 @@
    {
     "file": "src/hooks/integrations/__tests__/useTalkXOverviewStats.test.tsx",
     "name": "campo ausente fica null, nunca zero"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts",
+    "name": "useTalkXRecipientsPage (X144)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts",
+    "name": "trocar o filtro zera a paginação em vez de misturar públicos"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts",
+    "name": "erro da RPC vira isError com a mensagem do servidor (nunca lista vazia silenciosa)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts",
+    "name": "sem campanha aberta a RPC não é chamada"
    },
    {
     "file": "src/hooks/integrations/__tests__/useTalkXResumeChecklist.test.tsx",
@@ -257611,15 +257595,7 @@
    },
    {
     "file": "src/components/talkx/TalkXCampaignRunning.tsx",
-    "limit": "2000"
-   },
-   {
-    "file": "src/components/talkx/TalkXCampaignRunning.tsx",
     "limit": "50"
-   },
-   {
-    "file": "src/components/talkx/TalkXLiveMonitor.tsx",
-    "limit": "200"
    },
    {
     "file": "src/components/team-chat/useTeamChatPanel.ts",
@@ -257772,10 +257748,6 @@
    {
     "file": "src/hooks/integrations/useTalkXInsights.ts",
     "limit": "500"
-   },
-   {
-    "file": "src/hooks/integrations/useTalkXMonitor.ts",
-    "limit": "2000"
    },
    {
     "file": "src/hooks/integrations/useTalkXResumeChecklist.ts",
@@ -261236,6 +261208,7 @@
       "compara:src/components/talkx/TalkXOverview.tsx",
       "compara:src/components/talkx/segments/SegmentSideList.tsx",
       "compara:src/components/talkx/tracking/TalkXMonitorHeader.tsx",
+      "compara:src/hooks/integrations/useTalkXRecipientsPage.ts",
       "escreve:src/hooks/integrations/useTalkXSegments.ts"
      ],
      "inactive": [
@@ -343807,7 +343780,7 @@
   },
   "src/components/talkx/TalkXCampaignRunning.tsx": {
    "path": "src/components/talkx/TalkXCampaignRunning.tsx",
-   "lines": 969,
+   "lines": 957,
    "exports": [
     "function TalkXCampaignRunning"
    ],
@@ -343872,7 +343845,6 @@
    "doc": "TalkXCampaignRunning.tsx — E77: Tela \"Campanha em Andamento\"",
    "pagination": [
     "100",
-    "2000",
     "50"
    ]
   },
@@ -344048,7 +344020,7 @@
   },
   "src/components/talkx/TalkXLiveMonitor.tsx": {
    "path": "src/components/talkx/TalkXLiveMonitor.tsx",
-   "lines": 424,
+   "lines": 397,
    "exports": [
     "function TalkXLiveMonitor"
    ],
@@ -344056,23 +344028,13 @@
     {
      "table": "talkx_campaigns",
      "op": "select"
-    },
-    {
-     "table": "talkx_recipients",
-     "op": "select"
     }
    ],
    "table_cols": {
     "talkx_campaigns": [
      "id"
-    ],
-    "talkx_recipients": [
-     "campaign_id"
     ]
    },
-   "channels": [
-    "talkx-mon-${campaignId}"
-   ],
    "params": [
     {
      "name": "REFETCH",
@@ -344102,12 +344064,7 @@
     }
    ],
    "rule_comments": [
-    "X145: o recorte do dia não pode esconder quem ainda está na fila (sem `sent_at`):",
-    "(mesmo motivo pelo qual o gráfico de ritmo também não deve receber esse filtro).",
     "linha correspondente não é desenhada (regra A9: nada de \"0%\" no lugar de \"sem dado\")."
-   ],
-   "pagination": [
-    "200"
    ]
   },
   "src/components/talkx/TalkXMediaDropzone.tsx": {
@@ -344921,10 +344878,12 @@
   },
   "src/components/talkx/talkxRunningHistory.ts": {
    "path": "src/components/talkx/talkxRunningHistory.ts",
-   "lines": 83,
+   "lines": 111,
    "exports": [
+    "interface PanelSeriesPoint",
     "interface MinuteBucket",
     "function recentMinuteSeries",
+    "function panelSeriesToMinutes",
     "function averageRatePerMinute",
     "function estimateMinutesToFinish"
    ],
@@ -345933,7 +345892,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignRunning.janela-historico.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignRunning.janela-historico.test.tsx",
-   "lines": 209,
+   "lines": 242,
    "is_test": true,
    "rule_comments": [
     "2001+ não entrava na série e dez minutos sem envio ainda produziam prazo otimista.",
@@ -345944,7 +345903,7 @@
    ],
    "tests": [
     "janela e ritmo do histórico — TalkXCampaignRunning / Resultados (R2-MOD-033)",
-    "pede os envios MAIS RECENTES (sent_at decrescente, teto 2000) — o envio 2001+ entra na série",
+    "pede a série ao painel do servidor (janela de 20 min) — o envio 2001+ entra na série",
     "dez minutos sem envio: ritmo zero e prazo INDISPONÍVEL, sem previsão otimista",
     "envios no minuto atual: ritmo medido sobre 10 minutos consecutivos e prazo calculado"
    ]
@@ -346001,7 +345960,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignRunning.segmentoPico.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignRunning.segmentoPico.test.tsx",
-   "lines": 313,
+   "lines": 324,
    "is_test": true,
    "rule_comments": [
     "Resposta por `limit(n)`: 200 = destinatários, 50 = logs, 2000 = histórico,",
@@ -346023,7 +345982,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignRunning.states.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignRunning.states.test.tsx",
-   "lines": 319,
+   "lines": 344,
    "is_test": true,
    "rule_comments": [
     "* A regra da etapa: consulta que FALHA mostra o ERRO, nunca o vazio. Antes desta correção a",
@@ -346289,7 +346248,7 @@
   },
   "src/components/talkx/__tests__/TalkXHealthCard.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXHealthCard.test.tsx",
-   "lines": 350,
+   "lines": 368,
    "is_test": true,
    "params": [
     {
@@ -346454,7 +346413,7 @@
   },
   "src/components/talkx/__tests__/TalkXLiveMonitor.kpiRow.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXLiveMonitor.kpiRow.test.tsx",
-   "lines": 139,
+   "lines": 158,
    "is_test": true,
    "rule_comments": [
     "A consulta real é `.limit(200).eq('status', …)` quando há filtro: `limit` continua"
@@ -346499,7 +346458,7 @@
   },
   "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
-   "lines": 287,
+   "lines": 306,
    "is_test": true,
    "errors": [
     ")).toBeTruthy();\n  });\n\n  it("
@@ -347796,16 +347755,15 @@
   },
   "src/components/talkx/__tests__/TalkXView.monitor.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
-   "lines": 268,
+   "lines": 324,
    "is_test": true,
    "rule_comments": [
     "O construtor é \"thenable\": o código encadeia `.eq` depois do `.limit` e só então aguarda."
    ],
    "temporal": [
-    "const janelaDeOntem = startOfDay(subDays(new Date(), 1)).toISOString();",
     "const paused = { ...baseCampaign, id: 'c-paused', name: 'Campanha pausada', status: 'paused', started_at: subDays(new Date(), 5).toISOString() };",
     "const sending = { ...baseCampaign, id: 'c-sending', name: 'Campanha em andamento', status: 'sending', segment_id: 'seg-vip', started_at: subDays(new Date(), 2). …",
-    "expect(janelaDeHoje()).toContain(`${format(subDays(new Date(), 1), 'yyyy-MM-dd')}`);",
+    "expect(diaNoPainel()).toBe(format(subDays(new Date(), 1), 'yyyy-MM-dd'));",
     "outcome_unknown_count: 0, started_at: subDays(new Date(), 1).toISOString(), completed_at: null,",
     "whatsapp_connection_id: null, created_at: subDays(new Date(), 2).toISOString(),"
    ],
@@ -350683,7 +350641,7 @@
   },
   "src/components/talkx/tracking/talkxHealth.ts": {
    "path": "src/components/talkx/tracking/talkxHealth.ts",
-   "lines": 188,
+   "lines": 189,
    "exports": [
     "type TalkXWorkerState",
     "const TALKX_STALL_MIN_MS",
@@ -350727,12 +350685,12 @@
    ],
    "rule_comments": [
     "talkxHealth.ts — X148: regra pura da \"Saúde da Campanha\" (acompanhamento da campanha).",
-    "AQUI, no cliente, das mesmas evidências que a regra do motor usa no banco:",
+    "regra do motor usa no banco (usada quando o painel ainda não chegou):",
     "sem envio há mais que o maior entre 3 min e 3×(intervalo máximo + digitação);",
     "// A regra vive fora do .tsx porque o lint (react-refresh/only-export-components) só",
     "* Estados do worker — o mesmo conjunto que a regra do motor classifica no banco. */"
    ],
-   "doc": "talkxHealth.ts — X148: regra pura da \"Saúde da Campanha\" (acompanhamento da campanha). O plano (docs/talkx/v4/etapas/F11-acompanhar-campanha.md, X148) prevê o estado do worker vindo de `health.worker_state` da RPC `talkx_monitor_panel`. Essa RPC ainda NÃO existe (`git grep talkx_monitor_panel -- sup …"
+   "doc": "talkxHealth.ts — X148: regra pura da \"Saúde da Campanha\" (acompanhamento da campanha). O plano (docs/talkx/v4/etapas/F11-acompanhar-campanha.md, X148) prevê o estado do worker vindo de `health.worker_state` da RPC `talkx_monitor_panel`. A RPC existe e a tela já lê `health.last_activity_at`/`health.r …"
   },
   "src/components/talkx/tracking/talkxKeyMetrics.ts": {
    "path": "src/components/talkx/tracking/talkxKeyMetrics.ts",
@@ -376532,23 +376490,20 @@
   },
   "src/hooks/integrations/useTalkXMonitor.ts": {
    "path": "src/hooks/integrations/useTalkXMonitor.ts",
-   "lines": 64,
+   "lines": 43,
    "exports": [
-    "interface RatePoint",
-    "interface MonitorRecipient",
-    "function buildRateByMinute",
+    "type RatePoint",
+    "interface UseTalkXMonitorResult",
     "function useTalkXMonitor"
    ],
+   "doc": "useTalkXMonitor.ts — X144: a leitura de destinatários com teto fixo saiu daqui. Antes, o Monitor pedia 2.000 linhas de `talkx_recipients` a cada 5 s e somava no navegador (`buildRateByMinute`) para desenhar o ritmo e medir a saúde da campanha. Isso mostrava só o que coube na página e crescia com a c …",
    "hooks": [
     "useTalkXMonitor"
-   ],
-   "pagination": [
-    "2000"
    ]
   },
   "src/hooks/integrations/useTalkXMonitorPanel.ts": {
    "path": "src/hooks/integrations/useTalkXMonitorPanel.ts",
-   "lines": 140,
+   "lines": 142,
    "exports": [
     "interface TalkXMonitorPanelKpis",
     "interface TalkXMonitorPanelSeriesPoint",
@@ -376607,6 +376562,43 @@
    ],
    "hooks": [
     "useTalkXOverviewStats"
+   ]
+  },
+  "src/hooks/integrations/useTalkXRecipientsPage.ts": {
+   "path": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+   "lines": 183,
+   "exports": [
+    "interface TalkXRecipientPageRow",
+    "interface TalkXRecipientsPageKpis",
+    "interface TalkXRecipientsPagePayload",
+    "interface UseTalkXRecipientsPageOptions",
+    "interface UseTalkXRecipientsPageResult",
+    "const RECIPIENTS_PAGE_SIZE",
+    "function useTalkXRecipientsPage"
+   ],
+   "rpc": [
+    "talkx_campaign_recipients_page"
+   ],
+   "params": [
+    {
+     "name": "RECIPIENTS_PAGE_SIZE",
+     "value": "50"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "lugar único para a regra de paginação. Aqui:",
+    "A RPC está no banco mas não no `types.ts` regenerado deste ambiente: cliente mínimo"
+   ],
+   "doc": "X144 — destinatários da campanha por cursor, direto da RPC `talkx_campaign_recipients_page`. A tela chamava a RPC \"na mão\" (dentro de `TalkXRecipientsTable`), sem tipagem e sem lugar único para a regra de paginação. Aqui: • cada página é uma query própria do React Query, chaveada pelo cursor, e as p …",
+   "hooks": [
+    "useTalkXRecipientsPage"
    ]
   },
   "src/hooks/integrations/useTalkXResumeChecklist.ts": {
@@ -378658,29 +378650,6 @@
     "o selo único diferencia conexão, queda e intervalos degradados reais"
    ]
   },
-  "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts": {
-   "path": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
-   "lines": 160,
-   "is_test": true,
-   "rule_comments": [
-    "Apenas 1 entregue",
-    "Apenas verifica que há 1 bucket com formato HH:mm"
-   ],
-   "doc": "E09: Testes do useTalkXMonitor — rateByMinute real, sem Math.random TL-153c: intervalo de polling configurável pelo chamador (false desliga).",
-   "tests": [
-    "buildRateByMinute",
-    "retorna array vazio para dados vazios",
-    "ignora recipients sem sent_at",
-    "agrupa por minuto corretamente",
-    "exclui recipients fora da janela de 60 minutos",
-    "buckets com label HH:mm correto",
-    "sem Math.random — resultado é determinístico",
-    "useTalkXMonitor — intervalo de polling configurável",
-    "desliga o polling quando o chamador passa false (canal ao vivo)",
-    "usa o intervalo do chamador no modo degradado (panelPollMs)",
-    "mantém 5 s quando o chamador omite o intervalo (chamada com 2 args)"
-   ]
-  },
   "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts": {
    "path": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
    "lines": 102,
@@ -378708,6 +378677,18 @@
     "erro da RPC vira erro da consulta, não zero",
     "parseOverviewStats",
     "campo ausente fica null, nunca zero"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts": {
+   "path": "src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "doc": "X144: a lista de destinatários da campanha vem da RPC paginada `talkx_campaign_recipients_page` (cursor do servidor), não de um teto fixo de linhas lidas de `talkx_recipients`. O contrato que a tela consome é o deste teste: 1. \"Carregar mais\" acumula as páginas (nada é perdido, nada reinicia); 2. tr …",
+   "tests": [
+    "useTalkXRecipientsPage (X144)",
+    "trocar o filtro zera a paginação em vez de misturar públicos",
+    "erro da RPC vira isError com a mensagem do servidor (nunca lista vazia silenciosa)",
+    "sem campanha aberta a RPC não é chamada"
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXResumeChecklist.test.tsx": {
@@ -432270,10 +432251,39 @@
   }
  },
  "git": {
-  "sha": "e4f1c2ccbab5d0351a4d87b9d17acd74c9b0fd1b",
+  "sha": "de83dab8d465905d28672f3c406efdd8015f8978",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "de83dab8",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)",
+    "files": [
+     "docs/REALTIME-CHANNELS-INVENTORY.md",
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/hooks-das-rpcs-com-realtime-degradado-x144.md",
+     "docs/talkx/CHANGELOG_TALKX.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXCampaignRunning.tsx",
+     "src/components/talkx/TalkXLiveMonitor.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignRunning.janela-historico.test.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignRunning.segmentoPico.test.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignRunning.states.test.tsx",
+     "src/components/talkx/__tests__/TalkXHealthCard.test.tsx",
+     "src/components/talkx/__tests__/TalkXLiveMonitor.kpiRow.test.tsx",
+     "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
+     "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
+     "src/components/talkx/talkxRunningHistory.ts",
+     "src/components/talkx/tracking/talkxHealth.ts",
+     "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
+     "src/hooks/integrations/__tests__/useTalkXRecipientsPage.test.ts",
+     "src/hooks/integrations/useTalkXMonitor.ts",
+     "src/hooks/integrations/useTalkXMonitorPanel.ts",
+     "src/hooks/integrations/useTalkXRecipientsPage.ts"
+    ]
+   },
    {
     "sha": "e4f1c2cc",
     "date": "2026-11-28",
@@ -432709,38 +432719,27 @@
      "src/hooks/integrations/__tests__/useTalkXCampaignLogs.test.ts",
      "src/hooks/integrations/useTalkXCampaignLogs.ts"
     ]
-   },
-   {
-    "sha": "515fbecb",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: liga o retorno da campanha (conversões, receita e ROI) no Analytics (#3404)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXAnalytics.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignRevenueCard.test.tsx",
-     "src/components/talkx/analytics/TalkXCampaignRevenueCard.tsx",
-     "src/hooks/integrations/__tests__/useTalkXCampaignRevenue.test.ts",
-     "src/hooks/integrations/useTalkXCampaignRevenue.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    13
+    12
    ],
    [
     "docs/talkx/ESTADOS.md",
     10
    ],
    [
+    "docs/pendencias/_ordem.md",
+    4
+   ],
+   [
     "inventario/estado/rotas.json",
     4
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "src/components/talkx/TalkXLiveMonitor.tsx",
     3
    ],
    [
@@ -432749,10 +432748,6 @@
    ],
    [
     "supabase/schema-manifest.json",
-    3
-   ],
-   [
-    "src/components/talkx/TalkXAnalytics.tsx",
     3
    ],
    [
@@ -432768,7 +432763,11 @@
     3
    ],
    [
-    "src/components/talkx/TalkXLiveMonitor.tsx",
+    "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/integrations/useTalkXMonitorPanel.ts",
     2
    ],
    [
@@ -432788,23 +432787,19 @@
     2
    ],
    [
+    "src/components/talkx/TalkXAnalytics.tsx",
+    2
+   ],
+   [
     "scripts/db-audit/known-violations.json",
     2
    ],
    [
-    "docs/pendencias/rpc-talkx-monitor-panel-x140.md",
+    "docs/REALTIME-CHANNELS-INVENTORY.md",
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
-    1
-   ],
-   [
-    "src/hooks/integrations/useTalkXMonitorPanel.ts",
+    "docs/pendencias/hooks-das-rpcs-com-realtime-degradado-x144.md",
     1
    ]
   ]

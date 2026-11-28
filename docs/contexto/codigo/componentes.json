@@ -11991,13 +11991,14 @@
     "TalkXCampaignRunning"
    ],
    "export_default": null,
-   "linhas": 969,
+   "linhas": 957,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useDecidirTalkXAbWinner",
     "useTalkX",
     "useTalkXAbStats",
     "useTalkXLifecycleWith",
+    "useTalkXMonitorPanel",
     "useTalkXResumeChecklist"
    ],
    "tabelas": [],
@@ -12100,7 +12101,7 @@
     "TalkXLiveMonitor"
    ],
    "export_default": null,
-   "linhas": 424,
+   "linhas": 397,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXConnectionStatus",
@@ -12109,11 +12110,11 @@
     "useTalkXLiveChannel",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
+    "useTalkXRecipientsPage",
     "useTalkXServerResumePrecheck"
    ],
    "tabelas": [
-    "talkx_campaigns",
-    "talkx_recipients"
+    "talkx_campaigns"
    ],
    "edges": [],
    "usado_por": 1,

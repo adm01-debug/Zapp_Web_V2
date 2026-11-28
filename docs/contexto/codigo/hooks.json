@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 540,
+ "total": 541,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -9592,27 +9592,27 @@
    "hooks_exportados": [
     "useTalkXMonitor"
    ],
-   "linhas": 64,
+   "linhas": 43,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useQuery"
+    "useTalkXMonitorPanel"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXLiveMonitor.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXMonitorPanel.ts",
    "hooks_exportados": [
     "useTalkXMonitorPanel"
    ],
-   "linhas": 140,
+   "linhas": 142,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [
@@ -9623,9 +9623,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/talkx/TalkXLiveMonitor.tsx"
+    "src/components/talkx/TalkXCampaignRunning.tsx",
+    "src/components/talkx/TalkXLiveMonitor.tsx",
+    "src/hooks/integrations/useTalkXMonitor.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -9651,6 +9653,30 @@
     "src/components/talkx/TalkXOverview.tsx",
     "src/components/talkx/__dev__/TalkXKit.tsx",
     "src/hooks/integrations/useTalkX.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+   "hooks_exportados": [
+    "useTalkXRecipientsPage"
+   ],
+   "linhas": 183,
+   "dominio": "hooks/integrations",
+   "tabelas": [],
+   "rpcs": [
+    "talkx_campaign_recipients_page"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo",
+    "useQueries",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/talkx/TalkXLiveMonitor.tsx"
    ],
    "coberto_por_testes": 1
   },

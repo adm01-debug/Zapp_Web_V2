@@ -27302,7 +27302,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "_shared",
     "talkx-link",
@@ -33330,7 +33330,7 @@
   {
    "nome": "talkx_campaign_recipients_page",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "talkx_campaign_report",

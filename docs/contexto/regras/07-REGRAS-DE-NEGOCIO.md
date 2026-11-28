@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4f1c2ccba` · branch `main` · 2026-11-28 19:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de83dab8d4` · branch `main` · 2026-11-28 21:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3950,7 +3950,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SUPERVISOR_PAGE_SIZE` | `200` | `src/hooks/admin/useSupervisorQueue.ts` |
 | `DEFAULT_REFRESH_MS` | `60` | `src/hooks/admin/useSupervisorQueue.ts` |
 | `RECENT_SENDS_WINDOW_DAYS` | `30` | `src/hooks/agents/useAgentRecentSends.ts` |
-| … +731 linhas — lista completa em `context.json` | | |
+| … +732 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4296,9 +4296,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 200 | `src/components/talkx/TalkXAnalytics.tsx` |
 | 2000 | `src/components/talkx/TalkXCampaignPaused.tsx` |
 | 100 | `src/components/talkx/TalkXCampaignRunning.tsx` |
-| 2000 | `src/components/talkx/TalkXCampaignRunning.tsx` |
 | 50 | `src/components/talkx/TalkXCampaignRunning.tsx` |
-| 200 | `src/components/talkx/TalkXLiveMonitor.tsx` |
 | 60 | `src/components/team-chat/useTeamChatPanel.ts` |
 | 1000 | `src/hooks/admin/useSupervisorQueue.ts` |
 | 500 | `src/hooks/admin/useSupervisorQueue.ts` |
@@ -4337,7 +4335,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 50 | `src/hooks/integrations/useTalkXCommandItems.ts` |
 | 50 | `src/hooks/integrations/useTalkXEvents.ts` |
 | 500 | `src/hooks/integrations/useTalkXInsights.ts` |
-| 2000 | `src/hooks/integrations/useTalkXMonitor.ts` |
 | 1 | `src/hooks/integrations/useTalkXResumeChecklist.ts` |
 | 1 | `src/hooks/integrations/useTalkXServiceStatus.ts` |
 | 10 | `src/hooks/integrations/useTalkXTemplates.ts` |
@@ -4780,7 +4777,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23389 testes em 2481 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23382 testes em 2481 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

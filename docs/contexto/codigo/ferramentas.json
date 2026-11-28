@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4609)",
+   "TypeScript (4610)",
    "Markdown (3989)",
    "SQL (3080)",
    "JSON (1939)",
@@ -1445,7 +1445,7 @@
   {
    "arquivo": "docs/REALTIME-CHANNELS-INVENTORY.md",
    "titulo": "Inventário dos canais Realtime — Zapp Web V2",
-   "linhas": 144
+   "linhas": 143
   },
   {
    "arquivo": "docs/SLA-ESCALATION-CRON.md",
@@ -2961,7 +2961,6 @@
    "notifications-changes",
    "smoke-messages",
    "talkx-logs-${campaignId}",
-   "talkx-mon-${campaignId}",
    "team-chat-updates",
    "team-messages-${conversationId}",
    "team-presence-${conversationId}",
