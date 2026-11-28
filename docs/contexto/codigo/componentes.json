@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 959,
- "orfaos": 45,
+ "orfaos": 43,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -5398,7 +5398,7 @@
     "ConversationTabContent"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 207,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -7727,8 +7727,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/inbox/tabs/Crm360Tab.tsx",
@@ -7970,8 +7970,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/tabs/journey/JourneyHealthChip.tsx",
@@ -8008,8 +8008,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/tabs/journey/JourneyTimeline.tsx",
@@ -8026,8 +8026,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/inbox/tabs/journey/motion/Collapse.tsx",
@@ -8087,10 +8087,12 @@
     "JourneyTab"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 246,
    "dominio": "components/inbox",
    "hooks_locais": [
-    "useConversationHistoryTimeline"
+    "useAuth",
+    "useChatMessageNavigation",
+    "useJourneyTimeline"
    ],
    "tabelas": [],
    "edges": [],
@@ -8110,7 +8112,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -14752,7 +14754,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -14809,7 +14811,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 85,
+   "usado_por": 86,
    "orfao": false
   },
   {
@@ -15375,7 +15377,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "orfao": false
   },
   {

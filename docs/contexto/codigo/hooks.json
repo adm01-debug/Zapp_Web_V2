@@ -590,7 +590,7 @@
    "hooks_exportados": [
     "useChatMessageNavigation"
    ],
-   "linhas": 26,
+   "linhas": 31,
    "dominio": "components/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -599,10 +599,11 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/inbox/ChatPanel.tsx",
-    "src/components/inbox/chat/ConversationTabContent.tsx"
+    "src/components/inbox/chat/ConversationTabContent.tsx",
+    "src/components/inbox/tabs/JourneyTab.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -2650,7 +2651,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -2677,11 +2678,11 @@
     "src/components/inbox/conversation-list/StatusChips.tsx",
     "src/components/inbox/copilot/RadarLive.tsx",
     "src/components/inbox/tabs/FilesTab.tsx",
+    "src/components/inbox/tabs/JourneyTab.tsx",
     "src/components/onboarding/OnboardingChecklist.tsx",
     "src/components/security/BlockedIPDialogs.tsx",
     "src/components/security/IPWhitelistPanel.tsx",
-    "src/components/security/MfaAdminNudge.tsx",
-    "src/components/security/SecurityOverview.tsx"
+    "src/components/security/MfaAdminNudge.tsx"
    ],
    "coberto_por_testes": 8
   },
@@ -3498,9 +3499,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 1
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/tabs/JourneyTab.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/chat/useAutomationSuggestions.ts",
@@ -3721,11 +3724,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/inbox/tabs/JourneyTab.tsx"
-   ],
-   "coberto_por_testes": 6
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/chat/useConversationPanelInvalidation.ts",
@@ -7083,7 +7084,7 @@
     "src/hooks/crm/index.ts",
     "src/lib/engagementScore.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/crm/useContactSummaryNote.ts",

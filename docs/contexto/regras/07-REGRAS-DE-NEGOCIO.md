@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5618ef5716` · branch `main` · 2026-11-27 17:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30bb8712ec` · branch `main` · 2026-11-28 16:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1382,7 +1382,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `advanced` | compara, escreve | `src/components/catalog/ExternalProductManagement.tsx` |
 | `type` | `agent` | compara, escreve | `src/components/inbox/BulkActionsToolbar.tsx`<br>`src/components/inbox/ChatPanel.tsx`<br>`src/hooks/chat/useConversationActions.ts`<br>`src/hooks/inbox/useInboxBulkActions.ts` |
 | `type` | `ai-stats` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
-| `type` | `all` | compara, escreve | `src/components/contacts/useContactsViewState.ts`<br>`src/components/inbox/tabs/journey/JourneyFilters.tsx`<br>`src/hooks/chat/useConversationHistoryTimeline.ts` |
+| `type` | `all` | compara, escreve | `src/components/contacts/useContactsViewState.ts`<br>`src/components/inbox/tabs/JourneyTab.tsx`<br>`src/components/inbox/tabs/journey/JourneyFilters.tsx`<br>`src/hooks/chat/useConversationHistoryTimeline.ts` |
 | `type` | `array` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js`<br>`supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts` |
 | `type` | `asset` | escreve | `vite.config.ts` |
 | `type` | `assign_agent` | escreve | `src/components/automations/automationConstants.ts` |
@@ -1497,7 +1497,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `longtask` | escreve | `src/lib/web-vitals.ts` |
 | `type` | `lowStock` | compara, escreve | `src/components/catalog/ExternalProductManagement.tsx` |
 | `type` | `magiclink` | escreve | `src/hooks/auth/useAuthForm.ts`<br>`supabase/functions/webauthn/index.ts` |
-| `type` | `message` | compara, escreve | `src/components/chatbot/ChatbotNodeDialogs.tsx`<br>`src/components/email/EmailChatThread.tsx`<br>`src/components/inbox/RealtimeInboxView.tsx`<br>`src/components/inbox/search/GlobalSearchResults.tsx`<br>`src/components/inbox/useGlobalSearchData.ts`<br>… +3 |
+| `type` | `message` | compara, escreve | `src/components/chatbot/ChatbotNodeDialogs.tsx`<br>`src/components/email/EmailChatThread.tsx`<br>`src/components/inbox/RealtimeInboxView.tsx`<br>`src/components/inbox/search/GlobalSearchResults.tsx`<br>`src/components/inbox/tabs/JourneyTab.tsx`<br>… +4 |
 | `type` | `message_in` | compara | `src/components/monitoring/MonitoringEventTimeline.tsx` |
 | `type` | `message_out` | compara | `src/components/monitoring/MonitoringEventTimeline.tsx` |
 | `type` | `message_sent` | escreve | `src/components/contacts/ContactActivityTimeline.tsx` |
@@ -2694,6 +2694,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **recalcular()** — `src/components/inbox/location-picker/SuggestionList.tsx`
   ```
   const topo = cascaRef.current?.getBoundingClientRect().top ?? 0; const disponivel = vv.height - topo - 12; setTetoTeclado(disponivel > 0 ? Math.round(disponivel) : null);
+  ```
+- **formatMoney(value: number)** — `src/components/inbox/tabs/JourneyTab.tsx`
+  ```
+  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   ```
 - **Ranking({ ranking }: { ranking: JourneyStatsHeroRankingEntry[] })** — `src/components/inbox/tabs/journey/JourneyStatsHero.tsx`
   ```
@@ -4776,7 +4780,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23376 testes em 2479 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23372 testes em 2479 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

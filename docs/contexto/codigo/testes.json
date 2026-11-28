@@ -10091,13 +10091,14 @@
   {
    "arquivo": "src/components/inbox/tabs/__tests__/JourneyTab.test.tsx",
    "tipo": "unit",
-   "linhas": 209,
+   "linhas": 220,
    "testa": [
     "src/components/inbox/tabs/JourneyTab.tsx",
-    "src/hooks/chat/useConversationHistoryTimeline.ts",
-    "src/hooks/crm/useContactStats.ts"
+    "src/hooks/chat/journey/useJourneyTimeline.ts",
+    "src/lib/journey/model.ts",
+    "src/lib/journey/stats.ts"
    ],
-   "casos": 13
+   "casos": 8
   },
   {
    "arquivo": "src/components/inbox/tabs/__tests__/KpiStrip.contraste.test.tsx",
@@ -27219,7 +27220,7 @@
   "src/hooks/chat/journey/useJourneyActors.ts": 1,
   "src/hooks/chat/journey/useJourneyCalls.ts": 1,
   "src/hooks/chat/journey/useJourneyEmails.ts": 1,
-  "src/hooks/chat/journey/useJourneyTimeline.ts": 1,
+  "src/hooks/chat/journey/useJourneyTimeline.ts": 2,
   "src/hooks/chat/sendQueue.ts": 1,
   "src/hooks/chat/snoozeDurations.ts": 1,
   "src/hooks/chat/typingPresenceStore.ts": 2,
@@ -27230,7 +27231,7 @@
   "src/hooks/chat/useContactMediaCounts.ts": 11,
   "src/hooks/chat/useConversationActions.ts": 4,
   "src/hooks/chat/useConversationAnalyses.ts": 1,
-  "src/hooks/chat/useConversationHistoryTimeline.ts": 6,
+  "src/hooks/chat/useConversationHistoryTimeline.ts": 5,
   "src/hooks/chat/useConversationPanelInvalidation.ts": 1,
   "src/hooks/chat/useConversationTabCounts.ts": 11,
   "src/hooks/chat/useExclusiveAudio.ts": 5,
@@ -27316,7 +27317,7 @@
   "src/hooks/crm/useContactIntelligence.ts": 1,
   "src/hooks/crm/useContactNotes.ts": 7,
   "src/hooks/crm/useContactSidebar.ts": 1,
-  "src/hooks/crm/useContactStats.ts": 3,
+  "src/hooks/crm/useContactStats.ts": 2,
   "src/hooks/crm/useContactSummaryNote.ts": 1,
   "src/hooks/crm/useContactsKpi.ts": 4,
   "src/hooks/crm/useContactsSearch.ts": 2,
@@ -27644,10 +27645,10 @@
   "src/lib/ipValidation.ts": 1,
   "src/lib/journey/health.ts": 1,
   "src/lib/journey/mappers.ts": 1,
-  "src/lib/journey/model.ts": 6,
+  "src/lib/journey/model.ts": 7,
   "src/lib/journey/periodRange.ts": 4,
   "src/lib/journey/rawRows.ts": 1,
-  "src/lib/journey/stats.ts": 1,
+  "src/lib/journey/stats.ts": 2,
   "src/lib/lazyToast.ts": 4,
   "src/lib/lazyWithRetry.ts": 1,
   "src/lib/localDay.ts": 15,

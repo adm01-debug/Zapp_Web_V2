@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5618ef5716b9fda0ca8d7d5afd6aa37b668727a6",
+  "commit": "30bb8712ec46c3fdb26cf5cef86d67878c7fcac4",
   "branch": "main",
-  "data_commit": "2026-11-27T14:28:25-03:00",
+  "data_commit": "2026-11-28T13:53:07-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "30bb8712",
+    "data": "2026-11-28",
+    "assunto": "feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)"
+   },
    {
     "sha": "5618ef57",
     "data": "2026-11-27",
@@ -126,14 +131,9 @@
     "sha": "3eb193aa",
     "data": "2026-11-26",
     "assunto": "feat(talkx): campanha ganha o envio de teste antes de lancar (E47) (#3409)"
-   },
-   {
-    "sha": "ec33e1ea",
-    "data": "2026-11-26",
-    "assunto": "feat: painel do segmento mostra as tags mais usadas no público (talkx_segment_tags) (#3407)"
    }
   ],
-  "arquivos_mudados_7d": 2896,
+  "arquivos_mudados_7d": 1797,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 723
+    "mudancas": 727
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14930,
   "arquivos_codigo": 5253,
-  "linhas_codigo": 973040,
+  "linhas_codigo": 973094,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2360,
-   "linhas": 401205
+   "linhas": 401259
   },
   "src/config": {
    "arquivos": 3,
@@ -1383,9 +1383,7 @@
    "src/components/inbox/MessageContextActions.tsx",
    "src/components/inbox/MessagePreview.tsx",
    "src/components/inbox/SentimentIndicator.tsx",
-   "src/components/inbox/tabs/journey/JourneyFilters.tsx",
-   "src/components/inbox/tabs/journey/JourneyStatsHero.tsx",
-   "src/components/inbox/tabs/journey/JourneyTimeline.tsx",
+   "src/components/inbox/tabs/ContactStatsStrip.tsx",
    "src/components/inbox/TemplatesWithVariables.tsx",
    "src/components/mfa/MFABackupCodes.tsx",
    "src/components/payments/PaymentLinksView.tsx",
