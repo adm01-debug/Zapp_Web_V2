@@ -1,6 +1,6 @@
 # X144 — Hooks das RPCs com realtime/degradado
 
-- **Estado**: PARCIAL
+- **Estado**: JÁ PRONTO (29/11/2026) — ver bloco de evidência no fim
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 

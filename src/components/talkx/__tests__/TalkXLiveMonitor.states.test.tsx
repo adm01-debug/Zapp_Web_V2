@@ -32,6 +32,7 @@ const h = vi.hoisted(() => ({
   monitorInterval: null as number | false | null,
   refetchRate: vi.fn(),
   refetchEvents: vi.fn(),
+  refetchRecipients: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -113,6 +114,22 @@ vi.mock('@/hooks/integrations/useTalkXLiveChannel', () => ({
   }),
 }));
 
+// X144: destinatários vêm da RPC paginada; o bloco só olha estado e refetch.
+vi.mock('@/hooks/integrations/useTalkXRecipientsPage', () => ({
+  useTalkXRecipientsPage: () => ({
+    rows: [],
+    kpis: { total: 0, sent: 0, delivered: 0, failed: 0, pending: 0, outcome_unknown: 0 },
+    total: 0,
+    hasMore: false,
+    isLoading: h.recipientsPending,
+    isFetchingMore: false,
+    isError: h.recipientsError !== null,
+    error: h.recipientsError,
+    loadMore: vi.fn(),
+    refetch: h.refetchRecipients,
+  }),
+}));
+
 vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
   useTalkXMonitor: (
     _campaignId: string,
@@ -163,6 +180,7 @@ beforeEach(() => {
   h.monitorInterval = null;
   h.refetchRate = vi.fn();
   h.refetchEvents = vi.fn();
+  h.refetchRecipients = vi.fn();
 });
 
 describe('matriz de estados — TalkXLiveMonitor (X047c)', () => {
@@ -216,10 +234,11 @@ describe('matriz de estados — TalkXLiveMonitor (X047c)', () => {
     expect(within(section).queryByText('Nenhum destinatário encontrado')).toBeNull();
 
     const campaignBefore = campaignCalls().length;
-    const recipientsBefore = recipientCalls().length;
+    h.refetchRecipients.mockClear();
     fireEvent.click(within(section).getByRole('button', { name: /Tentar novamente/ }));
 
-    await waitFor(() => expect(recipientCalls().length).toBeGreaterThan(recipientsBefore));
+    // X144: a lista vem da RPC paginada; o retry do bloco é o refetch dela.
+    await waitFor(() => expect(h.refetchRecipients).toHaveBeenCalled());
     expect(campaignCalls().length).toBe(campaignBefore);
     expect(screen.getByText('Campanha X047')).toBeTruthy();
   });
