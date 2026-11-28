@@ -186,7 +186,7 @@ export function AgentPerformancePanel({ onNavigateTab }: { onNavigateTab?: (tab:
                           {sla === null ? <span className="text-muted-foreground">—</span> : (
                             <div className="w-[110px]">
                               <div className={cn('text-xs font-bold tabular-nums mb-1', slaTone === 'success' ? 'text-dash-green' : slaTone === 'warning' ? 'text-dash-amber' : 'text-dash-red')}>{Math.round(sla)}%</div>
-                              <ProgressBar value={sla} tone={slaTone === 'success' ? 'success' : slaTone === 'warning' ? 'warning' : 'danger'} height={4} />
+                              <ProgressBar value={sla} tone={slaTone === 'success' ? 'success' : slaTone === 'warning' ? 'warning' : 'danger'} height={4} label={`SLA de ${a.name}`} />
                             </div>
                           )}
                         </td>
