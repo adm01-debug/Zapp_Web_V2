@@ -21,9 +21,10 @@ import { useTalkXEvents } from '@/hooks/integrations/useTalkXEvents';
 import { useTalkXLiveChannel } from '@/hooks/integrations/useTalkXLiveChannel';
 import { useTalkXConnectionStatus } from '@/hooks/integrations/useTalkXConnectionStatus';
 import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, RECIPIENT_STATUS, fmtInt, pct, fmtDateTime, fmtAgo } from './talkxShared';
-import { TalkXLiveKpiRow } from './tracking/TalkXLiveKpiRow';
+import { TalkXLiveKpiRow, type TalkXLiveKpiPanel } from './tracking/TalkXLiveKpiRow';
 import { TalkXServerResumePrecheck } from './tracking/TalkXServerResumePrecheck';
 import { useTalkXServerResumePrecheck } from '@/hooks/integrations/useTalkXServerResumePrecheck';
+import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
 import { TalkXQueryBoundary, TalkXEmptyState, TalkXSkeletonRows } from './kit/states';
 import { TalkXHealthCard } from './tracking/TalkXHealthCard';
 import { TalkXEngineAlertsCard } from './tracking/TalkXEngineAlertsCard';
@@ -158,6 +159,12 @@ export function TalkXLiveMonitor({
   // gráfico nem os KPIs — por isso o ritmo é lido sem o status.
   const { rateByMinute: chartData, isLoading: rateLoading, isError: rateError, refetch: refetchRate } = useTalkXMonitor(campaignId, 'all', liveChannel.live ? false : (liveChannel.panelPollMs ?? undefined));
 
+  // X140: os números do topo saem da RPC `talkx_monitor_panel` (uma conta no banco,
+  // escopada por campanha) em vez de somar as linhas que couberam na página.
+  const { panel: monitorPanel, refetch: refetchPanel } = useTalkXMonitorPanel(campaignId, {
+    refetchInterval: liveChannel.live ? false : (liveChannel.panelPollMs ?? undefined),
+  });
+
   // X148 — "Saúde da Campanha": o último envio e a taxa por minuto saem dos envios da
   // campanha INTEIRA. A consulta acima recebe o filtro de status da aba de destinatários;
   // medir saúde com ela mostraria "Envio parado" só porque o operador filtrou "falhas"
@@ -177,6 +184,47 @@ export function TalkXLiveMonitor({
   // N-097: pré-checagem de retomada no servidor, só com a campanha pausada (antes do return antecipado).
   const { precheck: serverPrecheck } = useTalkXServerResumePrecheck(campaign ?? null);
 
+  // X146 — faixa de KPIs. Fonte: o painel da RPC quando ele já chegou; antes disso (ou
+  // se ele falhar) o que a própria linha da campanha já traz, para o topo nunca piscar
+  // para zero. Comparativo sem base (ontem zerado, previsão ausente) fica `null` e a
+  // linha correspondente não é desenhada (regra A9: nada de "0%" no lugar de "sem dado").
+  const kpiPanel = useMemo<TalkXLiveKpiPanel>(() => {
+    const k = monitorPanel?.kpis;
+    const vs = monitorPanel?.vs_yesterday;
+    const deltaPct = (today?: number, yesterday?: number) =>
+      today !== undefined && yesterday !== undefined && yesterday > 0
+        ? Math.round(((today - yesterday) / yesterday) * 100)
+        : null;
+    return {
+      sent: k?.sent ?? campaign?.sent_count ?? 0,
+      delivered: k?.delivered ?? campaign?.delivered_count ?? 0,
+      replied: k?.replied ?? campaign?.replied_count ?? 0,
+      failed: k?.failed ?? campaign?.failed_count ?? 0,
+      outcome_unknown: k?.to_confirm ?? outcomeUnknown,
+      audience: k?.total ?? campaign?.total_recipients ?? null,
+      opt_outs: k?.optouts ?? null,
+      forecast: monitorPanel?.forecast?.pct_vs_forecast != null ? { vs_pct: monitorPanel.forecast.pct_vs_forecast } : null,
+      vs_yesterday: vs
+        ? {
+            replied_pct: deltaPct(vs.replied?.today, vs.replied?.yesterday),
+            failed_pct: deltaPct(vs.failed?.today, vs.failed?.yesterday),
+          }
+        : null,
+      elapsed_minutes: null,
+      spark: monitorPanel?.spark
+        ? {
+            sent: monitorPanel.spark.sent,
+            delivered: monitorPanel.spark.delivered,
+            replied: monitorPanel.spark.replied,
+            failed: monitorPanel.spark.failed,
+          }
+        : {
+            sent: chartData.map((point) => point.Enviadas),
+            delivered: chartData.map((point) => point.Entregues),
+          },
+    };
+  }, [monitorPanel, campaign, outcomeUnknown, chartData]);
+
   // X145: o botão "Atualizar" do cabeçalho refaz as leituras desta tela.
   useEffect(() => {
     if (!refreshToken) return;
@@ -184,7 +232,8 @@ export function TalkXLiveMonitor({
     void refetchRecipients();
     void refetchRate();
     void refetchEvents();
-  }, [refreshToken, refetchCampaign, refetchRecipients, refetchRate, refetchEvents]);
+    void refetchPanel();
+  }, [refreshToken, refetchCampaign, refetchRecipients, refetchRate, refetchEvents, refetchPanel]);
 
   // X047: o boundary decide na ordem carregando -> erro -> vazio -> conteudo. O erro tem
   // precedência sobre o vazio: consulta que falhou mostra "Não foi possível carregar" e o
@@ -247,21 +296,7 @@ export function TalkXLiveMonitor({
 
       <TalkXLiveKpiRow
         variant="tela11"
-        panel={{
-          sent: campaign.sent_count,
-          delivered: campaign.delivered_count,
-          replied: campaign.replied_count ?? 0,
-          failed: campaign.failed_count,
-          outcome_unknown: outcomeUnknown,
-          audience: campaign.total_recipients,
-          opt_outs: null,
-          forecast: null,
-          vs_yesterday: null,
-          spark: {
-            sent: chartData.map((point) => point.Enviadas),
-            delivered: chartData.map((point) => point.Entregues),
-          },
-        }}
+        panel={kpiPanel}
         onFilterOutcomeUnknown={() => { setStatusFilter('outcome_unknown'); setTab('recipients'); }}
       />
 
