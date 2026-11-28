@@ -1,8 +1,10 @@
 # L-01 — Envio de mensagem agendada
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 08 · **Seção**: 3.1 Inbox / Chat
+
+- **Evidência (28/11/2026)**: `20261011133612_dispatch_scheduled_messages.sql`, `20261016013528_scheduled_messages_state_machine.sql`, `20261113171400_varredura_mensagens_presas_em_enviando.sql` e `20261113171600_agendadas_conexao_do_contato_caida.sql` implementam o despacho e o cron `dispatch-scheduled-messages`.
 
 ## Descrição e origem
 

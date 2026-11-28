@@ -1,8 +1,10 @@
 # X019 — Envio pela conexão escolhida com ritmo
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 01 · **Seção**: 3.3 Talk X — Fase 2 · Motor seguro (X010–X023: 11 concluídos, 3 pendentes)
+
+- **Evidência (28/11/2026)**: a fonte de consumo por conexão é a mesma do X018 (`talkx_multiplix_connection_sent_count`), com teste em `supabase/functions/talkx-send/x019-connection-budget.test.ts`.
 
 ## Descrição e origem
 

@@ -4,16 +4,16 @@ Gerado a partir de `docs/audits/funcionalidades-pendentes-2026-10-11` (Fase 1 ·
 
 Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado). Dependências explícitas constam no rodapé de cada item.
 
-1. [DASH-083](<cadeia-de-execua-a-o-dos-relata-rios-dash083.md>) — Cadeia de execução dos relatórios · **P0** · NAO_INICIADO
+1. [DASH-083](<cadeia-de-execua-a-o-dos-relata-rios-dash083.md>) — Cadeia de execução dos relatórios · **P0** · ✅ JÁ PRONTO
 2. [WA-00](<fazer-atender-ligaa-a-o-whatsapp-com-a-udio-no-s-wa00.md>) — Fazer/atender ligação WhatsApp com áudio no sistema · **P0** · NAO_INICIADO
 3. [WA-A](<caminho-a-a-meta-calling-api-recomendado-waa.md>) — Caminho A — Meta Calling API (recomendado) · **P0** · NAO_INICIADO
-4. [E16](<proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md>) — Proxy evolution-api resolve o token pela instância · **P0** · NAO_INICIADO
-5. [E23](<qr-connect-status-logout-e-restart-com-o-token-c-e23.md>) — QR, connect, status, logout e restart com o token certo · **P0** · NAO_INICIADO · depende: E16
-6. [SL-006](<e2e-logado-na-main-sl006.md>) — E2E logado na main · **P0** · NAO_INICIADO
+4. [E16](<proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md>) — Proxy evolution-api resolve o token pela instância · **P0** · ✅ JÁ PRONTO
+5. [E23](<qr-connect-status-logout-e-restart-com-o-token-c-e23.md>) — QR, connect, status, logout e restart com o token certo · **P0** · ✅ JÁ PRONTO
+6. [SL-006](<e2e-logado-na-main-sl006.md>) — E2E logado na main · **P0** · ✅ JÁ PRONTO
 7. [LGPD-1](<purge-anonimizaa-a-o-por-prazo-lgpd1.md>) — Purge/anonimização por prazo · **P0** · NAO_INICIADO
-8. [X018](<limites-por-minuto-dia-conexa-o-x018.md>) — Limites por minuto/dia/conexão · **P0** · PARCIAL
-9. [X019](<envio-pela-conexa-o-escolhida-com-ritmo-x019.md>) — Envio pela conexão escolhida com ritmo · **P0** · PARCIAL · depende: X018
-10. [L-01](<envio-de-mensagem-agendada-l01.md>) — Envio de mensagem agendada · **P0** · PARCIAL
+8. [X018](<limites-por-minuto-dia-conexa-o-x018.md>) — Limites por minuto/dia/conexão · **P0** · ✅ JÁ PRONTO
+9. [X019](<envio-pela-conexa-o-escolhida-com-ritmo-x019.md>) — Envio pela conexão escolhida com ritmo · **P0** · ✅ JÁ PRONTO
+10. [L-01](<envio-de-mensagem-agendada-l01.md>) — Envio de mensagem agendada · **P0** · ✅ JÁ PRONTO
 11. [F17](<ritmo-e-teto-por-conexa-o-f17.md>) — Ritmo e teto por conexão · **P0** · DIVERGENTE
 12. [E09](<e2e-logado-verde-e09.md>) — E2E logado verde · **P0** · DIVERGENTE
 13. [E83](<alerta-da-sua-te-logada-e83.md>) — Alerta da suíte logada · **P0** · DIVERGENTE · depende: E09

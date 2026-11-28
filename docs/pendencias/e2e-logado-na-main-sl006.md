@@ -1,8 +1,10 @@
 # SL-006 — E2E logado na main
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.6 Pendências do Dono (08/10) — itens da área
+
+- **Evidência (28/11/2026)**: o workflow `e2e-logado.yml` acumulou 6+ execuções `success` seguidas na `main` entre 26 e 28/11.
 
 ## Descrição e origem
 
