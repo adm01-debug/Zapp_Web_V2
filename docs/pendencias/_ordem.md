@@ -57,9 +57,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 51. [A11Y-02](<combobox-de-filtros-sem-nome-acessa-vel-a11y02.md>) — Combobox de filtros sem nome acessível · **P1** · ✅ JÁ PRONTO (28/11/2026)
 52. [A11Y-04](<bota-es-sa-a-cone-sem-nome-a11y04.md>) — Botões só ícone sem nome · **P1** · ✅ JÁ PRONTO (28/11/2026)
 53. [IA-127](<lista-fechada-de-vozes-modelos-tts-ia127.md>) — Lista fechada de vozes/modelos TTS · **P1** · NAO_INICIADO
-54. [F06](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
-55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
-56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
+54. [F06](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
+55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
+56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 57. [SL-016](<camada-de-dados-sobre-as-rpcs-novas-sl016.md>) — Camada de dados sobre as RPCs novas · **P1** · NAO_INICIADO
 58. [TC-005](<gesta-o-de-departamento-membros-convites-whatsap-tc005.md>) — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal) · **P1** · NAO_INICIADO · depende: F17, F47
 59. [F66](<cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · NAO_INICIADO
@@ -72,10 +72,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 66. [A11Y-CRM-02](<abas-da-conversa-sem-nome-1536-px-a11ycrm02.md>) — Abas da conversa sem nome < 1536 px · **P1** · ✅ JÁ PRONTO (28/11/2026)
 67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · NAO_INICIADO
 68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · NAO_INICIADO
-69. [SEC-01](<mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md>) — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem) · **P1** · NAO_INICIADO
+69. [SEC-01](<mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md>) — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 70. [SEC-02](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
-72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · NAO_INICIADO
+72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · ✅ JÁ PRONTO (28/11/2026)
 73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · NAO_INICIADO
 74. [PAR-078](<rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md>) — Rebalanceamento de filas e escalonamento de SLA · **P1** · NAO_INICIADO
 75. [SLA-ESC](<escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md>) — Escalonamento automático de SLA (DOC-CRON-001) · **P1** · NAO_INICIADO

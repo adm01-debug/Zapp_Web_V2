@@ -1,7 +1,9 @@
 # RES-3 — Segurança: INSERT de tarefa com contact_id de qualquer contato
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `20261009090603_sec_y25_01_insert_alvo.sql:76` recriou `tasks_insert_own` com WITH CHECK que valida o alvo (contato/atribuicao), nao so created_by.
+
 - **Anexo**: 05 · **Seção**: 3.1 Tarefas — Plano de Finalização (100) e resíduos
 
 ## Descrição e origem
