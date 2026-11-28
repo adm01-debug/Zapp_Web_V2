@@ -84,6 +84,7 @@ import { toast } from 'sonner';
 import TalkXView from '@/components/talkx/TalkXView';
 import { TalkXWizardReview } from '@/components/talkx/TalkXWizardDelivery';
 import { replaceTalkXWizardRoute } from '@/components/talkx/talkxWizardRoute';
+import { parseTalkXRoute } from '@/components/talkx/talkxRoute';
 import type { WizardState } from '@/components/talkx/TalkXCampaignWizard';
 
 const draft = {
@@ -778,5 +779,40 @@ describe('TalkXView ?campaign= roteia pela situação (TL-152)', () => {
     const params = new URLSearchParams(window.location.search);
     expect(params.get('campaign')).toBe('cmp_paused');
     expect(params.get('screen')).toBe('paused');
+  });
+});
+
+describe('TalkXView — Monitor como aba (X145)', () => {
+  // ?campaign= só resolve a tela com a campanha na lista (primeira pintura).
+  const enviando = { ...draft, id: 'cmp_sending', name: 'Em andamento', status: 'sending', total_recipients: 10 };
+  beforeEach(() => {
+    f.campaigns = [enviando];
+    f.isLoading = false;
+    f.isError = false;
+  });
+
+  afterEach(() => vi.clearAllMocks());
+
+  it('?tab=monitor abre o Monitor no módulo, com a campanha do endereço (não a tela por situação)', async () => {
+    window.history.replaceState(null, '', '/?view=talkx&tab=monitor&campaign=cmp_sending');
+    render(<TalkXView />);
+
+    expect(await screen.findByText('Cabeçalho do monitor')).toBeInTheDocument();
+    expect(screen.queryByTestId('running')).toBeNull();
+  });
+
+  it('o link antigo ?campaign=&screen=monitor continua abrindo o Monitor', async () => {
+    window.history.replaceState(null, '', '/?view=talkx&campaign=cmp_sending&screen=monitor');
+    render(<TalkXView />);
+
+    expect(await screen.findByTestId('monitor')).toBeInTheDocument();
+  });
+
+  it('recarregar ?tab=monitor sem campanha mostra o vazio do Monitor dentro do módulo', async () => {
+    window.history.replaceState(null, '', '/?view=talkx&tab=monitor');
+    render(<TalkXView />);
+
+    expect(await screen.findByText('Nenhuma campanha em andamento')).toBeInTheDocument();
+    expect(screen.queryByTestId('monitor')).toBeNull();
   });
 });
