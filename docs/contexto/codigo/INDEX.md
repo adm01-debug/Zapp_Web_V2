@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `30bb8712ec46c3fdb26cf5cef86d67878c7fcac4` (2026-11-28T13:53:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b8092cf2e21e9c5382dc1317f20719560f9adc1` (2026-11-28T15:41:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14930 |
 | arquivos_codigo | 5253 |
-| linhas_codigo | 973094 |
+| linhas_codigo | 973206 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -404,8 +404,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97068 nós · 163074 arestas · 9067 comunidades · grafo do commit `30bb8712`
-- comunidades maiores: Communities (8869 total, 3472 thin omitted) (5376), react (1435), lucide-react (1225), utils.ts (1072), TalkXSuppression.tsx (1000), vitest (873), validation.ts (731), ref_node_fs (599), cn (563), ref_https (528), ExternalProductManagement.tsx (476), FilesTab.tsx (426)
+- 97068 nós · 163077 arestas · 9086 comunidades · grafo do commit `9b8092cf`
+- comunidades maiores: Communities (8869 total, 3472 thin omitted) (5376), lucide-react (1202), @tanstack/react-query (982), react (955), vitest (818), logger.ts (717), TalkXSuppression.tsx (683), DashboardView.tsx (616), ref_node_assert (579), validation.ts (570), cn (568), ref_https (506)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -413,7 +413,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/deployment-manifest.json (36)
 - docs/DB-INVENTORY.md (29)
 - ESTADO.md (28)
-- docs/talkx/ESTADOS.md (23)
+- docs/talkx/ESTADOS.md (24)
 - supabase/schema-manifest.json (20)
 - supabase/schema-catalog.json (18)
 - src/integrations/supabase/types.ts (17)
@@ -547,6 +547,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `9b8092cf` feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)
 - 2026-11-28 `30bb8712` feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)
 - 2026-11-27 `5618ef57` test: recupera guardas TalkX X051 e inventario de repo (#3432)
 - 2026-11-26 `b40c422b` fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)
@@ -561,7 +562,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `f3061b66` fix: painel mostra o orçamento de envio da campanha (talkx_campaign_pace destravado para admin) (#3406)
 - 2026-11-26 `4465e392` feat(copiloto): tela de retenção do copiloto RADAR (agregado diário por atendente) (#3418)
 - 2026-11-26 `12371410` fix: restaura paridade de RLS entre producao e o replay das migrations (12 policies de admin) (#3401)
-- 2026-11-26 `31dd9f0f` chore(db): sincronizar artefatos derivados do banco (#3421)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30bb8712ec46c3fdb26cf5cef86d67878c7fcac4",
+  "commit": "9b8092cf2e21e9c5382dc1317f20719560f9adc1",
   "branch": "main",
-  "data_commit": "2026-11-28T13:53:07-03:00",
+  "data_commit": "2026-11-28T15:41:09-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9b8092cf",
+    "data": "2026-11-28",
+    "assunto": "feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)"
+   },
    {
     "sha": "30bb8712",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "0a6acffd",
     "data": "2026-11-26",
     "assunto": "feat(talkx): liga os alertas do motor (talkx_alerts) no acompanhamento (#3408)"
-   },
-   {
-    "sha": "3eb193aa",
-    "data": "2026-11-26",
-    "assunto": "feat(talkx): campanha ganha o envio de teste antes de lancar (E47) (#3409)"
    }
   ],
-  "arquivos_mudados_7d": 1797,
+  "arquivos_mudados_7d": 1801,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 401
+    "mudancas": 407
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/talkx/TalkXView.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "scripts/db-audit/known-violations.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/talkx/TalkXView.tsx",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14930,
   "arquivos_codigo": 5253,
-  "linhas_codigo": 973094,
+  "linhas_codigo": 973206,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2360,
-   "linhas": 401259
+   "linhas": 401371
   },
   "src/config": {
    "arquivos": 3,

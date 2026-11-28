@@ -13185,11 +13185,11 @@
   {
    "arquivo": "src/components/talkx/__tests__/talkxRoute.test.ts",
    "tipo": "unit",
-   "linhas": 230,
+   "linhas": 249,
    "testa": [
     "src/components/talkx/talkxRoute.ts"
    ],
-   "casos": 25
+   "casos": 28
   },
   {
    "arquivo": "src/components/talkx/__tests__/talkxRunningHistory.test.ts",
@@ -13727,7 +13727,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
    "tipo": "unit",
-   "linhas": 267,
+   "linhas": 268,
    "testa": [
     "src/components/talkx/TalkXView.tsx"
    ],
@@ -13755,14 +13755,15 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
    "tipo": "unit",
-   "linhas": 783,
+   "linhas": 820,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXView.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx",
+    "src/components/talkx/talkxRoute.ts",
     "src/components/talkx/talkxWizardRoute.ts"
    ],
-   "casos": 42
+   "casos": 45
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.routing.test.tsx",
@@ -13776,7 +13777,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.section-error-boundary.test.tsx",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 96,
    "testa": [
     "src/components/talkx/TalkXView.tsx"
    ],
@@ -27017,7 +27018,7 @@
   "src/components/talkx/talkxInteractive.ts": 1,
   "src/components/talkx/talkxLimits.ts": 1,
   "src/components/talkx/talkxMessageSnapshot.ts": 1,
-  "src/components/talkx/talkxRoute.ts": 1,
+  "src/components/talkx/talkxRoute.ts": 2,
   "src/components/talkx/talkxRunningHistory.ts": 1,
   "src/components/talkx/talkxScheduleStatus.ts": 1,
   "src/components/talkx/talkxShared.ts": 7,

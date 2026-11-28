@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30bb8712ec46c3fdb26cf5cef86d67878c7fcac4",
+  "sha": "9b8092cf2e21e9c5382dc1317f20719560f9adc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-28 16:55 UTC",
+  "generated_at": "2026-11-28 18:53 UTC",
   "files_total": 14777,
   "code_files": 8306,
-  "code_lines": 1251996
+  "code_lines": 1252108
  },
  "version": "1.3.2",
- "facts_hash": "4b6424a0697acb1f",
+ "facts_hash": "092e68b511d8df5b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76930,7 +76930,7 @@
   {
    "module": "src/components",
    "files": 2360,
-   "lines": 401259,
+   "lines": 401371,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -87178,7 +87178,7 @@
    {
     "file": "src/components/talkx/talkxRoute.ts",
     "name": "TALKX_TABS",
-    "values": "'overview', 'segments', 'templates', 'suppression', 'analytics'"
+    "values": "'overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics'"
    },
    {
     "file": "src/components/talkx/talkxTemplateFile.ts",
@@ -179874,6 +179874,22 @@
     "name": "onView de pausada abre a tela pausada e grava a rota"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "TalkXView — Monitor como aba (X145)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "abre o Monitor pela aba com a campanha do endereco"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "o link antigo ?campaign=&screen=monitor continua abrindo o Monitor"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "name": "recarregar ?tab=monitor sem campanha mostra o vazio do Monitor dentro do módulo"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXView.routing.test.tsx",
     "name": "TalkXView — roteamento por status (X156/T13)"
    },
@@ -179899,7 +179915,7 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXView.section-error-boundary.test.tsx",
-    "name": "Monitor ao vivo lançando mostra o aviso no lugar do bloco e mantém o botão de voltar"
+    "name": "Monitor ao vivo lançando mostra o aviso no lugar do bloco e mantém a navegação do módulo"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXView.templates.test.tsx",
@@ -180412,6 +180428,18 @@
    {
     "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
     "name": "lê a aba e a sub-visão gravadas"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "tab=monitor é aba conhecida e não pede normalização"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "?screen=monitor sem tab abre a aba Monitor (link antigo)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
+    "name": "tab explícito vence o screen=monitor antigo"
    },
    {
     "file": "src/components/talkx/__tests__/talkxRoute.test.ts",
@@ -344435,7 +344463,7 @@
   },
   "src/components/talkx/TalkXView.tsx": {
    "path": "src/components/talkx/TalkXView.tsx",
-   "lines": 759,
+   "lines": 806,
    "exports": [
     "type TalkXTopView",
     "function TalkXView"
@@ -344758,7 +344786,7 @@
   },
   "src/components/talkx/talkxRoute.ts": {
    "path": "src/components/talkx/talkxRoute.ts",
-   "lines": 258,
+   "lines": 265,
    "exports": [
     "const TALKX_TABS",
     "type TalkXTab",
@@ -344790,7 +344818,7 @@
     },
     {
      "name": "TALKX_TABS",
-     "values": "'overview', 'segments', 'templates', 'suppression', 'analytics'"
+     "values": "'overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics'"
     }
    ],
    "status_values": [
@@ -347696,7 +347724,7 @@
   },
   "src/components/talkx/__tests__/TalkXView.monitor.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
-   "lines": 267,
+   "lines": 268,
    "is_test": true,
    "rule_comments": [
     "O construtor é \"thenable\": o código encadeia `.eq` depois do `.limit` e só então aguarda."
@@ -347742,7 +347770,7 @@
   },
   "src/components/talkx/__tests__/TalkXView.route.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-   "lines": 783,
+   "lines": 820,
    "is_test": true,
    "rule_comments": [
     "dela não pode reabrir o wizard como campanha nova em branco.",
@@ -347795,7 +347823,11 @@
     "voltar no navegador para ?campaign= sem screen roteia pela situação",
     "wizard e campanha no mesmo endereço abrem a mesma tela no load e na popstate (screen vence)",
     "onView grava ?campaign= e ?screen= na URL (cada tela tem endereço próprio)",
-    "onView de pausada abre a tela pausada e grava a rota"
+    "onView de pausada abre a tela pausada e grava a rota",
+    "TalkXView — Monitor como aba (X145)",
+    "abre o Monitor pela aba com a campanha do endereco",
+    "o link antigo ?campaign=&screen=monitor continua abrindo o Monitor",
+    "recarregar ?tab=monitor sem campanha mostra o vazio do Monitor dentro do módulo"
    ]
   },
   "src/components/talkx/__tests__/TalkXView.routing.test.tsx": {
@@ -347811,7 +347843,7 @@
   },
   "src/components/talkx/__tests__/TalkXView.section-error-boundary.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.section-error-boundary.test.tsx",
-   "lines": 95,
+   "lines": 96,
    "is_test": true,
    "errors": [
     "falha do analytics",
@@ -347820,7 +347852,7 @@
    "tests": [
     "TalkXView — SectionErrorBoundary isola o bloco que falha (Parte 7)",
     "Analytics de campanhas lançando mostra o aviso no lugar do bloco e mantém a tela",
-    "Monitor ao vivo lançando mostra o aviso no lugar do bloco e mantém o botão de voltar"
+    "Monitor ao vivo lançando mostra o aviso no lugar do bloco e mantém a navegação do módulo"
    ]
   },
   "src/components/talkx/__tests__/TalkXView.templates.test.tsx": {
@@ -348137,12 +348169,15 @@
   },
   "src/components/talkx/__tests__/talkxRoute.test.ts": {
    "path": "src/components/talkx/__tests__/talkxRoute.test.ts",
-   "lines": 230,
+   "lines": 249,
    "is_test": true,
    "tests": [
     "Talk X route contract (X052)",
     "sem parâmetros abre a Visão geral e não normaliza nada",
     "lê a aba e a sub-visão gravadas",
+    "tab=monitor é aba conhecida e não pede normalização",
+    "?screen=monitor sem tab abre a aba Monitor (link antigo)",
+    "tab explícito vence o screen=monitor antigo",
     "tab=campaigns é alias de overview",
     "aba duplicada ou desconhecida não escolhe aba por conta própria",
     "sub duplicado ou vazio é rejeitado",
@@ -432118,10 +432153,28 @@
   }
  },
  "git": {
-  "sha": "30bb8712ec46c3fdb26cf5cef86d67878c7fcac4",
+  "sha": "9b8092cf2e21e9c5382dc1317f20719560f9adc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9b8092cf",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/aba-e-campanha-na-url-x052.md",
+     "docs/pendencias/aba-monitor-no-ma-dulo-x145.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXView.tsx",
+     "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
+     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+     "src/components/talkx/__tests__/TalkXView.section-error-boundary.test.tsx",
+     "src/components/talkx/__tests__/talkxRoute.test.ts",
+     "src/components/talkx/talkxRoute.ts"
+    ]
+   },
    {
     "sha": "30bb8712",
     "date": "2026-11-28",
@@ -432552,39 +432605,16 @@
      "supabase/schema-catalog.json",
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "6e6264b6",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(edge): dead-letter reprocessável quando o ingest da mensagem recebida falha (E35) (#3397)",
-    "files": [
-     ".github/workflows/db-guard.yml",
-     "ESTADO.md",
-     "docs/DB-INVENTORY.md",
-     "scripts/automation.config.json",
-     "scripts/db-audit/check-webhook-failures-replay.sql",
-     "scripts/db-audit/check-webhook-failures-replay.test.sh",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/__tests__/webhook-dead-letter.test.ts",
-     "supabase/functions/_shared/evolution-webhook-messages.ts",
-     "supabase/functions/_shared/webhook-dead-letter.ts",
-     "supabase/functions/evolution-webhook/index.test.ts",
-     "supabase/functions/evolution-webhook/index.ts",
-     "supabase/functions/webhook-replay/index.test.ts",
-     "supabase/functions/webhook-replay/index.ts",
-     "supabase/migrations/20261126010000_webhook_failures_replay.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    15
+    14
    ],
    [
     "docs/talkx/ESTADOS.md",
-    8
+    9
    ],
    [
     "supabase/schema-catalog.json",
@@ -432597,10 +432627,6 @@
    [
     "inventario/estado/rotas.json",
     4
-   ],
-   [
-    "ESTADO.md",
-    3
    ],
    [
     "scripts/db-audit/grants-baseline.json",
@@ -432627,7 +432653,11 @@
     3
    ],
    [
-    "scripts/automation.config.json",
+    "docs/pendencias/_ordem.md",
+    2
+   ],
+   [
+    "ESTADO.md",
     2
    ],
    [
@@ -432639,23 +432669,23 @@
     2
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "docs/pendencias/aba-e-campanha-na-url-x052.md",
     1
    ],
    [
-    "docs/pendencias/hista-rico-journey-ligaa-a-es-e-e-mails-c07.md",
+    "docs/pendencias/aba-monitor-no-ma-dulo-x145.md",
     1
    ],
    [
-    "docs/pendencias/journeystatshero-s084.md",
+    "src/components/talkx/TalkXView.tsx",
     1
    ],
    [
-    "src/components/inbox/chat/ConversationTabContent.tsx",
+    "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
     1
    ],
    [
-    "src/components/inbox/chat/chatMessageNavigation.ts",
+    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     1
    ]
   ]
