@@ -620,7 +620,7 @@ function CampaignGridCard({ c, segmentName, onView, onEdit }: { c: TalkXCampaign
         <span>{segmentName ?? 'Seleção manual'} · {fmtInt(c.total_recipients)} contatos</span>
         <span>{done > 0 ? `${fmtInt(c.sent_count)} enviados` : '—'}</span>
       </div>
-      {done > 0 && <div className="mt-2"><ProgressBar value={progress} tone={c.status === 'completed' ? 'success' : 'info'} height={6} /></div>}
+      {done > 0 && <div className="mt-2"><ProgressBar value={progress} tone={c.status === 'completed' ? 'success' : 'info'} height={6} label={`Progresso do disparo de ${c.name}`} /></div>}
       <div className="mt-3 flex items-center gap-2">
         <button type="button" onClick={onView} className="h-8 px-3 rounded-lg bg-primary text-white text-xs font-semibold flex items-center gap-1.5"><Eye className="w-3.5 h-3.5" />{c.status === 'completed' ? 'Relatório' : 'Monitorar'}</button>
         {(c.status === 'draft' || c.status === 'scheduled') && <button type="button" onClick={onEdit} className="h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium flex items-center gap-1.5"><Pencil className="w-3.5 h-3.5" />Editar</button>}
