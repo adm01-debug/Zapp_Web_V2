@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5191812994` · branch `main` · 2026-11-25 10:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4f1c2ccba` · branch `main` · 2026-11-28 19:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -50,6 +50,7 @@
 | `channel_routing_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `chatbot_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `chatbot_flows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `city_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `client_wallet_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `connection_alert_preferences` | Preferencias por usuario de alerta de conexao (canais: navegador/e-mail; tipos: degradada/desconectada). Uma linha por usuario; RLS por linha; sem DELETE. | 8 colunas | migration |
 | `connection_health_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -66,7 +67,7 @@
 | `conversation_memory` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `conversation_sla` | Instancia de SLA por contato: primeiro contato, primeira resposta (mark_first_response), resolucao e flags de violacao, ligada a sla_configurations. | 10 colunas | migration |
 | `conversation_snoozes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `conversation_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `conversation_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `copilot_conversation_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `copilot_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `copilot_help_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -103,7 +104,7 @@
 | `followup_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `followup_sequences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `followup_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `geo_blocking_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `geo_blocking_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `global_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `gmail_accounts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `gmail_oauth_states` | [RLS-sem-policy: intencional] Estados temporários do fluxo OAuth do Gmail (PKCE/state). Criados e consumidos pela edge function gmail-oauth (service_role). Expiração automática. | 6 colunas | migration |
@@ -227,7 +228,7 @@
 | `voip_profile_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `warroom_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `webhook_failures` | Dead-letter dos webhooks (endpoint, evento, payload truncado, erro, retries). ACL restrita a service_role. | 11 colunas | migration |
+| `webhook_failures` | Dead-letter dos webhooks (endpoint, evento, payload truncado, erro, retries). ACL restrita a service_role. | 13 colunas | migration |
 | `webhook_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `whatsapp_connection_queues` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `whatsapp_connections` | Instancias da Evolution GO conectadas (instance_id unico), status da sessao e configuracao de webhook. | 25 colunas | migration |
@@ -251,7 +252,7 @@
 | `PERIODOS` (TS) | { value: 'hoje', label: 'Hoje' }, { value: 'ontem', label: 'Ontem' }, { value: '7d', label: '7 dias' }, { value: '30d', label: '30 dias' }, { value: 'mes', label: 'Este mês' }, { value: 'mes_passado', label: 'Mês passado' }, |  | `src/components/calls/periodos.ts` |
 | `CatalogRailAlertId` (TS) | sync \| low_stock |  | `src/components/catalog/CatalogRail.tsx` |
 | `CatalogRailFilterKey` (TS) | in_stock \| featured \| new_30d |  | `src/components/catalog/CatalogRail.tsx` |
-| `CATALOG_RAIL_TIPS` (TS) | 'Use "Enviar" no card para mandar o produto direto no WhatsApp do contato.', 'Filtre por "Em destaque" para montar uma seleção pronta antes da reunião.', 'O filtro "Novidades" mostra o que entrou nos últimos 30 dias — bom para prospecção.', 'Estoque baixo aparece no rail: priorize esses brindes ante … |  | `src/components/catalog/CatalogRail.tsx` |
+| `CATALOG_RAIL_TIPS` (TS) | 'Use "Enviar" no card para mandar o produto direto no WhatsApp do contato.', 'Filtre por "Em destaque" para montar uma seleção pronta antes da reunião.', 'O filtro "Novidades" traz o que o fornecedor marcou como novidade e ainda está no prazo — bom para prospecção.', 'Estoque baixo aparece no rail: … |  | `src/components/catalog/CatalogRail.tsx` |
 | `ProductBadgeKind` (TS) | out \| bestseller \| new \| featured \| instock |  | `src/components/catalog/catalogShared.tsx` |
 | `MessageTemplate` (TS) | formal \| informal \| promo |  | `src/components/catalog/sendProductUtils.ts` |
 | `SendMode` (TS) | product \| variant |  | `src/components/catalog/sendProductUtils.ts` |
@@ -290,7 +291,7 @@
 | `StoryMediaKind` (TS) | image \| video \| text |  | `src/components/inbox/contact-details/storyUtils.ts` |
 | `SidebarSectionTone` (TS) | blue \| purple \| green |  | `src/components/inbox/contact-details/sidebar/SidebarSection.tsx` |
 | `SinguDetailKind` (TS) | metaprograms \| fears \| decision \| budget \| influencers \| rapport \| objections |  | `src/components/inbox/contact-details/sidebar/SinguProfileDetailSheet.tsx` |
-| `SIDEBAR_SECTIONS` (TS) | 'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360' |  | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
+| `SIDEBAR_SECTIONS` (TS) | 'professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline' |  | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | `ReopenAction` (TS) | reopen \| unarchive |  | `src/components/inbox/conversation-list/ConversationReopenDialog.tsx` |
 | `MainTab` (TS) | open \| resolved \| search |  | `src/components/inbox/conversation-list/StatusChips.tsx` |
 | `SubTab` (TS) | attending \| waiting |  | `src/components/inbox/conversation-list/StatusChips.tsx` |
@@ -306,8 +307,7 @@
 | `AlertSeverity` (TS) | critical \| warning |  | `src/components/monitoring/hooks/useConnectionIncidents.ts` |
 | `INSTANCE_PAUSES_QUERY_KEY` (TS) | 'instance-pauses' |  | `src/components/monitoring/hooks/useInstancePauses.ts` |
 | `MetricStatus` (TS) | good \| warning \| critical |  | `src/components/performance/metricThresholds.ts` |
-| `PeriodOption` (TS) | 7d \| 14d \| 30d \| custom |  | `src/components/queues/PeriodSelector.tsx` |
-| … +374 linhas — lista completa em `context.json` | | | |
+| … +395 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -375,12 +375,10 @@
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useAudioMemes.ts`<br>`compara:src/hooks/realtime/useSupabaseRealtime.ts`<br>`compara:src/hooks/team-chat/useTeamConversations.ts`<br>`compara:src/hooks/team-chat/useTeamMessageReactions.ts` |
 | status | valor `offer` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/communication/useIncomingCallListener.ts`<br>`compara:supabase/functions/_shared/notification-events.ts` |
 | status | valor `not-found` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/inbox/useRealtimeInbox.ts` |
-| status | valor `block` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/integrations/useEvolutionApi.ts`<br>`escreve:src/hooks/integrations/useEvolutionApi.ts` |
 | status | valor `segstatus` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/integrations/useTalkXSegments.ts` |
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/realtime/useSupabaseRealtime.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/calls/terminoRemoto.ts`<br>`compara:src/services/outbound-message.service.ts`<br>`compara:supabase/functions/_shared/evolution-webhook-handlers.ts`<br>`compara:supabase/functions/elevenlabs-webhook/index.ts` |
 | status | valor `request_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/ai-usage.ts` |
-| status | valor `unblock` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/evolution-go-routes.ts` |
 | status | valor `approved_email_failed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/approve-password-reset/index.ts` |
 | status | valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/health/index.ts` |
 | status | valor `selectContact` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/catalog/CatalogBulkSendDialog.tsx`<br>`compara:src/components/catalog/SendProductDialog.tsx`<br>`compara:src/components/catalog/useSendProduct.ts` |
@@ -389,7 +387,7 @@
 | status | valor `qr` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mfa/MFAEnroll.tsx` |
 | status | valor `stop` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/talkx-send/index.ts` |
 | status | valor `loaded` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/catalog/catalogShared.tsx`<br>`escreve:src/components/catalog/catalogShared.tsx` |
-| status | valor `string` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/mapboxToken.ts` |
+| status | valor `string` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/integrations/useTalkXCampaignLogs.ts`<br>`compara:src/lib/mapboxToken.ts` |
 | status | valor `rpc_error` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/ai-budget.ts` |
 | status | valor `no_rows` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/ai-budget.ts` |
 | status | valor `bad_shape` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/ai-budget.ts` |
@@ -399,6 +397,8 @@
 | status | valor `string` para `connection_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/integrations/useTalkXServerResumePrecheck.ts` |
 | coluna | coluna `company_id` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `company` usada no código não existe no schema de `talkx_blacklist` |  |
+| coluna | coluna `is_new` usada no código não existe no schema de `products` |  |
+| coluna | coluna `novelty_expires_at` usada no código não existe no schema de `products` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `alem_do_limite` usada no código não existe nas migrations/types do repo | `scripts/ci/inventario-rotas.unit.mjs` |
 | tabela | tabela `audit_log` usada no código não existe nas migrations/types do repo | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |
@@ -454,6 +454,7 @@
 | rls | `link_preview_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `messages`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/monitoring/hooks/useMonitoringActions.ts` |
 | rls | `query_telemetry`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/pages/AdminTelemetriaPage.tsx` |
+| rls | `sla_alert_preferences`: acessada do front (1 arquivo(s)) sem RLS (disabled) | `src/hooks/sla/useSlaAlertPreferences.ts` |
 | rls | `talkx_test_send_claims`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `whisper_messages`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/inbox/WhisperMode.tsx` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -499,6 +500,7 @@
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/__tests__/rls-boundary.test.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/admin/useAdminData.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/alerts/__tests__/EvolutionDisconnectBanner.realtime.test.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/schedule/__tests__/ScheduleCalendarView.a11y.test.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/schedule/__tests__/ScheduleCalendarView.agenda.test.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/security/__tests__/AuditLogDashboard.hoje-janela24h.test.tsx` |
@@ -511,12 +513,15 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/chat/useContactMedia.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/chat/__tests__/useLatestAnalysis.test.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/communication/useAudioPlayer.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/copilot/useCopilotRetention.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/crm/useAgentPresence.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/integrations/useKnowledgeBase.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/integrations/__tests__/useTalkXInsights.defeito-223.test.tsx` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/security/useContactAuditTrail.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/sticker-picker/__tests__/useStickerPicker.recentes.test.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/storage/useResolvedStorageUrl.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/system/useGeoBlocking.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/system/useLinkPreviewCacheMetrics.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/team-chat/uploadTeamMedia.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/supabaseHelpers.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/contact.service.ts` |
@@ -593,7 +598,7 @@
 - `message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 165/228 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 166/229 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

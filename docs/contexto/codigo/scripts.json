@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 453,
+ "total": 458,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -284,7 +284,7 @@
   {
    "arquivo": "scripts/ci/check-workflow-pins-resolvem.mjs",
    "descricao": "Todo pin de Action (`owner/repo@<sha40> # vX.Y.Z`) precisa ser o commit REAL da tag declarada no comentário.",
-   "linhas": 98,
+   "linhas": 147,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -426,13 +426,15 @@
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
    "descricao": "Artefatos produzidos por testes nao sao fonte do projeto. O ESLint nao le o .gitignore por padrao em todas as versoes/configuracoes, entao o ratchet os",
-   "linhas": 664,
+   "linhas": 671,
    "env": [],
    "npm_scripts": [
     "lint",
     "lint:fix"
    ],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
@@ -834,7 +836,7 @@
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
    "descricao": "* Valida supabase/migrations e compara cada migration com",
-   "linhas": 1143,
+   "linhas": 1160,
    "env": [
     "DESTINO_URL",
     "LEDGER_RETRY_DELAYS_MS",
@@ -985,6 +987,37 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/check-webhook-failures-replay.sql",
+   "descricao": null,
+   "linhas": 105,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/check-webhook-failures-replay.test.sh",
+   "descricao": "Prova da migration 20261126010000_webhook_failures_replay.sql num PostgreSQL descartável (nunca produção): as colunas do replay existem, o índice da fila",
+   "linhas": 135,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/city-whitelist-network-policy.test.sh",
+   "descricao": "Bloqueio de login por CIDADE na RPC canônica resolve_network_policy (R2-AUTH-022). Prova, em PostgreSQL descartável, chamando a RPC REAL (nada de mock):",
+   "linhas": 298,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/commit-copilot-tick.test.sh",
    "descricao": "Contrato de public.commit_copilot_tick: fechar um tick do Copiloto é atômico. Migration objeto deste teste:",
    "linhas": 203,
@@ -1013,6 +1046,17 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/connections-delete-admin-only.test.sh",
+   "descricao": "Contrato de autorizacao da EXCLUSAO de conexao (DELETE em whatsapp_connections). Causa raiz: a policy de DELETE exigia apenas is_admin_or_supervisor, entao o",
+   "linhas": 226,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -1681,7 +1725,7 @@
   {
    "arquivo": "scripts/db-audit/inbox-contact-authorization.test.sh",
    "descricao": null,
-   "linhas": 486,
+   "linhas": 564,
    "env": [
     "RUNTIME_JSON"
    ],
@@ -1758,9 +1802,10 @@
   {
    "arquivo": "scripts/db-audit/lote-pendente.mjs",
    "descricao": "* W26: fonte única da regra \"apply pendente\".",
-   "linhas": 82,
+   "linhas": 101,
    "env": [
     "DESTINO_URL",
+    "DRIFT_SCRIPT",
     "GITHUB_STEP_SUMMARY"
    ],
    "npm_scripts": [],
@@ -3341,6 +3386,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh",
+   "descricao": "Harness descartável (Docker postgres:17-alpine) — N-127. Prova, em PostgreSQL 17, o delta do cartão N-127 (duplicar / arquivar /",
+   "linhas": 563,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/talkx-template-history-behavior.test.sh",
    "descricao": null,
    "linhas": 589,
@@ -4904,7 +4960,7 @@
   {
    "arquivo": "scripts/vercel/verify-release-targets.mjs",
    "descricao": null,
-   "linhas": 251,
+   "linhas": 259,
    "env": [],
    "npm_scripts": [],
    "workflows": [
