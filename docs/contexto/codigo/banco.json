@@ -33318,6 +33318,11 @@
    "usada_em": 1
   },
   {
+   "nome": "talkx_campaign_launch_checks",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "talkx_campaign_queue_by_segment",
    "definida": true,
    "usada_em": 1

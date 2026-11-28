@@ -12366,11 +12366,12 @@
     "TalkXWizardReview"
    ],
    "export_default": null,
-   "linhas": 462,
+   "linhas": 488,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useContactCustomFields",
     "useTalkXInsights",
+    "useTalkXLaunchChecks",
     "useTalkXLifecycle"
    ],
    "tabelas": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de83dab8d465905d28672f3c406efdd8015f8978",
+  "commit": "f5373f7c7642f2aa7453039e8cf126f1769a8919",
   "branch": "main",
-  "data_commit": "2026-11-28T18:09:19-03:00",
+  "data_commit": "2026-11-28T19:26:17-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5373f7c",
+    "data": "2026-11-28",
+    "assunto": "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)"
+   },
    {
     "sha": "de83dab8",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "1fad01a7",
     "data": "2026-11-26",
     "assunto": "feat(admin): historico das limpezas do cache de previas ganha tela (#3414)"
-   },
-   {
-    "sha": "87ddee79",
-    "data": "2026-11-26",
-    "assunto": "feat(seguranca): politica de protecao de contatos ganha tela de gestao (#3413)"
    }
   ],
-  "arquivos_mudados_7d": 1813,
+  "arquivos_mudados_7d": 1822,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -160,12 +160,12 @@
     "mudancas": 429
    },
    {
-    "pasta": "analise-prs/resgate-261118-lote3/fix",
-    "mudancas": 424
+    "pasta": "src/components/talkx",
+    "mudancas": 426
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 417
+    "pasta": "analise-prs/resgate-261118-lote3/fix",
+    "mudancas": 424
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 167
+    "mudancas": 169
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
@@ -286,16 +290,12 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "arquivo": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/types-sync.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "TESTING_CONVENTION.md",
-    "mudancas": 5
+    "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14934,
-  "arquivos_codigo": 5257,
-  "linhas_codigo": 973910,
+  "arquivos_total": 14936,
+  "arquivos_codigo": 5259,
+  "linhas_codigo": 974171,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
   "componentes": 959,
-  "hooks": 541,
+  "hooks": 542,
   "edge_functions": 94,
   "tabelas": 224,
   "migrations": 1169,
   "cron_jobs": 29,
-  "testes": 2876,
+  "testes": 2877,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 3989
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2361,
-   "linhas": 401713
+   "linhas": 401785
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1080,
-   "linhas": 176217
+   "arquivos": 1082,
+   "linhas": 176406
   },
   "src/i18n": {
    "arquivos": 2,

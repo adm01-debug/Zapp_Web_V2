@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2876,
+ "total": 2877,
  "por_tipo": {
   "contrato": 116,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2579
+  "unit": 2580
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2146
+   "arquivos": 2147
   },
   {
    "padrao": "outro",
@@ -12793,7 +12793,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
    "tipo": "unit",
-   "linhas": 292,
+   "linhas": 297,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/hooks/integrations/useTalkX.ts",
@@ -13706,7 +13706,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXVariablesGrammar.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 146,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXMessageEditor.tsx",
@@ -13754,7 +13754,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 143,
    "testa": [
     "src/components/talkx/TalkXView.tsx",
     "src/components/talkx/useCampaignEditor.ts"
@@ -13764,7 +13764,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
    "tipo": "unit",
-   "linhas": 820,
+   "linhas": 826,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXView.tsx",
@@ -13823,7 +13823,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx",
    "tipo": "unit",
-   "linhas": 151,
+   "linhas": 161,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx"
@@ -13833,7 +13833,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx",
    "tipo": "unit",
-   "linhas": 137,
+   "linhas": 142,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx"
@@ -13843,7 +13843,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 228,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx"
@@ -13853,7 +13853,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXWizardReview.resumo.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 96,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx"
@@ -19547,6 +19547,15 @@
     "src/lib/supabaseHelpers.ts"
    ],
    "casos": 32
+  },
+  {
+   "arquivo": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+   "tipo": "unit",
+   "linhas": 111,
+   "testa": [
+    "src/hooks/integrations/useTalkXLaunchChecks.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useTalkXLiveChannel.test.tsx",
@@ -27424,6 +27433,7 @@
   "src/hooks/integrations/useTalkXEngineAlerts.ts": 1,
   "src/hooks/integrations/useTalkXEvents.ts": 1,
   "src/hooks/integrations/useTalkXInsights.ts": 4,
+  "src/hooks/integrations/useTalkXLaunchChecks.ts": 1,
   "src/hooks/integrations/useTalkXLinks.ts": 3,
   "src/hooks/integrations/useTalkXLiveChannel.ts": 1,
   "src/hooks/integrations/useTalkXMonitorPanel.ts": 1,

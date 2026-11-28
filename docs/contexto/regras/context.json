@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "de83dab8d465905d28672f3c406efdd8015f8978",
+  "sha": "f5373f7c7642f2aa7453039e8cf126f1769a8919",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-28 21:12 UTC",
-  "files_total": 14781,
-  "code_files": 8310,
-  "code_lines": 1252812
+  "generated_at": "2026-11-28 22:28 UTC",
+  "files_total": 14783,
+  "code_files": 8312,
+  "code_lines": 1253073
  },
  "version": "1.3.2",
- "facts_hash": "84b42d0adfa8588b",
+ "facts_hash": "73b2241031d74f43",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3080,
-   ".tsx": 2535,
-   ".ts": 2070,
+   ".tsx": 2536,
+   ".ts": 2071,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -75160,6 +75160,10 @@
     "file": "src/hooks/integrations/useTalkXInsights.ts"
    },
    {
+    "name": "useTalkXLaunchChecks",
+    "file": "src/hooks/integrations/useTalkXLaunchChecks.ts"
+   },
+   {
     "name": "useTalkXLinks",
     "file": "src/hooks/integrations/useTalkXLinks.ts"
    },
@@ -76938,7 +76942,7 @@
   {
    "module": "src/components",
    "files": 2361,
-   "lines": 401713,
+   "lines": 401785,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -77285,8 +77289,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1080,
-   "lines": 176217,
+   "files": 1082,
+   "lines": 176406,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -84564,6 +84568,9 @@
    "talkx_block_recipient": [
     "src/components/talkx/tracking/TalkXRecipientRowActions.tsx"
    ],
+   "talkx_campaign_launch_checks": [
+    "src/hooks/integrations/useTalkXLaunchChecks.ts"
+   ],
    "talkx_campaign_queue_by_segment": [
     "src/components/talkx/report/TalkXCampaignReport.tsx"
    ],
@@ -87942,6 +87949,11 @@
     "file": "src/hooks/integrations/useTalkXInsights.ts",
     "name": "TalkXInsightAction",
     "values": "new-campaign | templates | campaigns"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXLaunchChecks.ts",
+    "name": "TalkXLaunchCheckSeverity",
+    "values": "ok | warn | block"
    },
    {
     "file": "src/hooks/integrations/useTalkXLiveChannel.ts",
@@ -102180,6 +102192,10 @@
    {
     "file": "src/hooks/integrations/useTalkXInsights.ts",
     "text": "2. Template campeão por TAXA de resposta (com denominador mínimo), não por"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXLaunchChecks.ts",
+    "text": "gravada o hook não chama nada; erro de permissão ou rede devolve `checks = null` e"
    },
    {
     "file": "src/hooks/integrations/useTalkXLinks.ts",
@@ -130416,6 +130432,12 @@
     "field": "type",
     "value": "links",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXLaunchChecks.ts",
+    "field": "step",
+    "value": "number",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/integrations/useTalkXLiveChannel.ts",
@@ -203906,6 +203928,38 @@
     "name": "a janela pedida define o corte das consultas"
    },
    {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "parseLaunchChecks"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "aceita a lista da RPC e normaliza campos ausentes"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "rejeita o payload inteiro quando a forma é inesperada"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "só "
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "useTalkXLaunchChecks"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "chama a RPC com o id da campanha e devolve os itens"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "sem campanha gravada não chama a RPC"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+    "name": "erro da RPC (permissão/rede) deixa a tela sem resultado em vez de quebrar"
+   },
+   {
     "file": "src/hooks/integrations/__tests__/useTalkXLiveChannel.test.tsx",
     "name": "useTalkXLiveChannel — tempo real e modo degradado (X144)"
    },
@@ -261504,6 +261558,9 @@
      ],
      "verify": [
       "compara:src/components/mfa/MFAEnroll.tsx"
+     ],
+     "number": [
+      "compara:src/hooks/integrations/useTalkXLaunchChecks.ts"
      ],
      "stop": [
       "compara:supabase/functions/talkx-send/index.ts"
@@ -344595,7 +344652,7 @@
   },
   "src/components/talkx/TalkXWizardDelivery.tsx": {
    "path": "src/components/talkx/TalkXWizardDelivery.tsx",
-   "lines": 462,
+   "lines": 488,
    "exports": [
     "function TalkXWizardDelivery",
     "function TalkXWizardReview"
@@ -346149,7 +346206,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
-   "lines": 292,
+   "lines": 297,
    "is_test": true,
    "rule_comments": [
     "rastreáveis: ele lê a permissão (`useCRMAdminAccess`, que exige `AuthProvider`)",
@@ -347699,7 +347756,7 @@
   },
   "src/components/talkx/__tests__/TalkXVariablesGrammar.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXVariablesGrammar.test.tsx",
-   "lines": 141,
+   "lines": 146,
    "is_test": true,
    "rule_comments": [
     "O que identifica a variável é a CHAVE, não o token inteiro — o editor não pode",
@@ -347790,7 +347847,7 @@
   },
   "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
-   "lines": 138,
+   "lines": 143,
    "is_test": true,
    "tests": [
     "TalkXView — ",
@@ -347800,7 +347857,7 @@
   },
   "src/components/talkx/__tests__/TalkXView.route.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-   "lines": 820,
+   "lines": 826,
    "is_test": true,
    "rule_comments": [
     "dela não pode reabrir o wizard como campanha nova em branco.",
@@ -347945,7 +348002,7 @@
   },
   "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx",
-   "lines": 151,
+   "lines": 161,
    "is_test": true,
    "rule_comments": [
     "* `ed` mínimo para renderizar a revisão (mesmo formato de TalkXView.route.test). */"
@@ -347960,7 +348017,7 @@
   },
   "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx",
-   "lines": 137,
+   "lines": 142,
    "is_test": true,
    "rule_comments": [
     "* `ed` mínimo para renderizar a revisão (mesmo formato de TalkXWizardDelivery.confirmacao.test). */"
@@ -347977,7 +348034,7 @@
   },
   "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx",
-   "lines": 223,
+   "lines": 228,
    "is_test": true,
    "errors": [
     ").textContent).toContain("
@@ -347999,7 +348056,7 @@
   },
   "src/components/talkx/__tests__/TalkXWizardReview.resumo.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXWizardReview.resumo.test.tsx",
-   "lines": 91,
+   "lines": 96,
    "is_test": true,
    "rule_comments": [
     "* A revisão não pode prometer previsão sem lastro: a taxa de resposta projetada",
@@ -376321,6 +376378,39 @@
     "500"
    ]
   },
+  "src/hooks/integrations/useTalkXLaunchChecks.ts": {
+   "path": "src/hooks/integrations/useTalkXLaunchChecks.ts",
+   "lines": 78,
+   "exports": [
+    "type TalkXLaunchCheckSeverity",
+    "interface TalkXLaunchCheck",
+    "function parseLaunchChecks",
+    "function launchBlockers",
+    "function useTalkXLaunchChecks"
+   ],
+   "rpc": [
+    "talkx_campaign_launch_checks"
+   ],
+   "enums": [
+    {
+     "name": "TalkXLaunchCheckSeverity",
+     "values": "ok | warn | block"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "step",
+     "value": "number",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "gravada o hook não chama nada; erro de permissão ou rede devolve `checks = null` e"
+   ],
+   "hooks": [
+    "useTalkXLaunchChecks"
+   ]
+  },
   "src/hooks/integrations/useTalkXLinks.ts": {
    "path": "src/hooks/integrations/useTalkXLinks.ts",
    "lines": 211,
@@ -378621,6 +378711,22 @@
     "publica o maior ganho medido, limitado ao teto",
     "fetchInsightData — janela da tela (TL-173)",
     "a janela pedida define o corte das consultas"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx": {
+   "path": "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+   "lines": 111,
+   "is_test": true,
+   "doc": "X120 — checagens de lançamento feitas pelo servidor (`talkx_campaign_launch_checks`). Prova o que a tela consome: o parsing tolerante do jsonb, a separação entre bloqueios e avisos, a chamada da RPC com o id certo e o caso base sem campanha gravada (nada é chamado).",
+   "tests": [
+    "parseLaunchChecks",
+    "aceita a lista da RPC e normaliza campos ausentes",
+    "rejeita o payload inteiro quando a forma é inesperada",
+    "só ",
+    "useTalkXLaunchChecks",
+    "chama a RPC com o id da campanha e devolve os itens",
+    "sem campanha gravada não chama a RPC",
+    "erro da RPC (permissão/rede) deixa a tela sem resultado em vez de quebrar"
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXLiveChannel.test.tsx": {
@@ -432251,10 +432357,38 @@
   }
  },
  "git": {
-  "sha": "de83dab8d465905d28672f3c406efdd8015f8978",
+  "sha": "f5373f7c7642f2aa7453039e8cf126f1769a8919",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f5373f7c",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/cadeia-de-execua-a-o-dos-relata-rios-dash083.md",
+     "docs/pendencias/e2e-logado-na-main-sl006.md",
+     "docs/pendencias/envio-de-mensagem-agendada-l01.md",
+     "docs/pendencias/envio-pela-conexa-o-escolhida-com-ritmo-x019.md",
+     "docs/pendencias/limites-por-minuto-dia-conexa-o-x018.md",
+     "docs/pendencias/proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md",
+     "docs/pendencias/qr-connect-status-logout-e-restart-com-o-token-c-e23.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXWizardDelivery.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
+     "src/components/talkx/__tests__/TalkXVariablesGrammar.test.tsx",
+     "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
+     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+     "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx",
+     "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx",
+     "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx",
+     "src/components/talkx/__tests__/TalkXWizardReview.resumo.test.tsx",
+     "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
+     "src/hooks/integrations/useTalkXLaunchChecks.ts"
+    ]
+   },
    {
     "sha": "de83dab8",
     "date": "2026-11-28",
@@ -432705,20 +432839,6 @@
      "src/hooks/integrations/__tests__/useTalkXSegmentTags.test.ts",
      "src/hooks/integrations/useTalkXSegmentTags.ts"
     ]
-   },
-   {
-    "sha": "bcfebb7a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: liga o log de entrega da campanha (talkx_campaign_logs) no painel E74 (#3405)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXAnalytics.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignLogsCard.test.tsx",
-     "src/components/talkx/analytics/TalkXCampaignLogsCard.tsx",
-     "src/hooks/integrations/__tests__/useTalkXCampaignLogs.test.ts",
-     "src/hooks/integrations/useTalkXCampaignLogs.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -432732,7 +432852,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    4
+    5
    ],
    [
     "inventario/estado/rotas.json",
@@ -432763,6 +432883,14 @@
     3
    ],
    [
+    "src/components/talkx/TalkXWizardDelivery.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    2
+   ],
+   [
     "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
     2
    ],
@@ -432787,19 +432915,11 @@
     2
    ],
    [
-    "src/components/talkx/TalkXAnalytics.tsx",
-    2
-   ],
-   [
     "scripts/db-audit/known-violations.json",
     2
    ],
    [
-    "docs/REALTIME-CHANNELS-INVENTORY.md",
-    1
-   ],
-   [
-    "docs/pendencias/hooks-das-rpcs-com-realtime-degradado-x144.md",
+    "docs/pendencias/cadeia-de-execua-a-o-dos-relata-rios-dash083.md",
     1
    ]
   ]

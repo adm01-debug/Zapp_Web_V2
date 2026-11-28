@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2473,
- "arestas": 8529,
+ "nos": 2474,
+ "arestas": 8531,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -158,7 +158,7 @@
   },
   {
    "arquivo": "src/lib/supabaseHelpers.ts",
-   "importado_por": 37
+   "importado_por": 38
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-types.ts",
