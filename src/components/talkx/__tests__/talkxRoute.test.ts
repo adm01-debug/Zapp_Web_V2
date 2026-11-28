@@ -28,6 +28,25 @@ describe('Talk X route contract (X052)', () => {
     expect(parsed.needsNormalization).toBe(false);
   });
 
+  // X145: o Monitor passou a ser aba; o endereço antigo (?screen=monitor sem tab)
+  // continua abrindo o Monitor em vez de cair na Visão geral.
+  it('tab=monitor é aba conhecida e não pede normalização', () => {
+    const parsed = parseTalkXRoute('?view=talkx&tab=monitor&campaign=c9');
+    expect(parsed.tab).toBe('monitor');
+    expect(parsed.campaign).toBe('c9');
+    expect(parsed.needsNormalization).toBe(false);
+  });
+
+  it('?screen=monitor sem tab abre a aba Monitor (link antigo)', () => {
+    const parsed = parseTalkXRoute('?view=talkx&campaign=c9&screen=monitor');
+    expect(parsed.tab).toBe('monitor');
+    expect(parsed.needsNormalization).toBe(false);
+  });
+
+  it('tab explícito vence o screen=monitor antigo', () => {
+    const parsed = parseTalkXRoute('?view=talkx&tab=analytics&campaign=c9&screen=monitor');
+    expect(parsed.tab).toBe('analytics');
+  });
   it('tab=campaigns é alias de overview', () => {
     const parsed = parseTalkXRoute('?view=talkx&tab=campaigns');
     expect(parsed.tab).toBe('overview');
