@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2874,
+ "total": 2876,
  "por_tipo": {
   "contrato": 116,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2577
+  "unit": 2579
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2144
+   "arquivos": 2146
   },
   {
    "padrao": "outro",
@@ -12963,6 +12963,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
+   "tipo": "unit",
+   "linhas": 136,
+   "testa": [
+    "src/components/talkx/TalkXLiveMonitor.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
    "tipo": "unit",
    "linhas": 287,
@@ -19556,6 +19565,15 @@
     "src/hooks/integrations/useTalkXMonitor.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/hooks/integrations/useTalkXMonitorPanel.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/integrations/__tests__/useTalkXOverviewStats.test.tsx",
@@ -26958,7 +26976,7 @@
   "src/components/talkx/TalkXContactSelector.tsx": 1,
   "src/components/talkx/TalkXHelp.tsx": 1,
   "src/components/talkx/TalkXInteractiveEditor.tsx": 1,
-  "src/components/talkx/TalkXLiveMonitor.tsx": 6,
+  "src/components/talkx/TalkXLiveMonitor.tsx": 7,
   "src/components/talkx/TalkXMediaDropzone.tsx": 1,
   "src/components/talkx/TalkXMessageEditor.tsx": 3,
   "src/components/talkx/TalkXMessagePreview.tsx": 1,
@@ -27409,6 +27427,7 @@
   "src/hooks/integrations/useTalkXLinks.ts": 3,
   "src/hooks/integrations/useTalkXLiveChannel.ts": 1,
   "src/hooks/integrations/useTalkXMonitor.ts": 1,
+  "src/hooks/integrations/useTalkXMonitorPanel.ts": 1,
   "src/hooks/integrations/useTalkXOverviewStats.ts": 1,
   "src/hooks/integrations/useTalkXResumeChecklist.ts": 2,
   "src/hooks/integrations/useTalkXSegmentProgress.ts": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9b8092cf2e21e9c5382dc1317f20719560f9adc1",
+  "sha": "e4f1c2ccbab5d0351a4d87b9d17acd74c9b0fd1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-28 18:53 UTC",
-  "files_total": 14777,
-  "code_files": 8306,
-  "code_lines": 1252108
+  "generated_at": "2026-11-28 19:36 UTC",
+  "files_total": 14780,
+  "code_files": 8309,
+  "code_lines": 1252521
  },
  "version": "1.3.2",
- "facts_hash": "092e68b511d8df5b",
+ "facts_hash": "ea9948c4dcbb8b24",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3080,
-   ".tsx": 2534,
-   ".ts": 2067,
+   ".tsx": 2535,
+   ".ts": 2069,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -73453,7 +73453,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2362,
+  "components_count": 2363,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75174,6 +75174,10 @@
    {
     "name": "useTalkXMonitor",
     "file": "src/hooks/integrations/useTalkXMonitor.ts"
+   },
+   {
+    "name": "useTalkXMonitorPanel",
+    "file": "src/hooks/integrations/useTalkXMonitorPanel.ts"
    },
    {
     "name": "useTalkXOverviewStats",
@@ -76929,8 +76933,8 @@
   },
   {
    "module": "src/components",
-   "files": 2360,
-   "lines": 401371,
+   "files": 2361,
+   "lines": 401542,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -77277,8 +77281,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1077,
-   "lines": 175855,
+   "files": 1079,
+   "lines": 176097,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -84593,6 +84597,9 @@
    ],
    "talkx_match_optout": [
     "supabase/functions/_shared/evolution-webhook-messages.ts"
+   ],
+   "talkx_monitor_panel": [
+    "src/hooks/integrations/useTalkXMonitorPanel.ts"
    ],
    "talkx_next_recipients": [
     "supabase/functions/talkx-send/index.ts"
@@ -99966,6 +99973,10 @@
     "text": "(mesmo motivo pelo qual o gráfico de ritmo também não deve receber esse filtro)."
    },
    {
+    "file": "src/components/talkx/TalkXLiveMonitor.tsx",
+    "text": "linha correspondente não é desenhada (regra A9: nada de \"0%\" no lugar de \"sem dado\")."
+   },
+   {
     "file": "src/components/talkx/TalkXMediaDropzone.tsx",
     "text": "A validação (16 MB e a lista de tipos de CAP-059), a leitura das dimensões e o"
    },
@@ -102204,6 +102215,10 @@
    {
     "file": "src/hooks/integrations/useTalkXMediaUrl.ts",
     "text": "Resposta atrasada de um caminho anterior não pode virar a URL do atual."
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXMonitorPanel.ts",
+    "text": "Shape inesperado (ex.: jsonb nulo) não pode derrubar a tela."
    },
    {
     "file": "src/hooks/integrations/useTalkXOverviewStats.ts",
@@ -117902,6 +117917,11 @@
     "file": "src/hooks/integrations/useTalkXMediaUrl.ts",
     "name": "TALKX_MEDIA_BUCKET",
     "value": "'talkx-media'"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXMonitorPanel.ts",
+    "name": "PANEL_ERROR",
+    "value": "'talkx-monitor-panel: falha ao consultar talkx_monitor_panel'"
    },
    {
     "file": "src/hooks/integrations/useTalkXOverviewStats.ts",
@@ -177438,6 +177458,22 @@
     "name": "a saída "
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
+    "name": "TalkXLiveMonitor — painel da RPC (X140)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
+    "name": "pede o painel da campanha aberta"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
+    "name": "a faixa mostra os opt-outs e o comparativo que só a RPC entrega"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
+    "name": "sem payload da RPC a faixa usa a campanha e nao inventa comparativo"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx",
     "name": "matriz de estados — TalkXLiveMonitor (X047c)"
    },
@@ -203960,6 +203996,30 @@
    {
     "file": "src/hooks/integrations/__tests__/useTalkXMonitor.test.ts",
     "name": "mantém 5 s quando o chamador omite o intervalo (chamada com 2 args)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+    "name": "useTalkXMonitorPanel"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+    "name": "entrega o payload da RPC pronto para a tela"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+    "name": "erro da RPC vira isError (nunca tela vazia silenciosa)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+    "name": "sem campanha nao consulta a RPC"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+    "name": "filtros do cabecalho viram argumentos da RPC"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+    "name": "sem dia e sem segmentacao os filtros ficam ausentes (default do banco)"
    },
    {
     "file": "src/hooks/integrations/__tests__/useTalkXOverviewStats.test.tsx",
@@ -343988,7 +344048,7 @@
   },
   "src/components/talkx/TalkXLiveMonitor.tsx": {
    "path": "src/components/talkx/TalkXLiveMonitor.tsx",
-   "lines": 389,
+   "lines": 424,
    "exports": [
     "function TalkXLiveMonitor"
    ],
@@ -344043,7 +344103,8 @@
    ],
    "rule_comments": [
     "X145: o recorte do dia não pode esconder quem ainda está na fila (sem `sent_at`):",
-    "(mesmo motivo pelo qual o gráfico de ritmo também não deve receber esse filtro)."
+    "(mesmo motivo pelo qual o gráfico de ritmo também não deve receber esse filtro).",
+    "linha correspondente não é desenhada (regra A9: nada de \"0%\" no lugar de \"sem dado\")."
    ],
    "pagination": [
     "200"
@@ -346423,6 +346484,17 @@
     "retomar: um clique (sem diálogo) executa startCampaign — decisão do dono, 2026-11-13",
     "retomar recusado pela Edge (false) não abre diálogo: o aviso é o toast do próprio startCampaign",
     "a saída "
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
+   "lines": 136,
+   "is_test": true,
+   "tests": [
+    "TalkXLiveMonitor — painel da RPC (X140)",
+    "pede o painel da campanha aberta",
+    "a faixa mostra os opt-outs e o comparativo que só a RPC entrega",
+    "sem payload da RPC a faixa usa a campanha e nao inventa comparativo"
    ]
   },
   "src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx": {
@@ -376474,6 +376546,37 @@
     "2000"
    ]
   },
+  "src/hooks/integrations/useTalkXMonitorPanel.ts": {
+   "path": "src/hooks/integrations/useTalkXMonitorPanel.ts",
+   "lines": 140,
+   "exports": [
+    "interface TalkXMonitorPanelKpis",
+    "interface TalkXMonitorPanelSeriesPoint",
+    "interface TalkXMonitorPanelSpark",
+    "interface TalkXMonitorPanelMotor",
+    "interface TalkXMonitorPanelHealth",
+    "interface TalkXMonitorPanelPayload",
+    "interface UseTalkXMonitorPanelOptions",
+    "interface UseTalkXMonitorPanelResult",
+    "function useTalkXMonitorPanel"
+   ],
+   "rpc": [
+    "talkx_monitor_panel"
+   ],
+   "params": [
+    {
+     "name": "PANEL_ERROR",
+     "value": "'talkx-monitor-panel: falha ao consultar talkx_monitor_panel'"
+    }
+   ],
+   "rule_comments": [
+    "Shape inesperado (ex.: jsonb nulo) não pode derrubar a tela."
+   ],
+   "doc": "X140/X144 — painel do monitor numa consulta só. Antes: a tela lia 2.000 destinatários a cada 5 s e somava no navegador (`useTalkXMonitor.buildRateByMinute`), o que não escala e deixa a conta exposta ao que coube na página. A RPC `talkx_monitor_panel` (20261011003003) já devolve KPIs, comparativos, s …",
+   "hooks": [
+    "useTalkXMonitorPanel"
+   ]
+  },
   "src/hooks/integrations/useTalkXOverviewStats.ts": {
    "path": "src/hooks/integrations/useTalkXOverviewStats.ts",
    "lines": 96,
@@ -378576,6 +378679,20 @@
     "desliga o polling quando o chamador passa false (canal ao vivo)",
     "usa o intervalo do chamador no modo degradado (panelPollMs)",
     "mantém 5 s quando o chamador omite o intervalo (chamada com 2 args)"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts": {
+   "path": "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+   "lines": 102,
+   "is_test": true,
+   "doc": "X140/X144: o painel do monitor sai da RPC `talkx_monitor_panel`, não de 2.000 linhas somadas no navegador. O contrato que a tela consome é o deste teste: erro da RPC vira `isError` (e não tela vazia), filtros viram argumentos da RPC.",
+   "tests": [
+    "useTalkXMonitorPanel",
+    "entrega o payload da RPC pronto para a tela",
+    "erro da RPC vira isError (nunca tela vazia silenciosa)",
+    "sem campanha nao consulta a RPC",
+    "filtros do cabecalho viram argumentos da RPC",
+    "sem dia e sem segmentacao os filtros ficam ausentes (default do banco)"
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXOverviewStats.test.tsx": {
@@ -432153,10 +432270,25 @@
   }
  },
  "git": {
-  "sha": "9b8092cf2e21e9c5382dc1317f20719560f9adc1",
+  "sha": "e4f1c2ccbab5d0351a4d87b9d17acd74c9b0fd1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e4f1c2cc",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: Monitor le os numeros da RPC talkx_monitor_panel (X140) (#3437)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/rpc-talkx-monitor-panel-x140.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXLiveMonitor.tsx",
+     "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
+     "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
+     "src/hooks/integrations/useTalkXMonitorPanel.ts"
+    ]
+   },
    {
     "sha": "9b8092cf",
     "date": "2026-11-28",
@@ -432592,48 +432724,31 @@
      "src/hooks/integrations/__tests__/useTalkXCampaignRevenue.test.ts",
      "src/hooks/integrations/useTalkXCampaignRevenue.ts"
     ]
-   },
-   {
-    "sha": "73c76a78",
-    "date": "2026-11-26",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#3399)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "scripts/db-audit/grants-baseline.json",
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    14
+    13
    ],
    [
     "docs/talkx/ESTADOS.md",
-    9
-   ],
-   [
-    "supabase/schema-catalog.json",
-    4
-   ],
-   [
-    "supabase/schema-manifest.json",
-    4
+    10
    ],
    [
     "inventario/estado/rotas.json",
     4
    ],
    [
-    "scripts/db-audit/grants-baseline.json",
+    "docs/pendencias/_ordem.md",
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "supabase/schema-catalog.json",
+    3
+   ],
+   [
+    "supabase/schema-manifest.json",
     3
    ],
    [
@@ -432653,7 +432768,7 @@
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "src/components/talkx/TalkXLiveMonitor.tsx",
     2
    ],
    [
@@ -432665,27 +432780,31 @@
     2
    ],
    [
+    "scripts/db-audit/grants-baseline.json",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
     "scripts/db-audit/known-violations.json",
     2
    ],
    [
-    "docs/pendencias/aba-e-campanha-na-url-x052.md",
+    "docs/pendencias/rpc-talkx-monitor-panel-x140.md",
     1
    ],
    [
-    "docs/pendencias/aba-monitor-no-ma-dulo-x145.md",
+    "src/components/talkx/__tests__/TalkXLiveMonitor.painelRpc.test.tsx",
     1
    ],
    [
-    "src/components/talkx/TalkXView.tsx",
+    "src/hooks/integrations/__tests__/useTalkXMonitorPanel.test.ts",
     1
    ],
    [
-    "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
-    1
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "src/hooks/integrations/useTalkXMonitorPanel.ts",
     1
    ]
   ]

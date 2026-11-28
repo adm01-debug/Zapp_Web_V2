@@ -12100,7 +12100,7 @@
     "TalkXLiveMonitor"
    ],
    "export_default": null,
-   "linhas": 389,
+   "linhas": 424,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXConnectionStatus",
@@ -12108,6 +12108,7 @@
     "useTalkXLifecycle",
     "useTalkXLiveChannel",
     "useTalkXMonitor",
+    "useTalkXMonitorPanel",
     "useTalkXServerResumePrecheck"
    ],
    "tabelas": [

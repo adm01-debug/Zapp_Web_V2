@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b8092cf2e21e9c5382dc1317f20719560f9adc1",
+  "commit": "e4f1c2ccbab5d0351a4d87b9d17acd74c9b0fd1b",
   "branch": "main",
-  "data_commit": "2026-11-28T15:41:09-03:00",
+  "data_commit": "2026-11-28T16:24:51-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e4f1c2cc",
+    "data": "2026-11-28",
+    "assunto": "feat: Monitor le os numeros da RPC talkx_monitor_panel (X140) (#3437)"
+   },
    {
     "sha": "9b8092cf",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "583c6450",
     "data": "2026-11-26",
     "assunto": "feat(seguranca): trilha de exclusoes e bloqueios de contato ganha tela (#3412)"
-   },
-   {
-    "sha": "0a6acffd",
-    "data": "2026-11-26",
-    "assunto": "feat(talkx): liga os alertas do motor (talkx_alerts) no acompanhamento (#3408)"
    }
   ],
-  "arquivos_mudados_7d": 1801,
+  "arquivos_mudados_7d": 1802,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 407
+    "mudancas": 409
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -180,12 +180,12 @@
     "mudancas": 232
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 161
+    "pasta": "src/hooks/integrations",
+    "mudancas": 162
    },
    {
-    "pasta": "src/hooks/integrations",
-    "mudancas": 160
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 161
    },
    {
     "pasta": "src/components/contacts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14930,
-  "arquivos_codigo": 5253,
-  "linhas_codigo": 973206,
+  "arquivos_total": 14933,
+  "arquivos_codigo": 5256,
+  "linhas_codigo": 973619,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
   "componentes": 959,
-  "hooks": 539,
+  "hooks": 540,
   "edge_functions": 94,
   "tabelas": 224,
   "migrations": 1169,
   "cron_jobs": 29,
-  "testes": 2874,
+  "testes": 2876,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 3989
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2360,
-   "linhas": 401371
+   "arquivos": 2361,
+   "linhas": 401542
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1077,
-   "linhas": 175855
+   "arquivos": 1079,
+   "linhas": 176097
   },
   "src/i18n": {
    "arquivos": 2,

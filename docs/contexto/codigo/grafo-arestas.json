@@ -6708,6 +6708,7 @@
    "src/hooks/integrations/useTalkXEvents.ts",
    "src/hooks/integrations/useTalkXLiveChannel.ts",
    "src/hooks/integrations/useTalkXMonitor.ts",
+   "src/hooks/integrations/useTalkXMonitorPanel.ts",
    "src/hooks/integrations/useTalkXServerResumePrecheck.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/chart-theme.ts",
@@ -9730,6 +9731,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useTalkXMonitor.ts": [
+   "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXMonitorPanel.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXOverviewStats.ts": [
