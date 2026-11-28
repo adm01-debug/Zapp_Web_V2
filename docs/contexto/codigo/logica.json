@@ -1,18 +1,18 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 215,
+ "total": 217,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 3,
-  "lib": 156,
+  "lib": 157,
   "providers": 1,
   "python": 15,
   "segments": 1,
-  "services": 20,
+  "services": 21,
   "utils": 8
  },
  "arquivos": [
@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 385,
+   "usado_por": 406,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -939,7 +939,7 @@
     "pages/admin",
     "services"
    ],
-   "coberto_por_testes": 38,
+   "coberto_por_testes": 41,
    "orfao": false
   },
   {
@@ -982,7 +982,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 15958,
+   "linhas": 16053,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2986,7 +2986,7 @@
     "shouldReport"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 85,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3197,7 +3197,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/calls",
     "components/inbox",
@@ -3491,7 +3491,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "hooks/chat"
    ],
@@ -3530,13 +3530,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/chat",
     "lib/journey"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -3564,12 +3564,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/inbox",
+    "hooks/chat",
     "lib"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -3596,7 +3597,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "hooks/chat",
     "lib/journey"
@@ -3654,10 +3655,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/inbox",
+    "hooks/chat"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/lazyToast.ts",
@@ -3757,7 +3761,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/contacts",
     "components/dashboard",
@@ -3790,7 +3794,7 @@
     "logger"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 138,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3801,7 +3805,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 211,
+   "usado_por": 217,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4185,7 +4189,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
     "components/contacts",
     "components/inbox",
@@ -4577,12 +4581,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "hooks/auth",
+    "hooks/inbox",
     "providers"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4625,7 +4630,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
     "components/inbox",
     "hooks/analytics",
@@ -4638,6 +4643,33 @@
     "hooks/integrations",
     "hooks/sla",
     "hooks/team-chat"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/redactPII.ts",
+   "camada": "lib",
+   "exports": [
+    "EMAIL_REDACTED",
+    "PHONE_REDACTED",
+    "SECRET_REDACTED",
+    "redactPII",
+    "redactPIIValue"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5062,8 +5094,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components/inbox",
     "hooks/sla"
    ],
    "coberto_por_testes": 2,
@@ -5228,7 +5261,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 34,
    "usado_por_modulos": [
     "components/admin",
     "components/security",
@@ -5239,7 +5272,7 @@
     "pages",
     "pages/admin"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -5502,7 +5535,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 482,
+   "usado_por": 487,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -6103,6 +6136,35 @@
    "orfao": true
   },
   {
+   "arquivo": "src/services/deadLetter.service.ts",
+   "camada": "services",
+   "exports": [
+    "DEAD_LETTER_LIMITE",
+    "DeadLetterItem",
+    "ReplayResultado",
+    "fetchDeadLetterFila",
+    "reprocessarDeadLetter"
+   ],
+   "export_default": null,
+   "linhas": 64,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "webhook-replay"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/monitoring"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/evolution.service.ts",
    "camada": "services",
    "exports": [
@@ -6296,7 +6358,7 @@
     "NavigationService"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 220,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
