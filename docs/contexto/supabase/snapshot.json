@@ -67967,6 +67967,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/integrations/useTalkXRecipientsPage.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261011003004_talkx_campaign_timeline_page.sql",
               "hits": 2
             },
@@ -67975,7 +67979,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
