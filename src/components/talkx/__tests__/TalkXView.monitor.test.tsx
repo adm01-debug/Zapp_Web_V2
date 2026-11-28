@@ -197,7 +197,8 @@ describe('TalkXView — tela Monitor (X145)', () => {
     expect(await screen.findByText('Nenhuma campanha em andamento')).toBeTruthy();
     expect(screen.queryByText('Monitor ao Vivo')).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Nova campanha' }));
+    const newButtons = screen.getAllByRole('button', { name: 'Nova campanha' });
+    fireEvent.click(newButtons[newButtons.length - 1]!);
     await waitFor(() => expect(screen.getByTestId('wizard').getAttribute('data-campaign-id')).toBe('new'));
   });
 

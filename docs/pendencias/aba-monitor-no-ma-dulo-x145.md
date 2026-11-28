@@ -1,6 +1,6 @@
 # X145 — Aba "Monitor" no módulo
 
-- **Estado**: PARCIAL
+- **Estado**: J? PRONTO
 - **Prioridade**: P3
 - **Anexo**: 01 · **Seção**: 3.12 Talk X — Fase 11 · Acompanhar campanha (X140–X160: 0 concluídos)
 
@@ -13,9 +13,9 @@ Aba "Monitor" no módulo.
 ## Estado real conferido
 
 - **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Monitor como aba
+- **Planejado**: Monitor como aba ? **entregue** em 28/11/2026
 - **Existe hoje** (evidência da auditoria): Monitor só como sobreposição (TalkXView.tsx:291-302)
-- **Falta**: Aba
+- **Falta**: ?
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
