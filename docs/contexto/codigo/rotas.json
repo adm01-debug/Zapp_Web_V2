@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 18,
+  "urls": 21,
   "rotas_http_backend": 11,
-  "vistas_por_id": 55,
-  "itens_menu": 61,
-  "lazy": 153
+  "vistas_por_id": 56,
+  "itens_menu": 62,
+  "lazy": 157
  },
  "urls": [
   {
@@ -24,6 +24,7 @@
    "definida_em": "src/routes/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
     "useAIProviders",
@@ -105,6 +106,7 @@
     "useChatSearch",
     "useChatTextSize",
     "useChatbotFlows",
+    "useCityWhitelist",
     "useClientErrors",
     "useClientWallet",
     "useCoachingTip",
@@ -118,6 +120,7 @@
     "useConnectionQueues",
     "useConnectionsHealth",
     "useConnectionsManager",
+    "useConnectionsRealtime",
     "useContactActivity",
     "useContactAgenda",
     "useContactCrm360",
@@ -137,6 +140,7 @@
     "useContactSearch",
     "useContactSearchV2",
     "useContactSidebar",
+    "useContactSlaTimeline",
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
@@ -147,12 +151,12 @@
     "useContactsSearch",
     "useContactsV2Flags",
     "useContactsViewState",
+    "useContagemAnimada",
     "useContagemComMola",
     "useContainerColumns",
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
-    "useConversationHistoryTimeline",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -160,6 +164,7 @@
     "useConversationViewers",
     "useCopilotFeedback",
     "useCopilotLearning",
+    "useCopilotRetention",
     "useCopilotSession",
     "useCopilotSupervisor",
     "useCostDashboard",
@@ -167,6 +172,7 @@
     "useCreateDepartmentInvite",
     "useCreateMultiplixDispatch",
     "useCreateTeamConversation",
+    "useCrisisRoomMetrics",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -178,6 +184,7 @@
     "useDashboardUrlFilters",
     "useDashboardWidgets",
     "useDataMasking",
+    "useDeadLetterReplay",
     "useDeadlineCalculator",
     "useDebounce",
     "useDebouncedCallback",
@@ -197,6 +204,7 @@
     "useDiscountGuardrail",
     "useDocumentBadge",
     "useDocumentTitle",
+    "useDocumentVisible",
     "useDownloadPermission",
     "useDraftOwnerId",
     "useEditTeamMessage",
@@ -279,6 +287,9 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useIsMutating",
+    "useJourneyCalls",
+    "useJourneyEmails",
+    "useJourneyTimeline",
     "useKeyboardHeight",
     "useKeyboardNavigation",
     "useKnowledgeBase",
@@ -314,6 +325,8 @@
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -338,6 +351,8 @@
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
+    "useMultiplixDeadLetterCount",
+    "useMultiplixDeadLetters",
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
@@ -391,6 +406,7 @@
     "usePrefersReducedMotion",
     "usePressaoLonga",
     "usePriceAnchoring",
+    "usePrimeiroQuadro",
     "useProductRecommendation",
     "usePromptVersioning",
     "usePublishIncomingAlertIdentity",
@@ -430,10 +446,12 @@
     "useReducedMotion",
     "useReducer",
     "useRef",
+    "useRemindMessage",
     "useReminderOffer",
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReportMessage",
     "useReportsData",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
@@ -467,6 +485,7 @@
     "useSilenceDetector",
     "useSipClient",
     "useSipConnection",
+    "useSlaAlertPreferences",
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
@@ -488,11 +507,16 @@
     "useTalkX",
     "useTalkXAbStats",
     "useTalkXAnalytics",
+    "useTalkXCampaignLogs",
+    "useTalkXCampaignPace",
+    "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXDataJobs",
+    "useTalkXEngineAlerts",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -505,9 +529,12 @@
     "useTalkXLiveChannel",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
+    "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
+    "useTalkXSegmentTags",
     "useTalkXSegments",
     "useTalkXServerResumePrecheck",
     "useTalkXServiceStatus",
@@ -541,6 +568,7 @@
     "useThemePreset",
     "useToast",
     "useTodayHourlyVolume",
+    "useToggleMessageFavorite",
     "useToggleMuteConversation",
     "useTour",
     "useTradeOffer",
@@ -584,6 +612,7 @@
     "useZenMode"
    ],
    "hooks_locais": [
+    "useAIBudgetSummary",
     "useAIFeatureNavigation",
     "useAIInsights",
     "useAIProviders",
@@ -662,6 +691,7 @@
     "useChatSearch",
     "useChatTextSize",
     "useChatbotFlows",
+    "useCityWhitelist",
     "useClientErrors",
     "useClientWallet",
     "useCoachingTip",
@@ -675,6 +705,7 @@
     "useConnectionQueues",
     "useConnectionsHealth",
     "useConnectionsManager",
+    "useConnectionsRealtime",
     "useContactAgenda",
     "useContactCrm360",
     "useContactCustomFields",
@@ -693,6 +724,7 @@
     "useContactSearch",
     "useContactSearchV2",
     "useContactSidebar",
+    "useContactSlaTimeline",
     "useContactSource",
     "useContactStats",
     "useContactSummaryNote",
@@ -706,7 +738,6 @@
     "useContainerColumns",
     "useConversationActions",
     "useConversationAnalyses",
-    "useConversationHistoryTimeline",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -714,6 +745,7 @@
     "useConversationViewers",
     "useCopilotFeedback",
     "useCopilotLearning",
+    "useCopilotRetention",
     "useCopilotSession",
     "useCopilotSupervisor",
     "useCostDashboard",
@@ -721,6 +753,7 @@
     "useCreateDepartmentInvite",
     "useCreateMultiplixDispatch",
     "useCreateTeamConversation",
+    "useCrisisRoomMetrics",
     "useCurrentModule",
     "useCustomEmojis",
     "useCustomShortcuts",
@@ -732,6 +765,7 @@
     "useDashboardUrlFilters",
     "useDashboardWidgets",
     "useDataMasking",
+    "useDeadLetterReplay",
     "useDeadlineCalculator",
     "useDebounce",
     "useDebouncedCallback",
@@ -822,6 +856,9 @@
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
+    "useJourneyCalls",
+    "useJourneyEmails",
+    "useJourneyTimeline",
     "useKeyboardHeight",
     "useKeyboardNavigation",
     "useKnowledgeBase",
@@ -851,6 +888,8 @@
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -871,6 +910,8 @@
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
+    "useMultiplixDeadLetterCount",
+    "useMultiplixDeadLetters",
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
@@ -952,10 +993,12 @@
     "useRecentSentimentAlerts",
     "useRecommendedProducts",
     "useReducedMotion",
+    "useRemindMessage",
     "useReminderOffer",
     "useRemoveConversationMember",
     "useRemoveDepartmentMember",
     "useRenameConversation",
+    "useReportMessage",
     "useReportsData",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
@@ -987,6 +1030,7 @@
     "useSilenceDetector",
     "useSipClient",
     "useSipConnection",
+    "useSlaAlertPreferences",
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
@@ -1005,11 +1049,16 @@
     "useTalkX",
     "useTalkXAbStats",
     "useTalkXAnalytics",
+    "useTalkXCampaignLogs",
+    "useTalkXCampaignPace",
+    "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXDataJobs",
+    "useTalkXEngineAlerts",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -1021,9 +1070,12 @@
     "useTalkXLiveChannel",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
+    "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
+    "useTalkXSegmentTags",
     "useTalkXSegments",
     "useTalkXServerResumePrecheck",
     "useTalkXServiceStatus",
@@ -1057,6 +1109,7 @@
     "useThemePreset",
     "useToast",
     "useTodayHourlyVolume",
+    "useToggleMessageFavorite",
     "useToggleMuteConversation",
     "useTour",
     "useTradeOffer",
@@ -1120,6 +1173,7 @@
     "channel_routing_rules",
     "chatbot_executions",
     "chatbot_flows",
+    "city_whitelist",
     "client_wallet_rules",
     "connection_alert_preferences",
     "connection_health_logs",
@@ -1160,7 +1214,10 @@
     "ip_whitelist",
     "knowledge_base_articles",
     "knowledge_base_files",
+    "message_favorites",
+    "message_pins",
     "message_reactions",
+    "message_reports",
     "message_templates",
     "messages",
     "meta_capi_events",
@@ -1187,12 +1244,14 @@
     "scheduled_messages",
     "scheduled_report_configs",
     "security_alerts",
+    "sla_alert_preferences",
     "sla_configurations",
     "sla_rules",
     "stickers",
     "talkx_blacklist",
     "talkx_campaign_metrics",
     "talkx_campaigns",
+    "talkx_data_jobs",
     "talkx_link_clicks",
     "talkx_recipients",
     "talkx_segments",
@@ -1221,9 +1280,11 @@
    "rpcs": [
     "admin_set_role",
     "app_bootstrap",
+    "archive_talkx_template",
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
+    "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
     "create_department_invite",
     "create_team_group_conversation",
@@ -1233,7 +1294,9 @@
     "dashboard_sentiment_alerts",
     "delete_contact",
     "delete_contacts",
+    "delete_talkx_template",
     "delivery_stats",
+    "duplicate_talkx_template",
     "enqueue_group_outbound_message",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
@@ -1253,6 +1316,7 @@
     "inbox_unread_total",
     "increment_custom_emoji_use",
     "is_admin_or_supervisor",
+    "list_multiplix_dead_letters",
     "log_audit_event",
     "log_search_event",
     "log_talkx_campaign_checklist",
@@ -1262,10 +1326,14 @@
     "my_calls_kpi",
     "my_network_status",
     "pause_instance",
+    "pin_message",
     "purge_gmail_account_data",
     "reassign_absent_agents",
     "reassign_overloaded_agents",
+    "record_sla_alert",
+    "remind_me_about_message",
     "reopen_conversation",
+    "report_message",
     "resume_instance",
     "retry_talkx_recipients",
     "search_contacts",
@@ -1295,13 +1363,16 @@
     "talkx_campaign_segment_progress",
     "talkx_delete_link",
     "talkx_engine_window_open",
+    "talkx_monitor_panel",
     "talkx_overview_stats",
     "talkx_top_segments",
     "talkx_upsert_link",
+    "toggle_message_favorite",
     "toggle_team_reaction",
     "transfer_conversation",
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership",
+    "unpin_message",
     "update_talkx_template_with_snapshot",
     "user_has_permission",
     "warroom_agent_today",
@@ -1358,7 +1429,8 @@
     "voice-agent",
     "voice-changer",
     "webauthn",
-    "webhook-diagnostic"
+    "webhook-diagnostic",
+    "webhook-replay"
    ],
    "canais_realtime": [
     "agent-presence-changes",
@@ -1367,19 +1439,16 @@
     "conversation:${contactId}",
     "copilot_insights:${sessionId}",
     "diagnostics-realtime-probe",
-    "disconnect-banner",
     "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
     "multiplix-mon-${dispatchId}",
     "notifications-changes",
     "talkx-logs-${campaignId}",
-    "talkx-mon-${campaignId}",
     "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
     "warroom-alerts-realtime",
-    "whatsapp-connections-changes",
     "work-items:${profileId}:${secureRandomFloat().toString(36).slice(2)}"
    ],
    "flags": [
@@ -1444,7 +1513,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1590
+   "arquivos_puxados": 1637
   },
   {
    "protegida": false,
@@ -1469,7 +1538,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 3
+   "arquivos_puxados": 4
   },
   {
    "protegida": false,
@@ -1548,7 +1617,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": false,
@@ -1577,6 +1646,272 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 3
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/auditoria-contatos",
+   "componente": "ContactAuditPage",
+   "arquivo": "src/pages/admin/ContactAuditPage.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAppBootstrap",
+    "useAuth",
+    "useCallback",
+    "useContactAuditTrail",
+    "useContext",
+    "useEffect",
+    "useInfiniteQuery",
+    "useMemo",
+    "useMessageUpdateBatcher",
+    "useNotificationLeader",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useRef",
+    "useState",
+    "useSyncExternalStore",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "hooks_locais": [
+    "useAppBootstrap",
+    "useAuth",
+    "useContactAuditTrail",
+    "useMessageUpdateBatcher",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "tabelas": [
+    "contacts",
+    "messages",
+    "profiles",
+    "user_roles",
+    "user_settings"
+   ],
+   "rpcs": [
+    "app_bootstrap",
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "user_has_permission"
+   ],
+   "edges": [
+    "auth-login",
+    "detect-new-device"
+   ],
+   "canais_realtime": [
+    "chat-reactions:${messageId}"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "status",
+    "supervisor"
+   ],
+   "arquivos_puxados": 60
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/cache-previas",
+   "componente": "LinkPreviewCachePage",
+   "arquivo": "src/pages/admin/LinkPreviewCachePage.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAppBootstrap",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useLinkPreviewCacheMetrics",
+    "useMemo",
+    "useMessageUpdateBatcher",
+    "useNavigate",
+    "useNotificationLeader",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useRef",
+    "useState",
+    "useSyncExternalStore",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "hooks_locais": [
+    "useAppBootstrap",
+    "useAuth",
+    "useLinkPreviewCacheMetrics",
+    "useMessageUpdateBatcher",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "tabelas": [
+    "contacts",
+    "messages",
+    "profiles",
+    "user_roles",
+    "user_settings"
+   ],
+   "rpcs": [
+    "app_bootstrap",
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "user_has_permission"
+   ],
+   "edges": [
+    "auth-login",
+    "detect-new-device"
+   ],
+   "canais_realtime": [
+    "chat-reactions:${messageId}"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "alert",
+    "supervisor"
+   ],
+   "arquivos_puxados": 56
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/protecao-contatos",
+   "componente": "ContactProtectionPage",
+   "arquivo": "src/pages/admin/ContactProtectionPage.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAppBootstrap",
+    "useAuth",
+    "useCallback",
+    "useContactProtectionPolicies",
+    "useContext",
+    "useDeleteContactProtectionPolicy",
+    "useEffect",
+    "useMemo",
+    "useMessageUpdateBatcher",
+    "useMutation",
+    "useMyContactProtectionPolicy",
+    "useNotificationLeader",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useRef",
+    "useSaveContactProtectionPolicy",
+    "useState",
+    "useSyncExternalStore",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "hooks_locais": [
+    "useAppBootstrap",
+    "useAuth",
+    "useContactProtectionPolicies",
+    "useDeleteContactProtectionPolicy",
+    "useMessageUpdateBatcher",
+    "useMyContactProtectionPolicy",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useSaveContactProtectionPolicy",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "tabelas": [
+    "contact_protection_policy",
+    "contacts",
+    "messages",
+    "profiles",
+    "user_roles",
+    "user_settings"
+   ],
+   "rpcs": [
+    "app_bootstrap",
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "get_my_protection_policy",
+    "user_has_permission"
+   ],
+   "edges": [
+    "auth-login",
+    "detect-new-device"
+   ],
+   "canais_realtime": [
+    "chat-reactions:${messageId}"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "status",
+    "supervisor"
+   ],
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -1666,7 +2001,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 70
   },
   {
    "protegida": true,
@@ -1689,12 +2024,14 @@
     "useCallback",
     "useContext",
     "useEffect",
+    "useId",
     "useMemo",
     "useMessageUpdateBatcher",
     "useNotificationLeader",
     "useNotificationSettings",
     "useOfflineCache",
     "usePermissions",
+    "useProvisionamentoRecente",
     "usePublishIncomingAlertIdentity",
     "useQuery",
     "useQueryClient",
@@ -1708,6 +2045,7 @@
     "useSyncExternalStore",
     "useTeamAlertsPreference",
     "useToast",
+    "useTrustedDomains",
     "useUserRole"
    ],
    "hooks_locais": [
@@ -1718,6 +2056,7 @@
     "useNotificationSettings",
     "useOfflineCache",
     "usePermissions",
+    "useProvisionamentoRecente",
     "usePublishIncomingAlertIdentity",
     "useRealtimeMessages",
     "useRealtimeNotifications",
@@ -1726,10 +2065,12 @@
     "useRolesPageState",
     "useTeamAlertsPreference",
     "useToast",
+    "useTrustedDomains",
     "useUserRole"
    ],
    "tabelas": [
     "agent_visibility_grants",
+    "app_settings",
     "audit_logs",
     "avatars",
     "contacts",
@@ -1762,7 +2103,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 71
   },
   {
    "protegida": false,
@@ -1845,7 +2186,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 65
   },
   {
    "protegida": false,
@@ -1993,6 +2334,8 @@
     "useMediaVolume",
     "useMemo",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -2048,6 +2391,8 @@
     "useReducedMotion",
     "useReducer",
     "useRef",
+    "useRemindMessage",
+    "useReportMessage",
     "useResolvedStorageUrl",
     "useSLACalculation",
     "useScheduledMessages",
@@ -2078,6 +2423,7 @@
     "useTextToSpeech",
     "useTheme",
     "useToast",
+    "useToggleMessageFavorite",
     "useTradeOffer",
     "useTransform",
     "useTypingPresence",
@@ -2188,6 +2534,8 @@
     "useMediaPrivacy",
     "useMediaVolume",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -2233,6 +2581,8 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useRemindMessage",
+    "useReportMessage",
     "useResolvedStorageUrl",
     "useSLACalculation",
     "useScheduledMessages",
@@ -2259,6 +2609,7 @@
     "useTextToSpeech",
     "useTheme",
     "useToast",
+    "useToggleMessageFavorite",
     "useTradeOffer",
     "useTypingPresence",
     "useUnconfirmedMessages",
@@ -2298,7 +2649,10 @@
     "deal_activities",
     "favorite_contacts",
     "feature_flags",
+    "message_favorites",
+    "message_pins",
     "message_reactions",
+    "message_reports",
     "message_templates",
     "messages",
     "pinned_conversations",
@@ -2336,11 +2690,16 @@
     "increment_custom_emoji_use",
     "log_audit_event",
     "log_search_event",
+    "pin_message",
+    "remind_me_about_message",
     "reopen_conversation",
+    "report_message",
     "search_contacts",
     "set_conversation_status",
     "set_conversations_status",
+    "toggle_message_favorite",
     "transfer_conversation",
+    "unpin_message",
     "user_has_permission"
    ],
    "edges": [
@@ -2414,7 +2773,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 482
+   "arquivos_puxados": 488
   },
   {
    "protegida": false,
@@ -2488,7 +2847,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "protegida": false,
@@ -2625,7 +2984,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 79
   },
   {
    "protegida": true,
@@ -2703,7 +3062,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "protegida": false,
@@ -2745,7 +3104,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -2902,7 +3261,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 145
+   "arquivos_puxados": 146
   },
   {
    "protegida": true,
@@ -2959,6 +3318,8 @@
     "useSendToContact",
     "useSidebarCollapse",
     "useSidebarFavorites",
+    "useSlaAlertEvents",
+    "useSlaAlertPreferences",
     "useState",
     "useSyncExternalStore",
     "useTeamAlertsPreference",
@@ -2997,6 +3358,8 @@
     "useSendToContact",
     "useSidebarCollapse",
     "useSidebarFavorites",
+    "useSlaAlertEvents",
+    "useSlaAlertPreferences",
     "useTeamAlertsPreference",
     "useTheme",
     "useToast",
@@ -3014,6 +3377,8 @@
     "messages",
     "notifications",
     "profiles",
+    "sla_alert_events",
+    "sla_alert_preferences",
     "user_roles",
     "user_settings"
    ],
@@ -3022,6 +3387,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "resolve_sla_alert",
     "user_has_permission"
    ],
    "edges": [
@@ -3043,7 +3409,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 130
   },
   {
    "protegida": false,
@@ -3419,7 +3785,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "id": "admin",
@@ -3441,6 +3807,8 @@
     "useLayoutEffect",
     "useMemo",
     "useMessageUpdateBatcher",
+    "useMultiplixDeadLetterCount",
+    "useMultiplixDeadLetters",
     "useMutation",
     "useNavigationHistory",
     "useNotificationLeader",
@@ -3472,6 +3840,8 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useMessageUpdateBatcher",
+    "useMultiplixDeadLetterCount",
+    "useMultiplixDeadLetters",
     "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
@@ -3499,9 +3869,11 @@
    "rpcs": [
     "admin_set_role",
     "app_bootstrap",
+    "count_multiplix_dead_letters",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "list_multiplix_dead_letters",
     "log_audit_event",
     "user_has_permission"
    ],
@@ -3530,7 +3902,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 98
   },
   {
    "id": "agents",
@@ -3638,7 +4010,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 90
   },
   {
    "id": "ai-usage",
@@ -3646,12 +4018,14 @@
    "arquivo": "src/components/admin/AIUsageDashboard.tsx",
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
+    "useAIBudgetSummary",
     "useAIUsageDashboard",
     "useMemo",
     "useQuery",
     "useState"
    ],
    "hooks_locais": [
+    "useAIBudgetSummary",
     "useAIUsageDashboard"
    ],
    "tabelas": [
@@ -3664,9 +4038,10 @@
    "flags": [],
    "papeis": [
     "alert",
+    "group",
     "status"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 15
   },
   {
    "id": "audit-logs",
@@ -3694,7 +4069,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "id": "automations",
@@ -3765,7 +4140,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "id": "catalog",
@@ -3889,7 +4264,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 136
   },
   {
    "id": "chatbot",
@@ -3925,7 +4300,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "id": "churn",
@@ -3966,6 +4341,7 @@
     "useConnectionAuditLogs",
     "useConnectionQueues",
     "useConnectionsManager",
+    "useConnectionsRealtime",
     "useContext",
     "useEffect",
     "useEvolutionApi",
@@ -4011,6 +4387,7 @@
     "useConnectionAuditLogs",
     "useConnectionQueues",
     "useConnectionsManager",
+    "useConnectionsRealtime",
     "useEvolutionApi",
     "useEvolutionApiCore",
     "useEvolutionGroups",
@@ -4069,8 +4446,7 @@
     "evolution-sync"
    ],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "whatsapp-connections-changes"
+    "chat-reactions:${messageId}"
    ],
    "flags": [],
    "papeis": [
@@ -4082,7 +4458,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 116
   },
   {
    "id": "contacts",
@@ -4312,7 +4688,85 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 242
+  },
+  {
+   "id": "copilot-retention",
+   "componente": "CopilotRetentionPage",
+   "arquivo": "src/pages/admin/CopilotRetentionPage.tsx",
+   "registrada_em": "src/pages/ViewRouter.tsx",
+   "hooks": [
+    "useAppBootstrap",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useCopilotRetention",
+    "useEffect",
+    "useMemo",
+    "useMessageUpdateBatcher",
+    "useMutation",
+    "useNotificationLeader",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useRef",
+    "useState",
+    "useSyncExternalStore",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "hooks_locais": [
+    "useAppBootstrap",
+    "useAuth",
+    "useCopilotRetention",
+    "useMessageUpdateBatcher",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole"
+   ],
+   "tabelas": [
+    "contacts",
+    "messages",
+    "profiles",
+    "user_roles",
+    "user_settings"
+   ],
+   "rpcs": [
+    "app_bootstrap",
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "user_has_permission"
+   ],
+   "edges": [
+    "auth-login",
+    "detect-new-device"
+   ],
+   "canais_realtime": [
+    "chat-reactions:${messageId}"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "alert",
+    "group",
+    "supervisor"
+   ],
+   "arquivos_puxados": 55
   },
   {
    "id": "crm360",
@@ -4411,7 +4865,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "id": "dashboard",
@@ -4624,7 +5078,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 203
+   "arquivos_puxados": 204
   },
   {
    "id": "diagnostics",
@@ -4658,7 +5112,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "id": "docs",
@@ -4800,7 +5254,7 @@
     "status",
     "toolbar"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "id": "evolution-monitor",
@@ -4813,6 +5267,7 @@
     "useConnectionIncidents",
     "useConnectionOptions",
     "useContext",
+    "useDeadLetterReplay",
     "useEffect",
     "useEvolutionApi",
     "useEvolutionApiCore",
@@ -4849,6 +5304,7 @@
     "useAuth",
     "useConnectionIncidents",
     "useConnectionOptions",
+    "useDeadLetterReplay",
     "useEvolutionApi",
     "useEvolutionApiCore",
     "useEvolutionGroups",
@@ -4897,7 +5353,8 @@
     "detect-new-device",
     "evolution-api",
     "evolution-webhook",
-    "webhook-diagnostic"
+    "webhook-diagnostic",
+    "webhook-replay"
    ],
    "canais_realtime": [
     "chat-reactions:${messageId}",
@@ -4914,7 +5371,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 106
   },
   {
    "id": "gmail",
@@ -5001,7 +5458,7 @@
     "status",
     "toolbar"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 80
   },
   {
    "id": "gmail-webhook",
@@ -5028,7 +5485,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 8
+   "arquivos_puxados": 9
   },
   {
    "id": "google-calendar",
@@ -5107,7 +5564,7 @@
     "note",
     "presentation"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "id": "inbox",
@@ -5173,14 +5630,15 @@
     "useContactQuickActions",
     "useContactSearch",
     "useContactSidebar",
+    "useContactSlaTimeline",
     "useContactStats",
     "useContactSummaryNote",
     "useContactUnreadEmails",
     "useContactsSearch",
+    "useContagemAnimada",
     "useContext",
     "useConversationActions",
     "useConversationAnalyses",
-    "useConversationHistoryTimeline",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -5248,6 +5706,9 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useIsMutating",
+    "useJourneyCalls",
+    "useJourneyEmails",
+    "useJourneyTimeline",
     "useKnowledgeBaseSearch",
     "useLatest",
     "useLatestAnalysis",
@@ -5271,6 +5732,8 @@
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -5311,6 +5774,7 @@
     "usePrefersReducedMotion",
     "usePressaoLonga",
     "usePriceAnchoring",
+    "usePrimeiroQuadro",
     "useProductRecommendation",
     "usePromptVersioning",
     "usePublishIncomingAlertIdentity",
@@ -5337,7 +5801,9 @@
     "useReducedMotion",
     "useReducer",
     "useRef",
+    "useRemindMessage",
     "useReminderOffer",
+    "useReportMessage",
     "useResolvedStorageUrl",
     "useSLACalculation",
     "useSalvarConversationMemory",
@@ -5373,6 +5839,7 @@
     "useTextToSpeech",
     "useTheme",
     "useToast",
+    "useToggleMessageFavorite",
     "useTradeOffer",
     "useTransform",
     "useTypingPresence",
@@ -5452,13 +5919,13 @@
     "useContactQuickActions",
     "useContactSearch",
     "useContactSidebar",
+    "useContactSlaTimeline",
     "useContactStats",
     "useContactSummaryNote",
     "useContactUnreadEmails",
     "useContactsSearch",
     "useConversationActions",
     "useConversationAnalyses",
-    "useConversationHistoryTimeline",
     "useConversationMemory",
     "useConversationPanelInvalidation",
     "useConversationScore",
@@ -5519,6 +5986,9 @@
     "useInboxUIState",
     "useInteractiveMessage",
     "useIsMobile",
+    "useJourneyCalls",
+    "useJourneyEmails",
+    "useJourneyTimeline",
     "useKnowledgeBaseSearch",
     "useLatestAnalysis",
     "useLayoutContext",
@@ -5537,6 +6007,8 @@
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -5592,7 +6064,9 @@
     "useRealtimeStatus",
     "useRecommendedProducts",
     "useReducedMotion",
+    "useRemindMessage",
     "useReminderOffer",
+    "useReportMessage",
     "useResolvedStorageUrl",
     "useSLACalculation",
     "useSalvarConversationMemory",
@@ -5623,6 +6097,7 @@
     "useTextToSpeech",
     "useTheme",
     "useToast",
+    "useToggleMessageFavorite",
     "useTradeOffer",
     "useTypingPresence",
     "useUnconfirmedMessages",
@@ -5653,7 +6128,6 @@
     "contact_notes",
     "contacts",
     "conversation_analyses",
-    "conversation_closures",
     "conversation_events",
     "conversation_memory",
     "conversation_sla",
@@ -5669,7 +6143,10 @@
     "email_messages",
     "favorite_contacts",
     "feature_flags",
+    "message_favorites",
+    "message_pins",
     "message_reactions",
+    "message_reports",
     "message_templates",
     "messages",
     "pinned_conversations",
@@ -5711,7 +6188,10 @@
     "is_admin_or_supervisor",
     "log_audit_event",
     "log_search_event",
+    "pin_message",
+    "remind_me_about_message",
     "reopen_conversation",
+    "report_message",
     "search_contacts",
     "search_knowledge_base",
     "set_conversation_status",
@@ -5720,7 +6200,9 @@
     "talk_me_list_pending_messages",
     "talk_me_list_queues",
     "talk_me_list_waiting",
+    "toggle_message_favorite",
     "transfer_conversation",
+    "unpin_message",
     "user_has_permission"
    ],
    "edges": [
@@ -5803,7 +6285,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 711
+   "arquivos_puxados": 725
   },
   {
    "id": "integrations",
@@ -5902,7 +6384,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 78
   },
   {
    "id": "knowledge",
@@ -5970,7 +6452,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "id": "meta-capi",
@@ -6141,7 +6623,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 112
   },
   {
    "id": "nps",
@@ -6173,7 +6655,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "id": "omni-inbox",
@@ -6292,6 +6774,8 @@
     "useMediaVolume",
     "useMemo",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -6347,6 +6831,8 @@
     "useReducedMotion",
     "useReducer",
     "useRef",
+    "useRemindMessage",
+    "useReportMessage",
     "useResolvedStorageUrl",
     "useSLACalculation",
     "useScheduledMessages",
@@ -6377,6 +6863,7 @@
     "useTextToSpeech",
     "useTheme",
     "useToast",
+    "useToggleMessageFavorite",
     "useTradeOffer",
     "useTransform",
     "useTypingPresence",
@@ -6493,6 +6980,8 @@
     "useMediaPrivacy",
     "useMediaVolume",
     "useMentions",
+    "useMessageFavorites",
+    "useMessagePins",
     "useMessageReactions",
     "useMessageSignature",
     "useMessageTemplates",
@@ -6538,6 +7027,8 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReducedMotion",
+    "useRemindMessage",
+    "useReportMessage",
     "useResolvedStorageUrl",
     "useSLACalculation",
     "useScheduledMessages",
@@ -6564,6 +7055,7 @@
     "useTextToSpeech",
     "useTheme",
     "useToast",
+    "useToggleMessageFavorite",
     "useTradeOffer",
     "useTypingPresence",
     "useUnconfirmedMessages",
@@ -6608,7 +7100,10 @@
     "email_threads",
     "favorite_contacts",
     "feature_flags",
+    "message_favorites",
+    "message_pins",
     "message_reactions",
+    "message_reports",
     "message_templates",
     "messages",
     "pinned_conversations",
@@ -6647,12 +7142,17 @@
     "increment_custom_emoji_use",
     "log_audit_event",
     "log_search_event",
+    "pin_message",
+    "remind_me_about_message",
     "reopen_conversation",
+    "report_message",
     "search_contacts",
     "search_email_threads",
     "set_conversation_status",
     "set_conversations_status",
+    "toggle_message_favorite",
     "transfer_conversation",
+    "unpin_message",
     "user_has_permission"
    ],
    "edges": [
@@ -6728,7 +7228,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 516
+   "arquivos_puxados": 522
   },
   {
    "id": "omnichannel",
@@ -6823,7 +7323,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "id": "privacy",
@@ -6886,7 +7386,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 49
   },
   {
    "id": "public-api",
@@ -6958,7 +7458,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "id": "reports",
@@ -7091,7 +7591,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 60
   },
   {
    "id": "search-insights",
@@ -7128,6 +7628,7 @@
     "useAuditLogDashboard",
     "useAuth",
     "useCallback",
+    "useCityWhitelist",
     "useContext",
     "useDeviceDetection",
     "useEffect",
@@ -7168,6 +7669,7 @@
     "useAppBootstrap",
     "useAuditLogDashboard",
     "useAuth",
+    "useCityWhitelist",
     "useDeviceDetection",
     "useGeoBlocking",
     "useHasVerifiedTotp",
@@ -7199,6 +7701,7 @@
     "audit_logs",
     "blocked_countries",
     "blocked_ips",
+    "city_whitelist",
     "contacts",
     "geo_blocking_settings",
     "ip_whitelist",
@@ -7238,7 +7741,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 115
   },
   {
    "id": "sentiment",
@@ -7268,7 +7771,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "id": "settings",
@@ -7287,6 +7790,7 @@
     "useChatTextSize",
     "useConnectionAlertPreferences",
     "useConnectionsManager",
+    "useConnectionsRealtime",
     "useContext",
     "useCustomShortcuts",
     "useDensity",
@@ -7343,6 +7847,7 @@
     "useChatTextSize",
     "useConnectionAlertPreferences",
     "useConnectionsManager",
+    "useConnectionsRealtime",
     "useCustomShortcuts",
     "useDensity",
     "useEvolutionApi",
@@ -7426,8 +7931,7 @@
     "elevenlabs-voice-design"
    ],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "whatsapp-connections-changes"
+    "chat-reactions:${messageId}"
    ],
    "flags": [],
    "papeis": [
@@ -7446,7 +7950,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 168
   },
   {
    "id": "sla",
@@ -7505,19 +8009,18 @@
    "arquivo": "src/components/admin/SupervisaoView.tsx",
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
-    "useAgentPresenceJoin",
-    "useAgentPresenceMap",
     "useAppBootstrap",
     "useAuth",
     "useCallback",
     "useConnectionsHealth",
     "useContext",
+    "useCrisisRoomMetrics",
+    "useDocumentVisible",
     "useEffect",
     "useLayoutContext",
     "useLocation",
     "useMemo",
     "useMessageUpdateBatcher",
-    "useMyPresenceStatus",
     "useNavigate",
     "useNotificationLeader",
     "useNotificationSettings",
@@ -7542,14 +8045,12 @@
     "useUserRole"
    ],
    "hooks_locais": [
-    "useAgentPresenceJoin",
-    "useAgentPresenceMap",
     "useAppBootstrap",
     "useAuth",
     "useConnectionsHealth",
+    "useCrisisRoomMetrics",
     "useLayoutContext",
     "useMessageUpdateBatcher",
-    "useMyPresenceStatus",
     "useNotificationSettings",
     "useOfflineCache",
     "usePublishIncomingAlertIdentity",
@@ -7568,7 +8069,6 @@
    ],
    "tabelas": [
     "contacts",
-    "conversation_sla",
     "messages",
     "playbooks",
     "profiles",
@@ -7594,7 +8094,6 @@
     "detect-new-device"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
     "chat-reactions:${messageId}"
    ],
    "flags": [],
@@ -7602,6 +8101,7 @@
     "admin",
     "agent",
     "alert",
+    "article",
     "customer",
     "link",
     "presentation",
@@ -7610,7 +8110,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "id": "talkx",
@@ -7631,6 +8131,7 @@
     "useCatalogQuickSearch",
     "useCatalogRecentSends",
     "useCommandPalette",
+    "useConnectionOptions",
     "useContactCustomFields",
     "useContactSearch",
     "useContext",
@@ -7646,6 +8147,7 @@
     "useFeatureFlags",
     "useGlobalKeyboard",
     "useGlobalKeyboardShortcuts",
+    "useId",
     "useIdleCallback",
     "useImperativeHandle",
     "useInfiniteQuery",
@@ -7680,11 +8182,16 @@
     "useTalkX",
     "useTalkXAbStats",
     "useTalkXAnalytics",
+    "useTalkXCampaignLogs",
+    "useTalkXCampaignPace",
+    "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXDataJobs",
+    "useTalkXEngineAlerts",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -7697,9 +8204,12 @@
     "useTalkXLiveChannel",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
+    "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
+    "useTalkXSegmentTags",
     "useTalkXSegments",
     "useTalkXServerResumePrecheck",
     "useTalkXServiceStatus",
@@ -7731,6 +8241,7 @@
     "useCatalogQuickSearch",
     "useCatalogRecentSends",
     "useCommandPalette",
+    "useConnectionOptions",
     "useContactCustomFields",
     "useContactSearch",
     "useCustomShortcuts",
@@ -7761,11 +8272,16 @@
     "useTalkX",
     "useTalkXAbStats",
     "useTalkXAnalytics",
+    "useTalkXCampaignLogs",
+    "useTalkXCampaignPace",
+    "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
     "useTalkXCampaignTimeline",
     "useTalkXCommandItems",
     "useTalkXConfirm",
     "useTalkXConnectionStatus",
+    "useTalkXDataJobs",
+    "useTalkXEngineAlerts",
     "useTalkXEventLogger",
     "useTalkXEvents",
     "useTalkXFilterState",
@@ -7777,9 +8293,12 @@
     "useTalkXLiveChannel",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
+    "useTalkXMonitorPanel",
     "useTalkXOverviewStats",
+    "useTalkXRecipientsPage",
     "useTalkXResumeChecklist",
     "useTalkXSegmentProgress",
+    "useTalkXSegmentTags",
     "useTalkXSegments",
     "useTalkXServerResumePrecheck",
     "useTalkXServiceStatus",
@@ -7812,6 +8331,7 @@
     "talkx_blacklist",
     "talkx_campaign_metrics",
     "talkx_campaigns",
+    "talkx_data_jobs",
     "talkx_link_clicks",
     "talkx_recipients",
     "talkx_segments",
@@ -7825,8 +8345,11 @@
    ],
    "rpcs": [
     "app_bootstrap",
+    "archive_talkx_template",
     "can_delete_contacts",
     "contacts_count_by_type",
+    "delete_talkx_template",
+    "duplicate_talkx_template",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
@@ -7847,6 +8370,7 @@
     "talkx_campaign_segment_progress",
     "talkx_delete_link",
     "talkx_engine_window_open",
+    "talkx_monitor_panel",
     "talkx_overview_stats",
     "talkx_top_segments",
     "talkx_upsert_link",
@@ -7864,8 +8388,7 @@
    ],
    "canais_realtime": [
     "chat-reactions:${messageId}",
-    "talkx-logs-${campaignId}",
-    "talkx-mon-${campaignId}"
+    "talkx-logs-${campaignId}"
    ],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
@@ -7893,7 +8416,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 263
+   "arquivos_puxados": 283
   },
   {
    "id": "talkx-kit",
@@ -7984,7 +8507,7 @@
     "menuitem",
     "status"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "id": "tasks",
@@ -8112,7 +8635,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 140
   },
   {
    "id": "team-chat",
@@ -8344,7 +8867,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 159
+   "arquivos_puxados": 160
   },
   {
    "id": "telemetry",
@@ -8401,7 +8924,7 @@
     "radio",
     "radiogroup"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "id": "ticket-classifier",
@@ -8462,7 +8985,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "id": "voip",
@@ -8614,7 +9137,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 136
   },
   {
    "id": "wa-flows",
@@ -8742,7 +9265,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 75
   },
   {
    "id": "wallet",
@@ -8873,7 +9396,7 @@
     "log",
     "status"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   }
  ],
  "menu": [
@@ -9388,6 +9911,18 @@
    "resolve_para": "src/components/reports/AdvancedReportsView.tsx"
   },
   {
+   "rotulo": "Retenção Copiloto",
+   "destino": "copilot-retention",
+   "grupo": null,
+   "papeis": [
+    "admin",
+    "supervisor"
+   ],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/services/navigation.service.ts",
+   "resolve_para": "src/pages/admin/CopilotRetentionPage.tsx"
+  },
+  {
    "rotulo": "Segurança",
    "destino": "security",
    "grupo": null,
@@ -9571,10 +10106,13 @@
   "CommandPaletteHost": "src/components/keyboard/CommandPaletteHost.tsx",
   "ConnectionToast": "src/components/ui/offline-indicator.tsx",
   "ConnectionsView": "src/components/connections/ConnectionsView.tsx",
+  "ContactAuditPage": "src/pages/admin/ContactAuditPage.tsx",
   "ContactDetails": "src/components/inbox/ContactDetails.tsx",
   "ContactDetailsResponsive": "src/components/inbox/ContactDetailsResponsive.tsx",
+  "ContactProtectionPage": "src/pages/admin/ContactProtectionPage.tsx",
   "ContactsView": "src/components/contacts/ContactsView.tsx",
   "ConversationSummary": "src/components/inbox/ConversationSummary.tsx",
+  "CopilotRetentionPage": "src/pages/admin/CopilotRetentionPage.tsx",
   "Crm360Tab": "src/components/inbox/tabs/Crm360Tab.tsx",
   "DashboardView": "src/components/dashboard/DashboardView.tsx",
   "DiagnosticsView": "src/components/diagnostics/DiagnosticsView.tsx",
@@ -9616,6 +10154,7 @@
   "LazyTranscriptionsHistoryView": "src/components/transcriptions/TranscriptionsHistoryView.tsx",
   "LazyVoiceOverlay": "src/components/voice/VoiceSearchOverlayConnected.tsx",
   "LegacyToaster": "src/components/ui/toaster.tsx",
+  "LinkPreviewCachePage": "src/pages/admin/LinkPreviewCachePage.tsx",
   "LocationMessageDisplay": "src/components/inbox/LocationMessage.tsx",
   "LocationPicker": "src/components/inbox/LocationPicker.tsx",
   "MediaMigrationTool": "src/components/admin/MediaMigrationTool.tsx",
