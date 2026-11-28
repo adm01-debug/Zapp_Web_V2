@@ -68,7 +68,9 @@ test('E83: o workflow alerta em falha, fecha ao recuperar, e as permissoes ficam
   }
   assert.match(scriptOf(alerta), /await import\(\s*`[^`]*\/scripts\/ci\/marcador-specs\.mjs`\s*\)/, 'o corpo executado importa o marcador testado');
   assert.ok(steps.indexOf(alerta) > steps.indexOf(playwright), 'o alerta le os resultados depois do Playwright');
-  assert.equal(conditionOf(alerta), "failure() && steps.checkout.outcome == 'success'");
+  // E83: `failure()` sozinho nao cobre o job encerrado por `timeout-minutes`
+  // (a conclusao vira `cancelled`), que era justamente o caso sem alerta.
+  assert.equal(conditionOf(alerta), "(failure() || cancelled()) && steps.checkout.outcome == 'success' && github.ref == 'refs/heads/main'");
   assert.equal(conditionOf(fecha.step), 'success()');
 });
 
