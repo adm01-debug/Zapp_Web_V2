@@ -1,7 +1,9 @@
 # SEC-01 — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `20261009061939_messages_insert_update_sender_origin.sql:47` exige `sender = 'agent'` no WITH CHECK do INSERT e fixa a origem no UPDATE via `message_sender_atual`; o pin preserva is_read/is_deleted/content.
+
 - **Anexo**: 04 · **Seção**: 3.11 Auditorias Y14 (a11y), Y24 (RLS) e W4 (performance) — sem correção versionada
 
 ## Descrição e origem
