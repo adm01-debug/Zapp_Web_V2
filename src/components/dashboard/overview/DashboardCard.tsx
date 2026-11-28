@@ -297,11 +297,19 @@ export function GhostButton({ children, onClick, icon: Icon, className, title, s
 }
 
 /** Barra de progresso fina dos mockups (h-1.5/h-2, fundo muted, fill colorido). */
-export function ProgressBar({ value, tone = 'info', className, height = 6 }: { value: number; tone?: keyof typeof pillTone; className?: string; height?: 4 | 6 | 8 }) {
+export function ProgressBar({ value, tone = 'info', className, height = 6, label }: { value: number; tone?: keyof typeof pillTone; className?: string; height?: 4 | 6 | 8; label?: string }) {
   const fill = { success: 'bg-dash-green', danger: 'bg-dash-red', warning: 'bg-dash-amber', info: 'bg-primary', violet: 'bg-violeta', muted: 'bg-muted-foreground' }[tone];
   const pct = Math.max(0, Math.min(100, value));
   return (
-    <div className={cn('w-full rounded-full bg-muted/50 overflow-hidden', className)} style={{ height }}>
+    <div
+      className={cn('w-full rounded-full bg-muted/50 overflow-hidden', className)}
+      style={{ height }}
+      role="progressbar"
+      aria-label={label}
+      aria-valuenow={Math.round(pct)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+    >
       <div className={cn('h-full rounded-full transition-[width] duration-500', fill)} style={{ width: `${pct}%` }} />
     </div>
   );
