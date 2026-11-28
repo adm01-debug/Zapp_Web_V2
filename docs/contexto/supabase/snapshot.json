@@ -67780,11 +67780,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/integrations/useTalkXLaunchChecks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261010042500_talkx_campaign_launch_checks.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
