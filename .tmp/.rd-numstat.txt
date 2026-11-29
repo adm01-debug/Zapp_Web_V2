@@ -1,0 +1,4 @@
+21	6	src/integrations/supabase/types.ts
+5	1	src/services/contact.service.ts
+261	0	supabase/migrations/20261015210626_csat_pipeline.sql
+499	0	supabase/tests/csat_pipeline.sql

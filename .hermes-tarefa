@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=csat-ciclo-69726cda
+ID=2610151801bd2c
+BRANCH=v2/csat-ciclo-69726cda-2610151801bd2c
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/csat-ciclo-69726cda-2610151801bd2c
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T18:02:00-03:00
+KANBAN=t_69726cda
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/csat-ciclo-69726cda-2610151801bd2c/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-2610151801bd2c
+APLICADA_LOCAL=20261015210626_csat_pipeline.sql sha=4ec1b96c1d350033
+PRONTO_SHA=3923b204fb8e01c68d435336ec578ec124756b63
