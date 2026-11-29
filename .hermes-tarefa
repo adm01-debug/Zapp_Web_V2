@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=integracao-quadro-limite-motivo-arrastar
+ID=2610161132f2f6
+BRANCH=v2/integracao-quadro-limite-motivo-arrastar-2610161132f2f6
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/integracao-quadro-limite-motivo-arrastar-2610161132f2f6
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T11:32:24-03:00
+KANBAN=t_f97f8e4b
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/integracao-quadro-limite-motivo-arrastar-2610161132f2f6/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610161132f2f6
+PRONTO_SHA=f651b789963bf2dd39bc541f44d8a453a6ad791b

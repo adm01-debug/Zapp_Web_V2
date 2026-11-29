@@ -1,0 +1,242 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/integracao-quadro-limite-motivo-arrastar-2610161132f2f6
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx (15 tests | 8 failed) 599ms
+     × 'solta depois do último visível → ANEX…' 12ms
+     × 'coluna visível vazia (o filtro escond…' 6ms
+     × com fullByStatus o arrasto leva o índice traduzido; sem ela, o índice visível vai cru 7ms
+     × soltar depois do último visível anexa no fim da coluna completa 4ms
+     × 'Concluído/Cancelado não anda mais (ar…' → bloqueado por invalid_transition 8ms
+     × 'nem "Fazendo" volta para a Caixa de e…' → bloqueado por invalid_transition 3ms
+     × soltar em Aguardando sem motivo pede o motivo e NÃO escreve 256ms
+     × o índice da coluna COMPLETA chega ao onMove quando há filtro (#423) 286ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — indiceDeDestino traduz o recorte visível para a coluna completa (#423) > 'solta depois do último visível → ANEX…'
+AssertionError: expected 2 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 2
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:108:48
+    106|
+    107|     // A âncora é o VIZINHO visível: o oculto antes dele fica onde est…
+    108|     expect(indiceDeDestino(vis, comp, indice)).toBe(esperado);
+       |                                                ^
+    109|   });
+    110|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — indiceDeDestino traduz o recorte visível para a coluna completa (#423) > 'coluna visível vazia (o filtro escond…'
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:108:48
+    106|
+    107|     // A âncora é o VIZINHO visível: o oculto antes dele fica onde est…
+    108|     expect(indiceDeDestino(vis, comp, indice)).toBe(esperado);
+       |                                                ^
+    109|   });
+    110|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — indiceDeDestino traduz o recorte visível para a coluna completa (#423) > com fullByStatus o arrasto leva o índice traduzido; sem ela, o índice visível vai cru
+AssertionError: expected { action: 'move', …(3) } to deeply equal { action: 'move', …(3) }
+
+- Expected
++ Received
+
+@@ -20,9 +20,9 @@
+      "title": "Ligar para o cliente",
+      "updated_at": "2026-09-29T10:00:00.000Z",
+      "waiting_reason": null,
+    },
+    "opts": {
+-     "index": 1,
++     "index": 0,
+    },
+    "to": "doing",
+  }
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:119:23
+    117|     const traduzido = resolveDragEnd(drop('alvo', 'todo', 0, 'doing', …
+    118|     // Soltar ANTES de d0 = posição de d0 na coluna completa (1); os d…
+    119|     expect(traduzido).toEqual({ action: 'move', item: alvo, to: 'doing…
+       |                       ^
+    120|
+    121|     const cru = resolveDragEnd(drop('alvo', 'todo', 0, 'doing', 0), vi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — indiceDeDestino traduz o recorte visível para a coluna completa (#423) > soltar depois do último visível anexa no fim da coluna completa
+AssertionError: expected { action: 'move', …(3) } to deeply equal { action: 'move', …(3) }
+
+- Expected
++ Received
+
+@@ -20,9 +20,9 @@
+      "title": "Ligar para o cliente",
+      "updated_at": "2026-09-29T10:00:00.000Z",
+      "waiting_reason": null,
+    },
+    "opts": {
+-     "index": 3,
++     "index": 1,
+    },
+    "to": "doing",
+  }
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:132:21
+    130|     const decisao = resolveDragEnd(drop('alvo', 'todo', 0, 'doing', 1)…
+    131|
+    132|     expect(decisao).toEqual({ action: 'move', item: alvo, to: 'doing',…
+       |                     ^
+    133|   });
+    134| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — arrasto cancelado, id desconhecido e transição proibida > 'Concluído/Cancelado não anda mais (ar…' → bloqueado por invalid_transition
+AssertionError: expected { action: 'move', …(3) } to deeply equal { action: 'blocked', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "action": "blocked",
+-   "reason": "invalid_transition",
++   "action": "move",
++   "item": {
++     "assigned_to": "u1",
++     "completed_at": null,
++     "contact": null,
++     "contact_id": null,
++     "created_at": "2026-09-29T10:00:00.000Z",
++     "created_by": "u1",
++     "description": null,
++     "due_date": null,
++     "id": "alvo",
++     "notified_at": null,
++     "position": 0,
++     "priority": "medium",
++     "remind_at": null,
++     "started_at": null,
++     "status": "cancelled",
++     "status_changed_at": "2026-09-29T10:00:00.000Z",
++     "title": "Ligar para o cliente",
++     "updated_at": "2026-09-29T10:00:00.000Z",
++     "waiting_reason": null,
++   },
++   "opts": {
++     "index": 0,
++   },
++   "to": "todo",
+  }
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:160:21
+    158|
+    159|     // O motivo distingue a transição proibida da trava de WIP.
+    160|     expect(decisao).toEqual({ action: 'blocked', reason: 'invalid_tran…
+       |                     ^
+    161|   });
+    162|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — arrasto cancelado, id desconhecido e transição proibida > 'nem "Fazendo" volta para a Caixa de e…' → bloqueado por invalid_transition
+AssertionError: expected { action: 'move', …(3) } to deeply equal { action: 'blocked', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "action": "blocked",
+-   "reason": "invalid_transition",
++   "action": "move",
++   "item": {
++     "assigned_to": "u1",
++     "completed_at": null,
++     "contact": null,
++     "contact_id": null,
++     "created_at": "2026-09-29T10:00:00.000Z",
++     "created_by": "u1",
++     "description": null,
++     "due_date": null,
++     "id": "alvo",
++     "notified_at": null,
++     "position": 0,
++     "priority": "medium",
++     "remind_at": null,
++     "started_at": null,
++     "status": "doing",
++     "status_changed_at": "2026-09-29T10:00:00.000Z",
++     "title": "Ligar para o cliente",
++     "updated_at": "2026-09-29T10:00:00.000Z",
++     "waiting_reason": null,
++   },
++   "opts": {
++     "index": 0,
++   },
++   "to": "backlog",
+  }
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:160:21
+    158|
+    159|     // O motivo distingue a transição proibida da trava de WIP.
+    160|     expect(decisao).toEqual({ action: 'blocked', reason: 'invalid_tran…
+       |                     ^
+    161|   });
+    162|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — motivo obrigatório e índice traduzido na tela do Quadro > soltar em Aguardando sem motivo pede o motivo e NÃO escreve
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:197:36
+    195|     act(() => dnd.onDragEnd?.(drop('t1', 'todo', 0, 'waiting', 0)));
+    196|
+    197|     expect(onRequestWaitingReason).toHaveBeenCalledTimes(1);
+       |                                    ^
+    198|     expect(onRequestWaitingReason.mock.calls[0][0]).toMatchObject({ id…
+    199|     // O portão abre a folha: nada é gravado antes do motivo existir.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx > etapa 105 — motivo obrigatório e índice traduzido na tela do Quadro > o índice da coluna COMPLETA chega ao onMove quando há filtro (#423)
+AssertionError: expected { index: +0 } to deeply equal { index: 2 }
+
+- Expected
++ Received
+
+  {
+-   "index": 2,
++   "index": 0,
+  }
+
+ ❯ src/components/tasks/__tests__/quadroEtapa105ArrastarResolveDragEnd.test.tsx:228:37
+    226|     expect(onMove.mock.calls[0][0]).toMatchObject({ id: 't1' });
+    227|     expect(onMove.mock.calls[0][1]).toBe('doing');
+    228|     expect(onMove.mock.calls[0][2]).toEqual({ index: 2 });
+       |                                     ^
+    229|   });
+    230| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 7 passed (15)
+   Start at  11:51:02
+   Duration  6.46s (transform 1.53s, setup 625ms, import 3.34s, tests 599ms, environment 1.55s)
+

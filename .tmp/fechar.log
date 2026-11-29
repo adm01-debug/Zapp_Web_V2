@@ -1,0 +1,7 @@
+On branch v2/integracao-quadro-limite-motivo-arrastar-2610161132f2f6
+nothing to commit, working tree clean
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/integracao-quadro-limite-motivo-arrastar-2610161132f2f6
+
+ERRO: os testes que você alterou FALHAM no seu próprio commit (log: .tmp/vitest-fechar.log); corrija antes de fechar
+RC=1
