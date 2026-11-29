@@ -1,0 +1,24 @@
+Bundle inicial (gzip):
+     79.4 KB  /assets/vendor-core-Cv0p2dBW.js
+     68.4 KB  /assets/index-BcFFE6rp.js
+     64.9 KB  /assets/vendor-ui-DI-9F8VX.js
+     61.5 KB  /assets/vendor-data-CCKDm4LC.js
+     43.0 KB  /assets/vendor-motion-CHCChjGM.js
+     13.5 KB  /assets/vendor-utils-CnXPeyNc.js
+      9.1 KB  /assets/dist-Ck6tG7Oq.js
+      0.9 KB  /assets/client-BwE6uyHb.js
+      0.7 KB  /assets/createLucideIcon-B9q1sJMV.js
+      0.5 KB  /assets/logger-gbOimhm6.js
+      0.5 KB  /assets/rolldown-runtime-B0Z9INg1.js
+      0.3 KB  /assets/audit-BQD1vceb.js
+      0.2 KB  /assets/loader-circle-pSB4aFl_.js
+      0.1 KB  /assets/utils-BdP9ph6T.js
+  JS inicial:  343.0 KB (budget 341 KB, 14 chunks)
+  CSS inicial: 41.5 KB (budget 80 KB)
+  Maior chunk JS (inclui lazy): 492.3 KB gzip (budget 550 KB)
+  Assets totais: 3029.3 KB gzip, sem maps (budget 4100 KB)
+
+FALHA: budget de bundle estourado:
+  initial-js: 343.0 KB gzip > budget 341 KB
+Verifique imports estaticos de libs pesadas no grafo do entry (vite.config.ts codeSplitting).
+budget_rc=1

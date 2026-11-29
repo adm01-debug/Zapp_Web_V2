@@ -1,0 +1,13 @@
+PROJETO=Zapp_Web_V2
+SLUG=sl-103d-initial-js-300kb
+ID=26100903251e6b
+BRANCH=v2/sl-103d-initial-js-300kb-26100903251e6b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-103d-initial-js-300kb-26100903251e6b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-09T03:25:29-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-103d-initial-js-300kb-26100903251e6b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-09
+DB_LOCAL=v2-26100903251e6b

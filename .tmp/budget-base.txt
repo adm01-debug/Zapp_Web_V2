@@ -1,0 +1,18 @@
+Bundle inicial (gzip):
+    107.5 KB  /assets/vendor-ui-X_h-x61U.js
+     79.4 KB  /assets/vendor-core-Cv0p2dBW.js
+     68.3 KB  /assets/index-C8LM9_wx.js
+     61.5 KB  /assets/vendor-data-CCKDm4LC.js
+     13.5 KB  /assets/vendor-utils-CnXPeyNc.js
+      9.1 KB  /assets/dist-Ck6tG7Oq.js
+      0.9 KB  /assets/client-BwE6uyHb.js
+      0.7 KB  /assets/createLucideIcon-B9q1sJMV.js
+      0.5 KB  /assets/logger-gbOimhm6.js
+      0.5 KB  /assets/rolldown-runtime-B0Z9INg1.js
+      0.3 KB  /assets/audit-BQD1vceb.js
+      0.2 KB  /assets/loader-circle-pSB4aFl_.js
+      0.1 KB  /assets/utils-DyL9gHIZ.js
+  JS inicial:  342.6 KB (budget 341 KB, 13 chunks)
+  CSS inicial: 41.5 KB (budget 80 KB)
+  Maior chunk JS (inclui lazy): 492.3 KB gzip (budget 550 KB)
+  Assets totais: 3028.7 KB gzip, sem maps (budget 4100 KB)
