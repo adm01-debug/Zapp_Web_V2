@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=regua-axe-teclado-talkx
+ID=2610120800ebbf
+BRANCH=v2/regua-axe-teclado-talkx-2610120800ebbf
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T08:00:33-03:00
+KANBAN=t_1cd59d34
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610120800ebbf
+PRONTO_SHA=2bce0b2a3f1e16036a83d7b96476a673366e75a1

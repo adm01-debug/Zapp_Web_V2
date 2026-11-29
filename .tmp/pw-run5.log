@@ -1,0 +1,195 @@
+[WebServer] $ vite --host "127.0.0.1" --port "5199" --strictPort
+
+Running 7 tests using 1 worker
+
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+[WebServer] 8:55:02 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:55:02 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:55:02 AM [vite] (client) [console.warn] [2026-10-12T11:55:02.603Z] [WARN] [Audit] [sid:74e272da] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:55:06 AM [vite] (client) [console.warn] [2026-10-12T11:55:06.115Z] [WARN] [App] [sid:74e272da] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:55:06 AM [vite] (client) [console.warn] [2026-10-12T11:55:06.116Z] [WARN] [App] [sid:74e272da] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+  ✘  1 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:647:3 › teclado — Talk X › Tab percorre o módulo na ordem visual (18.4s)
+[WebServer] 8:55:12 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:55:12 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:55:13 AM [vite] (client) [console.warn] [2026-10-12T11:55:13.067Z] [WARN] [Audit] [sid:39c3cc3b] Failed to log audit: No suitable key or wrong key type
+  ✓  2 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:669:3 › teclado — Talk X › setas navegam entre abas (9.0s)
+[WebServer] 8:55:22 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:55:22 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:55:22 AM [vite] (client) [console.warn] [2026-10-12T11:55:22.856Z] [WARN] [Audit] [sid:c035470a] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:55:25 AM [vite] (client) [console.warn] [2026-10-12T11:55:25.408Z] [WARN] [App] [sid:c035470a] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:55:25 AM [vite] (client) [console.warn] [2026-10-12T11:55:25.409Z] [WARN] [App] [sid:c035470a] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+[WebServer] 8:55:47 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:56:12 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:56:37 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:57:02 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  3 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:681:3 › teclado — Talk X › Enter e Espaço acionam controles (2.0m)
+[WebServer] 8:57:24 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:57:24 AM [vite] (client) [console.warn] [2026-10-12T11:57:24.256Z] [WARN] [Audit] [sid:7fe6c43a] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:57:24 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:57:25 AM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/components/CommandPalette.tsx
+[WebServer] 
+[WebServer] The above error occurred in one of your React components.
+[WebServer] 
+[WebServer] React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+[WebServer] 
+[WebServer] 8:57:25 AM [vite] (client) [console.error] [2026-10-12T11:57:25.184Z] [ERROR] [App] [sid:7fe6c43a] ErrorBoundary caught an error: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/components/CommandPalette.tsx {"componentStack":"\n    at Lazy (<anonymous>)\n    at Suspense (<anonymous>)\n    at GoalNotificationProvider (http://127.0.0.1:5199/src/components/notifications/GoalNotificationProvider.tsx:6:99)\n    at SLANotificationProvider (http://127.0.0.1:5199/src/components/notifications/SLANotificationProvider.tsx:6:97)\n    at IndexContent (http://127.0.0.1:5199/src/pages/Index.tsx:39:19)\n    at TourProvider (http://127.0.0.1:5199/src/components/onboarding/OnboardingTour.tsx:17:32)\n    at Index (http://127.0.0.1:5199/src/pages/Index.tsx:318:19)\n    at ProtectedRoute (http://127.0.0.1:5199/src/components/auth/ProtectedRoute.tsx:12:34)\n    at RenderedRoute (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:4204:26)\n    at Routes (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:4886:19)\n    at div (<anonymous>)\n    at RouteTransition (http://127.0.0.1:5199/src/components/transitions/RouteTransition.tsx:57:35)\n    at PageTransitionProvider (http://127.0.0.1:5199/src/components/transitions/PageTransitionProvider.tsx:8:42)\n    at Suspense (<anonymous>)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at AppRoutes (<anonymous>)\n    at GlobalKeyboardProvider (http://127.0.0.1:5199/src/components/keyboard/GlobalKeyboardProvider.tsx:39:42)\n    at Router (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:4838:29)\n    at BrowserRouter (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:7287:26)\n    at AppContent (http://127.0.0.1:5199/src/App.tsx:131:2)\n    at CallSessionProvider (http://127.0.0.1:5199/src/providers/CallSessionProvider.tsx:213:39)\n    at QuarantineMonitorProvider (http://127.0.0.1:5199/src/providers/QuarantineMonitorProvider.tsx:97:45)\n    at Provider (http://127.0.0.1:5199/node_modules/.vite/deps/dist-Dic5YkbB.js?v=6338518d:46:12)\n    at TooltipProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=9df5a15b:31:10)\n    at AccessibleToastProvider (http://127.0.0.1:5199/src/components/ui/accessible-toast.tsx:65:43)\n    at HighContrastProvider (http://127.0.0.1:5199/src/components/theme/HighContrastToggle.tsx:32:40)\n    at AuthProvider (http://127.0.0.1:5199/src/hooks/auth/useAuth.tsx:13:32)\n    at QueryClientProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=8f46a0d2:44:30)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at AppProviders (http://127.0.0.1:5199/src/providers/AppProviders.tsx:20:32)\n    at App (<anonymous>)"}
+[WebServer] 8:57:25 AM [vite] (client) [console.warn] [2026-10-12T11:57:25.186Z] [WARN] [App] [sid:7fe6c43a] ChunkLoadError detectado -- recarregando para pegar os assets do deploy novo
+[WebServer] 8:57:25 AM [vite] (client) [console.warn] [2026-10-12T11:57:25.211Z] [WARN] [App] [sid:7fe6c43a] [A11Y] Failed to load axe-core accessibility auditing TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/node_modules/.vite/deps/@axe-core_react.js?v=19d96ade
+[WebServer] 8:57:25 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:57:30 AM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/components/notifications/RealtimeSentimentAlertProvider.tsx
+[WebServer] 
+[WebServer] The above error occurred in one of your React components.
+[WebServer] 
+[WebServer] React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+[WebServer] 
+[WebServer] 8:57:30 AM [vite] (client) [console.error] [2026-10-12T11:57:30.821Z] [ERROR] [App] [sid:657dacfd] ErrorBoundary caught an error: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/components/notifications/RealtimeSentimentAlertProvider.tsx {"componentStack":"\n    at Lazy (<anonymous>)\n    at Suspense (<anonymous>)\n    at DeferredProviders (<anonymous>)\n    at Suspense (<anonymous>)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at GlobalKeyboardProvider (http://127.0.0.1:5199/src/components/keyboard/GlobalKeyboardProvider.tsx:39:42)\n    at Router (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:4838:29)\n    at BrowserRouter (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:7287:26)\n    at AppContent (http://127.0.0.1:5199/src/App.tsx:131:2)\n    at CallSessionProvider (http://127.0.0.1:5199/src/providers/CallSessionProvider.tsx:213:39)\n    at QuarantineMonitorProvider (http://127.0.0.1:5199/src/providers/QuarantineMonitorProvider.tsx:97:45)\n    at Provider (http://127.0.0.1:5199/node_modules/.vite/deps/dist-Dic5YkbB.js?v=6338518d:46:12)\n    at TooltipProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=9df5a15b:31:10)\n    at AccessibleToastProvider (http://127.0.0.1:5199/src/components/ui/accessible-toast.tsx:65:43)\n    at HighContrastProvider (http://127.0.0.1:5199/src/components/theme/HighContrastToggle.tsx:32:40)\n    at AuthProvider (http://127.0.0.1:5199/src/hooks/auth/useAuth.tsx:13:32)\n    at QueryClientProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=8f46a0d2:44:30)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at AppProviders (http://127.0.0.1:5199/src/providers/AppProviders.tsx:20:32)\n    at App (<anonymous>)"}
+[WebServer] 8:57:30 AM [vite] (client) [console.warn] [2026-10-12T11:57:30.822Z] [WARN] [App] [sid:657dacfd] ChunkLoadError depois de ja ter recarregado -- chunk realmente ausente, mostrando UI de erro
+[WebServer] 8:57:33 AM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/pages/Index.tsx
+[WebServer] 
+[WebServer] The above error occurred in the <ProtectedRoute> component.
+[WebServer] 
+[WebServer] React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+[WebServer] 
+[WebServer] 8:57:33 AM [vite] (client) [console.error] [2026-10-12T11:57:33.875Z] [ERROR] [App] [sid:657dacfd] ErrorBoundary caught an error: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/pages/Index.tsx {"componentStack":"\n    at ProtectedRoute (http://127.0.0.1:5199/src/components/auth/ProtectedRoute.tsx:12:34)\n    at RenderedRoute (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:4204:26)\n    at Routes (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:4886:19)\n    at div (<anonymous>)\n    at RouteTransition (http://127.0.0.1:5199/src/components/transitions/RouteTransition.tsx:57:35)\n    at PageTransitionProvider (http://127.0.0.1:5199/src/components/transitions/PageTransitionProvider.tsx:8:42)\n    at Suspense (<anonymous>)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at AppRoutes (<anonymous>)\n    at GlobalKeyboardProvider (http://127.0.0.1:5199/src/components/keyboard/GlobalKeyboardProvider.tsx:39:42)\n    at Router (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:4838:29)\n    at BrowserRouter (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=febfe2c3:7287:26)\n    at AppContent (http://127.0.0.1:5199/src/App.tsx:131:2)\n    at CallSessionProvider (http://127.0.0.1:5199/src/providers/CallSessionProvider.tsx:213:39)\n    at QuarantineMonitorProvider (http://127.0.0.1:5199/src/providers/QuarantineMonitorProvider.tsx:97:45)\n    at Provider (http://127.0.0.1:5199/node_modules/.vite/deps/dist-Dic5YkbB.js?v=6338518d:46:12)\n    at TooltipProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=9df5a15b:31:10)\n    at AccessibleToastProvider (http://127.0.0.1:5199/src/components/ui/accessible-toast.tsx:65:43)\n    at HighContrastProvider (http://127.0.0.1:5199/src/components/theme/HighContrastToggle.tsx:32:40)\n    at AuthProvider (http://127.0.0.1:5199/src/hooks/auth/useAuth.tsx:13:32)\n    at QueryClientProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=8f46a0d2:44:30)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at AppProviders (http://127.0.0.1:5199/src/providers/AppProviders.tsx:20:32)\n    at App (<anonymous>)"}
+[WebServer] 8:57:33 AM [vite] (client) [console.warn] [2026-10-12T11:57:33.877Z] [WARN] [App] [sid:657dacfd] ChunkLoadError depois de ja ter recarregado -- chunk realmente ausente, mostrando UI de erro
+  ✘  4 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:696:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu (1.0m)
+[WebServer] 8:58:28 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:58:28 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:58:28 AM [vite] (client) [console.warn] [2026-10-12T11:58:28.514Z] [WARN] [Audit] [sid:4deaf24f] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:58:31 AM [vite] (client) [console.warn] [2026-10-12T11:58:31.231Z] [WARN] [App] [sid:4deaf24f] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:58:31 AM [vite] (client) [console.warn] [2026-10-12T11:58:31.232Z] [WARN] [App] [sid:4deaf24f] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+  ✓  5 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:703:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse (12.0s)
+[WebServer] 8:58:39 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:58:39 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:58:39 AM [vite] (client) [console.warn] [2026-10-12T11:58:39.947Z] [WARN] [Audit] [sid:24dda423] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:58:42 AM [vite] (client) [console.warn] [2026-10-12T11:58:42.060Z] [WARN] [App] [sid:24dda423] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:58:42 AM [vite] (client) [console.warn] [2026-10-12T11:58:42.061Z] [WARN] [App] [sid:24dda423] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+[WebServer] 8:58:42 AM [vite] (client) [console.warn] [2026-10-12T11:58:42.062Z] [WARN] [App] [sid:24dda423] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+  ✓  6 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:716:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: preencher o público por teclado e avançar com "Continuar" (23.6s)
+[WebServer] 8:59:04 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:59:04 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:59:04 AM [vite] (client) [console.warn] [2026-10-12T11:59:04.780Z] [WARN] [Audit] [sid:b44207cb] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:59:06 AM [vite] (client) [console.warn] [2026-10-12T11:59:06.460Z] [WARN] [App] [sid:b44207cb] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:59:06 AM [vite] (client) [console.warn] [2026-10-12T11:59:06.461Z] [WARN] [App] [sid:b44207cb] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:59:29 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  7 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:723:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado (53.5s)
+
+
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:647:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+
+    Error: Tab fora da ordem visual: "Templates ▾" (174.625,80) → "Conexão WhatsApp desconectadaConecte sua conta para criar e enviar campanhas pel" (-0.375,80)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      663 |       const mesmaLinha = Math.abs(b.top - a.top) <= 8;
+      664 |       const ok = mesmaLinha ? b.left >= a.left : b.top > a.top;
+    > 665 |       expect(ok, `Tab fora da ordem visual: "${a.rotulo}" (${a.top},${a.left}) → "${b.rotulo}" (${b.top},${b.left})`).toBe(true);
+          |                                                                                                                       ^
+      666 |     }
+      667 |   });
+      668 |
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:665:119
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:681:3 › teclado — Talk X › Enter e Espaço acionam controles 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-8880e0c5bd7520191e71-recording3.network' -> '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-8880e0c5bd7520191e71-recording3-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-8880e0c5bd7520191e71-recording2.trace'
+
+    Error: locator.focus: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: 'Ajuda' })
+
+
+      687 |   test('Enter e Espaço acionam controles', async ({ page }) => {
+      688 |     await abrirComFixture(page, '16', abrirTalkX);
+    > 689 |     const ajuda = page.getByRole('button', { name: 'Ajuda' });
+          |                 ^
+      690 |     const painel = page.getByRole('dialog').or(page.getByRole('heading', { name: /Ajuda/ }));
+      691 |     await ajuda.focus();
+      692 |     await page.keyboard.press('Enter');
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:689:17
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/d69bc83e91a6333cd4f3e40973ab5500.zip'
+
+  3) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:696:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 60000ms
+      - waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+
+
+      534 |   );
+      535 |   await p.goto('/?view=talkx&wizard=new');
+    > 536 |   await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible({ timeout: ABRIR_TIMEOUT });
+          |                                                                                 ^
+      537 | };
+      538 |
+      539 | /** Rótulo de quem tem o foco, incluindo placeholder e o <label> que envolve (checkbox). */
+        at abrirWizardNovo (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:536:81)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:428:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:489:3)
+        at abrirConfirmacaoPorTeclado (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:639:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:703:32
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-2/traces/a0c04f1a5ece62d5293c-ee16ff29c49a93e7dd8f-recording1.network' -> '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-2/traces/a0c04f1a5ece62d5293c-ee16ff29c49a93e7dd8f-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-2/traces/a0c04f1a5ece62d5293c-ee16ff29c49a93e7dd8f.network'
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-2/4ddc08df92649d5f7db2446eb0491132.zip'
+
+  4) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:723:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado 
+
+    Error: PASSO TRAVADO por teclado — Passo 4: com as 3 confirmações marcadas "Lançar campanha" segue desabilitado. Estado: {"aviso":"Pendências antes de lançar\n","caixas":["true","true","true"]}
+
+      631 |       caixas: [...document.querySelectorAll('[role="checkbox"]')].map((c) => c.getAttribute('aria-checked')),
+      632 |     }));
+    > 633 |     throw new Error(`PASSO TRAVADO por teclado — Passo 4: com as 3 confirmações marcadas "Lançar campanha" segue desabilitado. Estado: ${JSON.stringify(estado)}`);
+          |           ^
+      634 |   }
+      635 | }
+      636 |
+        at marcarConfirmacoes (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:633:11)
+        at abrirConfirmacaoPorTeclado (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:643:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:730:23
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-3/traces/a0c04f1a5ece62d5293c-ef8d84f1241d3888c256-recording5.network' -> '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-3/traces/a0c04f1a5ece62d5293c-ef8d84f1241d3888c256-recording5-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-3/traces/a0c04f1a5ece62d5293c-ef8d84f1241d3888c256-recording4.trace'
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-3/9543789625053653c95ce871b22ecd75.zip'
+
+  4 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:647:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:681:3 › teclado — Talk X › Enter e Espaço acionam controles 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:696:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:723:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado 
+  3 passed (5.1m)
+EXIT=1

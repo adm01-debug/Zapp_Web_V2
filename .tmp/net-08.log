@@ -1,0 +1,1963 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 08 — Nova campanha
+[chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 08 — Nova campanha
+  pw:api => browserType.launch started +0ms
+
+  pw:api <= browserType.launch succeeded +89ms
+
+  pw:api => browser.newContext started +4ms
+
+  pw:api <= browser.newContext succeeded +11ms
+
+  pw:api => browserContext.newPage started +19ms
+
+  pw:api <= browserContext.newPage succeeded +89ms
+
+  pw:api => page.addInitScript started +2ms
+
+  pw:api <= page.addInitScript succeeded +4ms
+
+  pw:api => page.addInitScript started +7ms
+
+  pw:api <= page.addInitScript succeeded +11ms
+
+  pw:api => page.route started +3ms
+
+  pw:api <= page.route succeeded +3ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +2ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +2ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +2ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +0ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +0ms
+
+  pw:api => page.goto started +1ms
+
+  pw:api navigating to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1", waiting until "load" +6ms
+
+  pw:api   "commit" event fired +23ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +0ms
+
+  pw:api   "domcontentloaded" event fired +2s
+
+  pw:api   "load" event fired +212ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +3ms
+
+  pw:api => route.fulfill started +21ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api <= route.fulfill succeeded +5ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= page.goto succeeded +42ms
+
+  pw:api => Expect "toBeVisible" started +10ms
+
+  pw:api Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 60000ms +40ms
+
+  pw:api waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ }) +1ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +954ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +24ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +26ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +16ms
+
+  pw:api => route.fulfill started +167ms
+
+  pw:api => route.fulfill started +9ms
+
+  pw:api => route.fulfill started +10ms
+
+  pw:api => route.fulfill started +14ms
+
+  pw:api <= route.fulfill succeeded +5ms
+
+  pw:api <= route.fulfill succeeded +8ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +12ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api <= route.fulfill succeeded +15ms
+
+  pw:api <= route.fulfill succeeded +10ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +168ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api <= route.fulfill succeeded +6ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api => route.fulfill started +8ms
+
+  pw:api <= route.fulfill succeeded +5ms
+
+  pw:api => route.fulfill started +1s
+
+  pw:api <= route.fulfill succeeded +5ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +4ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api   locator resolved to <h1 class="text-2xl font-bold font-display text-foreground tracking-[-0.02em] leading-tight truncate">Nova campanha</h1> +1ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= Expect "toBeVisible" succeeded +151ms
+
+  pw:api => page.waitForTimeout started +1ms
+
+  pw:api => route.fulfill started +579ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= page.waitForTimeout succeeded +477ms
+
+  pw:api => page.screenshot started +2ms
+
+  pw:api taking page screenshot +53ms
+
+  pw:api waiting for fonts to load... +14ms
+
+  pw:api fonts loaded +17ms
+
+  pw:api <= page.screenshot succeeded +134ms
+
+  pw:api => browserContext.close started +23ms
+
+  pw:api <= browserContext.close succeeded +14ms
+
+[2/4] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha
+[chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha
+  pw:api => browser.newContext started +31ms
+
+  pw:api <= browser.newContext succeeded +5ms
+
+  pw:api => browserContext.newPage started +6ms
+
+  pw:api <= browserContext.newPage succeeded +36ms
+
+  pw:api => page.addInitScript started +1ms
+
+  pw:api <= page.addInitScript succeeded +3ms
+
+  pw:api => page.addInitScript started +2ms
+
+  pw:api <= page.addInitScript succeeded +2ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +2ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +0ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +0ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.addInitScript started +0ms
+
+  pw:api <= page.addInitScript succeeded +2ms
+
+  pw:api => page.goto started +1ms
+
+  pw:api navigating to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1", waiting until "load" +4ms
+
+  pw:api   "commit" event fired +31ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +1ms
+
+  pw:api   "domcontentloaded" event fired +2s
+
+  pw:api   "load" event fired +197ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +2ms
+
+  pw:api => route.fulfill started +11ms
+
+  pw:api <= route.fulfill succeeded +5ms
+
+  pw:api <= page.goto succeeded +39ms
+
+  pw:api => Expect "toBeVisible" started +7ms
+
+  pw:api Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 60000ms +32ms
+
+  pw:api waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ }) +0ms
+
+  pw:api => route.fulfill started +4ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +866ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +25ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +23ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +4ms
+
+  pw:api => route.fulfill started +179ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api <= route.fulfill succeeded +8ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api => route.fulfill started +0ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api <= route.fulfill succeeded +10ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +124ms
+
+  pw:api <= route.fulfill succeeded +12ms
+
+  pw:api => route.fulfill started +30ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api => route.fulfill started +1s
+
+  pw:api => route.fulfill started +4ms
+
+  pw:api => route.fulfill started +4ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api <= route.fulfill succeeded +4ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api   locator resolved to <h1 class="text-2xl font-bold font-display text-foreground tracking-[-0.02em] leading-tight truncate">Nova campanha</h1> +169ms
+
+  pw:api <= Expect "toBeVisible" succeeded +32ms
+
+  pw:api => locator.isVisible started +1ms
+
+  pw:api   checking visibility of getByText('Falha ao inicializar o app') +11ms
+
+  pw:api <= locator.isVisible succeeded +16ms
+
+  pw:api => locator.isVisible started +1ms
+
+  pw:api   checking visibility of getByText(/Ops! Algo deu errado|Failed to fetch dynamically imported module/).first() +18ms
+
+  pw:api => route.fulfill started +7ms
+
+  pw:api => route.fulfill started +13ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= locator.isVisible succeeded +4ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= page.evaluate succeeded +382ms
+
+  pw:api => page.waitForTimeout started +2ms
+
+  pw:api <= page.waitForTimeout succeeded +670ms
+
+  pw:api => page.addScriptTag started +8ms
+
+  pw:api <= page.addScriptTag succeeded +296ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +549ms
+
+  pw:api => browserContext.close started +423ms
+
+  pw:api <= browserContext.close succeeded +9ms
+
+  pw:api => browser.close started +14ms
+
+  pw:api <= browser.close succeeded +60ms
+
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+
+    Error: tela 08 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".text-whatsapp.text-3xs",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".text-whatsapp.text-3xs",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/4] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 08 — Nova campanha
+[chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 08 — Nova campanha
+  pw:api => browserType.launch started +0ms
+
+  pw:api <= browserType.launch succeeded +87ms
+
+  pw:api => browser.newContext started +8ms
+
+  pw:api <= browser.newContext succeeded +12ms
+
+  pw:api => browserContext.newPage started +23ms
+
+  pw:api <= browserContext.newPage succeeded +86ms
+
+  pw:api => page.addInitScript started +4ms
+
+  pw:api <= page.addInitScript succeeded +5ms
+
+  pw:api => page.addInitScript started +6ms
+
+  pw:api <= page.addInitScript succeeded +2ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +5ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +0ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +2ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +0ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +0ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +0ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.addInitScript started +2ms
+
+  pw:api <= page.addInitScript succeeded +3ms
+
+  pw:api => page.goto started +3ms
+
+  pw:api navigating to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1", waiting until "load" +6ms
+
+  pw:api   "commit" event fired +25ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +0ms
+
+  pw:api   "domcontentloaded" event fired +1s
+
+  pw:api   "load" event fired +181ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +2ms
+
+  pw:api => route.fulfill started +9ms
+
+  pw:api <= route.fulfill succeeded +8ms
+
+  pw:api <= page.goto succeeded +32ms
+
+  pw:api => Expect "toBeVisible" started +10ms
+
+  pw:api => route.fulfill started +13ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 60000ms +2ms
+
+  pw:api waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ }) +1ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +856ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +26ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +20ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +11ms
+
+  pw:api => route.fulfill started +167ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api <= route.fulfill succeeded +5ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +8ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +7ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +110ms
+
+  pw:api <= route.fulfill succeeded +4ms
+
+  pw:api => route.fulfill started +98ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api => route.fulfill started +14ms
+
+  pw:api <= route.fulfill succeeded +13ms
+
+  pw:api => route.fulfill started +173ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api => route.fulfill started +8ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api <= route.fulfill succeeded +4ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api => route.fulfill started +1s
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api <= route.fulfill succeeded +15ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api   locator resolved to <h1 class="text-2xl font-bold font-display text-foreground tracking-[-0.02em] leading-tight truncate">Nova campanha</h1> +127ms
+
+  pw:api <= Expect "toBeVisible" succeeded +102ms
+
+  pw:api => locator.isVisible started +1ms
+
+  pw:api   checking visibility of getByText('Falha ao inicializar o app') +139ms
+
+  pw:api <= locator.isVisible succeeded +281ms
+
+  pw:api => locator.isVisible started +2ms
+
+  pw:api   checking visibility of getByText(/Ops! Algo deu errado|Failed to fetch dynamically imported module/).first() +13ms
+
+  pw:api <= locator.isVisible succeeded +15ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +483ms
+
+  pw:api => page.waitForTimeout started +3ms
+
+  pw:api => route.fulfill started +34ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api <= route.fulfill succeeded +4ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= page.waitForTimeout succeeded +584ms
+
+  pw:api => page.addScriptTag started +7ms
+
+  pw:api <= page.addScriptTag succeeded +218ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +749ms
+
+  pw:api => browserContext.close started +18ms
+
+  pw:api <= browserContext.close succeeded +12ms
+
+[4/4] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:747:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: preencher o público por teclado e avançar com "Continuar"
+[chromium-talkx-visual] › e2e/talkx-visual.spec.ts:747:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: preencher o público por teclado e avançar com "Continuar"
+  pw:api => browser.newContext started +45ms
+
+  pw:api <= browser.newContext succeeded +6ms
+
+  pw:api => browserContext.newPage started +8ms
+
+  pw:api <= browserContext.newPage succeeded +43ms
+
+  pw:api => page.addInitScript started +0ms
+
+  pw:api <= page.addInitScript succeeded +2ms
+
+  pw:api => page.addInitScript started +3ms
+
+  pw:api <= page.addInitScript succeeded +2ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +3ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +0ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +2ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +0ms
+
+  pw:api <= page.route succeeded +2ms
+
+  pw:api => page.route started +2ms
+
+  pw:api <= page.route succeeded +1ms
+
+  pw:api => page.route started +1ms
+
+  pw:api <= page.route succeeded +0ms
+
+  pw:api => page.goto started +1ms
+
+  pw:api navigating to "http://127.0.0.1:5241/?view=talkx&wizard=new", waiting until "load" +5ms
+
+  pw:api   "commit" event fired +27ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new" +1ms
+
+  pw:api   "domcontentloaded" event fired +2s
+
+  pw:api   "load" event fired +186ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new" +3ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api <= route.fulfill succeeded +4ms
+
+  pw:api <= page.goto succeeded +55ms
+
+  pw:api => Expect "toBeVisible" started +2ms
+
+  pw:api => route.fulfill started +10ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api <= route.fulfill succeeded +4ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 60000ms +3ms
+
+  pw:api waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ }) +0ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new" +921ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new" +29ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new" +24ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new" +9ms
+
+  pw:api => route.fulfill started +188ms
+
+  pw:api => route.fulfill started +7ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api => route.fulfill started +4ms
+
+  pw:api => route.fulfill started +4ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api <= route.fulfill succeeded +12ms
+
+  pw:api => route.fulfill started +10ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api => route.fulfill started +3ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +12ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +6ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api => route.fulfill started +240ms
+
+  pw:api <= route.fulfill succeeded +32ms
+
+  pw:api => route.fulfill started +7ms
+
+  pw:api => route.fulfill started +8ms
+
+  pw:api <= route.fulfill succeeded +9ms
+
+  pw:api <= route.fulfill succeeded +7ms
+
+  pw:api => route.fulfill started +211ms
+
+  pw:api => route.fulfill started +10ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +3ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=1" +784ms
+
+  pw:api => route.fulfill started +176ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +6ms
+
+  pw:api => route.fulfill started +5ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +2ms
+
+  pw:api => route.fulfill started +10ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api <= route.fulfill succeeded +7ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api <= route.fulfill succeeded +1ms
+
+  pw:api <= route.fulfill succeeded +0ms
+
+  pw:api   locator resolved to <h1 class="text-2xl font-bold font-display text-foreground tracking-[-0.02em] leading-tight truncate">Nova campanha</h1> +241ms
+
+  pw:api <= Expect "toBeVisible" succeeded +433ms
+
+  pw:api => locator.isVisible started +11ms
+
+  pw:api   checking visibility of getByText('Falha ao inicializar o app') +21ms
+
+  pw:api <= locator.isVisible succeeded +477ms
+
+  pw:api => locator.isVisible started +2ms
+
+  pw:api   checking visibility of getByText(/Ops! Algo deu errado|Failed to fetch dynamically imported module/).first() +38ms
+
+  pw:api <= locator.isVisible succeeded +31ms
+
+  pw:api => wizard novo deveria começar com "Continuar" desabilitado started +4ms
+
+  pw:api wizard novo deveria começar com "Continuar" desabilitado getByRole('button', { name: /^Continuar/ }) with timeout 5000ms +12ms
+
+  pw:api waiting for getByRole('button', { name: /^Continuar/ }) +0ms
+
+  pw:api <= wizard novo deveria começar com "Continuar" desabilitado succeeded +28ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +76ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +39ms
+
+  pw:api => keyboard.press started +13ms
+
+  pw:api <= keyboard.press succeeded +237ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +23ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api => route.fulfill started +1ms
+
+  pw:api => route.fulfill started +4ms
+
+  pw:api <= route.fulfill succeeded +4ms
+
+  pw:api <= route.fulfill succeeded +2ms
+
+  pw:api <= keyboard.press succeeded +36ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +53ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +20ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +88ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +24ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +27ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +51ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +25ms
+
+  pw:api => page.evaluate started +4ms
+
+  pw:api <= page.evaluate succeeded +104ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +97ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +67ms
+
+  pw:api => keyboard.press started +3ms
+
+  pw:api <= keyboard.press succeeded +112ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +132ms
+
+  pw:api => keyboard.press started +3ms
+
+  pw:api <= keyboard.press succeeded +88ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +21ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +62ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +17ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +28ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +16ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +41ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +34ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +53ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +43ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +38ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +68ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +32ms
+
+  pw:api => page.evaluate started +3ms
+
+  pw:api <= page.evaluate succeeded +38ms
+
+  pw:api => keyboard.press started +3ms
+
+  pw:api <= keyboard.press succeeded +94ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +16ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +25ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +18ms
+
+  pw:api => keyboard.press started +3ms
+
+  pw:api <= keyboard.press succeeded +16ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +39ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +18ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +23ms
+
+  pw:api => page.evaluate started +5ms
+
+  pw:api <= page.evaluate succeeded +28ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +26ms
+
+  pw:api => page.evaluate started +3ms
+
+  pw:api <= page.evaluate succeeded +23ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +27ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +17ms
+
+  pw:api => keyboard.press started +5ms
+
+  pw:api <= keyboard.press succeeded +31ms
+
+  pw:api => page.evaluate started +0ms
+
+  pw:api <= page.evaluate succeeded +21ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +28ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +37ms
+
+  pw:api => keyboard.press started +4ms
+
+  pw:api <= keyboard.press succeeded +27ms
+
+  pw:api => page.evaluate started +5ms
+
+  pw:api <= page.evaluate succeeded +40ms
+
+  pw:api => keyboard.press started +4ms
+
+  pw:api <= keyboard.press succeeded +43ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +26ms
+
+  pw:api => keyboard.press started +4ms
+
+  pw:api <= keyboard.press succeeded +39ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +45ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +47ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +25ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +40ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +17ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +22ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +23ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +20ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +24ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +39ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +49ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +77ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +26ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +35ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +73ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +196ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +33ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +26ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +29ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +20ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +70ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +41ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +57ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +11ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +24ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +11ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +42ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +17ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +30ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +31ms
+
+  pw:api => keyboard.press started +4ms
+
+  pw:api <= keyboard.press succeeded +55ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +33ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +36ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +41ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +25ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +26ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +26ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +13ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +18ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +15ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +57ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +17ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +45ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +12ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +38ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +23ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +51ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +15ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api   "networkidle" event fired +38ms
+
+  pw:api <= keyboard.press succeeded +22ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +111ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +42ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +67ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +47ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +57ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +47ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +13ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +56ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +45ms
+
+  pw:api => keyboard.press started +0ms
+
+  pw:api <= keyboard.press succeeded +50ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +13ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +60ms
+
+  pw:api => page.evaluate started +4ms
+
+  pw:api <= page.evaluate succeeded +32ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +70ms
+
+  pw:api => page.evaluate started +4ms
+
+  pw:api <= page.evaluate succeeded +41ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +62ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +52ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +38ms
+
+  pw:api => keyboard.press started +3ms
+
+  pw:api <= keyboard.press succeeded +279ms
+
+  pw:api => page.evaluate started +3ms
+
+  pw:api <= page.evaluate succeeded +153ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +113ms
+
+  pw:api => page.evaluate started +8ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +49ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +13ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +124ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +148ms
+
+  pw:api => keyboard.press started +19ms
+
+  pw:api <= keyboard.press succeeded +184ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +16ms
+
+  pw:api => keyboard.press started +6ms
+
+  pw:api <= keyboard.press succeeded +78ms
+
+  pw:api => page.evaluate started +7ms
+
+  pw:api <= page.evaluate succeeded +28ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +152ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +135ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +93ms
+
+  pw:api => page.evaluate started +3ms
+
+  pw:api <= page.evaluate succeeded +56ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +91ms
+
+  pw:api => page.evaluate started +3ms
+
+  pw:api <= page.evaluate succeeded +28ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +102ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +26ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +78ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +17ms
+
+  pw:api => keyboard.press started +0ms
+
+  pw:api <= keyboard.press succeeded +43ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +35ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +40ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +37ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +41ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +10ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +76ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +11ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +48ms
+
+  pw:api => page.evaluate started +0ms
+
+  pw:api <= page.evaluate succeeded +12ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +56ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +15ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +37ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +18ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +44ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +40ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +52ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +13ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +72ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +22ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +22ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +12ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +19ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +12ms
+
+  pw:api => keyboard.type started +1ms
+
+  pw:api <= keyboard.type succeeded +922ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +19ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +26ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +32ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +13ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +130ms
+
+  pw:api => PASSO TRAVADO por teclado — Passo 1: escolher a conexão WhatsApp: Enter não abriu a lista started +3ms
+
+  pw:api PASSO TRAVADO por teclado — Passo 1: escolher a conexão WhatsApp: Enter não abriu a lista getByRole('listbox') with timeout 5000ms +7ms
+
+  pw:api waiting for getByRole('listbox') +0ms
+
+  pw:api <= PASSO TRAVADO por teclado — Passo 1: escolher a conexão WhatsApp: Enter não abriu a lista succeeded +17ms
+
+  pw:api => page.evaluate started +2ms
+
+  pw:api <= page.evaluate succeeded +13ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +23ms
+
+  pw:api => keyboard.press started +3ms
+
+  pw:api <= keyboard.press succeeded +33ms
+
+  pw:api => PASSO TRAVADO por teclado — Passo 1: escolher a conexão WhatsApp: Enter não escolheu a opção started +3ms
+
+  pw:api PASSO TRAVADO por teclado — Passo 1: escolher a conexão WhatsApp: Enter não escolheu a opção getByRole('listbox') with timeout 5000ms +6ms
+
+  pw:api waiting for getByRole('listbox') +0ms
+
+  pw:api   locator resolved to <div dir="ltr" tabindex="-1" role="listbox" id="radix-_r_1n_" data-side="bottom" data-align="start" data-state="closed" class="relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 da…>…</div> +17ms
+
+  pw:api   unexpected value "visible" +0ms
+
+  pw:api   locator resolved to <div dir="ltr" tabindex="-1" role="listbox" id="radix-_r_1n_" data-side="bottom" data-align="start" data-state="closed" class="relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 da…>…</div> +29ms
+
+  pw:api   unexpected value "visible" +0ms
+
+  pw:api   locator resolved to <div dir="ltr" tabindex="-1" role="listbox" id="radix-_r_1n_" data-side="bottom" data-align="start" data-state="closed" class="relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 da…>…</div> +64ms
+
+  pw:api   unexpected value "visible" +0ms
+
+  pw:api <= PASSO TRAVADO por teclado — Passo 1: escolher a conexão WhatsApp: Enter não escolheu a opção succeeded +176ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +24ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +11ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +19ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +15ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +20ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +11ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +15ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +79ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +23ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +19ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +26ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +15ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +91ms
+
+  pw:api => PASSO TRAVADO por teclado — Passo 1: Enter no segmento "VIP" não o marcou started +3ms
+
+  pw:api PASSO TRAVADO por teclado — Passo 1: Enter no segmento "VIP" não o marcou getByRole('button', { name: /^VIP/ }).first() with timeout 5000ms +7ms
+
+  pw:api waiting for getByRole('button', { name: /^VIP/ }).first() +0ms
+
+  pw:api <= PASSO TRAVADO por teclado — Passo 1: Enter no segmento "VIP" não o marcou succeeded +14ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +25ms
+
+  pw:api => page.evaluate started +6ms
+
+  pw:api <= page.evaluate succeeded +24ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +27ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +24ms
+
+  pw:api => keyboard.press started +1ms
+
+  pw:api <= keyboard.press succeeded +19ms
+
+  pw:api => page.evaluate started +4ms
+
+  pw:api <= page.evaluate succeeded +32ms
+
+  pw:api => keyboard.press started +2ms
+
+  pw:api <= keyboard.press succeeded +28ms
+
+  pw:api => page.evaluate started +1ms
+
+  pw:api <= page.evaluate succeeded +14ms
+
+  pw:api => PASSO TRAVADO por teclado — Passo 1 (Público): "Continuar" focado mas desabilitado (validação do passo não satisfeita) started +3ms
+
+  pw:api PASSO TRAVADO por teclado — Passo 1 (Público): "Continuar" focado mas desabilitado (validação do passo não satisfeita) getByRole('button', { name: /^Continuar/ }) with timeout 5000ms +10ms
+
+  pw:api waiting for getByRole('button', { name: /^Continuar/ }) +0ms
+
+  pw:api <= PASSO TRAVADO por teclado — Passo 1 (Público): "Continuar" focado mas desabilitado (validação do passo não satisfeita) succeeded +30ms
+
+  pw:api => keyboard.press started +4ms
+
+  pw:api   navigated to "http://127.0.0.1:5241/?view=talkx&wizard=new&step=2" +18ms
+
+  pw:api <= keyboard.press succeeded +134ms
+
+  pw:api => PASSO TRAVADO por teclado — Passo 1 (Público): Enter em "Continuar" não avançou started +7ms
+
+  pw:api PASSO TRAVADO por teclado — Passo 1 (Público): Enter em "Continuar" não avançou locator('ol[aria-label="Passos da campanha"] [aria-current="step"]') with timeout 5000ms +13ms
+
+  pw:api waiting for locator('ol[aria-label="Passos da campanha"] [aria-current="step"]') +1ms
+
+  pw:api <= PASSO TRAVADO por teclado — Passo 1 (Público): Enter em "Continuar" não avançou succeeded +11ms
+
+  pw:api => browserContext.close started +12ms
+
+  pw:api <= browserContext.close succeeded +36ms
+
+  pw:api => browser.close started +11ms
+
+  pw:api <= browser.close succeeded +89ms
+
+  1 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+  3 passed (40.2s)

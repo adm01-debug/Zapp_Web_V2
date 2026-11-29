@@ -1,0 +1,44 @@
+
+Running 8 tests using 1 worker
+
+[1/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:665:3 › teclado — Talk X › Tab percorre o módulo na ordem visual
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:665:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+
+    Error: Tab fora da ordem visual (rolagem 0): "Templates ▾" (174.625,80) → "Conexão WhatsApp desconectadaConecte sua conta para criar e enviar campanhas pel" (-0.375,80)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      687 |       const mesmaLinha = Math.abs(b.top - a.top) <= 8;
+      688 |       const ok = mesmaLinha ? b.left >= a.left : b.top > a.top;
+    > 689 |       expect(ok, `Tab fora da ordem visual (rolagem ${a.rolagem}): "${a.rotulo}" (${a.top},${a.left}) → "${b.rotulo}" (${b.top},${b.left})`).toBe(true);
+          |                                                                                                                                              ^
+      690 |     }
+      691 |     expect(comparados, `Tab atravessou rolagem em ${passos.length - 1 - comparados} pares - a regua nao mediu a ordem`).toBeGreaterThanOrEqual(8);
+      692 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:689:142
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:694:3 › teclado — Talk X › setas navegam entre abas
+[3/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:709:3 › teclado — Talk X › Enter aciona controles
+[4/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:716:3 › teclado — Talk X › Espaco aciona controles
+[5/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:725:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu
+[6/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:742:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse
+[7/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:755:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: preencher o público por teclado e avançar com "Continuar"
+[8/8] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:762:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado
+  1 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:665:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+  2 skipped
+  5 passed (46.3s)

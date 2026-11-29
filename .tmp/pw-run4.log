@@ -1,0 +1,98 @@
+[WebServer] $ vite --host "127.0.0.1" --port "5199" --strictPort
+
+Running 3 tests using 1 worker
+
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+[WebServer] 8:51:06 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:51:07 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:51:08 AM [vite] (client) [console.warn] [2026-10-12T11:51:07.997Z] [WARN] [Audit] [sid:6baad1f4] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:51:31 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:51:56 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:52:21 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  1 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:690:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu (2.0m)
+[WebServer] 8:52:44 AM [vite] (client) [console.warn] [2026-10-12T11:52:44.082Z] [WARN] [App] [sid:927edbfd] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:52:44 AM [vite] (client) [console.warn] [2026-10-12T11:52:44.083Z] [WARN] [App] [sid:927edbfd] [A11Y] MODERATE: landmark-one-main — Ensure the document has a main landmark (1 element(s))
+[WebServer] 8:52:44 AM [vite] (client) [console.warn] [2026-10-12T11:52:44.083Z] [WARN] [App] [sid:927edbfd] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:52:44 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:52:44 AM [vite] (client) [console.warn] [2026-10-12T11:52:44.943Z] [WARN] [Audit] [sid:927edbfd] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:52:44 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✓  2 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:710:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: preencher o público por teclado e avançar com "Continuar" (20.9s)
+[WebServer] 8:53:00 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:53:00 AM [vite] (client) [console.warn] [2026-10-12T11:53:00.523Z] [WARN] [Audit] [sid:439fc3d2] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:53:00 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:53:02 AM [vite] (client) [console.warn] [2026-10-12T11:53:02.755Z] [WARN] [App] [sid:439fc3d2] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:53:02 AM [vite] (client) [console.warn] [2026-10-12T11:53:02.755Z] [WARN] [App] [sid:439fc3d2] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+[WebServer] 8:53:24 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  3 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:717:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado (39.8s)
+
+
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:690:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-0/traces/a0c04f1a5ece62d5293c-ee16ff29c49a93e7dd8f-recording1.network' -> '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-0/traces/a0c04f1a5ece62d5293c-ee16ff29c49a93e7dd8f-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-0/traces/a0c04f1a5ece62d5293c-ee16ff29c49a93e7dd8f.trace'
+
+    Error: page.evaluate: Test ended.
+
+      533 | /** Rótulo de quem tem o foco, incluindo placeholder e o <label> que envolve (checkbox). */
+      534 | async function rotuloDoFoco(page: Page): Promise<string> {
+    > 535 |   return page.evaluate(() => {
+          |               ^
+      536 |     const el = document.activeElement as HTMLElement | null;
+      537 |     if (!el || el === document.body) return '';
+      538 |     const txt = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('placeholder') ?? ''} ${el.closest('label')?.textContent ?? el.textContent ?? ''}`;
+        at rotuloDoFoco (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:535:15)
+        at tabAte (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:550:25)
+        at marcarConfirmacoes (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:612:5)
+        at abrirConfirmacaoPorTeclado (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:631:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:691:32
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-0/ac0446aaf4ae149a71bb1b0c3c57ab6b.zip'
+
+  2) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:717:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado 
+
+    Error: PASSO TRAVADO por teclado — Passo 4: com as 3 confirmações marcadas "Lançar campanha" segue desabilitado
+
+    expect(locator).toBeEnabled() failed
+
+    Locator:  getByRole('button', { name: /^(Lançar|Agendar) campanha/ })
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - PASSO TRAVADO por teclado — Passo 4: com as 3 confirmações marcadas "Lançar campanha" segue desabilitado getByRole('button', { name: /^(Lançar|Agendar) campanha/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /^(Lançar|Agendar) campanha/ })
+        12 × locator resolved to <button disabled type="button" class="inline-flex items-center gap-2 rounded-lg bg-primary text-white font-semibold hover:bg-primary/90 transition-colors shrink-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 px-5 w-full justify-center h-12 text-base">…</button>
+           - unexpected value "disabled"
+
+
+      620 |     await expect(
+      621 |       page.locator('[role="checkbox"]:focus'),
+    > 622 |       `PASSO TRAVADO por teclado — Passo 4: Espaço não marcou a confirmação de ${passo}`,
+          |     ^
+      623 |     ).toHaveAttribute('aria-checked', 'true');
+      624 |   }
+      625 |   await expect(
+        at marcarConfirmacoes (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:622:5)
+        at abrirConfirmacaoPorTeclado (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:631:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:718:23
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-ef8d84f1241d3888c256-recording3.network' -> '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-ef8d84f1241d3888c256-recording3-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-ef8d84f1241d3888c256-recording2.trace'
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/f522f55ac4523b40cb75c4c4a0f7f744.zip'
+
+  2 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:690:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:717:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado 
+  1 passed (3.1m)
+EXIT=1

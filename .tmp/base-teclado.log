@@ -1,0 +1,126 @@
+
+Running 7 tests using 1 worker
+
+[1/7] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:664:3 › teclado — Talk X › Tab percorre o módulo na ordem visual
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:664:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+
+    Error: Tab fora da ordem visual: "Templates ▾" (174.625,80) → "Conexão WhatsApp desconectadaConecte sua conta para criar e enviar campanhas pel" (-0.375,80)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      680 |       const mesmaLinha = Math.abs(b.top - a.top) <= 8;
+      681 |       const ok = mesmaLinha ? b.left >= a.left : b.top > a.top;
+    > 682 |       expect(ok, `Tab fora da ordem visual: "${a.rotulo}" (${a.top},${a.left}) → "${b.rotulo}" (${b.top},${b.left})`).toBe(true);
+          |                                                                                                                       ^
+      683 |     }
+      684 |   });
+      685 |
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:682:119
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/7] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:686:3 › teclado — Talk X › setas navegam entre abas
+[3/7] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:698:3 › teclado — Talk X › Enter e Espaço acionam controles
+  2) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:698:3 › teclado — Talk X › Enter e Espaço acionam controles 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.focus: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Ajuda' })
+
+
+      704 |     await expect(painel.first(), 'Enter em "Ajuda" não abriu o painel').toBeVisible();
+      705 |     await page.keyboard.press('Escape');
+    > 706 |     await ajuda.focus();
+          |                 ^
+      707 |     await page.keyboard.press('Space');
+      708 |     await expect(painel.first(), 'Espaço em "Ajuda" não abriu o painel').toBeVisible();
+      709 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:706:17
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/7] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:713:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu
+  3) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:713:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+
+    Error: PASSO TRAVADO — Passo 4: as 3 confirmações foram marcadas por Espaço, mas "Lançar campanha" segue desabilitado. Pendências antes de lançar Nenhum contato elegível no público.. Sonda: countAudience lançou: Cannot read properties of undefined (reading 'rest')
+
+      640 |       }
+      641 |     });
+    > 642 |     throw new Error(
+          |           ^
+      643 |       `PASSO TRAVADO — Passo 4: as 3 confirmações foram marcadas por Espaço, mas "Lançar campanha" segue desabilitado. ${aviso}. Sonda: ${contagem}`,
+      644 |     );
+      645 |   }
+        at marcarConfirmacoes (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:642:11)
+        at abrirConfirmacaoPorTeclado (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:654:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:714:32
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/7] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:720:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse
+[6/7] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:733:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: preencher o público por teclado e avançar com "Continuar"
+[7/7] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:740:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado
+  4) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:740:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado 
+
+    Error: PASSO TRAVADO — Passo 4: as 3 confirmações foram marcadas por Espaço, mas "Lançar campanha" segue desabilitado. Pendências antes de lançar Nenhum contato elegível no público.. Sonda: countAudience lançou: Cannot read properties of undefined (reading 'rest')
+
+      640 |       }
+      641 |     });
+    > 642 |     throw new Error(
+          |           ^
+      643 |       `PASSO TRAVADO — Passo 4: as 3 confirmações foram marcadas por Espaço, mas "Lançar campanha" segue desabilitado. ${aviso}. Sonda: ${contagem}`,
+      644 |     );
+      645 |   }
+        at marcarConfirmacoes (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:642:11)
+        at abrirConfirmacaoPorTeclado (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:654:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:741:23
+
+    Error Context: test-results/talkx-visual-teclado-—-cri-dea07-oltar-funcionam-por-teclado-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-cri-dea07-oltar-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-cri-dea07-oltar-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  4 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:664:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:698:3 › teclado — Talk X › Enter e Espaço acionam controles 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:713:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:740:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: revisão, confirmações, Lançar/Agendar, Esc e Voltar funcionam por teclado 
+  3 passed (4.8m)

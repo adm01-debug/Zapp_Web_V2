@@ -1,0 +1,186 @@
+[WebServer] $ vite --host "127.0.0.1" --port "5199" --strictPort
+
+Running 7 tests using 1 worker
+
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+  -  1 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:511:3 › teclado — Talk X › Tab percorre o módulo na ordem visual
+[WebServer] 8:36:09 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:36:09 AM [vite] (client) [console.warn] [2026-10-12T11:36:09.608Z] [WARN] [Audit] [sid:2eb524e1] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:36:09 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:36:10 AM [vite] (client) [console.warn] [2026-10-12T11:36:10.926Z] [WARN] [App] [sid:2eb524e1] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:36:10 AM [vite] (client) [console.warn] [2026-10-12T11:36:10.927Z] [WARN] [App] [sid:2eb524e1] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+  ✓  2 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:533:3 › teclado — Talk X › setas navegam entre abas (13.2s)
+[WebServer] 8:36:22 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:36:22 AM [vite] (client) [console.warn] [2026-10-12T11:36:22.656Z] [WARN] [Audit] [sid:a333822b] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:36:22 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:36:24 AM [vite] (client) [console.warn] [2026-10-12T11:36:24.221Z] [WARN] [App] [sid:a333822b] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:36:24 AM [vite] (client) [console.warn] [2026-10-12T11:36:24.222Z] [WARN] [App] [sid:a333822b] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:36:46 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:37:11 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:37:36 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:38:01 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  3 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:545:3 › teclado — Talk X › Enter e Espaço acionam controles (2.0m)
+[WebServer] 8:38:25 AM [vite] (client) [console.warn] [2026-10-12T11:38:25.301Z] [WARN] [App] [sid:e070b2a9] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:38:25 AM [vite] (client) [console.warn] [2026-10-12T11:38:25.303Z] [WARN] [App] [sid:e070b2a9] [A11Y] MODERATE: landmark-one-main — Ensure the document has a main landmark (1 element(s))
+[WebServer] 8:38:25 AM [vite] (client) [console.warn] [2026-10-12T11:38:25.303Z] [WARN] [App] [sid:e070b2a9] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:38:25 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:38:26 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:38:26 AM [vite] (client) [console.warn] [2026-10-12T11:38:26.218Z] [WARN] [Audit] [sid:e070b2a9] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:38:50 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  4 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:560:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu (44.2s)
+[WebServer] 8:39:11 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:39:12 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:39:12 AM [vite] (client) [console.warn] [2026-10-12T11:39:12.467Z] [WARN] [Audit] [sid:f3673752] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:39:14 AM [vite] (client) [console.warn] [2026-10-12T11:39:14.532Z] [WARN] [App] [sid:f3673752] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:39:14 AM [vite] (client) [console.warn] [2026-10-12T11:39:14.533Z] [WARN] [App] [sid:f3673752] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+[WebServer] 8:39:14 AM [vite] (client) [console.warn] [2026-10-12T11:39:14.533Z] [WARN] [App] [sid:f3673752] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+  ✓  5 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:572:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse (19.6s)
+[WebServer] 8:39:33 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:39:34 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:39:34 AM [vite] (client) [console.warn] [2026-10-12T11:39:34.460Z] [WARN] [Audit] [sid:8b7d6234] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:39:58 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  6 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:583:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab (55.4s)
+[WebServer] 8:40:32 AM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/components/notifications/RealtimeSentimentAlertProvider.tsx
+[WebServer] 
+[WebServer] The above error occurred in one of your React components.
+[WebServer] 
+[WebServer] React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+[WebServer] 
+[WebServer] 8:40:32 AM [vite] (client) [console.error] [2026-10-12T11:40:32.536Z] [ERROR] [App] [sid:cdf9004b] ErrorBoundary caught an error: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/src/components/notifications/RealtimeSentimentAlertProvider.tsx {"componentStack":"\n    at Lazy (<anonymous>)\n    at Suspense (<anonymous>)\n    at DeferredProviders (<anonymous>)\n    at Suspense (<anonymous>)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at GlobalKeyboardProvider (http://127.0.0.1:5199/src/components/keyboard/GlobalKeyboardProvider.tsx:39:42)\n    at Router (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=22b70c34:4838:29)\n    at BrowserRouter (http://127.0.0.1:5199/node_modules/.vite/deps/react-router-dom.js?v=22b70c34:7287:26)\n    at AppContent (http://127.0.0.1:5199/src/App.tsx:131:2)\n    at CallSessionProvider (http://127.0.0.1:5199/src/providers/CallSessionProvider.tsx:213:39)\n    at QuarantineMonitorProvider (http://127.0.0.1:5199/src/providers/QuarantineMonitorProvider.tsx:97:45)\n    at Provider (http://127.0.0.1:5199/node_modules/.vite/deps/dist-Dic5YkbB.js?v=a8461108:46:12)\n    at TooltipProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c16fdc55:31:10)\n    at AccessibleToastProvider (http://127.0.0.1:5199/src/components/ui/accessible-toast.tsx:65:43)\n    at HighContrastProvider (http://127.0.0.1:5199/src/components/theme/HighContrastToggle.tsx:32:40)\n    at AuthProvider (http://127.0.0.1:5199/src/hooks/auth/useAuth.tsx:13:32)\n    at QueryClientProvider (http://127.0.0.1:5199/node_modules/.vite/deps/@tanstack_react-query.js?v=43851279:44:30)\n    at ErrorBoundary (http://127.0.0.1:5199/src/components/errors/ErrorBoundary.tsx:46:8)\n    at AppProviders (http://127.0.0.1:5199/src/providers/AppProviders.tsx:20:32)\n    at App (<anonymous>)"}
+[WebServer] 8:40:32 AM [vite] (client) [console.warn] [2026-10-12T11:40:32.537Z] [WARN] [App] [sid:cdf9004b] ChunkLoadError detectado -- recarregando para pegar os assets do deploy novo
+[WebServer] 8:40:32 AM [vite] (client) [console.warn] [2026-10-12T11:40:32.544Z] [WARN] [App] [sid:cdf9004b] [A11Y] Failed to load axe-core accessibility auditing TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5199/node_modules/.vite/deps/@axe-core_react.js?v=fa169515
+[WebServer] 8:40:39 AM [vite] (client) [console.warn] [2026-10-12T11:40:39.948Z] [WARN] [App] [sid:4a675c2b] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:40:39 AM [vite] (client) [console.warn] [2026-10-12T11:40:39.948Z] [WARN] [App] [sid:4a675c2b] [A11Y] MODERATE: landmark-one-main — Ensure the document has a main landmark (1 element(s))
+[WebServer] 8:40:39 AM [vite] (client) [console.warn] [2026-10-12T11:40:39.949Z] [WARN] [App] [sid:4a675c2b] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:40:40 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:40:40 AM [vite] (client) [console.warn] [2026-10-12T11:40:40.877Z] [WARN] [Audit] [sid:4a675c2b] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:40:41 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:41:04 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  7 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:589:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado (52.3s)
+
+
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:545:3 › teclado — Talk X › Enter e Espaço acionam controles 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.focus: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Ajuda' })
+
+
+      551 |     await expect(painel.first(), 'Enter em "Ajuda" não abriu o painel').toBeVisible();
+      552 |     await page.keyboard.press('Escape');
+    > 553 |     await ajuda.focus();
+          |                 ^
+      554 |     await page.keyboard.press('Space');
+      555 |     await expect(painel.first(), 'Espaço em "Ajuda" não abriu o painel').toBeVisible();
+      556 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:553:17
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:560:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+
+    Error: "Lançar/Agendar campanha" não é alcançável por Tab na tela 09
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -1
+
+      561 |     await abrirComFixture(page, '09', abrirWizard(4));
+      562 |     const gatilho = page.getByRole('button', { name: /^(Lançar|Agendar) campanha/ });
+    > 563 |     expect(await alcancarPorTab(page, /^(Lançar|Agendar) campanha/, 200), '"Lançar/Agendar campanha" não é alcançável por Tab na tela 09').toBeGreaterThan(0);
+          |                                                                                                                                            ^
+      564 |     await page.keyboard.press('Enter');
+      565 |     const modal = page.getByRole('alertdialog').or(page.getByRole('dialog'));
+      566 |     await expect(modal.first(), 'Enter em Lançar/Agendar não abriu a confirmação').toBeVisible();
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:563:140
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:583:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab 
+
+    Error: "Continuar" não é alcançável por Tab na tela 08
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -1
+
+      584 |     await abrirComFixture(page, '08', abrirWizard(1));
+      585 |     const continuar = await alcancarPorTab(page, /^Continuar/, 200);
+    > 586 |     expect(continuar, '"Continuar" não é alcançável por Tab na tela 08').toBeGreaterThan(0);
+          |                                                                          ^
+      587 |   });
+      588 |
+      589 |   test('tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado', async ({ page }) => {
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:586:74
+
+    Error Context: test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:589:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado 
+
+    Error: "Lançar/Agendar campanha" não é alcançável por Tab na tela 09
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -1
+
+      591 |     expect(await alcancarPorTab(page, /^Voltar$/, 200), '"Voltar" não é alcançável por Tab na tela 09').toBeGreaterThan(0);
+      592 |     const lancar = await alcancarPorTab(page, /^(Lançar|Agendar) campanha/, 200);
+    > 593 |     expect(lancar, '"Lançar/Agendar campanha" não é alcançável por Tab na tela 09').toBeGreaterThan(0);
+          |                                                                                     ^
+      594 |     await page.keyboard.press('Enter');
+      595 |     const modal = page.getByRole('alertdialog').or(page.getByRole('dialog'));
+      596 |     await expect(modal.first(), 'Enter em Lançar/Agendar não abriu a confirmação').toBeVisible();
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:593:85
+
+    Error Context: test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:545:3 › teclado — Talk X › Enter e Espaço acionam controles 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:560:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:583:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:589:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado 
+  1 skipped
+  2 passed (6.6m)
+EXIT=1

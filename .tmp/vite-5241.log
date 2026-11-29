@@ -1,0 +1,276 @@
+3:21:07 PM [vite] (client) Forced re-optimization of dependencies
+
+  VITE v8.3.1  ready in 2098 ms
+
+  ➜  Local:   http://localhost:5241/
+  ➜  Network: http://10.255.255.254:5241/  lo
+  ➜  Network: http://172.25.168.67:5241/   eth0
+  ➜  Network: http://172.19.0.1:5241/      br-ef1129745930
+  ➜  Network: http://172.17.0.1:5241/      docker0
+  ➜  Network: http://172.27.0.1:5241/      br-bb491223b3e2
+  ➜  Network: http://172.28.0.1:5241/      br-5224d15b8ed8
+3:21:09 PM [vite] (client) [optimizer] scanning dependencies...
+3:21:16 PM [vite] (client) [optimizer] bundling dependencies...
+
+warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+
+warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+3:21:47 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:21:48 PM [vite] (client) [console.warn] [2026-10-14T18:21:47.988Z] [WARN] [Audit] [sid:d85f6541] Failed to log audit: No suitable key or wrong key type
+3:21:48 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:21:49 PM [vite] (client) [console.warn] [2026-10-14T18:21:49.779Z] [WARN] [App] [sid:d85f6541] [A11Y] 1 accessibility violation(s) detected
+3:21:49 PM [vite] (client) [console.warn] [2026-10-14T18:21:49.780Z] [WARN] [App] [sid:d85f6541] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+3:22:02 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:22:02 PM [vite] (client) [console.warn] [2026-10-14T18:22:02.845Z] [WARN] [Audit] [sid:45297696] Failed to log audit: No suitable key or wrong key type
+3:22:03 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:22:04 PM [vite] (client) [console.warn] [2026-10-14T18:22:04.954Z] [WARN] [App] [sid:45297696] [A11Y] 1 accessibility violation(s) detected
+3:22:04 PM [vite] (client) [console.warn] [2026-10-14T18:22:04.955Z] [WARN] [App] [sid:45297696] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+3:22:16 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:22:16 PM [vite] (client) [console.warn] [2026-10-14T18:22:16.783Z] [WARN] [Audit] [sid:8978069b] Failed to log audit: No suitable key or wrong key type
+3:22:16 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:22:18 PM [vite] (client) [console.warn] [2026-10-14T18:22:18.033Z] [WARN] [App] [sid:8978069b] [A11Y] 1 accessibility violation(s) detected
+3:22:18 PM [vite] (client) [console.warn] [2026-10-14T18:22:18.033Z] [WARN] [App] [sid:8978069b] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+3:22:40 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:23:05 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:23:30 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:23:55 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:24:16 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:24:16 PM [vite] (client) [console.warn] [2026-10-14T18:24:16.595Z] [WARN] [Audit] [sid:41e0ec19] Failed to log audit: No suitable key or wrong key type
+3:24:16 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:24:20 PM [vite] (client) [console.warn] [2026-10-14T18:24:20.114Z] [WARN] [App] [sid:41e0ec19] [A11Y] 1 accessibility violation(s) detected
+3:24:20 PM [vite] (client) [console.warn] [2026-10-14T18:24:20.114Z] [WARN] [App] [sid:41e0ec19] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:24:41 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:24:56 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:24:56 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:24:57 PM [vite] (client) [console.warn] [2026-10-14T18:24:57.513Z] [WARN] [Audit] [sid:5c3a7783] Failed to log audit: No suitable key or wrong key type
+3:24:59 PM [vite] (client) [console.warn] [2026-10-14T18:24:59.787Z] [WARN] [App] [sid:5c3a7783] [A11Y] 1 accessibility violation(s) detected
+3:24:59 PM [vite] (client) [console.warn] [2026-10-14T18:24:59.787Z] [WARN] [App] [sid:5c3a7783] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:25:04 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:25:04 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:25:05 PM [vite] (client) [console.warn] [2026-10-14T18:25:05.230Z] [WARN] [Audit] [sid:afc6f3c2] Failed to log audit: No suitable key or wrong key type
+3:25:07 PM [vite] (client) [console.warn] [2026-10-14T18:25:07.333Z] [WARN] [App] [sid:afc6f3c2] [A11Y] 1 accessibility violation(s) detected
+3:25:07 PM [vite] (client) [console.warn] [2026-10-14T18:25:07.333Z] [WARN] [App] [sid:afc6f3c2] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:25:18 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:25:18 PM [vite] (client) [console.warn] [2026-10-14T18:25:18.479Z] [WARN] [Audit] [sid:65906a93] Failed to log audit: No suitable key or wrong key type
+3:25:18 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:25:22 PM [vite] (client) [console.warn] [2026-10-14T18:25:22.852Z] [WARN] [App] [sid:65906a93] [A11Y] 1 accessibility violation(s) detected
+3:25:22 PM [vite] (client) [console.warn] [2026-10-14T18:25:22.858Z] [WARN] [App] [sid:65906a93] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:25:25 PM [vite] (client) [console.warn] [2026-10-14T18:25:25.313Z] [WARN] [HotRoutePrefetcher] [sid:65906a93] Falha ao pré-carregar a view "inbox"; a view carrega sob demanda. TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5241/src/components/inbox/RealtimeInboxView.tsx
+3:25:26 PM [vite] (client) [console.warn] [2026-10-14T18:25:26.949Z] [WARN] [HotRoutePrefetcher] [sid:65906a93] Falha ao pré-carregar a view "emailChat"; a view carrega sob demanda. TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5241/src/components/email/EmailChatInbox.tsx
+3:25:42 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:26:13 PM [vite] (client) page reload playwright-report/index.html
+3:26:13 PM [vite] (client) page reload playwright-report/trace/index.html
+3:26:13 PM [vite] (client) page reload playwright-report/trace/snapshot.html
+3:26:13 PM [vite] (client) page reload playwright-report/trace/uiMode.html
+3:34:29 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:29 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:30 PM [vite] (client) [console.warn] [2026-10-14T18:34:30.126Z] [WARN] [Audit] [sid:c1ee3972] Failed to log audit: No suitable key or wrong key type
+3:34:32 PM [vite] (client) [console.warn] [2026-10-14T18:34:32.509Z] [WARN] [App] [sid:c1ee3972] [A11Y] 1 accessibility violation(s) detected
+3:34:32 PM [vite] (client) [console.warn] [2026-10-14T18:34:32.510Z] [WARN] [App] [sid:c1ee3972] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:34:38 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:39 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:39 PM [vite] (client) [console.warn] [2026-10-14T18:34:39.141Z] [WARN] [Audit] [sid:5199dff6] Failed to log audit: No suitable key or wrong key type
+3:34:45 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:45 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:45 PM [vite] (client) [console.warn] [2026-10-14T18:34:45.534Z] [WARN] [Audit] [sid:eefdcaa9] Failed to log audit: No suitable key or wrong key type
+3:34:51 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:51 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:51 PM [vite] (client) [console.warn] [2026-10-14T18:34:51.419Z] [WARN] [Audit] [sid:d71f1acd] Failed to log audit: No suitable key or wrong key type
+3:34:56 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:56 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:34:56 PM [vite] (client) [console.warn] [2026-10-14T18:34:56.522Z] [WARN] [Audit] [sid:ad2b833d] Failed to log audit: No suitable key or wrong key type
+3:34:59 PM [vite] (client) [console.warn] [2026-10-14T18:34:59.311Z] [WARN] [App] [sid:ad2b833d] [A11Y] 1 accessibility violation(s) detected
+3:34:59 PM [vite] (client) [console.warn] [2026-10-14T18:34:59.311Z] [WARN] [App] [sid:ad2b833d] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:35:02 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:35:03 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:35:03 PM [vite] (client) [console.warn] [2026-10-14T18:35:03.111Z] [WARN] [Audit] [sid:ec2b1dd7] Failed to log audit: No suitable key or wrong key type
+3:35:06 PM [vite] (client) [console.warn] [2026-10-14T18:35:06.618Z] [WARN] [App] [sid:ec2b1dd7] [A11Y] 3 accessibility violation(s) detected
+3:35:06 PM [vite] (client) [console.warn] [2026-10-14T18:35:06.619Z] [WARN] [App] [sid:ec2b1dd7] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+3:35:06 PM [vite] (client) [console.warn] [2026-10-14T18:35:06.619Z] [WARN] [App] [sid:ec2b1dd7] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:35:06 PM [vite] (client) [console.warn] [2026-10-14T18:35:06.620Z] [WARN] [App] [sid:ec2b1dd7] [A11Y] MODERATE: region — Ensure all page content is contained by landmarks (2 element(s))
+3:35:11 PM [vite] (client) page reload playwright-report/index.html
+3:35:11 PM [vite] (client) page reload playwright-report/index.html
+3:35:11 PM [vite] (client) page reload playwright-report/trace/index.html
+3:35:11 PM [vite] (client) page reload playwright-report/trace/snapshot.html
+3:35:11 PM [vite] (client) page reload playwright-report/trace/uiMode.html
+3:47:27 PM [vite] (client) [console.warn] [2026-10-14T18:47:27.605Z] [WARN] [QuarantineMonitor] [sid:75d5f62a] Falha ao detectar role admin {"message":"TypeError: Failed to fetch","details":"TypeError: Failed to fetch","hint":"","code":""}
+3:47:29 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:47:29 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:47:29 PM [vite] (client) [console.warn] [2026-10-14T18:47:29.527Z] [WARN] [Audit] [sid:fdd04a2f] Failed to log audit: No suitable key or wrong key type
+3:48:46 PM [vite] (client) [console.warn] [2026-10-14T18:48:46.723Z] [WARN] [QuarantineMonitor] [sid:a5418fd8] Falha ao detectar role admin {"message":"TypeError: Failed to fetch","details":"TypeError: Failed to fetch","hint":"","code":""}
+3:48:48 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:48:48 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:48:48 PM [vite] (client) [console.warn] [2026-10-14T18:48:48.881Z] [WARN] [Audit] [sid:aff9b92f] Failed to log audit: No suitable key or wrong key type
+3:49:06 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:49:06 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:49:06 PM [vite] (client) [console.warn] [2026-10-14T18:49:06.233Z] [WARN] [Audit] [sid:7567483d] Failed to log audit: No suitable key or wrong key type
+3:52:18 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:18 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:18 PM [vite] (client) [console.warn] [2026-10-14T18:52:18.522Z] [WARN] [Audit] [sid:8ff604c9] Failed to log audit: No suitable key or wrong key type
+3:52:24 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:24 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:24 PM [vite] (client) [console.warn] [2026-10-14T18:52:24.577Z] [WARN] [Audit] [sid:f124b188] Failed to log audit: No suitable key or wrong key type
+3:52:27 PM [vite] (client) [console.warn] [2026-10-14T18:52:27.304Z] [WARN] [App] [sid:f124b188] [A11Y] 2 accessibility violation(s) detected
+3:52:27 PM [vite] (client) [console.warn] [2026-10-14T18:52:27.304Z] [WARN] [App] [sid:f124b188] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+3:52:27 PM [vite] (client) [console.warn] [2026-10-14T18:52:27.304Z] [WARN] [App] [sid:f124b188] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:52:32 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:32 PM [vite] (client) [console.warn] [2026-10-14T18:52:32.754Z] [WARN] [Audit] [sid:d7b0552e] Failed to log audit: No suitable key or wrong key type
+3:52:32 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:35 PM [vite] (client) [console.warn] [2026-10-14T18:52:35.463Z] [WARN] [App] [sid:d7b0552e] [A11Y] 1 accessibility violation(s) detected
+3:52:35 PM [vite] (client) [console.warn] [2026-10-14T18:52:35.464Z] [WARN] [App] [sid:d7b0552e] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:52:40 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:40 PM [vite] (client) [console.warn] [2026-10-14T18:52:40.435Z] [WARN] [Audit] [sid:93cb538a] Failed to log audit: No suitable key or wrong key type
+3:52:40 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:52:43 PM [vite] (client) [console.warn] [2026-10-14T18:52:43.183Z] [WARN] [App] [sid:93cb538a] [A11Y] 1 accessibility violation(s) detected
+3:52:43 PM [vite] (client) [console.warn] [2026-10-14T18:52:43.185Z] [WARN] [App] [sid:93cb538a] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:52:54 PM [vite] (client) page reload playwright-report/index.html
+3:52:54 PM [vite] (client) page reload playwright-report/trace/index.html
+3:52:54 PM [vite] (client) page reload playwright-report/trace/snapshot.html
+3:52:54 PM [vite] (client) page reload playwright-report/trace/uiMode.html
+3:53:51 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:53:52 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:53:52 PM [vite] (client) [console.warn] [2026-10-14T18:53:52.121Z] [WARN] [Audit] [sid:86f3c638] Failed to log audit: No suitable key or wrong key type
+3:53:54 PM [vite] (client) [console.warn] [2026-10-14T18:53:54.755Z] [WARN] [App] [sid:86f3c638] [A11Y] 1 accessibility violation(s) detected
+3:53:54 PM [vite] (client) [console.warn] [2026-10-14T18:53:54.755Z] [WARN] [App] [sid:86f3c638] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:55:49 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:55:49 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:55:49 PM [vite] (client) [console.warn] [2026-10-14T18:55:49.889Z] [WARN] [Audit] [sid:f535924a] Failed to log audit: No suitable key or wrong key type
+3:55:55 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:55:55 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:55:56 PM [vite] (client) [console.warn] [2026-10-14T18:55:56.026Z] [WARN] [Audit] [sid:e88975c4] Failed to log audit: No suitable key or wrong key type
+3:55:59 PM [vite] (client) [console.warn] [2026-10-14T18:55:59.199Z] [WARN] [App] [sid:e88975c4] [A11Y] 1 accessibility violation(s) detected
+3:55:59 PM [vite] (client) [console.warn] [2026-10-14T18:55:59.200Z] [WARN] [App] [sid:e88975c4] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (5 element(s))
+3:56:04 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:04 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:04 PM [vite] (client) [console.warn] [2026-10-14T18:56:04.327Z] [WARN] [Audit] [sid:6ace5614] Failed to log audit: No suitable key or wrong key type
+3:56:07 PM [vite] (client) [console.warn] [2026-10-14T18:56:07.245Z] [WARN] [App] [sid:6ace5614] [A11Y] 1 accessibility violation(s) detected
+3:56:07 PM [vite] (client) [console.warn] [2026-10-14T18:56:07.246Z] [WARN] [App] [sid:6ace5614] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+3:56:12 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:12 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:12 PM [vite] (client) [console.warn] [2026-10-14T18:56:12.283Z] [WARN] [Audit] [sid:fb0dbdc0] Failed to log audit: No suitable key or wrong key type
+3:56:15 PM [vite] (client) [console.warn] [2026-10-14T18:56:15.444Z] [WARN] [App] [sid:fb0dbdc0] [A11Y] 1 accessibility violation(s) detected
+3:56:15 PM [vite] (client) [console.warn] [2026-10-14T18:56:15.444Z] [WARN] [App] [sid:fb0dbdc0] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (9 element(s))
+3:56:19 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:19 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:19 PM [vite] (client) [console.warn] [2026-10-14T18:56:19.927Z] [WARN] [Audit] [sid:0330d321] Failed to log audit: No suitable key or wrong key type
+3:56:23 PM [vite] (client) [console.warn] [2026-10-14T18:56:23.100Z] [WARN] [App] [sid:0330d321] [A11Y] 3 accessibility violation(s) detected
+3:56:23 PM [vite] (client) [console.warn] [2026-10-14T18:56:23.101Z] [WARN] [App] [sid:0330d321] [A11Y] CRITICAL: button-name — Ensure buttons have discernible text (2 element(s))
+3:56:23 PM [vite] (client) [console.warn] [2026-10-14T18:56:23.101Z] [WARN] [App] [sid:0330d321] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (10 element(s))
+3:56:23 PM [vite] (client) [console.warn] [2026-10-14T18:56:23.101Z] [WARN] [App] [sid:0330d321] [A11Y] MODERATE: landmark-unique — Ensure landmarks are unique (1 element(s))
+3:56:28 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:28 PM [vite] (client) [console.warn] [2026-10-14T18:56:28.246Z] [WARN] [Audit] [sid:99538ff8] Failed to log audit: No suitable key or wrong key type
+3:56:28 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:37 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:37 PM [vite] (client) [console.warn] [2026-10-14T18:56:37.221Z] [WARN] [Audit] [sid:f08068ce] Failed to log audit: No suitable key or wrong key type
+3:56:37 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:40 PM [vite] (client) [console.warn] [2026-10-14T18:56:40.381Z] [WARN] [App] [sid:f08068ce] [A11Y] 1 accessibility violation(s) detected
+3:56:40 PM [vite] (client) [console.warn] [2026-10-14T18:56:40.381Z] [WARN] [App] [sid:f08068ce] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+3:56:45 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:45 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:46 PM [vite] (client) [console.warn] [2026-10-14T18:56:46.358Z] [WARN] [Audit] [sid:c613164f] Failed to log audit: No suitable key or wrong key type
+3:56:48 PM [vite] (client) [console.warn] [2026-10-14T18:56:48.753Z] [WARN] [App] [sid:c613164f] [A11Y] 2 accessibility violation(s) detected
+3:56:48 PM [vite] (client) [console.warn] [2026-10-14T18:56:48.754Z] [WARN] [App] [sid:c613164f] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+3:56:48 PM [vite] (client) [console.warn] [2026-10-14T18:56:48.754Z] [WARN] [App] [sid:c613164f] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:56:54 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:54 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:56:54 PM [vite] (client) [console.warn] [2026-10-14T18:56:54.774Z] [WARN] [Audit] [sid:4a16f6d9] Failed to log audit: No suitable key or wrong key type
+3:56:57 PM [vite] (client) [console.warn] [2026-10-14T18:56:57.218Z] [WARN] [App] [sid:4a16f6d9] [A11Y] 1 accessibility violation(s) detected
+3:56:57 PM [vite] (client) [console.warn] [2026-10-14T18:56:57.219Z] [WARN] [App] [sid:4a16f6d9] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (5 element(s))
+3:57:03 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:57:03 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:57:03 PM [vite] (client) [console.warn] [2026-10-14T18:57:03.901Z] [WARN] [Audit] [sid:066725dd] Failed to log audit: No suitable key or wrong key type
+3:57:06 PM [vite] (client) [console.warn] [2026-10-14T18:57:06.655Z] [WARN] [App] [sid:066725dd] [A11Y] 1 accessibility violation(s) detected
+3:57:06 PM [vite] (client) [console.warn] [2026-10-14T18:57:06.656Z] [WARN] [App] [sid:066725dd] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:57:28 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:57:53 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:58:18 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:58:43 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:05 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:05 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:05 PM [vite] (client) [console.warn] [2026-10-14T18:59:05.548Z] [WARN] [Audit] [sid:d2c70e86] Failed to log audit: No suitable key or wrong key type
+3:59:08 PM [vite] (client) [console.warn] [2026-10-14T18:59:08.491Z] [WARN] [App] [sid:d2c70e86] [A11Y] 4 accessibility violation(s) detected
+3:59:08 PM [vite] (client) [console.warn] [2026-10-14T18:59:08.492Z] [WARN] [App] [sid:d2c70e86] [A11Y] SERIOUS: aria-progressbar-name — Ensure every ARIA progressbar node has an accessible name (1 element(s))
+3:59:08 PM [vite] (client) [console.warn] [2026-10-14T18:59:08.492Z] [WARN] [App] [sid:d2c70e86] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+3:59:08 PM [vite] (client) [console.warn] [2026-10-14T18:59:08.492Z] [WARN] [App] [sid:d2c70e86] [A11Y] MINOR: empty-heading — Ensure headings have discernible text (1 element(s))
+3:59:08 PM [vite] (client) [console.warn] [2026-10-14T18:59:08.492Z] [WARN] [App] [sid:d2c70e86] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+3:59:13 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:13 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:13 PM [vite] (client) [console.warn] [2026-10-14T18:59:13.520Z] [WARN] [Audit] [sid:6191bba2] Failed to log audit: No suitable key or wrong key type
+3:59:22 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:22 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:22 PM [vite] (client) [console.warn] [2026-10-14T18:59:22.843Z] [WARN] [Audit] [sid:8309efda] Failed to log audit: No suitable key or wrong key type
+3:59:32 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:32 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:32 PM [vite] (client) [console.warn] [2026-10-14T18:59:32.761Z] [WARN] [Audit] [sid:68d952f1] Failed to log audit: No suitable key or wrong key type
+3:59:39 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:40 PM [vite] (client) [console.warn] [2026-10-14T18:59:40.033Z] [WARN] [Audit] [sid:af6c039a] Failed to log audit: No suitable key or wrong key type
+3:59:40 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:46 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:47 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:47 PM [vite] (client) [console.warn] [2026-10-14T18:59:47.096Z] [WARN] [Audit] [sid:70960364] Failed to log audit: No suitable key or wrong key type
+3:59:48 PM [vite] (client) [console.warn] [2026-10-14T18:59:48.555Z] [WARN] [HotRoutePrefetcher] [sid:70960364] Falha ao pré-carregar a view "chatPanel"; a view carrega sob demanda. TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5241/src/components/inbox/ChatPanel.tsx
+3:59:49 PM [vite] (client) [console.warn] [2026-10-14T18:59:49.625Z] [WARN] [HotRoutePrefetcher] [sid:70960364] Falha ao pré-carregar a view "inbox"; a view carrega sob demanda. TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5241/src/components/inbox/RealtimeInboxView.tsx
+3:59:50 PM [vite] (client) [console.warn] [2026-10-14T18:59:50.038Z] [WARN] [App] [sid:70960364] [A11Y] 1 accessibility violation(s) detected
+3:59:50 PM [vite] (client) [console.warn] [2026-10-14T18:59:50.039Z] [WARN] [App] [sid:70960364] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+3:59:52 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:53 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+3:59:53 PM [vite] (client) [console.warn] [2026-10-14T18:59:53.018Z] [WARN] [Audit] [sid:f92fd023] Failed to log audit: No suitable key or wrong key type
+3:59:55 PM [vite] (client) [console.warn] [2026-10-14T18:59:55.927Z] [WARN] [App] [sid:f92fd023] [A11Y] 1 accessibility violation(s) detected
+3:59:55 PM [vite] (client) [console.warn] [2026-10-14T18:59:55.927Z] [WARN] [App] [sid:f92fd023] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (5 element(s))
+4:00:00 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:00 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:00 PM [vite] (client) [console.warn] [2026-10-14T19:00:00.336Z] [WARN] [Audit] [sid:4119406a] Failed to log audit: No suitable key or wrong key type
+4:00:03 PM [vite] (client) [console.warn] [2026-10-14T19:00:03.230Z] [WARN] [App] [sid:4119406a] [A11Y] 1 accessibility violation(s) detected
+4:00:03 PM [vite] (client) [console.warn] [2026-10-14T19:00:03.231Z] [WARN] [App] [sid:4119406a] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+4:00:07 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:07 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:07 PM [vite] (client) [console.warn] [2026-10-14T19:00:07.683Z] [WARN] [Audit] [sid:2ab91124] Failed to log audit: No suitable key or wrong key type
+4:00:10 PM [vite] (client) [Unhandled rejection] Unknown Error: Axe is already running. Use `await axe.run()` to wait for the previous run to finish before starting a new run.
+
+4:00:10 PM [vite] (client) [console.error] [2026-10-14T19:00:10.293Z] [ERROR] [App] [sid:2ab91124] Unhandled promise rejection: Axe is already running. Use `await axe.run()` to wait for the previous run to finish before starting a new run.
+4:00:10 PM [vite] (client) [console.error] [2026-10-14T19:00:10.293Z] [ERROR] [App] [sid:2ab91124] Unhandled promise rejection: Axe is already running. Use `await axe.run()` to wait for the previous run to finish before starting a new run.
+4:00:14 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:14 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:14 PM [vite] (client) [console.warn] [2026-10-14T19:00:14.400Z] [WARN] [Audit] [sid:8d3a5d69] Failed to log audit: No suitable key or wrong key type
+4:00:16 PM [vite] (client) [Unhandled rejection] Unknown Error: Axe is already running. Use `await axe.run()` to wait for the previous run to finish before starting a new run.
+
+4:00:16 PM [vite] (client) [console.error] [2026-10-14T19:00:16.871Z] [ERROR] [App] [sid:8d3a5d69] Unhandled promise rejection: Axe is already running. Use `await axe.run()` to wait for the previous run to finish before starting a new run.
+4:00:16 PM [vite] (client) [console.error] [2026-10-14T19:00:16.872Z] [ERROR] [App] [sid:8d3a5d69] Unhandled promise rejection: Axe is already running. Use `await axe.run()` to wait for the previous run to finish before starting a new run.
+4:00:21 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:21 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:21 PM [vite] (client) [console.warn] [2026-10-14T19:00:21.363Z] [WARN] [Audit] [sid:7f3f6d2d] Failed to log audit: No suitable key or wrong key type
+4:00:26 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:27 PM [vite] (client) [console.warn] [2026-10-14T19:00:27.013Z] [WARN] [Audit] [sid:da73f407] Failed to log audit: No suitable key or wrong key type
+4:00:27 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:32 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:32 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:32 PM [vite] (client) [console.warn] [2026-10-14T19:00:32.541Z] [WARN] [Audit] [sid:98334f40] Failed to log audit: No suitable key or wrong key type
+4:00:38 PM [vite] (client) [console.warn] [2026-10-14T19:00:38.454Z] [WARN] [Audit] [sid:935efa53] Failed to log audit: TypeError: Failed to fetch
+4:00:38 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:00:38 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:01:44 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:01:44 PM [vite] (client) [console.warn] [2026-10-14T19:01:44.873Z] [WARN] [Audit] [sid:051c3bb5] Failed to log audit: No suitable key or wrong key type
+4:01:44 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:01:50 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:01:50 PM [vite] (client) [console.warn] [2026-10-14T19:01:50.241Z] [WARN] [Audit] [sid:a50bf191] Failed to log audit: No suitable key or wrong key type
+4:01:50 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:01:55 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:01:55 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:01:56 PM [vite] (client) [console.warn] [2026-10-14T19:01:56.024Z] [WARN] [Audit] [sid:3a9001ce] Failed to log audit: No suitable key or wrong key type
+4:01:58 PM [vite] (client) [console.warn] [2026-10-14T19:01:58.657Z] [WARN] [App] [sid:3a9001ce] [A11Y] 1 accessibility violation(s) detected
+4:01:58 PM [vite] (client) [console.warn] [2026-10-14T19:01:58.657Z] [WARN] [App] [sid:3a9001ce] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (6 element(s))
+4:02:02 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:02:02 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:02:02 PM [vite] (client) [console.warn] [2026-10-14T19:02:02.724Z] [WARN] [Audit] [sid:ca2e391d] Failed to log audit: No suitable key or wrong key type
+4:02:04 PM [vite] (client) [console.warn] [2026-10-14T19:02:04.526Z] [WARN] [App] [sid:ca2e391d] [A11Y] 1 accessibility violation(s) detected
+4:02:04 PM [vite] (client) [console.warn] [2026-10-14T19:02:04.527Z] [WARN] [App] [sid:ca2e391d] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+4:02:08 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:02:08 PM [vite] (client) [console.warn] [2026-10-14T19:02:08.398Z] [WARN] [Audit] [sid:a08961c5] Failed to log audit: No suitable key or wrong key type
+4:02:08 PM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+4:02:10 PM [vite] (client) page reload playwright-report/index.html
+4:02:10 PM [vite] (client) page reload playwright-report/trace/index.html
+4:02:10 PM [vite] (client) page reload playwright-report/trace/snapshot.html
+4:02:10 PM [vite] (client) page reload playwright-report/trace/uiMode.html
+4:02:10 PM [vite] (client) page reload playwright-report/index.html

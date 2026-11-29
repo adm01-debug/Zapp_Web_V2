@@ -1,0 +1,1867 @@
+
+Running 34 tests using 1 worker
+
+[1/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 01 — Campanhas — Visão geral
+[2/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 02 — Segmentos — biblioteca e detalhes
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 02 — Segmentos — biblioteca e detalhes 
+
+    Error: tela 02 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--1745e-tos-—-biblioteca-e-detalhes-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--1745e-tos-—-biblioteca-e-detalhes-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--1745e-tos-—-biblioteca-e-detalhes-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 03 — Segmentos — criar/editar
+  2) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 03 — Segmentos — criar/editar 
+
+    Error: tela 03 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.8 (foreground color: #f05858, background color: #f5e7e9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-dashed",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4.27 (foreground color: #526cef, background color: #fbfbfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 23
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.8 (foreground color: #f05858, background color: #f5e7e9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-dashed",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4.27 (foreground color: #526cef, background color: #fbfbfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--02d91--—-Segmentos-—-criar-editar-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--02d91--—-Segmentos-—-criar-editar-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--02d91--—-Segmentos-—-criar-editar-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 04 — Templates — biblioteca
+  3) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 04 — Templates — biblioteca 
+
+    Error: tela 04 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 1.37 (foreground color: #181c25, background color: #163b29, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\] > .text-right.text-\\[9px\\].block",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.03 (foreground color: #5c6270, background color: #163b29, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 1.37 (foreground color: #181c25, background color: #163b29, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\] > .text-right.text-\\[9px\\].block",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.03 (foreground color: #5c6270, background color: #163b29, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 48
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 1.37 (foreground color: #181c25, background color: #163b29, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\] > .text-right.text-\\[9px\\].block",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.03 (foreground color: #5c6270, background color: #163b29, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 1.37 (foreground color: #181c25, background color: #163b29, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .bg-muted\\/30.rounded-t-2xl.p-3 > .justify-end > .max-w-\\[92\\%\\].rounded-tr-sm.bg-\\[hsl\\(150_45\\%_16\\%\\)\\] > .text-right.text-\\[9px\\].block",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.03 (foreground color: #5c6270, background color: #163b29, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4.42 (foreground color: #526cef, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--99500-04-—-Templates-—-biblioteca-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--99500-04-—-Templates-—-biblioteca-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--99500-04-—-Templates-—-biblioteca-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 05 — Templates — criar/editar
+  4) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 05 — Templates — criar/editar 
+
+    Error: tela 05 (claro): 2 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "nos": [
+          {
+            "alvo": "div:nth-child(2) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+            "motivo": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          {
+            "alvo": "div:nth-child(3) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+            "motivo": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.8 (foreground color: #f05858, background color: #f5e7e9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".text-white.hover\\:bg-primary\\/90.pointer-events-none",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.13 (foreground color: #ffffff, background color: #92b1f5, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(1)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".flex-wrap.gap-1\\.5 > .border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(2)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(3)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(4)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(5)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(6)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(7)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(8)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".text-whatsapp",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.04 (foreground color: #22c35d, background color: #def6e7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 91
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "button-name",
+    +     "impact": "critical",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div:nth-child(2) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+    +         "motivo": "Fix any of the following:
+    +   Element does not have inner text that is visible to screen readers
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute
+    +   Element does not have an implicit (wrapped) <label>
+    +   Element does not have an explicit <label>
+    +   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +       },
+    +       Object {
+    +         "alvo": "div:nth-child(3) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+    +         "motivo": "Fix any of the following:
+    +   Element does not have inner text that is visible to screen readers
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute
+    +   Element does not have an implicit (wrapped) <label>
+    +   Element does not have an explicit <label>
+    +   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +       },
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.8 (foreground color: #f05858, background color: #f5e7e9, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".text-white.hover\\:bg-primary\\/90.pointer-events-none",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.13 (foreground color: #ffffff, background color: #92b1f5, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(1)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".flex-wrap.gap-1\\.5 > .border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(2)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(3)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(4)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(5)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(6)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(7)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(8)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.83 (foreground color: #526cef, background color: #e9effd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".text-whatsapp",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.04 (foreground color: #22c35d, background color: #def6e7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--69072--—-Templates-—-criar-editar-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--69072--—-Templates-—-criar-editar-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--69072--—-Templates-—-criar-editar-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[6/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 06 — Lista de supressão
+  5) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 06 — Lista de supressão 
+
+    Error: tela 06 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--20c86-ela-06-—-Lista-de-supressão-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--20c86-ela-06-—-Lista-de-supressão-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--20c86-ela-06-—-Lista-de-supressão-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[7/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 07 — Analytics
+  6) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 07 — Analytics 
+
+    Error: tela 07 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #f06464, background color: #f5e9ea, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.64 (foreground color: #f06464, background color: #f5e9ea, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--0534f-a-claro-tela-07-—-Analytics-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--0534f-a-claro-tela-07-—-Analytics-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--0534f-a-claro-tela-07-—-Analytics-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[8/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha
+  7) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+
+    Error: tela 08 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".text-whatsapp.text-3xs",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".text-whatsapp.text-3xs",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[9/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 09 — Revisão final e confirmação
+  8) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 09 — Revisão final e confirmação 
+
+    Error: tela 09 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".py-3.last\\:border-0.border-b:nth-child(4) > .flex-1.min-w-0 > .text-dash-red.text-2xs",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.45 (foreground color: #f94851, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".text-dash-green",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.13 (foreground color: #0bcb75, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".py-3.last\\:border-0.border-b:nth-child(10) > .flex-1.min-w-0 > .text-dash-red.text-2xs",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.45 (foreground color: #f94851, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".py-3.last\\:border-0.border-b:nth-child(11) > .flex-1.min-w-0 > .text-dash-red.text-2xs",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.45 (foreground color: #f94851, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".text-whatsapp.text-3xs",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 38
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".py-3.last\\:border-0.border-b:nth-child(4) > .flex-1.min-w-0 > .text-dash-red.text-2xs",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.45 (foreground color: #f94851, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".text-dash-green",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.13 (foreground color: #0bcb75, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".py-3.last\\:border-0.border-b:nth-child(10) > .flex-1.min-w-0 > .text-dash-red.text-2xs",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.45 (foreground color: #f94851, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".py-3.last\\:border-0.border-b:nth-child(11) > .flex-1.min-w-0 > .text-dash-red.text-2xs",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.45 (foreground color: #f94851, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".text-whatsapp.text-3xs",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--7911f-Revisão-final-e-confirmação-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--7911f-Revisão-final-e-confirmação-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--7911f-Revisão-final-e-confirmação-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 10 — Campanha agendada
+  9) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 10 — Campanha agendada 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByText('Black Friday - VIP').first()
+
+
+      77 | async function abrirCampanha(page: Page, nome: string) {
+      78 |   await abrirTalkX(page);
+    > 79 |   await page.getByText(nome, { exact: false }).first().click();
+         |                                                        ^
+      80 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeHidden({ timeout: ABRIR_TIMEOUT });
+      81 | }
+      82 |
+        at abrirCampanha (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:79:56)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:428:5)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:464:9
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--08c52-tela-10-—-Campanha-agendada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--08c52-tela-10-—-Campanha-agendada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--08c52-tela-10-—-Campanha-agendada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[11/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 11 — Monitor ao vivo
+  10) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 11 — Monitor ao vivo 
+
+    Error: tela 11 (claro): 2 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "aria-progressbar-name",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".bg-secondary",
+            "motivo": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-dash-red\\/40",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.05 (foreground color: #f94851, background color: #feedee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 31
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "aria-progressbar-name",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".bg-secondary",
+    +         "motivo": "Fix any of the following:
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute",
+    +       },
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-dash-red\\/40",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.05 (foreground color: #f94851, background color: #feedee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--bbe0c-o-tela-11-—-Monitor-ao-vivo-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--bbe0c-o-tela-11-—-Monitor-ao-vivo-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--bbe0c-o-tela-11-—-Monitor-ao-vivo-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[12/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 12 — Campanha em andamento
+  11) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 12 — Campanha em andamento 
+
+    Error: tela 12 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--8c9f3--12-—-Campanha-em-andamento-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--8c9f3--12-—-Campanha-em-andamento-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--8c9f3--12-—-Campanha-em-andamento-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[13/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada
+  12) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada 
+
+    Error: tela 13 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[14/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 14 — Relatório da campanha concluída
+[15/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 15 — Importação e vinculação CRM360
+[16/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 16 — Ajuda Talk X
+  13) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 16 — Ajuda Talk X 
+
+    Error: tela 16 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--a812b-laro-tela-16-—-Ajuda-Talk-X-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--a812b-laro-tela-16-—-Ajuda-Talk-X-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--a812b-laro-tela-16-—-Ajuda-Talk-X-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[17/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 17 — Estados do sistema e modais
+  14) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 17 — Estados do sistema e modais 
+
+    Error: tela 17 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #f06b6c, background color: #f5e9eb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.52 (foreground color: #f06b6c, background color: #f5e9eb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--36b69-Estados-do-sistema-e-modais-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--36b69-Estados-do-sistema-e-modais-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--36b69-Estados-do-sistema-e-modais-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[18/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 01 — Campanhas — Visão geral
+[19/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 02 — Segmentos — biblioteca e detalhes
+  15) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 02 — Segmentos — biblioteca e detalhes 
+
+    Error: tela 02 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(1) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(1)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".hover\\:bg-muted\\/20.cursor-pointer:nth-child(2) > td:nth-child(4) > .max-w-\\[280px\\].gap-1.flex-wrap > .text-3xs.py-0\\.5.rounded:nth-child(2)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--c95f8-tos-—-biblioteca-e-detalhes-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--c95f8-tos-—-biblioteca-e-detalhes-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--c95f8-tos-—-biblioteca-e-detalhes-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 03 — Segmentos — criar/editar
+  16) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 03 — Segmentos — criar/editar 
+
+    Error: tela 03 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".border-dashed",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.92 (foreground color: #526cef, background color: #1a1a1d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".border-dashed",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.92 (foreground color: #526cef, background color: #1a1a1d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--d90d9--—-Segmentos-—-criar-editar-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--d90d9--—-Segmentos-—-criar-editar-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--d90d9--—-Segmentos-—-criar-editar-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[21/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 04 — Templates — biblioteca
+  17) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 04 — Templates — biblioteca 
+
+    Error: tela 04 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-001\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(3)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": "div[data-talkx-template-card=\"tpl-004\"] > .p-3\\.5 > .mt-1.flex-wrap.gap-1\\.5 > .text-primary-glow.text-3xs:nth-child(4)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 4 (foreground color: #526cef, background color: #18181b, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--ac2ae-04-—-Templates-—-biblioteca-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--ac2ae-04-—-Templates-—-biblioteca-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--ac2ae-04-—-Templates-—-biblioteca-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[22/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 05 — Templates — criar/editar
+  18) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 05 — Templates — criar/editar 
+
+    Error: tela 05 (escuro): 2 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "nos": [
+          {
+            "alvo": "div:nth-child(2) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+            "motivo": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          {
+            "alvo": "div:nth-child(3) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+            "motivo": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".text-white.hover\\:bg-primary\\/90.pointer-events-none",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.01 (foreground color: #8c8c8d, background color: #1e3e83, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(1)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".flex-wrap.gap-1\\.5 > .border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(2)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(3)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(4)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(5)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(6)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(7)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(8)",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 81
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "button-name",
+    +     "impact": "critical",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div:nth-child(2) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+    +         "motivo": "Fix any of the following:
+    +   Element does not have inner text that is visible to screen readers
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute
+    +   Element does not have an implicit (wrapped) <label>
+    +   Element does not have an explicit <label>
+    +   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +       },
+    +       Object {
+    +         "alvo": "div:nth-child(3) > .focus\\:ring-2.focus\\:ring-ring.\\[\\&\\>span\\]\\:line-clamp-1",
+    +         "motivo": "Fix any of the following:
+    +   Element does not have inner text that is visible to screen readers
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute
+    +   Element does not have an implicit (wrapped) <label>
+    +   Element does not have an explicit <label>
+    +   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +       },
+    +     ],
+    +   },
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".text-white.hover\\:bg-primary\\/90.pointer-events-none",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.01 (foreground color: #8c8c8d, background color: #1e3e83, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(1)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".flex-wrap.gap-1\\.5 > .border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(2)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(3)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(4)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(5)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(6)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(7)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-primary\\/30.hover\\:bg-primary\\/20.text-primary-glow:nth-child(8)",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.68 (foreground color: #526cef, background color: #192030, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--0bcda--—-Templates-—-criar-editar-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--0bcda--—-Templates-—-criar-editar-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--0bcda--—-Templates-—-criar-editar-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[23/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 06 — Lista de supressão
+[24/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 07 — Analytics
+[25/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 08 — Nova campanha
+[26/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 09 — Revisão final e confirmação
+[27/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 10 — Campanha agendada
+  19) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 10 — Campanha agendada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 60000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      51 | async function abrirTalkX(page: Page) {
+      52 |   await page.goto('/?view=talkx');
+    > 53 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible({ timeout: ABRIR_TIMEOUT });
+         |                                                                ^
+      54 | }
+      55 |
+      56 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:53:64)
+        at abrirCampanha (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:78:3)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:428:5)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:464:9
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--add4c-tela-10-—-Campanha-agendada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--add4c-tela-10-—-Campanha-agendada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--add4c-tela-10-—-Campanha-agendada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[28/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 11 — Monitor ao vivo
+  20) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 11 — Monitor ao vivo 
+
+    Error: tela 11 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "aria-progressbar-name",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".bg-secondary",
+            "motivo": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 15
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "aria-progressbar-name",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".bg-secondary",
+    +         "motivo": "Fix any of the following:
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--53de9-o-tela-11-—-Monitor-ao-vivo-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--53de9-o-tela-11-—-Monitor-ao-vivo-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--53de9-o-tela-11-—-Monitor-ao-vivo-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[29/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 12 — Campanha em andamento
+  21) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 12 — Campanha em andamento 
+
+    Error: tela 12 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".border-primary",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".border-primary",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--41de0--12-—-Campanha-em-andamento-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--41de0--12-—-Campanha-em-andamento-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--41de0--12-—-Campanha-em-andamento-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[30/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada
+  22) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada 
+
+    Error: tela 13 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".border-primary.px-3\\.5.py-2",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(1) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(2) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(3) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(4) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(5) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 38
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".border-primary.px-3\\.5.py-2",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(1) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(2) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(3) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(4) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(5) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[31/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 14 — Relatório da campanha concluída
+[32/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 15 — Importação e vinculação CRM360
+[33/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 16 — Ajuda Talk X
+  23) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 16 — Ajuda Talk X 
+
+    Error: tela 16 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".space-y-3:nth-child(2) > .items-end.justify-between.gap-3 > .hover\\:underline.text-xs.font-medium",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".space-y-3:nth-child(3) > .items-end.justify-between.gap-3 > .hover\\:underline.text-xs.font-medium",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".space-y-3:nth-child(2) > .items-end.justify-between.gap-3 > .hover\\:underline.text-xs.font-medium",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".space-y-3:nth-child(3) > .items-end.justify-between.gap-3 > .hover\\:underline.text-xs.font-medium",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      473 |           violacoes,
+      474 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 475 |         ).toEqual([]);
+          |           ^
+      476 |       });
+      477 |     }
+      478 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:475:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--4ba90-curo-tela-16-—-Ajuda-Talk-X-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--4ba90-curo-tela-16-—-Ajuda-Talk-X-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--4ba90-curo-tela-16-—-Ajuda-Talk-X-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[34/34] [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 17 — Estados do sistema e modais
+  23 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 02 — Segmentos — biblioteca e detalhes 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 03 — Segmentos — criar/editar 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 04 — Templates — biblioteca 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 05 — Templates — criar/editar 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 06 — Lista de supressão 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 07 — Analytics 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 09 — Revisão final e confirmação 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 10 — Campanha agendada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 11 — Monitor ao vivo 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 12 — Campanha em andamento 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 16 — Ajuda Talk X 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema claro › tela 17 — Estados do sistema e modais 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 02 — Segmentos — biblioteca e detalhes 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 03 — Segmentos — criar/editar 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 04 — Templates — biblioteca 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 05 — Templates — criar/editar 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 10 — Campanha agendada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 11 — Monitor ao vivo 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 12 — Campanha em andamento 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:454:7 › axe WCAG 2.1 AA — tema escuro › tela 16 — Ajuda Talk X 
+  4 skipped
+  7 passed (6.4m)
+EXIT=1

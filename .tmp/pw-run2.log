@@ -1,0 +1,553 @@
+[WebServer] $ vite --host "127.0.0.1" --port "5199" --strictPort
+
+Running 13 tests using 2 workers
+
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+  ✘   2 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 13 — Campanha pausada e retomada (1.1m)
+  ✘   1 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 08 — Nova campanha (1.1m)
+[WebServer] 8:21:41 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:41 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:41 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:41 AM [vite] (client) [console.warn] [2026-10-12T11:21:41.727Z] [WARN] [Audit] [sid:f9c4fdec] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:21:41 AM [vite] (client) [console.warn] [2026-10-12T11:21:41.772Z] [WARN] [Audit] [sid:45f9c355] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:21:41 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:44 AM [vite] (client) [console.warn] [2026-10-12T11:21:44.391Z] [WARN] [App] [sid:45f9c355] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:21:44 AM [vite] (client) [console.warn] [2026-10-12T11:21:44.391Z] [WARN] [App] [sid:45f9c355] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+[WebServer] 8:21:44 AM [vite] (client) [console.warn] [2026-10-12T11:21:44.391Z] [WARN] [App] [sid:45f9c355] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+[WebServer] 8:21:44 AM [vite] (client) [console.warn] [2026-10-12T11:21:44.658Z] [WARN] [App] [sid:f9c4fdec] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:21:44 AM [vite] (client) [console.warn] [2026-10-12T11:21:44.659Z] [WARN] [App] [sid:f9c4fdec] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+  ✘   3 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha (7.1s)
+  ✘   4 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada (7.3s)
+[WebServer] 8:21:49 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:50 AM [vite] (client) [console.warn] [2026-10-12T11:21:50.251Z] [WARN] [Audit] [sid:a399f306] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:21:50 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:50 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:50 AM [vite] (client) [console.warn] [2026-10-12T11:21:50.638Z] [WARN] [Audit] [sid:172177e4] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:21:50 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:53 AM [vite] (client) [console.warn] [2026-10-12T11:21:53.795Z] [WARN] [App] [sid:a399f306] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:21:53 AM [vite] (client) [console.warn] [2026-10-12T11:21:53.796Z] [WARN] [App] [sid:a399f306] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+  ✓   5 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema escuro › tela 08 — Nova campanha (8.1s)
+  ✘   6 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada (9.8s)
+[WebServer] 8:21:58 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:58 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:21:58 AM [vite] (client) [console.warn] [2026-10-12T11:21:58.475Z] [WARN] [Audit] [sid:3a7796e3] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:22:02 AM [vite] (client) [console.warn] [2026-10-12T11:22:02.064Z] [WARN] [App] [sid:3a7796e3] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:22:02 AM [vite] (client) [console.warn] [2026-10-12T11:22:02.064Z] [WARN] [App] [sid:3a7796e3] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+[WebServer] 8:22:02 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:02 AM [vite] (client) [console.warn] [2026-10-12T11:22:02.260Z] [WARN] [Audit] [sid:724d2f4b] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:22:02 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘   7 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:511:3 › teclado — Talk X › Tab percorre o módulo na ordem visual (8.9s)
+  ✘   8 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:533:3 › teclado — Talk X › setas navegam entre abas (7.0s)
+[WebServer] 8:22:08 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:08 AM [vite] (client) [console.warn] [2026-10-12T11:22:08.417Z] [WARN] [Audit] [sid:a044ca58] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:22:08 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:09 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:09 AM [vite] (client) [console.warn] [2026-10-12T11:22:09.650Z] [WARN] [Audit] [sid:60d477ee] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:22:09 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:10 AM [vite] (client) [console.warn] [2026-10-12T11:22:10.655Z] [WARN] [App] [sid:a044ca58] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:22:10 AM [vite] (client) [console.warn] [2026-10-12T11:22:10.656Z] [WARN] [App] [sid:a044ca58] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+[WebServer] 8:22:12 AM [vite] (client) [console.warn] [2026-10-12T11:22:12.162Z] [WARN] [App] [sid:60d477ee] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:22:12 AM [vite] (client) [console.warn] [2026-10-12T11:22:12.163Z] [WARN] [App] [sid:60d477ee] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+  ✘  10 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:558:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu (10.1s)
+[WebServer] 8:22:20 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:20 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:20 AM [vite] (client) [console.warn] [2026-10-12T11:22:20.470Z] [WARN] [Audit] [sid:36d63545] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:22:22 AM [vite] (client) [console.warn] [2026-10-12T11:22:22.947Z] [WARN] [App] [sid:36d63545] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:22:22 AM [vite] (client) [console.warn] [2026-10-12T11:22:22.948Z] [WARN] [App] [sid:36d63545] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+  ✓  11 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:570:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse (6.0s)
+[WebServer] 8:22:26 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:26 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:26 AM [vite] (client) [console.warn] [2026-10-12T11:22:26.247Z] [WARN] [Audit] [sid:d1214354] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:22:29 AM [vite] (client) [console.warn] [2026-10-12T11:22:29.356Z] [WARN] [App] [sid:d1214354] [A11Y] 3 accessibility violation(s) detected
+[WebServer] 8:22:29 AM [vite] (client) [console.warn] [2026-10-12T11:22:29.356Z] [WARN] [App] [sid:d1214354] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+[WebServer] 8:22:29 AM [vite] (client) [console.warn] [2026-10-12T11:22:29.356Z] [WARN] [App] [sid:d1214354] [A11Y] MODERATE: heading-order — Ensure the order of headings is semantically correct (1 element(s))
+[WebServer] 8:22:29 AM [vite] (client) [console.warn] [2026-10-12T11:22:29.357Z] [WARN] [App] [sid:d1214354] [A11Y] MODERATE: region — Ensure all page content is contained by landmarks (1 element(s))
+[WebServer] 8:22:32 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  12 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:581:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab (9.5s)
+[WebServer] 8:22:36 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:36 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:22:36 AM [vite] (client) [console.warn] [2026-10-12T11:22:36.849Z] [WARN] [Audit] [sid:01b38126] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:22:39 AM [vite] (client) [console.warn] [2026-10-12T11:22:39.972Z] [WARN] [App] [sid:01b38126] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:22:39 AM [vite] (client) [console.warn] [2026-10-12T11:22:39.973Z] [WARN] [App] [sid:01b38126] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (2 element(s))
+[WebServer] 8:22:39 AM [vite] (client) [console.warn] [2026-10-12T11:22:39.973Z] [WARN] [App] [sid:01b38126] [A11Y] MODERATE: region — Ensure all page content is contained by landmarks (1 element(s))
+  ✘  13 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:587:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado (12.0s)
+[WebServer] 8:22:57 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:23:22 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:23:47 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘   9 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:545:3 › teclado — Talk X › Enter e Espaço acionam controles (2.0m)
+
+
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 08 — Nova campanha ────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 60000ms
+      - waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+
+
+      100 |   { n: '06', nome: 'Lista de supressão', existe: true, abrir: (p) => abrirTab(p, 'Lista de supressão') },
+      101 |   { n: '07', nome: 'Analytics', existe: true, abrir: (p) => abrirTab(p, 'Analytics') },
+    > 102 |   { n: '08', nome: 'Nova campanha', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=1'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible({ timeout: ABRIR_TIMEOUT }); } },
+          |                                                                                                                                                                                                       ^
+      103 |   { n: '09', nome: 'Revisão final e confirmação', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=4'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible({ timeout: ABRIR_TIMEOUT }); } },
+      104 |   { n: '10', nome: 'Campanha agendada', existe: true, abrir: (p) => abrirCampanha(p, 'Black Friday - VIP') },
+      105 |   { n: '11', nome: 'Monitor ao vivo', existe: true, abrir: (p) => abrirCampanha(p, 'Dia do Cliente') },
+        at Object.abrir (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:102:199)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:150:5
+
+    Error Context: test-results/talkx-visual-tela-08-—-Nova-campanha-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 13 — Campanha pausada e retomada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 60000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      51 | async function abrirTalkX(page: Page) {
+      52 |   await page.goto('/?view=talkx');
+    > 53 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible({ timeout: ABRIR_TIMEOUT });
+         |                                                                ^
+      54 | }
+      55 |
+      56 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:53:64)
+        at abrirCampanha (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:78:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:150:5
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-9082ecbb2a840b0cafe5-recording1.network' -> '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-9082ecbb2a840b0cafe5-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/traces/a0c04f1a5ece62d5293c-9082ecbb2a840b0cafe5.network'
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-1/3b0bf125a32e28976729553264456051.zip'
+
+  3) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+
+    Error: tela 08 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.98 (foreground color: #ef4c4c, background color: #f5e6e8, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".text-whatsapp.text-3xs",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 18
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.98 (foreground color: #ef4c4c, background color: #f5e6e8, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".text-whatsapp.text-3xs",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.19 (foreground color: #22c35d, background color: #f8f8fa, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      460 |           violacoes,
+      461 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 462 |         ).toEqual([]);
+          |           ^
+      463 |       });
+      464 |     }
+      465 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:462:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada 
+
+    Error: tela 13 (claro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": "div[data-title=\"\"]",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": "div[data-title=\"\"]",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.1 (foreground color: #ef4343, background color: #f5e5e7, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      460 |           violacoes,
+      461 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 462 |         ).toEqual([]);
+          |           ^
+      463 |       });
+      464 |     }
+      465 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:462:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada 
+
+    Error: tela 13 (escuro): 1 regra(s) axe reprovada(s)
+    [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nos": [
+          {
+            "alvo": ".border-primary.px-3\\.5.py-2",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(1) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(2) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(3) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(4) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(5) > .talkx-glow-ring.hover\\:underline.gap-1",
+            "motivo": "Fix any of the following:\n  Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 38
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nos": Array [
+    +       Object {
+    +         "alvo": ".border-primary.px-3\\.5.py-2",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.72 (foreground color: #2463eb, background color: #0e0e10, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(1) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(2) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(3) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(4) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +       Object {
+    +         "alvo": ".border-border\\/60.bg-input\\/20.p-3:nth-child(5) > .talkx-glow-ring.hover\\:underline.gap-1",
+    +         "motivo": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.35 (foreground color: #2463eb, background color: #1a1a1d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      460 |           violacoes,
+      461 |           `tela ${tela.n} (${tema}): ${violacoes.length} regra(s) axe reprovada(s)\n${JSON.stringify(violacoes, null, 2)}`,
+    > 462 |         ).toEqual([]);
+          |           ^
+      463 |       });
+      464 |     }
+      465 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:462:11
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:511:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+
+    Error: Tab fora da ordem visual: "Templates ▾" (174.625,80) → "Conexão WhatsApp desconectadaConecte sua conta para criar e enviar campanhas pel" (-0.375,80)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      527 |       const mesmaLinha = Math.abs(b.top - a.top) <= 8;
+      528 |       const ok = mesmaLinha ? b.left >= a.left : b.top > a.top;
+    > 529 |       expect(ok, `Tab fora da ordem visual: "${a.rotulo}" (${a.top},${a.left}) → "${b.rotulo}" (${b.top},${b.left})`).toBe(true);
+          |                                                                                                                       ^
+      530 |     }
+      531 |   });
+      532 |
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:529:119
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:533:3 › teclado — Talk X › setas navegam entre abas 
+
+    Error: ArrowLeft não devolveu o foco à aba anterior
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Visão geral"
+    Received: "Lista de supressão"
+
+      540 |     expect(depois?.rotulo, 'ArrowRight não moveu o foco para a próxima aba').not.toBe(antes?.rotulo);
+      541 |     await page.keyboard.press('ArrowLeft');
+    > 542 |     expect((await focoAtual(page))?.rotulo, 'ArrowLeft não devolveu o foco à aba anterior').toBe(antes?.rotulo);
+          |                                                                                             ^
+      543 |   });
+      544 |
+      545 |   test('Enter e Espaço acionam controles', async ({ page }) => {
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:542:93
+
+    Error Context: test-results/talkx-visual-teclado-—-Talk-X-setas-navegam-entre-abas-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Talk-X-setas-navegam-entre-abas-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Talk-X-setas-navegam-entre-abas-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:545:3 › teclado — Talk X › Enter e Espaço acionam controles 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-7/traces/a0c04f1a5ece62d5293c-8880e0c5bd7520191e71-recording1.network' -> '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-7/traces/a0c04f1a5ece62d5293c-8880e0c5bd7520191e71-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-7/traces/a0c04f1a5ece62d5293c-8880e0c5bd7520191e71.network'
+
+    Error: locator.focus: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: 'Ajuda' })
+
+
+      551 |     await expect(painel.first(), 'Enter em "Ajuda" não abriu o painel').toBeVisible();
+      552 |     await page.keyboard.press('Escape');
+    > 553 |     await ajuda.focus();
+          |                 ^
+      554 |     await page.keyboard.press('Space');
+      555 |     await expect(painel.first(), 'Espaço em "Ajuda" não abriu o painel').toBeVisible();
+      556 |   });
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:553:17
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/test-results/.playwright-artifacts-7/de4528d2fd42311d5ee057d67e3c641f.zip'
+
+  9) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:558:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+
+    Error: Enter em "Novo segmento" não abriu modal/painel
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Enter em "Novo segmento" não abriu modal/painel getByRole('dialog') with timeout 5000ms
+      - waiting for getByRole('dialog')
+
+
+      562 |     await page.keyboard.press('Enter');
+      563 |     const modal = page.getByRole('dialog');
+    > 564 |     await expect(modal, 'Enter em "Novo segmento" não abriu modal/painel').toBeVisible();
+          |                                                                            ^
+      565 |     await page.keyboard.press('Escape');
+      566 |     await expect(modal, 'Esc não fechou o modal/painel').toBeHidden();
+      567 |     await expect(gatilho, 'o foco não voltou ao gatilho depois do Esc').toBeFocused();
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:564:76
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:581:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab 
+
+    Error: "Continuar" não é alcançável por Tab na tela 08
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -1
+
+      582 |     await abrirComFixture(page, '08', abrirWizard(1));
+      583 |     const continuar = await alcancarPorTab(page, /^Continuar/, 80);
+    > 584 |     expect(continuar, '"Continuar" não é alcançável por Tab na tela 08').toBeGreaterThan(0);
+          |                                                                          ^
+      585 |   });
+      586 |
+      587 |   test('tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado', async ({ page }) => {
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:584:74
+
+    Error Context: test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:587:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado 
+
+    Error: "Lançar/Agendar campanha" não é alcançável por Tab na tela 09
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -1
+
+      589 |     expect(await alcancarPorTab(page, /^Voltar$/, 80), '"Voltar" não é alcançável por Tab na tela 09').toBeGreaterThan(0);
+      590 |     const lancar = await alcancarPorTab(page, /^(Lançar|Agendar) campanha/, 80);
+    > 591 |     expect(lancar, '"Lançar/Agendar campanha" não é alcançável por Tab na tela 09').toBeGreaterThan(0);
+          |                                                                                     ^
+      592 |     await page.keyboard.press('Enter');
+      593 |     const modal = page.getByRole('alertdialog').or(page.getByRole('dialog'));
+      594 |     await expect(modal.first(), 'Enter em Lançar/Agendar não abriu a confirmação').toBeVisible();
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:591:85
+
+    Error Context: test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 08 — Nova campanha ─────────────
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:128:3 › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:441:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:511:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:533:3 › teclado — Talk X › setas navegam entre abas 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:545:3 › teclado — Talk X › Enter e Espaço acionam controles 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:558:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:581:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:587:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado 
+  2 passed (3.6m)
+EXIT=1

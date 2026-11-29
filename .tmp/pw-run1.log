@@ -1,0 +1,552 @@
+[WebServer] $ vite --host "127.0.0.1" --port "5199" --strictPort
+
+Running 13 tests using 2 workers
+
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+  ✘   2 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:122:3 › tela 13 — Campanha pausada e retomada (16.8s)
+  ✘   1 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:122:3 › tela 08 — Nova campanha (17.0s)
+[WebServer] 8:09:58 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:09:58 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:09:58 AM [vite] (client) [console.warn] [2026-10-12T11:09:58.518Z] [WARN] [Audit] [sid:d95b1d2a] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:09:58 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:09:59 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:09:59 AM [vite] (client) [console.warn] [2026-10-12T11:09:59.102Z] [WARN] [Audit] [sid:4a777585] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:10:00 AM [vite] (client) [console.warn] [2026-10-12T11:10:00.799Z] [WARN] [App] [sid:4a777585] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:10:00 AM [vite] (client) [console.warn] [2026-10-12T11:10:00.800Z] [WARN] [App] [sid:4a777585] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+[WebServer] 8:10:00 AM [vite] (client) [console.warn] [2026-10-12T11:10:00.801Z] [WARN] [App] [sid:4a777585] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:10:00 AM [vite] (client) [console.warn] [2026-10-12T11:10:00.914Z] [WARN] [App] [sid:d95b1d2a] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:10:00 AM [vite] (client) [console.warn] [2026-10-12T11:10:00.915Z] [WARN] [App] [sid:d95b1d2a] [A11Y] SERIOUS: color-contrast — Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds (1 element(s))
+[WebServer] 8:10:00 AM [vite] (client) [console.warn] [2026-10-12T11:10:00.916Z] [WARN] [App] [sid:d95b1d2a] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+  ✘   3 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha (8.8s)
+  ✘   4 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada (9.5s)
+[WebServer] 8:10:08 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:08 AM [vite] (client) [console.warn] [2026-10-12T11:10:08.586Z] [WARN] [Audit] [sid:015d8417] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:10:08 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:09 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:09 AM [vite] (client) [console.warn] [2026-10-12T11:10:09.508Z] [WARN] [Audit] [sid:e8a3e85e] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:10:09 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:11 AM [vite] (client) [console.warn] [2026-10-12T11:10:11.010Z] [WARN] [App] [sid:015d8417] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:10:11 AM [vite] (client) [console.warn] [2026-10-12T11:10:11.011Z] [WARN] [App] [sid:015d8417] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:10:11 AM [vite] (client) [console.warn] [2026-10-12T11:10:11.418Z] [WARN] [App] [sid:e8a3e85e] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:10:11 AM [vite] (client) [console.warn] [2026-10-12T11:10:11.419Z] [WARN] [App] [sid:e8a3e85e] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+  ✘   6 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada (9.3s)
+  ✘   5 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema escuro › tela 08 — Nova campanha (10.2s)
+[WebServer] 8:10:19 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:20 AM [vite] (client) [console.warn] [2026-10-12T11:10:20.426Z] [WARN] [Audit] [sid:968e93da] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:10:20 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:21 AM [vite] (client) [console.warn] [2026-10-12T11:10:21.376Z] [WARN] [App] [sid:594d8f99] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:10:21 AM [vite] (client) [console.warn] [2026-10-12T11:10:21.377Z] [WARN] [App] [sid:594d8f99] [A11Y] MODERATE: landmark-one-main — Ensure the document has a main landmark (1 element(s))
+[WebServer] 8:10:21 AM [vite] (client) [console.warn] [2026-10-12T11:10:21.379Z] [WARN] [App] [sid:594d8f99] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:10:22 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:22 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:22 AM [vite] (client) [console.warn] [2026-10-12T11:10:22.787Z] [WARN] [Audit] [sid:594d8f99] Failed to log audit: No suitable key or wrong key type
+  ✘   7 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:505:3 › teclado — Talk X › Tab percorre o módulo na ordem visual (8.9s)
+[WebServer] 8:10:23 AM [vite] (client) [console.warn] [2026-10-12T11:10:23.368Z] [WARN] [App] [sid:968e93da] [A11Y] 1 accessibility violation(s) detected
+[WebServer] 8:10:23 AM [vite] (client) [console.warn] [2026-10-12T11:10:23.369Z] [WARN] [App] [sid:968e93da] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+  ✘   8 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:527:3 › teclado — Talk X › setas navegam entre abas (9.5s)
+[WebServer] 8:10:33 AM [vite] (client) [console.warn] [2026-10-12T11:10:33.186Z] [WARN] [App] [sid:2fd67725] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:10:33 AM [vite] (client) [console.warn] [2026-10-12T11:10:33.187Z] [WARN] [App] [sid:2fd67725] [A11Y] MODERATE: landmark-one-main — Ensure the document has a main landmark (1 element(s))
+[WebServer] 8:10:33 AM [vite] (client) [console.warn] [2026-10-12T11:10:33.187Z] [WARN] [App] [sid:2fd67725] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:10:33 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:34 AM [vite] (client) [console.warn] [2026-10-12T11:10:34.258Z] [WARN] [Audit] [sid:2fd67725] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:10:34 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:34 AM [vite] (client) [console.warn] [2026-10-12T11:10:34.358Z] [WARN] [App] [sid:cdbd380b] [A11Y] 2 accessibility violation(s) detected
+[WebServer] 8:10:34 AM [vite] (client) [console.warn] [2026-10-12T11:10:34.359Z] [WARN] [App] [sid:cdbd380b] [A11Y] MODERATE: landmark-one-main — Ensure the document has a main landmark (1 element(s))
+[WebServer] 8:10:34 AM [vite] (client) [console.warn] [2026-10-12T11:10:34.360Z] [WARN] [App] [sid:cdbd380b] [A11Y] MODERATE: page-has-heading-one — Ensure that the page, or at least one of its frames contains a level-one heading (1 element(s))
+[WebServer] 8:10:34 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:10:35 AM [vite] (client) [console.warn] [2026-10-12T11:10:35.182Z] [WARN] [Audit] [sid:cdbd380b] Failed to log audit: No suitable key or wrong key type
+[WebServer] 8:10:35 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘   9 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:539:3 › teclado — Talk X › Enter e Espaço acionam controles (10.5s)
+  ✘  10 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:552:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu (10.2s)
+[WebServer] 8:10:48 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+  ✘  11 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:564:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse (12.3s)
+[WebServer] 8:10:49 AM [vite] (client) [console.warn] [2026-10-12T11:10:49.374Z] [WARN] [Audit] [sid:d9cc0016] Failed to log audit: No suitable key or wrong key type
+  ✘  12 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:575:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab (12.4s)
+[WebServer] 8:10:59 AM [vite] (client) [console.error] [agent-presence] upsert falhou {"message":"escrita não prevista"}
+[WebServer] 8:11:00 AM [vite] (client) [console.warn] [2026-10-12T11:11:00.180Z] [WARN] [Audit] [sid:46a31e3c] Failed to log audit: No suitable key or wrong key type
+  ✘  13 [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:581:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado (10.3s)
+
+
+  1) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:122:3 › tela 08 — Nova campanha ────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+
+
+       96 |   { n: '06', nome: 'Lista de supressão', existe: true, abrir: (p) => abrirTab(p, 'Lista de supressão') },
+       97 |   { n: '07', nome: 'Analytics', existe: true, abrir: (p) => abrirTab(p, 'Analytics') },
+    >  98 |   { n: '08', nome: 'Nova campanha', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=1'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+          |                                                                                                                                                                                                       ^
+       99 |   { n: '09', nome: 'Revisão final e confirmação', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=4'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+      100 |   { n: '10', nome: 'Campanha agendada', existe: true, abrir: (p) => abrirCampanha(p, 'Black Friday - VIP') },
+      101 |   { n: '11', nome: 'Monitor ao vivo', existe: true, abrir: (p) => abrirCampanha(p, 'Dia do Cliente') },
+        at Object.abrir (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:98:199)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:144:5
+
+    Error Context: test-results/talkx-visual-tela-08-—-Nova-campanha-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:122:3 › tela 13 — Campanha pausada e retomada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      47 | async function abrirTalkX(page: Page) {
+      48 |   await page.goto('/?view=talkx');
+    > 49 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      50 | }
+      51 |
+      52 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:49:64)
+        at abrirCampanha (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:74:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:144:5
+
+    Error Context: test-results/talkx-visual-tela-13-—-Campanha-pausada-e-retomada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-tela-13-—-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-tela-13-—-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+
+
+       96 |   { n: '06', nome: 'Lista de supressão', existe: true, abrir: (p) => abrirTab(p, 'Lista de supressão') },
+       97 |   { n: '07', nome: 'Analytics', existe: true, abrir: (p) => abrirTab(p, 'Analytics') },
+    >  98 |   { n: '08', nome: 'Nova campanha', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=1'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+          |                                                                                                                                                                                                       ^
+       99 |   { n: '09', nome: 'Revisão final e confirmação', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=4'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+      100 |   { n: '10', nome: 'Campanha agendada', existe: true, abrir: (p) => abrirCampanha(p, 'Black Friday - VIP') },
+      101 |   { n: '11', nome: 'Monitor ao vivo', existe: true, abrir: (p) => abrirCampanha(p, 'Dia do Cliente') },
+        at abrir (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:98:199)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:445:9
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--2f2c9-aro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      47 | async function abrirTalkX(page: Page) {
+      48 |   await page.goto('/?view=talkx');
+    > 49 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      50 | }
+      51 |
+      52 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:49:64)
+        at abrirCampanha (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:74:3)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:445:9
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--3119c-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema escuro › tela 08 — Nova campanha 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+
+
+       96 |   { n: '06', nome: 'Lista de supressão', existe: true, abrir: (p) => abrirTab(p, 'Lista de supressão') },
+       97 |   { n: '07', nome: 'Analytics', existe: true, abrir: (p) => abrirTab(p, 'Analytics') },
+    >  98 |   { n: '08', nome: 'Nova campanha', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=1'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+          |                                                                                                                                                                                                       ^
+       99 |   { n: '09', nome: 'Revisão final e confirmação', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=4'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+      100 |   { n: '10', nome: 'Campanha agendada', existe: true, abrir: (p) => abrirCampanha(p, 'Black Friday - VIP') },
+      101 |   { n: '11', nome: 'Monitor ao vivo', existe: true, abrir: (p) => abrirCampanha(p, 'Dia do Cliente') },
+        at abrir (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:98:199)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:445:9
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--52899-uro-tela-08-—-Nova-campanha-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--52899-uro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--52899-uro-tela-08-—-Nova-campanha-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      47 | async function abrirTalkX(page: Page) {
+      48 |   await page.goto('/?view=talkx');
+    > 49 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      50 | }
+      51 |
+      52 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:49:64)
+        at abrirCampanha (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:74:3)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:445:9
+
+    Error Context: test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-axe-WCAG-2-1--8269a-Campanha-pausada-e-retomada-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:505:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      47 | async function abrirTalkX(page: Page) {
+      48 |   await page.goto('/?view=talkx');
+    > 49 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      50 | }
+      51 |
+      52 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:49:64)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:470:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:506:5
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-8b347-re-o-módulo-na-ordem-visual-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:527:3 › teclado — Talk X › setas navegam entre abas 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      47 | async function abrirTalkX(page: Page) {
+      48 |   await page.goto('/?view=talkx');
+    > 49 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      50 | }
+      51 |
+      52 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:49:64)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:470:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:528:5
+
+    Error Context: test-results/talkx-visual-teclado-—-Talk-X-setas-navegam-entre-abas-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Talk-X-setas-navegam-entre-abas-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Talk-X-setas-navegam-entre-abas-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:539:3 › teclado — Talk X › Enter e Espaço acionam controles 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      47 | async function abrirTalkX(page: Page) {
+      48 |   await page.goto('/?view=talkx');
+    > 49 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      50 | }
+      51 |
+      52 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:49:64)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:470:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:540:5
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-d817e--e-Espaço-acionam-controles-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:552:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      65 | async function abrirTab(page: Page, tab: string) {
+      66 |   await page.goto(TAB_URL[tab] ?? '/?view=talkx');
+    > 67 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      68 | }
+      69 |
+      70 | // Clicar no nome de uma campanha (coluna "Campanha" da tabela) dispara o
+        at abrirTab (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:67:64)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:470:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:553:5
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-6bad8-volve-o-foco-a-quem-o-abriu-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:564:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Visão geral' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Visão geral' }) with timeout 5000ms
+      - waiting for getByRole('tab', { name: 'Visão geral' })
+
+
+      47 | async function abrirTalkX(page: Page) {
+      48 |   await page.goto('/?view=talkx');
+    > 49 |   await expect(page.getByRole('tab', { name: 'Visão geral' })).toBeVisible();
+         |                                                                ^
+      50 | }
+      51 |
+      52 | // Após X007, "Segmentos", "Templates", "Analytics" e "Configurações" deixaram de ser
+        at abrirTalkX (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:49:64)
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:470:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:565:5
+
+    Error Context: test-results/talkx-visual-teclado-—-Tal-1fe13-a-são-alcançáveis-sem-mouse-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-Tal-1fe13-a-são-alcançáveis-sem-mouse-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-Tal-1fe13-a-são-alcançáveis-sem-mouse-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:575:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+
+
+      499 | const abrirWizard = (step: number) => async (p: Page) => {
+      500 |   await p.goto(`/?view=talkx&wizard=new&step=${step}`);
+    > 501 |   await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible();
+          |                                                                                 ^
+      502 | };
+      503 |
+      504 | test.describe('teclado — Talk X', () => {
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:501:81
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:470:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:576:5
+
+    Error Context: test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-cri-860d4-tinuar-é-alcançável-por-Tab-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:581:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Nova campanha|Revisão Final/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: /Nova campanha|Revisão Final/ })
+
+
+      499 | const abrirWizard = (step: number) => async (p: Page) => {
+      500 |   await p.goto(`/?view=talkx&wizard=new&step=${step}`);
+    > 501 |   await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible();
+          |                                                                                 ^
+      502 | };
+      503 |
+      504 | test.describe('teclado — Talk X', () => {
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:501:81
+        at abrirSemMascarar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:409:5)
+        at abrirComFixture (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:470:3)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/regua-axe-teclado-talkx-2610120800ebbf/e2e/talkx-visual.spec.ts:582:5
+
+    Error Context: test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/talkx-visual-teclado-—-cri-5ff45-mação-funcionam-por-teclado-chromium-talkx-visual/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13 failed
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:122:3 › tela 08 — Nova campanha ─────────────
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:122:3 › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema claro › tela 08 — Nova campanha 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema claro › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema escuro › tela 08 — Nova campanha 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:435:7 › axe WCAG 2.1 AA — tema escuro › tela 13 — Campanha pausada e retomada 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:505:3 › teclado — Talk X › Tab percorre o módulo na ordem visual 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:527:3 › teclado — Talk X › setas navegam entre abas 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:539:3 › teclado — Talk X › Enter e Espaço acionam controles 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:552:3 › teclado — Talk X › Esc fecha o modal/painel e devolve o foco a quem o abriu 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:564:3 › teclado — Talk X › ações de linha são alcançáveis sem mouse 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:575:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 08: "Continuar" é alcançável por Tab 
+    [chromium-talkx-visual] › e2e/talkx-visual.spec.ts:581:3 › teclado — criar campanha → revisar → confirmar (telas 08 e 09) › tela 09: Voltar, Lançar/Agendar e a confirmação funcionam por teclado 
+EXIT=1
