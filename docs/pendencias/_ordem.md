@@ -107,7 +107,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 101. [X119](<rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md>) — Rascunho com segmentos, mídia, botões, dias · **P1** · IMPLEMENTADO · depende: X057, X061, X063
 102. [X125](<origem-zapp-crm-360-resolvida-no-servidor-x125.md>) — Origem ZAPP / CRM 360 resolvida no servidor · **P1** · PARCIAL · depende: X036, X038
 103. [X126](<7-filtros-de-audia-ncia-x126.md>) — 7 filtros de audiência · **P1** · PARCIAL · depende: X037, X040
-104. [X127](<va-rios-segmentos-no-wizard-x127.md>) — Vários segmentos no wizard · **P1** · PARCIAL · depende: X057
+104. [X127](<va-rios-segmentos-no-wizard-x127.md>) — Vários segmentos no wizard · **P1** · IMPLEMENTADO (conferido 29/11/2026) · depende: X057
 105. [X141](<rpcs-paginadas-de-destinata-rios-e-linha-do-temp-x141.md>) — RPCs paginadas de destinatários e linha do tempo · **P1** · PARCIAL
 106. [X143](<rota-por-situaa-a-o-url-x143.md>) — Rota por situação + URL · **P1** · PARCIAL
 107. [X151](<aa-a-es-por-linha-conversa-reenviar-bloquear-x151.md>) — Ações por linha: conversa, reenviar, bloquear · **P1** · PARCIAL
