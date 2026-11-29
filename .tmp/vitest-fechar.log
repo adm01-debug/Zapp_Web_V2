@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sso-callback-porteiro-26101407357c3f
+
+·················
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  07:52:32
+   Duration  2.72s (transform 856ms, setup 676ms, import 1.41s, tests 693ms, environment 1.62s)
+

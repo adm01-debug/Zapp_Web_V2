@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=sso-callback-porteiro
+ID=26101407357c3f
+BRANCH=v2/sso-callback-porteiro-26101407357c3f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sso-callback-porteiro-26101407357c3f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-14T07:35:51-03:00
+KANBAN=t_a86bc967
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sso-callback-porteiro-26101407357c3f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-14
+DB_LOCAL=v2-26101407357c3f
+PRONTO_SHA=1a19ab1f3a580a16bbdf4ff7f90cafd709a68463
