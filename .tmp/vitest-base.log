@@ -1,0 +1,745 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/painel-nao-modal-d14-26101119233507/.tmp/prova-base
+
+xxxxxx·stderr | src/components/tasks/__tests__/WorkItemSheet.test.tsx > WorkItemSheet — FASE C (etapas 23–25) > 24: após preencher o motivo, salvar leva o motivo pelo move
+An update to Formulario inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+···x····stderr | src/components/tasks/__tests__/WorkItemSheet.test.tsx > WorkItemSheet — FASE C (etapas 23–25) > 88: o motivo gravado sai aparado (espaços das pontas fora)
+An update to Formulario inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+····x·stderr | src/components/tasks/__tests__/WorkItemSheet.test.tsx > TasksModule — FASE C (etapas 26 e 27): o Sheet abre pelo card e pelo ?task= > 26 (vermelho antes): clicar no card abre o Sheet com os dados do item
+In HTML, <li> cannot be a descendant of <li>.
+This will cause a hydration error.
+
+  ...
+    <QueryClientProvider client={{}}>
+      <TasksModule>
+        <div data-testid="tasks-module" className="flex flex-...">
+          <div>
+          <PageHeader variant="plain" title="Tarefas" subtitle="0 abertas ..." breadcrumbs={[...]}>
+            <header className="flex flex-...">
+              <div className="flex items...">
+                <Breadcrumb>
+                  <nav ref={null} aria-label="breadcrumb">
+                    <BreadcrumbList>
+                      <ol ref={null} className="flex flex-...">
+                        <BreadcrumbItem>
+                        <BreadcrumbItem>
+>                         <li ref={null} className="inline-flex items-center gap-1.5">
+                            <BreadcrumbSeparator>
+>                             <li role="presentation" aria-hidden="true" className={"[&>svg]:size-3.5"}>
+                            ...
+              ...
+          ...
+
+<li> cannot contain a nested <li>.
+See this log for the ancestor stack trace.
+
+·········
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx > WorkItemSheet — etapas 145–146 (painel não modal e largura lembrada) > 145: no desktop o painel é não modal — sem overlay e marcado como tal
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"data-nao-modal"[32m[39m[2m, [22m[32m[32m"true"[32m[39m[2m) // element.getAttribute("data-nao-modal") === "true"[22m
+
+Expected the element to have attribute:
+[32m  data-nao-modal="true"[39m
+Received:
+[31m  null[39m
+ ❯ src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx:106:20
+    104|
+    105|     const painel = screen.getByTestId('work-item-sheet');
+    106|     expect(painel).toHaveAttribute('data-nao-modal', 'true');
+       |                    ^
+    107|     expect(painel).toHaveAttribute('data-state', 'open');
+    108|     // Sem overlay: o Quadro atrás continua visível e clicável (D14).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx > WorkItemSheet — etapas 145–146 (painel não modal e largura lembrada) > 145: no desktop, clicar fora (no Quadro) NÃO fecha o painel
+AssertionError: expected "vi.fn()" to not be called with arguments: [ false ]
+
+Received:
+
+  1st vi.fn() call:
+
+Compared values have no visual difference.
+
+
+Number of calls: 1
+
+ ❯ src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx:129:32
+    127|
+    128|     expect(screen.getByTestId('work-item-sheet')).toBeTruthy();
+    129|     expect(p.onOpenChange).not.toHaveBeenCalledWith(false);
+       |                                ^
+    130|     // Nem com edição pendente: sem overlay não há "clicar fora" que d…
+    131|     fireEvent.change(screen.getByTestId('sheet-titulo'), { target: { v…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx > WorkItemSheet — etapas 145–146 (painel não modal e largura lembrada) > 145: no desktop, clicar em outro cartão troca a tarefa do painel sem fechá-lo
+AssertionError: expected "vi.fn()" to not be called with arguments: [ false ]
+
+Received:
+
+  1st vi.fn() call:
+
+Compared values have no visual difference.
+
+
+Number of calls: 1
+
+ ❯ src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx:168:30
+    166|     expect((screen.getByTestId('sheet-titulo') as HTMLInputElement).va…
+    167|     expect(screen.getByTestId('work-item-sheet')).toHaveAttribute('dat…
+    168|     expect(onOpenChange).not.toHaveBeenCalledWith(false);
+       |                              ^
+    169|   });
+    170|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx > WorkItemSheet — etapas 145–146 (painel não modal e largura lembrada) > 145: no celular o painel continua bottom sheet MODAL (overlay + proteção ao clicar fora)
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"data-nao-modal"[32m[39m[2m, [22m[32m[32m"false"[32m[39m[2m) // element.getAttribute("data-nao-modal") === "false"[22m
+
+Expected the element to have attribute:
+[32m  data-nao-modal="false"[39m
+Received:
+[31m  null[39m
+ ❯ src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx:177:20
+    175|
+    176|     const painel = screen.getByTestId('work-item-sheet');
+    177|     expect(painel).toHaveAttribute('data-nao-modal', 'false');
+       |                    ^
+    178|     // Lado de baixo = bottom sheet (a variante traz o `bottom-0`).
+    179|     expect(painel.className).toContain('bottom-0');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx > WorkItemSheet — etapas 145–146 (painel não modal e largura lembrada) > 146: expandido usa ≈70% da janela e a escolha fica lembrada no navegador
+TestingLibraryElementError: Unable to find an element by: [data-testid="sheet-expandir"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mdata-scroll-locked[39m=[32m"1"[39m
+  [33mstyle[39m=[32m"pointer-events: none;"[39m
+[36m>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mclass[39m=[32m"fixed inset-0 z-50 bg-background/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"radix-_r_2e_"[39m
+    [33mclass[39m=[32m"fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 inset-y-0 right-0 h-full border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right w-[420px] sm:max-w-[420px] overflow-y-auto"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mdata-testid[39m=[32m"work-item-sheet"[39m
+    [33mid[39m=[32m"radix-_r_2d_"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col gap-4 h-full"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col space-y-2 text-center sm:text-left"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold text-foreground"[39m
+          [33mid[39m=[32m"radix-_r_2e_"[39m
+        [36m>[39m
+          [0mEditar tarefa[0m
+        [36m</h2>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col gap-3"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-titulo"[39m
+          [36m>[39m
+            [0mTítulo[0m
+          [36m</label>[39m
+          [36m<input[39m
+            [33mclass[39m=[32m"flex w-full rounded-xl border text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200 md:text-sm focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 focus-visible:shadow-glow-primary-sm h-10 px-3 py-2 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-testid[39m=[32m"sheet-titulo"[39m
+            [33mid[39m=[32m"sheet-titulo"[39m
+            [33mvalue[39m=[32m"Ligar para o cliente"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-estado"[39m
+          [36m>[39m
+            [0mEstado[0m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-autocomplete[39m=[32m"none"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mclass[39m=[32m"flex h-10 w-full items-center justify-between rounded-md border px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-state[39m=[32m"closed"[39m
+            [33mdata-testid[39m=[32m"sheet-estado"[39m
+            [33mdir[39m=[32m"ltr"[39m
+            [33mid[39m=[32m"sheet-estado"[39m
+            [33mrole[39m=[32m"combobox"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"pointer-events: none;"[39m
+            [36m>[39m
+              [0mA fazer[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-chevron-down h-4 w-4 opacity-50"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m6 9 6 6 6-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+          [36m>[39m
+            [0mPrioridade[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex gap-1.5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foreground hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-low"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mBaixa[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"true"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-primary/15 border-primary/50 text-primary-glow"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-medium"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMédia[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foregr...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx:196:29
+    194|     const { unmount } = render(<WorkItemSheet {...props()} />);
+    195|
+    196|     const alternar = screen.getByTestId('sheet-expandir');
+       |                             ^
+    197|     expect(alternar).toHaveAttribute('aria-pressed', 'false');
+    198|     expect(screen.getByTestId('work-item-sheet').className).toContain(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.test.tsx > WorkItemSheet — FASE C (etapas 23–25) > 23: abre com os 8 campos e fecha no Esc
+TestingLibraryElementError: Unable to find an element by: [data-testid="sheet-prioridade"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mdata-scroll-locked[39m=[32m"1"[39m
+  [33mstyle[39m=[32m"pointer-events: none;"[39m
+[36m>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mclass[39m=[32m"fixed inset-0 z-50 bg-background/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"radix-_r_1_"[39m
+    [33mclass[39m=[32m"fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 inset-y-0 right-0 h-full border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right w-[420px] sm:max-w-[420px] overflow-y-auto"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mdata-testid[39m=[32m"work-item-sheet"[39m
+    [33mid[39m=[32m"radix-_r_0_"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col gap-4 h-full"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col space-y-2 text-center sm:text-left"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold text-foreground"[39m
+          [33mid[39m=[32m"radix-_r_1_"[39m
+        [36m>[39m
+          [0mEditar tarefa[0m
+        [36m</h2>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col gap-3"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-titulo"[39m
+          [36m>[39m
+            [0mTítulo[0m
+          [36m</label>[39m
+          [36m<input[39m
+            [33mclass[39m=[32m"flex w-full rounded-xl border text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200 md:text-sm focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 focus-visible:shadow-glow-primary-sm h-10 px-3 py-2 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-testid[39m=[32m"sheet-titulo"[39m
+            [33mid[39m=[32m"sheet-titulo"[39m
+            [33mvalue[39m=[32m"Ligar para o cliente"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-estado"[39m
+          [36m>[39m
+            [0mEstado[0m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-autocomplete[39m=[32m"none"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mclass[39m=[32m"flex h-10 w-full items-center justify-between rounded-md border px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-state[39m=[32m"closed"[39m
+            [33mdata-testid[39m=[32m"sheet-estado"[39m
+            [33mdir[39m=[32m"ltr"[39m
+            [33mid[39m=[32m"sheet-estado"[39m
+            [33mrole[39m=[32m"combobox"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"pointer-events: none;"[39m
+            [36m>[39m
+              [0mA fazer[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-chevron-down h-4 w-4 opacity-50"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m6 9 6 6 6-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+          [36m>[39m
+            [0mPrioridade[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex gap-1.5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foreground hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-low"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mBaixa[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"true"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-primary/15 border-primary/50 text-primary-glow"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-medium"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMédia[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foregroun...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemSheet.test.tsx:110:19
+    108|     expect(screen.getByTestId('sheet-titulo')).toBeTruthy();
+    109|     expect(screen.getByTestId('sheet-estado')).toBeTruthy();
+    110|     expect(screen.getByTestId('sheet-prioridade')).toBeTruthy();
+       |                   ^
+    111|     expect(screen.getByTestId('sheet-contato')).toBeTruthy();
+    112|     expect(screen.getByTestId('sheet-prazo')).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.test.tsx > WorkItemSheet — FASE C (etapas 23–25) > 25: Concluir move para done e Cancelar tarefa (no menu ⋮) chama onCancel
+TestingLibraryElementError: Unable to find an element by: [data-testid="sheet-menu"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mdata-scroll-locked[39m=[32m"1"[39m
+  [33mstyle[39m=[32m"pointer-events: none;"[39m
+[36m>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mclass[39m=[32m"fixed inset-0 z-50 bg-background/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"radix-_r_3a_"[39m
+    [33mclass[39m=[32m"fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 inset-y-0 right-0 h-full border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right w-[420px] sm:max-w-[420px] overflow-y-auto"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mdata-testid[39m=[32m"work-item-sheet"[39m
+    [33mid[39m=[32m"radix-_r_39_"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col gap-4 h-full"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col space-y-2 text-center sm:text-left"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold text-foreground"[39m
+          [33mid[39m=[32m"radix-_r_3a_"[39m
+        [36m>[39m
+          [0mEditar tarefa[0m
+        [36m</h2>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col gap-3"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-titulo"[39m
+          [36m>[39m
+            [0mTítulo[0m
+          [36m</label>[39m
+          [36m<input[39m
+            [33mclass[39m=[32m"flex w-full rounded-xl border text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200 md:text-sm focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 focus-visible:shadow-glow-primary-sm h-10 px-3 py-2 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-testid[39m=[32m"sheet-titulo"[39m
+            [33mid[39m=[32m"sheet-titulo"[39m
+            [33mvalue[39m=[32m"Ligar para o cliente"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-estado"[39m
+          [36m>[39m
+            [0mEstado[0m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-autocomplete[39m=[32m"none"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mclass[39m=[32m"flex h-10 w-full items-center justify-between rounded-md border px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-state[39m=[32m"closed"[39m
+            [33mdata-testid[39m=[32m"sheet-estado"[39m
+            [33mdir[39m=[32m"ltr"[39m
+            [33mid[39m=[32m"sheet-estado"[39m
+            [33mrole[39m=[32m"combobox"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"pointer-events: none;"[39m
+            [36m>[39m
+              [0mA fazer[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-chevron-down h-4 w-4 opacity-50"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m6 9 6 6 6-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+          [36m>[39m
+            [0mPrioridade[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex gap-1.5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foreground hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-low"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mBaixa[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"true"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-primary/15 border-primary/50 text-primary-glow"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-medium"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMédia[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foregr...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ abrirMenuRodape src/components/tasks/__tests__/WorkItemSheet.test.tsx:96:32
+     94| /** Etapa 142: o ⋮ do rodapé abre no pointerdown (Radix). */
+     95| async function abrirMenuRodape() {
+     96|   fireEvent.pointerDown(screen.getByTestId('sheet-menu'), { button: 0 …
+       |                                ^
+     97|   return screen.findByRole('menu');
+     98| }
+ ❯ src/components/tasks/__tests__/WorkItemSheet.test.tsx:179:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemSheet.test.tsx > WorkItemSheet — R2-MOD-051 (Salvar espera a escrita) > falha na escrita mantém o formulário aberto com os campos digitados
+TestingLibraryElementError: Unable to find an element by: [data-testid="sheet-prioridade"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mdata-scroll-locked[39m=[32m"1"[39m
+  [33mstyle[39m=[32m"pointer-events: none;"[39m
+[36m>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mclass[39m=[32m"fixed inset-0 z-50 bg-background/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"radix-_r_8t_"[39m
+    [33mclass[39m=[32m"fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 inset-y-0 right-0 h-full border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right w-[420px] sm:max-w-[420px] overflow-y-auto"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mdata-testid[39m=[32m"work-item-sheet"[39m
+    [33mid[39m=[32m"radix-_r_8s_"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col gap-4 h-full"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col space-y-2 text-center sm:text-left"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"text-lg font-semibold text-foreground"[39m
+          [33mid[39m=[32m"radix-_r_8t_"[39m
+        [36m>[39m
+          [0mEditar tarefa[0m
+        [36m</h2>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col gap-3"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-titulo"[39m
+          [36m>[39m
+            [0mTítulo[0m
+          [36m</label>[39m
+          [36m<input[39m
+            [33mclass[39m=[32m"flex w-full rounded-xl border text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200 md:text-sm focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 focus-visible:shadow-glow-primary-sm h-10 px-3 py-2 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-testid[39m=[32m"sheet-titulo"[39m
+            [33mid[39m=[32m"sheet-titulo"[39m
+            [33mvalue[39m=[32m"Outro título"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+            [33mfor[39m=[32m"sheet-estado"[39m
+          [36m>[39m
+            [0mEstado[0m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-autocomplete[39m=[32m"none"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mclass[39m=[32m"flex h-10 w-full items-center justify-between rounded-md border px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 mt-1.5 bg-input/40 border-border/70"[39m
+            [33mdata-state[39m=[32m"closed"[39m
+            [33mdata-testid[39m=[32m"sheet-estado"[39m
+            [33mdir[39m=[32m"ltr"[39m
+            [33mid[39m=[32m"sheet-estado"[39m
+            [33mrole[39m=[32m"combobox"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"pointer-events: none;"[39m
+            [36m>[39m
+              [0mA fazer[0m
+            [36m</span>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-chevron-down h-4 w-4 opacity-50"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m6 9 6 6 6-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+          [36m>[39m
+            [0mPrioridade[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex gap-1.5"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foreground hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-low"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mBaixa[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"true"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-primary/15 border-primary/50 text-primary-glow"[39m
+              [33mdata-testid[39m=[32m"sheet-prio-medium"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMédia[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"h-7 px-2.5 rounded-full border text-2xs font-medium transition-colors bg-input/40 border-border/70 text-muted-foreground hov...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ abrirPrioridade src/components/tasks/__tests__/WorkItemSheet.test.tsx:88:26
+     86| /** Etapa 134: Prioridade passou de botões para o select irmão do Esta…
+     87| async function abrirPrioridade() {
+     88|   const trigger = screen.getByTestId('sheet-prioridade');
+       |                          ^
+     89|   trigger.focus();
+     90|   fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
+ ❯ src/components/tasks/__tests__/WorkItemSheet.test.tsx:316:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 22 passed (30)
+   Start at  19:33:15
+   Duration  6.56s (transform 907ms, setup 341ms, import 2.88s, tests 4.21s, environment 1.39s)
+
