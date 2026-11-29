@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=modal-nova-tarefa-refazer2
+ID=26101407599924
+BRANCH=v2/modal-nova-tarefa-refazer2-26101407599924
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/modal-nova-tarefa-refazer2-26101407599924
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-14T08:00:02-03:00
+KANBAN=t_5b011415
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/modal-nova-tarefa-refazer2-26101407599924/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-14
+DB_LOCAL=v2-26101407599924
