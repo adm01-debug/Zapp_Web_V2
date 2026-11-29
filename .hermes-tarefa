@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=inbox-channel-permissions
+ID=26101523542544
+BRANCH=v2/inbox-channel-permissions-26101523542544
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-channel-permissions-26101523542544
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T23:54:25-03:00
+KANBAN=t_91434497
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-channel-permissions-26101523542544/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-26101523542544
