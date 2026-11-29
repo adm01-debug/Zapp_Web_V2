@@ -1,6 +1,6 @@
 # Y17-03 — Rolagem horizontal no celular em /queues/comparison
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -9,6 +9,12 @@
 Rolagem horizontal no celular em /queues/comparison.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/05-tarefas-catalogo-mapa-go.md` (3.4 Filas, SLA, War Room e Distribuição).
+
+- **Estado**: ✅ JÁ PRONTO (29/11/2026)
+- **Evidência (29/11/2026)**: `src/components/queues/QueuesComparisonDashboard.tsx:220` — a tabela
+  "Detalhamento por Fila" agora fica em `<ScrollArea className="h-[300px] overflow-x-auto">`; o `<Table>`
+  (`src/components/ui/table.tsx:7`) já envolve a tabela num `div` com `overflow-auto`, então as 9 colunas
+  rolam no próprio card em vez de estourar o viewport do celular. Sem valor fixo de largura: `w-full` + reflow.
 
 ## Estado real conferido
 
