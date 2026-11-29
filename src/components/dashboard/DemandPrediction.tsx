@@ -14,37 +14,12 @@ import {
 } from 'recharts';
 import { CHART_LABEL_FONT_SIZE } from '@/lib/chart-theme';
 import { useDemandPrediction, PredictionPoint } from '@/hooks/business/useDemandPrediction';
-import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useOnlineCapacity } from '@/hooks/business/useOnlineCapacity';
 
 interface DemandPredictionProps {
   data?: PredictionPoint[];
   currentCapacity?: number;
   className?: string;
-}
-
-/**
- * Capacidade = atendentes com papel operacional que estão ONLINE agora.
- * Antes era um 35 fixo no código, que fazia o card acusar "Em Risco" (ou não)
- * comparando a previsão com um número que ninguém configurou.
- */
-function useOnlineCapacity() {
-  const presence = useAgentPresenceMap();
-  const { data = 0 } = useQuery({
-    queryKey: ['demand-capacity-online-agents'],
-    staleTime: 300_000,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('user_id')
-        .eq('is_active', true)
-        .in('role', ['agent', 'supervisor']);
-      if (error) throw error;
-      return (data || []).filter(p => p.user_id && presence[p.user_id as string] === 'online').length;
-    },
-  });
-  return data;
 }
 
 export function DemandPrediction({ data: externalData, currentCapacity, className }: DemandPredictionProps) {

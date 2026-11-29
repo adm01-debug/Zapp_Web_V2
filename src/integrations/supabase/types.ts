@@ -13283,6 +13283,17 @@ export type Database = {
           id: string
         }[]
       }
+      sla_first_response_by_actor: {
+        Args: { p_since?: string | null }
+        Returns: {
+          agent_id: string | null
+          queue_id: string | null
+          evaluated: number
+          on_time: number
+          breached: number
+          pending: number
+        }[]
+      }
       decide_talkx_ab_winner: {
         Args: { p_campaign_id: string; p_variant_id?: string }
         Returns: Json
