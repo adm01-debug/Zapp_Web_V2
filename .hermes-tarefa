@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=mensagens-favoritar-fixar-reportar-lembr
+ID=2610111059cfdf
+BRANCH=v2/mensagens-favoritar-fixar-reportar-lembr-2610111059cfdf
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/mensagens-favoritar-fixar-reportar-lembr-2610111059cfdf
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T10:59:03-03:00
+KANBAN=t_1847bb77
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/mensagens-favoritar-fixar-reportar-lembr-2610111059cfdf/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111059cfdf
+PRONTO_SHA=8b8905df773761e5d2c9b26a5c4ce2a67abe65e6

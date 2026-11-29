@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/mensagens-favoritar-fixar-reportar-lembr-2610111059cfdf
+
+················
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  11:08:14
+   Duration  1.39s (transform 298ms, setup 651ms, import 359ms, tests 873ms, environment 2.53s)
+
