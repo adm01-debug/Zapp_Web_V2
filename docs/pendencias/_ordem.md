@@ -27,7 +27,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 21. [X038](<atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md>) — Atualizar projeção pelo CRM 360 em lotes · **P1** · IMPLEMENTADO (29/11/2026) · depende: X037
 22. [X061](<bucket-privado-talkx-media-x061.md>) — Bucket privado talkx-media · **P1** · ✅ IMPLEMENTADO (29/11)
 23. [X118](<gerenciador-de-links-rastrea-veis-no-editor-x118.md>) — Gerenciador de links rastreáveis no editor · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
-24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · NAO_INICIADO · depende: X119
+24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · IMPLEMENTADO · depende: X119
 25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · ✅ IMPLEMENTADO (29/11) · depende: X061
 26. [X140](<rpc-talkx-monitor-panel-x140.md>) — RPC talkx_monitor_panel · **P1** · JÁ PRONTO
 27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · NAO_INICIADO
@@ -104,7 +104,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 98. [X062](<assinar-ma-dia-do-bucket-no-envio-x062.md>) — Assinar mídia do bucket no envio · **P1** · PARCIAL · depende: X061
 99. [X095](<envio-de-arquivo-no-lugar-da-url-x095.md>) — Envio de arquivo no lugar da URL · **P1** · PARCIAL · depende: X061
 100. [X100](<compilador-de-regras-v2-no-servidor-x100.md>) — Compilador de regras v2 no servidor · **P1** · PARCIAL · depende: X037, X040
-101. [X119](<rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md>) — Rascunho com segmentos, mídia, botões, dias · **P1** · PARCIAL · depende: X057, X061, X063
+101. [X119](<rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md>) — Rascunho com segmentos, mídia, botões, dias · **P1** · IMPLEMENTADO · depende: X057, X061, X063
 102. [X125](<origem-zapp-crm-360-resolvida-no-servidor-x125.md>) — Origem ZAPP / CRM 360 resolvida no servidor · **P1** · PARCIAL · depende: X036, X038
 103. [X126](<7-filtros-de-audia-ncia-x126.md>) — 7 filtros de audiência · **P1** · PARCIAL · depende: X037, X040
 104. [X127](<va-rios-segmentos-no-wizard-x127.md>) — Vários segmentos no wizard · **P1** · PARCIAL · depende: X057
@@ -187,14 +187,14 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 181. [X058](<fila-por-segmento-e-lista-paginada-x058.md>) — Fila por segmento e lista paginada · **P2** · NAO_INICIADO · depende: X057
 182. [X059](<campanha-recorrente-x059.md>) — Campanha recorrente · **P2** · NAO_INICIADO
 183. [X063](<modelo-de-mensagem-interativa-x063.md>) — Modelo de mensagem interativa · **P2** · NAO_INICIADO
-184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · NAO_INICIADO · depende: X063
+184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · IMPLEMENTADO · depende: X063
 185. [X068](<previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md>) — Previsões no servidor (ETA, risco, sobreposição) · **P2** · NAO_INICIADO
 186. [X070](<tabela-de-motivos-de-supressa-o-x070.md>) — Tabela de motivos de supressão · **P2** · NAO_INICIADO
 187. [X074](<mapa-de-calor-top-segmentos-ranking-x074.md>) — Mapa de calor, top segmentos, ranking · **P2** · NAO_INICIADO · depende: X057
 188. [X086](<ma-tricas-de-template-x086.md>) — Métricas de template · **P2** · NAO_INICIADO · depende: X041
 189. [X109](<sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md>) — Sub-abas "Prévia e Contatos" e "Sobreposição" · **P2** · NAO_INICIADO · depende: X068
 190. [X110](<salvar-a-publicar-autosave-versa-es-x110.md>) — Salvar × Publicar, autosave, versões · **P2** · NAO_INICIADO · depende: X101
-191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · NAO_INICIADO · depende: X063, X064
+191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
 192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · NAO_INICIADO · depende: X058
 193. [X177](<importar-exportar-em-lote-rpc-x177.md>) — Importar/exportar em lote (RPC) · **P2** · NAO_INICIADO · depende: X176
 194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
