@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=relato-final-suites-edge
+ID=2610130048381e
+BRANCH=v2/relato-final-suites-edge-2610130048381e
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/relato-final-suites-edge-2610130048381e
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T00:48:16-03:00
+KANBAN=t_ee18ced3
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/relato-final-suites-edge-2610130048381e/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130048381e
