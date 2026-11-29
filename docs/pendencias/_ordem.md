@@ -68,15 +68,15 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 62. [CT-111](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
 63. [CT-112](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct112.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
 64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · NAO_INICIADO
-65. [U04](<selo-no-a-cone-de-e-mail-do-painel-u04.md>) — Selo no ícone de e-mail do painel · **P1** · NAO_INICIADO
+65. [U04](<selo-no-a-cone-de-e-mail-do-painel-u04.md>) — Selo no ícone de e-mail do painel · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
 66. [A11Y-CRM-02](<abas-da-conversa-sem-nome-1536-px-a11ycrm02.md>) — Abas da conversa sem nome < 1536 px · **P1** · ✅ JÁ PRONTO (28/11/2026)
-67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · ✅ FEITO 29/11/2026
-68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · ✅ FEITO 29/11/2026
+67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · IMPLEMENTADO (29/11/2026)
+68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
 69. [SEC-01](<mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md>) — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 70. [SEC-02](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · ✅ JÁ PRONTO (28/11/2026)
-73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · ✅ FEITO 29/11/2026
+73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
 74. [PAR-078](<rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md>) — Rebalanceamento de filas e escalonamento de SLA · **P1** · NAO_INICIADO
 75. [SLA-ESC](<escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md>) — Escalonamento automático de SLA (DOC-CRON-001) · **P1** · NAO_INICIADO
 76. [Y17-01](<bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md>) — Botões só de ícone sem nome (142 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
