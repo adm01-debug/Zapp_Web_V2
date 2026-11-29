@@ -1,0 +1,264 @@
+commit c1a3f5e162b0c881f25b158ec6a5bb3f3533865d
+Author: Hermes Senior <hermes-senior@promobrindes.local>
+Date:   Tue Oct 13 00:37:28 2026 -0300
+
+    refactor(tags): remover tags de contato e conversa de hooks, servicos e tipos
+
+diff --git a/src/hooks/crm/__tests__/useContactCrm360.test.ts b/src/hooks/crm/__tests__/useContactCrm360.test.ts
+index 485165fc61..4e1fdc78cf 100644
+--- a/src/hooks/crm/__tests__/useContactCrm360.test.ts
++++ b/src/hooks/crm/__tests__/useContactCrm360.test.ts
+@@ -78,12 +78,11 @@ describe('aggregateCrm360', () => {
+     expect(result.interacoes.map((i) => i.id)).toEqual(['purchase-p1', 'event-e1', 'activity-a1']);
+   });
+ 
+-  it('produtos de interesse: dedup e limitado a 3', () => {
++  it('não inventa interesses: as tags de contato saíram do produto', () => {
+     const result = aggregateCrm360({
+       purchases: [], deals: [], stages: [],
+-      tagNames: ['VIP', 'VIP', 'Catálogo', 'Personalização', 'Alta prioridade'],
+       activities: [], events: [],
+     }, NOW);
+-    expect(result.interesses).toEqual(['VIP', 'Catálogo', 'Personalização']);
++    expect(result.interesses).toEqual([]);
+   });
+ });
+diff --git a/src/hooks/crm/useContactCrm360.ts b/src/hooks/crm/useContactCrm360.ts
+index bbe416017f..4970e1f857 100644
+--- a/src/hooks/crm/useContactCrm360.ts
++++ b/src/hooks/crm/useContactCrm360.ts
+@@ -80,13 +80,12 @@ export function aggregateCrm360(
+     purchases: Crm360Purchase[];
+     deals: Crm360Deal[];
+     stages: Crm360Stage[];
+-    tagNames: string[];
+     activities: Crm360Activity[];
+     events: Crm360Event[];
+   },
+   now: Date = new Date(),
+ ): Crm360Result {
+-  const { purchases, deals, stages, tagNames, activities, events } = input;
++  const { purchases, deals, stages, activities, events } = input;
+ 
+   const openDeals = deals.filter((d) => d.status === 'open');
+   const currentDeal = [...openDeals].sort((a, b) => (b.updated_at ?? '').localeCompare(a.updated_at ?? ''))[0] ?? null;
+@@ -108,7 +107,9 @@ export function aggregateCrm360(
+     ticketDeltaPct = priorAvg > 0 ? ((recentAvg - priorAvg) / priorAvg) * 100 : null;
+   }
+ 
+-  const interesses = [...new Set(tagNames)].slice(0, 3);
++  // Tags de contato saíram do produto: `interesses` não tem mais fonte. Fica
++  // vazio porque Crm360Tab (telas) ainda lê o campo.
++  const interesses: string[] = [];
+ 
+   const propostasStages = new Set(sortedStages.filter((s) => s.name.toLowerCase().includes('propost')).map((s) => s.id));
+   const propostas = openDeals.filter((d) => d.stage_id && propostasStages.has(d.stage_id));
+@@ -177,16 +178,14 @@ export function useContactCrm360(contactId: string | null | undefined) {
+     queryKey: contactCrm360Key(contactId),
+     queryFn: async (): Promise<Crm360Result> => {
+       const cid = contactId as string;
+-      const [purchasesRes, dealsRes, stagesRes, tagsRes] = await Promise.all([
++      const [purchasesRes, dealsRes, stagesRes] = await Promise.all([
+         supabase.from('contact_purchases').select('id, title, amount, purchased_at, status').eq('contact_id', cid),
+         supabase.from('sales_deals').select('id, title, value, status, stage_id, expected_close_date, updated_at').eq('contact_id', cid),
+         supabase.from('sales_pipeline_stages').select('id, name, position, is_active').order('position'),
+-        supabase.from('contacts').select('tags').eq('id', cid).maybeSingle(),
+       ]);
+       if (purchasesRes.error) throw purchasesRes.error;
+       if (dealsRes.error) throw dealsRes.error;
+       if (stagesRes.error) throw stagesRes.error;
+-      if (tagsRes.error) throw tagsRes.error;
+ 
+       const deals = (dealsRes.data ?? []) as Crm360Deal[];
+       const dealIds = deals.map((d) => d.id);
+@@ -204,13 +203,10 @@ export function useContactCrm360(contactId: string | null | undefined) {
+         .limit(20);
+       if (eventsRes.error) throw eventsRes.error;
+ 
+-      const tagNames = ((tagsRes.data?.tags || []) as string[]).filter(Boolean);
+-
+       return aggregateCrm360({
+         purchases: (purchasesRes.data ?? []) as Crm360Purchase[],
+         deals,
+         stages: (stagesRes.data ?? []) as Crm360Stage[],
+-        tagNames,
+         activities: (activitiesRes.data ?? []) as Crm360Activity[],
+         events: (eventsRes.data ?? []) as Crm360Event[],
+       });
+diff --git a/src/hooks/integrations/__tests__/useTalkXSegments.test.ts b/src/hooks/integrations/__tests__/useTalkXSegments.test.ts
+index c95bda3f99..2a81be81c2 100644
+--- a/src/hooks/integrations/__tests__/useTalkXSegments.test.ts
++++ b/src/hooks/integrations/__tests__/useTalkXSegments.test.ts
+@@ -178,14 +178,12 @@ const regra = (field: string, op: string, value: string): SegmentRule =>
+   ({ id: 'r', field, op, value } as SegmentRule);
+ 
+ describe('isRuleComplete — por tipo de campo', () => {
+-  it('texto, enum e array exigem valor não vazio', () => {
++  it('texto e enum exigem valor não vazio', () => {
+     expect(isRuleComplete(regra('company', 'eq', 'Acme'))).toBe(true);
+     expect(isRuleComplete(regra('company', 'eq', ''))).toBe(false);
+     expect(isRuleComplete(regra('company', 'eq', '   '))).toBe(false);
+     expect(isRuleComplete(regra('contact_type', 'eq', 'lead'))).toBe(true);
+     expect(isRuleComplete(regra('contact_type', 'eq', ''))).toBe(false);
+-    expect(isRuleComplete(regra('tags', 'contains', 'vip'))).toBe(true);
+-    expect(isRuleComplete(regra('tags', 'contains', ''))).toBe(false);
+   });
+ 
+   it('número e data exigem valor numérico válido', () => {
+diff --git a/src/hooks/integrations/useTalkXSegments.ts b/src/hooks/integrations/useTalkXSegments.ts
+index f8c2bfa91d..882ef98f67 100644
+--- a/src/hooks/integrations/useTalkXSegments.ts
++++ b/src/hooks/integrations/useTalkXSegments.ts
+@@ -21,6 +21,9 @@ const SEGMENT_TIMEZONE = 'America/Sao_Paulo';
+ /* ------------------------------------------------------------------ */
+ 
+ export type RuleField =
++  // 'tags' fica no tipo e no catálogo só por dado legado: nenhum controle escreve
++  // esse campo desde 12/10/2026 (as tags de contato saíram do produto) e
++  // TalkXAudienceFilters/CONTROLLED_FIELDS ainda precisa renderizar regra antiga.
+   | 'tags' | 'company' | 'contact_type' | 'conversation_status' | 'channel_type'
+   | 'consent_status' | 'lead_score' | 'risk_score' | 'ai_priority' | 'ai_sentiment'
+   | 'lead_origin' | 'updated_at' | 'created_at' | 'email'
+@@ -121,7 +124,7 @@ export const RULE_OPS: Record<string, { value: RuleOp; label: string }[]> = {
+ };
+ 
+ export const emptyRules = (): SegmentRules => ({ groups: [{ id: crypto.randomUUID(), match: 'and', rules: [] }], join: 'or' });
+-export const newRule = (): SegmentRule => ({ id: crypto.randomUUID(), field: 'tags', op: 'contains', value: '' });
++export const newRule = (): SegmentRule => ({ id: crypto.randomUUID(), field: 'company', op: 'contains', value: '' });
+ 
+ /**
+  * O conector que vale para o segmento inteiro. Regras gravadas antes deste
+@@ -294,7 +297,7 @@ export async function countAudience(rules: SegmentRules | null | undefined, segm
+   return Number(result?.eligible ?? 0);
+ }
+ 
+-export interface AudienceContact { id: string; name: string; nickname: string | null; phone: string; company: string | null; avatar_url: string | null; tags: string[] | null }
++export interface AudienceContact { id: string; name: string; nickname: string | null; phone: string; company: string | null; avatar_url: string | null }
+ 
+ /**
+  * X017 — a amostra/lista do público passa a vir da RPC talkx_resolve_audience
+diff --git a/src/hooks/system/useUrlFilters.ts b/src/hooks/system/useUrlFilters.ts
+index 2e74221b90..bc862ff5b7 100644
+--- a/src/hooks/system/useUrlFilters.ts
++++ b/src/hooks/system/useUrlFilters.ts
+@@ -8,7 +8,6 @@ import { useSearchParams } from 'react-router-dom';
+ 
+ export interface UrlFiltersState {
+   status: string[];
+-  tags: string[];
+   agentId: string | null;
+   dateFrom: string | null;
+   dateTo: string | null;
+@@ -16,7 +15,6 @@ export interface UrlFiltersState {
+ 
+ const PARAM_KEYS = {
+   status: 'status',
+-  tags: 'tags',
+   agentId: 'agent',
+   dateFrom: 'from',
+   dateTo: 'to',
+@@ -32,11 +30,9 @@ export function useUrlFilters() {
+   // Parse filters from URL
+   const filters = useMemo<UrlFiltersState>(() => {
+     const statusParam = searchParams.get(PARAM_KEYS.status);
+-    const tagsParam = searchParams.get(PARAM_KEYS.tags);
+ 
+     return {
+       status: statusParam ? statusParam.split(',').filter(Boolean) : [],
+-      tags: tagsParam ? tagsParam.split(',').filter(Boolean) : [],
+       agentId: searchParams.get(PARAM_KEYS.agentId),
+       dateFrom: searchParams.get(PARAM_KEYS.dateFrom),
+       dateTo: searchParams.get(PARAM_KEYS.dateTo),
+@@ -57,15 +53,6 @@ export function useUrlFilters() {
+         }
+       }
+ 
+-      // Handle tags array
+-      if (newFilters.tags !== undefined) {
+-        if (newFilters.tags.length > 0) {
+-          params.set(PARAM_KEYS.tags, newFilters.tags.join(','));
+-        } else {
+-          params.delete(PARAM_KEYS.tags);
+-        }
+-      }
+-
+       // Handle agentId
+       if (newFilters.agentId !== undefined) {
+         if (newFilters.agentId) {
+@@ -111,7 +98,6 @@ export function useUrlFilters() {
+   const hasActiveFilters = useMemo(() => {
+     return (
+       filters.status.length > 0 ||
+-      filters.tags.length > 0 ||
+       filters.agentId !== null ||
+       filters.dateFrom !== null ||
+       filters.dateTo !== null
+diff --git a/src/hooks/voice/voiceActionPlan.ts b/src/hooks/voice/voiceActionPlan.ts
+index 476248b961..85e20ce1f0 100644
+--- a/src/hooks/voice/voiceActionPlan.ts
++++ b/src/hooks/voice/voiceActionPlan.ts
+@@ -10,7 +10,7 @@ import type { VoiceAgentAction } from './types';
+  * que o aplica (hooks/voice/useVoiceAgent) e o teste falam do mesmo contrato.
+  *
+  * O estado real que as listas leem é a query string da URL (convenção do app:
+- * `?q=`, `?status=`, `?tags=`, `?agent=`, `?from=`, `?to=`, `?type=` — ver
++ * `?q=`, `?status=`, `?agent=`, `?from=`, `?to=`, `?type=` — ver
+  * `hooks/system/useUrlFilters.ts`, `hooks/tasks/workItemFilters.ts` e
+  * `hooks/calls/useTelefoniaFilters.ts`). Por isso o plano devolve params, não
+  * setters de componente.
+@@ -23,7 +23,7 @@ import type { VoiceAgentAction } from './types';
+ export type VoiceActionLevel = 'success' | 'info' | 'warning';
+ 
+ /** Params de busca/filtro que as views leem (o que o "Limpar" apaga). */
+-export const FILTER_PARAM_KEYS = ['q', 'status', 'tags', 'agent', 'from', 'to', 'type'] as const;
++export const FILTER_PARAM_KEYS = ['q', 'status', 'agent', 'from', 'to', 'type'] as const;
+ 
+ /** Status que o filtro do inbox realmente entende (`hooks/inbox/useInboxFilters.ts`). */
+ const INBOX_STATUS = new Set(['unread', 'read', 'pending', 'resolved']);
+diff --git a/src/services/contact.service.ts b/src/services/contact.service.ts
+index d21603d5ce..c133be5635 100644
+--- a/src/services/contact.service.ts
++++ b/src/services/contact.service.ts
+@@ -24,7 +24,6 @@ export interface SearchContactsParams {
+   contact_type_filter?: string | null;
+   company_filter?: string | null;
+   job_title_filter?: string | null;
+-  tag_filter?: string | null;
+   date_from?: string | null;
+   sort_field?: string;
+   sort_direction?: string;
+@@ -40,7 +39,6 @@ export class ContactService {
+       contact_type_filter: params.contact_type_filter || undefined,
+       company_filter: params.company_filter || undefined,
+       job_title_filter: params.job_title_filter || undefined,
+-      tag_filter: params.tag_filter || undefined,
+       date_from: params.date_from || undefined,
+       sort_field: params.sort_field || 'name',
+       sort_direction: params.sort_direction || 'asc',
+@@ -211,14 +209,6 @@ export class ContactService {
+        .single();
+    }
+  
+-   static async fetchAITags(contactId: string) {
+-     return supabase
+-       .from('ai_conversation_tags')
+-       .select('id, tag_name, confidence, source')
+-       .eq('contact_id', contactId)
+-       .order('confidence', { ascending: false });
+-   }
+- 
+    static async fetchSLA(contactId: string) {
+      return supabase
+        .from('conversation_sla')
+diff --git a/src/types/contact360.ts b/src/types/contact360.ts
+index 7f60a7fc9c..903e635209 100644
+--- a/src/types/contact360.ts
++++ b/src/types/contact360.ts
+@@ -69,7 +69,6 @@ export interface Contact360Contact {
+   relationship_stage: string | null;
+   relationship_score: number;
+   sentiment: string | null;
+-  tags: string[];
+   behavior: Contact360Behavior | null;
+   notes: string | null;
+   source: string | null;

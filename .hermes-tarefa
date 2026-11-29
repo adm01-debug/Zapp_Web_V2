@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=tags-fatia-nucleo
+ID=26101515022087
+BRANCH=v2/tags-fatia-nucleo-26101515022087
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tags-fatia-nucleo-26101515022087
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T15:02:21-03:00
+KANBAN=t_a83065e4
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tags-fatia-nucleo-26101515022087/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-26101515022087

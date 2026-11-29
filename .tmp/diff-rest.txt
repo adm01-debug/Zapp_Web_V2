@@ -1,0 +1,89 @@
+commit c1a3f5e162b0c881f25b158ec6a5bb3f3533865d
+Author: Hermes Senior <hermes-senior@promobrindes.local>
+Date:   Tue Oct 13 00:37:28 2026 -0300
+
+    refactor(tags): remover tags de contato e conversa de hooks, servicos e tipos
+
+diff --git a/src/hooks/crm/__tests__/useContactCrm360.test.ts b/src/hooks/crm/__tests__/useContactCrm360.test.ts
+index 485165fc61..4e1fdc78cf 100644
+--- a/src/hooks/crm/__tests__/useContactCrm360.test.ts
++++ b/src/hooks/crm/__tests__/useContactCrm360.test.ts
+@@ -78,12 +78,11 @@ describe('aggregateCrm360', () => {
+     expect(result.interacoes.map((i) => i.id)).toEqual(['purchase-p1', 'event-e1', 'activity-a1']);
+   });
+ 
+-  it('produtos de interesse: dedup e limitado a 3', () => {
++  it('não inventa interesses: as tags de contato saíram do produto', () => {
+     const result = aggregateCrm360({
+       purchases: [], deals: [], stages: [],
+-      tagNames: ['VIP', 'VIP', 'Catálogo', 'Personalização', 'Alta prioridade'],
+       activities: [], events: [],
+     }, NOW);
+-    expect(result.interesses).toEqual(['VIP', 'Catálogo', 'Personalização']);
++    expect(result.interesses).toEqual([]);
+   });
+ });
+diff --git a/src/hooks/integrations/__tests__/useTalkXSegments.test.ts b/src/hooks/integrations/__tests__/useTalkXSegments.test.ts
+index c95bda3f99..2a81be81c2 100644
+--- a/src/hooks/integrations/__tests__/useTalkXSegments.test.ts
++++ b/src/hooks/integrations/__tests__/useTalkXSegments.test.ts
+@@ -178,14 +178,12 @@ const regra = (field: string, op: string, value: string): SegmentRule =>
+   ({ id: 'r', field, op, value } as SegmentRule);
+ 
+ describe('isRuleComplete — por tipo de campo', () => {
+-  it('texto, enum e array exigem valor não vazio', () => {
++  it('texto e enum exigem valor não vazio', () => {
+     expect(isRuleComplete(regra('company', 'eq', 'Acme'))).toBe(true);
+     expect(isRuleComplete(regra('company', 'eq', ''))).toBe(false);
+     expect(isRuleComplete(regra('company', 'eq', '   '))).toBe(false);
+     expect(isRuleComplete(regra('contact_type', 'eq', 'lead'))).toBe(true);
+     expect(isRuleComplete(regra('contact_type', 'eq', ''))).toBe(false);
+-    expect(isRuleComplete(regra('tags', 'contains', 'vip'))).toBe(true);
+-    expect(isRuleComplete(regra('tags', 'contains', ''))).toBe(false);
+   });
+ 
+   it('número e data exigem valor numérico válido', () => {
+diff --git a/src/hooks/integrations/useTalkXSegments.ts b/src/hooks/integrations/useTalkXSegments.ts
+index f8c2bfa91d..882ef98f67 100644
+--- a/src/hooks/integrations/useTalkXSegments.ts
++++ b/src/hooks/integrations/useTalkXSegments.ts
+@@ -21,6 +21,9 @@ const SEGMENT_TIMEZONE = 'America/Sao_Paulo';
+ /* ------------------------------------------------------------------ */
+ 
+ export type RuleField =
++  // 'tags' fica no tipo e no catálogo só por dado legado: nenhum controle escreve
++  // esse campo desde 12/10/2026 (as tags de contato saíram do produto) e
++  // TalkXAudienceFilters/CONTROLLED_FIELDS ainda precisa renderizar regra antiga.
+   | 'tags' | 'company' | 'contact_type' | 'conversation_status' | 'channel_type'
+   | 'consent_status' | 'lead_score' | 'risk_score' | 'ai_priority' | 'ai_sentiment'
+   | 'lead_origin' | 'updated_at' | 'created_at' | 'email'
+@@ -121,7 +124,7 @@ export const RULE_OPS: Record<string, { value: RuleOp; label: string }[]> = {
+ };
+ 
+ export const emptyRules = (): SegmentRules => ({ groups: [{ id: crypto.randomUUID(), match: 'and', rules: [] }], join: 'or' });
+-export const newRule = (): SegmentRule => ({ id: crypto.randomUUID(), field: 'tags', op: 'contains', value: '' });
++export const newRule = (): SegmentRule => ({ id: crypto.randomUUID(), field: 'company', op: 'contains', value: '' });
+ 
+ /**
+  * O conector que vale para o segmento inteiro. Regras gravadas antes deste
+@@ -294,7 +297,7 @@ export async function countAudience(rules: SegmentRules | null | undefined, segm
+   return Number(result?.eligible ?? 0);
+ }
+ 
+-export interface AudienceContact { id: string; name: string; nickname: string | null; phone: string; company: string | null; avatar_url: string | null; tags: string[] | null }
++export interface AudienceContact { id: string; name: string; nickname: string | null; phone: string; company: string | null; avatar_url: string | null }
+ 
+ /**
+  * X017 — a amostra/lista do público passa a vir da RPC talkx_resolve_audience
+diff --git a/src/types/contact360.ts b/src/types/contact360.ts
+index 7f60a7fc9c..903e635209 100644
+--- a/src/types/contact360.ts
++++ b/src/types/contact360.ts
+@@ -69,7 +69,6 @@ export interface Contact360Contact {
+   relationship_stage: string | null;
+   relationship_score: number;
+   sentiment: string | null;
+-  tags: string[];
+   behavior: Contact360Behavior | null;
+   notes: string | null;
+   source: string | null;
