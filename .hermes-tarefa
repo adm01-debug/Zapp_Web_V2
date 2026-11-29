@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=kpi-strip-interativo-261011
+ID=2610111514033f
+BRANCH=v2/kpi-strip-interativo-261011-2610111514033f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-strip-interativo-261011-2610111514033f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T15:14:43-03:00
+KANBAN=t_0c220fdd
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-strip-interativo-261011-2610111514033f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111514033f
+PRONTO_SHA=06e81c9c68f48fcfdffd39251be37ed465a7ee66
