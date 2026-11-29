@@ -1,0 +1,675 @@
+[0m[32mCheck[0m supabase/functions/auth-login/index.test.ts
+[0m[38;5;245mrunning 36 tests from ./supabase/functions/auth-login/index.test.ts[0m
+negação por IP (403) responde ANTES de body/credenciais/efeitos ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"c881bf85","ms":0,"msg":"completed 403","status":403,"durationMs":0,"reason":"ip_blocked"}
+{"level":"error","fn":"auth-login","rid":"c881bf85","ms":0,"msg":"log_login_block failed"}
+[0m[38;5;245m----- output end -----[0m
+negação por IP (403) responde ANTES de body/credenciais/efeitos ... [0m[31mFAILED[0m [0m[38;5;245m(6ms)[0m
+negação por país (403) não chama autenticação nem grava tentativa ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"9aa9aa62","ms":0,"msg":"completed 403","status":403,"durationMs":0,"reason":"country_blocked"}
+{"level":"error","fn":"auth-login","rid":"9aa9aa62","ms":0,"msg":"log_login_block failed"}
+[0m[38;5;245m----- output end -----[0m
+negação por país (403) não chama autenticação nem grava tentativa ... [0m[31mFAILED[0m [0m[38;5;245m(558µs)[0m
+erro de decisão responde 503 (indecidível, sem vazar regras) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"5056db47","ms":0,"msg":"completed 503","status":503,"durationMs":0}
+{"level":"error","source":"edge","status":503,"msg":"Service unavailable"}
+[0m[38;5;245m----- output end -----[0m
+erro de decisão responde 503 (indecidível, sem vazar regras) ... [0m[32mok[0m [0m[38;5;245m(329µs)[0m
+bloqueio por país registra log_login_block com IP, país, motivo e user-agent ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"46099ac3","ms":0,"msg":"completed 403","status":403,"durationMs":0,"reason":"country_blocked"}
+[0m[38;5;245m----- output end -----[0m
+bloqueio por país registra log_login_block com IP, país, motivo e user-agent ... [0m[32mok[0m [0m[38;5;245m(277µs)[0m
+método não-POST responde 405 antes da política ... [0m[32mok[0m [0m[38;5;245m(157µs)[0m
+caminho permitido autentica e devolve a sessão (200) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"30f6f08d","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+caminho permitido autentica e devolve a sessão (200) ... [0m[31mFAILED[0m [0m[38;5;245m(682µs)[0m
+limite configurável de `auth-login` prevalece sobre os hardcoded ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"973b3474","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+limite configurável de `auth-login` prevalece sobre os hardcoded ... [0m[32mok[0m [0m[38;5;245m(303µs)[0m
+sem regra ativa, o limite por IP cai no hardcoded (10/60s) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"e91d6884","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+sem regra ativa, o limite por IP cai no hardcoded (10/60s) ... [0m[32mok[0m [0m[38;5;245m(232µs)[0m
+conta travada responde 423 sem chamar signInWithPassword ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"af4bfbe3","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+conta travada responde 423 sem chamar signInWithPassword ... [0m[31mFAILED[0m [0m[38;5;245m(460µs)[0m
+rate limit excedido responde 429 sem chamar signInWithPassword ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"27cd5397","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+rate limit excedido responde 429 sem chamar signInWithPassword ... [0m[31mFAILED[0m [0m[38;5;245m(446µs)[0m
+corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 400 ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"453601c7","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 400 ... [0m[31mFAILED[0m [0m[38;5;245m(469µs)[0m
+e-mail inválido chama o gate com p_email=null e responde 400 ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"e44e2f41","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+e-mail inválido chama o gate com p_email=null e responde 400 ... [0m[31mFAILED[0m [0m[38;5;245m(406µs)[0m
+senha inválida chama o gate com p_email=null e responde 400 ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"6ca9d8bc","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+senha inválida chama o gate com p_email=null e responde 400 ... [0m[31mFAILED[0m [0m[38;5;245m(369µs)[0m
+corpo inválido com IP no teto responde 429 (precedência preservada) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"47d08515","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+corpo inválido com IP no teto responde 429 (precedência preservada) ... [0m[31mFAILED[0m [0m[38;5;245m(321µs)[0m
+erro da RPC do gate responde 500 sem detalhe interno ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"a8a96f2e","ms":1,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+erro da RPC do gate responde 500 sem detalhe interno ... [0m[32mok[0m [0m[38;5;245m(647µs)[0m
+falha no signIn registra tentativa e devolve 401 ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"02507830","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+falha no signIn registra tentativa e devolve 401 ... [0m[31mFAILED[0m [0m[38;5;245m(415µs)[0m
+GoTrue indisponível (503) responde 503 e NÃO registra tentativa ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"49dba509","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+GoTrue indisponível (503) responde 503 e NÃO registra tentativa ... [0m[31mFAILED[0m [0m[38;5;245m(334µs)[0m
+rate limit do GoTrue (429) responde 503 e NÃO registra tentativa ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"41dbc4a3","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+rate limit do GoTrue (429) responde 503 e NÃO registra tentativa ... [0m[31mFAILED[0m [0m[38;5;245m(475µs)[0m
+AuthRetryableFetchError responde 503 e NÃO registra tentativa ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"7b29c857","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+AuthRetryableFetchError responde 503 e NÃO registra tentativa ... [0m[31mFAILED[0m [0m[38;5;245m(387µs)[0m
+falha de transporte que REJEITA a promise responde 503 e NÃO registra tentativa ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"0241c214","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+falha de transporte que REJEITA a promise responde 503 e NÃO registra tentativa ... [0m[31mFAILED[0m [0m[38;5;245m(406µs)[0m
+limiter persistente indisponível: login por e-mail falha FECHADO (503) sem autenticar ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"3ec12939","ms":0,"msg":"rate limit persistente indisponivel; negando login por e-mail"}
+{"level":"error","fn":"auth-login","rid":"3ec12939","ms":0,"msg":"completed 503","status":503,"durationMs":0,"reason":"rate_limit_unavailable"}
+{"level":"error","source":"edge","status":503,"msg":"Serviço de autenticação indisponível"}
+[0m[38;5;245m----- output end -----[0m
+limiter persistente indisponível: login por e-mail falha FECHADO (503) sem autenticar ... [0m[31mFAILED[0m [0m[38;5;245m(463µs)[0m
+resposta sem sessão e sem erro responde 503 e NÃO registra tentativa ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"6cb5e0c9","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+resposta sem sessão e sem erro responde 503 e NÃO registra tentativa ... [0m[31mFAILED[0m [0m[38;5;245m(369µs)[0m
+verify: senha correta devolve {ok:true} SEM tokens e revoga a sessão temporária ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"187553e4","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+verify: senha correta devolve {ok:true} SEM tokens e revoga a sessão temporária ... [0m[31mFAILED[0m [0m[38;5;245m(407µs)[0m
+verify: senha errada tem recusa idêntica ao login (401) e não cria sessão ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"e9a2c0d2","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+verify: senha errada tem recusa idêntica ao login (401) e não cria sessão ... [0m[31mFAILED[0m [0m[38;5;245m(325µs)[0m
+verify: conta inativa/recusada pelo GoTrue (4xx) recusa como o login (401) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"42bd566d","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+verify: conta inativa/recusada pelo GoTrue (4xx) recusa como o login (401) ... [0m[31mFAILED[0m [0m[38;5;245m(368µs)[0m
+verify: conta bloqueada responde 423 sem tocar no GoTrue nem na sessão ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"707f71c0","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+verify: conta bloqueada responde 423 sem tocar no GoTrue nem na sessão ... [0m[31mFAILED[0m [0m[38;5;245m(285µs)[0m
+verify: rede negada responde 403 antes de qualquer efeito ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"9372b987","ms":0,"msg":"completed 403","status":403,"durationMs":0,"reason":"ip_blocked"}
+{"level":"error","fn":"auth-login","rid":"9372b987","ms":0,"msg":"log_login_block failed"}
+[0m[38;5;245m----- output end -----[0m
+verify: rede negada responde 403 antes de qualquer efeito ... [0m[31mFAILED[0m [0m[38;5;245m(358µs)[0m
+verify: falha ao revogar a sessão temporária responde 503 (falha fechada) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"fc8af71e","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+verify: falha ao revogar a sessão temporária responde 503 (falha fechada) ... [0m[31mFAILED[0m [0m[38;5;245m(285µs)[0m
+mode desconhecido responde 400 antes de qualquer efeito ... [0m[32mok[0m [0m[38;5;245m(174µs)[0m
+login com `mode:'login'` explícito devolve tokens e NÃO revoga sessão ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"3b6000a8","ms":0,"msg":"is_account_locked failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+login com `mode:'login'` explícito devolve tokens e NÃO revoga sessão ... [0m[31mFAILED[0m [0m[38;5;245m(401µs)[0m
+perfil inativo: revoga a sessão, registra tentativa e devolve 401 sem token ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"02a9ca1d","ms":0,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+perfil inativo: revoga a sessão, registra tentativa e devolve 401 sem token ... [0m[31mFAILED[0m [0m[38;5;245m(362µs)[0m
+perfil inativo: corpo e status IDÊNTICOS à senha errada (sem oráculo) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"c0ab4bc5","ms":0,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+{"level":"error","fn":"auth-login","rid":"f0e3a3e5","ms":0,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+perfil inativo: corpo e status IDÊNTICOS à senha errada (sem oráculo) ... [0m[32mok[0m [0m[38;5;245m(254µs)[0m
+perfil ausente (sem linha): revoga a sessão e devolve o mesmo 401 ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"ca893aa8","ms":0,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+perfil ausente (sem linha): revoga a sessão e devolve o mesmo 401 ... [0m[31mFAILED[0m [0m[38;5;245m(304µs)[0m
+is_active nulo conta como inativo (não entra) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"9540d656","ms":0,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+is_active nulo conta como inativo (não entra) ... [0m[31mFAILED[0m [0m[38;5;245m(324µs)[0m
+erro na consulta do perfil: revoga a sessão e responde 500 (fail-closed) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"584f1835","ms":0,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+erro na consulta do perfil: revoga a sessão e responde 500 (fail-closed) ... [0m[31mFAILED[0m [0m[38;5;245m(317µs)[0m
+perfil ativo (is_active true) entra: 200 com sessão e sem revogação ...
+[0m[38;5;245m------- output -------[0m
+{"level":"error","fn":"auth-login","rid":"d5b854f2","ms":0,"msg":"consume_login_gate failed"}
+{"level":"error","source":"edge","status":500,"msg":"Internal error"}
+[0m[38;5;245m----- output end -----[0m
+perfil ativo (is_active true) entra: 200 com sessão e sem revogação ... [0m[31mFAILED[0m [0m[38;5;245m(324µs)[0m
+
+[0m[1m[37m[41m ERRORS [0m
+
+negação por IP (403) responde ANTES de body/credenciais/efeitos [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:167:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[37m    [[39m
+[37m      "resolve_network_policy",[39m
+[31m[1m-     "log_login_block",[22m[39m
+[37m    ][39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m188[0m:[0m[33m3[0m
+
+negação por país (403) não chama autenticação nem grava tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:192:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[37m    [[39m
+[37m      "resolve_network_policy",[39m
+[31m[1m-     "log_login_block",[22m[39m
+[37m    ][39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m211[0m:[0m[33m3[0m
+
+caminho permitido autentica e devolve a sessão (200) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:269:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   200[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m281[0m:[0m[33m3[0m
+
+conta travada responde 423 sem chamar signInWithPassword [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:348:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   423[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m357[0m:[0m[33m3[0m
+
+rate limit excedido responde 429 sem chamar signInWithPassword [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:369:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   429[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m378[0m:[0m[33m3[0m
+
+corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 400 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:384:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   400[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m390[0m:[0m[33m3[0m
+
+e-mail inválido chama o gate com p_email=null e responde 400 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:400:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   400[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m409[0m:[0m[33m3[0m
+
+senha inválida chama o gate com p_email=null e responde 400 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:415:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   400[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m424[0m:[0m[33m3[0m
+
+corpo inválido com IP no teto responde 429 (precedência preservada) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:430:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   429[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m436[0m:[0m[33m3[0m
+
+falha no signIn registra tentativa e devolve 401 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:458:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   401[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m470[0m:[0m[33m3[0m
+
+GoTrue indisponível (503) responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:485:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   503[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m494[0m:[0m[33m3[0m
+
+rate limit do GoTrue (429) responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:501:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   503[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m510[0m:[0m[33m3[0m
+
+AuthRetryableFetchError responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:516:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   503[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m528[0m:[0m[33m3[0m
+
+falha de transporte que REJEITA a promise responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:534:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   503[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m543[0m:[0m[33m3[0m
+
+limiter persistente indisponível: login por e-mail falha FECHADO (503) sem autenticar [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:549:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[37m    [[39m
+[37m      "resolve_network_policy",[39m
+[31m[1m-     "consume_login_gate",[22m[39m
+[37m    ][39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m572[0m:[0m[33m3[0m
+
+resposta sem sessão e sem erro responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:576:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   503[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m585[0m:[0m[33m3[0m
+
+verify: senha correta devolve {ok:true} SEM tokens e revoga a sessão temporária [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:618:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   200[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m624[0m:[0m[33m3[0m
+
+verify: senha errada tem recusa idêntica ao login (401) e não cria sessão [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:644:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   401[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m656[0m:[0m[33m3[0m
+
+verify: conta inativa/recusada pelo GoTrue (4xx) recusa como o login (401) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:663:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   401[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m672[0m:[0m[33m3[0m
+
+verify: conta bloqueada responde 423 sem tocar no GoTrue nem na sessão [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:677:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   423[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m683[0m:[0m[33m3[0m
+
+verify: rede negada responde 403 antes de qualquer efeito [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:689:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[37m    [[39m
+[37m      "resolve_network_policy",[39m
+[31m[1m-     "log_login_block",[22m[39m
+[37m    ][39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m700[0m:[0m[33m3[0m
+
+verify: falha ao revogar a sessão temporária responde 503 (falha fechada) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:705:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   503[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m711[0m:[0m[33m3[0m
+
+login com `mode:'login'` explícito devolve tokens e NÃO revoga sessão [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:733:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   200[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m741[0m:[0m[33m3[0m
+
+perfil inativo: revoga a sessão, registra tentativa e devolve 401 sem token [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:762:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   401[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m772[0m:[0m[33m3[0m
+
+perfil ausente (sem linha): revoga a sessão e devolve o mesmo 401 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:814:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   401[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m823[0m:[0m[33m3[0m
+
+is_active nulo conta como inativo (não entra) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:831:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   401[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m839[0m:[0m[33m3[0m
+
+erro na consulta do perfil: revoga a sessão e responde 500 (fail-closed) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:844:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   false[22m[39m
+[32m[1m+   true[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m858[0m:[0m[33m3[0m
+
+perfil ativo (is_active true) entra: 200 com sessão e sem revogação [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:863:6[0m
+[0m[1m[31merror[0m: AssertionError: Values are not equal.
+
+
+    [90m[1m[Diff][22m[39m [31m[1mActual[22m[39m / [32m[1mExpected[22m[39m
+
+
+[31m[1m-   500[22m[39m
+[32m[1m+   200[22m[39m
+
+  throw new AssertionError(message);
+[0m[31m        ^[0m
+    at [0m[1m[3massertEquals[0m ([0m[36mhttps://deno.land/std@0.224.0/assert/assert_equals.ts[0m:[0m[33m52[0m:[0m[33m9[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/[0m[0m[36msupabase/functions/auth-login/index.test.ts[0m:[0m[33m878[0m:[0m[33m3[0m
+
+[0m[1m[37m[41m FAILURES [0m
+
+negação por IP (403) responde ANTES de body/credenciais/efeitos [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:167:6[0m
+negação por país (403) não chama autenticação nem grava tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:192:6[0m
+caminho permitido autentica e devolve a sessão (200) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:269:6[0m
+conta travada responde 423 sem chamar signInWithPassword [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:348:6[0m
+rate limit excedido responde 429 sem chamar signInWithPassword [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:369:6[0m
+corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 400 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:384:6[0m
+e-mail inválido chama o gate com p_email=null e responde 400 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:400:6[0m
+senha inválida chama o gate com p_email=null e responde 400 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:415:6[0m
+corpo inválido com IP no teto responde 429 (precedência preservada) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:430:6[0m
+falha no signIn registra tentativa e devolve 401 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:458:6[0m
+GoTrue indisponível (503) responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:485:6[0m
+rate limit do GoTrue (429) responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:501:6[0m
+AuthRetryableFetchError responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:516:6[0m
+falha de transporte que REJEITA a promise responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:534:6[0m
+limiter persistente indisponível: login por e-mail falha FECHADO (503) sem autenticar [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:549:6[0m
+resposta sem sessão e sem erro responde 503 e NÃO registra tentativa [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:576:6[0m
+verify: senha correta devolve {ok:true} SEM tokens e revoga a sessão temporária [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:618:6[0m
+verify: senha errada tem recusa idêntica ao login (401) e não cria sessão [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:644:6[0m
+verify: conta inativa/recusada pelo GoTrue (4xx) recusa como o login (401) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:663:6[0m
+verify: conta bloqueada responde 423 sem tocar no GoTrue nem na sessão [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:677:6[0m
+verify: rede negada responde 403 antes de qualquer efeito [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:689:6[0m
+verify: falha ao revogar a sessão temporária responde 503 (falha fechada) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:705:6[0m
+login com `mode:'login'` explícito devolve tokens e NÃO revoga sessão [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:733:6[0m
+perfil inativo: revoga a sessão, registra tentativa e devolve 401 sem token [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:762:6[0m
+perfil ausente (sem linha): revoga a sessão e devolve o mesmo 401 [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:814:6[0m
+is_active nulo conta como inativo (não entra) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:831:6[0m
+erro na consulta do perfil: revoga a sessão e responde 500 (fail-closed) [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:844:6[0m
+perfil ativo (is_active true) entra: 200 com sessão e sem revogação [0m[38;5;245m=> ./supabase/functions/auth-login/index.test.ts:863:6[0m
+
+[0m[31mFAILED[0m | 8 passed | 28 failed [0m[38;5;245m(25ms)[0m
+
+[0m[1m[31merror[0m: Test failed

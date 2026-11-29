@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=fusao-sl2-auth-b02
+ID=2610171414c6ea
+BRANCH=v2/fusao-sl2-auth-b02-2610171414c6ea
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:14:57-03:00
+KANBAN=t_10b9b03e
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171414c6ea
+PRONTO_SHA=0fa50e91392d0f1e75950521a14e7e263a7e8c2c

@@ -1,0 +1,439 @@
+[0m[32mCheck[0m supabase/functions/approve-password-reset/index.test.ts
+[0m[32mCheck[0m supabase/functions/auth-login/index.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/validation.degraded.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/validation.logger.test.ts
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'ctx'.
+    recordRateLimitDenialFor(key, maxRequests, ctx);
+[0m[31m                                               ~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/_shared/validation.ts[0m:[0m[33m366[0m:[0m[33m48[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'ctx'.
+    const client = ctx.consumeRpc ?? await getServiceClient();
+[0m[31m                   ~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/_shared/validation.ts[0m:[0m[33m370[0m:[0m[33m20[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'rateLimitLogWriter' does not exist on type 'RequireAuthOptions'.
+      recordDenial: opts.rateLimitLogWriter ?? recordRateLimitDenial,
+[0m[31m                         ~~~~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/_shared/validation.ts[0m:[0m[33m540[0m:[0m[33m26[0m
+
+[0m[1mTS2459 [0m[ERROR]: Module '"file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/_shared/validation.ts"' declares 'isAllowedOrigin' locally, but it is not exported.
+  isAllowedOrigin,
+[0m[31m  ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/approve-password-reset/index.ts[0m:[0m[33m8[0m:[0m[33m3[0m
+
+    'isAllowedOrigin' is declared here.
+    import { isAllowedOrigin, FALLBACK_ORIGIN } from './cors-origins.ts';
+    [0m[36m         ~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/_shared/validation.ts[0m:[0m[33m29[0m:[0m[33m10[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "br" }, "{invalid"), {
+[0m[31m                                                                                                   ^[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m149[0m:[0m[33m100[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "ru" }, JSON.stringify({ email: "a@b.com", password: "x" })), {
+[0m[31m                                                                                                                                            ^[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m171[0m:[0m[33m141[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "x" })), {
+[0m[31m                                                                                                                      ^[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m193[0m:[0m[33m119[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+  const rl = fakeRateLimit();
+[0m[31m             ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m209[0m:[0m[33m14[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(get(), { admin, anon });
+[0m[31m                                       ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m235[0m:[0m[33m40[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m251[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m290[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m313[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m327[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m348[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, "{invalid"), { admin, anon });
+[0m[31m                                                                             ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m361[0m:[0m[33m78[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m379[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m394[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, "{invalid"), { admin, anon });
+[0m[31m                                                                             ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m407[0m:[0m[33m78[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m421[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m440[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m464[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m480[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m498[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m513[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m555[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ message?: string | undefined; } | null' is not assignable to parameter of type '{ data: { is_active: boolean | null; } | null; error: unknown; } | undefined'.
+  Type 'null' is not assignable to type '{ data: { is_active: boolean | null; } | null; error: unknown; } | undefined'.
+    signOutError,
+[0m[31m    ~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m586[0m:[0m[33m5[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
+[0m[31m                                                                               ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m594[0m:[0m[33m80[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'signOuts' does not exist on type '{ calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<{ data: unknown; error: unknown; }>; from(table: string): { ...; }; }'.
+  assertEquals(admin.signOuts, [{ jwt: "tok", scope: "local" }]);
+[0m[31m                     ~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m606[0m:[0m[33m22[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody("a@b.com", "wrong")), {
+[0m[31m                                                                                                 ^[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m622[0m:[0m[33m98[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'signOuts' does not exist on type '{ calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<{ data: unknown; error: unknown; }>; from(table: string): { ...; }; }'.
+  assertEquals(admin.signOuts.length, 0);
+[0m[31m                     ~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m631[0m:[0m[33m22[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
+[0m[31m                                                                               ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m641[0m:[0m[33m80[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'signOuts' does not exist on type '{ calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<{ data: unknown; error: unknown; }>; from(table: string): { ...; }; }'.
+  assertEquals(admin.signOuts.length, 0);
+[0m[31m                     ~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m645[0m:[0m[33m22[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
+[0m[31m                                                                               ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m652[0m:[0m[33m80[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'signOuts' does not exist on type '{ calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<{ data: unknown; error: unknown; }>; from(table: string): { ...; }; }'.
+  assertEquals(admin.signOuts.length, 0);
+[0m[31m                     ~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m657[0m:[0m[33m22[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "br" }, verifyBody()), {
+[0m[31m                                                                                                     ^[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m664[0m:[0m[33m102[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'signOuts' does not exist on type '{ calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<{ data: unknown; error: unknown; }>; from(table: string): { ...; }; }'.
+  assertEquals(admin.signOuts.length, 0);
+[0m[31m                     ~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m672[0m:[0m[33m22[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
+[0m[31m                                                                               ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m679[0m:[0m[33m80[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'signOuts' does not exist on type '{ calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<{ data: unknown; error: unknown; }>; from(table: string): { ...; }; }'.
+  assertEquals(admin.signOuts, [{ jwt: "tok", scope: "local" }]);
+[0m[31m                     ~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m684[0m:[0m[33m22[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: { calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<...>; from(table: string): { ...; }; }; anon: { ...; }; }' but required in type 'AuthLoginDeps'.
+    { admin, anon },
+[0m[31m    ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m693[0m:[0m[33m5[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'signOuts' does not exist on type '{ calls: { fn: string; args: Record<string, unknown>; }[]; fromCalls: { table: string; columns: string; column: string; value: string; }[]; rpc(fn: string, args: Record<string, unknown>): Promise<{ data: unknown; error: unknown; }>; from(table: string): { ...; }; }'.
+  assertEquals(admin.signOuts.length, 0);
+[0m[31m                     ~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m700[0m:[0m[33m22[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+  const rl = fakeRateLimit();
+[0m[31m             ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m735[0m:[0m[33m14[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+    { admin: inactive, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
+[0m[31m                                                           ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m765[0m:[0m[33m60[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+      enforceRateLimit: fakeRateLimit().enforceRateLimit,
+[0m[31m                        ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m775[0m:[0m[33m25[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+[0m[31m                                     ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m790[0m:[0m[33m38[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
+[0m[31m                                                 ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m806[0m:[0m[33m50[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
+[0m[31m                                                 ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m822[0m:[0m[33m50[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'fakeRateLimit'.
+    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
+[0m[31m                                                 ~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.test.ts[0m:[0m[33m845[0m:[0m[33m50[0m
+
+[0m[1mTS2552 [0m[ERROR]: Cannot find name 'LoginAdminClient'. Did you mean 'LoginAnonClient'?
+  admin: LoginAdminClient;
+[0m[31m         ~~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m99[0m:[0m[33m10[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'EMAIL_LIMIT_WINDOW_MS'.
+    const emailRl = await deps.enforceRateLimit(`auth-login-email:${email}`, EMAIL_LIMIT_MAX, EMAIL_LIMIT_WINDOW_MS);
+[0m[31m                                                                                              ~~~~~~~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m281[0m:[0m[33m95[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'unavailable' does not exist on type '{ allowed: boolean; }'.
+    if (emailRl.unavailable) {
+[0m[31m                ~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m287[0m:[0m[33m17[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ admin: SupabaseClient<any, "public", "public", any, any>; anon: SupabaseClient<any, "public", "public", any, any>; }' is not assignable to parameter of type 'AuthLoginDeps'.
+  Property 'enforceRateLimit' is missing in type '{ admin: SupabaseClient<any, "public", "public", any, any>; anon: SupabaseClient<any, "public", "public", any, any>; }' but required in type 'AuthLoginDeps'.
+    return handleLogin(req, { admin, anon });
+[0m[31m                            ~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m418[0m:[0m[33m29[0m
+
+    'enforceRateLimit' is declared here.
+      enforceRateLimit: (
+    [0m[36m  ~~~~~~~~~~~~~~~~[0m
+        at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fusao-sl2-auth-b02-2610171414c6ea/supabase/functions/auth-login/index.ts[0m:[0m[33m101[0m:[0m[33m3[0m
+
+Found 51 errors.
+
+[0m[1m[31merror[0m: Type checking failed.
+
+  [33minfo:[39m The program failed type-checking, but it still might work correctly.
+  [36mhint:[39m Re-run with [4m--no-check[24m to skip type-checking.

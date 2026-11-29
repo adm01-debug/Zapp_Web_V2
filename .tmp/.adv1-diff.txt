@@ -1,0 +1,2834 @@
+diff --git a/supabase/functions/_shared/__tests__/evolution-control-authz.test.ts b/supabase/functions/_shared/__tests__/evolution-control-authz.test.ts
+index 823391cece..2db582e5ca 100644
+--- a/supabase/functions/_shared/__tests__/evolution-control-authz.test.ts
++++ b/supabase/functions/_shared/__tests__/evolution-control-authz.test.ts
+@@ -50,7 +50,7 @@ Deno.test("classifyEvolutionAction - ação desconhecida cai em control (deny by
+ Deno.test("classifyEvolutionAction - envios diretos e mutações de conversa são send", () => {
+   for (const action of [
+     "send-text", "send-media", "send-audio", "send-template", "send-ptv",
+-    "send-reaction", "send-status", "send-chat-presence", "offer-call",
++    "send-reaction", "send-chat-presence", "offer-call",
+     "mark-read", "mark-unread", "archive-chat",
+   ]) {
+     assertEquals(classifyEvolutionAction(action), "send", `${action} deve ser send`);
+@@ -59,17 +59,49 @@ Deno.test("classifyEvolutionAction - envios diretos e mutações de conversa sã
+   assert(SEND_ACTIONS.has("offer-call"));
+ });
+ 
+-Deno.test("classifyEvolutionAction - leituras seguem liberadas a autenticados", () => {
++Deno.test("R2EXT-STATUS: send-status é controle (não tem contato-alvo para gate por visibilidade)", () => {
++  // O status vai para toda a base da conexão: não há contato-alvo. Enquanto
++  // estava em `send`, o envio de não-admin era negado por falta de alvo (efeito
++  // colateral) — como control, a exigência de admin/supervisor é explícita.
++  assertEquals(classifyEvolutionAction("send-status"), "control");
++  assert(CONTROL_ACTIONS.has("send-status"));
++  assert(!SEND_ACTIONS.has("send-status"));
++});
++
++Deno.test("classifyEvolutionAction - leituras não sensíveis seguem liberadas a autenticados", () => {
+   for (const action of [
+-    "status", "get-settings", "get-webhook", "find-chats", "list-instances",
+-    "fetch-profile", "instance-info", "list-groups", "invite-info",
+-    "check-numbers", "get-catalog", "find-templates", "typebot-sessions",
++    "status", "list-instances", "instance-info",
++    "check-numbers",
++    "list-groups", "group-info", "group-participants", "group-invite-code", "invite-info",
+   ]) {
+     assertEquals(classifyEvolutionAction(action), "read", `${action} deve ser read`);
+     assert(READ_ACTIONS.has(action), `${action} deve estar em READ_ACTIONS`);
+   }
+ });
+ 
++Deno.test("R2EXT-AGENDA: leitura instance-wide e configuração do provedor exigem control", () => {
++  // find-chats/find-contacts/find-messages devolvem a instância inteira (sem
++  // alvo de conversa para gate por visibilidade) e as demais expõem configuração
++  // ou credencial do provedor: todas restritas a admin/supervisor.
++  const movedToControl = [
++    "find-chats", "find-contacts", "find-messages", "find-status-messages",
++    "get-media-base64",
++    "get-settings", "get-webhook",
++    "fetch-profile", "fetch-profile-picture", "fetch-business-profile",
++    "find-labels", "find-templates",
++    "get-chatwoot", "get-typebot", "typebot-sessions",
++    "get-openai", "get-dify", "get-flowise", "get-evolution-bot",
++    "get-rabbitmq", "get-sqs", "get-proxy", "get-evoai", "get-n8n",
++    "get-kafka", "get-nats", "get-pusher",
++    "get-catalog", "get-collections",
++  ];
++  for (const action of movedToControl) {
++    assertEquals(classifyEvolutionAction(action), "control", `${action} deve ser control`);
++    assert(CONTROL_ACTIONS.has(action), `${action} deve estar em CONTROL_ACTIONS`);
++    assert(!READ_ACTIONS.has(action), `${action} não pode continuar em READ_ACTIONS`);
++  }
++});
++
+ Deno.test("decideControlAuthz - admin/supervisor conserva a operação", () => {
+   const d = decideControlAuthz(true);
+   assert(d.allowed, "admin/supervisor deve passar");
+diff --git a/supabase/functions/_shared/cors-origins.ts b/supabase/functions/_shared/cors-origins.ts
+new file mode 100644
+index 0000000000..f281163b45
+--- /dev/null
++++ b/supabase/functions/_shared/cors-origins.ts
+@@ -0,0 +1,36 @@
++/**
++ * Política de origem do CORS das edge functions — fonte única.
++ *
++ * Sem imports e sem APIs de runtime (Deno/Node): é importável por `validation.ts`,
++ * por `schemas.ts` (que não pode importar `validation.ts` para continuar carregável
++ * em Node nos testes de contrato) e pelos próprios testes.
++ */
++
++// W61: origens exatas canonicas de producao. Atualizadas em sincronia com
++// scripts/edge-deploy/allowed-origins.json. URLs de deployment/preview do projeto
++// (zappwebv2-<hash|branch>-juca1.vercel.app) continuam em ORIGIN_PATTERNS; o alias
++// padrao do projeto (zappwebv2-juca1.vercel.app) nao entra de proposito.
++export const EXACT_ALLOWED_ORIGINS = new Set([
++  'https://zapp-web-v2.vercel.app',
++  'https://zappweb.app.br',
++]);
++
++/** Origem devolvida quando a do pedido não é aceita (ou não existe). */
++export const FALLBACK_ORIGIN = 'https://zapp-web-v2.vercel.app';
++
++export const ORIGIN_PATTERNS = [
++  /^https:\/\/zappwebv2-[a-z0-9-]+-juca1\.vercel\.app$/,
++  /^http:\/\/localhost(?::\d{1,5})?$/,
++  /^http:\/\/127\.0\.0\.1(?::\d{1,5})?$/,
++];
++
++export function isAllowedOrigin(origin: string): boolean {
++  return EXACT_ALLOWED_ORIGINS.has(origin) ||
++    ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
++}
++
++/** Valor de `Access-Control-Allow-Origin` para o pedido: a própria origem se aceita, senão o fallback. */
++export function allowedOriginFor(req?: Request): string {
++  const origin = req?.headers.get('origin') || '';
++  return isAllowedOrigin(origin) ? origin : FALLBACK_ORIGIN;
++}
+diff --git a/supabase/functions/_shared/evolution-control-authz.ts b/supabase/functions/_shared/evolution-control-authz.ts
+index 91c31a6a70..9ce9d645ea 100644
+--- a/supabase/functions/_shared/evolution-control-authz.ts
++++ b/supabase/functions/_shared/evolution-control-authz.ts
+@@ -18,9 +18,12 @@
+  *     ações de conversa que não entregam conteúdo mas mutam o estado remoto de
+  *     um chat (mark-read/unread, archive-chat, send-reaction): o escopo é o
+  *     contato da conversa, resolvido por `number` ou pelo JID do alvo.
+- *   - `read`    → qualquer usuário autenticado (comportamento atual preservado;
+- *     a leitura sensível de diagnóstico é tratada separadamente em
+- *     `webhook-diagnostic`). Somente as ações listadas em READ_ACTIONS.
++ *   - `read`    → qualquer usuário autenticado, mas SÓ o que não expõe dado
++ *     fora da visibilidade do agente nem configuração/credencial do provedor:
++ *     estado da instância (`status`/`instance-info`/`list-instances`, com o
++ *     corpo limpo de token/apikey/hash — R2EXT-AGENDA), verificação de número,
++ *     leitura de grupos. A leitura sensível de diagnóstico é tratada
++ *     separadamente em `webhook-diagnostic`. Somente o que está em READ_ACTIONS.
+  *   - Qualquer ação fora dos três conjuntos cai em `control` — ação nova no
+  *     handler nasce fechada e só abre quando classificada explicitamente
+  *     aqui (o teste de exaustividade em __tests__/evolution-control-authz.test.ts
+@@ -91,6 +94,31 @@ export const CONTROL_ACTIONS: ReadonlySet<string> = new Set([
+   'set-evoai', 'delete-evoai',
+   'set-n8n', 'delete-n8n',
+   'set-kafka', 'set-nats', 'set-pusher',
++  // R2EXT-AGENDA: leituras de dado instance-wide (fora da visibilidade do
++  // agente) e de configuração/credencial do provedor passam a exigir
++  // admin/supervisor. Diferente de `send`, não há alvo de conversa único para
++  // resolver visibilidade (find-chats/find-contacts/find-messages devolvem a
++  // instância inteira — ADR R1EXT-F3) e nenhuma tela da V2 as chama.
++  'find-chats', 'find-contacts', 'find-messages', 'find-status-messages',
++  'get-media-base64',
++  // configuração da instância/conexão
++  'get-settings', 'get-webhook',
++  // perfil da conta/conexão (config) e de número arbitrário (fora da carteira)
++  'fetch-profile', 'fetch-profile-picture', 'fetch-business-profile',
++  // etiquetas/templates e integrações do provedor (config/credenciais)
++  'find-labels', 'find-templates',
++  'get-chatwoot', 'get-typebot', 'typebot-sessions',
++  'get-openai', 'get-dify', 'get-flowise', 'get-evolution-bot',
++  'get-rabbitmq', 'get-sqs', 'get-proxy', 'get-evoai', 'get-n8n',
++  'get-kafka', 'get-nats', 'get-pusher',
++  // catálogo de loja (configuração comercial)
++  'get-catalog', 'get-collections',
++  // R2EXT-STATUS: publicar Status/Story (send-status) NÃO tem contato-alvo — o
++  // status vai para toda a base da conexão. Enquanto estava em `send`, a
++  // ausência de alvo fazia o gate negar não-admin por acidente, mas a ação
++  // seguia com o corpo inteiro (campos livres como allContacts) e sem trilha.
++  // Como control, exige admin/supervisor de forma explícita.
++  'send-status',
+ ]);
+ 
+ /**
+@@ -114,7 +142,6 @@ export const SEND_ACTIONS: ReadonlySet<string> = new Set([
+   'send-buttons',
+   'send-template',
+   'send-ptv',
+-  'send-status',
+   'send-reaction',
+   'offer-call',
+   'send-chat-presence',
+@@ -127,58 +154,27 @@ export const SEND_ACTIONS: ReadonlySet<string> = new Set([
+ 
+ /**
+  * Leituras: GETs e consultas (POST de find/check) que não alteram estado no
+- * provedor. Continuam liberadas para qualquer usuário autenticado — inclusive
+- * `status` (sonda o estado da instância na GO e espelha em
++ * provedor E não entregam dado fora da visibilidade do agente nem configuração
++ * do provedor. Continuam liberadas para qualquer usuário autenticado —
++ * inclusive `status` (sonda o estado da instância na GO e espelha em
+  * whatsapp_connections; o valor gravado vem da resposta do provedor, não do
+- * chamador) e `list-instances` (única ação realmente global do handler).
++ * chamador) e `list-instances` (única ação realmente global do handler). O
++ * corpo de `instance-info`/`list-instances` é higienizado de token/apikey/hash
++ * antes de sair (R2EXT-AGENDA).
+  */
+ export const READ_ACTIONS: ReadonlySet<string> = new Set([
+-  // instância
++  // instância (triagem/higienizadas no handler)
+   'list-instances',
+   'status',
+   'instance-info',
+-  // settings / webhook
+-  'get-settings',
+-  'get-webhook',
+-  // chat / mensagens (consultas)
+-  'find-chats',
+-  'find-messages',
+-  'find-status-messages',
+-  'find-contacts',
++  // consultas ao provedor sem alvo de conversa e sem configuração
+   'check-numbers',
+-  'get-media-base64',
+-  // grupos (leitura)
++  // grupos (leitura) — consumidas pelas telas de grupo
+   'list-groups',
+   'group-info',
+   'group-participants',
+   'group-invite-code',
+   'invite-info',
+-  // perfil
+-  'fetch-profile',
+-  'fetch-profile-picture',
+-  'fetch-business-profile',
+-  // labels / templates
+-  'find-labels',
+-  'find-templates',
+-  // integrações (leitura)
+-  'get-chatwoot',
+-  'get-typebot',
+-  'typebot-sessions',
+-  'get-openai',
+-  'get-dify',
+-  'get-flowise',
+-  'get-evolution-bot',
+-  'get-rabbitmq',
+-  'get-sqs',
+-  'get-proxy',
+-  'get-evoai',
+-  'get-n8n',
+-  'get-kafka',
+-  'get-nats',
+-  'get-pusher',
+-  // catálogo de loja (consultas)
+-  'get-catalog',
+-  'get-collections',
+ ]);
+ 
+ /**
+@@ -220,3 +216,92 @@ export function decideSendAuthz(opts: {
+     message: 'Sem permissão para enviar para este contato/conexão.',
+   };
+ }
++
++/**
++ * R2EXT-STATUS: allowlist do corpo de `send-status`.
++ *
++ * O corpo ia inteiro para `/message/sendStatus/<instância>`. Como a ação não
++ * tem contato-alvo, o chamador podia empurrar campos livres (ex.: `allContacts`,
++ * `statusJidList` com números de fora da empresa) direto para o provedor. Aqui
++ * só sobrevivem os campos que o produto usa, com limite de tamanho, e a lista
++ * de destinatários é reduzida aos contatos conhecidos da conexão.
++ */
++export const STATUS_ALLOWED_FIELDS = ['type', 'content', 'media', 'backgroundColor'] as const;
++
++/** Limite de caracteres do texto do status (mesmo teto das demais mensagens de texto). */
++export const STATUS_CONTENT_MAX_LENGTH = 1024;
++
++export interface StatusPayloadSanitizeResult {
++  /** Corpo já filtrado, pronto para o provedor. */
++  payload: Record<string, unknown>;
++  /** Campos do chamador descartados por não estarem na allowlist. */
++  droppedFields: string[];
++  /** Quantidade de JIDs de `statusJidList` descartados por não serem da empresa. */
++  droppedJids: number;
++  /**
++   * `statusJidList` veio preenchido mas NENHUM JID sobreviveu: publicar assim
++   * cairia no broadcast para toda a base (fail-open) — o chamador deve negar.
++   */
++  emptyTargetList: boolean;
++}
++
++/** Normaliza JID/telefone para dígitos (mesma regra do handler). */
++const normalizeStatusDigits = (value: unknown): string => {
++  const raw = String(value ?? '');
++  return (raw.includes('@') ? raw.split('@')[0] : raw).replace(/\D/g, '');
++};
++
++/**
++ * Filtra o corpo de `send-status` pela allowlist e restringe `statusJidList`
++ * aos contatos da empresa (`allowedJids`, já em dígitos).
++ */
++export function sanitizeStatusPayload(
++  body: Record<string, unknown>,
++  allowedJids: ReadonlySet<string>,
++): StatusPayloadSanitizeResult {
++  const allowed = new Set<string>(STATUS_ALLOWED_FIELDS);
++  const payload: Record<string, unknown> = {};
++  const droppedFields: string[] = [];
++
++  for (const [key, value] of Object.entries(body)) {
++    // Metadados do contrato E45: não fazem parte do corpo do provedor.
++    if (key === 'action' || key === 'instance' || key === 'instanceName') continue;
++    if (key === 'statusJidList') continue; // tratado abaixo
++    if (!allowed.has(key)) {
++      droppedFields.push(key);
++      continue;
++    }
++    if (key === 'content') {
++      if (typeof value !== 'string') {
++        droppedFields.push(key);
++        continue;
++      }
++      payload.content = value.slice(0, STATUS_CONTENT_MAX_LENGTH);
++      continue;
++    }
++    if (typeof value === 'string') {
++      payload[key] = value;
++      continue;
++    }
++    droppedFields.push(key);
++  }
++
++  let droppedJids = 0;
++  let emptyTargetList = false;
++  const rawList = body.statusJidList;
++  if (Array.isArray(rawList)) {
++    const kept: string[] = [];
++    for (const entry of rawList) {
++      const jid = String(entry ?? '').trim();
++      const digits = normalizeStatusDigits(jid);
++      if (jid && digits && allowedJids.has(digits)) kept.push(jid);
++      else droppedJids += 1;
++    }
++    if (kept.length > 0) payload.statusJidList = kept;
++    else if (rawList.length > 0) emptyTargetList = true;
++  } else if (rawList !== undefined) {
++    droppedFields.push('statusJidList');
++  }
++
++  return { payload, droppedFields, droppedJids, emptyTargetList };
++}
+diff --git a/supabase/functions/_shared/gmail-helpers.ts b/supabase/functions/_shared/gmail-helpers.ts
+index 39b8ff4843..eeb8894db0 100644
+--- a/supabase/functions/_shared/gmail-helpers.ts
++++ b/supabase/functions/_shared/gmail-helpers.ts
+@@ -31,6 +31,27 @@ interface GmailLabelList { labels?: Array<{ id: string; name: string; type: stri
+ interface GmailTokens { access_token: string; refresh_token: string }
+ interface GmailAccountForToken { id: string; token_expires_at: string }
+ 
++// ── Refresh do token do Gmail: UMA cópia em todo o projeto ────────────────
++// Todo caminho que renova o access_token passa por aqui: `ensureValidToken`
++// (gmail-cron-sync, gmail-sync, gmail-send, gmail-webhook) e o seam
++// `deps.google.refreshToken` do gmail-oauth. Antes existiam 4 POSTs duplicados
++// em oauth2.googleapis.com/token, e os dois edges com cópia própria engoliam o
++// corpo da recusa ("Failed to refresh token"), então o token revogado virava
++// erro genérico em vez de 'reauth_required'. O corpo do erro (invalid_grant /
++// unauthorized_client) é preservado na mensagem — é o que isGmailReauthError
++// usa — e nunca carrega token.
++export interface GmailRefreshedTokens { access_token: string; refresh_token?: string; expires_in: number }
++
++export async function requestGmailTokenRefresh(refreshToken: string, clientId: string, clientSecret: string): Promise<GmailRefreshedTokens> {
++  const response = await fetch("https://oauth2.googleapis.com/token", {
++    method: "POST",
++    headers: { "Content-Type": "application/x-www-form-urlencoded" },
++    body: new URLSearchParams({ refresh_token: refreshToken, client_id: clientId, client_secret: clientSecret, grant_type: "refresh_token" }),
++  });
++  if (!response.ok) throw new Error(`Gmail token refresh rejected (${response.status}): ${await response.text()}`);
++  return await response.json() as GmailRefreshedTokens;
++}
++
+ export function getHeader(headers: Array<{ name: string; value: string }>, name: string): string {
+   return headers.find(header => header.name.toLowerCase() === name.toLowerCase())?.value || "";
+ }
+@@ -105,12 +126,7 @@ export async function ensureValidToken(supabase: SupabaseClient, account: GmailA
+   const storedTokens = await getTokens(supabase, account.id);
+   if (Date.now() < new Date(account.token_expires_at).getTime() - 5 * 60 * 1000) return storedTokens.access_token;
+   log.info("Refreshing Gmail token");
+-  const response = await fetch("https://oauth2.googleapis.com/token", {
+-    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+-    body: new URLSearchParams({ refresh_token: storedTokens.refresh_token, client_id: requireEnv("GOOGLE_CLIENT_ID"), client_secret: requireEnv("GOOGLE_CLIENT_SECRET"), grant_type: "refresh_token" }),
+-  });
+-  if (!response.ok) throw new Error("Failed to refresh token");
+-  const tokens = await response.json() as { access_token: string; refresh_token?: string; expires_in: number };
++  const tokens = await requestGmailTokenRefresh(storedTokens.refresh_token, requireEnv("GOOGLE_CLIENT_ID"), requireEnv("GOOGLE_CLIENT_SECRET"));
+   const newExpiresAt = new Date(Date.now() + tokens.expires_in * 1000).toISOString();
+   await storeTokens(supabase, account.id, tokens.access_token, tokens.refresh_token || null);
+   const { error } = await supabase.from("gmail_accounts").update({ token_expires_at: newExpiresAt }).eq("id", account.id);
+@@ -317,7 +333,54 @@ export async function runGmailFullSync(supabase: SupabaseClient, accountId: stri
+   const { error } = await supabase.from("gmail_accounts").update({
+     sync_status: "synced", history_id: profile.historyId,
+     last_sync_at: new Date().toISOString(), last_error: null,
++    // sincronizar de novo zera a espera crescente das falhas transitórias
++    error_count: 0, next_attempt_at: null,
+   }).eq("id", accountId);
+   if (error) throw new Error("Failed to persist Gmail sync cursor");
+   return result;
+ }
++
++// ── Classificação da falha de conta (R2/Gmail reauth) ──────────────────────
++// O refresh recusado pelo Google (`invalid_grant`, `unauthorized_client`) ou o
++// token revogado/expirado exigem RECONECTAR a conta — não é falha transitória.
++// Essas contas passam a `sync_status = 'reauth_required'` (estado explícito que
++// o front lê para dizer "reconecte"), e as demais falhas ficam em `error` com a
++// contagem de tentativas. Qualquer sincronização bem-sucedida volta a gravar
++// `synced` e limpa `last_error`.
++export type GmailAccountFailure = "reauth_required" | "error";
++
++export const GMAIL_REAUTH_MESSAGE = "Sessão do Gmail expirada — reconecte a conta";
++
++const GMAIL_REAUTH_MARKERS = ["invalid_grant", "unauthorized_client", "expired or revoked", "revoked"];
++
++export function isGmailReauthError(error: unknown): boolean {
++  const message = (error instanceof Error ? error.message : String(error ?? "")).toLowerCase();
++  return GMAIL_REAUTH_MARKERS.some(marker => message.includes(marker));
++}
++
++// `last_error` é exibido na interface: nunca leva token nem endereço/e-mail completo.
++export function sanitizeGmailErrorMessage(raw: string): string {
++  return String(raw ?? "")
++    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
++    .replace(/\b(ya29\.[A-Za-z0-9._-]+|1\/\/[A-Za-z0-9._-]+)\b/g, "[token]")
++    .slice(0, 200);
++}
++
++export async function recordGmailAccountFailure(
++  supabase: SupabaseClient,
++  accountId: string,
++  error: unknown,
++  attempts: number,
++): Promise<GmailAccountFailure> {
++  const status: GmailAccountFailure = isGmailReauthError(error) ? "reauth_required" : "error";
++  const detail = sanitizeGmailErrorMessage(error instanceof Error ? error.message : String(error ?? ""));
++  const base = status === "reauth_required"
++    ? GMAIL_REAUTH_MESSAGE
++    : `${Math.max(1, attempts)} tentativa(s) de sincronização falharam`;
++  const lastError = detail && !base.includes(detail) ? `${base}: ${detail}` : base;
++  const { error: updateError } = await supabase.from("gmail_accounts")
++    .update({ sync_status: status, last_error: lastError })
++    .eq("id", accountId);
++  if (updateError) throw new Error("Failed to record Gmail account failure state");
++  return status;
++}
+diff --git a/supabase/functions/_shared/schemas.ts b/supabase/functions/_shared/schemas.ts
+index da099b1208..2d64685f35 100644
+--- a/supabase/functions/_shared/schemas.ts
++++ b/supabase/functions/_shared/schemas.ts
+@@ -6,6 +6,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
+ // E45: a lista de ações válidas do `evolution-api` NÃO é reescrita aqui — vem
+ // dos conjuntos que o próprio handler usa para autorizar (fonte única).
+ import { CONTROL_ACTIONS, READ_ACTIONS, SEND_ACTIONS } from "./evolution-control-authz.ts";
++import { allowedOriginFor } from "./cors-origins.ts";
+ 
+ export { z };
+ 
+@@ -625,7 +626,7 @@ export function parseBody<T>(schema: z.ZodSchema<T>, data: unknown):
+  */
+ export function validationErrorResponse(
+   source: { issues?: FieldError[]; error?: string } | z.ZodError | FieldError[],
+-  _req?: Request,
++  req?: Request,
+   contractVersion: 1 | 2 = 1,
+ ): Response {
+   let fields: FieldError[];
+@@ -642,7 +643,7 @@ export function validationErrorResponse(
+     status: 422,
+     headers: {
+       'Content-Type': 'application/json',
+-      'Access-Control-Allow-Origin': 'https://zapp-web-v2.vercel.app',
++      'Access-Control-Allow-Origin': allowedOriginFor(req),
+       'x-contract-version': String(contractVersion),
+       'Cache-Control': 'no-store',
+       Vary: 'Origin',
+@@ -744,25 +745,91 @@ export const EVOLUTION_API_ACTIONS: readonly string[] = [
+ // `''`, caía na checagem do E17 e seguia o mesmo caminho — `null` continua
+ // equivalente a "ausente". O que passa a ser recusado é o TIPO errado
+ // (`{instanceName: 5}` virava `"5"` e mirava uma instância inexistente).
++// E17/B2 (12/10/2026): o NOME da instância vira path/query da URL que vai ao
++// provedor (`/instance/delete/${instance}`, `?instanceName=${instance}`). Sem um
++// conjunto de caracteres, um nome com `/`, `?`, `#` ou espaço reescrevia a rota
++// (path traversal / injeção de query). O app só gera `[a-z0-9_]` (front
++// generateInstanceName) e as conexões legadas são alfanuméricas; o conjunto
++// aceita também `-` e maiúsculas para não quebrar nomes já gravados. Recusa
++// (422) em vez de escapar-e-seguir: nome fora do conjunto é payload inválido.
++export const INSTANCE_NAME_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
++
+ export const EvolutionApiRequestSchema = z.object({
+   action: z.enum(EVOLUTION_API_ACTIONS as [string, ...string[]], {
+     errorMap: () => ({ message: 'Ação desconhecida: não é uma ação suportada pelo evolution-api.' }),
+   }).nullish(),
+   instanceName: z.string().max(200).nullish(),
+   instance: z.string().max(200).nullish(),
+-}).passthrough();
++}).passthrough().superRefine((value, ctx) => {
++  const raw = (value as { instanceName?: unknown; instance?: unknown });
++  const candidate = raw.instanceName ?? raw.instance;
++  if (typeof candidate !== 'string' || candidate.length === 0) return;
++  if (INSTANCE_NAME_PATTERN.test(candidate)) return;
++  ctx.addIssue({
++    code: z.ZodIssueCode.custom,
++    path: [raw.instanceName != null ? 'instanceName' : 'instance'],
++    message: 'Nome de instância inválido — use apenas letras, números, "-" e "_" (até 128 caracteres).',
++  });
++});
+ 
+ /**
+  * Ações globais — as ÚNICAS que não operam sobre uma instância (E17).
+  * `list-instances` lista todas as instâncias da GO; `bootstrap-instance-token`
+- * migra o token legado para o Vault. Todas as demais exigem o alvo.
++ * migra o token legado para o Vault; `reconcile-instances` compara o provedor
++ * com whatsapp_connections (só leitura, só nomes). Todas as demais exigem o alvo.
+  */
+ export const EVOLUTION_API_INSTANCE_FREE_ACTIONS: readonly string[] = [
+   'list-instances',
+   'bootstrap-instance-token',
++  'reconcile-instances',
+ ];
+ 
+ /** `instance` (instanceName) é obrigatória para a ação? */
+ export function evolutionApiRequiresInstance(action: string): boolean {
+   return !EVOLUTION_API_INSTANCE_FREE_ACTIONS.includes(action);
+ }
++
++// ─── Telefone brasileiro (create-connection) ─────────────────
++// Mesma regra do V3 (src/lib/phoneUtils.ts): 67 DDDs válidos + nono dígito do
++// celular antigo (DDD + 8 dígitos iniciando em 6-9). A saída é E.164 só-dígitos
++// COM o DDI 55 — o formato canônico do resto do Edge
++// (`_shared/messaging/phone.ts`). Recusa (nunca trunca/corrige em silêncio)
++// qualquer coisa fora disso: é o que impede gravar `phone_number` inválido e só
++// descobrir no pareamento.
++export const VALID_BR_DDDS: ReadonlySet<string> = new Set([
++  '11', '12', '13', '14', '15', '16', '17', '18', '19',
++  '21', '22', '24', '27', '28',
++  '31', '32', '33', '34', '35', '37', '38',
++  '41', '42', '43', '44', '45', '46',
++  '47', '48', '49',
++  '51', '53', '54', '55',
++  '61', '62', '63', '64', '65', '66', '67', '68', '69',
++  '71', '73', '74', '75', '77', '79',
++  '81', '82', '83', '84', '85', '86', '87', '88', '89',
++  '91', '92', '93', '94', '95', '96', '97', '98', '99',
++]);
++
++export type BrazilianPhoneResult =
++  | { ok: true; value: string }
++  | { ok: false; message: string };
++
++/** Normaliza/valida um telefone brasileiro para E.164 só-dígitos (DDI 55). */
++export function normalizeBrazilianPhone(raw: unknown): BrazilianPhoneResult {
++  const digits = String(raw ?? '').replace(/\D/g, '');
++  if (!digits) return { ok: false, message: 'Telefone é obrigatório.' };
++  let national = digits;
++  if (national.startsWith('55') && (national.length === 12 || national.length === 13)) {
++    national = national.slice(2);
++  }
++  if (national.length !== 10 && national.length !== 11) {
++    return { ok: false, message: 'Telefone inválido: informe DDD + número (10 ou 11 dígitos).' };
++  }
++  const ddd = national.slice(0, 2);
++  if (!VALID_BR_DDDS.has(ddd)) {
++    return { ok: false, message: `Telefone inválido: DDD ${ddd} não existe.` };
++  }
++  if (national.length === 10 && '6789'.includes(national[2])) {
++    national = `${national.slice(0, 2)}9${national.slice(2)}`;
++  }
++  return { ok: true, value: `55${national}` };
++}
+diff --git a/supabase/functions/_shared/sts-upload.ts b/supabase/functions/_shared/sts-upload.ts
+new file mode 100644
+index 0000000000..7867c11b3a
+--- /dev/null
++++ b/supabase/functions/_shared/sts-upload.ts
+@@ -0,0 +1,109 @@
++/**
++ * Validação COMPARTILHADA do upload de áudio das conversões pagas do ElevenLabs
++ * (`elevenlabs-sts` e `voice-changer`).
++ *
++ * Achado 24 do mapa de paridade (G3): o `voice-changer` lia o corpo inteiro
++ * (`req.formData()`) antes de qualquer recusa, não conferia o conteúdo — um blob
++ * que só DIZIA ser áudio ia ao provedor pago — e usava um teto menor que o da Edge
++ * irmã. Aqui a regra fica em UM lugar só; as duas funções recusam ANTES de gastar
++ * o provedor.
++ *
++ * A recusa acontece em duas fronteiras:
++ *  1. no `content-length` (`announcedAudioTooLarge`), ANTES de `req.formData()` —
++ *     o corpo abusivo nunca é materializado na memória;
++ *  2. no `size` real do `File` e na ASSINATURA do container (magic bytes) — o
++ *     `File.type` vem do cliente e pode mentir, então o tipo é provado nos bytes.
++ */
++
++/** Teto do `elevenlabs-sts` (mesmo número do caminho de STT, `ai-transcribe-audio`). */
++export const MAX_STS_AUDIO_BYTES = 25 * 1024 * 1024;
++
++/**
++ * Teto do `voice-changer`: 10 MiB — o MESMO número que a função já aplicava antes
++ * desta mudança. Decisão registrada (G3): endurecer não é afrouxar; o teto que já
++ * valia fica, só troca o `File.size` tardio pela checagem de `content-length`
++ * antes de ler o corpo e pela assinatura dos bytes.
++ */
++export const MAX_VOICE_CHANGER_AUDIO_BYTES = 10 * 1024 * 1024;
++
++/** Containers que o app envia (gravador webm/opus, wav, m4a, mp3) e o provedor aceita. */
++export type StsAudioFormat = "mp3" | "wav" | "ogg" | "webm" | "m4a";
++
++/** Bytes lidos para identificar o container (ID3 + cabeçalho de frame mp3 já bastam). */
++export const STS_SNIFF_BYTES = 16;
++
++function startsWith(bytes: Uint8Array, ascii: string): boolean {
++  if (bytes.length < ascii.length) return false;
++  for (let i = 0; i < ascii.length; i++) {
++    if (bytes[i] !== ascii.charCodeAt(i)) return false;
++  }
++  return true;
++}
++
++/**
++ * Identifica o container pelos BYTES reais. Devolve `null` quando não é nenhum
++ * áudio reconhecido — o chamador recusa em vez de mandar payload que o provedor
++ * recusaria (ou, pior, tratar como áudio).
++ */
++export function sniffStsAudioFormat(bytes: Uint8Array): StsAudioFormat | null {
++  if (bytes.length >= 12 && startsWith(bytes, "RIFF") && startsWith(bytes.subarray(8), "WAVE")) {
++    return "wav";
++  }
++  if (startsWith(bytes, "OggS")) return "ogg";
++  // EBML (webm/mkv): 0x1A 0x45 0xDF 0xA3
++  if (bytes.length >= 4 && bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) {
++    return "webm";
++  }
++  // ISO-BMFF (mp4/m4a): "ftyp" no offset 4.
++  if (bytes.length >= 8 && startsWith(bytes.subarray(4), "ftyp")) return "m4a";
++  if (startsWith(bytes, "ID3")) return "mp3";
++  // Frame MPEG sem tag ID3: sincronismo de 11 bits (0xFF + top 3 bits em 1).
++  if (bytes.length >= 2 && bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0) return "mp3";
++  return null;
++}
++
++/** Recusa tipada do upload (status + mensagem), ou `null` quando pode seguir. */
++export interface StsUploadRejection {
++  status: number;
++  error: string;
++}
++
++/** Lê só os primeiros bytes do arquivo — o suficiente para o container. */
++async function readHead(file: File): Promise<Uint8Array> {
++  const head = await file.slice(0, STS_SNIFF_BYTES).arrayBuffer();
++  return new Uint8Array(head);
++}
++
++/**
++ * Confere tamanho real e conteúdo ANTES de gastar o provedor. O `File.type`
++ * declarado NÃO é fonte de verdade: a prova do tipo é a assinatura dos bytes.
++ * O `maxBytes` é explícito por chamador — cada rota mantém o seu teto.
++ */
++export async function validateStsUpload(
++  file: File,
++  maxBytes: number = MAX_STS_AUDIO_BYTES,
++): Promise<StsUploadRejection | null> {
++  if (file.size === 0) {
++    return { status: 400, error: "Arquivo de áudio vazio" };
++  }
++  if (file.size > maxBytes) {
++    return {
++      status: 413,
++      error: `Arquivo de áudio grande demais (máximo ${maxBytes} bytes)`,
++    };
++  }
++  if (!sniffStsAudioFormat(await readHead(file))) {
++    return { status: 415, error: "Conteúdo não é um áudio reconhecido" };
++  }
++  return null;
++}
++
++/**
++ * `true` quando o `content-length` anunciado já estoura o teto — barrado ANTES de
++ * `req.formData()`, para o corpo abusivo nunca ser lido para a memória. O
++ * cabeçalho pode mentir para BAIXO; o `size` real fecha isso em `validateStsUpload`.
++ */
++export function announcedAudioTooLarge(req: Request, maxBytes: number): boolean {
++  const announced = Number(req.headers.get("content-length") ?? "");
++  return Number.isFinite(announced) && announced > maxBytes;
++}
+diff --git a/supabase/functions/_shared/validation.ts b/supabase/functions/_shared/validation.ts
+index 6a1d3f7e89..5b906c939d 100644
+--- a/supabase/functions/_shared/validation.ts
++++ b/supabase/functions/_shared/validation.ts
+@@ -26,6 +26,11 @@ import {
+   scheduleRateLimitDenial,
+   type RateLimitLogWriter,
+ } from './rate-limit-log.ts';
++import { isAllowedOrigin, FALLBACK_ORIGIN } from './cors-origins.ts';
++
++// Reexport para os consumidores historicos (ex.: approve-password-reset), que
++// importam `isAllowedOrigin` de `validation.ts`.
++export { isAllowedOrigin, FALLBACK_ORIGIN };
+ 
+ // ─── Structured Logger ─────────────────────────────────────────
+ 
+@@ -105,30 +110,6 @@ export class Logger {
+   }
+ }
+ 
+-// Endereco canonico de producao no CORS (ver docs/runbooks/deploy.md). So ele
+-// entra na lista exata: os hosts que ja serviram o app fora do fluxo
+-// GitHub -> Vercel entregavam build velho. URLs de deployment/preview deste
+-// projeto (zappwebv2-<hash|branch>-juca1.vercel.app) continuam em
+-// ORIGIN_PATTERNS; o alias padrao do projeto (zappwebv2-juca1.vercel.app)
+-// deixa de ser aceito de proposito, para existir UM endereco canonico.
+-const EXACT_ALLOWED_ORIGINS = new Set([
+-  'https://zapp-web-v2.vercel.app',
+-]);
+-
+-const ORIGIN_PATTERNS = [
+-  /^https:\/\/zappwebv2-[a-z0-9-]+-juca1\.vercel\.app$/,
+-  /^http:\/\/localhost(?::\d{1,5})?$/,
+-  /^http:\/\/127\.0\.0\.1(?::\d{1,5})?$/,
+-];
+-
+-/** Origens do projeto (canônica + padrões de preview/local). Exportado para que
+- * edge functions que precisam montar um `redirectTo` do GoTrue usem a MESMA
+- * allow-list do CORS, em vez de repetí-la (open-redirect por origem do chamador). */
+-export function isAllowedOrigin(origin: string): boolean {
+-  return EXACT_ALLOWED_ORIGINS.has(origin) ||
+-    ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
+-}
+-
+ /** Security headers applied to all responses */
+ const SECURITY_HEADERS: Record<string, string> = {
+   'X-Content-Type-Options': 'nosniff',
+@@ -145,15 +126,15 @@ const SECURITY_HEADERS: Record<string, string> = {
+ /** Build CORS + security headers with origin validation */
+ export function getCorsHeaders(req?: Request): Record<string, string> {
+   const origin = req?.headers.get('origin') || '';
+-  const allowedOrigin = isAllowedOrigin(origin) ? origin : 'https://zapp-web-v2.vercel.app';
++  const allowedOrigin = isAllowedOrigin(origin) ? origin : FALLBACK_ORIGIN;
+   const requestId = req?.headers.get('x-request-id') || crypto.randomUUID();
+   return {
+     ...SECURITY_HEADERS,
+     'Access-Control-Allow-Origin': allowedOrigin,
+     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+     'Access-Control-Allow-Headers':
+-      'authorization, x-client-info, apikey, content-type, x-app-name, x-app-version, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-hub-signature-256, x-signature, x-webhook-signature, x-evolution-signature, x-contract-version, x-request-id',
+-    'Access-Control-Expose-Headers': 'x-request-id, x-degraded',
++      'authorization, x-client-info, apikey, content-type, x-app-name, x-app-version, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-hub-signature-256, x-signature, x-webhook-signature, x-evolution-signature, x-contract-version, x-request-id, x-correlation-id, traceparent',
++    'Access-Control-Expose-Headers': 'x-request-id, x-correlation-id, x-degraded',
+     'Access-Control-Max-Age': '86400',
+     Vary: 'Origin',
+     'X-Request-ID': requestId,
+@@ -384,7 +365,7 @@ export async function enforceRateLimit(
+   maxRequests = 30,
+   windowMs = 60_000,
+   ctx: EnforceRateLimitContext = {},
+-): Promise<{ allowed: boolean; remaining: number; persistent: boolean }> {
++): Promise<{ allowed: boolean; remaining: number; persistent: boolean; unavailable?: boolean }> {
+   const local = checkRateLimit(key, maxRequests, windowMs);
+   if (!local.allowed) {
+     recordRateLimitDenialFor(key, maxRequests, ctx);
+@@ -399,9 +380,11 @@ export async function enforceRateLimit(
+     });
+     if (error) throw error;
+     const row = (Array.isArray(data) ? data[0] : data) as { allowed?: unknown; remaining?: unknown } | null;
+-    if (!row || typeof row.allowed !== "boolean") return { ...local, persistent: false };
+-    if (row.allowed === false) {
+-      recordRateLimitDenialFor(key, maxRequests, ctx);
++    if (!row || typeof row.allowed !== "boolean") {
++      // A RPC respondeu, mas sem o contrato esperado: o contador persistente não
++      // vale. Marca `unavailable` para quem precisa falhar FECHADO (auth-login),
++      // sem mudar o comportamento de quem aceita o fallback local.
++      return { ...local, persistent: false, unavailable: true };
+     }
+     return {
+       allowed: row.allowed,
+@@ -410,7 +393,7 @@ export async function enforceRateLimit(
+     };
+   } catch (err) {
+     console.warn("[rate-limit] limiter persistente indisponivel; usando contador local:", String(err));
+-    return { ...local, persistent: false };
++    return { ...local, persistent: false, unavailable: true };
+   }
+ }
+ 
+@@ -440,6 +423,37 @@ export type AuthUserResult = {
+   error: unknown;
+ };
+ 
++/** Resultado da leitura de `profiles.is_active` (estrutural; testável offline). */
++export type ProfileActiveResult = {
++  data: { is_active: boolean | null } | null;
++  error: unknown;
++};
++
++/** Leitura de `profiles.is_active` pelo `user_id` do usuário autenticado. */
++export type ProfileActiveLookup = (userId: string) => PromiseLike<ProfileActiveResult>;
++
++/**
++ * Default de produção: resolve `profiles.is_active` por `user_id` (igualdade
++ * EXATA em `profiles.user_id`, índice UNIQUE NOT NULL e o MESMO id de
++ * `auth.users`). Nunca por `profiles.email` (nullable, sem UNIQUE garantido) nem
++ * por `ilike` (curinga do PostgREST). O cast para o builder do supabase-js é
++ * local e intencional: expor o builder na assinatura estoura a instanciação de
++ * tipos (TS2589).
++ */
++export function profileActiveFrom(client: RateLimitRpcClient): ProfileActiveLookup {
++  const c = client as unknown as {
++    from(table: string): {
++      select(columns: string): {
++        eq(column: string, value: string): {
++          maybeSingle(): PromiseLike<ProfileActiveResult>;
++        };
++      };
++    };
++  };
++  return (userId: string) =>
++    c.from("profiles").select("is_active").eq("user_id", userId).maybeSingle();
++}
++
+ /**
+  * Dependências injetáveis de `requireAuth` (para teste offline). Em produção
+  * ficam ausentes e `requireAuth` usa o caminho real (esm.sh + env + service_role).
+@@ -456,6 +470,9 @@ export interface RequireAuthOptions {
+   /** Fallback de rate limit quando a RPC não tem regra p/ o endpoint (máximos atuais). */
+   defaultMaxRequests?: number;
+   defaultWindowSeconds?: number;
++  /** Leitura de `profiles.is_active` do usuário autenticado (R2-AUTH-004).
++   *  Injectable p/ teste; ausente em produção = client service_role real. */
++  getProfileActive?: ProfileActiveLookup;
+   /**
+    * Escritor de `rate_limit_logs` para as negações de política de rede (403).
+    * Padrão: `recordRateLimitDenial` (client service_role, best-effort).
+@@ -539,6 +556,32 @@ export async function requireAuth(
+   if (!decision.allowed) {
+     return networkPolicyDenialResponse(decision, req);
+   }
++
++  // 3. R2-AUTH-004 (item 6): perfil inativo/ausente NÃO opera. A checagem roda
++  //    DEPOIS da autenticação e da política de rede e ANTES de qualquer efeito
++  //    do handler; consumidores de requireAuth herdam a trava sem edição
++  //    individual. O perfil é resolvido por `profiles.user_id` (UNIQUE NOT NULL,
++  //    o MESMO id de auth.users) — igualdade exata, nunca por e-mail/ilike.
++  let profile: ProfileActiveResult;
++  try {
++    // Criação do client (import dinâmico + env) e execução do lookup sob o mesmo
++    // guarda-chuva: exceção/rejeição aqui vira negação fechada, nunca liberação.
++    const lookup = opts.getProfileActive ??
++      profileActiveFrom(await (opts.policyRpcFactory ?? getServiceClient)());
++    profile = await lookup(userId);
++  } catch {
++    // Fail-closed (indecidível): não dá para provar que o perfil está ativo.
++    return errorResponse("Service unavailable", 503, req);
++  }
++  if (profile.error) {
++    // Fail-closed: consulta que falhou não libera a operação.
++    return errorResponse("Service unavailable", 503, req);
++  }
++  // Ausente, inativo (`false`) ou `is_active` nulo: 403 neutro, o MESMO corpo da
++  // negação da política de rede — não revela existência nem estado do perfil.
++  if (!profile.data || profile.data.is_active !== true) {
++    return errorResponse("Access denied", 403, req);
++  }
+   return { userId };
+ }
+ 
+diff --git a/supabase/functions/ai-kb-ingest/index.test.ts b/supabase/functions/ai-kb-ingest/index.test.ts
+index 1c2bed81ef..6de611e116 100644
+--- a/supabase/functions/ai-kb-ingest/index.test.ts
++++ b/supabase/functions/ai-kb-ingest/index.test.ts
+@@ -232,6 +232,16 @@ function comAuthFalsa(userId: string | null): { restaurar: () => void; urls: str
+         }),
+       );
+     }
++    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
++    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
++    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
++      return Promise.resolve(
++        new Response(JSON.stringify({ is_active: true }), {
++          status: 200,
++          headers: { "content-type": "application/json" },
++        }),
++      );
++    }
+     throw new Error(`fetch real bloqueado no teste: ${url}`);
+   }) as typeof fetch;
+   return { restaurar: () => { globalThis.fetch = original; }, urls };
+diff --git a/supabase/functions/ai-proxy/index.test.ts b/supabase/functions/ai-proxy/index.test.ts
+index a29ef8d446..1546dc3ad0 100644
+--- a/supabase/functions/ai-proxy/index.test.ts
++++ b/supabase/functions/ai-proxy/index.test.ts
+@@ -47,6 +47,15 @@ function withFetch(routes: Route[]) {
+     } catch {
+       corpo = init?.body ?? null;
+     }
++    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
++    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
++    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
++      chamadas.push({ metodo, url, corpo: null });
++      return Promise.resolve(new Response(JSON.stringify({ is_active: true }), {
++        status: 200,
++        headers: { "content-type": "application/json" },
++      }));
++    }
+     if (!route) {
+       chamadas.push({ metodo, url: `SEM_STUB ${url}`, corpo });
+       return Promise.resolve(new Response("nao stubado", { status: 599 }));
+diff --git a/supabase/functions/ai-suggest-reply/index.test.ts b/supabase/functions/ai-suggest-reply/index.test.ts
+index 12f83b9122..13bb6add70 100644
+--- a/supabase/functions/ai-suggest-reply/index.test.ts
++++ b/supabase/functions/ai-suggest-reply/index.test.ts
+@@ -177,6 +177,7 @@ for (const [nome, conteudo] of SEM_JSON) {
+     );
+   });
+ }
++
+ /**
+  * Seleção de artigos via `search_knowledge_base` (sem fallback para publicados).
+  *
+@@ -434,3 +435,82 @@ Deno.test("sem mensagem do cliente o RPC nem é chamado", async () => {
+     banco.desligar();
+   }
+ });
++
++// ── Filtro de artigos da base de conhecimento ──────────────────
++
++/** Artigos que a busca retorna (simulando 3 de 12 publicados). */
++const ARTIGOS_BUSCA = [
++  { category: "Pedidos", title: "Como rastrear seu pedido", content: "Acompanhe pelo código de rastreio.", rank: 0.95 },
++  { category: "Devoluções", title: "Política de devolução", content: "Devolva em até 30 dias.", rank: 0.87 },
++  { category: "Pagamento", title: "Formas de pagamento aceitas", content: "Cartão, boleto e PIX.", rank: 0.82 },
++];
++
++/** Spy que registra chamadas e retorna ARTIGOS_BUSCA. */
++function spySearchKB(): {
++  fn: AiSuggestReplyDeps["searchKnowledgeBase"];
++  chamadas: Array<{ query: string; maxResults: number }>;
++} {
++  const chamadas: Array<{ query: string; maxResults: number }> = [];
++  const fn = (query: string, maxResults: number) => {
++    chamadas.push({ query, maxResults });
++    return Promise.resolve({ data: ARTIGOS_BUSCA });
++  };
++  return { fn, chamadas };
++}
++
++/** Spy que retorna nulo (sem resultado de busca). */
++function spySearchKBVazio(): {
++  fn: AiSuggestReplyDeps["searchKnowledgeBase"];
++  chamadas: Array<{ query: string; maxResults: number }>;
++} {
++  const chamadas: Array<{ query: string; maxResults: number }> = [];
++  const fn = (query: string, maxResults: number) => {
++    chamadas.push({ query, maxResults });
++    return Promise.resolve({ data: null });
++  };
++  return { fn, chamadas };
++}
++
++Deno.test("com 12 artigos publicados, só os devolvidos por search_knowledge_base para a última mensagem entram no prompt", async () => {
++  const { fn: searchKB, chamadas } = spySearchKB();
++  const { generate, seen } = fakeProvider(TRES_VALIDAS);
++  Deno.env.set("SUPABASE_URL", "http://localhost:9999");
++  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "fake-key");
++  try {
++    const res = await handleAiSuggestReply(
++      pedido(corpo({ requestId: REQUEST_ID })),
++      { ...SEM_DONO, generate, searchKnowledgeBase: searchKB },
++    );
++    assertEquals(res.status, 200);
++    assertEquals(chamadas.length, 1, "search_knowledge_base foi chamada uma vez");
++    assertEquals(chamadas[0].query, "Bom dia, cadê meu pedido?");
++    const systemPrompt = seen[0].system ?? "";
++    assert(systemPrompt.includes("Como rastrear seu pedido"), "artigo 1 no prompt");
++    assert(systemPrompt.includes("Política de devolução"), "artigo 2 no prompt");
++    assert(systemPrompt.includes("Formas de pagamento aceitas"), "artigo 3 no prompt");
++    assertEquals(systemPrompt.includes("não relevante"), false, "artigos não buscados não entram");
++  } finally {
++    Deno.env.delete("SUPABASE_URL");
++    Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
++  }
++});
++
++Deno.test("sem resultado de busca, nenhum artigo entra no prompt", async () => {
++  const { fn: searchKB, chamadas } = spySearchKBVazio();
++  const { generate, seen } = fakeProvider(TRES_VALIDAS);
++  Deno.env.set("SUPABASE_URL", "http://localhost:9999");
++  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "fake-key");
++  try {
++    const res = await handleAiSuggestReply(
++      pedido(corpo({ requestId: REQUEST_ID })),
++      { ...SEM_DONO, generate, searchKnowledgeBase: searchKB },
++    );
++    assertEquals(res.status, 200);
++    assertEquals(chamadas.length, 1, "search_knowledge_base foi chamada uma vez");
++    const systemPrompt = seen[0].system ?? "";
++    assertEquals(systemPrompt.includes("BASE DE CONHECIMENTO"), false, "nenhum artigo de KB no prompt");
++  } finally {
++    Deno.env.delete("SUPABASE_URL");
++    Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
++  }
++});
+diff --git a/supabase/functions/ai-suggest-reply/index.ts b/supabase/functions/ai-suggest-reply/index.ts
+index 829ace9634..ac4bb833a5 100644
+--- a/supabase/functions/ai-suggest-reply/index.ts
++++ b/supabase/functions/ai-suggest-reply/index.ts
+@@ -22,6 +22,8 @@ export interface AiSuggestReplyDeps {
+   ) => Promise<Response | null>;
+   /** Roteador de IA (default: `generateWithRouting`). */
+   generate?: (params: GenerateParams) => Promise<GenerateResult>;
++  /** Busca artigos na KB para a última mensagem do cliente (default: RPC `search_knowledge_base` real). */
++  searchKnowledgeBase?: (query: string, maxResults: number) => Promise<{ data: Array<{ category?: string; title: string; content: string; rank: number }> | null } | null>;
+ }
+ 
+ export async function handleAiSuggestReply(
+@@ -68,12 +70,18 @@ export async function handleAiSuggestReply(
+         : null;
+ 
+       if (lastClientMessage) {
+-        const { data: relevantArticles, error: kbError } = await supabase
+-          .rpc('search_knowledge_base', { search_query: lastClientMessage, max_results: 5 });
+-
+-        // Erro no RPC: o contexto fica vazio de forma explícita — sem fallback
+-        // para artigos publicados (removido neste cartão) e sem resto parcial.
+-        if (kbError) {
++        // Seam `deps.searchKnowledgeBase` existe só para o teste rodar o
++        // handler real offline; o default é o RPC real. Erro no RPC: o
++        // contexto fica vazio de forma explícita — sem fallback para artigos
++        // publicados e sem resto parcial.
++        const searchKB = deps.searchKnowledgeBase ??
++          ((q: string, max: number) =>
++            supabase.rpc('search_knowledge_base', { search_query: q, max_results: max }));
++        const searchResult = await searchKB(lastClientMessage, 5) as
++          | { data?: Array<{ category?: string; title: string; content: string; rank: number }> | null; error?: unknown }
++          | null;
++        const relevantArticles = searchResult?.data;
++        if (searchResult && "error" in searchResult && (searchResult as { error?: unknown }).error) {
+           knowledgeContext = '';
+         } else if (relevantArticles && relevantArticles.length > 0) {
+           knowledgeContext = `\n\nBASE DE CONHECIMENTO DA EMPRESA (use como referência para suas respostas):\n${
+@@ -126,7 +134,10 @@ export async function handleAiSuggestReply(
+       log.warn("Error fetching knowledge base", { error: e instanceof Error ? e.message : String(e) });
+     }
+ 
+-    log.info("Generating reply suggestions", { contactName, kbContext: knowledgeContext.length > 0 });
++    // LGPD (doc 07, mesmo achado do log de voz): o nome do contato é dado pessoal
++    // vindo do corpo do pedido e não pode ficar no log da Edge (retenção fora do
++    // nosso controle de purga). Registro só a PRESENÇA do nome, nunca o texto.
++    log.info("Generating reply suggestions", { hasContactName: !!contactName, kbContext: knowledgeContext.length > 0 });
+ 
+     const firstName = contactName ? contactName.split(' ')[0] : null;
+ 
+diff --git a/supabase/functions/approve-password-reset/index.test.ts b/supabase/functions/approve-password-reset/index.test.ts
+index 2465e8283b..80e94289b6 100644
+--- a/supabase/functions/approve-password-reset/index.test.ts
++++ b/supabase/functions/approve-password-reset/index.test.ts
+@@ -11,6 +11,7 @@ import {
+   type ApproveResetCallerClient,
+   type ApproveResetEmailClient,
+ } from "./index.ts";
++import { resetRateLimitServiceClient } from "../_shared/validation.ts";
+ 
+ function assert(condition: unknown, message: string): asserts condition {
+   if (!condition) throw new Error(message);
+@@ -44,9 +45,15 @@ function fakeCaller(opts: { isAdmin?: boolean; userId?: string | null } = {}) {
+ 
+ function fakeAdmin(
+   row: Record<string, unknown> | null,
+-  opts: { updateError?: { message: string }; auditError?: { message: string } } = {},
++  opts: {
++    updateError?: { message: string };
++    auditError?: { message: string };
++    /** Linhas devolvidas pelo UPDATE (o CAS: [] = nenhuma linha casou). */
++    updateRows?: Array<{ id: string }> | null;
++  } = {},
+ ) {
+   const calls: DbCall[] = [];
++  const filters: string[] = [];
+   const admin = {
+     from(table: string) {
+       let op = "";
+@@ -68,7 +75,10 @@ function fakeAdmin(
+           payload = p;
+           return builder;
+         },
+-        eq: () => builder,
++        eq: (col: string, val: unknown) => {
++          filters.push(`${table}.${col}=${String(val)}`);
++          return builder;
++        },
+         single: () => {
+           calls.push({ table, op: op || "select" });
+           return Promise.resolve({ data: row, error: row ? null : { message: "not found" } });
+@@ -79,7 +89,7 @@ function fakeAdmin(
+         ) => {
+           calls.push({ table, op, payload });
+           const result = op === "update"
+-            ? { data: null, error: opts.updateError ?? null }
++            ? { data: opts.updateRows === undefined ? [{ id: REQUEST_ID }] : opts.updateRows, error: opts.updateError ?? null }
+             : op === "insert"
+             ? { data: null, error: opts.auditError ?? null }
+             : { data: null, error: null };
+@@ -89,7 +99,7 @@ function fakeAdmin(
+       return builder;
+     },
+   } as unknown as ApproveResetAdminClient;
+-  return { admin, calls };
++  return { admin, calls, filters };
+ }
+ 
+ function fakeEmail(opts: { error?: { message: string } | null } = {}) {
+@@ -112,7 +122,7 @@ const env = (name: string) => {
+   throw new Error(`env inesperado: ${name}`);
+ };
+ 
+-const baseDeps = { env, checkRateLimit: () => ({ allowed: true }) };
++const baseDeps = { env, enforceRateLimit: async () => ({ allowed: true }) };
+ 
+ function makeRequest(body: unknown, headers: Record<string, string> = {}): Request {
+   return new Request("https://stub.supabase.co/functions/v1/approve-password-reset", {
+@@ -335,12 +345,87 @@ Deno.test("rate limit responde 429 antes de qualquer efeito", async () => {
+ 
+   const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
+     env,
+-    checkRateLimit: () => ({ allowed: false }),
++    enforceRateLimit: async () => ({ allowed: false }),
+     caller,
+     admin,
+     emailClient: email.client,
+   });
+ 
+   assert(res.status === 429, `veio ${res.status}`);
++  assert(res.headers.get("Retry-After") !== null, "o 429 deve trazer Retry-After");
+   assert(email.calls.length === 0 && calls.length === 0, "rate limit não pode ter efeito");
+ });
++
++Deno.test("rate limit por USUARIO pos-auth: limite persistente por conta -> 429", async () => {
++  const { caller } = fakeCaller();
++  const { admin, calls } = fakeAdmin(pendingRow());
++  const email = fakeEmail();
++  const keys: string[] = [];
++
++  const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
++    env,
++    enforceRateLimit: async (key) => {
++      keys.push(key);
++      return { allowed: !key.includes(":user:") };
++    },
++    caller,
++    admin,
++    emailClient: email.client,
++  });
++
++  assert(res.status === 429, `veio ${res.status}`);
++  assert(
++    keys.length === 2 && keys[0] === "approve-reset:unknown" && keys[1] === `approve-reset:user:${CALLER_ID}`,
++    `chaves inesperadas: ${JSON.stringify(keys)}`,
++  );
++  assert(email.calls.length === 0 && calls.length === 0, "limite por usuário não pode ter efeito");
++});
++
++Deno.test("aprovação concorrente: UPDATE afeta 0 linhas -> 409 e nada auditado", async () => {
++  // O CAS (WHERE id=... AND status='pending') não casa porque outro pedido
++  // concorrente já aprovou. Sem a guarda de linhas afetadas, este handler
++  // reescreveria reviewed_by de quem venceu e auditaria "approved" de novo.
++  const { caller } = fakeCaller();
++  const { admin, calls, filters } = fakeAdmin(pendingRow(), { updateRows: [] });
++  const email = fakeEmail();
++
++  const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
++    ...baseDeps,
++    caller,
++    admin,
++    emailClient: email.client,
++  });
++
++  assert(res.status === 409, `esperado 409, veio ${res.status}`);
++  assert(
++    filters.includes("password_reset_requests.status=pending"),
++    `o UPDATE deve filtrar status='pending': ${JSON.stringify(filters)}`,
++  );
++  assert(
++    !calls.some((c) => c.table === "audit_logs" && c.op === "insert"),
++    `perdedor do corrida não pode auditar 'approved': ${JSON.stringify(calls)}`,
++  );
++});
++
++Deno.test("rejeição concorrente: UPDATE afeta 0 linhas -> 409 e nada auditado", async () => {
++  const { caller } = fakeCaller();
++  const { admin, calls, filters } = fakeAdmin(pendingRow(), { updateRows: [] });
++  const email = fakeEmail();
++
++  const res = await handleApprovePasswordResetRequest(makeRequest(REJECT_BODY), {
++    ...baseDeps,
++    caller,
++    admin,
++    emailClient: email.client,
++  });
++
++  assert(res.status === 409, `esperado 409, veio ${res.status}`);
++  assert(
++    filters.includes("password_reset_requests.status=pending"),
++    `o UPDATE deve filtrar status='pending': ${JSON.stringify(filters)}`,
++  );
++  assert(
++    !calls.some((c) => c.table === "audit_logs" && c.op === "insert"),
++    `nada pode ser auditado quando o CAS não casa: ${JSON.stringify(calls)}`,
++  );
++});
+diff --git a/supabase/functions/approve-password-reset/index.ts b/supabase/functions/approve-password-reset/index.ts
+index 20c7ff619e..44f5c1e725 100644
+--- a/supabase/functions/approve-password-reset/index.ts
++++ b/supabase/functions/approve-password-reset/index.ts
+@@ -7,7 +7,7 @@ import {
+   requireEnv,
+   isAllowedOrigin,
+   Logger,
+-  checkRateLimit,
++  enforceRateLimit,
+   getClientIP,
+ } from "../_shared/validation.ts";
+ import { ApprovePasswordResetSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
+@@ -43,7 +43,8 @@ export interface ApproveResetEmailClient {
+ 
+ export interface ApproveResetDeps {
+   env?: (name: string) => string;
+-  checkRateLimit?: (key: string, maxRequests: number, windowMs: number) => { allowed: boolean };
++  // Rate limit persistente (edge_rate_limits) em vez do contador em memoria.
++  enforceRateLimit?: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>;
+   caller?: ApproveResetCallerClient;
+   admin?: ApproveResetAdminClient;
+   emailClient?: ApproveResetEmailClient;
+@@ -75,6 +76,16 @@ async function recordAudit(
+   return error ?? null;
+ }
+ 
++/**
++ * 429 com `Retry-After` (segundos da janela que o contador usa). Sem o header o
++ * cliente/proxy nao sabe quando tentar de novo e o contrato do endpoint quebra.
++ */
++function rateLimitResponse(req: Request, windowSeconds = 60) {
++  const res = errorResponse("Rate limit exceeded", 429, req);
++  res.headers.set("Retry-After", String(windowSeconds));
++  return res;
++}
++
+ export async function handleApprovePasswordResetRequest(
+   req: Request,
+   deps: ApproveResetDeps = {},
+@@ -84,11 +95,12 @@ export async function handleApprovePasswordResetRequest(
+ 
+   const log = new Logger("approve-password-reset");
+   const env = deps.env ?? requireEnv;
+-  const rateLimit = deps.checkRateLimit ?? checkRateLimit;
++  const rateLimit = deps.enforceRateLimit ?? enforceRateLimit;
+ 
++  // Pre-auth: protege a funcao de quem ainda nao se autenticou (chave por IP).
+   const ip = getClientIP(req);
+-  const rl = rateLimit(`approve-reset:${ip}`, 10, 60_000);
+-  if (!rl.allowed) return errorResponse("Rate limit exceeded", 429, req);
++  const rl = await rateLimit(`approve-reset:${ip}`, 10, 60_000);
++  if (!rl.allowed) return rateLimitResponse(req);
+ 
+   try {
+     const authHeader = req.headers.get("Authorization");
+@@ -111,6 +123,11 @@ export async function handleApprovePasswordResetRequest(
+       return errorResponse("Unauthorized", 401, req);
+     }
+ 
++    // Pos-auth: chave por USUARIO. Sem isso, um admin comprometido que troca de IP
++    // passa so pelo contador por IP — e o contador em memoria zerava a cada isolate.
++    const userRl = await rateLimit(`approve-reset:user:${caller.id}`, 10, 60_000);
++    if (!userRl.allowed) return rateLimitResponse(req);
++
+     // Só ADMIN aprova. O fluxo redefine a senha da conta alvo (eleva privilégio);
+     // supervisor NÃO pode fazer isso por esta via — era `is_admin_or_supervisor`.
+     const { data: isAdmin, error: roleError } = await supabaseUser.rpc("is_admin", { _user_id: caller.id });
+@@ -155,7 +172,10 @@ export async function handleApprovePasswordResetRequest(
+     const now = new Date().toISOString();
+ 
+     if (action === "reject") {
+-      const { error: updateError } = await supabaseAdmin
++      // CAS: so troca quem ainda esta 'pending'. Se outro pedido (aprovacao
++      // concorrente) ja decidiu, nenhuma linha e afetada e respondemos 409 —
++      // antes, o UPDATE cego sobrescrevia a decisao do outro admin.
++      const { data: rejectedRows, error: updateError } = await supabaseAdmin
+         .from("password_reset_requests")
+         .update({
+           status: "rejected",
+@@ -164,12 +184,18 @@ export async function handleApprovePasswordResetRequest(
+           rejection_reason: rejectionReason || "Solicitação rejeitada pelo administrador",
+           updated_at: now,
+         })
+-        .eq("id", requestId);
++        .eq("id", requestId)
++        .eq("status", "pending")
++        .select("id");
+ 
+       if (updateError) {
+         log.error("Reject update failed", { error: updateError.message });
+         return internalErrorResponse(updateError, req);
+       }
++      if (!Array.isArray(rejectedRows) || rejectedRows.length === 0) {
++        log.warn("Request changed state before reject", { requestId });
++        return errorResponse("Request already processed", 409, req);
++      }
+ 
+       const auditError = await recordAudit(supabaseAdmin, {
+         userId: caller.id,
+@@ -206,7 +232,10 @@ export async function handleApprovePasswordResetRequest(
+       // diria "aprovado / e-mail enviado" sem nada ter sido entregue.
+       log.error("Reset email send failed", { requestId, error: sendError?.message });
+     } else {
+-      const { error: updateError } = await supabaseAdmin
++      // CAS: marca 'approved' so em quem ainda esta 'pending' e confere as linhas
++      // afetadas. Duas aprovacoes simultaneas: a que perde recebe 409 e nao
++      // reescreve reviewed_by de quem venceu.
++      const { data: approvedRows, error: updateError } = await supabaseAdmin
+         .from("password_reset_requests")
+         .update({
+           status: "approved",
+@@ -214,12 +243,18 @@ export async function handleApprovePasswordResetRequest(
+           reviewed_at: now,
+           updated_at: now,
+         })
+-        .eq("id", requestId);
++        .eq("id", requestId)
++        .eq("status", "pending")
++        .select("id");
+ 
+       if (updateError) {
+         log.error("Approve update failed", { error: updateError.message });
+         return internalErrorResponse(updateError, req);
+       }
++      if (!Array.isArray(approvedRows) || approvedRows.length === 0) {
++        log.warn("Request changed state before approve", { requestId });
++        return errorResponse("Request already processed", 409, req);
++      }
+     }
+ 
+     const auditError = await recordAudit(supabaseAdmin, {
+diff --git a/supabase/functions/auth-login/index.test.ts b/supabase/functions/auth-login/index.test.ts
+index e25e889a09..d1b8f9594d 100644
+--- a/supabase/functions/auth-login/index.test.ts
++++ b/supabase/functions/auth-login/index.test.ts
+@@ -18,7 +18,11 @@
+ //   * erro da RPC responde 500 genérico, sem detalhe interno;
+ //   * indisponibilidade do GoTrue responde 503 sem registrar tentativa;
+ //   * o caminho permitido autentica e devolve a sessão;
+-//   * o limite configurável de `auth-login` prevalece sobre os hardcoded.
++//   * o limite configurável de `auth-login` prevalece sobre os hardcoded;
++//   * a negação NÃO chama signInWithPassword nem record_failed_login;
++//   * se o contador PERSISTENTE do limite por e-mail estiver indisponível, o
++//     login falha FECHADO (503) sem autenticar — a guarda por conta não pode
++//     cair para o contador em memória, que zera a cada isolate.
+ //
+ // Run with:
+ //   deno test --config scripts/ci/deno.json supabase/functions/auth-login/index.test.ts
+@@ -49,16 +53,66 @@ function get(): Request {
+ }
+ 
+ /** Fake do client service_role: registra cada RPC e devolve o resultado scriptado. */
+-function fakeAdmin(policy: { data: unknown; error: unknown }, extra: Record<string, { data: unknown; error: unknown }> = {}) {
++function fakeAdmin(
++  policy: { data: unknown; error: unknown },
++  extra: Record<string, { data: unknown; error: unknown }> = {},
++  profiles: { data: { is_active: boolean | null } | null; error: unknown } = { data: { is_active: true }, error: null },
++  signOutError: { message?: string } | null = null,
++) {
+   const calls: Array<{ fn: string; args: Record<string, unknown> }> = [];
++  const fromCalls: Array<{ table: string; columns: string; column: string; value: string }> = [];
++  // Revogação de sessão (modo `verify`): registra o par (jwt, escopo).
++  const signOuts: Array<{ jwt: string; scope: string }> = [];
+   return {
+     calls,
++    fromCalls,
++    signOuts,
++    auth: {
++      admin: {
++        signOut(jwt: string, scope: "global" | "local" | "others" = "local") {
++          signOuts.push({ jwt, scope });
++          return Promise.resolve({ error: signOutError });
++        },
++      },
++    },
+     rpc(fn: string, args: Record<string, unknown>) {
+       calls.push({ fn, args });
+       if (fn === "resolve_network_policy") return Promise.resolve(policy);
+       if (fn in extra) return Promise.resolve(extra[fn]);
+       return Promise.resolve({ data: null, error: { message: `unexpected rpc ${fn}` } });
+     },
++    // Seam de leitura do perfil: registra o caminho exato (tabela/coluna/valor)
++    // para provar que o lookup é por `profiles.user_id`, não por e-mail/ilike.
++    from(table: string) {
++      let columns = "";
++      let column = "";
++      let value = "";
++      const filter = {
++        eq(col: string, v: string) {
++          column = col;
++          value = v;
++          return {
++            maybeSingle() {
++              fromCalls.push({ table, columns, column, value });
++              return Promise.resolve(profiles);
++            },
++          };
++        },
++      };
++      return { select: (c: string) => { columns = c; return filter; } };
++    },
++  };
++}
++
++/** Fake do contador de rate limit: registra (chave, maximo, janela) e devolve o scriptado. */
++function fakeRateLimit(allowed = true, unavailable = false) {
++  const calls: Array<{ key: string; max: number; windowMs: number }> = [];
++  return {
++    calls,
++    enforceRateLimit(key: string, max: number, windowMs: number) {
++      calls.push({ key, max, windowMs });
++      return Promise.resolve({ allowed, ...(unavailable ? { unavailable: true } : {}) });
++    },
+   };
+ }
+ 
+@@ -119,14 +173,17 @@ Deno.test("negação por IP (403) responde ANTES de body/credenciais/efeitos", a
+   const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "br" }, "{invalid"), {
+     admin,
+     anon,
++    enforceRateLimit: fakeRateLimit().enforceRateLimit,
+   });
+ 
+   assertEquals(res.status, 403);
+   const body = await res.json();
+   assertEquals(body.error, "Access denied"); // genérico: não revela IP/país/regra
+ 
+-  // Só a RPC de política foi chamada — nada de gate, consultar usuário ou gravar tentativa.
+-  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
++  // Só as RPCs de política e de registro do bloqueio foram chamadas — nada de
++  // consultar usuário, gravar tentativa de senha ou consumir rate limit.
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy", "log_login_block"]);
++
+   assertEquals(anon.calls.length, 0);
+ });
+ 
+@@ -137,13 +194,16 @@ Deno.test("negação por país (403) não chama autenticação nem grava tentati
+   const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "ru" }, JSON.stringify({ email: "a@b.com", password: "x" })), {
+     admin,
+     anon,
++    enforceRateLimit: fakeRateLimit().enforceRateLimit,
+   });
+ 
+   assertEquals(res.status, 403);
+   assertEquals((await res.json()).error, "Access denied");
+ 
+-  // consume_login_gate, record_failed_login e signInWithPassword NUNCA foram chamados.
+-  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
++  // record_failed_login e signInWithPassword NUNCA foram chamados; o bloqueio é
++  // registrado (log_login_block) para o painel de auditoria.
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy", "log_login_block"]);
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
+   assertEquals(anon.calls.length, 0);
+ });
+ 
+@@ -154,6 +214,7 @@ Deno.test("erro de decisão responde 503 (indecidível, sem vazar regras)", asyn
+   const res = await handleLogin(post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "x" })), {
+     admin,
+     anon,
++    enforceRateLimit: fakeRateLimit().enforceRateLimit,
+   });
+ 
+   assertEquals(res.status, 503);
+@@ -164,11 +225,36 @@ Deno.test("erro de decisão responde 503 (indecidível, sem vazar regras)", asyn
+   assertEquals(anon.calls.length, 0);
+ });
+ 
++Deno.test("bloqueio por país registra log_login_block com IP, país, motivo e user-agent", async () => {
++  const admin = fakeAdmin(POLICY_DENY_COUNTRY, { log_login_block: { data: null, error: null } });
++  const anon = fakeAnon();
++  const rl = fakeRateLimit();
++
++  const res = await handleLogin(
++    post(
++      { "x-forwarded-for": IP, "cf-ipcountry": "ru", "user-agent": "Mozilla/5.0 teste" },
++      JSON.stringify({ email: "a@b.com", password: "x" }),
++    ),
++    { admin, anon, enforceRateLimit: rl.enforceRateLimit },
++  );
++
++  assertEquals(res.status, 403);
++  const call = admin.calls.find((c) => c.fn === "log_login_block");
++  // E-mail é null por design: o bloqueio acontece antes de ler o body.
++  assertEquals(call?.args, {
++    p_email: null,
++    p_ip: IP,
++    p_country_code: "RU",
++    p_reason: "country_blocked",
++    p_user_agent: "Mozilla/5.0 teste",
++  });
++});
++
+ Deno.test("método não-POST responde 405 antes da política", async () => {
+   const admin = fakeAdmin(POLICY_DENY_IP);
+   const anon = fakeAnon();
+ 
+-  const res = await handleLogin(get(), { admin, anon });
++  const res = await handleLogin(get(), { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit });
+ 
+   assertEquals(res.status, 405);
+   assertEquals(admin.calls.length, 0);
+@@ -184,7 +270,7 @@ Deno.test("caminho permitido autentica e devolve a sessão (200)", async () => {
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP, "cf-ipcountry": "br" }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 200);
+@@ -223,7 +309,7 @@ Deno.test("limite configurável de `auth-login` prevalece sobre os hardcoded", a
+ 
+   await handleLogin(
+     post({ "x-forwarded-for": "1.2.3.4, 9.9.9.9" }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   // O limite por IP usa o valor configurável (25 req / 120s), não o hardcoded 10/60.
+@@ -246,7 +332,7 @@ Deno.test("sem regra ativa, o limite por IP cai no hardcoded (10/60s)", async ()
+ 
+   await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   const gate = callsTo(admin, "consume_login_gate")[0];
+@@ -260,7 +346,7 @@ Deno.test("conta travada responde 423 sem chamar signInWithPassword", async () =
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 423);
+@@ -281,7 +367,7 @@ Deno.test("rate limit excedido responde 429 sem chamar signInWithPassword", asyn
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 429);
+@@ -294,7 +380,7 @@ Deno.test("corpo inválido (JSON) consome apenas IP: gate com p_email=null, resp
+   const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_OK });
+   const anon = fakeAnon();
+ 
+-  const res = await handleLogin(post({ "x-forwarded-for": IP }, "{invalid"), { admin, anon });
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, "{invalid"), { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit });
+ 
+   assertEquals(res.status, 400);
+   assertEquals((await res.json()).error, "Invalid JSON");
+@@ -312,7 +398,7 @@ Deno.test("e-mail inválido chama o gate com p_email=null e responde 400", async
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "nao-e-email", password: "x" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 400);
+@@ -327,7 +413,7 @@ Deno.test("senha inválida chama o gate com p_email=null e responde 400", async
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 400);
+@@ -340,7 +426,7 @@ Deno.test("corpo inválido com IP no teto responde 429 (precedência preservada)
+   const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_DENIED });
+   const anon = fakeAnon();
+ 
+-  const res = await handleLogin(post({ "x-forwarded-for": IP }, "{invalid"), { admin, anon });
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, "{invalid"), { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit });
+ 
+   assertEquals(res.status, 429);
+   assertEquals((await res.json()).error, "Rate limit exceeded");
+@@ -354,7 +440,7 @@ Deno.test("erro da RPC do gate responde 500 sem detalhe interno", async () => {
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 500);
+@@ -373,7 +459,7 @@ Deno.test("falha no signIn registra tentativa e devolve 401", async () => {
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "wrong" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 401);
+@@ -397,7 +483,7 @@ Deno.test("GoTrue indisponível (503) responde 503 e NÃO registra tentativa", a
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 503);
+@@ -413,7 +499,7 @@ Deno.test("rate limit do GoTrue (429) responde 503 e NÃO registra tentativa", a
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 503);
+@@ -431,7 +517,7 @@ Deno.test("AuthRetryableFetchError responde 503 e NÃO registra tentativa", asyn
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 503);
+@@ -446,7 +532,7 @@ Deno.test("falha de transporte que REJEITA a promise responde 503 e NÃO registr
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 503);
+@@ -455,13 +541,41 @@ Deno.test("falha de transporte que REJEITA a promise responde 503 e NÃO registr
+   assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
+ });
+ 
++Deno.test("limiter persistente indisponível: login por e-mail falha FECHADO (503) sem autenticar", async () => {
++  const admin = allowedAdmin();
++  const anon = fakeAnon();
++  const keys: string[] = [];
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    {
++      admin,
++      anon,
++      enforceRateLimit: (key: string) => {
++        keys.push(key);
++        // Só a chave de E-MAIL usa o limiter persistente (o limite por IP é a
++        // política de rede) — ela sinaliza indisponibilidade.
++        return Promise.resolve(key.includes("email") ? { allowed: true, unavailable: true } : { allowed: true });
++      },
++    },
++  );
++
++  assertEquals(res.status, 503);
++  // errorResponse reescreve 5xx: mensagem genérica de indisponibilidade.
++  assertEquals((await res.json()).error, "Internal server error");
++  // Fail-closed: nenhuma credencial foi conferida — só a política e o gate rodaram.
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy", "consume_login_gate"]);
++  assertEquals(keys, ["auth-login-email:a@b.com"]);
++});
++
+ Deno.test("resposta sem sessão e sem erro responde 503 e NÃO registra tentativa", async () => {
+   const admin = allowedAdmin();
+   const anon = fakeAnon({ data: { session: null, user: null }, error: null });
+ 
+   const res = await handleLogin(
+     post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+-    { admin, anon },
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
+   );
+ 
+   assertEquals(res.status, 503);
+@@ -469,3 +583,298 @@ Deno.test("resposta sem sessão e sem erro responde 503 e NÃO registra tentativ
+   assertEquals(callsTo(admin, "consume_login_gate").length, 1);
+   assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
+ });
++
++// ── modo `verify` (reautenticação sem trocar a sessão) ────────────────────────
++// `{email,password,mode:'verify'}` valida a senha e devolve `{ok:true}` SEM
++// tokens, revogando a sessão temporária criada pelo GoTrue (escopo `local`).
++// As recusas (rede, rate limit, lockout, senha) são IDÊNTICAS ao login, e o
++// login normal (sem `mode` ou `mode:'login'`) não passa por signOut.
++
++function verifyBody(email = "a@b.com", password = "secret") {
++  return JSON.stringify({ email, password, mode: "verify" });
++}
++
++/** Admin permitido com gate e clear scriptados; `extra`/`signOutError` por teste. */
++function allowedVerifyAdmin(
++  extra: Record<string, { data: unknown; error: unknown }> = {},
++  signOutError: { message?: string } | null = null,
++) {
++  return fakeAdmin(
++    POLICY_ALLOW,
++    {
++      consume_login_gate: GATE_OK,
++      clear_login_attempts: { data: null, error: null },
++      ...extra,
++    },
++    undefined,
++    signOutError,
++  );
++}
++
++Deno.test("verify: senha correta devolve {ok:true} SEM tokens e revoga a sessão temporária", async () => {
++  const admin = allowedVerifyAdmin();
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit });
++
++  assertEquals(res.status, 200);
++  const body = (await res.json()) as Record<string, unknown>;
++  // Nenhum token: o corpo é exatamente {ok:true}.
++  assertEquals(body, { ok: true });
++  assertEquals("access_token" in body, false);
++  assertEquals("refresh_token" in body, false);
++
++  // A senha foi conferida pelo GoTrue e a sessão temporária foi revogada
++  // (escopo `local` = só ela, sem derrubar a sessão real do usuário).
++  assertEquals(anon.calls.length, 1);
++  assertEquals(admin.signOuts, [{ jwt: "tok", scope: "local" }]);
++
++  // Ordem igual ao login: política -> gate único -> tentativas zeradas.
++  assertEquals(admin.calls.map((c) => c.fn), [
++    "resolve_network_policy",
++    "consume_login_gate",
++    "clear_login_attempts",
++  ]);
++});
++
++Deno.test("verify: senha errada tem recusa idêntica ao login (401) e não cria sessão", async () => {
++  const admin = allowedVerifyAdmin({
++    record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null },
++  });
++  const anon = fakeAnon({ data: { session: null, user: null }, error: { status: 400 } });
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody("a@b.com", "wrong")), {
++    admin,
++    anon,
++    enforceRateLimit: fakeRateLimit().enforceRateLimit,
++  });
++
++  assertEquals(res.status, 401);
++  assertEquals((await res.json()).error, "Invalid login credentials");
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), true);
++  // Sem sessão temporária: nada a revogar.
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: conta inativa/recusada pelo GoTrue (4xx) recusa como o login (401)", async () => {
++  const admin = allowedVerifyAdmin({
++    record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null },
++  });
++  // GoTrue recusa usuário inativo/banido com 4xx (não 429): mesma trilha de recusa.
++  const anon = fakeAnon({ data: { session: null, user: null }, error: { status: 403 } });
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit });
++
++  assertEquals(res.status, 401);
++  assertEquals((await res.json()).error, "Invalid login credentials");
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: conta bloqueada responde 423 sem tocar no GoTrue nem na sessão", async () => {
++  const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_LOCKED });
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit });
++
++  assertEquals(res.status, 423);
++  assertEquals((await res.json()).error, "Account locked");
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: rede negada responde 403 antes de qualquer efeito", async () => {
++  const admin = fakeAdmin(POLICY_DENY_IP);
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "br" }, verifyBody()), {
++    admin,
++    anon,
++    enforceRateLimit: fakeRateLimit().enforceRateLimit,
++  });
++
++  assertEquals(res.status, 403);
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy", "log_login_block"]);
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: falha ao revogar a sessão temporária responde 503 (falha fechada)", async () => {
++  const admin = allowedVerifyAdmin({}, { message: "logout failed" });
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit });
++
++  assertEquals(res.status, 503);
++  assertEquals((await res.json()).error, "Internal server error");
++  // A senha não pode voltar como aceita enquanto a sessão temporária não é revogada.
++  assertEquals(admin.signOuts, [{ jwt: "tok", scope: "local" }]);
++});
++
++Deno.test("mode desconhecido responde 400 antes de qualquer efeito", async () => {
++  const admin = fakeAdmin(POLICY_ALLOW);
++  const anon = fakeAnon();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret", mode: "banana" })),
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 400);
++  // A recusa fecha ANTES do gate e do GoTrue: nenhum contador consumido.
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("login com `mode:'login'` explícito devolve tokens e NÃO revoga sessão", async () => {
++  const admin = allowedVerifyAdmin();
++  const anon = fakeAnon();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret", mode: "login" })),
++    { admin, anon, enforceRateLimit: () => Promise.resolve({ allowed: true }) },
++  );
++  assertEquals(res.status, 200);
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), false);
++});
++
++// ── R2-AUTH-004 (item 6): credencial válida com perfil inativo NÃO entra ──────
++// O perfil é resolvido DEPOIS do GoTrue (bcrypt já rodou — sem oráculo de tempo)
++// por `profiles.user_id = signIn.user.id`: igualdade exata no índice UNIQUE, o
++// MESMO id de auth.users. Ausente/inativo/`is_active` nulo revoga a sessão
++// recém-emitida e devolve o MESMO 401/corpo da senha errada (sem oráculo de
++// enumeração). Erro na consulta é fail-closed: revoga e responde 500.
++
++const ALLOWED_POLICY = {
++  data: [{ allowed: true, reason: null, rate_limit_max_requests: 10, rate_limit_window_seconds: 60 }],
++  error: null,
++};
++const INACTIVE_EXTRA = {
++  consume_login_gate: GATE_OK,
++  record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 3 }], error: null },
++  revoke_auth_sessions: { data: null, error: null },
++};
++
++Deno.test("perfil inativo: revoga a sessão, registra tentativa e devolve 401 sem token", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: { is_active: false }, error: null });
++  const anon = fakeAnon();
++  const rl = fakeRateLimit();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon, enforceRateLimit: rl.enforceRateLimit },
++  );
++
++  assertEquals(res.status, 401);
++  const body = await res.json();
++  assertEquals(body.error, "Invalid login credentials");
++  assertEquals(body.access_token, undefined);
++  assertEquals(body.attempts, 3);
++
++  // GoTrue rodou ANTES do lookup; a sessão recém-emitida foi revogada; a
++  // tentativa foi registrada; as tentativas NÃO foram zeradas.
++  assertEquals(anon.calls.length, 1);
++  const revoke = admin.calls.find((c) => c.fn === "revoke_auth_sessions");
++  assertEquals(revoke?.args.p_scope, "global");
++  assertEquals(revoke?.args.p_target_user_id, "u1");
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), true);
++  assertEquals(admin.calls.some((c) => c.fn === "clear_login_attempts"), false);
++
++  // O lookup foi por `profiles.user_id` = id do usuário autenticado — nunca por e-mail/ilike.
++  assertEquals(admin.fromCalls, [{ table: "profiles", columns: "is_active", column: "user_id", value: "u1" }]);
++});
++
++Deno.test("perfil inativo: corpo e status IDÊNTICOS à senha errada (sem oráculo)", async () => {
++  const inactive = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: { is_active: false }, error: null });
++  const resInactive = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin: inactive, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++  const bodyInactive = await resInactive.json();
++
++  const wrongPass = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA);
++  const resWrong = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "wrong" })),
++    {
++      admin: wrongPass,
++      anon: fakeAnon({ data: { session: null, user: null }, error: { status: 400 } }),
++      enforceRateLimit: fakeRateLimit().enforceRateLimit,
++    },
++  );
++  const bodyWrong = await resWrong.json();
++
++  assertEquals(resInactive.status, resWrong.status);
++  assertEquals(bodyInactive, bodyWrong);
++});
++
++Deno.test("perfil ausente (sem linha): revoga a sessão e devolve o mesmo 401", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: null, error: null });
++  const anon = fakeAnon();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 401);
++  const body = await res.json();
++  assertEquals(body.error, "Invalid login credentials");
++  assertEquals(body.access_token, undefined);
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), true);
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), true);
++});
++
++Deno.test("is_active nulo conta como inativo (não entra)", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: { is_active: null }, error: null });
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 401);
++  assertEquals((await res.json()).access_token, undefined);
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), true);
++});
++
++Deno.test("erro na consulta do perfil: revoga a sessão e responde 500 (fail-closed)", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, {
++    data: null,
++    error: { code: "57014", message: "canceling statement due to statement timeout" },
++  });
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 500);
++  assertEquals((await res.json()).error, "Internal server error");
++  // Nem token nem tentativa: consulta que falhou não libera a sessão nem conta lockout.
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), true);
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
++  assertEquals(admin.calls.some((c) => c.fn === "clear_login_attempts"), false);
++});
++
++Deno.test("perfil ativo (is_active true) entra: 200 com sessão e sem revogação", async () => {
++  const admin = fakeAdmin(
++    ALLOWED_POLICY,
++    {
++      consume_login_gate: GATE_OK,
++      clear_login_attempts: { data: null, error: null },
++    },
++    { data: { is_active: true }, error: null },
++  );
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 200);
++  const body = await res.json();
++  assertEquals(body.access_token, "tok");
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), false);
++  assertEquals(admin.calls.some((c) => c.fn === "clear_login_attempts"), true);
++  assertEquals(admin.fromCalls, [{ table: "profiles", columns: "is_active", column: "user_id", value: "u1" }]);
++});
+diff --git a/supabase/functions/auth-login/index.ts b/supabase/functions/auth-login/index.ts
+index b8fa60d60a..8762f4e4e7 100644
+--- a/supabase/functions/auth-login/index.ts
++++ b/supabase/functions/auth-login/index.ts
+@@ -7,10 +7,12 @@ import {
+   Logger,
+   getClientIP,
+   sanitizeString,
++  enforceRateLimit,
+ } from "../_shared/validation.ts";
+ import {
+   resolveNetworkPolicy,
+   networkPolicyDenialResponse,
++  extractCountryCode,
+   type NetworkPolicyRpcClient,
+ } from "../_shared/request-policy.ts";
+ 
+@@ -23,9 +25,27 @@ import {
+ //    registrar tentativa (R2-AUTH-021): outage do provedor nao conta no lockout;
+ // 5. GoTrue aceita -> tentativas zeradas -> 200 com a sessao; o front faz setSession.
+ // verify_jwt = false: ainda nao existe sessao. Rate limit por IP e por e-mail.
++//
++// MODOS (body.mode):
++// - ausente/`login`: fluxo acima, devolve a sessao (nao mudou).
++// - `verify` (reautenticacao, ADR-006): mesma ordem e MESMOS codigos de recusa
++//   que o login (403/503 de rede, 429, 423 de lock, 401/503 do GoTrue); quando a
++//   senha e aceita, REVOGA a sessao temporaria que o GoTrue criou para conferir a
++//   senha (escopo `local`: so ela, sem derrubar a sessao real do usuario — que
++//   pode estar em AAL2) e responde `{ok:true}` SEM tokens. Assim o chamador
++//   valida a senha sem trocar a propria sessao (era o defeito: a reautenticacao
++//   substituia a sessao AAL2 por uma AAL1, mandava ao /2fa e deixava sessao orfa).
+ 
+ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,253}\.[^\s@.]{2,63}$/;
+ 
++type LoginMode = "login" | "verify";
++
++/** `mode` ausente/vazio = login; valor desconhecido = null (400, falha fechada). */
++function parseLoginMode(raw: unknown): LoginMode | null {
++  if (raw === undefined || raw === null || raw === "") return "login";
++  return raw === "login" || raw === "verify" ? raw : null;
++}
++
+ type LockRow = { is_locked: boolean; locked_until: string | null; attempts: number };
+ type GateRow = LockRow & { allowed: boolean; remaining: number };
+ 
+@@ -66,9 +86,44 @@ export interface LoginAnonClient {
+   };
+ }
+ 
++// Leitura do perfil do usuário autenticado (service_role), por `user_id`:
++// igualdade EXATA num índice UNIQUE (`profiles.user_id` é UNIQUE NOT NULL, FK
++// para `auth.users`), nunca por `profiles.email` (nullable, sem UNIQUE
++// garantido). O `admin` fica tipado só como `NetworkPolicyRpcClient` porque
++// expor o builder `from/select/eq` do supabase-js estoura a instanciação de
++// tipos (TS2589); o cast para o builder fica isolado em `profileLookupFrom`.
++export type ProfileLookup = (
++  userId: string,
++) => PromiseLike<{ data: { is_active: boolean | null } | null; error: unknown }>;
++
++/**
++ * `admin` de servico do `auth-login`: as RPCs (politica de rede / guarda de
++ * login) mais o `signOut` do GoTrue, usado no modo `verify` para revogar a
++ * sessao temporaria. Nao expoe o builder `from/select/eq` do supabase-js —
++ * mesmo motivo de `NetworkPolicyRpcClient` (estoura a instanciacao: TS2589).
++ */
++export interface LoginAdminClient extends NetworkPolicyRpcClient {
++  auth: {
++    admin: {
++      signOut: (jwt: string, scope?: "global" | "local" | "others") => PromiseLike<{ error: unknown }>;
++    };
++  };
++}
++
+ export interface AuthLoginDeps {
+-  admin: NetworkPolicyRpcClient;
++  admin: LoginAdminClient;
+   anon: LoginAnonClient;
++  /**
++   * Guarda de rate limit por conta. Opcional: quando ausente, o handler usa o
++   * `enforceRateLimit` real de `_shared/validation.ts` (default de producao).
++   */
++  enforceRateLimit?: (
++    key: string,
++    maxRequests: number,
++    windowMs: number,
++  ) => PromiseLike<{ allowed: boolean; unavailable?: boolean }>;
++  // Injetável para o teste; o default de produção é `profileLookupFrom(admin)`.
++  getProfileActive?: ProfileLookup;
+ }
+ 
+ // Limites hardcoded atuais (fallback quando não há regra ativa de rate limit).
+@@ -76,6 +131,7 @@ const IP_LIMIT_DEFAULT_MAX = 10; // requisições por IP
+ const IP_LIMIT_DEFAULT_WINDOW_SECONDS = 60; // 60_000 ms
+ const EMAIL_LIMIT_MAX = 20; // requisições por e-mail (guarda de lockout por conta)
+ const EMAIL_LIMIT_WINDOW_SECONDS = 60;
++const EMAIL_LIMIT_WINDOW_MS = EMAIL_LIMIT_WINDOW_SECONDS * 1000;
+ 
+ // R2-AUTH-021: tentativa so conta quando ha PROVA de recusa de credenciais —
+ // erro 4xx que nao seja 429. Todo o resto (5xx, 429, status ausente/0,
+@@ -95,11 +151,88 @@ function rpcErrorCode(err: unknown): string | undefined {
+   return undefined;
+ }
+ 
++/**
++ * Registra a tentativa falha e devolve o MESMO 401 do caminho de senha errada.
++ * Usado pela recusa de credencial E pelo perfil inativo/ausente: os dois ramos
++ * precisam ser indistinguíveis (status, corpo e contadores do lockout), senão a
++ * resposta vira oráculo de enumeração de contas.
++ */
++async function recordFailure(
++  deps: AuthLoginDeps,
++  log: Logger,
++  req: Request,
++  args: { email: string; ip: string; userAgent: string | null; status?: number | undefined },
++): Promise<Response> {
++  const { data: recData, error: recError } = await deps.admin.rpc("record_failed_login", {
++    p_email: args.email,
++    p_ip_address: args.ip === "unknown" ? null : args.ip,
++    p_user_agent: args.userAgent,
++  });
++  if (recError) log.error("record_failed_login failed", { code: rpcErrorCode(recError) });
++  const recRow = (Array.isArray(recData) ? recData[0] : recData) as LockRow | null;
++  const lock = recRow ? lockPayload(recRow) : { isLocked: false, lockedUntil: null, attempts: 1, remainingTime: 0 };
++  log.done(401, { isLocked: lock.isLocked, attempts: lock.attempts, status: args.status });
++  return jsonResponse({ error: "Invalid login credentials", ...lock }, 401, req);
++}
++
++/**
++ * Revoga TODAS as sessões Auth do usuário via a primitiva SQL service_role-only
++ * `revoke_auth_sessions` (a mesma usada pelo trigger de desativação de perfil e
++ * pela Edge `revoke-auth-sessions`). Chamado quando a credencial foi aceita mas
++ * o perfil não pode entrar: a sessão recém-emitida não pode sobreviver.
++ */
++async function revokeUserSessions(deps: AuthLoginDeps, log: Logger, userId: string): Promise<void> {
++  const { error } = await deps.admin.rpc("revoke_auth_sessions", {
++    p_scope: "global",
++    p_actor_user_id: null,
++    p_target_user_id: userId,
++    p_target_session_id: null,
++    p_preserve_session_id: null,
++  });
++  if (error) log.error("revoke_auth_sessions failed", { code: rpcErrorCode(error) });
++}
++
++/**
++ * Default de produção: resolve `profiles.is_active` pelo `user_id` (igualdade
++ * exata). O cast para o builder do supabase-js é local e intencional: expor esse
++ * builder na assinatura de `admin` estoura a instanciação de tipos (TS2589).
++ */
++function profileLookupFrom(admin: NetworkPolicyRpcClient): ProfileLookup {
++  const client = admin as unknown as {
++    from(table: string): {
++      select(columns: string): {
++        eq(column: string, value: string): {
++          maybeSingle(): PromiseLike<{
++            data: { is_active: boolean | null } | null;
++            error: unknown;
++          }>;
++        };
++      };
++    };
++  };
++  return (userId: string) =>
++    client.from("profiles").select("is_active").eq("user_id", userId).maybeSingle();
++}
++
++/**
++ * Default de producao da guarda de rate limit: o mesmo `enforceRateLimit` de
++ * `_shared/validation.ts`. O servidor injeta o contexto da requisicao; aqui ele
++ * fica ausente porque o contrato do injetavel nao carrega o `Request`.
++ */
++function defaultEnforceRateLimit(
++  key: string,
++  maxRequests: number,
++  windowMs: number,
++): Promise<{ allowed: boolean; remaining: number; persistent: boolean; unavailable?: boolean }> {
++  return enforceRateLimit(key, maxRequests, windowMs);
++}
++
+ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Response> {
+   const cors = handleCors(req);
+   if (cors) return cors;
+ 
+   const log = new Logger("auth-login");
++  const rateLimit = deps.enforceRateLimit ?? defaultEnforceRateLimit;
+ 
+   try {
+     if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
+@@ -115,6 +248,21 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+     });
+     if (!policy.allowed) {
+       log.done(policy.status, policy.status === 403 ? { reason: policy.reason } : {});
++      // Log visível do bloqueio (cartão log-bloqueio-login): a RPC de política nega
++      // mas não grava nada. Gravamos em audit_logs (action='login_blocked') para o
++      // painel "Bloqueios de login". Só a negação por política (403) loga; o 503 de
++      // decisão não. Best-effort: falha de log não muda a resposta ao cliente.
++      if (policy.status === 403) {
++        const blockIp = getClientIP(req);
++        const { error: logBlockError } = await deps.admin.rpc("log_login_block", {
++          p_email: null,
++          p_ip: blockIp === "unknown" ? null : blockIp,
++          p_country_code: extractCountryCode(req),
++          p_reason: policy.reason,
++          p_user_agent: sanitizeString(req.headers.get("user-agent"), 512) ?? null,
++        });
++        if (logBlockError) log.error("log_login_block failed", { code: rpcErrorCode(logBlockError) });
++      }
+       return networkPolicyDenialResponse(policy, req);
+     }
+ 
+@@ -131,6 +279,13 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+     }
+     const rec = (body ?? {}) as Record<string, unknown>;
+ 
++    // `mode` inválido é recusa fechada antes de qualquer efeito (não há como
++    // decidir o fluxo); o resto do corpo inválido segue o padrão deste handler:
++    // acumula em `invalidBody` e só responde 400 DEPOIS do gate, para que o
++    // corpo inválido conte apenas o teto por IP (p_email=null).
++    const mode = parseLoginMode(rec.mode);
++    if (mode === null) return errorResponse("invalid mode", 400, req);
++
+     let email: string | null = null;
+     if (!invalidBody) {
+       email = sanitizeString(rec.email, 254)?.toLowerCase() ?? null;
+@@ -156,6 +311,20 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+       log.error("consume_login_gate failed", { code: rpcErrorCode(gateError) });
+       return errorResponse("Internal error", 500, req);
+     }
++
++    const emailRl = await rateLimit(`auth-login-email:${email}`, EMAIL_LIMIT_MAX, EMAIL_LIMIT_WINDOW_MS);
++    // Fail-CLOSED na guarda por conta: se o contador persistente nao respondeu
++    // (RPC fora do ar ou contrato invalido), o limite por e-mail passaria apenas com
++    // o contador em memoria, que zera a cada cold start. Num login isso e a guarda de
++    // forca bruta por conta — na duvida, nega com indisponibilidade (503) em vez de
++    // aceitar. O login legitimo segue normal quando o banco responde.
++    if (emailRl.unavailable) {
++      log.error("rate limit persistente indisponivel; negando login por e-mail");
++      log.done(503, { reason: "rate_limit_unavailable" });
++      return errorResponse("Serviço de autenticação indisponível", 503, req);
++    }
++    if (!emailRl.allowed) return errorResponse("Rate limit exceeded", 429, req);
++
+     const gateRow = (Array.isArray(gateData) ? gateData[0] : gateData) as GateRow | null;
+     if (!gateRow || typeof gateRow.allowed !== "boolean") {
+       log.error("consume_login_gate returned no row");
+@@ -189,22 +358,65 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+         log.done(503, { status: signInError?.status });
+         return errorResponse("Auth service unavailable", 503, req);
+       }
+-      const { data: recData, error: recError } = await deps.admin.rpc("record_failed_login", {
+-        p_email: email,
+-        p_ip_address: ip === "unknown" ? null : ip,
+-        p_user_agent: userAgent,
+-      });
+-      if (recError) log.error("record_failed_login failed", { code: rpcErrorCode(recError) });
+-      const recRow = (Array.isArray(recData) ? recData[0] : recData) as LockRow | null;
+-      const lock = recRow ? lockPayload(recRow) : { isLocked: false, lockedUntil: null, attempts: 1, remainingTime: 0 };
+-      log.done(401, { isLocked: lock.isLocked, attempts: lock.attempts, status: signInError?.status });
+-      return jsonResponse({ error: "Invalid login credentials", ...lock }, 401, req);
++      return recordFailure(deps, log, req, { email, ip, userAgent, status: signInError?.status });
++    }
++
++    const userId = signIn.user?.id;
++    if (!userId) {
++      // Sessão emitida sem usuário não deveria acontecer; fail-closed como
++      // indisponibilidade (não é recusa de credencial e não dá para revogar).
++      log.warn("auth unavailable", { reason: "session_without_user" });
++      log.done(503, { reason: "session_without_user" });
++      return errorResponse("Auth service unavailable", 503, req);
++    }
++
++    // R2-AUTH-004 (item 6): credencial válida NÃO basta — perfil inativo não
++    // entra. A consulta vem DEPOIS do GoTrue (o bcrypt já rodou), então inativo
++    // e senha errada têm custo de tempo comparável; e o perfil é resolvido por
++    // `profiles.user_id = signIn.user.id` (UNIQUE NOT NULL, o MESMO id de
++    // auth.users) — igualdade exata, nunca `profiles.email` (nullable, sem
++    // UNIQUE garantido) nem ilike (curinga do PostgREST).
++    const getProfile = deps.getProfileActive ?? profileLookupFrom(deps.admin);
++    const profileRes = await getProfile(userId);
++    if (profileRes.error) {
++      log.error("profile lookup failed", { code: rpcErrorCode(profileRes.error) });
++      // Fail-closed: consulta que falhou não pode deixar a sessão recém-emitida viva.
++      await revokeUserSessions(deps, log, userId);
++      return errorResponse("Internal error", 500, req);
++    }
++    // Ausente, inativo (`false`) ou `is_active` nulo: mesma porta de saída da
++    // credencial recusada — revoga a sessão, registra a tentativa e devolve o
++    // MESMO 401/corpo (sem oráculo de enumeração). `!== true` cobre `false` e `null`.
++    if (!profileRes.data || profileRes.data.is_active !== true) {
++      await revokeUserSessions(deps, log, userId);
++      return recordFailure(deps, log, req, { email, ip, userAgent });
++    }
++
++    const s = signIn.session;
++
++    // Modo `verify` (reautenticação): a senha foi aceita, mas a sessão que o
++    // GoTrue criou só serviu para conferir a senha — o chamador JÁ tem sessão
++    // (possivelmente AAL2) e não pode receber nem trocar por estes tokens.
++    // Revoga a sessão temporária no escopo `local` (só ela; NÃO derruba a sessão
++    // real do usuário, ao contrário de `global`). Falha ao revogar = 503: sem
++    // tokens e sem deixar sessão órfã viva (falha fechada).
++    if (mode === "verify") {
++      const { error: outError } = await deps.admin.auth.admin.signOut(s.access_token, "local");
++      if (outError) {
++        log.error("verify signOut failed", {});
++        log.done(503, { reason: "signout" });
++        return errorResponse("Auth service unavailable", 503, req);
++      }
+     }
+ 
+     const { error: clearError } = await deps.admin.rpc("clear_login_attempts", { p_email: email });
+     if (clearError) log.error("clear_login_attempts failed", { code: rpcErrorCode(clearError) });
+ 
+-    const s = signIn.session;
++    if (mode === "verify") {
++      log.done(200, { mode: "verify", userId: signIn.user?.id });
++      return jsonResponse({ ok: true }, 200, req);
++    }
++
+     log.done(200, { userId: signIn.user?.id });
+     return jsonResponse(
+       {
+@@ -232,6 +444,11 @@ if (import.meta.main) {
+     const anon = createClient(supabaseUrl, requireEnv("SUPABASE_ANON_KEY"), {
+       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+     });
+-    return handleLogin(req, { admin, anon });
++    return handleLogin(req, {
++      admin,
++      anon,
++      enforceRateLimit: (key, maxRequests, windowMs) =>
++        enforceRateLimit(key, maxRequests, windowMs, { req }),
++    });
+   });
+ }
+diff --git a/supabase/functions/classify-audio-meme/index.test.ts b/supabase/functions/classify-audio-meme/index.test.ts
+index b89b4f2333..c04f0ed099 100644
+--- a/supabase/functions/classify-audio-meme/index.test.ts
++++ b/supabase/functions/classify-audio-meme/index.test.ts
+@@ -143,6 +143,11 @@ function stubFetch(): { capturas: Captura[]; restaurar: () => void } {
+     if (url.includes("/rest/v1/ai_providers")) {
+       return Promise.resolve(json([PROVIDER_ROW]));
+     }
++    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
++    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
++    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
++      return Promise.resolve(json({ is_active: true }));
++    }
+     if (url.includes("/rest/v1/profiles")) {
+       return Promise.resolve(json({ id: "66666666-7777-4888-8999-000000000000" }));
+     }
+diff --git a/supabase/functions/classify-emoji/index.test.ts b/supabase/functions/classify-emoji/index.test.ts
+index c3ab5fcc2d..b23c554984 100644
+--- a/supabase/functions/classify-emoji/index.test.ts
++++ b/supabase/functions/classify-emoji/index.test.ts
+@@ -220,6 +220,12 @@ function withFetch(rotas: Rotas) {
+       return Promise.resolve(json({}, 201));
+     }
+ 
++    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
++    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
++    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
++      return Promise.resolve(json({ is_active: true }));
++    }
++
+     // `resolveProfileId` do registrador (maybeSingle: um objeto ou nada).
+     if (url.includes("/rest/v1/profiles")) {
+       return Promise.resolve(json({ id: "perfil-sintetico" }));
+diff --git a/supabase/functions/classify-sticker/index.test.ts b/supabase/functions/classify-sticker/index.test.ts
+index 905a22989a..e7adbbefa7 100644
+--- a/supabase/functions/classify-sticker/index.test.ts
++++ b/supabase/functions/classify-sticker/index.test.ts
+@@ -134,6 +134,11 @@ function instalarEspiao(): Espiao {
+       return json({ message: "invalid JWT" }, 401);
+     }
+     if (alvo.pathname === "/rest/v1/ai_providers") return json(PROVEDOR_VISAO);
++    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
++    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
++    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
++      return json({ is_active: true });
++    }
+     if (alvo.pathname === "/rest/v1/profiles") return json([]);
+     if (alvo.pathname === "/rest/v1/ai_usage_logs") {
+       return method === "POST" ? json([], 201) : json([]);
+diff --git a/supabase/functions/create-user/index.test.ts b/supabase/functions/create-user/index.test.ts
+index 08e093144f..7c73298af3 100644
+--- a/supabase/functions/create-user/index.test.ts
++++ b/supabase/functions/create-user/index.test.ts
+@@ -148,10 +148,19 @@ function makeRequest(body: unknown): Request {
+ }
+ 
+ function run(body: unknown, admin: CreateUserAdminClient): Promise<Response> {
++  return runWith(body, admin, async () => ({ allowed: true }));
++}
++
++/** Permite scriptar o rate limit (persistente) para provar o gate e a chave. */
++function runWith(
++  body: unknown,
++  admin: CreateUserAdminClient,
++  enforceRateLimit: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>,
++): Promise<Response> {
+   return handleCreateUserRequest(makeRequest(body), {
+     caller: callerOk,
+     admin,
+-    checkRateLimit: () => ({ allowed: true }),
++    enforceRateLimit,
+   });
+ }
+ 
+@@ -328,7 +337,36 @@ Deno.test("R2-AUTH-016b (k): auditoria grava ator, ação e user_id criado, sem
+   );
+ });
+ 
+-Deno.test("R2-AUTH-016b (l): falha ao gravar auditoria -> erro + compensação", async () => {
++Deno.test("rate limit (IP): negado antes de autenticar -> 429 e nada criado", async () => {
++  const { admin, calls } = fakeAdmin();
++  const res = await runWith(BODY_BASE, admin, async () => ({ allowed: false }));
++  assert(res.status === 429, `esperado 429, veio ${res.status}`);
++  assert(calls.length === 0, `nada pode tocar banco/GoTrue antes do gate: ${JSON.stringify(calls)}`);
++});
++
++Deno.test("rate limit (usuario): limite persistente por USUARIO apos autenticar -> 429", async () => {
++  // Primeira chamada = pre-auth (por IP) permite; a segunda = pos-auth (por
++  // usuario) nega. Prova que o handler conta por conta, nao so por IP.
++  const { admin, calls } = fakeAdmin();
++  const keys: string[] = [];
++  const res = await runWith(BODY_BASE, admin, async (key) => {
++    keys.push(key);
++    return { allowed: !key.includes(":user:") };
++  });
++  assert(res.status === 429, `esperado 429, veio ${res.status}`);
++  assert(
++    keys.length === 2 &&
++      keys[0] === "create-user:unknown" &&
++      keys[1] === `create-user:user:${CALLER_ID}`,
++    `chaves inesperadas: ${JSON.stringify(keys)}`,
++  );
++  assert(
++    !calls.includes("auth.admin.createUser"),
++    `nao pode criar com o limite por usuario estourado: ${JSON.stringify(calls)}`,
++  );
++});
++
++Deno.test("R2-AUTH-016 (l): falha ao gravar auditoria -> erro + compensação", async () => {
+   const { admin, deleted } = fakeAdmin({ failOn: { "audit_logs:insert": { message: "permission denied" } } });
+   const res = await run(BODY_BASE, admin);
+   await assertFalhaComCompensacao(res, deleted, "auditoria");
+diff --git a/supabase/functions/create-user/index.ts b/supabase/functions/create-user/index.ts
+index 709fd3ac39..a5c35a1507 100644
+--- a/supabase/functions/create-user/index.ts
++++ b/supabase/functions/create-user/index.ts
+@@ -1,6 +1,6 @@
+ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
+ import { z } from "https://esm.sh/zod@3.23.8";
+-import { handleCors, errorResponse, internalErrorResponse, jsonResponse, requireEnv, Logger, sanitizeString, checkRateLimit, getClientIP } from "../_shared/validation.ts";
++import { handleCors, errorResponse, internalErrorResponse, jsonResponse, requireEnv, Logger, sanitizeString, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
+ 
+ // ── Seams de injeção (R2-AUTH-016) ──────────────────────────────────────────
+ // O handler exportado recebe o que faz efeito (client admin service_role, client
+@@ -33,7 +33,9 @@ export interface CreateUserAdminClient {
+ 
+ export interface CreateUserDeps {
+   env?: (name: string) => string;
+-  checkRateLimit?: (key: string, maxRequests: number, windowMs: number) => { allowed: boolean };
++  // Rate limit persistente (edge_rate_limits) em vez do contador em memoria, que
++  // zera a cada cold start (achado cubic P1). Mesmo seam do teste.
++  enforceRateLimit?: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>;
+   caller?: CreateUserCallerClient;
+   admin?: CreateUserAdminClient;
+ }
+@@ -44,10 +46,11 @@ export async function handleCreateUserRequest(req: Request, deps: CreateUserDeps
+ 
+   const log = new Logger("create-user");
+   const env = deps.env ?? requireEnv;
+-  const rateLimit = deps.checkRateLimit ?? checkRateLimit;
++  const rateLimit = deps.enforceRateLimit ?? enforceRateLimit;
+ 
++  // Pre-auth: protege a funcao de quem ainda nao se autenticou (chave por IP).
+   const ip = getClientIP(req);
+-  const rl = rateLimit(`create-user:${ip}`, 5, 60_000);
++  const rl = await rateLimit(`create-user:${ip}`, 5, 60_000);
+   if (!rl.allowed) return errorResponse('Rate limit exceeded', 429, req);
+ 
+   try {
+@@ -67,6 +70,11 @@ export async function handleCreateUserRequest(req: Request, deps: CreateUserDeps
+       return errorResponse("Não autorizado", 401, req);
+     }
+ 
++    // Pos-auth: chave por USUARIO. O limite por IP sozinho nao segura uma conta
++    // admin comprometida que troca de IP; o contador por usuario e persistente.
++    const userRl = await rateLimit(`create-user:user:${caller.id}`, 5, 60_000);
++    if (!userRl.allowed) return errorResponse('Rate limit exceeded', 429, req);
++
+     const adminClient: CreateUserAdminClient = deps.admin ?? createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
+     // R2-AUTH-016b: um admin pode acumular mais de um papel (ex.: agent + admin).
+     // Com `.single()` o PostgREST devolve erro quando a linha é ambígua (mais de
+diff --git a/supabase/functions/detect-new-device/index.ts b/supabase/functions/detect-new-device/index.ts
+index a221e46973..c7bf755259 100644
+--- a/supabase/functions/detect-new-device/index.ts
++++ b/supabase/functions/detect-new-device/index.ts
+@@ -82,6 +82,50 @@ export function buildSessionInsert(args: {
+   };
+ }
+ 
++export interface DeviceAlertEmailArgs {
++  deviceName: string;
++  browser: string;
++  os: string;
++  clientIp: string;
++  whenLabel: string;
++}
++
++/** Monta o e-mail de alerta de novo dispositivo. Os campos vindos do corpo do
++ * chamador (device_name, browser, os, ip) são escapados antes de entrar no HTML:
++ * sem isso, um chamador injeta marcação no e-mail que o dono recebe. */
++export function buildDeviceAlertEmail(args: DeviceAlertEmailArgs): string {
++  const safeDeviceName = escapeHtml(args.deviceName);
++  const safeBrowser = escapeHtml(args.browser);
++  const safeOs = escapeHtml(args.os);
++  const safeClientIp = escapeHtml(args.clientIp);
++  return `
++            <!DOCTYPE html>
++            <html>
++            <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
++            <body style="font-family: ${EMAIL_FONT_STACK}; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
++              <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 10px 10px 0 0;">
++                <h1 style="color: white; margin: 0; font-size: 24px;">🔐 Alerta de Segurança</h1>
++              </div>
++              <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 10px 10px; border: 1px solid #e9ecef; border-top: none;">
++                <p style="font-size: 16px;">Detectamos um <strong>novo login</strong> na sua conta a partir de um dispositivo desconhecido.</p>
++                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea; margin: 20px 0;">
++                  <h3 style="margin-top: 0; color: #667eea;">Detalhes do Dispositivo:</h3>
++                  <table style="width: 100%; font-size: 14px;">
++                    <tr><td style="padding: 8px 0; color: #666;"><strong>Dispositivo:</strong></td><td>${safeDeviceName}</td></tr>
++                    <tr><td style="padding: 8px 0; color: #666;"><strong>Navegador:</strong></td><td>${safeBrowser}</td></tr>
++                    <tr><td style="padding: 8px 0; color: #666;"><strong>Sistema:</strong></td><td>${safeOs}</td></tr>
++                    <tr><td style="padding: 8px 0; color: #666;"><strong>IP:</strong></td><td>${safeClientIp}</td></tr>
++                    <tr><td style="padding: 8px 0; color: #666;"><strong>Data/Hora:</strong></td><td>${escapeHtml(args.whenLabel)}</td></tr>
++                  </table>
++                </div>
++                <div style="background: #fff3cd; padding: 15px; border-radius: 8px;">
++                  <p style="margin: 0; font-size: 14px; color: #856404;"><strong>⚠️ Não reconhece este acesso?</strong><br>Altere sua senha e habilite a autenticação em duas etapas (2FA).</p>
++                </div>
++              </div>
++            </body>
++            </html>`;
++}
++
+ export async function handleDetectNewDevice(req: Request): Promise<Response> {
+   const cors = handleCors(req);
+   if (cors) return cors;
+@@ -191,32 +235,13 @@ export async function handleDetectNewDevice(req: Request): Promise<Response> {
+       const userEmail = user.email;
+       if (isNewDevice && userEmail && RESEND_API_KEY && emailAllowed) {
+         try {
+-          const emailHtml = `
+-            <!DOCTYPE html>
+-            <html>
+-            <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+-            <body style="font-family: ${EMAIL_FONT_STACK}; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+-              <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 10px 10px 0 0;">
+-                <h1 style="color: white; margin: 0; font-size: 24px;">🔐 Alerta de Segurança</h1>
+-              </div>
+-              <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 10px 10px; border: 1px solid #e9ecef; border-top: none;">
+-                <p style="font-size: 16px;">Detectamos um <strong>novo login</strong> na sua conta a partir de um dispositivo desconhecido.</p>
+-                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea; margin: 20px 0;">
+-                  <h3 style="margin-top: 0; color: #667eea;">Detalhes do Dispositivo:</h3>
+-                  <table style="width: 100%; font-size: 14px;">
+-                    <tr><td style="padding: 8px 0; color: #666;"><strong>Dispositivo:</strong></td><td>${escapeHtml(device_name)}</td></tr>
+-                    <tr><td style="padding: 8px 0; color: #666;"><strong>Navegador:</strong></td><td>${escapeHtml(browser)}</td></tr>
+-                    <tr><td style="padding: 8px 0; color: #666;"><strong>Sistema:</strong></td><td>${escapeHtml(os)}</td></tr>
+-                    <tr><td style="padding: 8px 0; color: #666;"><strong>IP:</strong></td><td>${escapeHtml(clientIp)}</td></tr>
+-                    <tr><td style="padding: 8px 0; color: #666;"><strong>Data/Hora:</strong></td><td>${new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</td></tr>
+-                  </table>
+-                </div>
+-                <div style="background: #fff3cd; padding: 15px; border-radius: 8px;">
+-                  <p style="margin: 0; font-size: 14px; color: #856404;"><strong>⚠️ Não reconhece este acesso?</strong><br>Altere sua senha e habilite a autenticação em duas etapas (2FA).</p>
+-                </div>
+-              </div>
+-            </body>
+-            </html>`;
++          const emailHtml = buildDeviceAlertEmail({
++            deviceName: device_name,
++            browser,
++            os,
++            clientIp,
++            whenLabel: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
++          });
+ 
+           const resendResp = await fetch("https://api.resend.com/emails", {
+             method: "POST",
+diff --git a/supabase/functions/elevenlabs-dialogue/index.test.ts b/supabase/functions/elevenlabs-dialogue/index.test.ts
+index cb4da12edc..09976d3f8f 100644
+--- a/supabase/functions/elevenlabs-dialogue/index.test.ts
++++ b/supabase/functions/elevenlabs-dialogue/index.test.ts
+@@ -58,6 +58,11 @@ function withFetch(routes: Route[]) {
+         { allowed: true, reason: null, rate_limit_max_requests: 30, rate_limit_window_seconds: 60 },
+       ]));
+     }
++    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
++    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
++    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
++      return Promise.resolve(jsonResp({ is_active: true }));
++    }
+     const route = routes.find((r) => url.includes(r.match));
+     if (!route) return Promise.resolve(new Response("nao stubado", { status: 599 }));
+     return Promise.resolve(route.make());
+diff --git a/supabase/functions/elevenlabs-sfx/index.test.ts b/supabase/functions/elevenlabs-sfx/index.test.ts
+index 39274f98b2..040b1b1c94 100644
+--- a/supabase/functions/elevenlabs-sfx/index.test.ts
++++ b/supabase/functions/elevenlabs-sfx/index.test.ts
+@@ -165,3 +165,61 @@ Deno.test("IA-009: flag de voz ligada -> 200 e o provedor é chamado (o gate nã
+     }
+   });
+ });
++
++// LGPD (doc 07 / mesmo achado do log de voz): a geração é PAGA e o prompt pode
++// conter dado pessoal, então NENHUMA linha de log da Edge pode carregar o texto.
++// O `Logger` escreve por `console.log/warn/error` (uma string JSON por linha),
++// então o teste captura as três saídas e varre cada uma.
++const PROMPT_COM_DADO = "som de estalo para a cliente Ana, CPF 123.456.789-00";
++
++Deno.test("LGPD: o prompt do usuário e um CPF sintético não aparecem no log da geração", async () => {
++  await withEnv(ENV_OK, async () => {
++    const stub = withFetch([ROTA_AUTH, ROTA_NETWORK_POLICY, ROTA_RATE_LIMIT, ROTA_SFX, ROTA_FLAG_ON]);
++    const linhas: string[] = [];
++    const original = { log: console.log, warn: console.warn, error: console.error };
++    const capturar = (...args: unknown[]) => {
++      linhas.push(args.map((a) => (typeof a === "string" ? a : JSON.stringify(a))).join(" "));
++    };
++    console.log = capturar as typeof console.log;
++    console.warn = capturar as typeof console.warn;
++    console.error = capturar as typeof console.error;
++    try {
++      const res = await handleElevenLabsSfx(
++        sfxRequest({ prompt: PROMPT_COM_DADO, duration: 5, mode: "sfx" }),
++      );
++      assert(res.status === 200, `esperado 200, veio ${res.status}`);
++    } finally {
++      console.log = original.log;
++      console.warn = original.warn;
++      console.error = original.error;
++      stub.restore();
++    }
++
++    const tudo = linhas.join("\n");
++    assert(tudo.length > 0, "o handler precisa ter logado algo");
++    assert(!tudo.includes(PROMPT_COM_DADO), "o log não pode conter o prompt do usuário");
++    assert(!tudo.includes("123.456.789-00"), "o log não pode conter CPF");
++    assert(!tudo.includes("cliente Ana"), "o log não pode conter o nome do cliente");
++
++    const entradas = linhas
++      .map((l) => {
++        try {
++          return JSON.parse(l) as Record<string, unknown>;
++        } catch {
++          return null;
++        }
++      })
++      .filter((e): e is Record<string, unknown> => e !== null);
++    const geracao = entradas.find((e) => e.msg === "Generating audio");
++    assert(geracao, "o log da geração precisa existir");
++    assert(
++      geracao.prompt_length === PROMPT_COM_DADO.length,
++      `o log precisa do TAMANHO do prompt (${PROMPT_COM_DADO.length}), veio ${geracao.prompt_length}`,
++    );
++    assert(
++      typeof geracao.request_id === "string" && geracao.request_id.length > 0,
++      "o log precisa do identificador curto da requisição",
++    );
++    assert(!("prompt" in geracao), "o log NÃO pode ter a chave `prompt`");
++  });
++});
+diff --git a/supabase/functions/elevenlabs-sfx/index.ts b/supabase/functions/elevenlabs-sfx/index.ts
+index 9db4260aba..2eb75c5c33 100644
+--- a/supabase/functions/elevenlabs-sfx/index.ts
++++ b/supabase/functions/elevenlabs-sfx/index.ts
+@@ -38,7 +38,17 @@ export async function handleElevenLabsSfx(req: Request): Promise<Response> {
+     const isMusic = mode === "music";
+     const spec = buildElevenLabsRequest({ prompt, duration, mode });
+ 
+-    log.info(`Generating ${isMusic ? "music" : "sfx"}: "${prompt}" (${duration || (isMusic ? 15 : 5)}s)`);
++    // LGPD (doc 07, mesmo achado do log de voz corrigido no `voice-agent`): o
++    // log registra só METADADOS do pedido — tamanho do prompt e um identificador
++    // curto da requisição —, NUNCA o texto digitado pelo usuário. O prompt pode
++    // conter dado pessoal e os logs de Edge ficam retidos fora do nosso controle
++    // de purga. O `Logger` já carimba o `rid` próprio na linha.
++    log.info("Generating audio", {
++      mode: isMusic ? "music" : "sfx",
++      prompt_length: prompt.length,
++      request_id: crypto.randomUUID().slice(0, 8),
++      seconds: duration || (isMusic ? 15 : 5),
++    });
+ 
+     const iniciadoEm = Date.now();
+     const response = await fetch(spec.url, {
+diff --git a/supabase/functions/elevenlabs-sts/index.test.ts b/supabase/functions/elevenlabs-sts/index.test.ts
+index fb83a898e4..836b43ff35 100644
+--- a/supabase/functions/elevenlabs-sts/index.test.ts
++++ b/supabase/functions/elevenlabs-sts/index.test.ts
+@@ -67,6 +67,11 @@ function withFetch(routes: Route[]) {
+         { allowed: true, reason: null, rate_limit_max_requests: 30, rate_limit_window_seconds: 60 },
+       ]));
+     }
++    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
++    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
++    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
++      return Promise.resolve(jsonResp({ is_active: true }));
++    }
+     const route = routes.find((r) => url.includes(r.match));
+     if (!route) return Promise.resolve(new Response("nao stubado", { status: 599 }));
+     return Promise.resolve(route.make());
+@@ -458,3 +463,34 @@ Deno.test("IA-009: flag de voz desligada -> 503 AI_DISABLED e ZERO chamada ao pr
+     }
+   });
+ });
++// G3: o teto e a fronteira de `content-length` do STS passaram a vir do `_shared/`
++// (`_shared/sts-upload.ts`) — o MESMO código que o `voice-changer` usa. A prova aqui é
++// que a fronteira do CABEÇALHO recusa o corpo anunciado acima dos 25 MiB sem tocar o
++// provedor, e que o teto segue sendo o do caminho de STT.
++Deno.test("G3: content-length acima de MAX_STS_AUDIO_BYTES -> 413 sem POST ao provedor", async () => {
++  await withEnv(ENV_OK, async () => {
++    const stub = withFetch(ROTAS_OK);
++    try {
++      const res = await handleElevenLabsSts(
++        stsRequest(
++          formFor(new File([oggBytes()], "audio.ogg", { type: "audio/ogg" })),
++          true,
++          { "content-length": String(MAX_STS_AUDIO_BYTES + 1) },
++        ),
++      );
++
++      assert(res.status === 413, `esperado 413, veio ${res.status}`);
++      assert(
++        callsTo(stub.calls, PROVIDER).length === 0,
++        "corpo acima do teto não pode chegar ao provedor pago",
++      );
++      const body = await res.json() as { error?: string };
++      assert(
++        typeof body.error === "string" && body.error.includes(String(MAX_STS_AUDIO_BYTES)),
++        `esperado erro citando o teto de 25 MiB, veio: ${JSON.stringify(body)}`,
++      );
++    } finally {
++      stub.restore();
++    }
++  });
++});
+diff --git a/supabase/functions/elevenlabs-sts/index.ts b/supabase/functions/elevenlabs-sts/index.ts
+index 555eec1598..65f5a28d0f 100644
+--- a/supabase/functions/elevenlabs-sts/index.ts
++++ b/supabase/functions/elevenlabs-sts/index.ts
+@@ -19,76 +19,24 @@ import { resolveElevenLabsStsInputs } from "../_shared/schemas.ts";
+  * Mesmo teto do STT (`ai-transcribe-audio`, 25 MiB).
+  */
+ 
+-/** Teto do upload aceito, igual ao do caminho de STT. */
+-export const MAX_STS_AUDIO_BYTES = 25 * 1024 * 1024;
+-
+-/** Containers que o app envia (gravador webm/opus, wav, m4a, mp3) e o provedor aceita. */
+-export type StsAudioFormat = "mp3" | "wav" | "ogg" | "webm" | "m4a";
+-
+-/** Bytes lidos para identificar o container (ID3 + cabeçalho de frame mp3 já bastam). */
+-export const STS_SNIFF_BYTES = 16;
+-
+-function startsWith(bytes: Uint8Array, ascii: string): boolean {
+-  if (bytes.length < ascii.length) return false;
+-  for (let i = 0; i < ascii.length; i++) {
+-    if (bytes[i] !== ascii.charCodeAt(i)) return false;
+-  }
+-  return true;
+-}
+-
+-/**
+- * Identifica o container pelos BYTES reais. Devolve `null` quando não é nenhum
+- * áudio reconhecido — o chamador recusa em vez de mandar payload que o provedor
+- * recusaria (ou, pior, tratar como áudio).
+- */
+-export function sniffStsAudioFormat(bytes: Uint8Array): StsAudioFormat | null {
+-  if (bytes.length >= 12 && startsWith(bytes, "RIFF") && startsWith(bytes.subarray(8), "WAVE")) {
+-    return "wav";
+-  }
+-  if (startsWith(bytes, "OggS")) return "ogg";
+-  // EBML (webm/mkv): 0x1A 0x45 0xDF 0xA3
+-  if (bytes.length >= 4 && bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) {
+-    return "webm";
+-  }
+-  // ISO-BMFF (mp4/m4a): "ftyp" no offset 4.
+-  if (bytes.length >= 8 && startsWith(bytes.subarray(4), "ftyp")) return "m4a";
+-  if (startsWith(bytes, "ID3")) return "mp3";
+-  // Frame MPEG sem tag ID3: sincronismo de 11 bits (0xFF + top 3 bits em 1).
+-  if (bytes.length >= 2 && bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0) return "mp3";
+-  return null;
+-}
+-
+-/** Recusa tipada do upload (status + mensagem), ou `null` quando pode seguir. */
+-export interface StsUploadRejection {
+-  status: number;
+-  error: string;
+-}
+-
+-/** Lê só os primeiros bytes do arquivo — o suficiente para o container. */
+-async function readHead(file: File): Promise<Uint8Array> {
+-  const head = await file.slice(0, STS_SNIFF_BYTES).arrayBuffer();
+-  return new Uint8Array(head);
+-}
+-
+-/**
+- * Confere tamanho real e conteúdo ANTES de gastar o provedor. O `File.type`
+- * declarado NÃO é fonte de verdade: a prova do tipo é a assinatura dos bytes.
+- */
+-export async function validateStsUpload(file: File): Promise<StsUploadRejection | null> {
+-  if (file.size === 0) {
+-    return { status: 400, error: "Arquivo de áudio vazio" };
+-  }
+-  if (file.size > MAX_STS_AUDIO_BYTES) {
+-    return {
+-      status: 413,
+-      error: `Audio file too large (max ${MAX_STS_AUDIO_BYTES} bytes)`,
+-    };
+-  }
+-  if (!sniffStsAudioFormat(await readHead(file))) {
+-    return { status: 415, error: "Conteúdo não é um áudio reconhecido" };
+-  }
+-  return null;
+-}
++/** Teto do upload aceito, igual ao do caminho de STT. O validador de upload (teto +
++ * content-length + magic bytes) mora em `_shared/` desde o G3, para ser o MESMO
++ * código do `voice-changer`. Reexportado por este módulo para não mudar o caminho
++ * de import dos consumidores e testes existentes. */
++export {
++  announcedAudioTooLarge,
++  MAX_STS_AUDIO_BYTES,
++  sniffStsAudioFormat,
++  STS_SNIFF_BYTES,
++  validateStsUpload,
++} from "../_shared/sts-upload.ts";
++export type { StsAudioFormat, StsUploadRejection } from "../_shared/sts-upload.ts";
++
++import {
++  announcedAudioTooLarge,
++  MAX_STS_AUDIO_BYTES,
++  validateStsUpload,
++} from "../_shared/sts-upload.ts";
+ 
+ export async function handleElevenLabsSts(req: Request): Promise<Response> {
+   const cors = handleCors(req);
+@@ -125,9 +73,12 @@ export async function handleElevenLabsSts(req: Request): Promise<Response> {
+     // Teto no cabeçalho ANTES de `req.formData()`: o corpo abusivo não chega a
+     // ser lido para a memória (o `content-length` pode mentir para baixo, e aí o
+     // `size` real do File decide no passo seguinte).
+-    const announced = Number(req.headers.get("content-length") ?? "");
+-    if (Number.isFinite(announced) && announced > MAX_STS_AUDIO_BYTES) {
+-      return errorResponse(`Audio file too large (max ${MAX_STS_AUDIO_BYTES} bytes)`, 413, req);
++    if (announcedAudioTooLarge(req, MAX_STS_AUDIO_BYTES)) {
++      return errorResponse(
++        `Arquivo de áudio grande demais (máximo ${MAX_STS_AUDIO_BYTES} bytes)`,
++        413,
++        req,
++      );
+     }
+ 
+     const formData = await req.formData();

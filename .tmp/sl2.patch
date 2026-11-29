@@ -1,0 +1,1283 @@
+diff --git a/supabase/functions/_shared/gmail-helpers.ts b/supabase/functions/_shared/gmail-helpers.ts
+index 39b8ff4843..6efe497814 100644
+--- a/supabase/functions/_shared/gmail-helpers.ts
++++ b/supabase/functions/_shared/gmail-helpers.ts
+@@ -31,6 +31,27 @@ interface GmailLabelList { labels?: Array<{ id: string; name: string; type: stri
+ interface GmailTokens { access_token: string; refresh_token: string }
+ interface GmailAccountForToken { id: string; token_expires_at: string }
+ 
++// ── Refresh do token do Gmail: UMA cópia em todo o projeto ────────────────
++// Todo caminho que renova o access_token passa por aqui: `ensureValidToken`
++// (gmail-cron-sync, gmail-sync, gmail-send, gmail-webhook) e o seam
++// `deps.google.refreshToken` do gmail-oauth. Antes existiam 4 POSTs duplicados
++// em oauth2.googleapis.com/token, e os dois edges com cópia própria engoliam o
++// corpo da recusa ("Failed to refresh token"), então o token revogado virava
++// erro genérico em vez de 'reauth_required'. O corpo do erro (invalid_grant /
++// unauthorized_client) é preservado na mensagem — é o que isGmailReauthError
++// usa — e nunca carrega token.
++export interface GmailRefreshedTokens { access_token: string; refresh_token?: string; expires_in: number }
++
++export async function requestGmailTokenRefresh(refreshToken: string, clientId: string, clientSecret: string): Promise<GmailRefreshedTokens> {
++  const response = await fetch("https://oauth2.googleapis.com/token", {
++    method: "POST",
++    headers: { "Content-Type": "application/x-www-form-urlencoded" },
++    body: new URLSearchParams({ refresh_token: refreshToken, client_id: clientId, client_secret: clientSecret, grant_type: "refresh_token" }),
++  });
++  if (!response.ok) throw new Error(`Gmail token refresh rejected (${response.status}): ${await response.text()}`);
++  return await response.json() as GmailRefreshedTokens;
++}
++
+ export function getHeader(headers: Array<{ name: string; value: string }>, name: string): string {
+   return headers.find(header => header.name.toLowerCase() === name.toLowerCase())?.value || "";
+ }
+@@ -109,8 +130,16 @@ export async function ensureValidToken(supabase: SupabaseClient, account: GmailA
+     method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+     body: new URLSearchParams({ refresh_token: storedTokens.refresh_token, client_id: requireEnv("GOOGLE_CLIENT_ID"), client_secret: requireEnv("GOOGLE_CLIENT_SECRET"), grant_type: "refresh_token" }),
+   });
+-  if (!response.ok) throw new Error("Failed to refresh token");
++  if (!response.ok) {
++    // O corpo do Google distingue token revogado/expirado (invalid_grant) de
++    // falha transitória — sem ele a conta cairia em "error" mudo. O corpo do
++    // erro do refresh nunca carrega token.
++    const detail = await response.text();
++    throw new Error(`Gmail token refresh rejected (${response.status}): ${detail}`);
++  }
+   const tokens = await response.json() as { access_token: string; refresh_token?: string; expires_in: number };
++
++  const tokens = await requestGmailTokenRefresh(storedTokens.refresh_token, requireEnv("GOOGLE_CLIENT_ID"), requireEnv("GOOGLE_CLIENT_SECRET"));
+   const newExpiresAt = new Date(Date.now() + tokens.expires_in * 1000).toISOString();
+   await storeTokens(supabase, account.id, tokens.access_token, tokens.refresh_token || null);
+   const { error } = await supabase.from("gmail_accounts").update({ token_expires_at: newExpiresAt }).eq("id", account.id);
+@@ -317,7 +346,54 @@ export async function runGmailFullSync(supabase: SupabaseClient, accountId: stri
+   const { error } = await supabase.from("gmail_accounts").update({
+     sync_status: "synced", history_id: profile.historyId,
+     last_sync_at: new Date().toISOString(), last_error: null,
++    // sincronizar de novo zera a espera crescente das falhas transitórias
++    error_count: 0, next_attempt_at: null,
+   }).eq("id", accountId);
+   if (error) throw new Error("Failed to persist Gmail sync cursor");
+   return result;
+ }
++
++// ── Classificação da falha de conta (R2/Gmail reauth) ──────────────────────
++// O refresh recusado pelo Google (`invalid_grant`, `unauthorized_client`) ou o
++// token revogado/expirado exigem RECONECTAR a conta — não é falha transitória.
++// Essas contas passam a `sync_status = 'reauth_required'` (estado explícito que
++// o front lê para dizer "reconecte"), e as demais falhas ficam em `error` com a
++// contagem de tentativas. Qualquer sincronização bem-sucedida volta a gravar
++// `synced` e limpa `last_error`.
++export type GmailAccountFailure = "reauth_required" | "error";
++
++export const GMAIL_REAUTH_MESSAGE = "Sessão do Gmail expirada — reconecte a conta";
++
++const GMAIL_REAUTH_MARKERS = ["invalid_grant", "unauthorized_client", "expired or revoked", "revoked"];
++
++export function isGmailReauthError(error: unknown): boolean {
++  const message = (error instanceof Error ? error.message : String(error ?? "")).toLowerCase();
++  return GMAIL_REAUTH_MARKERS.some(marker => message.includes(marker));
++}
++
++// `last_error` é exibido na interface: nunca leva token nem endereço/e-mail completo.
++export function sanitizeGmailErrorMessage(raw: string): string {
++  return String(raw ?? "")
++    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
++    .replace(/\b(ya29\.[A-Za-z0-9._-]+|1\/\/[A-Za-z0-9._-]+)\b/g, "[token]")
++    .slice(0, 200);
++}
++
++export async function recordGmailAccountFailure(
++  supabase: SupabaseClient,
++  accountId: string,
++  error: unknown,
++  attempts: number,
++): Promise<GmailAccountFailure> {
++  const status: GmailAccountFailure = isGmailReauthError(error) ? "reauth_required" : "error";
++  const detail = sanitizeGmailErrorMessage(error instanceof Error ? error.message : String(error ?? ""));
++  const base = status === "reauth_required"
++    ? GMAIL_REAUTH_MESSAGE
++    : `${Math.max(1, attempts)} tentativa(s) de sincronização falharam`;
++  const lastError = detail && !base.includes(detail) ? `${base}: ${detail}` : base;
++  const { error: updateError } = await supabase.from("gmail_accounts")
++    .update({ sync_status: status, last_error: lastError })
++    .eq("id", accountId);
++  if (updateError) throw new Error("Failed to record Gmail account failure state");
++  return status;
++}
+diff --git a/supabase/functions/_shared/validation.ts b/supabase/functions/_shared/validation.ts
+index 6a1d3f7e89..b8e38c15d5 100644
+--- a/supabase/functions/_shared/validation.ts
++++ b/supabase/functions/_shared/validation.ts
+@@ -26,6 +26,7 @@ import {
+   scheduleRateLimitDenial,
+   type RateLimitLogWriter,
+ } from './rate-limit-log.ts';
++import { isAllowedOrigin, FALLBACK_ORIGIN } from './cors-origins.ts';
+ 
+ // ─── Structured Logger ─────────────────────────────────────────
+ 
+@@ -105,30 +106,6 @@ export class Logger {
+   }
+ }
+ 
+-// Endereco canonico de producao no CORS (ver docs/runbooks/deploy.md). So ele
+-// entra na lista exata: os hosts que ja serviram o app fora do fluxo
+-// GitHub -> Vercel entregavam build velho. URLs de deployment/preview deste
+-// projeto (zappwebv2-<hash|branch>-juca1.vercel.app) continuam em
+-// ORIGIN_PATTERNS; o alias padrao do projeto (zappwebv2-juca1.vercel.app)
+-// deixa de ser aceito de proposito, para existir UM endereco canonico.
+-const EXACT_ALLOWED_ORIGINS = new Set([
+-  'https://zapp-web-v2.vercel.app',
+-]);
+-
+-const ORIGIN_PATTERNS = [
+-  /^https:\/\/zappwebv2-[a-z0-9-]+-juca1\.vercel\.app$/,
+-  /^http:\/\/localhost(?::\d{1,5})?$/,
+-  /^http:\/\/127\.0\.0\.1(?::\d{1,5})?$/,
+-];
+-
+-/** Origens do projeto (canônica + padrões de preview/local). Exportado para que
+- * edge functions que precisam montar um `redirectTo` do GoTrue usem a MESMA
+- * allow-list do CORS, em vez de repetí-la (open-redirect por origem do chamador). */
+-export function isAllowedOrigin(origin: string): boolean {
+-  return EXACT_ALLOWED_ORIGINS.has(origin) ||
+-    ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
+-}
+-
+ /** Security headers applied to all responses */
+ const SECURITY_HEADERS: Record<string, string> = {
+   'X-Content-Type-Options': 'nosniff',
+@@ -145,15 +122,15 @@ const SECURITY_HEADERS: Record<string, string> = {
+ /** Build CORS + security headers with origin validation */
+ export function getCorsHeaders(req?: Request): Record<string, string> {
+   const origin = req?.headers.get('origin') || '';
+-  const allowedOrigin = isAllowedOrigin(origin) ? origin : 'https://zapp-web-v2.vercel.app';
++  const allowedOrigin = isAllowedOrigin(origin) ? origin : FALLBACK_ORIGIN;
+   const requestId = req?.headers.get('x-request-id') || crypto.randomUUID();
+   return {
+     ...SECURITY_HEADERS,
+     'Access-Control-Allow-Origin': allowedOrigin,
+     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+     'Access-Control-Allow-Headers':
+-      'authorization, x-client-info, apikey, content-type, x-app-name, x-app-version, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-hub-signature-256, x-signature, x-webhook-signature, x-evolution-signature, x-contract-version, x-request-id',
+-    'Access-Control-Expose-Headers': 'x-request-id, x-degraded',
++      'authorization, x-client-info, apikey, content-type, x-app-name, x-app-version, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-hub-signature-256, x-signature, x-webhook-signature, x-evolution-signature, x-contract-version, x-request-id, x-correlation-id, traceparent',
++    'Access-Control-Expose-Headers': 'x-request-id, x-correlation-id, x-degraded',
+     'Access-Control-Max-Age': '86400',
+     Vary: 'Origin',
+     'X-Request-ID': requestId,
+@@ -382,9 +359,8 @@ function recordRateLimitDenialFor(
+ export async function enforceRateLimit(
+   key: string,
+   maxRequests = 30,
+-  windowMs = 60_000,
+-  ctx: EnforceRateLimitContext = {},
+-): Promise<{ allowed: boolean; remaining: number; persistent: boolean }> {
++  windowMs = 60_000
++): Promise<{ allowed: boolean; remaining: number; persistent: boolean; unavailable?: boolean }> {
+   const local = checkRateLimit(key, maxRequests, windowMs);
+   if (!local.allowed) {
+     recordRateLimitDenialFor(key, maxRequests, ctx);
+@@ -399,9 +375,11 @@ export async function enforceRateLimit(
+     });
+     if (error) throw error;
+     const row = (Array.isArray(data) ? data[0] : data) as { allowed?: unknown; remaining?: unknown } | null;
+-    if (!row || typeof row.allowed !== "boolean") return { ...local, persistent: false };
+-    if (row.allowed === false) {
+-      recordRateLimitDenialFor(key, maxRequests, ctx);
++    if (!row || typeof row.allowed !== "boolean") {
++      // A RPC respondeu, mas sem o contrato esperado: o contador persistente não
++      // vale. Marca `unavailable` para quem precisa falhar FECHADO (auth-login),
++      // sem mudar o comportamento de quem aceita o fallback local.
++      return { ...local, persistent: false, unavailable: true };
+     }
+     return {
+       allowed: row.allowed,
+@@ -410,7 +388,7 @@ export async function enforceRateLimit(
+     };
+   } catch (err) {
+     console.warn("[rate-limit] limiter persistente indisponivel; usando contador local:", String(err));
+-    return { ...local, persistent: false };
++    return { ...local, persistent: false, unavailable: true };
+   }
+ }
+ 
+@@ -440,6 +418,37 @@ export type AuthUserResult = {
+   error: unknown;
+ };
+ 
++/** Resultado da leitura de `profiles.is_active` (estrutural; testável offline). */
++export type ProfileActiveResult = {
++  data: { is_active: boolean | null } | null;
++  error: unknown;
++};
++
++/** Leitura de `profiles.is_active` pelo `user_id` do usuário autenticado. */
++export type ProfileActiveLookup = (userId: string) => PromiseLike<ProfileActiveResult>;
++
++/**
++ * Default de produção: resolve `profiles.is_active` por `user_id` (igualdade
++ * EXATA em `profiles.user_id`, índice UNIQUE NOT NULL e o MESMO id de
++ * `auth.users`). Nunca por `profiles.email` (nullable, sem UNIQUE garantido) nem
++ * por `ilike` (curinga do PostgREST). O cast para o builder do supabase-js é
++ * local e intencional: expor o builder na assinatura estoura a instanciação de
++ * tipos (TS2589).
++ */
++export function profileActiveFrom(client: RateLimitRpcClient): ProfileActiveLookup {
++  const c = client as unknown as {
++    from(table: string): {
++      select(columns: string): {
++        eq(column: string, value: string): {
++          maybeSingle(): PromiseLike<ProfileActiveResult>;
++        };
++      };
++    };
++  };
++  return (userId: string) =>
++    c.from("profiles").select("is_active").eq("user_id", userId).maybeSingle();
++}
++
+ /**
+  * Dependências injetáveis de `requireAuth` (para teste offline). Em produção
+  * ficam ausentes e `requireAuth` usa o caminho real (esm.sh + env + service_role).
+@@ -456,12 +465,9 @@ export interface RequireAuthOptions {
+   /** Fallback de rate limit quando a RPC não tem regra p/ o endpoint (máximos atuais). */
+   defaultMaxRequests?: number;
+   defaultWindowSeconds?: number;
+-  /**
+-   * Escritor de `rate_limit_logs` para as negações de política de rede (403).
+-   * Padrão: `recordRateLimitDenial` (client service_role, best-effort).
+-   * Injectable p/ testar a gravação sem tocar rede/env.
+-   */
+-  rateLimitLogWriter?: RateLimitLogWriter;
++  /** Leitura de `profiles.is_active` do usuário autenticado (R2-AUTH-004).
++   *  Injectable p/ teste; ausente em produção = client service_role real. */
++  getProfileActive?: ProfileActiveLookup;
+ }
+ 
+ /**
+@@ -539,6 +545,32 @@ export async function requireAuth(
+   if (!decision.allowed) {
+     return networkPolicyDenialResponse(decision, req);
+   }
++
++  // 3. R2-AUTH-004 (item 6): perfil inativo/ausente NÃO opera. A checagem roda
++  //    DEPOIS da autenticação e da política de rede e ANTES de qualquer efeito
++  //    do handler; consumidores de requireAuth herdam a trava sem edição
++  //    individual. O perfil é resolvido por `profiles.user_id` (UNIQUE NOT NULL,
++  //    o MESMO id de auth.users) — igualdade exata, nunca por e-mail/ilike.
++  let profile: ProfileActiveResult;
++  try {
++    // Criação do client (import dinâmico + env) e execução do lookup sob o mesmo
++    // guarda-chuva: exceção/rejeição aqui vira negação fechada, nunca liberação.
++    const lookup = opts.getProfileActive ??
++      profileActiveFrom(await (opts.policyRpcFactory ?? getServiceClient)());
++    profile = await lookup(userId);
++  } catch {
++    // Fail-closed (indecidível): não dá para provar que o perfil está ativo.
++    return errorResponse("Service unavailable", 503, req);
++  }
++  if (profile.error) {
++    // Fail-closed: consulta que falhou não libera a operação.
++    return errorResponse("Service unavailable", 503, req);
++  }
++  // Ausente, inativo (`false`) ou `is_active` nulo: 403 neutro, o MESMO corpo da
++  // negação da política de rede — não revela existência nem estado do perfil.
++  if (!profile.data || profile.data.is_active !== true) {
++    return errorResponse("Access denied", 403, req);
++  }
+   return { userId };
+ }
+ 
+diff --git a/supabase/functions/approve-password-reset/index.test.ts b/supabase/functions/approve-password-reset/index.test.ts
+index 2465e8283b..80e94289b6 100644
+--- a/supabase/functions/approve-password-reset/index.test.ts
++++ b/supabase/functions/approve-password-reset/index.test.ts
+@@ -11,6 +11,7 @@ import {
+   type ApproveResetCallerClient,
+   type ApproveResetEmailClient,
+ } from "./index.ts";
++import { resetRateLimitServiceClient } from "../_shared/validation.ts";
+ 
+ function assert(condition: unknown, message: string): asserts condition {
+   if (!condition) throw new Error(message);
+@@ -44,9 +45,15 @@ function fakeCaller(opts: { isAdmin?: boolean; userId?: string | null } = {}) {
+ 
+ function fakeAdmin(
+   row: Record<string, unknown> | null,
+-  opts: { updateError?: { message: string }; auditError?: { message: string } } = {},
++  opts: {
++    updateError?: { message: string };
++    auditError?: { message: string };
++    /** Linhas devolvidas pelo UPDATE (o CAS: [] = nenhuma linha casou). */
++    updateRows?: Array<{ id: string }> | null;
++  } = {},
+ ) {
+   const calls: DbCall[] = [];
++  const filters: string[] = [];
+   const admin = {
+     from(table: string) {
+       let op = "";
+@@ -68,7 +75,10 @@ function fakeAdmin(
+           payload = p;
+           return builder;
+         },
+-        eq: () => builder,
++        eq: (col: string, val: unknown) => {
++          filters.push(`${table}.${col}=${String(val)}`);
++          return builder;
++        },
+         single: () => {
+           calls.push({ table, op: op || "select" });
+           return Promise.resolve({ data: row, error: row ? null : { message: "not found" } });
+@@ -79,7 +89,7 @@ function fakeAdmin(
+         ) => {
+           calls.push({ table, op, payload });
+           const result = op === "update"
+-            ? { data: null, error: opts.updateError ?? null }
++            ? { data: opts.updateRows === undefined ? [{ id: REQUEST_ID }] : opts.updateRows, error: opts.updateError ?? null }
+             : op === "insert"
+             ? { data: null, error: opts.auditError ?? null }
+             : { data: null, error: null };
+@@ -89,7 +99,7 @@ function fakeAdmin(
+       return builder;
+     },
+   } as unknown as ApproveResetAdminClient;
+-  return { admin, calls };
++  return { admin, calls, filters };
+ }
+ 
+ function fakeEmail(opts: { error?: { message: string } | null } = {}) {
+@@ -112,7 +122,7 @@ const env = (name: string) => {
+   throw new Error(`env inesperado: ${name}`);
+ };
+ 
+-const baseDeps = { env, checkRateLimit: () => ({ allowed: true }) };
++const baseDeps = { env, enforceRateLimit: async () => ({ allowed: true }) };
+ 
+ function makeRequest(body: unknown, headers: Record<string, string> = {}): Request {
+   return new Request("https://stub.supabase.co/functions/v1/approve-password-reset", {
+@@ -335,12 +345,87 @@ Deno.test("rate limit responde 429 antes de qualquer efeito", async () => {
+ 
+   const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
+     env,
+-    checkRateLimit: () => ({ allowed: false }),
++    enforceRateLimit: async () => ({ allowed: false }),
+     caller,
+     admin,
+     emailClient: email.client,
+   });
+ 
+   assert(res.status === 429, `veio ${res.status}`);
++  assert(res.headers.get("Retry-After") !== null, "o 429 deve trazer Retry-After");
+   assert(email.calls.length === 0 && calls.length === 0, "rate limit não pode ter efeito");
+ });
++
++Deno.test("rate limit por USUARIO pos-auth: limite persistente por conta -> 429", async () => {
++  const { caller } = fakeCaller();
++  const { admin, calls } = fakeAdmin(pendingRow());
++  const email = fakeEmail();
++  const keys: string[] = [];
++
++  const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
++    env,
++    enforceRateLimit: async (key) => {
++      keys.push(key);
++      return { allowed: !key.includes(":user:") };
++    },
++    caller,
++    admin,
++    emailClient: email.client,
++  });
++
++  assert(res.status === 429, `veio ${res.status}`);
++  assert(
++    keys.length === 2 && keys[0] === "approve-reset:unknown" && keys[1] === `approve-reset:user:${CALLER_ID}`,
++    `chaves inesperadas: ${JSON.stringify(keys)}`,
++  );
++  assert(email.calls.length === 0 && calls.length === 0, "limite por usuário não pode ter efeito");
++});
++
++Deno.test("aprovação concorrente: UPDATE afeta 0 linhas -> 409 e nada auditado", async () => {
++  // O CAS (WHERE id=... AND status='pending') não casa porque outro pedido
++  // concorrente já aprovou. Sem a guarda de linhas afetadas, este handler
++  // reescreveria reviewed_by de quem venceu e auditaria "approved" de novo.
++  const { caller } = fakeCaller();
++  const { admin, calls, filters } = fakeAdmin(pendingRow(), { updateRows: [] });
++  const email = fakeEmail();
++
++  const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
++    ...baseDeps,
++    caller,
++    admin,
++    emailClient: email.client,
++  });
++
++  assert(res.status === 409, `esperado 409, veio ${res.status}`);
++  assert(
++    filters.includes("password_reset_requests.status=pending"),
++    `o UPDATE deve filtrar status='pending': ${JSON.stringify(filters)}`,
++  );
++  assert(
++    !calls.some((c) => c.table === "audit_logs" && c.op === "insert"),
++    `perdedor do corrida não pode auditar 'approved': ${JSON.stringify(calls)}`,
++  );
++});
++
++Deno.test("rejeição concorrente: UPDATE afeta 0 linhas -> 409 e nada auditado", async () => {
++  const { caller } = fakeCaller();
++  const { admin, calls, filters } = fakeAdmin(pendingRow(), { updateRows: [] });
++  const email = fakeEmail();
++
++  const res = await handleApprovePasswordResetRequest(makeRequest(REJECT_BODY), {
++    ...baseDeps,
++    caller,
++    admin,
++    emailClient: email.client,
++  });
++
++  assert(res.status === 409, `esperado 409, veio ${res.status}`);
++  assert(
++    filters.includes("password_reset_requests.status=pending"),
++    `o UPDATE deve filtrar status='pending': ${JSON.stringify(filters)}`,
++  );
++  assert(
++    !calls.some((c) => c.table === "audit_logs" && c.op === "insert"),
++    `nada pode ser auditado quando o CAS não casa: ${JSON.stringify(calls)}`,
++  );
++});
+diff --git a/supabase/functions/approve-password-reset/index.ts b/supabase/functions/approve-password-reset/index.ts
+index 20c7ff619e..41f1fefad2 100644
+--- a/supabase/functions/approve-password-reset/index.ts
++++ b/supabase/functions/approve-password-reset/index.ts
+@@ -7,7 +7,7 @@ import {
+   requireEnv,
+   isAllowedOrigin,
+   Logger,
+-  checkRateLimit,
++  enforceRateLimit,
+   getClientIP,
+ } from "../_shared/validation.ts";
+ import { ApprovePasswordResetSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
+@@ -43,7 +43,8 @@ export interface ApproveResetEmailClient {
+ 
+ export interface ApproveResetDeps {
+   env?: (name: string) => string;
+-  checkRateLimit?: (key: string, maxRequests: number, windowMs: number) => { allowed: boolean };
++  // Rate limit persistente (edge_rate_limits) em vez do contador em memoria.
++  enforceRateLimit?: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>;
+   caller?: ApproveResetCallerClient;
+   admin?: ApproveResetAdminClient;
+   emailClient?: ApproveResetEmailClient;
+@@ -84,10 +85,11 @@ export async function handleApprovePasswordResetRequest(
+ 
+   const log = new Logger("approve-password-reset");
+   const env = deps.env ?? requireEnv;
+-  const rateLimit = deps.checkRateLimit ?? checkRateLimit;
++  const rateLimit = deps.enforceRateLimit ?? enforceRateLimit;
+ 
++  // Pre-auth: protege a funcao de quem ainda nao se autenticou (chave por IP).
+   const ip = getClientIP(req);
+-  const rl = rateLimit(`approve-reset:${ip}`, 10, 60_000);
++  const rl = await rateLimit(`approve-reset:${ip}`, 10, 60_000);
+   if (!rl.allowed) return errorResponse("Rate limit exceeded", 429, req);
+ 
+   try {
+@@ -111,6 +113,11 @@ export async function handleApprovePasswordResetRequest(
+       return errorResponse("Unauthorized", 401, req);
+     }
+ 
++    // Pos-auth: chave por USUARIO. Sem isso, um admin comprometido que troca de IP
++    // passa so pelo contador por IP — e o contador em memoria zerava a cada isolate.
++    const userRl = await rateLimit(`approve-reset:user:${caller.id}`, 10, 60_000);
++    if (!userRl.allowed) return errorResponse("Rate limit exceeded", 429, req);
++
+     // Só ADMIN aprova. O fluxo redefine a senha da conta alvo (eleva privilégio);
+     // supervisor NÃO pode fazer isso por esta via — era `is_admin_or_supervisor`.
+     const { data: isAdmin, error: roleError } = await supabaseUser.rpc("is_admin", { _user_id: caller.id });
+@@ -155,7 +162,10 @@ export async function handleApprovePasswordResetRequest(
+     const now = new Date().toISOString();
+ 
+     if (action === "reject") {
+-      const { error: updateError } = await supabaseAdmin
++      // CAS: so troca quem ainda esta 'pending'. Se outro pedido (aprovacao
++      // concorrente) ja decidiu, nenhuma linha e afetada e respondemos 409 —
++      // antes, o UPDATE cego sobrescrevia a decisao do outro admin.
++      const { data: rejectedRows, error: updateError } = await supabaseAdmin
+         .from("password_reset_requests")
+         .update({
+           status: "rejected",
+@@ -164,12 +174,18 @@ export async function handleApprovePasswordResetRequest(
+           rejection_reason: rejectionReason || "Solicitação rejeitada pelo administrador",
+           updated_at: now,
+         })
+-        .eq("id", requestId);
++        .eq("id", requestId)
++        .eq("status", "pending")
++        .select("id");
+ 
+       if (updateError) {
+         log.error("Reject update failed", { error: updateError.message });
+         return internalErrorResponse(updateError, req);
+       }
++      if (!Array.isArray(rejectedRows) || rejectedRows.length === 0) {
++        log.warn("Request changed state before reject", { requestId });
++        return errorResponse("Request already processed", 409, req);
++      }
+ 
+       const auditError = await recordAudit(supabaseAdmin, {
+         userId: caller.id,
+@@ -206,7 +222,10 @@ export async function handleApprovePasswordResetRequest(
+       // diria "aprovado / e-mail enviado" sem nada ter sido entregue.
+       log.error("Reset email send failed", { requestId, error: sendError?.message });
+     } else {
+-      const { error: updateError } = await supabaseAdmin
++      // CAS: marca 'approved' so em quem ainda esta 'pending' e confere as linhas
++      // afetadas. Duas aprovacoes simultaneas: a que perde recebe 409 e nao
++      // reescreve reviewed_by de quem venceu.
++      const { data: approvedRows, error: updateError } = await supabaseAdmin
+         .from("password_reset_requests")
+         .update({
+           status: "approved",
+@@ -214,12 +233,18 @@ export async function handleApprovePasswordResetRequest(
+           reviewed_at: now,
+           updated_at: now,
+         })
+-        .eq("id", requestId);
++        .eq("id", requestId)
++        .eq("status", "pending")
++        .select("id");
+ 
+       if (updateError) {
+         log.error("Approve update failed", { error: updateError.message });
+         return internalErrorResponse(updateError, req);
+       }
++      if (!Array.isArray(approvedRows) || approvedRows.length === 0) {
++        log.warn("Request changed state before approve", { requestId });
++        return errorResponse("Request already processed", 409, req);
++      }
+     }
+ 
+     const auditError = await recordAudit(supabaseAdmin, {
+diff --git a/supabase/functions/auth-login/index.test.ts b/supabase/functions/auth-login/index.test.ts
+index e25e889a09..ee23fb13b4 100644
+--- a/supabase/functions/auth-login/index.test.ts
++++ b/supabase/functions/auth-login/index.test.ts
+@@ -18,7 +18,11 @@
+ //   * erro da RPC responde 500 genérico, sem detalhe interno;
+ //   * indisponibilidade do GoTrue responde 503 sem registrar tentativa;
+ //   * o caminho permitido autentica e devolve a sessão;
+-//   * o limite configurável de `auth-login` prevalece sobre os hardcoded.
++//   * o limite configurável de `auth-login` prevalece sobre os hardcoded;
++//   * a negação NÃO chama signInWithPassword nem record_failed_login;
++//   * se o contador PERSISTENTE do limite por e-mail estiver indisponível, o
++//     login falha FECHADO (503) sem autenticar — a guarda por conta não pode
++//     cair para o contador em memória, que zera a cada isolate.
+ //
+ // Run with:
+ //   deno test --config scripts/ci/deno.json supabase/functions/auth-login/index.test.ts
+@@ -49,16 +53,42 @@ function get(): Request {
+ }
+ 
+ /** Fake do client service_role: registra cada RPC e devolve o resultado scriptado. */
+-function fakeAdmin(policy: { data: unknown; error: unknown }, extra: Record<string, { data: unknown; error: unknown }> = {}) {
++function fakeAdmin(
++  policy: { data: unknown; error: unknown },
++  extra: Record<string, { data: unknown; error: unknown }> = {},
++  profiles: { data: { is_active: boolean | null } | null; error: unknown } = { data: { is_active: true }, error: null },
++) {
+   const calls: Array<{ fn: string; args: Record<string, unknown> }> = [];
++  const fromCalls: Array<{ table: string; columns: string; column: string; value: string }> = [];
+   return {
+     calls,
++    fromCalls,
+     rpc(fn: string, args: Record<string, unknown>) {
+       calls.push({ fn, args });
+       if (fn === "resolve_network_policy") return Promise.resolve(policy);
+       if (fn in extra) return Promise.resolve(extra[fn]);
+       return Promise.resolve({ data: null, error: { message: `unexpected rpc ${fn}` } });
+     },
++    // Seam de leitura do perfil: registra o caminho exato (tabela/coluna/valor)
++    // para provar que o lookup é por `profiles.user_id`, não por e-mail/ilike.
++    from(table: string) {
++      let columns = "";
++      let column = "";
++      let value = "";
++      const filter = {
++        eq(col: string, v: string) {
++          column = col;
++          value = v;
++          return {
++            maybeSingle() {
++              fromCalls.push({ table, columns, column, value });
++              return Promise.resolve(profiles);
++            },
++          };
++        },
++      };
++      return { select: (c: string) => { columns = c; return filter; } };
++    },
+   };
+ }
+ 
+@@ -125,6 +155,10 @@ Deno.test("negação por IP (403) responde ANTES de body/credenciais/efeitos", a
+   const body = await res.json();
+   assertEquals(body.error, "Access denied"); // genérico: não revela IP/país/regra
+ 
++  // Só as RPCs de política e de registro do bloqueio foram chamadas — nada de
++  // consultar usuário, gravar tentativa de senha ou consumir rate limit.
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy", "log_login_block"]);
++
+   // Só a RPC de política foi chamada — nada de gate, consultar usuário ou gravar tentativa.
+   assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
+   assertEquals(anon.calls.length, 0);
+@@ -142,6 +176,11 @@ Deno.test("negação por país (403) não chama autenticação nem grava tentati
+   assertEquals(res.status, 403);
+   assertEquals((await res.json()).error, "Access denied");
+ 
++  // record_failed_login e signInWithPassword NUNCA foram chamados; o bloqueio é
++  // registrado (log_login_block) para o painel de auditoria.
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy", "log_login_block"]);
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
++
+   // consume_login_gate, record_failed_login e signInWithPassword NUNCA foram chamados.
+   assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
+   assertEquals(anon.calls.length, 0);
+@@ -164,6 +203,31 @@ Deno.test("erro de decisão responde 503 (indecidível, sem vazar regras)", asyn
+   assertEquals(anon.calls.length, 0);
+ });
+ 
++Deno.test("bloqueio por país registra log_login_block com IP, país, motivo e user-agent", async () => {
++  const admin = fakeAdmin(POLICY_DENY_COUNTRY, { log_login_block: { data: null, error: null } });
++  const anon = fakeAnon();
++  const rl = fakeRateLimit();
++
++  const res = await handleLogin(
++    post(
++      { "x-forwarded-for": IP, "cf-ipcountry": "ru", "user-agent": "Mozilla/5.0 teste" },
++      JSON.stringify({ email: "a@b.com", password: "x" }),
++    ),
++    { admin, anon, enforceRateLimit: rl.enforceRateLimit },
++  );
++
++  assertEquals(res.status, 403);
++  const call = admin.calls.find((c) => c.fn === "log_login_block");
++  // E-mail é null por design: o bloqueio acontece antes de ler o body.
++  assertEquals(call?.args, {
++    p_email: null,
++    p_ip: IP,
++    p_country_code: "RU",
++    p_reason: "country_blocked",
++    p_user_agent: "Mozilla/5.0 teste",
++  });
++});
++
+ Deno.test("método não-POST responde 405 antes da política", async () => {
+   const admin = fakeAdmin(POLICY_DENY_IP);
+   const anon = fakeAnon();
+@@ -455,6 +519,33 @@ Deno.test("falha de transporte que REJEITA a promise responde 503 e NÃO registr
+   assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
+ });
+ 
++Deno.test("limiter persistente indisponível: login por e-mail falha FECHADO (503) sem autenticar", async () => {
++  const admin = allowedAdmin();
++  const anon = fakeAnon();
++  const keys: string[] = [];
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    {
++      admin,
++      anon,
++      enforceRateLimit: (key: string) => {
++        keys.push(key);
++        // O limite por IP respondeu normal; o por e-mail sinaliza indisponibilidade.
++        return Promise.resolve(key.includes("email") ? { allowed: true, unavailable: true } : { allowed: true });
++      },
++    },
++  );
++
++  assertEquals(res.status, 503);
++  // errorResponse reescreve 5xx: mensagem genérica de indisponibilidade.
++  assertEquals((await res.json()).error, "Internal server error");
++  // Fail-closed ANTES de lock/signIn: nenhuma credencial foi conferida.
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
++  assertEquals(keys, [`auth-login:${IP}`, "auth-login-email:a@b.com"]);
++});
++
+ Deno.test("resposta sem sessão e sem erro responde 503 e NÃO registra tentativa", async () => {
+   const admin = allowedAdmin();
+   const anon = fakeAnon({ data: { session: null, user: null }, error: null });
+@@ -469,3 +560,295 @@ Deno.test("resposta sem sessão e sem erro responde 503 e NÃO registra tentativ
+   assertEquals(callsTo(admin, "consume_login_gate").length, 1);
+   assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
+ });
++
++// ── modo `verify` (reautenticação sem trocar a sessão) ────────────────────────
++// `{email,password,mode:'verify'}` valida a senha e devolve `{ok:true}` SEM
++// tokens, revogando a sessão temporária criada pelo GoTrue (escopo `local`).
++// As recusas (rede, rate limit, lockout, senha) são IDÊNTICAS ao login, e o
++// login normal (sem `mode` ou `mode:'login'`) não passa por signOut.
++
++function verifyBody(email = "a@b.com", password = "secret") {
++  return JSON.stringify({ email, password, mode: "verify" });
++}
++
++/** Admin permitido com gate e clear scriptados; `extra`/`signOutError` por teste. */
++function allowedVerifyAdmin(
++  extra: Record<string, { data: unknown; error: unknown }> = {},
++  signOutError: { message?: string } | null = null,
++) {
++  return fakeAdmin(
++    POLICY_ALLOW,
++    {
++      consume_login_gate: GATE_OK,
++      clear_login_attempts: { data: null, error: null },
++      ...extra,
++    },
++    signOutError,
++  );
++}
++
++Deno.test("verify: senha correta devolve {ok:true} SEM tokens e revoga a sessão temporária", async () => {
++  const admin = allowedVerifyAdmin();
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
++
++  assertEquals(res.status, 200);
++  const body = (await res.json()) as Record<string, unknown>;
++  // Nenhum token: o corpo é exatamente {ok:true}.
++  assertEquals(body, { ok: true });
++  assertEquals("access_token" in body, false);
++  assertEquals("refresh_token" in body, false);
++
++  // A senha foi conferida pelo GoTrue e a sessão temporária foi revogada
++  // (escopo `local` = só ela, sem derrubar a sessão real do usuário).
++  assertEquals(anon.calls.length, 1);
++  assertEquals(admin.signOuts, [{ jwt: "tok", scope: "local" }]);
++
++  // Ordem igual ao login: política -> gate único -> tentativas zeradas.
++  assertEquals(admin.calls.map((c) => c.fn), [
++    "resolve_network_policy",
++    "consume_login_gate",
++    "clear_login_attempts",
++  ]);
++});
++
++Deno.test("verify: senha errada tem recusa idêntica ao login (401) e não cria sessão", async () => {
++  const admin = allowedVerifyAdmin({
++    record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null },
++  });
++  const anon = fakeAnon({ data: { session: null, user: null }, error: { status: 400 } });
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody("a@b.com", "wrong")), {
++    admin,
++    anon,
++  });
++
++  assertEquals(res.status, 401);
++  assertEquals((await res.json()).error, "Invalid login credentials");
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), true);
++  // Sem sessão temporária: nada a revogar.
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: conta inativa/recusada pelo GoTrue (4xx) recusa como o login (401)", async () => {
++  const admin = allowedVerifyAdmin({
++    record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null },
++  });
++  // GoTrue recusa usuário inativo/banido com 4xx (não 429): mesma trilha de recusa.
++  const anon = fakeAnon({ data: { session: null, user: null }, error: { status: 403 } });
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
++
++  assertEquals(res.status, 401);
++  assertEquals((await res.json()).error, "Invalid login credentials");
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: conta bloqueada responde 423 sem tocar no GoTrue nem na sessão", async () => {
++  const admin = fakeAdmin(POLICY_ALLOW, { consume_login_gate: GATE_LOCKED });
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
++
++  assertEquals(res.status, 423);
++  assertEquals((await res.json()).error, "Account locked");
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: rede negada responde 403 antes de qualquer efeito", async () => {
++  const admin = fakeAdmin(POLICY_DENY_IP);
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP, "cf-ipcountry": "br" }, verifyBody()), {
++    admin,
++    anon,
++  });
++
++  assertEquals(res.status, 403);
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("verify: falha ao revogar a sessão temporária responde 503 (falha fechada)", async () => {
++  const admin = allowedVerifyAdmin({}, { message: "logout failed" });
++  const anon = fakeAnon();
++
++  const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
++
++  assertEquals(res.status, 503);
++  assertEquals((await res.json()).error, "Internal server error");
++  // A senha não pode voltar como aceita enquanto a sessão temporária não é revogada.
++  assertEquals(admin.signOuts, [{ jwt: "tok", scope: "local" }]);
++});
++
++Deno.test("mode desconhecido responde 400 antes de qualquer efeito", async () => {
++  const admin = fakeAdmin(POLICY_ALLOW);
++  const anon = fakeAnon();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret", mode: "banana" })),
++    { admin, anon },
++  );
++
++  assertEquals(res.status, 400);
++  // A recusa fecha ANTES do gate e do GoTrue: nenhum contador consumido.
++  assertEquals(admin.calls.map((c) => c.fn), ["resolve_network_policy"]);
++  assertEquals(anon.calls.length, 0);
++  assertEquals(admin.signOuts.length, 0);
++});
++
++Deno.test("login com `mode:'login'` explícito devolve tokens e NÃO revoga sessão", async () => {
++  const admin = allowedVerifyAdmin();
++  const anon = fakeAnon();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret", mode: "login" })),
++    { admin, anon, enforceRateLimit: () => Promise.resolve({ allowed: true }) },
++  );
++  assertEquals(res.status, 200);
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), false);
++});
++
++// ── R2-AUTH-004 (item 6): credencial válida com perfil inativo NÃO entra ──────
++// O perfil é resolvido DEPOIS do GoTrue (bcrypt já rodou — sem oráculo de tempo)
++// por `profiles.user_id = signIn.user.id`: igualdade exata no índice UNIQUE, o
++// MESMO id de auth.users. Ausente/inativo/`is_active` nulo revoga a sessão
++// recém-emitida e devolve o MESMO 401/corpo da senha errada (sem oráculo de
++// enumeração). Erro na consulta é fail-closed: revoga e responde 500.
++
++const ALLOWED_POLICY = {
++  data: [{ allowed: true, reason: null, rate_limit_max_requests: 10, rate_limit_window_seconds: 60 }],
++  error: null,
++};
++const INACTIVE_EXTRA = {
++  is_account_locked: { data: [{ is_locked: false, locked_until: null, attempts: 0 }], error: null },
++  record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 3 }], error: null },
++  revoke_auth_sessions: { data: null, error: null },
++};
++
++Deno.test("perfil inativo: revoga a sessão, registra tentativa e devolve 401 sem token", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: { is_active: false }, error: null });
++  const anon = fakeAnon();
++  const rl = fakeRateLimit();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon, enforceRateLimit: rl.enforceRateLimit },
++  );
++
++  assertEquals(res.status, 401);
++  const body = await res.json();
++  assertEquals(body.error, "Invalid login credentials");
++  assertEquals(body.access_token, undefined);
++  assertEquals(body.attempts, 3);
++
++  // GoTrue rodou ANTES do lookup; a sessão recém-emitida foi revogada; a
++  // tentativa foi registrada; as tentativas NÃO foram zeradas.
++  assertEquals(anon.calls.length, 1);
++  const revoke = admin.calls.find((c) => c.fn === "revoke_auth_sessions");
++  assertEquals(revoke?.args.p_scope, "global");
++  assertEquals(revoke?.args.p_target_user_id, "u1");
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), true);
++  assertEquals(admin.calls.some((c) => c.fn === "clear_login_attempts"), false);
++
++  // O lookup foi por `profiles.user_id` = id do usuário autenticado — nunca por e-mail/ilike.
++  assertEquals(admin.fromCalls, [{ table: "profiles", columns: "is_active", column: "user_id", value: "u1" }]);
++});
++
++Deno.test("perfil inativo: corpo e status IDÊNTICOS à senha errada (sem oráculo)", async () => {
++  const inactive = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: { is_active: false }, error: null });
++  const resInactive = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin: inactive, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++  const bodyInactive = await resInactive.json();
++
++  const wrongPass = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA);
++  const resWrong = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "wrong" })),
++    {
++      admin: wrongPass,
++      anon: fakeAnon({ data: { session: null, user: null }, error: { status: 400 } }),
++      enforceRateLimit: fakeRateLimit().enforceRateLimit,
++    },
++  );
++  const bodyWrong = await resWrong.json();
++
++  assertEquals(resInactive.status, resWrong.status);
++  assertEquals(bodyInactive, bodyWrong);
++});
++
++Deno.test("perfil ausente (sem linha): revoga a sessão e devolve o mesmo 401", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: null, error: null });
++  const anon = fakeAnon();
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon, enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 401);
++  const body = await res.json();
++  assertEquals(body.error, "Invalid login credentials");
++  assertEquals(body.access_token, undefined);
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), true);
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), true);
++});
++
++Deno.test("is_active nulo conta como inativo (não entra)", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, { data: { is_active: null }, error: null });
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 401);
++  assertEquals((await res.json()).access_token, undefined);
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), true);
++});
++
++Deno.test("erro na consulta do perfil: revoga a sessão e responde 500 (fail-closed)", async () => {
++  const admin = fakeAdmin(ALLOWED_POLICY, INACTIVE_EXTRA, {
++    data: null,
++    error: { code: "57014", message: "canceling statement due to statement timeout" },
++  });
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 500);
++  assertEquals((await res.json()).error, "Internal server error");
++  // Nem token nem tentativa: consulta que falhou não libera a sessão nem conta lockout.
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), true);
++  assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
++  assertEquals(admin.calls.some((c) => c.fn === "clear_login_attempts"), false);
++});
++
++Deno.test("perfil ativo (is_active true) entra: 200 com sessão e sem revogação", async () => {
++  const admin = fakeAdmin(
++    ALLOWED_POLICY,
++    {
++      is_account_locked: { data: [{ is_locked: false, locked_until: null, attempts: 0 }], error: null },
++      clear_login_attempts: { data: null, error: null },
++    },
++    { data: { is_active: true }, error: null },
++  );
++
++  const res = await handleLogin(
++    post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
++    { admin, anon: fakeAnon(), enforceRateLimit: fakeRateLimit().enforceRateLimit },
++  );
++
++  assertEquals(res.status, 200);
++  const body = await res.json();
++  assertEquals(body.access_token, "tok");
++  assertEquals(admin.calls.some((c) => c.fn === "revoke_auth_sessions"), false);
++  assertEquals(admin.calls.some((c) => c.fn === "clear_login_attempts"), true);
++  assertEquals(admin.fromCalls, [{ table: "profiles", columns: "is_active", column: "user_id", value: "u1" }]);
++});
+diff --git a/supabase/functions/auth-login/index.ts b/supabase/functions/auth-login/index.ts
+index b8fa60d60a..2c2ce8b38f 100644
+--- a/supabase/functions/auth-login/index.ts
++++ b/supabase/functions/auth-login/index.ts
+@@ -11,6 +11,7 @@ import {
+ import {
+   resolveNetworkPolicy,
+   networkPolicyDenialResponse,
++  extractCountryCode,
+   type NetworkPolicyRpcClient,
+ } from "../_shared/request-policy.ts";
+ 
+@@ -23,9 +24,27 @@ import {
+ //    registrar tentativa (R2-AUTH-021): outage do provedor nao conta no lockout;
+ // 5. GoTrue aceita -> tentativas zeradas -> 200 com a sessao; o front faz setSession.
+ // verify_jwt = false: ainda nao existe sessao. Rate limit por IP e por e-mail.
++//
++// MODOS (body.mode):
++// - ausente/`login`: fluxo acima, devolve a sessao (nao mudou).
++// - `verify` (reautenticacao, ADR-006): mesma ordem e MESMOS codigos de recusa
++//   que o login (403/503 de rede, 429, 423 de lock, 401/503 do GoTrue); quando a
++//   senha e aceita, REVOGA a sessao temporaria que o GoTrue criou para conferir a
++//   senha (escopo `local`: so ela, sem derrubar a sessao real do usuario — que
++//   pode estar em AAL2) e responde `{ok:true}` SEM tokens. Assim o chamador
++//   valida a senha sem trocar a propria sessao (era o defeito: a reautenticacao
++//   substituia a sessao AAL2 por uma AAL1, mandava ao /2fa e deixava sessao orfa).
+ 
+ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,253}\.[^\s@.]{2,63}$/;
+ 
++type LoginMode = "login" | "verify";
++
++/** `mode` ausente/vazio = login; valor desconhecido = null (400, falha fechada). */
++function parseLoginMode(raw: unknown): LoginMode | null {
++  if (raw === undefined || raw === null || raw === "") return "login";
++  return raw === "login" || raw === "verify" ? raw : null;
++}
++
+ type LockRow = { is_locked: boolean; locked_until: string | null; attempts: number };
+ type GateRow = LockRow & { allowed: boolean; remaining: number };
+ 
+@@ -66,9 +85,26 @@ export interface LoginAnonClient {
+   };
+ }
+ 
++// Leitura do perfil do usuário autenticado (service_role), por `user_id`:
++// igualdade EXATA num índice UNIQUE (`profiles.user_id` é UNIQUE NOT NULL, FK
++// para `auth.users`), nunca por `profiles.email` (nullable, sem UNIQUE
++// garantido). O `admin` fica tipado só como `NetworkPolicyRpcClient` porque
++// expor o builder `from/select/eq` do supabase-js estoura a instanciação de
++// tipos (TS2589); o cast para o builder fica isolado em `profileLookupFrom`.
++export type ProfileLookup = (
++  userId: string,
++) => PromiseLike<{ data: { is_active: boolean | null } | null; error: unknown }>;
++
+ export interface AuthLoginDeps {
+-  admin: NetworkPolicyRpcClient;
++  admin: LoginAdminClient;
+   anon: LoginAnonClient;
++  enforceRateLimit: (
++    key: string,
++    maxRequests: number,
++    windowMs: number,
++  ) => PromiseLike<{ allowed: boolean }>;
++  // Injetável para o teste; o default de produção é `profileLookupFrom(admin)`.
++  getProfileActive?: ProfileLookup;
+ }
+ 
+ // Limites hardcoded atuais (fallback quando não há regra ativa de rate limit).
+@@ -95,6 +131,69 @@ function rpcErrorCode(err: unknown): string | undefined {
+   return undefined;
+ }
+ 
++/**
++ * Registra a tentativa falha e devolve o MESMO 401 do caminho de senha errada.
++ * Usado pela recusa de credencial E pelo perfil inativo/ausente: os dois ramos
++ * precisam ser indistinguíveis (status, corpo e contadores do lockout), senão a
++ * resposta vira oráculo de enumeração de contas.
++ */
++async function recordFailure(
++  deps: AuthLoginDeps,
++  log: Logger,
++  req: Request,
++  args: { email: string; ip: string; userAgent: string | null; status?: number | undefined },
++): Promise<Response> {
++  const { data: recData, error: recError } = await deps.admin.rpc("record_failed_login", {
++    p_email: args.email,
++    p_ip_address: args.ip === "unknown" ? null : args.ip,
++    p_user_agent: args.userAgent,
++  });
++  if (recError) log.error("record_failed_login failed", { code: rpcErrorCode(recError) });
++  const recRow = (Array.isArray(recData) ? recData[0] : recData) as LockRow | null;
++  const lock = recRow ? lockPayload(recRow) : { isLocked: false, lockedUntil: null, attempts: 1, remainingTime: 0 };
++  log.done(401, { isLocked: lock.isLocked, attempts: lock.attempts, status: args.status });
++  return jsonResponse({ error: "Invalid login credentials", ...lock }, 401, req);
++}
++
++/**
++ * Revoga TODAS as sessões Auth do usuário via a primitiva SQL service_role-only
++ * `revoke_auth_sessions` (a mesma usada pelo trigger de desativação de perfil e
++ * pela Edge `revoke-auth-sessions`). Chamado quando a credencial foi aceita mas
++ * o perfil não pode entrar: a sessão recém-emitida não pode sobreviver.
++ */
++async function revokeUserSessions(deps: AuthLoginDeps, log: Logger, userId: string): Promise<void> {
++  const { error } = await deps.admin.rpc("revoke_auth_sessions", {
++    p_scope: "global",
++    p_actor_user_id: null,
++    p_target_user_id: userId,
++    p_target_session_id: null,
++    p_preserve_session_id: null,
++  });
++  if (error) log.error("revoke_auth_sessions failed", { code: rpcErrorCode(error) });
++}
++
++/**
++ * Default de produção: resolve `profiles.is_active` pelo `user_id` (igualdade
++ * exata). O cast para o builder do supabase-js é local e intencional: expor esse
++ * builder na assinatura de `admin` estoura a instanciação de tipos (TS2589).
++ */
++function profileLookupFrom(admin: NetworkPolicyRpcClient): ProfileLookup {
++  const client = admin as unknown as {
++    from(table: string): {
++      select(columns: string): {
++        eq(column: string, value: string): {
++          maybeSingle(): PromiseLike<{
++            data: { is_active: boolean | null } | null;
++            error: unknown;
++          }>;
++        };
++      };
++    };
++  };
++  return (userId: string) =>
++    client.from("profiles").select("is_active").eq("user_id", userId).maybeSingle();
++}
++
+ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Response> {
+   const cors = handleCors(req);
+   if (cors) return cors;
+@@ -115,6 +214,21 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+     });
+     if (!policy.allowed) {
+       log.done(policy.status, policy.status === 403 ? { reason: policy.reason } : {});
++      // Log visível do bloqueio (cartão log-bloqueio-login): a RPC de política nega
++      // mas não grava nada. Gravamos em audit_logs (action='login_blocked') para o
++      // painel "Bloqueios de login". Só a negação por política (403) loga; o 503 de
++      // decisão não. Best-effort: falha de log não muda a resposta ao cliente.
++      if (policy.status === 403) {
++        const blockIp = getClientIP(req);
++        const { error: logBlockError } = await deps.admin.rpc("log_login_block", {
++          p_email: null,
++          p_ip: blockIp === "unknown" ? null : blockIp,
++          p_country_code: extractCountryCode(req),
++          p_reason: policy.reason,
++          p_user_agent: sanitizeString(req.headers.get("user-agent"), 512) ?? null,
++        });
++        if (logBlockError) log.error("log_login_block failed", { code: rpcErrorCode(logBlockError) });
++      }
+       return networkPolicyDenialResponse(policy, req);
+     }
+ 
+@@ -131,6 +245,13 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+     }
+     const rec = (body ?? {}) as Record<string, unknown>;
+ 
++    // `mode` inválido é recusa fechada antes de qualquer efeito (não há como
++    // decidir o fluxo); o resto do corpo inválido segue o padrão deste handler:
++    // acumula em `invalidBody` e só responde 400 DEPOIS do gate, para que o
++    // corpo inválido conte apenas o teto por IP (p_email=null).
++    const mode = parseLoginMode(rec.mode);
++    if (mode === null) return errorResponse("invalid mode", 400, req);
++
+     let email: string | null = null;
+     if (!invalidBody) {
+       email = sanitizeString(rec.email, 254)?.toLowerCase() ?? null;
+@@ -156,6 +277,25 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+       log.error("consume_login_gate failed", { code: rpcErrorCode(gateError) });
+       return errorResponse("Internal error", 500, req);
+     }
++
++    const emailRl = await deps.enforceRateLimit(`auth-login-email:${email}`, EMAIL_LIMIT_MAX, EMAIL_LIMIT_WINDOW_MS);
++    // Fail-CLOSED na guarda por conta: se o contador persistente nao respondeu
++    // (RPC fora do ar ou contrato invalido), o limite por e-mail passaria apenas com
++    // o contador em memoria, que zera a cada cold start. Num login isso e a guarda de
++    // forca bruta por conta — na duvida, nega com indisponibilidade (503) em vez de
++    // aceitar. O login legitimo segue normal quando o banco responde.
++    if (emailRl.unavailable) {
++      log.error("rate limit persistente indisponivel; negando login por e-mail");
++      log.done(503, { reason: "rate_limit_unavailable" });
++      return errorResponse("Serviço de autenticação indisponível", 503, req);
++    }
++    if (!emailRl.allowed) return errorResponse("Rate limit exceeded", 429, req);
++
++    const { data: lockData, error: lockError } = await deps.admin.rpc("is_account_locked", { check_email: email });
++    if (lockError) {
++      log.error("is_account_locked failed", { code: rpcErrorCode(lockError) });
++      return errorResponse("Internal error", 500, req);
++    }
+     const gateRow = (Array.isArray(gateData) ? gateData[0] : gateData) as GateRow | null;
+     if (!gateRow || typeof gateRow.allowed !== "boolean") {
+       log.error("consume_login_gate returned no row");
+@@ -189,22 +329,65 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
+         log.done(503, { status: signInError?.status });
+         return errorResponse("Auth service unavailable", 503, req);
+       }
+-      const { data: recData, error: recError } = await deps.admin.rpc("record_failed_login", {
+-        p_email: email,
+-        p_ip_address: ip === "unknown" ? null : ip,
+-        p_user_agent: userAgent,
+-      });
+-      if (recError) log.error("record_failed_login failed", { code: rpcErrorCode(recError) });
+-      const recRow = (Array.isArray(recData) ? recData[0] : recData) as LockRow | null;
+-      const lock = recRow ? lockPayload(recRow) : { isLocked: false, lockedUntil: null, attempts: 1, remainingTime: 0 };
+-      log.done(401, { isLocked: lock.isLocked, attempts: lock.attempts, status: signInError?.status });
+-      return jsonResponse({ error: "Invalid login credentials", ...lock }, 401, req);
++      return recordFailure(deps, log, req, { email, ip, userAgent, status: signInError?.status });
++    }
++
++    const userId = signIn.user?.id;
++    if (!userId) {
++      // Sessão emitida sem usuário não deveria acontecer; fail-closed como
++      // indisponibilidade (não é recusa de credencial e não dá para revogar).
++      log.warn("auth unavailable", { reason: "session_without_user" });
++      log.done(503, { reason: "session_without_user" });
++      return errorResponse("Auth service unavailable", 503, req);
++    }
++
++    // R2-AUTH-004 (item 6): credencial válida NÃO basta — perfil inativo não
++    // entra. A consulta vem DEPOIS do GoTrue (o bcrypt já rodou), então inativo
++    // e senha errada têm custo de tempo comparável; e o perfil é resolvido por
++    // `profiles.user_id = signIn.user.id` (UNIQUE NOT NULL, o MESMO id de
++    // auth.users) — igualdade exata, nunca `profiles.email` (nullable, sem
++    // UNIQUE garantido) nem ilike (curinga do PostgREST).
++    const getProfile = deps.getProfileActive ?? profileLookupFrom(deps.admin);
++    const profileRes = await getProfile(userId);
++    if (profileRes.error) {
++      log.error("profile lookup failed", { code: rpcErrorCode(profileRes.error) });
++      // Fail-closed: consulta que falhou não pode deixar a sessão recém-emitida viva.
++      await revokeUserSessions(deps, log, userId);
++      return errorResponse("Internal error", 500, req);
++    }
++    // Ausente, inativo (`false`) ou `is_active` nulo: mesma porta de saída da
++    // credencial recusada — revoga a sessão, registra a tentativa e devolve o
++    // MESMO 401/corpo (sem oráculo de enumeração). `!== true` cobre `false` e `null`.
++    if (!profileRes.data || profileRes.data.is_active !== true) {
++      await revokeUserSessions(deps, log, userId);
++      return recordFailure(deps, log, req, { email, ip, userAgent });
++    }
++
++    const s = signIn.session;
++
++    // Modo `verify` (reautenticação): a senha foi aceita, mas a sessão que o
++    // GoTrue criou só serviu para conferir a senha — o chamador JÁ tem sessão
++    // (possivelmente AAL2) e não pode receber nem trocar por estes tokens.
++    // Revoga a sessão temporária no escopo `local` (só ela; NÃO derruba a sessão
++    // real do usuário, ao contrário de `global`). Falha ao revogar = 503: sem
++    // tokens e sem deixar sessão órfã viva (falha fechada).
++    if (mode === "verify") {
++      const { error: outError } = await deps.admin.auth.admin.signOut(s.access_token, "local");
++      if (outError) {
++        log.error("verify signOut failed", {});
++        log.done(503, { reason: "signout" });
++        return errorResponse("Auth service unavailable", 503, req);
++      }
+     }
+ 
+     const { error: clearError } = await deps.admin.rpc("clear_login_attempts", { p_email: email });
+     if (clearError) log.error("clear_login_attempts failed", { code: rpcErrorCode(clearError) });
+ 
+-    const s = signIn.session;
++    if (mode === "verify") {
++      log.done(200, { mode: "verify", userId: signIn.user?.id });
++      return jsonResponse({ ok: true }, 200, req);
++    }
++
+     log.done(200, { userId: signIn.user?.id });
+     return jsonResponse(
+       {
