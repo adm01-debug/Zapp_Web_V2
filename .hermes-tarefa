@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=assume-return-conversation
+ID=26101109368c30
+BRANCH=v2/assume-return-conversation-26101109368c30
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/assume-return-conversation-26101109368c30
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T09:36:24-03:00
+KANBAN=t_4e49a6dc
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/assume-return-conversation-26101109368c30/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-26101109368c30
+PRONTO_SHA=d456701173e7cb47d006f6c7e9dbaf5576e4c026
