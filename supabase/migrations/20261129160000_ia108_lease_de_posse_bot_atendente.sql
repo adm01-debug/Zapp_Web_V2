@@ -27,7 +27,10 @@ ALTER TABLE public.conversation_ownership ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "conversation_ownership_select_staff" ON public.conversation_ownership;
 CREATE POLICY "conversation_ownership_select_staff"
   ON public.conversation_ownership FOR SELECT TO authenticated
-  USING (public.is_staff(auth.uid()));
+  -- `is_staff(uuid)` existe no banco de produção mas nunca entrou na cadeia de
+  -- migrations (o replay local reprovava esta migration por isso). A função
+  -- equivalente que a cadeia cria é `is_admin_or_supervisor`.
+  USING (public.is_admin_or_supervisor(auth.uid()));
 
 -- Escrita só pelo servidor (as funções abaixo, com SECURITY DEFINER). Sem
 -- política de INSERT/UPDATE/DELETE para `authenticated`: posse não se forja.
