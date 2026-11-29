@@ -1,0 +1,27 @@
+E2E local: conjunto=amarra261012 api=http://127.0.0.1:29159 app=http://127.0.0.1:5577
+[WebServer] $ vite --host "127.0.0.1" --port "5577" --strictPort
+
+
+Running 9 tests using 1 worker
+
+[1/9] [local] › e2e/navegacao-modulos.spec.ts:1323:3 › Guarda da varredura: ruído novo REPROVA › endpoint novo (fora da lista) REPROVA mesmo com status conhecido
+[WebServer] 
+
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+
+[local] › e2e/navegacao-modulos.spec.ts:1323:3 › Guarda da varredura: ruído novo REPROVA › endpoint novo (fora da lista) REPROVA mesmo com status conhecido
+[AQUECIMENTO] 81 funções de ponta arrancaram sem BOOT_ERROR
+
+[2/9] [local] › e2e/navegacao-modulos.spec.ts:1335:3 › Guarda da varredura: ruído novo REPROVA › endpoint da lista com OUTRO status REPROVA
+[3/9] [local] › e2e/navegacao-modulos.spec.ts:1345:3 › Guarda da varredura: ruído novo REPROVA › endpoint e status da lista, corpo FORA da assinatura REPROVA
+[4/9] [local] › e2e/navegacao-modulos.spec.ts:1355:3 › Guarda da varredura: ruído novo REPROVA › endpoint, status e corpo MEDIDOS da lista viram lacuna do conjunto local
+[5/9] [local] › e2e/navegacao-modulos.spec.ts:1367:3 › Guarda da varredura: ruído novo REPROVA › resposta >= 400 sem medida nenhuma (REST, 4xx de validação) REPROVA
+[6/9] [local] › e2e/navegacao-modulos.spec.ts:1373:3 › Guarda da varredura: ruído novo REPROVA › console.error sem resposta justificada REPROVA (status solto não tolera)
+[7/9] [local] › e2e/navegacao-modulos.spec.ts:1384:3 › Guarda da varredura: ruído novo REPROVA › sombra de console da MESMA resposta medida e justificada é tolerada
+[8/9] [local] › e2e/navegacao-modulos.spec.ts:1396:3 › Guarda da varredura: ruído novo REPROVA › sombra sem URL na mensagem só casa com a resposta MEDIDA que a precede
+[9/9] [local] › e2e/navegacao-modulos.spec.ts:1418:3 › Guarda da varredura: ruído novo REPROVA › par de tags aninhadas FORA da lista REPROVA; o da lista vira defeito com fixme
+  9 passed (3.1m)

@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=retomar-amarra-medidas-varredura
+ID=261012110980e7
+BRANCH=v2/retomar-amarra-medidas-varredura-261012110980e7
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T11:09:28-03:00
+KANBAN=t_744caf42
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-261012110980e7
+PRONTO_SHA=c9d05cfdf432f5f923f32e942d1335816d0f89c2

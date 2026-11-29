@@ -1,0 +1,42 @@
+E2E local: conjunto=amarra261012 api=http://127.0.0.1:29159 app=http://127.0.0.1:5577
+[WebServer] $ vite --host "127.0.0.1" --port "5577" --strictPort
+
+
+Running 17 tests using 2 workers
+
+[1/17] [setup] › e2e/auth.setup.ts:10:1 › authenticate
+[WebServer] 
+
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+
+  1) [setup] › e2e/auth.setup.ts:10:1 › authenticate ───────────────────────────────────────────────
+
+    Error: Login nao concluiu (o app nao montou a sidebar). O app respondeu: Erro ao conectar ao servidor SIP. Verifique sua sessão e tente novamente.
+
+      45 |   if (!entrou) {
+      46 |     const resposta = ((await erroLogin.first().textContent().catch(() => null)) ?? '').trim();
+    > 47 |     throw new Error(
+         |           ^
+      48 |       'Login nao concluiu (o app nao montou a sidebar). O app respondeu: ' +
+      49 |         (resposta || '(nenhuma mensagem visivel na tela)'),
+      50 |     );
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/e2e/auth.setup.ts:47:11
+
+    Error Context: test-results/auth.setup.ts-authenticate-setup/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auth.setup.ts-authenticate-setup/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/auth.setup.ts-authenticate-setup/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [setup] › e2e/auth.setup.ts:10:1 › authenticate ────────────────────────────────────────────────
+  16 did not run

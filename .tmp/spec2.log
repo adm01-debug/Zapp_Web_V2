@@ -1,0 +1,118 @@
+E2E local: conjunto=amarra261012 api=http://127.0.0.1:29159 app=http://127.0.0.1:5577
+[WebServer] $ vite --host "127.0.0.1" --port "5577" --strictPort
+
+
+Running 16 tests using 1 worker
+
+[1/16] [local] › e2e/navegacao-modulos.spec.ts:1150:3 › Navegação por todos os módulos (desktop) › abre as 40 entradas do menu que o supervisor do seed enxerga e a busca global sem erro de console nem requisição falha
+[WebServer] 
+[WebServer] warn - The class `motion-safe:duration-[120ms]` is ambiguous and matches multiple utilities.
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;120ms&rsqb;` to silence this warning.
+
+[WebServer] 
+
+[WebServer] warn - The class `motion-safe:duration-[200ms]` is ambiguous and matches multiple utilities.
+
+[WebServer] warn - If this is content and not a class, replace it with `motion-safe:duration-&lsqb;200ms&rsqb;` to silence this warning.
+
+[local] › e2e/navegacao-modulos.spec.ts:1150:3 › Navegação por todos os módulos (desktop) › abre as 40 entradas do menu que o supervisor do seed enxerga e a busca global sem erro de console nem requisição falha
+[AQUECIMENTO] 81 funções de ponta arrancaram sem BOOT_ERROR
+
+[MEDIDA] 401 http://127.0.0.1:29159/functions/v1/get-sip-password :: {"error":"Invalid or expired token"}
+
+[AVISO] entrada: Erro ao conectar ao servidor SIP. Verifique sua sessão e tente novamente.
+
+[MEDIDA] 500 http://127.0.0.1:29159/functions/v1/gmail-oauth :: Internal Server Error
+
+[WebServer] error: script "dev" exited with code 143
+
+  1) [local] › e2e/navegacao-modulos.spec.ts:1150:3 › Navegação por todos os módulos (desktop) › abre as 40 entradas do menu que o supervisor do seed enxerga e a busca global sem erro de console nem requisição falha 
+
+    Test timeout of 1200000ms exceeded.
+
+    Error: locator.click: Test timeout of 1200000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Menu de navegação principal' }).getByRole('button', { name: 'Multiplix', exact: true }).first()
+
+
+      949 |   const nav = page.getByRole('navigation', { name: MENU_DESKTOP });
+      950 |   const botao = nav.getByRole('button', { name: item.label, exact: true }).first();
+    > 951 |   await botao.click();
+          |               ^
+      952 |   await expect(
+      953 |     botao,
+      954 |     `a entrada "${item.label}" da barra lateral não virou a view ativa`,
+        at clicarDesktop (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/e2e/navegacao-modulos.spec.ts:951:15)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/e2e/navegacao-modulos.spec.ts:1180:13
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results/navegacao-modulos-Navegaçã-37692-onsole-nem-requisição-falha-local/error-context.md
+
+
+[2/16] [local] › e2e/navegacao-modulos.spec.ts:1225:3 › Navegação por todos os módulos (celular 390x844) › abre as 40 entradas do menu pelo menu móvel e a busca do cabeçalho sem erro de console nem requisição falha
+[local] › e2e/navegacao-modulos.spec.ts:1225:3 › Navegação por todos os módulos (celular 390x844) › abre as 40 entradas do menu pelo menu móvel e a busca do cabeçalho sem erro de console nem requisição falha
+[AQUECIMENTO] 81 funções de ponta arrancaram sem BOOT_ERROR
+
+  2) [local] › e2e/navegacao-modulos.spec.ts:1225:3 › Navegação por todos os módulos (celular 390x844) › abre as 40 entradas do menu pelo menu móvel e a busca do cabeçalho sem erro de console nem requisição falha 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5577/auth
+    Call log:
+      - navigating to "http://127.0.0.1:5577/auth", waiting until "domcontentloaded"
+
+
+      801 |   // Tetos explícitos: sob carga alta o dev server demora a servir o bundle e um
+      802 |   // clique sem teto pendura o teste inteiro (já aconteceu com 900 s).
+    > 803 |   await page.goto('/auth', { timeout: 90_000, waitUntil: 'domcontentloaded' });
+          |              ^
+      804 |
+      805 |   // Espera o app DECIDIR a sessão, e só aceita um desfecho que se SUSTENTE.
+      806 |   // Quem já tem sessão é redirecionado de /auth para o shell, e a tela de login
+        at entrar (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/e2e/navegacao-modulos.spec.ts:803:14)
+        at abrirApp (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/e2e/navegacao-modulos.spec.ts:935:9)
+        at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/e2e/navegacao-modulos.spec.ts:1230:5
+
+    Error Context: test-results/navegacao-modulos-Navegaçã-b1b03-onsole-nem-requisição-falha-local/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/navegacao-modulos-Navegaçã-b1b03-onsole-nem-requisição-falha-local/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/navegacao-modulos-Navegaçã-b1b03-onsole-nem-requisição-falha-local/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/16] [local] › e2e/navegacao-modulos.spec.ts:1323:3 › Guarda da varredura: ruído novo REPROVA › endpoint novo (fora da lista) REPROVA mesmo com status conhecido
+[local] › e2e/navegacao-modulos.spec.ts:1323:3 › Guarda da varredura: ruído novo REPROVA › endpoint novo (fora da lista) REPROVA mesmo com status conhecido
+[AQUECIMENTO] 81 funções de ponta arrancaram sem BOOT_ERROR
+
+  3) [local] › e2e/navegacao-modulos.spec.ts:1323:3 › Guarda da varredura: ruído novo REPROVA › endpoint novo (fora da lista) REPROVA mesmo com status conhecido 
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/test-results/.playwright-artifacts-2/traces/5361f2b852667c8ef29f-5258bc64547007f6475a.network'
+
+    Error: ENOENT: no such file or directory, open '/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-amarra-medidas-varredura-261012110980e7/test-results/.playwright-artifacts-2/83457181e3b54178cdce2693113a9332.zip'
+
+    Error Context: test-results/navegacao-modulos-Guarda-d-26367--mesmo-com-status-conhecido-local/error-context.md
+
+
+[4/16] [local] › e2e/navegacao-modulos.spec.ts:1335:3 › Guarda da varredura: ruído novo REPROVA › endpoint da lista com OUTRO status REPROVA
+[5/16] [local] › e2e/navegacao-modulos.spec.ts:1345:3 › Guarda da varredura: ruído novo REPROVA › endpoint e status da lista, corpo FORA da assinatura REPROVA
+[6/16] [local] › e2e/navegacao-modulos.spec.ts:1355:3 › Guarda da varredura: ruído novo REPROVA › endpoint, status e corpo MEDIDOS da lista viram lacuna do conjunto local
+[7/16] [local] › e2e/navegacao-modulos.spec.ts:1367:3 › Guarda da varredura: ruído novo REPROVA › resposta >= 400 sem medida nenhuma (REST, 4xx de validação) REPROVA
+[8/16] [local] › e2e/navegacao-modulos.spec.ts:1373:3 › Guarda da varredura: ruído novo REPROVA › console.error sem resposta justificada REPROVA (status solto não tolera)
+[9/16] [local] › e2e/navegacao-modulos.spec.ts:1384:3 › Guarda da varredura: ruído novo REPROVA › sombra de console da MESMA resposta medida e justificada é tolerada
+[10/16] [local] › e2e/navegacao-modulos.spec.ts:1396:3 › Guarda da varredura: ruído novo REPROVA › sombra sem URL na mensagem só casa com a resposta MEDIDA que a precede
+[11/16] [local] › e2e/navegacao-modulos.spec.ts:1418:3 › Guarda da varredura: ruído novo REPROVA › par de tags aninhadas FORA da lista REPROVA; o da lista vira defeito com fixme
+[12/16] [local] › e2e/navegacao-modulos.spec.ts:1457:6 › DEFEITO: a barra lateral aninha o <button> de favoritos dentro do <button> do item
+[13/16] [local] › e2e/navegacao-modulos.spec.ts:1473:6 › DEFEITO: <li> dentro de <li> na trilha de navegação (PageHeader) e no Quadro
+[14/16] [local] › e2e/navegacao-modulos.spec.ts:1489:6 › DEFEITO: a Documentação põe o selo do catálogo (<div>) dentro de um <p>
+[15/16] [local] › e2e/navegacao-modulos.spec.ts:1510:6 › DEFEITO: o motor SIP chama get-sip-password sem credencial utilizável (401)
+[16/16] [local] › e2e/navegacao-modulos.spec.ts:1530:6 › DEFEITO: detect-new-device devolve 500 quando o app chama duas vezes em paralelo
+  3 failed
+    [local] › e2e/navegacao-modulos.spec.ts:1150:3 › Navegação por todos os módulos (desktop) › abre as 40 entradas do menu que o supervisor do seed enxerga e a busca global sem erro de console nem requisição falha 
+    [local] › e2e/navegacao-modulos.spec.ts:1225:3 › Navegação por todos os módulos (celular 390x844) › abre as 40 entradas do menu pelo menu móvel e a busca do cabeçalho sem erro de console nem requisição falha 
+    [local] › e2e/navegacao-modulos.spec.ts:1323:3 › Guarda da varredura: ruído novo REPROVA › endpoint novo (fora da lista) REPROVA mesmo com status conhecido 
+  5 skipped
+  8 did not run
+RC=1
