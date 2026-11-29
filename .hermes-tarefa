@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=pre-requisito-190-outbox-inbound
+ID=2610120943e914
+BRANCH=v2/pre-requisito-190-outbox-inbound-2610120943e914
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/pre-requisito-190-outbox-inbound-2610120943e914
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T09:43:06-03:00
+KANBAN=t_5ac6df6a
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/pre-requisito-190-outbox-inbound-2610120943e914/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610120943e914
