@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=remover-tag-contato-telas-bulk
+ID=2610160253dd8d
+BRANCH=v2/remover-tag-contato-telas-bulk-2610160253dd8d
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/remover-tag-contato-telas-bulk-2610160253dd8d
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T06:56:22-03:00
+KANBAN=t_35950a99
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/remover-tag-contato-telas-bulk-2610160253dd8d/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610160253dd8d
