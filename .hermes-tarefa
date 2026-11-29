@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=sl-010-kill-switch-ia
+ID=2610081849a322
+BRANCH=v2/sl-010-kill-switch-ia-2610081849a322
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-08T18:49:28-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-08
+DB_LOCAL=v2-2610081849a322
+PRONTO_SHA=3a1abb8c3b27f80ef3661747ea924b3066b71fac

@@ -1,0 +1,51 @@
+[0m[38;5;245mrunning 7 tests from ./supabase/functions/chatbot-l1/index.test.ts[0m
+IA-CHATBOT-001: flow de OUTRA conexão não atende esta conexão (nada é respondido) ...Listening on http://127.0.0.1:38503/
+Listening on http://127.0.0.1:38859/
+ [0m[32mok[0m [0m[38;5;245m(60ms)[0m
+IA-CHATBOT-001: histórico do prompt traz só as mensagens da conexão da mensagem ...Listening on http://127.0.0.1:44387/
+Listening on http://127.0.0.1:35997/
+ [0m[31mFAILED[0m [0m[38;5;245m(26ms)[0m
+IA-CHATBOT-001: com dois flows ativos, o escolhido é o da conexão da mensagem ...Listening on http://127.0.0.1:37803/
+Listening on http://127.0.0.1:44021/
+Listening on http://127.0.0.1:42023/
+Listening on http://127.0.0.1:46393/
+ [0m[31mFAILED[0m [0m[38;5;245m(27ms)[0m
+IA-CHATBOT-001: requisição SEM connectionId é rejeitada sem tocar flow, histórico nem IA ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+IA-CHATBOT-001: connectionId NULO é rejeitado como ausente ...Listening on http://127.0.0.1:45063/
+Listening on http://127.0.0.1:43725/
+ [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+IA-CHATBOT-001: connectionId INVÁLIDO (não-UUID) é rejeitado na entrada ...Listening on http://127.0.0.1:32811/
+Listening on http://127.0.0.1:46283/
+ [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+IA-CHATBOT-001: connectionId de TIPO ERRADO (não-string) é rejeitado na entrada ...Listening on http://127.0.0.1:42795/
+Listening on http://127.0.0.1:35667/
+ [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+
+[0m[1m[37m[41m ERRORS [0m
+
+IA-CHATBOT-001: histórico do prompt traz só as mensagens da conexão da mensagem [0m[38;5;245m=> ./supabase/functions/chatbot-l1/index.test.ts:329:6[0m
+[0m[1m[31merror[0m: Error: resposta do handler — recebi 500, esperava 200
+    throw new Error(`${mensagem} — recebi ${JSON.stringify(recebido)}, esperava ${JSON.stringify(esperado)}`);
+[0m[31m          ^[0m
+    at [0m[1m[3migual[0m ([0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m63[0m:[0m[33m11[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m341[0m:[0m[33m7[0m
+    at async [0m[1m[3mcomCenario[0m ([0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m298[0m:[0m[33m5[0m)
+    at async [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m330[0m:[0m[33m3[0m
+
+IA-CHATBOT-001: com dois flows ativos, o escolhido é o da conexão da mensagem [0m[38;5;245m=> ./supabase/functions/chatbot-l1/index.test.ts:360:6[0m
+[0m[1m[31merror[0m: Error: resposta do handler — recebi 500, esperava 200
+    throw new Error(`${mensagem} — recebi ${JSON.stringify(recebido)}, esperava ${JSON.stringify(esperado)}`);
+[0m[31m          ^[0m
+    at [0m[1m[3migual[0m ([0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m63[0m:[0m[33m11[0m)
+    at [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m370[0m:[0m[33m7[0m
+    at async [0m[1m[3mcomCenario[0m ([0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m298[0m:[0m[33m5[0m)
+    at async [0m[2m[38;5;245mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/[0m[0m[36msupabase/functions/chatbot-l1/index.test.ts[0m:[0m[33m362[0m:[0m[33m3[0m
+
+[0m[1m[37m[41m FAILURES [0m
+
+IA-CHATBOT-001: histórico do prompt traz só as mensagens da conexão da mensagem [0m[38;5;245m=> ./supabase/functions/chatbot-l1/index.test.ts:329:6[0m
+IA-CHATBOT-001: com dois flows ativos, o escolhido é o da conexão da mensagem [0m[38;5;245m=> ./supabase/functions/chatbot-l1/index.test.ts:360:6[0m
+
+[0m[31mFAILED[0m | 5 passed | 2 failed [0m[38;5;245m(139ms)[0m
+
+[0m[1m[31merror[0m: Test failed

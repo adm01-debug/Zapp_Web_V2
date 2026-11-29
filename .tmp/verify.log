@@ -1,0 +1,21 @@
+OK      dependencias    1s
+OK      db_guard        0s
+OK      tipos         147s
+FALHOU  lint          170s  (ver /home/joaquim_ataides/.local/state/zapp-verify/e8292ca52c1c/lint.log)
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/lifecycle.test.ts.js:253:1 error @t
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/lifecycle.test.ts.js:283:5 error @t
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/lifecycle.test.ts.js:304:5 error @t
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/lifecycle.test.ts.js:382:3 error @t
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/lifecycle.test.ts.js:477:3 error @t
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts.js:244:5 error @typ
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts.js:282:5 error @typ
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts.js:308:5 error @typ
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-send/index.test.ts.js:123:1 error @typescript-eslint/no-explic
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-send/index.test.ts.js:142:3 error @typescript-eslint/no-explic
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-send/index.test.ts.js:1970:3 error @typescript-eslint/no-expli
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-send/index.test.ts.js:1985:6 error @typescript-eslint/no-expli
+  .tmp/deno/gen/file/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010-kill-switch-ia-2610081849a322/supabase/functions/multiplix-send/index.test.ts.js:233:3 error @typescript-eslint/no-explic
+  ... e mais 88 ocorrencias.
+Corrija as novas ocorrencias. Atualize o baseline somente quando a nova divida tiver aprovacao explicita.
+VERIFY: VERMELHO em lint (318s)
+exit=1
