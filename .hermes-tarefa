@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=testes-barra-ferramentas-tarefas
+ID=2610151409273b
+BRANCH=v2/testes-barra-ferramentas-tarefas-2610151409273b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/testes-barra-ferramentas-tarefas-2610151409273b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T14:09:06-03:00
+KANBAN=t_94cb9e97
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/testes-barra-ferramentas-tarefas-2610151409273b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-2610151409273b
