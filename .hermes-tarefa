@@ -1,0 +1,13 @@
+PROJETO=Zapp_Web_V2
+SLUG=talkx-lista-grade-acoes-em-massa
+ID=26100906321372
+BRANCH=v2/talkx-lista-grade-acoes-em-massa-26100906321372
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-lista-grade-acoes-em-massa-26100906321372
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-09T06:32:41-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-lista-grade-acoes-em-massa-26100906321372/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-09
+DB_LOCAL=v2-26100906321372
