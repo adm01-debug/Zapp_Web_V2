@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=rulevalueinput-timeout-5s
+ID=261016025374f3
+BRANCH=v2/rulevalueinput-timeout-5s-261016025374f3
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rulevalueinput-timeout-5s-261016025374f3
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T06:56:22-03:00
+KANBAN=t_9ec465de
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rulevalueinput-timeout-5s-261016025374f3/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-261016025374f3
+PRONTO_SHA=042840367db262cae9022954dd4bc2307fbab421
