@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=tl-122-talkx-acoes-template-261009024285
+ID=2610090736a362
+BRANCH=v2/tl-122-talkx-acoes-template-261009024285-2610090736a362
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-talkx-acoes-template-261009024285-2610090736a362
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-09T07:36:34-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-talkx-acoes-template-261009024285-2610090736a362/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-09
+DB_LOCAL=v2-2610090736a362
+PRONTO_SHA=0bf6baa115cee5f96c47bbf8a5db56cf925bf5d2

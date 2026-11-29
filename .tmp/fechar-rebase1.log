@@ -1,0 +1,5 @@
+ANTES DE ENTREGAR (isto NÃO é falha de verificação; nada foi verificado nem entregue ainda) — o juiz automático apontou:
+  1. Você mexeu em arquivo que o cartão não lista em 'ARQUIVOS QUE PODE TOCAR': src/components/talkx/TalkXTemplateActionsMenu.tsx, src/components/talkx/TalkXTemplateStatusControl.tsx, src/components/talkx/TalkXTemplateTestDialog.tsx, src/components/talkx/TalkXTemplates.tsx, src/hooks/integrations/__tests__/useTalkXTemplates.test.ts, src/hooks/integrations/__tests__/useTalkXTemplates.testSendError.test.
+  2. Entregas parecidas com esta foram recusadas pelo revisor em a maioria dos casos (nota 0.82). Confira antes de entregar: (1) releia o diff como revisor: há algo que você mesmo pediria para mudar?; (2) falta teste de caso de borda (vazio, nulo, zero, duplicado, limite); (3) o diff traz mudança de outro cartão: rebase na branch do dia e deixe só o seu trabalho; (4) o relato parece cortado: encurte e 
+Corrija (commit novo) e feche de novo. Se o aviso não procede, rode este MESMO comando de novo sem mudar nada: a entrega segue, e explique no relato por quê. Não bloqueie o cartão por causa disto.
+EXIT=3

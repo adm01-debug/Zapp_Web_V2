@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-talkx-acoes-template-261009024285-2610090736a362
+
+
+ Test Files  2 passed (2)
+      Tests  19 passed (19)
+   Start at  14:10:39
+   Duration  9.41s (transform 2.24s, setup 502ms, import 4.09s, tests 8.51s, environment 1.83s)
+
