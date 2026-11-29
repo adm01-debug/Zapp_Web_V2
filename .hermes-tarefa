@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=tl-135-biblioteca-segmentos
+ID=2610120853adc2
+BRANCH=v2/tl-135-biblioteca-segmentos-2610120853adc2
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-135-biblioteca-segmentos-2610120853adc2
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T08:53:48-03:00
+KANBAN=t_8a5fabd9
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-135-biblioteca-segmentos-2610120853adc2/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610120853adc2
