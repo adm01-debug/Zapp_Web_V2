@@ -1,0 +1,461 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-evolution-hooks-services-26101713557ee0/.tmp/prova-base
+
+stderr | src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > não aborta antes da hora: em 44,999 s a chamada continua em voo e o signal segue vivo
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+xxxx····xx·x·xxxx····························x············-·················x················x····xx········x···
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/invokeEdge.erro.test.ts [ src/lib/__tests__/invokeEdge.erro.test.ts ]
+Error: Failed to resolve import "../invokeEdge" from "src/lib/__tests__/invokeEdge.erro.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-evolution-hooks-services-26101713557ee0/.tmp/prova-base/src/lib/__tests__/invokeEdge.erro.test.ts:19:0
+  1  |  vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
+  2  |  const __vi_import_0__ = await import("@/integrations/supabase/client");
+  3  |  const __vi_import_1__ = await import("../invokeEdge");
+     |                                       ^
+  4  |  /**
+  5  |  * Leitor único do corpo de erro das Edge Functions.
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  src/lib/__tests__/invokeEdge.test.ts [ src/lib/__tests__/invokeEdge.test.ts ]
+Error: Failed to resolve import "../invokeEdge" from "src/lib/__tests__/invokeEdge.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-evolution-hooks-services-26101713557ee0/.tmp/prova-base/src/lib/__tests__/invokeEdge.test.ts:19:0
+  1  |  vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
+  2  |  const __vi_import_0__ = await import("@/integrations/supabase/client");
+  3  |  const __vi_import_1__ = await import("../invokeEdge");
+     |                                       ^
+  4  |  /**
+  5  |  * PE-16 — o id de correlação do navegador chega à Edge Function.
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > enqueues first and only then asks the authenticated delivery gateway to dispatch
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:56:20
+     54|       p_reply_to_id: undefined, p_whatsapp_connection_id: undefined, p…
+     55|     });
+     56|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+     57|       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
+     58|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > persists a poll payload before asking the delivery gateway to dispatch it
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "56bb3f25-ad35-40b9-adcd-d10f4a98752d",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:141:20
+    139|       p_delivery_payload: { name: 'Cor', values: ['Azul', 'Carvão'], s…
+    140|     }));
+    141|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+    142|       body: { messageId: '56bb3f25-ad35-40b9-adcd-d10f4a98752d' },
+    143|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > com a rede caída a mensagem espera na fila local e sai sozinha na reconexão (SL-070/025)
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:182:20
+    180|       p_content: 'composta offline',
+    181|     }));
+    182|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+    183|       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
+    184|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > offline "ok" -> drena -> online "ok" gera DUAS mensagens: id novo e um despacho por envio
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "srv-online",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:365:20
+    363|     const ids = rpc.mock.calls.map(([, args]) => args.p_client_message…
+    364|     expect(ids).toEqual(['acao-2']);
+    365|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+    366|       body: { messageId: 'srv-online' },
+    367|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > aborta a chamada pendurada e sobe erro em pt-BR com `timedOut`
+TypeError: Cannot read properties of undefined (reading 'aborted')
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:93:23
+     91|
+     92|     expect(h.invoke).toHaveBeenCalledTimes(1);
+     93|     expect(signals[0].aborted).toBe(true);
+       |                       ^
+     94|     expect(failure).toBeInstanceOf(Error);
+     95|     expect(failure.message).toBe('A Evolution não respondeu em 45 segu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > não aborta antes da hora: em 44,999 s a chamada continua em voo e o signal segue vivo
+TypeError: Cannot read properties of undefined (reading 'aborted')
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:116:23
+    114|     });
+    115|
+    116|     expect(signals[0].aborted).toBe(false);
+       |                       ^
+    117|     expect(settled).toBe(false);
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > resposta que chega antes do limite não é abortada depois: o timer não sobra
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:142:37
+    140|
+    141|     expect(out).toEqual({ ok: true });
+    142|     expect(capturedSignal?.aborted).toBe(false);
+       |                                     ^
+    143|
+    144|     await act(async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > mantém o contrato visível (`method` + `body`) e entrega o `signal` ao supabase sem sujar o payload
+AssertionError: expected undefined to be an instance of AbortSignal
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:169:28
+    167|     expect(Object.keys(options)).toEqual(['method', 'body']);
+    168|     expect(options).toEqual({ method: 'POST', body: { instanceName } }…
+    169|     expect(options.signal).toBeInstanceOf(AbortSignal);
+       |                            ^
+    170|     expect((options as { signal: AbortSignal }).signal.aborted).toBe(f…
+    171|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > mapa de erro do corpo { error: true } (HTTP 200) > sobe a mensagem do servidor com apiStatus, retries e retryAfterMs
+AssertionError: expected undefined to be 30000 // Object.is equality
+
+- Expected:
+30000
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:277:34
+    275|     expect(failure.apiStatus).toBe(503);
+    276|     expect(failure.retries).toBe(2);
+    277|     expect(failure.retryAfterMs).toBe(30_000);
+       |                                  ^
+    278|     expect(failure.details).toEqual({ code: 'CIRCUIT_OPEN' });
+    279|     expect(failure.timedOut).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > mapa de erro do corpo { error: true } (HTTP 200) > aceita `retry_after` (snake_case) e devolve undefined quando o campo não vem
+AssertionError: expected undefined to be 1500 // Object.is equality
+
+- Expected:
+1500
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:295:32
+    293|     });
+    294|
+    295|     expect(first.retryAfterMs).toBe(1500);
+       |                                ^
+    296|     expect(second.message).toBe('Erro na API Evolution');
+    297|     expect(second.retryAfterMs).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > mapa de erro do corpo { error: true } (HTTP 200) > no tempo limite, o toast mostra o texto de espera (não o AbortError do fetch)
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "A Evolution não respondeu em 45 segundos. Tente novamente.",
++   "Cannot read properties of undefined (reading 'addEventListener')",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:331:27
+    329|     });
+    330|
+    331|     expect(h.toast.error).toHaveBeenCalledWith('A Evolution não respon…
+       |                           ^
+    332|     expect(h.toast.success).not.toHaveBeenCalled();
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > desmontagem > desmontar não deixa o tempo limite armado: a chamada já resolvida não é abortada depois
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:385:37
+    383|     });
+    384|
+    385|     expect(capturedSignal?.aborted).toBe(false);
+       |                                     ^
+    386|     expect(h.invoke).toHaveBeenCalledTimes(1);
+    387|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > parseRetryAfter > converte segundos em milissegundos
+TypeError: parseRetryAfter is not a function
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:392:12
+    390| describe('parseRetryAfter', () => {
+    391|   it('converte segundos em milissegundos', () => {
+    392|     expect(parseRetryAfter(30)).toBe(30_000);
+       |            ^
+    393|     expect(parseRetryAfter('1.5')).toBe(1500);
+    394|     expect(parseRetryAfter(0)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > parseRetryAfter > aceita data HTTP e nunca devolve valor negativo
+TypeError: parseRetryAfter is not a function
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:399:12
+    397|   it('aceita data HTTP e nunca devolve valor negativo', () => {
+    398|     const past = new Date(Date.now() - 60_000).toUTCString();
+    399|     expect(parseRetryAfter(past)).toBe(0);
+       |            ^
+    400|     const future = new Date(Date.now() + 5_000).toUTCString();
+    401|     const ms = parseRetryAfter(future)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > parseRetryAfter > devolve undefined para ausente, vazio ou ilegível
+TypeError: parseRetryAfter is not a function
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:407:12
+    405|
+    406|   it('devolve undefined para ausente, vazio ou ilegível', () => {
+    407|     expect(parseRetryAfter(undefined)).toBeUndefined();
+       |            ^
+    408|     expect(parseRetryAfter(null)).toBeUndefined();
+    409|     expect(parseRetryAfter('')).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts > mapeamento ação -> payload da edge function > expõe exatamente as funções do contrato (nada a mais, nada a menos)
+AssertionError: expected [ 'archiveChat', 'clearChat', …(26) ] to deeply equal [ 'archiveChat', …(21) ]
+
+- Expected
++ Received
+
+@@ -1,13 +1,16 @@
+  [
+    "archiveChat",
++   "clearChat",
+    "deleteMessage",
+    "deleteMessageForEveryone",
+    "editMessage",
+    "fetchContactProfile",
+    "markMessageAsRead",
+    "markMessageAsUnread",
++   "muteChat",
++   "pinChat",
+    "sendAudioMessage",
+    "sendButtonsMessage",
+    "sendChatPresence",
+    "sendContactMessage",
+    "sendListMessage",
+@@ -18,7 +21,10 @@
+    "sendReaction",
+    "sendStatusMessage",
+    "sendStickerMessage",
+    "sendTemplateMessage",
+    "sendTextMessage",
++   "setDisappearingMessages",
++   "starMessage",
++   "unpinChat",
+    "updateMessage",
+  ]
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts:181:48
+    179|     const { result } = renderMessaging();
+    180|
+    181|     expect(Object.keys(result.current).sort()).toEqual(
+       |                                                ^
+    182|       [...new Set(CASES.map((row) => row.name.replace(/\(.*\)$/, '')))…
+    183|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
+
+ FAIL  src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts > mapeamento ação -> payload da edge function > expõe exatamente as funções do contrato (nada a mais, nada a menos)
+AssertionError: expected [ 'checkWhatsAppNumbers', …(19) ] to deeply equal [ 'checkWhatsAppNumbers', …(13) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,21 @@
+  [
+    "checkWhatsAppNumbers",
++   "clearChat",
+    "fetchBusinessProfile",
+    "fetchProfile",
+    "fetchProfilePicture",
+    "findContacts",
+    "findLabels",
+    "getMediaBase64",
+    "handleLabel",
++   "muteChat",
++   "pinChat",
+    "removeProfilePicture",
++   "setDisappearingMessages",
++   "starMessage",
++   "unpinChat",
+    "updateBlockStatus",
+    "updatePrivacySettings",
+    "updateProfileName",
+    "updateProfilePicture",
+    "updateProfileStatus",
+
+ ❯ src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts:178:24
+    176|     // Nada a mais, nada a menos: fora do que vem dos sub-hooks, só o …
+    177|     const absorvidas = chaves.filter((k) => !recompostas.includes(k)).…
+    178|     expect(absorvidas).toEqual(contrato);
+       |                        ^
+    179|     for (const nome of contrato) {
+    180|       expect(typeof (result.current as Record<string, unknown>)[nome])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
+
+
+ Test Files  6 failed | 1 passed (7)
+      Tests  17 failed | 93 passed | 1 expected fail | 1 todo (112)
+   Start at  14:47:13
+   Duration  3.53s (transform 399ms, setup 850ms, import 492ms, tests 2.86s, environment 3.38s)
+

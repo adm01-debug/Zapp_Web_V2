@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=merge-evolution-hooks-services
+ID=26101713557ee0
+BRANCH=v2/merge-evolution-hooks-services-26101713557ee0
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-evolution-hooks-services-26101713557ee0
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T13:55:44-03:00
+KANBAN=t_2504549b
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-evolution-hooks-services-26101713557ee0/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-26101713557ee0
+PRONTO_SHA=0fe451f74bfcf90f9ebba60d95281ae592eb3941

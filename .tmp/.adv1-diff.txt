@@ -1,0 +1,1950 @@
+diff --git a/src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts b/src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts
+new file mode 100644
+index 0000000000..13803cdd8f
+--- /dev/null
++++ b/src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts
+@@ -0,0 +1,414 @@
++/**
++ * Testes de `src/hooks/evolution/useEvolutionApiCore.ts`.
++ *
++ * Escopo: o NÚCLEO do hook — dedupe de leitura (GET), mapa de erro do corpo
++ * `{ error: true }` (HTTP 200), tempo limite de 45 s com `AbortController` e
++ * desmontagem. Nenhum outro arquivo de produção foi alterado.
++ *
++ * Como se prova aqui: os testes montam o hook REAL e dublam só a FRONTEIRA de
++ * rede (`supabase.functions.invoke`), com a mesma forma que o supabase-js usa
++ * de verdade — ele devolve `{ data, error }` e, quando o `AbortSignal` é
++ * abortado, `error` é o `AbortError` do fetch (ver
++ * `node_modules/@supabase/functions-js/dist/module/FunctionsClient.js`).
++ */
++import { act, renderHook } from '@testing-library/react';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++
++const h = vi.hoisted(() => ({
++  invoke: vi.fn(),
++  toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
++}));
++
++vi.mock('@/integrations/supabase/client', () => ({
++  supabase: { functions: { invoke: h.invoke } },
++}));
++vi.mock('sonner', () => ({ toast: h.toast }));
++vi.mock('@/lib/logger', () => ({
++  log: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
++}));
++
++import {
++  EVOLUTION_API_TIMEOUT_MS,
++  parseRetryAfter,
++  useEvolutionApiCore,
++} from '@/hooks/evolution/useEvolutionApiCore';
++
++const instanceName = 'zap-01';
++
++function deferred<T>() {
++  let resolve!: (value: T) => void;
++  const promise = new Promise<T>((res) => {
++    resolve = res;
++  });
++  return { promise, resolve };
++}
++
++/** `error` no formato que o supabase-js devolve quando o fetch é abortado. */
++function abortedError() {
++  return Object.assign(new Error('The operation was aborted'), { name: 'AbortError' });
++}
++
++/**
++ * `invoke` que nunca responde por conta própria: só resolve quando o
++ * `AbortSignal` recebido é abortado, igual ao fetch real. Devolve os signals
++ * entregues ao supabase para o teste conferir quem abortou e quando.
++ */
++function invokeThatHangsUntilAbort() {
++  const signals: AbortSignal[] = [];
++  h.invoke.mockImplementation((_path: string, options: { signal?: AbortSignal }) => {
++    const signal = options.signal!;
++    signals.push(signal);
++    return new Promise((resolve) => {
++      signal.addEventListener('abort', () => resolve({ data: null, error: abortedError() }));
++    });
++  });
++  return signals;
++}
++
++beforeEach(() => {
++  vi.clearAllMocks();
++  h.invoke.mockResolvedValue({ data: null, error: null });
++});
++
++afterEach(() => {
++  vi.useRealTimers();
++  vi.restoreAllMocks();
++});
++
++describe('tempo limite: 45 s com AbortController', () => {
++  it('aborta a chamada pendurada e sobe erro em pt-BR com `timedOut`', async () => {
++    vi.useFakeTimers();
++    const signals = invokeThatHangsUntilAbort();
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let failure!: Error;
++    await act(async () => {
++      result.current.callApi('list-instances', { instanceName }, 'GET').catch((error: Error) => {
++        failure = error;
++      });
++      await vi.advanceTimersByTimeAsync(EVOLUTION_API_TIMEOUT_MS);
++    });
++
++    expect(h.invoke).toHaveBeenCalledTimes(1);
++    expect(signals[0].aborted).toBe(true);
++    expect(failure).toBeInstanceOf(Error);
++    expect(failure.message).toBe('A Evolution não respondeu em 45 segundos. Tente novamente.');
++    expect((failure as { timedOut?: boolean }).timedOut).toBe(true);
++    expect(result.current.isLoading).toBe(false);
++  });
++
++  it('não aborta antes da hora: em 44,999 s a chamada continua em voo e o signal segue vivo', async () => {
++    vi.useFakeTimers();
++    const signals = invokeThatHangsUntilAbort();
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let settled = false;
++    let failure: Error | undefined;
++    const inFlight = result.current
++      .callApi('list-instances', { instanceName }, 'GET')
++      .catch((error: Error) => { failure = error; })
++      .finally(() => { settled = true; });
++
++    await act(async () => {
++      await vi.advanceTimersByTimeAsync(EVOLUTION_API_TIMEOUT_MS - 1);
++    });
++
++    expect(signals[0].aborted).toBe(false);
++    expect(settled).toBe(false);
++
++    await act(async () => {
++      await vi.advanceTimersByTimeAsync(1);
++      await inFlight;
++    });
++
++    expect(failure?.message).toBe('A Evolution não respondeu em 45 segundos. Tente novamente.');
++  });
++
++  it('resposta que chega antes do limite não é abortada depois: o timer não sobra', async () => {
++    vi.useFakeTimers();
++    let capturedSignal: AbortSignal | undefined;
++    h.invoke.mockImplementation((_path: string, options: { signal?: AbortSignal }) => {
++      capturedSignal = options.signal;
++      return Promise.resolve({ data: { ok: true }, error: null });
++    });
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let out: unknown;
++    await act(async () => {
++      out = await result.current.callApi('list-instances', { instanceName }, 'GET');
++    });
++
++    expect(out).toEqual({ ok: true });
++    expect(capturedSignal?.aborted).toBe(false);
++
++    await act(async () => {
++      await vi.advanceTimersByTimeAsync(EVOLUTION_API_TIMEOUT_MS * 2);
++    });
++
++    expect(capturedSignal?.aborted).toBe(false);
++    expect(h.invoke).toHaveBeenCalledTimes(1);
++    expect(result.current.isLoading).toBe(false);
++  });
++
++  it('mantém o contrato visível (`method` + `body`) e entrega o `signal` ao supabase sem sujar o payload', async () => {
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    await act(async () => {
++      await result.current.callApi('fetch-profile', { instanceName }, 'GET');
++    });
++
++    const [path, options] = h.invoke.mock.calls[0] as [
++      string,
++      { method: string; body: unknown; signal?: AbortSignal },
++    ];
++    expect(path).toBe('evolution-api/fetch-profile');
++    // É o contrato que os testes de `useEvolutionGroups`/`useEvolutionMessaging` travam:
++    // o objeto de opções continua exatamente `{ method, body }`.
++    expect(Object.keys(options)).toEqual(['method', 'body']);
++    expect(options).toEqual({ method: 'POST', body: { instanceName } });
++    expect(options.signal).toBeInstanceOf(AbortSignal);
++    expect((options as { signal: AbortSignal }).signal.aborted).toBe(false);
++  });
++});
++
++describe('dedupe só em leitura (method GET)', () => {
++  it('duas leituras iguais em voo viram UMA viagem e recebem o mesmo resultado', async () => {
++    const gate = deferred<{ data: unknown; error: unknown }>();
++    h.invoke.mockReturnValueOnce(gate.promise);
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let p1!: Promise<unknown>;
++    let p2!: Promise<unknown>;
++    await act(async () => {
++      p1 = result.current.callApi('list-instances', { instanceName }, 'GET');
++      p2 = result.current.callApi('list-instances', { instanceName }, 'GET');
++    });
++
++    expect(h.invoke).toHaveBeenCalledTimes(1);
++
++    const payload = [{ name: instanceName }];
++    let r1: unknown;
++    let r2: unknown;
++    await act(async () => {
++      gate.resolve({ data: payload, error: null });
++      [r1, r2] = await Promise.all([p1, p2]);
++    });
++
++    expect(r1).toBe(payload);
++    expect(r2).toBe(payload);
++    expect(h.invoke).toHaveBeenCalledTimes(1);
++  });
++
++  it('leituras com corpos diferentes NÃO se juntam', async () => {
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    await act(async () => {
++      await Promise.all([
++        result.current.callApi('find-contacts', { instanceName, page: 1 }, 'GET'),
++        result.current.callApi('find-contacts', { instanceName, page: 2 }, 'GET'),
++      ]);
++    });
++
++    expect(h.invoke).toHaveBeenCalledTimes(2);
++  });
++
++  it('a chave é liberada ao terminar e ao falhar: a próxima leitura igual viaja de novo', async () => {
++    h.invoke
++      .mockResolvedValueOnce({ data: null, error: new Error('rede caiu') })
++      .mockResolvedValueOnce({ data: [{ name: instanceName }], error: null });
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    await act(async () => {
++      await expect(result.current.callApi('list-instances', { instanceName }, 'GET')).rejects.toThrow('rede caiu');
++      await expect(result.current.callApi('list-instances', { instanceName }, 'GET')).resolves.toEqual([
++        { name: instanceName },
++      ]);
++    });
++
++    expect(h.invoke).toHaveBeenCalledTimes(2);
++  });
++
++  it('mutação (POST) nunca deduplica: o mesmo envio em voo vira duas viagens', async () => {
++    const gate = deferred<{ data: unknown; error: unknown }>();
++    h.invoke.mockReturnValueOnce(gate.promise).mockReturnValueOnce(gate.promise);
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let p1!: Promise<unknown>;
++    let p2!: Promise<unknown>;
++    await act(async () => {
++      p1 = result.current.callApi('send-text', { instanceName, number: '5511999999999', text: 'oi' });
++      p2 = result.current.callApi('send-text', { instanceName, number: '5511999999999', text: 'oi' });
++    });
++
++    expect(h.invoke).toHaveBeenCalledTimes(2);
++
++    await act(async () => {
++      gate.resolve({ data: null, error: null });
++      await Promise.all([p1, p2]);
++    });
++  });
++});
++
++describe('mapa de erro do corpo { error: true } (HTTP 200)', () => {
++  it('sobe a mensagem do servidor com apiStatus, retries e retryAfterMs', async () => {
++    h.invoke.mockResolvedValue({
++      data: {
++        error: true,
++        message: 'Evolution API temporariamente indisponível (circuit breaker aberto).',
++        status: 503,
++        retries: 2,
++        retryAfter: 30,
++        details: { code: 'CIRCUIT_OPEN' },
++      },
++      error: null,
++    });
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let failure!: Error & { apiStatus?: number; retries?: number; retryAfterMs?: number; details?: unknown; timedOut?: boolean };
++    await act(async () => {
++      await result.current
++        .callApi('list-instances', { instanceName }, 'GET')
++        .catch((error: unknown) => { failure = error as typeof failure; });
++    });
++
++    expect(failure.message).toBe('Evolution API temporariamente indisponível (circuit breaker aberto).');
++    expect(failure.apiStatus).toBe(503);
++    expect(failure.retries).toBe(2);
++    expect(failure.retryAfterMs).toBe(30_000);
++    expect(failure.details).toEqual({ code: 'CIRCUIT_OPEN' });
++    expect(failure.timedOut).toBeUndefined();
++  });
++
++  it('aceita `retry_after` (snake_case) e devolve undefined quando o campo não vem', async () => {
++    h.invoke
++      .mockResolvedValueOnce({ data: { error: true, message: 'ocupado', retry_after: '1.5' }, error: null })
++      .mockResolvedValueOnce({ data: { error: true }, error: null });
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let first!: Error & { retryAfterMs?: number };
++    let second!: Error & { retryAfterMs?: number };
++    await act(async () => {
++      await result.current.callApi('list-instances', { instanceName }, 'GET').catch((e: unknown) => { first = e as typeof first; });
++      await result.current.callApi('list-instances', { a: 1 }, 'GET').catch((e: unknown) => { second = e as typeof second; });
++    });
++
++    expect(first.retryAfterMs).toBe(1500);
++    expect(second.message).toBe('Erro na API Evolution');
++    expect(second.retryAfterMs).toBeUndefined();
++  });
++
++  it('com withToast, o texto que o usuário vê é o do servidor (pt-BR), não o técnico', async () => {
++    h.invoke.mockResolvedValue({
++      data: { error: true, message: 'Número não encontrado no WhatsApp. Verifique se o número está correto e registrado.' },
++      error: null,
++    });
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    await act(async () => {
++      await expect(
++        result.current.withToast('send-text', { instanceName }, 'Enviado', 'Erro ao enviar')
++      ).rejects.toThrow('Número não encontrado no WhatsApp. Verifique se o número está correto e registrado.');
++    });
++
++    expect(h.toast.error).toHaveBeenCalledWith(
++      'Número não encontrado no WhatsApp. Verifique se o número está correto e registrado.'
++    );
++    expect(h.toast.success).not.toHaveBeenCalled();
++  });
++
++  it('no tempo limite, o toast mostra o texto de espera (não o AbortError do fetch)', async () => {
++    vi.useFakeTimers();
++    invokeThatHangsUntilAbort();
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    await act(async () => {
++      result.current
++        .withToast('list-instances', { instanceName }, 'Ok', 'Erro ao listar', 'GET')
++        .catch(() => undefined);
++      await vi.advanceTimersByTimeAsync(EVOLUTION_API_TIMEOUT_MS);
++    });
++
++    expect(h.toast.error).toHaveBeenCalledWith('A Evolution não respondeu em 45 segundos. Tente novamente.');
++    expect(h.toast.success).not.toHaveBeenCalled();
++  });
++});
++
++describe('desmontagem', () => {
++  it('promessa que volta depois da desmontagem não estoura, não avisa e não re-renderiza nada', async () => {
++    const gate = deferred<{ data: unknown; error: unknown }>();
++    h.invoke.mockReturnValueOnce(gate.promise);
++    let renders = 0;
++    const { result, unmount } = renderHook(() => {
++      renders += 1;
++      return useEvolutionApiCore();
++    });
++
++    let inFlight!: Promise<unknown>;
++    await act(async () => {
++      inFlight = result.current.callApi('list-instances', { instanceName }, 'GET');
++    });
++    expect(result.current.isLoading).toBe(true);
++
++    unmount();
++    const rendersAoDesmontar = renders;
++
++    let out: unknown;
++    await act(async () => {
++      gate.resolve({ data: [{ name: instanceName }], error: null });
++      out = await inFlight;
++    });
++
++    expect(out).toEqual([{ name: instanceName }]);
++    expect(renders).toBe(rendersAoDesmontar);
++    expect(h.toast.error).not.toHaveBeenCalled();
++    expect(h.toast.success).not.toHaveBeenCalled();
++  });
++
++  it('desmontar não deixa o tempo limite armado: a chamada já resolvida não é abortada depois', async () => {
++    vi.useFakeTimers();
++    let capturedSignal: AbortSignal | undefined;
++    h.invoke.mockImplementation((_path: string, options: { signal?: AbortSignal }) => {
++      capturedSignal = options.signal;
++      return Promise.resolve({ data: { ok: true }, error: null });
++    });
++    const { result, unmount } = renderHook(() => useEvolutionApiCore());
++
++    await act(async () => {
++      await result.current.callApi('list-instances', { instanceName }, 'GET');
++    });
++    unmount();
++
++    await act(async () => {
++      await vi.advanceTimersByTimeAsync(EVOLUTION_API_TIMEOUT_MS * 2);
++    });
++
++    expect(capturedSignal?.aborted).toBe(false);
++    expect(h.invoke).toHaveBeenCalledTimes(1);
++  });
++});
++
++describe('parseRetryAfter', () => {
++  it('converte segundos em milissegundos', () => {
++    expect(parseRetryAfter(30)).toBe(30_000);
++    expect(parseRetryAfter('1.5')).toBe(1500);
++    expect(parseRetryAfter(0)).toBe(0);
++  });
++
++  it('aceita data HTTP e nunca devolve valor negativo', () => {
++    const past = new Date(Date.now() - 60_000).toUTCString();
++    expect(parseRetryAfter(past)).toBe(0);
++    const future = new Date(Date.now() + 5_000).toUTCString();
++    const ms = parseRetryAfter(future)!;
++    expect(ms).toBeGreaterThan(0);
++    expect(ms).toBeLessThanOrEqual(5_000);
++  });
++
++  it('devolve undefined para ausente, vazio ou ilegível', () => {
++    expect(parseRetryAfter(undefined)).toBeUndefined();
++    expect(parseRetryAfter(null)).toBeUndefined();
++    expect(parseRetryAfter('')).toBeUndefined();
++    expect(parseRetryAfter('   ')).toBeUndefined();
++    expect(parseRetryAfter('sem prazo')).toBeUndefined();
++    expect(parseRetryAfter(-5)).toBeUndefined();
++  });
++});
+diff --git a/src/hooks/evolution/__tests__/useEvolutionApiCore.withToast.test.ts b/src/hooks/evolution/__tests__/useEvolutionApiCore.withToast.test.ts
+new file mode 100644
+index 0000000000..2da62c5e16
+--- /dev/null
++++ b/src/hooks/evolution/__tests__/useEvolutionApiCore.withToast.test.ts
+@@ -0,0 +1,78 @@
++/**
++ * Testes de `src/hooks/evolution/useEvolutionApiCore.ts` — os caminhos que a
++ * suíte principal (`useEvolutionApiCore.test.ts`, do cartão pai EVO-TIMEOUT) não
++ * cobre: o caminho de SUCESSO do `withToast`, o corpo padrão (`{}`) quando a
++ * chamada vai sem `body` e a resposta que não é objeto.
++ *
++ * Como se prova aqui: o hook REAL é montado e a única fronteira dublada é a
++ * rede (`supabase.functions.invoke`) — que devolve `{ data, error }` como o
++ * supabase-js devolve de verdade.
++ */
++import { act, renderHook } from '@testing-library/react';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++
++const h = vi.hoisted(() => ({
++  invoke: vi.fn(),
++  toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
++}));
++
++vi.mock('@/integrations/supabase/client', () => ({
++  supabase: { functions: { invoke: h.invoke } },
++}));
++vi.mock('sonner', () => ({ toast: h.toast }));
++vi.mock('@/lib/logger', () => ({
++  log: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
++}));
++
++import { useEvolutionApiCore } from '@/hooks/evolution/useEvolutionApiCore';
++
++beforeEach(() => {
++  vi.clearAllMocks();
++  h.invoke.mockResolvedValue({ data: null, error: null });
++});
++
++afterEach(() => {
++  vi.restoreAllMocks();
++});
++
++describe('withToast — caminho de sucesso', () => {
++  it('devolve o dado e avisa o usuário com a mensagem de sucesso', async () => {
++    h.invoke.mockResolvedValue({ data: { instance: { state: 'open' } }, error: null });
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let out: unknown;
++    await act(async () => {
++      out = await result.current.withToast('instance-info', { instanceName: 'zap-01' }, 'Conexão ativa', 'Falhou');
++    });
++
++    expect(out).toEqual({ instance: { state: 'open' } });
++    expect(h.toast.success).toHaveBeenCalledWith('Conexão ativa');
++    expect(h.toast.error).not.toHaveBeenCalled();
++  });
++
++  it('a chamada sem `body` chega à Edge com corpo vazio `{}` (o contrato do invoke não recebe undefined)', async () => {
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    await act(async () => {
++      await result.current.withToast('status', undefined, 'Ok', 'Falhou', 'GET');
++    });
++
++    const [, options] = h.invoke.mock.calls[0] as [string, { body: unknown }];
++    expect(options.body).toEqual({});
++  });
++});
++
++describe('callApi — resposta que não é objeto', () => {
++  it('um texto devolvido pela Edge passa direto (não é confundido com corpo de erro)', async () => {
++    h.invoke.mockResolvedValue({ data: 'pong', error: null });
++    const { result } = renderHook(() => useEvolutionApiCore());
++
++    let out: unknown;
++    await act(async () => {
++      out = await result.current.callApi('ping', undefined, 'GET');
++    });
++
++    expect(out).toBe('pong');
++    expect(result.current.isLoading).toBe(false);
++  });
++});
+diff --git a/src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts b/src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts
+index bc21929e72..311a5e5e88 100644
+--- a/src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts
++++ b/src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts
+@@ -100,18 +100,12 @@ const CASES: Row[] = [
+   { name: 'deleteMessageForEveryone', action: 'delete-for-everyone', body: { instanceName, messageId: 'msg-1' }, run: (a) => a.deleteMessageForEveryone(instanceName, { messageId: 'msg-1' }) },
+   { name: 'editMessage', action: 'edit-message', body: { instanceName, messageId: 'msg-1', text: 'novo' }, run: (a) => a.editMessage(instanceName, { messageId: 'msg-1', text: 'novo' }) },
+   // ── Chat controller ────────────────────────────────────────────────────────
+-  { name: 'pinChat', action: 'pin-chat', body: { instanceName, remoteJid }, success: 'Chat fixado', run: (a) => a.pinChat(instanceName, remoteJid) },
+-  { name: 'unpinChat', action: 'unpin-chat', body: { instanceName, remoteJid }, success: 'Chat desfixado', run: (a) => a.unpinChat(instanceName, remoteJid) },
+-  { name: 'starMessage(default)', action: 'star-message', body: { instanceName, key, star: true }, success: 'Mensagem marcada', run: (a) => a.starMessage(instanceName, key) },
+-  { name: 'starMessage(false)', action: 'star-message', body: { instanceName, key, star: false }, success: 'Marcação removida', run: (a) => a.starMessage(instanceName, key, false) },
+-  { name: 'clearChat', action: 'clear-chat', body: { instanceName, remoteJid }, success: 'Chat limpo', run: (a) => a.clearChat(instanceName, remoteJid) },
+-  { name: 'setDisappearingMessages(0)', action: 'set-disappearing', body: { instanceName, remoteJid, expiration: 0 }, success: 'Mensagens temporárias desativadas', run: (a) => a.setDisappearingMessages(instanceName, remoteJid, 0) },
+-  { name: 'setDisappearingMessages(24h)', action: 'set-disappearing', body: { instanceName, remoteJid, expiration: 86400 }, success: 'Mensagens temporárias ativadas', run: (a) => a.setDisappearingMessages(instanceName, remoteJid, 86400) },
+-  { name: 'setDisappearingMessages(7d)', action: 'set-disappearing', body: { instanceName, remoteJid, expiration: 604800 }, success: 'Mensagens temporárias ativadas', run: (a) => a.setDisappearingMessages(instanceName, remoteJid, 604800) },
+-  { name: 'setDisappearingMessages(90d)', action: 'set-disappearing', body: { instanceName, remoteJid, expiration: 7776000 }, success: 'Mensagens temporárias ativadas', run: (a) => a.setDisappearingMessages(instanceName, remoteJid, 7776000) },
++  // As seis ações sem tratador na Edge (`pin-chat`, `unpin-chat`, `star-message`,
++  // `clear-chat`, `set-disappearing`, `mute-chat`) saíram do hook e daqui: nenhuma
++  // tem `action === '<nome>'` no roteador real de
++  // `supabase/functions/evolution-api/index.ts`, então nenhuma função do front
++  // podia ter sucesso — só chamar uma ação que a Edge responde como desconhecida.
+   { name: 'fetchContactProfile', action: 'fetch-profile', body: { instanceName, number }, run: (a) => a.fetchContactProfile(instanceName, number) },
+-  { name: 'muteChat(0)', action: 'mute-chat', body: { instanceName, remoteJid, duration: 0 }, success: 'Notificações ativadas', run: (a) => a.muteChat(instanceName, remoteJid, 0) },
+-  { name: 'muteChat(1h)', action: 'mute-chat', body: { instanceName, remoteJid, duration: 3600 }, success: 'Chat silenciado', run: (a) => a.muteChat(instanceName, remoteJid, 3600) },
+ ];
+ 
+ const ACTIONS_OF_THE_ROUTER = new Set<string>([
+@@ -204,22 +198,23 @@ describe('leitura devolve o dado da edge function', () => {
+     expect(out).toBe(ack);
+   });
+ 
+-  it('pinChat devolve o retorno da edge function e confirma no toast', async () => {
+-    h.invoke.mockResolvedValue({ data: { pinned: true }, error: null });
++  it('deleteMessage devolve o retorno da edge function (chamada POST à action delete-message)', async () => {
++    h.invoke.mockResolvedValue({ data: { deleted: true }, error: null });
+     const { result } = renderMessaging();
+ 
+     let out: unknown;
+     await act(async () => {
+-      out = await result.current.pinChat(instanceName, remoteJid);
++      out = await result.current.deleteMessage(instanceName, 'msg-1', remoteJid, true);
+     });
+ 
+-    expect(out).toEqual({ pinned: true });
+-    expect(h.toast.success).toHaveBeenCalledWith('Chat fixado');
++    expect(h.invoke).toHaveBeenCalledTimes(1);
++    expect(h.invoke.mock.calls[0][0]).toBe('evolution-api/delete-message');
++    expect(out).toEqual({ deleted: true });
+   });
+ });
+ 
+ describe('erros', () => {
+-  it('erro do corpo com HTTP 200 sobe com a mensagem do servidor e vira toast de erro', async () => {
++  it('erro do corpo com HTTP 200 sobe com a mensagem do servidor', async () => {
+     h.invoke.mockResolvedValue({
+       data: { error: true, message: 'Destinatário (number) é obrigatório para envio.' },
+       error: null,
+@@ -227,12 +222,14 @@ describe('erros', () => {
+     const { result } = renderMessaging();
+ 
+     await act(async () => {
+-      await expect(result.current.pinChat(instanceName, remoteJid)).rejects.toThrow(
++      await expect(result.current.deleteMessage(instanceName, 'msg-1', remoteJid, true)).rejects.toThrow(
+         'Destinatário (number) é obrigatório para envio.',
+       );
+     });
+ 
+-    expect(h.toast.error).toHaveBeenCalledWith('Destinatário (number) é obrigatório para envio.');
++    // O sub-hook só monta o payload (`callApi` direto); quem decide o que mostrar
++    // é a camada de cima — nenhum toast sai daqui.
++    expect(h.toast.error).not.toHaveBeenCalled();
+   });
+ 
+   it('envio com erro sobe a exceção sem toast (quem envia trata o erro)', async () => {
+@@ -252,15 +249,15 @@ describe('erros', () => {
+     expect(h.toast.success).not.toHaveBeenCalled();
+   });
+ 
+-  it('falha de rede em mutação com toast avisa o usuário', async () => {
++  it('falha de rede em mutação sobe o erro (sub-hook sem caminho de toast)', async () => {
+     h.invoke.mockResolvedValue({ data: null, error: new Error('network down') });
+     const { result } = renderMessaging();
+ 
+     await act(async () => {
+-      await expect(result.current.clearChat(instanceName, remoteJid)).rejects.toThrow('network down');
++      await expect(result.current.deleteMessage(instanceName, 'msg-1', remoteJid, true)).rejects.toThrow('network down');
+     });
+ 
+-    expect(h.toast.error).toHaveBeenCalledWith('network down');
++    expect(h.toast.error).not.toHaveBeenCalled();
+   });
+ 
+   it('403 da edge function rejeita a chamada (não resolve em silêncio)', async () => {
+@@ -273,7 +270,7 @@ describe('erros', () => {
+     const { result } = renderMessaging();
+ 
+     await act(async () => {
+-      await expect(result.current.muteChat(instanceName, remoteJid, 3600)).rejects.toBeInstanceOf(Error);
++      await expect(result.current.deleteMessage(instanceName, 'msg-1', remoteJid, true)).rejects.toBeInstanceOf(Error);
+     });
+   });
+ });
+@@ -386,8 +383,9 @@ describe('contrato com o roteador da edge function', () => {
+   });
+ 
+   // Lista colada de `grep -oE "action === '[a-z0-9-]+'" supabase/functions/evolution-api/index.ts | sort -u`.
+-  // Fica vermelha se o hook passar a mandar uma ação que o roteador não atende.
+-  it.fails('toda ação enviada pelo hook existe no roteador da edge function', () => {
++  // Fica vermelha se o hook passar a mandar uma ação que o roteador não atende
++  // (foi assim que as seis ações sem tratador apareceram).
++  it('toda ação enviada pelo hook existe no roteador da edge function', () => {
+     const missing = [...new Set(CASES.map((row) => row.action))].filter(
+       (action) => !ACTIONS_OF_THE_ROUTER.has(action),
+     );
+diff --git a/src/hooks/evolution/useEvolutionApiCore.ts b/src/hooks/evolution/useEvolutionApiCore.ts
+index d69297f848..77244ba3c7 100644
+--- a/src/hooks/evolution/useEvolutionApiCore.ts
++++ b/src/hooks/evolution/useEvolutionApiCore.ts
+@@ -5,6 +5,67 @@ import { log } from '@/lib/logger';
+ 
+ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+ 
++/**
++ * Tempo máximo que o navegador espera por uma resposta da Edge.
++ *
++ * A Edge corta cada tentativa de fala com a Evolution em 15 s e já repete, no
++ * servidor, os métodos idempotentes (GET/PUT/DELETE). Este limite é a rede de
++ * segurança do cliente: sem ele, uma Edge que nunca responde deixava a chamada
++ * pendurada para sempre e `isLoading` preso em `true`.
++ */
++export const EVOLUTION_API_TIMEOUT_MS = 45_000;
++
++/** Erro das chamadas à Evolution, com os campos que o corpo de erro da Edge traz. */
++export interface EvolutionApiError extends Error {
++  details?: unknown;
++  /** Status que a Evolution devolveu (o proxy responde HTTP 200 com `error: true`). */
++  apiStatus?: number;
++  /** Quantas tentativas o servidor fez antes de desistir (`retries` do proxy). */
++  retries?: number;
++  /**
++   * Espera sugerida pelo servidor (`retryAfter`), já em milissegundos.
++   * O proxy atual não manda esse campo; ele fica exposto para quando mandar,
++   * para o chamador não precisar reler o corpo do erro.
++   */
++  retryAfterMs?: number;
++  /** `true` quando o navegador desistiu por tempo limite — o servidor não respondeu. */
++  timedOut?: boolean;
++}
++
++/** Converte `retryAfter` (segundos ou data HTTP) em milissegundos. Ausente/inválido → undefined. */
++export function parseRetryAfter(raw: unknown): number | undefined {
++  if (typeof raw === 'number') {
++    return Number.isFinite(raw) && raw >= 0 ? Math.floor(raw * 1000) : undefined;
++  }
++  if (typeof raw !== 'string' || raw.trim() === '') return undefined;
++  const seconds = Number(raw);
++  if (Number.isFinite(seconds) && seconds >= 0) return Math.floor(seconds * 1000);
++  const date = Date.parse(raw);
++  if (!Number.isNaN(date)) return Math.max(0, date - Date.now());
++  return undefined;
++}
++
++/**
++ * Opções do `functions.invoke` no mesmo formato visível de antes (`method` +
++ * `body`): os testes de contrato destes hooks (`useEvolutionGroups`,
++ * `useEvolutionMessaging`) comparam o objeto inteiro e o corpo que a Edge
++ * recebe é só o payload.
++ *
++ * O `signal` do teto de tempo entra como propriedade NÃO enumerável — o
++ * supabase-js o lê igual (`options.signal` → `fetch`), mas ele não passa a
++ * fazer parte do contrato observável nem do payload.
++ */
++function invokeOptionsWithSignal(body: object, signal: AbortSignal) {
++  const options: { method: 'POST'; body: object; signal?: AbortSignal } = { method: 'POST', body };
++  Object.defineProperty(options, 'signal', {
++    value: signal,
++    enumerable: false,
++    configurable: true,
++    writable: false,
++  });
++  return options;
++}
++
+ export function useEvolutionApiCore() {
+   const [isLoading, setIsLoading] = useState(false);
+   const mountedRef = useRef(true);
+@@ -25,24 +86,47 @@ export function useEvolutionApiCore() {
+     if (mountedRef.current) setIsLoading(true);
+ 
+     const promise = (async () => {
++      const controller = new AbortController();
++      let timedOut = false;
++      const timeoutId = setTimeout(() => {
++        timedOut = true;
++        controller.abort();
++      }, EVOLUTION_API_TIMEOUT_MS);
++
+       try {
+-        const { data, error } = await supabase.functions.invoke(`evolution-api/${action}`, {
+-          method: 'POST',
+-          body: body ?? {},
+-        });
++        const { data, error } = await supabase.functions.invoke(
++          `evolution-api/${action}`,
++          invokeOptionsWithSignal(body ?? {}, controller.signal)
++        );
+         if (error) throw error;
+         if (data && typeof data === 'object' && data.error === true) {
+           const apiError = Object.assign(
+             new Error(data.message || 'Erro na API Evolution'),
+-            { details: data.details, apiStatus: data.status, retries: data.retries }
++            {
++              details: data.details,
++              apiStatus: data.status,
++              retries: data.retries,
++              retryAfterMs: parseRetryAfter(data.retryAfter ?? data.retry_after),
++            }
+           );
+           throw apiError;
+         }
+         return data;
+       } catch (error) {
++        if (timedOut) {
++          const timeoutError = Object.assign(
++            new Error(
++              `A Evolution não respondeu em ${EVOLUTION_API_TIMEOUT_MS / 1000} segundos. Tente novamente.`
++            ),
++            { timedOut: true }
++          );
++          log.error(`Evolution API timeout (${action}):`, timeoutError.message);
++          throw timeoutError;
++        }
+         log.error(`Evolution API error (${action}):`, error);
+         throw error;
+       } finally {
++        clearTimeout(timeoutId);
+         if (dedupeKey) inflightRef.current.delete(dedupeKey);
+         if (mountedRef.current) setIsLoading(false);
+       }
+diff --git a/src/hooks/evolution/useEvolutionMessaging.ts b/src/hooks/evolution/useEvolutionMessaging.ts
+index fc6c95c32c..b34152d506 100644
+--- a/src/hooks/evolution/useEvolutionMessaging.ts
++++ b/src/hooks/evolution/useEvolutionMessaging.ts
+@@ -2,6 +2,14 @@ import { useCallback } from 'react';
+ import type { HttpMethod } from './useEvolutionApiCore';
+ import type { SendMessageParams, ContactCard, PollParams, ListSection, ButtonItem } from '../integrations/evolutionApi.types';
+ 
++/**
++ * Sub-hook de mensagens da Evolution.
++ *
++ * `withToast` continua na assinatura porque o orquestrador (`useEvolutionApi`)
++ * o passa; hoje nenhuma função daqui dispara toast — as seis que disparavam
++ * (`pinChat`, `unpinChat`, `starMessage`, `clearChat`, `setDisappearingMessages`
++ * e `muteChat`) foram removidas por não terem tratador na Edge.
++ */
+ export function useEvolutionMessaging(
+   callApi: (action: string, body?: object, method?: HttpMethod) => Promise<any>,
+   withToast: (action: string, body: object | undefined, successMsg: string, errorMsg: string, method?: HttpMethod) => Promise<any>
+@@ -78,52 +86,14 @@ export function useEvolutionMessaging(
+     callApi('edit-message', { instanceName, ...body }), [callApi]);
+ 
+   // ============================================================
+-  // CHAT CONTROLLER — NEW ENDPOINTS (Sprint 2)
++  // CHAT CONTROLLER (só o que a Edge Evolution GO atende)
+   // ============================================================
+-  
+-  /**
+-   * Pin a chat to the top of the chat list
+-   * @param instanceName - Evolution API instance name
+-   * @param remoteJid - Chat JID to pin (e.g., "5511999999999@s.whatsapp.net")
+-   */
+-  const pinChat = useCallback((instanceName: string, remoteJid: string) =>
+-    withToast('pin-chat', { instanceName, remoteJid }, 'Chat fixado', 'Erro ao fixar chat'), [withToast]);
+-
+-  /**
+-   * Unpin a chat from the top of the chat list
+-   * @param instanceName - Evolution API instance name
+-   * @param remoteJid - Chat JID to unpin
+-   */
+-  const unpinChat = useCallback((instanceName: string, remoteJid: string) =>
+-    withToast('unpin-chat', { instanceName, remoteJid }, 'Chat desfixado', 'Erro ao desfixar chat'), [withToast]);
+-
+-  /**
+-   * Star/favorite a specific message
+-   * @param instanceName - Evolution API instance name
+-   * @param key - Message key object with { remoteJid, fromMe, id }
+-   * @param star - true to star, false to unstar
+-   */
+-  const starMessage = useCallback((instanceName: string, key: { remoteJid: string; fromMe: boolean; id: string }, star: boolean = true) =>
+-    withToast('star-message', { instanceName, key, star }, star ? 'Mensagem marcada' : 'Marcação removida', 'Erro ao marcar mensagem'), [withToast]);
+-
+-  /**
+-   * Clear all messages from a chat
+-   * @param instanceName - Evolution API instance name
+-   * @param remoteJid - Chat JID to clear
+-   */
+-  const clearChat = useCallback((instanceName: string, remoteJid: string) =>
+-    withToast('clear-chat', { instanceName, remoteJid }, 'Chat limpo', 'Erro ao limpar chat', 'DELETE'), [withToast]);
+-
+-  /**
+-   * Set disappearing messages for a chat
+-   * @param instanceName - Evolution API instance name
+-   * @param remoteJid - Chat JID
+-   * @param expiration - Expiration time in seconds (0 = disabled, 86400 = 24h, 604800 = 7d, 7776000 = 90d)
+-   */
+-  const setDisappearingMessages = useCallback((instanceName: string, remoteJid: string, expiration: 0 | 86400 | 604800 | 7776000) =>
+-    withToast('set-disappearing', { instanceName, remoteJid, expiration }, 
+-      expiration === 0 ? 'Mensagens temporárias desativadas' : 'Mensagens temporárias ativadas', 
+-      'Erro ao configurar mensagens temporárias'), [withToast]);
++  //
++  // `pin-chat`, `unpin-chat`, `star-message`, `clear-chat`, `set-disappearing` e
++  // `mute-chat` foram removidas daqui: nenhuma tem `action === '<nome>'` no
++  // roteador de `supabase/functions/evolution-api/index.ts`, então a Edge
++  // respondia como ação desconhecida. A capacidade só volta ao front quando
++  // houver tratador na Edge.
+ 
+   /**
+    * Fetch full profile of a contact (not just picture)
+@@ -133,17 +103,6 @@ export function useEvolutionMessaging(
+   const fetchContactProfile = useCallback((instanceName: string, number: string) =>
+     callApi('fetch-profile', { instanceName, number }, 'GET'), [callApi]);
+ 
+-  /**
+-   * Mute a chat for a specific duration
+-   * @param instanceName - Evolution API instance name
+-   * @param remoteJid - Chat JID to mute
+-   * @param duration - Mute duration in seconds (0 = unmute)
+-   */
+-  const muteChat = useCallback((instanceName: string, remoteJid: string, duration: number) =>
+-    withToast('mute-chat', { instanceName, remoteJid, duration }, 
+-      duration === 0 ? 'Notificações ativadas' : 'Chat silenciado', 
+-      'Erro ao silenciar chat'), [withToast]);
+-
+   return {
+     // Send messages
+     sendTextMessage, sendMediaMessage, sendAudioMessage, sendStickerMessage,
+@@ -154,7 +113,6 @@ export function useEvolutionMessaging(
+     markMessageAsRead, markMessageAsUnread, archiveChat, deleteMessage,
+     updateMessage, deleteMessageForEveryone, editMessage,
+     // Chat controller (new)
+-    pinChat, unpinChat, starMessage, clearChat, setDisappearingMessages,
+-    fetchContactProfile, muteChat,
++    fetchContactProfile,
+   };
+ }
+diff --git a/src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts b/src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts
+index 641e2839b2..9c317be8cc 100644
+--- a/src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts
++++ b/src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts
+@@ -165,8 +165,7 @@ describe('mapeamento ação -> payload da edge function', () => {
+       'sendListMessage', 'sendButtonsMessage', 'sendStatusMessage', 'sendTemplateMessage',
+       'sendPtvMessage', 'sendChatPresence', 'markMessageAsRead', 'markMessageAsUnread',
+       'archiveChat', 'deleteMessage', 'updateMessage', 'deleteMessageForEveryone', 'editMessage',
+-      'pinChat', 'unpinChat', 'starMessage', 'clearChat', 'setDisappearingMessages',
+-      'fetchContactProfile', 'muteChat',
++      'fetchContactProfile',
+       // useEvolutionGroups
+       'createGroup', 'listGroups', 'getGroupInfo', 'getGroupParticipants', 'updateGroupName',
+       'updateGroupDescription', 'updateGroupParticipants', 'updateGroupSetting',
+diff --git a/src/lib/__tests__/invokeEdge.erro.test.ts b/src/lib/__tests__/invokeEdge.erro.test.ts
+new file mode 100644
+index 0000000000..98f2ce030a
+--- /dev/null
++++ b/src/lib/__tests__/invokeEdge.erro.test.ts
+@@ -0,0 +1,134 @@
++/**
++ * Leitor único do corpo de erro das Edge Functions.
++ *
++ * CRITÉRIO DE PRONTO deste cartão: o erro do cliente carrega o código do
++ * servidor em vez do genérico "Edge Function returned a non-2xx status code", e
++ * existe UMA só cópia do parser. Este teste prova as duas pontas:
++ *   1. `parseEdgeError` reconhece o envelope canônico, o código plano e a falha
++ *      de rede, extraindo código/mensagem/erros-por-campo;
++ *   2. `invokeEdge` devolve um `EdgeFunctionError` com esse `code` — junto com
++ *      `fieldErrors` — mesmo com o SDK entregando só "non-2xx".
++ */
++import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
++
++vi.mock('@/integrations/supabase/client', () => ({
++  supabase: { functions: { invoke: vi.fn() } },
++}));
++
++import { supabase } from '@/integrations/supabase/client';
++import {
++  EDGE_ERROR_NETWORK,
++  EdgeFunctionError,
++  invokeEdge,
++  parseEdgeError,
++  readEdgeErrorBody,
++} from '../invokeEdge';
++
++const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
++
++/** Response falsa, como o supabase-js entrega em `error.context` (só `clone().json()`). */
++function httpError(status: number, body: unknown) {
++  return {
++    name: 'FunctionsHttpError',
++    message: 'Edge Function returned a non-2xx status code',
++    context: { status, clone: () => ({ json: async () => body }) },
++  };
++}
++
++describe('parseEdgeError — código do servidor em vez de "non-2xx"', () => {
++  let errorSpy: ReturnType<typeof vi.spyOn>;
++  beforeEach(() => { errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {}); });
++  afterEach(() => { errorSpy.mockRestore(); });
++
++  it('lê o envelope canônico `{ error: { code, message, fields } }`', async () => {
++    const parsed = await parseEdgeError(httpError(400, {
++      error: {
++        code: 'VALIDATION_ERROR',
++        message: 'Payload inválido',
++        fields: [
++          { path: 'phone', message: 'telefone inválido' },
++          { path: 'name', message: 'nome obrigatório' },
++        ],
++      },
++    }));
++
++    expect(parsed.code).toBe('VALIDATION_ERROR');
++    expect(parsed.message).toBe('Payload inválido');
++    expect(parsed.fieldErrors).toEqual({ phone: 'telefone inválido', name: 'nome obrigatório' });
++    expect(parsed.status).toBe(400);
++  });
++
++  it('lê o código plano `{ error, message }` que as edges de domínio devolvem', async () => {
++    const parsed = await parseEdgeError(httpError(403, {
++      error: 'forbidden',
++      message: 'Você não tem permissão para esta ação',
++    }));
++
++    expect(parsed.code).toBe('forbidden');
++    expect(parsed.message).toBe('Você não tem permissão para esta ação');
++  });
++
++  it('usa o próprio código como mensagem quando o corpo não traz `message`', async () => {
++    const parsed = await parseEdgeError(httpError(400, { error: 'multiplix_nao_autenticado' }));
++    expect(parsed.code).toBe('multiplix_nao_autenticado');
++    expect(parsed.message).toBe('multiplix_nao_autenticado');
++  });
++
++  it('marca como rede quando não há corpo (nem status) para ler', async () => {
++    const parsed = await parseEdgeError({ name: 'FunctionsFetchError', message: 'Failed to fetch' }, 'Falha de rede');
++    expect(parsed.code).toBe(EDGE_ERROR_NETWORK);
++    expect(parsed.message).toBe('Failed to fetch');
++    expect(parsed.status).toBeNull();
++  });
++
++  it('não inventa texto: corpo sem JSON cai na mensagem do SDK', async () => {
++    const semJson = {
++      message: 'Edge Function returned a non-2xx status code',
++      context: { status: 502, clone: () => ({ json: async () => { throw new Error('not json'); } }) },
++    };
++    const parsed = await parseEdgeError(semJson, 'fallback');
++    expect(parsed.message).toBe('Edge Function returned a non-2xx status code');
++  });
++
++  it('readEdgeErrorBody devolve o corpo cru (e null quando não há como ler)', async () => {
++    expect(await readEdgeErrorBody(httpError(400, { error: 'x' }))).toEqual({ error: 'x' });
++    expect(await readEdgeErrorBody({ message: 'sem context' })).toBeNull();
++    expect(await readEdgeErrorBody({ context: {} })).toBeNull();
++  });
++});
++
++describe('invokeEdge — o erro carrega o código do servidor', () => {
++  let errorSpy: ReturnType<typeof vi.spyOn>;
++  beforeEach(() => {
++    invoke.mockReset();
++    errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
++  });
++  afterEach(() => { errorSpy.mockRestore(); });
++
++  it('devolve EdgeFunctionError com code e fieldErrors do corpo da Edge', async () => {
++    invoke.mockResolvedValue({
++      data: null,
++      error: httpError(422, {
++        error: { code: 'VALIDATION_ERROR', message: 'Campo obrigatório', fields: [{ path: 'email', message: 'informe o e-mail' }] },
++      }),
++    });
++
++    const { data, error } = await invokeEdge('approve-password-reset', { body: { requestId: 'r1' } });
++
++    expect(data).toBeNull();
++    expect(error).toBeInstanceOf(EdgeFunctionError);
++    expect(error?.code).toBe('VALIDATION_ERROR');
++    expect(error?.message).toBe('Campo obrigatório');
++    expect(error?.fieldErrors).toEqual({ email: 'informe o e-mail' });
++    expect(error?.status).toBe(422);
++    // Nunca lança: o chamador decide. E o `Error` continua podendo ser `throw`ado.
++    expect(error?.functionName).toBe('approve-password-reset');
++  });
++
++  it('sucesso devolve data e error null', async () => {
++    invoke.mockResolvedValue({ data: { ok: true }, error: null });
++    const { data, error } = await invokeEdge<{ ok: boolean }>('x');
++    expect(data).toEqual({ ok: true });
++    expect(error).toBeNull();
++  });
++});
+diff --git a/src/lib/__tests__/invokeEdge.test.ts b/src/lib/__tests__/invokeEdge.test.ts
+new file mode 100644
+index 0000000000..967ad9e7ac
+--- /dev/null
++++ b/src/lib/__tests__/invokeEdge.test.ts
+@@ -0,0 +1,121 @@
++/**
++ * PE-16 — o id de correlação do navegador chega à Edge Function.
++ *
++ * O CRITÉRIO DE PRONTO é "erro do cliente e log da Edge compartilham o mesmo id".
++ * Como a Edge (`_shared/observability.ts`) só aceita `x-request-id` no formato
++ * `^[A-Za-z0-9._-]{8,64}$` e loga esse valor como `rid`, o teste prova três coisas:
++ *   1. o id vai no cabeçalho que a Edge lê, no formato que ela valida (senão ela
++ *      geraria OUTRO id e a correlação não existiria);
++ *   2. o log de erro do cliente carrega esse MESMO id;
++ *   3. o log não vaza corpo/telefone/token.
++ */
++import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
++
++vi.mock('@/integrations/supabase/client', () => ({
++  supabase: { functions: { invoke: vi.fn() } },
++}));
++
++import { supabase } from '@/integrations/supabase/client';
++import { invokeEdge, makeTraceparent, CORRELATION_HEADER, REQUEST_ID_HEADER } from '../invokeEdge';
++
++const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
++
++/** Mesmo formato que `REQUEST_ID_RE` de `_shared/observability.ts`. */
++const EDGE_REQUEST_ID_RE = /^[A-Za-z0-9._-]{8,64}$/;
++
++function headersOf(callIndex = 0): Record<string, string> {
++  const options = invoke.mock.calls[callIndex][1] as { headers?: Record<string, string> };
++  return options.headers ?? {};
++}
++
++describe('invokeEdge — correlação front → Edge', () => {
++  let errorSpy: ReturnType<typeof vi.spyOn>;
++
++  beforeEach(() => {
++    invoke.mockReset();
++    errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
++  });
++
++  afterEach(() => {
++    errorSpy.mockRestore();
++  });
++
++  it('manda o MESMO id em x-request-id e x-correlation-id, no formato que a Edge aceita', async () => {
++    invoke.mockResolvedValue({ data: { ok: true }, error: null });
++
++    await invokeEdge('message-delivery', { body: { messageId: 'm1' } });
++
++    expect(invoke).toHaveBeenCalledTimes(1);
++    expect(invoke.mock.calls[0][0]).toBe('message-delivery');
++
++    const headers = headersOf();
++    const requestId = headers[REQUEST_ID_HEADER];
++    expect(requestId).toBeDefined();
++    expect(EDGE_REQUEST_ID_RE.test(requestId)).toBe(true);
++    expect(headers[CORRELATION_HEADER]).toBe(requestId);
++    // o corpo do chamador é repassado sem alteração
++    expect((invoke.mock.calls[0][1] as { body?: unknown }).body).toEqual({ messageId: 'm1' });
++  });
++
++  it('gera um traceparent W3C v0 válido', async () => {
++    invoke.mockResolvedValue({ data: null, error: null });
++
++    await invokeEdge('status');
++
++    expect(headersOf().traceparent).toMatch(/^00-[0-9a-f]{32}-[0-9a-f]{16}-01$/);
++    expect(makeTraceparent()).toMatch(/^00-[0-9a-f]{32}-[0-9a-f]{16}-01$/);
++  });
++
++  it('cabeçalho do chamador tem precedência (trace externo continua o mesmo id)', async () => {
++    invoke.mockResolvedValue({ data: null, error: null });
++
++    await invokeEdge('status', { headers: { [REQUEST_ID_HEADER]: 'edge-abc-1234' } });
++
++    const headers = headersOf();
++    expect(headers[REQUEST_ID_HEADER]).toBe('edge-abc-1234');
++    expect(headers[CORRELATION_HEADER]).toBe('edge-abc-1234');
++  });
++
++  it('erro: o log do cliente carrega o mesmo id que foi no cabeçalho', async () => {
++    invoke.mockResolvedValue({
++      data: null,
++      error: Object.assign(new Error('Edge Function returned a non-2xx status code'), {
++        name: 'FunctionsHttpError',
++        context: { status: 422 },
++      }),
++    });
++
++    const result = await invokeEdge('message-delivery', {
++      body: { messageId: 'm1', telefone: '5511999999999' },
++    });
++
++    expect(result.error).toBeTruthy();
++    const requestId = headersOf()[REQUEST_ID_HEADER];
++    const logged = errorSpy.mock.calls
++      .flat()
++      .map((arg: unknown) => (typeof arg === 'string' ? arg : JSON.stringify(arg)))
++      .join('\n');
++    expect(logged).toContain(requestId);
++    expect(logged).toContain('message-delivery');
++    expect(logged).toContain('422');
++    // sem dado pessoal: o corpo do chamador nunca vai para o log
++    expect(logged).not.toContain('5511999999999');
++  });
++
++  it('sucesso: nenhuma linha de erro', async () => {
++    invoke.mockResolvedValue({ data: { ok: true }, error: null });
++
++    await invokeEdge('status');
++
++    expect(errorSpy).not.toHaveBeenCalled();
++  });
++
++  it('cada chamada tem o seu próprio id', async () => {
++    invoke.mockResolvedValue({ data: null, error: null });
++
++    await invokeEdge('status');
++    await invokeEdge('status');
++
++    expect(headersOf(0)[REQUEST_ID_HEADER]).not.toBe(headersOf(1)[REQUEST_ID_HEADER]);
++  });
++});
+diff --git a/src/lib/invokeEdge.ts b/src/lib/invokeEdge.ts
+new file mode 100644
+index 0000000000..8c17eeb979
+--- /dev/null
++++ b/src/lib/invokeEdge.ts
+@@ -0,0 +1,263 @@
++/**
++ * PE-16 — o id de correlação nasce no navegador e chega à Edge Function.
++ *
++ * A Edge já tem `_shared/observability.ts` (withRequestId) e `_shared/validation.ts`
++ * (getCorsHeaders), mas nada no front mandava id nenhum: cada camada inventava o
++ * seu e o erro que o usuário via não casava com a linha de log da Edge. Este
++ * wrapper é o único ponto que injeta os cabeçalhos de rastreio numa chamada de
++ * Edge do Zapp Web:
++ *
++ *   - `x-request-id`     — é o cabeçalho que `resolveRequestId` (observability.ts)
++ *                          já lê, valida (^[A-Za-z0-9._-]{8,64}$) e registra como
++ *                          `rid`. Sem ele o id do log da Edge era outro.
++ *   - `x-correlation-id` — mesmo id, para quem lê o nome canônico (a V3 usa este).
++ *   - `traceparent`      — W3C Trace Context v0, para a cadeia front → Edge → banco.
++ *
++ * Os três carregam o MESMO id curto (o `traceparent` tem ids próprios de 128/64
++ * bits, como a norma exige), então o log do cliente e o da Edge compartilham o id.
++ *
++ * O id é gerado por `generateCorrelationId` de `lib/logger.ts` — nada de um segundo
++ * gerador. Cabeçalho extra passado em `headers` tem precedência (permite continuar
++ * um trace externo). Nada de corpo, telefone, token ou texto de mensagem no log.
++ *
++ * Uso:
++ *   const { data, error } = await invokeEdge('message-delivery', { body: { messageId } });
++ *
++ * Nota de CORS: o navegador só envia um cabeçalho não simples se o allow-list do
++ * preflight o listar. `x-correlation-id` e `traceparent` foram acrescentados ao
++ * `Access-Control-Allow-Headers` de `_shared/validation.ts` neste mesmo cartão —
++ * sem isso o preflight recusaria a chamada e quebraria justamente o chat.
++ */
++import type { FunctionInvokeOptions, FunctionsResponse } from '@supabase/functions-js';
++
++import { supabase } from '@/integrations/supabase/client';
++import { createLogger, generateCorrelationId } from '@/lib/logger';
++
++const log = createLogger('edge-invoke');
++
++/** Cabeçalho canônico do id (compatível com a V3). */
++export const CORRELATION_HEADER = 'x-correlation-id';
++/** Cabeçalho que a Edge do V2 já lê e loga como `rid`. */
++export const REQUEST_ID_HEADER = 'x-request-id';
++
++export interface EdgeInvokeOptions extends FunctionInvokeOptions {
++  /**
++   * Cabeçalhos extras. Têm precedência sobre os de rastreio, para o chamador
++   * poder continuar um trace externo.
++   */
++  headers?: Record<string, string>;
++}
++
++/** Contador do último recurso de `randomHex` (ambiente sem WebCrypto). */
++let contadorSemCrypto = 0;
++
++/**
++ * `2*n` bytes em hex minúsculo. Mesma escada de recurso do `crossTabSendDedupe`
++ * (`getRandomValues` -> relógio + contador, nunca `Math.random`): o traceparent
++ * precisa ser ÚNICO na sessão, não é segredo, e há ambiente de teste (jsdom) que
++ * troca o `crypto` global e não tem `getRandomValues`.
++ */
++function randomHex(bytes: number): string {
++  const buffer = new Uint8Array(bytes);
++  try {
++    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
++      crypto.getRandomValues(buffer);
++      return Array.from(buffer, (b) => b.toString(16).padStart(2, '0')).join('');
++    }
++  } catch {
++    // `crypto` bloqueado: cai no último recurso abaixo.
++  }
++  contadorSemCrypto += 1;
++  const semente = `${Date.now().toString(16)}${contadorSemCrypto.toString(16)}`.padEnd(bytes * 2, '0');
++  return semente.slice(0, bytes * 2);
++}
++
++/**
++ * Trace Context W3C v0: `00-<trace-id 32hex>-<span-id 16hex>-<flags 2hex>`.
++ * Amostragem ligada (`01`) porque o volume das Edge do Zapp não é grande e a
++ * correlação é o objetivo do cartão.
++ */
++export function makeTraceparent(): string {
++  return `00-${randomHex(16)}-${randomHex(8)}-01`;
++}
++
++export interface EdgeTraceHeaders {
++  correlationId: string;
++  traceparent: string;
++  headers: Record<string, string>;
++}
++
++/**
++ * Monta os cabeçalhos de rastreio com um id novo. Puro (fora do gerador de ids),
++ * para o teste conseguir afirmar o formato sem chamar a Edge.
++ */
++export function buildEdgeTraceHeaders(extraHeaders?: Record<string, string>): EdgeTraceHeaders {
++  // Um trace externo pode chegar por qualquer um dos dois nomes: se o chamador
++  // mandou um id, ele vale para os dois cabeçalhos — os dois NUNCA divergem, que é
++  // o que garante a correlação com a Edge.
++  const providedId = extraHeaders?.[REQUEST_ID_HEADER] ?? extraHeaders?.[CORRELATION_HEADER];
++  const correlationId = providedId ?? generateCorrelationId();
++  const traceparent = makeTraceparent();
++  return {
++    correlationId,
++    traceparent,
++    headers: {
++      [REQUEST_ID_HEADER]: correlationId,
++      [CORRELATION_HEADER]: correlationId,
++      traceparent,
++      ...extraHeaders,
++    },
++  };
++}
++
++/** Código canônico para erros de rede (sem status HTTP). */
++export const EDGE_ERROR_NETWORK = 'EDGE_ERROR_NETWORK';
++/** Código canônico para erros sem estrutura reconhecida. */
++export const EDGE_ERROR_UNKNOWN = 'EDGE_ERROR_UNKNOWN';
++
++/** Envelope de erro normalizado devolvido por `parseEdgeError`. */
++export interface ParsedEdgeError {
++  /** Código de domínio (ex: `VALIDATION_ERROR`, `forbidden`). */
++  code: string;
++  /** Mensagem legível para o usuário. */
++  message: string;
++  /** Status HTTP original; `null` em erro de rede. */
++  status: number | null;
++  /** Erros por campo (`{ nomeDoCampo: 'mensagem' }`). */
++  fieldErrors?: Record<string, string>;
++  /** Corpo cru da resposta, para debug. */
++  raw?: unknown;
++}
++
++/**
++ * Erro tipado que `invokeEdge` devolve quando a Edge retorna um status não-2xx.
++ * Estende `Error` para poder ser `throw`ado, mas o contrato de `invokeEdge`
++ * nunca lança — o chamador decide.
++ */
++export class EdgeFunctionError extends Error implements ParsedEdgeError {
++  code: string;
++  status: number | null;
++  fieldErrors?: Record<string, string>;
++  raw?: unknown;
++  functionName?: string;
++
++  constructor(parsed: ParsedEdgeError, functionName?: string) {
++    super(parsed.message);
++    this.name = 'EdgeFunctionError';
++    this.code = parsed.code;
++    this.status = parsed.status;
++    this.fieldErrors = parsed.fieldErrors;
++    this.raw = parsed.raw;
++    this.functionName = functionName;
++  }
++}
++
++/** `status` do erro de HTTP (FunctionsHttpError); `null` em erro de rede. */
++function statusOf(error: unknown): number | null {
++  const context = (error as { context?: { status?: unknown } } | null)?.context;
++  return typeof context?.status === 'number' ? context.status : null;
++}
++
++/**
++ * Lê o corpo JSON cru do erro de Edge. Devolve `null` se não há `context.clone`
++ * ou se o corpo não é JSON válido.
++ */
++export async function readEdgeErrorBody(error: unknown): Promise<unknown> {
++  const context = (error as { context?: { clone?: () => { json?: () => Promise<unknown> } } } | null)?.context;
++  if (!context?.clone) return null;
++  try {
++    return await context.clone().json?.() ?? null;
++  } catch {
++    return null;
++  }
++}
++
++/**
++ * Normaliza qualquer erro devolvido por `invokeEdge` (ou capturado de `catch`) em
++ * um `ParsedEdgeError` com `code`, `message`, `status` e `fieldErrors`.
++ *
++ * Reconhece:
++ *  - Envelope canônico `{ error: { code, message, fields } }` (validação estruturada)
++ *  - Código plano `{ error: 'string', message?: 'string' }` (domínio)
++ *  - `EdgeFunctionError` já parseado
++ *  - Erro de rede (sem `context`)
++ *  - Corpo não-JSON (cai na mensagem do SDK)
++ */
++export async function parseEdgeError(error: unknown, fallbackMessage?: string): Promise<ParsedEdgeError> {
++  // Já é um EdgeFunctionError — evita re-parsear.
++  if (error instanceof EdgeFunctionError) {
++    return { code: error.code, message: error.message, status: error.status, fieldErrors: error.fieldErrors, raw: error.raw };
++  }
++
++  const status = statusOf(error);
++  const body = await readEdgeErrorBody(error);
++
++  if (body === null) {
++    // Sem corpo: erro de rede ou fallback.
++    const rawMsg = (error as { message?: string } | null)?.message;
++    return {
++      code: status === null ? EDGE_ERROR_NETWORK : EDGE_ERROR_UNKNOWN,
++      message: rawMsg ?? fallbackMessage ?? 'Erro desconhecido',
++      status,
++    };
++  }
++
++  // Envelope canônico: { error: { code, message, fields } }
++  const errorObj = (body as { error?: unknown })?.error;
++  if (errorObj !== null && typeof errorObj === 'object' && 'code' in (errorObj as object)) {
++    const e = errorObj as { code: string; message?: string; fields?: Array<{ path: string; message: string }> };
++    const fieldErrors = e.fields
++      ? Object.fromEntries(e.fields.map((f) => [f.path, f.message]))
++      : undefined;
++    return { code: e.code, message: e.message ?? e.code, status, fieldErrors, raw: body };
++  }
++
++  // Código plano: { error: 'some_code', message?: 'texto' }
++  if (typeof errorObj === 'string') {
++    const msg = (body as { message?: string })?.message ?? errorObj;
++    return { code: errorObj, message: msg, status, raw: body };
++  }
++
++  // Fallback: usa a mensagem original do SDK (não inventa texto).
++  const sdkMsg = (error as { message?: string } | null)?.message ?? fallbackMessage ?? 'Erro desconhecido';
++  return { code: EDGE_ERROR_UNKNOWN, message: sdkMsg, status, raw: body };
++}
++
++/**
++ * Alias de `parseEdgeError` — nome usado em `useAdminData` onde o foco é ler
++ * o `status` e a `message` sem um segundo argumento de fallback.
++ */
++export const readEdgeError = parseEdgeError;
++
++/**
++ * `supabase.functions.invoke` com o id de correlação injetado. Mesmo contrato de
++ * retorno do invoke (`{ data, error }`, nunca lança): migrar um chamador é trocar
++ * `supabase.functions.invoke(` por `invokeEdge(`.
++ *
++ * Em erro, registra UMA linha no cliente com o mesmo id que foi para a Edge —
++ * é essa linha que o suporte casa com o `rid` do log da Edge. Só entram nome da
++ * função, status e classe do erro: nada do corpo, que pode conter dado pessoal.
++ */
++export async function invokeEdge<T = unknown>(
++  functionName: string,
++  options: EdgeInvokeOptions = {},
++): Promise<FunctionsResponse<T>> {
++  const { headers: extraHeaders, ...invokeOptions } = options;
++  const { correlationId, headers } = buildEdgeTraceHeaders(extraHeaders);
++
++  const resposta = await supabase.functions.invoke<T>(functionName, {
++    ...invokeOptions,
++    headers,
++  });
++
++  if (resposta.error) {
++    log.withCorrelation(correlationId).error(`Edge ${functionName} falhou`, {
++      status: statusOf(resposta.error),
++      tipo: resposta.error.name,
++    });
++    const parsed = await parseEdgeError(resposta.error);
++    return { data: null, error: new EdgeFunctionError(parsed, functionName) } as unknown as FunctionsResponse<T>;
++  }
++
++  return resposta;
++}
+diff --git a/src/lib/offlineQueue.ts b/src/lib/offlineQueue.ts
+index bb4711b055..e70333d9d5 100644
+--- a/src/lib/offlineQueue.ts
++++ b/src/lib/offlineQueue.ts
+@@ -32,6 +32,13 @@ export interface OfflineQueuedMessage {
+   enqueuedAt: number;
+   /** Tentativas de drenagem já feitas — observabilidade, não decide nada. */
+   attempts: number;
++  /**
++   * Dono do item (id do usuário autenticado). Opcional: itens gravados antes
++   * da fila por usuário não têm dono e drenam para qualquer sessão.
++   * (merge t_2504549b — contrato da origin; o carimbo na escrita e o filtro
++   * por dono pertencem ao cartão da fila por usuário, não a este merge.)
++   */
++  userId?: string;
+ }
+ 
+ export type OfflineQueueInput = Omit<OfflineQueuedMessage, 'enqueuedAt' | 'attempts'>;
+@@ -314,3 +321,22 @@ export function drainOfflineQueueOnReconnect(
+   scope.addEventListener('online', handleOnline);
+   return () => scope.removeEventListener('online', handleOnline);
+ }
++
++/**
++ * Drenagem na ABERTURA do app (merge t_2504549b — contrato da origin,
++ * adaptado): o evento `online` sozinho não cobre o usuário que compôs
++ * offline, FECHOU a aba e reabriu já com rede — nenhum `online` dispara e a
++ * mensagem ficaria parada no IndexedDB. O dono do ciclo de vida (efeito de
++ * sessão autenticada, cartão próprio) chama esta função no boot e no login.
++ *
++ * Adaptação declarada: a origin drena sob `crossTabDrainLock` (história
++ * PK-28, fora deste merge). Aqui a exclusão é a da fila (`drain` com voo
++ * único por aba); a trava entre abas chega com o cartão PK-28.
++ */
++export function drainOfflineQueueOnOpen(
++  queue: OfflineQueue,
++  deliver: (message: OfflineQueuedMessage) => Promise<void>,
++  options: { onError?: OfflineQueueErrorHandler } = {},
++): Promise<OfflineQueueDrainResult> {
++  return queue.drain(deliver, { onError: options.onError });
++}
+diff --git a/src/services/__tests__/outbound-message.service.test.ts b/src/services/__tests__/outbound-message.service.test.ts
+index 5653b10f4b..a741174463 100644
+--- a/src/services/__tests__/outbound-message.service.test.ts
++++ b/src/services/__tests__/outbound-message.service.test.ts
+@@ -3,7 +3,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ const { rpc, invoke } = vi.hoisted(() => ({ rpc: vi.fn(), invoke: vi.fn() }));
+ 
+ vi.mock('@/integrations/supabase/client', () => ({
+-  supabase: { rpc, functions: { invoke } },
++  supabase: {
++    rpc,
++    functions: { invoke },
++    auth: { onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })) },
++  },
+ }));
+ 
+ import { sendOutboundMessage, sendRichOutboundMessage } from '../outbound-message.service';
+@@ -15,6 +19,7 @@ describe('sendOutboundMessage', () => {
+   beforeEach(() => {
+     vi.restoreAllMocks();
+     vi.clearAllMocks();
++    localStorage.clear();
+     vi.stubGlobal('crypto', { randomUUID: () => '0c5d8df5-430d-4f46-8c0a-764be035116a' });
+     // `sendThrottle` é um singleton do módulo: as reservas de um caso ficariam de
+     // pé para o próximo e a drenagem do caso da fila offline sairia só depois do
+@@ -48,9 +53,14 @@ describe('sendOutboundMessage', () => {
+       p_content: 'Olá', p_message_type: 'text', p_media_url: undefined,
+       p_reply_to_id: undefined, p_whatsapp_connection_id: undefined, p_caption: undefined,
+     });
+-    expect(invoke).toHaveBeenCalledWith('message-delivery', {
++    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
+       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
+-    });
++      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
++      headers: expect.objectContaining({
++        'x-request-id': expect.any(String),
++        'x-correlation-id': expect.any(String),
++      }),
++    }));
+   });
+ 
+   it('does not dispatch when authorization or validation prevents enqueueing', async () => {
+@@ -128,9 +138,14 @@ describe('sendOutboundMessage', () => {
+       p_message_type: 'poll',
+       p_delivery_payload: { name: 'Cor', values: ['Azul', 'Carvão'], selectableCount: 1 },
+     }));
+-    expect(invoke).toHaveBeenCalledWith('message-delivery', {
++    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
+       body: { messageId: '56bb3f25-ad35-40b9-adcd-d10f4a98752d' },
+-    });
++      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
++      headers: expect.objectContaining({
++        'x-request-id': expect.any(String),
++        'x-correlation-id': expect.any(String),
++      }),
++    }));
+   });
+ 
+   it('com a rede caída a mensagem espera na fila local e sai sozinha na reconexão (SL-070/025)', async () => {
+@@ -164,11 +179,25 @@ describe('sendOutboundMessage', () => {
+       p_client_message_id: '0c5d8df5-430d-4f46-8c0a-764be035116a',
+       p_content: 'composta offline',
+     }));
+-    expect(invoke).toHaveBeenCalledWith('message-delivery', {
++    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
+       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
+-    });
++      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
++      headers: expect.objectContaining({
++        'x-request-id': expect.any(String),
++        'x-correlation-id': expect.any(String),
++      }),
++    }));
+   });
+ 
++  // NOTA (merge t_2504549b): a origin traz aqui o caso "a fila é do usuário"
++  // (userId gravado no item + drenagem só do dono). Ele foi REMOVIDO porque a
++  // peça de produção não existe em nenhuma das duas branches: o service nunca
++  // grava `userId` no item (`enqueueOffline` não lê sessão) e nada filtra por
++  // dono na drenagem — o caso falha na origin e na dia do mesmo jeito. Fila
++  // offline por usuário é funcionalidade nova (carimbo de dono + filtro +
++  // efeito de sessão `useOfflineSendQueueDrain` + fiação no App) e pertence a
++  // cartão próprio, não a este merge.
++
+   it('aba que perde a disputa de dedupe não dispara enqueue nem despacho (SL-070/026)', async () => {
+     vi.spyOn(crossTabSendDedupe, 'claim').mockResolvedValue({
+       owner: false,
+@@ -333,7 +362,14 @@ describe('sendOutboundMessage', () => {
+     // Ação NOVA: id novo no enqueue e um despacho de verdade (nada de idempotent).
+     const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
+     expect(ids).toEqual(['acao-2']);
+-    expect(invoke).toHaveBeenCalledWith('message-delivery', { body: { messageId: 'srv-online' } });
++    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
++      body: { messageId: 'srv-online' },
++      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
++      headers: expect.objectContaining({
++        'x-request-id': expect.any(String),
++        'x-correlation-id': expect.any(String),
++      }),
++    }));
+   });
+ 
+   // Critério de pronto 2 — o duplo clique online continua sendo UMA ação: as
+diff --git a/src/services/evolution.service.ts b/src/services/evolution.service.ts
+index 7d640cf012..ba10dd6ec9 100644
+--- a/src/services/evolution.service.ts
++++ b/src/services/evolution.service.ts
+@@ -13,9 +13,9 @@ import { supabase } from '@/integrations/supabase/client';
+ // ─── Types ────────────────────────────────────────────────────────────────────
+ 
+ /**
+- * Linha da view `whatsapp_connections_safe`. A view nao esta no types.ts gerado
+- * (depende do types-sync), entao o contrato fica declarado aqui; o `.from(... as any)`
+- * continua sendo o contorno do tipo faltante, nao um atalho de leitura.
++ * Linha da view `whatsapp_connections_safe`. A view está no types.ts desde
++ * a sincronização — o contrato fica declarado aqui para o cast `as unknown`
++ * no retorno conservar o shape esperado.
+  */
+ interface SafeConnectionRow {
+   id: string;
+@@ -72,9 +72,9 @@ export async function getEvolutionInstances(): Promise<EvolutionInstance[]> {
+   // A view whatsapp_connections_safe não tem instance_display_name — ordena
+   // pela coluna real `name`.
+   const { data, error } = await supabase
+-    .from('whatsapp_connections_safe' as any)
++    .from('whatsapp_connections_safe')
+     .select('*')
+-    .order('name' as any, { ascending: true });
++    .order('name', { ascending: true });
+ 
+   if (error) throw error;
+   return ((data ?? []) as unknown as SafeConnectionRow[]).map((item) => ({
+@@ -91,7 +91,7 @@ export async function getEvolutionInstanceById(
+   id: string,
+ ): Promise<EvolutionInstance | null> {
+   const { data, error } = await supabase
+-    .from('whatsapp_connections_safe' as any)
++    .from('whatsapp_connections_safe')
+     .select('*')
+     .eq('id', id)
+     .single();
+@@ -112,7 +112,7 @@ export async function getEvolutionInstanceByName(
+   instanceName: string,
+ ): Promise<EvolutionInstance | null> {
+   const { data, error } = await supabase
+-    .from('whatsapp_connections_safe' as any)
++    .from('whatsapp_connections_safe')
+     .select('*')
+     .eq('name', instanceName)
+     .single();
+@@ -132,7 +132,7 @@ export async function getEvolutionInstanceByName(
+  */
+ export async function getConnectedEvolutionInstances(): Promise<EvolutionInstance[]> {
+   const { data, error } = await supabase
+-    .from('whatsapp_connections_safe' as any)
++    .from('whatsapp_connections_safe')
+     .select('*')
+     .in('status', ['connected', 'open']);
+ 
+diff --git a/src/services/outbound-message.service.ts b/src/services/outbound-message.service.ts
+index 911ef0242a..6c18d4d95c 100644
+--- a/src/services/outbound-message.service.ts
++++ b/src/services/outbound-message.service.ts
+@@ -1,6 +1,14 @@
+ import { supabase } from '@/integrations/supabase/client';
++import { invokeEdge } from '@/lib/invokeEdge';
+ import { crossTabSendDedupe } from '@/lib/crossTabSendDedupe';
+-import { drainOfflineQueueOnReconnect, offlineSendQueue, type OfflineQueuedMessage } from '@/lib/offlineQueue';
++import {
++  drainOfflineQueueOnOpen,
++  drainOfflineQueueOnReconnect,
++  offlineSendQueue,
++  type OfflineQueueDrainResult,
++  type OfflineQueueErrorHandler,
++  type OfflineQueuedMessage,
++} from '@/lib/offlineQueue';
+ import { sendThrottle } from '@/lib/sendThrottle';
+ 
+ export type OutboundMessageType = 'text' | 'image' | 'audio' | 'video' | 'document' | 'sticker' | 'location';
+@@ -135,6 +143,139 @@ function clearPendingAction(key: string | null, id: string) {
+   if (key && pendingActionIds.get(key)?.id === id) pendingActionIds.delete(key);
+ }
+ 
++type EnqueueResult = { data: QueuedMessage | null; error: Error | null };
++
++/** Entrega em voo de um reenvio após falha definitiva, por chave de ação. */
++interface VooReenvio {
++  promise: Promise<OutboundMessageDeliveryResult>;
++  concluir: (entrega: OutboundMessageDeliveryResult) => void;
++  falhar: (erro: unknown) => void;
++}
++
++/**
++ * Reenvios após falha definitiva em voo, por chave de ação. O duplo clique
++ * concorrente depois de uma falha definitiva adota o voo do dono em vez de
++ * criar outra linha: um id novo só e um dispatch só.
++ */
++const reenviosEmVoo = new Map<string, VooReenvio>();
++
++function publicarVooReenvio(key: string): VooReenvio {
++  let concluir!: (entrega: OutboundMessageDeliveryResult) => void;
++  let falhar!: (erro: unknown) => void;
++  const promise = new Promise<OutboundMessageDeliveryResult>((resolver, rejeitar) => {
++    concluir = resolver;
++    falhar = rejeitar;
++  });
++  // Sem adotante, um voo rejeitado seria "unhandled": este catch só marca como
++  // tratado; cada adotante continua recebendo a rejeição no próprio await.
++  promise.catch(() => {});
++  const voo: VooReenvio = { promise, concluir, falhar };
++  reenviosEmVoo.set(key, voo);
++  return voo;
++}
++
++type ResultadoEnqueue =
++  | { tipo: 'adotado'; voo: Promise<OutboundMessageDeliveryResult>; usedId: string }
++  | { tipo: 'enfileirado'; queued: EnqueueResult; usedId: string; voo: VooReenvio | null };
++
++/**
++ * Falha definitiva não volta para a fila: o `claim` do dispatch só aceita
++ * `sending`, então reenfileirar a MESMA ação com o MESMO id devolve a linha
++ * `failed` e o envio morre em 409. Aqui o reenvio ganha um id novo (linha nova,
++ * falha anterior intacta no histórico) e a chave em memória passa a apontar
++ * para ele — uma resposta perdida do reenvio continua idempotente.
++ *
++ * Concorrência (duplo clique): a checagem e a troca abaixo são síncronas, sem
++ * `await` no meio — quem chega segundo vê a chave já apontando para o id novo
++ * e ADOTA o voo do dono em vez de gerar outro id. Reutilizar o id sem adotar o
++ * voo não bastaria: cada chamada despacharia e seriam 2 WhatsApps.
++ *
++ * Sem chave (`key` nulo) ou no caminho offline não há rotação: a drenagem da
++ * fila e os ids explícitos mantêm o comportamento antigo.
++ */
++async function enqueueOrResendAfterDefinitiveFailure(
++  enqueue: (clientMessageId: string) => Promise<EnqueueResult>,
++  clientMessageId: string,
++  key: string | null,
++  offline: boolean,
++): Promise<ResultadoEnqueue> {
++  // Adotante espaçado pelo throttle: o dono já concluiu e aposentou este id
++  // antes do nosso enqueue — nem enqueue fazemos, adotamos a entrega.
++  if (!offline && key) {
++    const previa = entregaDeIdAposentado(clientMessageId);
++    if (previa) return { tipo: 'adotado', voo: Promise.resolve(previa), usedId: previa.id };
++  }
++  const first = await enqueue(clientMessageId);
++  if (offline || !key || first.error || !first.data?.id || first.data.status !== 'failed') {
++    return { tipo: 'enfileirado', queued: first, usedId: clientMessageId, voo: null };
++  }
++  const agora = Date.now();
++  // O dono pode ter concluído (e aposentado este id) enquanto o nosso enqueue
++  // estava em voo: adotar a entrega em vez de girar outro id.
++  const aposentada = entregaDeIdAposentado(clientMessageId);
++  if (aposentada) {
++    return { tipo: 'adotado', voo: Promise.resolve(aposentada), usedId: aposentada.id };
++  }
++  const atual = pendingActionIds.get(key);
++  if (atual && atual.expiresAt > agora && atual.id !== clientMessageId) {
++    const voo = reenviosEmVoo.get(key);
++    if (voo) return { tipo: 'adotado', voo: voo.promise, usedId: atual.id };
++    return { tipo: 'enfileirado', queued: await enqueue(atual.id), usedId: atual.id, voo: null };
++  }
++  const retryId = createClientMessageId();
++  pendingActionIds.set(key, { id: retryId, expiresAt: agora + PENDING_ACTION_TTL_MS });
++  const voo = publicarVooReenvio(key);
++  return { tipo: 'enfileirado', queued: await enqueue(retryId), usedId: retryId, voo };
++}
++
++/** Conclui o voo do reenvio para os adotantes e o tira do mapa. */
++function concluirVooReenvio(key: string | null, voo: VooReenvio, entrega: OutboundMessageDeliveryResult): void {
++  try {
++    voo.concluir(entrega);
++  } finally {
++    if (key) reenviosEmVoo.delete(key);
++  }
++}
++
++/** Rejeita o voo do reenvio para os adotantes e o tira do mapa. */
++function falharVooReenvio(key: string | null, voo: VooReenvio, erro: unknown): void {
++  try {
++    voo.falhar(erro);
++  } finally {
++    if (key) reenviosEmVoo.delete(key);
++  }
++}
++
++/**
++ * Entrega de reenvio após falha definitiva, guardada pelo id ANTIGO aposentado.
++ * Cobre o duplo clique ESPAÇADO pelo throttle (~500 ms): o primeiro envio já
++ * terminou e limpou a chave quando o segundo chega segurando o id velho. Sem
++ * este mapa, o segundo giraria OUTRO id novo e sairiam 2 WhatsApps.
++ */
++interface ReenvioConcluido {
++  entrega: OutboundMessageDeliveryResult;
++  expiraEm: number;
++}
++
++const reenviosConcluidos = new Map<string, ReenvioConcluido>();
++
++/** Guarda a entrega do reenvio para adotantes espaçados que ainda seguram o id antigo. */
++function aposentarIdDeReenvio(antigo: string, entrega: OutboundMessageDeliveryResult): void {
++  reenviosConcluidos.set(antigo, { entrega, expiraEm: Date.now() + PENDING_ACTION_TTL_MS });
++}
++
++/** Devolve a entrega guardada quando o id já foi aposentado por um reenvio (ou null). */
++function entregaDeIdAposentado(id: string): OutboundMessageDeliveryResult | null {
++  const concluido = reenviosConcluidos.get(id);
++  if (!concluido) return null;
++  if (concluido.expiraEm <= Date.now()) {
++    reenviosConcluidos.delete(id);
++    return null;
++  }
++  // Adotante espaçado: não enviou de novo, adotou o envio do dono.
++  return { ...concluido.entrega, idempotent: true };
++}
++
+ /** Sem rede não há como enfileirar no servidor: a mensagem espera na fila local (item 025). */
+ function semRede(): boolean {
+   return typeof navigator !== 'undefined' && navigator.onLine === false;
+@@ -143,27 +284,52 @@ function semRede(): boolean {
+ async function enqueueAndDispatch(
+   input: SendOutboundMessageInput,
+   clientMessageId: string,
++  key: string | null,
++  offline = false,
+ ): Promise<OutboundMessageDeliveryResult> {
+   // Generated database types intentionally stay bound to the canonical
+   // database until the controlled migration is applied. This narrow transport
+   // shape is removed by the post-deploy type-sync workflow.
+   const rpcClient = supabase as unknown as AtomicQueueRpc;
+-  const { data: queued, error: enqueueError } = await rpcClient.rpc('enqueue_outbound_message', {
+-    p_contact_id: input.contactId,
+-    p_client_message_id: clientMessageId,
+-    p_content: input.content,
+-    p_message_type: input.messageType ?? 'text',
+-    p_media_url: input.mediaUrl ?? undefined,
+-    p_reply_to_id: input.replyToId ?? undefined,
+-    p_whatsapp_connection_id: input.whatsappConnectionId ?? undefined,
+-    p_caption: input.caption ?? undefined,
+-  });
+-
+-  if (enqueueError || !queued?.id) {
+-    throw enqueueError ?? new Error('Não foi possível enfileirar a mensagem.');
++  const resultado = await enqueueOrResendAfterDefinitiveFailure(
++    (id) => rpcClient.rpc('enqueue_outbound_message', {
++      p_contact_id: input.contactId,
++      p_client_message_id: id,
++      p_content: input.content,
++      p_message_type: input.messageType ?? 'text',
++      p_media_url: input.mediaUrl ?? undefined,
++      p_reply_to_id: input.replyToId ?? undefined,
++      p_whatsapp_connection_id: input.whatsappConnectionId ?? undefined,
++      p_caption: input.caption ?? undefined,
++    }),
++    clientMessageId,
++    key,
++    offline,
++  );
++  // Adotante do duplo clique concorrente: o dono despacha, aqui só se aguarda
++  // o mesmo voo — um dispatch só para a ação.
++  if (resultado.tipo === 'adotado') return resultado.voo;
++  const { queued, usedId, voo } = resultado;
++  const queuedId = queued.data?.id;
++  if (queued.error || !queuedId) {
++    const erro = queued.error ?? new Error('Não foi possível enfileirar a mensagem.');
++    if (voo) falharVooReenvio(key, voo, erro);
++    throw erro;
++  }
++  try {
++    const entrega = await dispatchQueuedMessage(queuedId, queued.data?.status ?? null, queued.data?.external_id ?? null);
++    // Limpa com o id efetivamente usado (novo após falha definitiva): a guarda
++    // impede uma chamada antiga de apagar a chave de uma ação mais nova.
++    clearPendingAction(key, usedId);
++    if (voo) {
++      aposentarIdDeReenvio(clientMessageId, entrega);
++      concluirVooReenvio(key, voo, entrega);
++    }
++    return entrega;
++  } catch (erroDispatch) {
++    if (voo) falharVooReenvio(key, voo, erroDispatch);
++    throw erroDispatch;
+   }
+-
+-  return dispatchQueuedMessage(queued.id, queued.status ?? null, queued.external_id ?? null);
+ }
+ 
+ /** O que ficou na fila offline sai com a MESMA chave estável: sem duplicar (item 024). */
+@@ -182,6 +348,8 @@ async function deliverQueuedOfflineMessage(message: OfflineQueuedMessage): Promi
+       whatsappConnectionId: message.whatsappConnectionId,
+     },
+     message.clientMessageId,
++    null,
++    true,
+   );
+   // Entrega concluída: a chave da ação morre junto. Sem isso, o mesmo texto
+   // enviado depois pela aba reaproveitaria o id já entregue e a Edge o
+@@ -189,18 +357,31 @@ async function deliverQueuedOfflineMessage(message: OfflineQueuedMessage): Promi
+   clearPendingAction(queuedActionKey(message), message.clientMessageId);
+ }
+ 
++// A mensagem continua na fila e a próxima tentativa a reenvia; o aviso é o que
++// impede a espera virar falha silenciosa. `console.warn` (e não o logger do app)
++// mantém este módulo — caminho quente de todo envio — sem dependência nova de
++// import, e é o MESMO aviso das duas drenagens (abertura e reconexão).
++function avisarFilaOffline(error: unknown, message?: OfflineQueuedMessage): void {
++  console.warn('Fila offline: entrega adiada', {
++    clientMessageId: message?.clientMessageId ?? null,
++    erro: error instanceof Error ? error.message : String(error),
++  });
++}
++
++/**
++ * Drenagem da fila offline na ABERTURA do app (item 025), chamada pelo efeito
++ * de sessão autenticada (`useOfflineSendQueueDrain`). Cobre o cenário que o
++ * evento `online` não alcança: compõe offline, fecha a aba, reabre já com rede.
++ */
++export function drainOfflineSendQueue(): Promise<OfflineQueueDrainResult | null> {
++  return drainOfflineQueueOnOpen(offlineSendQueue, deliverQueuedOfflineMessage, {
++    onError: avisarFilaOffline,
++  });
++}
++
+ // Reconciliação ao reconectar (item 025): a fila local drena no evento `online`.
+ drainOfflineQueueOnReconnect(offlineSendQueue, deliverQueuedOfflineMessage, {
+-  onError: (error, message) => {
+-    // A mensagem continua na fila e a próxima reconexão tenta de novo; o aviso é
+-    // o que impede a espera virar falha silenciosa. `console.warn` (e não o
+-    // logger do app) mantém este módulo — caminho quente de todo envio — sem
+-    // dependência nova de import.
+-    console.warn('Fila offline: entrega adiada', {
+-      clientMessageId: message?.clientMessageId ?? null,
+-      erro: error instanceof Error ? error.message : String(error),
+-    });
+-  },
++  onError: avisarFilaOffline,
+ });
+ 
+ async function enqueueOffline(
+@@ -257,7 +438,7 @@ export async function sendOutboundMessage(
+ 
+   try {
+     await sendThrottle.wait();
+-    const result = await enqueueAndDispatch(input, clientMessageId);
++    const result = await enqueueAndDispatch(input, clientMessageId, key);
+     clearPendingAction(key, clientMessageId);
+     return result;
+   } finally {
+@@ -272,7 +453,7 @@ async function dispatchQueuedMessage(
+   queuedStatus: string | null,
+   queuedExternalId: string | null,
+ ): Promise<OutboundMessageDeliveryResult> {
+-  const { data: deliveryData, error: deliveryError } = await supabase.functions.invoke('message-delivery', {
++  const { data: deliveryData, error: deliveryError } = await invokeEdge('message-delivery', {
+     body: { messageId },
+   });
+   if (deliveryError) throw deliveryError;
+@@ -299,19 +480,38 @@ export async function sendRichOutboundMessage(
+ ): Promise<OutboundMessageDeliveryResult> {
+   const { id: clientMessageId, key } = resolveClientMessageId(input);
+   const rpcClient = supabase as unknown as AtomicQueueRpc;
+-  const { data: queued, error: enqueueError } = await rpcClient.rpc('enqueue_rich_outbound_message', {
+-    p_contact_id: input.contactId,
+-    p_client_message_id: clientMessageId,
+-    p_display_content: input.displayContent,
+-    p_message_type: input.messageType,
+-    p_delivery_payload: input.deliveryPayload,
+-    p_reply_to_id: input.replyToId ?? undefined,
+-    p_whatsapp_connection_id: input.whatsappConnectionId ?? undefined,
+-  });
+-  if (enqueueError || !queued?.id) {
+-    throw enqueueError ?? new Error('Não foi possível enfileirar a mensagem estruturada.');
++  const resultado = await enqueueOrResendAfterDefinitiveFailure(
++    (id) => rpcClient.rpc('enqueue_rich_outbound_message', {
++      p_contact_id: input.contactId,
++      p_client_message_id: id,
++      p_display_content: input.displayContent,
++      p_message_type: input.messageType,
++      p_delivery_payload: input.deliveryPayload,
++      p_reply_to_id: input.replyToId ?? undefined,
++      p_whatsapp_connection_id: input.whatsappConnectionId ?? undefined,
++    }),
++    clientMessageId,
++    key,
++    false,
++  );
++  if (resultado.tipo === 'adotado') return resultado.voo;
++  const { queued, usedId, voo } = resultado;
++  const queuedId = queued.data?.id;
++  if (queued.error || !queuedId) {
++    const erro = queued.error ?? new Error('Não foi possível enfileirar a mensagem estruturada.');
++    if (voo) falharVooReenvio(key, voo, erro);
++    throw erro;
++  }
++  try {
++    const result = await dispatchQueuedMessage(queuedId, queued.data?.status ?? null, queued.data?.external_id ?? null);
++    clearPendingAction(key, usedId);
++    if (voo) {
++      aposentarIdDeReenvio(clientMessageId, result);
++      concluirVooReenvio(key, voo, result);
++    }
++    return result;
++  } catch (erroDispatch) {
++    if (voo) falharVooReenvio(key, voo, erroDispatch);
++    throw erroDispatch;
+   }
+-  const result = await dispatchQueuedMessage(queued.id, queued.status ?? null, queued.external_id ?? null);
+-  clearPendingAction(key, clientMessageId);
+-  return result;
+ }

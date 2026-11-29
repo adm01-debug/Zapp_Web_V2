@@ -1,0 +1,13 @@
+414	0	src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts
+78	0	src/hooks/evolution/__tests__/useEvolutionApiCore.withToast.test.ts
+23	25	src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts
+89	5	src/hooks/evolution/useEvolutionApiCore.ts
+16	58	src/hooks/evolution/useEvolutionMessaging.ts
+1	2	src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts
+134	0	src/lib/__tests__/invokeEdge.erro.test.ts
+121	0	src/lib/__tests__/invokeEdge.test.ts
+263	0	src/lib/invokeEdge.ts
+26	0	src/lib/offlineQueue.ts
+44	8	src/services/__tests__/outbound-message.service.test.ts
+8	8	src/services/evolution.service.ts
+242	42	src/services/outbound-message.service.ts
