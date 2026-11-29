@@ -9,6 +9,7 @@ import { fetchAllRows } from '@/lib/fetchAllRows';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { gravarTalkXCampaignAb, type TalkXAbMetric } from '@/hooks/integrations/useTalkXAbStats';
 import { SPEED_PROFILES, estimateSeconds, fmtDurationShort } from './talkxShared';
+import { hydrateTalkxInteractive, validateTalkxInteractive, type TalkxInteractive } from './talkxInteractive';
 
 /**
  * X128 — chips de variável do passo 2 na ORDEM DO MOCK 08 (`{{nome}}`,
@@ -518,6 +519,11 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   const [saving, setSaving] = useState(false);
   const [mediaUrl, setMediaUrl] = useState(campaign?.media_url || '');
   const [mediaType, setMediaType] = useState(campaign?.media_type || '');
+  // X119: botoes ou enquete da mensagem. `{}` e "sem interativo" (mesma forma
+  // que o banco aceita); o payload manda `null` quando o operador escolhe nenhum.
+  const [interactive, setInteractive] = useState<TalkxInteractive | null>(
+    hydrateTalkxInteractive(campaign?.interactive),
+  );
   const [hasMedia, setHasMedia] = useState(!!campaign?.media_url);
   const [isScheduled, setIsScheduled] = useState(!!campaign?.scheduled_at);
   const [scheduledAt, setScheduledAtState] = useState(
@@ -690,6 +696,18 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
       return [...new Set(rows.map((recipient) => recipient.contact_id))];
     },
   });
+
+  // X123 — restaurar o rascunho inteiro exige o CTA tambem: quando a campanha
+  // chega DEPOIS da primeira renderizacao (load assincrono do rascunho), o
+  // estado inicial ficava vazio e o autosave apagava os botoes gravados.
+  const hydratedInteractiveCampaignIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!campaign?.id || hydratedInteractiveCampaignIdRef.current === campaign.id) return;
+    hydratedInteractiveCampaignIdRef.current = campaign.id;
+    const restored = hydrateTalkxInteractive(campaign.interactive);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hidrata o CTA uma vez por campanha carregada.
+    if (restored) setInteractive(restored);
+  }, [campaign?.id, campaign?.interactive]);
 
   useEffect(() => {
     if (!campaign?.id || !persistedRecipientIds || hydratedRecipientCampaignId === campaign.id) return;
@@ -951,11 +969,14 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     // exige media_url e media_type juntos, então um tipo sem URL não pode avançar).
     // X128 — o teto do provedor bloqueia o passo: acima de MESSAGE_LIMIT a própria
     // RPC recusa o rascunho/lançamento, então o "Continuar" tem de travar aqui.
+    // X119 — o CTA inválido (4 botões, link sem https, enquete com 1 opção)
+    // também trava: o CHECK do banco recusaria o rascunho inteiro.
     2: messageTemplate.length <= MESSAGE_LIMIT
-      && (messageTemplate.trim().length > 0 || (hasMedia && mediaUrl.trim().length > 0)),
+      && (messageTemplate.trim().length > 0 || (hasMedia && mediaUrl.trim().length > 0))
+      && validateTalkxInteractive(interactive).ok,
     3: scheduleConfigIsValid,
     4: confirmConsent && confirmContent && confirmSuppression,
-  }), [name, connectionIsReady, audienceQueryReady, audienceSource, segmentIds, selectedSegments.length, selectedContacts.length, segmentUnionTotal, messageTemplate, hasMedia, mediaUrl, scheduleConfigIsValid, confirmConsent, confirmContent, confirmSuppression]);
+  }), [name, connectionIsReady, audienceQueryReady, audienceSource, segmentIds, selectedSegments.length, selectedContacts.length, segmentUnionTotal, messageTemplate, hasMedia, mediaUrl, interactive, scheduleConfigIsValid, confirmConsent, confirmContent, confirmSuppression]);
 
   const buildPayload = useCallback((): Partial<TalkXCampaign> => ({
     name, description: description || null, objective, message_template: messageTemplate,
@@ -981,6 +1002,8 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     owner: owner || null,
     media_url: hasMedia ? mediaUrl || null : null,
     media_type: hasMedia ? mediaType || null : null,
+    // X119: o rascunho guarda os botoes/enquete montados no passo 2.
+    interactive,
     scheduled_at: isScheduled && scheduledAt ? localToUTCInTimezone(scheduledAt, scheduleTimezone) : null,
     schedule_timezone: scheduleTimezone,
     send_window_start: sendWindowEnabled ? `${sendWindowStart}:00` : null,
@@ -990,12 +1013,13 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     confirm_consent: confirmConsent,
     // V23: o passo atual do wizard é persistido para reabrir o rascunho no mesmo passo.
     draft_step: step,
-  }), [name, description, objective, messageTemplate, audienceSource, audienceRules, contactSearch, selectedContacts, segmentIds, templateId, templateVersionId, typingDelay, sendInterval, speedProfile, connectionId, owner, hasMedia, mediaUrl, mediaType, isScheduled, scheduledAt, scheduleTimezone, sendWindowEnabled, sendWindowStart, sendWindowEnd, businessHoursOnly, respectSuppression, confirmConsent, step]);
+  }), [name, description, objective, messageTemplate, audienceSource, audienceRules, contactSearch, selectedContacts, segmentIds, templateId, templateVersionId, typingDelay, sendInterval, speedProfile, connectionId, owner, hasMedia, mediaUrl, mediaType, interactive, isScheduled, scheduledAt, scheduleTimezone, sendWindowEnabled, sendWindowStart, sendWindowEnd, businessHoursOnly, respectSuppression, confirmConsent, step]);
 
   // E68/E73: snapshot dos campos que o autosave acompanha. Fica declarado antes
   // de `persistSave` porque um save confirmado passa a ser o novo baseline.
   const autosaveFields = JSON.stringify({
     name, description, objective, messageTemplate, mediaUrl, hasMedia, mediaType,
+    interactive, // X119: montar/alterar CTA conta como alteracao pendente.
     audienceSource, segmentIds, templateId, connectionId, owner, speedProfile,
     typingDelay, sendInterval, sendWindowEnabled, sendWindowStart, sendWindowEnd, businessHoursOnly,
     isScheduled, scheduledAt, scheduleTimezone, respectSuppression, selectedContacts,
@@ -1005,6 +1029,22 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     step, // V23: o passo do wizard entra no autosave — sair no passo 2 e reabrir volta ao passo 2.
   });
   const autosaveIsDirty = persistedAutosaveSnapshot !== null && persistedAutosaveSnapshot !== autosaveFields;
+
+  // X121 — as 3 confirmacoes e o autor do lancamento precisam ficar GRAVADOS.
+  // Hoje `confirm_content`/`confirm_suppression` vivem so no estado do React e o
+  // rascunho salvo nem os conhece: se a aba fecha, a trilha de quem confirmou o
+  // que se perde. A RPC `confirm_talkx_campaign_launch` grava as tres de uma vez
+  // com o perfil de quem clicou; ela exige a revisao atual, entao uma campanha
+  // que mudou entre o clique e a gravacao devolve 40001 em vez de registrar uma
+  // confirmacao sobre outro conteudo.
+  const confirmLaunch = useCallback(async (id: string): Promise<void> => {
+    const { error } = await supabase.rpc('confirm_talkx_campaign_launch', {
+      p_campaign_id: id,
+      p_expected_revision: draftRevisionRef.current,
+      p_confirmations: { consent: confirmConsent, content: confirmContent, suppression: confirmSuppression },
+    });
+    if (error) throw error;
+  }, [confirmConsent, confirmContent, confirmSuppression]);
 
   /**
    * Salva (rascunho/agendada) e, se `launch`, dispara imediatamente. Devolve o id
@@ -1109,6 +1149,9 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
       if (mode === 'schedule' && payload.scheduled_at) {
         await updateCampaign.mutateAsync({ id, status: 'scheduled' });
       }
+      // X121 — confirma ANTES de disparar: se a confirmacao falhar, a campanha
+      // nao sai, em vez de sair sem trilha de quem autorizou.
+      if (mode === 'schedule' || mode === 'launch') await confirmLaunch(id);
       if (mode === 'launch') {
         // V12: a trilha (started) é gravada pelo servidor na transição; o cliente
         // não insere o evento para não duplicar.
@@ -1119,7 +1162,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     } finally {
       setSaving(false);
     }
-  }, [abEnabled, abMetric, abMinSample, recipientSnapshotReady, canProceed, buildPayload, autosaveFields, campaign?.id, campaign?.status, draftCreationKey, saveDraftCampaign, updateCampaign, audienceSource, selectedSegments, snapshotDraftAudience, startCampaign]);
+  }, [abEnabled, abMetric, abMinSample, recipientSnapshotReady, canProceed, buildPayload, autosaveFields, campaign?.id, campaign?.status, draftCreationKey, saveDraftCampaign, updateCampaign, audienceSource, selectedSegments, snapshotDraftAudience, startCampaign, confirmLaunch]);
 
   // Serializa autosave, salvar manual e lançamento. Uma falha não bloqueia a
   // próxima operação, mas nenhuma mutação posterior começa antes do término da
@@ -1272,6 +1315,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     discardPendingChanges, // TL-138: saída com "Descartar rascunho" não pode ser desfeita pelo flush
     scheduleTimezone, setScheduleTimezone: changeScheduleTimezone, scheduleConfigError, minimumScheduledAt, // E69
     mediaUrl, setMediaUrl, mediaType, setMediaType,
+    interactive, setInteractive,
     hasMedia, isScheduled, scheduledAt, setScheduledAt,
     sendWindowEnabled, setSendWindowEnabled, sendWindowStart, setSendWindowStart, sendWindowEnd, setSendWindowEnd,
     businessHoursOnly, setBusinessHoursOnly, respectSuppression, setRespectSuppression,

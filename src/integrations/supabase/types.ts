@@ -12795,6 +12795,10 @@ export type Database = {
         Returns: Json
       }
       assume_conversation: { Args: { p_contact_id: string }; Returns: Json }
+      hold_conversation: { Args: { p_contact_id: string; p_minutes?: number }; Returns: string | null }
+      release_conversation_ownership: { Args: { p_contact_id: string }; Returns: boolean }
+      register_conversation_ownership: { Args: { p_contact_id: string; p_connection_id: string; p_minutes?: number }; Returns: string }
+      conversation_owner: { Args: { p_contact_id: string; p_connection_id: string }; Returns: string | null }
       attribute_multiplix_item_reply: {
         Args: {
           p_message_id: string
@@ -13341,6 +13345,17 @@ export type Database = {
           details: Json
           entity_id: string
           id: string
+        }[]
+      }
+      sla_first_response_by_actor: {
+        Args: { p_since?: string | null }
+        Returns: {
+          agent_id: string | null
+          queue_id: string | null
+          evaluated: number
+          on_time: number
+          breached: number
+          pending: number
         }[]
       }
       decide_talkx_ab_winner: {
@@ -14643,6 +14658,21 @@ export type Database = {
         Returns: number
       }
       reassign_overloaded_agents: { Args: never; Returns: number }
+      messages_daily_counts: {
+        Args: { p_from: string; p_to: string }
+        Returns: { dia: string; total: number }[]
+      }
+      nps_metrics: {
+        Args: { p_from?: string; p_to?: string }
+        Returns: {
+          total_responses: number
+          promoters: number
+          passives: number
+          detractors: number
+          nps_score: number
+          avg_score: number
+        }[]
+      }
       recalcular_retencao_copiloto: {
         Args: { p_dias?: number }
         Returns: number

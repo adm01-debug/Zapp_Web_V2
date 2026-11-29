@@ -83,6 +83,8 @@ vi.mock('@/integrations/supabase/client', () => {
           data: { session: mocks.sessionUser ? { user: mocks.sessionUser } : null },
           error: null,
         }),
+        // useConversationActions (favoritos/adiamento no ChatPanel) lê o usuário ao montar.
+        getUser: async () => ({ data: { user: mocks.sessionUser ?? null }, error: null }),
         onAuthStateChange: () => ({ data: { subscription: { unsubscribe: vi.fn() } } }),
       },
       from: () => ({
@@ -92,6 +94,8 @@ vi.mock('@/integrations/supabase/client', () => {
               if (mocks.profileGate) await mocks.profileGate;
               return { data: mocks.profileName ? { name: mocks.profileName } : null, error: null };
             },
+            // useConversationActions lê o perfil com `.single()` ao montar.
+            single: async () => ({ data: null, error: null }),
           }),
         }),
       }),

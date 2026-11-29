@@ -38,3 +38,35 @@ Nenhuma registrada.
 
 - NPS com todas as respostas
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## O que foi feito
+
+**IMPLEMENTADO 29/11/2026 — aguarda `db push` da migration.**
+
+- `supabase/migrations/20261129140000_dash034_nps_agregado_no_banco.sql` — função
+  `nps_metrics(p_from, p_to)` (`SECURITY INVOKER`, `STABLE`) que devolve, sobre TODAS as
+  respostas: `total_responses`, `promoters` (9-10), `passives` (7-8), `detractors` (0-6),
+  `nps_score` e `avg_score`. Período é `[p_from, p_to)`. `GRANT` para `authenticated`,
+  `REVOKE` de `PUBLIC, anon`. Idempotente (replay OK).
+- `src/hooks/business/useNPSSurveys.ts` — `metrics` passou a vir de `nps_metrics()`; o
+  cálculo local (sobre a lista de até 500) ficou só como último recurso quando a RPC
+  falha, e nesse caso `isMetricTruncated` avisa. Novo hook `useNPSMetrics(periodDays)`.
+- `src/components/nps/NPSDashboard.tsx` — o aviso de recorte só aparece em
+  `isMetricTruncated` (antes ele aparecia sempre que a lista batia 500, mesmo com o
+  indicador correto).
+- `src/components/dashboard/SatisfactionMetrics.tsx` — o KPI de NPS do período deixou de
+  filtrar no cliente sobre a lista truncada e passou a usar `useNPSMetrics(periodDays)`.
+
+**Evidência (Postgres 16, base sintética de 1.200 respostas: 700/200/300):**
+
+| | Total | NPS |
+|---|---|---|
+| `.limit(500)` (comportamento antigo) | 500 | 34 |
+| `nps_metrics()` (novo) | 1200 | 33 |
+
+- Contagem direta na tabela para o mesmo período devolveu exatamente os mesmos números.
+- Base vazia → 0/0/0/0/0/0.0, sem divisão por zero.
+- Rollback (`DROP FUNCTION`) confirmado.
+
+**Testes:** `src/hooks/business` + `src/components/nps` + `src/components/dashboard` →
+60 arquivos, **326 testes verdes**; `tsc` limpo; `lint-ratchet` sem dívida nova.

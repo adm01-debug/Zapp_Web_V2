@@ -24,6 +24,9 @@ import { timingSafeEqual } from "../_shared/hmac-validation.ts";
  *     RPC de papel falha.
  */
 
+/** DASH-084: validade da reivindicação. Generosa: cobre montagem + envio. */
+export const CLAIM_LEASE_SECONDS = 300;
+
 export interface ScheduledReportDeps {
   /**
    * Cliente de escopo usuário (anon key) usado SÓ no gate manual de autorização:
@@ -217,9 +220,56 @@ export async function handleScheduledReport(
       return errorResponse("Report not found", 404, req);
     }
 
+    // DASH-084 — ocorrência idempotente. A config do dashboard passa a ter uma
+    // chave de ciclo e só a execução que a reivindica envia. A tabela legada
+    // `scheduled_reports` não tem as colunas e mantém o comportamento anterior.
+    const now = new Date();
+    let occurrenceKey: string | null = null;
+    if (usingConfig) {
+      occurrenceKey = occurrenceKeyFor(String(report.frequency ?? ""), now);
+      const { data: claim, error: claimError } = await supabase.rpc("claim_scheduled_report", {
+        p_config_id: recordId,
+        p_occurrence_key: occurrenceKey,
+        p_lease_seconds: CLAIM_LEASE_SECONDS,
+      });
+
+      if (claimError) {
+        log.error("Falha ao reivindicar a ocorrência do relatório", { error: (claimError as Error).message });
+        return jsonResponse({
+          success: false,
+          status: "failed",
+          delivered: 0,
+          failed: 0,
+          total: 0,
+          rejected: 0,
+          last_sent_advanced: false,
+          error: "Falha ao registrar a ocorrência do relatório",
+        }, 500, req);
+      }
+
+      const claimed = (claim as { claimed?: boolean; reason?: string } | null)?.claimed === true;
+      if (!claimed) {
+        const reason = (claim as { reason?: string } | null)?.reason ?? "not_claimed";
+        // Já enviado/em curso: NÃO é erro, é o ciclo protegido. 200 para o cron
+        // não repetir a chamada, com `deduplicated` explícito na resposta.
+        const httpStatus = reason === "not_found" || reason === "inactive" ? 409 : 200;
+        log.done(httpStatus, { deduplicated: true, reason });
+        return jsonResponse({
+          success: reason !== "not_found" && reason !== "inactive",
+          status: "duplicate",
+          deduplicated: true,
+          reason,
+          delivered: 0,
+          failed: 0,
+          total: 0,
+          rejected: 0,
+          last_sent_advanced: false,
+        }, httpStatus, req);
+      }
+    }
+
     let reportData: Record<string, unknown> = {};
     let matchedReportType = false;
-    const now = new Date();
     const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
     // Configs do dashboard usam tipos próprios; resolve para o tipo que esta
@@ -411,7 +461,13 @@ export async function handleScheduledReport(
     const nextSendAt = report.frequency === "custom" ? null : calculateNextSend(report.frequency);
     const { data: updatedRows, error: scheduleError } = await supabase
       .from(lookupTable)
-      .update({ last_sent_at: now.toISOString(), next_send_at: nextSendAt })
+      .update({
+        last_sent_at: now.toISOString(),
+        next_send_at: nextSendAt,
+        // DASH-084: marca a ocorrência como CONCLUÍDA; a próxima tentativa com
+        // a mesma chave devolve `already_sent` no claim.
+        ...(occurrenceKey ? { last_occurrence_key: occurrenceKey, claimed_until: null } : {}),
+      })
       .eq("id", recordId)
       .select("id");
 
@@ -495,6 +551,47 @@ function tallyFirstResponse(
     }
   }
   return tally;
+}
+
+/**
+ * DASH-084 — chave da ocorrência do relatório.
+ *
+ * Antes desta correção o handler só avançava `last_sent_at`/`next_send_at`
+ * DEPOIS de enviar: duas execuções simultâneas (cron sobreposto, retry do
+ * gateway ou "Enviar agora" junto do cron) liam a mesma config e mandavam o
+ * mesmo e-mail duas vezes. A chave identifica o ciclo; `claim_scheduled_report`
+ * garante que só uma execução o reivindica.
+ *
+ * Formato: `daily:AAAA-MM-DD`, `weekly:AAAA-Snn` (ISO), `biweekly:AAAA-Snn`,
+ * `monthly:AAAA-MM`. `custom` é sob demanda e não tem ciclo.
+ */
+export function occurrenceKeyFor(frequency: string, at: Date): string {
+  const y = at.getUTCFullYear();
+  const isoWeek = isoWeekOf(at);
+  switch (frequency) {
+    case "daily": return `daily:${y}-${pad2(at.getUTCMonth() + 1)}-${pad2(at.getUTCDate())}`;
+    case "weekly": return `weekly:${y}-S${pad2(isoWeek)}`;
+    case "biweekly": return `biweekly:${y}-S${pad2(isoWeek)}`;
+    case "monthly": return `monthly:${y}-${pad2(at.getUTCMonth() + 1)}`;
+    default: return `custom:${y}-${pad2(at.getUTCMonth() + 1)}-${pad2(at.getUTCDate())}-${at.getUTCHours()}`;
+  }
+}
+
+/**
+ * Semana ISO-8601 (segunda a domingo, semana 1 = a que contém a 1ª quinta).
+ * A proximidade da virada de ano faz o par (ano, semana) variar de forma que
+ * contar dias/7 erraria.
+ */
+function isoWeekOf(date: Date): number {
+  const target = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  const day = target.getUTCDay() || 7;
+  target.setUTCDate(target.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
+  return Math.ceil(((target.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+}
+
+function pad2(value: number): string {
+  return String(value).padStart(2, "0");
 }
 
 function calculateNextSend(frequency: string): string {

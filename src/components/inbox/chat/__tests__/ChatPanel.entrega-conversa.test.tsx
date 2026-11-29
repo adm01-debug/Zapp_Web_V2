@@ -31,6 +31,9 @@ vi.mock('@/integrations/supabase/client', () => ({
     removeChannel: vi.fn(),
     auth: {
       getSession: async () => ({ data: { session: null }, error: null }),
+      // O ChatPanel agora consome useConversationActions (Assumir/Devolver à
+      // fila), que lê o usuário para carregar favoritos/adiamentos.
+      getUser: async () => ({ data: { user: null }, error: null }),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe: vi.fn() } } }),
     },
     from: () => ({

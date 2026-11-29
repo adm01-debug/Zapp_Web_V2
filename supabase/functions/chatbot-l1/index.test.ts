@@ -103,6 +103,8 @@ interface Cenario {
   fluxos: Linha[];
   mensagens: Linha[];
   artigos?: Linha[];
+  /** IA-108: quem tem a posse da conversa ('agent' | 'bot' | null). */
+  dono?: "agent" | "bot" | null;
 }
 
 interface CenarioVivo {
@@ -222,6 +224,7 @@ async function abrirCenario(cenario: Cenario): Promise<CenarioVivo> {
     if (caminho.startsWith("rpc/")) {
       const fn = caminho.slice(4);
       if (fn === "search_knowledge_base") return responde([]);
+      if (fn === "conversation_owner") return responde(cenario.dono ?? null);
       if (fn === "ai_budget_reserve") {
         return responde([{ id: "res-1", allowed: true, used_tokens: 0, limit_tokens: 200000 }]);
       }
@@ -536,6 +539,43 @@ Deno.test("IA-106: fala do ATENDENTE com o mesmo texto não é comida pelo dedup
         2,
         "a fala do atendente fica no histórico e a do cliente é anexada: duas falas distintas",
       );
+    },
+  );
+});
+
+Deno.test("IA-108: atendente com a posse da conversa → o bot NÃO responde", async () => {
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], dono: "agent" },
+    async (vivo) => {
+      const { status, corpo } = await chamarChatbot(CONEXAO_A);
+
+      igual(status, 200, "resposta do handler");
+      igual(corpo.handled, false, "o bot não pode falar por cima do atendente");
+      igual(corpo.reason, "human_took_over", "motivo explícito para auditoria");
+      igual(vivo.prompts.length, 0, "nenhuma chamada de IA: o humano é quem responde");
+      igual(consulta(vivo, "rpc/search_knowledge_base").length, 0, "nem gastar busca na base");
+
+      const queryPosse = consulta(vivo, "rpc/conversation_owner")[0];
+      afirma(queryPosse, "o handler precisa consultar a posse da conversa");
+    },
+  );
+});
+
+Deno.test("IA-108: posse vencida ou do próprio bot → o bot responde normalmente", async () => {
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], dono: "bot" },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.handled, true, "com a posse do bot, ele atende");
+      afirma(vivo.prompts[0], "deve ter chamado a IA");
+    },
+  );
+
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], dono: null },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.handled, true, "sem posse registrada, o bot atende");
     },
   );
 });

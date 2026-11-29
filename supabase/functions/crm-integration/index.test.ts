@@ -583,7 +583,7 @@ Deno.test('matriz de permissões: atendente SEM a permissão nomeada recebe 403 
     // A thread, a conta e o contato desta fixture EXISTEM — o pedido idêntico
     // com a permissão concedida passa da visibilidade (teste logo abaixo).
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
       LINK_ROTA_THREAD, LINK_ROTA_CONTA, LINK_ROTA_CONTATO,
     ]);
     try {
@@ -607,7 +607,7 @@ Deno.test('matriz de permissões: atendente SEM a permissão nomeada recebe 403 
 Deno.test('matriz de permissões: o mesmo pedido com a permissão concedida passa da visibilidade (o objeto protegido existe)', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
       LINK_ROTA_THREAD, LINK_ROTA_CONTA, LINK_ROTA_CONTATO, LINK_ROTA_MENSAGENS,
     ]);
     try {
@@ -630,7 +630,7 @@ Deno.test('matriz de permissões: o mesmo pedido com a permissão concedida pass
 Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando a thread não pertence à conta informada', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
       { match: '/rest/v1/email_threads', body: { id: LINK_THREAD_ID, gmail_account_id: LINK_OTHER_ACCOUNT_ID, contact_id: LINK_CONTACT_ID } },
       LINK_ROTA_CONTA, LINK_ROTA_CONTATO, LINK_ROTA_MENSAGENS,
     ]);
@@ -650,7 +650,7 @@ Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando a threa
 Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando o contato da thread não é visível', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA,
       LINK_ROTA_THREAD, LINK_ROTA_CONTA,
       { match: '/rest/v1/contacts', body: null }, LINK_ROTA_MENSAGENS,
     ]);
@@ -670,7 +670,7 @@ Deno.test('matriz de permissões: atendente AUTORIZADO recebe 404 quando o conta
 Deno.test('matriz de permissões: sem permissão a resposta é 403 e não 404 para thread inexistente (não vaza existência)', async () => {
   await withLinkEnv(async () => {
     const stub = withLinkFetch([
-      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA,
       { match: '/rest/v1/email_threads', body: null }, { match: '/rest/v1/gmail_accounts', body: null },
     ]);
     try {
@@ -723,7 +723,7 @@ function stringList(value: unknown): string[] | null {
 
 Deno.test('sugestões: atendente SEM view_contacts recebe 403 e o CRM externo não é lido', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_NEGADA]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_NEGADA]);
     try {
       const response = await handleCRMIntegrationRequest(namesRequest('companyNames'));
       assertStatus(response.status, 403);
@@ -737,7 +737,7 @@ Deno.test('sugestões: atendente SEM view_contacts recebe 403 e o CRM externo n�
 
 Deno.test('sugestões de empresa: atendente COM view_contacts recebe só strings distintas, sem linha de contato', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_EMPRESAS]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_EMPRESAS]);
     try {
       const response = await handleCRMIntegrationRequest(namesRequest('companyNames'));
       assertStatus(response.status, 200);
@@ -759,7 +759,7 @@ Deno.test('sugestões de empresa: atendente COM view_contacts recebe só strings
 
 Deno.test('sugestões de cargo: lê contacts.cargo (não salespeople.role) e devolve só strings, sem linha de contato', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
     try {
       const response = await handleCRMIntegrationRequest(namesRequest('roleNames'));
       assertStatus(response.status, 200);
@@ -814,7 +814,7 @@ Deno.test('sugestões: credencial de serviço não pode ler as sugestões', asyn
 
 Deno.test('sugestões: parâmetro extra é recusado para a leitura estreita não virar o `select` genérico', async () => {
   await withLinkEnv(async () => {
-    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, LINK_PERMISSAO_CONCEDIDA, NAMES_ROTA_CARGOS]);
     try {
       const response = await handleCRMIntegrationRequest(new Request('https://stub.supabase.co/functions/v1/crm-integration', {
         method: 'POST',
@@ -851,4 +851,141 @@ Deno.test('sugestões: nome da empresa usa fantasia → CRM → razão, sem camp
   if (JSON.stringify([...nomes].sort()) !== JSON.stringify(['Só CRM', 'Só Razao'])) {
     throw new Error(`prioridade de nome falhou: ${JSON.stringify(nomes)}`);
   }
+});
+
+// ── X038 · attributesBatch: atributos comerciais do CRM 360 em lote ────────────
+//
+// O job da X038 só tem valor se a Edge (a) recusar lote inválido, (b) exigir a
+// permissão de ver contatos, (c) montar as linhas juntando o vínculo local
+// (`crm_contact_links`) com o cadastro do CRM e (d) mandar o lote para a RPC que
+// grava na projeção. Os testes abaixo exercitam o HANDLER REAL com a rede
+// dublada na fronteira, como os testes da matriz de permissões acima.
+
+const ATTR_CONTATO_A = '95000000-0000-4000-8000-00000000000a';
+const ATTR_CONTATO_B = '95000000-0000-4000-8000-00000000000b';
+
+function attributesRequest(body: Record<string, unknown>) {
+  return new Request('https://stub.supabase.co/functions/v1/crm-integration', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer token-sintetico-do-atendente', 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+const ATTR_ROTA_PERMISSAO: LinkRoute = {
+  match: '/rest/v1/rpc/user_has_permission', body: true,
+};
+const ATTR_ROTA_VINCULOS: LinkRoute = {
+  match: '/rest/v1/crm_contact_links',
+  body: [
+    { zapp_contact_id: ATTR_CONTATO_A, external_contact_id: 'crm-a' },
+    { zapp_contact_id: ATTR_CONTATO_B, external_contact_id: 'crm-b' },
+  ],
+};
+const ATTR_ROTA_CRM_CONTATOS: LinkRoute = {
+  match: '/rest/v1/contacts',
+  body: [
+    { id: 'crm-a', relationship_stage: 'cliente', relationship_score: 80, sentiment: 'positivo', source: 'indicacao' },
+    // crm-b não veio na resposta do CRM: fica fora do lote, sem zerar o que já existe
+  ],
+};
+const ATTR_ROTA_GRAVAR: LinkRoute = {
+  match: '/rest/v1/rpc/talkx_apply_contact_attributes_batch', body: 1,
+};
+
+Deno.test('X038 attributesBatch: lote inválido é recusado antes de qualquer leitura', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG]);
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({ action: 'attributesBatch', contactIds: ['nao-e-uuid'] }));
+      assertStatus(response.status, 400);
+      const leituras = stub.seen.filter((url) => /crm_contact_links|talkx_apply/.test(url));
+      if (leituras.length > 0) throw new Error(`lote inválido não pode chegar no banco: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X038 attributesBatch: sem permissão de ver contatos a Edge responde 403', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG,
+      { match: '/rest/v1/rpc/user_has_permission', body: false },
+      ATTR_ROTA_VINCULOS,
+    ]);
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({
+        action: 'attributesBatch', contactIds: [ATTR_CONTATO_A],
+      }));
+      assertStatus(response.status, 403);
+      const leituras = stub.seen.filter((url) => /crm_contact_links|talkx_apply/.test(url));
+      if (leituras.length > 0) throw new Error(`sem permissão não pode ler vínculo nem gravar: ${leituras.join(', ')}`);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X038 attributesBatch: grava só quem o CRM devolveu, com os campos traduzidos', async () => {
+  await withLinkEnv(async () => {
+    const original = globalThis.fetch;
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, ATTR_ROTA_PERMISSAO, ATTR_ROTA_VINCULOS, ATTR_ROTA_CRM_CONTATOS,
+      ATTR_ROTA_GRAVAR,
+    ]);
+    const semInterceptar = globalThis.fetch;
+    const capturado: unknown[] = [];
+    globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : (input as Request).url;
+      if (url.includes('talkx_apply_contact_attributes_batch')) capturado.push(JSON.parse(String(init?.body ?? '{}')));
+      return semInterceptar(input as RequestInfo, init);
+    }) as typeof fetch;
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({
+        action: 'attributesBatch', contactIds: [ATTR_CONTATO_A, ATTR_CONTATO_B],
+      }));
+      assertStatus(response.status, 200);
+      const body = await response.json() as { data?: { received: number; linked: number; updated: number } };
+      if (body.data?.linked !== 1 || body.data?.updated !== 1) {
+        throw new Error(`esperado 1 vínculo e 1 linha gravada, veio: ${JSON.stringify(body.data)}`);
+      }
+      const payload = capturado[0] as { p_rows?: Record<string, unknown>[] } | undefined;
+      const linha = payload?.p_rows?.[0] ?? {};
+      if (linha.contact_id !== ATTR_CONTATO_A || linha.relationship_stage !== 'cliente' ||
+        linha.relationship_score !== 80 || linha.lead_source !== 'indicacao') {
+        throw new Error(`linha montada errada: ${JSON.stringify(linha)}`);
+      }
+      // crm-b não existe na resposta do CRM: não pode entrar como linha vazia que apagaria dado.
+      if ((payload?.p_rows?.length ?? 0) !== 1) {
+        throw new Error(`o lote não pode inventar linha para contato sem resposta do CRM: ${JSON.stringify(payload?.p_rows)}`);
+      }
+    } finally {
+      globalThis.fetch = original;
+      stub.restore();
+    }
+  });
+});
+
+Deno.test('X038 attributesBatch: contato sem vínculo com o CRM não gera gravação', async () => {
+  await withLinkEnv(async () => {
+    const stub = withLinkFetch([
+      LINK_ROTA_AUTH, LINK_ROTA_RATE, LINK_ROTA_FLAG, ATTR_ROTA_PERMISSAO,
+      { match: '/rest/v1/crm_contact_links', body: [] },
+    ]);
+    try {
+      const response = await handleCRMIntegrationRequest(attributesRequest({
+        action: 'attributesBatch', contactIds: [ATTR_CONTATO_A],
+      }));
+      assertStatus(response.status, 200);
+      const body = await response.json() as { data?: { linked: number; updated: number } };
+      if (body.data?.linked !== 0 || body.data?.updated !== 0) {
+        throw new Error(`sem vínculo nada pode ser gravado: ${JSON.stringify(body.data)}`);
+      }
+      const gravacoes = stub.seen.filter((url) => url.includes('talkx_apply_contact_attributes_batch'));
+      if (gravacoes.length > 0) throw new Error('chamou a RPC de escrita sem vínculo');
+    } finally {
+      stub.restore();
+    }
+  });
 });
