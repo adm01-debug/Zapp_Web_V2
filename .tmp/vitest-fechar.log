@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ticks-entregue-lido-team-chat-2610130622-26101518470b76
+
+············
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  19:31:40
+   Duration  10.95s (transform 5.19s, setup 1.50s, import 5.92s, tests 837ms, environment 1.81s)
+

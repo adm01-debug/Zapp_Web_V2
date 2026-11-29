@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=ticks-entregue-lido-team-chat-2610130622
+ID=26101518470b76
+BRANCH=v2/ticks-entregue-lido-team-chat-2610130622-26101518470b76
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ticks-entregue-lido-team-chat-2610130622-26101518470b76
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T18:47:52-03:00
+KANBAN=t_d8113024
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ticks-entregue-lido-team-chat-2610130622-26101518470b76/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-26101518470b76
+PRONTO_SHA=b96c046e929a31df2f6562b62f86964ebfb8450d

@@ -1,0 +1,1270 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ticks-entregue-lido-team-chat-2610130622-26101518470b76/.tmp/prova-base
+
+xxxxxxxxx·x·
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > token --info existe em tokens.css (a cor do lido não é classe inócua)
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Lido por todos os participantes"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check-check h-3.5 w-3.5 text-info"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M18 6 7 17l-5-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m22 10-7.5 7.5L13 16"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:86:23
+     84|     // que o componente aplicou no wrapper (amarra teste ↔ código).
+     85|     const { unmount } = renderItem({ status: 'read' }, { conversationT…
+     86|     const el = screen.getByRole('img', { name: 'Lido por todos os part…
+       |                       ^
+     87|     const colorClass = [...el.classList].find((c) => c.includes('text-…
+     88|     expect(colorClass).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > enviado: um traço com nome acessível "Enviado"
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Enviado"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M20 6 9 17l-5-5"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:97:23
+     95|   it('enviado: um traço com nome acessível "Enviado"', () => {
+     96|     const { container } = renderItem({ status: 'sent' });
+     97|     const el = screen.getByRole('img', { name: 'Enviado' });
+       |                       ^
+     98|     expect(el.querySelector('svg.lucide-check')).toBeTruthy();
+     99|     expect(el.querySelector('svg.lucide-check-check')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > entregue: dois traços com nome acessível "Entregue" e tooltip nativa
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Entregue"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check-check h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M18 6 7 17l-5-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m22 10-7.5 7.5L13 16"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:105:23
+    103|   it('entregue: dois traços com nome acessível "Entregue" e tooltip na…
+    104|     renderItem({ status: 'delivered' });
+    105|     const el = screen.getByRole('img', { name: 'Entregue' });
+       |                       ^
+    106|     expect(el.querySelector(':scope > svg.lucide-check-check')).toBeTr…
+    107|     expect(el.getAttribute('title')).toBe('Entregue');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > lido em grupo: dois traços na cor info e nome "Lido por todos os participantes"
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Lido por todos os participantes"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check-check h-3.5 w-3.5 text-info"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M18 6 7 17l-5-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m22 10-7.5 7.5L13 16"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:112:23
+    110|   it('lido em grupo: dois traços na cor info e nome "Lido por todos os…
+    111|     renderItem({ status: 'read' }, { conversationType: 'group' });
+    112|     const el = screen.getByRole('img', { name: 'Lido por todos os part…
+       |                       ^
+    113|     // Filho DIRETO: é o que faz o seletor '[&>svg]' da cor funcionar.
+    114|     expect(el.querySelector(':scope > svg.lucide-check-check')).toBeTr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > lido com leitores nomeados: tooltip e nome acessível listam os nomes
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Lido por Ana, Beto"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check-check h-3.5 w-3.5 text-info"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M18 6 7 17l-5-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m22 10-7.5 7.5L13 16"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:122:23
+    120|   it('lido com leitores nomeados: tooltip e nome acessível listam os n…
+    121|     renderItem({ status: 'read' }, { conversationType: 'group', readBy…
+    122|     const el = screen.getByRole('img', { name: 'Lido por Ana, Beto' });
+       |                       ^
+    123|     expect(el.querySelector(':scope > svg.lucide-check-check')).toBeTr…
+    124|     expect(el.getAttribute('title')).toBe('Lido por Ana, Beto');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > lido sem leitores informados: cai no genérico (sem improvisar nomes)
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Lido por todos os participantes"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check-check h-3.5 w-3.5 text-info"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M18 6 7 17l-5-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m22 10-7.5 7.5L13 16"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:130:23
+    128|   it('lido sem leitores informados: cai no genérico (sem improvisar no…
+    129|     const { unmount } = renderItem({ status: 'read' }, { conversationT…
+    130|     const el = screen.getByRole('img', { name: 'Lido por todos os part…
+       |                       ^
+    131|     expect(el.getAttribute('title')).toBe('Lido por todos os participa…
+    132|     unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > lido em conversa direta: nome "Lido" (não há "todos")
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Lido"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check-check h-3.5 w-3.5 text-info"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M18 6 7 17l-5-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m22 10-7.5 7.5L13 16"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:140:23
+    138|   it('lido em conversa direta: nome "Lido" (não há "todos")', () => {
+    139|     renderItem({ status: 'read' }, { conversationType: 'direct' });
+    140|     const el = screen.getByRole('img', { name: 'Lido' });
+       |                       ^
+    141|     expect(el.getAttribute('title')).toBe('Lido');
+    142|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > enviado/entregue usam a cor do texto do balão próprio, não a cor info
+TestingLibraryElementError: Unable to find an accessible element with the role "img"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check-check h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M18 6 7 17l-5-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m22 10-7.5 7.5L13 16"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tick src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:78:17
+     76| /** O wrapper acessível do tick (role="img" com nome). */
+     77| function tick(): HTMLElement {
+     78|   return screen.getByRole('img');
+       |                 ^
+     79| }
+     80|
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:146:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > status desconhecido cai para enviado (fail-safe do normalize)
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Enviado"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-check h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M20 6 9 17l-5-5"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:154:19
+    152|   it('status desconhecido cai para enviado (fail-safe do normalize)', …
+    153|     renderItem({ status: 'queued' });
+    154|     expect(screen.getByRole('img', { name: 'Enviado' })).toBeTruthy();
+       |                   ^
+    155|   });
+    156|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx > TeamMessageItem — ticks de estado da mensagem própria (PE-69) > enviando: relógio com nome "Enviando mensagem"
+TestingLibraryElementError: Unable to find an accessible element with the role "img" and name "Enviando mensagem"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Ouvir mensagem":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Ouvir mensagem"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+    [33mtitle[39m=[32m"Ouvir mensagem"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"scroll-mt-20"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"msg-m-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Mensagem de Eu às 07:00"[39m
+        [33mclass[39m=[32m"flex gap-3 py-1 group/msg relative flex-row-reverse"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"max-w-[80%] rounded-2xl px-4 py-2.5 shadow-sm relative transition-all duration-300 bg-primary text-primary-foreground rounded-tr-none border border-primary/20"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"text-sm leading-relaxed whitespace-pre-wrap break-words"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline"[39m
+            [36m>[39m
+              [0moi[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1 mt-1 justify-end"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Ouvir mensagem"[39m
+              [33mclass[39m=[32m"opacity-0 group-hover/msg:opacity-100 transition-opacity p-1 rounded-full text-primary-foreground/80 hover:bg-white/10"[39m
+              [33mtitle[39m=[32m"Ouvir mensagem"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-volume2 lucide-volume-2 w-3 h-3"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 9a5 5 0 0 1 0 6"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M19.364 18.364a9 9 0 0 0 0-12.728"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-3xs tabular-nums opacity-70 font-medium text-primary-foreground"[39m
+              [36m>[39m
+                [0m07:00[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-1 opacity-70 text-primary-foreground"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-clock h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 6v6l4 2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx:165:23
+    163|   it('enviando: relógio com nome "Enviando mensagem"', () => {
+    164|     renderItem({ status: 'sending' });
+    165|     const el = screen.getByRole('img', { name: 'Enviando mensagem' });
+       |                       ^
+    166|     expect(el.querySelector('svg.lucide-clock')).toBeTruthy();
+    167|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 2 passed (12)
+   Start at  19:31:55
+   Duration  5.28s (transform 830ms, setup 431ms, import 1.91s, tests 1.18s, environment 1.48s)
+
