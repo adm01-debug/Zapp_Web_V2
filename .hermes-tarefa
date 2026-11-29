@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=verificar-entrega-testes-prova
+ID=2610122234d77b
+BRANCH=v2/verificar-entrega-testes-prova-2610122234d77b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/verificar-entrega-testes-prova-2610122234d77b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T22:34:12-03:00
+KANBAN=t_534bde9b
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/verificar-entrega-testes-prova-2610122234d77b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610122234d77b
