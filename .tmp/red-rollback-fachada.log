@@ -1,0 +1,55 @@
+== container: zapp-v2-inbound-effects-test-1323559 (imagem postgres:17-alpine) ==
+
+============ BLOCO A — estado ANTERIOR (defeito) ============
+[PASS] A.1 ingest antigo grava a mensagem
+[PASS] A.3 (DEFEITO) efeito falha após o ingest
+[PASS] A.4 (DEFEITO) supressão não saiu e nada a retenta
+[PASS] A.5 (DEFEITO) atribuição falha na 1a entrega
+[PASS] A.6 replay sequencial devolve updated
+[PASS] A.7 (DEFEITO) resposta nunca atribuída
+[PASS] A.8 (DEFEITO) sem outbox: nada para o replay retomar
+
+============ BLOCO B — migration aplicada ============
+NOTICE:  function public.ingest_inbound_message(uuid,text,text,text,text,text,text,timestamptz,text,text) does not exist, skipping
+[PASS] B.1 ingest novo grava a palavra na mesma chamada
+[PASS] B.2 efeito pendente na MESMA transacao, sem resposta
+[PASS] B.4 drain aplica a supressao (id novo)
+[PASS] B.5 blacklist no contrato X029/X030 + linha baixada
+[PASS] B.7 consentimento revogado pelo auto_optout
+[PASS] B.8 replay sequencial: updated; outbox nao reabre
+[PASS] B.10 re-drain sem supressao nova; supressao continua unica
+[PASS] B.12 corrida: duplicate resolve o id vencedor
+[PASS] B.13 efeito pendente registrado mesmo na corrida
+[PASS] B.14 drain retoma o efeito da corrida
+[PASS] B.15 supressao recuperada uma unica vez
+[PASS] B.17 falha fica REGISTRADA (pendente), nao so logada
+[PASS] B.18 erro e tentativa ficaram gravados
+[PASS] B.20 re-drain aplica a supressao recuperada
+[PASS] B.21 supressao UMA unica vez apos a falha
+[PASS] B.22 falha do ingest aborta a transacao inteira
+[PASS] B.23 nada ficou meio-escrito (sem mensagem/efeito)
+[PASS] B.25 drain atribui a resposta TalkX
+[PASS] B.26 replied_at com a mensagem certa
+[PASS] B.27 item Multiplix atribuido por citacao
+[PASS] B.28 re-drain sem pendencia: nada reaplicado, nada duplicado
+[PASS] B.31 drain devolve no_recent_send e baixa a linha
+[PASS] B.32 sem campanha recente nao suprime
+[PASS] B.33 authenticated nao drena efeitos
+[PASS] B.34 ingest nova e outbox negadas a authenticated/anon
+
+============ BLOCO C — direção (fromMe) ============
+[PASS] C.1 mensagem própria grava a mensagem
+[PASS] C.2 mensagem própria não deixou efeito nenhum na outbox
+[PASS] C.3 drain da mensagem própria: efeitos nulos, 0 pendências
+[PASS] C.4 mensagem própria não preencheu replied_at em nada
+[PASS] C.5 mensagem própria com palavra de opt-out grava a mensagem
+[PASS] C.6 mensagem própria com palavra de opt-out não criou efeito
+[PASS] C.7 recebida grava a mensagem
+[PASS] C.8 recebida criou exatamente os dois efeitos pendentes
+[PASS] C.9 drain aplica os dois efeitos uma única vez
+[PASS] C.10 segundo drain: nada pendente, nada reaplicado
+[PASS] C.11 replied_at preenchido uma única vez (sem dupla atribuição)
+
+============ BLOCO D — rollback executado ============
+NOTICE:  function public.ingest_inbound_message(uuid,text,text,text,text,text,text,timestamptz,text,text) does not exist, skipping
+[FAIL] D.1 assinatura antiga de 8 args existe de novo: esperado 't', obtido 'f'

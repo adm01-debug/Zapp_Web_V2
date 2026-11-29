@@ -1,0 +1,4 @@
+ANTES DE ENTREGAR (isto NÃO é falha de verificação; nada foi verificado nem entregue ainda) — o juiz automático apontou:
+
+  *. CONFERÊNCIA: supabase/migrations/20261005224959_inbound_message_effects_outbox.sql: o UPDATE em `messages` dispara o gatilho BEFORE UPDATE que regrava updated_at em TODAS as linhas tocadas (recusa real de 06/10). Desligue só esse gatilho na transação ou preserve a coluna, e prove com uma linha antes/depois.
+Corrija (commit novo) e feche de novo. Se o aviso não procede, rode este MESMO comando de novo sem mudar nada: a entrega segue, e explique no relato por quê. Não bloqueie o cartão por causa disto.

@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=refazer-rollback-outbox-inbound-69-manif
+ID=261007055768cc
+BRANCH=v2/refazer-rollback-outbox-inbound-69-manif-261007055768cc
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/refazer-rollback-outbox-inbound-69-manif-261007055768cc
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-07T05:57:25-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/refazer-rollback-outbox-inbound-69-manif-261007055768cc/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-09
+DB_LOCAL=v2-261007055768cc
+PRONTO_SHA=a8d21274fe5443a60a5d4e14d0c08b8559a32422
