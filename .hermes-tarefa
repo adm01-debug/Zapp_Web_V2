@@ -1,0 +1,17 @@
+PROJETO=Zapp_Web_V2
+SLUG=indeterminate-optout-outbox-rollback
+ID=261011174827ce
+BRANCH=v2/indeterminate-optout-outbox-rollback-261011174827ce
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/indeterminate-optout-outbox-rollback-261011174827ce
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T17:48:32-03:00
+KANBAN=t_b070bc6d
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/indeterminate-optout-outbox-rollback-261011174827ce/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-261011174827ce
+APLICADA_LOCAL=20261011180000_indeterminate_optout_outbox.sql sha=d7e2f43eeff417fb
+APLICADA_LOCAL=20261011180000_indeterminate_optout_outbox.sql sha=d7e2f43eeff417fb
+PRONTO_SHA=dafe1fdd2c6fc9d62f2c5a77b665a7be4f11ea87
