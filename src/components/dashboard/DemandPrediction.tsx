@@ -14,6 +14,9 @@ import {
 } from 'recharts';
 import { CHART_LABEL_FONT_SIZE } from '@/lib/chart-theme';
 import { useDemandPrediction, PredictionPoint } from '@/hooks/business/useDemandPrediction';
+import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
 
 interface DemandPredictionProps {
   data?: PredictionPoint[];
@@ -21,8 +24,33 @@ interface DemandPredictionProps {
   className?: string;
 }
 
-export function DemandPrediction({ data: externalData, currentCapacity = 35, className }: DemandPredictionProps) {
-  const { data, insights } = useDemandPrediction(externalData, currentCapacity);
+/**
+ * Capacidade = atendentes com papel operacional que estão ONLINE agora.
+ * Antes era um 35 fixo no código, que fazia o card acusar "Em Risco" (ou não)
+ * comparando a previsão com um número que ninguém configurou.
+ */
+function useOnlineCapacity() {
+  const presence = useAgentPresenceMap();
+  const { data = 0 } = useQuery({
+    queryKey: ['demand-capacity-online-agents'],
+    staleTime: 300_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('user_id')
+        .eq('is_active', true)
+        .in('role', ['agent', 'supervisor']);
+      if (error) throw error;
+      return (data || []).filter(p => p.user_id && presence[p.user_id as string] === 'online').length;
+    },
+  });
+  return data;
+}
+
+export function DemandPrediction({ data: externalData, currentCapacity, className }: DemandPredictionProps) {
+  const onlineCapacity = useOnlineCapacity();
+  const capacidade = currentCapacity ?? onlineCapacity;
+  const { data, insights } = useDemandPrediction(externalData, capacidade);
   const [hoveredPoint, setHoveredPoint] = useState<PredictionPoint | null>(null);
 
   interface TooltipPayload { payload: PredictionPoint; }
@@ -63,7 +91,7 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
             Previsão de Demanda
             <Badge variant="outline" className="ml-2 gap-1">
               <Sparkles className="w-3 h-3" />
-              IA
+              Heurística
             </Badge>
           </CardTitle>
           <Tooltip>
@@ -71,9 +99,10 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
               <Info className="w-4 h-4 text-muted-foreground" />
             </TooltipTrigger>
             <TooltipContent className="max-w-xs">
-              Previsão heurística: repete a média da mesma hora nos últimos 7 dias.
-              A área sombreada é uma margem de ±20% (mínimo 2 mensagens) que cresce
-              a cada hora à frente — não é um intervalo de confiança estatístico.
+              Estimativa simples: repete a média de mensagens por hora dos últimos
+              7 dias. Não é modelo estatístico nem tem nível de confiança calculado.
+              A faixa sombreada é uma margem de ±20% (mínimo 2 mensagens), que cresce
+              1 mensagem por hora de distância — serve como referência, não como garantia.
             </TooltipContent>
           </Tooltip>
         </div>
@@ -88,6 +117,7 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
             subValue={`às ${insights.peakTime}`} icon={Clock} />
           <InsightCard label="Média Prevista" value={`${Math.round(insights.avgPredicted)} msgs`} icon={Minus} />
           <InsightCard label="Capacidade" value={insights.capacityRisk ? 'Em Risco' : 'OK'}
+            subValue={`${capacidade} atendente${capacidade === 1 ? '' : 's'} online`}
             icon={insights.capacityRisk ? AlertTriangle : TrendingUp}
             color={insights.capacityRisk ? 'text-destructive' : 'text-success'}
             alert={insights.capacityRisk} />
@@ -96,7 +126,7 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
         <div
           className="h-64"
           role="img"
-          aria-label={`Previsão de demanda: ${data.length} pontos, com dados reais, média e margem heurística de ±20%`}
+          aria-label={`Previsão de demanda: ${data.length} pontos, com dados reais, média e faixa estimada de ±20%`}
         >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
@@ -134,7 +164,7 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
         <div className="flex items-center justify-center gap-6 mt-4 text-xs text-muted-foreground">
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-primary" /><span>Dados Reais</span></div>
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-secondary border-dashed border-t-2 border-secondary" /><span>Média 7 dias</span></div>
-          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Margem estimada (heurística)</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Faixa estimada (±20%)</span></div>
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-destructive border-dashed border-t-2 border-destructive" /><span>Capacidade Máxima</span></div>
         </div>
       </CardContent>
