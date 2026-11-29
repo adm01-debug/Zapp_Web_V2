@@ -567,7 +567,7 @@ export function TalkXSegments({ onUseCampaign }: Props) {
                       </Td>
                       <Td><span className="text-sm font-bold text-foreground">{s.estimated_count != null ? fmtInt(s.estimated_count) : '—'}</span><span className="text-2xs text-foreground-secondary ml-1">contatos</span></Td>
                       <Td><span className="text-xs text-foreground-secondary">{s.last_used_at ? fmtAgo(s.last_used_at) : 'Nunca'}</span></Td>
-                      <Td><ProgressBar value={Math.min(100, ((s.estimated_count ?? 0) / Math.max(...segments.map((x) => x.estimated_count ?? 0), 1)) * 100)} tone="info" height={6} className="w-[80px]" /></Td>
+                      <Td><ProgressBar value={Math.min(100, ((s.estimated_count ?? 0) / Math.max(...segments.map((x) => x.estimated_count ?? 0), 1)) * 100)} tone="info" height={6} className="w-[80px]" label={`Tamanho estimado do segmento ${s.name ?? s.id}`} /></Td>
                       <Td className="text-right">
                         <div onClick={(e) => e.stopPropagation()}>
                           <DropdownMenu>

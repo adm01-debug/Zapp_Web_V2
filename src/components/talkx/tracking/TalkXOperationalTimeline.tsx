@@ -105,7 +105,7 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
           <SheetHeader className="space-y-3 border-b border-border/60 px-4 py-3 text-left">
             <SheetTitle className="text-[15px]">Linha do Tempo Operacional</SheetTitle>
             <Select value={kind} onValueChange={setKind}>
-              <SelectTrigger className="h-8 w-full bg-input/40 text-xs">
+              <SelectTrigger aria-label="Tipo de evento da linha do tempo" className="h-8 w-full bg-input/40 text-xs">
                 <SelectValue placeholder="Todos os tipos" />
               </SelectTrigger>
               <SelectContent>

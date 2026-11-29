@@ -253,6 +253,7 @@ export function ChurnPredictionDashboard() {
                     <div className="w-24 hidden md:block">
                       <Progress 
                         value={risk.riskScore}
+                        aria-label={`Risco de ${risk.contactName}`}
                         className={cn('h-2', getRiskProgressColor(risk.riskScore))}
                       />
                     </div>
