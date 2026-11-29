@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-carregar-mais-lista-conversas-2610160736b862
+
+···
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:48:37
+   Duration  4.85s (transform 1.15s, setup 447ms, import 1.93s, tests 717ms, environment 1.13s)
+

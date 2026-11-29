@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=inbox-carregar-mais-lista-conversas
+ID=2610160736b862
+BRANCH=v2/inbox-carregar-mais-lista-conversas-2610160736b862
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-carregar-mais-lista-conversas-2610160736b862
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T07:36:13-03:00
+KANBAN=t_36119648
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-carregar-mais-lista-conversas-2610160736b862/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610160736b862
+PRONTO_SHA=888143ef80ba2056ce6cef734dd02fac060fc6d2
