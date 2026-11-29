@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=hist-erros-envio-paridade
+ID=261015144513eb
+BRANCH=v2/hist-erros-envio-paridade-261015144513eb
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/hist-erros-envio-paridade-261015144513eb
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T14:45:10-03:00
+KANBAN=t_882d0c45
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/hist-erros-envio-paridade-261015144513eb/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-261015144513eb
