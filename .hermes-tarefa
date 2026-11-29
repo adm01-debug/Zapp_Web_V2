@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=c06-gate-mock-logger
+ID=2610171529b0aa
+BRANCH=v2/c06-gate-mock-logger-2610171529b0aa
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/c06-gate-mock-logger-2610171529b0aa
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T15:30:01-03:00
+KANBAN=t_6c813c28
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/c06-gate-mock-logger-2610171529b0aa/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171529b0aa

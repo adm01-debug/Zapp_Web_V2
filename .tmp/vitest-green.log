@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/c06-gate-mock-logger-2610171529b0aa
+
+
+ Test Files  401 passed | 3 skipped (404)
+      Tests  3579 passed | 16 expected fail | 30 todo (3625)
+   Start at  15:33:34
+   Duration  106.08s (transform 6.33s, setup 39.39s, import 22.18s, tests 145.45s, environment 176.74s)
+
