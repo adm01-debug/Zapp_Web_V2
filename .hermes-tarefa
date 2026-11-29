@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=talkx-teste-save-template
+ID=2610101027cf8b
+BRANCH=v2/talkx-teste-save-template-2610101027cf8b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-teste-save-template-2610101027cf8b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-10T10:27:51-03:00
+KANBAN=t_d921e73f
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-teste-save-template-2610101027cf8b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-10
+DB_LOCAL=v2-2610101027cf8b
