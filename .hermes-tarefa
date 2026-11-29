@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=painel-nao-modal-d14
+ID=2610121821707f
+BRANCH=v2/painel-nao-modal-d14-2610121821707f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/painel-nao-modal-d14-2610121821707f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T18:21:31-03:00
+KANBAN=t_bef60cf9
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/painel-nao-modal-d14-2610121821707f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610121821707f
+PRONTO_SHA=710020e663f544ec6041b528541e14e50bbb28b3
