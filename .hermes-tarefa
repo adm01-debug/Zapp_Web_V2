@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=inbox-topo-barra-prova
+ID=2610111840680c
+BRANCH=v2/inbox-topo-barra-prova-2610111840680c
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-topo-barra-prova-2610111840680c
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T18:40:32-03:00
+KANBAN=t_19c58fd5
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-topo-barra-prova-2610111840680c/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111840680c
