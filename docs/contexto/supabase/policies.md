@@ -395,6 +395,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sla_rules | Admins and supervisors can insert SLA rules | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.sla_rules | Admins and supervisors can update SLA rules | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.sla_rules | SLA rules visible to admins only | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
+| public.sla_violations | sla_violations_select_contato_visivel | SELECT | PERMISSIVE | public | `is_contact_visible_to_user(contact_id, auth.uid())` |  |
 | public.stickers | Authenticated users can view stickers | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.stickers | Sticker delete with ownership | DELETE | PERMISSIVE | authenticated | `((uploaded_by = (( SELECT auth.uid() AS uid))::text) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |  |
 | public.stickers | Sticker insert with ownership | INSERT | PERMISSIVE | authenticated |  | `((uploaded_by = (( SELECT auth.uid() AS uid))::text) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))` |

@@ -152,6 +152,8 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.sicoob_contact_mapping | sicoob_contact_mapping_zappweb_agent_id_fkey | zappweb_agent_id | NO ACTION |
 | public.sla_alert_events | sla_alert_events_resolved_by_fkey | resolved_by | SET NULL |
 | public.sla_rules | sla_rules_agent_id_fkey | agent_id | CASCADE |
+| public.sla_violations | sla_violations_assigned_to_fkey | assigned_to | SET NULL |
+| public.sla_violations | sla_violations_resolved_by_fkey | resolved_by | SET NULL |
 | public.stickers | stickers_owner_id_fkey | owner_id | CASCADE |
 | public.talkx_blacklist | talkx_blacklist_blocked_by_fkey | blocked_by | SET NULL |
 | public.talkx_blacklist | talkx_blacklist_removed_by_fkey | removed_by | SET NULL |

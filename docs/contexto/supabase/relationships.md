@@ -213,6 +213,10 @@
 | public.sla_rules | agent_id | public.profiles | id | CASCADE | NO ACTION |
 | public.sla_rules | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.sla_rules | queue_id | public.queues | id | CASCADE | NO ACTION |
+| public.sla_violations | assigned_to | public.profiles | id | SET NULL | NO ACTION |
+| public.sla_violations | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.sla_violations | queue_id | public.queues | id | SET NULL | NO ACTION |
+| public.sla_violations | resolved_by | public.profiles | id | SET NULL | NO ACTION |
 | public.stickers | owner_id | public.profiles | id | CASCADE | NO ACTION |
 | public.talkx_ai_requests | created_by | auth.users | id | CASCADE | NO ACTION |
 | public.talkx_alerts | campaign_id | public.talkx_campaigns | id | CASCADE | NO ACTION |

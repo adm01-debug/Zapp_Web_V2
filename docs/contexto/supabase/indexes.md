@@ -588,6 +588,9 @@ Uso e tamanho em `stats.md`.
 | public.sla_rules | idx_sla_rules_contact_id | btree | contact_id | não | sim | `(contact_id IS NOT NULL)` |
 | public.sla_rules | idx_sla_rules_queue_id | btree | queue_id | não | sim | `(queue_id IS NOT NULL)` |
 | public.sla_rules | sla_rules_pkey | btree | id | sim | sim |  |
+| public.sla_violations | sla_violations_ativos_uidx | btree | contact_id, violation_type | sim | sim | `(resolved_at IS NULL)` |
+| public.sla_violations | sla_violations_fila_ativa_idx | btree | queue_id, escalation_pct, detected_at | não | sim | `(resolved_at IS NULL)` |
+| public.sla_violations | sla_violations_pkey | btree | id | sim | sim |  |
 | public.stickers | idx_stickers_owner_id | btree | owner_id | não | sim | `(owner_id IS NOT NULL)` |
 | public.stickers | stickers_pkey | btree | id | sim | sim |  |
 | public.talkx_ai_requests | talkx_ai_requests_cache_idx | btree | input_hash, created_at | não | sim |  |

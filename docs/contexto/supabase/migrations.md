@@ -1173,3 +1173,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261127160000 | [talkx_test_sends_grant_read](migrations/20261127160000_talkx_test_sends_grant_read.sql) | 1 |
 | 20261127170000 | [rpc_resumo_orcamento_ia](migrations/20261127170000_rpc_resumo_orcamento_ia.sql) | 4 |
 | 20261127180000 | [dead_letter_fila_rpc](migrations/20261127180000_dead_letter_fila_rpc.sql) | 4 |
+| 20261129120000 | [slaesc_escalonamento_automatico](migrations/20261129120000_slaesc_escalonamento_automatico.sql) | 17 |
+| 20261129130000 | [par078_rebalanceamento_automatico](migrations/20261129130000_par078_rebalanceamento_automatico.sql) | 7 |

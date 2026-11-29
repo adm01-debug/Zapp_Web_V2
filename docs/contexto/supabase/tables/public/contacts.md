@@ -197,6 +197,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | public.sicoob_contact_mapping | sicoob_contact_mapping_contact_id_fkey | contact_id | CASCADE |
 | public.sla_alert_events | sla_alert_events_contact_id_fkey | contact_id | CASCADE |
 | public.sla_rules | sla_rules_contact_id_fkey | contact_id | CASCADE |
+| public.sla_violations | sla_violations_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_blacklist | talkx_blacklist_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_contact_attributes | talkx_contact_attributes_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_recipients | talkx_recipients_contact_id_fkey | contact_id | CASCADE |

@@ -25235,6 +25235,149 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "sla_violations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "queue_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "assigned_to",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "violation_type",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalation_pct",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "target_minutes",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "elapsed_minutes",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "detected_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolved_at",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolved_by",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "stickers",
         "type": "uuid"
       },
@@ -44863,6 +45006,167 @@
       },
       {
         "columns": [
+          "assigned_to"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (assigned_to) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "sla_violations_assigned_to_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "sla_violations_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "elapsed_minutes"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (elapsed_minutes >= 0)",
+        "name": "sla_violations_elapsed_minutes_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "escalation_pct"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (escalation_pct = ANY (ARRAY[150, 200, 300]))",
+        "name": "sla_violations_escalation_pct_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sla_violations_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "queue_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (queue_id) REFERENCES queues(id) ON DELETE SET NULL",
+        "name": "sla_violations_queue_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "queues",
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "resolved_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (resolved_by) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "sla_violations_resolved_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "target_minutes"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (target_minutes > 0)",
+        "name": "sla_violations_target_minutes_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "violation_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (violation_type = ANY (ARRAY['first_response'::text, 'resolution'::text]))",
+        "name": "sla_violations_violation_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sla_violations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "owner_id"
         ],
         "deferrable": false,
@@ -51859,6 +52163,45 @@
         "name": "catalog_rate_limit_hit",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/sla/useSlaViolations.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "SLA-ESC: varre conversas abertas, calcula %% do prazo consumido e registra a faixa 150/200/300%%. Idempotente.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "cad521c9405210de",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "check_sla_violations",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -59704,7 +60047,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 57,
+          "code_total_files": 58,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -63176,11 +63519,17 @@
             {
               "file": "supabase/migrations/20260828000000_guard_secdef_batch.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_queue_rebalance"
+          ],
           "triggers": [],
           "views": []
         },
@@ -63219,11 +63568,17 @@
             {
               "file": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_queue_rebalance"
+          ],
           "triggers": [],
           "views": []
         },
@@ -64880,11 +65235,16 @@
             {
               "file": "supabase/migrations/20261005151753_sla_first_response_granular.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.check_sla_violations",
             "public.register_first_response_internal"
           ],
           "triggers": [],
@@ -64903,6 +65263,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "resolve_applicable_first_response_minutes",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_contact_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.check_sla_violations"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "SLA-ESC: prazo de resolução (minutos) aplicável ao contato, com a mesma precedência de escopo das regras de primeira resposta.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "17e915f133a7fafe",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "resolve_applicable_resolution_minutes",
         "owner": "postgres",
         "returns": "integer",
         "schema": "public",
@@ -65487,6 +65884,41 @@
         "name": "run_crm_sync_outbox_cleanup",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "PAR-078: roda reassign_absent_agents + reassign_overloaded_agents conforme app_settings. Devolve a contagem por regra. Idempotente.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2b4a5d6024ac82c0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "run_queue_rebalance",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -66754,6 +67186,43 @@
         "name": "skill_based_assign",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.check_sla_violations"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "4a4f62ec490866bb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sla_violation_upsert",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -80520,6 +80989,51 @@
       },
       {
         "columns": [
+          "contact_id",
+          "violation_type"
+        ],
+        "definition": "CREATE UNIQUE INDEX sla_violations_ativos_uidx ON public.sla_violations USING btree (contact_id, violation_type) WHERE (resolved_at IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sla_violations_ativos_uidx",
+        "predicate": "(resolved_at IS NULL)",
+        "schema": "public",
+        "table": "sla_violations"
+      },
+      {
+        "columns": [
+          "queue_id",
+          "escalation_pct",
+          "detected_at"
+        ],
+        "definition": "CREATE INDEX sla_violations_fila_ativa_idx ON public.sla_violations USING btree (queue_id, escalation_pct, detected_at DESC) WHERE (resolved_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sla_violations_fila_ativa_idx",
+        "predicate": "(resolved_at IS NULL)",
+        "schema": "public",
+        "table": "sla_violations"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sla_violations_pkey ON public.sla_violations USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sla_violations_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sla_violations"
+      },
+      {
+        "columns": [
           "owner_id"
         ],
         "definition": "CREATE INDEX idx_stickers_owner_id ON public.stickers USING btree (owner_id) WHERE (owner_id IS NOT NULL)",
@@ -83701,6 +84215,18 @@
         "severity": "BAIXA"
       },
       {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['assigned_to']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sla_violations.sla_violations_assigned_to_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['resolved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sla_violations.sla_violations_resolved_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.campaign_contacts.Admins can insert campaign contacts",
@@ -83776,6 +84302,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.security_alerts.Admins can insert security alerts",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.sla_violations.sla_violations_select_contato_visivel",
         "severity": "BAIXA"
       },
       {
@@ -90889,6 +91421,18 @@
         "statements": 4,
         "statements_sha": "e25f715e652b9735",
         "version": "20261127180000"
+      },
+      {
+        "name": "slaesc_escalonamento_automatico",
+        "statements": 17,
+        "statements_sha": "7bb309e9ea0b0d89",
+        "version": "20261129120000"
+      },
+      {
+        "name": "par078_rebalanceamento_automatico",
+        "statements": 7,
+        "statements_sha": "9efdcce6774d242c",
+        "version": "20261129130000"
       }
     ],
     "policies": [
@@ -95571,6 +96115,18 @@
         "schema": "public",
         "table": "sla_rules",
         "using": "is_admin_or_supervisor(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sla_violations_select_contato_visivel",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "sla_violations",
+        "using": "is_contact_visible_to_user(contact_id, auth.uid())",
         "with_check": null
       },
       {
@@ -100849,6 +101405,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "sla_rules",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "SLA-ESC: violações de SLA com faixa de escalonamento (150/200/300%% do prazo). Uma ativa por contato+tipo.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sla_violations",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

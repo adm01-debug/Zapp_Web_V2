@@ -86,6 +86,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.queues | queues_overflow_queue_id_fkey | overflow_queue_id | SET NULL |
 | public.sla_alert_events | sla_alert_events_queue_id_fkey | queue_id | SET NULL |
 | public.sla_rules | sla_rules_queue_id_fkey | queue_id | CASCADE |
+| public.sla_violations | sla_violations_queue_id_fkey | queue_id | SET NULL |
 | public.whatsapp_connection_queues | whatsapp_connection_queues_queue_id_fkey | queue_id | CASCADE |
 
 

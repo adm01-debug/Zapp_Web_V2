@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 09:13 UTC
+
+- **colunas** adicionado (11): `public.sla_violations.assigned_to`, `public.sla_violations.contact_id`, `public.sla_violations.detected_at`, `public.sla_violations.elapsed_minutes`, `public.sla_violations.escalation_pct`, `public.sla_violations.id`, `public.sla_violations.queue_id`, `public.sla_violations.resolved_at`, `public.sla_violations.resolved_by`, `public.sla_violations.target_minutes`, `public.sla_violations.violation_type`
+- **constraints** adicionado (9): `public.sla_violations.sla_violations_assigned_to_fkey`, `public.sla_violations.sla_violations_contact_id_fkey`, `public.sla_violations.sla_violations_elapsed_minutes_check`, `public.sla_violations.sla_violations_escalation_pct_check`, `public.sla_violations.sla_violations_pkey`, `public.sla_violations.sla_violations_queue_id_fkey`, `public.sla_violations.sla_violations_resolved_by_fkey`, `public.sla_violations.sla_violations_target_minutes_check`, `public.sla_violations.sla_violations_violation_type_check`
+- **functions** adicionado (4): `public.check_sla_violations()`, `public.resolve_applicable_resolution_minutes(p_contact_id uuid)`, `public.run_queue_rebalance()`, `public.sla_violation_upsert(p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer)`
+- **functions** alterado (4): `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.reassign_absent_agents(inactive_minutes integer)`, `public.reassign_overloaded_agents()`, `public.resolve_applicable_first_response_minutes(p_contact_id uuid)`
+- **indexes** adicionado (3): `public.sla_violations_ativos_uidx`, `public.sla_violations_fila_ativa_idx`, `public.sla_violations_pkey`
+- **lints** adicionado (3): `fk_without_index:public.sla_violations.sla_violations_assigned_to_fkey`, `fk_without_index:public.sla_violations.sla_violations_resolved_by_fkey`, `policy_auth_fn_not_wrapped:public.sla_violations.sla_violations_select_contato_visivel`
+- **migrations** adicionado (2): `20261129120000_slaesc_escalonamento_automatico`, `20261129130000_par078_rebalanceamento_automatico`
+- **policies (RLS)** adicionado (1): `public.sla_violations.sla_violations_select_contato_visivel`
+- **tabelas** adicionado (1): `public.sla_violations`
+
 ## 2026-11-29 00:46 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
