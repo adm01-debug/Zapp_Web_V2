@@ -1,0 +1,801 @@
+diff --git a/src/components/chatbot/ChatbotFlowsView.tsx b/src/components/chatbot/ChatbotFlowsView.tsx
+index c99be2c695..c8f755ffb1 100644
+--- a/src/components/chatbot/ChatbotFlowsView.tsx
++++ b/src/components/chatbot/ChatbotFlowsView.tsx
+@@ -15,6 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+ import {
+   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+ } from '@/components/ui/select';
++import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+ import {
+   Bot, Plus, Edit2, Trash2, Play, Pause, Copy, Zap, MessageSquare,
+   GitBranch, Clock, ArrowRight, Loader2, Settings, BarChart3,
+@@ -44,6 +45,9 @@ export function ChatbotFlowsView() {
+   const [showCreate, setShowCreate] = useState(false);
+   const [editingFlow, setEditingFlow] = useState<ChatbotFlow | null>(null);
+   const [search, setSearch] = useState('');
++  // Exclusão de fluxo é irreversível: o clique abre a confirmação e só o
++  // "Excluir" do diálogo dispara a mutation (cancelar não apaga nada).
++  const [pendingDelete, setPendingDelete] = useState<ChatbotFlow | null>(null);
+ 
+   type TriggerType = 'keyword' | 'first_message' | 'menu' | 'webhook' | 'schedule';
+   const [form, setForm] = useState({
+@@ -252,7 +256,7 @@ export function ChatbotFlowsView() {
+                             </Button>
+                             <Button size="icon" variant="ghost" className="h-7 w-7 text-destructive"
+                               aria-label={`Excluir fluxo ${flow.name}`}
+-                              onClick={() => deleteFlow.mutate(flow.id)}>
++                              onClick={() => setPendingDelete(flow)}>
+                               <Trash2 className="w-3.5 h-3.5" />
+                             </Button>
+                           </div>
+@@ -329,6 +333,25 @@ export function ChatbotFlowsView() {
+           </DialogFooter>
+         </DialogContent>
+       </Dialog>
++
++      <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => { if (!open) setPendingDelete(null); }}>
++        <AlertDialogContent>
++          <AlertDialogHeader>
++            <AlertDialogTitle>Excluir fluxo de chatbot?</AlertDialogTitle>
++            <AlertDialogDescription>
++              {pendingDelete ? <>O fluxo <span className="font-semibold text-foreground">&quot;{pendingDelete.name}&quot;</span> será removido. </> : null}
++              Esta ação não pode ser desfeita.
++            </AlertDialogDescription>
++          </AlertDialogHeader>
++          <AlertDialogFooter>
++            <AlertDialogCancel>Cancelar</AlertDialogCancel>
++            <AlertDialogAction
++              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
++              onClick={() => { if (pendingDelete) deleteFlow.mutate(pendingDelete.id); setPendingDelete(null); }}
++            >Excluir</AlertDialogAction>
++          </AlertDialogFooter>
++        </AlertDialogContent>
++      </AlertDialog>
+     </div>
+   );
+ }
+diff --git a/src/components/connections/ConnectionDisconnectDialog.tsx b/src/components/connections/ConnectionDisconnectDialog.tsx
+index d84ad84b68..10d5b96a96 100644
+--- a/src/components/connections/ConnectionDisconnectDialog.tsx
++++ b/src/components/connections/ConnectionDisconnectDialog.tsx
+@@ -2,12 +2,20 @@ import {
+   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+ } from '@/components/ui/alert-dialog';
++import { Button } from '@/components/ui/button';
++import { Loader2 } from 'lucide-react';
+ 
+ /**
+  * Confirmação do "Desconectar" (paridade V3 -> V2, t_a369905d): antes um clique
+  * derrubava a sessão do WhatsApp direto, sem perguntar. O diálogo mostra o nome
+  * da conexão e o número MASCARADO — a confirmação não precisa expor o telefone
+  * inteiro — e só chama `onConfirm` na ação. Cancelar/Esc fecham sem chamar nada.
++ *
++ * t_cce2f0f7: a ação era um `AlertDialogAction`, que fecha o diálogo no
++ * clique mesmo quando a sessão NÃO caiu — o operador via o diálogo sumir como
++ * se tivesse desconectado. Agora quem fecha é o chamador (só no sucesso) e o
++ * fracasso aparece aqui: `pending` bloqueia as duas saídas enquanto a chamada
++ * corre e `errorMessage` mostra o motivo em `role="alert"`.
+  */
+ function maskPhoneNumber(phone: string): string {
+   const digits = phone.replace(/\D/g, '');
+@@ -20,11 +28,15 @@ interface ConnectionDisconnectDialogProps {
+   onOpenChange: (open: boolean) => void;
+   connectionName: string;
+   phoneNumber: string;
+-  onConfirm: () => void;
++  /** Desconectar em voo: mantém o diálogo aberto com o spinner e trava tudo. */
++  pending?: boolean;
++  /** Mensagem de erro exibida quando a desconexão falha (role="alert"). */
++  errorMessage?: string;
++  onConfirm: () => void | Promise<void>;
+ }
+ 
+ export function ConnectionDisconnectDialog({
+-  open, onOpenChange, connectionName, phoneNumber, onConfirm,
++  open, onOpenChange, connectionName, phoneNumber, pending = false, errorMessage, onConfirm,
+ }: ConnectionDisconnectDialogProps) {
+   return (
+     <AlertDialog open={open} onOpenChange={onOpenChange}>
+@@ -37,10 +49,20 @@ export function ConnectionDisconnectDialog({
+             atender por este número é só ler um novo QR Code.
+           </AlertDialogDescription>
+         </AlertDialogHeader>
++        {errorMessage && (
++          <p role="alert" className="text-sm text-destructive">{errorMessage}</p>
++        )}
+         <AlertDialogFooter>
+-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+-          <AlertDialogAction onClick={onConfirm} className="bg-destructive hover:bg-destructive/90">
+-            Desconectar
++          <AlertDialogCancel disabled={pending}>Cancelar</AlertDialogCancel>
++          <AlertDialogAction
++            onClick={(e: { preventDefault(): void }) => { e.preventDefault(); void onConfirm(); }}
++            disabled={pending}
++            aria-busy={pending}
++            className="bg-destructive hover:bg-destructive/90"
++          >
++            {pending
++              ? <><Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />Desconectando…</>
++              : 'Desconectar'}
+           </AlertDialogAction>
+         </AlertDialogFooter>
+       </AlertDialogContent>
+diff --git a/src/components/connections/NumberReputationMonitor.tsx b/src/components/connections/NumberReputationMonitor.tsx
+index 67253059ed..8c305a0348 100644
+--- a/src/components/connections/NumberReputationMonitor.tsx
++++ b/src/components/connections/NumberReputationMonitor.tsx
+@@ -4,9 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+ import { Button } from '@/components/ui/button';
+ import { Badge } from '@/components/ui/badge';
+ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+-import { Shield, TrendingUp, TrendingDown, AlertTriangle, Flame, Thermometer, BarChart3, Info } from 'lucide-react';
++import { Shield, TrendingUp, TrendingDown, AlertTriangle, Flame, Thermometer, BarChart3, Info, AlertCircle } from 'lucide-react';
+ import { toast } from 'sonner';
+ import { motion } from 'framer-motion';
++import { useUserRole } from '@/hooks/system/useUserRole';
+ 
+ interface ReputationData {
+   id: string;
+@@ -29,23 +30,37 @@ interface ConnectionInfo {
+ export function NumberReputationMonitor() {
+   const [reputations, setReputations] = useState<(ReputationData & { connection?: ConnectionInfo })[]>([]);
+   const [loading, setLoading] = useState(true);
++  const [loadError, setLoadError] = useState(false);
++
++  // A policy de UPDATE de number_reputation é só de admin/supervisor
++  // (migration 20260409190343, "Admins can update reputation"). Sem a guarda,
++  // o atendente clicava e a RLS devolvia 0 linhas sem erro.
++  const { isAdmin, isSupervisor } = useUserRole();
++  const canStartWarmup = isAdmin || isSupervisor;
+ 
+   const loadData = useCallback(async () => {
+     setLoading(true);
+-    const { data: reps } = await supabase
++    const { data: reps, error: repsError } = await supabase
+       .from('number_reputation')
+       .select('*');
+ 
+-    const { data: connections } = await supabase
++    const { data: connections, error: connectionsError } = await supabase
+       .from('whatsapp_connections')
+       .select('id, instance_id, phone_number');
+ 
+-    if (reps && connections) {
+-      setReputations(reps.map(r => ({
+-        ...r,
+-        connection: connections.find(c => c.id === r.whatsapp_connection_id) as ConnectionInfo | undefined,
+-      })));
++    // Falha de leitura não é "sem dados": o aviso de erro é outro.
++    if (repsError || connectionsError) {
++      setLoadError(true);
++      setReputations([]);
++      setLoading(false);
++      return;
+     }
++
++    setLoadError(false);
++    setReputations((reps ?? []).map(r => ({
++      ...r,
++      connection: (connections ?? []).find(c => c.id === r.whatsapp_connection_id) as ConnectionInfo | undefined,
++    })));
+     setLoading(false);
+   }, []);
+ 
+@@ -55,13 +70,15 @@ export function NumberReputationMonitor() {
+   }, [loadData]);
+ 
+   const startWarmup = async (id: string) => {
+-    const { error } = await supabase.from('number_reputation').update({
++    // .select() para saber quantas linhas a RLS deixou gravar: 0 linhas sem
++    // erro é o caso do atendente e não pode virar "Aquecimento iniciado".
++    const { data, error } = await supabase.from('number_reputation').update({
+       warmup_status: 'active',
+       warmup_day: 1,
+       daily_limit: 20,
+-    }).eq('id', id);
++    }).eq('id', id).select('id');
+ 
+-    if (error) {
++    if (error || !data || data.length === 0) {
+       toast.error('Não foi possível iniciar o aquecimento');
+       return;
+     }
+@@ -89,6 +106,12 @@ export function NumberReputationMonitor() {
+     paused: 'Pausado',
+   };
+ 
++  // Sem nenhuma linha gravada (e sem gravador no sistema, nenhuma migration faz
++  // INSERT em number_reputation) o cartão fica vazio para sempre — melhor não
++  // existir na tela. O componente não é apagado: volta a aparecer quando houver
++  // dado, e erro de leitura tem aviso próprio.
++  if (!loading && !loadError && reputations.length === 0) return null;
++
+   return (
+     <div className="space-y-4">
+       <div className="flex items-center justify-between">
+@@ -116,11 +139,11 @@ export function NumberReputationMonitor() {
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+           {[1,2,3].map(i => <div key={i} className="h-40 bg-muted/20 rounded-xl animate-pulse" />)}
+         </div>
+-      ) : reputations.length === 0 ? (
++      ) : loadError ? (
+         <Card>
+-          <CardContent className="p-8 text-center text-muted-foreground">
+-            <Shield className="w-8 h-8 mx-auto mb-2 text-muted-foreground/30" />
+-            <p>Nenhum dado de reputação registrado.</p>
++          <CardContent className="p-8 text-center">
++            <AlertCircle className="w-8 h-8 mx-auto mb-2 text-destructive" />
++            <p className="text-sm text-destructive">Não foi possível carregar a reputação dos números.</p>
+           </CardContent>
+         </Card>
+       ) : (
+@@ -162,7 +185,7 @@ export function NumberReputationMonitor() {
+                         {rep.warmup_day ? ` (Dia ${rep.warmup_day})` : ''}
+                       </Badge>
+                     </div>
+-                    {rep.warmup_status === 'none' && (
++                    {rep.warmup_status === 'none' && canStartWarmup && (
+                       <Button variant="outline" size="sm" className="h-6 text-3xs" onClick={() => startWarmup(rep.id)}>
+                         <Flame className="w-3 h-3 mr-1" />
+                         Aquecer
+diff --git a/src/components/connections/__tests__/NumberReputationMonitor.test.tsx b/src/components/connections/__tests__/NumberReputationMonitor.test.tsx
+index cde2c390c4..e3bd1e9c7f 100644
+--- a/src/components/connections/__tests__/NumberReputationMonitor.test.tsx
++++ b/src/components/connections/__tests__/NumberReputationMonitor.test.tsx
+@@ -4,6 +4,9 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+ const mockSelectReputations = vi.hoisted(() => vi.fn());
+ const mockSelectConnections = vi.hoisted(() => vi.fn());
+ const mockEq = vi.hoisted(() => vi.fn());
++const mockUpdateSelect = vi.hoisted(() => vi.fn());
++// Papel mutável: cada teste ajusta quem está vendo a tela.
++const mockRole = vi.hoisted(() => ({ isAdmin: false, isSupervisor: false, loading: false }));
+ 
+ vi.mock('@/integrations/supabase/client', () => ({
+   supabase: {
+@@ -19,6 +22,10 @@ vi.mock('@/integrations/supabase/client', () => ({
+   },
+ }));
+ 
++vi.mock('@/hooks/system/useUserRole', () => ({
++  useUserRole: () => mockRole,
++}));
++
+ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+ 
+ vi.mock('framer-motion', () => ({
+@@ -46,14 +53,34 @@ const connRow = { id: 'c1', instance_id: 'Instância 1', phone_number: '+55 11 9
+ 
+ beforeEach(() => {
+   vi.clearAllMocks();
++  mockRole.isAdmin = false;
++  mockRole.isSupervisor = false;
+   mockSelectReputations.mockResolvedValue({ data: [repRow], error: null });
+   mockSelectConnections.mockResolvedValue({ data: [connRow], error: null });
+-  mockEq.mockResolvedValue({ error: null });
++  // Cadeia do update: .eq('id', id) -> .select('id')
++  mockEq.mockReturnValue({ select: mockUpdateSelect });
++  mockUpdateSelect.mockResolvedValue({ data: [{ id: 'r1' }], error: null });
+ });
+ 
+ describe('NumberReputationMonitor', () => {
+   it('não anuncia sucesso quando a escrita do aquecimento falha', async () => {
+-    mockEq.mockResolvedValueOnce({ error: { message: 'permission denied' } });
++    mockRole.isAdmin = true;
++    mockUpdateSelect.mockResolvedValueOnce({ data: null, error: { message: 'permission denied' } });
++
++    render(<NumberReputationMonitor />);
++    const botao = await screen.findByRole('button', { name: /aquecer/i });
++    fireEvent.click(botao);
++
++    await waitFor(() => {
++      expect(toast.error).toHaveBeenCalledWith('Não foi possível iniciar o aquecimento');
++    });
++    expect(toast.success).not.toHaveBeenCalled();
++  });
++
++  it('não anuncia sucesso quando a RLS grava zero linhas sem erro', async () => {
++    mockRole.isSupervisor = true;
++    // PostgREST devolve sucesso com 0 linhas quando a policy USING filtra o alvo.
++    mockUpdateSelect.mockResolvedValueOnce({ data: [], error: null });
+ 
+     render(<NumberReputationMonitor />);
+     const botao = await screen.findByRole('button', { name: /aquecer/i });
+@@ -66,6 +93,7 @@ describe('NumberReputationMonitor', () => {
+   });
+ 
+   it('anuncia sucesso somente quando a escrita é aceita', async () => {
++    mockRole.isSupervisor = true;
+     render(<NumberReputationMonitor />);
+     const botao = await screen.findByRole('button', { name: /aquecer/i });
+     fireEvent.click(botao);
+@@ -76,6 +104,41 @@ describe('NumberReputationMonitor', () => {
+     expect(toast.error).not.toHaveBeenCalled();
+   });
+ 
++  it('não mostra o botão Aquecer para quem não é admin nem supervisor', async () => {
++    render(<NumberReputationMonitor />);
++
++    expect(await screen.findByText('Instância 1')).toBeInTheDocument();
++    expect(screen.queryByRole('button', { name: /aquecer/i })).not.toBeInTheDocument();
++  });
++
++  it('mostra o botão Aquecer para supervisor', async () => {
++    mockRole.isSupervisor = true;
++    render(<NumberReputationMonitor />);
++
++    expect(await screen.findByRole('button', { name: /aquecer/i })).toBeInTheDocument();
++  });
++
++  it('não renderiza cartão vazio quando não há nenhuma linha de reputação', async () => {
++    mockSelectReputations.mockResolvedValue({ data: [], error: null });
++    mockSelectConnections.mockResolvedValue({ data: [], error: null });
++
++    const { container } = render(<NumberReputationMonitor />);
++
++    await waitFor(() => {
++      expect(container).toBeEmptyDOMElement();
++    });
++    expect(screen.queryByText(/Nenhum dado de reputação registrado/i)).not.toBeInTheDocument();
++  });
++
++  it('distingue erro de leitura de lista vazia', async () => {
++    mockSelectReputations.mockResolvedValue({ data: null, error: { message: 'boom' } });
++
++    render(<NumberReputationMonitor />);
++
++    expect(await screen.findByText(/não foi possível carregar a reputação dos números/i)).toBeInTheDocument();
++    expect(screen.queryByText(/Nenhum dado de reputação registrado/i)).not.toBeInTheDocument();
++  });
++
+   it('apresenta a tela como configuração sem execução automática', async () => {
+     render(<NumberReputationMonitor />);
+ 
+diff --git a/src/components/contacts/ContactActivityTimeline.tsx b/src/components/contacts/ContactActivityTimeline.tsx
+index 9907c80b57..cb302509e7 100644
+--- a/src/components/contacts/ContactActivityTimeline.tsx
++++ b/src/components/contacts/ContactActivityTimeline.tsx
+@@ -6,15 +6,15 @@ import { ScrollArea } from '@/components/ui/scroll-area';
+ import { Badge } from '@/components/ui/badge';
+ import { Button } from '@/components/ui/button';
+ import {
+-  MessageSquare, Phone, Mail, Tag, UserPlus, Edit,
+-  ArrowRight, Clock, ChevronDown, ChevronUp, Zap,
++  MessageSquare, Phone, Mail, UserPlus, Edit,
++  ArrowRight, Clock, ChevronDown, ChevronUp, Zap, AlertCircle,
+ } from 'lucide-react';
+ import { cn } from '@/lib/utils';
+ import { supabase } from '@/integrations/supabase/client';
+ 
+ interface TimelineEvent {
+   id: string;
+-  type: 'message_sent' | 'message_received' | 'created' | 'updated' | 'tag_added' | 'assigned' | 'note';
++  type: 'message_sent' | 'message_received' | 'created' | 'updated' | 'assigned' | 'note';
+   title: string;
+   description?: string;
+   /** Texto completo da nota da transferência — o `title` da linha cortada. */
+@@ -34,11 +34,36 @@ const EVENT_CONFIG: Record<string, { icon: React.ElementType; color: string; bg:
+   message_received: { icon: MessageSquare, color: 'text-accent-foreground', bg: 'bg-accent/10' },
+   created: { icon: UserPlus, color: 'text-success', bg: 'bg-success/10' },
+   updated: { icon: Edit, color: 'text-warning', bg: 'bg-warning/10' },
+-  tag_added: { icon: Tag, color: 'text-secondary', bg: 'bg-secondary/10' },
+   assigned: { icon: ArrowRight, color: 'text-info', bg: 'bg-info/10' },
+   note: { icon: Edit, color: 'text-muted-foreground', bg: 'bg-muted/30' },
+ };
+ 
++/**
++ * Rótulo pt-BR de cada `conversation_events.event_type` conhecido. Sem ele, todo evento caía no
++ * genérico "Evento" — o atendente não sabia o que aconteceu na conversa.
++ */
++const EVENT_TYPE_LABELS: Record<string, string> = {
++  assign: 'Atribuído a agente',
++  transfer: 'Transferido',
++  close: 'Conversa encerrada',
++  reopen: 'Conversa reaberta',
++  unassign: 'Liberou conversa',
++  queue_transfer: 'Transferido para fila',
++  overload_reassign: 'Reatribuição automática',
++  absence_reassign: 'Reatribuição automática',
++};
++
++/** Rótulo do evento; tipo fora do catálogo cai no genérico "Evento" (nunca some da linha do tempo). */
++function labelDoEvento(eventType: string): string {
++  return EVENT_TYPE_LABELS[eventType] ?? 'Evento';
++}
++
++/**
++ * O painel é seu próprio landmark: ele aparece no detalhe do contato, e sem papel de landmark o
++ * axe acusa TODO o texto dele com a regra `region` (fora de `<main>`).
++ */
++const REGIAO = { role: 'region' as const, 'aria-label': 'Linha do Tempo' };
++
+ /** Mesmo teto de corte usado na linha do tempo do histórico (`useConversationHistoryTimeline`). */
+ const NOTA_MAX = 120;
+ 
+@@ -60,6 +85,8 @@ function notaDoEvento(
+ export function ContactActivityTimeline({ contactId, contactCreatedAt, className }: ContactActivityTimelineProps) {
+   const [events, setEvents] = useState<TimelineEvent[]>([]);
+   const [loading, setLoading] = useState(true);
++  const [erro, setErro] = useState<string | null>(null);
++  const [tentativa, setTentativa] = useState(0);
+   const [expanded, setExpanded] = useState(false);
+   const isMountedRef = useRef(true);
+ 
+@@ -71,95 +98,105 @@ export function ContactActivityTimeline({ contactId, contactCreatedAt, className
+   useEffect(() => {
+     async function fetchTimeline() {
+       setLoading(true);
++      setErro(null);
+       const timeline: TimelineEvent[] = [];
+ 
+-      // Add creation event
+-      timeline.push({
+-        id: 'created',
+-        type: 'created',
+-        title: 'Contato criado',
+-        description: 'Adicionado à base de contatos',
+-        timestamp: contactCreatedAt,
+-      });
+-
+-      // Fetch messages
+-      const { data: messages } = await supabase
+-        .from('messages')
+-        .select('id, content, sender, created_at')
+-        .eq('contact_id', contactId)
+-        .order('created_at', { ascending: false })
+-        .limit(20);
+-
+-      if (messages) {
+-        messages.forEach(msg => {
+-          timeline.push({
+-            id: msg.id,
+-            type: msg.sender === 'agent' ? 'message_sent' : 'message_received',
+-            title: msg.sender === 'agent' ? 'Mensagem enviada' : 'Mensagem recebida',
+-            description: (msg.content || '').substring(0, 80) + ((msg.content?.length || 0) > 80 ? '...' : ''),
+-            timestamp: msg.created_at,
+-          });
++      try {
++        // Add creation event
++        timeline.push({
++          id: 'created',
++          type: 'created',
++          title: 'Contato criado',
++          description: 'Adicionado à base de contatos',
++          timestamp: contactCreatedAt,
+         });
+-      }
+ 
+-      // Fetch notes
+-      const { data: notes } = await supabase
+-        .from('contact_notes')
+-        .select('id, content, created_at')
+-        .eq('contact_id', contactId)
+-        .order('created_at', { ascending: false })
+-        .limit(10);
+-
+-      if (notes) {
+-        notes.forEach(note => {
+-          timeline.push({
+-            id: note.id,
+-            type: 'note',
+-            title: 'Nota adicionada',
+-            description: note.content.substring(0, 80),
+-            timestamp: note.created_at,
++        // Fetch messages
++        const { data: messages, error: erroMensagens } = await supabase
++          .from('messages')
++          .select('id, content, sender, created_at')
++          .eq('contact_id', contactId)
++          .order('created_at', { ascending: false })
++          .limit(20);
++        if (erroMensagens) throw erroMensagens;
++
++        if (messages) {
++          messages.forEach(msg => {
++            timeline.push({
++              id: msg.id,
++              type: msg.sender === 'agent' ? 'message_sent' : 'message_received',
++              title: msg.sender === 'agent' ? 'Mensagem enviada' : 'Mensagem recebida',
++              description: (msg.content || '').substring(0, 80) + ((msg.content?.length || 0) > 80 ? '...' : ''),
++              timestamp: msg.created_at,
++            });
+           });
+-        });
+-      }
++        }
+ 
+-      // Fetch assignment events
+-      const { data: assignments } = await supabase
+-        .from('conversation_events')
+-        .select('id, event_type, created_at, metadata')
+-        .eq('contact_id', contactId)
+-        .order('created_at', { ascending: false })
+-        .limit(10);
+-
+-      if (assignments) {
+-        assignments.forEach(evt => {
+-          const nota = notaDoEvento(evt.metadata);
+-          timeline.push({
+-            id: evt.id,
+-            type: 'assigned',
+-            title: evt.event_type === 'assign' ? 'Atribuído a agente' :
+-                   evt.event_type === 'transfer' ? 'Transferido' : 'Evento',
+-            description: nota ? `Nota: ${nota.curto}` : undefined,
+-            notaCompleta: nota?.completo,
+-            timestamp: evt.created_at,
++        // Fetch notes
++        const { data: notes, error: erroNotas } = await supabase
++          .from('contact_notes')
++          .select('id, content, created_at')
++          .eq('contact_id', contactId)
++          .order('created_at', { ascending: false })
++          .limit(10);
++        if (erroNotas) throw erroNotas;
++
++        if (notes) {
++          notes.forEach(note => {
++            timeline.push({
++              id: note.id,
++              type: 'note',
++              title: 'Nota adicionada',
++              description: note.content.substring(0, 80),
++              timestamp: note.created_at,
++            });
+           });
+-        });
+-      }
++        }
++
++        // Fetch assignment events — sem teto: o "Ver mais" mostra o restante (antes, o 11º evento
++        // e seguintes sumiam sem aviso).
++        const { data: assignments, error: erroEventos } = await supabase
++          .from('conversation_events')
++          .select('id, event_type, created_at, metadata')
++          .eq('contact_id', contactId)
++          .order('created_at', { ascending: false });
++        if (erroEventos) throw erroEventos;
++
++        if (assignments) {
++          assignments.forEach(evt => {
++            const nota = notaDoEvento(evt.metadata);
++            timeline.push({
++              id: evt.id,
++              type: 'assigned',
++              title: labelDoEvento(evt.event_type),
++              description: nota ? `Nota: ${nota.curto}` : undefined,
++              notaCompleta: nota?.completo,
++              timestamp: evt.created_at,
++            });
++          });
++        }
+ 
+-      // Sort by timestamp descending
+-      timeline.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+-      if (!isMountedRef.current) return;
+-      setEvents(timeline);
+-      setLoading(false);
++        // Sort by timestamp descending
++        timeline.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
++        if (!isMountedRef.current) return;
++        setEvents(timeline);
++      } catch (e) {
++        if (!isMountedRef.current) return;
++        setEvents([]);
++        setErro(e instanceof Error && e.message ? e.message : 'Falha ao carregar a linha do tempo.');
++      } finally {
++        if (isMountedRef.current) setLoading(false);
++      }
+     }
+ 
+     void fetchTimeline();
+-  }, [contactId, contactCreatedAt]);
++  }, [contactId, contactCreatedAt, tentativa]);
+ 
+   const displayedEvents = expanded ? events : events.slice(0, 5);
+ 
+   if (loading) {
+     return (
+-      <div className={cn("space-y-3", className)}>
++      <div {...REGIAO} className={cn("space-y-3", className)}>
+         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+           <Clock className="w-3 h-3" />
+           Linha do Tempo
+@@ -177,8 +214,36 @@ export function ContactActivityTimeline({ contactId, contactCreatedAt, className
+     );
+   }
+ 
++  if (erro) {
++    return (
++      <div {...REGIAO} className={cn("space-y-3", className)}>
++        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
++          <Clock className="w-3 h-3" />
++          Linha do Tempo
++        </h3>
++        <div
++          role="alert"
++          className="flex flex-col items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3"
++        >
++          <p className="text-xs text-destructive flex items-center gap-1.5">
++            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
++            Não foi possível carregar a linha do tempo.
++          </p>
++          <Button
++            variant="outline"
++            size="sm"
++            className="h-7 text-xs"
++            onClick={() => setTentativa((t) => t + 1)}
++          >
++            Tentar de novo
++          </Button>
++        </div>
++      </div>
++    );
++  }
++
+   return (
+-    <div className={cn("space-y-3", className)}>
++    <div {...REGIAO} className={cn("space-y-3", className)}>
+       <div className="flex items-center justify-between">
+         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+           <Clock className="w-3 h-3" />
+diff --git a/src/components/dashboard/war-room/WarRoomQueueRow.tsx b/src/components/dashboard/war-room/WarRoomQueueRow.tsx
+index e0487ab8e8..622c8f1891 100644
+--- a/src/components/dashboard/war-room/WarRoomQueueRow.tsx
++++ b/src/components/dashboard/war-room/WarRoomQueueRow.tsx
+@@ -28,7 +28,7 @@ export function WarRoomQueueRow({ queue, onClick }: QueueRowProps) {
+           <span className="font-medium">{queue.name}</span>
+         </div>
+         <div className="flex items-center gap-2">
+-          {queue.slaBreaches > 0 && <Badge variant="destructive" className="animate-pulse">{queue.slaBreaches} violações</Badge>}
++          {queue.slaBreaches > 0 && <Badge variant="destructive" className="motion-safe:animate-pulse">{queue.slaBreaches} violações</Badge>}
+           {/* Y17-5 (achado 04): fundo com alfa + o par de TEXTO do sistema —
+               `text-warning` (preenchimento) sobre `bg-warning/10` media 1,97:1. */}
+           {(queue.slaWarnings ?? 0) > 0 && <Badge variant="secondary" className="bg-warning/20 text-[hsl(var(--warning-text))]">{queue.slaWarnings} em risco</Badge>}
+@@ -38,7 +38,7 @@ export function WarRoomQueueRow({ queue, onClick }: QueueRowProps) {
+         <div><div className="text-muted-foreground text-xs">Aguardando</div><div className="font-semibold">{queue.waiting}</div></div>
+         <div><div className="text-muted-foreground text-xs">Em Atendimento</div><div className="font-semibold">{queue.inProgress}</div></div>
+         <div><div className="text-muted-foreground text-xs">Tempo Médio</div><div className="font-semibold">{queue.avgWaitTime === null ? '—' : `${queue.avgWaitTime.toFixed(1)}min`}</div></div>
+-        <div><div className="text-muted-foreground text-xs mb-1">Utilização</div><Progress value={utilizationPercent} className="h-2" /></div>
++        <div><div className="text-muted-foreground text-xs mb-1">Utilização</div><Progress value={utilizationPercent} aria-label={`Utilização da fila ${queue.name}`} className="h-2" /></div>
+       </div>
+     </motion.div>
+   );
+diff --git a/src/components/docs/__tests__/SystemFeaturesView.test.tsx b/src/components/docs/__tests__/SystemFeaturesView.test.tsx
+index d737f37ce5..4495d860ba 100644
+--- a/src/components/docs/__tests__/SystemFeaturesView.test.tsx
++++ b/src/components/docs/__tests__/SystemFeaturesView.test.tsx
+@@ -64,3 +64,19 @@ describe('SystemFeaturesView — título com ícone, não emoji (t_638c8a1a)', (
+     expect(titulo.parentElement?.parentElement?.querySelector('svg')).not.toBeNull();
+   });
+ });
++
++// t_dd25f4b4: o catálogo de produto não lista mais as etiquetas de contato nem as
++// tabelas locais do módulo removido (contacts.tags, ai_conversation_tags).
++describe('SystemFeaturesView — catálogo sem etiquetas de contato', () => {
++  it('nenhum item do catálogo menciona tag/etiqueta de contato', () => {
++    abrirCatalogo();
++
++    // O único resíduo aceitável com a palavra "tag" é o contrato EXTERNO do CRM
++    // (contact_tags_ext), que não é o modelo local de etiqueta de contato.
++    expect(screen.queryByText(/etiqueta/i)).toBeNull();
++    expect(screen.queryByText(/Tags\/etiquetas em contatos/i)).toBeNull();
++    expect(screen.queryByText(/ai_conversation_tags/i)).toBeNull();
++    expect(screen.queryByText(/contacts\.tags/i)).toBeNull();
++    expect(screen.getByText(/contact_tags_ext/)).toBeInTheDocument();
++  });
++});
+diff --git a/src/components/docs/featuresSectionsData.ts b/src/components/docs/featuresSectionsData.ts
+index 56e39fccab..2f73a8c3ca 100644
+--- a/src/components/docs/featuresSectionsData.ts
++++ b/src/components/docs/featuresSectionsData.ts
+@@ -86,7 +86,7 @@ export const sections: FeatureSection[] = [
+     items: [
+       "CRUD de contatos", "Campos estendidos (nome, apelido, sobrenome, cargo, empresa)",
+       "Avatar de contato", "Atribuição de contato a agente", "Atribuição a fila",
+-      "Tags/etiquetas em contatos", "Notas privadas por contato", "Tipo de contato",
++      "Notas privadas por contato", "Tipo de contato",
+       "Mesclagem de contatos duplicados",
+       "Busca e filtros avançados", "Filtros salvos", "Scroll infinito na lista",
+       "Ações em bulk", "Versionamento de registros"
+@@ -336,7 +336,7 @@ export const sections: FeatureSection[] = [
+     id: 33, title: "Banco de Dados", icon: Database, color: "text-info",
+     items: [
+       "profiles", "user_roles", "user_settings", "user_sessions", "user_devices",
+-      "contacts", "contacts.tags (array — modelo único de etiqueta)", "ai_conversation_tags",
++      "contacts",
+       "contact_notes", "messages", "message_reactions",
+       "message_templates", "scheduled_messages", "whatsapp_connections", "whatsapp_groups",
+       "whatsapp_templates", "business_hours", "away_messages", "queues", "queue_members",
+diff --git a/src/components/email/EmailChatInbox.tsx b/src/components/email/EmailChatInbox.tsx
+index ce1bb400bf..c38e561814 100644
+--- a/src/components/email/EmailChatInbox.tsx
++++ b/src/components/email/EmailChatInbox.tsx
+@@ -1,6 +1,6 @@
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+ import { AnimatePresence } from 'framer-motion';
+-import { CircleHelp, Loader2, Mail, Plus, RefreshCw, Search, Wifi } from 'lucide-react';
++import { CircleHelp, Loader2, Mail, Plus, RefreshCw, Search, Wifi, X } from 'lucide-react';
+ import { useGmail } from '@/hooks/integrations/useGmail';
+ import { useEmailThreadListQuery } from '@/hooks/email/useEmailThreadListQuery';
+ import { useEmailThreadForContact } from '@/hooks/integrations/useEmailThreadForContact';
+@@ -75,7 +75,25 @@ export function EmailChatInbox({ embedded = false }: EmailChatInboxProps) {
+     accounts, accountsLoading, accountsError, refetchAccounts, activeAccount,
+     threads, threadsLoading, threadsError, connectGmail, labels, syncInbox,
+     syncLabels, unreadCount, threadsTotalCount, threadsPageCount, subscribeToThreads, requestedThread, downloadAttachment,
++    refetchThreads,
+   } = useGmail(accountId, selectedThreadId, listQuery);
++  // Estados da busca do cabeçalho: o termo digitado entra na MESMA consulta da
++  // lista (espera curta de 300 ms), então o rótulo reflete o que a consulta
++  // devolveu — buscando, erro ou nenhum resultado — em vez de a área ficar muda.
++  const globalSearchTerm = globalSearchQuery.trim();
++  const appliedGlobalSearchTerm = debouncedGlobalSearch.trim();
++  // A espera curta ainda não venceu: o termo digitado ainda não foi ao servidor.
++  const globalSearchApplying = globalSearchTerm !== appliedGlobalSearchTerm;
++  const globalSearchActive = globalSearchTerm.length > 0;
++  const globalSearchBusy = globalSearchActive && (globalSearchApplying || threadsLoading);
++  const globalSearchFailed = globalSearchActive && !globalSearchApplying && Boolean(threadsError);
++  const globalSearchEmpty = globalSearchActive && !globalSearchBusy && !globalSearchFailed && !threadsLoading && threads.length === 0;
++  const threadsErrorCopy = useMemo(() => emailLoadErrorCopy(threadsError), [threadsError]);
++  const searchInputRef = useRef<HTMLInputElement>(null);
++  const clearGlobalSearch = useCallback(() => {
++    setGlobalSearchQuery('');
++    setDebouncedGlobalSearch('');
++  }, []);
+   // A página pedida nunca passa do intervalo conhecido: no clique ela já é
+   // limitada a `Math.min(page, Math.max(1, threadsPageCount))` e, se o total
+   // encolher depois (realtime/filtro), este efeito refaz a consulta na última
+@@ -248,8 +266,42 @@ export function EmailChatInbox({ embedded = false }: EmailChatInboxProps) {
+             <div className="min-w-0"><h1 className="text-xl font-semibold tracking-tight">Email</h1><p className="hidden text-xs text-muted-foreground sm:block">Comunicação profissional, organizada como uma conversa.</p></div>
+           </div>
+           <div className="relative order-3 hidden w-full flex-1 sm:block md:order-none md:ml-4 md:max-w-xl">
+-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+-            <Input aria-label="Busca global do Email" value={globalSearchQuery} onChange={event => setGlobalSearchQuery(event.target.value)} placeholder="Buscar e-mails, remetentes, assuntos, anexos…" className="h-10 border-input bg-input pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-ring" />
++            <div className="relative">
++              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
++              <Input
++                ref={searchInputRef}
++                aria-label="Busca global do Email"
++                aria-busy={globalSearchBusy}
++                value={globalSearchQuery}
++                onChange={event => setGlobalSearchQuery(event.target.value)}
++                onKeyDown={event => {
++                  if (event.key === 'Escape') {
++                    event.preventDefault();
++                    clearGlobalSearch();
++                  } else if (event.key === 'Enter') {
++                    // Enter antecipa a espera curta: envia o termo digitado agora.
++                    event.preventDefault();
++                    setDebouncedGlobalSearch(globalSearchQuery);
++                  }
++                }}
++                placeholder="Buscar e-mails, remetentes, assuntos, anexos…"
++                className="h-10 border-input bg-input pl-10 pr-16 text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
++              />
++              {globalSearchBusy && <Loader2 aria-hidden className="absolute right-9 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground motion-safe:animate-spin" />}
++              {globalSearchQuery !== '' && (
++                <Button type="button" variant="ghost" size="icon" aria-label="Limpar busca do Email" className="absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 text-muted-foreground hover:bg-transparent" onClick={() => { clearGlobalSearch(); searchInputRef.current?.focus(); }}>
++                  <X className="h-3.5 w-3.5" />
++                </Button>
++              )}
++            </div>
++            {globalSearchBusy && <p role="status" aria-live="polite" data-testid="busca-global-buscando" className="mt-1 pl-1 text-2xs text-muted-foreground">{`Buscando por "${globalSearchTerm}"…`}</p>}
++            {globalSearchFailed && (
++              <p role="alert" data-testid="busca-global-erro" title={threadsErrorCopy.description} className="mt-1 pl-1 text-2xs text-destructive">
++                {threadsErrorCopy.title}{' '}
++                <button type="button" className="underline underline-offset-2" onClick={() => void refetchThreads()}>Tentar novamente</button>
++              </p>
++            )}
++            {globalSearchEmpty && <p role="status" aria-live="polite" data-testid="busca-global-vazia" className="mt-1 pl-1 text-2xs text-muted-foreground">{`Nenhum resultado para "${globalSearchTerm}"`}</p>}
+           </div>
+           {accounts.length > 1 && (
+             <Select value={activeAccount.id} onValueChange={nextAccountId => { navigateToThread(null, true); setShowComposer(false); setComposerTo(''); setAccountId(nextAccountId); }}>
+@@ -267,7 +319,7 @@ export function EmailChatInbox({ embedded = false }: EmailChatInboxProps) {
+ 
+       <div className="flex min-h-0 flex-1">
+         <aside data-testid="email-thread-list" className={cn('w-full shrink-0 border-r border-border bg-inbox-panel md:w-[330px] xl:w-[370px]', selectedThread ? 'hidden md:flex md:flex-col' : 'flex flex-col')}>
+-          <EmailThreadList threads={threads} totalCount={threadsTotalCount} page={page} pageCount={threadsPageCount} threadsLoading={threadsLoading} threadsError={threadsError} labels={labels} unreadCount={unreadCount} filters={filters} onFiltersChange={updateFilters} onSearchChange={setSearch} onResetFilters={resetFilters} onPageChange={next => setPage(threadsLoading ? next : Math.min(next, Math.max(1, threadsPageCount)))} globalSearchQuery={globalSearchQuery} onClearGlobalSearch={() => setGlobalSearchQuery('')} selectedThreadId={selectedThread?.id || null} activeAccountEmail={activeAccount.email_address} onSelectThread={thread => navigateToThread(thread.id)} onNewEmail={() => { setComposerTo(''); setShowComposer(true); }} onSync={() => syncInbox.mutate({})} isSyncing={syncInbox.isPending} />
++          <EmailThreadList threads={threads} totalCount={threadsTotalCount} page={page} pageCount={threadsPageCount} threadsLoading={threadsLoading} threadsError={threadsError} labels={labels} unreadCount={unreadCount} filters={filters} onFiltersChange={updateFilters} onSearchChange={setSearch} onResetFilters={resetFilters} onPageChange={next => setPage(threadsLoading ? next : Math.min(next, Math.max(1, threadsPageCount)))} globalSearchQuery={globalSearchQuery} onClearGlobalSearch={clearGlobalSearch} selectedThreadId={selectedThread?.id || null} activeAccountEmail={activeAccount.email_address} onSelectThread={thread => navigateToThread(thread.id)} onNewEmail={() => { setComposerTo(''); setShowComposer(true); }} onSync={() => syncInbox.mutate({})} isSyncing={syncInbox.isPending} />
+         </aside>
+         <section data-testid="email-conversation" aria-label="Conteúdo da conversa" className={cn('min-w-0 flex-1 flex-col bg-background', !selectedThread ? 'hidden md:flex' : 'flex')}>
+           {selectedThread ? <EmailChatThread key={`${activeAccount.id}:${selectedThread.id}`} accountId={activeAccount.id} thread={selectedThread} labels={labels} onContextDataChange={handleThreadContextChange} onBack={() => navigateToThread(null, true)} onToggleDetails={toggleDetails} showDetailsButton /> : (

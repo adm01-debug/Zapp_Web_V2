@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=sync20-47-b10-components
+ID=2610171434c182
+BRANCH=v2/sync20-47-b10-components-2610171434c182
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-47-b10-components-2610171434c182
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:34:52-03:00
+KANBAN=t_5c07715d
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-47-b10-components-2610171434c182/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171434c182
+PRONTO_SHA=27ffcf5d10269a9e163e418f2db4a38ed4f99838

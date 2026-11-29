@@ -1,0 +1,2896 @@
+diff --git a/src/components/catalog/__tests__/Y29_gateDownload.test.tsx b/src/components/catalog/__tests__/Y29_gateDownload.test.tsx
+index 91cdbe3f71..8536872faa 100644
+--- a/src/components/catalog/__tests__/Y29_gateDownload.test.tsx
++++ b/src/components/catalog/__tests__/Y29_gateDownload.test.tsx
+@@ -8,17 +8,18 @@
+  * arquivo sai como antes.
+  *
+  * Cobre:
+- *  1. `triggerCsvDownload` (CSV do histórico de envios — a exportação de
+- *     catálogo/seleção saiu do produto);
+- *  2. `downloadImageAsBlob` (fotos do produto — `SendProductDialog`);
+- *  3. o disparo do CSV de histórico de envios (`ExternalProductManagement`).
++ *  1. `downloadImageAsBlob` (fotos do produto — `SendProductDialog`);
++ *  2. o botão "Download (N fotos)" do `SendProductDialog`.
++ *
++ * A exportação CSV do catálogo e do histórico de envios saiu do produto (regra
++ * do dono: nenhuma informação sai do sistema); o gate ficou nos caminhos de
++ * mídia/anexo, que continuam existindo.
+  */
+ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import type { ReactNode } from 'react';
+ 
+-import { triggerCsvDownload } from '../catalogExport';
+ import { downloadImageAsBlob } from '../sendProductUtils';
+ import { SendProductDialog } from '../SendProductDialog';
+ import type { ExternalProduct, ExternalProductVariant } from '@/hooks/integrations/useExternalCatalog';
+@@ -79,47 +80,6 @@ const mockProduct = (o: Partial<ExternalProduct> = {}): ExternalProduct => ({
+   ...o,
+ });
+ 
+-describe('Y29 — CSV do histórico de envios (triggerCsvDownload)', () => {
+-  const createObjectURL = vi.fn(() => 'blob:y29-csv');
+-  const revokeObjectURL = vi.fn();
+-  const click = vi.fn();
+-
+-  beforeEach(() => {
+-    createObjectURL.mockClear();
+-    revokeObjectURL.mockClear();
+-    click.mockClear();
+-    toastMock.success.mockClear();
+-    toastMock.error.mockClear();
+-    toastMock.dismiss.mockClear();
+-    URL.createObjectURL = createObjectURL;
+-    URL.revokeObjectURL = revokeObjectURL;
+-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => { click(); });
+-  });
+-
+-  afterEach(() => {
+-    vi.restoreAllMocks();
+-    vi.clearAllMocks();
+-  });
+-
+-  it('sem permissão o CSV do histórico não é gravado e o sucesso não é anunciado', () => {
+-    const entregou = triggerCsvDownload('\uFEFFA,B\n1,2', 'catalogo_enviados_20261009.csv', false);
+-
+-    expect(entregou).toBe(false);
+-    expect(createObjectURL).not.toHaveBeenCalled();
+-    expect(click).not.toHaveBeenCalled();
+-    expect(toastMock.error).toHaveBeenCalledTimes(1);
+-  });
+-
+-  it('com permissão o CSV é gravado e a URL é revogada', () => {
+-    const entregou = triggerCsvDownload('\uFEFFA,B\n1,2', 'catalogo_selecao_20261009.csv', true);
+-
+-    expect(entregou).toBe(true);
+-    expect(createObjectURL).toHaveBeenCalledTimes(1);
+-    expect(revokeObjectURL).toHaveBeenCalledWith('blob:y29-csv');
+-    expect(document.querySelector('a[download="catalogo_selecao_20261009.csv"]')).toBeNull();
+-  });
+-});
+-
+ describe('Y29 — fotos do produto (downloadImageAsBlob, usado pelo SendProductDialog)', () => {
+   const createObjectURL = vi.fn(() => 'blob:y29-img');
+   const click = vi.fn();
+diff --git a/src/components/catalog/__tests__/Y29_gateDownloadManagement.test.tsx b/src/components/catalog/__tests__/Y29_gateDownloadManagement.test.tsx
+index 0a8f6b534d..b34b5b0d22 100644
+--- a/src/components/catalog/__tests__/Y29_gateDownloadManagement.test.tsx
++++ b/src/components/catalog/__tests__/Y29_gateDownloadManagement.test.tsx
+@@ -1,14 +1,15 @@
+ /**
+- * Y29 / SEC-SAIDAS_DE_INFORMACAO-02 (P0) — o CSV de histórico de envios leva
+- * nome de cliente e de agente; ele só sai com `profiles.can_download`.
++ * Y29 / SEC-SAIDAS_DE_INFORMACAO-02 (P0) — a tela de gestão do catálogo (aba
++ * "Enviados") mostra o histórico de envios, que leva nome de cliente e de
++ * agente, mas NÃO oferece exportação: nada desse recorte sai do sistema.
+  *
+  * Aqui a TELA REAL (`ExternalProductManagement`, aba "Enviados") roda com o
+- * `catalogExport` REAL (nada de mock no download): o clique no botão cai na
+- * porta única de gravação. Sem permissão, nenhum `createObjectURL` e nenhum
+- * clique de anchor acontecem; com permissão, o arquivo sai como antes.
++ * hook REAL servindo dois envios com contato e agente. A prova é a ausência do
++ * botão de exportação com a tabela ainda no ar (regra do dono: nenhuma
++ * informação sai do sistema).
+  */
+ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
++import { render, screen, waitFor } from '@testing-library/react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { ExternalProductManagement } from '../ExternalProductManagement';
+ import type { ExternalProduct } from '@/hooks/integrations/useExternalCatalog';
+@@ -16,12 +17,6 @@ import type { ExternalProduct } from '@/hooks/integrations/useExternalCatalog';
+ const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), warning: vi.fn(), loading: vi.fn(() => 't1'), dismiss: vi.fn() }));
+ vi.mock('sonner', () => ({ toast: toastMock }));
+ 
+-// Y29 — a permissão vem de `useDownloadPermission` (`profiles.can_download`).
+-const permissao = vi.hoisted(() => ({ valor: false }));
+-vi.mock('@/hooks/system/useDownloadPermission', () => ({
+-  useDownloadPermission: () => ({ canDownload: permissao.valor, isLoading: false }),
+-}));
+-
+ const mockUseAuth = vi.fn();
+ vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: (...args: unknown[]) => mockUseAuth(...args) }));
+ 
+@@ -49,24 +44,11 @@ vi.mock('@/hooks/integrations/useCatalogRecentSends', async (importOriginal) =>
+   return { ...actual, useCatalogRecentSends: () => mockRecentSends() };
+ });
+ 
+-// Y29 — o builder do CSV de envios é espiado SOBRE a implementação real: sem
+-// permissão ele não pode nem rodar (o CSV leva nome de contato e de agente).
+-// O hook `useCatalogSendHistory` do mesmo módulo continua REAL.
+-const buildSendHistoryCsvSpy = vi.hoisted(() => vi.fn());
+-vi.mock('@/hooks/integrations/useCatalogSendHistory', async (importOriginal) => {
+-  const actual = await importOriginal<typeof import('@/hooks/integrations/useCatalogSendHistory')>();
+-  buildSendHistoryCsvSpy.mockImplementation(actual.buildSendHistoryCsv);
+-  return {
+-    ...actual,
+-    buildSendHistoryCsv: (rows: Parameters<typeof actual.buildSendHistoryCsv>[0]) => buildSendHistoryCsvSpy(rows),
+-  };
+-});
+-
+ vi.mock('@/hooks/integrations/useCatalogContactPreset', () => ({ fetchCatalogContactPreset: vi.fn().mockResolvedValue(null) }));
+ vi.mock('../SendProductDialog', () => ({ SendProductDialog: () => <div data-testid="send-dialog" /> }));
+ vi.mock('../ExternalProductCard', () => ({ ExternalProductCard: () => <div data-testid="product-card" /> }));
+ 
+-// `catalog_send_events` com dois envios (contato + agente) — o CSV do achado -02.
++// `catalog_send_events` com dois envios (contato + agente) — o dado sensível.
+ const tabela = [
+   {
+     id: 'evt-1', product_id: 'prod-1', product_name: 'Caneta Azul', product_sku: 'CAN-1',
+@@ -117,21 +99,8 @@ const renderManagement = () => {
+   );
+ };
+ 
+-describe('Y29 — CSV de envios do catálogo passa pelo gate can_download', () => {
+-  const createObjectURL = vi.fn(() => 'blob:y29-envios');
+-  const revokeObjectURL = vi.fn();
+-  const click = vi.fn();
+-
++describe('Y29 — a tela de gestão do catálogo não exporta o histórico de envios', () => {
+   beforeEach(() => {
+-    createObjectURL.mockClear();
+-    revokeObjectURL.mockClear();
+-    click.mockClear();
+-    toastMock.success.mockClear();
+-    toastMock.error.mockClear();
+-    URL.createObjectURL = createObjectURL;
+-    URL.revokeObjectURL = revokeObjectURL;
+-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => { click(); });
+-
+     window.history.replaceState(null, '', '/?tab=enviados');
+     mockUseAuth.mockReset();
+     mockUseAuth.mockReturnValue({ profile: { id: 'profile-1' } });
+@@ -148,7 +117,6 @@ describe('Y29 — CSV de envios do catálogo passa pelo gate can_download', () =
+     mockFavorites.mockReturnValue({ favorites: [], favoriteIds: new Set<string>(), isFavorite: () => false, isLoading: false, toggle: vi.fn() });
+     mockRecentSends.mockReset();
+     mockRecentSends.mockReturnValue({ recent: [], topSent: [] });
+-    buildSendHistoryCsvSpy.mockClear();
+   });
+ 
+   afterEach(() => {
+@@ -156,36 +124,15 @@ describe('Y29 — CSV de envios do catálogo passa pelo gate can_download', () =
+     window.history.replaceState(null, '', '/');
+   });
+ 
+-  it('sem permissão o CSV com nome de contato/agente não é gerado', async () => {
+-    permissao.valor = false;
+-    renderManagement();
+-
+-    await waitFor(() => expect(screen.getByText(/de 2 envio/)).toBeInTheDocument());
+-    fireEvent.click(screen.getByRole('button', { name: /Exportar CSV/ }));
+-
+-    await waitFor(() => expect(toastMock.error).toHaveBeenCalled());
+-    expect(buildSendHistoryCsvSpy).not.toHaveBeenCalled();
+-    expect(createObjectURL).not.toHaveBeenCalled();
+-    expect(click).not.toHaveBeenCalled();
+-    expect(toastMock.success).not.toHaveBeenCalled();
+-  });
+-
+-  it('com permissão o CSV é gerado como antes', async () => {
+-    permissao.valor = true;
++  it('sem botão de exportação e com a tabela (contato/agente) ainda na tela', async () => {
+     renderManagement();
+ 
+     await waitFor(() => expect(screen.getByText(/de 2 envio/)).toBeInTheDocument());
+-    fireEvent.click(screen.getByRole('button', { name: /Exportar CSV/ }));
+-
+-    await waitFor(() => expect(createObjectURL).toHaveBeenCalledTimes(1));
+-    expect(buildSendHistoryCsvSpy).toHaveBeenCalledTimes(1);
+-    // O CSV que o builder REAL devolveu leva os nomes sintéticos da tabela de
+-    // teste — prova de que o caminho com permissão continua inteiro.
+-    const csvGerado = String(buildSendHistoryCsvSpy.mock.results[0]?.value);
+-    expect(csvGerado).toContain('Maria Silva');
+-    expect(csvGerado).toContain('Ana Souza');
+-    expect(click).toHaveBeenCalledTimes(1);
+-    expect(revokeObjectURL).toHaveBeenCalledWith('blob:y29-envios');
+-    expect(toastMock.success).toHaveBeenCalledTimes(1);
++    // Nada de exportar: nem o botão antigo nem qualquer outro caminho.
++    expect(screen.queryByRole('button', { name: /Exportar/ })).toBeNull();
++    expect(screen.queryByRole('button', { name: /Download|Baixar/ })).toBeNull();
++    // A tabela segue mostrando o recorte, com contato e agente.
++    expect(screen.getByText('Caneta Azul')).toBeInTheDocument();
++    expect(screen.getByText('Maria Silva')).toBeInTheDocument();
+   });
+ });
+diff --git a/src/components/catalog/__tests__/catalogExport.test.ts b/src/components/catalog/__tests__/catalogExport.test.ts
+index 59a913d456..fe63b0b996 100644
+--- a/src/components/catalog/__tests__/catalogExport.test.ts
++++ b/src/components/catalog/__tests__/catalogExport.test.ts
+@@ -1,41 +1,10 @@
+-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+-import {
+-  CATALOG_EXPORT_BOM,
+-  PROMOGIFTS_BASE_URL,
+-  esc,
+-  promogiftsProductUrl,
+-  triggerCsvDownload,
+-} from '../catalogExport';
++import { describe, it, expect } from 'vitest';
++import { PROMOGIFTS_BASE_URL, promogiftsProductUrl } from '../catalogExport';
+ 
+-// A exportação CSV do catálogo (CT-20/CT-21/CT-28) saiu do produto. O módulo
+-// ficou com as primitivas ainda consumidas por outros caminhos: `esc`/BOM (CSV
+-// do histórico de envios), `promogiftsProductUrl` (link público do card e do
+-// rail) e `triggerCsvDownload` (única porta de gravação, com o gate de
+-// `profiles.can_download`). Os casos abaixo cobrem só o que sobrou.
+-
+-describe('esc (escape CSV)', () => {
+-  it('deixa passar valor simples', () => {
+-    expect(esc('Caneta')).toBe('Caneta');
+-  });
+-
+-  it('envolve em aspas quando ha virgula, aspas ou quebra de linha', () => {
+-    expect(esc('Caneta, azul')).toBe('"Caneta, azul"');
+-    expect(esc('Caneta "premium"')).toBe('"Caneta ""premium"""');
+-    expect(esc('linha1\nlinha2')).toBe('"linha1\nlinha2"');
+-    expect(esc('a\r\nb')).toBe('"a\r\nb"');
+-  });
+-
+-  it('null/undefined viram vazio (nunca a string "null")', () => {
+-    expect(esc(null)).toBe('');
+-    expect(esc(undefined)).toBe('');
+-    expect(esc('')).toBe('');
+-  });
+-
+-  it('converte numero e booleano', () => {
+-    expect(esc(3.9)).toBe('3.9');
+-    expect(esc(true)).toBe('true');
+-  });
+-});
++// A exportação CSV do catálogo e do histórico de envios saiu do produto (regra
++// do dono: nenhuma informação sai do sistema). O módulo ficou só com o link
++// PÚBLICO do PromoGifts, que não é saída de dado — é o "ver no site" do card e
++// do rail.
+ 
+ describe('promogiftsProductUrl', () => {
+   it('sem slug nao inventa link', () => {
+@@ -43,36 +12,3 @@ describe('promogiftsProductUrl', () => {
+     expect(promogiftsProductUrl('copos')).toBe(`${PROMOGIFTS_BASE_URL}/copos`);
+   });
+ });
+-
+-describe('download real (Blob + link)', () => {
+-  const createObjectURL = vi.fn((_blob: Blob | MediaSource) => 'blob:mock-url');
+-  const revokeObjectURL = vi.fn((_url: string) => undefined);
+-
+-  beforeEach(() => {
+-    URL.createObjectURL = createObjectURL;
+-    URL.revokeObjectURL = revokeObjectURL;
+-    // jsdom nao navega: o click do <a download> so precisa existir.
+-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+-  });
+-
+-  afterEach(() => {
+-    vi.restoreAllMocks();
+-    vi.clearAllMocks();
+-  });
+-
+-  it('baixa um text/csv com o nome pedido e revoga a URL', async () => {
+-    // Y29 — a permissão é do chamador (`useDownloadPermission`); aqui, concedida.
+-    triggerCsvDownload(`${CATALOG_EXPORT_BOM}A,B\n1,2`, 'catalogo_todos_20260101.csv', true);
+-
+-    expect(createObjectURL).toHaveBeenCalledTimes(1);
+-    const blob = createObjectURL.mock.calls[0][0] as Blob;
+-    expect(blob.type).toBe('text/csv;charset=utf-8;');
+-    // O BOM tem de estar nos BYTES do arquivo (é o que o Excel lê): Blob.text()
+-    // remove o BOM ao decodificar, então a prova é no arrayBuffer.
+-    const bytes = new Uint8Array(await blob.arrayBuffer());
+-    expect([bytes[0], bytes[1], bytes[2]]).toEqual([0xef, 0xbb, 0xbf]);
+-    expect(new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes)).toBe(`${CATALOG_EXPORT_BOM}A,B\n1,2`);
+-    expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-url');
+-    expect(document.querySelector('a[download="catalogo_todos_20260101.csv"]')).toBeNull();
+-  });
+-});
+diff --git a/src/components/catalog/catalogExport.ts b/src/components/catalog/catalogExport.ts
+index e5d4c3a64f..14e12e1703 100644
+--- a/src/components/catalog/catalogExport.ts
++++ b/src/components/catalog/catalogExport.ts
+@@ -1,56 +1,21 @@
+ /**
+- * Primitivas compartilhadas de CSV do catálogo.
++ * Primitivas do link público do PromoGifts.
+  *
+  * Nasceu no CT-20 como a exportação CSV do catálogo (filtro atual → arquivo).
+- * A exportação de catálogo e de seleção saiu do produto: não há mais nenhum
+- * caminho que monte um CSV de catálogo para download. Aqui ficaram só as peças
+- * que continuam em uso por outros caminhos:
++ * Toda a exportação saiu do produto (regra do dono: nenhuma informação sai do
++ * sistema): primeiro a exportação de catálogo/seleção (CT-20/CT-21/CT-28) e,
++ * agora, o CSV do histórico de envios. Aqui ficou só o que continua em uso:
+  *
+- *  - `esc` + `CATALOG_EXPORT_BOM`: usadas pelo CSV do histórico de envios
+- *    (src/hooks/integrations/useCatalogSendHistory.ts);
+  *  - `PROMOGIFTS_BASE_URL` + `promogiftsProductUrl`: link PÚBLICO do produto
+  *    (CatalogProductCard.tsx) e "Gerenciar no PromoGifts" do CatalogRail.tsx —
+- *    link externo, não é saída de dado;
+- *  - `triggerCsvDownload`: única porta de gravação do app, com o gate de
+- *    `profiles.can_download` (Y29 / SEC-SAIDAS_DE_INFORMACAO-01), usada pelo
+- *    CSV do histórico de envios.
++ *    link externo, não é saída de dado.
+  */
+-import { downloadFileWithPermission } from '@/lib/downloadFile';
+-
+-/** BOM UTF-8: sem ele o Excel pt-BR abre "ç/ã" como mojibake. */
+-export const CATALOG_EXPORT_BOM = '\uFEFF';
+ 
+ /** Única URL pública do PromoGifts confirmada no repo. */
+ export const PROMOGIFTS_BASE_URL = 'https://promogifts.com.br';
+ 
+-/**
+- * Escapa um campo CSV. Vírgula, aspas e quebra de linha tornam o campo
+- * ambíguo → vai entre aspas, com aspas internas duplicadas. null/undefined
+- * viram string vazia (não "null"/"undefined").
+- */
+-export function esc(value: unknown): string {
+-  if (value === null || value === undefined) return '';
+-  const s = String(value);
+-  if (s === '') return '';
+-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+-}
+-
+ /** URL do produto no PromoGifts a partir do `slug`. */
+ export function promogiftsProductUrl(slug: string | null | undefined): string {
+   if (!slug) return '';
+   return `${PROMOGIFTS_BASE_URL}/${encodeURIComponent(slug)}`;
+ }
+-
+-/**
+- * Grava um CSV no disco do usuário.
+- *
+- * Y29 / SEC-SAIDAS_DE_INFORMACAO-01: a gravação passa pela única porta do app
+- * (`downloadFileWithPermission`), que consulta `profiles.can_download` — o
+- * valor vem do chamador (`useDownloadPermission`). Sem permissão NÃO há
+- * `createObjectURL` nem clique e a função devolve `false`, para o chamador não
+- * anunciar um download que não houve.
+- */
+-export function triggerCsvDownload(csv: string, filename: string, canDownload: boolean): boolean {
+-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+-  return downloadFileWithPermission(blob, filename, { canDownload });
+-}
+diff --git a/src/components/chatbot/ChatbotFlowEditor.tsx b/src/components/chatbot/ChatbotFlowEditor.tsx
+index 04fa7bc1e6..4c8405325c 100644
+--- a/src/components/chatbot/ChatbotFlowEditor.tsx
++++ b/src/components/chatbot/ChatbotFlowEditor.tsx
+@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
+ import { cn } from '@/lib/utils';
+ import { StepProgress, Step } from '@/components/ui/step-progress';
+ import { nodeTypes, AddNodeDialog, EditNodeDialog } from './ChatbotNodeDialogs';
++import { ChatbotHonestNotice } from './ChatbotHonestNotice';
+ import {
+   EDGE_CONDITIONS, DEFAULT_CONDITION_OPERATOR, conditionOperatorLabel, findIncompleteNodes,
+ } from './chatbotNodeConfig';
+@@ -110,6 +111,7 @@ export function ChatbotFlowEditor({ flow, onSave, onClose }: Props) {
+       <div className="flex-1 flex">
+         <ScrollArea className="flex-1 p-6">
+           <div className="min-h-full space-y-3">
++            <ChatbotHonestNotice />
+             <AnimatePresence mode="popLayout">
+               {nodes.map((node, index) => {
+                 const config = nodeTypes[node.type] || nodeTypes.message;
+diff --git a/src/components/chatbot/ChatbotFlowsView.tsx b/src/components/chatbot/ChatbotFlowsView.tsx
+index c99be2c695..090c04ea5c 100644
+--- a/src/components/chatbot/ChatbotFlowsView.tsx
++++ b/src/components/chatbot/ChatbotFlowsView.tsx
+@@ -15,6 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+ import {
+   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+ } from '@/components/ui/select';
++import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+ import {
+   Bot, Plus, Edit2, Trash2, Play, Pause, Copy, Zap, MessageSquare,
+   GitBranch, Clock, ArrowRight, Loader2, Settings, BarChart3,
+@@ -26,6 +27,7 @@ import { Skeleton } from '@/components/ui/skeleton';
+ import { format } from 'date-fns';
+ import { ptBR } from 'date-fns/locale';
+ import { ChatbotFlowEditor } from './ChatbotFlowEditor';
++import { ChatbotHonestNotice } from './ChatbotHonestNotice';
+ import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
+ const ChatbotExecutionsDashboard = lazy(() => import('./ChatbotExecutionsDashboard').then(m => ({ default: m.ChatbotExecutionsDashboard })));
+ 
+@@ -44,6 +46,9 @@ export function ChatbotFlowsView() {
+   const [showCreate, setShowCreate] = useState(false);
+   const [editingFlow, setEditingFlow] = useState<ChatbotFlow | null>(null);
+   const [search, setSearch] = useState('');
++  // Exclusão de fluxo é irreversível: o clique abre a confirmação e só o
++  // "Excluir" do diálogo dispara a mutation (cancelar não apaga nada).
++  const [pendingDelete, setPendingDelete] = useState<ChatbotFlow | null>(null);
+ 
+   type TriggerType = 'keyword' | 'first_message' | 'menu' | 'webhook' | 'schedule';
+   const [form, setForm] = useState({
+@@ -113,6 +118,7 @@ export function ChatbotFlowsView() {
+       </div>
+ 
+       <Tabs defaultValue="flows" className="flex-1 flex flex-col min-h-0">
++        <ChatbotHonestNotice />
+         <TabsList className="bg-muted/50 w-fit">
+           <TabsTrigger value="flows" className="gap-2"><Bot className="w-4 h-4" />Fluxos</TabsTrigger>
+           <TabsTrigger value="executions" className="gap-2"><Activity className="w-4 h-4" />Execuções</TabsTrigger>
+@@ -252,7 +258,7 @@ export function ChatbotFlowsView() {
+                             </Button>
+                             <Button size="icon" variant="ghost" className="h-7 w-7 text-destructive"
+                               aria-label={`Excluir fluxo ${flow.name}`}
+-                              onClick={() => deleteFlow.mutate(flow.id)}>
++                              onClick={() => setPendingDelete(flow)}>
+                               <Trash2 className="w-3.5 h-3.5" />
+                             </Button>
+                           </div>
+@@ -329,6 +335,25 @@ export function ChatbotFlowsView() {
+           </DialogFooter>
+         </DialogContent>
+       </Dialog>
++
++      <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => { if (!open) setPendingDelete(null); }}>
++        <AlertDialogContent>
++          <AlertDialogHeader>
++            <AlertDialogTitle>Excluir fluxo de chatbot?</AlertDialogTitle>
++            <AlertDialogDescription>
++              {pendingDelete ? <>O fluxo <span className="font-semibold text-foreground">&quot;{pendingDelete.name}&quot;</span> será removido. </> : null}
++              Esta ação não pode ser desfeita.
++            </AlertDialogDescription>
++          </AlertDialogHeader>
++          <AlertDialogFooter>
++            <AlertDialogCancel>Cancelar</AlertDialogCancel>
++            <AlertDialogAction
++              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
++              onClick={() => { if (pendingDelete) deleteFlow.mutate(pendingDelete.id); setPendingDelete(null); }}
++            >Excluir</AlertDialogAction>
++          </AlertDialogFooter>
++        </AlertDialogContent>
++      </AlertDialog>
+     </div>
+   );
+ }
+diff --git a/src/components/connections/ConnectionCard.tsx b/src/components/connections/ConnectionCard.tsx
+index c4a50dc775..b7acf67afb 100644
+--- a/src/components/connections/ConnectionCard.tsx
++++ b/src/components/connections/ConnectionCard.tsx
+@@ -1,6 +1,6 @@
+ import { useState } from 'react';
+ import { Card, CardContent } from '@/components/ui/card';
+-import { Button } from '@/components/ui/button';
++import { Button, MotionButton } from '@/components/ui/button';
+ import { Badge } from '@/components/ui/badge';
+ import {
+   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
+@@ -35,9 +35,10 @@ const statusConfig: Record<string, { label: string; color: string; icon: typeof
+ interface ConnectionCardProps {
+   connection: WhatsAppConnection;
+   syncingHistory: string | null;
++  disconnecting?: boolean;
+   onShowQrCode: (c: WhatsAppConnection) => void;
+   onCopyId: (id: string) => void;
+-  onDisconnect: (c: WhatsAppConnection) => void;
++  onDisconnect: (c: WhatsAppConnection) => void | Promise<void>;
+   onSetDefault: (id: string) => void;
+   onDelete: (c: WhatsAppConnection) => void;
+   onBusinessHours: (id: string, name: string) => void;
+@@ -53,7 +54,7 @@ interface ConnectionCardProps {
+ }
+ 
+ export function ConnectionCard({
+-  connection, syncingHistory,
++  connection, syncingHistory, disconnecting = false,
+   onShowQrCode, onCopyId, onDisconnect, onSetDefault, onDelete,
+   onBusinessHours, onQueues, onSettings, onSyncHistory,
+   historyNotSupported = false, onHealthCheck, checkingHealth,
+@@ -66,25 +67,34 @@ export function ConnectionCard({
+   // confirmação — nada executa no primeiro clique.
+   const { isAdmin, isSupervisor } = useUserRole();
+   const [confirmDisconnect, setConfirmDisconnect] = useState(false);
++  const [disconnectPending, setDisconnectPending] = useState(false);
++  const [disconnectError, setDisconnectError] = useState<string | null>(null);
+   const [confirmDelete, setConfirmDelete] = useState(false);
+   const [auditOpen, setAuditOpen] = useState(false);
+ 
++  // Enquanto o desconectar está em voo (estado `disconnecting` vindo da view),
++  // o diálogo fica aberto com o spinner; só fecha quando onDisconnect resolve.
++  const handleConfirmDisconnect = async () => {
++    await onDisconnect(connection);
++    setConfirmDisconnect(false);
++  };
++
+   return (
+     <motion.div whileHover={{ y: -2, boxShadow: '0 8px 30px hsl(var(--primary) / 0.1)' }}>
+-      <Card className="border border-secondary/20 bg-card hover:border-secondary/40 transition-all">
++      <Card className="border border-secondary/20 bg-card hover:border-secondary/40 transition-all min-w-0">
+         <CardContent className="p-4">
+-          <div className="flex items-center justify-between">
+-            <div className="flex items-center gap-4">
++          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
++            <div className="flex min-w-0 items-center gap-4">
+               <motion.div
+                 animate={connection.status === 'connecting' ? { rotate: 360 } : {}}
+                 transition={{ duration: 1, repeat: connection.status === 'connecting' ? Infinity : 0, ease: 'linear' }}
+-                className={cn('w-12 h-12 rounded-xl flex items-center justify-center', connection.status === 'connected' ? 'bg-whatsapp/10' : 'bg-muted')}
++                className={cn('w-12 h-12 shrink-0 rounded-xl flex items-center justify-center', connection.status === 'connected' ? 'bg-whatsapp/10' : 'bg-muted')}
+               >
+                 <Smartphone className={cn('w-6 h-6', connection.status === 'connected' ? 'text-whatsapp' : 'text-muted-foreground')} />
+               </motion.div>
+-              <div>
+-                <div className="flex items-center gap-2">
+-                  <h3 className="font-semibold">{connection.name}</h3>
++              <div className="min-w-0">
++                <div className="flex flex-wrap items-center gap-2">
++                  <h3 className="truncate font-semibold">{connection.name}</h3>
+                   {connection.is_default && <Badge variant="secondary" className="text-xs"><Star className="w-3 h-3 mr-1" />Padrão</Badge>}
+                   <Badge variant="outline" className={cn('text-xs',
+                     connection.status === 'connected' && 'border-status-online text-status-online',
+@@ -96,8 +106,8 @@ export function ConnectionCard({
+                   </Badge>
+                   <BusinessHoursIndicator connectionId={connection.id} />
+                 </div>
+-                <div className="flex items-center gap-2">
+-                  <p className="text-sm text-muted-foreground">{connection.phone_number}</p>
++                <div className="flex flex-wrap items-center gap-2">
++                  <p className="truncate text-sm text-muted-foreground">{connection.phone_number}</p>
+                   {connection.battery_level != null && (
+                     <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                       {connection.is_plugged ? <BatteryCharging className="w-3.5 h-3.5 text-success" /> :
+@@ -109,13 +119,10 @@ export function ConnectionCard({
+                   )}
+                   {(connection.retry_count ?? 0) > 0 && (
+                     <Badge variant="outline" className="text-3xs border-warning/30 text-warning">
+-                      Retry {connection.retry_count}/{connection.max_retries || 5}
++                      Tentativa {connection.retry_count}/{connection.max_retries || 5}
+                     </Badge>
+                   )}
+                 </div>
+-                {connection.instance_id && (
+-                  <p className="text-xs text-muted-foreground mt-1">Instância: <code className="bg-muted px-1 rounded">{connection.instance_id}</code></p>
+-                )}
+                 {connection.health_status && (
+                   <div className="flex items-center gap-2 mt-1">
+                     <span className="relative flex h-2 w-2">
+@@ -141,7 +148,7 @@ export function ConnectionCard({
+               </div>
+             </div>
+ 
+-            <div className="flex items-center gap-2">
++            <div className="flex flex-wrap items-center gap-2 shrink-0">
+               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                 <Button variant="outline" size="sm" onClick={() => onCopyId(connection.id)}><Copy className="w-4 h-4 mr-2" />Copiar ID</Button>
+               </motion.div>
+@@ -153,16 +160,25 @@ export function ConnectionCard({
+                 </motion.div>
+               )}
+               {connection.status === 'connected' && (
+-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+-                  <Button variant="outline" size="sm" onClick={() => setConfirmDisconnect(true)}><WifiOff className="w-4 h-4 mr-2" />Desconectar</Button>
++                <motion.div whileHover={{ scale: disconnecting ? 1 : 1.05 }} whileTap={{ scale: disconnecting ? 1 : 0.95 }}>
++                  <Button
++                    variant="outline"
++                    size="sm"
++                    disabled={disconnecting}
++                    aria-busy={disconnecting}
++                    className={cn(disconnecting && 'motion-safe:animate-pulse')}
++                    onClick={() => setConfirmDisconnect(true)}
++                  >
++                    {disconnecting
++                      ? <><Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />Desconectando…</>
++                      : <><WifiOff className="w-4 h-4 mr-2" />Desconectar</>}
++                  </Button>
+                 </motion.div>
+               )}
+ 
+               <DropdownMenu>
+                 <DropdownMenuTrigger asChild>
+-                  <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+-                    <Button variant="ghost" size="icon" aria-label={`Ações da conexão ${connection.name}`}><MoreVertical className="w-4 h-4" /></Button>
+-                  </motion.div>
++                  <MotionButton variant="ghost" size="icon" aria-label={`Ações da conexão ${connection.name}`}><MoreVertical className="w-4 h-4" /></MotionButton>
+                 </DropdownMenuTrigger>
+                 <DropdownMenuContent align="end">
+                   <DropdownMenuItem onClick={() => onSetDefault(connection.id)}><Star className="w-4 h-4 mr-2" />Definir como padrão</DropdownMenuItem>
+@@ -202,10 +218,11 @@ export function ConnectionCard({
+ 
+       <ConnectionDisconnectDialog
+         open={confirmDisconnect}
+-        onOpenChange={setConfirmDisconnect}
++        onOpenChange={handleDisconnectDialogOpenChange}
+         connectionName={connection.name}
+         phoneNumber={connection.phone_number}
+-        onConfirm={() => onDisconnect(connection)}
++        pending={disconnecting}
++        onConfirm={handleConfirmDisconnect}
+       />
+       {isAdmin && (
+         <ConnectionDeleteDialog
+diff --git a/src/components/connections/ConnectionDisconnectDialog.tsx b/src/components/connections/ConnectionDisconnectDialog.tsx
+index d84ad84b68..10d5b96a96 100644
+--- a/src/components/connections/ConnectionDisconnectDialog.tsx
++++ b/src/components/connections/ConnectionDisconnectDialog.tsx
+@@ -2,12 +2,20 @@ import {
+   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+ } from '@/components/ui/alert-dialog';
++import { Button } from '@/components/ui/button';
++import { Loader2 } from 'lucide-react';
+ 
+ /**
+  * Confirmação do "Desconectar" (paridade V3 -> V2, t_a369905d): antes um clique
+  * derrubava a sessão do WhatsApp direto, sem perguntar. O diálogo mostra o nome
+  * da conexão e o número MASCARADO — a confirmação não precisa expor o telefone
+  * inteiro — e só chama `onConfirm` na ação. Cancelar/Esc fecham sem chamar nada.
++ *
++ * t_cce2f0f7: a ação era um `AlertDialogAction`, que fecha o diálogo no
++ * clique mesmo quando a sessão NÃO caiu — o operador via o diálogo sumir como
++ * se tivesse desconectado. Agora quem fecha é o chamador (só no sucesso) e o
++ * fracasso aparece aqui: `pending` bloqueia as duas saídas enquanto a chamada
++ * corre e `errorMessage` mostra o motivo em `role="alert"`.
+  */
+ function maskPhoneNumber(phone: string): string {
+   const digits = phone.replace(/\D/g, '');
+@@ -20,11 +28,15 @@ interface ConnectionDisconnectDialogProps {
+   onOpenChange: (open: boolean) => void;
+   connectionName: string;
+   phoneNumber: string;
+-  onConfirm: () => void;
++  /** Desconectar em voo: mantém o diálogo aberto com o spinner e trava tudo. */
++  pending?: boolean;
++  /** Mensagem de erro exibida quando a desconexão falha (role="alert"). */
++  errorMessage?: string;
++  onConfirm: () => void | Promise<void>;
+ }
+ 
+ export function ConnectionDisconnectDialog({
+-  open, onOpenChange, connectionName, phoneNumber, onConfirm,
++  open, onOpenChange, connectionName, phoneNumber, pending = false, errorMessage, onConfirm,
+ }: ConnectionDisconnectDialogProps) {
+   return (
+     <AlertDialog open={open} onOpenChange={onOpenChange}>
+@@ -37,10 +49,20 @@ export function ConnectionDisconnectDialog({
+             atender por este número é só ler um novo QR Code.
+           </AlertDialogDescription>
+         </AlertDialogHeader>
++        {errorMessage && (
++          <p role="alert" className="text-sm text-destructive">{errorMessage}</p>
++        )}
+         <AlertDialogFooter>
+-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+-          <AlertDialogAction onClick={onConfirm} className="bg-destructive hover:bg-destructive/90">
+-            Desconectar
++          <AlertDialogCancel disabled={pending}>Cancelar</AlertDialogCancel>
++          <AlertDialogAction
++            onClick={(e: { preventDefault(): void }) => { e.preventDefault(); void onConfirm(); }}
++            disabled={pending}
++            aria-busy={pending}
++            className="bg-destructive hover:bg-destructive/90"
++          >
++            {pending
++              ? <><Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />Desconectando…</>
++              : 'Desconectar'}
+           </AlertDialogAction>
+         </AlertDialogFooter>
+       </AlertDialogContent>
+diff --git a/src/components/connections/ConnectionsView.tsx b/src/components/connections/ConnectionsView.tsx
+index 28c819a368..4d2409c89d 100644
+--- a/src/components/connections/ConnectionsView.tsx
++++ b/src/components/connections/ConnectionsView.tsx
+@@ -16,7 +16,7 @@ import {
+ } from 'lucide-react';
+ import { cn } from '@/lib/utils';
+ import { supabase } from '@/integrations/supabase/client';
+-import { toast } from '@/hooks/ui/use-toast';
++import { toast } from 'sonner';
+ import { BusinessHoursDialog } from './BusinessHoursDialog';
+ import { ConnectionQueuesDialog } from './ConnectionQueuesDialog';
+ import { InstanceSettingsDialog } from './InstanceSettingsDialog';
+@@ -69,7 +69,7 @@ export function ConnectionsView() {
+   const handleSyncHistory = async (connection: { id: string; instance_id?: string | null }) => {
+     if (!connection.instance_id) return;
+     setSyncingHistory(connection.id);
+-    toast({ title: 'Sincronizando histórico...', description: 'Isso pode levar alguns minutos.' });
++    toast('Sincronizando histórico...', { description: 'Isso pode levar alguns minutos.' });
+     try {
+       const { data, error } = await supabase.functions.invoke('evolution-sync', {
+         body: { action: 'sync-all-messages', instanceName: connection.instance_id },
+@@ -80,15 +80,14 @@ export function ConnectionsView() {
+       // como se tivesse dado certo.
+       if (data?.notSupported || data?.success === false) {
+         setHistoryNotSupported(true);
+-        toast({
+-          title: 'Histórico não suportado',
++        toast.warning('Histórico não suportado', {
+           description: data?.message || 'O provedor atual (Evolution GO) não suporta sincronização de histórico. Requer Evolution API v2.',
+         });
+         return;
+       }
+-      toast({ title: 'Sincronização concluída!', description: `${data?.totalSynced || 0} mensagens sincronizadas de ${data?.totalContacts || 0} contatos.` });
++      toast.success('Sincronização concluída!', { description: `${data?.totalSynced || 0} mensagens sincronizadas de ${data?.totalContacts || 0} contatos.` });
+     } catch (e: unknown) {
+-      toast({ title: 'Erro na sincronização', description: e instanceof Error ? e.message : 'Erro desconhecido', variant: 'destructive' });
++      toast.error('Erro na sincronização', { description: e instanceof Error ? e.message : 'Erro desconhecido' });
+     } finally { setSyncingHistory(null); }
+   };
+ 
+@@ -99,9 +98,9 @@ export function ConnectionsView() {
+     try {
+       const { data, error } = await supabase.functions.invoke('connection-health-check', { method: 'POST', body: {} });
+       if (error) throw error;
+-      toast({ title: 'Health check concluído', description: `${data?.connections?.length || 0} conexão(ões) verificada(s).` });
++      toast.success('Health check concluído', { description: `${data?.connections?.length || 0} conexão(ões) verificada(s).` });
+     } catch (e: unknown) {
+-      toast({ title: 'Erro no health check', description: e instanceof Error ? e.message : 'Erro desconhecido', variant: 'destructive' });
++      toast.error('Erro no health check', { description: e instanceof Error ? e.message : 'Erro desconhecido' });
+     } finally { setCheckingHealth(null); }
+   };
+ 
+diff --git a/src/components/connections/InstanceSettingsDialog.tsx b/src/components/connections/InstanceSettingsDialog.tsx
+index 87308ccb50..2e7dd616f0 100644
+--- a/src/components/connections/InstanceSettingsDialog.tsx
++++ b/src/components/connections/InstanceSettingsDialog.tsx
+@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/button';
+ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+ import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
+ import { toast } from 'sonner';
+-import { Loader2, Settings, Shield, User, Tag } from 'lucide-react';
++import { AlertTriangle, Loader2, Settings, Shield, User } from 'lucide-react';
+ import { getLogger } from '@/lib/logger';
+-import { SettingsTabContent, PrivacyTabContent, LabelsTabContent } from './InstanceSettingsTabContent';
++import { SettingsTabContent, PrivacyTabContent } from './InstanceSettingsTabContent';
+ 
+ const log = getLogger('InstanceSettingsDialog');
+ 
+@@ -25,6 +25,15 @@ const SETTINGS_ITEMS = [
+   { key: 'syncFullHistory', label: 'Sincronizar histórico', desc: 'Baixa todo o histórico de mensagens' },
+ ] as const;
+ 
++/**
++ * Campos conhecidos da configuração da instância — a MESMA lista que a Edge
++ * devolve (`get-settings`). Campo que a Edge NÃO devolveu não é "desligado":
++ * aparece como "Indisponível nesta versão" e fica fora do payload de gravação.
++ */
++const SETTINGS_FIELDS = [
++  'rejectCall', 'msgCall', 'groupsIgnore', 'alwaysOnline', 'readMessages', 'readStatus', 'syncFullHistory',
++] as const;
++
+ const PRIVACY_ITEMS = [
+   { key: 'readreceipts', label: 'Confirmação de leitura' }, { key: 'profile', label: 'Foto de perfil' },
+   { key: 'status', label: 'Status/recado' }, { key: 'online', label: 'Online' },
+@@ -36,35 +45,83 @@ const PRIVACY_OPTIONS = [
+   { value: 'contact_blacklist', label: 'Contatos exceto...' }, { value: 'none', label: 'Ninguém' },
+ ];
+ 
++const ERRO_CONFIG = 'Não foi possível ler as configurações desta conexão.';
++const ERRO_PERFIL = 'Não foi possível ler o perfil desta conexão.';
++const URL_FOTO_MAX = 2048;
++
++/** Valida a URL da foto de perfil (http(s) e tamanho máximo). Devolve o problema em pt-BR, ou null. */
++function validarUrlFoto(valor: string): string | null {
++  const url = valor.trim();
++  if (!url) return 'Informe a URL da foto de perfil.';
++  if (url.length > URL_FOTO_MAX) return `A URL da foto não pode passar de ${URL_FOTO_MAX} caracteres.`;
++  let parsed: URL;
++  try { parsed = new URL(url); }
++  catch { return 'URL inválida: use um endereço http:// ou https://.'; }
++  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
++    return 'A URL da foto precisa começar com http:// ou https://.';
++  }
++  return null;
++}
++
+ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, connectionName }: InstanceSettingsDialogProps) {
+-  const { getSettings, setSettings, fetchProfile, updateProfileName, updateProfileStatus, updateProfilePicture, removeProfilePicture, updatePrivacySettings, findLabels, isLoading } = useEvolutionApi();
++  const { getSettings, setSettings, fetchProfile, updateProfileName, updateProfileStatus, updateProfilePicture, removeProfilePicture, updatePrivacySettings, isLoading } = useEvolutionApi();
+ 
+   const [settingsData, setSettingsData] = useState<Record<string, boolean | string>>({ rejectCall: false, msgCall: '', groupsIgnore: false, alwaysOnline: false, readMessages: false, readStatus: false, syncFullHistory: false });
++  const [camposIndisponiveis, setCamposIndisponiveis] = useState<readonly string[]>([]);
++  const [erroConfig, setErroConfig] = useState('');
++  const [carregandoConfig, setCarregandoConfig] = useState(false);
+   const [profile, setProfile] = useState({ name: '', status: '', pictureUrl: '' });
++  const [erroPerfil, setErroPerfil] = useState('');
++  const [carregandoPerfil, setCarregandoPerfil] = useState(false);
+   // R2-API-040: o rascunho guarda SÓ os campos que o operador escolheu. Nada de
+   // valor local servindo de "configuração atual" — campo intocado fica fora do
+   // payload e o provedor mantém o que já estava lá (merge no backend).
+   const [privacy, setPrivacy] = useState<Record<string, string>>({});
+-  const [labels, setLabels] = useState<{ id: string; name: string; color: string }[]>([]);
+-  const [loadingTab, setLoadingTab] = useState('');
+ 
+   const loadSettings = useCallback(async () => {
+-    setLoadingTab('settings');
+-    try { const data = await getSettings(instanceName); if (data) setSettingsData({ rejectCall: data.rejectCall ?? false, msgCall: data.msgCall ?? '', groupsIgnore: data.groupsIgnore ?? false, alwaysOnline: data.alwaysOnline ?? false, readMessages: data.readMessages ?? false, readStatus: data.readStatus ?? false, syncFullHistory: data.syncFullHistory ?? false }); }
+-    catch (err) { log.error('Error loading settings:', err); }
+-    setLoadingTab('');
++    setErroConfig('');
++    setCarregandoConfig(true);
++    try {
++      const data = await getSettings(instanceName);
++      const recebido: Record<string, unknown> = (data && typeof data === 'object' && !Array.isArray(data)) ? data as Record<string, unknown> : {};
++      // Leitura que falha NUNCA vira interruptor desligado: o que a Edge não
++      // devolveu fica marcado como indisponível, e o erro tem "Tentar de novo".
++      setCamposIndisponiveis(SETTINGS_FIELDS.filter((campo) => !(campo in recebido)));
++      setSettingsData({
++        rejectCall: recebido.rejectCall === true,
++        msgCall: typeof recebido.msgCall === 'string' ? recebido.msgCall : '',
++        groupsIgnore: recebido.groupsIgnore === true,
++        alwaysOnline: recebido.alwaysOnline === true,
++        readMessages: recebido.readMessages === true,
++        readStatus: recebido.readStatus === true,
++        syncFullHistory: recebido.syncFullHistory === true,
++      });
++    } catch (err) {
++      log.error('Error loading settings:', err);
++      setErroConfig(ERRO_CONFIG);
++      setCamposIndisponiveis([]);
++    }
++    setCarregandoConfig(false);
+   }, [getSettings, instanceName]);
+ 
+   const loadProfile = useCallback(async () => {
+-    try { const data = await fetchProfile(instanceName); if (data) setProfile({ name: data.name ?? '', status: data.status ?? '', pictureUrl: data.profilePictureUrl ?? '' }); }
+-    catch (err) { log.error('Error loading profile:', err); }
++    setErroPerfil('');
++    setCarregandoPerfil(true);
++    try {
++      const data = await fetchProfile(instanceName);
++      setProfile({ name: data?.name ?? '', status: data?.status ?? '', pictureUrl: data?.profilePictureUrl ?? '' });
++    } catch (err) {
++      log.error('Error loading profile:', err);
++      setErroPerfil(ERRO_PERFIL);
++    }
++    setCarregandoPerfil(false);
+   }, [fetchProfile, instanceName]);
+ 
+   useEffect(() => {
+     if (open && instanceName) {
+       // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-open padrão, sem estado derivado de props para sincronizar.
+-      loadSettings();
+-      loadProfile();
++      void loadSettings();
++      void loadProfile();
+     }
+   }, [open, instanceName, loadSettings, loadProfile]);
+ 
+@@ -84,47 +141,90 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
+     });
+   };
+ 
+-  const loadLabels = async () => {
+-    setLoadingTab('labels');
+-    try { const data = await findLabels(instanceName); if (Array.isArray(data)) setLabels(data); }
+-    catch (err) { log.error('Error loading labels:', err); }
+-    setLoadingTab('');
++  /** Grava só os campos que a Edge devolveu: valor que a tela não leu não é reescrito. */
++  const salvarConfiguracoes = async () => {
++    const dados = { ...settingsData };
++    for (const campo of camposIndisponiveis) delete dados[campo];
++    try { await setSettings({ instanceName, ...dados }); toast.success('Configurações salvas!'); }
++    catch { toast.error('Erro ao salvar'); }
++  };
++
++  const salvarPerfil = async () => {
++    try {
++      if (profile.name) await updateProfileName(instanceName, profile.name);
++      // O recado vai mesmo vazio: é assim que o operador APAGA o que estava lá.
++      await updateProfileStatus(instanceName, profile.status);
++      toast.success('Perfil atualizado!');
++    } catch { toast.error('Erro ao atualizar perfil'); }
+   };
+ 
++  const aplicarFoto = async () => {
++    const problema = validarUrlFoto(profile.pictureUrl);
++    if (problema) { toast.error(problema); return; }
++    try { await updateProfilePicture(instanceName, profile.pictureUrl.trim()); toast.success('Foto atualizada!'); }
++    catch { toast.error('Erro ao atualizar foto'); }
++  };
++
++  const removerFoto = async () => {
++    try { await removeProfilePicture(instanceName); setProfile(p => ({ ...p, pictureUrl: '' })); toast.success('Foto removida'); }
++    catch { toast.error('Erro ao remover foto'); }
++  };
++
++  const erroLeitura = (mensagem: string, tentarDeNovo: () => void) => (
++    <div role="alert" className="flex flex-col gap-3 mt-4 p-3 rounded-lg border border-destructive/40 bg-destructive/5">
++      <p className="flex items-center gap-2 text-sm">
++        <AlertTriangle className="w-4 h-4 text-destructive shrink-0" aria-hidden="true" />{mensagem}
++      </p>
++      <Button variant="outline" size="sm" className="self-start" onClick={tentarDeNovo}>Tentar de novo</Button>
++    </div>
++  );
++
++  const carregando = (rotulo: string) => (
++    <div role="status" className="flex justify-center py-8">
++      <Loader2 className="w-6 h-6 motion-safe:animate-spin text-primary" aria-hidden="true" />
++      <span className="sr-only">{rotulo}</span>
++    </div>
++  );
++
+   return (
+     <Dialog open={open} onOpenChange={onOpenChange}>
+       <DialogContent aria-describedby={undefined} className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+         <DialogHeader>
+           <DialogTitle className="flex items-center gap-2"><Settings className="w-5 h-5 text-primary" />Configurações — {connectionName}</DialogTitle>
+-          <DialogDescription>Gerencie configurações, perfil, privacidade e etiquetas da instância</DialogDescription>
++          <DialogDescription>Gerencie configurações, perfil e privacidade da instância</DialogDescription>
+         </DialogHeader>
+-        <Tabs defaultValue="settings" onValueChange={(v) => { if (v === 'labels') void loadLabels(); }}>
+-          <TabsList className="grid grid-cols-4 w-full">
+-            <TabsTrigger value="settings"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>
+-            <TabsTrigger value="profile"><User className="w-4 h-4 mr-1" /> Perfil</TabsTrigger>
+-            <TabsTrigger value="privacy"><Shield className="w-4 h-4 mr-1" /> Privacidade</TabsTrigger>
+-            <TabsTrigger value="labels"><Tag className="w-4 h-4 mr-1" /> Etiquetas</TabsTrigger>
++        <Tabs defaultValue="settings">
++          <TabsList className="flex w-full justify-start overflow-x-auto">
++            <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>
++            <TabsTrigger value="profile" className="shrink-0"><User className="w-4 h-4 mr-1" /> Perfil</TabsTrigger>
++            <TabsTrigger value="privacy" className="shrink-0"><Shield className="w-4 h-4 mr-1" /> Privacidade</TabsTrigger>
+           </TabsList>
+ 
+           <TabsContent value="settings">
+-            <SettingsTabContent settingsData={settingsData} settingsItems={SETTINGS_ITEMS} onChange={(k, v) => setSettingsData(p => ({ ...p, [k]: v }))}
+-              onSave={async () => { try { await setSettings({ instanceName, ...settingsData }); toast.success('Configurações salvas!'); } catch { toast.error('Erro ao salvar'); } }} isLoading={isLoading} />
++            {carregandoConfig ? carregando('Carregando configurações da instância')
++              : erroConfig ? erroLeitura(erroConfig, () => { void loadSettings(); })
++              : <SettingsTabContent settingsData={settingsData} settingsItems={SETTINGS_ITEMS} camposIndisponiveis={camposIndisponiveis}
++                onChange={(k, v) => setSettingsData(p => ({ ...p, [k]: v }))} onSave={() => { void salvarConfiguracoes(); }} isLoading={isLoading} />}
+           </TabsContent>
+ 
+           <TabsContent value="profile" className="space-y-4 mt-4">
+-            {profile.pictureUrl && <div className="flex justify-center"><img src={profile.pictureUrl} alt="Profile" className="w-24 h-24 rounded-full object-cover border-2 border-primary/30" /></div>}
+-            <div><Label>Nome</Label><Input value={profile.name} onChange={(e) => setProfile(p => ({ ...p, name: e.target.value }))} placeholder="Nome do perfil" /></div>
+-            <div><Label>Recado (Status)</Label><Input value={profile.status} onChange={(e) => setProfile(p => ({ ...p, status: e.target.value }))} placeholder="Seu recado aqui..." /></div>
+-            <div><Label>Nova foto de perfil (URL)</Label>
+-              <div className="flex gap-2">
+-                <Input value={profile.pictureUrl} onChange={(e) => setProfile(p => ({ ...p, pictureUrl: e.target.value }))} placeholder="https://exemplo.com/foto.jpg" />
+-                <Button variant="outline" size="sm" onClick={async () => { try { if (profile.pictureUrl) { await updateProfilePicture(instanceName, profile.pictureUrl); toast.success('Foto atualizada!'); } } catch { toast.error('Erro ao atualizar foto'); } }}>Aplicar</Button>
+-                <Button variant="destructive" size="sm" onClick={async () => { try { await removeProfilePicture(instanceName); setProfile(p => ({ ...p, pictureUrl: '' })); toast.success('Foto removida'); } catch { toast.error('Erro ao remover foto'); } }}>Remover</Button>
+-              </div>
+-            </div>
+-            <Button onClick={async () => { try { if (profile.name) await updateProfileName(instanceName, profile.name); if (profile.status) await updateProfileStatus(instanceName, profile.status); toast.success('Perfil atualizado!'); } catch { toast.error('Erro ao atualizar perfil'); } }} disabled={isLoading} className="w-full">
+-              {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}Salvar Perfil
+-            </Button>
++            {carregandoPerfil ? carregando('Carregando perfil da instância')
++              : erroPerfil ? erroLeitura(erroPerfil, () => { void loadProfile(); })
++              : <>
++                {profile.pictureUrl && <div className="flex justify-center"><img src={profile.pictureUrl} alt="Profile" className="w-24 h-24 rounded-full object-cover border-2 border-primary/30" /></div>}
++                <div><Label>Nome</Label><Input value={profile.name} onChange={(e) => setProfile(p => ({ ...p, name: e.target.value }))} placeholder="Nome do perfil" /></div>
++                <div><Label>Recado (Status)</Label><Input value={profile.status} onChange={(e) => setProfile(p => ({ ...p, status: e.target.value }))} placeholder="Seu recado aqui..." /></div>
++                <div><Label>Nova foto de perfil (URL)</Label>
++                  <div className="flex gap-2">
++                    <Input value={profile.pictureUrl} onChange={(e) => setProfile(p => ({ ...p, pictureUrl: e.target.value }))} placeholder="https://exemplo.com/foto.jpg" />
++                    <Button variant="outline" size="sm" onClick={() => { void aplicarFoto(); }}>Aplicar</Button>
++                    <Button variant="destructive" size="sm" onClick={() => { void removerFoto(); }}>Remover</Button>
++                  </div>
++                </div>
++                <Button onClick={() => { void salvarPerfil(); }} disabled={isLoading} className="w-full">
++                  {isLoading && <Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />}Salvar Perfil
++                </Button>
++              </>}
+           </TabsContent>
+ 
+           <TabsContent value="privacy">
+@@ -135,8 +235,6 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
+                 try { await updatePrivacySettings({ instanceName, ...privacy }); setPrivacy({}); toast.success('Privacidade atualizada!'); } catch { toast.error('Erro ao atualizar'); }
+               }} isLoading={isLoading} />
+           </TabsContent>
+-
+-          <TabsContent value="labels"><LabelsTabContent labels={labels} loading={loadingTab === 'labels'} /></TabsContent>
+         </Tabs>
+       </DialogContent>
+     </Dialog>
+diff --git a/src/components/connections/InstanceSettingsTabContent.tsx b/src/components/connections/InstanceSettingsTabContent.tsx
+index c4b52dfd49..84c30f7c27 100644
+--- a/src/components/connections/InstanceSettingsTabContent.tsx
++++ b/src/components/connections/InstanceSettingsTabContent.tsx
+@@ -16,28 +16,35 @@ interface SettingsItem {
+ interface SettingsTabProps {
+   settingsData: Record<string, boolean | string>;
+   settingsItems: readonly SettingsItem[];
++  /** Campos que a Edge não devolveu: aparecem como indisponíveis, nunca "desligados". */
++  camposIndisponiveis?: readonly string[];
+   onChange: (key: string, value: boolean | string) => void;
+   onSave: () => void;
+   isLoading: boolean;
+ }
+ 
+-export function SettingsTabContent({ settingsData, settingsItems, onChange, onSave, isLoading }: SettingsTabProps) {
++export function SettingsTabContent({ settingsData, settingsItems, camposIndisponiveis = [], onChange, onSave, isLoading }: SettingsTabProps) {
+   return (
+     <div className="space-y-4 mt-4">
+-      {settingsItems.map(({ key, label, desc }) => (
+-        <div key={key} className="flex items-center justify-between p-3 rounded-lg border border-border/20 hover:bg-muted/10 transition-colors">
+-          <div><Label className="text-sm font-medium">{label}</Label><p className="text-xs text-muted-foreground">{desc}</p></div>
+-          <Switch checked={settingsData[key] as boolean} onCheckedChange={(checked) => onChange(key, checked)} aria-label={label} />
+-        </div>
+-      ))}
+-      {settingsData.rejectCall && (
++      {settingsItems.map(({ key, label, desc }) => {
++        const indisponivel = camposIndisponiveis.includes(key);
++        return (
++          <div key={key} className="flex items-center justify-between p-3 rounded-lg border border-border/20 hover:bg-muted/10 transition-colors">
++            <div><Label className="text-sm font-medium">{label}</Label><p className="text-xs text-muted-foreground">{desc}</p></div>
++            {indisponivel
++              ? <span className="text-xs text-muted-foreground">Indisponível nesta versão</span>
++              : <Switch checked={settingsData[key] as boolean} onCheckedChange={(checked) => onChange(key, checked)} aria-label={label} />}
++          </div>
++        );
++      })}
++      {settingsData.rejectCall === true && !camposIndisponiveis.includes('msgCall') && (
+         <div className="p-3 rounded-lg border border-border/20">
+           <Label>Mensagem ao rejeitar</Label>
+           <Input value={settingsData.msgCall as string} onChange={(e) => onChange('msgCall', e.target.value)} placeholder="Não posso atender. Envie mensagem." className="mt-1" />
+         </div>
+       )}
+       <Button onClick={onSave} disabled={isLoading} className="w-full">
+-        {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}Salvar Configurações
++        {isLoading && <Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />}Salvar Configurações
+       </Button>
+     </div>
+   );
+@@ -78,31 +85,8 @@ export function PrivacyTabContent({ privacy, privacyItems, privacyOptions, onCha
+         );
+       })}
+       <Button onClick={onSave} disabled={isLoading || semAlteracoes} className="w-full">
+-        {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}Salvar Privacidade
++        {isLoading && <Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />}Salvar Privacidade
+       </Button>
+     </div>
+   );
+ }
+-
+-// ─── Labels Tab ──────────────────────────────────────────
+-
+-interface LabelsTabProps {
+-  labels: { id: string; name: string; color: string }[];
+-  loading: boolean;
+-}
+-
+-export function LabelsTabContent({ labels, loading }: LabelsTabProps) {
+-  if (loading) return <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin text-primary" /></div>;
+-  if (labels.length === 0) return <div className="text-center py-8 text-muted-foreground text-sm">Nenhuma etiqueta encontrada. Etiquetas são criadas no WhatsApp Business.</div>;
+-  return (
+-    <div className="space-y-2 mt-4">
+-      {labels.map((label) => (
+-        <div key={label.id} className="flex items-center gap-3 p-3 rounded-lg border border-border/20">
+-          <div className="w-4 h-4 rounded-full" style={{ backgroundColor: label.color }} />
+-          <span className="text-sm font-medium flex-1">{label.name}</span>
+-          <span className="text-xs text-muted-foreground">ID: {label.id}</span>
+-        </div>
+-      ))}
+-    </div>
+-  );
+-}
+diff --git a/src/components/connections/NumberReputationMonitor.tsx b/src/components/connections/NumberReputationMonitor.tsx
+index 67253059ed..8c305a0348 100644
+--- a/src/components/connections/NumberReputationMonitor.tsx
++++ b/src/components/connections/NumberReputationMonitor.tsx
+@@ -4,9 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+ import { Button } from '@/components/ui/button';
+ import { Badge } from '@/components/ui/badge';
+ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+-import { Shield, TrendingUp, TrendingDown, AlertTriangle, Flame, Thermometer, BarChart3, Info } from 'lucide-react';
++import { Shield, TrendingUp, TrendingDown, AlertTriangle, Flame, Thermometer, BarChart3, Info, AlertCircle } from 'lucide-react';
+ import { toast } from 'sonner';
+ import { motion } from 'framer-motion';
++import { useUserRole } from '@/hooks/system/useUserRole';
+ 
+ interface ReputationData {
+   id: string;
+@@ -29,23 +30,37 @@ interface ConnectionInfo {
+ export function NumberReputationMonitor() {
+   const [reputations, setReputations] = useState<(ReputationData & { connection?: ConnectionInfo })[]>([]);
+   const [loading, setLoading] = useState(true);
++  const [loadError, setLoadError] = useState(false);
++
++  // A policy de UPDATE de number_reputation é só de admin/supervisor
++  // (migration 20260409190343, "Admins can update reputation"). Sem a guarda,
++  // o atendente clicava e a RLS devolvia 0 linhas sem erro.
++  const { isAdmin, isSupervisor } = useUserRole();
++  const canStartWarmup = isAdmin || isSupervisor;
+ 
+   const loadData = useCallback(async () => {
+     setLoading(true);
+-    const { data: reps } = await supabase
++    const { data: reps, error: repsError } = await supabase
+       .from('number_reputation')
+       .select('*');
+ 
+-    const { data: connections } = await supabase
++    const { data: connections, error: connectionsError } = await supabase
+       .from('whatsapp_connections')
+       .select('id, instance_id, phone_number');
+ 
+-    if (reps && connections) {
+-      setReputations(reps.map(r => ({
+-        ...r,
+-        connection: connections.find(c => c.id === r.whatsapp_connection_id) as ConnectionInfo | undefined,
+-      })));
++    // Falha de leitura não é "sem dados": o aviso de erro é outro.
++    if (repsError || connectionsError) {
++      setLoadError(true);
++      setReputations([]);
++      setLoading(false);
++      return;
+     }
++
++    setLoadError(false);
++    setReputations((reps ?? []).map(r => ({
++      ...r,
++      connection: (connections ?? []).find(c => c.id === r.whatsapp_connection_id) as ConnectionInfo | undefined,
++    })));
+     setLoading(false);
+   }, []);
+ 
+@@ -55,13 +70,15 @@ export function NumberReputationMonitor() {
+   }, [loadData]);
+ 
+   const startWarmup = async (id: string) => {
+-    const { error } = await supabase.from('number_reputation').update({
++    // .select() para saber quantas linhas a RLS deixou gravar: 0 linhas sem
++    // erro é o caso do atendente e não pode virar "Aquecimento iniciado".
++    const { data, error } = await supabase.from('number_reputation').update({
+       warmup_status: 'active',
+       warmup_day: 1,
+       daily_limit: 20,
+-    }).eq('id', id);
++    }).eq('id', id).select('id');
+ 
+-    if (error) {
++    if (error || !data || data.length === 0) {
+       toast.error('Não foi possível iniciar o aquecimento');
+       return;
+     }
+@@ -89,6 +106,12 @@ export function NumberReputationMonitor() {
+     paused: 'Pausado',
+   };
+ 
++  // Sem nenhuma linha gravada (e sem gravador no sistema, nenhuma migration faz
++  // INSERT em number_reputation) o cartão fica vazio para sempre — melhor não
++  // existir na tela. O componente não é apagado: volta a aparecer quando houver
++  // dado, e erro de leitura tem aviso próprio.
++  if (!loading && !loadError && reputations.length === 0) return null;
++
+   return (
+     <div className="space-y-4">
+       <div className="flex items-center justify-between">
+@@ -116,11 +139,11 @@ export function NumberReputationMonitor() {
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+           {[1,2,3].map(i => <div key={i} className="h-40 bg-muted/20 rounded-xl animate-pulse" />)}
+         </div>
+-      ) : reputations.length === 0 ? (
++      ) : loadError ? (
+         <Card>
+-          <CardContent className="p-8 text-center text-muted-foreground">
+-            <Shield className="w-8 h-8 mx-auto mb-2 text-muted-foreground/30" />
+-            <p>Nenhum dado de reputação registrado.</p>
++          <CardContent className="p-8 text-center">
++            <AlertCircle className="w-8 h-8 mx-auto mb-2 text-destructive" />
++            <p className="text-sm text-destructive">Não foi possível carregar a reputação dos números.</p>
+           </CardContent>
+         </Card>
+       ) : (
+@@ -162,7 +185,7 @@ export function NumberReputationMonitor() {
+                         {rep.warmup_day ? ` (Dia ${rep.warmup_day})` : ''}
+                       </Badge>
+                     </div>
+-                    {rep.warmup_status === 'none' && (
++                    {rep.warmup_status === 'none' && canStartWarmup && (
+                       <Button variant="outline" size="sm" className="h-6 text-3xs" onClick={() => startWarmup(rep.id)}>
+                         <Flame className="w-3 h-3 mr-1" />
+                         Aquecer
+diff --git a/src/components/connections/__tests__/BusinessHoursDialog.aria-labels.test.tsx b/src/components/connections/__tests__/BusinessHoursDialog.aria-labels.test.tsx
+index 68950081d9..922f6447d3 100644
+--- a/src/components/connections/__tests__/BusinessHoursDialog.aria-labels.test.tsx
++++ b/src/components/connections/__tests__/BusinessHoursDialog.aria-labels.test.tsx
+@@ -15,7 +15,7 @@ const state = vi.hoisted(() => ({
+ }));
+ 
+ vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
+-vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn() }));
++vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), warning: vi.fn() }) }));
+ vi.mock('framer-motion', () => ({
+   motion: { div: ({ children }: { children?: import('react').ReactNode }) => <div>{children}</div> },
+ }));
+diff --git a/src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx b/src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx
+index bd23167cbc..c4224a2730 100644
+--- a/src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx
++++ b/src/components/connections/__tests__/ConnectionsView.sync-historico.test.tsx
+@@ -11,6 +11,9 @@ import React from 'react';
+  */
+ const h = vi.hoisted(() => ({
+   toast: vi.fn(),
++  success: vi.fn(),
++  error: vi.fn(),
++  warning: vi.fn(),
+   invoke: vi.fn(),
+   connections: [] as Array<Record<string, unknown>>,
+ }));
+@@ -27,7 +30,10 @@ vi.mock('@/integrations/supabase/client', () => ({
+     functions: { invoke: h.invoke },
+   },
+ }));
+-vi.mock('@/hooks/ui/use-toast', () => ({ toast: h.toast }));
++// Padrão do app: sonner (a view não usa mais @/hooks/ui/use-toast).
++vi.mock('sonner', () => ({
++  toast: Object.assign(h.toast, { success: h.success, error: h.error, warning: h.warning }),
++}));
+ 
+ vi.mock('@/hooks/inbox/useConnectionsManager', () => ({
+   useConnectionsManager: () => ({
+@@ -99,6 +105,9 @@ const conexao = {
+ beforeEach(() => {
+   cleanup();
+   h.toast.mockClear();
++  h.success.mockClear();
++  h.error.mockClear();
++  h.warning.mockClear();
+   h.invoke.mockReset();
+   h.connections = [{ ...conexao }];
+ });
+@@ -116,10 +125,11 @@ describe('ConnectionsView — histórico não suportado (Evolution GO)', () => {
+     await waitFor(() => expect(h.invoke).toHaveBeenCalledWith('evolution-sync', expect.objectContaining({
+       body: expect.objectContaining({ action: 'sync-all-messages', instanceName: 'inst-1' }),
+     })));
+-    await waitFor(() => expect(h.toast).toHaveBeenCalledWith(
+-      expect.objectContaining({ title: 'Histórico não suportado', description: 'Histórico não é suportado na GO.' }),
++    await waitFor(() => expect(h.warning).toHaveBeenCalledWith(
++      'Histórico não suportado',
++      { description: 'Histórico não é suportado na GO.' },
+     ));
+-    expect(h.toast).not.toHaveBeenCalledWith(expect.objectContaining({ title: 'Sincronização concluída!' }));
++    expect(h.success).not.toHaveBeenCalled();
+     // a ação some depois do aviso
+     await waitFor(() => expect(screen.queryByText('Sincronizar Histórico')).toBeNull());
+   });
+@@ -130,9 +140,11 @@ describe('ConnectionsView — histórico não suportado (Evolution GO)', () => {
+ 
+     fireEvent.click(await screen.findByText('Sincronizar Histórico'));
+ 
+-    await waitFor(() => expect(h.toast).toHaveBeenCalledWith(
+-      expect.objectContaining({ title: 'Sincronização concluída!', description: '12 mensagens sincronizadas de 3 contatos.' }),
++    await waitFor(() => expect(h.success).toHaveBeenCalledWith(
++      'Sincronização concluída!',
++      { description: '12 mensagens sincronizadas de 3 contatos.' },
+     ));
++    expect(h.toast).toHaveBeenCalledWith('Sincronizando histórico...', { description: 'Isso pode levar alguns minutos.' });
+     expect(screen.getByText('Sincronizar Histórico')).toBeTruthy();
+   });
+ });
+@@ -145,6 +157,9 @@ describe('ConnectionsView — health check por conexão', () => {
+     fireEvent.click(await screen.findByText('Checar agora'));
+ 
+     await waitFor(() => expect(h.invoke).toHaveBeenCalledWith('connection-health-check', expect.objectContaining({ method: 'POST' })));
+-    await waitFor(() => expect(h.toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Health check concluído' })));
++    await waitFor(() => expect(h.success).toHaveBeenCalledWith(
++      'Health check concluído',
++      { description: '2 conexão(ões) verificada(s).' },
++    ));
+   });
+ });
+diff --git a/src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx b/src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx
+index edb63cebab..0d67c2303b 100644
+--- a/src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx
++++ b/src/components/connections/__tests__/ConnectionsView.trava-multiconexao.test.tsx
+@@ -48,6 +48,8 @@ vi.mock('@/hooks/inbox/useConnectionsManager', () => ({
+     newConnection: { name: '', phone_number: '' },
+     setNewConnection: vi.fn(),
+     isCreating: false,
++    addConnectionError: null,
++    clearAddConnectionError: vi.fn(),
+     syncingHistory: null,
+     setSyncingHistory: vi.fn(),
+     evolutionLoading: false,
+diff --git a/src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx b/src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx
+index 0d89f1ec33..9bbac4b627 100644
+--- a/src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx
++++ b/src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx
+@@ -102,15 +102,23 @@ describe('InstanceSettingsDialog — aba Config', () => {
+   });
+ 
+   it('salvar envia o estado completo da aba com o nome da instância', async () => {
+-    h.getSettings.mockResolvedValue({ rejectCall: false, msgCall: '', alwaysOnline: false });
++    h.getSettings.mockResolvedValue({
++      rejectCall: false,
++      msgCall: '',
++      groupsIgnore: false,
++      alwaysOnline: false,
++      readMessages: false,
++      readStatus: false,
++      syncFullHistory: false,
++    });
+ 
+     render(abrir());
+     await waitFor(() => expect(h.getSettings).toHaveBeenCalledWith('conexao-1'));
+ 
+-    fireEvent.click(screen.getByLabelText('Sempre online'));
++    fireEvent.click(await screen.findByLabelText('Sempre online'));
+     expect(screen.getByLabelText('Sempre online').getAttribute('aria-checked')).toBe('true');
+ 
+-    fireEvent.click(salvarConfig());
++    fireEvent.click(await screen.findByRole('button', { name: /Salvar Configurações/ }));
+ 
+     await waitFor(() => expect(h.setSettings).toHaveBeenCalledTimes(1));
+     expect(h.setSettings).toHaveBeenCalledWith({
+@@ -133,11 +141,56 @@ describe('InstanceSettingsDialog — aba Config', () => {
+     render(abrir());
+     await waitFor(() => expect(h.getSettings).toHaveBeenCalledWith('conexao-1'));
+ 
+-    fireEvent.click(salvarConfig());
++    fireEvent.click(await screen.findByRole('button', { name: /Salvar Configurações/ }));
+ 
+     await waitFor(() => expect(h.toast.error).toHaveBeenCalledWith('Erro ao salvar'));
+     expect(h.toast.success).not.toHaveBeenCalledWith('Configurações salvas!');
+   });
++
++  it('leitura que falha mostra erro com "Tentar de novo", nunca interruptores desligados', async () => {
++    h.getSettings.mockRejectedValue(new Error('provedor fora do ar'));
++
++    render(abrir());
++
++    expect(await screen.findByText('Não foi possível ler as configurações desta conexão.')).toBeTruthy();
++    // O defeito antigo: falha de leitura aparecia como tudo desligado.
++    expect(screen.queryByLabelText('Rejeitar chamadas')).toBeNull();
++    expect(screen.queryByLabelText('Ignorar grupos')).toBeNull();
++
++    h.getSettings.mockResolvedValue({
++      rejectCall: true,
++      msgCall: 'Não posso atender agora',
++      groupsIgnore: false,
++      alwaysOnline: false,
++      readMessages: false,
++      readStatus: false,
++      syncFullHistory: false,
++    });
++    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
++
++    await waitFor(() =>
++      expect(screen.getByLabelText('Rejeitar chamadas').getAttribute('aria-checked')).toBe('true'),
++    );
++    expect(screen.queryByText('Não foi possível ler as configurações desta conexão.')).toBeNull();
++  });
++
++  it('campo que a Edge não devolveu aparece como "Indisponível nesta versão" e fica fora do payload', async () => {
++    h.getSettings.mockResolvedValue({ rejectCall: true });
++
++    render(abrir());
++
++    expect(await screen.findByLabelText('Rejeitar chamadas')).toBeTruthy();
++    // Os 5 interruptores sem campo na resposta não podem fingir "desligado";
++    // a mensagem de rejeição também ficou fora (campo msgCall ausente).
++    expect(screen.getAllByText('Indisponível nesta versão').length).toBe(5);
++    expect(screen.queryByLabelText('Ignorar grupos')).toBeNull();
++    expect(screen.queryByPlaceholderText('Não posso atender. Envie mensagem.')).toBeNull();
++
++    fireEvent.click(salvarConfig());
++
++    await waitFor(() => expect(h.setSettings).toHaveBeenCalledTimes(1));
++    expect(h.setSettings).toHaveBeenCalledWith({ instanceName: 'conexao-1', rejectCall: true });
++  });
+ });
+ 
+ describe('InstanceSettingsDialog — aba Perfil', () => {
+@@ -172,7 +225,7 @@ describe('InstanceSettingsDialog — aba Perfil', () => {
+     expect(h.toast.success).toHaveBeenCalledWith('Perfil atualizado!');
+   });
+ 
+-  it('campo em branco não é enviado (não apaga o que já está na conta)', async () => {
++  it('nome em branco não é enviado (não apaga o nome da conta)', async () => {
+     h.fetchProfile.mockResolvedValue({ name: 'Antigo', status: 'Recado atual' });
+ 
+     render(abrir());
+@@ -185,6 +238,33 @@ describe('InstanceSettingsDialog — aba Perfil', () => {
+     expect(h.updateProfileName).not.toHaveBeenCalled();
+   });
+ 
++  it('recado apagado é enviado vazio (dá para limpar o que estava na conta)', async () => {
++    h.fetchProfile.mockResolvedValue({ name: 'Loja', status: 'Recado atual' });
++
++    render(abrir());
++    await waitFor(() => expect(statusInput().value).toBe('Recado atual'));
++
++    fireEvent.change(statusInput(), { target: { value: '' } });
++    fireEvent.click(salvarPerfil());
++
++    await waitFor(() => expect(h.updateProfileStatus).toHaveBeenCalledWith('conexao-1', ''));
++    expect(h.toast.success).toHaveBeenCalledWith('Perfil atualizado!');
++  });
++
++  it('URL de foto fora do http(s) é recusada e não chega ao provedor', async () => {
++    h.fetchProfile.mockResolvedValue({ name: 'Loja', status: '', profilePictureUrl: '' });
++
++    render(abrir());
++    await waitFor(() => expect(nomeInput().value).toBe('Loja'));
++
++    fireEvent.change(fotoInput(), { target: { value: 'javascript:alert(1)' } });
++    fireEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
++
++    await waitFor(() => expect(h.toast.error).toHaveBeenCalledWith('A URL da foto precisa começar com http:// ou https://.'));
++    expect(h.updateProfilePicture).not.toHaveBeenCalled();
++    expect(h.toast.success).not.toHaveBeenCalledWith('Foto atualizada!');
++  });
++
+   it('Aplicar grava a foto; Remover apaga a foto e limpa o campo', async () => {
+     h.fetchProfile.mockResolvedValue({ name: 'Loja', status: '', profilePictureUrl: 'https://exemplo.com/a.png' });
+ 
+@@ -203,8 +283,24 @@ describe('InstanceSettingsDialog — aba Perfil', () => {
+     expect(fotoInput().value).toBe('');
+     expect(h.toast.success).toHaveBeenCalledWith('Foto removida');
+   });
++});
+ 
+-  it.todo('PL-03 (iris): a aba Etiquetas mostra erro honesto quando findLabels falha');
++describe('InstanceSettingsDialog — abas da instância', () => {
++  it('não expõe mais a aba Etiquetas e mantém só Config, Perfil e Privacidade', async () => {
++    h.getSettings.mockResolvedValue({
++      rejectCall: false, msgCall: '', groupsIgnore: false, alwaysOnline: false,
++      readMessages: false, readStatus: false, syncFullHistory: false,
++    });
++
++    render(abrir());
++    await waitFor(() => expect(h.getSettings).toHaveBeenCalledWith('conexao-1'));
++
++    expect(screen.queryByText('Etiquetas')).toBeNull();
++    expect(screen.queryByText('Nenhuma etiqueta encontrada. Etiquetas são criadas no WhatsApp Business.')).toBeNull();
++    expect(screen.getByText('Config')).toBeTruthy();
++    expect(screen.getByText('Perfil')).toBeTruthy();
++    expect(screen.getByText('Privacidade')).toBeTruthy();
++  });
+ });
+ 
+ describe('InstanceSettingsDialog — fora da minha área (registrado no cartão)', () => {
+diff --git a/src/components/connections/__tests__/InstanceSettingsTabContent.aria-labels.test.tsx b/src/components/connections/__tests__/InstanceSettingsTabContent.aria-labels.test.tsx
+index 928aa3dbca..05f328d2e6 100644
+--- a/src/components/connections/__tests__/InstanceSettingsTabContent.aria-labels.test.tsx
++++ b/src/components/connections/__tests__/InstanceSettingsTabContent.aria-labels.test.tsx
+@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest';
+ import { axe } from 'vitest-axe';
+ 
+ vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
+-vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn() }));
+ 
+ import { SettingsTabContent } from '../InstanceSettingsTabContent';
+ 
+diff --git a/src/components/connections/__tests__/NumberReputationMonitor.test.tsx b/src/components/connections/__tests__/NumberReputationMonitor.test.tsx
+index cde2c390c4..e3bd1e9c7f 100644
+--- a/src/components/connections/__tests__/NumberReputationMonitor.test.tsx
++++ b/src/components/connections/__tests__/NumberReputationMonitor.test.tsx
+@@ -4,6 +4,9 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+ const mockSelectReputations = vi.hoisted(() => vi.fn());
+ const mockSelectConnections = vi.hoisted(() => vi.fn());
+ const mockEq = vi.hoisted(() => vi.fn());
++const mockUpdateSelect = vi.hoisted(() => vi.fn());
++// Papel mutável: cada teste ajusta quem está vendo a tela.
++const mockRole = vi.hoisted(() => ({ isAdmin: false, isSupervisor: false, loading: false }));
+ 
+ vi.mock('@/integrations/supabase/client', () => ({
+   supabase: {
+@@ -19,6 +22,10 @@ vi.mock('@/integrations/supabase/client', () => ({
+   },
+ }));
+ 
++vi.mock('@/hooks/system/useUserRole', () => ({
++  useUserRole: () => mockRole,
++}));
++
+ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+ 
+ vi.mock('framer-motion', () => ({
+@@ -46,14 +53,34 @@ const connRow = { id: 'c1', instance_id: 'Instância 1', phone_number: '+55 11 9
+ 
+ beforeEach(() => {
+   vi.clearAllMocks();
++  mockRole.isAdmin = false;
++  mockRole.isSupervisor = false;
+   mockSelectReputations.mockResolvedValue({ data: [repRow], error: null });
+   mockSelectConnections.mockResolvedValue({ data: [connRow], error: null });
+-  mockEq.mockResolvedValue({ error: null });
++  // Cadeia do update: .eq('id', id) -> .select('id')
++  mockEq.mockReturnValue({ select: mockUpdateSelect });
++  mockUpdateSelect.mockResolvedValue({ data: [{ id: 'r1' }], error: null });
+ });
+ 
+ describe('NumberReputationMonitor', () => {
+   it('não anuncia sucesso quando a escrita do aquecimento falha', async () => {
+-    mockEq.mockResolvedValueOnce({ error: { message: 'permission denied' } });
++    mockRole.isAdmin = true;
++    mockUpdateSelect.mockResolvedValueOnce({ data: null, error: { message: 'permission denied' } });
++
++    render(<NumberReputationMonitor />);
++    const botao = await screen.findByRole('button', { name: /aquecer/i });
++    fireEvent.click(botao);
++
++    await waitFor(() => {
++      expect(toast.error).toHaveBeenCalledWith('Não foi possível iniciar o aquecimento');
++    });
++    expect(toast.success).not.toHaveBeenCalled();
++  });
++
++  it('não anuncia sucesso quando a RLS grava zero linhas sem erro', async () => {
++    mockRole.isSupervisor = true;
++    // PostgREST devolve sucesso com 0 linhas quando a policy USING filtra o alvo.
++    mockUpdateSelect.mockResolvedValueOnce({ data: [], error: null });
+ 
+     render(<NumberReputationMonitor />);
+     const botao = await screen.findByRole('button', { name: /aquecer/i });
+@@ -66,6 +93,7 @@ describe('NumberReputationMonitor', () => {
+   });
+ 
+   it('anuncia sucesso somente quando a escrita é aceita', async () => {
++    mockRole.isSupervisor = true;
+     render(<NumberReputationMonitor />);
+     const botao = await screen.findByRole('button', { name: /aquecer/i });
+     fireEvent.click(botao);
+@@ -76,6 +104,41 @@ describe('NumberReputationMonitor', () => {
+     expect(toast.error).not.toHaveBeenCalled();
+   });
+ 
++  it('não mostra o botão Aquecer para quem não é admin nem supervisor', async () => {
++    render(<NumberReputationMonitor />);
++
++    expect(await screen.findByText('Instância 1')).toBeInTheDocument();
++    expect(screen.queryByRole('button', { name: /aquecer/i })).not.toBeInTheDocument();
++  });
++
++  it('mostra o botão Aquecer para supervisor', async () => {
++    mockRole.isSupervisor = true;
++    render(<NumberReputationMonitor />);
++
++    expect(await screen.findByRole('button', { name: /aquecer/i })).toBeInTheDocument();
++  });
++
++  it('não renderiza cartão vazio quando não há nenhuma linha de reputação', async () => {
++    mockSelectReputations.mockResolvedValue({ data: [], error: null });
++    mockSelectConnections.mockResolvedValue({ data: [], error: null });
++
++    const { container } = render(<NumberReputationMonitor />);
++
++    await waitFor(() => {
++      expect(container).toBeEmptyDOMElement();
++    });
++    expect(screen.queryByText(/Nenhum dado de reputação registrado/i)).not.toBeInTheDocument();
++  });
++
++  it('distingue erro de leitura de lista vazia', async () => {
++    mockSelectReputations.mockResolvedValue({ data: null, error: { message: 'boom' } });
++
++    render(<NumberReputationMonitor />);
++
++    expect(await screen.findByText(/não foi possível carregar a reputação dos números/i)).toBeInTheDocument();
++    expect(screen.queryByText(/Nenhum dado de reputação registrado/i)).not.toBeInTheDocument();
++  });
++
+   it('apresenta a tela como configuração sem execução automática', async () => {
+     render(<NumberReputationMonitor />);
+ 
+diff --git a/src/components/contacts/ContactActivityTimeline.tsx b/src/components/contacts/ContactActivityTimeline.tsx
+index 9907c80b57..cb302509e7 100644
+--- a/src/components/contacts/ContactActivityTimeline.tsx
++++ b/src/components/contacts/ContactActivityTimeline.tsx
+@@ -6,15 +6,15 @@ import { ScrollArea } from '@/components/ui/scroll-area';
+ import { Badge } from '@/components/ui/badge';
+ import { Button } from '@/components/ui/button';
+ import {
+-  MessageSquare, Phone, Mail, Tag, UserPlus, Edit,
+-  ArrowRight, Clock, ChevronDown, ChevronUp, Zap,
++  MessageSquare, Phone, Mail, UserPlus, Edit,
++  ArrowRight, Clock, ChevronDown, ChevronUp, Zap, AlertCircle,
+ } from 'lucide-react';
+ import { cn } from '@/lib/utils';
+ import { supabase } from '@/integrations/supabase/client';
+ 
+ interface TimelineEvent {
+   id: string;
+-  type: 'message_sent' | 'message_received' | 'created' | 'updated' | 'tag_added' | 'assigned' | 'note';
++  type: 'message_sent' | 'message_received' | 'created' | 'updated' | 'assigned' | 'note';
+   title: string;
+   description?: string;
+   /** Texto completo da nota da transferência — o `title` da linha cortada. */
+@@ -34,11 +34,36 @@ const EVENT_CONFIG: Record<string, { icon: React.ElementType; color: string; bg:
+   message_received: { icon: MessageSquare, color: 'text-accent-foreground', bg: 'bg-accent/10' },
+   created: { icon: UserPlus, color: 'text-success', bg: 'bg-success/10' },
+   updated: { icon: Edit, color: 'text-warning', bg: 'bg-warning/10' },
+-  tag_added: { icon: Tag, color: 'text-secondary', bg: 'bg-secondary/10' },
+   assigned: { icon: ArrowRight, color: 'text-info', bg: 'bg-info/10' },
+   note: { icon: Edit, color: 'text-muted-foreground', bg: 'bg-muted/30' },
+ };
+ 
++/**
++ * Rótulo pt-BR de cada `conversation_events.event_type` conhecido. Sem ele, todo evento caía no
++ * genérico "Evento" — o atendente não sabia o que aconteceu na conversa.
++ */
++const EVENT_TYPE_LABELS: Record<string, string> = {
++  assign: 'Atribuído a agente',
++  transfer: 'Transferido',
++  close: 'Conversa encerrada',
++  reopen: 'Conversa reaberta',
++  unassign: 'Liberou conversa',
++  queue_transfer: 'Transferido para fila',
++  overload_reassign: 'Reatribuição automática',
++  absence_reassign: 'Reatribuição automática',
++};
++
++/** Rótulo do evento; tipo fora do catálogo cai no genérico "Evento" (nunca some da linha do tempo). */
++function labelDoEvento(eventType: string): string {
++  return EVENT_TYPE_LABELS[eventType] ?? 'Evento';
++}
++
++/**
++ * O painel é seu próprio landmark: ele aparece no detalhe do contato, e sem papel de landmark o
++ * axe acusa TODO o texto dele com a regra `region` (fora de `<main>`).
++ */
++const REGIAO = { role: 'region' as const, 'aria-label': 'Linha do Tempo' };
++
+ /** Mesmo teto de corte usado na linha do tempo do histórico (`useConversationHistoryTimeline`). */
+ const NOTA_MAX = 120;
+ 
+@@ -60,6 +85,8 @@ function notaDoEvento(
+ export function ContactActivityTimeline({ contactId, contactCreatedAt, className }: ContactActivityTimelineProps) {
+   const [events, setEvents] = useState<TimelineEvent[]>([]);
+   const [loading, setLoading] = useState(true);
++  const [erro, setErro] = useState<string | null>(null);
++  const [tentativa, setTentativa] = useState(0);
+   const [expanded, setExpanded] = useState(false);
+   const isMountedRef = useRef(true);
+ 
+@@ -71,95 +98,105 @@ export function ContactActivityTimeline({ contactId, contactCreatedAt, className
+   useEffect(() => {
+     async function fetchTimeline() {
+       setLoading(true);
++      setErro(null);
+       const timeline: TimelineEvent[] = [];
+ 
+-      // Add creation event
+-      timeline.push({
+-        id: 'created',
+-        type: 'created',
+-        title: 'Contato criado',
+-        description: 'Adicionado à base de contatos',
+-        timestamp: contactCreatedAt,
+-      });
+-
+-      // Fetch messages
+-      const { data: messages } = await supabase
+-        .from('messages')
+-        .select('id, content, sender, created_at')
+-        .eq('contact_id', contactId)
+-        .order('created_at', { ascending: false })
+-        .limit(20);
+-
+-      if (messages) {
+-        messages.forEach(msg => {
+-          timeline.push({
+-            id: msg.id,
+-            type: msg.sender === 'agent' ? 'message_sent' : 'message_received',
+-            title: msg.sender === 'agent' ? 'Mensagem enviada' : 'Mensagem recebida',
+-            description: (msg.content || '').substring(0, 80) + ((msg.content?.length || 0) > 80 ? '...' : ''),
+-            timestamp: msg.created_at,
+-          });
++      try {
++        // Add creation event
++        timeline.push({
++          id: 'created',
++          type: 'created',
++          title: 'Contato criado',
++          description: 'Adicionado à base de contatos',
++          timestamp: contactCreatedAt,
+         });
+-      }
+ 
+-      // Fetch notes
+-      const { data: notes } = await supabase
+-        .from('contact_notes')
+-        .select('id, content, created_at')
+-        .eq('contact_id', contactId)
+-        .order('created_at', { ascending: false })
+-        .limit(10);
+-
+-      if (notes) {
+-        notes.forEach(note => {
+-          timeline.push({
+-            id: note.id,
+-            type: 'note',
+-            title: 'Nota adicionada',
+-            description: note.content.substring(0, 80),
+-            timestamp: note.created_at,
++        // Fetch messages
++        const { data: messages, error: erroMensagens } = await supabase
++          .from('messages')
++          .select('id, content, sender, created_at')
++          .eq('contact_id', contactId)
++          .order('created_at', { ascending: false })
++          .limit(20);
++        if (erroMensagens) throw erroMensagens;
++
++        if (messages) {
++          messages.forEach(msg => {
++            timeline.push({
++              id: msg.id,
++              type: msg.sender === 'agent' ? 'message_sent' : 'message_received',
++              title: msg.sender === 'agent' ? 'Mensagem enviada' : 'Mensagem recebida',
++              description: (msg.content || '').substring(0, 80) + ((msg.content?.length || 0) > 80 ? '...' : ''),
++              timestamp: msg.created_at,
++            });
+           });
+-        });
+-      }
++        }
+ 
+-      // Fetch assignment events
+-      const { data: assignments } = await supabase
+-        .from('conversation_events')
+-        .select('id, event_type, created_at, metadata')
+-        .eq('contact_id', contactId)
+-        .order('created_at', { ascending: false })
+-        .limit(10);
+-
+-      if (assignments) {
+-        assignments.forEach(evt => {
+-          const nota = notaDoEvento(evt.metadata);
+-          timeline.push({
+-            id: evt.id,
+-            type: 'assigned',
+-            title: evt.event_type === 'assign' ? 'Atribuído a agente' :
+-                   evt.event_type === 'transfer' ? 'Transferido' : 'Evento',
+-            description: nota ? `Nota: ${nota.curto}` : undefined,
+-            notaCompleta: nota?.completo,
+-            timestamp: evt.created_at,
++        // Fetch notes
++        const { data: notes, error: erroNotas } = await supabase
++          .from('contact_notes')
++          .select('id, content, created_at')
++          .eq('contact_id', contactId)
++          .order('created_at', { ascending: false })
++          .limit(10);
++        if (erroNotas) throw erroNotas;
++
++        if (notes) {
++          notes.forEach(note => {
++            timeline.push({
++              id: note.id,
++              type: 'note',
++              title: 'Nota adicionada',
++              description: note.content.substring(0, 80),
++              timestamp: note.created_at,
++            });
+           });
+-        });
+-      }
++        }
++
++        // Fetch assignment events — sem teto: o "Ver mais" mostra o restante (antes, o 11º evento
++        // e seguintes sumiam sem aviso).
++        const { data: assignments, error: erroEventos } = await supabase
++          .from('conversation_events')
++          .select('id, event_type, created_at, metadata')
++          .eq('contact_id', contactId)
++          .order('created_at', { ascending: false });
++        if (erroEventos) throw erroEventos;
++
++        if (assignments) {
++          assignments.forEach(evt => {
++            const nota = notaDoEvento(evt.metadata);
++            timeline.push({
++              id: evt.id,
++              type: 'assigned',
++              title: labelDoEvento(evt.event_type),
++              description: nota ? `Nota: ${nota.curto}` : undefined,
++              notaCompleta: nota?.completo,
++              timestamp: evt.created_at,
++            });
++          });
++        }
+ 
+-      // Sort by timestamp descending
+-      timeline.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+-      if (!isMountedRef.current) return;
+-      setEvents(timeline);
+-      setLoading(false);
++        // Sort by timestamp descending
++        timeline.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
++        if (!isMountedRef.current) return;
++        setEvents(timeline);
++      } catch (e) {
++        if (!isMountedRef.current) return;
++        setEvents([]);
++        setErro(e instanceof Error && e.message ? e.message : 'Falha ao carregar a linha do tempo.');
++      } finally {
++        if (isMountedRef.current) setLoading(false);
++      }
+     }
+ 
+     void fetchTimeline();
+-  }, [contactId, contactCreatedAt]);
++  }, [contactId, contactCreatedAt, tentativa]);
+ 
+   const displayedEvents = expanded ? events : events.slice(0, 5);
+ 
+   if (loading) {
+     return (
+-      <div className={cn("space-y-3", className)}>
++      <div {...REGIAO} className={cn("space-y-3", className)}>
+         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+           <Clock className="w-3 h-3" />
+           Linha do Tempo
+@@ -177,8 +214,36 @@ export function ContactActivityTimeline({ contactId, contactCreatedAt, className
+     );
+   }
+ 
++  if (erro) {
++    return (
++      <div {...REGIAO} className={cn("space-y-3", className)}>
++        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
++          <Clock className="w-3 h-3" />
++          Linha do Tempo
++        </h3>
++        <div
++          role="alert"
++          className="flex flex-col items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3"
++        >
++          <p className="text-xs text-destructive flex items-center gap-1.5">
++            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
++            Não foi possível carregar a linha do tempo.
++          </p>
++          <Button
++            variant="outline"
++            size="sm"
++            className="h-7 text-xs"
++            onClick={() => setTentativa((t) => t + 1)}
++          >
++            Tentar de novo
++          </Button>
++        </div>
++      </div>
++    );
++  }
++
+   return (
+-    <div className={cn("space-y-3", className)}>
++    <div {...REGIAO} className={cn("space-y-3", className)}>
+       <div className="flex items-center justify-between">
+         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+           <Clock className="w-3 h-3" />
+diff --git a/src/components/contacts/ContactNotes.tsx b/src/components/contacts/ContactNotes.tsx
+index 0ea31492e8..85286655ea 100644
+--- a/src/components/contacts/ContactNotes.tsx
++++ b/src/components/contacts/ContactNotes.tsx
+@@ -1,5 +1,6 @@
+-import { useState, useEffect, useCallback, useRef } from 'react';
++import { useState, useEffect, useMemo, useRef } from 'react';
+ import { motion, AnimatePresence } from 'framer-motion';
++import { useQueryClient } from '@tanstack/react-query';
+ import { Button } from '@/components/ui/button';
+ import { Textarea } from '@/components/ui/textarea';
+ import { Badge } from '@/components/ui/badge';
+@@ -14,6 +15,7 @@ import { supabase } from '@/integrations/supabase/client';
+ import { toast } from 'sonner';
+ import { getAvatarColor, getInitials } from '@/lib/avatar-colors';
+ import { useAuth } from '@/hooks/auth/useAuth';
++import { useContactNotes, contactNotesKey, type ContactNote } from '@/hooks/crm/useContactNotes';
+ 
+ interface Note {
+   id: string;
+@@ -29,10 +31,9 @@ interface ContactNotesProps {
+ }
+ 
+ export function ContactNotes({ contactId, className }: ContactNotesProps) {
+-  const { profile } = useAuth();
+-  const currentProfileId = profile?.id ?? null;
+-  const [notes, setNotes] = useState<Note[]>([]);
+-  const [loading, setLoading] = useState(true);
++  const { user } = useAuth();
++  const queryClient = useQueryClient();
++  const { notes: rawNotes, isLoading, refetch, currentProfileId } = useContactNotes(contactId);
+   const [newNote, setNewNote] = useState('');
+   const [adding, setAdding] = useState(false);
+   const [showInput, setShowInput] = useState(false);
+@@ -43,37 +44,18 @@ export function ContactNotes({ contactId, className }: ContactNotesProps) {
+     return () => { isMountedRef.current = false; };
+   }, []);
+ 
+-  const fetchNotes = useCallback(async () => {
+-    const { data } = await supabase
+-      .from('contact_notes')
+-      .select('id, content, created_at, author_id')
+-      .eq('contact_id', contactId)
+-      .order('created_at', { ascending: false })
+-      .limit(20);
+-
+-    if (!isMountedRef.current) return;
+-
+-    if (data) {
+-      // Fetch author names
+-      const authorIds = [...new Set(data.map(n => n.author_id))];
+-      const { data: profiles } = await supabase
+-        .from('profiles')
+-        .select('id, name')
+-        .in('id', authorIds);
+-
+-      if (!isMountedRef.current) return;
+-
+-      const profileMap = new Map(profiles?.map(p => [p.id, p.name]) || []);
+-
+-      setNotes(data.map(n => ({
+-        ...n,
+-        author_name: profileMap.get(n.author_id) || 'Agente',
+-      })));
+-    }
+-    setLoading(false);
+-  }, [contactId]);
+-
+-  useEffect(() => { fetchNotes(); }, [fetchNotes]);
++  // Mesma fonte de dados da aba Notas (`useContactNotes` → `contactNotesKey`): a nota
++  // criada no popover de colaboração invalida essa chave e aparece aqui sem recarregar.
++  const notes: Note[] = useMemo(
++    () => rawNotes.map((n) => ({
++      id: n.id,
++      content: n.content,
++      created_at: n.created_at,
++      author_id: n.author_id,
++      author_name: n.author?.name || 'Agente',
++    })),
++    [rawNotes],
++  );
+ 
+   const handleAdd = async () => {
+     if (!newNote.trim()) return;
+@@ -101,7 +83,7 @@ export function ContactNotes({ contactId, className }: ContactNotesProps) {
+         setShowInput(false);
+       }
+       toast.success('Nota adicionada');
+-      fetchNotes();
++      void queryClient.invalidateQueries({ queryKey: contactNotesKey(contactId, user?.id) });
+     } catch {
+       toast.error('Erro ao adicionar nota');
+     } finally {
+@@ -134,11 +116,14 @@ export function ContactNotes({ contactId, className }: ContactNotesProps) {
+       toast.error('Não foi possível excluir a nota', {
+         description: 'A nota é de outro autor ou já não existe. A lista foi atualizada.',
+       });
+-      void fetchNotes();
++      void refetch();
+       return;
+     }
+ 
+-    setNotes(prev => prev.filter(n => n.id !== noteId));
++    queryClient.setQueryData<ContactNote[]>(
++      contactNotesKey(contactId, user?.id),
++      (prev) => (prev ?? []).filter((n) => n.id !== noteId),
++    );
+     toast.success('Nota excluída');
+   };
+ 
+@@ -195,7 +180,7 @@ export function ContactNotes({ contactId, className }: ContactNotesProps) {
+       </AnimatePresence>
+ 
+       {/* Notes list */}
+-      {loading ? (
++      {isLoading ? (
+         <div className="space-y-2">
+           {[1, 2].map(i => (
+             <div key={i} className="p-3 rounded-lg bg-muted/20 animate-pulse space-y-2">
+diff --git a/src/components/contacts/ContactsView.tsx b/src/components/contacts/ContactsView.tsx
+index 538a247690..294cc6780e 100644
+--- a/src/components/contacts/ContactsView.tsx
++++ b/src/components/contacts/ContactsView.tsx
+@@ -1,5 +1,4 @@
+ import { useMemo } from 'react';
+-import { MotionConfig } from 'framer-motion';
+ import { PageHeader } from '@/components/layout/PageHeader';
+ import { useExternalContact360Batch } from '@/hooks/crm/useExternalContact360Batch';
+ import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
+@@ -119,7 +118,6 @@ export function ContactsView() {
+   const canMerge = canMergeContacts(adminAccess);
+ 
+   return (
+-    <MotionConfig reducedMotion="user">
+     <div className="relative bg-background w-full min-w-0" data-contacts-v2={areasV2Ligadas.join(' ')}>
+       <ScrollToTopButton
+         scrollRef={layoutScrollRef}
+@@ -273,6 +271,5 @@ export function ContactsView() {
+         canChangeTypeSelection={canChangeTypeSelection}
+       />
+     </div>
+-    </MotionConfig>
+   );
+ }
+diff --git a/src/components/contacts/__tests__/ContactNotes.excluirNota.test.tsx b/src/components/contacts/__tests__/ContactNotes.excluirNota.test.tsx
+index 4af0c458e8..c6e012bbb1 100644
+--- a/src/components/contacts/__tests__/ContactNotes.excluirNota.test.tsx
++++ b/src/components/contacts/__tests__/ContactNotes.excluirNota.test.tsx
+@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
+ import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+ import { toast } from 'sonner';
+ import { ContactNotes } from '../ContactNotes';
++import { TestQueryWrapper } from '@/test/mocks/queryClient';
+ 
+ /**
+  * R2-AUTH-026 (item 251) — "Excluir nota de colega some da UI mesmo quando o RLS
+@@ -53,6 +54,7 @@ vi.mock('@/integrations/supabase/client', () => {
+     });
+     q.order = vi.fn(() => q);
+     q.limit = vi.fn(() => q);
++    q.range = vi.fn(() => q);
+     q.in = vi.fn(() => q);
+     q.insert = vi.fn(() => q);
+     // A consulta é "thenable": o componente faz `await supabase.from(...)....`.
+@@ -102,7 +104,7 @@ function cartao(texto: string): HTMLElement {
+ }
+ 
+ async function abrir() {
+-  render(<ContactNotes contactId="contato-1" />);
++  render(<ContactNotes contactId="contato-1" />, { wrapper: TestQueryWrapper });
+   await screen.findByText('Minha nota');
+ }
+ 
+diff --git a/src/components/dashboard/DashboardView.tsx b/src/components/dashboard/DashboardView.tsx
+index a7b4c72d02..f926c50d07 100644
+--- a/src/components/dashboard/DashboardView.tsx
++++ b/src/components/dashboard/DashboardView.tsx
+@@ -31,6 +31,7 @@ import { GreetingBanner } from './overview/GreetingBanner';
+ import { DashboardTopBar } from './overview/DashboardTopBar';
+ import { DashboardHeader } from './overview/DashboardHeader';
+ import { DashboardKpiRow } from './overview/DashboardKpiRow';
++import { DailyMetricsKpis } from './overview/DailyMetricsKpis';
+ import { VolumeChart } from './overview/VolumeChart';
+ import { NowPanel } from './overview/NowPanel';
+ import { DailyGoalsCard } from './overview/DailyGoalsCard';
+@@ -42,6 +43,8 @@ import { AIToolsCard } from './overview/AIToolsCard';
+ import { CsatCard } from './overview/CsatCard';
+ import { SentimentTrendCard } from './overview/SentimentTrendCard';
+ import { GamificationSection } from './overview/GamificationSection';
++import { WidgetConfigSheet } from './WidgetConfigSheet';
++import { useDashboardWidgets } from '@/hooks/analytics/useDashboardWidgets';
+ import { useUserRole } from '@/hooks/system/useUserRole';
+ import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
+ 
+@@ -105,19 +108,11 @@ export function DashboardView() {
+   // sino da faixa do topo já precisa de unreadMessages real na Fase 2). KPIs
+   // e "Agora" (Fase 5-6) reaproveitam este mesmo `realtime`, nunca uma 2ª sub.
+   const realtime = useRealtimeDashboard({ queueId: filters.queueId, agentId: filters.agentId });
+-  // E31/E34: período, fila e agente do filtro do topo propagados para a RPC
+-  // dashboard_kpi — antes o dropdown era cosmético para este card (achado A9) e
+-  // o período era ignorado (E34). `filters.dateRange` é a janela [from, until)
+-  // do período escolhido ("hoje" por padrão); a RPC devolve o período anterior
+-  // de mesmo tamanho para o delta. Para não-staff, a RPC trava
+-  // p_agent = auth.uid() no servidor (E33), independente do que filters.agentId
+-  // trouxer.
+-  const { data: kpi, isPending } = useDashboardKpi({
+-    queueId: filters.queueId,
+-    agentId: filters.agentId,
+-    from: filters.dateRange.from,
+-    until: filters.dateRange.to,
+-  });
++  // E31: fila/agente do filtro do topo propagados para a RPC dashboard_kpi —
++  // antes o dropdown era cosmético para este card (achado A9). Para não-staff,
++  // a RPC trava p_agent = auth.uid() no servidor (E33), independente do que
++  // filters.agentId trouxer.
++  const { data: kpi, isPending } = useDashboardKpi({ queueId: filters.queueId, agentId: filters.agentId });
+   const { rows: queueHealthRows, busiestQueue } = useQueueHealth(queueBreakdown, queues);
+   const { data: recentEvents } = useRecentConversationEvents(4);
+   const { agents: leaderboardAgents, timeRange, setTimeRange } = useLeaderboard();
+@@ -127,6 +122,10 @@ export function DashboardView() {
+   const { data: slaMetrics } = useSLAMetrics('today');
+   const slaRateByAgent = new Map((slaMetrics?.byAgent ?? []).map((a) => [a.agentId, a.overallRate]));
+   const queryClient = useQueryClient();
++  // Instância ÚNICA da personalização da Visão Geral: o painel "Personalizar"
++  // e a seção de Gamificação leem/escrevem o MESMO estado. Duas instâncias
++  // separadas fariam o toggle do painel não surtir efeito até recarregar.
++  const widgetConfig = useDashboardWidgets();
+ 
+   // Agente só pode navegar para as próprias abas — bloqueia o vazamento por
+   // clique nos cards (Ferramentas de IA → Sentimento → Relatórios etc.), já
+@@ -194,22 +193,49 @@ export function DashboardView() {
+               <GreetingBanner personal={!isStaff} />
+             </SectionErrorBoundary>
+           </div>
+-          <DashboardZone id="numeros" title={filters.period === 'today' ? 'Números de hoje' : 'Números do período'}>
++          {/* Personalização da Visão Geral: monta o WidgetConfigSheet (antes
++              existia o componente, mas nada o abria). Fica no topo da aba,
++              disponível para staff e agente — o layout persiste por navegador. */}
++          <div className="flex justify-end" data-testid="dash-personalizar">
++            <SectionErrorBoundary sectionName="Personalizar widgets">
++              <WidgetConfigSheet
++                widgets={widgetConfig.widgets}
++                isEditMode={widgetConfig.isEditMode}
++                setIsEditMode={widgetConfig.setIsEditMode}
++                onToggleVisibility={widgetConfig.toggleWidgetVisibility}
++                onUpdateSize={widgetConfig.updateWidgetSize}
++                onReorder={widgetConfig.reorderWidgets}
++                onReset={widgetConfig.resetToDefaults}
++              />
++            </SectionErrorBoundary>
++          </div>
++          <DashboardZone id="numeros" title="Números de hoje">
+           <div data-testid="dash-kpis">
+-            {/* E34 (revisado em 13/10/2026): Resolvidas / Tempo de Resposta / SLA
+-                agora seguem o período do filtro acima — dashboard_kpi recebe
+-                p_from/p_until e devolve o período anterior de mesmo tamanho para o
+-                delta (antes v_today/v_yesterday eram fixos no servidor e o período
+-                era ignorado em silêncio; a tela avisava isso, aviso removido junto
+-                com a correção). O rótulo da zona acompanha: "hoje" só quando o
+-                período é hoje. Isso NÃO se estende ao gráfico de volume (só recebe
+-                fila/agente, nunca recebeu período) nem ao card "Conversas Abertas"
+-                (vem de dashboard_contact_counts, que respeita p_since/p_until). */}
++            {/* E34 (corrigido em auditoria 25/09/2026, achado Agente 3): Resolvidas
++                Hoje / Tempo de Resposta / SLA vêm de dashboard_kpi (v_today/v_yesterday
++                fixos no servidor) — o período do filtro acima não afeta esses cards.
++                Isso NÃO se estende ao gráfico de volume (só recebe fila/agente, nunca
++                recebeu período) nem ao card "Conversas Abertas" (vem de
++                dashboard_contact_counts, que respeita p_since/p_until) — o texto antigo
++                afirmava os dois incorretamente. Antes isso acontecia em silêncio
++                (achado E34); agora avisa, só sobre o que de fato é fixo. */}
+             <SectionErrorBoundary sectionName="Indicadores">
++            {filters.period !== 'today' && (
++              <p className="text-2xs text-muted-foreground mb-1.5" data-testid="dash-kpis-period-notice">
++                Resolvidas hoje, tempo de resposta e SLA são sempre do dia atual — o período selecionado no filtro acima não afeta esses indicadores.
++              </p>
++            )}
+             <DashboardKpiRow stats={stats} realtime={realtime} kpi={kpi} isStaff={isStaff} myActiveConversations={myActiveConversations} isLoading={isPending} />
+             </SectionErrorBoundary>
+           </div>
+           </DashboardZone>
++          {isStaff && (
++            <DashboardZone id="evolucao" title="Últimos 7 dias">
++              <SectionErrorBoundary sectionName="KPIs dos últimos 7 dias">
++                <DailyMetricsKpis />
++              </SectionErrorBoundary>
++            </DashboardZone>
++          )}
+           <DashboardZone id="operacao" title="Operação em tempo real">
+           <div data-testid="dash-row2" className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1.9fr_1fr_1fr] gap-2.5">
+             <SectionErrorBoundary sectionName="Gráfico de volume">
+@@ -277,7 +303,7 @@ export function DashboardView() {
+           </div>
+           <div data-testid="dash-gamification">
+             <SectionErrorBoundary sectionName="Gamificação">
+-              <GamificationSection stats={stats} isStaff={isStaff} />
++              <GamificationSection stats={stats} isStaff={isStaff} visibleWidgets={widgetConfig.visibleWidgets} />
+             </SectionErrorBoundary>
+           </div>
+           </DashboardZone>
+diff --git a/src/components/dashboard/SentimentHelpers.tsx b/src/components/dashboard/SentimentHelpers.tsx
+index ecd7aea334..671c8e6000 100644
+--- a/src/components/dashboard/SentimentHelpers.tsx
++++ b/src/components/dashboard/SentimentHelpers.tsx
+@@ -1,70 +1,16 @@
+-import { useState, useMemo, useCallback } from 'react';
+-import { supabase } from '@/integrations/supabase/client';
+-import { useQuery } from '@tanstack/react-query';
+ import {
+   TrendingUp, TrendingDown, Minus, Smile, Meh, Frown, AlertTriangle,
+ } from 'lucide-react';
+ import { motion } from 'framer-motion';
+ import { cn } from '@/lib/utils';
+-import { format, subDays } from 'date-fns';
++import { format } from 'date-fns';
+ import { ptBR } from 'date-fns/locale';
+-import { classifySentiment } from '@/lib/sentiment-classes';
+ 
+-export interface SentimentData {
+-  date: string;
+-  positive: number;
+-  neutral: number;
+-  negative: number;
+-  avg_score: number;
+-  alerts_count: number;
+-}
+-
+-export function useRealSentimentData(days: number): SentimentData[] | null {
+-  const { data } = useQuery({
+-    queryKey: ['sentiment-trend', days],
+-    queryFn: async () => {
+-      const startDate = subDays(new Date(), days);
+-      const { data: analyses, error } = await supabase
+-        .from('conversation_analyses')
+-        .select('created_at, sentiment, sentiment_score')
+-        .gte('created_at', startDate.toISOString())
+-        .order('created_at');
+-      
+-      if (error) throw error;
+-      if (!analyses || analyses.length === 0) return null;
+-      
+-      const dayMap = new Map<string, { positive: number; negative: number; neutral: number; total: number; alerts: number }>();
+-      
+-      analyses.forEach(a => {
+-        const dateKey = format(new Date(a.created_at), 'yyyy-MM-dd');
+-        if (!dayMap.has(dateKey)) dayMap.set(dateKey, { positive: 0, negative: 0, neutral: 0, total: 0, alerts: 0 });
+-        const entry = dayMap.get(dateKey)!;
+-        entry.total++;
+-        // Classificação canônica: traduz o legado EN na leitura e soma `critico`
+-        // no negativo. Desconhecido/ausente não entra em balde nenhum — antes o
+-        // `else` final transformava crítico E desconhecido em 'neutro'
+-        // (IA-SENTIMENT-001). O total do dia segue sendo o total REAL de
+-        // análises, então a soma dos baldes pode ficar abaixo de 100%.
+-        const classe = classifySentiment(a.sentiment);
+-        if (classe === 'positivo') entry.positive++;
+-        if (classe === 'negativo') { entry.negative++; entry.alerts++; }
+-        if (classe === 'neutro') entry.neutral++;
+-      });
+-      
+-      return Array.from(dayMap.entries()).map(([date, counts]) => ({
+-        date,
+-        positive: Math.round((counts.positive / counts.total) * 100),
+-        neutral: Math.round((counts.neutral / counts.total) * 100),
+-        negative: Math.round((counts.negative / counts.total) * 100),
+-        avg_score: (counts.positive - counts.negative) / counts.total,
+-        alerts_count: counts.alerts,
+-      }));
+-    },
+-    staleTime: 5 * 60 * 1000,
+-  });
+-  
+-  return data ?? null;
+-}
++// A série da tendência mora em `src/hooks/dashboard/useSentimentTrend.ts`:
++// hook exportado de um arquivo que também exporta componentes quebra o fast
++// refresh (react-refresh/only-export-components). Este arquivo fica com os
++// componentes e segue reexportando o tipo `SentimentData` que já era daqui.
++export type { SentimentData } from '@/hooks/dashboard/useSentimentTrend';
+ 
+ export function SentimentIcon({ score }: { score: number }) {
+   if (score >= 0.3) return <Smile className="w-5 h-5 text-success" />;
+diff --git a/src/components/dashboard/__tests__/ActivityHeatmap.test.tsx b/src/components/dashboard/__tests__/ActivityHeatmap.test.tsx
+index 40d1731821..cf750096b4 100644
+--- a/src/components/dashboard/__tests__/ActivityHeatmap.test.tsx
++++ b/src/components/dashboard/__tests__/ActivityHeatmap.test.tsx
+@@ -51,3 +51,24 @@ describe('ActivityHeatmap — acessibilidade', () => {
+     expect(ids.filter((id) => id === 'button-name' || id === 'select-name')).toEqual([]);
+   });
+ });
++
++describe('ActivityHeatmap — o rótulo bate com o dado da consulta', () => {
++  it('cada célula expõe a contagem do dia como "mensagens"', () => {
++    render(<ActivityHeatmap data={dadosDeTeste} />, { wrapper });
++
++    // a consulta do componente conta `messages`; o rótulo não pode prometer
++    // outra métrica (antes a prop `metric` trocava o texto sem trocar a query)
++    expect(screen.getByLabelText(/^5 mensagens em \d{1,2} de \w+/)).toBeInTheDocument();
++    expect(screen.getByLabelText(/^25 mensagens em \d{1,2} de \w+/)).toBeInTheDocument();
++    expect(screen.getByLabelText(/^60 mensagens em \d{1,2} de \w+/)).toBeInTheDocument();
++  });
++
++  it('não exibe rótulo de métrica que a consulta não entrega', () => {
++    const { container } = render(<ActivityHeatmap data={dadosDeTeste} />, { wrapper });
++
++    expect(screen.queryByText(/conversas/i)).toBeNull();
++    expect(screen.queryByText(/resoluções/i)).toBeNull();
++    expect(container.querySelectorAll('[aria-label*="conversa"]').length).toBe(0);
++    expect(container.querySelectorAll('[aria-label*="resolu"]').length).toBe(0);
++  });
++});
+diff --git a/src/components/dashboard/__tests__/ConversationHeatmap.test.tsx b/src/components/dashboard/__tests__/ConversationHeatmap.test.tsx
+index a47cbfe46b..a8c3b684d5 100644
+--- a/src/components/dashboard/__tests__/ConversationHeatmap.test.tsx
++++ b/src/components/dashboard/__tests__/ConversationHeatmap.test.tsx
+@@ -10,6 +10,7 @@ vi.mock('framer-motion', () => ({
+     div: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) =>
+       <div {...props}>{children}</div>,
+   },
++  useReducedMotion: () => false,
+ }));
+ 
+ const mockData = [
+@@ -69,6 +70,12 @@ describe('ConversationHeatmap', () => {
+     expect(screen.getByRole('region', { name: /mapa de calor/i })).toBeInTheDocument();
+   });
+ 
++  it('célula do mapa tem nome acessível com dia, hora e valor e recebe foco', () => {
++    renderWithProviders(<ConversationHeatmap data={mockData} />);
++    const cell = screen.getByLabelText('Domingo, 10:00: 12 msgs');
++    expect(cell).toHaveAttribute('tabindex', '0');
++  });
++
+   it('nenhum aria-controls aponta para id inexistente', () => {
+     renderWithProviders(<ConversationHeatmap data={mockData} />);
+     const controls = document.querySelectorAll('[aria-controls]');
+diff --git a/src/components/dashboard/__tests__/DashboardView.test.tsx b/src/components/dashboard/__tests__/DashboardView.test.tsx
+index 5006f10ab0..bab2ec8f15 100644
+--- a/src/components/dashboard/__tests__/DashboardView.test.tsx
++++ b/src/components/dashboard/__tests__/DashboardView.test.tsx
+@@ -161,3 +161,14 @@ describe('DashboardView — KPIs seguem o período escolhido (E34)', () => {
+     expect(screen.getByTestId('dash-zone-numeros')).not.toHaveTextContent('Números de hoje');
+   });
+ });
++
++describe('DashboardView — filtros do topo só na aba em que valem (L6)', () => {
++  it('a barra de filtros aparece na Visão Geral e sai de cena ao trocar de aba', () => {
++    renderWithProviders();
++    expect(screen.getByTestId('stub-filters')).toBeInTheDocument();
++
++    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Metas' }));
++
++    expect(screen.queryByTestId('stub-filters')).not.toBeInTheDocument();
++  });
++});
+diff --git a/src/components/dashboard/__tests__/SentimentAlertsDashboard.a11y.test.tsx b/src/components/dashboard/__tests__/SentimentAlertsDashboard.a11y.test.tsx
+index 02634dd182..dd3c4221f0 100644
+--- a/src/components/dashboard/__tests__/SentimentAlertsDashboard.a11y.test.tsx
++++ b/src/components/dashboard/__tests__/SentimentAlertsDashboard.a11y.test.tsx
+@@ -4,20 +4,35 @@ import { axe } from 'vitest-axe';
+ 
+ const h = vi.hoisted(() => ({ rpc: vi.fn(), analyses: vi.fn(), profiles: vi.fn() }));
+ 
+-vi.mock('@/integrations/supabase/client', () => ({
+-  supabase: {
+-    rpc: (...args: unknown[]) => h.rpc(...args),
+-    from: (table: string) => {
+-      if (table === 'conversation_analyses') {
+-        return { select: () => ({ gte: () => ({ order: () => h.analyses() }) }) };
+-      }
+-      if (table === 'profiles') {
+-        return { select: () => ({ eq: () => h.profiles() }) };
+-      }
+-      throw new Error(`tabela inesperada no mock: ${table}`);
++vi.mock('@/integrations/supabase/client', () => {
++  const paginado = (buscarPagina: (from: number, to: number) => unknown) => {
++    const q: Record<string, unknown> = {};
++    q.select = () => q;
++    q.gte = () => q;
++    q.order = () => q;
++    q.eq = () => q;
++    q.range = (from: number, to: number) => Promise.resolve(buscarPagina(from, to));
++    return q;
++  };
++
++  return {
++    supabase: {
++      rpc: (nome: string, params: Record<string, unknown>) => {
++        h.rpc(nome, params);
++        return paginado((from, to) => h.rpc(nome, params, from, to));
++      },
++      from: (table: string) => {
++        if (table === 'conversation_analyses') {
++          return { select: () => paginado((from, to) => h.analyses(from, to)) };
++        }
++        if (table === 'profiles') {
++          return { select: () => ({ eq: () => h.profiles() }) };
++        }
++        throw new Error(`tabela inesperada no mock: ${table}`);
++      },
+     },
+-  },
+-}));
++  };
++});
+ vi.mock('@/lib/logger', () => ({ log: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() } }));
+ 
+ import { SentimentAlertsDashboard } from '../SentimentAlertsDashboard';
+@@ -55,6 +70,13 @@ describe('SentimentAlertsDashboard — acessibilidade', () => {
+     expect(evolucao?.tagName).toBe('H2');
+   });
+ 
++  it('não renderiza nenhuma ação de exportação (exportar é bloqueado no app)', () => {
++    render(<SentimentAlertsDashboard />);
++
++    expect(screen.queryByText(/exporta/i)).toBeNull();
++    expect(screen.queryByRole('button', { name: /exporta/i })).toBeNull();
++  });
++
+   it('a tela passa no axe sem violações (fora o botão de atualizar, de outro cartão)', async () => {
+     const { container } = render(<SentimentAlertsDashboard />);
+ 
+@@ -64,4 +86,14 @@ describe('SentimentAlertsDashboard — acessibilidade', () => {
+     const resultado = await axe(container, { rules: { 'button-name': { enabled: false } } });
+     expect(resultado.violations.map((v) => v.id)).toEqual([]);
+   });
++
++  it('falha de leitura mostra o erro com "Tentar de novo" em vez de fingir vazio', { timeout: 60000 }, async () => {
++    h.analyses.mockResolvedValue({ data: null, error: { message: 'permission denied for table conversation_analyses' } });
++    render(<SentimentAlertsDashboard />);
++
++    const alerta = await screen.findByTestId('sentiment-error', {}, { timeout: 45000 });
++    expect(alerta).toHaveAttribute('role', 'alert');
++    expect(alerta).toHaveTextContent('Não foi possível carregar os dados de sentimento');
++    expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeInTheDocument();
++  });
+ });
+diff --git a/src/components/dashboard/__tests__/SentimentHelpers.vocabulario.test.tsx b/src/components/dashboard/__tests__/SentimentHelpers.vocabulario.test.tsx
+index c2e3fa6c72..0a556a6041 100644
+--- a/src/components/dashboard/__tests__/SentimentHelpers.vocabulario.test.tsx
++++ b/src/components/dashboard/__tests__/SentimentHelpers.vocabulario.test.tsx
+@@ -1,33 +1,35 @@
+ import { describe, it, expect, vi, beforeEach } from 'vitest';
+ import { renderHook, waitFor } from '@testing-library/react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
++import { format } from 'date-fns';
+ import React from 'react';
+ 
+ /**
+- * IA-SENTIMENT-001 — a série do Dashboard (useRealSentimentData, que alimenta o
+- * card e o gráfico de tendência) lia o sentimento CRU: só pt-BR entrava e o
+- * `else` final transformava crítico E desconhecido em 'neutro'.
++ * IA-SENTIMENT-001 + HZ2-003 — a contagem canônica (crítico = negativo, valor
++ * desconhecido fora de todos os baldes) e o agrupamento por dia em
++ * America/Sao_Paulo passaram a ser do SERVIDOR: a RPC `sentiment_trend`
++ * (supabase/tests/sentiment_trend.sql prova a tradução do legado EN e o
++ * crítico somado ao negativo rodando as migrations reais).
+  *
+- * Prova: o mesmo conjunto com pt-BR, legado EN, crítico, desconhecido e ausente
+- * produz os mesmos totais do agregado e nada cai em 'neutro'.
++ * Aqui o hook só tem o que ele ainda decide: transportar a contagem da RPC para
++ * o shape do gráfico sem reinventar classe nem percentual, deixar o dia sem
++ * análise fora da série e DEVOLVER o erro em vez de fingir "sem dados".
+  */
+ 
+ let linhas: unknown[] = [];
++let erro: unknown = null;
++const chamadas: Array<{ nome: string; args: unknown }> = [];
+ 
+-vi.mock('@/integrations/supabase/client', () => {
+-  const construtor = (resolver: () => unknown) => {
+-    const b: Record<string, unknown> = {};
+-    for (const metodo of ['select', 'gte', 'lt', 'lte', 'not', 'eq', 'order', 'limit']) {
+-      b[metodo] = () => b;
+-    }
+-    b.then = (res: (v: unknown) => unknown, rej?: (e: unknown) => unknown) =>
+-      Promise.resolve().then(resolver).then(res, rej);
+-    return b;
+-  };
+-  return { supabase: { from: () => construtor(() => ({ data: linhas, error: null })) } };
+-});
++vi.mock('@/integrations/supabase/client', () => ({
++  supabase: {
++    rpc: (nome: string, args: unknown) => {
++      chamadas.push({ nome, args });
++      return Promise.resolve({ data: erro ? null : linhas, error: erro });
++    },
++  },
++}));
+ 
+-import { useRealSentimentData } from '../SentimentHelpers';
++import { useSentimentTrend, mapTrendRows } from '@/hooks/dashboard/useSentimentTrend';
+ 
+ const wrapper = ({ children }: { children: React.ReactNode }) =>
+   React.createElement(
+@@ -36,36 +38,115 @@ const wrapper = ({ children }: { children: React.ReactNode }) =>
+     children,
+   );
+ 
+-const criadoAgora = (min = 1) => new Date(Date.now() - min * 60_000).toISOString();
+-const analise = (sentiment: unknown) => ({ sentiment, sentiment_score: null, created_at: criadoAgora() });
++const dia = (menosDias: number) => format(new Date(Date.now() - menosDias * 86_400_000), 'yyyy-MM-dd');
++
++const linha = (over: Record<string, unknown> = {}) => ({
++  dia: dia(1),
++  total: 6,
++  positivos: 1,
++  neutros: 1,
++  negativos: 2,
++  media: 40,
++  indice: -0.1667,
++  ...over,
++});
+ 
+-describe('useRealSentimentData — série no vocabulário canônico (IA-SENTIMENT-001)', () => {
++describe('useSentimentTrend — série agregada no servidor (HZ2-003)', () => {
+   beforeEach(() => {
++    chamadas.length = 0;
++    erro = null;
++    linhas = [linha()];
++  });
++
++  it('pede a série à RPC `sentiment_trend` com p_days, sem select de linhas cruas', async () => {
++    const { result } = renderHook(() => useSentimentTrend(14), { wrapper });
++    await waitFor(() => expect(result.current.data).not.toBeNull());
++
++    expect(chamadas).toEqual([{ nome: 'sentiment_trend', args: { p_days: 14 } }]);
++  });
++
++  it('transporta a contagem canônica da RPC sem reinventar percentual (crítico já é negativo)', async () => {
++    linhas = [linha({ total: 6, positivos: 1, neutros: 1, negativos: 2 })];
++    const { result } = renderHook(() => useSentimentTrend(7), { wrapper });
++    await waitFor(() => expect(result.current.data).not.toBeNull());
++
++    const serie = result.current.data!;
++    expect(serie).toHaveLength(1);
++    // As percentagens usam o total real do dia (6), então 17/17/33 — o
++    // desconhecido não é somado a 'neutro' e o crítico já vem em `negativos`.
++    expect({ positivo: serie[0].positive, neutro: serie[0].neutral, negativo: serie[0].negative })
++      .toEqual({ positivo: 17, neutro: 17, negativo: 33 });
++    expect(serie[0].alerts_count).toBe(2);
++    // O `avg_score` do gráfico é a média REAL do dia (`media` 0..100 do
++    // servidor) convertida para a escala [-1,1] que o gráfico devolve com
++    // (avg_score + 1) * 50: 40 => -0.2 => 40 de volta.
++    expect(serie[0].avg_score).toBeCloseTo(-0.2, 4);
++    expect(Math.round((serie[0].avg_score + 1) * 50)).toBe(40);
++  });
++
++  it('a média real decide o `avg_score` — o saldo (pos − neg)/total não', async () => {
++    // Dia otimista no saldo (indice 0.9) mas com média real baixa (30): o
++    // gráfico mostra a média das notas, não o saldo.
++    linhas = [linha({ total: 10, positivos: 9, negativos: 0, neutros: 1, media: 30, indice: 0.9 })];
++    const { result } = renderHook(() => useSentimentTrend(7), { wrapper });
++    await waitFor(() => expect(result.current.data).not.toBeNull());
++
++    expect(result.current.data![0].avg_score).toBeCloseTo(-0.4, 4);
++    expect(Math.round((result.current.data![0].avg_score + 1) * 50)).toBe(30);
++  });
++
++  it('dia com análise e nenhuma nota usa o saldo do dia, sem inventar 50 (IA-023)', async () => {
++    linhas = [linha({ total: 4, positivos: 3, negativos: 1, neutros: 0, media: null, indice: 0.5 })];
++    const { result } = renderHook(() => useSentimentTrend(7), { wrapper });
++    await waitFor(() => expect(result.current.data).not.toBeNull());
++
++    expect(result.current.data![0].avg_score).toBe(0.5);
++    expect(result.current.data![0].avg_score).not.toBe(0);
++  });
++
++  it('a última data da série é HOJE (a janela termina no balde de hoje, sem corte de 1000 linhas)', async () => {
+     linhas = [
+-      analise('positivo'),
+-      analise('negative'),
+-      analise('neutral'),
+-      analise('critico'),
+-      analise('very_positive'),
+-      analise(null),
++      linha({ dia: dia(30), total: 1001 }),
++      linha({ dia: dia(1), total: 1500 }),
++      linha({ dia: dia(0), total: 1200 }),
+     ];
++    const { result } = renderHook(() => useSentimentTrend(30), { wrapper });
++    await waitFor(() => expect(result.current.data).not.toBeNull());
++
++    const serie = result.current.data!;
++    expect(serie[serie.length - 1].date).toBe(dia(0));
++    expect(serie.map((d) => d.date)).toEqual([dia(30), dia(1), dia(0)]);
+   });
+ 
+-  it('traduz o legado EN, soma o crítico ao negativo e não joga crítico/desconhecido em neutro', async () => {
+-    const { result } = renderHook(() => useRealSentimentData(7), { wrapper });
+-    await waitFor(() => expect(result.current).not.toBeNull());
++  it('dia sem análise (total 0) fica FORA da série — não inventa 0% (IA-023)', async () => {
++    linhas = [linha({ dia: dia(2), total: 0, positivos: 0, neutros: 0, negativos: 0, indice: null }), linha({ dia: dia(1) })];
++    const { result } = renderHook(() => useSentimentTrend(7), { wrapper });
++    await waitFor(() => expect(result.current.data).not.toBeNull());
+ 
+-    const serie = result.current!;
+-    expect(serie).toHaveLength(1);
+-    // 6 análises no dia: 1 positivo, 2 negativos (legado + crítico), 1 neutro.
+-    // As percentagens usam o total real do dia, então 17/33/17 — o desconhecido
+-    // não é somado a 'neutro'.
+-    const dia = serie[0];
+-    expect({ positivo: dia.positive, negativo: dia.negative, neutro: dia.neutral }).toEqual({
+-      positivo: 17,
+-      negativo: 33,
+-      neutro: 17,
+-    });
+-    expect(dia.alerts_count).toBe(2);
++    expect(result.current.data!.map((d) => d.date)).toEqual([dia(1)]);
++  });
++
++  it('erro da RPC vira `error` no hook (não vira lista vazia)', async () => {
++    erro = new Error('sentiment_trend indisponível');
++    const { result } = renderHook(() => useSentimentTrend(7), { wrapper });
++    await waitFor(() => expect(result.current.error).not.toBeNull());
++
++    expect(result.current.data).toBeNull();
++    expect(result.current.error?.message).toBe('sentiment_trend indisponível');
++  });
++
++  it('o mapeamento ordena a série por dia e aceita numeric como string (PostgREST)', () => {
++    const serie = mapTrendRows([
++      { dia: '2026-10-16', total: '4', positivos: '3', neutros: '1', negativos: '0', media: '80.50', indice: '0.75' },
++      { dia: '2026-10-14', total: '0', positivos: '0', neutros: '0', negativos: '0', media: null, indice: null },
++      { dia: '2026-10-15', total: '10', positivos: '5', neutros: '3', negativos: '2', media: '10.00', indice: '0.3' },
++    ]);
++
++    expect(serie.map((d) => d.date)).toEqual(['2026-10-15', '2026-10-16']);
++    expect({ p: serie[0].positive, n: serie[0].negative }).toEqual({ p: 50, n: 20 });
++    // media '10.00' => 10/50 - 1 = -0.8 (o `indice` 0.3 do mesmo dia não manda).
++    expect(serie[0].avg_score).toBeCloseTo(-0.8, 4);
++    // media '80.50' => 80.5/50 - 1 = 0.61.
++    expect(serie[1].avg_score).toBeCloseTo(0.61, 4);
+   });
+ });
+diff --git a/src/components/dashboard/war-room/WarRoomQueueRow.tsx b/src/components/dashboard/war-room/WarRoomQueueRow.tsx
+index e0487ab8e8..622c8f1891 100644
+--- a/src/components/dashboard/war-room/WarRoomQueueRow.tsx
++++ b/src/components/dashboard/war-room/WarRoomQueueRow.tsx
+@@ -28,7 +28,7 @@ export function WarRoomQueueRow({ queue, onClick }: QueueRowProps) {
+           <span className="font-medium">{queue.name}</span>
+         </div>
+         <div className="flex items-center gap-2">
+-          {queue.slaBreaches > 0 && <Badge variant="destructive" className="animate-pulse">{queue.slaBreaches} violações</Badge>}
++          {queue.slaBreaches > 0 && <Badge variant="destructive" className="motion-safe:animate-pulse">{queue.slaBreaches} violações</Badge>}
+           {/* Y17-5 (achado 04): fundo com alfa + o par de TEXTO do sistema —
+               `text-warning` (preenchimento) sobre `bg-warning/10` media 1,97:1. */}
+           {(queue.slaWarnings ?? 0) > 0 && <Badge variant="secondary" className="bg-warning/20 text-[hsl(var(--warning-text))]">{queue.slaWarnings} em risco</Badge>}
+@@ -38,7 +38,7 @@ export function WarRoomQueueRow({ queue, onClick }: QueueRowProps) {
+         <div><div className="text-muted-foreground text-xs">Aguardando</div><div className="font-semibold">{queue.waiting}</div></div>
+         <div><div className="text-muted-foreground text-xs">Em Atendimento</div><div className="font-semibold">{queue.inProgress}</div></div>
+         <div><div className="text-muted-foreground text-xs">Tempo Médio</div><div className="font-semibold">{queue.avgWaitTime === null ? '—' : `${queue.avgWaitTime.toFixed(1)}min`}</div></div>
+-        <div><div className="text-muted-foreground text-xs mb-1">Utilização</div><Progress value={utilizationPercent} className="h-2" /></div>
++        <div><div className="text-muted-foreground text-xs mb-1">Utilização</div><Progress value={utilizationPercent} aria-label={`Utilização da fila ${queue.name}`} className="h-2" /></div>
+       </div>
+     </motion.div>
+   );
+diff --git a/src/components/diagnostics/DiagnosticsView.tsx b/src/components/diagnostics/DiagnosticsView.tsx
+index 20c2546124..5eb8427bc3 100644
+--- a/src/components/diagnostics/DiagnosticsView.tsx
++++ b/src/components/diagnostics/DiagnosticsView.tsx
+@@ -84,7 +84,7 @@ const HEALTH_ITEMS: Array<{ key: keyof Pick<SystemHealth, 'database' | 'storage'
+   { key: 'database', label: 'Banco de Dados', icon: Database, getDetail: (h) => failureDetail(h.database, h.dbLatency, 'banco') ?? `Latência: ${h.dbLatency}ms · ${h.contactsCount} contatos · ${h.messagesCount} mensagens` },
+   { key: 'storage', label: 'Armazenamento', icon: HardDrive, getDetail: (h) => failureDetail(h.storage, h.storageLatency, 'Storage') ?? `Latência: ${h.storageLatency}ms` },
+   { key: 'realtime', label: 'Realtime', icon: Zap, getDetail: (h) => h.realtime === 'healthy' ? `Assinatura confirmada${h.realtimeCheckedAt ? ` às ${format(new Date(h.realtimeCheckedAt), 'HH:mm:ss', { locale: ptBR })}` : ''}` : (h.realtime === 'down' ? 'Falha ao assinar o canal' : 'Não medido') },
+-  { key: 'edgeFunctions', label: 'Backend Functions', icon: Server, getDetail: (h) => `${h.connectionsCount} conexão(ões) configurada(s)` },
++  { key: 'edgeFunctions', label: 'Backend Functions', icon: Server, getDetail: (h) => h.lastHealthCheckAt ? `Último health check automático ${formatDistanceToNow(new Date(h.lastHealthCheckAt), { addSuffix: true, locale: ptBR })} · ${h.healthCheckLogs.length} check(s) recentes` : 'Nenhum health check automático registrado' },
+ ];
+ 
+ // ─── Main ───
+@@ -177,6 +177,12 @@ export function DiagnosticsView() {
+                       <div>
+                         <p className="font-semibold text-foreground">{conn.instance_id}</p>
+                         <p className="text-xs text-muted-foreground">{conn.phone_number || 'Sem número vinculado'} · Criada {formatDistanceToNow(new Date(conn.created_at), { addSuffix: true, locale: ptBR })}</p>
++                        {conn.last_health_check && (
++                          <p className="text-3xs text-muted-foreground">
++                            Última verificação automática {formatDistanceToNow(new Date(conn.last_health_check), { addSuffix: true, locale: ptBR })}
++                            {conn.health_response_ms != null ? ` · ${conn.health_response_ms}ms` : ''}
++                          </p>
++                        )}
+                       </div>
+                     </div>
+                     <div className="flex items-center gap-3">
+@@ -235,8 +241,8 @@ export function DiagnosticsView() {
+                       {messageDiag.recentFailures.map(f => (
+                         <div key={f.id} className="flex items-center justify-between p-3 rounded-lg bg-destructive/5 border border-destructive/10">
+                           <div className="min-w-0">
+-                            <p className="text-sm font-medium text-foreground truncate">{f.contact_name}</p>
+-                            <p className="text-xs text-muted-foreground truncate">{f.content.slice(0, 60)}</p>
++                            <p className="text-sm font-medium text-foreground truncate">Mensagem {f.id}</p>
++                            <p className="text-xs text-muted-foreground truncate">Motivo: {f.motivo}</p>
+                           </div>
+                           <span className="text-xs text-muted-foreground whitespace-nowrap ml-3">
+                             {formatDistanceToNow(new Date(f.created_at), { addSuffix: true, locale: ptBR })}
+diff --git a/src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx b/src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx
+index 9cd42b97bb..1bf3865a56 100644
+--- a/src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx
++++ b/src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx
+@@ -6,8 +6,8 @@ const h = vi.hoisted(() => ({
+   responses: {} as Record<string, { data?: unknown; error?: unknown; count?: number | null }>,
+   /** Erro devolvido por storage.from(...).list() — `null` = listagem bem-sucedida. */
+   storageError: null as unknown,
+-  /** Erro devolvido por functions.invoke('connection-health-check'). */
+-  invokeError: null as unknown,
++  /** Chamadas a functions.invoke — o Diagnóstico NÃO pode disparar nenhuma. */
++  invokeChamadas: [] as unknown[],
+   /** Status que o canal Realtime devolve no callback de subscribe(). `null` = nunca confirma. */
+   subscribeStatus: null as string | null,
+   canais: [] as string[],
+@@ -33,7 +33,12 @@ vi.mock('@/integrations/supabase/client', () => {
+       storage: {
+         from: () => ({ list: () => Promise.resolve({ data: [], error: h.storageError }) }),
+       },
+-      functions: { invoke: () => Promise.resolve({ data: null, error: h.invokeError }) },
++      functions: {
++        invoke: (...args: unknown[]) => {
++          h.invokeChamadas.push(args);
++          return Promise.resolve({ data: null, error: null });
++        },
++      },
+       channel: (nome: string) => {
+         h.canais.push(nome);
+         const canal = {
+@@ -81,7 +86,7 @@ describe('DiagnosticsView — saúde do sistema (R2-INF-026)', () => {
+     vi.clearAllMocks();
+     h.responses = {};
+     h.storageError = null;
+-    h.invokeError = null;
++    h.invokeChamadas = [];
+     h.subscribeStatus = 'SUBSCRIBED';
+     h.canais = [];
+   });
+@@ -144,6 +149,21 @@ describe('DiagnosticsView — saúde do sistema (R2-INF-026)', () => {
+   });
+ 
+   it('mostra Saudável quando a assinatura do canal é confirmada', async () => {
++    h.responses.connection_health_logs = {
++      data: [
++        {
++          id: 'hl-1',
++          instance_id: 'inst-online',
++          status: 'healthy',
++          response_time_ms: 110,
++          error_message: null,
++          checked_at: new Date().toISOString(),
++        },
++      ],
++      error: null,
++      count: 1,
++    };
++
+     render(<DiagnosticsView />);
+     await abrirAbaSaude();
+ 
+@@ -152,4 +172,41 @@ describe('DiagnosticsView — saúde do sistema (R2-INF-026)', () => {
+     expect(realtime.getByText(/Assinatura confirmada/)).toBeInTheDocument();
+     expect(screen.getByText('✅ Todos os sistemas operacionais')).toBeInTheDocument();
+   });
++
++  it('lê o rastro do cron para a saúde do backend e não invoca connection-health-check', async () => {
++    h.responses.connection_health_logs = {
++      data: [
++        {
++          id: 'hl-1',
++          instance_id: 'inst-online',
++          status: 'healthy',
++          response_time_ms: 110,
++          error_message: null,
++          checked_at: new Date().toISOString(),
++        },
++      ],
++      error: null,
++      count: 1,
++    };
++
++    render(<DiagnosticsView />);
++    await abrirAbaSaude();
++
++    expect(cartaoDoSinal('Backend Functions').getByText(/Último health check automático/)).toBeInTheDocument();
++    // CRITÉRIO 1: abrir a tela não dispara a sonda (nem e-mail de alerta).
++    expect(h.invokeChamadas).toEqual([]);
++  });
++
++  it('sem rastro do cron, o backend aparece como "Não medido" — nunca Saudável', async () => {
++    h.responses.connection_health_logs = { data: [], error: null, count: 0 };
++
++    render(<DiagnosticsView />);
++    await abrirAbaSaude();
++
++    const backend = cartaoDoSinal('Backend Functions');
++    expect(backend.getAllByText('Não medido').length).toBeGreaterThan(0);
++    expect(backend.queryByText('Saudável')).not.toBeInTheDocument();
++    expect(backend.getByText('Nenhum health check automático registrado')).toBeInTheDocument();
++    expect(h.invokeChamadas).toEqual([]);
++  });
+ });
+diff --git a/src/components/docs/__tests__/SystemFeaturesView.test.tsx b/src/components/docs/__tests__/SystemFeaturesView.test.tsx
+index d737f37ce5..4495d860ba 100644
+--- a/src/components/docs/__tests__/SystemFeaturesView.test.tsx
++++ b/src/components/docs/__tests__/SystemFeaturesView.test.tsx
+@@ -64,3 +64,19 @@ describe('SystemFeaturesView — título com ícone, não emoji (t_638c8a1a)', (
+     expect(titulo.parentElement?.parentElement?.querySelector('svg')).not.toBeNull();
+   });
+ });
++
++// t_dd25f4b4: o catálogo de produto não lista mais as etiquetas de contato nem as
++// tabelas locais do módulo removido (contacts.tags, ai_conversation_tags).
++describe('SystemFeaturesView — catálogo sem etiquetas de contato', () => {
++  it('nenhum item do catálogo menciona tag/etiqueta de contato', () => {
++    abrirCatalogo();
++
++    // O único resíduo aceitável com a palavra "tag" é o contrato EXTERNO do CRM
++    // (contact_tags_ext), que não é o modelo local de etiqueta de contato.
++    expect(screen.queryByText(/etiqueta/i)).toBeNull();
++    expect(screen.queryByText(/Tags\/etiquetas em contatos/i)).toBeNull();
++    expect(screen.queryByText(/ai_conversation_tags/i)).toBeNull();
++    expect(screen.queryByText(/contacts\.tags/i)).toBeNull();
++    expect(screen.getByText(/contact_tags_ext/)).toBeInTheDocument();
++  });
++});
+diff --git a/src/components/docs/featuresSectionsData.ts b/src/components/docs/featuresSectionsData.ts
+index 56e39fccab..2f73a8c3ca 100644
+--- a/src/components/docs/featuresSectionsData.ts
++++ b/src/components/docs/featuresSectionsData.ts
+@@ -86,7 +86,7 @@ export const sections: FeatureSection[] = [
+     items: [
+       "CRUD de contatos", "Campos estendidos (nome, apelido, sobrenome, cargo, empresa)",
+       "Avatar de contato", "Atribuição de contato a agente", "Atribuição a fila",
+-      "Tags/etiquetas em contatos", "Notas privadas por contato", "Tipo de contato",
++      "Notas privadas por contato", "Tipo de contato",
+       "Mesclagem de contatos duplicados",
+       "Busca e filtros avançados", "Filtros salvos", "Scroll infinito na lista",
+       "Ações em bulk", "Versionamento de registros"
+@@ -336,7 +336,7 @@ export const sections: FeatureSection[] = [
+     id: 33, title: "Banco de Dados", icon: Database, color: "text-info",
+     items: [
+       "profiles", "user_roles", "user_settings", "user_sessions", "user_devices",
+-      "contacts", "contacts.tags (array — modelo único de etiqueta)", "ai_conversation_tags",
++      "contacts",
+       "contact_notes", "messages", "message_reactions",
+       "message_templates", "scheduled_messages", "whatsapp_connections", "whatsapp_groups",
+       "whatsapp_templates", "business_hours", "away_messages", "queues", "queue_members",
+diff --git a/src/components/email/EmailChatInbox.tsx b/src/components/email/EmailChatInbox.tsx
+index ce1bb400bf..c38e561814 100644
+--- a/src/components/email/EmailChatInbox.tsx
++++ b/src/components/email/EmailChatInbox.tsx
+@@ -1,6 +1,6 @@
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+ import { AnimatePresence } from 'framer-motion';
+-import { CircleHelp, Loader2, Mail, Plus, RefreshCw, Search, Wifi } from 'lucide-react';
++import { CircleHelp, Loader2, Mail, Plus, RefreshCw, Search, Wifi, X } from 'lucide-react';
+ import { useGmail } from '@/hooks/integrations/useGmail';
+ import { useEmailThreadListQuery } from '@/hooks/email/useEmailThreadListQuery';
+ import { useEmailThreadForContact } from '@/hooks/integrations/useEmailThreadForContact';
+@@ -75,7 +75,25 @@ export function EmailChatInbox({ embedded = false }: EmailChatInboxProps) {
+     accounts, accountsLoading, accountsError, refetchAccounts, activeAccount,
+     threads, threadsLoading, threadsError, connectGmail, labels, syncInbox,
+     syncLabels, unreadCount, threadsTotalCount, threadsPageCount, subscribeToThreads, requestedThread, downloadAttachment,
++    refetchThreads,
+   } = useGmail(accountId, selectedThreadId, listQuery);
++  // Estados da busca do cabeçalho: o termo digitado entra na MESMA consulta da
++  // lista (espera curta de 300 ms), então o rótulo reflete o que a consulta
++  // devolveu — buscando, erro ou nenhum resultado — em vez de a área ficar muda.
++  const globalSearchTerm = globalSearchQuery.trim();
++  const appliedGlobalSearchTerm = debouncedGlobalSearch.trim();
++  // A espera curta ainda não venceu: o termo digitado ainda não foi ao servidor.
++  const globalSearchApplying = globalSearchTerm !== appliedGlobalSearchTerm;
++  const globalSearchActive = globalSearchTerm.length > 0;
++  const globalSearchBusy = globalSearchActive && (globalSearchApplying || threadsLoading);
++  const globalSearchFailed = globalSearchActive && !globalSearchApplying && Boolean(threadsError);
++  const globalSearchEmpty = globalSearchActive && !globalSearchBusy && !globalSearchFailed && !threadsLoading && threads.length === 0;
++  const threadsErrorCopy = useMemo(() => emailLoadErrorCopy(threadsError), [threadsError]);
++  const searchInputRef = useRef<HTMLInputElement>(null);
++  const clearGlobalSearch = useCallback(() => {
++    setGlobalSearchQuery('');
++    setDebouncedGlobalSearch('');
++  }, []);
+   // A página pedida nunca passa do intervalo conhecido: no clique ela já é
+   // limitada a `Math.min(page, Math.max(1, threadsPageCount))` e, se o total
+   // encolher depois (realtime/filtro), este efeito refaz a consulta na última
+@@ -248,8 +266,42 @@ export function EmailChatInbox({ embedded = false }: EmailChatInboxProps) {
+             <div className="min-w-0"><h1 className="text-xl font-semibold tracking-tight">Email</h1><p className="hidden text-xs text-muted-foreground sm:block">Comunicação profissional, organizada como uma conversa.</p></div>
+           </div>
+           <div className="relative order-3 hidden w-full flex-1 sm:block md:order-none md:ml-4 md:max-w-xl">
+-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+-            <Input aria-label="Busca global do Email" value={globalSearchQuery} onChange={event => setGlobalSearchQuery(event.target.value)} placeholder="Buscar e-mails, remetentes, assuntos, anexos…" className="h-10 border-input bg-input pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-ring" />
++            <div className="relative">
++              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
++              <Input
++                ref={searchInputRef}
++                aria-label="Busca global do Email"
++                aria-busy={globalSearchBusy}
++                value={globalSearchQuery}
++                onChange={event => setGlobalSearchQuery(event.target.value)}
++                onKeyDown={event => {
++                  if (event.key === 'Escape') {
++                    event.preventDefault();
++                    clearGlobalSearch();
++                  } else if (event.key === 'Enter') {
++                    // Enter antecipa a espera curta: envia o termo digitado agora.
++                    event.preventDefault();
++                    setDebouncedGlobalSearch(globalSearchQuery);
++                  }
++                }}
++                placeholder="Buscar e-mails, remetentes, assuntos, anexos…"
++                className="h-10 border-input bg-input pl-10 pr-16 text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
++              />
++              {globalSearchBusy && <Loader2 aria-hidden className="absolute right-9 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground motion-safe:animate-spin" />}
++              {globalSearchQuery !== '' && (
++                <Button type="button" variant="ghost" size="icon" aria-label="Limpar busca do Email" className="absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 text-muted-foreground hover:bg-transparent" onClick={() => { clearGlobalSearch(); searchInputRef.current?.focus(); }}>
++                  <X className="h-3.5 w-3.5" />
++                </Button>
++              )}
++            </div>
++            {globalSearchBusy && <p role="status" aria-live="polite" data-testid="busca-global-buscando" className="mt-1 pl-1 text-2xs text-muted-foreground">{`Buscando por "${globalSearchTerm}"…`}</p>}
++            {globalSearchFailed && (
++              <p role="alert" data-testid="busca-global-erro" title={threadsErrorCopy.description} className="mt-1 pl-1 text-2xs text-destructive">
++                {threadsErrorCopy.title}{' '}
++                <button type="button" className="underline underline-offset-2" onClick={() => void refetchThreads()}>Tentar novamente</button>
++              </p>
++            )}
++            {globalSearchEmpty && <p role="status" aria-live="polite" data-testid="busca-global-vazia" className="mt-1 pl-1 text-2xs text-muted-foreground">{`Nenhum resultado para "${globalSearchTerm}"`}</p>}
+           </div>
+           {accounts.length > 1 && (
+             <Select value={activeAccount.id} onValueChange={nextAccountId => { navigateToThread(null, true); setShowComposer(false); setComposerTo(''); setAccountId(nextAccountId); }}>
+@@ -267,7 +319,7 @@ export function EmailChatInbox({ embedded = false }: EmailChatInboxProps) {
+ 
+       <div className="flex min-h-0 flex-1">
+         <aside data-testid="email-thread-list" className={cn('w-full shrink-0 border-r border-border bg-inbox-panel md:w-[330px] xl:w-[370px]', selectedThread ? 'hidden md:flex md:flex-col' : 'flex flex-col')}>
+-          <EmailThreadList threads={threads} totalCount={threadsTotalCount} page={page} pageCount={threadsPageCount} threadsLoading={threadsLoading} threadsError={threadsError} labels={labels} unreadCount={unreadCount} filters={filters} onFiltersChange={updateFilters} onSearchChange={setSearch} onResetFilters={resetFilters} onPageChange={next => setPage(threadsLoading ? next : Math.min(next, Math.max(1, threadsPageCount)))} globalSearchQuery={globalSearchQuery} onClearGlobalSearch={() => setGlobalSearchQuery('')} selectedThreadId={selectedThread?.id || null} activeAccountEmail={activeAccount.email_address} onSelectThread={thread => navigateToThread(thread.id)} onNewEmail={() => { setComposerTo(''); setShowComposer(true); }} onSync={() => syncInbox.mutate({})} isSyncing={syncInbox.isPending} />
++          <EmailThreadList threads={threads} totalCount={threadsTotalCount} page={page} pageCount={threadsPageCount} threadsLoading={threadsLoading} threadsError={threadsError} labels={labels} unreadCount={unreadCount} filters={filters} onFiltersChange={updateFilters} onSearchChange={setSearch} onResetFilters={resetFilters} onPageChange={next => setPage(threadsLoading ? next : Math.min(next, Math.max(1, threadsPageCount)))} globalSearchQuery={globalSearchQuery} onClearGlobalSearch={clearGlobalSearch} selectedThreadId={selectedThread?.id || null} activeAccountEmail={activeAccount.email_address} onSelectThread={thread => navigateToThread(thread.id)} onNewEmail={() => { setComposerTo(''); setShowComposer(true); }} onSync={() => syncInbox.mutate({})} isSyncing={syncInbox.isPending} />
+         </aside>
+         <section data-testid="email-conversation" aria-label="Conteúdo da conversa" className={cn('min-w-0 flex-1 flex-col bg-background', !selectedThread ? 'hidden md:flex' : 'flex')}>
+           {selectedThread ? <EmailChatThread key={`${activeAccount.id}:${selectedThread.id}`} accountId={activeAccount.id} thread={selectedThread} labels={labels} onContextDataChange={handleThreadContextChange} onBack={() => navigateToThread(null, true)} onToggleDetails={toggleDetails} showDetailsButton /> : (
