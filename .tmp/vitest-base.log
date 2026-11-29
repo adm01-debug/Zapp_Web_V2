@@ -1,0 +1,361 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-083-comparar-contatos-2610130129ff56/.tmp/prova-base
+
+··xxxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx > ContactCompareDialog — novo visual (RD-083) > limita a comparação a 3 contatos, ignorando o quarto
+Error: [2mexpect([22m[31melement[39m[2m).not.toBeInTheDocument()[22m
+
+[31mexpected document not to contain element, found <span
+  class="font-semibold text-foreground text-xs"
+>
+  Diego Reis
+</span> instead[39m
+ ❯ src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx:69:50
+     67|     expect(screen.getByText('Ana Souza')).toBeInTheDocument();
+     68|     expect(screen.getByText('Carla Dias')).toBeInTheDocument();
+     69|     expect(screen.queryByText('Diego Reis')).not.toBeInTheDocument();
+       |                                                  ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx > ContactCompareDialog — novo visual (RD-083) > destaca a linha e a célula onde os valores diferem
+Error: linha do campo "Telefone" não encontrada
+ ❯ linhaDoCampo src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx:36:21
+     34|     .getAllByRole('row')
+     35|     .find((r) => r.textContent?.includes(rotulo) && r.querySelector('t…
+     36|   if (!linha) throw new Error(`linha do campo "${rotulo}" não encontra…
+       |                     ^
+     37|   return linha;
+     38| }
+ ❯ src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx:76:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx > ContactCompareDialog — novo visual (RD-083) > mostra travessão nos campos vazios
+Error: linha do campo "Empresa" não encontrada
+ ❯ linhaDoCampo src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx:36:21
+     34|     .getAllByRole('row')
+     35|     .find((r) => r.textContent?.includes(rotulo) && r.querySelector('t…
+     36|   if (!linha) throw new Error(`linha do campo "${rotulo}" não encontra…
+       |                     ^
+     37|   return linha;
+     38| }
+ ❯ src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx:97:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx > ContactCompareDialog — novo visual (RD-083) > fecha com Esc e devolve o foco ao gatilho
+TestingLibraryElementError: Unable to find an element with the text: Comparar contatos. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mdata-scroll-locked[39m=[32m"1"[39m
+  [33mstyle[39m=[32m"pointer-events: none;"[39m
+[36m>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mAbrir comparação[0m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mclass[39m=[32m"fixed inset-0 z-50 bg-background/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"radix-_r_d_"[39m
+    [33mclass[39m=[32m"fixed left-[50%] top-[50%] z-50 w-full translate-x-[-50%] translate-y-[-50%] gap-4 border border-border/60 bg-background p-6 shadow-2xl shadow-background/50 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-2xl max-w-3xl max-h-[85vh] overflow-hidden flex flex-col"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mid[39m=[32m"radix-_r_c_"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col space-y-1.5 text-center sm:text-left"[39m
+    [36m>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"text-lg font-display font-semibold leading-none tracking-tight"[39m
+        [33mid[39m=[32m"radix-_r_d_"[39m
+      [36m>[39m
+        [0mComparar Contatos[0m
+      [36m</h2>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm text-muted-foreground"[39m
+        [33mid[39m=[32m"radix-_r_e_"[39m
+      [36m>[39m
+        [0mComparação lado a lado de [0m
+        [0m2[0m
+        [0m contatos selecionados[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden flex-1"[39m
+      [33mdir[39m=[32m"ltr"[39m
+      [33mstyle[39m=[32m"position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-full w-full rounded-[inherit]"[39m
+        [33mdata-radix-scroll-area-viewport[39m=[32m""[39m
+        [33mstyle[39m=[32m"overflow-x: hidden; overflow-y: scroll;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 100%; display: table;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"overflow-x-auto"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33mclass[39m=[32m"w-full text-sm"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr[39m
+                  [33mclass[39m=[32m"border-b"[39m
+                [36m>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"p-3 text-left text-xs font-medium text-muted-foreground w-28"[39m
+                  [36m>[39m
+                    [0mCampo[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"p-3 text-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex flex-col items-center gap-2"[39m
+                      [33mstyle[39m=[32m"opacity: 1; transform: none;"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"relative flex shrink-0 overflow-hidden rounded-full text-sm h-10 w-10"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"flex h-full w-full items-center justify-center rounded-full font-medium bg-[hsl(30_80%_90%)] text-[hsl(30_80%_35%)]"[39m
+                        [36m>[39m
+                          [0mAS[0m
+                        [36m</span>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"font-semibold text-foreground text-xs"[39m
+                      [36m>[39m
+                        [0mAna Souza[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"p-3 text-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex flex-col items-center gap-2"[39m
+                      [33mstyle[39m=[32m"opacity: 1; transform: none;"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"relative flex shrink-0 overflow-hidden rounded-full text-sm h-10 w-10"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"flex h-full w-full items-center justify-center rounded-full font-medium bg-[hsl(280_60%_92%)] text-[hsl(280_60%_40%)]"[39m
+                        [36m>[39m
+                          [0mBL[0m
+                        [36m</span>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"font-semibold text-foreground text-xs"[39m
+                      [36m>[39m
+                        [0mBruno Lima[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr[39m
+                  [33mclass[39m=[32m"border-b bg-primary/5"[39m
+                  [33mstyle[39m=[32m"opacity: 1; transform: none;"[39m
+                [36m>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"p-3"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex items-center gap-2 text-xs font-medium text-muted-foreground"[39m
+                    [36m>[39m
+                    ...
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mdata-scroll-locked[39m=[32m"1"[39m
+  [33mstyle[39m=[32m"pointer-events: none;"[39m
+[36m>[39m
+  [36m<span[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-radix-focus-guard[39m=[32m""[39m
+    [33mstyle[39m=[32m"outline: none; opacity: 0; position: fixed; pointer-events: none;"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mAbrir comparação[0m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+    [33mclass[39m=[32m"fixed inset-0 z-50 bg-background/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"[39m
+    [33mdata-aria-hidden[39m=[32m"true"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"radix-_r_d_"[39m
+    [33mclass[39m=[32m"fixed left-[50%] top-[50%] z-50 w-full translate-x-[-50%] translate-y-[-50%] gap-4 border border-border/60 bg-background p-6 shadow-2xl shadow-background/50 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-2xl max-w-3xl max-h-[85vh] overflow-hidden flex flex-col"[39m
+    [33mdata-state[39m=[32m"open"[39m
+    [33mid[39m=[32m"radix-_r_c_"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mstyle[39m=[32m"pointer-events: auto;"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex flex-col space-y-1.5 text-center sm:text-left"[39m
+    [36m>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"text-lg font-display font-semibold leading-none tracking-tight"[39m
+        [33mid[39m=[32m"radix-_r_d_"[39m
+      [36m>[39m
+        [0mComparar Contatos[0m
+      [36m</h2>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm text-muted-foreground"[39m
+        [33mid[39m=[32m"radix-_r_e_"[39m
+      [36m>[39m
+        [0mComparação lado a lado de [0m
+        [0m2[0m
+        [0m contatos selecionados[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"relative overflow-hidden flex-1"[39m
+      [33mdir[39m=[32m"ltr"[39m
+      [33mstyle[39m=[32m"position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-full w-full rounded-[inherit]"[39m
+        [33mdata-radix-scroll-area-viewport[39m=[32m""[39m
+        [33mstyle[39m=[32m"overflow-x: hidden; overflow-y: scroll;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"min-width: 100%; display: table;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"overflow-x-auto"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33mclass[39m=[32m"w-full text-sm"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr[39m
+                  [33mclass[39m=[32m"border-b"[39m
+                [36m>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"p-3 text-left text-xs font-medium text-muted-foreground w-28"[39m
+                  [36m>[39m
+                    [0mCampo[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"p-3 text-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex flex-col items-center gap-2"[39m
+                      [33mstyle[39m=[32m"opacity: 1; transform: none;"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"relative flex shrink-0 overflow-hidden rounded-full text-sm h-10 w-10"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"flex h-full w-full items-center justify-center rounded-full font-medium bg-[hsl(30_80%_90%)] text-[hsl(30_80%_35%)]"[39m
+                        [36m>[39m
+                          [0mAS[0m
+                        [36m</span>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"font-semibold text-foreground text-xs"[39m
+                      [36m>[39m
+                        [0mAna Souza[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"p-3 text-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex flex-col items-center gap-2"[39m
+                      [33mstyle[39m=[32m"opacity: 1; transform: none;"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"relative flex shrink-0 overflow-hidden rounded-full text-sm h-10 w-10"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"flex h-full w-full items-center justify-center rounded-full font-medium bg-[hsl(280_60%_92%)] text-[hsl(280_60%_40%)]"[39m
+                        [36m>[39m
+                          [0mBL[0m
+                        [36m</span>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"font-semibold text-foreground text-xs"[39m
+                      [36m>[39m
+                        [0mBruno Lima[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr[39m
+                  [33mclass[39m=[32m"border-b bg-primary/5"[39m
+                  [33mstyle[39m=[32m"opacity: 1; transform: none;"[39m
+                [36m>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"p-3"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex items-center gap-2 text-xs font-medium text-muted-foreground"[39m
+                    [36m>[39m
+                    ...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx:120:25
+    118|     fireEvent.click(gatilho);
+    119|
+    120|     expect(await screen.findByText('Comparar contatos')).toBeInTheDocu…
+       |                         ^
+    121|
+    122|     fireEvent.keyDown(document, { key: 'Escape', code: 'Escape' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  01:46:22
+   Duration  8.81s (transform 514ms, setup 501ms, import 1.15s, tests 6.01s, environment 925ms)
+

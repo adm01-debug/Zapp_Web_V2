@@ -1,0 +1,2 @@
+123	86	src/components/contacts/ContactCompareDialog.tsx
+127	0	src/components/contacts/__tests__/ContactCompareDialog.redesign.test.tsx

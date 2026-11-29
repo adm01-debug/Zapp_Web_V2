@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-083-comparar-contatos-2610130129ff56
+
+······
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:46:15
+   Duration  3.56s (transform 726ms, setup 299ms, import 1.38s, tests 796ms, environment 887ms)
+

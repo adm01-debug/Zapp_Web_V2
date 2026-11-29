@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=rd-083-comparar-contatos
+ID=2610130129ff56
+BRANCH=v2/rd-083-comparar-contatos-2610130129ff56
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-083-comparar-contatos-2610130129ff56
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T01:29:19-03:00
+KANBAN=t_ca710c3e
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-083-comparar-contatos-2610130129ff56/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130129ff56
+PRONTO_SHA=40364994536ad97c09fd8a50f2b741dbfe5528ca
