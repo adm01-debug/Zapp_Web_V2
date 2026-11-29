@@ -1,0 +1,6 @@
+On branch v2/tl-122-editor-vazio-retomar-2610132238811b
+nothing to commit, working tree clean
+AVISOS DO JUIZ MANTIDOS (seguem para o revisor):
+  1. Você mexeu em arquivo que o cartão não lista em 'ARQUIVOS QUE PODE TOCAR': src/components/talkx/TalkXTemplateActionsMenu.tsx, src/components/talkx/TalkXTemplateEditor.tsx, src/components/talkx/TalkXTemplateStatusControl.tsx, src/components/talkx/TalkXTemplates.tsx, src/hooks/integrations/__tests__/useTalkXTemplates.test.ts, src/hooks/integrations/__tests__/useTalkXTemplates.testSendError.test.ts …
+FECHADO (modo V2, local): v2/tl-122-editor-vazio-retomar-2610132238811b @ 8ab075e18 — verificação: zapp-verify --rapido. Na fila do integrador: /home/joaquim_ataides/hermes-workspaces/.v2-fila/2610132238811b.json
+Nada foi enviado ao GitHub. Termine o cartão com kanban_complete.

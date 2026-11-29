@@ -1,0 +1,434 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b
+
+············································stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — draft integrity > uses a real disabled control while the current step is invalid
+[2026-10-14T02:11:03.619Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — draft integrity > oferece os filtros do passo 1 pelo catálogo de regras e consulta o motor (V24)
+[2026-10-14T02:11:04.422Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — draft integrity > reuses the tab-scoped creation key after a create response is lost
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — draft integrity > reuses the tab-scoped creation key after a create response is lost
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+····························stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativos, objetivo) > mostra o aviso de nome curto apenas com 1–2 caracteres
+[2026-10-14T02:11:05.080Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+········stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativos, objetivo) > oferece apenas segmentos ativos no passo 1
+[2026-10-14T02:11:05.425Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+····stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativos, objetivo) > desabilita "Segmento salvo" quando só há segmentos inativos (lista filtrada)
+[2026-10-14T02:11:05.749Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+···stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativos, objetivo) > mostra o erro do nome longo abaixo do campo e liga aria-invalid (X124)
+[2026-10-14T02:11:06.038Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+···stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativos, objetivo) > o select de objetivo mostra a descrição de cada opção (X124)
+[2026-10-14T02:11:06.315Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+······stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V25 (responsável, nome mínimo, segmentos ativos, objetivo) > o select Responsável lista avatar e nome dos perfis ativos devolvidos (X124)
+[2026-10-14T02:11:06.786Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·····stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V26 (editor de mensagem, só-mídia e versão do template) > usa o TalkXMessageEditor no passo 2 do wizard (toolbar e contador por limite)
+[2026-10-14T02:11:07.081Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+··stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V26 (editor de mensagem, só-mídia e versão do template) > X128 — o chip de variável insere NA POSIÇÃO DO CURSOR (não anexa ao fim do texto)
+[2026-10-14T02:11:07.184Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+····stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V26 (editor de mensagem, só-mídia e versão do template) > X128 — mensagem acima do teto do provedor (4.096) bloqueia o Continuar do passo 2
+[2026-10-14T02:11:07.474Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+···stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V26 (editor de mensagem, só-mídia e versão do template) > X128 — chips de variável na ordem do mock 08 e as demais em "Mais variáveis"
+[2026-10-14T02:11:07.775Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+····stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — V26 (editor de mensagem, só-mídia e versão do template) > mesma entrada produz a mesma prévia no wizard e no editor de template
+[2026-10-14T02:11:08.157Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·······················stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — E73 (saída do wizard antes do autosave) > desmontar o wizard antes dos 3 s do autosave grava a edição pendente
+[2026-10-14T02:11:09.551Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+
+····stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — E73 (saída do wizard antes do autosave) > clicar Voltar com alteração pendente para no aviso e grava ao escolher salvar
+[2026-10-14T02:11:09.768Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+
+··stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — E73 (saída do wizard antes do autosave) > sair sem alteração pendente não cria rascunho nenhum
+[2026-10-14T02:11:10.393Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+
+·stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — E73 (saída do wizard antes do autosave) > sair depois de o autosave confirmar não grava de novo
+[2026-10-14T02:11:10.605Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+
+·stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — E73 (saída do wizard antes do autosave) > o aviso de saída da aba só aparece com alteração realmente pendente
+[2026-10-14T02:11:10.779Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+An update to WizardRail inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — X123 (autosave desde o passo 1, uso do segmento e erro da RPC) > mostra "Rascunho salvo há X" no rodapé depois do autosave confirmado (X123)
+[2026-10-14T02:11:10.998Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+
+····stderr | src/components/talkx/__tests__/useCampaignEditor.test.tsx > useCampaignEditor — X123 (autosave desde o passo 1, uso do segmento e erro da RPC) > traduz o código da RPC no aviso de salvamento, sem mostrar o código cru (X123)
+[2026-10-14T02:11:11.366Z] [ERROR] [App] [sid:6c520fe9] Error fetching custom fields: TypeError: Cannot read properties of undefined (reading 'select')
+    at ContactService.fetchCustomFields (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/services/contact.service.ts:188:37)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:23:52
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/src/hooks/crm/useContactCustomFields.ts:34:5
+    at Object.react_stack_bottom_frame (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-2610132238811b/node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+
+··················
+
+ Test Files  11 passed (11)
+      Tests  168 passed | 2 expected fail (170)
+   Start at  23:10:58
+   Duration  19.51s (transform 5.77s, setup 3.77s, import 16.30s, tests 35.07s, environment 12.01s)
+
