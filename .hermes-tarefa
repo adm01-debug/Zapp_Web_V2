@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=etapa-029-testes-kpis-tarefas
+ID=2610120833f975
+BRANCH=v2/etapa-029-testes-kpis-tarefas-2610120833f975
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/etapa-029-testes-kpis-tarefas-2610120833f975
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T08:33:54-03:00
+KANBAN=t_9d869daf
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/etapa-029-testes-kpis-tarefas-2610120833f975/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610120833f975
