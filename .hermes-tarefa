@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=chips-status-pilula-badge-redondo
+ID=2610111821a57e
+BRANCH=v2/chips-status-pilula-badge-redondo-2610111821a57e
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/chips-status-pilula-badge-redondo-2610111821a57e
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T18:21:40-03:00
+KANBAN=t_01838319
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/chips-status-pilula-badge-redondo-2610111821a57e/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111821a57e
+PRONTO_SHA=abcef6f8e6303afa5abb0a8f35bc79c01c1d0979

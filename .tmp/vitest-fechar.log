@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/chips-status-pilula-badge-redondo-2610111821a57e
+
+················
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  18:33:31
+   Duration  1.13s (transform 97ms, setup 175ms, import 134ms, tests 106ms, environment 563ms)
+

@@ -1,0 +1,126 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/chips-status-pilula-badge-redondo-2610111821a57e/.tmp/prova-base
+
+·········xxxxxxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/inbox/__tests__/StatusChips.test.tsx > StatusChips > pílula grande e badge redondo (design do dono 11/10) > o chip é pílula de 44px com rótulo de 15px
+AssertionError: chip sem "h-11": expected 'h-7 px-2.5 rounded-lg text-xs font-me…' to contain 'h-11'
+
+Expected: "h-11"
+Received: "h-7 px-2.5 rounded-lg text-xs font-medium border transition-all flex items-center status-chip-active bg-accent border-primary/50 text-foreground"
+
+ ❯ src/components/inbox/__tests__/StatusChips.test.tsx:132:56
+    130|       const chip = screen.getByTestId('status-chip-attending');
+    131|       for (const classe of ['h-11', 'px-4', 'rounded-full', 'text-[15p…
+    132|         expect(chip.className, `chip sem "${classe}"`).toContain(class…
+       |                                                        ^
+    133|       }
+    134|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/inbox/__tests__/StatusChips.test.tsx > StatusChips > pílula grande e badge redondo (design do dono 11/10) > o contador é badge redondo (rounded-full, h-7, min-w-7, text-sm)
+AssertionError: badge sem "rounded-full": expected 'ml-1.5 h-[18px] min-w-[18px] px-1 rou…' to contain 'rounded-full'
+
+Expected: "rounded-full"
+Received: "ml-1.5 h-[18px] min-w-[18px] px-1 rounded-md text-2xs font-bold flex items-center justify-center bg-muted text-foreground"
+
+ ❯ src/components/inbox/__tests__/StatusChips.test.tsx:141:59
+    139|       expect(badge).not.toBeNull();
+    140|       for (const classe of ['rounded-full', 'h-7', 'min-w-7', 'px-2', …
+    141|         expect(badge!.className, `badge sem "${classe}"`).toContain(cl…
+       |                                                           ^
+    142|       }
+    143|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/inbox/__tests__/StatusChips.test.tsx > StatusChips > pílula grande e badge redondo (design do dono 11/10) > o container usa gap-2 e pt-3/pb-3
+AssertionError: expected 'flex flex-wrap gap-1.5 px-4 pb-3' to contain 'gap-2'
+
+Expected: "gap-2"
+Received: "flex flex-wrap gap-1.5 px-4 pb-3"
+
+ ❯ src/components/inbox/__tests__/StatusChips.test.tsx:148:29
+    146|       renderComAtivo();
+    147|       const box = screen.getByTestId('status-chips');
+    148|       expect(box.className).toContain('gap-2');
+       |                             ^
+    149|       expect(box.className).toContain('pt-3');
+    150|       expect(box.className).toContain('pb-3');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/inbox/__tests__/StatusChips.test.tsx > StatusChips > pílula grande e badge redondo (design do dono 11/10) > a transição é só de cores (transition-colors, sem transition-all)
+AssertionError: expected 'h-7 px-2.5 rounded-lg text-xs font-me…' to contain 'transition-colors'
+
+Expected: "transition-colors"
+Received: "h-7 px-2.5 rounded-lg text-xs font-medium border transition-all flex items-center status-chip-active bg-accent border-primary/50 text-foreground"
+
+ ❯ src/components/inbox/__tests__/StatusChips.test.tsx:157:30
+    155|       renderComAtivo();
+    156|       const chip = screen.getByTestId('status-chip-attending');
+    157|       expect(chip.className).toContain('transition-colors');
+       |                              ^
+    158|       expect(chip.className).not.toContain('transition-all');
+    159|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/inbox/__tests__/StatusChips.test.tsx > StatusChips > pílula grande e badge redondo (design do dono 11/10) > o chip ativo tem anel e foco visível por token (nada de cor crua)
+AssertionError: expected 'h-7 px-2.5 rounded-lg text-xs font-me…' to contain 'ring-2'
+
+Expected: "ring-2"
+Received: "h-7 px-2.5 rounded-lg text-xs font-medium border transition-all flex items-center status-chip-active bg-accent border-primary/50 text-foreground"
+
+ ❯ src/components/inbox/__tests__/StatusChips.test.tsx:164:30
+    162|       renderComAtivo();
+    163|       const chip = screen.getByTestId('status-chip-attending');
+    164|       expect(chip.className).toContain('ring-2');
+       |                              ^
+    165|       expect(chip.className).toContain('ring-primary/40');
+    166|       expect(chip.className).toContain('focus-visible:ring-2');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/inbox/__tests__/StatusChips.test.tsx > StatusChips > pílula grande e badge redondo (design do dono 11/10) > aria-pressed marca só o chip ativo
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"aria-pressed"[32m[39m[2m, [22m[32m[32m"true"[32m[39m[2m) // element.getAttribute("aria-pressed") === "true"[22m
+
+Expected the element to have attribute:
+[32m  aria-pressed="true"[39m
+Received:
+[31m  null[39m
+ ❯ src/components/inbox/__tests__/StatusChips.test.tsx:172:59
+    170|     it('aria-pressed marca só o chip ativo', () => {
+    171|       renderComAtivo();
+    172|       expect(screen.getByTestId('status-chip-attending')).toHaveAttrib…
+       |                                                           ^
+    173|       expect(screen.getByTestId('status-chip-all')).toHaveAttribute('a…
+    174|       expect(screen.getByTestId('status-chip-resolved')).toHaveAttribu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/inbox/__tests__/StatusChips.test.tsx > StatusChips > pílula grande e badge redondo (design do dono 11/10) > o ícone Archive vai em h-4 w-4 antes do texto
+AssertionError: expected 'lucide lucide-archive h-3 w-3 mr-1' to contain 'h-4'
+
+Expected: "h-4"
+Received: "lucide lucide-archive h-3 w-3 mr-1"
+
+ ❯ src/components/inbox/__tests__/StatusChips.test.tsx:181:42
+    179|       const svg = screen.getByTestId('status-chip-archived').querySele…
+    180|       expect(svg).not.toBeNull();
+    181|       expect(svg!.getAttribute('class')).toContain('h-4');
+       |                                          ^
+    182|       expect(svg!.getAttribute('class')).toContain('w-4');
+    183|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 9 passed (16)
+   Start at  18:33:34
+   Duration  1.11s (transform 89ms, setup 155ms, import 139ms, tests 112ms, environment 554ms)
+
