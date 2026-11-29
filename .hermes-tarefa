@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=fechamento-kpi-cards-imagem-01
+ID=26101207474161
+BRANCH=v2/fechamento-kpi-cards-imagem-01-26101207474161
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fechamento-kpi-cards-imagem-01-26101207474161
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T07:47:16-03:00
+KANBAN=t_6c3ac46f
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fechamento-kpi-cards-imagem-01-26101207474161/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-26101207474161
+PRONTO_SHA=9e43d02d8cbb2fc16e4d8a92bd46bac5064a4f68

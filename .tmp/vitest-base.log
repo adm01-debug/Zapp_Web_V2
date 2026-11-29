@@ -1,0 +1,1204 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fechamento-kpi-cards-imagem-01-26101207474161/.tmp/prova-base
+
+·····························xx····················xxxxxxxxxxx··········stderr | src/components/tasks/__tests__/TasksModule.test.tsx > TasksModule — etapa 57 (QuickAdd da Agenda) > na Agenda existe um único QuickAdd, já apontando para o dia selecionado
+In HTML, <li> cannot be a descendant of <li>.
+This will cause a hydration error.
+
+  ...
+    <QueryClientProvider client={{}}>
+      <TasksModule>
+        <div data-testid="tasks-module" className="flex flex-...">
+          <div>
+          <PageHeader variant="plain" title="Tarefas" subtitle="0 abertas ..." breadcrumbs={[...]}>
+            <header className="flex flex-...">
+              <div className="flex items...">
+                <Breadcrumb>
+                  <nav ref={null} aria-label="breadcrumb">
+                    <BreadcrumbList>
+                      <ol ref={null} className="flex flex-...">
+                        <BreadcrumbItem>
+                        <BreadcrumbItem>
+>                         <li ref={null} className="inline-flex items-center gap-1.5">
+                            <BreadcrumbSeparator>
+>                             <li role="presentation" aria-hidden="true" className={"[&>svg]:size-3.5"}>
+                            ...
+              ...
+          ...
+
+<li> cannot contain a nested <li>.
+See this log for the ancestor stack trace.
+
+·············xx··········stderr | src/components/tasks/__tests__/TasksModule.test.tsx > TasksModule — etapas 77/78 (atalhos do registry + aria-live) > mover pelo kebab anuncia "Movida para {coluna} (n de limite)"
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuContentImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·········
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/tasks/__tests__/TasksModule.test.tsx > TasksModule — etapa 44 (KPIs no padrão ContactKpiCard) > renderiza 5 cards de 88px, cada um com tile de 44px
+TestingLibraryElementError: Unable to find an element with the text: Concluídas · 7 dias. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3"[39m
+  [33mdata-testid[39m=[32m"tasks-kpi-strip"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-yellow"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-triangle-alert h-5 w-5 text-kpi-yellow-fg"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 9v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 17h.01"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mAtrasadas[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m0[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-blue"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-calendar-days h-5 w-5 text-kpi-blue-fg"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M8 2v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 2v4"[39m
+        [36m/>[39m
+        [36m<rect[39m
+          [33mheight[39m=[32m"18"[39m
+          [33mrx[39m=[32m"2"[39m
+          [33mwidth[39m=[32m"18"[39m
+          [33mx[39m=[32m"3"[39m
+          [33my[39m=[32m"4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M3 10h18"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M8 14h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 14h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 14h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M8 18h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 18h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 18h.01"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mPara hoje[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m0[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-purple"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-loader h-5 w-5 text-kpi-purple-fg"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 2v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m16.2 7.8 2.9-2.9"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M18 12h4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m16.2 16.2 2.9 2.9"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 18v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m4.9 19.1 2.9-2.9"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M2 12h4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m4.9 4.9 2.9 2.9"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mFazendo[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m0/3[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-green"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-circle-check h-5 w-5 text-kpi-green-fg"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"12"[39m
+          [33mr[39m=[32m"10"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m9 12 2 2 4-4"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mConcluídas (7d)[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m0[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-muted"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-timer h-5 w-5 text-muted-foreground"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<line[39m
+          [33mx1[39m=[32m"10"[39m
+          [33mx2[39m=[32m"14"[39m
+          [33my1[39m=[32m"2"[39m
+          [33my2[39m=[32m"2"[39m
+        [36m/>[39m
+        [36m<line[39m
+          [33mx1[39m=[32m"12"[39m
+          [33mx2[39m=[32m"15"[39m
+          [33my1[39m=[32m"14"[39m
+          [33my2[39m=[32m"11"[39m
+        [36m/>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"14"[39m
+          [33mr[39m=[32m"8"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mTempo médio[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m—[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</div>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ valorDe src/components/tasks/__tests__/TasksModule.test.tsx:359:13
+    357|     const strip = within(screen.getByTestId('tasks-kpi-strip'));
+    358|     const valorDe = (label: string) =>
+    359|       strip.getByText(label).closest('[data-testid="kpi-card"]')
+       |             ^
+    360|         ?.querySelector('[data-testid="kpi-value"]')?.className ?? '';
+    361|
+ ❯ src/components/tasks/__tests__/TasksModule.test.tsx:367:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/components/tasks/__tests__/TasksModule.test.tsx > TasksModule — etapa 44 (KPIs no padrão ContactKpiCard) > pinta os tiles por tipo e mostra o WIP "n/3" no Fazendo
+AssertionError: expected 'h-11 w-11 rounded-xl flex items-cente…' to contain 'bg-kpi-yellow'
+
+Expected: "bg-kpi-yellow"
+Received: "h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-blue"
+
+ ❯ src/components/tasks/__tests__/TasksModule.test.tsx:396:33
+    394|     expect(tileDe('Atrasadas')).toContain('bg-destructive/15');
+    395|     // etapas 018/019/020: âmbar no dia, anel azul no limite, verde no…
+    396|     expect(tileDe('Para hoje')).toContain('bg-kpi-yellow');
+       |                                 ^
+    397|     expect(tileDe('Fazendo')).toContain('bg-kpi-blue');
+    398|     expect(tileDe('Concluídas · 7 dias')).toContain('bg-kpi-green');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 017 (Atrasadas) > com atrasadas: tile vermelho e subtítulo "Requer atenção" em tom destrutivo
+AssertionError: expected '<sem elemento>' to be 'Requer atenção' // Object.is equality
+
+Expected: "Requer atenção"
+Received: "<sem elemento>"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:55:36
+     53|     render(<TasksKpiStrip kpis={CHEIO} />);
+     54|     expect(tile('Atrasadas')).toContain('bg-destructive/15');
+     55|     expect(subtitulo('Atrasadas')).toBe('Requer atenção');
+       |                                    ^
+     56|     expect(subtituloClasse('Atrasadas')).toContain('text-destructive');
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 017 (Atrasadas) > sem atrasadas: tile neutro e subtítulo "Tudo em dia", sem tom destrutivo
+AssertionError: expected 'h-11 w-11 rounded-xl flex items-cente…' to contain 'bg-muted'
+
+Expected: "bg-muted"
+Received: "h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-yellow"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:62:31
+     60|     render(<TasksKpiStrip kpis={{ ...CHEIO, overdue: 0 }} />);
+     61|     expect(valor('Atrasadas')).toBe('0');
+     62|     expect(tile('Atrasadas')).toContain('bg-muted');
+       |                               ^
+     63|     expect(tile('Atrasadas')).not.toContain('bg-destructive/15');
+     64|     expect(subtitulo('Atrasadas')).toBe('Tudo em dia');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 018 (Para hoje) > tile âmbar e "Vencem hoje" quando há algo para hoje
+AssertionError: expected 'h-11 w-11 rounded-xl flex items-cente…' to contain 'bg-kpi-yellow'
+
+Expected: "bg-kpi-yellow"
+Received: "h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-blue"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:72:31
+     70|   it('tile âmbar e "Vencem hoje" quando há algo para hoje', () => {
+     71|     render(<TasksKpiStrip kpis={CHEIO} />);
+     72|     expect(tile('Para hoje')).toContain('bg-kpi-yellow');
+       |                               ^
+     73|     expect(subtitulo('Para hoje')).toBe('Vencem hoje');
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 018 (Para hoje) > com 0 diz "Nada vence hoje" e mantém o tile âmbar
+AssertionError: expected 'h-11 w-11 rounded-xl flex items-cente…' to contain 'bg-kpi-yellow'
+
+Expected: "bg-kpi-yellow"
+Received: "h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-blue"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:79:31
+     77|     render(<TasksKpiStrip kpis={{ ...CHEIO, dueToday: 0 }} />);
+     78|     expect(valor('Para hoje')).toBe('0');
+     79|     expect(tile('Para hoje')).toContain('bg-kpi-yellow');
+       |                               ^
+     80|     expect(subtitulo('Para hoje')).toBe('Nada vence hoje');
+     81|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 019 (Fazendo, anel do limite) > mostra "n/3", anel azul de progresso e "Limite atingido" no limite
+AssertionError: expected '<sem elemento>' to be 'Limite atingido' // Object.is equality
+
+Expected: "Limite atingido"
+Received: "<sem elemento>"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:88:34
+     86|     render(<TasksKpiStrip kpis={CHEIO} />);
+     87|     expect(valor('Fazendo')).toBe(`3/${LIMITE}`);
+     88|     expect(subtitulo('Fazendo')).toBe('Limite atingido');
+       |                                  ^
+     89|     expect(subtituloClasse('Fazendo')).toContain('text-destructive');
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 019 (Fazendo, anel do limite) > abaixo do limite: "Em andamento" e anel proporcional (1/3)
+AssertionError: expected '<sem elemento>' to be 'Em andamento' // Object.is equality
+
+Expected: "Em andamento"
+Received: "<sem elemento>"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:104:34
+    102|     render(<TasksKpiStrip kpis={{ ...CHEIO, doingCount: 1 }} />);
+    103|     expect(valor('Fazendo')).toBe(`1/${LIMITE}`);
+    104|     expect(subtitulo('Fazendo')).toBe('Em andamento');
+       |                                  ^
+    105|     expect(subtituloClasse('Fazendo')).not.toContain('text-destructive…
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 020 (Concluídas · 7 dias) > usa o rótulo novo, o subtítulo "Últimos 7 dias" e o tile verde
+TestingLibraryElementError: Unable to find an element with the text: Concluídas · 7 dias. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3"[39m
+      [33mdata-testid[39m=[32m"tasks-kpi-strip"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-destructive/15"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-triangle-alert h-5 w-5 text-destructive"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 9v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 17h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mAtrasadas[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m2[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-blue"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-calendar-days h-5 w-5 text-kpi-blue-fg"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 2v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 2v4"[39m
+            [36m/>[39m
+            [36m<rect[39m
+              [33mheight[39m=[32m"18"[39m
+              [33mrx[39m=[32m"2"[39m
+              [33mwidth[39m=[32m"18"[39m
+              [33mx[39m=[32m"3"[39m
+              [33my[39m=[32m"4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 10h18"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 14h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 18h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 18h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 18h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mPara hoje[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m4[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-purple"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-loader h-5 w-5 text-kpi-purple-fg"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 2v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m16.2 7.8 2.9-2.9"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M18 12h4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m16.2 16.2 2.9 2.9"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 18v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m4.9 19.1 2.9-2.9"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 12h4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m4.9 4.9 2.9 2.9"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mFazendo[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m3/3[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-green"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-circle-check h-5 w-5 text-kpi-green-fg"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m9 12 2 2 4-4"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mConcluídas (7d)[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m5[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-muted"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-timer h-5 w-5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"10"[39m
+              [33mx2[39m=[32m"14"[39m
+              [33my1[39m=[32m"2"[39m
+              [33my2[39m=[32m"2"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"15"[39m
+              [33my1[39m=[32m"14"[39m
+              [33my2[39m=[32m"11"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"14"[39m
+              [33mr[39m=[32m"8"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mTempo médio[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m9d[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ parteDoCard src/components/tasks/__tests__/kpiStripTarefas.test.tsx:38:23
+     36|
+     37| function parteDoCard(label: string, testid: string): string {
+     38|   const card = screen.getByText(label).closest('[data-testid="kpi-card…
+       |                       ^
+     39|   const el = card.querySelector(`[data-testid="${testid}"]`) as HTMLEl…
+     40|   return el ? (testid === 'kpi-value' || testid === 'kpi-subtitle' ? e…
+ ❯ valor src/components/tasks/__tests__/kpiStripTarefas.test.tsx:44:34
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:119:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 022 (Tempo médio, D13) > usa avgLeadTimeDays com a formatação pt-BR do cartão T03, não o ciclo
+AssertionError: expected '9d' to be '1,4 dias' // Object.is equality
+
+Expected: "1,4 dias"
+Received: "9d"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:129:34
+    127|     render(<TasksKpiStrip kpis={CHEIO} />);
+    128|     // ciclo = 9 dias: se o card lesse `avgCycleTimeDays` mostraria "9…
+    129|     expect(valor('Tempo médio')).toBe('1,4 dias');
+       |                                  ^
+    130|     expect(subtitulo('Tempo médio')).toBe('Da criação à conclusão');
+    131|     expect(tile('Tempo médio')).toContain('bg-muted');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 022 (Tempo médio, D13) > sem dados mostra o travessão (—)
+AssertionError: expected '9d' to be '—' // Object.is equality
+
+Expected: "—"
+Received: "9d"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:136:34
+    134|   it('sem dados mostra o travessão (—)', () => {
+    135|     render(<TasksKpiStrip kpis={{ ...CHEIO, avgLeadTimeDays: null }} /…
+    136|     expect(valor('Tempo médio')).toBe('—');
+       |                                  ^
+    137|   });
+    138|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — etapa 022 (Tempo médio, D13) > um dia exato escreve "1 dia" no singular
+AssertionError: expected '9d' to be '1 dia' // Object.is equality
+
+Expected: "1 dia"
+Received: "9d"
+
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:141:34
+    139|   it('um dia exato escreve "1 dia" no singular', () => {
+    140|     render(<TasksKpiStrip kpis={{ ...CHEIO, avgLeadTimeDays: 1 }} />);
+    141|     expect(valor('Tempo médio')).toBe('1 dia');
+       |                                  ^
+    142|   });
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/components/tasks/__tests__/kpiStripTarefas.test.tsx > TasksKpiStrip — acessibilidade > não tem violação de axe e mantém os 5 cards
+TestingLibraryElementError: Unable to find an element by: [data-testid="kpi-subtitle"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3"[39m
+      [33mdata-testid[39m=[32m"tasks-kpi-strip"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-destructive/15"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-triangle-alert h-5 w-5 text-destructive"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 9v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 17h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mAtrasadas[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m2[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-blue"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-calendar-days h-5 w-5 text-kpi-blue-fg"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 2v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 2v4"[39m
+            [36m/>[39m
+            [36m<rect[39m
+              [33mheight[39m=[32m"18"[39m
+              [33mrx[39m=[32m"2"[39m
+              [33mwidth[39m=[32m"18"[39m
+              [33mx[39m=[32m"3"[39m
+              [33my[39m=[32m"4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 10h18"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 14h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 14h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 14h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 18h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 18h.01"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 18h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mPara hoje[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m4[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-purple"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-loader h-5 w-5 text-kpi-purple-fg"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 2v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m16.2 7.8 2.9-2.9"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M18 12h4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m16.2 16.2 2.9 2.9"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 18v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m4.9 19.1 2.9-2.9"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M2 12h4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m4.9 4.9 2.9 2.9"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mFazendo[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m3/3[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-green"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-circle-check h-5 w-5 text-kpi-green-fg"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"m9 12 2 2 4-4"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mConcluídas (7d)[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m5[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+        [33mdata-testid[39m=[32m"kpi-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-muted"[39m
+          [33mdata-testid[39m=[32m"kpi-tile"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-timer h-5 w-5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"10"[39m
+              [33mx2[39m=[32m"14"[39m
+              [33my1[39m=[32m"2"[39m
+              [33my2[39m=[32m"2"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"15"[39m
+              [33my1[39m=[32m"14"[39m
+              [33my2[39m=[32m"11"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"14"[39m
+              [33mr[39m=[32m"8"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+          [36m>[39m
+            [0mTempo médio[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+            [33mdata-testid[39m=[32m"kpi-value"[39m
+          [36m>[39m
+            [0m9d[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/components/tasks/__tests__/kpiStripTarefas.test.tsx:149:28
+    147|     const { container } = render(<TasksKpiStrip kpis={CHEIO} />);
+    148|     expect(screen.getAllByTestId('kpi-card')).toHaveLength(5);
+    149|     for (const s of screen.getAllByTestId('kpi-subtitle')) expect(s.te…
+       |                            ^
+    150|     expect(await axe(container)).toHaveNoViolations();
+    151|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/hooks/tasks/__tests__/workItemAggregates.test.ts > kpis > avgLeadTimeDays mede criação -> conclusão mesmo sem started_at
+AssertionError: expected undefined to be 1.5 // Object.is equality
+
+- Expected:
+1.5
+
++ Received:
+undefined
+
+ ❯ src/hooks/tasks/__tests__/workItemAggregates.test.ts:295:36
+    293|
+    294|     expect(result.avgCycleTimeDays).toBe(1);
+    295|     expect(result.avgLeadTimeDays).toBe(1.5);
+       |                                    ^
+    296|   });
+    297|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/hooks/tasks/__tests__/workItemAggregates.test.ts > kpis > formatLeadTime escreve dias em pt-BR com uma casa decimal
+TypeError: formatLeadTime is not a function
+ ❯ src/hooks/tasks/__tests__/workItemAggregates.test.ts:299:12
+    297|
+    298|   it('formatLeadTime escreve dias em pt-BR com uma casa decimal', () =…
+    299|     expect(formatLeadTime(null)).toBe('—');
+       |            ^
+    300|     expect(formatLeadTime(1)).toBe('1 dia');
+    301|     expect(formatLeadTime(1.44)).toBe('1,4 dias');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  15 failed | 91 passed (106)
+   Start at  07:57:10
+   Duration  9.28s (transform 1.31s, setup 903ms, import 4.04s, tests 7.16s, environment 3.52s)
+
