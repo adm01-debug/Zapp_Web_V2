@@ -1,0 +1,13 @@
+PROJETO=Zapp_Web_V2
+SLUG=tl-165-talkx-supressao-refazer
+ID=2610090850d8d3
+BRANCH=v2/tl-165-talkx-supressao-refazer-2610090850d8d3
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-165-talkx-supressao-refazer-2610090850d8d3
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-09T08:50:43-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-165-talkx-supressao-refazer-2610090850d8d3/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-09
+DB_LOCAL=v2-2610090850d8d3
