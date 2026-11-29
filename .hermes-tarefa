@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=t-7b91f7dc
+ID=26101607416edf
+BRANCH=v2/t-7b91f7dc-26101607416edf
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-7b91f7dc-26101607416edf
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T07:41:13-03:00
+KANBAN=t_7b91f7dc
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-7b91f7dc-26101607416edf/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-26101607416edf

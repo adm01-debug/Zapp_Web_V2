@@ -1,0 +1,188 @@
+base-dump-ok
+================ CENÁRIO A (sem a anterior) ================
+psql:.tmp/prova-base-supabase.sql:29: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:47: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:56: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:65: ERROR:  must be able to SET ROLE "pgbouncer"
+psql:.tmp/prova-base-supabase.sql:74: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:83: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:92: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:161: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:174: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:187: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:227: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:283: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:343: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:385: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:418: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:477: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:519: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:545: ERROR:  must be able to SET ROLE "supabase_admin"
+psql:.tmp/prova-base-supabase.sql:563: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:585: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:609: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:630: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:648: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:686: ERROR:  must be able to SET ROLE "supabase_auth_admin"
+psql:.tmp/prova-base-supabase.sql:885: WARNING:  no privileges were granted for "armor"
+psql:.tmp/prova-base-supabase.sql:886: WARNING:  no privileges were granted for "armor"
+psql:.tmp/prova-base-supabase.sql:893: WARNING:  no privileges were granted for "armor"
+psql:.tmp/prova-base-supabase.sql:894: WARNING:  no privileges were granted for "armor"
+psql:.tmp/prova-base-supabase.sql:901: WARNING:  no privileges were granted for "crypt"
+psql:.tmp/prova-base-supabase.sql:902: WARNING:  no privileges were granted for "crypt"
+psql:.tmp/prova-base-supabase.sql:909: WARNING:  no privileges were granted for "dearmor"
+psql:.tmp/prova-base-supabase.sql:910: WARNING:  no privileges were granted for "dearmor"
+psql:.tmp/prova-base-supabase.sql:917: WARNING:  no privileges were granted for "decrypt"
+psql:.tmp/prova-base-supabase.sql:918: WARNING:  no privileges were granted for "decrypt"
+psql:.tmp/prova-base-supabase.sql:925: WARNING:  no privileges were granted for "decrypt_iv"
+psql:.tmp/prova-base-supabase.sql:926: WARNING:  no privileges were granted for "decrypt_iv"
+psql:.tmp/prova-base-supabase.sql:933: WARNING:  no privileges were granted for "digest"
+psql:.tmp/prova-base-supabase.sql:934: WARNING:  no privileges were granted for "digest"
+psql:.tmp/prova-base-supabase.sql:941: WARNING:  no privileges were granted for "digest"
+psql:.tmp/prova-base-supabase.sql:942: WARNING:  no privileges were granted for "digest"
+psql:.tmp/prova-base-supabase.sql:949: WARNING:  no privileges were granted for "encrypt"
+psql:.tmp/prova-base-supabase.sql:950: WARNING:  no privileges were granted for "encrypt"
+psql:.tmp/prova-base-supabase.sql:957: WARNING:  no privileges were granted for "encrypt_iv"
+psql:.tmp/prova-base-supabase.sql:958: WARNING:  no privileges were granted for "encrypt_iv"
+psql:.tmp/prova-base-supabase.sql:965: WARNING:  no privileges were granted for "gen_random_bytes"
+psql:.tmp/prova-base-supabase.sql:966: WARNING:  no privileges were granted for "gen_random_bytes"
+psql:.tmp/prova-base-supabase.sql:973: WARNING:  no privileges were granted for "gen_random_uuid"
+psql:.tmp/prova-base-supabase.sql:974: WARNING:  no privileges were granted for "gen_random_uuid"
+psql:.tmp/prova-base-supabase.sql:981: WARNING:  no privileges were granted for "gen_salt"
+psql:.tmp/prova-base-supabase.sql:982: WARNING:  no privileges were granted for "gen_salt"
+psql:.tmp/prova-base-supabase.sql:989: WARNING:  no privileges were granted for "gen_salt"
+psql:.tmp/prova-base-supabase.sql:990: WARNING:  no privileges were granted for "gen_salt"
+psql:.tmp/prova-base-supabase.sql:1022: WARNING:  no privileges were granted for "hmac"
+psql:.tmp/prova-base-supabase.sql:1023: WARNING:  no privileges were granted for "hmac"
+psql:.tmp/prova-base-supabase.sql:1030: WARNING:  no privileges were granted for "hmac"
+psql:.tmp/prova-base-supabase.sql:1031: WARNING:  no privileges were granted for "hmac"
+psql:.tmp/prova-base-supabase.sql:1038: WARNING:  no privileges were granted for "pg_stat_statements"
+psql:.tmp/prova-base-supabase.sql:1045: WARNING:  no privileges were granted for "pg_stat_statements_info"
+psql:.tmp/prova-base-supabase.sql:1052: ERROR:  permission denied for function pg_stat_statements_reset
+psql:.tmp/prova-base-supabase.sql:1059: WARNING:  no privileges were granted for "pgp_armor_headers"
+psql:.tmp/prova-base-supabase.sql:1060: WARNING:  no privileges were granted for "pgp_armor_headers"
+psql:.tmp/prova-base-supabase.sql:1067: WARNING:  no privileges were granted for "pgp_key_id"
+psql:.tmp/prova-base-supabase.sql:1068: WARNING:  no privileges were granted for "pgp_key_id"
+psql:.tmp/prova-base-supabase.sql:1075: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:.tmp/prova-base-supabase.sql:1076: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:.tmp/prova-base-supabase.sql:1083: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:.tmp/prova-base-supabase.sql:1084: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:.tmp/prova-base-supabase.sql:1091: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:.tmp/prova-base-supabase.sql:1092: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:.tmp/prova-base-supabase.sql:1099: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1100: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1107: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1108: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1115: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1116: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1123: WARNING:  no privileges were granted for "pgp_pub_encrypt"
+psql:.tmp/prova-base-supabase.sql:1124: WARNING:  no privileges were granted for "pgp_pub_encrypt"
+psql:.tmp/prova-base-supabase.sql:1131: WARNING:  no privileges were granted for "pgp_pub_encrypt"
+psql:.tmp/prova-base-supabase.sql:1132: WARNING:  no privileges were granted for "pgp_pub_encrypt"
+psql:.tmp/prova-base-supabase.sql:1139: WARNING:  no privileges were granted for "pgp_pub_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1140: WARNING:  no privileges were granted for "pgp_pub_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1147: WARNING:  no privileges were granted for "pgp_pub_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1148: WARNING:  no privileges were granted for "pgp_pub_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1155: WARNING:  no privileges were granted for "pgp_sym_decrypt"
+psql:.tmp/prova-base-supabase.sql:1156: WARNING:  no privileges were granted for "pgp_sym_decrypt"
+psql:.tmp/prova-base-supabase.sql:1163: WARNING:  no privileges were granted for "pgp_sym_decrypt"
+psql:.tmp/prova-base-supabase.sql:1164: WARNING:  no privileges were granted for "pgp_sym_decrypt"
+psql:.tmp/prova-base-supabase.sql:1171: WARNING:  no privileges were granted for "pgp_sym_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1172: WARNING:  no privileges were granted for "pgp_sym_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1179: WARNING:  no privileges were granted for "pgp_sym_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1180: WARNING:  no privileges were granted for "pgp_sym_decrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1187: WARNING:  no privileges were granted for "pgp_sym_encrypt"
+psql:.tmp/prova-base-supabase.sql:1188: WARNING:  no privileges were granted for "pgp_sym_encrypt"
+psql:.tmp/prova-base-supabase.sql:1195: WARNING:  no privileges were granted for "pgp_sym_encrypt"
+psql:.tmp/prova-base-supabase.sql:1196: WARNING:  no privileges were granted for "pgp_sym_encrypt"
+psql:.tmp/prova-base-supabase.sql:1203: WARNING:  no privileges were granted for "pgp_sym_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1204: WARNING:  no privileges were granted for "pgp_sym_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1211: WARNING:  no privileges were granted for "pgp_sym_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1212: WARNING:  no privileges were granted for "pgp_sym_encrypt_bytea"
+psql:.tmp/prova-base-supabase.sql:1240: WARNING:  no privileges were granted for "uuid_generate_v1"
+psql:.tmp/prova-base-supabase.sql:1241: WARNING:  no privileges were granted for "uuid_generate_v1"
+psql:.tmp/prova-base-supabase.sql:1248: WARNING:  no privileges were granted for "uuid_generate_v1mc"
+psql:.tmp/prova-base-supabase.sql:1249: WARNING:  no privileges were granted for "uuid_generate_v1mc"
+psql:.tmp/prova-base-supabase.sql:1256: WARNING:  no privileges were granted for "uuid_generate_v3"
+psql:.tmp/prova-base-supabase.sql:1257: WARNING:  no privileges were granted for "uuid_generate_v3"
+psql:.tmp/prova-base-supabase.sql:1264: WARNING:  no privileges were granted for "uuid_generate_v4"
+psql:.tmp/prova-base-supabase.sql:1265: WARNING:  no privileges were granted for "uuid_generate_v4"
+psql:.tmp/prova-base-supabase.sql:1272: WARNING:  no privileges were granted for "uuid_generate_v5"
+psql:.tmp/prova-base-supabase.sql:1273: WARNING:  no privileges were granted for "uuid_generate_v5"
+psql:.tmp/prova-base-supabase.sql:1280: WARNING:  no privileges were granted for "uuid_nil"
+psql:.tmp/prova-base-supabase.sql:1281: WARNING:  no privileges were granted for "uuid_nil"
+psql:.tmp/prova-base-supabase.sql:1288: WARNING:  no privileges were granted for "uuid_ns_dns"
+psql:.tmp/prova-base-supabase.sql:1289: WARNING:  no privileges were granted for "uuid_ns_dns"
+psql:.tmp/prova-base-supabase.sql:1296: WARNING:  no privileges were granted for "uuid_ns_oid"
+psql:.tmp/prova-base-supabase.sql:1297: WARNING:  no privileges were granted for "uuid_ns_oid"
+psql:.tmp/prova-base-supabase.sql:1304: WARNING:  no privileges were granted for "uuid_ns_url"
+psql:.tmp/prova-base-supabase.sql:1305: WARNING:  no privileges were granted for "uuid_ns_url"
+psql:.tmp/prova-base-supabase.sql:1312: WARNING:  no privileges were granted for "uuid_ns_x500"
+psql:.tmp/prova-base-supabase.sql:1313: WARNING:  no privileges were granted for "uuid_ns_x500"
+psql:.tmp/prova-base-supabase.sql:1330: ERROR:  permission denied for function pg_reload_conf
+psql:.tmp/prova-base-supabase.sql:1345: ERROR:  permission denied for function _crypto_aead_det_decrypt
+psql:.tmp/prova-base-supabase.sql:1346: ERROR:  permission denied for function _crypto_aead_det_decrypt
+psql:.tmp/prova-base-supabase.sql:1353: ERROR:  permission denied for function create_secret
+psql:.tmp/prova-base-supabase.sql:1354: ERROR:  permission denied for function create_secret
+psql:.tmp/prova-base-supabase.sql:1361: ERROR:  permission denied for function update_secret
+psql:.tmp/prova-base-supabase.sql:1362: ERROR:  permission denied for function update_secret
+psql:.tmp/prova-base-supabase.sql:1409: WARNING:  no privileges were granted for "pg_stat_statements"
+psql:.tmp/prova-base-supabase.sql:1416: WARNING:  no privileges were granted for "pg_stat_statements_info"
+psql:.tmp/prova-base-supabase.sql:1423: WARNING:  no privileges were granted for "secrets"
+psql:.tmp/prova-base-supabase.sql:1424: WARNING:  no privileges were granted for "secrets"
+psql:.tmp/prova-base-supabase.sql:1431: WARNING:  no privileges were granted for "decrypted_secrets"
+psql:.tmp/prova-base-supabase.sql:1432: WARNING:  no privileges were granted for "decrypted_secrets"
+psql:.tmp/prova-base-supabase.sql:1439: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1440: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1447: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1448: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1455: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1456: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1463: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1470: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1477: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1484: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1485: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1486: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1487: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1494: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1495: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1496: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1497: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1504: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1505: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1506: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1507: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1514: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1515: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1516: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1517: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1524: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1525: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1526: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1527: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1534: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1535: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1536: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1537: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1554: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1555: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1556: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1557: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1574: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1575: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1576: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1577: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1594: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1595: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1596: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1597: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1604: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1605: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1612: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1613: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1620: ERROR:  permission denied to change default privileges
+psql:.tmp/prova-base-supabase.sql:1621: ERROR:  permission denied to change default privileges
+psql:supabase/migrations/20260908120000_talkx_segments_templates_events.sql:76: ERROR:  relation "public.talkx_campaigns" does not exist
+FALHA-apply db=prova_a file=20260908120000_talkx_segments_templates_events.sql
+EXIT=1

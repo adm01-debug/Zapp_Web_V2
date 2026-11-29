@@ -1,0 +1,23 @@
+OK      dependencias    3s
+OK      db_guard        0s
+OK      tipos         529s
+OK      lint          263s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+FALHOU  testes       2163s  (ver /home/joaquim_ataides/.local/state/zapp-verify/3eebd2a59740/testes.log)
+    282|
+    283|     expect(await screen.findByText('Você apagou esta mensagem')).toBeI…
+       |                         ^
+    284|   });
+    285|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1498 passed | 5 skipped (1504)
+      Tests  1 failed | 13234 passed | 24 expected fail | 48 todo (13307)
+   Start at  08:28:26
+   Duration  2162.53s (transform 160.80s, setup 852.28s, import 1642.02s, tests 2318.34s, environment 3129.09s)
+
+error: script "test" exited with code 1
+VERIFY: VERMELHO em testes (2959s)
