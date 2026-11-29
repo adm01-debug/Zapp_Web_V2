@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=tl-122-editor-vazio-retomar
+ID=26101602067d04
+BRANCH=v2/tl-122-editor-vazio-retomar-26101602067d04
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-26101602067d04
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T02:06:59-03:00
+KANBAN=t_491596b3
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-editor-vazio-retomar-26101602067d04/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-26101602067d04
