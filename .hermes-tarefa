@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=fatia-contatos-tags
+ID=2610151458c077
+BRANCH=v2/fatia-contatos-tags-2610151458c077
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fatia-contatos-tags-2610151458c077
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T14:58:31-03:00
+KANBAN=t_7d38e49b
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fatia-contatos-tags-2610151458c077/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-2610151458c077
