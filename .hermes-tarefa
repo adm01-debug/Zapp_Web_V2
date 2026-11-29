@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=menu-mensagem-favoritar-fixar-responder
+ID=2610121735d552
+BRANCH=v2/menu-mensagem-favoritar-fixar-responder-2610121735d552
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/menu-mensagem-favoritar-fixar-responder-2610121735d552
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T17:35:05-03:00
+KANBAN=t_a3842ab6
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/menu-mensagem-favoritar-fixar-responder-2610121735d552/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610121735d552
