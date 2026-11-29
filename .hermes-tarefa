@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=refazer-espelho-ci-hooks-favoritar-fixar
+ID=261011122420ba
+BRANCH=v2/refazer-espelho-ci-hooks-favoritar-fixar-261011122420ba
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/refazer-espelho-ci-hooks-favoritar-fixar-261011122420ba
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T12:24:36-03:00
+KANBAN=t_f6e230c4
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/refazer-espelho-ci-hooks-favoritar-fixar-261011122420ba/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-261011122420ba
+PRONTO_SHA=973786c8aa69156b1d85bde7c7a29b6147471010

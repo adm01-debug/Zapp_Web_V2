@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/refazer-espelho-ci-hooks-favoritar-fixar-261011122420ba
+
+················
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  12:32:27
+   Duration  1.44s (transform 282ms, setup 728ms, import 424ms, tests 904ms, environment 2.65s)
+
