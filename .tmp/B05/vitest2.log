@@ -1,0 +1,133 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-48-merge-b05-misc-20-2610171434a052
+
+ ❯ src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx (0 test)
+Not implemented: Window's scrollTo() method
+ ❯ src/services/__tests__/outbound-message.service.test.ts (27 tests | 3 failed) 4764ms
+     × a fila é do usuário: trocar de atendente na mesma máquina não envia o texto alheio (fila offline) 7ms
+     × com a rede caída a mensagem espera na fila local e sai sozinha na reconexão (SL-070/025) 52ms
+     × offline "ok" -> drena -> online "ok" gera DUAS mensagens: id novo e um despacho por envio 503ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx [ src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx ]
+Error: [vitest] No "createLogger" export is defined on the "@/lib/logger" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("@/lib/logger"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ src/lib/invokeEdge.ts:36:13
+     34| import { createLogger, generateCorrelationId } from '@/lib/logger';
+     35|
+     36| const log = createLogger('edge-invoke');
+       |             ^
+     37|
+     38| /** Cabeçalho canônico do id (compatível com a V3). */
+ ❯ src/services/outbound-message.service.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > a fila é do usuário: trocar de atendente na mesma máquina não envia o texto alheio (fila offline)
+AssertionError: expected [ undefined ] to deeply equal [ 'atendente-a' ]
+
+- Expected
++ Received
+
+  [
+-   "atendente-a",
++   undefined,
+  ]
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:209:72
+    207|     }
+    208|     // O dono vai gravado no item.
+    209|     expect((await offlineSendQueue.list()).map((item) => item.userId))…
+       |                                                                        ^
+    210|
+    211|     // B entra na mesma máquina e a rede volta: a fila do A não é dele.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > com a rede caída a mensagem espera na fila local e sai sozinha na reconexão (SL-070/025)
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -2,7 +2,12 @@
+    "message-delivery",
+    {
+      "body": {
+        "messageId": "e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc",
+      },
++     "headers": {
++       "traceparent": "00-1a14afae102230000000000000000000-1a14afae10224000-01",
++       "x-correlation-id": "req_18_mvcox8g2",
++       "x-request-id": "req_18_mvcox8g2",
++     },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:501:20
+    499|       p_content: 'composta offline',
+    500|     }));
+    501|     expect(invoke).toHaveBeenCalledWith('message-delivery', {
+       |                    ^
+    502|       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
+    503|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > offline "ok" -> drena -> online "ok" gera DUAS mensagens: id novo e um despacho por envio
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -2,7 +2,12 @@
+    "message-delivery",
+    {
+      "body": {
+        "messageId": "srv-online",
+      },
++     "headers": {
++       "traceparent": "00-1a14afae3602d0000000000000000000-1a14afae3602e000-01",
++       "x-correlation-id": "req_23_mvcox8ww",
++       "x-request-id": "req_23_mvcox8ww",
++     },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:670:20
+    668|     const ids = rpc.mock.calls.map(([, args]) => args.p_client_message…
+    669|     expect(ids).toEqual(['acao-2']);
+    670|     expect(invoke).toHaveBeenCalledWith('message-delivery', { body: { …
+       |                    ^
+    671|   });
+    672|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 9 passed (11)
+      Tests  3 failed | 169 passed (172)
+   Start at  14:48:34
+   Duration  5.59s (transform 694ms, setup 1.14s, import 1.94s, tests 6.10s, environment 4.93s)
+

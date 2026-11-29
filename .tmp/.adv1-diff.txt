@@ -1,0 +1,1852 @@
+diff --git a/src/lib/__tests__/crossTabDrainLock.test.ts b/src/lib/__tests__/crossTabDrainLock.test.ts
+new file mode 100644
+index 0000000000..4553838350
+--- /dev/null
++++ b/src/lib/__tests__/crossTabDrainLock.test.ts
+@@ -0,0 +1,167 @@
++/**
++ * PK-28 · paridade doc 06 — trava de drenagem da fila offline entre abas.
++ *
++ * O defeito que este teste prende: a fila é o MESMO IndexedDB para todas as abas
++ * da origem e o `online` volta em todas elas. Sem coordenação, cada mensagem da
++ * fila era entregue uma vez por aba.
++ */
++import { afterEach, describe, expect, it, vi } from 'vitest';
++
++import { FakeBroadcastChannel } from '@/test/fakeBroadcastChannel';
++import {
++  createCrossTabDrainLock,
++  OFFLINE_QUEUE_LOCK_NAME,
++  type CrossTabDrainLock,
++} from '../crossTabDrainLock';
++
++/**
++ * `LockManager` de mentira que modela SÓ o que o módulo usa: `ifAvailable`.
++ * Com a trava tomada, o callback recebe `null` e o navegador NÃO enfileira —
++ * é exatamente essa a diferença que faz a aba perdedora desistir da drenagem.
++ */
++function fakeLockManager() {
++  const tomadas = new Set<string>();
++  const request = vi.fn(
++    async (
++      name: string,
++      options: { ifAvailable?: boolean } | undefined,
++      callback: (lock: { name: string } | null) => Promise<unknown>,
++    ) => {
++      if (options?.ifAvailable && tomadas.has(name)) return callback(null);
++      tomadas.add(name);
++      try {
++        return await callback({ name });
++      } finally {
++        tomadas.delete(name);
++      }
++    },
++  );
++  return { request } as unknown as LockManager;
++}
++
++afterEach(() => {
++  FakeBroadcastChannel.reset();
++});
++
++describe('createCrossTabDrainLock — navigator.locks', () => {
++  it('duas abas no mesmo navegador: só a que pega a trava drena', async () => {
++    const locks = fakeLockManager();
++    const abaA = createCrossTabDrainLock({ locks, tabId: 'aba-a' });
++    const abaB = createCrossTabDrainLock({ locks, tabId: 'aba-b' });
++
++    let liberarA: () => void = () => {};
++    const Asegurou = new Promise<void>((resolve) => {
++      liberarA = resolve;
++    });
++    const drenouA = vi.fn(async () => {
++      await Asegurou;
++      return 'mensagem entregue por A';
++    });
++    const drenouB = vi.fn(async () => 'mensagem entregue por B');
++
++    const corridaA = abaA.runExclusive(drenouA);
++    await new Promise((resolve) => setTimeout(resolve, 0));
++
++    const resultadoB = await abaB.runExclusive(drenouB);
++    expect(resultadoB).toEqual({ ran: false });
++    expect(drenouB).not.toHaveBeenCalled();
++
++    liberarA();
++    await expect(corridaA).resolves.toEqual({ ran: true, value: 'mensagem entregue por A' });
++    expect(drenouA).toHaveBeenCalledTimes(1);
++
++    abaA.dispose();
++    abaB.dispose();
++  });
++
++  it('liberada a trava, a próxima drenagem roda (a fila não fica presa)', async () => {
++    const locks = fakeLockManager();
++    const abaA = createCrossTabDrainLock({ locks, tabId: 'aba-a' });
++    const abaB = createCrossTabDrainLock({ locks, tabId: 'aba-b' });
++
++    await expect(abaA.runExclusive(async () => 'primeira')).resolves.toEqual({ ran: true, value: 'primeira' });
++    // A já liberou: B pode drenar agora.
++    await expect(abaB.runExclusive(async () => 'segunda')).resolves.toEqual({ ran: true, value: 'segunda' });
++
++    abaA.dispose();
++    abaB.dispose();
++  });
++
++  it('erro dentro da drenagem propaga e não deixa a trava presa', async () => {
++    const locks = fakeLockManager();
++    const aba = createCrossTabDrainLock({ locks, tabId: 'aba-a' });
++
++    await expect(aba.runExclusive(async () => {
++      throw new Error('entrega indisponível');
++    })).rejects.toThrow('entrega indisponível');
++
++    await expect(aba.runExclusive(async () => 'depois')).resolves.toEqual({ ran: true, value: 'depois' });
++    aba.dispose();
++  });
++});
++
++describe('createCrossTabDrainLock — eleição pelo BroadcastChannel', () => {
++  /** Cada chamada abra uma "aba" nova ligada ao mesmo nome de canal. */
++  function abrirCanal(name: string): BroadcastChannel {
++    return new FakeBroadcastChannel(name) as unknown as BroadcastChannel;
++  }
++
++  function duasAbas() {
++    const comum = {
++      locks: null,
++      settle: () => new Promise<void>((resolve) => setTimeout(resolve, 0)),
++      now: () => 1_000,
++      createChannel: abrirCanal,
++    };
++    return {
++      abaA: createCrossTabDrainLock({ ...comum, tabId: 'aba-a' }),
++      abaB: createCrossTabDrainLock({ ...comum, tabId: 'aba-b' }),
++    };
++  }
++
++  it('sem navigator.locks: a eleição deixa uma aba com a drenagem e a outra desiste', async () => {
++    const { abaA, abaB } = duasAbas();
++    const drenouA = vi.fn(async () => 'A');
++    const drenouB = vi.fn(async () => 'B');
++
++    const corridaA = abaA.runExclusive(drenouA);
++    const resultadoB = await abaB.runExclusive(drenouB);
++
++    expect(resultadoB).toEqual({ ran: false });
++    expect(drenouB).not.toHaveBeenCalled();
++    await expect(corridaA).resolves.toEqual({ ran: true, value: 'A' });
++
++    abaA.dispose();
++    abaB.dispose();
++  });
++
++  it('sem canal (aba única): não há com quem disputar, então drena', async () => {
++    const aba = createCrossTabDrainLock({ locks: null, createChannel: () => null });
++    await expect(aba.runExclusive(async () => 'única')).resolves.toEqual({ ran: true, value: 'única' });
++    aba.dispose();
++  });
++
++  it('a aba perdedora drena depois, quando a vencedora libera', async () => {
++    const { abaA, abaB } = duasAbas();
++
++    await expect(abaA.runExclusive(async () => 'A')).resolves.toEqual({ ran: true, value: 'A' });
++    await expect(abaB.runExclusive(async () => 'B')).resolves.toEqual({ ran: true, value: 'B' });
++
++    abaA.dispose();
++    abaB.dispose();
++  });
++});
++
++describe('createCrossTabDrainLock — contrato de nome', () => {
++  it('usa o nome canônico da trava da fila offline', async () => {
++    const locks = fakeLockManager();
++    const aba: CrossTabDrainLock = createCrossTabDrainLock({ locks, tabId: 'aba-a' });
++    await aba.runExclusive(async () => null);
++    expect(locks.request).toHaveBeenCalledWith(
++      OFFLINE_QUEUE_LOCK_NAME,
++      { ifAvailable: true },
++      expect.any(Function),
++    );
++    aba.dispose();
++  });
++});
+diff --git a/src/lib/__tests__/productName.test.ts b/src/lib/__tests__/productName.test.ts
+new file mode 100644
+index 0000000000..356ed709aa
+--- /dev/null
++++ b/src/lib/__tests__/productName.test.ts
+@@ -0,0 +1,15 @@
++import { describe, expect, it } from 'vitest';
++
++import { PRODUCT_NAME, formatDocumentTitle } from '../productName';
++
++describe('productName', () => {
++  it('usa "ZAPP WEB" — a mesma marca do index.html e do manifest', () => {
++    expect(PRODUCT_NAME).toBe('ZAPP WEB');
++  });
++
++  it('monta "Tela | ZAPP WEB" e só a marca quando não há tela', () => {
++    expect(formatDocumentTitle('Tela')).toBe('Tela | ZAPP WEB');
++    expect(formatDocumentTitle('')).toBe('ZAPP WEB');
++    expect(formatDocumentTitle(undefined)).toBe('ZAPP WEB');
++  });
++});
+diff --git a/src/lib/__tests__/serverLogin.test.ts b/src/lib/__tests__/serverLogin.test.ts
+index 3be7cedfd7..48f3fb99c1 100644
+--- a/src/lib/__tests__/serverLogin.test.ts
++++ b/src/lib/__tests__/serverLogin.test.ts
+@@ -120,7 +120,6 @@ describe('serverLogin', () => {
+   it.each([
+     ['rede', () => { throw new TypeError('Failed to fetch'); }],
+     ['5xx', () => jsonResponse(500, { error: 'Internal error' })],
+-    ['429', () => jsonResponse(429, { error: 'Rate limit exceeded' })],
+     ['200 sem tokens', () => jsonResponse(200, { ok: true })],
+     ['corpo nao-JSON', () => new Response('<html>', { status: 502 })],
+   ])('%s vira unavailable para o chamador cair no signInWithPassword', async (_name, impl) => {
+@@ -131,6 +130,87 @@ describe('serverLogin', () => {
+     expect(r.unavailable).toBe(true);
+   });
+ 
++  /** Resposta 429 da edge `auth-login`, com o corpo generico dela. */
++  const rateLimitedResponse = (headers: Record<string, string> = {}) =>
++    new Response(JSON.stringify({ error: 'Rate limit exceeded' }), {
++      status: 429,
++      headers: { 'Content-Type': 'application/json', ...headers },
++    });
++
++  /**
++   * O BUG: o 429 do rate limit da edge caia no ramo generico e a pessoa lia
++   * "Login temporariamente indisponivel. Tente novamente em instantes." — como se
++   * o servico estivesse fora. Sao MUITAS TENTATIVAS: mensagem propria, e por isso
++   * o 429 sai da lista acima (deixou de ser `unavailable`).
++   */
++  it('429 tem mensagem propria e nao e indisponivel nem lockout de conta', async () => {
++    fetchMock.mockResolvedValue(rateLimitedResponse());
++    const r = await serverLogin('a@b.co', 'x');
++    expect(r.ok).toBe(false);
++    if (r.ok) throw new Error('unreachable');
++    expect(r.unavailable).toBe(false);
++    if (!('rateLimited' in r)) throw new Error('esperava rateLimited');
++    expect(r.rateLimited).toBe(true);
++    expect(r.error).toBe('Muitas tentativas de login. Aguarde alguns minutos.');
++    expect(r.error).not.toMatch(/indisponivel/i);
++    // Nem lockout: a senha nao foi conferida, entao nao ha tentativa contabilizada
++    // (com attempts > 0 a tela de login anunciaria "N tentativas restantes").
++    expect(r.lock.isLocked).toBe(false);
++    expect(r.lock.attempts).toBe(0);
++  });
++
++  it('429 nao revela se a conta existe: a mensagem nao depende do corpo da edge', async () => {
++    // A edge usa o mesmo "Rate limit exceeded" para o limite por IP e por e-mail;
++    // a mensagem do front nao pode derivar de nada disso nem do e-mail digitado.
++    fetchMock.mockResolvedValueOnce(rateLimitedResponse());
++    const porIp = await serverLogin('nao-existe@b.co', 'x');
++    fetchMock.mockResolvedValueOnce(
++      new Response(JSON.stringify({ error: 'Email rate limit exceeded' }), { status: 429 }),
++    );
++    const porEmail = await serverLogin('existe@b.co', 'x');
++    if (porIp.ok || porEmail.ok) throw new Error('unreachable');
++    expect(porIp.error).toBe(porEmail.error);
++    expect(String(porIp.error)).not.toMatch(/@|conta|existe|senha/i);
++  });
++
++  it('429 sem corpo JSON (proxy/CDN) ainda vira rateLimited, com a mensagem generica', async () => {
++    // O ramo do 429 nao pode depender do corpo: um 429 de proxy/CDN vem HTML.
++    fetchMock.mockResolvedValue(new Response('<html>429</html>', { status: 429 }));
++    const r = await serverLogin('a@b.co', 'x');
++    if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
++    expect(r.error).toBe('Muitas tentativas de login. Aguarde alguns minutos.');
++    expect(r.retryAfterSeconds).toBeNull();
++  });
++
++  it('429 usa o Retry-After em segundos quando a edge o envia', async () => {
++    fetchMock.mockResolvedValue(rateLimitedResponse({ 'Retry-After': '45' }));
++    const r = await serverLogin('a@b.co', 'x');
++    if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
++    expect(r.retryAfterSeconds).toBe(45);
++    expect(r.error).toBe('Muitas tentativas de login. Tente novamente em 45s.');
++  });
++
++  it('429 aceita Retry-After como data HTTP', async () => {
++    const em90s = new Date(Date.now() + 90_000).toUTCString();
++    fetchMock.mockResolvedValue(rateLimitedResponse({ 'Retry-After': em90s }));
++    const r = await serverLogin('a@b.co', 'x');
++    if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
++    expect(r.retryAfterSeconds).toBeGreaterThan(60);
++    expect(r.retryAfterSeconds).toBeLessThanOrEqual(90);
++    expect(r.error).toContain('min.');
++  });
++
++  it('Retry-After ilegivel ou no passado nao vira espera inventada', async () => {
++    const casos = ['em breve', '0', new Date(Date.now() - 60_000).toUTCString()];
++    for (const valor of casos) {
++      fetchMock.mockResolvedValue(rateLimitedResponse({ 'Retry-After': valor }));
++      const r = await serverLogin('a@b.co', 'x');
++      if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
++      expect(r.retryAfterSeconds).toBeNull();
++      expect(r.error).toBe('Muitas tentativas de login. Aguarde alguns minutos.');
++    }
++  });
++
+   /**
+    * O BUG: com o banco respondendo 522 a edge auth-login trava nos ~5 round-trips
+    * dela. Sem teto de espera o fetch fica pendurado, o spinner do botao nunca sai
+diff --git a/src/lib/crossTabDrainLock.ts b/src/lib/crossTabDrainLock.ts
+new file mode 100644
+index 0000000000..db75523ac1
+--- /dev/null
++++ b/src/lib/crossTabDrainLock.ts
+@@ -0,0 +1,245 @@
++/**
++ * Trava de drenagem da fila offline entre abas (PK-28 · paridade doc 06).
++ *
++ * A fila (`offlineQueue.ts`) mora no IndexedDB — o MESMO banco para todas as abas
++ * da mesma origem — e o evento `online` chega em todas elas. Sem coordenação,
++ * duas abas drenam a mesma fila no mesmo instante: cada mensagem sai duas vezes
++ * (a chave `clientMessageId` evita a linha duplicada no servidor, mas o request e
++ * o disparo acontecem em dobro e a segunda aba apaga o item que a primeira ainda
++ * está entregando).
++ *
++ * Contrato: `runExclusive(fn)` roda `fn` em NO MÁXIMO uma aba por vez. A aba que
++ * pega a trava drena; as outras recebem `{ ran: false }` e não tocam a fila.
++ *
++ * Escada de recursos (mesma filosofia de `crossTabSendDedupe` e `tabLeaderStore`):
++ * 1. `navigator.locks.request(nome, { ifAvailable: true })` — exclusão real entre
++ *    abas do mesmo navegador. `ifAvailable` é o ponto: a aba que perdeu NÃO
++ *    espera a vez (não enfileira o callback), ela desiste da drenagem.
++ * 2. Sem `navigator.locks`: eleição por `BroadcastChannel` — reivindicação com
++ *    `(at, tabId)` e janela de settle, igual ao dedupe de envio.
++ * 3. Sem canal (ou canal quebrado): aba única — não há com quem disputar, drena.
++ *
++ * Módulo puro: sem React. Toda a concorrência é injetável, para o teste montar
++ * duas "abas" no mesmo processo.
++ */
++
++/** Nome da trava Web Locks — uma só para a fila offline do Zapp. */
++export const OFFLINE_QUEUE_LOCK_NAME = 'zapp-offline-queue';
++
++/** Canal da eleição quando não há `navigator.locks`. */
++export const OFFLINE_QUEUE_LOCK_CHANNEL_NAME = 'zapp-offline-queue-lock';
++
++/** Janela em que uma reivindicação rival ainda conta como "a mesma disputa". */
++export const OFFLINE_QUEUE_LOCK_WINDOW_MS = 2_000;
++
++type LockMessage =
++  | { version: 1; type: 'CLAIM'; tabId: string; at: number }
++  | { version: 1; type: 'RELEASE'; tabId: string };
++
++interface Claim {
++  tabId: string;
++  at: number;
++}
++
++export interface CrossTabDrainLock {
++  /**
++   * Roda `fn` se — e somente se — esta aba pegar a trava.
++   * `{ ran: false }` = outra aba está drenando; quem chamou não faz nada.
++   * Erro de `fn` propaga (a trava é liberada no `finally`).
++   */
++  runExclusive<T>(fn: () => Promise<T>): Promise<{ ran: boolean; value?: T }>;
++  /** Fecha o canal (desmonte da aba nos testes). */
++  dispose(): void;
++}
++
++export interface CrossTabDrainLockOptions {
++  lockName?: string;
++  channelName?: string;
++  tabId?: string;
++  now?: () => number;
++  /** Janela de espera pela reivindicação rival antes de decidir (eleição por canal). */
++  settle?: () => Promise<void>;
++  /** Injeção do LockManager (teste); `null` força a eleição por canal. */
++  locks?: LockManager | null;
++  /** Injeção do canal (teste); `null` força o modo aba única. */
++  createChannel?: (name: string) => BroadcastChannel | null;
++  windowMs?: number;
++}
++
++let contadorSemCrypto = 0;
++
++/** Identidade da aba, na mesma escada de recurso do `crossTabSendDedupe`. */
++function generateTabId(): string {
++  try {
++    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
++      return crypto.randomUUID();
++    }
++    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
++      const sorte = crypto.getRandomValues(new Uint32Array(1))[0];
++      return `tab-${sorte.toString(36)}`;
++    }
++  } catch {
++    // `crypto` bloqueado: cai no último recurso abaixo.
++  }
++  contadorSemCrypto += 1;
++  return `tab-${Date.now().toString(36)}-${contadorSemCrypto.toString(36)}`;
++}
++
++function resolveDefaultLocks(): LockManager | null {
++  try {
++    if (typeof navigator === 'undefined') return null;
++    const locks = (navigator as Navigator & { locks?: LockManager }).locks;
++    return typeof locks?.request === 'function' ? locks : null;
++  } catch {
++    return null;
++  }
++}
++
++function defaultCreateChannel(name: string): BroadcastChannel | null {
++  try {
++    if (typeof BroadcastChannel === 'undefined') return null;
++    return new BroadcastChannel(name);
++  } catch {
++    return null;
++  }
++}
++
++function isLockMessage(payload: unknown): payload is LockMessage {
++  if (!payload || typeof payload !== 'object') return false;
++  const { version, type, tabId } = payload as { version?: unknown; type?: unknown; tabId?: unknown };
++  if (version !== 1 || typeof tabId !== 'string') return false;
++  if (type === 'RELEASE') return true;
++  if (type !== 'CLAIM') return false;
++  return typeof (payload as { at?: unknown }).at === 'number';
++}
++
++export function createCrossTabDrainLock(options: CrossTabDrainLockOptions = {}): CrossTabDrainLock {
++  const lockName = options.lockName ?? OFFLINE_QUEUE_LOCK_NAME;
++  const windowMs = options.windowMs ?? OFFLINE_QUEUE_LOCK_WINDOW_MS;
++  const now = options.now ?? (() => Date.now());
++  const settle = options.settle ?? (() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
++  const createChannel = options.createChannel ?? defaultCreateChannel;
++  const locks = options.locks !== undefined ? options.locks : resolveDefaultLocks();
++  const tabId = options.tabId ?? generateTabId();
++
++  let channel: BroadcastChannel | null = null;
++  let channelResolved = false;
++  /** Última reivindicação vencedora conhecida (desta aba ou de uma rival). */
++  let claim: Claim | null = null;
++  /**
++   * Esta chamada viu uma reivindicação RIVAL que ganha da minha. Sem `locks`, é
++   * isto que faz a aba perdedora desistir da rodada em vez de drenar depois que
++   * a vencedora solta: a vencedora manda um ACK com o `at` dela, e a janela de
++   * settle é o tempo em que os dois lados trocam essas reivindicações.
++   */
++  let viuRivalVencedor = false;
++
++  function wins(a: Claim, b: Claim): boolean {
++    if (a.at !== b.at) return a.at < b.at;
++    return a.tabId < b.tabId;
++  }
++
++  function handleMessage(payload: unknown): void {
++    if (!isLockMessage(payload)) return;
++    if (payload.type === 'RELEASE') {
++      if (claim?.tabId === payload.tabId) claim = null;
++      return;
++    }
++    const incoming: Claim = { tabId: payload.tabId, at: payload.at };
++    if (incoming.tabId !== tabId) {
++      const meu = claim && claim.tabId === tabId ? claim : null;
++      if (!meu || wins(incoming, meu)) viuRivalVencedor = true;
++    }
++    if (!claim || wins(incoming, claim)) claim = incoming;
++    // ACK: quem já segura a trava se reapresenta, para a aba que chega depois
++    // (ou que publica depois) aprender quem é a dona.
++    if (claim?.tabId === tabId && payload.tabId !== tabId) {
++      publish({ version: 1, type: 'CLAIM', tabId, at: claim.at });
++    }
++  }
++
++  function resolveChannel(): BroadcastChannel | null {
++    if (channelResolved) return channel;
++    channelResolved = true;
++    channel = createChannel(options.channelName ?? OFFLINE_QUEUE_LOCK_CHANNEL_NAME);
++    if (channel) {
++      channel.onmessage = (event: MessageEvent) => handleMessage(event.data);
++    }
++    return channel;
++  }
++
++  function publish(message: LockMessage): void {
++    const open = resolveChannel();
++    if (!open) return;
++    try {
++      open.postMessage(message);
++    } catch {
++      // Canal fechado (unload): ninguém para ouvir.
++    }
++  }
++
++  /** Rival vencedora com reivindicação dentro da janela, ou `null`. */
++  function rivalClaim(mine: Claim): Claim | null {
++    if (!claim) return null;
++    if (claim.tabId === mine.tabId) return null;
++    if (claim.at <= mine.at - windowMs) return null;
++    return wins(claim, mine) ? claim : null;
++  }
++
++  async function porCanal<T>(fn: () => Promise<T>): Promise<{ ran: boolean; value?: T }> {
++    const open = resolveChannel();
++    // Canal ausente = aba única: não há com quem disputar.
++    if (!open) return { ran: true, value: await fn() };
++
++    const mine: Claim = { tabId, at: now() };
++    if (rivalClaim(mine)) return { ran: false };
++
++    // Rodada nova: a reivindicação rival só conta a partir daqui.
++    viuRivalVencedor = false;
++    // Registro otimista ANTES do settle: quem publicar depois já me enxerga.
++    if (!claim || wins(mine, claim)) claim = mine;
++    publish({ version: 1, type: 'CLAIM', tabId, at: mine.at });
++    await settle();
++
++    if (rivalClaim(mine) || viuRivalVencedor) {
++      if (claim?.tabId === tabId) claim = null;
++      return { ran: false };
++    }
++    try {
++      return { ran: true, value: await fn() };
++    } finally {
++      if (claim?.tabId === tabId) claim = null;
++      publish({ version: 1, type: 'RELEASE', tabId });
++    }
++  }
++
++  return {
++    async runExclusive<T>(fn: () => Promise<T>): Promise<{ ran: boolean; value?: T }> {
++      if (!locks) return porCanal(fn);
++      // `ifAvailable`: a aba que perdeu recebe `lock === null` e desiste — não
++      // fica na fila esperando a vez (a drenagem dela já não faz sentido).
++      const resultado = await locks.request(lockName, { ifAvailable: true }, async (lock) => {
++        if (!lock) return { ran: false } as { ran: boolean; value?: T };
++        return { ran: true, value: await fn() };
++      });
++      return resultado ?? { ran: false };
++    },
++
++    dispose(): void {
++      claim = null;
++      const open = channel;
++      channelResolved = false;
++      channel = null;
++      if (!open) return;
++      try {
++        open.onmessage = null;
++        open.close();
++      } catch {
++        // Canal já fechado.
++      }
++    },
++  };
++}
++
++/** Trava da fila offline da aba: uma só, compartilhada pelos gatilhos de drenagem. */
++export const offlineQueueDrainLock: CrossTabDrainLock = createCrossTabDrainLock();
+diff --git a/src/lib/journey/__tests__/mappers.test.ts b/src/lib/journey/__tests__/mappers.test.ts
+index 2d5e10be2c..5ccdf0592e 100644
+--- a/src/lib/journey/__tests__/mappers.test.ts
++++ b/src/lib/journey/__tests__/mappers.test.ts
+@@ -849,6 +849,71 @@ describe('mapConversationEvents', () => {
+     expect(reaberta.badge).toEqual({ label: 'Reaberta', tone: 'success' });
+   });
+ 
++  it('encerramento lê motivo, resultado e classificação de `conversation_closures`', () => {
++    const [encerrada] = mapConversationEvents(
++      [eventoConversa({ id: 'e1', createdAt: T0, eventType: 'close', closureId: 'cl1', performedBy: 'u1' })],
++      {
++        names: NAMES,
++        closures: [
++          { id: 'cl1', closeReason: 'resolved', outcome: 'lead_qualified', classification: 'sales', notes: 'pediu a proposta por e-mail' },
++        ],
++      },
++    );
++
++    expect(encerrada.kind).toBe('case_closed');
++    expect(detalheDe(encerrada, 'Motivo')).toBe('Resolvido');
++    expect(detalheDe(encerrada, 'Resultado')).toBe('Lead qualificado');
++    expect(detalheDe(encerrada, 'Classificação')).toBe('Comercial');
++    // Observação é texto livre do atendente: só entra quando quem chama declara que já vê o contato.
++    expect(detalheDe(encerrada, 'Observações')).toBeUndefined();
++    conferirContrato(encerrada);
++  });
++
++  it('encerramento expõe a observação só com `includeClosureNotes` e omite campo vazio', () => {
++    const linha = {
++      id: 'cl1',
++      closeReason: 'other',
++      outcome: null,
++      classification: null,
++      notes: 'cliente pediu retorno na segunda',
++    };
++
++    const [sem] = mapConversationEvents(
++      [eventoConversa({ id: 'e1', createdAt: T0, eventType: 'close', closureId: 'cl1' })],
++      { closures: [linha] },
++    );
++    expect(detalheDe(sem, 'Observações')).toBeUndefined();
++
++    const [com] = mapConversationEvents(
++      [eventoConversa({ id: 'e2', createdAt: T0, eventType: 'close', closureId: 'cl1' })],
++      { closures: [linha], includeClosureNotes: true },
++    );
++    expect(detalheDe(com, 'Motivo')).toBe('Outro');
++    expect(detalheDe(com, 'Observações')).toBe('cliente pediu retorno na segunda');
++    // Resultado/classificação vazios não viram linha em branco.
++    expect(detalheDe(com, 'Resultado')).toBeUndefined();
++    expect(detalheDe(com, 'Classificação')).toBeUndefined();
++  });
++
++  it('valor fora do vocabulário do encerramento sai como veio (não inventa rótulo)', () => {
++    const [encerrada] = mapConversationEvents(
++      [eventoConversa({ id: 'e1', createdAt: T0, eventType: 'close', closureId: 'cl9' })],
++      { closures: [{ id: 'cl9', closeReason: 'motivo_novo_do_produto', outcome: null, classification: null }] },
++    );
++
++    expect(detalheDe(encerrada, 'Motivo')).toBe('motivo_novo_do_produto');
++  });
++
++  it('encerramento aponta para um `closure_id` que não veio na consulta: cai no `names`', () => {
++    const [encerrada] = mapConversationEvents(
++      [eventoConversa({ id: 'e1', createdAt: T0, eventType: 'close', closureId: 'cl1' })],
++      { names: NAMES, closures: [{ id: 'outro', closeReason: 'spam', outcome: 'no_outcome', classification: null }] },
++    );
++
++    expect(detalheDe(encerrada, 'Motivo')).toBe('Resolvido');
++    expect(detalheDe(encerrada, 'Resultado')).toBeUndefined();
++  });
++
+   it('evento sem `performed_by` (automação/robô/IA) é do Sistema', () => {
+     const [evento] = mapConversationEvents([eventoConversa({ id: 'e1', createdAt: T0, eventType: 'close' })]);
+     expect(evento.actor).toEqual({ kind: 'system', id: null, name: 'Sistema', avatarUrl: null });
+diff --git a/src/lib/journey/mappers.ts b/src/lib/journey/mappers.ts
+index 1543483471..7f1ce16f83 100644
+--- a/src/lib/journey/mappers.ts
++++ b/src/lib/journey/mappers.ts
+@@ -48,6 +48,17 @@ export interface JourneyMapperOptions {
+   names?: JourneyNames;
+   /** Relógio de referência (tarefa atrasada). Padrão: agora. */
+   now?: Date;
++  /**
++   * Encerramentos (`conversation_closures`) que os eventos de fechamento apontam em `closure_id`.
++   * Sem a linha, o motivo cai no `names` (comportamento antigo); com ela, motivo, resultado e
++   * classificação vêm do formulário de encerramento.
++   */
++  closures?: readonly JourneyClosureRow[] | null;
++  /**
++   * Observações do encerramento (`conversation_closures.notes`) no detalhe. Desligado por padrão:
++   * texto livre escrito pelo atendente só vai para quem já enxerga o contato.
++   */
++  includeClosureNotes?: boolean;
+ }
+ 
+ /**
+@@ -73,6 +84,26 @@ export interface JourneySources {
+  */
+ export type JourneyTaskRow = RawTask & { priority?: string | null };
+ 
++/**
++ * Linha de `conversation_closures` (o que o atendente preencheu ao encerrar), em camelCase como
++ * o resto das linhas cruas. `notes` é o texto livre de observação — quem chama decide se ele
++ * entra no detalhe (`includeClosureNotes`).
++ */
++export interface JourneyClosureRow {
++  id: string;
++  closeReason: string | null;
++  outcome: string | null;
++  classification: string | null;
++  notes?: string | null;
++}
++
++/** Rótulos de tela de um encerramento; campo ausente/desconhecido sai como veio. */
++export interface ClosureLabels {
++  motivo: string | null;
++  resultado: string | null;
++  classificacao: string | null;
++}
++
+ // ---------------------------------------------------------------- constantes
+ 
+ /** Janela do agrupamento de mensagens seguidas do mesmo autor (D06). */
+@@ -122,6 +153,39 @@ const ACTIVITY_TYPE_LABEL: Record<string, string> = {
+   whatsapp: 'Mensagem',
+ };
+ 
++/**
++ * Vocabulário do encerramento — ESPELHA o `CloseConversationDialog` (os mesmos valores e rótulos
++ * que o atendente escolhe ao fechar). Mantido aqui para que a jornada mostre o rótulo do formulário
++ * em vez do código cru; se o diálogo mudar, este mapa precisa acompanhar.
++ */
++const CLOSE_REASON_LABEL: Record<string, string> = {
++  resolved: 'Resolvido',
++  no_response: 'Sem resposta do cliente',
++  transferred: 'Transferido para outro canal',
++  spam: 'Spam / Irrelevante',
++  duplicate: 'Duplicado',
++  self_resolved: 'Cliente resolveu sozinho',
++  other: 'Outro',
++};
++
++const CLOSE_OUTCOME_LABEL: Record<string, string> = {
++  sale: 'Venda realizada',
++  lead_qualified: 'Lead qualificado',
++  support_resolved: 'Suporte resolvido',
++  follow_up: 'Requer follow-up',
++  lost: 'Oportunidade perdida',
++  no_outcome: 'Sem resultado específico',
++};
++
++const CLOSE_CLASSIFICATION_LABEL: Record<string, string> = {
++  sales: 'Comercial',
++  support: 'Suporte',
++  billing: 'Financeiro',
++  complaint: 'Reclamação',
++  information: 'Informação',
++  feedback: 'Feedback',
++};
++
+ const TRANSFER_EVENT_TYPES = new Set(['transfer', 'queue_transfer']);
+ const REASSIGN_EVENT_TYPES = new Set(['overload_reassign', 'absence_reassign']);
+ const ASSIGN_EVENT_TYPES = new Set(['assign']);
+@@ -144,6 +208,26 @@ function numero(valor: number | null | undefined): number | null {
+   return typeof valor === 'number' && Number.isFinite(valor) ? valor : null;
+ }
+ 
++/** Valor cru → rótulo do vocabulário; vazio → `null`; valor desconhecido → ele mesmo (nunca inventa). */
++function rotular(mapa: Record<string, string>, valor: string | null | undefined): string | null {
++  const t = texto(valor);
++  return t ? mapa[t] ?? t : null;
++}
++
++/**
++ * Rótulos do encerramento (motivo, resultado, classificação) a partir da linha de
++ * `conversation_closures`. Sem a linha, os três vêm `null` e o chamador decide o que mostrar.
++ */
++export function rotulosDoEncerramento(
++  encerramento: Pick<JourneyClosureRow, 'closeReason' | 'outcome' | 'classification'> | null | undefined,
++): ClosureLabels {
++  return {
++    motivo: rotular(CLOSE_REASON_LABEL, encerramento?.closeReason),
++    resultado: rotular(CLOSE_OUTCOME_LABEL, encerramento?.outcome),
++    classificacao: rotular(CLOSE_CLASSIFICATION_LABEL, encerramento?.classification),
++  };
++}
++
+ /** Instante em ms; data ausente/inválida → `null`. */
+ function msDe(valor: string | null | undefined): number | null {
+   const t = texto(valor);
+@@ -742,10 +826,12 @@ export function mapTasks(
+ 
+ /**
+  * Eventos da conversa (`conversation_events`) — S035–S039: transferência (agente ou fila),
+- * reatribuição automática, atribuição/desatribuição, encerramento (com o `closure_id` no motivo)
+- * e reabertura. "De → Para" e as filas entram nos detalhes; sem nome no mapa, o id fica no lugar
+- * (decisão do plano). `performed_by` nulo (automação/robô/IA) → autor Sistema. Tipo de evento
+- * desconhecido é descartado (não vira texto técnico na tela).
++ * reatribuição automática, atribuição/desatribuição, encerramento e reabertura. O encerramento lê
++ * o formulário em `conversation_closures` (pelo `closure_id`): motivo, resultado e classificação
++ * entram em rótulo; sem a linha, o motivo continua caindo no `names` (comportamento antigo).
++ * "De → Para" e as filas entram nos detalhes; sem nome no mapa, o id fica no lugar (decisão do
++ * plano). `performed_by` nulo (automação/robô/IA) → autor Sistema. Tipo de evento desconhecido é
++ * descartado (não vira texto técnico na tela).
+  */
+ export function mapConversationEvents(
+   events: readonly RawEvent[] | null | undefined,
+@@ -755,6 +841,12 @@ export function mapConversationEvents(
+   const nextId = criadorDeId();
+   const mapeados: JourneyEvent[] = [];
+ 
++  const encerramentos = new Map<string, JourneyClosureRow>();
++  for (const encerramento of options.closures ?? []) {
++    const chave = texto(encerramento?.id);
++    if (chave && encerramento) encerramentos.set(chave, encerramento);
++  }
++
+   for (const evento of events ?? []) {
+     if (!evento) continue;
+     const at = isoDe(evento.createdAt);
+@@ -810,13 +902,21 @@ export function mapConversationEvents(
+     }
+ 
+     if (CLOSE_EVENT_TYPES.has(tipo)) {
++      const closureId = texto(evento.closureId);
++      const encerramento = closureId ? encerramentos.get(closureId) ?? null : null;
++      const rotulos = rotulosDoEncerramento(encerramento);
+       mapeados.push({
+         id,
+         at,
+         category: KIND_TO_CATEGORY.case_closed,
+         kind: 'case_closed',
+         title: 'Conversa encerrada',
+-        details: detalhes([detalhe('Motivo', referencia(names, evento.closureId))]),
++        details: detalhes([
++          detalhe('Motivo', rotulos.motivo ?? referencia(names, evento.closureId)),
++          detalhe('Resultado', rotulos.resultado),
++          detalhe('Classificação', rotulos.classificacao),
++          options.includeClosureNotes && encerramento ? detalhe('Observações', encerramento.notes) : null,
++        ]),
+         actor,
+         target: { type: 'detail', id },
+         badge: { label: 'Encerrada', tone: 'muted' },
+diff --git a/src/lib/offlineQueue.ts b/src/lib/offlineQueue.ts
+index bb4711b055..623d29b834 100644
+--- a/src/lib/offlineQueue.ts
++++ b/src/lib/offlineQueue.ts
+@@ -14,6 +14,8 @@
+  * quebrar o envio.
+  */
+ 
++import { offlineQueueDrainLock, type CrossTabDrainLock } from './crossTabDrainLock';
++
+ export const OFFLINE_QUEUE_DATABASE = 'zapp-offline-outbox';
+ export const OFFLINE_QUEUE_DATABASE_VERSION = 1;
+ export const OFFLINE_QUEUE_STORE = 'outbound_messages';
+@@ -28,6 +30,8 @@ export interface OfflineQueuedMessage {
+   caption: string | null;
+   replyToId: string | null;
+   whatsappConnectionId: string | null;
++  /** Atendente dono do item: a drenagem só processa mensagens do usuário atual. */
++  userId?: string;
+   /** Ordem de drenagem. Sempre único e crescente (a fila respeita a ordem de composição). */
+   enqueuedAt: number;
+   /** Tentativas de drenagem já feitas — observabilidade, não decide nada. */
+@@ -48,6 +52,13 @@ export interface OfflineQueueDrainResult {
+   sent: number;
+   /** Mensagens que continuam na fila. */
+   remaining: number;
++  /**
++   * PK-28: `true` quando OUTRA aba está drenando e esta não tocou a fila. A fila
++   * é o mesmo IndexedDB para todas as abas: entregar em paralelo mandaria cada
++   * mensagem duas vezes. A aba que perdeu a trava não entrega nada — e é o
++   * `remaining` já conhecido que alimenta o aviso de pendentes.
++   */
++  outraAba?: boolean;
+ }
+ 
+ export interface OfflineQueueDrainOptions {
+@@ -72,6 +83,11 @@ export interface OfflineQueue {
+ export interface OfflineQueueOptions {
+   driver?: OfflineQueueDriver;
+   now?: () => number;
++  /**
++   * Trava de drenagem entre abas (PK-28). Padrão: `offlineQueueDrainLock`.
++   * `null` desliga a coordenação (aba única / teste de regra da fila).
++   */
++  lock?: CrossTabDrainLock | null;
+ }
+ 
+ /** Driver de memória: fallback de ambiente sem IndexedDB e base dos testes de regra. */
+@@ -181,6 +197,7 @@ export function resolveOfflineQueueDriver(): OfflineQueueDriver {
+ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQueue {
+   const driver = options.driver ?? resolveOfflineQueueDriver();
+   const now = options.now ?? (() => Date.now());
++  const lock = options.lock !== undefined ? options.lock : offlineQueueDrainLock;
+   const listeners = new Set<() => void>();
+   let snapshot = 0;
+   let draining: Promise<OfflineQueueDrainResult> | null = null;
+@@ -201,14 +218,11 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
+     commitSnapshot((await driver.readAll()).length);
+   }
+ 
+-  async function drain(
++  /** Corpo da drenagem, sem coordenação entre abas: quem chama já é o dono. */
++  async function executar(
+     deliver: (message: OfflineQueuedMessage) => Promise<void>,
+     drainOptions: OfflineQueueDrainOptions = {},
+   ): Promise<OfflineQueueDrainResult> {
+-    // Uma drenagem por vez: dois gatilhos de `online` próximos não podem entregar
+-    // a mesma mensagem duas vezes.
+-    if (draining) return draining;
+-    const run = (async (): Promise<OfflineQueueDrainResult> => {
+       let sent = 0;
+       let pending: OfflineQueuedMessage[];
+       try {
+@@ -248,6 +262,26 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
+         drainOptions.onError?.(error);
+       }
+       return { sent, remaining };
++  }
++
++  /**
++   * Uma drenagem por aba por vez E uma aba por vez (PK-28): a fila é o MESMO
++   * IndexedDB para todas as abas da origem, então dois gatilhos de `online` em
++   * abas diferentes entregariam as mesmas mensagens em dobro. Quem não pega a
++   * trava devolve `outraAba: true` sem tocar na fila.
++   */
++  async function drain(
++    deliver: (message: OfflineQueuedMessage) => Promise<void>,
++    drainOptions: OfflineQueueDrainOptions = {},
++  ): Promise<OfflineQueueDrainResult> {
++    // Uma drenagem por vez NESTA aba: dois gatilhos de `online` próximos não
++    // podem entregar a mesma mensagem duas vezes.
++    if (draining) return draining;
++    const run = (async (): Promise<OfflineQueueDrainResult> => {
++      if (!lock) return executar(deliver, drainOptions);
++      const resultado = await lock.runExclusive(() => executar(deliver, drainOptions));
++      if (!resultado.ran) return { sent: 0, remaining: snapshot, outraAba: true };
++      return resultado.value ?? { sent: 0, remaining: snapshot };
+     })();
+     draining = run;
+     try {
+@@ -314,3 +348,25 @@ export function drainOfflineQueueOnReconnect(
+   scope.addEventListener('online', handleOnline);
+   return () => scope.removeEventListener('online', handleOnline);
+ }
++
++/**
++ * Drenagem de ABERTURA (item 025): o cenário que o evento `online` não alcança
++ * é o usuário que compõe offline, fecha a aba e reabre já com rede — nenhum
++ * `online` dispara e a mensagem fica parada no IndexedDB até a próxima
++ * queda/volta de rede. Quem chama é o efeito de sessão autenticada (a fila é
++ * por usuário: nunca antes do login).
++ *
++ * Só drena quando a aba está online (`navigator.onLine !== false`): offline não
++ * há o que tentar agora, e a drenagem de reconexão cuida disso. Ordem e dedupe
++ * são os do `drain` — uma drenagem por vez e chave estável `clientMessageId`.
++ * Devolve `null` quando não era hora de drenar.
++ */
++export function drainOfflineQueueOnOpen(
++  queue: OfflineQueue,
++  deliver: (message: OfflineQueuedMessage) => Promise<void>,
++  options: { online?: boolean; onError?: OfflineQueueErrorHandler } = {},
++): Promise<OfflineQueueDrainResult | null> {
++  const online = options.online ?? (typeof navigator === 'undefined' ? true : navigator.onLine !== false);
++  if (!online) return Promise.resolve(null);
++  return queue.drain(deliver, { onError: options.onError });
++}
+diff --git a/src/lib/productName.ts b/src/lib/productName.ts
+new file mode 100644
+index 0000000000..848f54f37b
+--- /dev/null
++++ b/src/lib/productName.ts
+@@ -0,0 +1,20 @@
++/**
++ * productName.ts — nome do produto em um só lugar.
++ *
++ * O texto é o mesmo do `<title>` de `index.html` ("ZAPP WEB"). Enquanto eram
++ * dois literais separados, o título da aba montado pelos hooks dizia
++ * "WhatsApp Omnichannel" (nome antigo) e destoava da marca que o aplicativo
++ * mostra. Quem escreve em `document.title` usa a constante (ou
++ * `formatDocumentTitle`) daqui — nunca repita o literal.
++ */
++export const PRODUCT_NAME = 'ZAPP WEB';
++
++/**
++ * Título da aba no padrão "Tela | ZAPP WEB" — ou só a marca quando não há tela.
++ *
++ * `useDocumentBadge` prefixa "(n) " no título JÁ montado (padrão de e-mail),
++ * então o separador e o nome do produto ficam só aqui.
++ */
++export function formatDocumentTitle(title?: string): string {
++  return title ? `${title} | ${PRODUCT_NAME}` : PRODUCT_NAME;
++}
+diff --git a/src/lib/serverLogin.ts b/src/lib/serverLogin.ts
+index 91d87f994a..b3ba8a342b 100644
+--- a/src/lib/serverLogin.ts
++++ b/src/lib/serverLogin.ts
+@@ -7,10 +7,14 @@ export interface ServerLoginLock {
+   remainingTime: number;
+ }
+ 
++export type ServerLoginMode = 'login' | 'verify';
++
+ export type ServerLoginResult =
+   | { ok: true; accessToken: string; refreshToken: string }
++  | { ok: true; mode: 'verify' }
+   | { ok: false; unavailable: false; error: string; lock: ServerLoginLock }
+   | { ok: false; unavailable: false; networkBlocked: true; retryable: boolean; error: string; lock: ServerLoginLock }
++  | { ok: false; unavailable: false; rateLimited: true; retryAfterSeconds: number | null; error: string; lock: ServerLoginLock }
+   | { ok: false; unavailable: true; error: string };
+ 
+ /**
+@@ -27,6 +31,55 @@ export const NETWORK_POLICY_UNAVAILABLE_BODY = 'Service unavailable';
+ 
+ const NO_LOCK: ServerLoginLock = { isLocked: false, lockedUntil: null, attempts: 1, remainingTime: 0 };
+ 
++/**
++ * Estado de lock que acompanha o 429. Todo ramo `unavailable: false` traz `lock`
++ * (o chamador le sempre), mas aqui NAO houve senha conferida: `attempts: 0`
++ * mantem a tela de login sem o banner "N tentativas restantes antes do bloqueio"
++ * (pages/Auth.tsx), que so vale quando a edge contou uma senha errada de fato.
++ */
++const NO_LOCK_RATE_LIMITED: ServerLoginLock = { isLocked: false, lockedUntil: null, attempts: 0, remainingTime: 0 };
++
++/**
++ * Mensagem propria de "muitas tentativas" (429 da edge `auth-login`, por IP ou
++ * por e-mail). E a MESMA exista ou nao a conta e seja qual for o limite
++ * estourado: nada aqui revela e-mail cadastrado, IP ou regra.
++ */
++export const RATE_LIMITED_MESSAGE = 'Muitas tentativas de login. Aguarde alguns minutos.';
++
++/**
++ * Mensagem de "muitas tentativas" com a espera pedida pela resposta, quando ela
++ * e conhecida. Sem espera fica a mensagem generica acima — hoje e o caso: a edge
++ * responde 429 sem `Retry-After` (errorResponse de _shared/validation.ts) e o
++ * CORS nem expoe o header, entao o valor so aparece quando a Edge passar a envia-lo.
++ */
++export function rateLimitedMessage(retryAfterSeconds: number | null): string {
++  if (retryAfterSeconds === null || retryAfterSeconds <= 0) return RATE_LIMITED_MESSAGE;
++  if (retryAfterSeconds < 60) {
++    return `Muitas tentativas de login. Tente novamente em ${Math.ceil(retryAfterSeconds)}s.`;
++  }
++  return `Muitas tentativas de login. Tente novamente em ${Math.ceil(retryAfterSeconds / 60)} min.`;
++}
++
++/**
++ * Le a espera que a resposta 429 pede: `Retry-After` em segundos ("45") ou em
++ * data HTTP ("Wed, 21 Oct 2026 07:28:00 GMT"). Devolve os segundos a esperar, ou
++ * null quando o header nao existe / nao da para ler (valor invalido ou data ja
++ * no passado) — quem chama cai na mensagem sem contagem, nunca inventa espera.
++ */
++export function parseRetryAfterSeconds(headers: Headers, now: number = Date.now()): number | null {
++  const raw = headers.get('retry-after');
++  if (!raw) return null;
++  const value = raw.trim();
++  if (/^\d+$/.test(value)) {
++    const seconds = Number(value);
++    return seconds > 0 ? seconds : null;
++  }
++  const at = Date.parse(value);
++  if (Number.isNaN(at)) return null;
++  const seconds = Math.ceil((at - now) / 1000);
++  return seconds > 0 ? seconds : null;
++}
++
+ /**
+  * Regiao da invocacao da edge `auth-login` (T06).
+  *
+@@ -77,8 +130,17 @@ function parseLock(body: Record<string, unknown>): ServerLoginLock {
+  * corpo invalido) vira `unavailable`.
+  * O chamador deve falhar fechado e nunca recorrer ao GoTrue diretamente, para que
+  * o lockout continue sendo aplicado pela Edge.
++ *
++ * `mode: 'verify'` (R2-AUTH-023) confere a senha SEM emitir sessao: a edge valida
++ * as credenciais e revoga a sessao temporaria antes de responder `{ok:true}`. E o
++ * caminho da reautenticacao — `setSession` com um token novo rebaixava a sessao
++ * do usuario de AAL2 para AAL1 a cada acao sensivel.
+  */
+-export async function serverLogin(email: string, password: string): Promise<ServerLoginResult> {
++export async function serverLogin(
++  email: string,
++  password: string,
++  mode: ServerLoginMode = 'login',
++): Promise<ServerLoginResult> {
+   let response: Response;
+   const controller = new AbortController();
+   const timeoutId = setTimeout(() => controller.abort(), AUTH_LOGIN_TIMEOUT_MS);
+@@ -92,7 +154,12 @@ export async function serverLogin(email: string, password: string): Promise<Serv
+         apikey: SUPABASE_ANON_KEY,
+         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+       },
+-      body: JSON.stringify({ email, password, userAgent: navigator.userAgent }),
++      body: JSON.stringify({
++        email,
++        password,
++        userAgent: navigator.userAgent,
++        ...(mode === 'verify' ? { mode } : {}),
++      }),
+       signal: controller.signal,
+ 
+     });
+@@ -117,6 +184,12 @@ export async function serverLogin(email: string, password: string): Promise<Serv
+   }
+ 
+   if (response.ok) {
++    if (mode === 'verify') {
++      // A edge em modo verify NAO emite sessao: o 200 e exatamente `{ok:true}`.
++      // Corpo diferente disso e falha fechada (nao ha o que confirmar).
++      if (body?.ok === true) return { ok: true, mode: 'verify' };
++      return { ok: false, unavailable: true, error: 'auth-login: verify sem confirmacao' };
++    }
+     if (body && typeof body.access_token === 'string' && typeof body.refresh_token === 'string') {
+       return { ok: true, accessToken: body.access_token, refreshToken: body.refresh_token };
+     }
+@@ -163,5 +236,21 @@ export async function serverLogin(email: string, password: string): Promise<Serv
+     };
+   }
+ 
++  // Muitas tentativas de login (por IP ou por e-mail): a edge responde 429 antes
++  // de conferir a senha. NAO e lockout de conta (sem tentativa contabilizada) e NAO
++  // e indisponibilidade — a mensagem propria evita "Login temporariamente indisponivel".
++  // O `Retry-After` e lido quando disponivel; sem ele a mensagem e generica.
++  if (response.status === 429) {
++    const retryAfterSeconds = parseRetryAfterSeconds(response.headers);
++    return {
++      ok: false,
++      unavailable: false,
++      rateLimited: true,
++      retryAfterSeconds,
++      error: rateLimitedMessage(retryAfterSeconds),
++      lock: NO_LOCK_RATE_LIMITED,
++    };
++  }
++
+   return { ok: false, unavailable: true, error: `auth-login: HTTP ${response.status}` };
+ }
+diff --git a/src/lib/slaTimeline.ts b/src/lib/slaTimeline.ts
+index ebfbd46c7b..c2d0f5e8bb 100644
+--- a/src/lib/slaTimeline.ts
++++ b/src/lib/slaTimeline.ts
+@@ -62,6 +62,30 @@ export interface SlaMilestone {
+   status: SlaTimelineStatus;
+   /** Prazo aplicado ao marco, em minutos; null quando o marco não tem prazo. */
+   limitMinutes: number | null;
++  /** Quem atendeu, quando o evento real de atribuição existe; null fora da 1ª resposta. */
++  answeredBy: SlaAttribution | null;
++}
++
++/** Responsável por um marco: agente e/ou fila do evento real que atribuiu a conversa. */
++export interface SlaAttribution {
++  agentId: string | null;
++  agentName: string | null;
++  queueId: string | null;
++  queueName: string | null;
++}
++
++/**
++ * Texto de interface do responsável: `Respondido por X (fila Y)`.
++ * Sem nenhum nome conhecido devolve `null` — o marco cala em vez de inventar.
++ */
++export function formatSlaAttribution(attribution: SlaAttribution | null): string | null {
++  if (!attribution) return null;
++  const agente = attribution.agentName?.trim() || null;
++  const fila = attribution.queueName?.trim() || null;
++  if (agente && fila) return `Respondido por ${agente} (fila ${fila})`;
++  if (agente) return `Respondido por ${agente}`;
++  if (fila) return `Respondido pela fila ${fila}`;
++  return null;
+ }
+ 
+ /** Linha de `conversation_sla` como o hook a lê. */
+@@ -79,6 +103,14 @@ export interface SlaTimelineEvent {
+   id: string;
+   event_type: string;
+   created_at: string;
++  /** Agente que recebeu a conversa no evento (`assign`). */
++  to_agent_id?: string | null;
++  /** Fila que recebeu a conversa no evento (`queue_transfer` e afins). */
++  to_queue_id?: string | null;
++  /** `profiles` embutido pelo PostgREST quando há `to_agent_id`. */
++  to_agent?: { id?: string | null; name?: string | null } | null;
++  /** `queues` embutido pelo PostgREST quando há `to_queue_id`. */
++  to_queue?: { id?: string | null; name?: string | null } | null;
+ }
+ 
+ export interface SlaTimelineLimits {
+@@ -96,6 +128,14 @@ export const SLA_TRANSFER_EVENT_TYPES = [
+ 
+ const TRANSFER_TYPES = new Set<string>(SLA_TRANSFER_EVENT_TYPES);
+ 
++/**
++ * Tipos de `conversation_events` que atribuem a conversa a um agente: o gatilho do banco
++ * grava `assign` no instante em que a conversa passa a ter responsável (`unassign` sai na volta).
++ */
++export const SLA_ASSIGN_EVENT_TYPES = ['assign'] as const;
++
++const ASSIGN_TYPES = new Set<string>(SLA_ASSIGN_EVENT_TYPES);
++
+ const MINUTE_MS = 60_000;
+ 
+ function toMs(iso: string | null): number | null {
+@@ -104,6 +144,50 @@ function toMs(iso: string | null): number | null {
+   return Number.isFinite(t) ? t : null;
+ }
+ 
++interface TimedEvent {
++  atMs: number;
++  event: SlaTimelineEvent;
++}
++
++/** Eventos com data válida, em ordem crescente (o desempate é o id). */
++function timedEvents(events: SlaTimelineEvent[]): TimedEvent[] {
++  return events
++    .map((event) => ({ atMs: toMs(event.created_at), event }))
++    .filter((timed): timed is TimedEvent => timed.atMs !== null)
++    .sort((a, b) => a.atMs - b.atMs || a.event.id.localeCompare(b.event.id));
++}
++
++/**
++ * Responsável pela 1ª resposta: último `assign` na janela [abertura, resposta].
++ *
++ * O gatilho do banco grava `assign` só com o agente (`to_queue_id` é do `queue_transfer`),
++ * então a fila cai para o último evento da janela que traga fila — dado real, nunca
++ * deduzido do contato. Sem `assign` nem fila na janela, a resposta não tem responsável.
++ */
++function firstResponseAttribution(
++  assigns: TimedEvent[],
++  queueChanges: TimedEvent[],
++  fromMs: number,
++  ateMs: number,
++): SlaAttribution | null {
++  const naJanela = (timed: TimedEvent) => timed.atMs >= fromMs && timed.atMs <= ateMs;
++  const atribuicao = assigns.filter(naJanela).pop();
++  const fila = queueChanges.filter(naJanela).pop();
++  if (!atribuicao && !fila) return null;
++
++  return {
++    agentId: atribuicao?.event.to_agent?.id ?? atribuicao?.event.to_agent_id ?? null,
++    agentName: atribuicao?.event.to_agent?.name ?? null,
++    queueId:
++      atribuicao?.event.to_queue?.id ??
++      atribuicao?.event.to_queue_id ??
++      fila?.event.to_queue?.id ??
++      fila?.event.to_queue_id ??
++      null,
++    queueName: atribuicao?.event.to_queue?.name ?? fila?.event.to_queue?.name ?? null,
++  };
++}
++
+ /**
+  * Monta os marcos reais do contato, do mais recente para o mais antigo.
+  *
+@@ -116,7 +200,8 @@ function toMs(iso: string | null): number | null {
+  *   presente), vira `closed_no_response` no instante do fechamento com duração fixa
+  *   (`resolved_at - abertura`) — o relógio não corre mais e o marco não vira `breached` sozinho.
+  *   Só quem segue aberto e sem resposta é pendente: o marco fica na abertura e a situação é a de
+- *   AGORA (relógio corrente).
++ *   AGORA (relógio corrente). Com resposta, o marco leva `answeredBy` (quem assumiu e em que
++ *   fila, do `assign` da janela) — sem evento de atribuição, `null`.
+  * - `resolution`: só quando há `resolved_at`, com o prazo medido a partir da abertura.
+  * - `transfer`: um por evento de transferência do TR1, sem prazo e sem situação.
+  */
+@@ -128,6 +213,14 @@ export function buildSlaMilestones(
+ ): SlaMilestone[] {
+   const milestones: SlaMilestone[] = [];
+ 
++  // Candidatos a atribuir a 1ª resposta: quem assumiu (`assign`) e qual fila a conversa
++  // passou a ter. Só eventos gravados entram aqui.
++  const comData = timedEvents(events);
++  const assignEvents = comData.filter((timed) => ASSIGN_TYPES.has(timed.event.event_type));
++  const queueChanges = comData.filter(
++    (timed) => (timed.event.to_queue_id ?? timed.event.to_queue?.id ?? null) !== null,
++  );
++
+   for (const row of rows) {
+     const openedMs = toMs(row.first_message_at);
+     if (openedMs === null) continue; // linha sem abertura válida não rende marco
+@@ -143,6 +236,7 @@ export function buildSlaMilestones(
+       durationMs: null,
+       status: 'na',
+       limitMinutes: limits.firstResponseMinutes,
++      answeredBy: null,
+     });
+ 
+     const respondedMs = toMs(row.first_response_at);
+@@ -159,6 +253,7 @@ export function buildSlaMilestones(
+           ? 'breached'
+           : slaStatusForDuration(durationMs, limits.firstResponseMinutes),
+         limitMinutes: limits.firstResponseMinutes,
++        answeredBy: firstResponseAttribution(assignEvents, queueChanges, openedMs, respondedMs),
+       });
+     } else if (row.first_response_breached) {
+       milestones.push({
+@@ -169,6 +264,7 @@ export function buildSlaMilestones(
+         durationMs: null,
+         status: 'breached',
+         limitMinutes: limits.firstResponseMinutes,
++        answeredBy: null,
+       });
+     } else if (resolvedMs !== null) {
+       // Encerrada sem resposta: o prazo para de correr no fechamento. A duração é fixa
+@@ -183,6 +279,7 @@ export function buildSlaMilestones(
+         durationMs,
+         status: slaStatusForDuration(durationMs, limits.firstResponseMinutes),
+         limitMinutes: limits.firstResponseMinutes,
++        answeredBy: null,
+       });
+     } else {
+       const elapsedMs = Math.max(0, nowMs - openedMs);
+@@ -194,6 +291,7 @@ export function buildSlaMilestones(
+         durationMs: elapsedMs,
+         status: slaStatusForDuration(elapsedMs, limits.firstResponseMinutes),
+         limitMinutes: limits.firstResponseMinutes,
++        answeredBy: null,
+       });
+     }
+ 
+@@ -209,6 +307,7 @@ export function buildSlaMilestones(
+           ? 'breached'
+           : slaStatusForDuration(durationMs, limits.resolutionMinutes),
+         limitMinutes: limits.resolutionMinutes,
++        answeredBy: null,
+       });
+     }
+   }
+@@ -225,6 +324,7 @@ export function buildSlaMilestones(
+       durationMs: null,
+       status: 'na',
+       limitMinutes: null,
++      answeredBy: null,
+     });
+   }
+ 
+diff --git a/src/pages/ChatPopup.tsx b/src/pages/ChatPopup.tsx
+index 6ab5c07059..4e880b07dc 100644
+--- a/src/pages/ChatPopup.tsx
++++ b/src/pages/ChatPopup.tsx
+@@ -6,8 +6,10 @@ import { useMessages } from '@/hooks/chat/useMessages';
+ import type { Database } from '@/integrations/supabase/types';
+ import { Conversation, Message } from '@/types/chat';
+ import { log } from '@/lib/logger';
++import { createStorageObjectId } from '@/lib/storage_object_upload';
+ import { normalizeOperationalPriority } from '@/lib/ai-vocabulary';
+ import { toast } from '@/hooks/ui/use-toast';
++import { formatDocumentTitle } from '@/lib/productName';
+ 
+ type ContactRow = Database['public']['Tables']['contacts']['Row'];
+ import { Skeleton } from '@/components/ui/skeleton';
+@@ -115,7 +117,9 @@ export default function ChatPopup() {
+         .single();
+       if (data) {
+         setContact(data);
+-        document.title = `Chat — ${data.name}`;
++        // Mesmo nome de produto do resto da aplicação (não repita o literal):
++        // antes a janela destoava do `index.html`, que já dizia "ZAPP WEB".
++        document.title = formatDocumentTitle(`Chat — ${data.name}`);
+       }
+       setLoading(false);
+     })();
+@@ -171,7 +175,7 @@ export default function ChatPopup() {
+     async (blob: Blob): Promise<boolean> => {
+       if (!contactId) return false;
+       try {
+-        const fileName = `${contactId}/audio_${Date.now()}.webm`;
++        const fileName = `${contactId}/audio_${createStorageObjectId()}.webm`;
+         const { error: uploadError } = await supabase.storage
+           .from('whatsapp-media')
+           .upload(fileName, blob, { contentType: blob.type || 'audio/webm' });
+diff --git a/src/pages/ResetPassword.tsx b/src/pages/ResetPassword.tsx
+index 2c232ee514..3873bd3dad 100644
+--- a/src/pages/ResetPassword.tsx
++++ b/src/pages/ResetPassword.tsx
+@@ -1,7 +1,7 @@
+ import { useState, useEffect, useCallback } from 'react';
+ import { useNavigate } from 'react-router-dom';
+ import { motion } from 'framer-motion';
+-import { Lock, CheckCircle, Loader2, Eye, EyeOff } from 'lucide-react';
++import { Lock, CheckCircle, Loader2, Eye, EyeOff, ShieldAlert } from 'lucide-react';
+ import { z } from 'zod';
+ import { supabase } from '@/integrations/supabase/client';
+ import { Button } from '@/components/ui/button';
+@@ -9,8 +9,14 @@ import { Input } from '@/components/ui/input';
+ import { Label } from '@/components/ui/label';
+ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+ import { PasswordStrengthMeter } from '@/components/auth/PasswordStrengthMeter';
++import { MFAVerify } from '@/components/mfa/MFAVerify';
++import { useMFA } from '@/hooks/auth/useMFA';
+ import { toast } from 'sonner';
+ 
++// Estado do portão do 2º fator: enquanto não sabemos o nível de garantia da
++// sessão, o formulário NÃO aparece. Verificado o AAL, a troca é liberada.
++type PortaoSegundoFator = 'verificando' | 'liberado' | 'totp' | 'erro';
++
+ const passwordSchema = z.string()
+   .min(8, 'Mínimo 8 caracteres')
+   .regex(/[A-Z]/, 'Deve conter letra maiúscula')
+@@ -36,6 +42,25 @@ export default function ResetPassword() {
+   // Contagem visível até o redirecionamento; o usuário pode cancelá-la.
+   const [countdown, setCountdown] = useState(5);
+   const [redirectCancelled, setRedirectCancelled] = useState(false);
++  // Portão do 2º fator: com TOTP verificado a sessão de recuperação é AAL1 e o
++  // GoTrue recusa `updateUser({password})` com `insufficient_aal`. O desafio
++  // TOTP tem de vir ANTES do formulário.
++  const [portaoSegundoFator, setPortaoSegundoFator] = useState<PortaoSegundoFator>('verificando');
++  // A troca de senha encerra as outras sessões; se isso falhar, o usuário
++  // precisa ver — nunca dizemos que encerrou sem ter encerrado.
++  const [falhaAoEncerrarSessoes, setFalhaAoEncerrarSessoes] = useState(false);
++  const { getAssuranceLevel } = useMFA();
++
++  // Lê o nível de garantia da sessão. `getAssuranceLevel` devolve null quando a
++  // leitura falha: sem saber o nível, NÃO liberamos a escrita de senha (falha
++  // fechado) — a sessão AAL1 que não consegue confirmar o fator pendente é
++  // exatamente o caso que o GoTrue recusa.
++  const decidirPortaoPeloNivel = useCallback(async (): Promise<PortaoSegundoFator> => {
++    const assurance = await getAssuranceLevel();
++    if (!assurance) return 'erro';
++    const pendente = assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2';
++    return pendente ? 'totp' : 'liberado';
++  }, [getAssuranceLevel]);
+ 
+   useEffect(() => {
+     // Check if user came from password reset email
+@@ -63,6 +88,20 @@ export default function ResetPassword() {
+     return () => subscription.unsubscribe();
+   }, []);
+ 
++  // Só depois de a sessão estar confirmada é que faz sentido perguntar o nível
++  // de garantia. A tela fica no portão 'verificando' até isso resolver — e o
++  // setState vive no `.then`, nunca sincronamente dentro do efeito.
++  useEffect(() => {
++    if (checkingSession || !hasSession) return;
++    let ativo = true;
++    void decidirPortaoPeloNivel().then((estado) => {
++      if (ativo) setPortaoSegundoFator(estado);
++    });
++    return () => {
++      ativo = false;
++    };
++  }, [checkingSession, hasSession, decidirPortaoPeloNivel]);
++
+   // Após o sucesso, redireciona com contagem regressiva visível. O usuário pode
+   // cancelar ("Ficar nesta página") — nesse caso o efeito para e nada navega.
+   useEffect(() => {
+@@ -108,10 +147,39 @@ export default function ResetPassword() {
+     try {
+       const { error } = await supabase.auth.updateUser({ password });
+ 
+-      if (error) throw error;
++      if (error) {
++        // Sessão AAL1 com TOTP verificado: o GoTrue exige o 2º fator. Em vez de
++        // mostrar um erro cru, levamos o usuário ao desafio TOTP.
++        const codigo = (error as { code?: string }).code;
++        if (codigo === 'insufficient_aal' || /AAL2 session is required/i.test(error.message ?? '')) {
++          setPortaoSegundoFator('totp');
++          setError('Para trocar a senha, confirme o código do seu autenticador.');
++          toast.error('Confirme o código de verificação em duas etapas para trocar a senha.');
++          return;
++        }
++        throw error;
++      }
+ 
++      // Trocar a senha encerra as OUTRAS sessões: quem ficou com a sessão antiga
++      // perde o acesso. Se o encerramento falhar, o usuário vê — não afirmamos
++      // que encerrou sem ter encerrado.
++      let falhaAoEncerrar = false;
++      try {
++        const { error: erroRevogacao } = await supabase.functions.invoke('revoke-auth-sessions', {
++          body: { scope: 'others' },
++        });
++        if (erroRevogacao) throw erroRevogacao;
++      } catch {
++        falhaAoEncerrar = true;
++      }
++
++      setFalhaAoEncerrarSessoes(falhaAoEncerrar);
+       setSuccess(true);
+-      toast.success('Senha alterada com sucesso!');
++      if (falhaAoEncerrar) {
++        toast.error('Senha alterada, mas não foi possível encerrar as outras sessões.');
++      } else {
++        toast.success('Senha alterada com sucesso! As outras sessões foram encerradas.');
++      }
+     } catch (err: unknown) {
+       setError(err instanceof Error ? err.message : 'Erro ao alterar senha');
+       toast.error('Erro ao alterar senha');
+@@ -198,6 +266,16 @@ export default function ResetPassword() {
+                   </div>
+                 </>
+               )}
++              {falhaAoEncerrarSessoes ? (
++                <p role="alert" className="mt-3 text-sm text-destructive">
++                  Sua senha foi alterada, mas não foi possível encerrar as outras sessões desta
++                  conta. Saia e entre novamente e, em Segurança, encerre os outros dispositivos.
++                </p>
++              ) : (
++                <p className="mt-3 text-sm text-muted-foreground">
++                  As outras sessões desta conta foram encerradas.
++                </p>
++              )}
+             </CardHeader>
+           </Card>
+         </motion.div>
+@@ -205,6 +283,68 @@ export default function ResetPassword() {
+     );
+   }
+ 
++  if (portaoSegundoFator === 'verificando') {
++    return (
++      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
++        <div
++          role="status"
++          aria-live="polite"
++          className="flex items-center gap-2 text-muted-foreground"
++        >
++          <Loader2 className="w-5 h-5 motion-safe:animate-spin" />
++          <span>Verificando verificação em duas etapas…</span>
++        </div>
++      </div>
++    );
++  }
++
++  if (portaoSegundoFator === 'erro') {
++    return (
++      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
++        <Card className="w-full max-w-md">
++          <CardHeader className="text-center">
++            <div role="alert">
++              <CardTitle className="flex items-center justify-center gap-2">
++                <ShieldAlert className="w-5 h-5 text-destructive" aria-hidden="true" />
++                Não foi possível confirmar a verificação em duas etapas
++              </CardTitle>
++              <CardDescription>
++                Sem confirmar o nível de segurança da sua sessão, não trocamos sua senha.
++                Tente de novo em alguns instantes.
++              </CardDescription>
++            </div>
++          </CardHeader>
++          <CardContent>
++            <Button
++              className="w-full"
++              onClick={() => {
++                setPortaoSegundoFator('verificando');
++                void decidirPortaoPeloNivel().then(setPortaoSegundoFator);
++              }}
++            >
++              Tentar novamente
++            </Button>
++          </CardContent>
++        </Card>
++      </div>
++    );
++  }
++
++  if (portaoSegundoFator === 'totp') {
++    return (
++      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
++        <MFAVerify
++          title="Confirme o 2º fator"
++          description="Sua conta usa verificação em duas etapas. Confirme o código do autenticador para trocar a senha."
++          onSuccess={() => setPortaoSegundoFator('liberado')}
++          onCancel={() => {
++            void supabase.auth.signOut().then(() => navigate('/auth'));
++          }}
++        />
++      </div>
++    );
++  }
++
+   return (
+     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
+       <motion.div
+diff --git a/src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx b/src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx
+index 2cb1d950f7..fb3be81755 100644
+--- a/src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx
++++ b/src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx
+@@ -54,6 +54,7 @@ const scrollToOriginal = protoHtml.scrollTo;
+ protoHtml.scrollTo = function (this: HTMLElement, opcoes?: ScrollToOptions | number) {
+   scrollToSpy(opcoes);
+   this.scrollTop = typeof opcoes === 'number' ? opcoes : opcoes?.top ?? 0;
++  this.dispatchEvent(new Event('scroll'));
+ };
+ 
+ afterAll(() => {
+@@ -220,20 +221,20 @@ function useMessagesState(overrides: Record<string, unknown> = {}) {
+   };
+ }
+ 
+-function buildUi() {
++function renderPopup() {
++  // QueryClient fixo: reutilizar a mesma instância garante que o contexto do
++  // QueryClientProvider nao muda entre rerenders — evita que o React desmonte e
++  // remonte o ChatMessagesArea (e redefina isNearBottomRef para true).
++  // Um novo elemento JSX a cada rerender forca o React a re-renderizar os filhos
++  // (relendo os mocks), sem mudar o valor do contexto.
+   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+-  return (
++  const makeUi = () => (
+     <QueryClientProvider client={queryClient}>
+       <ChatPopup />
+     </QueryClientProvider>
+   );
+-}
+-
+-function renderPopup() {
+-  // Elemento novo a cada render: o React balança (bail out) com props idênticas
+-  // por referência e o popup nao veria o novo estado da fachada.
+-  const { rerender } = render(buildUi());
+-  return { rerender: () => rerender(buildUi()) };
++  const { rerender } = render(makeUi());
++  return { rerender: () => rerender(makeUi()) };
+ }
+ 
+ function superficie() {
+diff --git a/src/pages/__tests__/QueuesComparisonSLA.landmarks.test.tsx b/src/pages/__tests__/QueuesComparisonSLA.landmarks.test.tsx
+index 59af66e73e..9944437d91 100644
+--- a/src/pages/__tests__/QueuesComparisonSLA.landmarks.test.tsx
++++ b/src/pages/__tests__/QueuesComparisonSLA.landmarks.test.tsx
+@@ -13,6 +13,7 @@ import { describe, it, expect, vi } from 'vitest';
+ import { type ReactElement } from 'react';
+ import { render, screen } from '@testing-library/react';
+ import { MemoryRouter } from 'react-router-dom';
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ 
+ vi.mock('@/hooks/auth/useAuth', () => ({
+   useAuth: () => ({ user: { id: 'user-sintetico' }, loading: false }),
+@@ -73,8 +74,15 @@ vi.mock('@/components/effects/AuroraBorealis', () => ({ AuroraBorealis: () => nu
+ import QueuesComparisonPage from '@/pages/QueuesComparison';
+ import SLAHistoryPage from '@/pages/SLAHistory';
+ 
++// O SLAHistoryDashboard usa `useQueryClient` (botão "Tentar de novo" do estado de erro);
++// o harness passa a fornecer o provider. Nenhuma asserção mudou.
+ function renderPage(ui: ReactElement) {
+-  return render(<MemoryRouter>{ui}</MemoryRouter>);
++  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
++  return render(
++    <QueryClientProvider client={qc}>
++      <MemoryRouter>{ui}</MemoryRouter>
++    </QueryClientProvider>,
++  );
+ }
+ 
+ describe('a11y: um <main> e um <h1> por página', () => {
+diff --git a/src/pages/__tests__/ResetPassword.acessivel.test.tsx b/src/pages/__tests__/ResetPassword.acessivel.test.tsx
+index 7a85e3bb61..974400184d 100644
+--- a/src/pages/__tests__/ResetPassword.acessivel.test.tsx
++++ b/src/pages/__tests__/ResetPassword.acessivel.test.tsx
+@@ -21,6 +21,12 @@ const h = vi.hoisted(() => ({
+   getSession: vi.fn(),
+   updateUser: vi.fn(),
+   onAuthStateChange: vi.fn(),
++  signOut: vi.fn(),
++  getAssuranceLevel: vi.fn(),
++  listFactors: vi.fn(),
++  challenge: vi.fn(),
++  verify: vi.fn(),
++  invoke: vi.fn(),
+ }));
+ 
+ vi.mock('@/integrations/supabase/client', () => ({
+@@ -29,6 +35,16 @@ vi.mock('@/integrations/supabase/client', () => ({
+       getSession: (...a: unknown[]) => h.getSession(...a),
+       updateUser: (...a: unknown[]) => h.updateUser(...a),
+       onAuthStateChange: (...a: unknown[]) => h.onAuthStateChange(...a),
++      signOut: (...a: unknown[]) => h.signOut(...a),
++      mfa: {
++        getAuthenticatorAssuranceLevel: (...a: unknown[]) => h.getAssuranceLevel(...a),
++        listFactors: (...a: unknown[]) => h.listFactors(...a),
++        challenge: (...a: unknown[]) => h.challenge(...a),
++        verify: (...a: unknown[]) => h.verify(...a),
++      },
++    },
++    functions: {
++      invoke: (...a: unknown[]) => h.invoke(...a),
+     },
+   },
+ }));
+@@ -64,6 +80,10 @@ beforeEach(() => {
+   h.getSession.mockResolvedValue({ data: { session: { access_token: 'tok' } } });
+   h.updateUser.mockResolvedValue({ error: null });
+   h.onAuthStateChange.mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } });
++  h.getAssuranceLevel.mockResolvedValue({ data: { currentLevel: 'aal1', nextLevel: 'aal1' } });
++  h.listFactors.mockResolvedValue({ data: { totp: [] }, error: null });
++  h.invoke.mockResolvedValue({ data: { revoked_sessions: 1 }, error: null });
++  h.signOut.mockResolvedValue({ error: null });
+ });
+ 
+ afterEach(() => {
+diff --git a/src/pages/__tests__/ResetPassword.redirect-cancelavel.test.tsx b/src/pages/__tests__/ResetPassword.redirect-cancelavel.test.tsx
+index 6c30ca7c2c..5b1e684125 100644
+--- a/src/pages/__tests__/ResetPassword.redirect-cancelavel.test.tsx
++++ b/src/pages/__tests__/ResetPassword.redirect-cancelavel.test.tsx
+@@ -14,6 +14,12 @@ const h = vi.hoisted(() => ({
+   getSession: vi.fn(),
+   updateUser: vi.fn(),
+   onAuthStateChange: vi.fn(),
++  signOut: vi.fn(),
++  getAssuranceLevel: vi.fn(),
++  listFactors: vi.fn(),
++  challenge: vi.fn(),
++  verify: vi.fn(),
++  invoke: vi.fn(),
+ }));
+ 
+ vi.mock('@/integrations/supabase/client', () => ({
+@@ -22,6 +28,16 @@ vi.mock('@/integrations/supabase/client', () => ({
+       getSession: (...a: unknown[]) => h.getSession(...a),
+       updateUser: (...a: unknown[]) => h.updateUser(...a),
+       onAuthStateChange: (...a: unknown[]) => h.onAuthStateChange(...a),
++      signOut: (...a: unknown[]) => h.signOut(...a),
++      mfa: {
++        getAuthenticatorAssuranceLevel: (...a: unknown[]) => h.getAssuranceLevel(...a),
++        listFactors: (...a: unknown[]) => h.listFactors(...a),
++        challenge: (...a: unknown[]) => h.challenge(...a),
++        verify: (...a: unknown[]) => h.verify(...a),
++      },
++    },
++    functions: {
++      invoke: (...a: unknown[]) => h.invoke(...a),
+     },
+   },
+ }));
+@@ -66,6 +82,10 @@ beforeEach(() => {
+   h.getSession.mockResolvedValue({ data: { session: { access_token: 'tok' } } });
+   h.updateUser.mockResolvedValue({ error: null });
+   h.onAuthStateChange.mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } });
++  h.getAssuranceLevel.mockResolvedValue({ data: { currentLevel: 'aal1', nextLevel: 'aal1' } });
++  h.listFactors.mockResolvedValue({ data: { totp: [] }, error: null });
++  h.invoke.mockResolvedValue({ data: { revoked_sessions: 1 }, error: null });
++  h.signOut.mockResolvedValue({ error: null });
+ });
+ 
+ afterEach(() => {
+diff --git a/src/providers/AppProviders.tsx b/src/providers/AppProviders.tsx
+index 3bed90292e..f910dd7e24 100644
+--- a/src/providers/AppProviders.tsx
++++ b/src/providers/AppProviders.tsx
+@@ -1,3 +1,4 @@
++import { MotionConfig } from "framer-motion";
+ import { QueryClientProvider } from "@tanstack/react-query";
+ import { queryClient } from "@/lib/queryClient";
+ import { AuthProvider } from "@/hooks/auth/useAuth";
+@@ -121,6 +122,15 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
+ 
+   return (
+     <ErrorBoundary resetKey={errorKey} onError={handleError} onReset={handleReset}>
++      {/*
++        A11Y: configura o framer-motion do app inteiro de uma vez so. Com
++        `reducedMotion="user"`, quem pede `prefers-reduced-motion: reduce` no
++        sistema deixa de receber animacao de transform/layout em TODOS os
++        consumidores de `motion.*` (antes cada tela ligava seu proprio
++        MotionConfig ou nenhum). O caso de `pathLength` das ilustracoes, que o
++        reducedMotion nao cobre, tem portao proprio em empty-state-illustration-art.
++      */}
++      <MotionConfig reducedMotion="user">
+       <QueryClientProvider client={queryClient}>
+         <AuthProvider>
+           <HighContrastProvider>
+@@ -138,6 +148,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
+           </HighContrastProvider>
+         </AuthProvider>
+       </QueryClientProvider>
++      </MotionConfig>
+     </ErrorBoundary>
+   );
+ }
+diff --git a/src/services/auth.service.ts b/src/services/auth.service.ts
+index d3bf260a49..01f74c4a35 100644
+--- a/src/services/auth.service.ts
++++ b/src/services/auth.service.ts
+@@ -1,5 +1,5 @@
+ import { supabase } from '@/integrations/supabase/client';
+-import { serverLogin, type ServerLoginLock } from '@/lib/serverLogin';
++import { serverLogin, type ServerLoginLock, type ServerLoginResult } from '@/lib/serverLogin';
+ import { Session } from '@supabase/supabase-js';
+ import { log } from '@/lib/logger';
+ import { Profile } from '@/types';
+@@ -105,12 +105,45 @@ export class AuthService {
+   static async signIn(email: string, password: string): Promise<SignInResult> {
+     const result = await serverLogin(email, password);
+     if (result.ok) {
++      if (!('accessToken' in result)) {
++        // O login nunca pede o modo `verify`; sem tokens nao ha sessao a instalar
++        // — falha fechada em vez de dar o login por feito.
++        log.warn('[AuthService] auth-login respondeu sem sessao; login bloqueado');
++        return {
++          error: new Error('Login temporariamente indisponível. Tente novamente em instantes.'),
++          via: 'edge',
++          lock: null,
++          unavailable: true,
++        };
++      }
+       const { error } = await supabase.auth.setSession({
+         access_token: result.accessToken,
+         refresh_token: result.refreshToken,
+       });
+       return { error, via: 'edge', lock: null, unavailable: error !== null };
+     }
++    return AuthService.loginFailure(result);
++  }
++
++  /**
++   * Reautenticacao (R2-AUTH-023): confere a senha NA EDGE, em modo `verify`, e
++   * NAO instala sessao nenhuma. O `setSession` antigo trocava a sessao do usuario
++   * por um token AAL1, rebaixando AAL2 -> AAL1 a cada acao sensivel (o usuario era
++   * jogado de volta para /2fa). A elevacao do 2o fator e feita na sessao CORRENTE
++   * (mfa.challenge + verify), pelo chamador.
++   */
++  static async verifyPassword(email: string, password: string): Promise<SignInResult> {
++    const result = await serverLogin(email, password, 'verify');
++    if (result.ok) return { error: null, via: 'edge', lock: null, unavailable: false };
++    return AuthService.loginFailure(result);
++  }
++
++  /**
++   * Traduz a recusa da Edge para o contrato de `SignInResult`, compartilhado por
++   * login e reautenticacao: senha errada, lockout, negacao de rede e
++   * indisponibilidade precisam continuar distinguiveis pelo chamador.
++   */
++  private static loginFailure(result: Extract<ServerLoginResult, { ok: false }>): SignInResult {
+     if ('networkBlocked' in result) {
+       // Nao e senha errada nem lockout: a politica de rede (IP/pais) barrou o
+       // login antes de qualquer verificacao de senha. Mensagem generica — nunca
+diff --git a/src/services/navigation.service.ts b/src/services/navigation.service.ts
+index ae4656536a..8ed99d6a59 100644
+--- a/src/services/navigation.service.ts
++++ b/src/services/navigation.service.ts
+@@ -3,12 +3,12 @@ import type { LucideIcon } from 'lucide-react';
+ import { 
+   MessageSquare, MessagesSquare, Mail, User, BarChart3, Kanban, Sparkles, Settings,
+   Building2, Wallet, Package, LayoutDashboard, CalendarClock, UsersRound,
+-  Bot, RefreshCw, Workflow, Brain, TrendingDown, Tags, Megaphone, FileText,
++  Bot, RefreshCw, Workflow, Brain, TrendingDown, Tags, FileText,
+   FileBarChart, AlertTriangle, HeartPulse, Gauge, Target, Trophy,
+   Link2, Plug, Inbox, PhoneCall, Activity, Calendar,
+   Phone, Shield, ShieldCheck, UserCog, Palette, BookOpen, Lock,
+   ScrollText, Mic, Compass, Cpu, BarChartHorizontal, BrainCircuit,
+-  Webhook, HardDrive, FlaskConical, ListChecks, Send,
++  Webhook, HardDrive, FlaskConical, ListChecks, Send, SearchCheck,
+ } from 'lucide-react';
+ 
+ export interface NavItem {
+@@ -90,7 +90,6 @@ export class NavigationService {
+           { id: 'knowledge', icon: Brain, label: 'Base de Conhecimento', roles: STAFF_ROLES },
+           { id: 'churn', icon: TrendingDown, label: 'Previsão Churn', roles: STAFF_ROLES },
+           { id: 'ticket-classifier', icon: Tags, label: 'Classificador IA', roles: STAFF_ROLES },
+-          { id: 'campaigns', icon: Megaphone, label: 'Campanhas Clássicas', roles: STAFF_ROLES },
+           { id: 'wa-templates', icon: FileText, label: 'Templates WA', roles: STAFF_ROLES },
+         ],
+       },
+@@ -123,7 +122,15 @@ export class NavigationService {
+           { id: 'agents', icon: Phone, label: 'Equipe', roles: STAFF_ROLES },
+           { id: 'security', icon: Shield, label: 'Segurança', roles: STAFF_ROLES },
+           { id: 'privacy', icon: ShieldCheck, label: 'LGPD', roles: STAFF_ROLES },
++          // Ferramentas do supervisor (Fila, Copiloto, Sala de Crise, Playbooks e
++          // Treinamento) ficavam presas dentro de `admin`, que e ADMIN_ONLY — o
++          // publico a que se destinam nao alcancava. `supervisao` e STAFF
++          // (supervisor e admin); `admin` fica com Usuarios e Auditoria.
++          { id: 'supervisao', icon: ShieldCheck, label: 'Supervisão', roles: STAFF_ROLES },
+           { id: 'admin', icon: UserCog, label: 'Admin', roles: ADMIN_ONLY },
++          // HZ1-06: números da busca global. A RPC que alimenta a tela nega quem
++          // não é admin/supervisor — o item usa o mesmo filtro (STAFF_ROLES).
++          { id: 'search-insights', icon: SearchCheck, label: 'Insights de Busca', roles: STAFF_ROLES },
+           { id: 'themes', icon: Palette, label: 'Skins', roles: STAFF_ROLES },
+           { id: 'docs', icon: BookOpen, label: 'Documentação', roles: STAFF_ROLES },
+           { id: 'settings', icon: Settings, label: 'Configurações' }, // sem roles: SettingsView.tsx já filtra as 12 abas de sistema por isStaff; agente precisa das 4 pessoais
+diff --git a/src/styles/utilities.css b/src/styles/utilities.css
+index 4ec055cb48..1c7c48c332 100644
+--- a/src/styles/utilities.css
++++ b/src/styles/utilities.css
+@@ -285,5 +285,33 @@
+      cabeçalho/painel: sem overscroll vertical no body. */
+   body {
+     overscroll-behavior-y: none;
++/* ===== ALVO DE TOQUE 44px — SOMENTE EM PONTEIRO GROSSO (toque) =====
++   t_17d91156, ajustado no refazer t_9a266076. WCAG 2.5.5 (AAA) e Apple HIG pedem
++   44x44 CSS px de alvo para o toque; os primitivos da UI (fechar do dialog/sheet,
++   checkbox, radio) nascem com 16-24px, que é o tamanho certo para o mouse.
++   Aqui a ÁREA DE TOQUE ganha 44x44 APENAS quando o apontador é grosso, SEM alterar o
++   desenho: um `::after` centrado de 44x44 faz parte da caixa de hit-test do PRÓPRIO
++   controle (o toque acerta o elemento), mas não muda `display`, borda, fundo nem o
++   tamanho visível. Foi assim que o refazer corrigiu dois efeitos colaterais da versão
++   anterior: (a) `display: inline-flex` sobrescrevia `hidden`/`sm:hidden`/`flex`/`grid`
++   que o consumidor passa ao Button/IconButton (`hidden md:inline-flex`) e reexibia
++   botão escondido no celular; (b) inflar a caixa desenhada pintava um quadrado/círculo
++   de 44px com borda no checkbox/radio e um bloco de 44px no X do sheet
++   (`data-[state=open]:bg-secondary`).
++   Os BOTÕES pequenos (Button/IconButton) NÃO usam esta classe: ganham a variante
++   Tailwind `[@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]`
++   na cva, que o `twMerge` resolve com `h-8`/`h-10` e fica na camada de utilitários.
++   O elemento precisa estar posicionado para o `::after` ancorar nele: o X já é
++   `absolute`; o checkbox/radio trazem `relative`.
++   Prova em pixel real: e2e/a11y-toque-44px.spec.ts (Chromium, devices['Pixel 5']). */
++@media (pointer: coarse) {
++  .alvo-toque-44::after {
++    content: '';
++    position: absolute;
++    top: 50%;
++    left: 50%;
++    width: 44px;
++    height: 44px;
++    transform: translate(-50%, -50%);
+   }
+ }

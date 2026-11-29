@@ -1,0 +1,36 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-48-merge-b05-misc-20-2610171434a052
+
+Not implemented: Window's scrollTo() method
+ ❯ src/services/__tests__/outbound-message.service.test.ts (17 tests | 1 failed) 2639ms
+     × a fila é do usuário: trocar de atendente na mesma máquina não envia o texto alheio (fila offline) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > a fila é do usuário: trocar de atendente na mesma máquina não envia o texto alheio (fila offline)
+AssertionError: expected [ undefined ] to deeply equal [ 'atendente-a' ]
+
+- Expected
++ Received
+
+  [
+-   "atendente-a",
++   undefined,
+  ]
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:209:72
+    207|     }
+    208|     // O dono vai gravado no item.
+    209|     expect((await offlineSendQueue.list()).map((item) => item.userId))…
+       |                                                                        ^
+    210|
+    211|     // B entra na mesma máquina e a rede volta: a fila do A não é dele.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  1 failed | 192 passed (193)
+   Start at  14:53:50
+   Duration  5.22s (transform 1.02s, setup 1.77s, import 2.71s, tests 6.39s, environment 7.61s)
+

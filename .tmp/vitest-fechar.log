@@ -1,0 +1,29 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-48-merge-b05-misc-20-2610171434a052
+
+·························································································Not implemented: Window's scrollTo() method
+·····stderr | src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx > ChatPopup — rolagem com mensagem nova e indicador de digitacao (P2 #320) > nao arrasta a lista quando chega mensagem nova durante a leitura do historico
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx > ChatPopup — rolagem com mensagem nova e indicador de digitacao (P2 #320) > nao arrasta a lista quando o contato comeca a digitar durante a leitura
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx > ChatPopup — rolagem com mensagem nova e indicador de digitacao (P2 #320) > continua acompanhando o fim quando a mensagem nova chega com o agente no fim
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx > ChatPopup — rolagem com mensagem nova e indicador de digitacao (P2 #320) > continua acompanhando o fim quando a mensagem nova chega com o agente no fim
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+··stderr | src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx > ChatPopup — rolagem com mensagem nova e indicador de digitacao (P2 #320) > leva ao fim quem esta logo acima dele quando o contato aparece digitando
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx > ChatPopup — rolagem com mensagem nova e indicador de digitacao (P2 #320) > leva ao fim quem esta logo acima dele quando o contato aparece digitando
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+·····
+
+ Test Files  8 passed (8)
+      Tests  101 passed (101)
+   Start at  15:01:53
+   Duration  2.85s (transform 862ms, setup 898ms, import 2.03s, tests 1.98s, environment 4.33s)
+
