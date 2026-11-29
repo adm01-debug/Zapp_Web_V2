@@ -1,0 +1,8 @@
+OK      db_guard        1s
+OK      tipos         262s
+OK      lint            1s
+OK      migrations      1s
+FALHOU  travas         16s  (ver /home/joaquim_ataides/.local/state/zapp-verify/cc77d9062e4f/travas.log)
+TRAVA FALHOU: há tarefa agendada ativa
+VERIFY: VERMELHO em travas (281s)
+VERIFY2_RC=1 2026-10-16T08:41:44-03:00

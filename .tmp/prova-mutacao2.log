@@ -1,0 +1,40 @@
+BEGIN
+SET
+INSERT 0 8
+INSERT 0 8
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+SET
+DO
+NOTICE:  OK injuria: o recorte por dia enxerga 0 linhas vencidas (a de ontem some)
+ acted 
+-------
+    14
+(1 row)
+
+NOTICE:  OK C1: linha de ontem marcada + alerta breached
+DO
+NOTICE:  OK C2/C3/C4: estouro, aviso e dentro-do-prazo
+DO
+NOTICE:  OK C5/C6/C7: ciclo novo unico, atendido fora, resposta sending nao efetiva
+NOTICE:  OK updated_at: reescrito so na linha mudada (C1), a intocada (C4) preservada
+DO
+DO
+NOTICE:  OK cenario B: resposta no prazo fecha a linha sem estouro e sem alerta
+DO
+ acted_2 
+---------
+      14
+(1 row)
+
+NOTICE:  OK idempotencia: rodar de novo nao duplica linha nem alerta
+DO
+ERROR:  C1 (ja estourada) foi REESCRITA na passada seguinte (ctid (0,50) -> (0,63))
+CONTEXT:  PL/pgSQL function inline_code_block line 18 at RAISE

@@ -1,0 +1,4 @@
+ERRO: há mudanças não commitadas:
+?? supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql
+?? supabase/migrations/20261013012747_sla_resolve_applicable.sql
+FECHAR4_RC=1 2026-10-16T09:13:39-03:00

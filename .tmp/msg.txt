@@ -1,0 +1,24 @@
+feat(db): varredura de linhas abertas de 1a resposta sem recorte por dia
+
+Varredura por minuto (pg_cron) cria a linha ABERTA de conversation_sla de quem
+recebeu mensagem do cliente e ainda nao tem resposta: a conversa sem resposta
+passa a existir no SLA, e o estouro entra quando o prazo vence (avaliador de
+breach). register_first_response_internal passa a CONSUMIR a linha aberta
+quando a resposta sai no prazo, em vez de criar uma segunda linha.
+
+Rollback completado: o bloco 4 troca o corpo de uma funcao EXISTENTE por
+CREATE OR REPLACE, entao o rollback agora restaura o corpo anterior de
+register_first_response_internal (corpo completo no bloco executavel).
+
+Dependencia de runtime: dois cartoes-pai estao done mas fora do HEAD (nem em
+dia/2026-10-15 nem em dia/2026-10-16), e a varredura chama o que eles criam.
+Os arquivos de migration deles viajam aqui, por dependencia de runtime:
+
+- supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql
+  (SA1, t_79282d5d: record_sla_alert / sla_alert_events)
+- supabase/migrations/20261013012747_sla_resolve_applicable.sql
+  (PB-39, t_787e5033: resolve_applicable_sla)
+
+Os testes desses dois cartoes NAO entram: nao servem em runtime para esta
+varredura e viajam nos proprios cartoes. E o corte que tira o diff de 93.025
+para 57.857 caracteres.

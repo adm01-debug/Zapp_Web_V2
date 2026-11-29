@@ -1,0 +1,32 @@
+feat(db): varredura de linhas abertas de 1a resposta sem recorte por dia
+
+Fatia independente do refazer (t_f36efe7d): so a varredura e o teste dela, nos dois
+caminhos que o cartao permite tocar.
+
+Varredura por minuto (pg_cron) cria a linha ABERTA de conversation_sla de quem
+recebeu mensagem do cliente e ainda nao tem resposta: a conversa sem resposta
+passa a existir no SLA, e o estouro entra quando o prazo vence (avaliador de
+breach). register_first_response_internal passa a CONSUMIR a linha aberta
+quando a resposta sai no prazo, em vez de criar uma segunda linha.
+
+O UPDATE que marca o estouro e preso por id da linha + first_response_at IS NULL
++ breached ainda false: o gatilho BEFORE UPDATE de updated_at (FOR EACH ROW) so
+reescreve a linha que a varredura muda de verdade. O teste prova por ctid, linha
+a linha (C1 reescrita; C4 intocada; passada seguinte nao reescreve nenhuma das
+duas) e falha se a guarda sair (mutacao rodada no banco local).
+
+Rollback (executado no banco local): restaura o corpo ANTERIOR de
+register_first_response_internal, tira o job do pg_cron e dropa as duas funcoes
+novas.
+
+DEPENDENCIA DE ORDEM (nao vai neste commit): a varredura chama
+resolve_applicable_sla (PB-39, t_787e5033) e record_sla_alert / sla_alert_events
+(SA1, t_79282d5d). Nenhum desses objetos existe em dia/2026-10-16, entao esta
+fatia entra DEPOIS das duas entregas dos pais — ordem registrada pelo coordenador
+no thread deste cartao. A prova no banco local foi feita com as duas migrations
+dos pais aplicadas no banco local (elas continuam pendentes no workspace, fora
+do commit).
+
+refazer 1 (t_f36efe7d): o motivo era o tamanho do diff (93025 > 90000). Aqui a
+entrega virou a fatia independente: dois arquivos, so os que o cartao autoriza
+tocar. Diff medido: git diff dia/2026-10-16...HEAD | wc -c.

@@ -1,0 +1,6 @@
+On branch v2/sla-open-rows-sweep-261016021398f4
+nothing to commit, working tree clean
+ANTES DE ENTREGAR — um juiz adversarial conferiu seus 'Ponto k' contra o DIFF e não achou prova para:
+   * Ponto 1: O diff continua com 3 migrations grandes e 1 teste no mesmo lote; só o teste da varredura aparece e não há cartões separados com testes próp
+Corrija de verdade (commit novo) ou, se o ponto realmente não procede, rode este MESMO comando de novo sem mudar nada e diga no relato por quê.
+FECHAR_RC=3 2026-10-16T08:52:03-03:00

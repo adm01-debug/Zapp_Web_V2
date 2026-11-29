@@ -1,0 +1,6 @@
+On branch v2/sla-open-rows-sweep-261016021398f4
+nothing to commit, working tree clean
+ANTES DE ENTREGAR — um juiz adversarial conferiu seus 'Ponto k' contra o DIFF e não achou prova para:
+   * Ponto 1: Diff segue sendo uma migration única (avaliador, varredura, cron, troca de register_first_response_internal) e um teste único; nada dividido
+Corrija de verdade (commit novo) ou, se o ponto realmente não procede, rode este MESMO comando de novo sem mudar nada e diga no relato por quê.
+FECHAR5_RC=3 2026-10-16T09:19:57-03:00

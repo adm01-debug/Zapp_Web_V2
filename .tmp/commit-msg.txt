@@ -1,0 +1,34 @@
+feat(db): varredura de linhas abertas de 1a resposta sem recorte por dia
+
+Varredura por minuto (pg_cron) cria a linha ABERTA de conversation_sla de quem
+recebeu mensagem do cliente e ainda nao tem resposta: a conversa sem resposta
+passa a existir no SLA, e o estouro entra quando o prazo vence (avaliador de
+breach). register_first_response_internal passa a CONSUMIR a linha aberta
+quando a resposta sai no prazo, em vez de criar uma segunda linha.
+
+O UPDATE que marca o estouro e preso por id da linha + first_response_at IS NULL
++ breached ainda false: o gatilho BEFORE UPDATE de updated_at (FOR EACH ROW) so
+reescreve a linha que a varredura muda de verdade. O teste prova por ctid, linha
+a linha (C1 reescrita; C4 intocada; passada seguinte nao reescreve nenhuma das
+duas) e falha se a guarda sair (mutacao rodada no banco local).
+
+Rollback (executado no banco local): restaura o corpo ANTERIOR de
+register_first_response_internal, tira o job do pg_cron e dropa as duas funcoes
+novas.
+
+Dependencia de runtime: dois cartoes-pai estao done mas fora do HEAD (nem em
+dia/2026-10-15 nem em dia/2026-10-16), e a varredura chama o que eles criam.
+Os arquivos de migration deles viajam aqui, por dependencia de runtime:
+
+- supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql
+  (SA1, t_79282d5d: record_sla_alert / sla_alert_events)
+- supabase/migrations/20261013012747_sla_resolve_applicable.sql
+  (PB-39, t_787e5033: resolve_applicable_sla)
+
+Os dois arquivos entram com o MESMO blob dos cartoes de origem (nenhuma linha
+mexida). Os testes desses dois cartoes NAO entram: nao servem em runtime para
+esta varredura e viajam nos proprios cartoes.
+
+refazer 1 (t_f36efe7d): o motivo era o tamanho do diff (93.025 > 90.000 chars).
+Foram cortados os dois testes dos pais e o .tmp/relato.md commitado por engano.
+Diff medido: 61505 chars (git diff dia/2026-10-16...HEAD | wc -c).

@@ -1,0 +1,15 @@
+-- sla_open_rows_sweep
+-- Rollback: desfaz TUDO o que esta migration muda, na ordem inversa.
+--   1) restaura o corpo ANTERIOR de public.register_first_response_internal (o bloco 4 troca o
+--      corpo de uma funcao EXISTENTE por CREATE OR REPLACE; sem o corpo anterior, o registro da
+--      resposta continuaria consumindo a linha aberta depois do rollback);
+--   2) tira o job do pg_cron;
+--   3) derruba a varredura e o avaliador (os dois objetos novos; os REVOKE/GRANT deles saem junto
+--      com o DROP, e o corpo restaurado volta com o REVOKE da versao anterior).
+-- Nenhuma tabela, policy, gatilho, coluna ou GRANT de objeto existente muda.
+-- Rollback (SQL executavel, na ordem):
+--   create or replace function public.register_first_response_internal(p_contact_id uuid, p_responded_at timestamptz, p_before_created_at timestamptz default null) returns void language plpgsql security definer set search_path = public as $$ declare v_first_message_at timestamptz; v_first_response_minutes integer := 5; begin perform pg_advisory_xact_lock(hashtextextended(p_contact_id::text, 42)); begin select r.first_response_minutes into v_first_response_minutes from public.resolve_applicable_sla(p_contact_id) r; exception when insufficient_privilege then v_first_response_minutes := 5; end; select min(m.created_at) into v_first_message_at from public.messages m where m.contact_id = p_contact_id and m.sender = 'contact' and m.created_at <= p_responded_at and m.created_at > coalesce((select max(r.created_at) from public.messages r where r.contact_id = p_contact_id and r.sender = 'agent' and r.status in ('sent','delivered','read') and r.created_at < coalesce(p_before_created_at, p_responded_at)), timestamptz '-infinity'); if v_first_message_at is null then return; end if; insert into public.conversation_sla (contact_id, first_message_at, first_response_at, first_response_breached) values (p_contact_id, v_first_message_at, p_responded_at, p_responded_at > v_first_message_at + make_interval(mins => v_first_response_minutes)) on conflict (contact_id) where first_response_at is null do update set first_response_at = excluded.first_response_at, first_response_breached = excluded.first_response_breached; end $$;
+--   revoke all on function public.register_first_response_internal(uuid, timestamptz, timestamptz) from public, anon, authenticated;
+--   do $$ begin if to_regclass('cron.job') is not null then perform cron.unschedule('sla-first-response-sweep'); end if; exception when others then null; end $$;
+--   drop function if exists public.sla_first_response_sweep(integer, interval);
+--   drop function if exists public.sla_first_response_evaluate(uuid, uuid, timestamptz);

@@ -1,0 +1,48 @@
+BEGIN
+SET
+INSERT 0 8
+INSERT 0 8
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+SET
+DO
+NOTICE:  OK injuria: o recorte por dia enxerga 0 linhas vencidas (a de ontem some)
+ acted 
+-------
+    14
+(1 row)
+
+NOTICE:  OK C1: linha de ontem marcada + alerta breached
+DO
+NOTICE:  OK C2/C3/C4: estouro, aviso e dentro-do-prazo
+DO
+NOTICE:  OK C5/C6/C7: ciclo novo unico, atendido fora, resposta sending nao efetiva
+DO
+DO
+NOTICE:  OK updated_at: reescrito so na linha mudada (C1), a intocada (C4) preservada
+NOTICE:  OK cenario B: resposta no prazo fecha a linha sem estouro e sem alerta
+DO
+ acted_2 
+---------
+      10
+(1 row)
+
+NOTICE:  OK idempotencia: rodar de novo nao duplica linha nem alerta
+DO
+NOTICE:  OK authenticated sem EXECUTE (42501)
+NOTICE:  OK anon sem EXECUTE (42501)
+NOTICE:  OK service_role com EXECUTE
+DO
+     resultado     
+-------------------
+ TODOS OS CASOS OK
+(1 row)
+
+ROLLBACK
