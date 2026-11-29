@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=webhook-health-alerts-limiares
+ID=261015234293b5
+BRANCH=v2/webhook-health-alerts-limiares-261015234293b5
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/webhook-health-alerts-limiares-261015234293b5
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T23:42:46-03:00
+KANBAN=t_c5ac36b3
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/webhook-health-alerts-limiares-261015234293b5/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-261015234293b5
