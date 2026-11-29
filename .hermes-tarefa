@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=rd-012-origem-dados-singu
+ID=261013001060d0
+BRANCH=v2/rd-012-origem-dados-singu-261013001060d0
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-012-origem-dados-singu-261013001060d0
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T00:10:37-03:00
+KANBAN=t_d7ec1c78
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-012-origem-dados-singu-261013001060d0/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-261013001060d0
+PRONTO_SHA=6e2bc367e3c3cfae9bf15e868054d347563a0111

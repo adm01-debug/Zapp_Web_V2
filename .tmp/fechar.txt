@@ -1,0 +1,2 @@
+FECHADO (modo V2, local): v2/rd-012-origem-dados-singu-261013001060d0 @ 6e2bc367e — verificação: zapp-verify --rapido. Na fila do integrador: /home/joaquim_ataides/hermes-workspaces/.v2-fila/261013001060d0.json
+Nada foi enviado ao GitHub. Termine o cartão com kanban_complete.
