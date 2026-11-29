@@ -840,7 +840,7 @@ Deno.test("dash084: config reivindicada → claim antes do envio e last_occurren
   const resend = withResendStub([200]);
   try {
     await withResendKey("re_test", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
       assert(res.status === 200, `esperado 200, recebido ${res.status}`);
       const body = await res.json();
       assert(body.status === "sent", `esperado sent: ${JSON.stringify(body)}`);
@@ -862,7 +862,7 @@ Deno.test("dash084: ciclo já enviado → deduplicated, zero envio e zero avanç
   const resend = withResendStub([200]);
   try {
     await withResendKey("re_test", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
       assert(res.status === 200, `esperado 200 (ciclo protegido), recebido ${res.status}`);
       const body = await res.json();
       assert(body.deduplicated === true, `deduplicated esperado: ${JSON.stringify(body)}`);
@@ -881,7 +881,7 @@ Deno.test("dash084: execução em curso (lease válido) → deduplicated e zero 
   const resend = withResendStub([200]);
   try {
     await withResendKey("re_test", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
       const body = await res.json();
       assert(body.deduplicated === true && body.reason === "in_progress",
         `esperado in_progress: ${JSON.stringify(body)}`);
@@ -897,7 +897,7 @@ Deno.test("dash084: config inativa → 409 sem envio (ciclo encerrado, não erro
   const resend = withResendStub([200]);
   try {
     await withResendKey("re_test", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
       assert(res.status === 409, `esperado 409, recebido ${res.status}`);
       const body = await res.json();
       assert(body.success === false && body.deduplicated === true, `esperado deduplicated: ${JSON.stringify(body)}`);
@@ -913,7 +913,7 @@ Deno.test("dash084: erro no claim → 500 fail closed, zero envio", async () => 
   const resend = withResendStub([200]);
   try {
     await withResendKey("re_test", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
       assert(res.status === 500, `esperado 500, recebido ${res.status}`);
       assert(resend.calls.length === 0, "sem claim confirmado não se envia");
     });

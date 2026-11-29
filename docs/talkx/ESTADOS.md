@@ -19,7 +19,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `166` | `163` | `159` | — | — | — |
 | `src/components/talkx/TalkXCampaignRunning.tsx` | — | `181`, `482`, `595`, `879` | `175`, `328`, `478`, `589`, `875` | — | — | — |
 | `src/components/talkx/TalkXCampaignScheduled.tsx` | `121` | `118` | `114` | — | — | — |
-| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `434` | — |
+| `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `438` | — |
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
@@ -37,7 +37,7 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplates.tsx` | `432`, `436`, `443` | `384`, `430`, `472`, `506` | `426` | — | — | — |
 | `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
-| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `67` | — |
+| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `68` | — |
 
 ## Resumo
 

@@ -74,7 +74,7 @@ vi.mock('@/integrations/supabase/client', () => {
 
     const b: Construtor = {
       select: (cols: unknown, opts?: { count?: string; head?: boolean }) => {
-        h.selectCols[table] = cols;
+        if (!opts?.head) h.selectCols[table] = cols;
         if (opts?.count) modoContagem = true;
         return b;
       },

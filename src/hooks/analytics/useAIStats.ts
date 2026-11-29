@@ -154,7 +154,7 @@ export function useAIStats(selectedPeriod: PeriodOption) {
       // DASH-068: o total é contado no servidor. A lista acima para em 5 porque
       // é o que o widget mostra; o card de alertas precisa do número inteiro.
       const { count: alertsCount } = await supabase
-        .from('audit_logs').select('*', { count: 'exact', head: true }).eq('action', 'sentiment_alert')
+        .from('audit_logs').select('id', { count: 'exact', head: true }).eq('action', 'sentiment_alert')
         .gte('created_at', last24h);
 
       const activeAlerts: SentimentAlert[] = (alertData || []).map(log => ({
