@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=remover-tags-contatos
+ID=2610122200e6e6
+BRANCH=v2/remover-tags-contatos-2610122200e6e6
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/remover-tags-contatos-2610122200e6e6
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T22:00:10-03:00
+KANBAN=t_ea61fa94
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/remover-tags-contatos-2610122200e6e6/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610122200e6e6
+PRONTO_SHA=276f626e2cf23fdc8746945dd1657b264c8cc56b

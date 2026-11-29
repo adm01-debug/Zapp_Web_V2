@@ -1,0 +1,29 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/remover-tags-contatos-2610122200e6e6/.tmp/prova-base
+
+······x····················
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/contacts/__tests__/ContactCardInfo.test.tsx > ContactCard · cargo (view padrão) > não renderiza etiquetas mesmo que o dado ainda venha com tags (função removida)
+AssertionError: expected 'ASAna SouzaClientevipatacado551199999…' not to contain 'vip'
+
+Expected: "vip"
+Received: "ASAna SouzaClientevipatacado5511999999999Cadastrado em 01 set 2026"
+
+ ❯ src/components/contacts/__tests__/ContactCardInfo.test.tsx:42:39
+     40|     const comTags = { ...baseContact(), tags: ['vip', 'atacado'] } as …
+     41|     const { container } = render(<ContactCard {...cardProps(comTags)} …
+     42|     expect(container.textContent).not.toContain('vip');
+       |                                       ^
+     43|     expect(container.textContent).not.toContain('atacado');
+     44|     expect(screen.queryByText(/^\+\d+$/)).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 26 passed (27)
+   Start at  22:29:34
+   Duration  5.02s (transform 1.00s, setup 1.41s, import 4.10s, tests 3.63s, environment 5.00s)
+
