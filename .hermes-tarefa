@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=ingest-inbound-reabre-conversa
+ID=2610161152e726
+BRANCH=v2/ingest-inbound-reabre-conversa-2610161152e726
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ingest-inbound-reabre-conversa-2610161152e726
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T11:52:40-03:00
+KANBAN=t_f073c25c
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ingest-inbound-reabre-conversa-2610161152e726/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610161152e726
+APLICADA_LOCAL=20261014160000_ingest_inbound_message_reabre_conversa.sql sha=d9011773ddf25ff2
+PRONTO_SHA=d67c5deb1d447e17c89e29767e5f09390c2309b4

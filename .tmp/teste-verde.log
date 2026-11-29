@@ -1,0 +1,4 @@
+BEGIN
+NOTICE:  ingest_inbound_message_reabre_conversa: suite OK (T1 resolved, T2 archived, T3 open preserva changed_at, T4 flag off, T5 redelivery, T6 ACL, T7 forma) — 7 grupo(s)
+DO
+ROLLBACK

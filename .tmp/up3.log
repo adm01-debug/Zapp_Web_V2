@@ -1,0 +1,6 @@
+Seeding globals from roles.sql...
+no files matched pattern: supabase/seed.sql
+[task] failed: Composition start had failures
+{"_tag":"Error","error":{"code":"ExperimentalStackStartError","message":"Composition start had failures","detail":"storage (47afc57a-f01c-4371-b435-944455cd1d0c): Service 47afc57a-f01c-4371-b435-944455cd1d0c stopped before it was ready"}}
+Failed to clean up initial stack fb9e39f4428f09c9c6fb98732eb9336175327ea361ee9fda025c90eef9ed3267: Composition stop had failures. Run supabase stack destroy --stack-id fb9e39f4428f09c9c6fb98732eb9336175327ea361ee9fda025c90eef9ed3267 before retrying.
+ERRO: o conjunto não subiu
