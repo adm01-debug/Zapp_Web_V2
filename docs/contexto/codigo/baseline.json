@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "992227cef0962cd9f4ed50b78738c6f5be76bc08",
+  "commit": "c0c906b14cee26665bd0445f8bdb7764846a9917",
   "branch": "main",
-  "data_commit": "2026-11-29T00:29:04Z",
+  "data_commit": "2026-11-29T00:59:21Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c0c906b1",
+    "data": "2026-11-29",
+    "assunto": "docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)"
+   },
    {
     "sha": "992227ce",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "4e81b2b1",
     "data": "2026-11-26",
     "assunto": "feat(admin): aba Orçamento no Consumo IA — reservado x consumido do ledger (#3420)"
-   },
-   {
-    "sha": "96edd3a8",
-    "data": "2026-11-26",
-    "assunto": "feat(admin): dominios confiaveis do cadastro automatico ganham tela (#3416)"
    }
   ],
   "arquivos_mudados_7d": 1832,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 419
+    "mudancas": 410
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/talkx/TalkXView.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/prod-readiness.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14933,
+  "arquivos_total": 14934,
   "arquivos_codigo": 5259,
   "linhas_codigo": 974171,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 2877,
   "workflows": 26,
   "scripts": 458,
-  "docs_md": 3990
+  "docs_md": 3991
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

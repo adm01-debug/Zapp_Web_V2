@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "992227cef0962cd9f4ed50b78738c6f5be76bc08",
+  "sha": "c0c906b14cee26665bd0445f8bdb7764846a9917",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-29 00:42 UTC",
-  "files_total": 14780,
+  "generated_at": "2026-11-29 01:14 UTC",
+  "files_total": 14781,
   "code_files": 8308,
   "code_lines": 1252860
  },
@@ -432337,10 +432337,19 @@
   }
  },
  "git": {
-  "sha": "992227cef0962cd9f4ed50b78738c6f5be76bc08",
+  "sha": "c0c906b14cee26665bd0445f8bdb7764846a9917",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "c0c906b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)",
+    "files": [
+     "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md"
+    ]
+   },
    {
     "sha": "992227c",
     "date": "2026-11-28",
@@ -432852,31 +432861,12 @@
      "src/pages/admin/ContactProtectionPage.tsx",
      "src/routes/AppRoutes.tsx"
     ]
-   },
-   {
-    "sha": "583c645",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): trilha de exclusoes e bloqueios de contato ganha tela (#3412)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "inventario/estado/rotas.json",
-     "src/components/security/ContactAuditTrailPanel.tsx",
-     "src/components/security/SecurityView.tsx",
-     "src/components/security/__tests__/ContactAuditTrailPanel.test.tsx",
-     "src/components/security/contactAuditLabels.ts",
-     "src/hooks/__tests__/useContactAuditTrail.test.tsx",
-     "src/hooks/security/useContactAuditTrail.ts",
-     "src/hooks/system/usePrefetch.ts",
-     "src/pages/admin/ContactAuditPage.tsx",
-     "src/routes/AppRoutes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    11
+    10
    ],
    [
     "docs/talkx/ESTADOS.md",
@@ -432887,10 +432877,6 @@
     6
    ],
    [
-    "inventario/estado/rotas.json",
-    4
-   ],
-   [
     "supabase/schema-catalog.json",
     3
    ],
@@ -432899,15 +432885,7 @@
     3
    ],
    [
-    "src/components/security/SecurityView.tsx",
-    3
-   ],
-   [
-    "src/hooks/system/usePrefetch.ts",
-    3
-   ],
-   [
-    "src/routes/AppRoutes.tsx",
+    "inventario/estado/rotas.json",
     3
    ],
    [
@@ -432947,11 +432925,23 @@
     2
    ],
    [
-    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
+    "src/components/security/SecurityView.tsx",
+    2
+   ],
+   [
+    "src/hooks/system/usePrefetch.ts",
+    2
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
+    2
+   ],
+   [
+    "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md",
     1
    ],
    [
-    "docs/contexto/00-INDEX.md",
+    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
     1
    ]
   ]
