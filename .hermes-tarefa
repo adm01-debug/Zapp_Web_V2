@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=trazer-commits-entrega-anterior
+ID=261016021546a7
+BRANCH=v2/trazer-commits-entrega-anterior-261016021546a7
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/trazer-commits-entrega-anterior-261016021546a7
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T02:15:13-03:00
+KANBAN=t_41f07104
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/trazer-commits-entrega-anterior-261016021546a7/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-261016021546a7
