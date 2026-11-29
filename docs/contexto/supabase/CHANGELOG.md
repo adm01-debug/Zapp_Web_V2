@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 00:46 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_25`
+
 ## 2026-11-28 23:18 UTC
 
 - **functions** alterado (1): `public.talkx_campaign_launch_checks(p_campaign_id uuid)`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5373f7c7642f2aa7453039e8cf126f1769a8919",
+  "sha": "992227cef0962cd9f4ed50b78738c6f5be76bc08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-28 22:28 UTC",
-  "files_total": 14783,
-  "code_files": 8312,
-  "code_lines": 1253073
+  "generated_at": "2026-11-29 00:42 UTC",
+  "files_total": 14780,
+  "code_files": 8308,
+  "code_lines": 1252860
  },
  "version": "1.3.2",
- "facts_hash": "73b2241031d74f43",
+ "facts_hash": "46f0616cf7598fb5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3080,
+   ".sql": 3076,
    ".tsx": 2536,
    ".ts": 2071,
    ".mjs": 498,
@@ -76289,8 +76289,8 @@
   },
   {
    "module": "docs",
-   "files": 1868,
-   "lines": 122916,
+   "files": 1864,
+   "lines": 122703,
    "tables": [
     "department_invites",
     "departments",
@@ -286656,14 +286656,6 @@
    "path": "docs/contexto/supabase/functions/public/duplicate_talkx_campaign__bb5b5d5e016ff1cd.sql",
    "lines": 75
   },
-  "docs/contexto/supabase/functions/public/e2e_cleanup__12ae32cb1ec02d01.sql": {
-   "path": "docs/contexto/supabase/functions/public/e2e_cleanup__12ae32cb1ec02d01.sql",
-   "lines": 19
-  },
-  "docs/contexto/supabase/functions/public/e2e_cleanup_conversation_closures__12ae32cb1ec02d01.sql": {
-   "path": "docs/contexto/supabase/functions/public/e2e_cleanup_conversation_closures__12ae32cb1ec02d01.sql",
-   "lines": 22
-  },
   "docs/contexto/supabase/functions/public/edit_message__f6ecc3a00fb0ca93.sql": {
    "path": "docs/contexto/supabase/functions/public/edit_message__f6ecc3a00fb0ca93.sql",
    "lines": 79,
@@ -287032,7 +287024,7 @@
   },
   "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql",
-   "lines": 59,
+   "lines": 80,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/guard_talkx_template_version_immutable__12ae32cb1ec02d01.sql": {
@@ -287719,10 +287711,6 @@
    "lines": 49,
    "uses_service_role": true
   },
-  "docs/contexto/supabase/functions/public/resolve_network_policy__6c1e2617d5c39e39.sql": {
-   "path": "docs/contexto/supabase/functions/public/resolve_network_policy__6c1e2617d5c39e39.sql",
-   "lines": 108
-  },
   "docs/contexto/supabase/functions/public/resolve_outbound_whatsapp_connection__6cb9cdc3e224be88.sql": {
    "path": "docs/contexto/supabase/functions/public/resolve_outbound_whatsapp_connection__6cb9cdc3e224be88.sql",
    "lines": 53
@@ -287768,10 +287756,6 @@
     "last_ev AS (SELECT DISTINCT ON (ce.contact_id) ce.contact_id, ce.event_type FROM public.conversation_events ce WHERE ce.event_type IN ('assign','unassign') AND …",
     "received AS (SELECT c.queue_id AS qid, count(*) AS total FROM public.contacts c WHERE c.queue_id IS NOT NULL AND c.deleted_at IS NULL AND c.created_at > now()-i …"
    ]
-  },
-  "docs/contexto/supabase/functions/public/run_copilot_retention__12ae32cb1ec02d01.sql": {
-   "path": "docs/contexto/supabase/functions/public/run_copilot_retention__12ae32cb1ec02d01.sql",
-   "lines": 52
   },
   "docs/contexto/supabase/functions/public/run_crm_sync_outbox_cleanup__42af59d86530ab39.sql": {
    "path": "docs/contexto/supabase/functions/public/run_crm_sync_outbox_cleanup__42af59d86530ab39.sql",
@@ -287896,7 +287880,7 @@
   },
   "docs/contexto/supabase/functions/public/set_talkx_template_updated_at__12ae32cb1ec02d01.sql": {
    "path": "docs/contexto/supabase/functions/public/set_talkx_template_updated_at__12ae32cb1ec02d01.sql",
-   "lines": 27
+   "lines": 31
   },
   "docs/contexto/supabase/functions/public/set_team_member_pref__66d8ba39602c0288.sql": {
    "path": "docs/contexto/supabase/functions/public/set_team_member_pref__66d8ba39602c0288.sql",
@@ -288097,11 +288081,7 @@
   },
   "docs/contexto/supabase/functions/public/talkx_connection_send_budget__fce2cc40d1afd926.sql": {
    "path": "docs/contexto/supabase/functions/public/talkx_connection_send_budget__fce2cc40d1afd926.sql",
-   "lines": 52,
-   "temporal": [
-    "v_minute_start := statement_timestamp() - interval '1 minute';",
-    "v_next_day_at := v_day_start + interval '1 day';"
-   ],
+   "lines": 15,
    "uses_service_role": true
   },
   "docs/contexto/supabase/functions/public/talkx_delete_link__be6b225f43dbe35b.sql": {
@@ -432357,12 +432337,107 @@
   }
  },
  "git": {
-  "sha": "f5373f7c7642f2aa7453039e8cf126f1769a8919",
+  "sha": "992227cef0962cd9f4ed50b78738c6f5be76bc08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
    {
-    "sha": "f5373f7c",
+    "sha": "992227c",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)",
+    "files": [
+     "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md"
+    ]
+   },
+   {
+    "sha": "7f0ca35",
+    "date": "2026-11-28",
+    "author": "github-actions[bot]",
+    "subject": "chore(contexto): main recebe o snapshot gerado (automatico) (#3434)",
+    "files": [
+     "docs/contexto/00-INDEX.md",
+     "docs/contexto/codigo/GRAPH_REPORT.md",
+     "docs/contexto/codigo/INDEX.md",
+     "docs/contexto/codigo/banco.json",
+     "docs/contexto/codigo/baseline.json",
+     "docs/contexto/codigo/componentes.json",
+     "docs/contexto/codigo/convencoes.json",
+     "docs/contexto/codigo/edge-functions.json",
+     "docs/contexto/codigo/ferramentas.json",
+     "docs/contexto/codigo/grafo-arestas.json",
+     "docs/contexto/codigo/grafo-graphify.json",
+     "docs/contexto/codigo/grafo.json",
+     "docs/contexto/codigo/hooks.json",
+     "docs/contexto/codigo/logica.json",
+     "docs/contexto/codigo/manifest.json",
+     "docs/contexto/codigo/modulos.json",
+     "docs/contexto/codigo/rotas.json",
+     "docs/contexto/codigo/scripts.json",
+     "docs/contexto/codigo/testes.json",
+     "docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md",
+     "docs/contexto/regras/10-ACESSO-E-SEGURANCA.md",
+     "docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md",
+     "docs/contexto/regras/context.json",
+     "docs/contexto/regras/manifest.json",
+     "docs/contexto/supabase/CHANGELOG.md",
+     "docs/contexto/supabase/README.md",
+     "docs/contexto/supabase/functions.md",
+     "docs/contexto/supabase/functions/public/admin_list_cron_jobs__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/e2e_cleanup__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/e2e_cleanup_conversation_closures__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/resolve_network_policy__6c1e2617d5c39e39.sql",
+     "docs/contexto/supabase/functions/public/run_copilot_retention__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/set_talkx_template_updated_at__12ae32cb1ec02d01.sql",
+     "docs/contexto/supabase/functions/public/talkx_campaign_pace__bb5b5d5e016ff1cd.sql",
+     "docs/contexto/supabase/functions/public/talkx_connection_send_budget__fce2cc40d1afd926.sql",
+     "docs/contexto/supabase/indexes.md",
+     "docs/contexto/supabase/lints.md",
+     "docs/contexto/supabase/manifest.json",
+     "docs/contexto/supabase/migrations.md",
+     "docs/contexto/supabase/policies.md",
+     "docs/contexto/supabase/realtime.md",
+     "docs/contexto/supabase/relationships.md",
+     "docs/contexto/supabase/snapshot.json",
+     "docs/contexto/supabase/stats.json",
+     "docs/contexto/supabase/stats.md",
+     "docs/contexto/supabase/tables.md",
+     "docs/contexto/supabase/tables/public/ai_providers.md",
+     "docs/contexto/supabase/tables/public/campaign_contacts.md",
+     "docs/contexto/supabase/tables/public/campaigns.md",
+     "docs/contexto/supabase/tables/public/chatbot_flows.md",
+     "docs/contexto/supabase/tables/public/conversation_tasks.md",
+     "docs/contexto/supabase/tables/public/copilot_retention_aggregates.md",
+     "docs/contexto/supabase/tables/public/followup_sequences.md",
+     "docs/contexto/supabase/tables/public/followup_steps.md",
+     "docs/contexto/supabase/tables/public/geo_blocking_settings.md",
+     "docs/contexto/supabase/tables/public/messages.md",
+     "docs/contexto/supabase/tables/public/meta_capi_events.md",
+     "docs/contexto/supabase/tables/public/products.md",
+     "docs/contexto/supabase/tables/public/scheduled_reports.md",
+     "docs/contexto/supabase/tables/public/security_alerts.md",
+     "docs/contexto/supabase/tables/public/talkx_templates.md",
+     "docs/contexto/supabase/tables/public/webhook_failures.md",
+     "docs/contexto/supabase/tables/public/whatsapp_connections.md",
+     "docs/contexto/supabase/tables/public/whatsapp_templates.md",
+     "docs/contexto/supabase/triggers.md"
+    ]
+   },
+   {
+    "sha": "e363c30",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore(docs): F17, E09 e E83 verificados como prontos (#3444)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/alerta-da-sua-te-logada-e83.md",
+     "docs/pendencias/e2e-logado-verde-e09.md",
+     "docs/pendencias/ritmo-e-teto-por-conexa-o-f17.md"
+    ]
+   },
+   {
+    "sha": "f5373f7",
     "date": "2026-11-28",
     "author": "adm01-debug",
     "subject": "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)",
@@ -432390,7 +432465,7 @@
     ]
    },
    {
-    "sha": "de83dab8",
+    "sha": "de83dab",
     "date": "2026-11-28",
     "author": "adm01-debug",
     "subject": "feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)",
@@ -432419,7 +432494,7 @@
     ]
    },
    {
-    "sha": "e4f1c2cc",
+    "sha": "e4f1c2c",
     "date": "2026-11-28",
     "author": "adm01-debug",
     "subject": "feat: Monitor le os numeros da RPC talkx_monitor_panel (X140) (#3437)",
@@ -432434,7 +432509,7 @@
     ]
    },
    {
-    "sha": "9b8092cf",
+    "sha": "9b8092c",
     "date": "2026-11-28",
     "author": "adm01-debug",
     "subject": "feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)",
@@ -432452,7 +432527,7 @@
     ]
    },
    {
-    "sha": "30bb8712",
+    "sha": "30bb871",
     "date": "2026-11-28",
     "author": "adm01-debug",
     "subject": "feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)",
@@ -432467,7 +432542,7 @@
     ]
    },
    {
-    "sha": "5618ef57",
+    "sha": "5618ef5",
     "date": "2026-11-27",
     "author": "adm01-debug",
     "subject": "test: recupera guardas TalkX X051 e inventario de repo (#3432)",
@@ -432481,7 +432556,7 @@
     ]
    },
    {
-    "sha": "b40c422b",
+    "sha": "b40c422",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)",
@@ -432493,7 +432568,7 @@
     ]
    },
    {
-    "sha": "b7a8641b",
+    "sha": "b7a8641",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(journey): recupera o hook da timeline do historico (J08) (#3429)",
@@ -432503,7 +432578,7 @@
     ]
    },
    {
-    "sha": "f9097fe7",
+    "sha": "f9097fe",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "chore(audit): reauditoria GitHub Actions 2026-11-26 (#3403)",
@@ -432512,7 +432587,7 @@
     ]
    },
    {
-    "sha": "196b1bae",
+    "sha": "196b1ba",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(talkx): tela para arquivar, duplicar, excluir e testar template (#3426)",
@@ -432539,7 +432614,7 @@
     ]
    },
    {
-    "sha": "c6865c72",
+    "sha": "c6865c7",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(admin): aba Tarefas agendadas passa a ver todos os 30 jobs do banco (#3422)",
@@ -432553,7 +432628,7 @@
     ]
    },
    {
-    "sha": "1c90916b",
+    "sha": "1c90916",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "fix(talkx): trilha do envio de teste volta a ser legivel (grant select) (#3410)",
@@ -432562,7 +432637,7 @@
     ]
    },
    {
-    "sha": "c0a66203",
+    "sha": "c0a6620",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat: tela da fila da dead-letter de webhooks com replay (#3424)",
@@ -432577,7 +432652,7 @@
     ]
    },
    {
-    "sha": "5bddef57",
+    "sha": "5bddef5",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "fix(db): ledger de orçamento de IA fica visível (resumo agregado para admin) (#3419)",
@@ -432586,7 +432661,7 @@
     ]
    },
    {
-    "sha": "809dc4b6",
+    "sha": "809dc4b",
     "date": "2026-11-26",
     "author": "github-actions[bot]",
     "subject": "chore(db): sincronizar artefatos derivados do banco (#3425)",
@@ -432599,7 +432674,7 @@
     ]
    },
    {
-    "sha": "f3061b66",
+    "sha": "f3061b6",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "fix: painel mostra o orçamento de envio da campanha (talkx_campaign_pace destravado para admin) (#3406)",
@@ -432614,7 +432689,7 @@
     ]
    },
    {
-    "sha": "4465e392",
+    "sha": "4465e39",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(copiloto): tela de retenção do copiloto RADAR (agregado diário por atendente) (#3418)",
@@ -432633,7 +432708,7 @@
     ]
    },
    {
-    "sha": "12371410",
+    "sha": "1237141",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "fix: restaura paridade de RLS entre producao e o replay das migrations (12 policies de admin) (#3401)",
@@ -432642,7 +432717,7 @@
     ]
    },
    {
-    "sha": "31dd9f0f",
+    "sha": "31dd9f0",
     "date": "2026-11-26",
     "author": "github-actions[bot]",
     "subject": "chore(db): sincronizar artefatos derivados do banco (#3421)",
@@ -432656,7 +432731,7 @@
     ]
    },
    {
-    "sha": "d91ac94f",
+    "sha": "d91ac94",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "fix(db): cron de retenção do copiloto nunca gravou (subquery + kind errado) (#3417)",
@@ -432669,7 +432744,7 @@
     ]
    },
    {
-    "sha": "4e81b2b1",
+    "sha": "4e81b2b",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(admin): aba Orçamento no Consumo IA — reservado x consumido do ledger (#3420)",
@@ -432683,7 +432758,7 @@
     ]
    },
    {
-    "sha": "96edd3a8",
+    "sha": "96edd3a",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(admin): dominios confiaveis do cadastro automatico ganham tela (#3416)",
@@ -432698,7 +432773,7 @@
     ]
    },
    {
-    "sha": "9d6d73a6",
+    "sha": "9d6d73a",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(sla): alertas de SLA ganham trilha auditavel, resolucao e preferencias por usuario (#3411)",
@@ -432726,7 +432801,7 @@
     ]
    },
    {
-    "sha": "f5a9f52f",
+    "sha": "f5a9f52",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(talkx): painel dos jobs de dados nas configuracoes (#3415)",
@@ -432743,7 +432818,7 @@
     ]
    },
    {
-    "sha": "1fad01a7",
+    "sha": "1fad01a",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(admin): historico das limpezas do cache de previas ganha tela (#3414)",
@@ -432761,7 +432836,7 @@
     ]
    },
    {
-    "sha": "87ddee79",
+    "sha": "87ddee7",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(seguranca): politica de protecao de contatos ganha tela de gestao (#3413)",
@@ -432779,7 +432854,7 @@
     ]
    },
    {
-    "sha": "583c6450",
+    "sha": "583c645",
     "date": "2026-11-26",
     "author": "adm01-debug",
     "subject": "feat(seguranca): trilha de exclusoes e bloqueios de contato ganha tela (#3412)",
@@ -432796,71 +432871,24 @@
      "src/pages/admin/ContactAuditPage.tsx",
      "src/routes/AppRoutes.tsx"
     ]
-   },
-   {
-    "sha": "0a6acffd",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): liga os alertas do motor (talkx_alerts) no acompanhamento (#3408)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXLiveMonitor.tsx",
-     "src/components/talkx/__tests__/TalkXEngineAlertsCard.test.tsx",
-     "src/components/talkx/tracking/TalkXEngineAlertsCard.tsx",
-     "src/hooks/integrations/__tests__/useTalkXEngineAlerts.test.ts",
-     "src/hooks/integrations/useTalkXEngineAlerts.ts"
-    ]
-   },
-   {
-    "sha": "3eb193aa",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): campanha ganha o envio de teste antes de lancar (E47) (#3409)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXWizardDelivery.tsx",
-     "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx",
-     "src/components/talkx/tracking/TalkXTestSendCard.tsx",
-     "src/components/talkx/tracking/talkxTestSend.ts",
-     "src/components/talkx/useCampaignEditor.ts"
-    ]
-   },
-   {
-    "sha": "ec33e1ea",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: painel do segmento mostra as tags mais usadas no público (talkx_segment_tags) (#3407)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXSegments.tsx",
-     "src/components/talkx/__tests__/SegmentTagsBlock.test.tsx",
-     "src/components/talkx/segments/SegmentTagsBlock.tsx",
-     "src/hooks/integrations/__tests__/useTalkXSegmentTags.test.ts",
-     "src/hooks/integrations/useTalkXSegmentTags.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    12
+    11
    ],
    [
     "docs/talkx/ESTADOS.md",
-    10
+    7
    ],
    [
     "docs/pendencias/_ordem.md",
-    5
+    6
    ],
    [
     "inventario/estado/rotas.json",
     4
-   ],
-   [
-    "src/components/talkx/TalkXLiveMonitor.tsx",
-    3
    ],
    [
     "supabase/schema-catalog.json",
@@ -432883,11 +432911,11 @@
     3
    ],
    [
-    "src/components/talkx/TalkXWizardDelivery.tsx",
+    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     2
    ],
    [
-    "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "src/components/talkx/TalkXLiveMonitor.tsx",
     2
    ],
    [
@@ -432919,7 +432947,11 @@
     2
    ],
    [
-    "docs/pendencias/cadeia-de-execua-a-o-dos-relata-rios-dash083.md",
+    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
+    1
+   ],
+   [
+    "docs/contexto/00-INDEX.md",
     1
    ]
   ]

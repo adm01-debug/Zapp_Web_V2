@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)",
+   "chore(contexto): main recebe o snapshot gerado (automatico) (#3434)",
+   "chore(docs): F17, E09 e E83 verificados como prontos (#3444)",
    "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)",
-   "feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)",
-   "feat: Monitor le os numeros da RPC talkx_monitor_panel (X140) (#3437)",
-   "feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)",
-   "feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)"
+   "feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

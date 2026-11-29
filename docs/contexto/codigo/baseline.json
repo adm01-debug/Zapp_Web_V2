@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5373f7c7642f2aa7453039e8cf126f1769a8919",
+  "commit": "992227cef0962cd9f4ed50b78738c6f5be76bc08",
   "branch": "main",
-  "data_commit": "2026-11-28T19:26:17-03:00",
+  "data_commit": "2026-11-29T00:29:04Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "992227ce",
+    "data": "2026-11-29",
+    "assunto": "docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)"
+   },
+   {
+    "sha": "7f0ca355",
+    "data": "2026-11-28",
+    "assunto": "chore(contexto): main recebe o snapshot gerado (automatico) (#3434)"
+   },
+   {
+    "sha": "e363c30b",
+    "data": "2026-11-28",
+    "assunto": "chore(docs): F17, E09 e E83 verificados como prontos (#3444)"
+   },
    {
     "sha": "f5373f7c",
     "data": "2026-11-28",
@@ -116,28 +131,13 @@
     "sha": "96edd3a8",
     "data": "2026-11-26",
     "assunto": "feat(admin): dominios confiaveis do cadastro automatico ganham tela (#3416)"
-   },
-   {
-    "sha": "9d6d73a6",
-    "data": "2026-11-26",
-    "assunto": "feat(sla): alertas de SLA ganham trilha auditavel, resolucao e preferencias por usuario (#3411)"
-   },
-   {
-    "sha": "f5a9f52f",
-    "data": "2026-11-26",
-    "assunto": "feat(talkx): painel dos jobs de dados nas configuracoes (#3415)"
-   },
-   {
-    "sha": "1fad01a7",
-    "data": "2026-11-26",
-    "assunto": "feat(admin): historico das limpezas do cache de previas ganha tela (#3414)"
    }
   ],
-  "arquivos_mudados_7d": 1822,
+  "arquivos_mudados_7d": 1832,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 2170
+    "mudancas": 2212
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 727
+    "mudancas": 714
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -160,12 +160,12 @@
     "mudancas": 429
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 426
-   },
-   {
     "pasta": "analise-prs/resgate-261118-lote3/fix",
     "mudancas": 424
+   },
+   {
+    "pasta": "src/components/talkx",
+    "mudancas": 419
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 252
+    "mudancas": 249
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 169
+    "mudancas": 162
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 161
+    "mudancas": 158
    },
    {
     "pasta": "src/components/contacts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
@@ -246,39 +246,31 @@
     "mudancas": 9
    },
    {
+    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/functions/evolution-api/index.ts",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
-    "mudancas": 8
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/eslint-baseline.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/talkx/TalkXView.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "scripts/ci/eslint-baseline.json",
     "mudancas": 6
    },
    {
@@ -290,22 +282,30 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
+    "arquivo": "src/components/talkx/TalkXView.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/copilot-live/index.test.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/types-sync.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 282
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 13
+    "commits": 14
    },
    {
     "autor": "dependabot[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14936,
+  "arquivos_total": 14933,
   "arquivos_codigo": 5259,
   "linhas_codigo": 974171,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 2877,
   "workflows": 26,
   "scripts": 458,
-  "docs_md": 3989
+  "docs_md": 3990
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
