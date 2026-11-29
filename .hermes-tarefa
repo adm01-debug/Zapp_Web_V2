@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=retomar-outbox-inbound-efeitos-duplicate
+ID=26101123427197
+BRANCH=v2/retomar-outbox-inbound-efeitos-duplicate-26101123427197
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-outbox-inbound-efeitos-duplicate-26101123427197
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T23:42:50-03:00
+KANBAN=t_e7e36fdc
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-outbox-inbound-efeitos-duplicate-26101123427197/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-26101123427197
+PRONTO_SHA=0086c5eabd9e25c88d613009c3299f036db261b9
