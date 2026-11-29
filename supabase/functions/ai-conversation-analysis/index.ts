@@ -7,7 +7,7 @@ import { ConversationAnalysisOutput, buildAiEnvelope, parseModelOutput } from ".
 import { parseJsonObject } from "../_shared/ai-json.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, loadContactProjectionVersion, loadContactPromptContext, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
+import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, loadContactProjectionVersion, loadContactPromptContext, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
@@ -90,6 +90,22 @@ Deno.serve(async (req) => {
 
       if (typeof periodDays === 'number') {
         contactContext += `\nRecorte pedido: ${messages.length} mensagens dos últimos ${periodDays} dias.`;
+      }
+
+      // IA-066 — tempo de espera/resposta medido nos timestamps. Sem estes números o
+      // modelo "considerava o tempo de resposta" estimando, e o prompt pedia isso
+      // explicitamente: a espera saía inventada, não medida.
+      const timing = computeConversationTiming(messages);
+      if (timing) {
+        const fmt = (m: number | null) => (m === null ? 'sem dado' : `${m} min`);
+        contactContext += `\nTempos medidos (calculados dos horários reais das mensagens, NÃO estime):`
+          + `\n- Conversa de ${fmt(timing.totalMinutes)} no recorte (da primeira à última mensagem).`
+          + `\n- Espera do interlocutor até nossa 1ª resposta: média ${fmt(timing.avgCustomerWaitMinutes)},`
+          + ` maior ${fmt(timing.maxCustomerWaitMinutes)} (em ${timing.customerWaits} respostas).`
+          + `\n- Nosso tempo de resposta ao interlocutor: média ${fmt(timing.avgAgentResponseMinutes)}.`;
+        if (timing.turnsWithoutTimestamp > 0) {
+          contactContext += `\n- ${timing.turnsWithoutTimestamp} mensagem(ns) sem horário ficaram fora do cálculo.`;
+        }
       }
     }
 
