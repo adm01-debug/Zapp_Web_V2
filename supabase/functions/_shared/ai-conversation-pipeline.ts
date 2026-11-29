@@ -170,10 +170,43 @@ export function buildConversationText(
   turns: ConversationTurn[],
   contactName?: string | null,
 ): string {
-  const speaker = contactName || 'Cliente';
+  const speaker = nomeDoInterlocutor(contactName);
   return turns
-    .map((turn) => `[${turn.sender === 'agent' ? 'Atendente' : speaker}]: ${turn.content || ''}`)
+    .map((turn) => {
+      const quem = turn.sender === 'agent' ? 'Atendente' : speaker;
+      return `[${quem}]: ${neutralizarTurno(turn.content || '')}`;
+    })
     .join('\n');
+}
+
+/**
+ * IA-184 — injeção de prompt pelo texto do contato.
+ *
+ * O conteúdo de um turno é escrito pelo contato, de fora do sistema. Com uma
+ * quebra de linha ele abria turno novo dentro do próprio turno e forjava
+ * `[Atendente]:`, ou um nome de contato igual a "Atendente" trocava os papéis.
+ * A defesa é no formato (tirar a capacidade de abrir linha e de abrir marcador),
+ * não em lista de frases suspeitas — a lista erra nos dois sentidos: deixa passar
+ * o que não previu e barra conversa legítima sobre o assunto.
+ */
+export function neutralizarTurno(texto: string): string {
+  return texto
+    // Um turno ocupa uma linha: sem linha nova não há turno nem seção novos.
+    .replace(/\r\n|\r|\n/g, ' ⏎ ')
+    // O marcador de papel deixa de abrir turno e continua legível para o modelo.
+    .replace(/\[\s*([^\]\n]{1,40})\s*\]/g, '⟦$1⟧')
+    // `===` deixa de fechar seção.
+    .replace(/={3,}/g, '=');
+}
+
+/**
+ * Nome do interlocutor no prefixo do turno. Se o contato se chama "Atendente"
+ * (ou "Atendente:"...), o prefixo dele ficaria idêntico ao do nosso lado e o
+ * modelo não distinguiria os papéis — por isso o nome recebe uma marca.
+ */
+function nomeDoInterlocutor(contactName?: string | null): string {
+  const nome = (contactName || 'Cliente').replace(/[\[\]\r\n]/g, ' ').trim() || 'Cliente';
+  return nome.toLowerCase() === 'atendente' ? `${nome} (contato)` : nome;
 }
 
 /** Esquema da ferramenta do modelo: nomes das propriedades + obrigatórias. */
