@@ -9,7 +9,7 @@ import { fetchAllRows } from '@/lib/fetchAllRows';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { gravarTalkXCampaignAb, type TalkXAbMetric } from '@/hooks/integrations/useTalkXAbStats';
 import { SPEED_PROFILES, estimateSeconds, fmtDurationShort } from './talkxShared';
-import { validateTalkxInteractive, type TalkxInteractive } from './talkxInteractive';
+import { hydrateTalkxInteractive, validateTalkxInteractive, type TalkxInteractive } from './talkxInteractive';
 
 /**
  * X128 — chips de variável do passo 2 na ORDEM DO MOCK 08 (`{{nome}}`,
@@ -522,7 +522,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   // X119: botoes ou enquete da mensagem. `{}` e "sem interativo" (mesma forma
   // que o banco aceita); o payload manda `null` quando o operador escolhe nenhum.
   const [interactive, setInteractive] = useState<TalkxInteractive | null>(
-    (campaign?.interactive as TalkxInteractive | null | undefined) ?? null,
+    hydrateTalkxInteractive(campaign?.interactive),
   );
   const [hasMedia, setHasMedia] = useState(!!campaign?.media_url);
   const [isScheduled, setIsScheduled] = useState(!!campaign?.scheduled_at);
@@ -696,6 +696,18 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
       return [...new Set(rows.map((recipient) => recipient.contact_id))];
     },
   });
+
+  // X123 — restaurar o rascunho inteiro exige o CTA tambem: quando a campanha
+  // chega DEPOIS da primeira renderizacao (load assincrono do rascunho), o
+  // estado inicial ficava vazio e o autosave apagava os botoes gravados.
+  const hydratedInteractiveCampaignIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!campaign?.id || hydratedInteractiveCampaignIdRef.current === campaign.id) return;
+    hydratedInteractiveCampaignIdRef.current = campaign.id;
+    const restored = hydrateTalkxInteractive(campaign.interactive);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hidrata o CTA uma vez por campanha carregada.
+    if (restored) setInteractive(restored);
+  }, [campaign?.id, campaign?.interactive]);
 
   useEffect(() => {
     if (!campaign?.id || !persistedRecipientIds || hydratedRecipientCampaignId === campaign.id) return;
