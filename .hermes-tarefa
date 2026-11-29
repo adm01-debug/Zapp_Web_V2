@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=redesenhado-cartao-quadro-urgente-atrasa
+ID=2610111909ad9f
+BRANCH=v2/redesenhado-cartao-quadro-urgente-atrasa-2610111909ad9f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/redesenhado-cartao-quadro-urgente-atrasa-2610111909ad9f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T19:10:00-03:00
+KANBAN=t_d5b33620
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/redesenhado-cartao-quadro-urgente-atrasa-2610111909ad9f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111909ad9f
+PRONTO_SHA=761764d915b4513f4b477ad0d4100b2fabda8715
