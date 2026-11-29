@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec035a26642c69b3edfab0583ba1f37d286d90fd",
+  "commit": "63f4140925df0df674b43851d50e6badb8786939",
   "branch": "main",
-  "data_commit": "2026-11-28T22:27:45-03:00",
+  "data_commit": "2026-11-29T00:47:01-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "63f41409",
+    "data": "2026-11-29",
+    "assunto": "fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)"
+   },
    {
     "sha": "ec035a26",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "31dd9f0f",
     "data": "2026-11-26",
     "assunto": "chore(db): sincronizar artefatos derivados do banco (#3421)"
-   },
-   {
-    "sha": "d91ac94f",
-    "data": "2026-11-26",
-    "assunto": "fix(db): cron de retenção do copiloto nunca gravou (subquery + kind errado) (#3417)"
    }
   ],
-  "arquivos_mudados_7d": 1860,
+  "arquivos_mudados_7d": 1859,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 715
+    "mudancas": 711
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 412
+    "mudancas": 413
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 248
+    "mudancas": 246
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 161
+    "mudancas": 159
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 158
+    "mudancas": 157
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14934,
   "arquivos_codigo": 5259,
-  "linhas_codigo": 974181,
+  "linhas_codigo": 974192,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2361,
-   "linhas": 401795
+   "linhas": 401806
   },
   "src/config": {
    "arquivos": 3,

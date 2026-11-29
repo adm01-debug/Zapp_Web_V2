@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ec035a26642c69b3edfab0583ba1f37d286d90fd` (2026-11-28T22:27:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63f4140925df0df674b43851d50e6badb8786939` (2026-11-29T00:47:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14934 |
 | arquivos_codigo | 5259 |
-| linhas_codigo | 974181 |
+| linhas_codigo | 974192 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -404,15 +404,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97314 nós · 163387 arestas · 8937 comunidades · grafo do commit `ec035a26`
+- 97314 nós · 163387 arestas · 8937 comunidades · grafo do commit `63f41409`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), TalkXSuppression.tsx (1283), react (1092), vitest (849), sonner (763), ref_node_fs (715), cn (628), ExternalProductManagement.tsx (605), DashboardView.tsx (538), e2e-isolated-runtime.unit.mjs (416), useAuth (408), @tanstack/react-query (399)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (34)
+- supabase/deployment-manifest.json (33)
 - docs/DB-INVENTORY.md (29)
-- ESTADO.md (26)
+- ESTADO.md (25)
 - docs/talkx/ESTADOS.md (25)
 - supabase/schema-manifest.json (20)
 - supabase/schema-catalog.json (18)
@@ -547,6 +547,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `63f41409` fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)
 - 2026-11-28 `ec035a26` fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)
 - 2026-11-29 `c0c906b1` docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)
 - 2026-11-29 `992227ce` docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)
@@ -561,7 +562,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `b40c422b` fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)
 - 2026-11-27 `b7a8641b` feat(journey): recupera o hook da timeline do historico (J08) (#3429)
 - 2026-11-27 `f9097fe7` chore(audit): reauditoria GitHub Actions 2026-11-26 (#3403)
-- 2026-11-27 `196b1bae` feat(talkx): tela para arquivar, duplicar, excluir e testar template (#3426)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
