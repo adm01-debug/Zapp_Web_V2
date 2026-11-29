@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=verificar-deno-final-b02
+ID=2610171445680f
+BRANCH=v2/verificar-deno-final-b02-2610171445680f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/verificar-deno-final-b02-2610171445680f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:45:54-03:00
+KANBAN=t_51d4ba8f
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/verificar-deno-final-b02-2610171445680f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171445680f
+PRONTO_SHA=97552790770211ebedec73fd7a232c497c464334
