@@ -35,7 +35,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 29. [F79](<painel-03-pra-via-aptida-o-revisa-o-f79.md>) — Painel 03: prévia, aptidão, revisão · **P1** · NAO_INICIADO · depende: F72
 30. [IA-062](<buscar-hista-rico-do-pera-odo-no-servidor-ia062.md>) — Buscar histórico do período no servidor · **P1** · NAO_INICIADO
 31. [IA-066](<ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md>) — Métricas de tempo calculadas por código · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
-32. [IA-073](<proteger-na-meros-condia-a-es-ia073.md>) — Proteger números/condições · **P1** · NAO_INICIADO
+32. [IA-073](<proteger-na-meros-condia-a-es-ia073.md>) — Proteger números/condições · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
 33. [IA-074](<conferir-promessas-antes-de-sugerir-ia074.md>) — Conferir promessas antes de sugerir · **P1** · NAO_INICIADO · depende: IA-081
 34. [IA-075](<conhecimento-relevante-nas-sugesta-es-ia075.md>) — Conhecimento relevante nas sugestões · **P1** · NAO_INICIADO
 35. [IA-100](<passagem-de-atendimento-com-evida-ncias-ia100.md>) — Passagem de atendimento com evidências · **P1** · NAO_INICIADO · depende: IA-093
