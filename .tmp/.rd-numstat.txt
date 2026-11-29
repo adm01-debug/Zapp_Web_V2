@@ -1,0 +1,7 @@
+19	11	src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx
+27	12	src/hooks/__tests__/useBulkActions.archive-fsm.test.tsx
+40	11	src/hooks/chat/__tests__/useConversationActions.test.ts
+17	3	src/hooks/chat/useConversationActions.ts
+120	67	src/hooks/inbox/__tests__/useInboxBulkActions.test.ts
+21	12	src/hooks/inbox/useBulkActions.ts
+74	29	src/hooks/inbox/useInboxBulkActions.ts

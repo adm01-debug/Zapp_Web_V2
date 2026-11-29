@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/arquivar-grava-estado-arquivada-rebase-26101301191d6d
+
+······················································
+
+ Test Files  4 passed (4)
+      Tests  54 passed (54)
+   Start at  01:26:41
+   Duration  7.08s (transform 6.74s, setup 4.52s, import 5.76s, tests 2.95s, environment 4.50s)
+

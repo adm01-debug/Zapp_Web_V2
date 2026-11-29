@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=arquivar-grava-estado-arquivada-rebase
+ID=26101301191d6d
+BRANCH=v2/arquivar-grava-estado-arquivada-rebase-26101301191d6d
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/arquivar-grava-estado-arquivada-rebase-26101301191d6d
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T01:20:00-03:00
+KANBAN=t_56e8f367
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/arquivar-grava-estado-arquivada-rebase-26101301191d6d/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-26101301191d6d
+PRONTO_SHA=9305240ff3c23039ed18c77ed36622818687c1bb
