@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=n132-talkx-tabs-dados-reais
+ID=26101008549be0
+BRANCH=v2/n132-talkx-tabs-dados-reais-26101008549be0
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n132-talkx-tabs-dados-reais-26101008549be0
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-10T08:54:32-03:00
+KANBAN=t_f819fa6f
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n132-talkx-tabs-dados-reais-26101008549be0/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-10
+DB_LOCAL=v2-26101008549be0
+APLICADA_LOCAL=20261010063000_talkx_campaign_recipients_page.sql sha=c06809b22fec391a
+PRONTO_SHA=ee3f70b4b0b13781b5bd12f430811c833b9df51a
