@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=cherry-pick-commit-anterior
+ID=2610131157b98b
+BRANCH=v2/cherry-pick-commit-anterior-2610131157b98b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/cherry-pick-commit-anterior-2610131157b98b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T11:57:23-03:00
+KANBAN=t_4997b6df
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/cherry-pick-commit-anterior-2610131157b98b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610131157b98b
