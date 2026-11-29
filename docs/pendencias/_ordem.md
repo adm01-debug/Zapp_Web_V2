@@ -23,8 +23,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 17. [CRM-R4](<revogar-anon-das-5-rpcs-antigas-no-banco-do-crm--crmr4.md>) — Revogar anon das 5 RPCs antigas no banco do CRM, rotacionar anon key, remover VITE_CLIENTES_ · **P0** · BLOQUEADO
 18. [CT-10](<primeiro-envio-real-de-produto-2-fotos-legenda-ct10.md>) — Primeiro envio real de produto (2 fotos + legenda) · **P0** · BLOQUEADO
 19. [TL-099](<revogar-token-github-vazado-tl099.md>) — Revogar token GitHub vazado · **P0** · BLOQUEADO
-20. [X037](<projea-a-o-talkx-contact-attributes-x037.md>) — Projeção talkx_contact_attributes · **P1** · NAO_INICIADO · depende: X036
-21. [X038](<atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md>) — Atualizar projeção pelo CRM 360 em lotes · **P1** · NAO_INICIADO · depende: X037
+20. [X037](<projea-a-o-talkx-contact-attributes-x037.md>) — Projeção talkx_contact_attributes · **P1** · IMPLEMENTADO (29/11/2026) · depende: X036
+21. [X038](<atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md>) — Atualizar projeção pelo CRM 360 em lotes · **P1** · IMPLEMENTADO (29/11/2026) · depende: X037
 22. [X061](<bucket-privado-talkx-media-x061.md>) — Bucket privado talkx-media · **P1** · ✅ IMPLEMENTADO (29/11)
 23. [X118](<gerenciador-de-links-rastrea-veis-no-editor-x118.md>) — Gerenciador de links rastreáveis no editor · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
 24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · NAO_INICIADO · depende: X119
