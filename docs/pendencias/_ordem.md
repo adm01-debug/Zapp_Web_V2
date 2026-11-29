@@ -26,12 +26,12 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 20. [X037](<projea-a-o-talkx-contact-attributes-x037.md>) — Projeção talkx_contact_attributes · **P1** · NAO_INICIADO · depende: X036
 21. [X038](<atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md>) — Atualizar projeção pelo CRM 360 em lotes · **P1** · NAO_INICIADO · depende: X037
 22. [X061](<bucket-privado-talkx-media-x061.md>) — Bucket privado talkx-media · **P1** · NAO_INICIADO
-23. [X118](<gerenciador-de-links-rastrea-veis-no-editor-x118.md>) — Gerenciador de links rastreáveis no editor · **P1** · NAO_INICIADO
+23. [X118](<gerenciador-de-links-rastrea-veis-no-editor-x118.md>) — Gerenciador de links rastreáveis no editor · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
 24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · NAO_INICIADO · depende: X119
 25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · NAO_INICIADO · depende: X061
 26. [X140](<rpc-talkx-monitor-panel-x140.md>) — RPC talkx_monitor_panel · **P1** · JÁ PRONTO
 27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · NAO_INICIADO
-28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · NAO_INICIADO
+28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
 29. [F79](<painel-03-pra-via-aptida-o-revisa-o-f79.md>) — Painel 03: prévia, aptidão, revisão · **P1** · NAO_INICIADO · depende: F72
 30. [IA-062](<buscar-hista-rico-do-pera-odo-no-servidor-ia062.md>) — Buscar histórico do período no servidor · **P1** · NAO_INICIADO
 31. [IA-066](<ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md>) — Métricas de tempo calculadas por código · **P1** · NAO_INICIADO
