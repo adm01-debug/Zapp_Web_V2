@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=reproduce-falha-cherry-pick-34640b42
+ID=2610170717ba2a
+BRANCH=v2/reproduce-falha-cherry-pick-34640b42-2610170717ba2a
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/reproduce-falha-cherry-pick-34640b42-2610170717ba2a
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T07:17:22-03:00
+KANBAN=t_34640b42
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/reproduce-falha-cherry-pick-34640b42-2610170717ba2a/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610170717ba2a

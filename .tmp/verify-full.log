@@ -1,0 +1,24 @@
+== inicio 2026-10-17T07:21:11-03:00
+OK      db_guard        0s
+OK      tipos          60s
+OK      lint           78s
+OK      migrations      0s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+FALHOU  testes        567s  (ver /home/joaquim_ataides/.local/state/zapp-verify/1e1f1d52ef3b/testes.log)
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ❯ src/lib/omnichannel/__tests__/execucaoDeCanais.test.ts (0 test)
+ ❯ src/components/tasks/board/__tests__/BoardColumn.politica-coluna.test.tsx (0 test)
+ ❯ src/hooks/__tests__/usePushNotifications.sem-assinatura.test.ts (0 test)
+ ❯ src/components/dashboard/__tests__/DailyGoalsCard.test.tsx (0 test)
+ ❯ src/components/talkx/kit/__tests__/TalkXFilterBar.test.tsx (0 test)
+ ❯ src/components/notifications/__tests__/NotificationTypeCards.a11y.test.tsx (0 test)
+ ❯ src/components/inbox/__tests__/ContactPurchasesPanel.erro-gravacao.test.tsx (0 test)
+ ❯ src/components/transitions/__tests__/routeTransitionAnimacaoEfetiva.test.tsx (0 test)
+ ❯ src/hooks/__tests__/useSearchHistory.semAuthProvider.test.tsx (0 test)
+ ❯ src/components/admin/__tests__/SupervisorCopilot.test.tsx (0 test)
+ ❯ src/components/talkx/__tests__/talkxCampaignDraft.test.ts (0 test)
+ ❯ src/components/inbox/contact-details/sidebar/__tests__/ContactSidebarSections.test.tsx (0 test)
+ ❯ src/components/dashboard/__tests__/GreetingBanner.test.tsx (0 test)
+ ❯ src/lib/calls/__tests__/s
+VERIFY: VERMELHO em testes (705s)
+rc=1
