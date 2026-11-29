@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=resolve-src-conflitos-dia
+ID=26101607332f9d
+BRANCH=v2/resolve-src-conflitos-dia-26101607332f9d
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/resolve-src-conflitos-dia-26101607332f9d
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T07:33:47-03:00
+KANBAN=t_1dc8d8aa
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/resolve-src-conflitos-dia-26101607332f9d/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-26101607332f9d

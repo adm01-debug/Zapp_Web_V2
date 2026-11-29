@@ -1,0 +1,4 @@
+src/components/connections/IntegrationsPanel.tsx
+src/components/inbox/contact-details/Contact360Helpers.tsx
+src/components/multiplix/MultiplixComposerDialog.tsx
+src/hooks/inbox/useBulkActions.ts
