@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-faixa-017-028-261012101713c3
+
+
+ Test Files  4 passed (4)
+      Tests  101 passed (101)
+   Start at  10:37:01
+   Duration  13.61s (transform 4.13s, setup 1.72s, import 5.91s, tests 8.51s, environment 4.63s)
+

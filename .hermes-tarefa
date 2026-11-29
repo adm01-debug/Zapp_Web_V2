@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=kpi-faixa-017-028
+ID=261012101713c3
+BRANCH=v2/kpi-faixa-017-028-261012101713c3
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-faixa-017-028-261012101713c3
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T10:17:17-03:00
+KANBAN=t_58fd9e8c
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-faixa-017-028-261012101713c3/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-261012101713c3
+PRONTO_SHA=ed3b048b8e53eea2c5f5a9e6d1182ab8e9e6ab0c

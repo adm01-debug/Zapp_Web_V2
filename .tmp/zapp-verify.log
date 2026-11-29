@@ -1,0 +1,7 @@
+OK      db_guard        0s
+FALHOU  tipos           1s  (ver /home/joaquim_ataides/.local/state/zapp-verify/c995855da4e8/tipos.log)
+tc-rapido: erro sem diagnóstico reconhecível
+tipos.sh: typecheck rápido falhou na EXECUÇÃO; refazendo com o ratchet completo
+ERRO no typecheck ratchet: TypeScript local nao encontrado. Execute a instalacao das dependencias primeiro.
+VERIFY: VERMELHO em tipos (1s)
+EXIT=1

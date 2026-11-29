@@ -1,0 +1,385 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-faixa-017-028-261012101713c3/.tmp/prova-base
+
+stderr | src/components/tasks/__tests__/TasksModule.test.tsx > TasksModule — etapa 57 (QuickAdd da Agenda) > na Agenda existe um único QuickAdd, já apontando para o dia selecionado
+In HTML, <li> cannot be a descendant of <li>.
+This will cause a hydration error.
+
+  ...
+    <QueryClientProvider client={{}}>
+      <TasksModule>
+        <TasksUiProvider>
+          <div data-testid="tasks-module" className="flex flex-...">
+            <div>
+            <PageHeader variant="plain" title="Tarefas" subtitle="0 abertas ..." breadcrumbs={[...]}>
+              <header className="flex flex-...">
+                <div className="flex items...">
+                  <Breadcrumb>
+                    <nav ref={null} aria-label="breadcrumb">
+                      <BreadcrumbList>
+                        <ol ref={null} className="flex flex-...">
+                          <BreadcrumbItem>
+                          <BreadcrumbItem>
+>                           <li ref={null} className="inline-flex items-center gap-1.5">
+                              <BreadcrumbSeparator>
+>                               <li role="presentation" aria-hidden="true" className={"[&>svg]:size-3.5"}>
+                              ...
+                ...
+            ...
+
+<li> cannot contain a nested <li>.
+See this log for the ancestor stack trace.
+
+··············x··········stderr | src/components/tasks/__tests__/TasksModule.test.tsx > TasksModule — etapas 77/78 (atalhos do registry + aria-live) > mover pelo kebab anuncia "Movida para {coluna} (n de limite)"
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuContentImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·········
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/tasks/__tests__/TasksModule.test.tsx > TasksModule — etapa 44 (KPIs no padrão ContactKpiCard) > pinta os tiles por tipo e mostra o WIP "n/3" no Fazendo
+TestingLibraryElementError: Unable to find an element with the text: Concluídas · 7 dias. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3"[39m
+  [33mdata-testid[39m=[32m"tasks-kpi-strip"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-destructive/15"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-triangle-alert h-5 w-5 text-destructive"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 9v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 17h.01"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mAtrasadas[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m1[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-blue"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-calendar-days h-5 w-5 text-kpi-blue-fg"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M8 2v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 2v4"[39m
+        [36m/>[39m
+        [36m<rect[39m
+          [33mheight[39m=[32m"18"[39m
+          [33mrx[39m=[32m"2"[39m
+          [33mwidth[39m=[32m"18"[39m
+          [33mx[39m=[32m"3"[39m
+          [33my[39m=[32m"4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M3 10h18"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M8 14h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 14h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 14h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M8 18h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 18h.01"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 18h.01"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mPara hoje[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m1[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-purple"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-loader h-5 w-5 text-kpi-purple-fg"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 2v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m16.2 7.8 2.9-2.9"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M18 12h4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m16.2 16.2 2.9 2.9"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 18v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m4.9 19.1 2.9-2.9"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M2 12h4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m4.9 4.9 2.9 2.9"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mFazendo[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m2/3[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-kpi-green"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-circle-check h-5 w-5 text-kpi-green-fg"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"12"[39m
+          [33mr[39m=[32m"10"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m9 12 2 2 4-4"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mConcluídas (7d)[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m1[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"[39m
+    [33mdata-testid[39m=[32m"kpi-card"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"h-11 w-11 rounded-xl flex items-center justify-center shrink-0 bg-muted"[39m
+      [33mdata-testid[39m=[32m"kpi-tile"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-timer h-5 w-5 text-muted-foreground"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<line[39m
+          [33mx1[39m=[32m"10"[39m
+          [33mx2[39m=[32m"14"[39m
+          [33my1[39m=[32m"2"[39m
+          [33my2[39m=[32m"2"[39m
+        [36m/>[39m
+        [36m<line[39m
+          [33mx1[39m=[32m"12"[39m
+          [33mx2[39m=[32m"15"[39m
+          [33my1[39m=[32m"14"[39m
+          [33my2[39m=[32m"11"[39m
+        [36m/>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"14"[39m
+          [33mr[39m=[32m"8"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[13px] font-medium text-muted-foreground truncate leading-tight"[39m
+      [36m>[39m
+        [0mTempo médio[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-2xl font-bold tabular-nums leading-none text-foreground"[39m
+        [33mdata-testid[39m=[32m"kpi-value"[39m
+      [36m>[39m
+        [0m—[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</div>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tileDe src/components/tasks/__tests__/TasksModule.test.tsx:371:13
+    369|
+    370|     const tileDe = (label: string) =>
+    371|       strip.getByText(label).closest('[data-testid="kpi-card"]')
+       |             ^
+    372|         ?.querySelector('[data-testid="kpi-tile"]')?.className ?? '';
+    373|     const valorDe = (label: string) =>
+ ❯ src/components/tasks/__tests__/TasksModule.test.tsx:381:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  10:38:22
+   Duration  14.39s (transform 1.21s, setup 386ms, import 2.67s, tests 9.59s, environment 1.50s)
+
