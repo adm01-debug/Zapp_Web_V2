@@ -1,7 +1,9 @@
 # IA-127 — Lista fechada de vozes/modelos TTS
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `_shared/schemas.ts:245` define `isAllowedElevenLabsVoiceId` sobre `ELEVENLABS_VOICE_SET` e `:277/:291` aplicam o refine no zod; `:249-255` fecham tambem os modelos TTS e STS.
+
 - **Anexo**: 03 · **Seção**: 3.3 Voz / ElevenLabs (fronteira com a área IA — dono principal: IA)
 
 ## Descrição e origem

@@ -41,7 +41,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 35. [IA-100](<passagem-de-atendimento-com-evida-ncias-ia100.md>) — Passagem de atendimento com evidências · **P1** · NAO_INICIADO · depende: IA-093
 36. [IA-108](<disputa-bot-a-atendente-ia108.md>) — Disputa bot × atendente · **P1** · NAO_INICIADO
 37. [IA-184](<testes-de-injea-a-o-de-prompt-ia184.md>) — Testes de injeção de prompt · **P1** · NAO_INICIADO
-38. [B4](<allowlist-de-vozes-modelos-tts-b4.md>) — Allowlist de vozes/modelos TTS · **P1** · NAO_INICIADO
+38. [B4](<allowlist-de-vozes-modelos-tts-b4.md>) — Allowlist de vozes/modelos TTS · **P1** · ✅ JÁ PRONTO (28/11/2026)
 39. [DASH-006](<diciona-rio-de-indicadores-dash006.md>) — Dicionário de indicadores · **P1** · NAO_INICIADO
 40. [DASH-022](<autoria-e-fila-do-momento-do-fato-dash022.md>) — Autoria e fila do momento do fato · **P1** · NAO_INICIADO
 41. [DASH-024](<estoque-a-fluxo-dash024.md>) — Estoque × fluxo · **P1** · NAO_INICIADO
@@ -56,7 +56,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 50. [DASH-CONTROLS-001](<previsa-o-heura-stica-95-35-dashcontrols001.md>) — Previsão heurística (95%, 35) · **P1** · NAO_INICIADO
 51. [A11Y-02](<combobox-de-filtros-sem-nome-acessa-vel-a11y02.md>) — Combobox de filtros sem nome acessível · **P1** · NAO_INICIADO
 52. [A11Y-04](<bota-es-sa-a-cone-sem-nome-a11y04.md>) — Botões só ícone sem nome · **P1** · NAO_INICIADO
-53. [IA-127](<lista-fechada-de-vozes-modelos-tts-ia127.md>) — Lista fechada de vozes/modelos TTS · **P1** · NAO_INICIADO
+53. [IA-127](<lista-fechada-de-vozes-modelos-tts-ia127.md>) — Lista fechada de vozes/modelos TTS · **P1** · ✅ JÁ PRONTO (28/11/2026)
 54. [F06](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
 55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
 56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
