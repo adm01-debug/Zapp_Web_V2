@@ -1,0 +1,17 @@
+src/components/gamification/AchievementsSystem.tsx(27,25): error TS2339: Property 'achievementsTotal' does not exist on type '{ stats: AgentStats | null | undefined; achievements: Achievement[]; isLoading: boolean; isError: boolean; error: Error | null; profileId: string | undefined; }'.
+src/components/gamification/TrainingMiniGames.tsx(26,11): error TS2339: Property 'creditMiniGameXp' does not exist on type '{ stats: AgentStats | null | undefined; achievements: Achievement[]; isLoading: boolean; isError: boolean; error: Error | null; profileId: string | undefined; }'.
+src/components/gamification/TrainingMiniGames.tsx(109,109): error TS2339: Property 'xpReward' does not exist on type 'Game'.
+src/components/gamification/TrainingMiniGames.tsx(118,116): error TS2322: Type '(finalScore: number, xpEarned: number) => Promise<void>' is not assignable to type '(score: number) => void'.
+  Target signature provides too few arguments. Expected 2 or more, but got 1.
+src/components/gamification/TrainingMiniGames.tsx(119,101): error TS2322: Type '(finalScore: number, xpEarned: number) => Promise<void>' is not assignable to type '(score: number) => void'.
+  Target signature provides too few arguments. Expected 2 or more, but got 1.
+src/components/gamification/TrainingMiniGames.tsx(120,116): error TS2322: Type '(finalScore: number, xpEarned: number) => Promise<void>' is not assignable to type '(score: number) => void'.
+  Target signature provides too few arguments. Expected 2 or more, but got 1.
+src/components/gmail/GmailInboxView.tsx(10,43): error TS2724: '"@/hooks/integrations/useGmail"' has no exported member named 'EmailThreadListQueryWithStatus'. Did you mean 'EmailThreadListQuery'?
+src/components/gmail/GmailInboxView.tsx(10,80): error TS2724: '"@/hooks/integrations/useGmail"' has no exported member named 'EmailThreadStatusFilter'. Did you mean 'EmailThreadStateFilter'?
+src/components/integrations/GmailIntegrationCard.tsx(14,8): error TS2307: Cannot find module '@/hooks/integrations/useGmailDataPurge' or its corresponding type declarations.
+src/components/integrations/GmailIntegrationCard.tsx(151,35): error TS7006: Parameter 'data' implicitly has an 'any' type.
+src/components/multiplix/MultiplixView.tsx(24,66): error TS2305: Module '"@/hooks/integrations/useMultiplixDispatches"' has no exported member 'fetchMultiplixDispatchesPage'.
+src/components/multiplix/MultiplixView.tsx(187,53): error TS2339: Property 'rows' does not exist on type 'MultiplixDispatch[]'.
+src/components/multiplix/MultiplixView.tsx(188,41): error TS2339: Property 'total' does not exist on type 'MultiplixDispatch[]'.
+src/components/multiplix/MultiplixView.tsx(217,41): error TS7006: Parameter 'd' implicitly has an 'any' type.

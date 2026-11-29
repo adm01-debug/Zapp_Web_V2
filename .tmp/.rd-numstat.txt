@@ -1,0 +1,1 @@
+33	7	src/components/mobile/__tests__/MobileHeader.titulos.test.tsx

@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=sync20-49-merge-components-b11
+ID=2610171434fa91
+BRANCH=v2/sync20-49-merge-components-b11-2610171434fa91
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-49-merge-components-b11-2610171434fa91
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:34:55-03:00
+KANBAN=t_809aa2f9
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-49-merge-components-b11-2610171434fa91/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171434fa91
+PRONTO_SHA=65d13fd1c96c48c6a82b78f89b8fafaa9908e494

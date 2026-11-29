@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-49-merge-components-b11-2610171434fa91
+
+··········································································································
+
+ Test Files  1 passed (1)
+      Tests  106 passed (106)
+   Start at  14:49:46
+   Duration  1.26s (transform 72ms, setup 107ms, import 195ms, tests 511ms, environment 366ms)
+
