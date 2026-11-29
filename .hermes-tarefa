@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=qa-integrar-5-pacotes-dia-2026-10-09
+ID=2610152340ed7a
+BRANCH=v2/qa-integrar-5-pacotes-dia-2026-10-09-2610152340ed7a
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/qa-integrar-5-pacotes-dia-2026-10-09-2610152340ed7a
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T23:40:38-03:00
+KANBAN=t_d65a5918
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/qa-integrar-5-pacotes-dia-2026-10-09-2610152340ed7a/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-2610152340ed7a
