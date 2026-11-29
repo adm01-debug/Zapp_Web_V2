@@ -17,7 +17,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   MoreVertical, Archive, ArchiveRestore, RotateCcw, CheckCircle, Clock, ArrowRight, ArrowLeft, ExternalLink, XCircle,
-  Star, Search, Radar, GraduationCap, FileText, Info, Loader2,
+  Star, Search, Radar, GraduationCap, FileText, Info, Loader2, UserPlus, Undo2,
 } from 'lucide-react';
 import { ConversationReopenDialog } from '../conversation-list/ConversationReopenDialog';
 import { SpeedSelector } from '../SpeedSelector';
@@ -59,6 +59,12 @@ interface ChatPanelHeaderProps {
   onArchive?: () => void;
   /** Reabre (resolvida) / desarquiva (arquivada) a conversa pela RPC reopen_conversation. */
   onReopenConversation?: (contactId: string) => void | Promise<void>;
+  /** Coloca o usuário logado como responsável (RPC assume_conversation). */
+  onAssumeConversation?: (contactId: string) => void | Promise<void>;
+  /** Devolve a conversa para a fila (RPC return_conversation_to_queue). */
+  onReturnToQueue?: (contactId: string) => void | Promise<void>;
+  /** profiles.id do usuário logado — decide entre "Assumir" e "Já é minha". */
+  currentProfileId?: string | null;
   lastMessages?: string[];
   allMessages?: ChatMessage[];
   onSelectSuggestion?: (text: string) => void;
@@ -73,6 +79,7 @@ function ChatPanelHeaderBase({
   conversation, isContactTyping, showAIAssistant, showDetails, showSummaryPanel,
   onToggleAIAssistant, onToggleDetails, onOpenSearch, onOpenTransfer, onOpenSchedule,
   onBack, onGenerateSummary, isSummaryLoading, onCloseConversation, onArchive, onReopenConversation, activeTool, onSetActiveTool,
+  onAssumeConversation, onReturnToQueue, currentProfileId,
   speed, onSpeedChange,
   isFavorite, onToggleFavorite, pinnedConversations, onSelectPinned,
 }: ChatPanelHeaderProps) {
@@ -111,7 +118,36 @@ function ChatPanelHeaderBase({
   const conversaArquivada = statusConversa === 'archived';
   const conversaResolvida = statusConversa === 'resolved';
   const podeReabrir = !!onReopenConversation && (conversaArquivada || conversaResolvida);
+  const conversaAtiva = !conversaArquivada && !conversaResolvida;
+  // "Assumir" só faz sentido quando a conversa não é minha; "Devolver à fila"
+  // só quando é. `meuPerfilId` vem de quem renderiza (o header não conhece sessão).
+  const donoId = conversation.assignedTo?.id ?? null;
+  const souEu = !!currentProfileId && donoId === currentProfileId;
+  const podeAssumir = !!onAssumeConversation && conversaAtiva && !souEu;
+  const podeDevolver = !!onReturnToQueue && conversaAtiva && !!donoId;
   const rotuloReabrir = conversaArquivada ? 'Desarquivar conversa' : 'Reabrir conversa';
+
+  // Assumir/Devolver são RPCs que podem recusar por permissão (não é da fila)
+  // ou por concorrência (outro atendente pegou antes). O erro é preso no menu:
+  // sem isso, a rejeição viraria "unhandled promise" e o botão ficaria sem
+  // retorno algum para quem clicou.
+  const [acaoDono, setAcaoDono] = useState<'assumir' | 'devolver' | null>(null);
+  const [erroDono, setErroDono] = useState<string | null>(null);
+  const executarAcaoDono = async (tipo: 'assumir' | 'devolver') => {
+    const acao = tipo === 'assumir' ? onAssumeConversation : onReturnToQueue;
+    if (!acao || acaoDono) return;
+    setErroDono(null);
+    setAcaoDono(tipo);
+    try {
+      await acao(conversation.contact.id);
+    } catch {
+      setErroDono(tipo === 'assumir'
+        ? 'Não foi possível assumir. Você pode não pertencer à fila desta conversa.'
+        : 'Não foi possível devolver à fila. Tente novamente.');
+    } finally {
+      setAcaoDono(null);
+    }
+  };
 
   const confirmarReabertura = async () => {
     if (!onReopenConversation) return;
@@ -233,6 +269,31 @@ function ChatPanelHeaderBase({
             {/* R2-INB-021 (item 317): "Adicionar tag" saiu daqui — era item sem
                 onClick e sem editor de tags no chat (as tags vivem em Contatos).
                 Item de menu só volta quando a operação por trás existir. */}
+            {podeAssumir && (
+              <DropdownMenuItem
+                onClick={() => { void executarAcaoDono('assumir'); }}
+                disabled={acaoDono !== null}
+                data-testid="chat-header-assumir"
+              >
+                {acaoDono === 'assumir' ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <UserPlus className="w-4 h-4 mr-2" />}
+                Assumir conversa
+              </DropdownMenuItem>
+            )}
+            {podeDevolver && (
+              <DropdownMenuItem
+                onClick={() => { void executarAcaoDono('devolver'); }}
+                disabled={acaoDono !== null}
+                data-testid="chat-header-devolver-fila"
+              >
+                {acaoDono === 'devolver' ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Undo2 className="w-4 h-4 mr-2" />}
+                Devolver à fila
+              </DropdownMenuItem>
+            )}
+            {erroDono && (
+              <DropdownMenuItem disabled className="text-destructive text-xs whitespace-normal">
+                {erroDono}
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onClick={onOpenTransfer}><ArrowRight className="w-4 h-4 mr-2" />Transferir</DropdownMenuItem>
             <DropdownMenuItem onClick={onOpenSchedule}><Clock className="w-4 h-4 mr-2" />Agendar mensagem</DropdownMenuItem>
             <DropdownMenuSeparator />

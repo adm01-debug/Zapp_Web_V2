@@ -12731,6 +12731,10 @@ export type Database = {
         Returns: Json
       }
       assume_conversation: { Args: { p_contact_id: string }; Returns: Json }
+      hold_conversation: { Args: { p_contact_id: string; p_minutes?: number }; Returns: string | null }
+      release_conversation_ownership: { Args: { p_contact_id: string }; Returns: boolean }
+      register_conversation_ownership: { Args: { p_contact_id: string; p_connection_id: string; p_minutes?: number }; Returns: string }
+      conversation_owner: { Args: { p_contact_id: string; p_connection_id: string }; Returns: string | null }
       attribute_multiplix_item_reply: {
         Args: {
           p_message_id: string
