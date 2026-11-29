@@ -1,0 +1,1280 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base
+
+x··x·x··············xx·············x···x················x················xx·····························x············-···stderr | src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > não aborta antes da hora: em 44,999 s a chamada continua em voo e o signal segue vivo
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+xxxx····xx·x·xxxxxxxxxx····stderr | src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx > useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#350-C) > rejeita com o erro do upload quando o envio do áudio falha
+[2026-10-17T18:21:45.434Z] [ERROR] [useRealtimeInbox] [sid:b8f5a65a] Error in handleSendAudio: Error: upload falhou
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base/src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx:122:39
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64
+
+·stderr | src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx > useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#350-C) > rejeita com o erro do transporte quando a mensagem de áudio falha
+[2026-10-17T18:21:49.439Z] [ERROR] [useRealtimeInbox] [sid:b8f5a65a] Error in handleSendAudio: Error: envio falhou
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base/src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx:130:39
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64
+
+·xstderr | src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx > useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#350-C) > não anuncia sucesso falso: falha do envio rejeita mesmo se o refresh cair
+[2026-10-17T18:21:57.456Z] [ERROR] [useRealtimeInbox] [sid:b8f5a65a] Error in handleSendAudio: Error: upload falhou
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base/src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx:145:39
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64
+
+stderr | src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx > useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#350-C) > não anuncia sucesso falso: falha do envio rejeita mesmo se o refresh cair
+[2026-10-17T18:21:57.456Z] [WARN] [useRealtimeInbox] [sid:b8f5a65a] Audio send finished, but conversation refresh failed: Error: refresh falhou
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base/src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx:146:35
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64
+
+stderr | src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx > useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#350-C) > não duplica o aviso ao usuário (o toast fica na camada de cima)
+[2026-10-17T18:22:01.463Z] [ERROR] [useRealtimeInbox] [sid:b8f5a65a] Error in handleSendAudio: Error: upload falhou
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base/src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx:153:39
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64
+
+·····
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/invokeEdge.erro.test.ts [ src/lib/__tests__/invokeEdge.erro.test.ts ]
+Error: Failed to resolve import "../invokeEdge" from "src/lib/__tests__/invokeEdge.erro.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base/src/lib/__tests__/invokeEdge.erro.test.ts:19:0
+  1  |  vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
+  2  |  const __vi_import_0__ = await import("@/integrations/supabase/client");
+  3  |  const __vi_import_1__ = await import("../invokeEdge");
+     |                                       ^
+  4  |  /**
+  5  |  * Leitor único do corpo de erro das Edge Functions.
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/31]⎯
+
+ FAIL  src/lib/__tests__/invokeEdge.test.ts [ src/lib/__tests__/invokeEdge.test.ts ]
+Error: Failed to resolve import "../invokeEdge" from "src/lib/__tests__/invokeEdge.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b07-2610171448899f/.tmp/prova-base/src/lib/__tests__/invokeEdge.test.ts:19:0
+  1  |  vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
+  2  |  const __vi_import_0__ = await import("@/integrations/supabase/client");
+  3  |  const __vi_import_1__ = await import("../invokeEdge");
+     |                                       ^
+  4  |  /**
+  5  |  * PE-16 — o id de correlação do navegador chega à Edge Function.
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/31]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > enqueues first and only then asks the authenticated delivery gateway to dispatch
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:56:20
+     54|       p_reply_to_id: undefined, p_whatsapp_connection_id: undefined, p…
+     55|     });
+     56|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+     57|       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
+     58|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/31]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > persists a poll payload before asking the delivery gateway to dispatch it
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "56bb3f25-ad35-40b9-adcd-d10f4a98752d",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:141:20
+    139|       p_delivery_payload: { name: 'Cor', values: ['Azul', 'Carvão'], s…
+    140|     }));
+    141|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+    142|       body: { messageId: '56bb3f25-ad35-40b9-adcd-d10f4a98752d' },
+    143|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/31]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > com a rede caída a mensagem espera na fila local e sai sozinha na reconexão (SL-070/025)
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:182:20
+    180|       p_content: 'composta offline',
+    181|     }));
+    182|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+    183|       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
+    184|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/31]⎯
+
+ FAIL  src/services/__tests__/outbound-message.service.test.ts > sendOutboundMessage > offline "ok" -> drena -> online "ok" gera DUAS mensagens: id novo e um despacho por envio
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'message-delivery', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "message-delivery",
+-   ObjectContaining {
++   {
+      "body": {
+        "messageId": "srv-online",
+-     },
+-     "headers": ObjectContaining {
+-       "x-correlation-id": Any<String>,
+-       "x-request-id": Any<String>,
+      },
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/outbound-message.service.test.ts:365:20
+    363|     const ids = rpc.mock.calls.map(([, args]) => args.p_client_message…
+    364|     expect(ids).toEqual(['acao-2']);
+    365|     expect(invoke).toHaveBeenCalledWith('message-delivery', expect.obj…
+       |                    ^
+    366|       body: { messageId: 'srv-online' },
+    367|       // PE-16: o despacho carrega o id de correlação que o log do cli…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/31]⎯
+
+ FAIL  src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx > MultiplixView — lista "Disparos recentes" (#398) > mostra TODOS os disparos recebidos da edge, nao so os oito primeiros
+TestingLibraryElementError: Unable to find an element with the text: Disparos recentes. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex min-h-full w-full min-w-0 flex-col gap-6"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col sm:flex-row sm:items-center justify-between gap-3"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-3.5 min-w-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"bg-dash-tile-blue flex items-center justify-center shrink-0 rounded-2xl shadow-[0_8px_24px_-10px_hsl(var(--primary)/.6)]"[39m
+            [33mstyle[39m=[32m"width: 56px; height: 56px;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-send w-6 h-6 text-white/90"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21.854 2.147-10.94 10.939"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-3xl leading-tight font-bold font-display text-foreground tracking-[-0.02em] truncate"[39m
+            [36m>[39m
+              [0mMultiplix[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-[13px] text-foreground-secondary mt-0.5"[39m
+            [36m>[39m
+              [0mEnvio em massa para fornecedores, transportadoras e clientes[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"01 Público"[39m
+          [33mclass[39m=[32m"flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card"[39m
+          [33mrole[39m=[32m"region"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"border-b border-border p-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"grid h-5 w-5 place-items-center rounded-md border border-border text-3xs font-bold text-muted-foreground"[39m
+              [36m>[39m
+                [0m01[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-2xs font-bold uppercase tracking-widest text-muted-foreground"[39m
+              [36m>[39m
+                [0mPÚBLICO[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-1.5 text-sm font-semibold text-foreground"[39m
+            [36m>[39m
+              [0mCom quem vamos falar?[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-2xs text-muted-foreground"[39m
+            [36m>[39m
+              [0mCombine contatos, empresas e ramos.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col gap-3 border-b border-border p-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [36m>[39m
+                [0mPúblico[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Público"[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-2 whitespace-nowrap rounded-lg text-sm ring-offset-background transition-all duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative overflow-hidden border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:border-secondary/50 hover:shadow-glow-secondary-sm px-4 py-2 h-10 w-full justify-between font-normal"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"truncate"[39m
+                [36m>[39m
+                  [0mTodos[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down h-4 w-4 shrink-0 opacity-50"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [36m>[39m
+                [0mRamo[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"dialog"[39m
+            ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx:62:19
+     60|     render(<MultiplixView />);
+     61|
+     62|     expect(screen.getByText('Disparos recentes')).toBeInTheDocument();
+       |                   ^
+     63|     for (const d of dispatches) {
+     64|       expect(screen.getByText(d.name)).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/31]⎯
+
+ FAIL  src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx > MultiplixView — lista "Disparos recentes" (#398) > abre o monitor do 12o disparo (fora dos oito) com o id dele
+TestingLibraryElementError: Unable to find an element with the text: Disparo 12. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex min-h-full w-full min-w-0 flex-col gap-6"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col sm:flex-row sm:items-center justify-between gap-3"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-3.5 min-w-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"bg-dash-tile-blue flex items-center justify-center shrink-0 rounded-2xl shadow-[0_8px_24px_-10px_hsl(var(--primary)/.6)]"[39m
+            [33mstyle[39m=[32m"width: 56px; height: 56px;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-send w-6 h-6 text-white/90"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21.854 2.147-10.94 10.939"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-3xl leading-tight font-bold font-display text-foreground tracking-[-0.02em] truncate"[39m
+            [36m>[39m
+              [0mMultiplix[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-[13px] text-foreground-secondary mt-0.5"[39m
+            [36m>[39m
+              [0mEnvio em massa para fornecedores, transportadoras e clientes[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"01 Público"[39m
+          [33mclass[39m=[32m"flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card"[39m
+          [33mrole[39m=[32m"region"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"border-b border-border p-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"grid h-5 w-5 place-items-center rounded-md border border-border text-3xs font-bold text-muted-foreground"[39m
+              [36m>[39m
+                [0m01[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-2xs font-bold uppercase tracking-widest text-muted-foreground"[39m
+              [36m>[39m
+                [0mPÚBLICO[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-1.5 text-sm font-semibold text-foreground"[39m
+            [36m>[39m
+              [0mCom quem vamos falar?[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-2xs text-muted-foreground"[39m
+            [36m>[39m
+              [0mCombine contatos, empresas e ramos.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col gap-3 border-b border-border p-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [36m>[39m
+                [0mPúblico[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Público"[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-2 whitespace-nowrap rounded-lg text-sm ring-offset-background transition-all duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative overflow-hidden border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:border-secondary/50 hover:shadow-glow-secondary-sm px-4 py-2 h-10 w-full justify-between font-normal"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"truncate"[39m
+                [36m>[39m
+                  [0mTodos[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down h-4 w-4 shrink-0 opacity-50"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [36m>[39m
+                [0mRamo[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"dialog"[39m
+            ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/multiplix/__tests__/MultiplixView.disparos-recentes.test.tsx:71:28
+     69|     render(<MultiplixView />);
+     70|
+     71|     fireEvent.click(screen.getByText('Disparo 12'));
+       |                            ^
+     72|
+     73|     expect(screen.getByTestId('monitor')).toHaveTextContent('monitor:d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/31]⎯
+
+ FAIL  src/components/multiplix/__tests__/fundacaoVisual.test.tsx > TL-038 (F70) — fundação visual: tokens reais e zero px arbitrário > MultiplixView: o painel de filtros usa os tokens reais, não os do protótipo
+TestingLibraryElementError: Unable to find an element with the text: Disparos recentes. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex min-h-full w-full min-w-0 flex-col gap-6"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-col sm:flex-row sm:items-center justify-between gap-3"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-3.5 min-w-0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"bg-dash-tile-blue flex items-center justify-center shrink-0 rounded-2xl shadow-[0_8px_24px_-10px_hsl(var(--primary)/.6)]"[39m
+            [33mstyle[39m=[32m"width: 56px; height: 56px;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-send w-6 h-6 text-white/90"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21.854 2.147-10.94 10.939"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-3xl leading-tight font-bold font-display text-foreground tracking-[-0.02em] truncate"[39m
+            [36m>[39m
+              [0mMultiplix[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-[13px] text-foreground-secondary mt-0.5"[39m
+            [36m>[39m
+              [0mEnvio em massa para fornecedores, transportadoras e clientes[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"01 Público"[39m
+          [33mclass[39m=[32m"flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card"[39m
+          [33mrole[39m=[32m"region"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"border-b border-border p-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"grid h-5 w-5 place-items-center rounded-md border border-border text-3xs font-bold text-muted-foreground"[39m
+              [36m>[39m
+                [0m01[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-2xs font-bold uppercase tracking-widest text-muted-foreground"[39m
+              [36m>[39m
+                [0mPÚBLICO[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-1.5 text-sm font-semibold text-foreground"[39m
+            [36m>[39m
+              [0mCom quem vamos falar?[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-2xs text-muted-foreground"[39m
+            [36m>[39m
+              [0mCombine contatos, empresas e ramos.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col gap-3 border-b border-border p-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [36m>[39m
+                [0mPúblico[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Público"[39m
+                [33mclass[39m=[32m"inline-flex items-center gap-2 whitespace-nowrap rounded-lg text-sm ring-offset-background transition-all duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative overflow-hidden border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:border-secondary/50 hover:shadow-glow-secondary-sm px-4 py-2 h-10 w-full justify-between font-normal"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"truncate"[39m
+                [36m>[39m
+                  [0mTodos[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down h-4 w-4 shrink-0 opacity-50"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-col gap-1"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [36m>[39m
+                [0mRamo[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"dialog"[39m
+            ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/multiplix/__tests__/fundacaoVisual.test.tsx:304:29
+    302|     // Todo o bloco (rótulos, selects, botão Buscar), o painel "Dispar…
+    303|     // e a contagem do filtro — sem px arbitrário.
+    304|     const recentes = screen.getByText('Disparos recentes').closest('di…
+       |                             ^
+    305|     const contagem = screen.getByText(/empresa\(s\) no filtro atual/);
+    306|     expect(pxArbitrarioNoBloco(painel!)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > aborta a chamada pendurada e sobe erro em pt-BR com `timedOut`
+TypeError: Cannot read properties of undefined (reading 'aborted')
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:93:23
+     91|
+     92|     expect(h.invoke).toHaveBeenCalledTimes(1);
+     93|     expect(signals[0].aborted).toBe(true);
+       |                       ^
+     94|     expect(failure).toBeInstanceOf(Error);
+     95|     expect(failure.message).toBe('A Evolution não respondeu em 45 segu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > não aborta antes da hora: em 44,999 s a chamada continua em voo e o signal segue vivo
+TypeError: Cannot read properties of undefined (reading 'aborted')
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:116:23
+    114|     });
+    115|
+    116|     expect(signals[0].aborted).toBe(false);
+       |                       ^
+    117|     expect(settled).toBe(false);
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > resposta que chega antes do limite não é abortada depois: o timer não sobra
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:142:37
+    140|
+    141|     expect(out).toEqual({ ok: true });
+    142|     expect(capturedSignal?.aborted).toBe(false);
+       |                                     ^
+    143|
+    144|     await act(async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > tempo limite: 45 s com AbortController > mantém o contrato visível (`method` + `body`) e entrega o `signal` ao supabase sem sujar o payload
+AssertionError: expected undefined to be an instance of AbortSignal
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:169:28
+    167|     expect(Object.keys(options)).toEqual(['method', 'body']);
+    168|     expect(options).toEqual({ method: 'POST', body: { instanceName } }…
+    169|     expect(options.signal).toBeInstanceOf(AbortSignal);
+       |                            ^
+    170|     expect((options as { signal: AbortSignal }).signal.aborted).toBe(f…
+    171|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > mapa de erro do corpo { error: true } (HTTP 200) > sobe a mensagem do servidor com apiStatus, retries e retryAfterMs
+AssertionError: expected undefined to be 30000 // Object.is equality
+
+- Expected:
+30000
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:277:34
+    275|     expect(failure.apiStatus).toBe(503);
+    276|     expect(failure.retries).toBe(2);
+    277|     expect(failure.retryAfterMs).toBe(30_000);
+       |                                  ^
+    278|     expect(failure.details).toEqual({ code: 'CIRCUIT_OPEN' });
+    279|     expect(failure.timedOut).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > mapa de erro do corpo { error: true } (HTTP 200) > aceita `retry_after` (snake_case) e devolve undefined quando o campo não vem
+AssertionError: expected undefined to be 1500 // Object.is equality
+
+- Expected:
+1500
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:295:32
+    293|     });
+    294|
+    295|     expect(first.retryAfterMs).toBe(1500);
+       |                                ^
+    296|     expect(second.message).toBe('Erro na API Evolution');
+    297|     expect(second.retryAfterMs).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > mapa de erro do corpo { error: true } (HTTP 200) > no tempo limite, o toast mostra o texto de espera (não o AbortError do fetch)
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "A Evolution não respondeu em 45 segundos. Tente novamente.",
++   "Cannot read properties of undefined (reading 'addEventListener')",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:331:27
+    329|     });
+    330|
+    331|     expect(h.toast.error).toHaveBeenCalledWith('A Evolution não respon…
+       |                           ^
+    332|     expect(h.toast.success).not.toHaveBeenCalled();
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > desmontagem > desmontar não deixa o tempo limite armado: a chamada já resolvida não é abortada depois
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:385:37
+    383|     });
+    384|
+    385|     expect(capturedSignal?.aborted).toBe(false);
+       |                                     ^
+    386|     expect(h.invoke).toHaveBeenCalledTimes(1);
+    387|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > parseRetryAfter > converte segundos em milissegundos
+TypeError: parseRetryAfter is not a function
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:392:12
+    390| describe('parseRetryAfter', () => {
+    391|   it('converte segundos em milissegundos', () => {
+    392|     expect(parseRetryAfter(30)).toBe(30_000);
+       |            ^
+    393|     expect(parseRetryAfter('1.5')).toBe(1500);
+    394|     expect(parseRetryAfter(0)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > parseRetryAfter > aceita data HTTP e nunca devolve valor negativo
+TypeError: parseRetryAfter is not a function
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:399:12
+    397|   it('aceita data HTTP e nunca devolve valor negativo', () => {
+    398|     const past = new Date(Date.now() - 60_000).toUTCString();
+    399|     expect(parseRetryAfter(past)).toBe(0);
+       |            ^
+    400|     const future = new Date(Date.now() + 5_000).toUTCString();
+    401|     const ms = parseRetryAfter(future)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts > parseRetryAfter > devolve undefined para ausente, vazio ou ilegível
+TypeError: parseRetryAfter is not a function
+ ❯ src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts:407:12
+    405|
+    406|   it('devolve undefined para ausente, vazio ou ilegível', () => {
+    407|     expect(parseRetryAfter(undefined)).toBeUndefined();
+       |            ^
+    408|     expect(parseRetryAfter(null)).toBeUndefined();
+    409|     expect(parseRetryAfter('')).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/31]⎯
+
+ FAIL  src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts > mapeamento ação -> payload da edge function > expõe exatamente as funções do contrato (nada a mais, nada a menos)
+AssertionError: expected [ 'archiveChat', 'clearChat', …(26) ] to deeply equal [ 'archiveChat', …(21) ]
+
+- Expected
++ Received
+
+@@ -1,13 +1,16 @@
+  [
+    "archiveChat",
++   "clearChat",
+    "deleteMessage",
+    "deleteMessageForEveryone",
+    "editMessage",
+    "fetchContactProfile",
+    "markMessageAsRead",
+    "markMessageAsUnread",
++   "muteChat",
++   "pinChat",
+    "sendAudioMessage",
+    "sendButtonsMessage",
+    "sendChatPresence",
+    "sendContactMessage",
+    "sendListMessage",
+@@ -18,7 +21,10 @@
+    "sendReaction",
+    "sendStatusMessage",
+    "sendStickerMessage",
+    "sendTemplateMessage",
+    "sendTextMessage",
++   "setDisappearingMessages",
++   "starMessage",
++   "unpinChat",
+    "updateMessage",
+  ]
+
+ ❯ src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts:181:48
+    179|     const { result } = renderMessaging();
+    180|
+    181|     expect(Object.keys(result.current).sort()).toEqual(
+       |                                                ^
+    182|       [...new Set(CASES.map((row) => row.name.replace(/\(.*\)$/, '')))…
+    183|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/31]⎯
+
+ FAIL  src/hooks/groups/__tests__/actions.test.ts > useGroupActions — envio em massa de grupos > enfileira TODOS os grupos antes de qualquer resposta, sem chamar a Evolution
+AssertionError: expected "vi.fn()" to be called 2 times, but got 0 times
+ ❯ src/hooks/groups/__tests__/actions.test.ts:107:23
+    105|     });
+    106|
+    107|     expect(mocks.rpc).toHaveBeenCalledTimes(2);
+       |                       ^
+    108|     expect(mocks.rpc.mock.calls.map((_, i) => argsDaChamada(i).p_group…
+    109|     expect(argsDaChamada(0).p_content).toBe(MENSAGEM);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/31]⎯
+
+ FAIL  src/hooks/groups/__tests__/actions.test.ts > useGroupActions — envio em massa de grupos > devolve o resultado POR GRUPO e não descarta a falha parcial
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/hooks/groups/__tests__/actions.test.ts:129:29
+    127|     await act(async () => { resultado = await result.current.handleBro…
+    128|
+    129|     expect(resultado?.sent).toBe(1);
+       |                             ^
+    130|     expect(resultado?.failed).toBe(1);
+    131|     expect(resultado?.results).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/31]⎯
+
+ FAIL  src/hooks/groups/__tests__/actions.test.ts > useGroupActions — envio em massa de grupos > preserva mensagem e seleção quando NENHUM grupo entra na fila
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "Nenhum grupo entrou na fila (1 falha(s)) — mensagem e seleção mantidas",
++   "Nenhum envio deu certo (1 falha(s)) — mensagem e seleção mantidas",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/groups/__tests__/actions.test.ts:153:33
+    151|     expect(resultado?.sent).toBe(0);
+    152|     expect(setSelectedGroups).not.toHaveBeenCalled();
+    153|     expect(mocks.toast.warning).toHaveBeenCalledWith('Nenhum grupo ent…
+       |                                 ^
+    154|   });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/31]⎯
+
+ FAIL  src/hooks/groups/__tests__/actions.test.ts > useGroupActions — envio em massa de grupos > reusa o client_message_id no reenvio da MESMA mensagem ao MESMO grupo (a fila não duplica)
+TypeError: Cannot read properties of undefined (reading '1')
+ ❯ argsDaChamada src/hooks/groups/__tests__/actions.test.ts:77:31
+     75|
+     76| function argsDaChamada(indice: number): ArgsEnfileiramento {
+     77|   return mocks.rpc.mock.calls[indice][1] as ArgsEnfileiramento;
+       |                               ^
+     78| }
+     79|
+ ❯ src/hooks/groups/__tests__/actions.test.ts:161:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/31]⎯
+
+ FAIL  src/hooks/groups/__tests__/actions.test.ts > useGroupActions — envio em massa de grupos > gera id NOVO para texto novo e depois do TTL (o reenvio deliberado continua possível)
+TypeError: Cannot read properties of undefined (reading '1')
+ ❯ argsDaChamada src/hooks/groups/__tests__/actions.test.ts:77:31
+     75|
+     76| function argsDaChamada(indice: number): ArgsEnfileiramento {
+     77|   return mocks.rpc.mock.calls[indice][1] as ArgsEnfileiramento;
+       |                               ^
+     78| }
+     79|
+ ❯ src/hooks/groups/__tests__/actions.test.ts:182:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/31]⎯
+
+ FAIL  src/hooks/groups/__tests__/actions.test.ts > useGroupActions — envio em massa de grupos > registra a auditoria sem o texto da mensagem
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+ ❯ src/hooks/groups/__tests__/actions.test.ts:200:27
+    198|     await act(async () => { await result.current.handleBroadcast(MENSA…
+    199|
+    200|     expect(mocks.logInfo).toHaveBeenCalledWith(
+       |                           ^
+    201|       'Broadcast de grupos: 1 enfileirado(s), 0 falha(s) de 1 grupo(s)…
+    202|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/31]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx > useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#350-C) > resolve true no sucesso e encaminha o objeto de áudio ao transporte
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'c1', '[Áudio]', 'audio', …(4) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "c1",
+    "[Áudio]",
+    "audio",
+    "audio/arquivo.webm",
+-   undefined,
+-   null,
+-   Any<String>,
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/inbox/__tests__/useRealtimeInbox.sendAudio.test.tsx:141:29
+    139|
+    140|     expect(uploadAudioMock).toHaveBeenCalledWith('c1', blob);
+    141|     expect(sendMessageMock).toHaveBeenCalledWith('c1', '[Áudio]', 'aud…
+       |                             ^
+    142|   });
+    143|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/31]⎯
+
+ FAIL  src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts > mapeamento ação -> payload da edge function > expõe exatamente as funções do contrato (nada a mais, nada a menos)
+AssertionError: expected [ 'checkWhatsAppNumbers', …(19) ] to deeply equal [ 'checkWhatsAppNumbers', …(13) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,21 @@
+  [
+    "checkWhatsAppNumbers",
++   "clearChat",
+    "fetchBusinessProfile",
+    "fetchProfile",
+    "fetchProfilePicture",
+    "findContacts",
+    "findLabels",
+    "getMediaBase64",
+    "handleLabel",
++   "muteChat",
++   "pinChat",
+    "removeProfilePicture",
++   "setDisappearingMessages",
++   "starMessage",
++   "unpinChat",
+    "updateBlockStatus",
+    "updatePrivacySettings",
+    "updateProfileName",
+    "updateProfilePicture",
+    "updateProfileStatus",
+
+ ❯ src/hooks/integrations/__tests__/useEvolutionApi.payloads.test.ts:178:24
+    176|     // Nada a mais, nada a menos: fora do que vem dos sub-hooks, só o …
+    177|     const absorvidas = chaves.filter((k) => !recompostas.includes(k)).…
+    178|     expect(absorvidas).toEqual(contrato);
+       |                        ^
+    179|     for (const nome of contrato) {
+    180|       expect(typeof (result.current as Record<string, unknown>)[nome])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/31]⎯
+
+ FAIL  src/hooks/integrations/__tests__/useMultiplixDispatches.edge.test.tsx > useMultiplixDispatches — leituras via edge `multiplix-dispatch` > useMultiplixDispatchesList chama dispatch.list com JWT e entrega as linhas
+AssertionError: expected [ { id: 'd1', …(13) }, …(1) ] to deeply equal { rows: [ …(2) ], total: 2 }
+
+- Expected:
+{
+  "rows": [
+    {
+      "completed_at": null,
+      "created_at": "2026-10-02T00:00:00Z",
+      "delivered_count": 2,
+      "failed_count": 0,
+      "id": "d1",
+      "message_template": "oi",
+      "name": "Disparo A",
+      "outcome_unknown_count": 0,
+      "pause_reason": null,
+      "paused_at": null,
+      "sent_count": 3,
+      "started_at": null,
+      "status": "sending",
+      "total_recipients": 10,
+    },
+    {
+      "completed_at": null,
+      "created_at": "2026-10-02T00:00:00Z",
+      "delivered_count": 2,
+      "failed_count": 0,
+      "id": "d2",
+      "message_template": "oi",
+      "name": "Disparo B",
+      "outcome_unknown_count": 0,
+      "pause_reason": null,
+      "paused_at": null,
+      "sent_count": 3,
+      "started_at": null,
+      "status": "sending",
+      "total_recipients": 10,
+    },
+  ],
+  "total": 2,
+}
+
++ Received:
+[
+  {
+    "completed_at": null,
+    "created_at": "2026-10-02T00:00:00Z",
+    "delivered_count": 2,
+    "failed_count": 0,
+    "id": "d1",
+    "message_template": "oi",
+    "name": "Disparo A",
+    "outcome_unknown_count": 0,
+    "pause_reason": null,
+    "paused_at": null,
+    "sent_count": 3,
+    "started_at": null,
+    "status": "sending",
+    "total_recipients": 10,
+  },
+  {
+    "completed_at": null,
+    "created_at": "2026-10-02T00:00:00Z",
+    "delivered_count": 2,
+    "failed_count": 0,
+    "id": "d2",
+    "message_template": "oi",
+    "name": "Disparo B",
+    "outcome_unknown_count": 0,
+    "pause_reason": null,
+    "paused_at": null,
+    "sent_count": 3,
+    "started_at": null,
+    "status": "sending",
+    "total_recipients": 10,
+  },
+]
+
+ ❯ src/hooks/integrations/__tests__/useMultiplixDispatches.edge.test.tsx:105:33
+    103|       headers: { Authorization: 'Bearer tok-123' },
+    104|     });
+    105|     expect(result.current.data).toEqual({ rows: [DISPATCH_A, DISPATCH_…
+       |                                 ^
+    106|     expect((supabase as unknown as { from?: unknown }).from).toBeUndef…
+    107|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/31]⎯
+
+ FAIL  src/hooks/integrations/__tests__/useMultiplixDispatches.edge.test.tsx > useMultiplixDispatches — leituras via edge `multiplix-dispatch` > useMultiplixDispatchesList aceita a lista direta em data
+AssertionError: expected [ { id: 'd1', …(13) } ] to deeply equal { rows: [ { id: 'd1', …(13) } ], …(1) }
+
+- Expected:
+{
+  "rows": [
+    {
+      "completed_at": null,
+      "created_at": "2026-10-02T00:00:00Z",
+      "delivered_count": 2,
+      "failed_count": 0,
+      "id": "d1",
+      "message_template": "oi",
+      "name": "Disparo A",
+      "outcome_unknown_count": 0,
+      "pause_reason": null,
+      "paused_at": null,
+      "sent_count": 3,
+      "started_at": null,
+      "status": "sending",
+      "total_recipients": 10,
+    },
+  ],
+  "total": null,
+}
+
++ Received:
+[
+  {
+    "completed_at": null,
+    "created_at": "2026-10-02T00:00:00Z",
+    "delivered_count": 2,
+    "failed_count": 0,
+    "id": "d1",
+    "message_template": "oi",
+    "name": "Disparo A",
+    "outcome_unknown_count": 0,
+    "pause_reason": null,
+    "paused_at": null,
+    "sent_count": 3,
+    "started_at": null,
+    "status": "sending",
+    "total_recipients": 10,
+  },
+]
+
+ ❯ src/hooks/integrations/__tests__/useMultiplixDispatches.edge.test.tsx:117:33
+    115|     // Sem total no envelope a contagem continua null (nao se inventa …
+    116|     // o rotulo do caso parcial so aparece com o total do servidor.
+    117|     expect(result.current.data).toEqual({ rows: [DISPATCH_A], total: n…
+       |                                 ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/31]⎯
+
+
+ Test Files  11 failed | 1 passed (12)
+      Tests  29 failed | 125 passed | 1 expected fail | 1 todo (156)
+   Start at  15:21:40
+   Duration  24.92s (transform 868ms, setup 1.26s, import 1.86s, tests 28.29s, environment 5.42s)
+
