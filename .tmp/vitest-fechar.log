@@ -1,0 +1,22 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/robustez-primitivos-ui-2610121626bec5
+
+··stderr | src/components/ui/__tests__/robustez-primitivos.test.tsx > (b) SkipLink — alvo não focável > põe tabindex=-1 no alvo sem tabindex e move o foco para ele
+An update to SkipLinks inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+········
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  16:43:39
+   Duration  2.82s (transform 405ms, setup 371ms, import 749ms, tests 577ms, environment 919ms)
+

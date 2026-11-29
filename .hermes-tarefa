@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=robustez-primitivos-ui
+ID=2610121626bec5
+BRANCH=v2/robustez-primitivos-ui-2610121626bec5
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/robustez-primitivos-ui-2610121626bec5
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T16:26:17-03:00
+KANBAN=t_1f5f3f00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/robustez-primitivos-ui-2610121626bec5/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-2610121626bec5
+PRONTO_SHA=f9c675379d702a3e575d7700c2d5f28f851dfeb6

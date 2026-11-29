@@ -1,0 +1,211 @@
+diff --git a/src/components/ui/avatar.tsx b/src/components/ui/avatar.tsx
+index 8b8c621af..98754aa78 100644
+--- a/src/components/ui/avatar.tsx
++++ b/src/components/ui/avatar.tsx
+@@ -170,7 +170,7 @@ function AvatarGroup({ avatars, max = 4, size = 'default', className }: AvatarGr
+     <div className={cn("flex -space-x-2", className)}>
+       {visibleAvatars.map((avatar, index) => (
+         <Avatar 
+-          key={index} 
++          key={`${avatar.src ?? ''}-${avatar.alt ?? ''}-${avatar.fallback ?? ''}-${index}`}
+           size={size}
+           className="ring-2 ring-background"
+         >
+diff --git a/src/components/ui/dialog.tsx b/src/components/ui/dialog.tsx
+index b5f6a7f62..0cf8d1fdb 100644
+--- a/src/components/ui/dialog.tsx
++++ b/src/components/ui/dialog.tsx
+@@ -57,14 +57,32 @@ interface DialogContentProps
+ const DialogContent = React.forwardRef<
+   React.ElementRef<typeof DialogPrimitive.Content>,
+   DialogContentProps
+->(({ className, children, size, showCloseButton = true, ...props }, ref) => (
++>(({ className, children, size, showCloseButton = true, ...props }, ref) => {
++  // A11y: o Radix avisa no console ("Missing `Description` or
++  // `aria-describedby={undefined}` for {DialogContent}") sempre que o conteúdo
++  // não declara descrição, e o leitor de tela perde o contexto do diálogo.
++  // Injetamos uma descrição oculta em pt-BR quando o chamador NÃO informa
++  // `aria-describedby`. A chave é conferida no objeto de props (e não por valor)
++  // porque vários diálogos da V2 passam `aria-describedby={undefined}` de
++  // propósito para silenciar o aviso: nesse caso respeitamos e não injetamos nada.
++  const temDescribedByProp = Object.prototype.hasOwnProperty.call(props, 'aria-describedby');
++  const autoDescriptionId = React.useId();
++  const describedBy = temDescribedByProp ? props['aria-describedby'] : autoDescriptionId;
++  const needsFallbackDescription = !temDescribedByProp;
++  return (
+   <DialogPortal>
+     <DialogOverlay />
+     <DialogPrimitive.Content
+       ref={ref}
+       className={cn(dialogContentVariants({ size }), className)}
+       {...props}
++      aria-describedby={describedBy}
+     >
++      {needsFallbackDescription && (
++        <DialogPrimitive.Description id={autoDescriptionId} className="sr-only">
++          Conteúdo da caixa de diálogo
++        </DialogPrimitive.Description>
++      )}
+       {children}
+       {showCloseButton && (
+         <DialogPrimitive.Close className="absolute right-4 top-4 rounded-lg p-1 opacity-70 ring-offset-background transition-all hover:opacity-100 hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
+@@ -74,7 +92,8 @@ const DialogContent = React.forwardRef<
+       )}
+     </DialogPrimitive.Content>
+   </DialogPortal>
+-));
++  );
++});
+ DialogContent.displayName = DialogPrimitive.Content.displayName;
+ 
+ const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+diff --git a/src/components/ui/offline-indicator.tsx b/src/components/ui/offline-indicator.tsx
+index 2807dd362..d26214a82 100644
+--- a/src/components/ui/offline-indicator.tsx
++++ b/src/components/ui/offline-indicator.tsx
+@@ -1,4 +1,4 @@
+-import { useState, useEffect, useCallback } from 'react';
++import { useState, useEffect, useCallback, useRef } from 'react';
+ import { motion, AnimatePresence } from 'framer-motion';
+ import { Wifi, WifiOff, RefreshCw, AlertCircle } from 'lucide-react';
+ import { cn } from '@/lib/utils';
+@@ -83,12 +83,14 @@ export function OfflineIndicator({ className }: OfflineIndicatorProps) {
+ export function useOfflineStatus() {
+   const [isOnline, setIsOnline] = useState(navigator.onLine);
+   const [wasOffline, setWasOffline] = useState(false);
++  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+ 
+   useEffect(() => {
+     const handleOnline = () => {
+       if (!isOnline) {
+         setWasOffline(true);
+-        setTimeout(() => setWasOffline(false), 3000);
++        if (timerRef.current) clearTimeout(timerRef.current);
++        timerRef.current = setTimeout(() => setWasOffline(false), 3000);
+       }
+       setIsOnline(true);
+     };
+@@ -103,6 +105,7 @@ export function useOfflineStatus() {
+     return () => {
+       window.removeEventListener('online', handleOnline);
+       window.removeEventListener('offline', handleOffline);
++      if (timerRef.current) clearTimeout(timerRef.current);
+     };
+   }, [isOnline]);
+ 
+diff --git a/src/components/ui/skip-link.tsx b/src/components/ui/skip-link.tsx
+index d5bb619f9..6e90e97a5 100644
+--- a/src/components/ui/skip-link.tsx
++++ b/src/components/ui/skip-link.tsx
+@@ -1,5 +1,5 @@
+ import { cn } from '@/lib/utils';
+-import { useState, useEffect, forwardRef } from 'react';
++import { useState, useEffect, useRef, forwardRef } from 'react';
+ import { ArrowRight, Navigation, Search, MessageSquare, LayoutDashboard } from 'lucide-react';
+ 
+ interface SkipLinkProps {
+@@ -21,6 +21,9 @@ export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(function Sk
+     e.preventDefault();
+     const target = document.querySelector(href);
+     if (target) {
++      // Alvos como <main>/<section> não são focáveis por padrão: sem o tabindex=-1
++      // o `.focus()` não movia o foco e o atalho não cumpria o papel.
++      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+       target.scrollIntoView({ behavior: 'smooth' });
+       (target as HTMLElement).focus?.();
+     }
+@@ -61,22 +64,28 @@ export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(function Sk
+ export function SkipLinks() {
+   const [showIndicator, setShowIndicator] = useState(false);
+   const [availableTargets, setAvailableTargets] = useState<Set<string>>(new Set());
++  const indicatorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+ 
+   useEffect(() => {
+     const handleKeyDown = (e: KeyboardEvent) => {
+       if (e.key === 'Tab' && !e.shiftKey) {
+         setShowIndicator(true);
+-        setTimeout(() => setShowIndicator(false), 3000);
++        if (indicatorTimerRef.current) clearTimeout(indicatorTimerRef.current);
++        indicatorTimerRef.current = setTimeout(() => setShowIndicator(false), 3000);
+       }
+     };
+ 
+     window.addEventListener('keydown', handleKeyDown);
+-    return () => window.removeEventListener('keydown', handleKeyDown);
++    return () => {
++      window.removeEventListener('keydown', handleKeyDown);
++      if (indicatorTimerRef.current) clearTimeout(indicatorTimerRef.current);
++    };
+   }, []);
+ 
+   // Only render skip-links whose target actually exists in the DOM.
+-  // Targets vary per route (auth vs. dashboard), so we re-check on each route change
+-  // and on a small interval to catch async-mounted regions.
++  // Targets vary per route (auth vs. dashboard) and can be mounted assíncronamente:
++  // observamos o DOM em vez de sondar a cada 1,5 s (polling desperdiçava ciclo e
++  // atrasava a reação ao alvo que aparece).
+   useEffect(() => {
+     const candidates = ['#main-content', '#main-navigation', '#inbox-section', '#search-input'];
+     const detect = () => {
+@@ -90,8 +99,9 @@ export function SkipLinks() {
+       });
+     };
+     detect();
+-    const t = window.setInterval(detect, 1500);
+-    return () => window.clearInterval(t);
++    const observer = new MutationObserver(detect);
++    observer.observe(document.body, { childList: true, subtree: true });
++    return () => observer.disconnect();
+   }, []);
+ 
+   const has = (id: string) => availableTargets.has(id);
+diff --git a/src/components/ui/sparkline.tsx b/src/components/ui/sparkline.tsx
+index 2d42fe504..b6c5267df 100644
+--- a/src/components/ui/sparkline.tsx
++++ b/src/components/ui/sparkline.tsx
+@@ -28,7 +28,7 @@ export function Sparkline({ data, color = 'currentColor', width = 80, height = 2
+   const areaPoints = `${padding},${height - padding} ${points} ${width - padding},${height - padding}`;
+ 
+   return (
+-    <svg width={width} height={height} className={className} viewBox={`0 0 ${width} ${height}`}>
++    <svg width={width} height={height} className={className} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+       <motion.polygon
+         points={areaPoints}
+         fill={color}
+diff --git a/src/components/ui/table.tsx b/src/components/ui/table.tsx
+index 41d3aacbf..6c953b765 100644
+--- a/src/components/ui/table.tsx
++++ b/src/components/ui/table.tsx
+@@ -42,9 +42,10 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
+ TableRow.displayName = "TableRow";
+ 
+ const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<HTMLTableCellElement>>(
+-  ({ className, ...props }, ref) => (
++  ({ className, scope = "col", ...props }, ref) => (
+     <th
+       ref={ref}
++      scope={scope}
+       className={cn(
+         "h-12 px-4 text-left align-middle font-semibold text-xs uppercase tracking-wider text-muted-foreground [&:has([role=checkbox])]:pr-0",
+         className,
+diff --git a/src/components/ui/visually-hidden.tsx b/src/components/ui/visually-hidden.tsx
+index 1856ab6ea..ffbd00038 100644
+--- a/src/components/ui/visually-hidden.tsx
++++ b/src/components/ui/visually-hidden.tsx
+@@ -30,11 +30,15 @@ export function VisuallyHidden({
+  */
+ export function useAnnounce() {
+   const [announcement, setAnnouncement] = React.useState('');
++  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
++
++  React.useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+ 
+   const announce = React.useCallback((message: string, _politeness: 'polite' | 'assertive' = 'polite') => {
+     // Clear first to ensure re-announcement of same message
+     setAnnouncement('');
+-    setTimeout(() => setAnnouncement(message), 100);
++    if (timerRef.current) clearTimeout(timerRef.current);
++    timerRef.current = setTimeout(() => setAnnouncement(message), 100);
+   }, []);
+ 
+   const Announcer = React.useMemo(() => {
