@@ -58,6 +58,11 @@ vi.mock('@/hooks/crm/useContactCustomFields', () => ({
 vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
+
+// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
+vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
+  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
+}));
 // X051: a revisão do wizard resolve o disparo pelo controlador único
 // (`useTalkXLifecycle` → `useTalkX`, que usa react-query). Sem a porta mockada o
 // passo 4 cairia em "No QueryClient set"; este teste anda pelos quatro passos e

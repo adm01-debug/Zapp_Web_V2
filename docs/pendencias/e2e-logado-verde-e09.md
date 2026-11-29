@@ -1,8 +1,10 @@
 # E09 — E2E logado verde
 
-- **Estado**: DIVERGENTE
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
+
+- **Evidência (28/11/2026)**: o workflow `e2e-logado.yml` tem **7 execuções `success` seguidas** na `main` (runs de 26, 27 e 28/11), superando a meta de 5 verdes; os specs antes vermelhos estão cobertos pelos 5 shards (3 autenticados + 2 deslogados).
 
 ## Descrição e origem
 
