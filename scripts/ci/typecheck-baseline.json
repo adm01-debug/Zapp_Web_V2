@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "command": "tsc -b --force",
+  "issues": [
+    {
+      "file": "src/components/inbox/__tests__/GlobalSearch.r2-inb-020.test.tsx",
+      "line": 200,
+      "column": 81,
+      "severity": "error",
+      "code": "TS1005",
+      "message": "',' expected.",
+      "contextHash": "cb3aa8e096435112ce555f1cbd21742f8b8a2e51fdd9abb5c714a88fba73ce08"
+    },
+    {
+      "file": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
+      "line": 81,
+      "column": 77,
+      "severity": "error",
+      "code": "TS1005",
+      "message": "',' expected.",
+      "contextHash": "52eb929c35acd1c836be3eeeab0fbcb6064ee1990ec302c0eeda1e41b5603e9d"
+    },
+    {
+      "file": "src/components/settings/__tests__/ScheduleSettings.test.tsx",
+      "line": 66,
+      "column": 24,
+      "severity": "error",
+      "code": "TS1128",
+      "message": "Declaration or statement expected.",
+      "contextHash": "baf0a33f5b4e3d4552cbeb0275b9ce81994cf2477094c0a9af63be0d01c88258"
+    },
+    {
+      "file": "src/hooks/__tests__/usePushNotifications.sem-assinatura.test.ts",
+      "line": 21,
+      "column": 43,
+      "severity": "error",
+      "code": "TS1005",
+      "message": "',' expected.",
+      "contextHash": "23999674a785219e08e5fb6f0af43c7e42999ec7ebac6371c7c456dfa0d8c627"
+    },
+    {
+      "file": "src/lib/__tests__/stickerImage.test.ts",
+      "line": 15,
+      "column": 92,
+      "severity": "error",
+      "code": "TS1005",
+      "message": "',' expected.",
+      "contextHash": "68e9070aa23b336b94c4147b312e82499b99b60427dc495e0ef550413c64b7ef"
+    }
+  ]
+}
