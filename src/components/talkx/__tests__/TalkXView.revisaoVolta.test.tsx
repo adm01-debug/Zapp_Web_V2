@@ -22,11 +22,6 @@ vi.mock('@/hooks/crm/useContactCustomFields', () => ({ useContactCustomFields: (
 vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
-
-// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
-vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
-  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
-}));
 // X131 — o rail do wizard lê o resumo pelo servidor (react-query); este teste prova a volta à
 // revisão, não o resumo, então a consulta fica dublada (mesmo dublê do teste de layout).
 vi.mock('@/hooks/integrations/useTalkXCampaignSummary', () => ({

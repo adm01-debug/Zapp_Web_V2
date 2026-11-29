@@ -36,13 +36,6 @@ export interface EvolutionApiError extends Error {
    * passageira — tentar de novo não adianta.
    */
   notSupported?: boolean;
-  /**
-   * Código estável do erro quando a Edge manda (`code`), ex.:
-   * `instance_token_invalid` / `instance_token_missing` (credencial da
-   * instância recusada/ausente na Evolution GO → a tela oferece "Sincronizar
-   * credencial"), `go_unreachable`, `instance_not_found`.
-   */
-  code?: string;
 }
 
 /** Converte `retryAfter` (segundos ou data HTTP) em milissegundos. Ausente/inválido → undefined. */
@@ -56,25 +49,6 @@ export function parseRetryAfter(raw: unknown): number | undefined {
   const date = Date.parse(raw);
   if (!Number.isNaN(date)) return Math.max(0, date - Date.now());
   return undefined;
-}
-
-/**
- * Mensagem do corpo de um `FunctionsHttpError` (Edge respondeu non-2xx): o
- * supabase-js põe só "Edge Function returned a non-2xx status code" em
- * `error.message`; o motivo real fica no JSON de `error.context`. `null` quando
- * não há corpo legível.
- */
-async function edgeErrorBodyMessage(error: unknown): Promise<string | null> {
-  const context = (error as { context?: { json?: () => Promise<unknown> } } | null)?.context;
-  if (typeof context?.json !== 'function') return null;
-  try {
-    const body = (await context.json()) as { message?: unknown; error?: unknown } | null;
-    if (typeof body?.message === 'string' && body.message) return body.message;
-    if (typeof body?.error === 'string' && body.error) return body.error;
-  } catch {
-    /* corpo não-JSON: fica a mensagem do SDK */
-  }
-  return null;
 }
 
 /**
@@ -130,10 +104,7 @@ export function useEvolutionApiCore() {
           `evolution-api/${action}`,
           invokeOptionsWithSignal(body ?? {}, controller.signal)
         );
-        if (error) {
-          const bodyMessage = await edgeErrorBodyMessage(error);
-          throw bodyMessage ? Object.assign(new Error(bodyMessage), { cause: error }) : error;
-        }
+        if (error) throw error;
         if (data && typeof data === 'object' && data.error === true) {
           const apiError = Object.assign(
             new Error(data.message || 'Erro na API Evolution'),
@@ -142,7 +113,6 @@ export function useEvolutionApiCore() {
               apiStatus: data.status,
               retries: data.retries,
               retryAfterMs: parseRetryAfter(data.retryAfter ?? data.retry_after),
-              code: typeof data.code === 'string' ? data.code : undefined,
             }
           );
           throw apiError;

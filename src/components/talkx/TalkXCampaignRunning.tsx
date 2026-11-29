@@ -6,11 +6,12 @@ import { CHART_TICK_FONT_SIZE, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme
 import {
   ChevronLeft, RefreshCw, Activity, Send, Search,
 } from 'lucide-react';
-import { Input } from '@/components/ui/input';
 import {
-  useTalkXLifecycleWith, TalkXLifecycleDialog,
-  type TalkXLifecycleIntent, type TalkXLifecycleOptions,
-} from './useTalkXLifecycle';
+  AlertDialog, AlertDialogAction, AlertDialogCancel,
+  AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
+  AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { useTalkX, type TalkXCampaign } from '@/hooks/integrations/useTalkX';
@@ -22,16 +23,10 @@ import { TalkXLiveKpiRow } from './tracking/TalkXLiveKpiRow';
 import { fromTable } from '@/lib/supabaseHelpers';
 import { supabase } from '@/lib/supabaseHelpers';
 import { talkXMessageSnapshotDisplay } from './talkxMessageSnapshot';
-import { panelSeriesToMinutes, averageRatePerMinute, estimateMinutesToFinish, type MinuteBucket } from './talkxRunningHistory';
-import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
+import { recentMinuteSeries, averageRatePerMinute, estimateMinutesToFinish, type MinuteBucket } from './talkxRunningHistory';
 import { TalkXCampaignActionsCard } from './tracking/TalkXCampaignActionsCard';
 import { TalkXLimitsDialog } from './tracking/TalkXLimitsDialog';
 import { TalkXRecipientsTable } from './tracking/TalkXRecipientsTable';
-import { TalkXAbTestResults } from './tracking/TalkXAbTestResults';
-import {
-  useTalkXAbStats, useDecidirTalkXAbWinner, TALKX_AB_MOTIVO_LABEL,
-  type TalkXAbMetric,
-} from '@/hooks/integrations/useTalkXAbStats';
 import {
   EMPTY_LIMITS_DRAFT, formatSendDays, limitsDraftFromCampaign,
   type TalkXCampaignWithRules, type TalkXLimitsDraft, type TalkXLimitsPayload,
@@ -523,28 +518,6 @@ function TabResults({ c, sentHistory, historyQuery, onRetryHistory }: {
   historyQuery: TalkXQueryLike;
   onRetryHistory: () => void;
 }) {
-  // X065 — resultado por variante. Com o A/B desligado (o padrao) a consulta
-  // nem roda, e o painel nao aparece.
-  const abLigado = Boolean(c.ab_enabled);
-  const ab = useTalkXAbStats(c.id, abLigado, c.status === 'sending');
-  // X065 — decisão da vencedora. `decide_talkx_ab_winner` não lança por falta
-  // de amostra: devolve `insufficient_data` com o motivo, e a tela diz por quê
-  // em vez de mostrar erro.
-  const decidirAb = useDecidirTalkXAbWinner(c.id);
-  const [motivoAb, setMotivoAb] = useState<string | null>(null);
-  const decidirVencedora = useCallback((variantId?: string | null) => {
-    setMotivoAb(null);
-    decidirAb.mutate(variantId, {
-      onSuccess: (resultado) => {
-        if (resultado?.status === 'decided') return;
-        const motivo = resultado?.status === 'insufficient_data' ? resultado.reason : '';
-        setMotivoAb(TALKX_AB_MOTIVO_LABEL[motivo] ?? 'Ainda não há base para decidir a vencedora.');
-      },
-      onError: (erro: unknown) => {
-        setMotivoAb(erro instanceof Error ? erro.message : 'Não foi possível decidir a vencedora.');
-      },
-    });
-  }, [decidirAb]);
   const deliveryRate = c.sent_count > 0 ? Math.round((c.delivered_count / c.sent_count) * 1000) / 10 : null;
   const outcomeUnknown = c.outcome_unknown_count ?? 0;
   const totalProcessed = c.sent_count + c.failed_count + outcomeUnknown;
@@ -620,21 +593,6 @@ function TabResults({ c, sentHistory, historyQuery, onRetryHistory }: {
           </div>
         </TalkXQueryBoundary>
       )}
-
-      {/* X065 — resultado do teste A/B por variante */}
-      <TalkXAbTestResults
-        abEnabled={c.ab_enabled}
-        metric={(c.ab_metric ?? 'reply_rate') as TalkXAbMetric}
-        minSample={c.ab_min_sample ?? 50}
-        winnerVariantId={c.ab_winner_variant_id}
-        variants={ab.variants}
-        isLoading={ab.isLoading}
-        isError={ab.isError}
-        onRetry={() => { void ab.refetch(); }}
-        onDecidir={decidirVencedora}
-        decidindo={decidirAb.isPending}
-        motivoNaoDecidiu={motivoAb}
-      />
     </div>
   );
 }
@@ -646,74 +604,25 @@ interface Props {
   initialCampaignId?: string | null;
 }
 
-/**
- * Texto dos diálogos desta tela: o mesmo de antes do diálogo único (o E2E
- * `talkx-launch` e o operador contam com "Pausar" e "Confirmar cancelamento").
- * Retomar não tem diálogo: é um clique (decisão do dono, 2026-11-13).
- */
-const RUNNING_LIFECYCLE_COPY: TalkXLifecycleOptions['copy'] = {
-  pause: {
-    title: 'Pausar Campanha?',
-    description: 'O envio será interrompido até você retomar. Mensagens em voo continuarão sendo entregues.',
-    confirmLabel: 'Pausar',
-    cancelLabel: 'Cancelar',
-  },
-  cancel: {
-    title: 'Cancelar Campanha?',
-    description: 'Esta ação é irreversível. Os destinatários restantes não receberão a mensagem.',
-    confirmLabel: 'Confirmar cancelamento',
-    cancelLabel: 'Voltar',
-  },
-};
-
-/** Retorno de sucesso da tela de execução (o mesmo de antes do diálogo único). */
-function runningLifecycleSuccess(onBack: () => void) {
-  return (intent: TalkXLifecycleIntent) => {
-    if (intent.kind === 'pause') toast.info('Campanha pausada.');
-    // Retomar: nada aqui — `startCampaign` já avisa "Envio iniciado; acompanhe no
-    // monitor" (um toast só; repetir aqui dava aviso duplo).
-    if (intent.kind === 'cancel') {
-      toast.warning('Campanha cancelada.');
-      onBack();
-    }
-  };
-}
-
-/** Erro do diálogo em português; nunca o texto cru da Edge (ex.: "non-2xx status code"). */
-function runningLifecycleError(intent: TalkXLifecycleIntent): string {
-  if (intent.kind === 'pause') return 'Erro ao pausar a campanha.';
-  if (intent.kind === 'cancel') return 'Erro ao cancelar a campanha.';
-  if (intent.kind === 'resume') return 'Erro ao retomar a campanha.';
-  return 'Não foi possível concluir a ação.';
-}
-
 export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId }: Props) {
   const {
-    campaigns, updateCampaign, updateCampaignLimits,
-    startCampaign, pauseCampaign, cancelCampaign,
+    campaigns, updateCampaign, updateCampaignLimits, pauseCampaign, cancelCampaign, startCampaign,
     refetchCampaigns, isLoading: campaignsLoading, isFetching: campaignsFetching,
     isError: campaignsIsError, error: campaignsError,
   } = useTalkX();
-  // X051: diálogo único do ciclo de vida com as MESMAS operações desta tela (um só
-  // useTalkX = um só canal realtime) e o retorno que a tela sempre deu: toast de
-  // sucesso, cancelar volta para a lista e erro em português no diálogo.
-  const lifecycle = useTalkXLifecycleWith(
-    { startCampaign, pauseCampaign, cancelCampaign, updateCampaign },
-    {
-      onSuccess: runningLifecycleSuccess(onBack),
-      errorMessage: runningLifecycleError,
-      copy: RUNNING_LIFECYCLE_COPY,
-    },
-  );
   const sending = useMemo(() => campaigns.filter((c) => c.status === 'sending' || c.status === 'paused'), [campaigns]);
 
   const [selectedId, setSelectedId] = useState<string | null>(initialCampaignId ?? sending[0]?.id ?? null);
   const [activeTab, setActiveTab] = useState<RunTab>('overview');
+  const [pauseOpen, setPauseOpen] = useState(false);
+  const [pauseReason, setPauseReason] = useState('');
+  const [cancelOpen, setCancelOpen] = useState(false);
   const [limitsOpen, setLimitsOpen] = useState(false);
   // E78/X154: limites editaveis — o rascunho do formulario vive aqui e o modal
   // (tracking/TalkXLimitsDialog) so desenha e monta o payload.
   const [limitsDraft, setLimitsDraft] = useState<TalkXLimitsDraft>(EMPTY_LIMITS_DRAFT);
   const [lSaving, setLSaving] = useState(false);
+  const [resuming, setResuming] = useState(false);
 
   // P2: deriva somente de campanhas ativas; sai da view quando concluir/cancelar
   const campaign = useMemo(() => sending.find((c) => c.id === selectedId) ?? null, [sending, selectedId]);
@@ -728,8 +637,6 @@ export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId 
   // atualizada. Com dois efeitos separados a limpeza ficava morta — o primeiro gravava
   // `campaign = null` na referência e o segundo, ao testar `prevCampaignRef.current !== null`,
   // já encontrava `null` e nunca limpava seleção nem modais (R2-MOD-032).
-  // `close` do lifecycle é estável (useCallback sem deps); o objeto inteiro muda a cada render.
-  const closeLifecycle = lifecycle.close;
   const prevCampaignRef = React.useRef<TalkXCampaign | null>(campaign);
   React.useEffect(() => {
     const prevCampaign = prevCampaignRef.current;
@@ -741,26 +648,40 @@ export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId 
       // no-op silencioso (guard `if (!campaign) return`), e o modal nunca fecha.
       toast.info('Campanha concluída ou cancelada.');
       setSelectedId(null);
-      closeLifecycle();
+      setPauseOpen(false);
+      setCancelOpen(false);
       setLimitsOpen(false);
     }
-  }, [campaign, sending, selectedId, closeLifecycle]);
+  }, [campaign, sending, selectedId]);
 
-  // Histórico de envios para o gráfico (últimos 20 pontos por minuto).
-  // X144: a série vem do painel do servidor (`talkx_monitor_panel.series`, zeros
-  // incluídos e escopado à campanha) em vez de 2.000 linhas somadas no navegador.
-  const { panel: runningPanel, isLoading: historyLoading, isFetching: historyFetching, isError: historyIsError, error: historyError, refetch: refetchHistory } = useTalkXMonitorPanel(selectedId, {
-    windowMinutes: 20,
+  // Histórico de envios para gráfico AreaChart (últimos 20 pontos por minuto)
+  const { data: sentHistory, isLoading: historyLoading, isFetching: historyFetching, isError: historyIsError, error: historyError, refetch: refetchHistory } = useQuery({
+    queryKey: ['talkx-running-history', selectedId],
+    queryFn: async (): Promise<{ buckets: MinuteBucket[]; replyGrowthPct: number | null }> => {
+      if (!selectedId) return { buckets: [], replyGrowthPct: null };
+      // Ordem decrescente: o teto de 2000 guarda os envios MAIS RECENTES. Com ordem
+      // crescente, o envio 2001+ ficava de fora e a série congelava no passado.
+      const { data, error } = await fromTable('talkx_recipients')
+        .select('sent_at, delivered_at, replied_at')
+        .eq('campaign_id', selectedId)
+        .not('sent_at', 'is', null)
+        .order('sent_at', { ascending: false })
+        .limit(2000);
+      // X047: sem isto a falha virava "sem envios" (o `if (!data?.length)` curto engolia o erro).
+      if (error) throw error;
+      if (!data?.length) return { buckets: [], replyGrowthPct: null };
+      const rows = data as { sent_at: string; delivered_at: string | null; replied_at: string | null }[];
+      // Buckets de minuto consecutivos (zeros incluídos), terminando no minuto atual.
+      const buckets = recentMinuteSeries(rows, { minutes: 20 });
+      // Pico de Respostas: heurística explícita sobre as respostas do período —
+      // últimos 10 min vs. os 10 min anteriores (ver replyGrowthPct).
+      const replyTimes = rows.map((r) => r.replied_at).filter((t): t is string => !!t);
+      return { buckets, replyGrowthPct: replyGrowthPct(replyTimes, Date.now()) };
+    },
+    enabled: !!selectedId,
     refetchInterval: 30_000,
+    staleTime: 20_000,
   });
-  // Pico de Respostas: últimos 10 min × 10 min anteriores, os dois contados no banco.
-  const sentHistory = useMemo<{ buckets: MinuteBucket[]; replyGrowthPct: number | null }>(() => {
-    const peak = runningPanel?.reply_peak;
-    const grow = peak && peak.previous_10_min > 0
-      ? Math.round(((peak.last_10_min - peak.previous_10_min) / peak.previous_10_min) * 100)
-      : null;
-    return { buckets: panelSeriesToMinutes(runningPanel?.series), replyGrowthPct: grow };
-  }, [runningPanel]);
 
   // Nome dos segmentos para a coluna "Segmento" (Destinatários/Logs). talkx_recipients.segment_id
   // não tem FK no banco, então não dá para embutir no select — busca-se o mapa id->nome aqui.
@@ -833,6 +754,40 @@ export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId 
     }
   }, [campaign, updateCampaignLimits]);
 
+  const handlePause = useCallback(async () => {
+    if (!campaign) return;
+    setPauseOpen(false);
+    try {
+      await pauseCampaign(campaign.id, pauseReason.trim() || undefined);
+      setPauseReason('');
+      toast.info('Campanha pausada.');
+    } catch {
+      toast.error('Erro ao pausar a campanha.');
+    }
+  }, [campaign, pauseCampaign, pauseReason]);
+
+  const handleCancel = useCallback(async () => {
+    if (!campaign) return;
+    setCancelOpen(false);
+    try {
+      await cancelCampaign(campaign.id);
+      toast.warning('Campanha cancelada.');
+      onBack();
+    } catch {
+      toast.error('Erro ao cancelar a campanha.');
+    }
+  }, [campaign, cancelCampaign, onBack]);
+
+  const handleResume = useCallback(async () => {
+    if (!campaign) return;
+    setResuming(true);
+    try {
+      // startCampaign aguarda o invoke e mostra toasts internamente
+      await startCampaign(campaign.id);
+    } catch {
+      toast.error('Erro ao retomar campanha.');
+    } finally { setResuming(false); }
+  }, [campaign, startCampaign]);
 
   return (
     <div className="min-h-full bg-background p-3 md:p-4 lg:p-6 space-y-4">
@@ -927,12 +882,12 @@ export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId 
             {/* Card Ações + Configurações Atuais (X154) */}
             <TalkXCampaignActionsCard
               campaign={campaign}
-              onPause={() => lifecycle.request({ kind: 'pause', target: { id: campaign.id, name: campaign.name } })}
-              onResume={() => lifecycle.request({ kind: 'resume', target: { id: campaign.id, name: campaign.name } })}
-              onCancel={() => lifecycle.request({ kind: 'cancel', target: { id: campaign.id, name: campaign.name } })}
+              onPause={() => setPauseOpen(true)}
+              onResume={() => { void handleResume(); }}
+              onCancel={() => setCancelOpen(true)}
               onEditLimits={handleOpenLimits}
               onViewMonitor={() => onViewMonitor(campaign.id)}
-              resuming={lifecycle.pendingKind === 'resume'}
+              resuming={resuming}
             />
           </>
         ) : null}
@@ -949,8 +904,43 @@ export function TalkXCampaignRunning({ onBack, onViewMonitor, initialCampaignId 
         saving={lSaving}
       />
 
-      {/* X051 — diálogo único do ciclo de vida (pausar/cancelar; retomar é um clique). */}
-      <TalkXLifecycleDialog controller={lifecycle} />
+      {/* Modal: Pausar */}
+      <AlertDialog open={pauseOpen} onOpenChange={setPauseOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Pausar Campanha?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O envio será interrompido até você retomar. Mensagens em voo continuarão sendo entregues.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <textarea
+            className="w-full min-h-[64px] rounded-md border border-border bg-background px-3 py-2 text-sm"
+            placeholder="Motivo da pausa (opcional)"
+            value={pauseReason}
+            onChange={(e) => setPauseReason(e.target.value)}
+          />
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handlePause} className="bg-warning text-warning-foreground hover:bg-warning/90">Pausar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Modal: Cancelar */}
+      <AlertDialog open={cancelOpen} onOpenChange={setCancelOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancelar Campanha?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Esta ação é irreversível. Os destinatários restantes não receberão a mensagem.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleCancel} className="bg-destructive text-white hover:bg-destructive/90">Confirmar cancelamento</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

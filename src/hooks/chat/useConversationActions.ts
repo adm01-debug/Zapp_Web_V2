@@ -3,13 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { undoToast } from '@/lib/undoToast';
 import { snoozeDurationToDate } from '@/hooks/chat/snoozeDurations';
-import {
-  archiveConversations,
-  isWaitingArchiveError,
-  restoreConversationStatuses,
-  WAITING_CANNOT_ARCHIVE_MESSAGE,
-} from '@/hooks/inbox/conversationArchive';
-import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
 
 // Bus de sincronização de favoritos — múltiplas instâncias do hook ficam em sync
 const _favBus = new EventTarget();
@@ -272,28 +265,44 @@ export function useConversationActions() {
     toast.success('Conversa adiada');
   }, [profileId]);
 
-  // Arquivar é mudar o ESTADO da conversa, não tirar o responsável: grava
-  // conversation_status (lido pelo chip "Arquivadas") pela mesma semântica do
-  // /archive e do lote. O Desfazer devolve o status ANTERIOR: conversa
-  // encerrada volta a 'resolved' pelo modo restore da RPC (sem novo
-  // encerramento) em vez de ser reaberta como 'open'.
+  // Arquivar é mudar o ESTADO da conversa, não tirar o responsável: a RPC
+  // set_conversation_status é a mesma usada pelo CloseConversationDialog e é o
+  // campo lido pelo chip "Arquivadas" (chipCounts.isArchived). O UPDATE direto
+  // em contacts.assigned_to que existia aqui não gravava conversation_status
+  // (a conversa continuava na lista), zerava o atendente sem trilha e só dava
+  // para desfazer enquanto o toast estava vivo.
+  const setConversationStatus = useCallback(async (contactId: string, next: 'archived' | 'open') => {
+    const { error } = await supabase.rpc('set_conversation_status', {
+      p_contact_id: contactId,
+      p_next: next,
+    });
+    if (error) throw error;
+    // Mesmo evento do CloseConversationDialog: o useRealtimeMessages aplica o
+    // patch otimista em memória, então o chip/lista reagem sem esperar refetch.
+    window.dispatchEvent(
+      new CustomEvent('zapp:contact-status-changed', {
+        detail: { contactId, status: next },
+      })
+    );
+  }, []);
+
   const archiveContact = useCallback(async (contactId: string) => {
-    let anteriores: Awaited<ReturnType<typeof archiveConversations>>;
     try {
-      anteriores = await archiveConversations([contactId]);
-    } catch (error) {
-      toast.error(isWaitingArchiveError(error) ? WAITING_CANNOT_ARCHIVE_MESSAGE : 'Erro ao arquivar conversa');
+      await setConversationStatus(contactId, 'archived');
+    } catch {
+      toast.error('Erro ao arquivar conversa');
       return;
     }
     undoToast({
       message: 'Conversa arquivada',
       icon: '📦',
       onUndo: async () => {
-        // undoToast já avisa e reoferece em erro.
-        await restoreConversationStatuses(anteriores);
+        // Reabre pela mesma RPC. Sem reabrir nada o toast de desfazer mentiria
+        // ("Arquivamento desfeito") — undoToast já avisa e reoferece em erro.
+        await setConversationStatus(contactId, 'open');
       },
     });
-  }, []);
+  }, [setConversationStatus]);
 
   /**
    * Reabre conversa RESOLVIDA/ARQUIVADA pela RPC `reopen_conversation`
@@ -326,7 +335,6 @@ export function useConversationActions() {
     type: 'agent' | 'queue' | 'connection',
     targetId: string,
     note?: string,
-    expectedAgentId?: string | null,
   ) => {
     if (type === 'connection') {
       toast.error('Transferência por conexão ainda não é suportada');
@@ -334,22 +342,17 @@ export function useConversationActions() {
     }
 
     const trimmedNote = note?.trim();
-    const { error } = await transferConversation({
-      contactId,
-      toAgentId: type === 'agent' ? targetId : undefined,
-      toQueueId: type === 'queue' ? targetId : undefined,
-      note: trimmedNote || undefined,
-      // Compare-and-set do dono visto na lista (null = sem dono; 40001 se mudou).
-      expectedAgentId,
+    const { error } = await supabase.rpc('transfer_conversation', {
+      p_contact_id: contactId,
+      p_to_agent_id: type === 'agent' ? targetId : undefined,
+      p_to_queue_id: type === 'queue' ? targetId : undefined,
+      p_note: trimmedNote || undefined,
     });
 
     // Rejeita (não só toast): quem chamou precisa saber que falhou — a sidebar
     // usa a rejeição pra manter o diálogo/alvo abertos. A RPC é transacional:
     // erro nela significa que nem UPDATE em contacts nem evento foram persistidos.
-    if (error) {
-      toast.error(transferErrorMessage(error, 'Erro ao transferir conversa'));
-      throw error;
-    }
+    if (error) { toast.error('Erro ao transferir conversa'); throw error; }
     toast.success(type === 'agent' ? 'Chat transferido para outro atendente' : 'Chat transferido para outra fila');
   }, []);
 

@@ -1,131 +1,98 @@
-import { useCallback, useMemo, useState } from 'react';
-import { toast } from 'sonner';
-import { BarChart3, Route } from 'lucide-react';
-import { formatRelativeTime } from '@/lib/formatters';
-import { useAuth } from '@/hooks/auth/useAuth';
-import { useJourneyTimeline } from '@/hooks/chat/journey/useJourneyTimeline';
-import { ANY_PERIOD_SERIES_DAYS, computeJourneyStats, type StatsUserProfile } from '@/lib/journey/stats';
-import { describePeriod, previousRange, resolveRange, type JourneyPeriod } from '@/lib/journey/periodRange';
+import { useMemo, useState } from 'react';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import {
-  CATEGORY_META, type JourneyCategory, type JourneyTarget, type JourneyTypeFilterValue,
-} from '@/lib/journey/model';
-import { useChatMessageNavigation } from '@/components/inbox/chat/chatMessageNavigation';
-import { Skeleton } from '@/components/ui/skeleton';
+  Clock, MessageSquare, FileText, ArrowLeftRight, UserPlus, Paperclip, CheckSquare,
+  DollarSign, XCircle, RotateCcw, Activity, CalendarClock, CheckCircle2, BarChart3,
+  Route, Phone, type LucideIcon,
+} from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { formatRelativeTime } from '@/lib/formatters';
+import { cn } from '@/lib/utils';
+import {
+  useConversationHistoryTimeline, type TimelineEvent, type TimelineEventKind, type TimelineTypeFilter,
+} from '@/hooks/chat/useConversationHistoryTimeline';
+import { KpiStrip } from './KpiStrip';
 import { SectionCard } from './SectionCard';
-import { JourneyFilters, type JourneyFilterUser } from './journey/JourneyFilters';
-import { JourneyTimeline } from './journey/JourneyTimeline';
-import { JourneyStatsHero } from './journey/JourneyStatsHero';
+import { ContactStatsStrip } from './ContactStatsStrip';
 import { JourneyHealthChip } from './journey/JourneyHealthChip';
 
 interface JourneyTabProps {
   contactId: string;
 }
 
-/** Período com que a aba abre (S045), o mesmo padrão da barra de filtros. */
-const PERIODO_PADRAO: JourneyPeriod = { preset: '30d' };
-/** Minutos em `45min` ou `2h 12min`; sem base, `—`. */
-function formatMinutes(min: number | null): string {
-  if (min == null || !Number.isFinite(min)) return '—';
-  const total = Math.round(min);
-  if (total < 60) return `${total}min`;
-  const h = Math.floor(total / 60);
-  const rest = total % 60;
-  return rest === 0 ? `${h}h` : `${h}h ${rest}min`;
+const KIND_META: Record<TimelineEventKind, { icon: LucideIcon; className: string }> = {
+  message_in: { icon: MessageSquare, className: 'bg-primary/15 text-primary' },
+  message_out: { icon: MessageSquare, className: 'bg-primary/15 text-primary' },
+  note: { icon: FileText, className: 'bg-primary/15 text-primary' },
+  transfer: { icon: ArrowLeftRight, className: 'bg-success/15 text-success' },
+  assign: { icon: UserPlus, className: 'bg-success/15 text-success' },
+  file: { icon: Paperclip, className: 'bg-muted/60 text-muted-foreground' },
+  task: { icon: CheckSquare, className: 'bg-warning/15 text-warning' },
+  deal: { icon: DollarSign, className: 'bg-success/15 text-success' },
+  close: { icon: XCircle, className: 'bg-muted/60 text-muted-foreground' },
+  reopen: { icon: RotateCcw, className: 'bg-success/15 text-success' },
+  // R2-J06: ligação entra na jornada como evento próprio; o par token/ícone é o mesmo
+  // já fixado em src/lib/journey/model.ts (CATEGORY_META.call), para as duas trilhas não divergirem.
+  call: { icon: Phone, className: 'bg-success/15 text-success' },
+};
+
+const PILL_CLASS: Record<string, string> = {
+  success: 'bg-success/15 text-success border-success/30',
+  warning: 'bg-warning/15 text-warning border-warning/30',
+  primary: 'bg-primary/15 text-primary border-primary/30',
+  destructive: 'bg-destructive/15 text-destructive border-destructive/30',
+  muted: 'bg-muted text-muted-foreground border-border',
+};
+
+const PERIOD_OPTIONS: { value: string; label: string }[] = [
+  { value: '7', label: 'Últimos 7 dias' },
+  { value: '30', label: 'Últimos 30 dias' },
+  { value: '90', label: 'Últimos 90 dias' },
+  { value: '0', label: 'Tudo' },
+];
+
+const TYPE_OPTIONS: { value: TimelineTypeFilter; label: string }[] = [
+  { value: 'all', label: 'Todos' },
+  { value: 'messages', label: 'Mensagens' },
+  { value: 'notes', label: 'Notas' },
+  { value: 'tasks', label: 'Tarefas' },
+  { value: 'transfers', label: 'Transferências' },
+  { value: 'files', label: 'Arquivos' },
+  { value: 'deals', label: 'Propostas' },
+  { value: 'calls', label: 'Chamadas' },
+];
+
+function formatAvgResponse(min: number | null): string {
+  if (min == null) return '—';
+  if (min < 60) return `${Math.round(min)}min`;
+  const h = Math.floor(min / 60);
+  const rest = Math.round(min % 60);
+  return `${h}h ${rest}min`;
 }
 
-/** Duração de ligação (segundos) no mesmo vocabulário dos minutos. */
-function formatSeconds(seconds: number | null): string {
-  if (seconds == null || !Number.isFinite(seconds) || seconds <= 0) return '—';
-  return formatMinutes(seconds / 60);
+function dayLabel(dateStr: string): string {
+  const today = new Date();
+  const date = new Date(`${dateStr}T00:00:00`);
+  const isToday = date.toDateString() === today.toDateString();
+  const formatted = format(date, "d 'de' MMMM 'de' yyyy", { locale: ptBR });
+  return isToday ? `Hoje, ${formatted}` : formatted;
 }
 
-function formatMoney(value: number): string {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-}
-
-/** Variação % contra o período anterior; sem base de comparação não inventa número. */
-function trendOf(current: number, previous: number | null | undefined): number | null {
-  if (previous == null || previous <= 0) return null;
-  return Math.round(((current - previous) / previous) * 1000) / 10;
-}
-
-const NOMES_DOS_DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
-
-/** Aba Journey — estatísticas do contato + filtros + timeline completa por dia (S084/S096/J12). */
+/** Aba Journey — estatísticas do contato + filtros + KPIs + timeline agrupada por dia. */
 export function JourneyTab({ contactId }: JourneyTabProps) {
-  const [period, setPeriod] = useState<JourneyPeriod>(PERIODO_PADRAO);
-  const [type, setType] = useState<JourneyTypeFilterValue>('all');
-  const [userIds, setUserIds] = useState<string[]>([]);
+  const [period, setPeriod] = useState<'7' | '30' | '90' | '0'>('30');
+  const [type, setType] = useState<TimelineTypeFilter>('all');
+  const [limit, setLimit] = useState(200);
 
-  const navigation = useChatMessageNavigation();
-  const { user, profile } = useAuth();
+  const periodValue = Number(period) as 7 | 30 | 90 | 0;
+  const { data, isLoading } = useConversationHistoryTimeline(contactId, periodValue, type, limit);
 
-  const categoria: 'all' | JourneyCategory = type === 'all' ? 'all' : type;
-  const timeline = useJourneyTimeline(contactId, { period, category: categoria, users: userIds });
-
-  // Ponta aberta ("Qualquer data") não tem intervalo para medir: a série usa a janela do card.
-  // `agora` vem do `useState` (inicializador é função pura para o lint) e não muda a cada render.
-  const [agora] = useState(() => new Date());
-  const range = useMemo(() => {
-    const resolvido = resolveRange(period, agora);
-    return {
-      from: resolvido.from ?? new Date(agora.getTime() - ANY_PERIOD_SERIES_DAYS * 86_400_000),
-      to: resolvido.to ?? agora,
-    };
-  }, [period, agora]);
-
-  const perfilDoUsuario = useMemo<Record<string, StatsUserProfile> | undefined>(
-    () => (user?.id
-      ? { [user.id]: { name: profile?.name ?? user.email ?? 'Você', avatarUrl: profile?.avatar_url ?? null } }
-      : undefined),
-    [user, profile],
-  );
-
-  // Média de resposta do período anterior: a base da tendência do card.
-  const responseAnterior = useMemo(() => {
-    const prev = previousRange(range);
-    if (!prev) return null;
-    return computeJourneyStats(timeline.previousStatsInput, prev, null, agora).response.avgResponseMin;
-  }, [timeline.previousStatsInput, range, agora]);
-
-  const stats = useMemo(
-    () => computeJourneyStats(timeline.statsInput, range, null, agora, perfilDoUsuario),
-    [timeline.statsInput, range, agora, perfilDoUsuario],
-  );
-
-  // Quem agiu no recorte carregado — mesma chave do hook (`contact`, `system` ou id do atendente).
-  const usuarios = useMemo<JourneyFilterUser[]>(
-    () => Object.entries(timeline.actorCounts)
-      .filter(([, count]) => count > 0)
-      .map(([id, count]) => ({
-        id,
-        kind: id === 'contact' ? 'contact' as const : id === 'system' ? 'system' as const : 'user' as const,
-        name: id === 'contact' ? 'Cliente' : id === 'system' ? 'Sistema' : (perfilDoUsuario?.[id]?.name ?? 'Atendente'),
-        avatarUrl: perfilDoUsuario?.[id]?.avatarUrl ?? null,
-        count,
-      }))
-      .sort((a, b) => b.count - a.count),
-    [timeline.actorCounts, perfilDoUsuario],
-  );
-
-  // Mensagem abre na conversa (mesma ponte do "Ver na conversa" da aba Arquivos); os demais
-  // tipos de episódio ainda não têm destino, então avisam em vez de fingir que abriram.
-  const onOpen = useCallback(
-    (target: JourneyTarget) => {
-      if (target.type === 'message' && navigation?.openMessage) {
-        navigation.openMessage(target.id);
-        return;
-      }
-      toast.info('Este episódio ainda não abre na tela', {
-        description: 'Mensagens abrem na conversa; os demais tipos ficam visíveis na timeline.',
-      });
-    },
-    [navigation],
-  );
-
-  const carregando = timeline.isLoading;
-  const periodLabel = describePeriod(period);
-
+  const days = useMemo(() => data?.days ?? [], [data?.days]);
+  const metrics = data?.metrics;
+  const hasMore = data?.hasMore ?? false;
+  // K05: a frequência recente do chip sai da própria timeline carregada (nenhuma consulta nova).
+  const recentInteractions = useMemo(() => days.flatMap((day) => day.events.map((event) => event.at)), [days]);
   return (
     <div className="flex flex-col gap-4" data-testid="history-tab">
       <div className="flex items-center gap-3">
@@ -137,109 +104,105 @@ export function JourneyTab({ contactId }: JourneyTabProps) {
       </div>
 
       <SectionCard icon={BarChart3} title="Estatísticas do contato" subtitle="Independe do período abaixo" tone="blue">
-        <JourneyHealthChip
-          lastInteractionAt={stats.lastInteractionAt}
-          recentInteractions={timeline.days.flatMap((day) => day.events.map((event) => event.at))}
-        />
-        {carregando ? (
-          <div className="space-y-2" data-testid="journey-stats-hero-loading">
-            <Skeleton className="h-24 w-full" />
-            <Skeleton className="h-40 w-full" />
-          </div>
-        ) : (
-          <JourneyStatsHero
-            loading={false}
-            contact={{
-              messages: stats.totals.messages,
-              sent: stats.totals.messagesSent,
-              received: stats.totals.messagesReceived,
-              calls: stats.calls.total,
-              emails: stats.totals.emails,
-              since: stats.firstInteractionAt,
-              last: stats.lastInteractionAt,
-              lastLabel: stats.lastInteractionAt ? formatRelativeTime(stats.lastInteractionAt) : 'Sem contato',
-              avgResponseLabel: formatMinutes(stats.response.avgResponseMin),
-              episodes: stats.episodes.episodes,
-              csat: stats.csat,
-            }}
-            period={{
-              label: periodLabel,
-              total: stats.totals.all,
-              totalTrendPct: trendOf(stats.totals.all, stats.previous?.totals.all),
-              lastContactLabel: stats.lastInteractionAt ? formatRelativeTime(stats.lastInteractionAt) : '—',
-              avgResponseLabel: formatMinutes(stats.response.avgResponseMin),
-              avgResponseTrendPct: trendOf(stats.response.avgResponseMin ?? 0, responseAnterior),
-              resolutions: stats.episodes.resolutions,
-              calls: {
-                total: stats.calls.total,
-                answered: stats.calls.answered,
-                missed: stats.calls.missed,
-                talkLabel: formatSeconds(stats.calls.avgTalkSeconds),
-              },
-              emails: {
-                sent: stats.emails.sent,
-                received: stats.emails.received,
-                unanswered: stats.emails.unansweredInbound,
-              },
-              tasks: stats.tasks,
-              notes: stats.totals.notes,
-              files: stats.totals.files,
-              deals: { count: stats.deals.count, valueLabel: formatMoney(stats.deals.valueTotal) },
-            }}
-            series={stats.dailySeries}
-            distribution={(Object.keys(CATEGORY_META) as JourneyCategory[])
-              .filter((cat) => (timeline.counts[cat] ?? 0) > 0)
-              .map((cat) => ({
-                key: cat,
-                label: CATEGORY_META[cat].label,
-                count: timeline.counts[cat] ?? 0,
-                barClass: CATEGORY_META[cat].railClass,
-                dotClass: CATEGORY_META[cat].badgeClass,
-              }))}
-            ranking={stats.users.ranking.map((pessoa) => ({
-              id: pessoa.agentId,
-              name: pessoa.name ?? 'Atendente',
-              avatarUrl: pessoa.avatarUrl,
-              count: pessoa.count,
-              pct: pessoa.pct,
-            }))}
-            peak={stats.peakHour == null && stats.peakWeekday == null ? null : {
-              hourLabel: stats.peakHour == null ? '—' : `${String(stats.peakHour).padStart(2, '0')}h`,
-              weekdayLabel: stats.peakWeekday == null ? '—' : NOMES_DOS_DIAS[stats.peakWeekday],
-            }}
-          />
-        )}
+        {/* K05: faixa de saúde do relacionamento, no topo do bloco de estatísticas. */}
+        <JourneyHealthChip lastInteractionAt={metrics?.lastContactAt ?? null} recentInteractions={recentInteractions} />
+        <ContactStatsStrip contactId={contactId} />
       </SectionCard>
 
-      <JourneyFilters
-        period={period}
-        onPeriodChange={setPeriod}
-        type={type}
-        onTypeChange={setType}
-        userIds={userIds}
-        onUserIdsChange={setUserIds}
-        users={usuarios}
-        typeCounts={timeline.counts}
-        filteredCount={timeline.days.reduce((soma, dia) => soma + dia.events.length, 0)}
-        totalCount={stats.totals.all}
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground shrink-0">Período</span>
+          <Select value={period} onValueChange={(v) => setPeriod(v as typeof period)}>
+            <SelectTrigger className="h-9 w-[180px] bg-input border-border"><SelectValue /></SelectTrigger>
+            <SelectContent>{PERIOD_OPTIONS.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground shrink-0">Tipo de evento</span>
+          <Select value={type} onValueChange={(v) => setType(v as TimelineTypeFilter)}>
+            <SelectTrigger className="h-9 w-[200px] bg-input border-border"><SelectValue /></SelectTrigger>
+            <SelectContent>{TYPE_OPTIONS.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <p className="text-xs text-muted-foreground">No período selecionado</p>
+      <KpiStrip
+        cells={[
+          { icon: Activity, label: 'Total de interações', value: metrics?.total ?? '—', tone: 'blue', sublabel: 'Mensagens, ligações e ações' },
+          { icon: CalendarClock, label: 'Último contato', value: metrics?.lastContactAt ? formatRelativeTime(metrics.lastContactAt) : '—', tone: 'green' },
+          { icon: Clock, label: 'Tempo médio de resposta', value: formatAvgResponse(metrics?.avgResponseMin ?? null), tone: 'blue' },
+          { icon: CheckCircle2, label: 'Resoluções', value: metrics?.resolutions ?? '—', tone: 'green', sublabel: 'Conversas finalizadas' },
+        ]}
       />
 
-      {timeline.isError ? (
-        <p className="text-sm text-destructive py-6 text-center" data-testid="journey-timeline-error">
-          Não foi possível carregar a jornada. Tente novamente em instantes.
-        </p>
+      {isLoading ? (
+        <div className="space-y-2">{[1, 2, 3].map((i) => <div key={i} className="h-16 rounded-xl bg-muted/30 animate-pulse" />)}</div>
+      ) : days.length === 0 ? (
+        <p className="text-sm text-muted-foreground py-6 text-center">Nenhum evento neste período.</p>
       ) : (
-        <JourneyTimeline days={timeline.days} onOpen={onOpen} loading={carregando} />
-      )}
+        <div className="flex flex-col gap-4">
+          {days.map((day) => (
+            <div key={day.date} className="flex flex-col gap-2">
+              <span className="self-start h-7 px-3 rounded-full bg-muted/40 border border-border text-xs font-medium text-muted-foreground capitalize">
+                {dayLabel(day.date)}
+              </span>
+              <div className="relative pl-14">
+                <div className="absolute left-[27px] top-1 bottom-1 w-px bg-border" />
+                <div className="flex flex-col gap-3">
+                  {day.events.map((event) => {
+                    const meta = KIND_META[event.kind];
+                    const Icon = meta.icon;
+                    // R2-INB-035: tarefa concluída chega com pílula success; o ícone acompanha o tom
+                    // recebido em vez do tom de pendência fixo do kind (warning).
+                    const iconClassName = event.kind === 'task' && event.pill?.tone === 'success'
+                      ? 'bg-success/15 text-success'
+                      : meta.className;
+                    return (
+                      <div key={event.id} data-testid="timeline-event" className="relative flex items-start gap-3">
+                        <span className="absolute -left-14 top-1 w-11 text-right text-xs text-muted-foreground shrink-0">
+                          {format(new Date(event.at), 'HH:mm')}
+                        </span>
+                        <span className="absolute left-[-1px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-background" />
+                        <div className="flex-1 rounded-xl border border-border bg-card p-3 flex items-center gap-3">
+                          <span className={cn('w-8 h-8 rounded-lg flex items-center justify-center shrink-0', iconClassName)}>
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold truncate">{event.title}</p>
+                            {event.subtitle && <p className="text-xs text-muted-foreground truncate">{event.subtitle}</p>}
+                            {/* Nota escrita na transferência (`metadata.note`): a linha mostra a versão
+                                cortada em 120 e o `title` guarda o texto completo — sem nota, nada muda. */}
+                            {event.note && (
+                              <p className="text-xs text-muted-foreground truncate" title={event.noteFull ?? event.note}>
+                                Nota: {event.note}
+                              </p>
+                            )}
+                          </div>
+                          {event.pill && (
+                            <span className={cn('h-6 px-2.5 rounded-full border text-2xs font-semibold inline-flex items-center shrink-0', PILL_CLASS[event.pill.tone])}>
+                              {event.pill.label}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          ))}
 
-      {timeline.hasMore && (
-        <button
-          type="button"
-          onClick={timeline.loadMore}
-          className="self-center h-9 px-4 rounded-lg border border-border bg-card text-xs font-semibold text-muted-foreground hover:text-foreground"
-        >
-          Carregar mais
-        </button>
+          {hasMore && (
+            <button
+              type="button"
+              onClick={() => setLimit((l) => l + 200)}
+              className="self-center h-9 px-4 rounded-lg border border-border bg-card text-xs font-semibold text-muted-foreground hover:text-foreground"
+            >
+              Carregar mais
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

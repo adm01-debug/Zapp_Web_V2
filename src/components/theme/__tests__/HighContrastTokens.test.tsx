@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
-import { HighContrastProvider } from '@/components/theme/HighContrastProvider';
-import { useHighContrast } from '@/components/theme/highContrastContext';
+import { HighContrastProvider, useHighContrast } from '@/components/theme/HighContrastToggle';
 import { applyThemePreset } from '@/components/settings/theme/presets';
 
 /**

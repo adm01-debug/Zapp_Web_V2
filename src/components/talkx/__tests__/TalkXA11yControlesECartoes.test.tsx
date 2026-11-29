@@ -20,18 +20,6 @@ import { fireEvent, render, screen } from '@testing-library/react';
  * `closest('[role="button"]')` devolve o cartão.
  */
 
-// A biblioteca de templates passou a ler a permissao de download (exportar CSV/JSON
-// e importar). Sem AuthProvider no render, useAuth lanca; o mock mantem o foco
-// do teste no que ele mede.
-vi.mock('@/hooks/system/useDownloadPermission', () => ({
-  useDownloadPermission: () => ({ canDownload: true, isLoading: false }),
-}));
-// Mesma razao do mock acima: sem AuthProvider no render o `useUserRole`
-// (useAuth) lanca. O papel nao participa do que este teste mede.
-vi.mock('@/hooks/system/useUserRole', () => ({
-  useUserRole: () => ({ isAdmin: false, isSupervisor: false }),
-}));
-
 vi.mock('@/hooks/integrations/useTalkXSettings', () => ({
   useTalkXSettings: () => ({
     data: [
@@ -45,12 +33,6 @@ vi.mock('@/hooks/integrations/useTalkXSettings', () => ({
     refetch: vi.fn(),
   }),
   useTalkXSettingUpdate: () => ({ mutate: vi.fn(), isPending: false }),
-}));
-
-// O painel "Jobs de dados" (talkx_data_jobs) tem consulta própria: sem provider de
-// react-query neste render, o mock mantém o foco do teste nos controles da tela 17.
-vi.mock('@/hooks/integrations/useTalkXDataJobs', () => ({
-  useTalkXDataJobs: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
 }));
 
 vi.mock('@/hooks/integrations/useTalkXTemplates', () => ({

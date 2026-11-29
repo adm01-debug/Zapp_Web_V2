@@ -28,7 +28,7 @@ o baseline e divergência é regressão.
 
 | Campo | Estado canônico | Verificado por |
 |---|---|---|
-| Branch protection — required checks | **4**: `✅ CI Gate (required check)` · `🏗️ Build` · `🔎 TypeCheck` · `Replay local das migrations` | `settings-guard` ⚠ |
+| Branch protection — required checks | **3**: `✅ CI Gate (required check)` · `🏗️ Build` · `🔎 TypeCheck` | `settings-guard` ⚠ |
 | Branch protection — `strict` | **`true`** (política vigente; `false` foi **revogado**) | `settings-guard` ⚠ |
 | Branch protection — `enforce_admins` | `true` | `settings-guard` ⚠ |
 | Branch protection — histórico linear | `true` | `settings-guard` ⚠ |
@@ -57,43 +57,25 @@ Fatos do perímetro que já custaram retrabalho:
   `github_update_required_status_checks`).
 - **Fila de merge nativa é impossível aqui** — `adm01-debug` é conta `User`; `merge_queue` responde
   `422 Invalid rule`. O gatilho `merge_group` só resta em `db-guard.yml`, inerte (`ci.yml` e `codeql.yml`
-  já não o declaram). O substituto era o `auto-update-pr-branch.yml` (fila serial via `fila-merge.mjs`):
-  desativado à mão pelo dono em 11/11/2026 depois de 8.312 runs e removido em 14/11/2026. PR `BEHIND` é
-  atualizada pelo próprio agente (`github_update_pr_branch`) antes do merge.
+  já não o declaram). O substituto é o `auto-update-pr-branch.yml` (fila serial: atualiza uma PR com
+  auto-merge por vez, via `scripts/ci/fila-merge.mjs`).
 - **NÃO desligue `can_approve_pull_request_reviews`.** O toggle é "Allow GitHub Actions to create
   **and** approve pull requests": desligado, o `types-sync` não consegue abrir PR.
 - **`TYPES_SYNC_PR_TOKEN` não é necessário — não crie.** O PR do `types-sync` nasce com `GITHUB_TOKEN`
   e o próprio workflow aprova os runs em `action_required`.
-- **App "Supabase for GitHub": LIGADO** — esta linha dizia "desligado" e estava errada. Medido em
-  19/11/2026: o check `Supabase Preview` aparece e falha em **toda** PR recente (#3262, #3265, #3271,
-  #3272, #3274, #3275, #3276), inclusive nas que não tocam `supabase/` — a #3274 só mexeu em `docs/` e
-  `src/`. Ele cria preview branch no projeto **`vppjpunmtxoitwdbpnvn`**, que não é o banco oficial
-  (isso, ao menos, segue a recomendação antiga de usar projeto separado).
-  A falha é sempre a mesma: `ERROR: Job 8 does not exist or you don't own it (SQLSTATE XX000)`. O
-  preview nasce vazio e reaplica a história inteira; a `20260902000200_fix_cron_avatars_refresh_key.sql:6`
-  chama `cron.alter_job(job_id := 8, ...)` com o jobid **literal**, e o job 8 foi criado à mão no painel,
-  nunca por migration (`scripts/db-audit/replay-known-failures.json:11` já registra essa mesma migration
-  como falha conhecida de replay, pelo mesmo motivo). Não há patch no repositório que resolva: a
-  migration está no ledger e é história imutável (regra 7 de `banco.md`, e o guard "Rejeitar edicao de
-  migration ja existente" reprova `modified`), e migration nova não ajuda porque o replay morre antes
-  de chegar nela.
-  **Não é required check, não bloqueia merge e não toca o banco oficial** — mas pinta toda PR de
-  vermelho, o que treina agente e dono a ignorar CI vermelha. Desligar é `PENDENCIAS.md` item 4 e só o
-  dono faz: em github.com/settings/installations, remover este repositório da instalação do Supabase,
-  ou desligar o GitHub integration no painel do projeto. A sessão do agente é limitada ao repositório
-  (`user/installations` responde 403), então não há como fazer daqui.
+- **App "Supabase for GitHub": desligado** (branching automático e deploy). Ele apontava para o banco
+  oficial e gerava custo por PR. Se um dia reativar preview, use um projeto Supabase separado.
 - `secret_scanning_non_provider_patterns` não liga (exige plano pago): vazamento de `DESTINO_URL` não
   dispara alerta neste repo público.
 
 ## Workflows
 
 A fonte canônica do inventário é o **gerado** `docs/ci/README.md` (`scripts/ci/render-workflow-docs.mjs
---check` roda no CI; não editar à mão). Hoje são **26** arquivos em `.github/workflows/`:
-`automation-local`, `auto-update-pr-branch`, `branch-hygiene-audit`, `check-talkx-pr-body`, `ci`, `codeql`, `crm-sync-worker`, `db-guard`,
-`db-live-guard`, `db-migrate`, `contexto`, `deploy-functions`, `e2e-baselines`, `e2e-logado`,
-`e2e-logado-isolado`, `e2e-talkx`, `front-release-targets`, `inventario-estado-semanal`, `notifica-falha-main`,
-`scorecard`, `settings-guard`, `talkx-status-regen`, `targeted-ledger-evidence`, `types-sync`,
-`vercel-env-cleanup` —
+--check` roda no CI; não editar à mão). Hoje são **22** arquivos em `.github/workflows/`:
+`auto-update-pr-branch`, `branch-hygiene-audit`, `check-talkx-pr-body`, `ci`, `codeql`, `crm-sync-worker`, `db-guard`,
+`db-live-guard`, `db-migrate`, `contexto`, `deploy-functions`, `e2e-logado`, `e2e-logado-isolado`,
+`e2e-talkx`, `front-release-targets`, `inventario-estado-semanal`, `notifica-falha-main`,
+`settings-guard`, `talkx-status-regen`, `targeted-ledger-evidence`, `types-sync`, `vercel-env-cleanup` —
 mais os dinâmicos do GitHub (Dependabot, Dependency Graph, Copilot).
 
 - **Lint dos próprios workflows mora no `ci.yml`** (job `workflow-lint`, no gate): actionlint 1.7.7 +
@@ -102,7 +84,8 @@ mais os dinâmicos do GitHub (Dependabot, Dependency Graph, Copilot).
   legítimo leva `# zizmor: ignore[dangerous-triggers]` na linha do gatilho.
 - **Agendamentos (UTC):** types-sync `49 5 * * 1` · db-live-guard `13 6 * * 1` · settings-guard
   `15 7 * * *` · talkx-status-regen `45 7 * * 1` · branch-hygiene `56 7 * * 1` · codeql `30 9 * * *` ·
-  inventario-estado-semanal `23 10 * * 1` · front-release-targets `17 * * * *`.
+  inventario-estado-semanal `23 10 * * 1` · auto-update-pr-branch `7,37 * * * *` ·
+  front-release-targets `17 * * * *`.
 - **`db-live-guard` não roda em PR, por design** (não expõe `DESTINO_URL` a código de PR): roda no
   push da `main`, agendado e por dispatch, e abre/comenta uma issue única com label `db-live-guard`.
   Por isso o "Contrato DB vivo" nunca é required check. O retry de conexão mora **só** no transporte

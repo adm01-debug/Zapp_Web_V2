@@ -53,11 +53,6 @@ vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
 
-// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
-vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
-  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
-}));
-
 import { TalkXWizardReview } from '../TalkXWizardDelivery';
 import type { WizardState } from '../TalkXCampaignWizard';
 

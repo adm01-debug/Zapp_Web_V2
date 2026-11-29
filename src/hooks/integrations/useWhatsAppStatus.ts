@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
-import { withoutTestFixtureConnections } from '@/lib/whatsapp/sendConnection';
 
 export interface WhatsAppStatusMessage {
   id: string;
@@ -188,16 +187,14 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
     let connectionId = contact?.whatsapp_connection_id;
 
     if (!connectionId) {
-      // P0-1: contato sem conexão própria cai numa conexão viva — nunca na de
-      // teste do E2E. Lista curta (poucas conexões) filtrada aqui.
-      const { data: connections } = await supabase
+      const { data: connection } = await supabase
         .from('whatsapp_connections')
-        .select('id, instance_id, name')
+        .select('id')
         .eq('status', 'connected')
-        .order('updated_at', { ascending: false })
-        .limit(10);
+        .limit(1)
+        .maybeSingle();
 
-      connectionId = withoutTestFixtureConnections(connections)[0]?.id;
+      connectionId = connection?.id;
     }
 
     if (!connectionId) {
@@ -239,10 +236,6 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
         return;
       }
 
-      // Só a leitura dos status. Antes ia junto um `send-chat-presence`
-      // 'paused' para o CONTATO a cada abertura da aba — o cliente recebia um
-      // sinal de presença sem o atendente estar digitando. Presença só sai do
-      // compositor, quando o atendente digita de fato.
       const consultarStatus = !statusIndisponivelPorInstancia.has(resolvedInstance);
       const [statusResult] = await Promise.allSettled([
         consultarStatus
@@ -251,6 +244,10 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
               body: { instanceName: resolvedInstance, page: 1, offset: 200 },
             })
           : Promise.resolve({ data: [], error: null }),
+        supabase.functions.invoke('evolution-api/send-chat-presence', {
+          method: 'POST',
+          body: { instanceName: resolvedInstance, number: phone, presence: 'paused', delay: 0 },
+        }),
       ]);
 
       if (!mountedRef.current) return;

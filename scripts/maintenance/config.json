@@ -28,8 +28,7 @@
   "fix": {
     "roots": ["src"],
     "eslintRules": [],
-    "prettier": true,
-    "exclude": ["src/integrations/supabase/types.ts"]
+    "prettier": true
   },
   "timeoutMs": 300000,
   "maxFiles": 20,

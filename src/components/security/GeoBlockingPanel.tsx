@@ -175,7 +175,7 @@ export function GeoBlockingPanel() {
                 <div className="space-y-4 py-4">
                   <div className="space-y-2"><Label>País</Label>
                     <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                      <SelectTrigger aria-label="País"><SelectValue placeholder="Selecione um país" /></SelectTrigger>
+                      <SelectTrigger><SelectValue placeholder="Selecione um país" /></SelectTrigger>
                       <SelectContent className="max-h-[300px]">{availableCountries.map(c => <SelectItem key={c.code} value={c.code}>{c.name} ({c.code})</SelectItem>)}</SelectContent>
                     </Select>
                   </div>

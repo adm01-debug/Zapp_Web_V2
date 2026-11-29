@@ -20,7 +20,7 @@ export {
 } from './talkxWizardRoute';
 export { parseTalkXWizardRoute };
 
-export const TALKX_TABS = ['overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics'] as const;
+export const TALKX_TABS = ['overview', 'segments', 'templates', 'suppression', 'analytics'] as const;
 export type TalkXTab = (typeof TALKX_TABS)[number];
 
 // `tab=campaigns` é alias de `overview`: a listagem de campanhas mora na Visão geral
@@ -86,13 +86,6 @@ export function parseTalkXRoute(search: string): ParsedTalkXRoute {
     if (resolved) tab = resolved;
     else needsNormalization = true; // duplicado ou desconhecido: não escolhe aba por conta própria
   }
-
-  // X145 — `?screen=monitor` é o endereço antigo do Monitor (tela cheia, sem abas).
-  // O link gravado continua abrindo o Monitor, agora pela aba; sem isso o endereço
-  // cairia na Visão geral. Só vale quando a URL não traz `tab` (com `tab=` explícito
-  // a aba digitada manda).
-  const screenRoute = parseTalkXScreenRoute(search);
-  if (rawTab === undefined && screenRoute.route?.screen === 'monitor') tab = 'monitor';
 
   let sub: string | undefined;
   if (rawSub !== undefined) {

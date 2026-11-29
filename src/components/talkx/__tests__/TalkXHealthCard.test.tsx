@@ -302,24 +302,6 @@ vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
   }),
 }));
 
-// X144: a saúde que a tela mostra vem do painel do servidor (`health.last_activity_at`).
-vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
-  useTalkXMonitorPanel: () => ({
-    panel: h.rateError
-      ? null
-      : {
-          health: h.healthRecipients
-            ? { last_activity_at: h.healthRecipients[0].sent_at, rate_per_minute: null }
-            : null,
-        },
-    isLoading: false,
-    isFetching: false,
-    isError: h.rateError !== null,
-    error: h.rateError,
-    refetch: vi.fn(),
-  }),
-}));
-
 import { TalkXLiveMonitor } from '../TalkXLiveMonitor';
 
 describe('TalkXLiveMonitor — o card de saúde usa o que a tela carrega (X148)', () => {

@@ -23,17 +23,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         select: () => ({
           eq: (_: string, val: string) => {
             if (val === 'connected') {
-              // Fallback (P0-1): lista ordenada de conexões vivas, filtrada no hook
-              // para nunca cair na conexão de teste do E2E. O mock de linha única
-              // vira lista de 0/1 item.
-              return {
-                order: () => ({
-                  limit: async () => {
-                    const r = await mockMaybeSingle();
-                    return { data: r?.data ? [r.data] : [], error: r?.error ?? null };
-                  },
-                }),
-              };
+              return { limit: () => ({ maybeSingle: () => mockMaybeSingle() }) };
             }
             return { maybeSingle: () => mockMaybeSingle() };
           },
@@ -94,25 +84,21 @@ describe('useWhatsAppStatus', () => {
   });
 
   // ========== WITH CONNECTION ==========
-  it('busca os status quando há conexão e NÃO manda presença ao contato', async () => {
+  it('fetches status and presence when connection exists', async () => {
     mockMaybeSingle
       .mockResolvedValueOnce({ data: { whatsapp_connection_id: 'conn1' } }) // contact
       .mockResolvedValueOnce({ data: { instance_id: 'inst1' } }); // connection details
 
     mockInvoke
-      .mockResolvedValueOnce({ data: [{ key: { id: 's1' }, message: { conversation: 'Hey' } }] });
+      .mockResolvedValueOnce({ data: [{ key: { id: 's1' }, message: { conversation: 'Hey' } }] })
+      .mockResolvedValueOnce({ data: {} });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
-    // Abrir a aba Status não pode sinalizar presença ('paused') ao cliente:
-    // presença só sai do compositor, quando o atendente digita.
-    expect(mockInvoke).toHaveBeenCalledTimes(1);
-    expect(mockInvoke.mock.calls.map((c) => c[0])).toEqual(['evolution-api/find-status-messages']);
-    expect(mockInvoke.mock.calls.some((c) => String(c[0]).includes('presence'))).toBe(false);
-    expect(result.current.presence.loading).toBe(false);
+    expect(mockInvoke).toHaveBeenCalledTimes(2);
   });
 
   // ========== FALLBACK CONNECTION ==========
@@ -123,7 +109,8 @@ describe('useWhatsAppStatus', () => {
       .mockResolvedValueOnce({ data: { instance_id: 'inst-fallback' } }); // connection details
 
     mockInvoke
-      .mockResolvedValueOnce({ data: [] });
+      .mockResolvedValueOnce({ data: [] })
+      .mockResolvedValueOnce({ data: {} });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511888888888'));
 
@@ -168,7 +155,8 @@ describe('useWhatsAppStatus', () => {
       .mockResolvedValueOnce({ data: { instance_id: 'inst1' } });
 
     mockInvoke
-      .mockResolvedValueOnce({ data: { error: 'not found' } });
+      .mockResolvedValueOnce({ data: { error: 'not found' } })
+      .mockResolvedValueOnce({ data: {} });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
 
@@ -191,7 +179,8 @@ describe('useWhatsAppStatus', () => {
     ];
 
     mockInvoke
-      .mockResolvedValueOnce({ data: statuses });
+      .mockResolvedValueOnce({ data: statuses })
+      .mockResolvedValueOnce({ data: {} });
 
     const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
 
@@ -203,12 +192,12 @@ describe('useWhatsAppStatus', () => {
   });
 
   // ========== PROMISE.ALLSETTLED ==========
-  it('falha na leitura dos status não vira erro da aba', async () => {
+  it('handles one API call failing while other succeeds', async () => {
     mockMaybeSingle
       .mockResolvedValueOnce({ data: { whatsapp_connection_id: 'conn1' } })
       .mockResolvedValueOnce({ data: { instance_id: 'inst1' } });
 
-    // Leitura dos status falha (a aba não manda mais presença ao contato)
+    // Status fails, presence succeeds
     mockInvoke.mockImplementation((path: string) => {
       if (path.includes('find-status')) return Promise.reject(new Error('Status API down'));
       return Promise.resolve({ data: {} });
@@ -221,22 +210,6 @@ describe('useWhatsAppStatus', () => {
     });
     // Should not set error since allSettled handles individual failures
     expect(result.current.statusMessages).toEqual([]);
-  });
-
-  // ========== P0-1: conexão de teste do E2E nunca é fallback ==========
-  it('ignora a conexão de teste do E2E no fallback (sem conexão real → erro)', async () => {
-    mockMaybeSingle
-      .mockResolvedValueOnce({ data: null })
-      .mockResolvedValueOnce({ data: null })
-      .mockResolvedValueOnce({ data: { id: 'e2e', instance_id: 'E2E_FIXTURE', name: '[E2E] Conexão WhatsApp Teste' } });
-
-    const { result } = renderHook(() => useWhatsAppStatus('+5511999999999'));
-
-    await waitFor(() => {
-      expect(result.current.loading).toBe(false);
-    });
-    expect(result.current.error).toBe('Sem conexão WhatsApp disponível');
-    expect(mockInvoke).not.toHaveBeenCalled();
   });
 
   // ========== STATUS OPCIONAL: 404/403/notSupported (console de produção 12/11) ==========

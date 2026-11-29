@@ -65,8 +65,6 @@ interface Props {
   toggleContact: (id: string) => void;
   selectAll: () => void;
   clearFilters: () => void;
-  isLoading?: boolean;
-  hasError?: boolean;
 }
 
 export const TalkXContactSelector: React.FC<Props> = ({
@@ -74,7 +72,6 @@ export const TalkXContactSelector: React.FC<Props> = ({
   contactSearch, setContactSearch, companyFilter, setCompanyFilter,
   companies,
   toggleContact, selectAll, clearFilters,
-  isLoading = false, hasError = false,
 }) => {
   const crmIntegrationEnabled = useCRMIntegrationEnabled();
   const crmContacts = React.useMemo(
@@ -143,7 +140,7 @@ export const TalkXContactSelector: React.FC<Props> = ({
             <div className="flex gap-1.5 flex-wrap">
               {companies.length > 0 && (
                 <Select value={companyFilter} onValueChange={setCompanyFilter}>
-                  <SelectTrigger aria-label="Filtrar por empresa" className="h-7 text-2xs w-auto min-w-[100px] max-w-[160px]">
+                  <SelectTrigger className="h-7 text-2xs w-auto min-w-[100px] max-w-[160px]">
                     <Building2 className="w-3 h-3 mr-1 shrink-0" /><SelectValue placeholder="Empresa" />
                   </SelectTrigger>
                   <SelectContent>
@@ -163,9 +160,7 @@ export const TalkXContactSelector: React.FC<Props> = ({
       </CardHeader>
       <CardContent ref={scrollRef} className="flex-1 overflow-auto min-h-0">
         {filteredContacts.length === 0 ? (
-          <p role={isLoading ? 'status' : undefined} className="text-sm text-muted-foreground text-center py-8">
-            {isLoading ? 'Carregando contatos…' : hasError ? 'Não foi possível carregar contatos. Tente novamente.' : contactSearch ? 'Nenhum contato encontrado' : 'Nenhum contato disponível'}
-          </p>
+          <p className="text-sm text-muted-foreground text-center py-8">{contactSearch ? 'Nenhum contato encontrado' : 'Nenhum contato disponível'}</p>
         ) : (
           <div style={{ height: `${virtualizer.getTotalSize()}px`, width: '100%', position: 'relative' }}>
             {virtualizer.getVirtualItems().map((virtualRow) => {

@@ -2,19 +2,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { Logger, checkRateLimit, getClientIP, getCorsHeaders, handleCors, internalErrorResponse } from "../_shared/validation.ts";
 import { proxyToEvolution, resolvePrivateBucketUrl } from "../_shared/evolution-api-proxy.ts";
-import { resetInstanceTokenCache, resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
-import {
-  goErrorText,
-  goUnreachableMessage,
-  instanceTokenInvalidMessage,
-  instanceTokenMissingMessage,
-  lookupGoInstanceToken,
-  readJsonSafe,
-  safeFetch,
-} from "../_shared/evolution-go-token-sync.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { goHistoryNotSupported } from "../_shared/evolution-sync-actions.ts";
-import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
-import { writeConnectionAuditLog } from "../_shared/connection-audit.ts";
 
 /**
  * Ação da Evolution v2 sem equivalente na Evolution GO: responde 200 com
@@ -27,39 +16,13 @@ function goActionNotSupported(actionName: string, corsHeaders: Record<string, st
     message: `${actionName} não é suportado na Evolution GO.`,
   }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 }
-
-/**
- * B2 (12/10/2026): a instância pode não existir mais no provedor (apagada lá
- * antes, ou linha local órfã de uma criação incompleta). O proxy traduz o 404 do
- * provedor para `{ error: true, status: 404, message }` e os forks variam na
- * mensagem. Reconhecer esses sinais permite RECONCILIAR (apagar a linha local e
- * devolver `INSTANCE_GONE`, que o front já trata) em vez de devolver um erro
- * genérico que deixa a conexão fantasma presa na lista.
- */
-export function isInstanceGonePayload(payload: { error?: unknown; status?: unknown; message?: unknown }): boolean {
-  if (!payload || payload.error !== true) return false;
-  if (Number(payload.status) === 404) return true;
-  const message = String(payload.message ?? '').toLowerCase();
-  return message.includes('not found')
-    || message.includes('não encontr')
-    || message.includes('nao encontr')
-    || message.includes('does not exist')
-    || message.includes('não existe')
-    || message.includes('nao existe');
-}
-import { classifyEvolutionAction, decideControlAuthz, decideMessageAuthorAuthz, decideSendAuthz, extractTargetMessageExternalId, sanitizeStatusPayload, type EvolutionAuthzDecision, type MessageAuthorRow } from "../_shared/evolution-control-authz.ts";
-import { AUTO_PAUSE_MINUTES, AUTO_PAUSE_REASON, PAUSE_BLOCKED_ACTIONS } from "../_shared/instance-pause-actions.ts";
-import { isInstancePaused } from "../_shared/instance_pause.ts";
+import { classifyEvolutionAction, decideControlAuthz, decideSendAuthz, sanitizeStatusPayload, type EvolutionAuthzDecision } from "../_shared/evolution-control-authz.ts";
 // E45 (SL-050): o corpo passa por schema (ação conhecida + instância alvo).
 import { EvolutionApiRequestSchema, GROUP_JID_PATTERN, INSTANCE_NAME_PATTERN, WHATSAPP_NUMBER_OR_JID_PATTERN, evolutionApiRequiresInstance, parseBody, resolveEvolutionInstanceName, validationErrorResponse } from "../_shared/schemas.ts";
 // R2-API-015: rotas de ciclo de sessão (connect/status/disconnect) por flavor.
 import {
-  formatPairingCode,
-  pairingCodeFromResponse,
-  pairingValidity,
   qrFromV2Connect,
   resolveEvolutionFlavor,
-  resolvePairingRoute,
   resolveSessionApiKey,
   resolveSessionRoute,
   sessionStateFromV2,
@@ -84,7 +47,6 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
   const corsHeaders = getCorsHeaders(req);
 
   const ip = getClientIP(req);
-  const userAgent = req.headers.get('user-agent');
   const rl = checkRateLimit(`evolution:${ip}`, 120, 60_000);
   if (!rl.allowed) {
     return new Response(JSON.stringify({ error: 'Rate limit exceeded' }), {
@@ -228,43 +190,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       }
       return { allowed: true };
     };
-    // P1-GO-5 (decisão do dono, 2026-11-13): editar/apagar mensagem — admin/
-    // supervisor sempre; atendente só a PRÓPRIA mensagem, provada no banco (service
-    // role) pelo id do provedor: sender 'agent', agent_id = perfil do chamador e
-    // conexão da mensagem = instância desta chamada.
-    const resolveMessageAuthorAccess = async (): Promise<EvolutionAuthzDecision> => {
-      const isAdmin = await isCallerAdminOrSupervisor();
-      if (isAdmin) return { allowed: true };
-      const externalId = extractTargetMessageExternalId(body as Record<string, unknown>);
-      let callerProfileId: string | null = null;
-      let message: MessageAuthorRow | null = null;
-      if (externalId) {
-        const { data: profile } = await supabase
-          .from('profiles').select('id').eq('user_id', callerUserId).maybeSingle();
-        callerProfileId = (profile as { id?: string } | null)?.id ?? null;
-        const { data: row, error: rowErr } = await supabase
-          .from('messages').select('sender, agent_id, whatsapp_connection_id')
-          .eq('external_id', externalId).maybeSingle();
-        const msg = rowErr ? null : row as { sender?: string | null; agent_id?: string | null; whatsapp_connection_id?: string | null } | null;
-        if (msg) {
-          let connectionInstance: string | null = null;
-          if (msg.whatsapp_connection_id) {
-            const { data: conn } = await supabase
-              .from('whatsapp_connections').select('instance_id').eq('id', msg.whatsapp_connection_id).maybeSingle();
-            connectionInstance = (conn as { instance_id?: string | null } | null)?.instance_id ?? null;
-          }
-          message = { sender: msg.sender ?? null, agent_id: msg.agent_id ?? null, connection_instance: connectionInstance };
-        }
-      }
-      return decideMessageAuthorAuthz({ isAdminOrSupervisor: false, callerProfileId, instance: instance ?? '', message });
-    };
     const actionKind = classifyEvolutionAction(action);
-    if (actionKind === 'message') {
-      const decision = await resolveMessageAuthorAccess();
-      if (!decision.allowed) {
-        return new Response(JSON.stringify({ error: true, message: decision.message }), { status: decision.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      }
-    }
     if (actionKind === 'control') {
       const decision = decideControlAuthz(await isCallerAdminOrSupervisor());
       if (!decision.allowed) {
@@ -278,42 +204,15 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       }
     }
 
-    // C121/IP1: instância em pausa (manual ou automática) não envia — mesmo helper
-    // (fail-open) que message-delivery, multiplix-send, talkx-scheduler e talkx-send
-    // usam. `supabase` aqui é o cliente de serviço (is_instance_paused aceita service_role).
-    if (PAUSE_BLOCKED_ACTIONS.has(action) && instance) {
-      const paused = await isInstancePaused(supabase, instance, (code) =>
-        new Logger('evolution-api').warn('is_instance_paused falhou; envio liberado', { instance, code }));
-      if (paused) {
-        return new Response(JSON.stringify({ error: true, paused: true, message: 'Instância pausada: envios suspensos até o fim da pausa ou retomada manual.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      }
-    }
-
     // E22: chave do circuit breaker por instância — '__admin' para list-instances.
     // E16/TRA-002 (#18): toda ação de instância envia o token DELA (Vault via
     // get_instance_token, cacheado por isolate) — nunca a credencial da padrão
     // nem a key global. Sem token resolvido, o proxy falha fechado (exceto a
     // instância padrão, que ainda pode cair no fallback de transição
     // EVOLUTION_INSTANCE_TOKEN, dentro do proxy).
-    const proxy = async (path: string, method = 'POST', body?: unknown) => {
-      const res = await proxyToEvolution(evolutionApiUrl, evolutionApiKey, corsHeaders, path, method, body, undefined, instance || '__admin',
+    const proxy = async (path: string, method = 'POST', body?: unknown) =>
+      proxyToEvolution(evolutionApiUrl, evolutionApiKey, corsHeaders, path, method, body, undefined, instance || '__admin',
         instance ? (await resolveInstanceToken(supabase, instance)) ?? undefined : undefined);
-      // C121/IP1: 429 do provedor num envio = limite de envio; pausa a instância sozinha
-      // (30 min) para não insistir. Falha ao registrar a pausa não altera a resposta.
-      // O proxy devolve HTTP 200 e carrega o status do provedor no corpo ({ error, status }).
-      let providerRateLimited = false;
-      if (PAUSE_BLOCKED_ACTIONS.has(action) && instance) {
-        try {
-          const payload = await res.clone().json();
-          providerRateLimited = payload?.error === true && payload?.status === 429;
-        } catch { /* corpo não-JSON: não é limite de envio */ }
-      }
-      if (providerRateLimited) {
-        const { error: autoPauseError } = await supabase.rpc('auto_pause_instance', { p_instance: instance, p_minutes: AUTO_PAUSE_MINUTES, p_reason: AUTO_PAUSE_REASON });
-        if (autoPauseError) new Logger('evolution-api').warn('auto_pause_instance falhou', { instance, code: autoPauseError.code });
-      }
-      return res;
-    };
 
     // ─── 0. Janela de manutenção (proteção contra bloqueio da Meta) ───
     // Enquanto whatsapp_maintenance_until estiver no futuro, ações que fazem a
@@ -321,9 +220,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
     // bloqueadas — reconectar em loop durante um bloqueio tende a estendê-lo.
     // create-instance entra na mesma trava (nasceria conectando outro número
     // durante a mesma janela de risco).
-    // sync-instance-token entra junto: é o passo de reparo do mesmo fluxo de
-    // reconexão (e o connect o executa por dentro no auto-reparo).
-    const MAINTENANCE_GATED_ACTIONS = new Set(['connect', 'restart-instance', 'disconnect', 'create-instance', 'create-connection', 'sync-instance-token', 'pairing-code']);
+    const MAINTENANCE_GATED_ACTIONS = new Set(['connect', 'restart-instance', 'disconnect', 'create-instance', 'create-connection']);
     if (MAINTENANCE_GATED_ACTIONS.has(action)) {
       const { data: maint } = await supabase.from('global_settings').select('value').eq('key', 'whatsapp_maintenance_until').maybeSingle();
       const until = maint?.value ? new Date(maint.value) : null;
@@ -377,18 +274,6 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         return new Response(JSON.stringify({ error: true, message: 'Apenas administradores podem executar esta ação.' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
       return null;
-    };
-
-    // Regra do dono (docs/contexto/regras/manual/regras.md:17 e :58): SÓ o admin
-    // gerencia conexões e credenciais do WhatsApp — supervisor não. Usada pela
-    // sincronização de credencial (ação e auto-reparo do connect).
-    const isCallerAdmin = async (): Promise<boolean> => {
-      const { data } = await callerClient.rpc('has_role', { _user_id: callerUserId, _role: 'admin' });
-      return data === true;
-    };
-    const requireAdminOnly = async (): Promise<Response | null> => {
-      if (await isCallerAdmin()) return null;
-      return new Response(JSON.stringify({ error: true, message: 'Apenas administradores podem sincronizar a credencial da conexão.' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     };
 
     // Definido aqui (escopo de módulo) para que connect/status/disconnect/delete-instance
@@ -447,52 +332,6 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         return new Response(JSON.stringify({ error: true, message: 'Falha ao gravar o token no Vault.' }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
       return new Response(JSON.stringify({ ok: true, instance: principalName }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-    }
-
-    // ─── 13/11: "o sistema deve buscar a chave sozinho" ───
-    // Busca na GO (GET /instance/all, chave GLOBAL) o token atual da instância,
-    // grava no Vault (set_instance_token) e zera o cache do resolvedor. O token
-    // nunca vai para a resposta nem para log. Usado pela ação admin
-    // sync-instance-token e pelo auto-reparo do connect (401 da GO).
-    type TokenSyncResult =
-      | { ok: true; token: string; changed: boolean }
-      | { ok: false; code: string; status: number; message: string };
-    const syncInstanceTokenFromGo = async (): Promise<TokenSyncResult> => {
-      const { data: conn, error: connErr } = await supabase
-        .from('whatsapp_connections').select('id').eq('instance_id', instance).maybeSingle();
-      if (connErr || !conn?.id) {
-        return { ok: false, code: 'connection_not_found', status: 404, message: `Conexão '${instance}' não encontrada no sistema.` };
-      }
-      const lookup = await lookupGoInstanceToken(evolutionApiUrl, evolutionApiKey, instance);
-      if (!lookup.ok) {
-        new Logger('evolution-api').warn('sync-instance-token: GO não devolveu a credencial', { instance, code: lookup.code, httpStatus: lookup.status });
-        return { ok: false, code: lookup.code, status: lookup.status ?? 502, message: lookup.message };
-      }
-      const current = await resolveInstanceToken(supabase, instance);
-      const { error: setError } = await supabase.rpc('set_instance_token', { p_connection_id: conn.id, p_token: lookup.token });
-      if (setError) {
-        new Logger('evolution-api').error('sync-instance-token: falha ao gravar no Vault', { instance, error: setError.message });
-        return { ok: false, code: 'vault_write_failed', status: 500, message: 'A credencial foi encontrada no servidor WhatsApp, mas não foi possível guardá-la no cofre (Vault). Tente novamente.' };
-      }
-      resetInstanceTokenCache(instance);
-      return { ok: true, token: lookup.token, changed: current === null || !timingSafeStringEqual(current, lookup.token) };
-    };
-
-    if (action === 'sync-instance-token') {
-      const adminError = await requireAdminOnly();
-      if (adminError) return adminError;
-      if (!isGoFlavor) return goActionNotSupported('sync-instance-token', corsHeaders);
-      const result = await syncInstanceTokenFromGo();
-      if (!result.ok) {
-        return new Response(JSON.stringify({ error: true, code: result.code, status: result.status, message: result.message }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      }
-      new Logger('evolution-api').info('sync-instance-token: credencial sincronizada', { instance, changed: result.changed });
-      return new Response(JSON.stringify({
-        ok: true, instance, changed: result.changed,
-        message: result.changed
-          ? 'Credencial sincronizada com o servidor WhatsApp. Gere o QR Code novamente.'
-          : 'A credencial já estava em dia com o servidor WhatsApp.',
-      }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
     // ─── 1. Instance Management ───
@@ -696,18 +535,6 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         });
       }
 
-      // Trilha: quem criou a conexão, qual instância e em qual flavor — sem
-      // número, token ou QR. Falha de auditoria não bloqueia a criação (já
-      // ocorreu no banco e no provedor) — o helper só loga.
-      await writeConnectionAuditLog(supabase, {
-        userId: callerUserId,
-        action: 'connection_created',
-        entityId: row.id,
-        details: { instance_id: instance, name: connName, flavor: isGoFlavor ? 'go' : 'v2' },
-        ipAddress: ip,
-        userAgent,
-      });
-
       return new Response(JSON.stringify({ connection: row, evolution: stripInstanceToken(createData) }), {
         status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -715,77 +542,21 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
 
     if (action === 'list-instances') return await sanitizeInstanceResponse(await proxy(`/instance/fetchInstances${body.instanceName ? `?instanceName=${body.instanceName}` : ''}`, 'GET'));
 
-    if (action === 'pairing-code') {
-      const number = typeof body.number === 'string' && /^[+()\d\s-]+$/.test(body.number) ? body.number.replace(/\D/g, '') : '';
-      const reply = (value: unknown) => new Response(JSON.stringify(value), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      if (!/^[1-9]\d{7,14}$/.test(number)) return reply({ error: true, status: 422, message: 'Informe um número válido com DDI para parear.' });
-      const flavor = resolveEvolutionFlavor(Deno.env.get('EVOLUTION_API_FLAVOR'));
-      const route = resolvePairingRoute(flavor, instance, number, `${supabaseUrl}/functions/v1/evolution-webhook`);
-      const key = route.auth === 'instance' ? await resolveInstanceToken(supabase, instance) : evolutionApiKey;
-      if (!key) return reply({ error: true, status: 503, message: 'Credencial própria da instância não encontrada.' });
-      const requestProvider = async (path: string, method: string, payload?: unknown) => {
-        const response = await fetch(`${evolutionApiUrl}${path}`, {
-          method, headers: { apikey: key, 'Content-Type': 'application/json' },
-          ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
-          signal: AbortSignal.timeout(8000),
-        });
-        if (!response.ok) throw new Error('O provedor recusou o pareamento.');
-        return await response.json();
-      };
-      try {
-        let data = await requestProvider(route.path, route.method, route.body);
-        let code = pairingCodeFromResponse(flavor, data);
-        for (let attempt = 0; flavor === 'go' && !code && attempt < 3; attempt++) {
-          if (attempt > 0) await new Promise(resolve => setTimeout(resolve, 250));
-          data = await requestProvider('/instance/qr', 'GET');
-          code = pairingCodeFromResponse(flavor, data);
-        }
-        if (!code) return reply({ error: true, status: 409, message: 'O provedor ainda não retornou código de pareamento. Tente novamente.' });
-        const { error } = await supabase.from('whatsapp_connections')
-          .update({ status: 'qr_pending', instance_id: instance }).eq('instance_id', instance);
-        if (error) return reply({ error: true, status: 500, message: 'Não foi possível registrar o pareamento.' });
-        const formatted = formatPairingCode(code);
-        return reply({ status: 'qr_pending', pairingCode: formatted, code: formatted,
-          ...(typeof data?.count === 'number' ? { count: data.count } : {}), ...pairingValidity(data) });
-      } catch {
-        return reply({ error: true, status: 502, message: 'Não foi possível obter o código de pareamento do provedor.' });
-      }
-    }
-
     if (action === 'connect') {
       // R2-API-015: o ciclo de sessão escolhe rota, método e credencial pelo
       // flavor. O bloco abaixo é o fluxo do GO (webhook reafirmado no connect,
       // poll de /instance/qr, recriação de sessão órfã) — rotas nativas do GO,
       // sem instância no path. O v2 usa /instance/connect/{instance} e devolve
       // o pareamento no PRÓPRIO corpo.
-      // Trilha: no máximo UM registro de `connect` por invocação (o fluxo tem
-      // vários retornos de sucesso) — sem número, token ou QR. Entidade
-      // identificada por instance_id em details.
-      let connectAudited = false;
-      const auditConnectOnce = async (details: Record<string, unknown>): Promise<void> => {
-        if (connectAudited) return;
-        connectAudited = true;
-        await writeConnectionAuditLog(supabase, {
-          userId: callerUserId,
-          action: 'connection_connect',
-          details: { instance_id: instance, flavor: isGoFlavor ? 'go' : 'v2', ...details },
-          ipAddress: ip,
-          userAgent,
-        });
-      };
       if (!isGoFlavor) {
         const route = resolveSessionRoute('v2', 'connect', instance);
-        const v2Fetch = await safeFetch(`${evolutionApiUrl}${route.path}`, {
+        const response = await fetch(`${evolutionApiUrl}${route.path}`, {
           method: route.method,
           headers: {
             'apikey': resolveSessionApiKey(route, Deno.env.get('EVOLUTION_INSTANCE_TOKEN'), evolutionApiKey),
             'Content-Type': 'application/json',
           },
-        }, 15_000);
-        if (!v2Fetch.ok) {
-          return new Response(JSON.stringify({ error: true, status: v2Fetch.kind === 'timeout' ? 504 : 502, code: 'go_unreachable', message: goUnreachableMessage(v2Fetch.kind, 'ao conectar').replace('(Evolution GO)', '(Evolution API v2)') }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-        }
-        const response = v2Fetch.response;
+        });
         let data: { message?: unknown; [k: string]: unknown } = {};
         try { const _t = await response.text(); data = JSON.parse(_t); } catch { /* non-JSON from v2 */ }
         if (!response.ok) {
@@ -797,84 +568,23 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         const qr = qrFromV2Connect(data);
         if (qr) {
           await supabase.from('whatsapp_connections').update({ qr_code: qr.base64, status: 'qr_pending', instance_id: instance }).eq('instance_id', instance);
-          await auditConnectOnce({ status: 'qr_pending' });
-          // stripInstanceToken: o v2 pode ecoar hash/token da instância no corpo do connect.
-          return new Response(JSON.stringify({ ...(stripInstanceToken(data) as Record<string, unknown>), status: 'qr_pending', qrcode: qr }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+          return new Response(JSON.stringify({ ...data, status: 'qr_pending', qrcode: qr }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
         if (sessionStateFromV2(data) === 'open') {
           await supabase.from('whatsapp_connections').update({ status: 'connected', qr_code: null }).eq('instance_id', instance);
-          await auditConnectOnce({ status: 'connected' });
-          return new Response(JSON.stringify({ ...(stripInstanceToken(data) as Record<string, unknown>), status: 'connected' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+          return new Response(JSON.stringify({ ...data, status: 'connected' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
         // Mesma convenção dos outros ramos: 200 com error:true (o front lê
         // error/message; um 409 cru cairia no ramo de erro de rede).
         return new Response(JSON.stringify({ error: true, status: 409, message: 'A Evolution API v2 respondeu ao connect sem QR Code e sem sessão aberta. Verifique a instância e tente novamente.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
-      // 13/11 (QR quebrado em produção): nenhum fetch deste fluxo pode LANÇAR.
-      // Antes, timeout (AbortSignal.timeout → TimeoutError) e erro de rede
-      // (TypeError) subiam até o catch-all e viravam HTTP 500 genérico — o
-      // /instance/qr da GO dorme 3 s + StartInstance quando não há cliente
-      // (instance_service.go GetQr) e estourava o limite de 5 s. Toda falha
-      // agora sai como 200 + { error: true, code, status, message } em PT-BR.
-      const jsonHeaders = { ...corsHeaders, 'Content-Type': 'application/json' };
-      // Teto global do connect ABAIXO dos 45 s do navegador
-      // (EVOLUTION_API_TIMEOUT_MS): passou disso, responde 504 amigável em vez de
-      // deixar o navegador desistir sem mensagem.
-      const hardDeadline = Date.now() + 40_000;
-      const remaining = () => hardDeadline - Date.now();
-      const within = (ms: number) => Math.max(1, Math.min(ms, remaining()));
-      const deadlineMessage = 'O servidor WhatsApp (Evolution GO) está lento demais para gerar o QR Code agora. Tente "Gerar novo código" em instantes.';
-      const fail = (status: number, code: string, message: string, extra: Record<string, unknown> = {}) =>
-        new Response(JSON.stringify({ error: true, status, code, message, ...extra }), { status: 200, headers: jsonHeaders });
-      const failDeadline = () => fail(504, 'go_unreachable', deadlineMessage);
-      // Recriação da sessão órfã é DESTRUTIVA (DELETE + create). Só apaga se o
-      // create couber inteiro: antes do DELETE precisa sobrar o teto do delete
-      // (8 s) + o create completo (10 s) + folga; antes de listar /instance/all,
-      // mais o teto dele (8 s). Sem esse orçamento responde go_unreachable SEM
-      // apagar — instância removida e não recriada é pior que "tente de novo".
-      const ORPHAN_DELETE_TIMEOUT_MS = 8_000;
-      const ORPHAN_CREATE_TIMEOUT_MS = 10_000;
-      const ORPHAN_ALL_TIMEOUT_MS = 8_000;
-      const ORPHAN_MIN_BEFORE_DELETE_MS = ORPHAN_DELETE_TIMEOUT_MS + ORPHAN_CREATE_TIMEOUT_MS + 2_000;
-      const ORPHAN_MIN_BEFORE_ALL_MS = ORPHAN_ALL_TIMEOUT_MS + ORPHAN_MIN_BEFORE_DELETE_MS;
-      const QR_RETRY_SLEEP_MS = 1_500;
-      // Só dorme entre leituras do QR se, ao acordar, ainda houver prazo para a
-      // próxima leitura — nunca dorme além do qrDeadline (≤ hardDeadline).
-      const canSleepForQr = () => qrDeadline - Date.now() > QR_RETRY_SLEEP_MS;
-
       // TRA-002 / #18: o token DA instância vem do Vault (get_instance_token);
       // a GO seleciona a instância pela CREDENCIAL — autenticar o connect de
       // outra conexão com a da padrão parearia a instância errada. Sem token
-      // resolvido, o sistema busca a chave sozinho na GO (sync) — nunca cai na
-      // key global.
-      let healAttempted = false;
-      let healFailure: string | null = null;
-      const heal = async (): Promise<string | null> => {
-        healAttempted = true;
-        // Buscar/gravar credencial é gestão de conexão: só admin (regras.md:58).
-        if (!(await isCallerAdmin())) {
-          healFailure = 'só um administrador pode sincronizar a credencial desta conexão — avise o admin.';
-          return null;
-        }
-        const synced = await syncInstanceTokenFromGo();
-        if (!synced.ok) { healFailure = synced.message; return null; }
-        new Logger('evolution-api').info('connect: credencial da instância sincronizada com a GO (auto-reparo)', { instance, changed: synced.changed });
-        if (!synced.changed) {
-          // A GO lista exatamente a chave que já usamos e mesmo assim recusou:
-          // não é credencial desatualizada (provável reinício/recriação em curso).
-          healFailure = 'o servidor WhatsApp lista a mesma chave que o sistema já usa (o serviço pode estar reiniciando). Tente novamente em instantes.';
-          return null;
-        }
-        return synced.token;
-      };
-      let instToken = await resolveInstanceToken(supabase, instance);
+      // resolvido, nega (nunca cai na key global).
+      const instToken = await resolveInstanceToken(supabase, instance);
       if (!instToken) {
-        instToken = await heal();
-        if (!instToken) {
-          return fail(401, 'instance_token_missing', healFailure
-            ? `Credencial da instância '${instance}' não encontrada e a busca automática da chave falhou: ${healFailure}`
-            : instanceTokenMissingMessage(instance));
-        }
+        return new Response(JSON.stringify({ error: true, message: `Credencial da instância '${instance}' não encontrada — recrie a conexão ou grave o token no Vault.` }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
       // NUNCA body vazio: o GO persiste webhook/subscribe do body — {} apagaria
       // o webhook da instância e derrubaria a entrega de eventos (o guard
@@ -885,39 +595,14 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         webhookUrl: `${supabaseUrl.replace(/\/+$/, '')}/functions/v1/evolution-webhook`,
       });
       const goConnectRoute = resolveSessionRoute('go', 'connect', instance);
-      const callConnect = (token: string) => safeFetch(`${evolutionApiUrl}${goConnectRoute.path}`, { method: goConnectRoute.method, headers: { 'apikey': resolveSessionApiKey(goConnectRoute, token, evolutionApiKey), 'Content-Type': 'application/json' }, body: connectBody }, within(15_000));
-      let connectRes = await callConnect(instToken);
-      // Auto-reparo: 401 = o token que temos não é mais o da instância na GO.
-      // Busca o atual (chave global) UMA vez e tenta o connect UMA vez de novo.
-      if (connectRes.ok && connectRes.response.status === 401 && !healAttempted) {
-        await connectRes.response.body?.cancel().catch(() => {});
-        const fresh = await heal();
-        if (fresh) {
-          instToken = fresh;
-          connectRes = await callConnect(instToken);
-        } else {
-          return fail(401, 'instance_token_invalid', healFailure
-            ? `Credencial da instância '${instance}' recusada pelo servidor WhatsApp (401) e a busca automática da chave falhou: ${healFailure}`
-            : instanceTokenInvalidMessage(instance));
-        }
-      }
-      if (!connectRes.ok) {
-        new Logger('evolution-api').error('connect: /instance/connect sem resposta da GO', { instance, kind: connectRes.kind, error: connectRes.message });
-        return fail(connectRes.kind === 'timeout' ? 504 : 502, 'go_unreachable', goUnreachableMessage(connectRes.kind, 'ao conectar'));
-      }
-      const response = connectRes.response;
+      const response = await fetch(`${evolutionApiUrl}${goConnectRoute.path}`, { method: goConnectRoute.method, headers: { 'apikey': resolveSessionApiKey(goConnectRoute, instToken, evolutionApiKey), 'Content-Type': 'application/json' }, body: connectBody });
       if (!response.ok) {
-        const errData = await readJsonSafe(response);
-        if (response.status === 401 || response.status === 403) {
-          return fail(response.status, 'instance_token_invalid', instanceTokenInvalidMessage(instance));
-        }
-        if (response.status === 404) {
-          return fail(404, 'instance_not_found', `A instância '${instance}' não foi encontrada no servidor WhatsApp (Evolution GO).`);
-        }
-        const detail = goErrorText(errData);
-        return fail(response.status, 'go_error', `O servidor WhatsApp recusou a conexão (HTTP ${response.status})${detail ? `: ${detail}` : ''}.`);
+        let errData: { message?: unknown } = {};
+        try { const _t = await response.text(); errData = JSON.parse(_t); } catch { /* non-JSON */ }
+        return new Response(JSON.stringify({ error: true, status: response.status, message: errData?.message ?? 'Falha ao conectar instância na Evolution GO.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
-      const data: Record<string, unknown> = await readJsonSafe(response);
+      let data: Record<string, unknown> = {};
+      try { const _t = await response.text(); data = JSON.parse(_t); } catch { /* non-JSON from GO */ }
       // A GO emite o QR de forma ASSÍNCRONA depois do connect: ler /instance/qr
       // uma única vez logo após o connect pega o payload ainda vazio (corrida) e
       // devolvia qrcode:undefined, o que travava o front no spinner. Poll curto até
@@ -926,21 +611,10 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       // O leitor de "Conectar aparelho" do WhatsApp so aceita o payload cru "2@...": com a URL
       // ele recusa o QR e o pareamento pela tela do app nunca fecha. Alem disso o campo vem
       // como "<dataURI>|<url>", o que quebra o <img src>. Re-renderiza a partir do payload cru.
-      // Orçamento total do poll: o navegador desiste em 45 s (EVOLUTION_API_TIMEOUT_MS).
-      let qrDeadline = Math.min(Date.now() + 28_000, hardDeadline);
-      let qrAuthRejected = false;
-      let qrUnreachable: 'timeout' | 'network' | null = null;
       const fetchQr = async (): Promise<{ base64?: string; code?: string }> => {
-        const qrLeft = qrDeadline - Date.now();
-        if (qrLeft <= 0) return {};
-        const qrRes = await safeFetch(`${evolutionApiUrl}/instance/qr`, { method: 'GET', headers: { 'apikey': instToken! } }, Math.min(10_000, qrLeft, within(10_000)));
-        if (!qrRes.ok) { qrUnreachable = qrRes.kind; return {}; }
-        if (qrRes.response.status === 401 || qrRes.response.status === 403) {
-          qrAuthRejected = true;
-          await qrRes.response.body?.cancel().catch(() => {});
-          return {};
-        }
-        const qrData = await readJsonSafe(qrRes.response) as { data?: { code?: string; qrcode?: unknown } };
+        const qrRes = await fetch(`${evolutionApiUrl}/instance/qr`, { method: 'GET', headers: { 'apikey': instToken }, signal: AbortSignal.timeout(5000) });
+        let qrData: { data?: { code?: string; qrcode?: unknown } } = {};
+        try { const _t = await qrRes.text(); qrData = JSON.parse(_t); } catch { /* non-JSON from GO */ }
         const rawQrCode = String(qrData?.data?.code ?? '').split('#').pop() ?? '';
         let base64 = String(qrData?.data?.qrcode ?? '').split('|')[0] || undefined;
         if (rawQrCode.startsWith('2@')) {
@@ -959,44 +633,26 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         return { base64, code: rawQrCode || qrData?.data?.code };
       };
       let qr = await fetchQr();
-      for (let i = 0; i < 3 && !qr.base64 && !qrAuthRejected && canSleepForQr(); i++) {
-        await new Promise((r) => setTimeout(r, QR_RETRY_SLEEP_MS));
+      for (let i = 0; i < 3 && !qr.base64; i++) {
+        await new Promise((r) => setTimeout(r, 1500));
         qr = await fetchQr();
       }
       if (qr.base64) {
         await supabase.from('whatsapp_connections').update({ qr_code: qr.base64, status: 'qr_pending', instance_id: instance }).eq('instance_id', instance);
-        await auditConnectOnce({ status: 'qr_pending' });
-        // stripInstanceToken: a GO pode ecoar credencial no corpo do connect.
-        return new Response(JSON.stringify({ ...(stripInstanceToken(data) as Record<string, unknown>), status: 'qr_pending', qrcode: { base64: qr.base64, code: qr.code } }), { status: 200, headers: jsonHeaders });
+        return new Response(JSON.stringify({ ...data, status: 'qr_pending', qrcode: { base64: qr.base64, code: qr.code } }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
-      if (qrAuthRejected) {
-        return fail(401, 'instance_token_invalid', instanceTokenInvalidMessage(instance));
-      }
-      // QR sem resposta (lento/fora do ar) NÃO é sessão órfã: nunca seguir para
-      // o status → recriação. Lentidão jamais apaga/recria a instância na GO.
-      if (qrUnreachable) {
-        return fail(qrUnreachable === 'timeout' ? 504 : 502, 'go_unreachable', goUnreachableMessage(qrUnreachable, 'ao buscar o QR Code'));
-      }
-      if (remaining() <= 0) return failDeadline();
       // Sem QR após o poll: a instância ou já está logada (reconectou sozinha a
       // partir da sessão salva) ou tem uma sessão órfã na GO que não emite QR novo
       // (JID persistido + LoggedIn:false; logout/reconnect da GO respondem 400/500).
       // Distingue pelo status para NUNCA devolver qrcode:undefined silencioso — era
       // isso que deixava o front em 'loading' eterno.
-      const stFetch = await safeFetch(`${evolutionApiUrl}/instance/status`, { method: 'GET', headers: { 'apikey': instToken } }, within(8_000));
-      if (!stFetch.ok) {
-        new Logger('evolution-api').error('connect: /instance/status sem resposta da GO', { instance, kind: stFetch.kind, qrUnreachable });
-        return fail(stFetch.kind === 'timeout' ? 504 : 502, 'go_unreachable', goUnreachableMessage(stFetch.kind, 'ao consultar o status da instância'));
-      }
-      const stRes = stFetch.response;
-      const stData = await readJsonSafe(stRes) as { data?: Record<string, unknown>; state?: string };
+      const stRes = await fetch(`${evolutionApiUrl}/instance/status`, { method: 'GET', headers: { 'apikey': instToken } });
+      let stData: { data?: Record<string, unknown>; state?: string } = {};
+      try { const _t = await stRes.text(); stData = JSON.parse(_t); } catch { /* non-JSON from GO */ }
       // status !ok (token inválido, GO 500) NÃO é "sessão órfã": não mandar o
       // operador para logout/reset quando o problema é auth/disponibilidade.
-      if (stRes.status === 401 || stRes.status === 403) {
-        return fail(stRes.status, 'instance_token_invalid', instanceTokenInvalidMessage(instance));
-      }
       if (!stRes.ok) {
-        return fail(stRes.status, 'go_error', 'Não foi possível verificar o status da instância no servidor WhatsApp (Evolution GO). Tente novamente em instantes.');
+        return new Response(JSON.stringify({ error: true, status: stRes.status, message: 'Não foi possível verificar o status da instância na Evolution GO (token inválido ou serviço indisponível). Tente novamente em instantes.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
       const stInner = stData.data ?? {};
       // Exige Connected=true E LoggedIn=true para considerar aberta: {Connected:false,
@@ -1018,7 +674,6 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       const loggedIn = (isConnected && isLoggedIn) || (!hasInnerFlags && stData.state === 'open');
       if (loggedIn) {
         await supabase.from('whatsapp_connections').update({ status: 'connected', qr_code: null }).eq('instance_id', instance);
-        await auditConnectOnce({ status: 'connected' });
         return new Response(JSON.stringify({ status: 'connected' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
       // Sessão órfã: a GO guarda o JID de um device que o celular já desvinculou
@@ -1043,12 +698,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         return new Response(JSON.stringify({ error: false, status: 'connecting', message: 'A instância está reconectando. Aguarde alguns segundos e tente novamente.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
       let goOrphan: { id: string; jid: string } | null = null;
-      // Recriar a instância (all + delete + create + connect + poll) precisa de
-      // folga: sem o orçamento de all + delete + create inteiro até o teto, não
-      // começa — apagar e não conseguir recriar a tempo é pior que pedir para
-      // tentar de novo.
-      if (isGoFlavor && sessionIsDead && remaining() < ORPHAN_MIN_BEFORE_ALL_MS) return failDeadline();
-      if (isGoFlavor && sessionIsDead && !qrUnreachable) {
+      if (isGoFlavor && sessionIsDead) {
         // Security: verificar admin ANTES de chamar /instance/all para evitar
         // exposição de metadados de instâncias a usuários não-admin.
         const adminError = await requireAdmin();
@@ -1057,9 +707,9 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
           return new Response(JSON.stringify({ error: true, status: 409, message: 'A sessão do WhatsApp está com credenciais inconsistentes na Evolution GO e precisa ser recriada. Peça a um administrador para reconectar.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
         try {
-          const allFetch = await safeFetch(`${evolutionApiUrl}/instance/all`, { method: 'GET', headers: { 'apikey': evolutionApiKey } }, within(ORPHAN_ALL_TIMEOUT_MS));
-          if (allFetch.ok && allFetch.response.ok) {
-            const allJson = await readJsonSafe(allFetch.response);
+          const allRes = await fetch(`${evolutionApiUrl}/instance/all`, { headers: { 'apikey': evolutionApiKey }, signal: AbortSignal.timeout(8000) });
+          if (allRes.ok) {
+            const allJson = await allRes.json();
             const records: Record<string, unknown>[] = Array.isArray(allJson?.data) ? allJson.data : [];
             const rec = records.find((r) => r?.name === instance || r?.Name === instance);
             const recId = String(rec?.id ?? rec?.ID ?? '');
@@ -1074,62 +724,46 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         new Logger('evolution-api').warn('connect: sessão órfã na GO — recriando instância para forçar QR novo', { instance, goId: goOrphan.id });
         // Security: sanitizar o id para evitar path traversal — só alfanumérico e hífen.
         const safeGoId = goOrphan.id.replace(/[^a-zA-Z0-9\-_]/g, '');
-        // Rechecagem logo antes do DELETE: o /instance/all pode ter comido o
-        // prazo. Sem orçamento para delete + create inteiro, NÃO apaga.
-        if (remaining() < ORPHAN_MIN_BEFORE_DELETE_MS) {
-          new Logger('evolution-api').warn('connect: sessão órfã sem prazo para recriar com segurança — não apaga', { instance, goId: goOrphan.id, remainingMs: remaining() });
-          return failDeadline();
+        const delRes = await fetch(`${evolutionApiUrl}/instance/delete/${safeGoId}`, { method: 'DELETE', headers: { 'apikey': evolutionApiKey }, signal: AbortSignal.timeout(8000) });
+        if (!delRes.ok) {
+          new Logger('evolution-api').error('connect: falha ao deletar instância órfã na GO', { instance, goId: goOrphan.id, httpStatus: delRes.status });
         }
-        // remaining() ≥ delete + create + folga: mesmo que o DELETE use o teto
-        // inteiro, o create ainda recebe os 10 s completos.
-        const delFetch = await safeFetch(`${evolutionApiUrl}/instance/delete/${safeGoId}`, { method: 'DELETE', headers: { 'apikey': evolutionApiKey } }, Math.min(ORPHAN_DELETE_TIMEOUT_MS, remaining() - ORPHAN_CREATE_TIMEOUT_MS));
-        const delOk = delFetch.ok && delFetch.response.ok;
-        if (!delOk) {
-          new Logger('evolution-api').error('connect: falha ao deletar instância órfã na GO', { instance, goId: goOrphan.id, httpStatus: delFetch.ok ? delFetch.response.status : delFetch.kind });
-        }
-        if (delOk) {
-          const createInstance = () => safeFetch(`${evolutionApiUrl}/instance/create`, {
+        if (delRes.ok) {
+          let createRes = await fetch(`${evolutionApiUrl}/instance/create`, {
             method: 'POST',
             headers: { 'apikey': evolutionApiKey, 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: instance, token: instToken }),
-          }, within(ORPHAN_CREATE_TIMEOUT_MS));
-          let createFetch = await createInstance();
-          if (!(createFetch.ok && createFetch.response.ok) && remaining() > 2_000) {
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!createRes.ok) {
             // GO pode levar um momento para liberar o nome após o DELETE — retry único após 2s
             await new Promise((r) => setTimeout(r, 2000));
-            createFetch = await createInstance();
+            createRes = await fetch(`${evolutionApiUrl}/instance/create`, {
+              method: 'POST',
+              headers: { 'apikey': evolutionApiKey, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: instance, token: instToken }),
+              signal: AbortSignal.timeout(10000),
+            });
           }
-          if (!(createFetch.ok && createFetch.response.ok)) {
+          if (!createRes.ok) {
             new Logger('evolution-api').error('connect: instância deletada da GO mas recriação falhou após retry', { instance, goId: goOrphan.id });
             return new Response(JSON.stringify({ error: true, status: 503, message: 'A instância do WhatsApp foi removida da Evolution GO mas não pôde ser recriada automaticamente. É necessário recriar a instância manualmente no painel da Evolution GO.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
           }
           // Mesmo body do connect normal: o GO PERSISTE webhook/subscribe daqui.
-          await safeFetch(`${evolutionApiUrl}/instance/connect`, {
+          await fetch(`${evolutionApiUrl}/instance/connect`, {
             method: 'POST',
             headers: { 'apikey': instToken, 'Content-Type': 'application/json' },
-            body: connectBody,
-          }, within(8_000));
-          // Novo orçamento de poll para o QR da instância recriada.
-          qrDeadline = Math.min(Date.now() + 15_000, hardDeadline);
+            body: JSON.stringify({ subscribe: ['ALL'], immediate: true, webhookUrl: `${supabaseUrl.replace(/\/+$/, '')}/functions/v1/evolution-webhook` }),
+            signal: AbortSignal.timeout(8000),
+          });
           let healed = await fetchQr();
-          for (let i = 0; i < 4 && !healed.base64 && canSleepForQr(); i++) {
-            await new Promise((r) => setTimeout(r, QR_RETRY_SLEEP_MS));
+          for (let i = 0; i < 4 && !healed.base64; i++) {
+            await new Promise((r) => setTimeout(r, 1500));
             healed = await fetchQr();
           }
           if (healed.base64) {
             await supabase.from('whatsapp_connections').update({ qr_code: healed.base64, status: 'qr_pending' }).eq('instance_id', instance);
-            // Trilha: a recriação destrutiva da instância órfã (apagou o device
-            // store no GO) é registrada à parte do `connect`, que também grava a
-            // própria linha — sem QR nem token.
-            await writeConnectionAuditLog(supabase, {
-              userId: callerUserId,
-              action: 'connection_session_recreated',
-              details: { instance_id: instance, flavor: 'go', go_instance_id: goOrphan.id, reason: 'orphan_session' },
-              ipAddress: ip,
-              userAgent,
-            });
-            await auditConnectOnce({ status: 'qr_pending', recovered: true });
-            return new Response(JSON.stringify(stripInstanceToken({ status: 'qr_pending', qrcode: { base64: healed.base64, code: healed.code }, recovered: true })), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+            return new Response(JSON.stringify({ status: 'qr_pending', qrcode: { base64: healed.base64, code: healed.code }, recovered: true }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
           }
         }
         new Logger('evolution-api').error('connect: recriação da instância na GO não gerou QR', { instance, goId: goOrphan.id });
@@ -1156,13 +790,10 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         }
         sessionKey = token;
       }
-      // 13/11: o polling do diálogo de QR chama status a cada 3 s — falha de
-      // rede/tempo aqui também virava 500 no catch-all.
-      const statusFetch = await safeFetch(`${evolutionApiUrl}${route.path}`, { method: route.method, headers: { 'apikey': sessionKey } }, 10_000);
-      if (!statusFetch.ok) {
-        return new Response(JSON.stringify({ error: true, status: statusFetch.kind === 'timeout' ? 504 : 502, code: 'go_unreachable', message: goUnreachableMessage(statusFetch.kind, 'ao consultar o status') }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      }
-      const response = statusFetch.response;
+      const response = await fetch(`${evolutionApiUrl}${route.path}`, {
+        method: route.method,
+        headers: { 'apikey': sessionKey },
+      });
       // Resposta de /instance/status. A GO manda `data` aninhado e nem sempre concorda
       // entre loggedIn/connected/State; o DTO mantém o índice aberto porque o payload varia.
       let data: {
@@ -1205,8 +836,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       }
       const status = data.state === 'open' ? 'connected' : 'disconnected';
       if (!response.ok) return new Response(JSON.stringify({ error: true, status: response.status, message: data?.message ?? 'Falha ao verificar status da instância.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      // stripInstanceToken: a GO/v2 podem ecoar token/hash da instância no status.
-      return new Response(JSON.stringify({ ...(stripInstanceToken(data) as Record<string, unknown>), status }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ ...data, status }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
     if (action === 'instance-info') {
@@ -1233,109 +863,33 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
         }
         disconnectKey = token;
       }
-      const disconnectFetch = await safeFetch(`${evolutionApiUrl}${route.path}`, { method: route.method, headers: { 'apikey': disconnectKey } }, 15_000);
-      if (!disconnectFetch.ok) {
-        return new Response(JSON.stringify({ error: true, status: disconnectFetch.kind === 'timeout' ? 504 : 502, code: 'go_unreachable', message: goUnreachableMessage(disconnectFetch.kind, 'ao desconectar') }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      }
-      const response = disconnectFetch.response;
+      const response = await fetch(`${evolutionApiUrl}${route.path}`, {
+        method: route.method,
+        headers: { 'apikey': disconnectKey },
+      });
       let data: { message?: unknown; [k: string]: unknown } = {};
       try { const _t = await response.text(); data = JSON.parse(_t); } catch { /* non-JSON from GO */ }
       if (!response.ok) return new Response(JSON.stringify({ error: true, status: response.status, message: data?.message ?? 'Falha ao desconectar instância.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       // Guard: não sobrescrever qr_pending com disconnected — usuário pode ter iniciado
       // novo pareamento enquanto o logout era processado (race entre telas distintas).
       await supabase.from('whatsapp_connections').update({ status: 'disconnected' }).eq('instance_id', instance).neq('status', 'qr_pending');
-      // Trilha: quem desconectou e qual instância/flavor — sem número nem token.
-      // (Só no caminho de sucesso: falha do provedor já retornou acima.)
-      await writeConnectionAuditLog(supabase, {
-        userId: callerUserId,
-        action: 'connection_disconnect',
-        details: { instance_id: instance, flavor: isGoFlavor ? 'go' : 'v2' },
-        ipAddress: ip,
-        userAgent,
-      });
       return new Response(JSON.stringify(data), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
     if (action === 'delete-instance') {
-      // Excluir conexão é destrutivo (apaga a linha e a instância no provedor):
-      // a exigência é is_admin de verdade, NÃO o `requireAdmin` genérico, que
-      // aceita supervisor. A policy de DELETE da tabela também passou a exigir
-      // is_admin (migration 20261126011000_connections_delete_admin_only) — como
-      // a Edge fala com o banco por service_role (ignora a RLS), o gate estrito
-      // precisa existir também aqui.
-      if (!(await isCallerAdmin())) {
-        return new Response(JSON.stringify({ error: true, message: 'Apenas administradores podem excluir conexões.' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      }
-      // Lê a conexão ANTES de apagar: o id (uuid) e o nome vão para a trilha de
-      // auditoria depois que a linha deixar de existir.
-      const { data: connRow } = await supabase
-        .from('whatsapp_connections')
-        .select('id, name, instance_id')
-        .eq('instance_id', instance)
-        .maybeSingle();
+      const adminError = await requireAdmin();
+      if (adminError) return adminError;
       let deleteRes: Response;
-      // B2 (12/10/2026): a instância pode não existir mais no provedor (apagada
-      // lá antes, ou a linha local sobrou de uma criação incompleta). Antes isso
-      // virava 404 e o front travava, deixando a conexão fantasma presa na lista;
-      // agora é tratado como estado a reconciliar: apaga a linha local e devolve
-      // INSTANCE_GONE para o front recarregar. A trilha registra o motivo.
-      const deleteLocalAndAuditGone = async (): Promise<void> => {
-        await supabase.from('whatsapp_connections').delete().eq('instance_id', instance);
-        await writeConnectionAuditLog(supabase, {
-          userId: callerUserId,
-          action: 'connection_deleted',
-          entityId: connRow?.id ?? null,
-          details: {
-            instance_id: instance,
-            name: connRow?.name ?? null,
-            flavor: isGoFlavor ? 'go' : 'v2',
-            reason: 'instance_gone',
-          },
-          ipAddress: ip,
-          userAgent,
-        });
-      };
-      const instanceGoneResponse = (): Response => new Response(JSON.stringify({
-        error: true,
-        code: 'INSTANCE_GONE',
-        message: 'A instância não existe mais na Evolution API. A conexão local foi removida — crie uma nova conexão.',
-      }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       if (isGoFlavor) {
         const goId = await resolveGoInstanceId(instance);
-        if (!goId) {
-          await deleteLocalAndAuditGone();
-          return instanceGoneResponse();
-        }
+        if (!goId) return new Response(JSON.stringify({ error: true, status: 404, message: 'Instância não encontrada na Evolution GO.' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         deleteRes = await proxy(`/instance/delete/${goId}`, 'DELETE');
       } else {
         deleteRes = await proxy(`/instance/delete/${instance}`, 'DELETE', body);
       }
-      const deleteBody: { error?: unknown; status?: unknown; message?: unknown; [k: string]: unknown } = await deleteRes.json().catch(() => ({}));
-      // A GO responde 404 quando o endpoint/instância não existe; o proxy converte
-      // para { error: true, status: 404, message }. Também aceita a mensagem
-      // textual (forks variam) — mesmos sinais que "não existe".
-      if (deleteBody?.error && isInstanceGonePayload(deleteBody)) {
-        await deleteLocalAndAuditGone();
-        return instanceGoneResponse();
-      }
+      const deleteBody: { error?: unknown; [k: string]: unknown } = await deleteRes.json().catch(() => ({}));
       if (!deleteBody?.error) {
         await supabase.from('whatsapp_connections').delete().eq('instance_id', instance);
-        // Trilha: mesmo helper/formato das demais ações de conexão. entity_id é
-        // uuid — o id textual da instância e o nome seguem em details. Falha de
-        // auditoria NÃO bloqueia: a conexão já foi apagada e o erro é só logado
-        // (o operador não pode receber erro que sugira que a exclusão falhou).
-        await writeConnectionAuditLog(supabase, {
-          userId: callerUserId,
-          action: 'connection_deleted',
-          entityId: connRow?.id ?? null,
-          details: {
-            instance_id: instance,
-            name: connRow?.name ?? null,
-            flavor: isGoFlavor ? 'go' : 'v2',
-          },
-          ipAddress: ip,
-          userAgent,
-        });
       }
       return new Response(JSON.stringify(deleteBody), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
@@ -1567,15 +1121,7 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
     if (action === 'check-numbers') return await proxy(`/chat/whatsappNumbers/${instance}`, 'POST', { numbers: body.numbers });
     if (action === 'get-media-base64') return await proxy(`/chat/getBase64FromMediaMessage/${instance}`, 'POST', { message: body.message, convertToMp4: body.convertToMp4 ?? false });
     if (action === 'delete-for-everyone') return await proxy(`/chat/deleteMessageForEveryone/${instance}`, 'DELETE', body);
-    if (action === 'edit-message') {
-      // A tela manda { number, messageId, text }; a v2 espera { number, key, text }.
-      // Monta a `key` quando ela não vem — o tradutor GO aceita os dois formatos.
-      // remoteJid da v2 precisa ser JID: número puro vira '<dígitos>@s.whatsapp.net'.
-      const editNumber = typeof body.number === 'string' ? body.number : undefined;
-      const editJid = editNumber && !editNumber.includes('@') ? `${editNumber.replace(/\D/g, '')}@s.whatsapp.net` : editNumber;
-      const editKey = body.key ?? (body.messageId ? { remoteJid: editJid, fromMe: true, id: body.messageId } : undefined);
-      return await proxy(`/chat/updateMessage/${instance}`, 'PUT', { ...body, ...(editKey ? { key: editKey } : {}) });
-    }
+    if (action === 'edit-message') return await proxy(`/chat/updateMessage/${instance}`, 'PUT', body);
 
     // ─── 6. Groups ───
     if (action === 'create-group') return await proxy(`/group/create/${instance}`, 'POST', { subject: body.subject, description: body.description, participants: body.participants });

@@ -153,7 +153,7 @@ export function AuditLogDashboard() {
               </div>
             </div>
             <Select value={actionFilter} onValueChange={setActionFilter}>
-              <SelectTrigger aria-label="Tipo de ação" className="w-[180px]">
+              <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Tipo de ação" />
               </SelectTrigger>
               <SelectContent>
@@ -168,7 +168,7 @@ export function AuditLogDashboard() {
               </SelectContent>
             </Select>
             <Select value={entityFilter} onValueChange={setEntityFilter}>
-              <SelectTrigger aria-label="Entidade" className="w-[180px]">
+              <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Entidade" />
               </SelectTrigger>
               <SelectContent>

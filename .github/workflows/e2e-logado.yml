@@ -5,7 +5,7 @@
 #   avisa: mesma issue de E2E; cada execução aprovada reconcilia o alerta existente
 # O checkout fixa o SHA aprovado do workflow_run ou o SHA da main no dispatch.
 # O controller cria credenciais sintéticas, isola a rede, executa e limpa o backend.
-# O teardown de produção foi removido (migration 20261124120000); este workflow não toca a produção.
+# Scripts de teardown de produção permanecem versionados; este workflow não os chama.
 
 name: E2E logado
 
@@ -130,14 +130,6 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y openssl libnss3-tools
-
-      # O GHCR anônimo compartilha cota por IP entre runners hospedados e pode
-      # responder toomanyrequests no pull das imagens pinadas. O token do próprio
-      # workflow autentica o registry sem exigir secret adicional.
-      - name: ghcr.io login (evita rate-limit no pull das imagens pinadas)
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin || true
 
       - name: Validar grupo e executar a suíte no backend descartável
         id: suite
