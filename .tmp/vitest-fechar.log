@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-069-hooks-convites-departamento-2610082338ae95
+
+··············
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  23:49:48
+   Duration  1.89s (transform 379ms, setup 670ms, import 286ms, tests 216ms, environment 1.92s)
+

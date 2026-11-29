@@ -1,0 +1,1 @@
+{"versao": "pronto-5", "estado": "ok", "avisos": [], "fatos": {"files_changed": 3, "test_files_changed": 2, "files": ["src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx", "src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx", "src/hooks/team-chat/useDepartmentManagement.ts"], "diff_truncated": true, "test_cases_added": 12}}

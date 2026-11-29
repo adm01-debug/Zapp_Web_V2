@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=sl-069-hooks-convites-departamento
+ID=2610082338ae95
+BRANCH=v2/sl-069-hooks-convites-departamento-2610082338ae95
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-069-hooks-convites-departamento-2610082338ae95
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-08T23:38:36-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-069-hooks-convites-departamento-2610082338ae95/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-08
+DB_LOCAL=v2-2610082338ae95
+PRONTO_SHA=a3677664079e58d4b27fdda105f37d9d55a8ae01
