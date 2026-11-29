@@ -46,8 +46,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 40. [DASH-022](<autoria-e-fila-do-momento-do-fato-dash022.md>) — Autoria e fila do momento do fato · **P1** · NAO_INICIADO
 41. [DASH-024](<estoque-a-fluxo-dash024.md>) — Estoque × fluxo · **P1** · NAO_INICIADO
 42. [DASH-032](<metas-agregadas-no-servidor-dash032.md>) — Metas agregadas no servidor · **P1** · NAO_INICIADO
-43. [DASH-034](<nps-sem-teto-de-500-dash034.md>) — NPS sem teto de 500 · **P1** · NAO_INICIADO
-44. [DASH-035](<heatmaps-agregados-no-banco-dash035.md>) — Heatmaps agregados no banco · **P1** · NAO_INICIADO
+43. [DASH-034](<nps-sem-teto-de-500-dash034.md>) — NPS sem teto de 500 · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
+44. [DASH-035](<heatmaps-agregados-no-banco-dash035.md>) — Heatmaps agregados no banco · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
 45. [DASH-053](<resolua-a-o-por-fatos-operacionais-dash053.md>) — Resolução por fatos operacionais · **P1** · ✅ JÁ PRONTO (28/11/2026)
 46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · ✅ JÁ PRONTO (28/11/2026)
 47. [DASH-068](<total-de-alertas-a-lista-recente-dash068.md>) — Total de alertas ≠ lista recente · **P1** · NAO_INICIADO
