@@ -1,0 +1,22 @@
+OK      db_guard        0s
+OK      tipos         182s
+OK      lint          225s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+FALHOU  testes        129s  (ver /home/joaquim_ataides/.local/state/zapp-verify/63dae572eabf/testes.log)
+ ❯ src/components/inbox/__tests__/GlobalSearch.r2-inb-020.test.tsx (0 test)
+ ❯ src/components/calls/__tests__/NewCallPanel.test.tsx (0 test)
+ ❯ src/components/agents/__tests__/AgentsView.pendencias.test.tsx (0 test)
+ ❯ src/components/talkx/__tests__/TalkXSegments.builder.test.tsx (0 test)
+ ❯ src/components/inbox/tabs/__tests__/AudioPlayButton.test.tsx (0 test)
+ ❯ src/components/notifications/__tests__/PushNotificationToggle.dica.test.tsx (0 test)
+ ❯ src/components/inbox/tabs/__tests__/FilesContent.test.tsx (0 test)
+ ❯ src/components/inbox/tabs/__tests__/FilesToolbar.test.tsx (0 test)
+ ❯ src/components/talkx/__tests__/TalkXSuppression.phoneOnly.test.tsx (0 test)
+ ❯ src/components/multiplix/__tests__/MultiplixMonitor.confirm.test.tsx (0 test)
+ ❯ src/components/catalog/__tests__/WhatsAppTemplatesManager.a11y.test.tsx (0 test)
+ ❯ src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx (0 test)
+ ❯ src/components/transcriptions/__tests__/TranscriptionsHistoryView.paginacao.test.tsx (0 test)
+ ❯ src/components/knowledge/__tests__/KnowledgeBaseView.a11y.test.tsx (0 test)
+ ❯ src/components
+VERIFY: VERMELHO em testes (537s)

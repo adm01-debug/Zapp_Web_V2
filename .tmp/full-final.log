@@ -1,0 +1,23 @@
+OK      db_guard        0s
+OK      migrations      1s
+OK      tipos          18s
+OK      lint          138s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+OK      build          17s
+FALHOU  testes       1044s  (ver /home/joaquim_ataides/.local/state/zapp-verify/63dae572eabf/testes.log)
+    206|     renderView();
+    207|     fireEvent.click(await screen.findByRole('button', { name: 'Novo se…
+       |                                  ^
+    208|
+    209|     // Os dois indicadores que ninguém calcula seguem VISÍVEIS com o n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1314 passed (1315)
+      Tests  1 failed | 11913 passed | 25 expected fail | 14 todo (11953)
+   Start at  00:05:03
+   Duration  1043.15s (transform 83.83s, setup 390.37s, import 768.75s, tests 1165.94s, environment 1494.35s)
+
+error: script "test" exited with code 1
+VERIFY: VERMELHO em testes (1182s)

@@ -1,0 +1,23 @@
+OK      db_guard        0s
+OK      tipos          80s
+OK      lint          288s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+FALHOU  testes       1941s  (ver /home/joaquim_ataides/.local/state/zapp-verify/63dae572eabf/testes.log)
+    150|
+    151|     expect(hook.move).toHaveBeenCalledWith(expect.objectContaining({ i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 1312 passed (1315)
+      Tests  4 failed | 11910 passed | 25 expected fail | 14 todo (11953)
+   Start at  22:53:11
+   Duration  1939.37s (transform 158.05s, setup 787.10s, import 1516.65s, tests 1969.33s, environment 2748.85s)
+
+error: script "test" exited with code 1
+s)
+
+error: script "test" exited with code 1
+VERIFY: VERMELHO em testes (2310s)
+EXIT=1

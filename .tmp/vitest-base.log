@@ -1,0 +1,2390 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/redesenhado-cartao-quadro-urgente-atrasa-2610122233d0b1/.tmp/prova-base
+
+x····x··x·stderr | src/components/tasks/__tests__/WorkItemCard.test.tsx > WorkItemCard — estados, ações, teclado e kebab > "Mover para": a coluna atual fica desabilitada e "Fazendo" com vaga chama onMoveTo
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuContentImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+····xx·stderr | src/components/tasks/__tests__/WorkItemCard.test.tsx > WorkItemCard — estados, ações, teclado e kebab > "Lembrar-me" só oferece "Remover alarme" quando há alarme
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuContentImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+···stderr | src/components/tasks/__tests__/WorkItemCard.test.tsx > WorkItemCard — estados, ações, teclado e kebab > "Lembrar-me" só oferece "Remover alarme" quando há alarme
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuItemImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(MenuContentImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+·····xx···xxxxxxxxxx·······xxx····
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/tasks/__tests__/TasksListMode.test.tsx > TasksListMode — etapa 86 (seções, vazios e portas do card) > o checkbox conclui sem abrir o card (onToggleDone sem onOpen)
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Concluir tarefa"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Concluir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_21_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<article[39m
+  [33maria-label[39m=[32m"Concluir sem abrir, todo"[39m
+  [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+  [33mdata-item-id[39m=[32m"k1"[39m
+  [33mdata-mode[39m=[32m"list"[39m
+  [33mdata-testid[39m=[32m"work-item-card"[39m
+  [33mrole[39m=[32m"article"[39m
+  [33mtabindex[39m=[32m"0"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33maria-label[39m=[32m"Concluir tarefa"[39m
+      [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m/>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+    [36m>[39m
+      [0mConcluir sem abrir[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+      [33mtitle[39m=[32m"Prioridade: Média"[39m
+    [36m>[39m
+      [0mM[0m
+    [36m</span>[39m
+    [36m<button[39m
+      [33maria-expanded[39m=[32m"false"[39m
+      [33maria-haspopup[39m=[32m"menu"[39m
+      [33maria-label[39m=[32m"Mais opções"[39m
+      [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"radix-_r_21_"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"12"[39m
+          [33mr[39m=[32m"1"[39m
+        [36m/>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"5"[39m
+          [33mr[39m=[32m"1"[39m
+        [36m/>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"19"[39m
+          [33mr[39m=[32m"1"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+  [36m/>[39m
+[36m</article>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/TasksListMode.test.tsx:156:34
+    154|
+    155|     const card = screen.getByRole('article');
+    156|     fireEvent.click(within(card).getByRole('checkbox', { name: 'Conclu…
+       |                                  ^
+    157|
+    158|     expect(onToggleDone).toHaveBeenCalledWith(alvo);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  src/components/tasks/__tests__/TasksListMode.test.tsx > TasksListMode — etapa 86 (seções, vazios e portas do card) > na seção "Concluídas" o checkbox é o de reabrir e desfaz pelo onToggleDone
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Reabrir tarefa"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Reabrir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Reabrir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_28_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<article[39m
+  [33maria-label[39m=[32m"Já foi, done"[39m
+  [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/40 opacity-60"[39m
+  [33mdata-item-id[39m=[32m"c1"[39m
+  [33mdata-mode[39m=[32m"list"[39m
+  [33mdata-testid[39m=[32m"work-item-card"[39m
+  [33mrole[39m=[32m"article"[39m
+  [33mtabindex[39m=[32m"0"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33maria-label[39m=[32m"Reabrir tarefa"[39m
+      [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"block h-2.5 w-2.5 rounded-sm bg-primary"[39m
+      [36m/>[39m
+    [36m</button>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate line-through text-muted-foreground"[39m
+    [36m>[39m
+      [0mJá foi[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+      [33mtitle[39m=[32m"Prioridade: Média"[39m
+    [36m>[39m
+      [0mM[0m
+    [36m</span>[39m
+    [36m<button[39m
+      [33maria-expanded[39m=[32m"false"[39m
+      [33maria-haspopup[39m=[32m"menu"[39m
+      [33maria-label[39m=[32m"Mais opções"[39m
+      [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mid[39m=[32m"radix-_r_28_"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"12"[39m
+          [33mr[39m=[32m"1"[39m
+        [36m/>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"5"[39m
+          [33mr[39m=[32m"1"[39m
+        [36m/>[39m
+        [36m<circle[39m
+          [33mcx[39m=[32m"12"[39m
+          [33mcy[39m=[32m"19"[39m
+          [33mr[39m=[32m"1"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+  [36m/>[39m
+[36m</article>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/TasksListMode.test.tsx:168:34
+    166|     fireEvent.click(screen.getByText('Concluídas (7 dias)'));
+    167|     const card = screen.getByRole('article');
+    168|     fireEvent.click(within(card).getByRole('checkbox', { name: 'Reabri…
+       |                                  ^
+    169|
+    170|     expect(onToggleDone).toHaveBeenCalledWith(feita);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > WorkItemCard — estados, ações, teclado e kebab > item concluído risca o título e o checkbox vira "Reabrir tarefa"
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Concluir tarefa"
+
+Here are the accessible roles:
+
+  article:
+
+  Name "Ligar para o cliente, todo":
+  [36m<article[39m
+    [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+    [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+    [33mdata-item-id[39m=[32m"t1"[39m
+    [33mdata-mode[39m=[32m"list"[39m
+    [33mdata-testid[39m=[32m"work-item-card"[39m
+    [33mrole[39m=[32m"article"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Concluir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_0_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_0_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m/>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:62:19
+     60|       <WorkItemCard item={item({ status: 'todo' })} mode="list" onTogg…
+     61|     );
+     62|     expect(screen.getByRole('checkbox', { name: 'Concluir tarefa' })).…
+       |                   ^
+     63|
+     64|     rerender(<WorkItemCard item={item({ status: 'done' })} mode="list"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > WorkItemCard — estados, ações, teclado e kebab > tecla disparada por um filho (checkbox) não abre nem conclui o card
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Concluir tarefa"
+
+Here are the accessible roles:
+
+  article:
+
+  Name "Ligar para o cliente, todo":
+  [36m<article[39m
+    [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+    [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+    [33mdata-item-id[39m=[32m"t1"[39m
+    [33mdata-mode[39m=[32m"list"[39m
+    [33mdata-testid[39m=[32m"work-item-card"[39m
+    [33mrole[39m=[32m"article"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Concluir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_e_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_e_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m/>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:134:29
+    132|     // A tecla borbulha do checkbox até o article; a guarda de alvo im…
+    133|     // trate o Enter/`x` do filho como atalho do PRÓPRIO card.
+    134|     const checkbox = screen.getByRole('checkbox', { name: 'Concluir ta…
+       |                             ^
+    135|     fireEvent.keyDown(checkbox, { key: 'Enter' });
+    136|     fireEvent.keyDown(checkbox, { key: 'x' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > WorkItemCard — estados, ações, teclado e kebab > o checkbox conclui sem abrir o card; clicar no corpo abre
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Concluir tarefa"
+
+Here are the accessible roles:
+
+  article:
+
+  Name "Ligar para o cliente, todo":
+  [36m<article[39m
+    [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+    [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+    [33mdata-item-id[39m=[32m"t1"[39m
+    [33mdata-mode[39m=[32m"list"[39m
+    [33mdata-testid[39m=[32m"work-item-card"[39m
+    [33mrole[39m=[32m"article"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Concluir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_g_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_g_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m/>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:147:28
+    145|     render(<WorkItemCard item={item()} mode="list" onOpen={onOpen} onT…
+    146|
+    147|     fireEvent.click(screen.getByRole('checkbox', { name: 'Concluir tar…
+       |                            ^
+    148|     expect(onToggleDone).toHaveBeenCalledTimes(1);
+    149|     expect(onOpen).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 084 — checkbox CIRCULAR nas três superfícies e título em até 2 linhas
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Concluir tarefa"
+
+Here are the accessible roles:
+
+  article:
+
+  Name "Ligar para o cliente, todo":
+  [36m<article[39m
+    [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+    [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+    [33mdata-item-id[39m=[32m"t1"[39m
+    [33mdata-mode[39m=[32m"list"[39m
+    [33mdata-testid[39m=[32m"work-item-card"[39m
+    [33mrole[39m=[32m"article"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Concluir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_2j_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_2j_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m/>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:302:28
+    300|       const { unmount } = render(<WorkItemCard item={item()} mode={mod…
+    301|
+    302|       const check = screen.getByRole('checkbox', { name: 'Concluir tar…
+       |                            ^
+    303|       expect(check.getAttribute('data-testid')).toBe('task-checkbox');
+    304|       expect(check.className).toContain('rounded-full');
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:299:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 085 — Urgente fica junto ao título e a prioridade padrão desce para a linha de contexto
+TestingLibraryElementError: Unable to find an element by: [data-testid="priority-pill"]
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+[36m>[39m
+  [36m<span[39m
+    [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+  [36m>[39m
+    [0mLigar para o cliente[0m
+  [36m</span>[39m
+  [36m<span[39m
+    [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-destructive/15 text-[hsl(var(--destructive-text))] border-destructive/40"[39m
+    [33mtitle[39m=[32m"Prioridade: Urgente"[39m
+  [36m>[39m
+    [0mU[0m
+  [36m</span>[39m
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_2l_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m>[39m
+    [36m<svg[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+      [33mfill[39m=[32m"none"[39m
+      [33mheight[39m=[32m"24"[39m
+      [33mstroke[39m=[32m"currentColor"[39m
+      [33mstroke-linecap[39m=[32m"round"[39m
+      [33mstroke-linejoin[39m=[32m"round"[39m
+      [33mstroke-width[39m=[32m"2"[39m
+      [33mviewBox[39m=[32m"0 0 24 24"[39m
+      [33mwidth[39m=[32m"24"[39m
+      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+    [36m>[39m
+      [36m<circle[39m
+        [33mcx[39m=[32m"12"[39m
+        [33mcy[39m=[32m"12"[39m
+        [33mr[39m=[32m"1"[39m
+      [36m/>[39m
+      [36m<circle[39m
+        [33mcx[39m=[32m"12"[39m
+        [33mcy[39m=[32m"5"[39m
+        [33mr[39m=[32m"1"[39m
+      [36m/>[39m
+      [36m<circle[39m
+        [33mcx[39m=[32m"12"[39m
+        [33mcy[39m=[32m"19"[39m
+        [33mr[39m=[32m"1"[39m
+      [36m/>[39m
+    [36m</svg>[39m
+  [36m</button>[39m
+[36m</div>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:317:43
+    315|     const { rerender } = render(<WorkItemCard item={item({ priority: '…
+    316|     const headerUrgente = screen.getByText('Ligar para o cliente').par…
+    317|     const urgente = within(headerUrgente).getByTestId('priority-pill');
+       |                                           ^
+    318|     expect(urgente.getAttribute('data-priority')).toBe('urgent');
+    319|     expect(urgente.textContent).toBe('Urgente');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 086 — prazo vencido pinta o texto de destrutivo e acrescenta a tag "Atrasada"
+TestingLibraryElementError: Unable to find an element by: [data-testid="date-label"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, todo, prazo 2026-09-25T10:00:00.000Z"[39m
+      [33maria-roledescription[39m=[32m"tarefa arrastável"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"board"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_2n_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-medium text-[hsl(var(--destructive-text))]"[39m
+          [33mtitle[39m=[32m"Prazo: Atrasada 18 dias"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-circle-alert h-3 w-3"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"8"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12.01"[39m
+              [33my1[39m=[32m"16"[39m
+              [33my2[39m=[32m"16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [0mAtrasada 18 dias[0m
+        [36m</span>[39m
+      [36m</div>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:332:19
+    330|       <WorkItemCard item={item({ due_date: '2026-09-25T10:00:00.000Z' …
+    331|     );
+    332|     expect(screen.getByTestId('date-label').className).toContain('--de…
+       |                   ^
+    333|     expect(screen.getByTestId('overdue-tag').textContent).toContain('A…
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 087 — no card em "Fazendo" o prazo e o lembrete ganham rótulos em duas colunas
+TestingLibraryElementError: Unable to find an element with the text: Prazo. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, doing, prazo 2026-11-20T14:00:00.000Z"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_2p_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-medium text-muted-foreground"[39m
+          [33mtitle[39m=[32m"Prazo: sex 20/11"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-calendar h-3 w-3"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 2v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 2v4"[39m
+            [36m/>[39m
+            [36m<rect[39m
+              [33mheight[39m=[32m"18"[39m
+              [33mrx[39m=[32m"2"[39m
+              [33mwidth[39m=[32m"18"[39m
+              [33mx[39m=[32m"3"[39m
+              [33my[39m=[32m"4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 10h18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [0msex 20/11[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"dialog"[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-medium text-muted-foreground"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mdata-testid[39m=[32m"remind-chip"[39m
+          [33mtitle[39m=[32m"Lembrete: sex., 20/11 09:00"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-bell h-3 w-3"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M10.268 21a2 2 0 0 0 3.464 0"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [0m09:00[0m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-2xs font-medium text-destructive"[39m
+          [33mtitle[39m=[32m"13 dias nesta coluna"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-block h-1.5 w-1.5 rounded-full bg-destructive"[39m
+          [36m/>[39m
+          [0m13d[0m
+        [36m</span>[39m
+      [36m</div>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:352:19
+    350|       />
+    351|     );
+    352|     expect(screen.getByText('Prazo')).toBeTruthy();
+       |                   ^
+    353|     expect(screen.getByText('Lembrete')).toBeTruthy();
+    354|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 087 — o prazo de hoje sai no formato único ("Hoje, 14:00") e o lembrete traz o sino âmbar
+TestingLibraryElementError: Unable to find an element by: [data-testid="date-label"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, doing, prazo 2026-10-13T17:00:00.000Z"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_2s_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-medium text-[hsl(var(--warning-text))]"[39m
+          [33mtitle[39m=[32m"Prazo: Hoje"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-calendar h-3 w-3"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 2v4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M16 2v4"[39m
+            [36m/>[39m
+            [36m<rect[39m
+              [33mheight[39m=[32m"18"[39m
+              [33mrx[39m=[32m"2"[39m
+              [33mwidth[39m=[32m"18"[39m
+              [33mx[39m=[32m"3"[39m
+              [33my[39m=[32m"4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 10h18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [0mHoje[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"dialog"[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-medium text-muted-foreground"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mdata-testid[39m=[32m"remind-chip"[39m
+          [33mtitle[39m=[32m"Lembrete: ter., 13/10 12:00"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-bell h-3 w-3"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M10.268 21a2 2 0 0 0 3.464 0"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [0m12:00[0m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-2xs font-medium text-destructive"[39m
+          [33mtitle[39m=[32m"13 dias nesta coluna"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-block h-1.5 w-1.5 rounded-full bg-destructive"[39m
+          [36m/>[39m
+          [0m13d[0m
+        [36m</span>[39m
+      [36m</div>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:373:19
+    371|
+    372|     // Texto do prazo no formato único do módulo.
+    373|     expect(screen.getByTestId('date-label')).toHaveTextContent('Hoje, …
+       |                   ^
+    374|
+    375|     // Sino do lembrete: existe, é um SVG (o Bell do primitivo) e o íc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 088 — a descrição curta (2 linhas) só aparece em "Fazendo"/selecionado
+TestingLibraryElementError: Unable to find an element with the text: Cliente pediu retorno depois das 14h, com o orçamento revisado.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, doing"[39m
+      [33maria-roledescription[39m=[32m"tarefa arrastável"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"board"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_2v_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-2xs font-medium text-destructive"[39m
+          [33mtitle[39m=[32m"13 dias nesta coluna"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-block h-1.5 w-1.5 rounded-full bg-destructive"[39m
+          [36m/>[39m
+          [0m13d[0m
+        [36m</span>[39m
+      [36m</div>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:391:19
+    389|
+    390|     rerender(<WorkItemCard item={item({ status: 'doing', description: …
+    391|     expect(screen.getByText(desc).className).toContain('line-clamp-2');
+       |                   ^
+    392|   });
+    393|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 089 — em "Aguardando" o motivo vira chip âmbar, truncado e com tooltip
+TestingLibraryElementError: Unable to find an element by: [data-testid="waiting-chip"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, waiting"[39m
+      [33maria-roledescription[39m=[32m"tarefa arrastável"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"board"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_31_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center gap-1 text-2xs font-medium text-destructive"[39m
+          [33mtitle[39m=[32m"13 dias nesta coluna"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-block h-1.5 w-1.5 rounded-full bg-destructive"[39m
+          [36m/>[39m
+          [0m13d[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"flex items-center gap-1 text-2xs text-[hsl(var(--warning-text))] border-t border-border/30 pt-1.5 mt-0.5"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"shrink-0"[39m
+        [36m>[39m
+          [0m⏸[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"truncate"[39m
+        [36m>[39m
+          [0mRetorno da transportadora[0m
+        [36m</span>[39m
+      [36m</p>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:398:25
+    396|     render(<WorkItemCard item={item({ status: 'waiting', waiting_reaso…
+    397|
+    398|     const chip = screen.getByTestId('waiting-chip');
+       |                         ^
+    399|     expect(chip.getAttribute('title')).toBe(motivo);
+    400|     expect(chip.textContent).toContain(motivo);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 090 — card selecionado: borda primary, fundo primary/10, alça ⠿ e data-selected
+AssertionError: expected null to be 'true' // Object.is equality
+
+- Expected:
+"true"
+
++ Received:
+null
+
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:411:50
+    409|
+    410|     rerender(<WorkItemCard item={item()} mode="board" isSelected />);
+    411|     expect(card().getAttribute('data-selected')).toBe('true');
+       |                                                  ^
+    412|     expect(card().className).toContain('border-primary');
+    413|     expect(card().className).toContain('bg-primary/10');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 090 — a seleção do painel (TasksUiProvider.selectedId) também marca o card
+AssertionError: expected null to be 'true' // Object.is equality
+
+- Expected:
+"true"
+
++ Received:
+null
+
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:431:50
+    429|     expect(card().getAttribute('data-selected')).toBeNull();
+    430|     fireEvent.click(screen.getByRole('button', { name: 'abrir painel' …
+    431|     expect(card().getAttribute('data-selected')).toBe('true');
+       |                                                  ^
+    432|     expect(card().className).toContain('bg-primary/10');
+    433|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 090 — o card selecionado RECEBE FOCO quando a seleção do painel muda
+AssertionError: expected null to be 'true' // Object.is equality
+
+- Expected:
+"true"
+
++ Received:
+null
+
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:456:50
+    454|     // o painel, em vez de ficar no controle que o abriu.
+    455|     fireEvent.click(botao);
+    456|     expect(card().getAttribute('data-selected')).toBe('true');
+       |                                                  ^
+    457|     expect(document.activeElement).toBe(card());
+    458|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > 090 — card que já NASCE selecionado (deep link ?task=) não rouba o foco da página
+AssertionError: expected null to be 'true' // Object.is equality
+
+- Expected:
+"true"
+
++ Received:
+null
+
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:470:50
+    468|     // O efeito só age na TRANSIÇÃO para selecionado: um card montado …
+    469|     // selecionado não move o foco de quem abriu a página.
+    470|     expect(card().getAttribute('data-selected')).toBe('true');
+       |                                                  ^
+    471|     expect(document.activeElement).toBe(document.body);
+    472|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  src/components/tasks/__tests__/WorkItemCard.test.tsx > etapas 084–090 — card redesenhado > alvo ≥ 40 px: o card usa o checkbox circular no alvo de 40 px do primitivo
+TestingLibraryElementError: Unable to find an element by: [data-testid="task-checkbox"]
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Ligar para o cliente, todo"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mLigar para o cliente[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_3b_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m/>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/WorkItemCard.test.tsx:476:26
+    474|   it('alvo ≥ 40 px: o card usa o checkbox circular no alvo de 40 px do…
+    475|     render(<WorkItemCard item={item()} mode="list" onToggleDone={vi.fn…
+    476|     const check = screen.getByTestId('task-checkbox');
+       |                          ^
+    477|
+    478|     // O ALVO é o próprio botão do primitivo compartilhado: 40x40 (h-1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  src/components/tasks/__tests__/agendaGroups.test.tsx > TasksAgendaMode — etapa 55 > o card da Agenda é uma linha só de 44px, com checkbox e sem motivo de espera (etapa 56)
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Concluir tarefa"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Concluir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m" h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------button:
+
+  Name "11:00":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"dialog"[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-medium text-muted-foreground"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mdata-testid[39m=[32m"remind-chip"[39m
+    [33mtitle[39m=[32m"Lembrete: ter., 13/10 11:00"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------button:
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m" h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_1a_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<article[39m
+  [33maria-label[39m=[32m"Aguardando retorno, waiting"[39m
+  [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-row h-11 items-center gap-2 rounded-xl px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+  [33mdata-item-id[39m=[32m"i5"[39m
+  [33mdata-mode[39m=[32m"agenda"[39m
+  [33mdata-testid[39m=[32m"work-item-card"[39m
+  [33mrole[39m=[32m"article"[39m
+  [33mtabindex[39m=[32m"0"[39m
+[36m>[39m
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m" h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+  [36m<span[39m
+    [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+  [36m>[39m
+    [0mAguardando retorno[0m
+  [36m</span>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"ml-auto flex shrink-0 items-center gap-1.5 min-w-0 overflow-hidden"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+      [33mtitle[39m=[32m"Prioridade: Média"[39m
+    [36m>[39m
+      [0mM[0m
+    [36m</span>[39m
+    [36m<button[39m
+      [33maria-expanded[39m=[32m"false"[39m
+      [33maria-haspopup[39m=[32m"dialog"[39m
+      [33mclass[39m=[32m"inline-flex items-center gap-1 text-xs font-medium text-muted-foreground"[39m
+      [33mdata-state[39m=[32m"closed"[39m
+      [33mdata-testid[39m=[32m"remind-chip"[39m
+      [33mtitle[39m=[32m"Lembrete: ter., 13/10 11:00"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"lucide lucide-bell h-3 w-3"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"24"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"24"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M10.268 21a2 2 0 0 0 3.464 0"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [0m11:00[0m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m" h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_1a_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m>[39m
+    [36m<svg[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+      [33mfill[39m=[32m"none"[39m
+      [33mheight[39m=[32m"24"[39m
+      [33mstroke[39m=[32m"currentColor"[39m
+      [33mstroke-linecap[39m=[32m"round"[39m
+      [33mstroke-linejoin[39m=[32m"round"[39m
+      [33mstroke-width[39m=[32m"2"[39m
+      [33mviewBox[39m=[32m"0 0 24 24"[39m
+      [33mwidth[39m=[32m"24"[39m
+      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+    [36m>[39m
+      [36m<circle[39m
+        [33mcx[39m=[32m"12"[39m
+        [33mcy[39m=[32m"12"[39m
+        [33mr[39m=[32m"1"[39m
+      [36m/>[39m
+      [36m<circle[39m
+        [33mcx[39m=[32m"12"[39m
+        [33mcy[39m=[32m"5"[39m
+        [33mr[39m=[32m"1"[39m
+      [36m/>[39m
+      [36m<circle[39m
+        [33mcx[39m=[32m"12"[39m
+        [33mcy[39m=[32m"19"[39m
+        [33mr[39m=[32m"1"[39m
+      [36m/>[39m
+    [36m</svg>[39m
+  [36m</button>[39m
+[36m</article>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/agendaGroups.test.tsx:179:25
+    177|     expect(card.className).toContain('flex-row');
+    178|     // checkbox presente na Agenda (na Lista ele já era; no Quadro não)
+    179|     expect(within(card).getByRole('checkbox', { name: 'Concluir tarefa…
+       |                         ^
+    180|     // nada de motivo de espera na linha
+    181|     expect(screen.queryByText('cliente vai responder')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  src/components/inbox/tabs/__tests__/TasksTab.test.tsx > TasksTab > concluir uma tarefa aberta chama complete
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name `/concluir tarefa/i`
+
+Here are the accessible roles:
+
+  button:
+
+  Name "A fazer1":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33mclass[39m=[32m"flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-muted/50 transition-colors"[39m
+    [33mdata-testid[39m=[32m"tasks-group-toggle-todo"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------article:
+
+  Name "Preparar proposta, todo":
+  [36m<article[39m
+    [33maria-label[39m=[32m"Preparar proposta, todo"[39m
+    [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+    [33mdata-item-id[39m=[32m"t1"[39m
+    [33mdata-mode[39m=[32m"list"[39m
+    [33mdata-testid[39m=[32m"work-item-card"[39m
+    [33mrole[39m=[32m"article"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Concluir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Concluir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_t_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33mclass[39m=[32m"flex flex-col gap-1.5"[39m
+  [33mdata-testid[39m=[32m"tasks-group-todo"[39m
+[36m>[39m
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33mclass[39m=[32m"flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-muted/50 transition-colors"[39m
+    [33mdata-testid[39m=[32m"tasks-group-toggle-todo"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m>[39m
+    [36m<svg[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"lucide lucide-chevron-down h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform"[39m
+      [33mfill[39m=[32m"none"[39m
+      [33mheight[39m=[32m"24"[39m
+      [33mstroke[39m=[32m"currentColor"[39m
+      [33mstroke-linecap[39m=[32m"round"[39m
+      [33mstroke-linejoin[39m=[32m"round"[39m
+      [33mstroke-width[39m=[32m"2"[39m
+      [33mviewBox[39m=[32m"0 0 24 24"[39m
+      [33mwidth[39m=[32m"24"[39m
+      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+    [36m>[39m
+      [36m<path[39m
+        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+      [36m/>[39m
+    [36m</svg>[39m
+    [36m<svg[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"lucide lucide-list-todo h-3.5 w-3.5 shrink-0 text-muted-foreground"[39m
+      [33mfill[39m=[32m"none"[39m
+      [33mheight[39m=[32m"24"[39m
+      [33mstroke[39m=[32m"currentColor"[39m
+      [33mstroke-linecap[39m=[32m"round"[39m
+      [33mstroke-linejoin[39m=[32m"round"[39m
+      [33mstroke-width[39m=[32m"2"[39m
+      [33mviewBox[39m=[32m"0 0 24 24"[39m
+      [33mwidth[39m=[32m"24"[39m
+      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+    [36m>[39m
+      [36m<path[39m
+        [33md[39m=[32m"M13 5h8"[39m
+      [36m/>[39m
+      [36m<path[39m
+        [33md[39m=[32m"M13 12h8"[39m
+      [36m/>[39m
+      [36m<path[39m
+        [33md[39m=[32m"M13 19h8"[39m
+      [36m/>[39m
+      [36m<path[39m
+        [33md[39m=[32m"m3 17 2 2 4-4"[39m
+      [36m/>[39m
+      [36m<rect[39m
+        [33mheight[39m=[32m"6"[39m
+        [33mrx[39m=[32m"1"[39m
+        [33mwidth[39m=[32m"6"[39m
+        [33mx[39m=[32m"3"[39m
+        [33my[39m=[32m"4"[39m
+      [36m/>[39m
+    [36m</svg>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"text-[13px] font-semibold text-foreground"[39m
+    [36m>[39m
+      [0mA fazer[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"ml-auto text-xs tabular-nums text-muted-foreground"[39m
+      [33mdata-testid[39m=[32m"tasks-group-toggle-todo-count"[39m
+    [36m>[39m
+      [0m1[0m
+    [36m</span>[39m
+  [36m</button>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"space-y-1.5"[39m
+  [36m>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Preparar proposta, todo"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/70 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/.25)]"[39m
+      [33mdata-item-id[39m=[32m"t1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Concluir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate text-foreground"[39m
+        [36m>[39m
+          [0mPreparar proposta[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_t_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m/>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</section>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/inbox/tabs/__tests__/TasksTab.test.tsx:139:68
+    137|     renderTab(hook);
+    138|
+    139|     fireEvent.click(within(screen.getByTestId('tasks-group-todo')).get…
+       |                                                                    ^
+    140|
+    141|     expect(hook.complete).toHaveBeenCalledWith(expect.objectContaining…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  src/components/inbox/tabs/__tests__/TasksTab.test.tsx > TasksTab > reabrir uma concluída chama move para "todo"
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name `/reabrir tarefa/i`
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Concluídas1":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33mclass[39m=[32m"flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-muted/50 transition-colors"[39m
+    [33mdata-testid[39m=[32m"tasks-group-toggle-done"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------article:
+
+  Name "Enviar catálogo, done":
+  [36m<article[39m
+    [33maria-label[39m=[32m"Enviar catálogo, done"[39m
+    [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/40 opacity-60"[39m
+    [33mdata-item-id[39m=[32m"done1"[39m
+    [33mdata-mode[39m=[32m"list"[39m
+    [33mdata-testid[39m=[32m"work-item-card"[39m
+    [33mrole[39m=[32m"article"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Reabrir tarefa":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Reabrir tarefa"[39m
+    [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Mais opções":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Mais opções"[39m
+    [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+    [33mdata-state[39m=[32m"closed"[39m
+    [33mid[39m=[32m"radix-_r_10_"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33mclass[39m=[32m"flex flex-col gap-1.5"[39m
+  [33mdata-testid[39m=[32m"tasks-group-done"[39m
+[36m>[39m
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33mclass[39m=[32m"flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-muted/50 transition-colors"[39m
+    [33mdata-testid[39m=[32m"tasks-group-toggle-done"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m>[39m
+    [36m<svg[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"lucide lucide-chevron-down h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform"[39m
+      [33mfill[39m=[32m"none"[39m
+      [33mheight[39m=[32m"24"[39m
+      [33mstroke[39m=[32m"currentColor"[39m
+      [33mstroke-linecap[39m=[32m"round"[39m
+      [33mstroke-linejoin[39m=[32m"round"[39m
+      [33mstroke-width[39m=[32m"2"[39m
+      [33mviewBox[39m=[32m"0 0 24 24"[39m
+      [33mwidth[39m=[32m"24"[39m
+      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+    [36m>[39m
+      [36m<path[39m
+        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+      [36m/>[39m
+    [36m</svg>[39m
+    [36m<svg[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"lucide lucide-circle-check h-3.5 w-3.5 shrink-0 text-muted-foreground"[39m
+      [33mfill[39m=[32m"none"[39m
+      [33mheight[39m=[32m"24"[39m
+      [33mstroke[39m=[32m"currentColor"[39m
+      [33mstroke-linecap[39m=[32m"round"[39m
+      [33mstroke-linejoin[39m=[32m"round"[39m
+      [33mstroke-width[39m=[32m"2"[39m
+      [33mviewBox[39m=[32m"0 0 24 24"[39m
+      [33mwidth[39m=[32m"24"[39m
+      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+    [36m>[39m
+      [36m<circle[39m
+        [33mcx[39m=[32m"12"[39m
+        [33mcy[39m=[32m"12"[39m
+        [33mr[39m=[32m"10"[39m
+      [36m/>[39m
+      [36m<path[39m
+        [33md[39m=[32m"m9 12 2 2 4-4"[39m
+      [36m/>[39m
+    [36m</svg>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"text-[13px] font-semibold text-foreground"[39m
+    [36m>[39m
+      [0mConcluídas[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"ml-auto text-xs tabular-nums text-muted-foreground"[39m
+      [33mdata-testid[39m=[32m"tasks-group-toggle-done-count"[39m
+    [36m>[39m
+      [0m1[0m
+    [36m</span>[39m
+  [36m</button>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"space-y-1.5"[39m
+  [36m>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"Enviar catálogo, done"[39m
+      [33mclass[39m=[32m"group relative border bg-card cursor-pointer flex flex-col gap-1.5 rounded-[14px] p-3 min-h-[72px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-[border-color,box-shadow,transform] duration-150 border-border/40 opacity-60"[39m
+      [33mdata-item-id[39m=[32m"done1"[39m
+      [33mdata-mode[39m=[32m"list"[39m
+      [33mdata-testid[39m=[32m"work-item-card"[39m
+      [33mrole[39m=[32m"article"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-start gap-2 min-w-0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Reabrir tarefa"[39m
+          [33mclass[39m=[32m"mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-border flex items-center justify-center hover:border-primary transition-colors"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"block h-2.5 w-2.5 rounded-sm bg-primary"[39m
+          [36m/>[39m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"flex-1 min-w-0 text-sm font-semibold leading-snug truncate line-through text-muted-foreground"[39m
+        [36m>[39m
+          [0mEnviar catálogo[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex items-center rounded-full border px-1.5 py-0.5 text-2xs font-semibold leading-none bg-primary/15 text-primary border-primary/30"[39m
+          [33mtitle[39m=[32m"Prioridade: Média"[39m
+        [36m>[39m
+          [0mM[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-haspopup[39m=[32m"menu"[39m
+          [33maria-label[39m=[32m"Mais opções"[39m
+          [33mclass[39m=[32m"opacity-0 group-hover:opacity-100 focus-visible:opacity-100 h-6 w-6 shrink-0 rounded-md hover:bg-muted transition-opacity flex items-center justify-center"[39m
+          [33mdata-state[39m=[32m"closed"[39m
+          [33mid[39m=[32m"radix-_r_10_"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-ellipsis-vertical h-3.5 w-3.5 text-muted-foreground"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"5"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"19"[39m
+              [33mr[39m=[32m"1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0"[39m
+      [36m/>[39m
+    [36m</article>[39m
+  [36m</div>[39m
+[36m</section>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/inbox/tabs/__tests__/TasksTab.test.tsx:149:68
+    147|
+    148|     fireEvent.click(screen.getByTestId('tasks-group-toggle-done'));
+    149|     fireEvent.click(within(screen.getByTestId('tasks-group-done')).get…
+       |                                                                    ^
+    150|
+    151|     expect(hook.move).toHaveBeenCalledWith(expect.objectContaining({ i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  20 failed | 34 passed (54)
+   Start at  00:17:58
+   Duration  6.98s (transform 3.64s, setup 2.41s, import 10.33s, tests 6.42s, environment 4.98s)
+

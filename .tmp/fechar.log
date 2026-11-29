@@ -1,0 +1,4 @@
+ANTES DE ENTREGAR — um juiz adversarial conferiu seus 'Ponto k' contra o DIFF e não achou prova para:
+   * Ponto 1: O diff mostra só o card e seus testes; não há prova de merge/rebase de dia/2026-10-11, resolução de conflito, nem execução do teste do cartã
+Corrija de verdade (commit novo) ou, se o ponto realmente não procede, rode este MESMO comando de novo sem mudar nada e diga no relato por quê.
+EXIT=3

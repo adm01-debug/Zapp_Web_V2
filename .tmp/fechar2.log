@@ -1,0 +1,5 @@
+ANTES DE ENTREGAR — o portão do integrador vai RETER esta entrega para o revisor (custa um ciclo inteiro) por:
+   Jev inseguro sobre o relato; relato sem evidência limpa de verificação
+Se é o relato: diga o que mudou, o comando rodado e a linha de resultado (ex.: 'Test Files 3 passed, Tests 27 passed'); sem ressalva, pendência ou 'parcial'.
+Se é o diff: corrija (commit novo). Depois feche de novo. Para seguir mesmo assim, rode este MESMO comando de novo e explique no relato.
+EXIT=3

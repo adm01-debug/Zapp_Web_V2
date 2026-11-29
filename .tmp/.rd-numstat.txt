@@ -1,0 +1,5 @@
+2	2	src/components/inbox/tabs/__tests__/TasksTab.test.tsx
+2	2	src/components/tasks/__tests__/TasksListMode.test.tsx
+208	5	src/components/tasks/__tests__/WorkItemCard.test.tsx
+1	1	src/components/tasks/__tests__/agendaGroups.test.tsx
+149	44	src/components/tasks/shared/WorkItemCard.tsx

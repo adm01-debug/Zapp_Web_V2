@@ -1,0 +1,23 @@
+OK      db_guard        0s
+OK      tipos          68s
+OK      lint          179s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+FALHOU  testes        524s  (ver /home/joaquim_ataides/.local/state/zapp-verify/63dae572eabf/testes.log)
+ ❯ src/components/csat/__tests__/CSATDashboard.test.tsx (0 test)
+ ❯ src/components/inbox/__tests__/MessageTemplates.a11y-buttons.test.tsx (0 test)
+ ❯ src/components/catalog/__tests__/ContactSelectionStep.test.tsx (0 test)
+ ❯ src/pages/queue-details/__tests__/QueueDetails.erro.test.tsx (0 test)
+ ❯ src/components/security/__tests__/AuditLogDashboard.test.tsx (0 test)
+ ❯ src/components/talkx/__tests__/TalkXLiveMonitor.states.test.tsx (0 test)
+ ❯ src/components/inbox/__tests__/LocationMessage.test.tsx (0 test)
+ ❯ src/components/dashboard/__tests__/GoalsConfigDialog.test.tsx (0 test)
+ ❯ src/components/inbox/chat/__tests__/ChatMessagesArea.agrupar-envio.test.tsx (0 test)
+ ❯ src/components/catalog/__tests__/CT39_downloadFotos.test.tsx (0 test)
+ ❯ src/components/inbox/__tests__/ContactTypeFilter.grupos.test.tsx (0 test)
+ ❯ src/components/inbox/tabs/__tests__/SalesViewTab.test.tsx (0 test)
+ ❯ src/components/talkx/__tests__/useTalkXLifecycle.test.tsx (0 test)
+ ❯ src/components/settings/__tests__/ChatbotL1Config.test.tsx (0 test)
+ ❯ src/components/contacts/__tests__/ContactD
+VERIFY: VERMELHO em testes (772s)
+EXIT=1
