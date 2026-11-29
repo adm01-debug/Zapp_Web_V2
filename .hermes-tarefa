@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=agenda-atrasadas-semana-dia-pontos
+ID=2610111800e726
+BRANCH=v2/agenda-atrasadas-semana-dia-pontos-2610111800e726
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/agenda-atrasadas-semana-dia-pontos-2610111800e726
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T18:00:13-03:00
+KANBAN=t_5b4373b0
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/agenda-atrasadas-semana-dia-pontos-2610111800e726/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111800e726

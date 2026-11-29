@@ -1,0 +1,10 @@
+Maiores arquivos do diff (linhas somadas e removidas):
+697	0	supabase/migrations/20261006210406_talkx_retry_reabertura_consentimento.sql
+648	0	docs/plans/PLANO_TAREFAS_NIVEL_DESIGN_200_ETAPAS_2026-10-11.md
+580	0	supabase/tests/indeterminate_optout_outbox.sql
+513	0	docs/design/contatos-redesign-2026-10-12/design-medidas.json
+455	31	src/components/tasks/shared/TasksKpiStrip.tsx
+454	0	scripts/db-audit/team-chat-department-transfer-guards.test.sh
+449	0	scripts/db-audit/conversation-closures-reopen-same-day.test.sh
+448	0	src/hooks/reactions/__tests__/useBatchReactions.uma-consulta.test.tsx
+ERRO: o diff tem 2088859 caracteres ADICIONADOS e o revisor recusa por regra acima de 90000 (não dá para revisar tudo). Tire do commit o que é gerado ou não é deste cartão (fixtures, snapshots, manifestos, documentação extensa) ou divida a entrega; se o cartão é um refazer, confira se o cherry-pick não trouxe commits de outro trabalho

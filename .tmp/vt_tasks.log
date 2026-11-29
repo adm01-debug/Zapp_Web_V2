@@ -1,0 +1,12 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/agenda-atrasadas-semana-dia-pontos-2610111800e726
+
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+
+ Test Files  25 passed (25)
+      Tests  246 passed | 1 todo (247)
+   Start at  18:20:36
+   Duration  24.27s (transform 2.52s, setup 5.41s, import 27.95s, tests 34.11s, environment 22.19s)
+
