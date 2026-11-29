@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=message-attempts-log
+ID=2610110930194b
+BRANCH=v2/message-attempts-log-2610110930194b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/message-attempts-log-2610110930194b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T09:30:59-03:00
+KANBAN=t_3403a565
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/message-attempts-log-2610110930194b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610110930194b
+APLICADA_LOCAL=20261011124430_message_attempts.sql sha=55365e6c58e028a7
+PRONTO_SHA=6370d2607ea7dbb16200abe51b19cfd88ba123bd

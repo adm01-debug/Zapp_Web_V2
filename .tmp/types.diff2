@@ -1,0 +1,254 @@
+325a326
+>           effect_started_at: string | null
+350a352
+>           effect_started_at?: string | null
+375a378
+>           effect_started_at?: string | null
+682a686
+>           dedupe_key: string | null
+693a698
+>           dedupe_key?: string | null
+704a710
+>           dedupe_key?: string | null
+2826a2833
+>           migrated_from_reminder_id: string | null
+2847a2855
+>           migrated_from_reminder_id?: string | null
+2868a2877
+>           migrated_from_reminder_id?: string | null
+2915a2925,2931
+>           {
+>             foreignKeyName: "conversation_tasks_migrated_from_reminder_id_fkey"
+>             columns: ["migrated_from_reminder_id"]
+>             isOneToOne: false
+>             referencedRelation: "reminders"
+>             referencedColumns: ["id"]
+>           },
+4193a4210,4236
+>       gmail_oauth_states: {
+>         Row: {
+>           consumed_at: string | null
+>           created_at: string
+>           expires_at: string
+>           id: string
+>           state: string
+>           user_id: string
+>         }
+>         Insert: {
+>           consumed_at?: string | null
+>           created_at?: string
+>           expires_at?: string
+>           id?: string
+>           state: string
+>           user_id: string
+>         }
+>         Update: {
+>           consumed_at?: string | null
+>           created_at?: string
+>           expires_at?: string
+>           id?: string
+>           state?: string
+>           user_id?: string
+>         }
+>         Relationships: []
+>       }
+8416a8460,8495
+>       talkx_storage_purge_queue: {
+>         Row: {
+>           attempts: number
+>           bucket_id: string
+>           enqueued_at: string
+>           id: string
+>           last_error: string | null
+>           object_id: string | null
+>           object_name: string
+>           processed_at: string | null
+>           reason: string
+>         }
+>         Insert: {
+>           attempts?: number
+>           bucket_id: string
+>           enqueued_at?: string
+>           id?: string
+>           last_error?: string | null
+>           object_id?: string | null
+>           object_name: string
+>           processed_at?: string | null
+>           reason?: string
+>         }
+>         Update: {
+>           attempts?: number
+>           bucket_id?: string
+>           enqueued_at?: string
+>           id?: string
+>           last_error?: string | null
+>           object_id?: string | null
+>           object_name?: string
+>           processed_at?: string | null
+>           reason?: string
+>         }
+>         Relationships: []
+>       }
+9136a9216
+>           auth_session_id: string | null
+9148a9229
+>           auth_session_id?: string | null
+9160a9242
+>           auth_session_id?: string | null
+10503a10586
+>       backfill_reminders_to_conversation_tasks: { Args: never; Returns: number }
+10545a10629
+>           effect_started_at: string | null
+10856a10941,10944
+>       consume_gmail_oauth_state: {
+>         Args: { p_state: string; p_user_id: string }
+>         Returns: boolean
+>       }
+11287a11376,11383
+>       get_department_whatsapp_config: {
+>         Args: { p_department_id: string }
+>         Returns: {
+>           has_api_key: boolean
+>           instance_id: string
+>           mode: string
+>         }[]
+>       }
+11292c11388,11391
+<       get_department_whatsapp_mode: { Args: { p_department_id: string }; Returns: string }
+---
+>       get_department_whatsapp_mode: {
+>         Args: { p_department_id: string }
+>         Returns: string
+>       }
+11431c11530
+<           department_id: string | null
+---
+>           department_id: string
+11460a11560,11569
+>       grant_agent_achievement_internal: {
+>         Args: {
+>           p_description: string
+>           p_name: string
+>           p_profile_id: string
+>           p_type: string
+>           p_xp_reward: number
+>         }
+>         Returns: Json
+>       }
+11532a11642,11645
+>       is_last_team_conversation_owner: {
+>         Args: { _conversation_id: string; _profile_id: string }
+>         Returns: boolean
+>       }
+11533a11647,11650
+>       is_team_conversation_creator: {
+>         Args: { _conversation_id: string; _user_id: string }
+>         Returns: boolean
+>       }
+11637a11755,11758
+>       mark_ai_job_effect_started: {
+>         Args: { p_id: string; p_lease_token: string }
+>         Returns: boolean
+>       }
+11742c11863,11869
+<         Args: { p_analysis: Json; p_analyzed_at?: string; p_contact_id: string }
+---
+>         Args: {
+>           p_analysis: Json
+>           p_analyzed_at: string
+>           p_contact_id: string
+>           p_expected_projection_updated_at: string
+>           p_should_project: boolean
+>         }
+11808,11841c11935,11951
+<       record_incoming_call_event:
+<         | {
+<             Args: {
+<               p_contact_id: string
+<               p_is_video: boolean
+<               p_provider_event_id?: string
+<               p_should_notify?: boolean
+<               p_status: string
+<               p_whatsapp_connection_id: string
+<             }
+<             Returns: {
+<               call_id: string
+<               duplicate: boolean
+<               notification_created: boolean
+<               notification_id: string
+<             }[]
+<           }
+<         | {
+<             Args: {
+<               p_contact_id: string
+<               p_direction?: string
+<               p_is_video: boolean
+<               p_provider_event_id?: string
+<               p_should_notify?: boolean
+<               p_status: string
+<               p_whatsapp_connection_id: string
+<             }
+<             Returns: {
+<               call_id: string
+<               duplicate: boolean
+<               notification_created: boolean
+<               notification_id: string
+<             }[]
+<           }
+---
+>       record_incoming_call_event: {
+>         Args: {
+>           p_contact_id: string
+>           p_direction?: string
+>           p_is_video: boolean
+>           p_provider_event_id?: string
+>           p_should_notify?: boolean
+>           p_status: string
+>           p_whatsapp_connection_id: string
+>         }
+>         Returns: {
+>           call_id: string
+>           duplicate: boolean
+>           notification_created: boolean
+>           notification_id: string
+>         }[]
+>       }
+11954c12064
+<         Args: { p_label_prefix: string }
+---
+>         Args: { p_connection_id: string; p_label_prefix: string }
+11962c12072,12076
+<         Args: { p_label_prefix: string; p_new_tag: string }
+---
+>         Args: {
+>           p_connection_id: string
+>           p_label_prefix: string
+>           p_new_tag: string
+>         }
+12012a12127,12141
+>       resolve_network_policy: {
+>         Args: {
+>           p_country_code: string
+>           p_default_max_requests: number
+>           p_default_window_seconds: number
+>           p_endpoint: string
+>           p_ip: string
+>         }
+>         Returns: {
+>           allowed: boolean
+>           rate_limit_max_requests: number
+>           rate_limit_window_seconds: number
+>           reason: string
+>         }[]
+>       }
+12028a12158,12167
+>       }
+>       revoke_auth_sessions: {
+>         Args: {
+>           p_actor_user_id?: string
+>           p_preserve_session_id?: string
+>           p_scope: string
+>           p_target_session_id?: string
+>           p_target_user_id?: string
+>         }
+>         Returns: number

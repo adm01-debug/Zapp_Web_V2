@@ -1,0 +1,1 @@
+-- vazio: prova do vermelho (migration sob teste sem efeito)
