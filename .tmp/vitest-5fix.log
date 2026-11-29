@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/prova-verde-hooks-3560-tsc-2610171333210a
+
+
+ Test Files  5 passed (5)
+      Tests  47 passed (47)
+   Start at  15:28:09
+   Duration  2.55s (transform 861ms, setup 643ms, import 1.96s, tests 985ms, environment 2.52s)
+
