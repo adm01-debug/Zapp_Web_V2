@@ -85,7 +85,7 @@ BEGIN
   ) THEN
     CREATE POLICY sla_violations_select_contato_visivel
       ON public.sla_violations FOR SELECT
-      USING (public.is_contact_visible_to_user(contact_id));
+      USING (public.is_contact_visible_to_user(contact_id, auth.uid()));
   END IF;
 END
 $$;
