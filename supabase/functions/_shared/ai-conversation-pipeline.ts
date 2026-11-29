@@ -205,7 +205,7 @@ export function neutralizarTurno(texto: string): string {
  * modelo não distinguiria os papéis — por isso o nome recebe uma marca.
  */
 function nomeDoInterlocutor(contactName?: string | null): string {
-  const nome = (contactName || 'Cliente').replace(/[\[\]\r\n]/g, ' ').trim() || 'Cliente';
+  const nome = (contactName || 'Cliente').replace(/[[\]\r\n]/g, ' ').trim() || 'Cliente';
   return nome.toLowerCase() === 'atendente' ? `${nome} (contato)` : nome;
 }
 
