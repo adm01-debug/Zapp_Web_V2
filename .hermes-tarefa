@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=auditoria-500-revisao
+ID=2610191857cd40
+BRANCH=v2/auditoria-500-revisao-2610191857cd40
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/auditoria-500-revisao-2610191857cd40
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-19T18:57:18-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/auditoria-500-revisao-2610191857cd40/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-19
+DB_LOCAL=v2-2610191857cd40
+MECANICA_ENTRADA=nenhuma
+MECANICA_ESCOPO=0
+PRONTO_SHA=0d56d2d60d1323ecdf3197c67b6e755c65d995ea
