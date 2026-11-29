@@ -1,0 +1,454 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-069-testes-pinos-convites-departament-26100823563e8b/.tmp/prova-base
+
+xxx·xxxxxxxxxxxxx··x·-
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx > useCreateDepartmentInvite — codigo do convite vem da RPC (nao do cliente) > devolve o codigo que a RPC gerou, sem sortear nada no cliente
+AssertionError: expected undefined to deeply equal { ok: true, invite_id: 'inv-9', …(1) }
+
+- Expected:
+{
+  "code": "ZX9Y8W7V",
+  "invite_id": "inv-9",
+  "ok": true,
+}
+
++ Received:
+undefined
+
+ ❯ src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx:76:53
+     74|     const result = criarConvite();
+     75|     await act(async () => {
+     76|       await expect(result.current.mutateAsync('Ana')).resolves.toEqual…
+       |                                                     ^
+     77|         ok: true,
+     78|         invite_id: 'inv-9',
+ ❯ ../../node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> ../../node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx:75:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx > useCreateDepartmentInvite — codigo do convite vem da RPC (nao do cliente) > nao escreve em tabela nenhuma: nem department_invites nem a auditoria do cliente
+AssertionError: expected [ 'department_invites', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "department_invites",
++   "department_audit_logs",
++ ]
+
+ ❯ src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx:107:23
+    105|     // `department_invitations` e a auditoria `create_invite` sao grav…
+    106|     // (SECURITY DEFINER) na mesma transacao: o cliente nao toca tabel…
+    107|     expect(f.tabelas).toEqual([]);
+       |                       ^
+    108|     expect(f.inserts).toEqual([]);
+    109|     expect(f.tabelas).not.toContain('department_invites');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx > useCreateDepartmentInvite — codigo do convite vem da RPC (nao do cliente) > RPC sem codigo no retorno e erro: o cliente nunca inventa o codigo
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx:120:53
+    118|     const result = criarConvite();
+    119|     await act(async () => {
+    120|       await expect(result.current.mutateAsync('Ana')).rejects.toThrow(
+       |                                                     ^
+    121|         'create_department_invite_failed',
+    122|       );
+ ❯ ../../node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> ../../node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/hooks/team-chat/__tests__/departmentInviteCode.random.test.tsx:119:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/rls-contract.test.ts > Contrato de schema real do Team Chat (TC-011 / #166) > useCreateDepartmentInvite usa so o que o snapshot do banco tem: a RPC do convite
+AssertionError: expected [ { …(3) }, { …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "op": "insert",
++     "payload": {
++       "code": "99N3ZTI1",
++       "created_by": "user-1",
++       "department_id": "dep-1",
++       "expires_at": "2026-10-16T03:06:19.673Z",
++     },
++     "table": "department_invites",
++   },
++   {
++     "op": "insert",
++     "payload": {
++       "action": "create_invite",
++       "department_id": "dep-1",
++       "details": {
++         "code": "99N3ZTI1",
++         "profile_name": "Ana",
++       },
++       "profile_id": "user-1",
++     },
++     "table": "department_audit_logs",
++   },
++ ]
+
+ ❯ src/hooks/team-chat/__tests__/rls-contract.test.ts:188:23
+    186|     // O contrato atual cria o convite pela RPC: o cliente nao escreve…
+    187|     // (o INSERT em `department_audit_logs` feito pelo cliente foi rev…
+    188|     expect(f.arestas).toEqual([]);
+       |                       ^
+    189|
+    190|     // A RPC chamada existe no snapshot e os parametros que o hook man…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useDepartmentInvites — leitura pela tabela atual > consulta department_invitations (status pendente) e nunca department_invites
+AssertionError: expected [ 'department_invites', …(3) ] to include 'department_invitations'
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:90:28
+     88|     await waitFor(() => expect(result.current.data).toHaveLength(1));
+     89|
+     90|     expect(alvosTocados()).toContain('department_invitations');
+       |                            ^
+     91|     expect(alvosTocados()).not.toContain('department_invites');
+     92|     expect(f.chamadas).toContainEqual({ alvo: 'department_invitations'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useCreateDepartmentInvite — cria pela RPC, nao por INSERT direto > chama create_department_invite e nao escreve em tabela nenhuma (auditoria e do banco)
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'create_department_invite', …(1) ]
+
+Number of calls: 0
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:110:19
+    108|     });
+    109|
+    110|     expect(f.rpc).toHaveBeenCalledWith('create_department_invite', {
+       |                   ^
+    111|       p_department_id: 'dep-1',
+    112|       p_max_uses: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useCreateDepartmentInvite — cria pela RPC, nao por INSERT direto > ok:false da RPC vira erro (nao passa como convite criado)
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:125:53
+    123|
+    124|     await act(async () => {
+    125|       await expect(result.current.mutateAsync('Ana')).rejects.toThrow(…
+       |                                                     ^
+    126|     });
+    127|   });
+ ❯ ../../node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> ../../node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:124:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useDeleteDepartmentInvite — revoga, nao apaga a tabela aposentada > marca status revoked em department_invitations
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) } ] to deep equally contain { Object (alvo, op, ...) }
+
+- Expected:
+{
+  "alvo": "department_invitations",
+  "args": {
+    "status": "revoked",
+  },
+  "op": "update",
+}
+
++ Received:
+[
+  {
+    "alvo": "department_invites",
+    "args": undefined,
+    "op": "delete",
+  },
+  {
+    "alvo": "department_invites",
+    "args": {
+      "coluna": "id",
+      "valor": "inv-1",
+    },
+    "op": "eq",
+  },
+  {
+    "alvo": "department_audit_logs",
+    "args": {
+      "action": "delete_invite",
+      "department_id": "dep-1",
+      "details": {
+        "invite_id": "inv-1",
+        "profile_name": "Ana",
+      },
+      "profile_id": "user-1",
+    },
+    "op": "insert",
+  },
+]
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:138:24
+    136|     });
+    137|
+    138|     expect(f.chamadas).toContainEqual({ alvo: 'department_invitations'…
+       |                        ^
+    139|     expect(alvosTocados()).not.toContain('department_invites');
+    140|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useDeleteDepartmentInvite — revoga, nao apaga a tabela aposentada > zero linhas afetadas (RLS filtrou) nao passa como sucesso
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:150:7
+    148|       await expect(
+    149|         result.current.mutateAsync({ inviteId: 'inv-inexistente', acto…
+    150|       ).rejects.toThrow();
+       |       ^
+    151|     });
+    152|   });
+ ❯ ../../node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../../node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> ../../node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:147:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useAcceptDepartmentInvite — convite invalido, expirado ou esgotado > codigo inexistente/expirado (invalid_or_expired_code) falha com o motivo tipado
+TypeError: useAcceptDepartmentInvite is not a function
+ ❯ renderHook.wrapper src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:159:41
+    157|     f.rpc.mockResolvedValue({ data: { ok: false, error: 'invalid_or_ex…
+    158|
+    159|     const { result } = renderHook(() => useAcceptDepartmentInvite(), {…
+       |                                         ^
+    160|
+    161|     await act(async () => {
+ ❯ TestComponent ../../node_modules/@testing-library/react/dist/pure.js:339:27
+ ❯ Object.react_stack_bottom_frame ../../node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks ../../node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent ../../node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV ../../node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useAcceptDepartmentInvite — convite invalido, expirado ou esgotado > convite esgotado (use_count >= max_uses) falha com invite_exhausted
+TypeError: useAcceptDepartmentInvite is not a function
+ ❯ renderHook.wrapper src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:171:41
+    169|     f.rpc.mockResolvedValue({ data: { ok: false, error: 'invite_exhaus…
+    170|
+    171|     const { result } = renderHook(() => useAcceptDepartmentInvite(), {…
+       |                                         ^
+    172|
+    173|     await act(async () => {
+ ❯ TestComponent ../../node_modules/@testing-library/react/dist/pure.js:339:27
+ ❯ Object.react_stack_bottom_frame ../../node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks ../../node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent ../../node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV ../../node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useAcceptDepartmentInvite — convite invalido, expirado ou esgotado > codigo valido entra no departamento e devolve o departamento da RPC
+TypeError: useAcceptDepartmentInvite is not a function
+ ❯ renderHook.wrapper src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:181:41
+    179|     f.rpc.mockResolvedValue({ data: { ok: true, department_id: 'dep-7'…
+    180|
+    181|     const { result } = renderHook(() => useAcceptDepartmentInvite(), {…
+       |                                         ^
+    182|
+    183|     await act(async () => {
+ ❯ TestComponent ../../node_modules/@testing-library/react/dist/pure.js:339:27
+ ❯ Object.react_stack_bottom_frame ../../node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks ../../node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent ../../node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV ../../node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork ../../node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync ../../node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx > useDepartmentWhatsAppCredentials — RPC de leitura atual > le por get_department_whatsapp_config (p_department_id) e mapeia mode/instance_id/has_api_key
+AssertionError: expected "vi.fn()" to be called with arguments: [ …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "get_department_whatsapp_config",
++   "get_department_whatsapp_credentials",
+    {
+      "p_department_id": "dep-1",
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentManagement.test.tsx:203:19
+    201|     await waitFor(() => expect(result.current.data).toBeTruthy());
+    202|
+    203|     expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_config…
+       |                   ^
+    204|     expect(f.rpc).not.toHaveBeenCalledWith('get_department_whatsapp_cr…
+    205|     // `evolution_url` e o campo legado do formulario atual: sem colun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx > useDepartmentWhatsAppCredentials — contrato da RPC de configuracao > chama get_department_whatsapp_config com p_department_id (assinatura real do banco)
+AssertionError: expected "vi.fn()" to be called with arguments: [ …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "get_department_whatsapp_config",
++   "get_department_whatsapp_credentials",
+    {
+      "p_department_id": "dep-1",
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx:57:19
+     55|   it('chama get_department_whatsapp_config com p_department_id (assina…
+     56|     await runQuery();
+     57|     expect(f.rpc).toHaveBeenCalledWith('get_department_whatsapp_config…
+       |                   ^
+     58|       p_department_id: 'dep-1',
+     59|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx > useDepartmentWhatsAppCredentials — contrato da RPC de configuracao > nao chama mais a RPC antiga service_role-only
+AssertionError: expected "vi.fn()" to not be called with arguments: [ …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "get_department_whatsapp_credentials",
+-   Anything,
++   {
++     "p_department_id": "dep-1",
++   },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx:64:23
+     62|   it('nao chama mais a RPC antiga service_role-only', async () => {
+     63|     await runQuery();
+     64|     expect(f.rpc).not.toHaveBeenCalledWith('get_department_whatsapp_cr…
+       |                       ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx > useDepartmentWhatsAppCredentials — contrato da RPC de configuracao > mapeia a tabela real (mode) para o tipo declarado do hook
+AssertionError: expected { mode: 'none', evolution_url: null } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
+-   "has_api_key": true,
+-   "instance_id": "inst-1",
+-   "mode": "evolution",
++ {
++   "evolution_url": null,
++   "mode": "none",
+  }
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx:69:17
+     67|   it('mapeia a tabela real (mode) para o tipo declarado do hook', asyn…
+     68|     const out = await runQuery();
+     69|     expect(out).toEqual(expect.objectContaining({ mode: 'evolution', i…
+       |                 ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx > useDepartmentWhatsAppCredentials — contrato da RPC de configuracao > sem linha de departamento (null) devolve o default "none"
+AssertionError: expected { mode: 'none', evolution_url: null } to deeply equal { mode: 'none', …(3) }
+
+- Expected
++ Received
+
+  {
+    "evolution_url": null,
+-   "has_api_key": false,
+-   "instance_id": null,
+    "mode": "none",
+  }
+
+ ❯ src/hooks/team-chat/__tests__/useDepartmentWhatsAppCredentials.contrato-rpc.test.tsx:81:17
+     79|     f.rpc.mockResolvedValueOnce({ data: null, error: null });
+     80|     const out = await runQuery();
+     81|     expect(out).toEqual({ mode: 'none', instance_id: null, has_api_key…
+       |                 ^
+     82|   });
+     83| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  17 failed | 4 passed | 1 todo (22)
+   Start at  00:06:16
+   Duration  3.57s (transform 1.39s, setup 2.78s, import 2.18s, tests 671ms, environment 5.89s)
+

@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=sl-069-testes-pinos-convites-departament
+ID=26100823563e8b
+BRANCH=v2/sl-069-testes-pinos-convites-departament-26100823563e8b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-069-testes-pinos-convites-departament-26100823563e8b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-08T23:56:13-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-069-testes-pinos-convites-departament-26100823563e8b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-08
+DB_LOCAL=v2-26100823563e8b
+PRONTO_SHA=74773f7a4cbeede392d874e14b3462f52fd9a2fd

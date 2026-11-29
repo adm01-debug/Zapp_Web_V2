@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-069-testes-pinos-convites-departament-26100823563e8b
+
+············-·········
+
+ Test Files  4 passed (4)
+      Tests  21 passed | 1 todo (22)
+   Start at  00:06:10
+   Duration  3.04s (transform 1.54s, setup 2.40s, import 1.71s, tests 504ms, environment 5.20s)
+
