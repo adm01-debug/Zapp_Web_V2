@@ -35,6 +35,14 @@ import {
  * corpo rejeita. Sem o fix, o timer desarma nos headers e nada aborta — o
  * teste cai no "NAO_TERMINOU" do race.
  */
+/**
+ * IA-EGRESS-001: o endpoint de teste (`provedor.test`, `webhook.test`) não existe
+ * no DNS. O resolver é injetado — o CI roda com `--allow-net=127.0.0.1`, sem
+ * resolução DNS pública — e devolve um endereço público fixo, então a validação
+ * de egress passa sem rede.
+ */
+const EGRESS_DE_TESTE = { resolver: () => Promise.resolve(["1.1.1.1"]) } as const;
+
 function stubFetchCorpoTravado(): { restaurar: () => void } {
   const original = globalThis.fetch;
   globalThis.fetch = ((_input: unknown, init?: RequestInit) => {
@@ -104,13 +112,17 @@ Deno.test("IA-TIMEOUT-001 callOpenAICompatible: corpo que não termina é aborta
       endpoint: "https://provedor.test/v1/chat",
       apiKey: "k",
       messages: [],
-      options,
+      options: { ...options, egress: EGRESS_DE_TESTE },
     }));
 });
 
 Deno.test("IA-TIMEOUT-001 callCustomWebhook: corpo que não termina é abortado dentro do orçamento", async () => {
   await corpoTravadoDeveAbortar("callCustomWebhook", (options) =>
-    callCustomWebhook({ endpoint: "https://webhook.test/ia", messages: [], options }));
+    callCustomWebhook({
+      endpoint: "https://webhook.test/ia",
+      messages: [],
+      options: { ...options, egress: EGRESS_DE_TESTE },
+    }));
 });
 
 // ---------------------------------------------------------------------------
@@ -129,9 +141,18 @@ Deno.test("IA-TIMEOUT-001 sem timeoutMs: nenhum signal vai ao fetch e os bytes p
     const chamadas: Array<[string, () => Promise<Response>]> = [
       ["callLovableAI", () => callLovableAI({ messages: [], apiKey: "k" })],
       ["callOpenAICompatible", () =>
-        callOpenAICompatible({ endpoint: "https://provedor.test/v1/chat", apiKey: "k", messages: [] })],
+        callOpenAICompatible({
+          endpoint: "https://provedor.test/v1/chat",
+          apiKey: "k",
+          messages: [],
+          options: { egress: EGRESS_DE_TESTE },
+        })],
       ["callCustomWebhook", () =>
-        callCustomWebhook({ endpoint: "https://webhook.test/ia", messages: [] })],
+        callCustomWebhook({
+          endpoint: "https://webhook.test/ia",
+          messages: [],
+          options: { egress: EGRESS_DE_TESTE },
+        })],
     ];
     for (const [rotulo, chamar] of chamadas) {
       const resposta = await chamar();
