@@ -69,7 +69,7 @@ export function AchievementDetailDialog({ achievement, onClose, onClaim }: Achie
                 <span className="text-muted-foreground">Progresso</span>
                 <span>{achievement.progress}/{achievement.target}</span>
               </div>
-              <Progress value={(achievement.progress / achievement.target) * 100} className="h-3" />
+              <Progress value={(achievement.progress / achievement.target) * 100} aria-label={`Progresso de ${achievement.name}`} className="h-3" />
             </div>
           )}
 

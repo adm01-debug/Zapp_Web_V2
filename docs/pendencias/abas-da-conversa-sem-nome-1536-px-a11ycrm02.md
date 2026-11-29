@@ -1,7 +1,9 @@
 # A11Y-CRM-02 — Abas da conversa sem nome < 1536 px
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: Ja estava pronto: `ConversationTabs.tsx:82` tem `aria-label="Seções da conversa"`.
+
 - **Anexo**: 04 · **Seção**: 3.11 Auditorias Y14 (a11y), Y24 (RLS) e W4 (performance) — sem correção versionada
 
 ## Descrição e origem

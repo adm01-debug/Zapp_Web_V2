@@ -1,7 +1,9 @@
 # A11Y-02 — Combobox de filtros sem nome acessível
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: Ja estava pronto: `DashboardFilters.tsx:225` (aria-label="Filtrar por fila") e `:246` (aria-label="Filtrar por agente").
+
 - **Anexo**: 02 · **Seção**: 3.8 Resíduos/débitos do Dashboard e auditoria A11Y
 
 ## Descrição e origem
