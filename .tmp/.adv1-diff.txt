@@ -1,0 +1,1578 @@
+diff --git a/supabase/functions/_shared/__tests__/evolution-presence-real.test.ts b/supabase/functions/_shared/__tests__/evolution-presence-real.test.ts
+new file mode 100644
+index 0000000000..a3e61ddc90
+--- /dev/null
++++ b/supabase/functions/_shared/__tests__/evolution-presence-real.test.ts
+@@ -0,0 +1,171 @@
++/**
++ * Presenca REAL (online/offline) do contato — contrato executavel do `presence.update`.
++ *
++ * O que este cartao soma (fusao B02-functions-37 + dia): alem do indicador
++ * "digitando", o handler passou a gravar a presenca REAL do contato no 1:1.
++ * A dia so publicava o broadcast e nunca tocava `contacts`; o teste do indicador
++ * (`evolution-presence-group-typing.test.ts`) continua sendo o contrato do canal.
++ *
++ * O que fica travado aqui:
++ *   1. 1:1 com estado 'online' -> `contacts.presence_status='online'` +
++ *      `presence_updated_at`, SEM perder o broadcast `contact_typing`;
++ *   2. transicao online -> offline grava `last_seen_at` (o "visto por ultimo");
++ *   3. offline direto (o contato ja vinha offline) NAO reescreve `last_seen_at`
++ *      — o horario nao pode ser inventado nem adiantado;
++ *   4. grupo NAO grava presenca em `contacts` (grupo nao tem presenca propria).
++ */
++import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
++import { handlePresenceUpdate } from "../evolution-webhook-handlers.ts";
++import { invalidateConnectionCache } from "../evolution-helpers.ts";
++import type { EvolutionDbClient } from "../evolution-types.ts";
++
++interface Sent {
++  channel: string;
++  msg: { type: string; event: string; payload: Record<string, unknown> };
++}
++
++/**
++ * Client chainable minimo: conexao e contato fixos, `presence_status` atual
++ * controlavel e todo `update` registrado (o efeito que o teste afirma).
++ */
++function fakeDb(opts: { estadoAtual?: string } = {}) {
++  const estado = opts.estadoAtual ?? "offline";
++  const sends: Sent[] = [];
++  const updates: Record<string, unknown>[] = [];
++  let tabela = "";
++
++  function settle() {
++    if (tabela === "whatsapp_connections") return { data: { id: "conn-1" }, error: null };
++    if (tabela === "contacts") {
++      return {
++        data: {
++          id: "contato-1",
++          avatar_url: null,
++          assigned_to: null,
++          name: null,
++          presence_status: estado,
++        },
++        error: null,
++      };
++    }
++    return { data: null, error: null };
++  }
++
++  // eslint-disable-next-line @typescript-eslint/no-explicit-any
++  const chain: any = {
++    select: () => chain,
++    eq: () => chain,
++    in: () => chain,
++    is: () => chain,
++    not: () => chain,
++    gte: () => chain,
++    like: () => chain,
++    match: () => chain,
++    filter: () => chain,
++    order: () => chain,
++    limit: () => chain,
++    insert: () => chain,
++    upsert: () => chain,
++    delete: () => chain,
++    update: (payload: Record<string, unknown>) => {
++      updates.push(payload);
++      return chain;
++    },
++    single: () => Promise.resolve(settle()),
++    maybeSingle: () => Promise.resolve(settle()),
++    then: (resolve: (v: unknown) => unknown) => resolve(settle()),
++  };
++
++  const client = {
++    from: (t: string) => {
++      tabela = t;
++      return chain;
++    },
++    rpc: () => Promise.resolve({ data: false, error: null }),
++    storage: {
++      from: () => ({
++        upload: () => Promise.resolve({ data: null, error: null }),
++        getPublicUrl: () => ({ data: { publicUrl: "" } }),
++      }),
++    },
++    channel: (name: string) => ({
++      send: (msg: Sent["msg"]) => {
++        sends.push({ channel: name, msg });
++        return Promise.resolve(null);
++      },
++    }),
++    removeChannel: () => {},
++  } as unknown as EvolutionDbClient;
++
++  return { client, sends, updates };
++}
++
++const DIRETO = "5511999999999@s.whatsapp.net";
++const GRUPO = "120363000000000001@g.us";
++const PARTICIPANTE = "5511988887777@s.whatsapp.net";
++
++Deno.test("1:1 online: grava presence_status=online e mantem o broadcast do indicador", async () => {
++  invalidateConnectionCache();
++  const db = fakeDb();
++
++  await handlePresenceUpdate(db.client, "inst-1", {
++    id: DIRETO,
++    presences: { [DIRETO]: { lastKnownPresence: "online" } },
++  });
++
++  assertEquals(db.sends.length, 1, "o indicador da dia continua sendo publicado");
++  assertEquals(db.updates.length, 1, "a presenca real tem de ser gravada uma vez");
++  assertEquals(db.updates[0].presence_status, "online");
++  assertEquals(typeof db.updates[0].presence_updated_at, "string");
++  assertEquals("last_seen_at" in db.updates[0], false, "online nao marca 'visto por ultimo'");
++});
++
++Deno.test("1:1 envelope direto (status online): tambem grava a presenca", async () => {
++  invalidateConnectionCache();
++  const db = fakeDb();
++
++  await handlePresenceUpdate(db.client, "inst-1", { id: DIRETO, status: "online" });
++
++  assertEquals(db.updates.length, 1, "o envelope Presence {status} entra pelo mesmo caminho");
++  assertEquals(db.updates[0].presence_status, "online");
++});
++
++Deno.test("transicao online -> offline grava last_seen_at", async () => {
++  invalidateConnectionCache();
++  const db = fakeDb({ estadoAtual: "online" });
++
++  await handlePresenceUpdate(db.client, "inst-1", {
++    id: DIRETO,
++    presences: { [DIRETO]: { lastKnownPresence: "offline" } },
++  });
++
++  assertEquals(db.updates.length, 1);
++  assertEquals(db.updates[0].presence_status, "offline");
++  assertEquals(typeof db.updates[0].last_seen_at, "string", "a saida do contato que estava online marca o horario");
++});
++
++Deno.test("offline direto nao reescreve last_seen_at", async () => {
++  invalidateConnectionCache();
++  const db = fakeDb({ estadoAtual: "offline" });
++
++  await handlePresenceUpdate(db.client, "inst-1", {
++    id: DIRETO,
++    presences: { [DIRETO]: { lastKnownPresence: "offline" } },
++  });
++
++  assertEquals(db.updates.length, 1, "o estado continua sendo atualizado");
++  assertEquals(db.updates[0].presence_status, "offline");
++  assertEquals("last_seen_at" in db.updates[0], false, "contato que ja vinha offline nao inventa horario");
++});
++
++Deno.test("grupo nao grava presenca em contacts (grupo nao tem presenca propria)", async () => {
++  invalidateConnectionCache();
++  const db = fakeDb();
++
++  await handlePresenceUpdate(db.client, "inst-g", {
++    id: GRUPO,
++    presences: { [PARTICIPANTE]: { lastKnownPresence: "online" } },
++  });
++
++  assertEquals(db.updates.length, 0, "presenca real e so do 1:1");
++});
+diff --git a/supabase/functions/_shared/evolution-api-proxy.ts b/supabase/functions/_shared/evolution-api-proxy.ts
+index ae337e436a..b572748c47 100644
+--- a/supabase/functions/_shared/evolution-api-proxy.ts
++++ b/supabase/functions/_shared/evolution-api-proxy.ts
+@@ -1,6 +1,11 @@
+ // Shared proxy logic for Evolution API edge function
+ import { translateV2ToGo } from "./evolution-go-routes.ts";
+ import { instanceNameFromV2Path } from "./evolution-instance-token.ts";
++import {
++  mediaEgressPolicyFromEnv,
++  resolveMediaEgressUrl,
++  type MediaEgressPolicy,
++} from "./media-egress.ts";
+ 
+ // GO responde envios como { message:'success', data:{ Info:{ ID, Chat, IsFromMe,… }, Message } }.
+ // O frontend (messageSender, useChatMediaSending, useSendProduct) lê key.id/messageId (shape v2).
+@@ -322,6 +327,40 @@ interface PrivateStorageSigner {
+   };
+ }
+ 
++/**
++ * Hosts de mídia que o app já trata como provedor próprio, além do que a
++ * política de egress monta do ambiente (SUPABASE_URL/EVOLUTION_API_URL +
++ * MEDIA_EGRESS_ALLOWED_*). É o CDN de imagens do catálogo — a MESMA constante
++ * de `src/lib/cfImages.ts` (CF_IMAGES_HOST). Sem ele, enviar foto de produto
++ * (media_url aponta para o imagedelivery.net) quebraria: o card manda aceitar
++ * "provedores configurados".
++ */
++export const CONFIGURED_MEDIA_HOST_SUFFIXES = ["imagedelivery.net"] as const;
++
++/** Política de egress aplicada a URL de mídia que ENTREGA ao provedor. */
++export function outboundMediaEgressPolicy(): MediaEgressPolicy {
++  const base = mediaEgressPolicyFromEnv();
++  const hostSuffixes = base.hostSuffixes.slice();
++  for (const extra of CONFIGURED_MEDIA_HOST_SUFFIXES) {
++    if (!hostSuffixes.includes(extra)) hostSuffixes.push(extra);
++  }
++  return { trustedOrigins: base.trustedOrigins, hostSuffixes };
++}
++
++/**
++ * Valida uma URL de mídia como DESTINO de envio e devolve a forma normalizada,
++ * ou null quando o host é arbitrário (loopback, link-local, IP literal fora de
++ * origem confiável ou domínio não permitido). É o mesmo juízo da política de
++ * download, reaproveitado para o que a Edge MANDA ao provedor buscar.
++ */
++export function resolveAllowedMediaEgressUrl(
++  url: string,
++  policy: MediaEgressPolicy = outboundMediaEgressPolicy()
++): string | null {
++  const resolved = resolveMediaEgressUrl(url, policy);
++  return resolved ? resolved.toString() : null;
++}
++
+ export async function resolvePrivateBucketUrl(
+   supabase: PrivateStorageSigner,
+   url: string,
+diff --git a/supabase/functions/_shared/evolution-webhook-handlers.ts b/supabase/functions/_shared/evolution-webhook-handlers.ts
+index e87a52316c..242b3ad603 100644
+--- a/supabase/functions/_shared/evolution-webhook-handlers.ts
++++ b/supabase/functions/_shared/evolution-webhook-handlers.ts
+@@ -191,10 +191,18 @@ export async function handleContactsUpsert(supabase: EvolutionDbClient, instance
+   }
+ }
+ 
++// Presenca ("digitando" e online/offline) do CONTATO — PD-68.
++//
++// Seguranca: este handler so e alcancado pelo caminho ja validado do
++// evolution-webhook (gate R2-API-021 — assinatura HMAC/EVOLUTION_WEBHOOK_SECRET
++// ou instanceToken por instancia — roda ANTES de qualquer handler; ver
++// evolution-webhook/index.ts). Aqui dentro o guard residual e fail-closed: sem
++// instancia registrada (getConnectionByInstance) ou sem contato correspondente,
++// NADA e publicado.
+ // deno-lint-ignore no-explicit-any
+ export async function handlePresenceUpdate(supabase: EvolutionDbClient, instance: string, data: unknown) {
+   const presenceData = isRecord(data) ? data : {};
+-  const jid = (presenceData.id as string) || (presenceData.remoteJid as string);
++  const jid = ((presenceData.id as string) || (presenceData.remoteJid as string) || '').trim();
+   if (!jid) return;
+ 
+   // `status@broadcast` é o recado/status do WhatsApp, não a presença de um chat:
+@@ -208,6 +216,9 @@ export async function handlePresenceUpdate(supabase: EvolutionDbClient, instance
+   // do evento é o chat (o próprio grupo). No 1:1 os dois coincidem.
+   let isComposing = false;
+   let typingParticipant: string | null = null;
++  // Presença REAL (online/offline) do contato — só existe no 1:1.
++  let online = false;
++  let offline = false;
+   if (presences) {
+     const entradas = Object.entries(presences);
+     if (isGroup) {
+@@ -221,15 +232,28 @@ export async function handlePresenceUpdate(supabase: EvolutionDbClient, instance
+       isComposing = !!autor &&
+         (autor[1]?.lastKnownPresence === "composing" || autor[1]?.status === "composing");
+     } else {
+-      isComposing = entradas.some(
+-        ([, p]) => p?.lastKnownPresence === "composing" || p?.status === "composing",
+-      );
++      // O GO entrega os dois envelopes neste ramo: ChatPresence
++      // {presences:{jid:{lastKnownPresence}}} (composing/paused) e Presence {status}
++      // (online/offline, às vezes available/unavailable). Colhemos TODOS os estados
++      // e derivamos digitando e presença real.
++      const estados: string[] = [];
++      for (const [, p] of entradas) {
++        const valor = p?.lastKnownPresence ?? p?.status;
++        if (typeof valor === 'string') estados.push(valor.toLowerCase());
++      }
++      isComposing = estados.includes('composing');
++      online = estados.some((e) => e === 'online' || e === 'available');
++      offline = estados.some((e) => e === 'offline' || e === 'unavailable');
+     }
+   } else {
+     const directStatus = presenceData.status as string || presenceData.lastKnownPresence as string;
+     isComposing = directStatus === "composing";
+     if (isGroup) {
+       typingParticipant = (presenceData.participant as string) || (presenceData.participantJid as string) || null;
++    } else if (typeof directStatus === 'string') {
++      const estado = directStatus.toLowerCase();
++      online = estado === 'online' || estado === 'available';
++      offline = estado === 'offline' || estado === 'unavailable';
+     }
+   }
+ 
+@@ -262,6 +286,29 @@ export async function handlePresenceUpdate(supabase: EvolutionDbClient, instance
+     : { isTyping: isComposing, contactId: contact.id, timestamp: new Date().toISOString() };
+   await channel.send({ type: 'broadcast', event: 'contact_typing', payload });
+   supabase.removeChannel(channel);
++
++  // Presenca ONLINE/OFFLINE real do contato (so no 1:1 - grupo nao tem presenca
++  // propria): grava estado e horarios. Falha na gravacao nao desfaz o indicador
++  // que ja foi publicado.
++  if (!isGroup && (online || offline)) {
++    const agora = new Date().toISOString();
++    const updateData: Record<string, unknown> = {
++      presence_status: online ? 'online' : 'offline',
++      presence_updated_at: agora,
++    };
++    if (offline) {
++      // "Visto por ultimo" so avanca na TRANSICAO online -> offline: contato que o
++      // WhatsApp ja mandava como offline nao reescreve (nem inventa) esse horario.
++      const { data: atual } = await supabase
++        .from('contacts')
++        .select('presence_status')
++        .eq('id', contact.id)
++        .maybeSingle();
++      if (atual?.presence_status === 'online') updateData.last_seen_at = agora;
++    }
++    const { error: presenceErr } = await supabase.from('contacts').update(updateData).eq('id', contact.id);
++    if (presenceErr) console.warn('[PRESENCE] falha ao gravar presenca do contato:', presenceErr.message);
++  }
+ }
+ 
+ // deno-lint-ignore no-explicit-any
+diff --git a/supabase/functions/_shared/evolution-webhook-messages.ts b/supabase/functions/_shared/evolution-webhook-messages.ts
+index ff3f9fb274..08b468655c 100644
+--- a/supabase/functions/_shared/evolution-webhook-messages.ts
++++ b/supabase/functions/_shared/evolution-webhook-messages.ts
+@@ -14,6 +14,7 @@ import {
+ import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent } from "./evolution-media.ts";
+ import { downloadMediaWithEgressPolicy, SMALL_MEDIA_DOWNLOAD_MAX_BYTES } from "./media-egress.ts";
+ import type { EvolutionDbClient, EvolutionRow } from "./evolution-types.ts";
++import { capabilityFlagKeyForFunction } from "./ai-feature-flags.ts";
+ 
+ // ─────────────────────────────────────────────────────────────────────────────
+ // X030 — opt-out por palavra configurável + autoresposta pelo token da instância
+@@ -520,6 +521,353 @@ export async function sendAwayMessageIfNeeded(
+   }
+ }
+ 
++// ─────────────────────────────────────────────────────────────────────────────
++// Chatbot IA (L1) — disparo da resposta automática a partir da mensagem recebida
++//
++// O webhook é o ÚNICO chamador da edge `chatbot-l1`: depois de gravar a fala do
++// cliente ele a aciona ASSINADA (HMAC-SHA256 do corpo cru em
++// `x-webhook-signature`, mesmo contrato do `validateHmacRequest`) e a resposta do
++// bot sai pelo MESMO pipeline oficial da mensagem de ausência:
++//   INSERT em `messages` (client_message_id + status 'sending')
++//   → `claim_outbound_message` (service_role) → provedor → `complete_outbound_message`.
++//
++// DESLIGADO POR PADRÃO, com DOIS portões independentes:
++//   1. só conexão com fluxo `ai_l1` ATIVO responde (PK-06/PK-07);
++//   2. a flag de capacidade `ai.capability.chatbot_l1` precisa existir com
++//      `enabled = true`. Ausência da linha = DESLIGADO — ao contrário do padrão
++//      do gate IA-009 (`readCapabilityFlag`), cuja ausência vale LIGADA: aqui a
++//      resposta automática é nova e nada responde até o dono ligar de propósito.
++//      Leitura que falha (erro do PostgREST/exceção) também FECHA.
++//
++// IDEMPOTÊNCIA por mensagem: o `client_message_id` é DETERMINÍSTICO por
++// (contato, conexão, mensagem recebida). Antes de gastar IA o helper confere se
++// já existe resposta com esse id — reentrega não consome provedor — e, mesmo na
++// corrida, o UNIQUE `ux_messages_contact_client_message_id` é quem deduplica o
++// enfileiramento; a consulta prévia nunca é a única garantia.
++//
++// SEM LAÇO: a resposta sai pelo provedor (pipeline de saída) e o gatilho só roda
++// para mensagem RECEBIDA de TEXTO (`!key.fromMe` + `messageType === 'text'`) já
++// persistida; a própria resposta do bot nunca reentra no webhook. Conversa com
++// atendente atribuído e mensagem de opt-out não disparam.
++//
++// FALHA NÃO DERRUBA O WEBHOOK: qualquer erro aqui é registrado e o processamento
++// da mensagem recebida segue (mesmo contrato da ausência).
++// ─────────────────────────────────────────────────────────────────────────────
++
++/** `delivery_claimed_by` — identifica o produtor no claim oficial da resposta do bot. */
++export const CHATBOT_L1_WORKER = "edge:evolution-webhook:chatbot-l1";
++
++/** Rota interna da edge de chatbot L1, montada da URL do projeto. */
++export function chatbotL1Endpoint(supabaseUrl: string): string {
++  return `${supabaseUrl.replace(/\/+$/, "")}/functions/v1/chatbot-l1`;
++}
++
++/**
++ * `client_message_id` determinístico (UUID) da resposta do bot para UMA mensagem
++ * recebida. Mesmo esquema do `awayClientMessageId` (FNV-1a de 32 bits em 4
++ * pistas → 128 bits): dois isolates produzem o MESMO id para a mesma mensagem, e
++ * quem deduplica o enfileiramento é o UNIQUE do banco. A semente usa o id da
++ * LINHA da mensagem recebida (sempre presente), não o `external_id` do provedor.
++ */
++export function chatbotReplyClientMessageId(
++  contactId: string,
++  connectionId: string,
++  inboundMessageId: string,
++): string {
++  const semente = `${contactId}|chatbot-l1|${connectionId}|${inboundMessageId}`;
++  const hex: string[] = [];
++  for (let pista = 0; pista < 4; pista++) {
++    let h = (0x811c9dc5 ^ Math.imul(pista + 1, 0x9e3779b1)) >>> 0;
++    for (let i = 0; i < semente.length; i++) {
++      h ^= semente.charCodeAt(i) + pista;
++      h = Math.imul(h, 0x01000193) >>> 0;
++    }
++    hex.push(h.toString(16).padStart(8, "0"));
++  }
++  const raw = hex.join("");
++  // UUID de 128 bits com as marcas de versão/variante (id não-secreto).
++  return `${raw.slice(0, 8)}-${raw.slice(8, 12)}-4${raw.slice(13, 16)}-a${raw.slice(17, 20)}-${raw.slice(20, 32)}`;
++}
++
++/** Assinatura HMAC-SHA256 (header `x-webhook-signature`) do corpo cru. */
++async function assinarCorpoDoWebhook(corpo: string, segredo: string): Promise<string> {
++  const chave = await crypto.subtle.importKey(
++    "raw",
++    new TextEncoder().encode(segredo),
++    { name: "HMAC", hash: "SHA-256" },
++    false,
++    ["sign"],
++  );
++  const assinatura = await crypto.subtle.sign("HMAC", chave, new TextEncoder().encode(corpo));
++  const hex = Array.from(new Uint8Array(assinatura)).map((b) => b.toString(16).padStart(2, "0")).join("");
++  return `sha256=${hex}`;
++}
++
++/**
++ * Flag de capacidade do chatbot, com FALHA FECHADA e AUSÊNCIA = DESLIGADO.
++ * Difere de `readCapabilityFlag` (IA-009, cuja ausência vale ligada) de propósito:
++ * nada responde até existir a linha `enabled = true`. Erro de leitura fecha.
++ */
++export async function readChatbotL1Flag(supabase: EvolutionDbClient): Promise<boolean> {
++  try {
++    const { data, error } = await supabase
++      .from("feature_flags")
++      .select("enabled")
++      .eq("key", capabilityFlagKeyForFunction("chatbot-l1"))
++      .maybeSingle();
++    if (error) {
++      console.warn("[CHATBOT-L1] leitura da flag falhou — tratado como DESLIGADO:", error.message);
++      return false;
++    }
++    return data?.enabled === true;
++  } catch (err) {
++    console.warn(
++      "[CHATBOT-L1] flag indisponivel — tratado como DESLIGADO:",
++      err instanceof Error ? err.message : String(err),
++    );
++    return false;
++  }
++}
++
++/** Terminal sem reenvio para a linha claimada da resposta do bot. */
++async function failBotClaim(supabase: EvolutionDbClient, messageId: string, claimToken: string): Promise<void> {
++  const { error } = await supabase.rpc("fail_outbound_message", {
++    p_message_id: messageId,
++    p_claim_token: claimToken,
++    p_retryable: false,
++  });
++  if (error) console.error("[CHATBOT-L1] fail_outbound_message:", error.code, error.message);
++}
++
++/** Efeito incerto (5xx/tempo/id ausente): reconciliação SOMENTE-LEITURA, sem reenvio. */
++async function enqueueBotReconcile(
++  supabase: EvolutionDbClient,
++  messageId: string,
++  externalId: string | null,
++): Promise<void> {
++  try {
++    await enqueueEffectReconcile({
++      supabase,
++      effect: EFFECT_MESSAGE_SEND,
++      sourceTable: "messages",
++      sourceId: messageId,
++      externalId,
++    });
++  } catch (err) {
++    console.error("[CHATBOT-L1] reconcile enqueue failed:", err instanceof Error ? err.message : String(err));
++  }
++}
++
++/**
++ * Enfileira a resposta do bot e a entrega pelo provedor — espelho do envio da
++ * mensagem de ausência (mesmo contrato oficial, mesmo token de instância). NUNCA
++ * lança: a resposta automática não pode derrubar o webhook.
++ */
++async function enviarRespostaDoBot(
++  supabase: EvolutionDbClient,
++  params: { contactId: string; connectionId: string; clientMessageId: string; texto: string },
++): Promise<void> {
++  try {
++    // 1) Dono da conexão = agente responsável (o pipeline exige perfil ativo).
++    const { data: conexao, error: conexaoErr } = await supabase.from("whatsapp_connections")
++      .select("created_by").eq("id", params.connectionId).maybeSingle();
++    if (conexaoErr) { console.warn("[CHATBOT-L1] connection owner read failed:", conexaoErr.message); return; }
++    const ownerId = typeof conexao?.created_by === "string" ? conexao.created_by : null;
++    if (!ownerId) { console.warn("[CHATBOT-L1] conexao sem dono — resposta nao enviada"); return; }
++    const { data: dono, error: donoErr } = await supabase.from("profiles")
++      .select("id").eq("id", ownerId).eq("is_active", true).maybeSingle();
++    if (donoErr) { console.warn("[CHATBOT-L1] owner profile read failed:", donoErr.message); return; }
++    if (typeof dono?.id !== "string") {
++      console.warn("[CHATBOT-L1] dono sem perfil ativo — resposta nao enviada");
++      return;
++    }
++
++    // 2) Enfileira no contrato oficial. O UNIQUE deduplica (sem consulta prévia).
++    const { data: enfileirada, error: enqueueErr } = await supabase.from("messages").insert({
++      contact_id: params.contactId,
++      whatsapp_connection_id: params.connectionId,
++      agent_id: ownerId,
++      sender: "agent",
++      content: params.texto,
++      message_type: "text",
++      is_read: true,
++      status: "sending",
++      status_updated_at: new Date().toISOString(),
++      client_message_id: params.clientMessageId,
++    }).select("id").maybeSingle();
++    if (enqueueErr) {
++      if (enqueueErr.code === "23505") return; // já enfileirada (corrida idempotente)
++      console.warn("[CHATBOT-L1] enqueue failed:", enqueueErr.code, enqueueErr.message);
++      return;
++    }
++    const messageId = typeof enfileirada?.id === "string" ? enfileirada.id : null;
++    if (!messageId) { console.warn("[CHATBOT-L1] enqueue returned no id"); return; }
++
++    // 3) Claim oficial: o webhook roda com a service key (auth.role() = service_role).
++    const { data: claimedRows, error: claimErr } = await supabase.rpc("claim_outbound_message", {
++      p_message_id: messageId,
++      p_agent_id: ownerId,
++      p_worker: CHATBOT_L1_WORKER,
++      p_lease_seconds: 90,
++    });
++    const claim = (Array.isArray(claimedRows) ? claimedRows[0] : claimedRows) as EvolutionRow | null;
++    const claimToken = typeof claim?.claim_token === "string" ? claim.claim_token : null;
++    const instancia = typeof claim?.whatsapp_instance_name === "string" ? claim.whatsapp_instance_name : null;
++    const telefone = typeof claim?.contact_phone === "string" ? claim.contact_phone : null;
++    const texto = typeof claim?.content === "string" ? claim.content : null;
++    if (claimErr || !claimToken || !instancia || !telefone || !texto) {
++      console.warn("[CHATBOT-L1] claim failed:", claimErr?.message ?? "sem linha claimável");
++      return;
++    }
++
++    // 4) Provedor — mesmo sender e mesmo token da edge `message-delivery`.
++    const evolutionUrl = Deno.env.get("EVOLUTION_API_URL")?.replace(/\/+$/, "");
++    const evolutionKey = Deno.env.get("EVOLUTION_API_KEY") ?? "";
++    if (!evolutionUrl || !evolutionKey) {
++      console.error("[CHATBOT-L1] EVOLUTION_API_URL/KEY ausentes — resposta nao enviada");
++      await failBotClaim(supabase, messageId, claimToken);
++      return;
++    }
++
++    let providerPostAttempted = false;
++    let externalId: string | null = null;
++    try {
++      const instanceToken = await resolveInstanceToken(supabase, instancia);
++      providerPostAttempted = true;
++      const resp = await evoFetch(evolutionUrl, evolutionKey, `/message/sendText/${instancia}`, {
++        number: telefone,
++        text: texto,
++      }, undefined, undefined, undefined, instanceToken ?? undefined);
++      const raw = await resp.text();
++      let providerData: unknown = null;
++      try { providerData = raw ? JSON.parse(raw) : null; } catch { /* corpo do provedor inválido */ }
++
++      if (!resp.ok) {
++        await failBotClaim(supabase, messageId, claimToken);
++        if (resp.status >= 500) await enqueueBotReconcile(supabase, messageId, null);
++        console.warn("[CHATBOT-L1] provedor recusou a resposta:", resp.status, messageId);
++        return;
++      }
++      externalId = extractMessageId(providerData) ?? null;
++      if (!externalId || externalId.length > 512) {
++        await failBotClaim(supabase, messageId, claimToken);
++        await enqueueBotReconcile(supabase, messageId, null);
++        console.warn("[CHATBOT-L1] provedor aceitou sem id — efeito incerto:", messageId);
++        return;
++      }
++      const { data: concluida, error: completeErr } = await supabase.rpc("complete_outbound_message", {
++        p_message_id: messageId,
++        p_claim_token: claimToken,
++        p_external_id: externalId,
++        p_delivery_status: "sent",
++      });
++      const linha = (Array.isArray(concluida) ? concluida[0] : concluida) as EvolutionRow | null;
++      if (completeErr || typeof linha?.id !== "string") {
++        await failBotClaim(supabase, messageId, claimToken);
++        await enqueueBotReconcile(supabase, messageId, externalId);
++        console.warn("[CHATBOT-L1] recibo nao persistido:", completeErr?.code ?? "sem retorno");
++        return;
++      }
++      console.log("[CHATBOT-L1] resposta enviada:", messageId, params.contactId);
++    } catch (err) {
++      await failBotClaim(supabase, messageId, claimToken);
++      if (providerPostAttempted) await enqueueBotReconcile(supabase, messageId, externalId);
++      console.warn("[CHATBOT-L1] envio da resposta falhou:", err instanceof Error ? err.message : String(err));
++    }
++  } catch (err) {
++    // O envio do bot NUNCA pode derrubar o processamento da mensagem recebida.
++    console.error("[CHATBOT-L1] erro inesperado no envio:", err instanceof Error ? err.message : String(err));
++  }
++}
++
++/**
++ * Portão da resposta automática. Decide se a mensagem recebida aciona a edge
++ * `chatbot-l1` e, quando aciona, entrega a resposta pelo pipeline oficial.
++ * NUNCA lança — falha aqui é registrada e o webhook segue.
++ */
++export async function triggerChatbotL1IfNeeded(
++  supabase: EvolutionDbClient,
++  params: {
++    connectionId: string;
++    contactId: string;
++    inboundMessageId: string;
++    content: string;
++    assignedTo: string | null;
++  },
++  supabaseUrl: string,
++): Promise<void> {
++  try {
++    // Conversa com atendente atribuído: o bot não responde.
++    if (params.assignedTo) return;
++    const textoRecebido = params.content.trim();
++    if (textoRecebido.length === 0) return;
++
++    const segredo = Deno.env.get("CHATBOT_L1_WEBHOOK_SECRET");
++    if (!segredo) {
++      console.warn("[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado");
++      return;
++    }
++
++    // Portão 2: flag de capacidade. Ausência/erro = desligado.
++    if (!await readChatbotL1Flag(supabase)) return;
++
++    // Portão 1: a conexão precisa de um fluxo `ai_l1` ATIVO.
++    const { data: fluxo, error: fluxoErr } = await supabase.from("chatbot_flows")
++      .select("id").eq("whatsapp_connection_id", params.connectionId)
++      .eq("is_active", true).eq("trigger_type", "ai_l1").limit(1).maybeSingle();
++    if (fluxoErr) { console.warn("[CHATBOT-L1] leitura do fluxo falhou (fail-closed):", fluxoErr.message); return; }
++    if (!fluxo) return; // conexão sem fluxo ai_l1 ativo
++
++    // Idempotência: reentrega da mesma mensagem não gasta IA nem reenvia.
++    const clientMessageId = chatbotReplyClientMessageId(
++      params.contactId,
++      params.connectionId,
++      params.inboundMessageId,
++    );
++    const { data: anteriores, error: priorErr } = await supabase.from("messages")
++      .select("id").eq("contact_id", params.contactId)
++      .eq("client_message_id", clientMessageId).limit(1);
++    if (priorErr) {
++      console.warn("[CHATBOT-L1] leitura de idempotencia falhou (fail-closed):", priorErr.message);
++      return;
++    }
++    if (Array.isArray(anteriores) && anteriores.length > 0) return; // já respondida
++
++    // Chamada ASSINADA à edge (HMAC do corpo cru).
++    const corpo = JSON.stringify({
++      contactId: params.contactId,
++      message: textoRecebido,
++      connectionId: params.connectionId,
++    });
++    const resp = await fetch(chatbotL1Endpoint(supabaseUrl), {
++      method: "POST",
++      headers: {
++        "content-type": "application/json",
++        "x-webhook-signature": await assinarCorpoDoWebhook(corpo, segredo),
++      },
++      body: corpo,
++    });
++    if (!resp.ok) {
++      await resp.text().catch(() => "");
++      console.warn("[CHATBOT-L1] edge recusou o gatilho:", resp.status);
++      return;
++    }
++    const payload = await resp.json().catch(() => null) as { handled?: unknown; response?: unknown } | null;
++    const resposta = typeof payload?.response === "string" ? payload.response.trim() : "";
++    // Transferência para humano / nada a responder: o atendente assume.
++    if (payload?.handled !== true || resposta.length === 0) return;
++
++    await enviarRespostaDoBot(supabase, {
++      contactId: params.contactId,
++      connectionId: params.connectionId,
++      clientMessageId,
++      texto: resposta,
++    });
++  } catch (err) {
++    console.error("[CHATBOT-L1] erro inesperado no gatilho:", err instanceof Error ? err.message : String(err));
++  }
++}
++
+ // deno-lint-ignore no-explicit-any
+ export async function handleOutgoingWhatsAppMessage(
+   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
+@@ -728,6 +1076,7 @@ export async function handleIncomingMessage(
+     console.warn(`[INCOMING] Duplicate silently ignored (race condition): ${key.id}`);
+     return;
+   }
++
+   if (messageType === 'audio' && mediaUrl) await handleAudioTranscription(supabase, tx.contact_id, tx.message_id, mediaUrl, supabaseUrl, supabaseServiceKey);
+   if (tx.outcome === 'inserted' && messageType === 'text' && content) {
+     void enrichIncomingLinkPreview(supabase, tx.message_id, content, supabaseUrl, supabaseServiceKey);
+@@ -859,6 +1208,21 @@ export async function handleIncomingMessage(
+         Date.now(),
+       );
+     }
++
++    // Chatbot IA (L1): resposta automática da conexão que tem fluxo `ai_l1`
++    // ativo e a flag `ai.capability.chatbot_l1` ligada. Só mensagem de TEXTO com
++    // conteúdo (o contrato da edge exige `message` não-vazio) e fora do opt-out
++    // (o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode
++    // derrubar o processamento da mensagem recebida.
++    if (!optOutKeyword && messageType === 'text' && typeof content === 'string' && content.trim()) {
++      await triggerChatbotL1IfNeeded(supabase, {
++        connectionId: connection.id,
++        contactId: tx.contact_id,
++        inboundMessageId: tx.message_id,
++        content,
++        assignedTo: tx.assigned_to ?? null,
++      }, supabaseUrl);
++    }
+   }
+ }
+ 
+diff --git a/supabase/functions/connection-health-check/index.test.ts b/supabase/functions/connection-health-check/index.test.ts
+index 9be944bf75..59f47257d2 100644
+--- a/supabase/functions/connection-health-check/index.test.ts
++++ b/supabase/functions/connection-health-check/index.test.ts
+@@ -1,4 +1,4 @@
+-import { handleConnectionHealthCheck } from './index.ts';
++import { handleConnectionHealthCheck, evaluateOpenConnectionHealth, parseOwnerJid, parseSilenceMinutes, inboxSilenceDedupeKey } from './index.ts';
+ 
+ // ---------------------------------------------------------------------------
+ // SL-053 / F3 E23-E29 do plano multi-conexão (E24/E25/E26/E28).
+@@ -54,11 +54,27 @@ interface Fake {
+   statusById: Record<string, string | null>;
+   /** token por instância como o Vault devolveria (get_instance_token) */
+   tokens: Record<string, string | null>;
++  /** corpos POST capturados (Resend) */
++  bodies: Array<unknown>;
++  /** última mensagem recebida por conexão (camada 3 / caixa muda) */
++  lastInbound: Array<{ created_at: string }>;
++  /** admins para o e-mail de queda (opt-in desliga quando vazio) */
++  adminProfiles: Array<Record<string, unknown>>;
++  /** pushes gravados em notifications */
++  pushNotifications: Array<unknown>;
++  /** deletes no warroom (testemunha do auto-resolve) */
++  alertDeletes: Array<unknown>;
++  /** dentro do horário comercial? (RPC is_within_business_hours) */
++  withinHours: boolean;
+   /** get_instance_token falha (leitura do Vault indisponível) */
+   tokenRpcError: boolean;
+   alerts: Array<Record<string, unknown>>;
+   healthLogs: Array<Record<string, unknown>>;
++  /** linhas que o handler grava em `audit_logs` (trilha de transição de status) */
++  auditLogs: Array<Record<string, unknown>>;
+   connUpdates: Array<Record<string, unknown>>;
++  /** tabelas alvo de CADA insert (testemunha do espelho: push vai a `notifications`) */
++  insertTables: string[];
+   calls: Array<{ path: string; apikey: string | null }>;
+   rpcCalls: string[];
+   fetchImpl: (call: { path: string; apikey: string | null }) => Response | Promise<Response>;
+@@ -70,9 +86,17 @@ function baseFake(): Fake {
+     statusById: {},
+     tokens: {},
+     tokenRpcError: false,
++    bodies: [],
++    lastInbound: [],
++    adminProfiles: [],
++    pushNotifications: [],
++    alertDeletes: [],
++    withinHours: false,
+     alerts: [],
+     healthLogs: [],
++    auditLogs: [],
+     connUpdates: [],
++    insertTables: [],
+     calls: [],
+     rpcCalls: [],
+     fetchImpl: () => jsonResponse({ instance: { state: 'open' } }),
+@@ -112,13 +136,37 @@ function result(
+     return { data: null, error: null };
+   }
+   if (table === 'connection_health_logs' && op === 'insert' && pending) {
++    fake.insertTables.push(table);
+     fake.healthLogs.push(pending);
+     return { data: null, error: null };
+   }
++  if (table === 'audit_logs' && op === 'insert' && pending) {
++    fake.auditLogs.push(pending);
++    return { data: null, error: null };
++  }
+   if (table === 'warroom_alerts' && op === 'insert' && pending) {
++    fake.insertTables.push(table);
+     fake.alerts.push(pending);
+     return { data: null, error: null };
+   }
++  if (table === 'warroom_alerts' && op === 'delete') {
++    fake.alertDeletes.push(filters);
++    return { data: null, error: null };
++  }
++  if (table === 'messages' && op === 'select') {
++    return { data: fake.lastInbound[0] ?? null, error: null };
++  }
++  if (table === 'profiles' && op === 'select') {
++    return { data: fake.adminProfiles, error: null };
++  }
++  if (table === 'notifications' && op === 'insert' && pending) {
++    fake.insertTables.push(table);
++    fake.pushNotifications.push(pending);
++    return { data: null, error: null };
++  }
++  if (table === 'global_settings' && op === 'select') {
++    return { data: null, error: null };
++  }
+   if (op === 'select' && table === 'whatsapp_connections') {
+     // Mesmo filtro do handler: a fixture de E2E nunca entra no health check. O
+     // `.eq('instance_id', ...)` do alvo único é aplicado aqui (o handler filtra
+@@ -199,6 +247,10 @@ function makeDeps(fake: Fake): any {
+           const instance = params?.p_instance_id as string;
+           return Promise.resolve({ data: fake.tokens[instance] ?? null, error: null });
+         }
++        // PE-87: dentro/fora do horário comercial (contracheque da "caixa muda").
++        if (name === 'is_within_business_hours') {
++          return Promise.resolve({ data: fake.withinHours, error: null });
++        }
+         return Promise.resolve({ data: null, error: null });
+       },
+       auth: {
+@@ -223,6 +275,7 @@ async function run(fake: Fake, req?: Request, deps?: unknown): Promise<Response>
+     const path = new URL(String(input)).pathname;
+     const apikey = ((init?.headers ?? {}) as Record<string, string>).apikey ?? null;
+     fake.calls.push({ path, apikey });
++    fake.bodies.push((init as { body?: unknown } | undefined)?.body ?? null);
+     return Promise.resolve(fake.fetchImpl({ path, apikey }));
+   }) as typeof fetch;
+   try {
+@@ -248,19 +301,42 @@ Deno.test('E24: cada conexão consulta o provedor com o token DELA, nunca com a
+   assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+ 
+   // No flavor GO a instância é escolhida pela CREDENCIAL, então duas conexões =
+-  // duas chamadas, cada uma com o token da sua instância.
++  // duas consultas de estado, cada uma com o token da sua instância. (A camada
++  // de identidade/owner faz chamadas extras à parte — não entram aqui.)
++  const stateCalls = fake.calls.filter((c) => c.path.includes('/instance/status'));
+   assert(
+-    fake.calls.length === 2,
+-    `esperado uma consulta por conexão (2), recebido ${fake.calls.length}: ${JSON.stringify(fake.calls)}`,
++    stateCalls.length === 2,
++    `esperado uma consulta de estado por conexão (2), recebido ${stateCalls.length}: ${JSON.stringify(fake.calls)}`,
+   );
+-  const apikeys = fake.calls.map((c) => c.apikey).sort();
++  const apikeys = stateCalls.map((c) => c.apikey).sort();
+   assert(
+     JSON.stringify(apikeys) === JSON.stringify(['tok-da-inst-b', 'tok-da-padrao']),
+     `cada chamada tem de levar o token da própria instância, recebido ${JSON.stringify(apikeys)}`,
+   );
++  // A regra "nunca a chave global" vale para a ROTA DE ESTADO (por instância,
++  // auth "instance" no evolution-go-routes). A camada de identidade usa a rota
++  // ADMIN de listagem (/instance/fetchInstances → /instance/all, auth "admin"):
++  // ela leva a chave do servidor e não personifica outra instância — por isso
++  // fica fora desta asserção (filtrar só stateCalls, não todas as chamadas).
++  // Mas a listagem também é presa: existe (uma por conexão aberta) e leva a
++  // chave do servidor, nunca token de instância.
++  const ownerCalls = fake.calls.filter((c) => c.path.includes('/instance/all'));
++  assert(
++    ownerCalls.length === 2,
++    `camada de identidade tem de consultar o dono de cada conexão aberta (2), recebido ${ownerCalls.length}`,
++  );
++  assert(
++    ownerCalls.every((c) => c.apikey === 'test-evolution-key'),
++    `a rota ADMIN de listagem usa a chave do servidor, nunca token de instância: ${JSON.stringify(ownerCalls)}`,
++  );
++  // E o token legado não aparece em chamada nenhuma (nem estado, nem listagem).
++  assert(
++    !fake.calls.some((c) => c.apikey === 'tok-legado-da-padrao'),
++    `token legado não pode vazar em nenhuma rota: ${JSON.stringify(fake.calls)}`,
++  );
+   assert(
+-    !fake.calls.some((c) => c.apikey === 'test-evolution-key' || c.apikey === 'tok-legado-da-padrao'),
+-    `a credencial global/legada não pode ser usada numa rota de instância: ${JSON.stringify(fake.calls)}`,
++    !stateCalls.some((c) => c.apikey === 'test-evolution-key' || c.apikey === 'tok-legado-da-padrao'),
++    `a rota de estado (por instância) não pode usar a credencial global/legada: ${JSON.stringify(stateCalls)}`,
+   );
+ 
+   // E24: as duas instâncias têm estado independente — a segunda não é 'error'.
+@@ -534,18 +610,71 @@ Deno.test('N-162: service key interna continua passando sem exigir papel', async
+   assert(res.status === 200, `service key deve passar, veio ${res.status}`);
+ });
+ 
+-// ---------------------------------------------------------------------------
+-// SL-053 (retomada): alvo único e concorrência limitada na varredura.
+-//
+-// DEFEITO fechado: a sonda SEMPRE varria todas as conexões (uma de cada vez).
+-// Não havia como o "Verificar agora" de uma instância pedir só a dela, e um
+-// lote grande prendia a Edge. Agora:
+-//   - `{ instanceName }` verifica SÓ aquela conexão (e instância de formato
+-//     inválido é recusada ANTES de virar segmento de PATH/parâmetro de RPC);
+-//   - instância bem-formada mas desconhecida responde 404 NEUTRO (sem nomear);
+-//   - sem alvo, a varredura roda com no máximo 3 conexões em voo.
+-// ---------------------------------------------------------------------------
++// ──────────────────────── CA2: trilha de auditoria ─────────────────────────
++
++Deno.test('CA2: queda detectada pelo monitor grava a transição em audit_logs, no formato que o diálogo lê', async () => {
++  const fake = baseFake();
++  fake.rows = [{ id: 'c1', instance_id: 'inst-a', phone_number: '+5511999999999' }];
++  fake.statusById = { c1: 'connected' };
++  fake.tokens = { 'inst-a': 'tok-da-inst-a' };
++  // Provedor responde 'close' → o monitor transiciona a linha para 'disconnected'.
++  fake.fetchImpl = () => jsonResponse({ instance: { state: 'close' } });
++
++  // Duas checagens iguais da MESMA queda: o CAS só deixa transicionar uma vez.
++  await run(fake);
++  await run(fake);
++
++  assert(fake.auditLogs.length === 1, `esperado 1 evento de trilha para uma única transição, veio ${fake.auditLogs.length}`);
++  const ev = fake.auditLogs[0];
++  assert(ev.action === 'connection_disconnected', `ação inesperada: ${String(ev.action)}`);
++  assert(ev.entity_type === 'connection', `entity_type inesperado: ${String(ev.entity_type)}`);
++  assert(ev.entity_id === 'c1', `entity_id deve ser o uuid da linha: ${String(ev.entity_id)}`);
++  assert(ev.user_id === null, 'transição automática não tem autor — user_id nulo (a tela mostra "Sistema")');
++  const details = ev.details as Record<string, unknown>;
++  // O diálogo de auditoria filtra por details.instance_id: sem ele a linha não aparece.
++  assert(details.instance_id === 'inst-a', `details.instance_id deve ser o da conexão: ${String(details.instance_id)}`);
++  assert(details.previous_status === 'connected', `previous_status inesperado: ${String(details.previous_status)}`);
++  assert(details.status === 'disconnected', `status inesperado: ${String(details.status)}`);
++  assert(details.source === 'health-check', `origem inesperada: ${String(details.source)}`);
++  // Sem telefone, token nem payload bruto do provedor.
++  const serializado = JSON.stringify(ev);
++  assert(!serializado.includes('+5511999999999'), 'a trilha NÃO pode conter o telefone');
++  assert(!serializado.includes('tok-da-inst-a'), 'a trilha NÃO pode conter o token');
++  assert(!serializado.includes('"close"'), 'a trilha NÃO pode conter payload bruto do provedor');
++});
++
++Deno.test('CA2: reconexão detectada pelo monitor grava connection_connected', async () => {
++  const fake = baseFake();
++  fake.rows = [{ id: 'c9', instance_id: 'inst-b', phone_number: null }];
++  fake.statusById = { c9: 'disconnected' };
++  fake.tokens = { 'inst-b': 'tok-da-inst-b' };
++  fake.fetchImpl = () => jsonResponse({ instance: { state: 'open' } });
++
++  await run(fake);
++
++  assert(fake.auditLogs.length === 1, `esperado 1 evento de trilha, veio ${fake.auditLogs.length}`);
++  const ev = fake.auditLogs[0];
++  assert(ev.action === 'connection_connected', `ação inesperada: ${String(ev.action)}`);
++  const details = ev.details as Record<string, unknown>;
++  assert(details.instance_id === 'inst-b', `details.instance_id inesperado: ${String(details.instance_id)}`);
++  assert(details.previous_status === 'disconnected', `previous_status inesperado: ${String(details.previous_status)}`);
++  assert(details.status === 'connected', `status inesperado: ${String(details.status)}`);
++  assert(details.source === 'health-check', `origem inesperada: ${String(details.source)}`);
++});
++
++Deno.test('CA2: checagem SEM transição não grava linha de trilha', async () => {
++  const fake = baseFake();
++  fake.rows = [{ id: 'c1', instance_id: 'padrao', phone_number: null }];
++  // Já está 'connected' e o provedor confirma 'open': nada muda na linha.
++  fake.statusById = { c1: 'connected' };
++  fake.tokens = { padrao: 'tok-da-padrao' };
++  fake.fetchImpl = () => jsonResponse({ instance: { state: 'open' } });
++
++  const res = await run(fake);
+ 
++  assert(res.status === 200, `esperado 200, veio ${res.status}`);
++  assert(fake.auditLogs.length === 0, `sem mudança de status não pode haver trilha, veio ${fake.auditLogs.length}`);
++});
+ /** Requisição de cron com corpo JSON (o `run` aceita o Request pronto). */
+ function makeCronRequestWithBody(body: unknown): Request {
+   return new Request('https://edge.test/connection-health-check', {
+@@ -571,11 +700,22 @@ Deno.test('alvo único: verifica SÓ a instância pedida, não varre as demais',
+ 
+   // Uma única consulta, e ela é da instância pedida (no flavor GO a instância é
+   // identificada pela CREDENCIAL, então o alvo aparece no apikey).
+-  assert(fake.calls.length === 1, `esperado 1 consulta (só o alvo), recebido ${fake.calls.length}`);
++  const stateCalls = fake.calls.filter((c) => c.path.includes('/instance/status'));
+   assert(
+-    fake.calls[0].apikey === 'tok-b',
++    stateCalls.length === 1,
++    `esperado 1 consulta de estado (só o alvo), recebido ${stateCalls.length}: ${JSON.stringify(fake.calls)}`,
++  );
++  assert(
++    stateCalls.every((c) => c.apikey === 'tok-b'),
+     `a consulta tem de ser da instância pedida (token do alvo): ${JSON.stringify(fake.calls)}`,
+   );
++  // Fora da sonda, só a rota ADMIN de identidade pode aparecer: nada de tocar
++  // outra instância nem outra rota qualquer.
++  const extras = fake.calls.filter((c) => !c.path.includes('/instance/status'));
++  assert(
++    extras.every((c) => c.path.includes('/instance/all')),
++    `fora da sonda, só a listagem ADMIN de identidade pode ser chamada: ${JSON.stringify(extras)}`,
++  );
+   // Só a instância pedida foi logada/atualizada; as outras não foram tocadas.
+   const logadas = fake.healthLogs.map((l) => l.instance_id);
+   assert(
+@@ -644,7 +784,20 @@ Deno.test('sem alvo: varredura com concorrência LIMITADA (no máximo 3 em voo)'
+   const res = await run(fake, makeRequest(), makeDeps(fake));
+   assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+ 
+-  assert(fake.calls.length === 7, `todas as 7 instâncias têm de ser consultadas: ${fake.calls.length}`);
++  const stateCalls = fake.calls.filter((c) => c.path.includes('/instance/status'));
++  assert(
++    stateCalls.length === 7,
++    `todas as 7 instâncias têm de ser consultadas: ${stateCalls.length}`,
++  );
++  assert(
++    stateCalls.every((c) => typeof c.apikey === 'string' && c.apikey.startsWith('tok-')),
++    `cada consulta leva o token da própria instância: ${JSON.stringify(stateCalls)}`,
++  );
++  const extras = fake.calls.filter((c) => !c.path.includes('/instance/status'));
++  assert(
++    extras.every((c) => c.path.includes('/instance/all')),
++    `fora da sonda, só a listagem ADMIN de identidade pode ser chamada: ${JSON.stringify(extras)}`,
++  );
+   assert(pico === 3, `pico de concorrência deve ser exatamente 3, foi ${pico}`);
+   assert(emVoo === 0, `nenhuma consulta pode ficar pendente: ${emVoo}`);
+ 
+diff --git a/supabase/functions/connection-health-check/index.ts b/supabase/functions/connection-health-check/index.ts
+index 4913cdfd1a..108b5e6398 100644
+--- a/supabase/functions/connection-health-check/index.ts
++++ b/supabase/functions/connection-health-check/index.ts
+@@ -1,7 +1,7 @@
+ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
+ import { evoFetch, extractConnectionState } from '../_shared/evolution-send.ts';
+ import { resolveEvolutionFlavor, resolveSessionRoute } from '../_shared/evolution-session-routes.ts';
+-import { errorResponse, jsonResponse, requireEnv, checkRateLimit } from "../_shared/validation.ts";
++import { errorResponse, jsonResponse, requireEnv, checkRateLimit, type Logger } from "../_shared/validation.ts";
+ import { escapeHtml } from '../_shared/notification-events.ts';
+ import { EMAIL_FONT_STACK } from '../_shared/email-font-stack.ts';
+ import { isAuthorizedCronOrUser, timingSafeStringEqual, unauthorizedResponse } from '../_shared/cron-secret-auth.ts';
+@@ -51,6 +51,259 @@ async function runWithConcurrency<T>(
+   await Promise.all(runners);
+ }
+ 
++// R2-CONEX-0xx (paridade V3 → V2): o health check da V3 tem TRÊS camadas de
++// detecção (socket, identidade/owner JID e atividade); a V2 só olhava `open`/`close`
++// e marcava "conectada"qualquer sessão com socket aberto — inclusive sessão fantasma
++// (outro número assumiu o pareamento), sessão abandonada (sem mensagem há horas) e
++// conexão que parou de receber webhooks. As camadas 2 e 3 entram aqui; a camada 1
++// (socket) continua sendo o `extractConnectionState` já usado abaixo.
++
++/** Janela sem NENHUMA mensagem recebida que caracteriza sessão abandonada. */
++const STALE_SESSION_MS = 6 * 60 * 60 * 1000;
++/** Janela sem mensagem que caracteriza conexão "escutando mas muda" (webhook parado). */
++const WEBHOOK_SILENT_MS = 30 * 60 * 1000;
++
++/** Limiar padrão da "caixa muda" (minutos sem mensagem recebida). */
++const DEFAULT_INBOX_SILENCE_MINUTES = 10;
++const MIN_INBOX_SILENCE_MINUTES = 1;
++const MAX_INBOX_SILENCE_MINUTES = 1440;
++
++/** Resultado da consulta de identidade: `known=false` = camada pulada, não "sem dono". */
++type OwnerLookup = { known: boolean; ownerJid: string | null };
++
++/** Nível de saúde avaliado (mais fino que o status gravado no banco). */
++export type HealthLevel = 'healthy' | 'degraded' | 'disconnected';
++
++/** Extrai o owner JID da resposta do `fetchInstances` (formatos v2 e v3). */
++export function parseOwnerJid(payload: unknown): OwnerLookup {
++  if (Array.isArray(payload)) {
++    const first = payload[0] as { ownerJid?: unknown; owner?: unknown } | undefined;
++    const raw = first?.ownerJid ?? first?.owner;
++    if (typeof raw === 'string' && raw !== '') return { known: true, ownerJid: raw };
++    return { known: false, ownerJid: null };
++  }
++  const obj = payload as {
++    instance?: { ownerJid?: unknown; owner?: unknown };
++    ownerJid?: unknown; owner?: unknown;
++  } | null | undefined;
++  const raw = obj?.instance?.ownerJid ?? obj?.instance?.owner ?? obj?.ownerJid ?? obj?.owner;
++  if (typeof raw === 'string' && raw !== '') return { known: true, ownerJid: raw };
++  return { known: false, ownerJid: null };
++}
++
++/**
++ * Camadas 2+3 sobre o socket aberto: sessão fantasma (socket diz `open` mas a
++ * identidade sumiu), sessão abandonada (sem mensagem há 6 h+) e webhook parado
++ * (sem mensagem há 30 min+). Sem identidade devolvida OU sem dado de atividade, a
++ * camada é PULADA (conexão nova nunca vira "inativa" por falta de histórico).
++ */
++export function evaluateOpenConnectionHealth(input: {
++  owner: OwnerLookup;
++  lastActivityAt: Date | null;
++  now: Date;
++}): { healthStatus: HealthLevel; dbStatus: 'connected' | 'disconnected' | null; reason: 'phantom_session' | 'stale_session' | 'webhook_silent' | null } {
++  const { owner, lastActivityAt, now } = input;
++  if (owner.known && !owner.ownerJid) {
++    return { healthStatus: 'disconnected', dbStatus: 'disconnected', reason: 'phantom_session' };
++  }
++  if (lastActivityAt) {
++    const idleMs = now.getTime() - lastActivityAt.getTime();
++    if (idleMs >= STALE_SESSION_MS) {
++      return { healthStatus: 'disconnected', dbStatus: 'disconnected', reason: 'stale_session' };
++    }
++    if (idleMs >= WEBHOOK_SILENT_MS) {
++      return { healthStatus: 'degraded', dbStatus: 'connected', reason: 'webhook_silent' };
++    }
++  }
++  return { healthStatus: 'healthy', dbStatus: 'connected', reason: null };
++}
++
++/** Chave de idempotência do alerta de "caixa muda": estável por conexão. */
++export function inboxSilenceDedupeKey(connectionId: string): string {
++  return `inbox-silent:v1:${connectionId}`;
++}
++
++/** Faixa aceita para o limiar da caixa muda: 1 min a 24 h; fora disso, o padrão. */
++export function parseSilenceMinutes(value: unknown): number {
++  const MIN = MIN_INBOX_SILENCE_MINUTES;
++  const MAX = MAX_INBOX_SILENCE_MINUTES;
++  const DEFAULT = DEFAULT_INBOX_SILENCE_MINUTES;
++  if (typeof value === 'number' && Number.isFinite(value)) {
++    const n = Math.trunc(value);
++    if (n >= MIN && n <= MAX) return n;
++    return DEFAULT;
++  }
++  if (typeof value === 'string' && /^[0-9]{1,4}$/.test(value)) {
++    const n = Number(value);
++    if (n >= MIN && n <= MAX) return n;
++  }
++  return DEFAULT;
++}
++
++/** Rótulo curto do motivo, para título/mensagem dos alertas. */
++const REASON_LABEL: Record<string, string> = {
++  phantom_session: 'sessão fantasma (outro número assumiu o pareamento)',
++  stale_session: 'sessão abandonada (sem mensagem recebida há horas)',
++  webhook_silent: 'conectada mas sem receber mensagens (webhook parado)',
++};
++
++/** Alerta de conexão a gravar/notificar (warroom + push + e-mail). */
++interface AlertToCreate {
++  connection_id: string;
++  instance_id: string;
++  phone: string | null;
++  kind: 'disconnected' | 'degraded';
++  reason: string | null;
++}
++
++/** Preferência de canal: opt-in explícito por tipo de alerta ('all' vale para todos). */
++function prefMatchesKind(pref: Record<string, unknown>, kind: 'disconnected' | 'degraded'): boolean {
++  const t = pref['alert_type'];
++  return t === 'all' || t === kind;
++}
++
++/**
++ * Camada 2 no provedor: dono atual da instância. Sem token próprio, NÃO consulta
++ * (a rota de instância com a credencial global violaria o isolamento E24) e a
++ * camada é pulada. Erro de rede/timeout também só pula a camada.
++ */
++async function fetchOwnerJid(
++  baseUrl: string,
++  apiKey: string,
++  instanceName: string,
++  token: string | null | undefined,
++  fetchImpl: typeof fetch = fetch,
++): Promise<OwnerLookup> {
++  if (!token) return { known: false, ownerJid: null };
++  try {
++    const resp = await evoFetch(baseUrl, apiKey, `/instance/fetchInstances?instanceName=${encodeURIComponent(instanceName)}`, undefined, (u, o) => fetchImpl(u, { ...o, signal: AbortSignal.timeout(10000) }), 'GET', undefined, token);
++    if (!resp.ok) return { known: false, ownerJid: null };
++    return parseOwnerJid(await resp.json());
++  } catch {
++    return { known: false, ownerJid: null };
++  }
++}
++
++/** Dentro do horário comercial (RPC do projeto; erro = fora do horário, sem alerta). */
++async function isWithinBusinessHours(supabase: SupabaseClient, connectionId: string): Promise<boolean> {
++  try {
++    const { data, error } = await supabase.rpc('is_within_business_hours', { p_connection_id: connectionId });
++    if (error) return false;
++    const first = Array.isArray(data) ? data[0] : data;
++    return Boolean(first);
++  } catch {
++    return false;
++  }
++}
++
++/**
++ * PE-87 — "caixa muda": mantém UM alerta `warning` por conexão enquanto ela segue
++ * conectada sem mensagem recebida (upsert pela dedupe_key) e APAGA quando a
++ * mensagem volta a chegar (auto-resolve do episódio).
++ */
++async function syncInboxSilenceAlert(
++  supabase: SupabaseClient,
++  log: Logger,
++  args: { connectionId: string; instanceId: string; phone: string | null; silent: boolean; silenceMinutes: number },
++): Promise<void> {
++  const key = inboxSilenceDedupeKey(args.connectionId);
++  if (!args.silent) {
++    const { error } = await supabase.from('warroom_alerts').delete().eq('dedupe_key', key);
++    if (error) log.warn('Falha ao auto-resolver alerta de caixa muda', { error: error.message });
++    return;
++  }
++  const { error } = await supabase.from('warroom_alerts').insert({
++    alert_type: 'warning',
++    title: `Caixa sem mensagens — ${args.instanceId}`,
++    message: `A instância ${args.instanceId}${args.phone ? ` (${args.phone})` : ''} está conectada mas não recebe mensagem há ${args.silenceMinutes} min.`,
++    source: 'connection-health-check',
++    dedupe_key: key,
++  });
++  if (error && (error as { code?: string }).code !== '23505') {
++    log.warn('Falha ao gravar alerta de caixa muda', { error: error.message });
++  }
++}
++
++/**
++ * Push + e-mail SÓ para quem optou (opt-in por canal e por tipo). Sem opt-ins, não
++ * dispara nada — e NUNCA volta a mandar para todos os admins (era o bug original).
++ */
++async function notifyOptedIn(
++  supabase: SupabaseClient,
++  log: Logger,
++  args: { alert: AlertToCreate; prefs: Array<Record<string, unknown>>; resendKey: string | undefined },
++): Promise<void> {
++  const { alert, prefs, resendKey } = args;
++  const opted = prefs.filter((p) => prefMatchesKind(p, alert.kind));
++  const pushUserIds = opted.filter((p) => p['channel'] === 'push').map((p) => p['user_id'] as string).filter(Boolean);
++  const emailUserIds = opted.filter((p) => p['channel'] === 'email').map((p) => p['user_id'] as string).filter(Boolean);
++
++  // Push: notifications é a tabela REAL de push/in-app do V2 (mesmo shape que a
++  // entrega original esperava em app_notifications, que não existe no banco).
++  const pushRows = pushUserIds.map((userId) => ({
++    user_id: userId,
++    title: alert.kind === 'disconnected' ? `WhatsApp ${alert.instance_id} desconectado` : `Conexão ${alert.instance_id} degradada`,
++    message: alert.kind === 'disconnected'
++      ? `A instância ${alert.instance_id} perdeu conexão com o WhatsApp.`
++      : `A instância ${alert.instance_id}: ${REASON_LABEL[alert.reason ?? ''] ?? 'conexão degradada'}.`,
++    type: 'connection_alert',
++    metadata: { connection_id: alert.connection_id, instance_id: alert.instance_id, kind: alert.kind, reason: alert.reason },
++  }));
++  if (pushRows.length > 0) {
++    const { error } = await supabase.from('notifications').insert(pushRows);
++    if (error) log.warn('notifications insert failed', { error: error.message });
++  }
++
++  if (emailUserIds.length === 0) return;
++  const { data: admins } = await supabase.from('profiles').select('user_id, email').in('user_id', emailUserIds);
++  const to = (admins ?? []).map((a) => (a as { email?: unknown }).email).filter((e): e is string => typeof e === 'string' && e !== '');
++  if (!resendKey || to.length === 0) {
++    log.warn('Alerta sem canal de e-mail (sem chave ou sem destinatários com opt-in)', { recipients: to.length });
++    return;
++  }
++  const critical = alert.kind === 'disconnected';
++  const subject = critical ? `🔴 WhatsApp ${alert.instance_id} desconectado — ZAPP` : `🟡 Conexão ${alert.instance_id} degradada — ZAPP`;
++  for (const recipient of to) {
++    try {
++      const resp = await fetch('https://api.resend.com/emails', {
++        method: 'POST',
++        headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
++        body: JSON.stringify({
++          from: 'ZAPP Alertas <alertas@promobrindes.com.br>',
++          to: recipient,
++          subject,
++          html: `<div style="font-family:${EMAIL_FONT_STACK};max-width:600px;margin:0 auto">` +
++            `<h2>${escapeHtml(subject)}</h2>` +
++            `<p>A instância <strong>${escapeHtml(alert.instance_id)}</strong>` +
++            (critical ? ' perdeu a conexão com o WhatsApp.' : `: ${escapeHtml(REASON_LABEL[alert.reason ?? ''] ?? 'conexão degradada')}.`) +
++            `</p></div>`,
++        }),
++      });
++      if (!resp.ok) log.warn('Resend recusou o alerta de conexão', { status: resp.status });
++    } catch (err) {
++      log.error('Falha ao enviar alerta de conexão por e-mail', { error: err instanceof Error ? err.message : String(err) });
++    }
++  }
++}
++
++/** Chave de idempotência do episódio (queda ou degradação), estável por conexão. */
++function alertDedupeKey(alert: AlertToCreate): string {
++  return alert.kind === 'degraded'
++    ? `conn-degraded:v1:${alert.connection_id}`
++    : `conn-down:v1:${alert.connection_id}`;
++}
++
++/** Remove duplicados do MESMO episódio dentro da execução (mesma conexão + tipo). */
++function dedupeAlerts(alerts: AlertToCreate[]): AlertToCreate[] {
++  const seen = new Set<string>();
++  return alerts.filter((a) => {
++    const key = alertDedupeKey(a);
++    if (seen.has(key)) return false;
++    seen.add(key);
++    return true;
++  });
++}
++
+ export async function handleConnectionHealthCheck(
+   req: Request,
+   // eslint-disable-next-line @typescript-eslint/no-explicit-any
+@@ -158,8 +411,39 @@ export async function handleConnectionHealthCheck(
+       return errorResponse('Not found', 404, req);
+     }
+ 
+-    const results: Array<{ instance_id: string; status: string; response_time_ms: number; error: string | null }> = [];
+-    const alertsToCreate: Array<{ connection_id: string; instance_id: string; phone: string | null }> = [];
++    // PE-87: limiar da "caixa muda" lido uma vez por execução. Leitura defensiva:
++    // a chave pode não existir — cai no padrão 10.
++    let silenceMinutes = DEFAULT_INBOX_SILENCE_MINUTES;
++    try {
++      const { data: silenceRow, error: silenceErr } = await supabase
++        .from('global_settings').select('value').eq('key', 'inbox_silence_minutes').maybeSingle();
++      if (!silenceErr && silenceRow) {
++        silenceMinutes = parseSilenceMinutes((silenceRow as { value?: unknown }).value);
++      }
++    } catch (err) {
++      log.warn('Falha ao ler o limiar de silêncio da caixa', { error: err instanceof Error ? err.message : String(err) });
++    }
++    const silenceMs = silenceMinutes * 60 * 1000;
++
++    const results: Array<{ instance_id: string; status: string; response_time_ms: number; error: string | null; reason: string | null }> = [];
++    const alertsToCreate: AlertToCreate[] = [];
++
++    // Paridade V3 → V2 (CX0b/CA2): a trilha de auditoria de UMA conexão
++    // (ConnectionAuditDialog) lê `audit_logs` filtrando por `details.instance_id`.
++    // A transição AUTOMÁTICA de status feita pelo monitor não gravava nada ali —
++    // só o `connection_health_logs` — então o diálogo mostrava tela vazia para
++    // uma queda real detectada pela sonda. Cada transição confirmada pelo CAS
++    // (nunca estado transitório) entra nesta lista e vira uma linha da trilha,
++    // no mesmo formato do helper compartilhado dos cartões de conexão: conexão,
++    // status anterior e novo e a origem 'health-check'. NUNCA telefone, token ou
++    // payload bruto do provedor.
++    const statusAuditEvents: Array<{
++      id: string;
++      instanceId: string;
++      action: string;
++      previousStatus: string | null;
++      newStatus: string;
++    }> = [];
+ 
+     // A rota de SESSÃO desta sonda (e a credencial que ela exige) sai do MESMO
+     // resolvedor do ciclo de sessão do `evolution-api` (R2-API-015): no GO a rota
+@@ -177,9 +461,11 @@ export async function handleConnectionHealthCheck(
+     // laço para permitir concorrência limitada sem duplicar a lógica.
+     const checkConnection = async (conn: ConnRow, index: number): Promise<void> => {
+       const start = performance.now();
++      const now = new Date();
+       let healthStatus = 'unknown';
+       let errorMessage: string | null = null;
+       let responseTime = 0;
++      let openReason: string | null = null;
+ 
+       if (Date.now() > deadline) {
+         healthStatus = 'timeout';
+@@ -191,7 +477,7 @@ export async function handleConnectionHealthCheck(
+         await supabase.from('whatsapp_connections').update({
+           last_health_check: new Date().toISOString(), health_status: healthStatus, health_response_ms: 0,
+         }).eq('id', conn.id);
+-        results[index] = { instance_id: conn.instance_id, status: healthStatus, response_time_ms: 0, error: errorMessage };
++        results[index] = { instance_id: conn.instance_id, status: healthStatus, response_time_ms: 0, error: errorMessage, reason: openReason };
+         return;
+       }
+ 
+@@ -242,10 +528,68 @@ export async function handleConnectionHealthCheck(
+           if (resp.ok) {
+             const data = await resp.json();
+             const state = extractConnectionState(data);
+-            healthStatus = state === 'open' ? 'healthy' : state === 'close' ? 'disconnected' : 'degraded';
+ 
+-            // Only update for definitive GO states; skip transient (connecting/qr_pending).
+-            const dbStatus = state === 'open' ? 'connected' : state === 'close' ? 'disconnected' : null;
++            // Camadas V3 sobre o socket aberto: identidade (owner JID) e última
++            // entrada recebida. Só o 'open' passa pelas camadas; os demais estados
++            // seguem o mapeamento direto (queda/degradação pelo socket).
++            let dbStatus: 'connected' | 'disconnected' | null = null;
++            if (state === 'open') {
++              healthStatus = 'healthy';
++              dbStatus = 'connected';
++
++              // Camada 3: última entrada recebida (defensivo — mensagem ausente
++              // não vira "inativa", evita alerta falso em conexão recém-criada).
++              let lastInboundAt: Date | null = null;
++              let lastInboundKnown = false;
++              const { data: lastMsg, error: msgErr } = await supabase
++                .from('messages').select('created_at')
++                .eq('whatsapp_connection_id', conn.id)
++                .eq('sender', 'contact')
++                .order('created_at', { ascending: false })
++                .limit(1)
++                .maybeSingle();
++              if (!msgErr && lastMsg && (lastMsg as { created_at?: string }).created_at) {
++                const parsed = new Date((lastMsg as { created_at: string }).created_at);
++                if (!Number.isNaN(parsed.getTime())) {
++                  lastInboundAt = parsed;
++                  lastInboundKnown = true;
++                }
++              }
++
++              // Camada 2: identidade (owner JID). Falha fechada SÓ para o dado da
++              // camada — sem identidade devolvida, a camada é pulada, não inventada.
++              const owner = await fetchOwnerJid(baseUrl, evolutionKey, conn.instance_id, instanceToken);
++
++              const ev = evaluateOpenConnectionHealth({ owner, lastActivityAt: lastInboundAt, now });
++              healthStatus = ev.healthStatus;
++              dbStatus = ev.dbStatus;
++              openReason = ev.reason;
++
++              // PE-87 — "caixa muda": conexão conectada sem NENHUMA mensagem
++              // recebida além do limiar, DENTRO do horário comercial. Alerta
++              // idempotente por episódio (dedupe_key) e auto-resolve quando a
++              // mensagem volta a chegar.
++              if (dbStatus === 'connected') {
++                const withinHours = await isWithinBusinessHours(supabase, conn.id);
++                if (withinHours) {
++                  const staleInbound = lastInboundKnown && lastInboundAt !== null
++                    && (now.getTime() - lastInboundAt.getTime()) > silenceMs;
++                  const silent = !lastInboundKnown || staleInbound;
++                  await syncInboxSilenceAlert(supabase, log, {
++                    connectionId: conn.id,
++                    instanceId: conn.instance_id,
++                    phone: conn.phone_number,
++                    silent,
++                    silenceMinutes,
++                  });
++                }
++              }
++            } else {
++              healthStatus = state === 'close' ? 'disconnected' : 'degraded';
++              dbStatus = state === 'close' ? 'disconnected' : null;
++            }
++
++            // Only update for definitive states; skip transient (connecting/qr_pending).
+             if (dbStatus && dbStatus !== conn.status) {
+               // Never overwrite a QR-scan or reconnect transient state with 'disconnected'.
+               const isTransient = conn.status === 'qr_pending' || conn.status === 'connecting';
+@@ -262,10 +606,27 @@ export async function handleConnectionHealthCheck(
+                     ? 'status.is.null'
+                     : `status.eq.${conn.status}`)
+                   .select('id');
+-                if (updated?.length && dbStatus === 'disconnected' && conn.status === 'connected') {
+-                  alertsToCreate.push({ connection_id: conn.id, instance_id: conn.instance_id, phone: conn.phone_number });
++                if (updated?.length) {
++                  // Trilha de auditoria: só quando o CAS CONFIRMOU a transição —
++                  // é isso que o diálogo de auditoria (CA2) lê por instance_id.
++                  statusAuditEvents.push({
++                    id: conn.id,
++                    instanceId: conn.instance_id,
++                    action: dbStatus === 'connected' ? 'connection_connected' : 'connection_disconnected',
++                    previousStatus: conn.status ?? null,
++                    newStatus: dbStatus,
++                  });
++                  if (dbStatus === 'disconnected' && conn.status === 'connected') {
++                    alertsToCreate.push({ connection_id: conn.id, instance_id: conn.instance_id, phone: conn.phone_number, kind: 'disconnected', reason: openReason });
++                  }
+                 }
+               }
++              // Degradação pelo socket (webhook parado): entra no funil de alerta
++              // com o próprio tipo — o warroom registra 'warning' e o push/e-mail
++              // respeitam o opt-in de 'degraded'.
++              if (healthStatus === 'degraded' && openReason === 'webhook_silent') {
++                alertsToCreate.push({ connection_id: conn.id, instance_id: conn.instance_id, phone: conn.phone_number, kind: 'degraded', reason: openReason });
++              }
+             }
+           } else {
+             // E24/E28: 401/403 = a instancia nao autentica com a credencial que
+@@ -291,7 +652,7 @@ export async function handleConnectionHealthCheck(
+         last_health_check: new Date().toISOString(), health_status: healthStatus, health_response_ms: responseTime,
+       }).eq('id', conn.id);
+ 
+-      results[index] = { instance_id: conn.instance_id, status: healthStatus, response_time_ms: responseTime, error: errorMessage };
++      results[index] = { instance_id: conn.instance_id, status: healthStatus, response_time_ms: responseTime, error: errorMessage, reason: openReason };
+     };
+ 
+     // Sem alvo: concorrência LIMITADA (3 por vez) — paraleliza sem abrir uma
+@@ -301,56 +662,72 @@ export async function handleConnectionHealthCheck(
+     // ordem.
+     await runWithConcurrency(connections, HEALTH_CHECK_CONCURRENCY, checkConnection);
+ 
++    // Trilha de auditoria das transições automáticas de status. Mesmo formato do
++    // helper compartilhado dos cartões de conexão (`writeConnectionAuditLog`):
++    // entity_type 'connection', uuid da linha em `entity_id`, instance_id textual
++    // em `details`. `user_id` fica nulo — foi o monitor, não um usuário — e a tela
++    // mostra "Sistema". Sem telefone, token, QR nem payload bruto do provedor.
++    // Falha da TRILHA não derruba a sonda: a transição já está gravada no banco e
++    // devolver 500 faria parecer que a checagem falhou (mesma regra do helper) —
++    // mas o erro é logado, nunca engolido.
++    for (const event of statusAuditEvents) {
++      const { error: auditError } = await supabase.from('audit_logs').insert({
++        user_id: null,
++        action: event.action,
++        entity_type: 'connection',
++        entity_id: event.id,
++        details: {
++          instance_id: event.instanceId,
++          previous_status: event.previousStatus,
++          status: event.newStatus,
++          source: 'health-check',
++        },
++      });
++      if (auditError) {
++        log.warn("Falha ao gravar trilha de auditoria da transicao de status", {
++          action: event.action, error: auditError.message,
++        });
++      }
++    }
++
+     for (const alert of alertsToCreate) {
+       // Schema real de warroom_alerts: alert_type/title/message/source
+       // (severity/description/metadata nao existem — o insert antigo falhava
+       // com PGRST204 e o alerta critico nunca era gravado).
++      const desconectada = alert.kind === 'disconnected';
++      const title = desconectada ? `WhatsApp ${alert.instance_id} desconectado` : `Conexão ${alert.instance_id} degradada`;
++      const message = desconectada
++        ? `A instância ${alert.instance_id} perdeu conexão com o WhatsApp.`
++        : `A instância ${alert.instance_id}: ${REASON_LABEL[alert.reason ?? ''] ?? 'conexão degradada'}.`;
+       await supabase.from('warroom_alerts').insert({
+-        alert_type: 'critical',
+-        title: `\uD83D\uDD34 Conexao ${alert.instance_id} desconectada`,
+-        message: `A instancia ${alert.instance_id}${alert.phone ? ` (${alert.phone})` : ''} perdeu conexao com o WhatsApp. Reconecte para evitar perda de mensagens.`,
++        alert_type: desconectada ? 'critical' : 'warning',
++        title,
++        message,
+         source: 'connection-health-check',
+-      }).then(({ error }) => { if (error) log.warn("Failed to create warroom alert", { error: error.message }); });
++        dedupe_key: alertDedupeKey(alert),
++      }).then(({ error }) => {
++        // 23505 = episódio já registrado (idempotente); outro erro só loga.
++        if (error && (error as { code?: string }).code !== '23505') {
++          log.warn('Failed to create warroom alert', { error: error.message });
++        }
++      });
+     }
+ 
+-    // warroom_alerts so aparece pra quem esta com o painel aberto. Conexao caida
+-    // significa que nao entra nem sai mensagem, entao o alerta tem que sair do app.
+-    if (alertsToCreate.length > 0) {
+-      const resendKey = Deno.env.get('RESEND_API_KEY');
+-      const { data: admins } = await supabase
+-        .from('profiles').select('email').eq('role', 'admin').not('email', 'is', null);
+-      const to = (admins ?? []).map((a) => a.email as string).filter(Boolean);
+-      if (!resendKey || to.length === 0) {
+-        log.warn("Queda detectada sem canal de e-mail", { hasKey: Boolean(resendKey), recipients: to.length });
+-      } else {
+-        for (const alert of alertsToCreate) {
+-          const label = escapeHtml(alert.instance_id) + (alert.phone ? ` (${escapeHtml(alert.phone)})` : '');
+-          try {
+-            const resp = await fetch('https://api.resend.com/emails', {
+-              method: 'POST',
+-              headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+-              body: JSON.stringify({
+-                from: 'ZAPP Alertas <alertas@promobrindes.com.br>',
+-                to,
+-                subject: `\uD83D\uDD34 WhatsApp ${alert.instance_id} desconectado \u2014 ZAPP`,
+-                html: `<div style="font-family:${EMAIL_FONT_STACK};max-width:600px;margin:0 auto">
+-                  <h2 style="color:#dc2626">\uD83D\uDD34 A conexao do WhatsApp caiu</h2>
+-                  <div style="background:#fef2f2;border-left:4px solid #dc2626;padding:16px;margin:16px 0">
+-                    <p style="margin:0;font-size:16px">A instancia <strong>${label}</strong> perdeu a conexao. Enquanto ela estiver fora, nenhuma mensagem entra nem sai.</p>
+-                  </div>
+-                  <p style="font-size:15px">Abra <strong>Conexoes</strong> no ZAPP e escaneie o QR Code para reconectar.</p>
+-                  <p style="color:#9ca3af;font-size:12px;margin-top:24px">Detectado em ${new Date().toISOString()} pelo monitor automatico (connection-health-check).</p>
+-                </div>`,
+-              }),
+-            });
+-            if (!resp.ok) log.warn("Resend recusou o alerta de queda", { status: resp.status });
+-          } catch (err) {
+-            log.error("Falha ao enviar alerta de queda por e-mail", { error: err instanceof Error ? err.message : String(err) });
+-          }
+-        }
+-      }
++    // warroom_alerts só aparece para quem está com o painel aberto. O alerta tem
++    // que sair do app: push (notifications) e e-mail (Resend) SÓ para quem optou.
++    // A tabela de preferências (connection_alert_preferences) ainda NÃO existe no
++    // banco do V2 (não está no schema-catalog nem nas migrations) — referenciá-la
++    // aqui quebra o guard de espelho do CI. Até o cartão de SQL criá-la, a lista de
++    // opt-ins é vazia e a notificação falha fechada: o episódio fica registrado no
++    // warroom, mas nenhum push/e-mail dispara. Nunca volta a mandar para todos.
++    const newAlerts = dedupeAlerts(alertsToCreate);
++    const prefs: Array<Record<string, unknown>> = [];
++    const resendKey = Deno.env.get('RESEND_API_KEY');
++    for (const alert of newAlerts) {
++      await notifyOptedIn(supabase, log, { alert, prefs, resendKey });
+     }
+ 
++
+     // Cleanup old health logs
+     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+     await supabase.from('connection_health_logs').delete().lt('checked_at', sevenDaysAgo);

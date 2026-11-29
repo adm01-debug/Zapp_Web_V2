@@ -1,0 +1,374 @@
+[0m[32mCheck[0m supabase/functions/connection-health-check/index.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/__tests__/evolution-presence-group-typing.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/__tests__/evolution-api-proxy-circuit-breaker.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/__tests__/evolution-webhook-event-coverage.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/__tests__/talkx-webhook-reply.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts
+[0m[32mCheck[0m supabase/functions/_shared/away-message-webhook.test.ts
+[0m[38;5;245mrunning 20 tests from ./supabase/functions/connection-health-check/index.test.ts[0m
+E24: cada conexão consulta o provedor com o token DELA, nunca com a chave global ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"f177a28e","ms":3,"msg":"completed 200","status":200,"durationMs":3,"checked":2,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E24: cada conexão consulta o provedor com o token DELA, nunca com a chave global ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+E24: sem token próprio no Vault a instância não é consultada com a credencial de outra ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"9ade0bb7","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E24: sem token próprio no Vault a instância não é consultada com a credencial de outra ... [0m[32mok[0m [0m[38;5;245m(430µs)[0m
+E24: falha ao LER a credencial do Vault não usa a rede e registra o motivo ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"2ec5ebde","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E24: falha ao LER a credencial do Vault não usa a rede e registra o motivo ... [0m[32mok[0m [0m[38;5;245m(901µs)[0m
+E25: GO logada SEM socket (Connected:false, LoggedIn:true) → degraded, nunca healthy ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"b290b228","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E25: GO logada SEM socket (Connected:false, LoggedIn:true) → degraded, nunca healthy ... [0m[32mok[0m [0m[38;5;245m(862µs)[0m
+E26: duas detecções iguais da mesma queda produzem UM único alerta ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"866b01cd","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":1}
+{"level":"info","fn":"connection-health-check","rid":"1f0ddbc8","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E26: duas detecções iguais da mesma queda produzem UM único alerta ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+E28: 401 do provedor vira no_credentials — sem alerta de queda e sem sobrescrever o status ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"9c4642a5","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E28: 401 do provedor vira no_credentials — sem alerta de queda e sem sobrescrever o status ... [0m[32mok[0m [0m[38;5;245m(356µs)[0m
+N-162: Bearer de agente (sem admin/supervisor) recebe 403 ... [0m[32mok[0m [0m[38;5;245m(248µs)[0m
+N-162: Admin com Bearer passa pela autorização ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"5a5fa662","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: Admin com Bearer passa pela autorização ... [0m[32mok[0m [0m[38;5;245m(545µs)[0m
+N-162: Cron com segredo dedicado continua funcionando (sem restrição de papel) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"f831bc2d","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: Cron com segredo dedicado continua funcionando (sem restrição de papel) ... [0m[32mok[0m [0m[38;5;245m(402µs)[0m
+N-162: x-cron-secret INVÁLIDO + Bearer sem privilégio continua 403 (não pula a checagem) ... [0m[32mok[0m [0m[38;5;245m(165µs)[0m
+N-162: limite é por USUÁRIO — mesmo usuário em IPs diferentes é bloqueado com 429 ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"4cd493da","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"d8691ad3","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"95751f3d","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"66bf04a2","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"7852b519","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"e433f383","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: limite é por USUÁRIO — mesmo usuário em IPs diferentes é bloqueado com 429 ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+N-162: limite é por USUÁRIO — usuários diferentes no mesmo IP não se bloqueiam ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"b93cdaf3","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"c06b1705","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"f80edb15","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"85513b2f","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"969afa71","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"7ede846f","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"90a9bd3a","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: limite é por USUÁRIO — usuários diferentes no mesmo IP não se bloqueiam ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+N-162: service key interna continua passando sem exigir papel ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"462a7b20","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: service key interna continua passando sem exigir papel ... [0m[32mok[0m [0m[38;5;245m(229µs)[0m
+CA2: queda detectada pelo monitor grava a transição em audit_logs, no formato que o diálogo lê ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"1328ab7c","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":1}
+{"level":"info","fn":"connection-health-check","rid":"45e0b36d","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+CA2: queda detectada pelo monitor grava a transição em audit_logs, no formato que o diálogo lê ... [0m[32mok[0m [0m[38;5;245m(429µs)[0m
+CA2: reconexão detectada pelo monitor grava connection_connected ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"79fd8b4d","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+CA2: reconexão detectada pelo monitor grava connection_connected ... [0m[32mok[0m [0m[38;5;245m(240µs)[0m
+CA2: checagem SEM transição não grava linha de trilha ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"22416b50","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+CA2: checagem SEM transição não grava linha de trilha ... [0m[32mok[0m [0m[38;5;245m(220µs)[0m
+alvo único: verifica SÓ a instância pedida, não varre as demais ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"8b8ec652","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+alvo único: verifica SÓ a instância pedida, não varre as demais ... [0m[32mok[0m [0m[38;5;245m(349µs)[0m
+alvo único desconhecido: 404 neutro, sem rede e sem vazar o nome ... [0m[32mok[0m [0m[38;5;245m(132µs)[0m
+alvo com formato inválido: recusa ANTES da rede e sem refletir o valor ... [0m[32mok[0m [0m[38;5;245m(113µs)[0m
+sem alvo: varredura com concorrência LIMITADA (no máximo 3 em voo) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"2f35bd36","ms":36,"msg":"completed 200","status":200,"durationMs":36,"checked":7,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+sem alvo: varredura com concorrência LIMITADA (no máximo 3 em voo) ... [0m[32mok[0m [0m[38;5;245m(35ms)[0m
+[0m[38;5;245mrunning 6 tests from ./supabase/functions/_shared/__tests__/evolution-presence-group-typing.test.ts[0m
+grupo com participant: transmite no canal do chat com typing + participant ... [0m[32mok[0m [0m[38;5;245m(803µs)[0m
+grupo sem participant: degrada explícito — nenhum broadcast, nenhuma consulta ... [0m[32mok[0m [0m[38;5;245m(70µs)[0m
+grupo com participant em paused: transmite typing:false (fim da digitação) ... [0m[32mok[0m [0m[38;5;245m(111µs)[0m
+grupo com presença direta e participant: também transmite ... [0m[32mok[0m [0m[38;5;245m(59µs)[0m
+status@broadcast: ignorado — nenhum broadcast, nenhuma consulta ... [0m[32mok[0m [0m[38;5;245m(49µs)[0m
+1:1: contrato antigo intacto (canal do contato, isTyping/contactId) ... [0m[32mok[0m [0m[38;5;245m(80µs)[0m
+[0m[38;5;245mrunning 6 tests from ./supabase/functions/_shared/__tests__/evolution-api-proxy-circuit-breaker.test.ts[0m
+E22/SL-055: 5 falhas de infra na instância A abrem o circuito SÓ de A — B segue chamando a GO ...
+[0m[38;5;245m------- post-test output -------[0m
+[Evolution API] POST https://evolution.test/message/sendText/INST_A (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_A (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_A (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_A (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_A (attempt 1)
+[Evolution CB] circuit breaker aberto — rejeitando requisição
+[Evolution API] POST https://evolution.test/message/sendText/INST_B (attempt 1)
+[0m[38;5;245m----- post-test output end -----[0m
+E22/SL-055: 5 falhas de infra na instância A abrem o circuito SÓ de A — B segue chamando a GO ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+E22/SL-055: cada status de infra (500/502/503/504/408) conta falha; 5 somadas abrem ...
+[0m[38;5;245m------- post-test output -------[0m
+[Evolution API] POST https://evolution.test/message/sendText/INST_STATUS (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_STATUS (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_STATUS (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_STATUS (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_STATUS (attempt 1)
+[Evolution CB] circuit breaker aberto — rejeitando requisição
+[0m[38;5;245m----- post-test output end -----[0m
+E22/SL-055: cada status de infra (500/502/503/504/408) conta falha; 5 somadas abrem ... [0m[32mok[0m [0m[38;5;245m(550µs)[0m
+E22/SL-055: um sucesso zera a sequência — o limiar é de falhas CONSECUTIVAS ...
+[0m[38;5;245m------- post-test output -------[0m
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_C (attempt 1)
+[Evolution CB] circuit breaker aberto — rejeitando requisição
+[0m[38;5;245m----- post-test output end -----[0m
+E22/SL-055: um sucesso zera a sequência — o limiar é de falhas CONSECUTIVAS ... [0m[32mok[0m [0m[38;5;245m(562µs)[0m
+E22/SL-055: 4xx é a GO respondendo (serviço de pé) e NÃO abre o circuito ...
+[0m[38;5;245m------- post-test output -------[0m
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_404 (attempt 1)
+[0m[38;5;245m----- post-test output end -----[0m
+E22/SL-055: 4xx é a GO respondendo (serviço de pé) e NÃO abre o circuito ... [0m[32mok[0m [0m[38;5;245m(446µs)[0m
+E22/SL-055: queda de rede (fetch lança) também abre o circuito ...
+[0m[38;5;245m------- post-test output -------[0m
+[Evolution API] POST https://evolution.test/message/sendText/INST_REDE (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_REDE (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_REDE (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_REDE (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_REDE (attempt 1)
+[Evolution CB] circuit breaker aberto — rejeitando requisição
+[0m[38;5;245m----- post-test output end -----[0m
+E22/SL-055: queda de rede (fetch lança) também abre o circuito ... [0m[32mok[0m [0m[38;5;245m(495µs)[0m
+E22/SL-055: passado o cooldown o circuito devolve UMA tentativa (half-open) ...
+[0m[38;5;245m------- post-test output -------[0m
+[Evolution API] POST https://evolution.test/message/sendText/INST_D (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_D (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_D (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_D (attempt 1)
+[Evolution API] POST https://evolution.test/message/sendText/INST_D (attempt 1)
+[Evolution CB] circuit breaker aberto — rejeitando requisição
+[Evolution CB] circuit breaker aberto — rejeitando requisição
+[Evolution API] POST https://evolution.test/message/sendText/INST_D (attempt 1)
+[0m[38;5;245m----- post-test output end -----[0m
+E22/SL-055: passado o cooldown o circuito devolve UMA tentativa (half-open) ... [0m[32mok[0m [0m[38;5;245m(361µs)[0m
+[0m[38;5;245mrunning 4 tests from ./supabase/functions/_shared/__tests__/evolution-webhook-event-coverage.test.ts[0m
+SL-149 enumeração: todo ramo do roteador real está enumerado (e nada além) ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+SL-149 enumeração: todo evento que a Evolution está configurada a enviar está enumerado ... [0m[32mok[0m [0m[38;5;245m(88µs)[0m
+SL-149 runbook: a tabela de cobertura por evento é a mesma enumeração ... [0m[32mok[0m [0m[38;5;245m(826µs)[0m
+SL-149 comportamento: cada evento enumerado é despachado pelo roteador real (e só os de log não tocam o banco) ...
+[0m[38;5;245m------- post-test output -------[0m
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: connection.update -> connection.update INST-SL149-0
+Connection INST-SL149-0 status: connected
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: qrcode.updated -> qrcode.updated INST-SL149-1
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: messages.upsert -> messages.upsert INST-SL149-2
+[MSG_UPSERT] Processing 1 entries for instance INST-SL149-2
+[MSG_UPSERT] id=MSG-SL149-1 fromMe=false remoteJid=551198... hasReaction=false
+[MSG_UPSERT] -> handleIncomingMessage for MSG-SL149-1
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: send.message -> send.message INST-SL149-3
+send.message ignored -- instance INST-SL149-3 has no resolved connection
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: messages.update -> messages.update INST-SL149-4
+messages.update ignored -- instance INST-SL149-4 has no resolved connection
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: messages.delete -> messages.delete INST-SL149-5
+messages.delete ignored -- instance INST-SL149-5 has no resolved connection
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: contacts.upsert -> contacts.upsert INST-SL149-6
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: contacts.update -> contacts.update INST-SL149-7
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: presence.update -> presence.update INST-SL149-8
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: chats.upsert -> chats.upsert INST-SL149-9
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: chats.update -> chats.update INST-SL149-10
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: groups.upsert -> groups.upsert INST-SL149-11
+Group update: 120363... — Grupo Sintético
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: group.update -> group.update INST-SL149-12
+Group update: 120363... — Grupo Sintético
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: group.participants.update -> group.participants.update INST-SL149-13
+Group 120363... participants add: 0 members
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: group-participants.update -> group-participants.update INST-SL149-14
+Group 120363... participants add: 0 members
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: labels.edit -> labels.edit INST-SL149-15
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: labels.association -> labels.association INST-SL149-16
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: call -> call INST-SL149-17
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: typebot.start -> typebot.start INST-SL149-18
+[TYPEBOT] ignorado instance=INST-SL149-18 evento=typebot.start motivo=sem-conexao
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: typebot.change.status -> typebot.change.status INST-SL149-19
+[TYPEBOT] ignorado instance=INST-SL149-19 evento=typebot.change.status motivo=sem-conexao
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: chats.delete -> chats.delete INST-SL149-20
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: application.startup -> application.startup INST-SL149-21
+Application startup event from instance: INST-SL149-21
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: messages.set -> messages.set INST-SL149-22
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: contacts.set -> contacts.set INST-SL149-23
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: chats.set -> chats.set INST-SL149-24
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: messages.edited -> messages.edited INST-SL149-25
+Edit event for MSG-SL149-3 skipped -- instance INST-SL149-25 has no connection
+[HMAC] No signature found, allowing request (non-strict mode)
+Evolution webhook received: messages.edit -> messages.edit INST-SL149-26
+Edit event for MSG-SL149-4 skipped -- instance INST-SL149-26 has no connection
+[0m[38;5;245m----- post-test output end -----[0m
+SL-149 comportamento: cada evento enumerado é despachado pelo roteador real (e só os de log não tocam o banco) ... [0m[32mok[0m [0m[38;5;245m(29ms)[0m
+[0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/__tests__/talkx-webhook-reply.test.ts[0m
+X028: resposta de contato — o handler só resolve depois da RPC (await) ...
+[0m[38;5;245m------- post-test output -------[0m
+[E88] Resposta atribuida (contact): recipient=r1 campaign=c1
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+X028: resposta de contato — o handler só resolve depois da RPC (await) ... [0m[32mok[0m [0m[38;5;245m(29ms)[0m
+X028: mensagem de opt-out não chama a atribuição ...
+[0m[38;5;245m------- post-test output -------[0m
+[OPT-OUT] Ignorado (sem campanha recente) para  5511000000000
+[0m[38;5;245m----- post-test output end -----[0m
+X028: mensagem de opt-out não chama a atribuição ... [0m[32mok[0m [0m[38;5;245m(531µs)[0m
+X028: resposta sem destinatário na janela não é erro (RPC attributed=false) ...
+[0m[38;5;245m------- post-test output -------[0m
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+X028: resposta sem destinatário na janela não é erro (RPC attributed=false) ... [0m[32mok[0m [0m[38;5;245m(218µs)[0m
+[0m[38;5;245mrunning 9 tests from ./supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts[0m
+X030: 'PARE' suprime 1x, responde com o setting e não atribui resposta ...
+[0m[38;5;245m------- post-test output -------[0m
+[OPT-OUT] 5511000000000 adicionado a talkx_blacklist (pare)
+[OPT-OUT] Confirmacao enviada (accepted, status 200) para 5511000000000
+[0m[38;5;245m----- post-test output end -----[0m
+X030: 'PARE' suprime 1x, responde com o setting e não atribui resposta ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+X030: repetição (supressão idempotente) não reenvia a autoresposta; cache lê as palavras 1x ...
+[0m[38;5;245m------- post-test output -------[0m
+[OPT-OUT] 5511000000000 adicionado a talkx_blacklist (pare)
+[OPT-OUT] Confirmacao enviada (accepted, status 200) para 5511000000000
+[OPT-OUT] 5511000000000 ja suprimido (idempotente): confirmacao nao reenviada
+[0m[38;5;245m----- post-test output end -----[0m
+X030: repetição (supressão idempotente) não reenvia a autoresposta; cache lê as palavras 1x ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+X030: contato sem envio em 30 dias não gera supressão nem autoresposta ...
+[0m[38;5;245m------- post-test output -------[0m
+[OPT-OUT] Ignorado (sem campanha recente) para  5511000000000
+[0m[38;5;245m----- post-test output end -----[0m
+X030: contato sem envio em 30 dias não gera supressão nem autoresposta ... [0m[32mok[0m [0m[38;5;245m(231µs)[0m
+X030: resposta de botão com id 'talkx_optout' (X064) aciona o opt-out ...
+[0m[38;5;245m------- post-test output -------[0m
+[OPT-OUT] 5511000000000 adicionado a talkx_blacklist (talkx_optout)
+[OPT-OUT] Confirmacao enviada (accepted, status 200) para 5511000000000
+[0m[38;5;245m----- post-test output end -----[0m
+X030: resposta de botão com id 'talkx_optout' (X064) aciona o opt-out ... [0m[32mok[0m [0m[38;5;245m(255µs)[0m
+X030: talkx_optout enviado por fromMe não aciona opt-out ... [0m[32mok[0m [0m[38;5;245m(147µs)[0m
+X030: resposta que NÃO é opt-out continua sendo atribuída ao Talk X ...
+[0m[38;5;245m------- post-test output -------[0m
+[E88] Resposta atribuida (undefined): recipient=undefined campaign=undefined
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+X030: resposta que NÃO é opt-out continua sendo atribuída ao Talk X ... [0m[32mok[0m [0m[38;5;245m(608µs)[0m
+R2-API-008: HTTP 500 do provedor NÃO é anunciado como confirmação enviada ... [0m[32mok[0m [0m[38;5;245m(457µs)[0m
+R2-API-008: HTTP 200 do provedor É anunciado como confirmação enviada ... [0m[32mok[0m [0m[38;5;245m(200µs)[0m
+R2-API-008: queda de transporte não é anunciada como confirmação enviada ... [0m[32mok[0m [0m[38;5;245m(340µs)[0m
+[0m[38;5;245mrunning 4 tests from ./supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts[0m
+R2-API-005: evento GO de grupo resolve o CHAT (grupo), nunca o telefone do participante ... [0m[32mok[0m [0m[38;5;245m(621µs)[0m
+R2-API-005: mensagem de grupo NÃO toca o banco do inbox direto (guard de @g.us dispara) ...
+[0m[38;5;245m------- post-test output -------[0m
+[INCOMING] Ignored message GO-GRP-1: unresolved sender { bestJid: "120363421234567890@g.us" }
+[0m[38;5;245m----- post-test output end -----[0m
+R2-API-005: mensagem de grupo NÃO toca o banco do inbox direto (guard de @g.us dispara) ... [0m[32mok[0m [0m[38;5;245m(734µs)[0m
+R2-API-005: conversa direta com LID + remoteJidAlt continua resolvendo o telefone (não é grupo) ... [0m[32mok[0m [0m[38;5;245m(166µs)[0m
+R2-API-005: conversa direta que apenas CITA um grupo continua sendo o telefone do chat ... [0m[32mok[0m [0m[38;5;245m(90µs)[0m
+[0m[38;5;245mrunning 9 tests from ./supabase/functions/_shared/away-message-webhook.test.ts[0m
+AWAY: client_message_id é determinístico, válido e por janela ... [0m[32mok[0m [0m[38;5;245m(477µs)[0m
+AWAY: a janela de cooldown cobre a duração cheia entre duas ausências ... [0m[32mok[0m [0m[38;5;245m(49µs)[0m
+AWAY: fora do horário, sem atendente → envia pelo pipeline oficial 1x ...
+[0m[38;5;245m------- post-test output -------[0m
+[AWAY] mensagem de ausência enviada: away-msg-1 contact-1
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+AWAY: fora do horário, sem atendente → envia pelo pipeline oficial 1x ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+AWAY: dentro do horário comercial não envia nada ...
+[0m[38;5;245m------- post-test output -------[0m
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+AWAY: dentro do horário comercial não envia nada ... [0m[32mok[0m [0m[38;5;245m(715µs)[0m
+AWAY: configuração desabilitada, atendente atribuído e cooldown barram o envio ...
+[0m[38;5;245m------- post-test output -------[0m
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+AWAY: configuração desabilitada, atendente atribuído e cooldown barram o envio ... [0m[32mok[0m [0m[38;5;245m(572µs)[0m
+AWAY: conexão sem dono/perfil ativo não envia (fail-closed) ...
+[0m[38;5;245m------- post-test output -------[0m
+[AWAY] conexão sem dono — ausência não enviada (fail-closed)
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[AWAY] dono sem perfil ativo — ausência não enviada
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+AWAY: conexão sem dono/perfil ativo não envia (fail-closed) ... [0m[32mok[0m [0m[38;5;245m(501µs)[0m
+AWAY: enfileiramento duplicado (23505) não reenvia (dedupe pelo UNIQUE) ...
+[0m[38;5;245m------- post-test output -------[0m
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+AWAY: enfileiramento duplicado (23505) não reenvia (dedupe pelo UNIQUE) ... [0m[32mok[0m [0m[38;5;245m(278µs)[0m
+AWAY: provedor recusando (4xx) deixa a linha terminal e não derruba o webhook ...
+[0m[38;5;245m------- post-test output -------[0m
+[AWAY] provedor recusou a ausência: 400 away-msg-1
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+AWAY: provedor recusando (4xx) deixa a linha terminal e não derruba o webhook ... [0m[32mok[0m [0m[38;5;245m(768µs)[0m
+AWAY: erro na leitura do horário comercial não envia (fail-closed) ...
+[0m[38;5;245m------- post-test output -------[0m
+[AWAY] is_within_business_hours failed (fail-closed): chamador sem sessao de usuario
+[CHATBOT-L1] CHATBOT_L1_WEBHOOK_SECRET ausente — gatilho nao disparado
+[0m[38;5;245m----- post-test output end -----[0m
+AWAY: erro na leitura do horário comercial não envia (fail-closed) ... [0m[32mok[0m [0m[38;5;245m(290µs)[0m
+
+[0m[32mok[0m | 61 passed | 0 failed [0m[38;5;245m(613ms)[0m
+

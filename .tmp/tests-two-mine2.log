@@ -1,0 +1,559 @@
+[0m[32mCheck[0m supabase/functions/multiplix-send/index.test.ts
+[0m[32mCheck[0m supabase/functions/talkx-send/index.test.ts
+[0m[38;5;245mrunning 87 tests from ./supabase/functions/multiplix-send/index.test.ts[0m
+personalize resolve {{empresa}} com o nome da empresa ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+personalize resolve {{saudacao}} para um período válido do dia ... [0m[32mok[0m [0m[38;5;245m(383µs)[0m
+personalize mantém o texto byte a byte E reporta {{empresa}} sem valor em missing (MX06) ... [0m[32mok[0m [0m[38;5;245m(135µs)[0m
+personalize usa fallback [variavel] para placeholder fora do conjunto fixo (nunca lança) ... [0m[32mok[0m [0m[38;5;245m(151µs)[0m
+personalize é case-insensitive nos placeholders conhecidos ... [0m[32mok[0m [0m[38;5;245m(320µs)[0m
+auth: x-cron-secret correto → passa auth, chega no 404 de dispatch ausente ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+auth: x-cron-secret errado → 401 ... [0m[32mok[0m [0m[38;5;245m(273µs)[0m
+auth: vault RPC falha → fail-closed → 401 (não vaza secret inválido) ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+auth: sem Authorization e sem x-cron-secret → 401 ... [0m[32mok[0m [0m[38;5;245m(187µs)[0m
+auth: Bearer com service-role key correta → passa auth, chega no 404 de dispatch ausente ... [0m[32mok[0m [0m[38;5;245m(177µs)[0m
+auth: Bearer com JWT inválido (getUser retorna error) → 401 ... [0m[32mok[0m [0m[38;5;245m(293µs)[0m
+auth: JWT sem admin/supervisor e sem manage_all → 403 ... [0m[32mok[0m [0m[38;5;245m(197µs)[0m
+auth (F07): JWT com admin E supervisor passa — o papel vem do RPC, não de maybeSingle em user_roles ... [0m[32mok[0m [0m[38;5;245m(179µs)[0m
+auth (F06): JWT sem admin/supervisor mas com multiplix.dispatch.manage_all → passa ... [0m[32mok[0m [0m[38;5;245m(176µs)[0m
+F06: admin pausa/cancela disparo de OUTRO dono → 403 (sem manage_all) ... [0m[32mok[0m [0m[38;5;245m(235µs)[0m
+F06: dono do disparo inicia o proprio disparo → permitido ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"ed4e7445","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"eb97f3fb-e6d7-49b8-9656-f1072678119d","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F06: dono do disparo inicia o proprio disparo → permitido ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+F06: manage_all inicia disparo de outro dono → permitido ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"7b7c09f1","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"9a370fb3-1588-4c2a-976d-a124578e5aac","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F06: manage_all inicia disparo de outro dono → permitido ... [0m[32mok[0m [0m[38;5;245m(419µs)[0m
+F06 (bug 01/10/2026): admin COM multiplix.dispatch.manage_all inicia disparo de OUTRO dono → permitido ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"d294421d","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"7eb89c76-c9b7-441f-830c-74799abf1ae9","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F06 (bug 01/10/2026): admin COM multiplix.dispatch.manage_all inicia disparo de OUTRO dono → permitido ... [0m[32mok[0m [0m[38;5;245m(386µs)[0m
+F25/MX09: JWT com multiplix.dispatch.create (sem admin/supervisor, sem manage_all) inicia o PROPRIO disparo → permitido ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"2230f79a","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"d5eb6a6c-b3b4-4c20-9133-3153049f4110","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F25/MX09: JWT com multiplix.dispatch.create (sem admin/supervisor, sem manage_all) inicia o PROPRIO disparo → permitido ... [0m[32mok[0m [0m[38;5;245m(357µs)[0m
+F25/MX09 (negado): JWT com multiplix.dispatch.create inicia disparo de OUTRO dono → 403 sem transicao ... [0m[32mok[0m [0m[38;5;245m(145µs)[0m
+F09: destinatário na lista negra vira 'skipped' com motivo, sem POST ao provedor ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"cce5d8f6","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"8a4b5c9a-dfb7-43db-b6a1-112ad3185949","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F09: destinatário na lista negra vira 'skipped' com motivo, sem POST ao provedor ... [0m[32mok[0m [0m[38;5;245m(830µs)[0m
+F11a: uma invocacao processa UM lote (MULTIPLIX_BATCH_SIZE) e devolve a vez ao cron ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"d701a628","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"5a139eb3-828d-4794-b640-9f8d6b43a2da","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F11a: uma invocacao processa UM lote (MULTIPLIX_BATCH_SIZE) e devolve a vez ao cron ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+MX03: a conclusão do disparo consulta a fila POR ITEM (delivery_items), nunca a de recipients ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"94c42616","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"0c378525-276c-49f4-8536-fbf2e8af1e28","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX03: a conclusão do disparo consulta a fila POR ITEM (delivery_items), nunca a de recipients ... [0m[32mok[0m [0m[38;5;245m(860µs)[0m
+MX03: com item ainda na fila a drenagem por item NAO conclui o disparo nesta passada ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"fec8942f","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"14274d2a-70a5-455c-abcc-f4f60fb30c79","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX03: com item ainda na fila a drenagem por item NAO conclui o disparo nesta passada ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+F11a: MULTIPLIX_BATCH_SIZE muda o tamanho do lote ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"f432d83c","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"6b68bab9-4d18-4e86-9d9f-6b5f2e4af5bf","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F11a: MULTIPLIX_BATCH_SIZE muda o tamanho do lote ... [0m[32mok[0m [0m[38;5;245m(804µs)[0m
+F17: sem cota diária sobrando o disparo é pausado com motivo 'daily_limit' ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"7c78094c","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"10269989-386d-4850-a1d9-57d16acd4482","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F17: sem cota diária sobrando o disparo é pausado com motivo 'daily_limit' ... [0m[32mok[0m [0m[38;5;245m(529µs)[0m
+F17: com cota sobrando o disparo segue (não pausa por cota) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"22beaedc","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"1a0e23d4-4636-4d28-a267-3bc81b478f35","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F17: com cota sobrando o disparo segue (não pausa por cota) ... [0m[32mok[0m [0m[38;5;245m(538µs)[0m
+F17: a cota da conexão é consumida por envio concluído (1 enviado, depois pausa o lote) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"4eb7d0fe","ms":7,"msg":"completed 200","status":200,"durationMs":7,"correlationId":"40bedfd7-5e12-48e9-b60a-7535ffb763d0","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F17: a cota da conexão é consumida por envio concluído (1 enviado, depois pausa o lote) ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+MX07: o worker resolve o token da instância selecionada e envia com ele (nunca a key global) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"e3446c6b","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"c7446ed8-0b52-4b38-b7a8-0e38549a56a9","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX07: o worker resolve o token da instância selecionada e envia com ele (nunca a key global) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX07: instância sem token pausa com 'connection_lost' e nenhum POST sai (fail-closed) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+[Evolution GO] instance token ausente para rota de instância (/message/presence): alvo=instance-abc padrao=(EVOLUTION_INSTANCE_NAME ausente) — a credencial global da instância padrão NÃO é usada em outra conexão.
+{"level":"info","fn":"multiplix-send","rid":"fdb2360e","ms":3,"msg":"completed 200","status":200,"durationMs":3,"correlationId":"84b57e1e-e2dc-462e-9457-72a1de2e9708","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX07: instância sem token pausa com 'connection_lost' e nenhum POST sai (fail-closed) ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+F10: start fora da janela não dispara nada (ok:false, sem pausa e sem claim) ... [0m[32mok[0m [0m[38;5;245m(402µs)[0m
+F10: janela que fecha no meio do disparo pausa com motivo 'outside_window' ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"bcbab677","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"b8cae186-fcdd-4d96-a498-0fd5411a6853","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F10: janela que fecha no meio do disparo pausa com motivo 'outside_window' ... [0m[32mok[0m [0m[38;5;245m(521µs)[0m
+F11a: passada sem reivindicação encerra o laço (não gira contra a fila) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"cb143de7","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"772bb85a-012b-4dbf-a485-d9828fc1ad5a","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F11a: passada sem reivindicação encerra o laço (não gira contra a fila) ... [0m[32mok[0m [0m[38;5;245m(552µs)[0m
+F06: admin sem manage_all inicia disparo de OUTRO dono → 403 ... [0m[32mok[0m [0m[38;5;245m(163µs)[0m
+F09: opt-out que chega ENTRE o claim e o POST também barra o envio ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"91ee066c","ms":3,"msg":"completed 200","status":200,"durationMs":3,"correlationId":"8ecf66a0-40d5-44f4-b5bc-c26ac1f996ed","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F09: opt-out que chega ENTRE o claim e o POST também barra o envio ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+gap M08: o 1o ponto de supressao barra sozinho (nao basta contar checagens) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"005a4f4a","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"94abf260-45e6-4fe5-8864-73b5e7dff038","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+gap M08: o 1o ponto de supressao barra sozinho (nao basta contar checagens) ... [0m[32mok[0m [0m[38;5;245m(584µs)[0m
+gap M13: a cota diaria e consultada com o connection_id da conexao do dispatch ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"89576af2","ms":6,"msg":"completed 200","status":200,"durationMs":6,"correlationId":"bde0cab1-5c59-4d73-b2d5-3153252df5cf","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":1}
+[0m[38;5;245m----- output end -----[0m
+gap M13: a cota diaria e consultada com o connection_id da conexao do dispatch ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+gap M16/M18: MULTIPLIX_BATCH_SIZE hostil nao fura o teto de 200 nem o default 20 ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"05a88adb","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"fb2c9d59-0f67-49d7-84cc-1c98e538130a","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"91d7b599","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"ffeec471-0aa9-47fc-976a-69912e1121cf","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+gap M16/M18: MULTIPLIX_BATCH_SIZE hostil nao fura o teto de 200 nem o default 20 ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+gap M25: erro na RPC de supressao nao libera envio (fail-closed) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"error","fn":"multiplix-send","rid":"593c6b98","ms":1,"msg":"Multiplix send error","correlationId":"fe8fa668-6b13-4b43-991b-553e3f21e7bc","error":"multiplix_suppression_check_failed: suppression rpc failed"}
+[0m[38;5;245m----- output end -----[0m
+gap M25: erro na RPC de supressao nao libera envio (fail-closed) ... [0m[32mok[0m [0m[38;5;245m(713µs)[0m
+gap M32/MX02: item com midia no BLOCO usa o endpoint de midia (nao sendText) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"9b1180c1","ms":7,"msg":"completed 200","status":200,"durationMs":7,"correlationId":"91e27b87-35be-44e3-b4ce-83f15492ec5e","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+gap M32/MX02: item com midia no BLOCO usa o endpoint de midia (nao sendText) ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+envio bem-sucedido: WAMID do provedor vira 'sent' com external_id registrado ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"167bfaa1","ms":6,"msg":"completed 200","status":200,"durationMs":6,"correlationId":"d62df6f3-501f-4515-8fff-d67988942610","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+envio bem-sucedido: WAMID do provedor vira 'sent' com external_id registrado ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F38: destino invalido (possivel LID de 14 digitos) vira 'skipped' no_destination, sem POST ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+[normalizePhone] 14 digitos rejeitados como possivel LID: 123456***
+{"level":"info","fn":"multiplix-send","rid":"3ddc8e08","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"38931a06-662e-4dbf-aaa7-07cb2b808b4c","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F38: destino invalido (possivel LID de 14 digitos) vira 'skipped' no_destination, sem POST ... [0m[32mok[0m [0m[38;5;245m(870µs)[0m
+MX06: {{empresa}} sem company_name_snapshot vira 'skipped' missing_variable — zero POST, zero snapshot ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"05fb1afb","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"bcd7ab7f-1c47-48ae-bade-44be97e7440b","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX06: {{empresa}} sem company_name_snapshot vira 'skipped' missing_variable — zero POST, zero snapshot ... [0m[32mok[0m [0m[38;5;245m(677µs)[0m
+MX06: placeholder desconhecido (typo {{empressa}}) vira 'skipped' unknown_variable — zero POST ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"569b0c74","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"2457c112-b2ba-4739-adc1-05a1d2029202","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX06: placeholder desconhecido (typo {{empressa}}) vira 'skipped' unknown_variable — zero POST ... [0m[32mok[0m [0m[38;5;245m(669µs)[0m
+MX06: o motivo lista TODAS as chaves pendentes, ordenadas (missing + unknown) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"04fc60f8","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"d1959abe-1582-43b2-9f9c-ca3cbe17ed79","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX06: o motivo lista TODAS as chaves pendentes, ordenadas (missing + unknown) ... [0m[32mok[0m [0m[38;5;245m(645µs)[0m
+MX06: builtin presente envia byte a byte o texto do kernel ({{empresa}} com snapshot) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"8680eba0","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"274ee46b-7f80-43eb-a12f-c204e55c6925","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX06: builtin presente envia byte a byte o texto do kernel ({{empresa}} com snapshot) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX06: campo customizado do variables_snapshot resolve e envia byte a byte ({{cargo}}) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"90102cf9","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"1548eb3a-5e77-4b8b-bb1f-9b68e9b95f66","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX06: campo customizado do variables_snapshot resolve e envia byte a byte ({{cargo}}) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX06: default explicito {{empresa|padrao}} com snapshot nulo ENVIA (nao entra em missing) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"777b6c18","ms":6,"msg":"completed 200","status":200,"durationMs":6,"correlationId":"ac521ec3-31d6-4fe5-870d-8e3d38fd24a4","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX06: default explicito {{empresa|padrao}} com snapshot nulo ENVIA (nao entra em missing) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX06: mensagem congelada (personalized_message) sai como esta, mesmo com variavel pendente no template ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"c9d7df16","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"20229758-25bd-408d-8332-b4e9e0c30907","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX06: mensagem congelada (personalized_message) sai como esta, mesmo com variavel pendente no template ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+gap M12/F17: a cota diaria e consumida por envio (remaining=1 -> 1 envio e pausa) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"207794c6","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"973c6fbc-d4b7-4ddd-9a07-b35bb2fb6917","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+gap M12/F17: a cota diaria e consumida por envio (remaining=1 -> 1 envio e pausa) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F56/MX02: documento sai com o fileName, a url e a legenda do BLOCO (o PDF chega com nome) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"c5b2dcad","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"64958fd2-2b63-4275-800c-5dcc6d52e3dc","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F56/MX02: documento sai com o fileName, a url e a legenda do BLOCO (o PDF chega com nome) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F56/MX02: audio do BLOCO sai como PTT e avisa presenca 'recording' ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"6baac4d1","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"8aac1d07-9cf9-4430-9c43-a1a2899afcf6","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F56/MX02: audio do BLOCO sai como PTT e avisa presenca 'recording' ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F61: erro do provedor vira texto legivel — nunca JSON cru — e o codigo vai para os eventos ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"da4d9253","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"97dd30c9-2d2b-43f9-8c67-19896db79e5b","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F61: erro do provedor vira texto legivel — nunca JSON cru — e o codigo vai para os eventos ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F60: erro PERMANENTE no item marca a conexao em risco (o gatilho do worker) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"ef4d2ca9","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"56029ad3-cf6d-436c-a6b2-141c861bc1d7","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F60: erro PERMANENTE no item marca a conexao em risco (o gatilho do worker) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F60: erro do item que NAO e permanente nao marca risco (nao pausa por qualquer coisa) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"b360ba85","ms":4,"msg":"completed 200","status":200,"durationMs":4,"correlationId":"3f396b15-657b-472b-97ee-5f969c60db9c","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":1}
+[0m[38;5;245m----- output end -----[0m
+F60: erro do item que NAO e permanente nao marca risco (nao pausa por qualquer coisa) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX05: 429 do provedor reagenda o item com backoff limitado (nunca 'failed' terminal) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"5c2c8952","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"f6d88d48-ad55-4e71-84e9-2f2be7bfb901","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX05: 429 do provedor reagenda o item com backoff limitado (nunca 'failed' terminal) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX05/guarda: erro PERMANENTE continua indo para dead letter (nao vira retentativa) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"29c597c1","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"34fc1951-1036-449c-a06f-f7b8692a0317","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX05/guarda: erro PERMANENTE continua indo para dead letter (nao vira retentativa) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX05/guarda: 5xx continua outcome_unknown (reenviar cego duplicaria mensagem) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"3c917643","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"8292888d-81c2-4712-a9e6-716f0f5e0755","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":1}
+[0m[38;5;245m----- output end -----[0m
+MX05/guarda: 5xx continua outcome_unknown (reenviar cego duplicaria mensagem) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX05: transitorio que esgota as tentativas vira dead letter pela RPC (teto respeitado) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"f7960277","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"6e8c95eb-c19d-4040-9f7f-75f9b55d9270","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX05: transitorio que esgota as tentativas vira dead letter pela RPC (teto respeitado) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX05: dead_lettered da RPC vira item_failed na trilha (nao mero reagendamento) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"33a839a0","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"9cef2b6e-90bc-4bd0-b4c6-bc5c2301fc63","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX05: dead_lettered da RPC vira item_failed na trilha (nao mero reagendamento) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX05: decisao dead_letter (sem retryAfter do kernel) nao agenda retry imediato ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"8061e67e","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"871c3f87-4dd5-454c-ae55-6a69dd5f6f6f","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX05: decisao dead_letter (sem retryAfter do kernel) nao agenda retry imediato ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX02: o texto enviado e o do BLOCO do item, nao o template global do disparo ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"163f38d8","ms":4,"msg":"completed 200","status":200,"durationMs":4,"correlationId":"bf107a33-f533-4c6a-bc84-07140bb12939","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02: o texto enviado e o do BLOCO do item, nao o template global do disparo ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+MX02: o `variables_snapshot` do item entra na personalizacao (previa == envio) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"b533141d","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"3f3263fc-9867-4c5d-90db-2857bffaf493","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02: o `variables_snapshot` do item entra na personalizacao (previa == envio) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX02: o snapshot do ITEM prevalece e nao e regravado ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"14bbf891","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"b4368546-3b05-4213-95d6-aafc84c52236","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02: o snapshot do ITEM prevalece e nao e regravado ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX02/F69: bloco de voz sem ativo renderizado SEGURA o item (nao manda o template global) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"e5d9d85e","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"3ea70716-67a6-4ab3-bffe-87c9380b4a9e","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02/F69: bloco de voz sem ativo renderizado SEGURA o item (nao manda o template global) ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+MX02: bloco sem texto e sem midia nao vira POST (devolve o item com codigo nomeado) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"610f8b22","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"030b349a-15d1-4350-abdf-5ba398f719ad","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02: bloco sem texto e sem midia nao vira POST (devolve o item com codigo nomeado) ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+MX02: payload do worker == resolucao da previa para o MESMO bloco e destinatario ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"2673bb92","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"63253d6a-1f7d-4d43-a3bb-3c3ea899a75a","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02: payload do worker == resolucao da previa para o MESMO bloco e destinatario ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+MX02/F70: excecao na resolucao do bloco conclui SO o item como 'failed' e o lote continua ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"247cf958","ms":6,"msg":"completed 200","status":200,"durationMs":6,"correlationId":"2f814be1-c779-4f8e-b5fb-e95e229609a0","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02/F70: excecao na resolucao do bloco conclui SO o item como 'failed' e o lote continua ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+MX02/F70: falha do RPC de snapshot NAO conclui o item como 'failed' (erro transitorio, retomavel) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+[0m[38;5;245m----- output end -----[0m
+MX02/F70: falha do RPC de snapshot NAO conclui o item como 'failed' (erro transitorio, retomavel) ... [0m[32mok[0m [0m[38;5;245m(740µs)[0m
+MX02: o snapshot da mensagem e gravado NO ITEM, uma vez, antes do POST ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"466b3b73","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"2c11d245-ffe6-4e40-967f-31f9b5315a83","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02: o snapshot da mensagem e gravado NO ITEM, uma vez, antes do POST ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+MX02/F69: o reschedule de `multiplix_block_pending_media` respeita o teto de tentativas ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"8e61234a","ms":3,"msg":"completed 200","status":200,"durationMs":3,"correlationId":"7f713e43-05e1-463e-a400-02fabe92e59f","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02/F69: o reschedule de `multiplix_block_pending_media` respeita o teto de tentativas ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+MX02: o reschedule de `multiplix_block_empty_content` respeita o teto de tentativas ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"8d96f713","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"9bd289c2-232e-4e91-8498-2e0cc84e1234","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":1,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02: o reschedule de `multiplix_block_empty_content` respeita o teto de tentativas ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+MX02/F69: abaixo do teto o item volta a fila com o backoff da tentativa ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"8de1b702","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"04bd9c80-de5e-4257-9b7d-aaa2ff9f6129","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+MX02/F69: abaixo do teto o item volta a fila com o backoff da tentativa ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_SERVICE_ROLE_KEY is not configured
+{"level":"info","fn":"multiplix-send","rid":"595cd179","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"2f930f31-db55-42f8-830e-77163c05602f","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F65: voice_ai personalizado (voice_asset_id do item) envia o audio assinado UMA vez, sem reschedule/dead_letter ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F65: voice_ai same_audio usa o asset_id do BLOCO (nao do item) e envia o audio assinado ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_SERVICE_ROLE_KEY is not configured
+{"level":"info","fn":"multiplix-send","rid":"16b1586b","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"98c5d9df-2150-4cbc-82fb-2787146356e4","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F65: voice_ai same_audio usa o asset_id do BLOCO (nao do item) e envia o audio assinado ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F65: voice_asset_id apontando ativo INVALIDADO segue pendente (multiplix_block_pending_media, zero POST) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"0999bf7c","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"5bce1149-050b-446b-93f4-e564cac3c4b2","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F65: voice_asset_id apontando ativo INVALIDADO segue pendente (multiplix_block_pending_media, zero POST) ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+R2-API-013: cada tick do heartbeat CONSOME a RPC (builder descartado nao renova o lease) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"3d4f294e","ms":3,"msg":"completed 200","status":200,"durationMs":3,"correlationId":"fb9c5499-16bf-4c95-ab7e-bbd3c879ceb8","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+R2-API-013: cada tick do heartbeat CONSOME a RPC (builder descartado nao renova o lease) ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+R2-API-013: tick com renovacao EM VOO nao empilha outro heartbeat (sem sobreposicao) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"90b21134","ms":3,"msg":"completed 200","status":200,"durationMs":3,"correlationId":"7fc51fd1-d11f-4194-afe5-31bd7dc1e7df","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+R2-API-013: tick com renovacao EM VOO nao empilha outro heartbeat (sem sobreposicao) ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
+R2-API-013: o timer do heartbeat morre em toda saida do item (inclusive opt-out tardio) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"d76ba643","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"94ca74d3-92bc-4460-b736-73046900e665","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"02e94de1","ms":4,"msg":"completed 200","status":200,"durationMs":4,"correlationId":"b92d6442-9047-45fd-953a-7cf42887ac63","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"cc41aad4","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"8b9fdfce-fcdd-43d8-9d70-c4f49f10ec3a","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":1}
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"faf53701","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"96c0c2d4-d334-4ff4-b955-6599bddd643b","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+R2-API-013: o timer do heartbeat morre em toda saida do item (inclusive opt-out tardio) ... [0m[32mok[0m [0m[38;5;245m(15ms)[0m
+R2-API-013: falha da RPC de heartbeat e tratada (nao derruba o envio nem vira rejeicao solta) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"multiplix-send","rid":"b9e5dc35","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"caf11151-f8f2-4dd1-baee-e4dc8159ce6d","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+{"level":"info","fn":"multiplix-send","rid":"d7a812ab","ms":2,"msg":"completed 200","status":200,"durationMs":2,"correlationId":"f82db9f2-9859-40c0-9da3-87ca6b521bd1","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+R2-API-013: falha da RPC de heartbeat e tratada (nao derruba o envio nem vira rejeicao solta) ... [0m[32mok[0m [0m[38;5;245m(12ms)[0m
+F43: correlationId é propagado por request e o log não carrega conteúdo ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+F60: conexao que NAO declara documento barra o bloco de documento (skipped, zero rede) ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"ab5b0431","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"b317f155-3eb6-4b1c-914f-cb3fa6f4c5f8","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F60: conexao que NAO declara documento barra o bloco de documento (skipped, zero rede) ... [0m[32mok[0m [0m[38;5;245m(740µs)[0m
+F60: conexao que NAO declara nota de voz barra o audio (chave ptt) — zero rede ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"8eb5b34e","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"e452924d-61ad-4a69-80c6-4dfa0a3ee8a8","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F60: conexao que NAO declara nota de voz barra o audio (chave ptt) — zero rede ... [0m[32mok[0m [0m[38;5;245m(488µs)[0m
+F60: texto acima do max_chars DECLARADO e excluido com o teto no motivo — zero rede ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"70a851ff","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"667966b5-3b2f-455d-a00c-1e6007226df5","dispatchId":"00000000-0000-0000-0000-000000000001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F60: texto acima do max_chars DECLARADO e excluido com o teto no motivo — zero rede ... [0m[32mok[0m [0m[38;5;245m(679µs)[0m
+F60: capabilities VAZIO nao inventa limite — o item segue e e enviado ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"97893ceb","ms":5,"msg":"completed 200","status":200,"durationMs":5,"correlationId":"186bd5d6-253f-4cdc-9a76-2e2a785604cf","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F60: capabilities VAZIO nao inventa limite — o item segue e e enviado ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+F60: o veto e POR CAPACIDADE — document:false nao barra um bloco de texto ...
+[0m[38;5;245m------- output -------[0m
+[rate-limit] limiter persistente indisponivel; usando contador local: Error: SUPABASE_URL is not configured
+{"level":"info","fn":"multiplix-send","rid":"982ce290","ms":6,"msg":"completed 200","status":200,"durationMs":6,"correlationId":"cba2dc8f-263a-439c-9410-16de57f61396","dispatchId":"00000000-0000-0000-0000-000000000001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- output end -----[0m
+F60: o veto e POR CAPACIDADE — document:false nao barra um bloco de texto ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+F60 (unidade): connectionCapabilityDenial — vazio nao limita; `false` e numero limitam ... [0m[32mok[0m [0m[38;5;245m(200µs)[0m
+[0m[38;5;245mrunning 58 tests from ./supabase/functions/talkx-send/index.test.ts[0m
+personalize resolves the built-in placeholders (nome/apelido/empresa/saudacao) ... [0m[32mok[0m [0m[38;5;245m(570µs)[0m
+personalize falls back to a bracket placeholder for an unresolved variable instead of throwing ... [0m[32mok[0m [0m[38;5;245m(130µs)[0m
+personalize substitutes the real value when the contact has that custom field ... [0m[32mok[0m [0m[38;5;245m(216µs)[0m
+personalize resolves multiple custom values in the same message ... [0m[32mok[0m [0m[38;5;245m(231µs)[0m
+personalize replaces {{link}} with the per-recipient tracking URL when provided ... [0m[32mok[0m [0m[38;5;245m(155µs)[0m
+personalize falls back to a bracket placeholder for {{link}} when no tracking URL is available ... [0m[32mok[0m [0m[38;5;245m(127µs)[0m
+personalize matches a custom field key case-insensitively ... [0m[32mok[0m [0m[38;5;245m(138µs)[0m
+personalize ignores a custom value using a reserved built-in name ... [0m[32mok[0m [0m[38;5;245m(102µs)[0m
+personalize does not reinterpret placeholder-shaped text inside a custom value ... [0m[32mok[0m [0m[38;5;245m(93µs)[0m
+personalize does not leak an inherited Object.prototype property for an unresolved placeholder ... [0m[32mok[0m [0m[38;5;245m(86µs)[0m
+randomBetween respeita os limites inclusive min..max (V09) ... [0m[32mok[0m [0m[38;5;245m(358µs)[0m
+randomBetween devolve exatamente o valor quando min === max (teto 24h) ... [0m[32mok[0m [0m[38;5;245m(63µs)[0m
+auth: sem Authorization header → 401 ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+auth: Bearer com service-role key correta → passa auth, chega no 400 de campaignId ausente ... [0m[32mok[0m [0m[38;5;245m(251µs)[0m
+auth: Bearer com JWT inválido (getUser retorna error) → 401 ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+auth: Bearer com JWT válido mas sem role admin/supervisor → 403 ... [0m[32mok[0m [0m[38;5;245m(173µs)[0m
+auth: Bearer com JWT válido e role admin → passa auth, chega no 400 de campaignId ausente ... [0m[32mok[0m [0m[38;5;245m(249µs)[0m
+auth: Bearer com JWT válido e role supervisor → passa auth, chega no 400 de campaignId ausente ... [0m[32mok[0m [0m[38;5;245m(305µs)[0m
+dispatch/start: campanha não encontrada → 404 ... [0m[32mok[0m [0m[38;5;245m(405µs)[0m
+dispatch/start: conexão WhatsApp ausente → 409 ... [0m[32mok[0m [0m[38;5;245m(623µs)[0m
+dispatch/start: janela de envio fechada → 200 ok:false ... [0m[32mok[0m [0m[38;5;245m(642µs)[0m
+dispatch/test: envia template de teste com sucesso → provider_message_id devolvido ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+dispatch/test: sem conexão WhatsApp ativa → 400 ... [0m[32mok[0m [0m[38;5;245m(216µs)[0m
+dispatch/pause: transição bem-sucedida → success:true com current_status ... [0m[32mok[0m [0m[38;5;245m(188µs)[0m
+dispatch/cancel: transição bem-sucedida → success:true com current_status ... [0m[32mok[0m [0m[38;5;245m(161µs)[0m
+dispatch/resume: ação não implementada → 400 Invalid campaign action ... [0m[32mok[0m [0m[38;5;245m(115µs)[0m
+retry: destinatário outcome_unknown → retry manual → success:true ... [0m[32mok[0m [0m[38;5;245m(206µs)[0m
+retry: destinatário suprimido → success:false reason:suppressed ... [0m[32mok[0m [0m[38;5;245m(162µs)[0m
+X011 continue: 45 destinatários em lote de 20 → três invocações enviam 45, sem id repetido ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"1157d5e0","ms":20000,"msg":"completed 200","status":200,"durationMs":20000,"correlationId":"5c24d076-c446-46b6-b42a-50dea7116238","campaign_id":"campaign-dispatch-001","sent":20,"failed":0,"outcomeUnknown":0}
+{"level":"info","fn":"talkx-send","rid":"b31b90f5","ms":20000,"msg":"completed 200","status":200,"durationMs":20000,"correlationId":"27389bd0-0410-49a8-80f2-46a413799889","campaign_id":"campaign-dispatch-001","sent":20,"failed":0,"outcomeUnknown":0}
+{"level":"info","fn":"talkx-send","rid":"03d23205","ms":5000,"msg":"completed 200","status":200,"durationMs":5000,"correlationId":"7041f15f-2f4a-4a90-9495-43ad512464b6","campaign_id":"campaign-dispatch-001","sent":5,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X011 continue: 45 destinatários em lote de 20 → três invocações enviam 45, sem id repetido ... [0m[32mok[0m [0m[38;5;245m(212ms)[0m
+X011 continue: orçamento estourado → has_more:true e complete_talkx_campaign_if_drained não é chamada ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"4c76a701","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"12929476-1d0f-4050-9e0d-935baf84314c","campaign_id":"campaign-dispatch-001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X011 continue: orçamento estourado → has_more:true e complete_talkx_campaign_if_drained não é chamada ... [0m[32mok[0m [0m[38;5;245m(441µs)[0m
+X011 continue: destinatário com retry_after vencido só é enviado na invocação seguinte ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"d80a833b","ms":1000,"msg":"completed 200","status":200,"durationMs":1000,"correlationId":"5c323288-c699-434c-8533-c4554b808986","campaign_id":"campaign-dispatch-001","sent":1,"failed":0,"outcomeUnknown":0}
+{"level":"info","fn":"talkx-send","rid":"e05498af","ms":1000,"msg":"completed 200","status":200,"durationMs":1000,"correlationId":"b5ff62bf-c58b-4ee3-bffb-4ac6726fb15a","campaign_id":"campaign-dispatch-001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X011 continue: destinatário com retry_after vencido só é enviado na invocação seguinte ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+X011 continue: segunda invocação com lease vivo faz 0 POST ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"174ae8f9","ms":3000,"msg":"completed 200","status":200,"durationMs":3000,"correlationId":"0af2d761-01e6-43c7-b402-ed4e7297addc","campaign_id":"campaign-dispatch-001","sent":3,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X011 continue: segunda invocação com lease vivo faz 0 POST ... [0m[32mok[0m [0m[38;5;245m(13ms)[0m
+X011 continue: JWT de admin → 403 (só service key ou x-cron-secret dirigem a fila) ... [0m[32mok[0m [0m[38;5;245m(159µs)[0m
+X013 start: campanha com 500 destinatários → 200 accepted, 0 POST ao provedor, 1 kick ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"18a50a13","ms":1,"msg":"completed 200","status":200,"durationMs":1,"correlationId":"59521277-e936-457f-baf5-9bec8e71b8c8","campaignId":"campaign-dispatch-001","accepted":true}
+[0m[38;5;245m----- post-test output end -----[0m
+X013 start: campanha com 500 destinatários → 200 accepted, 0 POST ao provedor, 1 kick ... [0m[32mok[0m [0m[38;5;245m(568µs)[0m
+X013 start: usuário com as roles admin E supervisor → 200 accepted ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"6b7c62f1","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"bfee818c-f43f-448a-88c4-f855b671ca88","campaignId":"campaign-dispatch-001","accepted":true}
+[0m[38;5;245m----- post-test output end -----[0m
+X013 start: usuário com as roles admin E supervisor → 200 accepted ... [0m[32mok[0m [0m[38;5;245m(402µs)[0m
+X013 start: agente sem role admin/supervisor → 403 ... [0m[32mok[0m [0m[38;5;245m(127µs)[0m
+X013 continue (migrado de start): happy path — 1 destinatário de texto → sent=1 ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"8b223e9c","ms":1000,"msg":"completed 200","status":200,"durationMs":1000,"correlationId":"b30eced4-ca6b-402a-98fa-13195c15f132","campaign_id":"campaign-dispatch-001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X013 continue (migrado de start): happy path — 1 destinatário de texto → sent=1 ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+X013 continue (migrado de start): destinatário suprimido → blacklisted=1, sent=0 ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"7081ed80","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"b6a658e9-02b5-4bba-a50d-6775aa2df928","campaign_id":"campaign-dispatch-001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X013 continue (migrado de start): destinatário suprimido → blacklisted=1, sent=0 ... [0m[32mok[0m [0m[38;5;245m(434µs)[0m
+X013 continue (migrado de start): Evolution v2 retorna 5xx em /message/sendText → outcome_unknown=1, sent=0 ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"warn","fn":"talkx-send","rid":"27f5456b","ms":0,"msg":"Destinatário em quarentena (outcome_unknown)","correlationId":"81ad9a45-281b-4ae1-8e80-3e6f0dcb97b4","campaignId":"campaign-dispatch-001","recipient_id":"recipient-000","attempt":1,"campaign_id":"campaign-dispatch-001"}
+{"level":"warn","fn":"talkx-send","rid":"27f5456b","ms":0,"msg":"TalkX: falha ao enfileirar reconciliacao (linha segue em outcome_unknown)","correlationId":"81ad9a45-281b-4ae1-8e80-3e6f0dcb97b4","campaignId":"campaign-dispatch-001","recipient_id":"recipient-000","error":"enqueueEffectReconcile: resposta invalida da RPC (esperado o id do job).","campaign_id":"campaign-dispatch-001","attempt":1}
+{"level":"info","fn":"talkx-send","rid":"27f5456b","ms":1000,"msg":"completed 200","status":200,"durationMs":1000,"correlationId":"81ad9a45-281b-4ae1-8e80-3e6f0dcb97b4","campaign_id":"campaign-dispatch-001","sent":0,"failed":0,"outcomeUnknown":1}
+[0m[38;5;245m----- post-test output end -----[0m
+X013 continue (migrado de start): Evolution v2 retorna 5xx em /message/sendText → outcome_unknown=1, sent=0 ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+X013 continue (migrado de start, GO flavor): happy path — URL /send/text → sent=1 ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"d13ab636","ms":1000,"msg":"completed 200","status":200,"durationMs":1000,"correlationId":"e153d9ac-a75c-4a4e-b120-7de07e0d8cc7","campaign_id":"campaign-dispatch-001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X013 continue (migrado de start, GO flavor): happy path — URL /send/text → sent=1 ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+X013 continue (migrado de start, GO flavor): 5xx em /send/text → outcome_unknown=1, sent=0 ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"warn","fn":"talkx-send","rid":"91509b2b","ms":0,"msg":"Destinatário em quarentena (outcome_unknown)","correlationId":"d8646948-8041-460f-a2fb-dd636c5f9db6","campaignId":"campaign-dispatch-001","recipient_id":"recipient-000","attempt":1,"campaign_id":"campaign-dispatch-001"}
+{"level":"warn","fn":"talkx-send","rid":"91509b2b","ms":0,"msg":"TalkX: falha ao enfileirar reconciliacao (linha segue em outcome_unknown)","correlationId":"d8646948-8041-460f-a2fb-dd636c5f9db6","campaignId":"campaign-dispatch-001","recipient_id":"recipient-000","error":"enqueueEffectReconcile: resposta invalida da RPC (esperado o id do job).","campaign_id":"campaign-dispatch-001","attempt":1}
+{"level":"info","fn":"talkx-send","rid":"91509b2b","ms":1000,"msg":"completed 200","status":200,"durationMs":1000,"correlationId":"d8646948-8041-460f-a2fb-dd636c5f9db6","campaign_id":"campaign-dispatch-001","sent":0,"failed":0,"outcomeUnknown":1}
+[0m[38;5;245m----- post-test output end -----[0m
+X013 continue (migrado de start, GO flavor): 5xx em /send/text → outcome_unknown=1, sent=0 ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+IA-047 test action: repetir o mesmo idempotencyKey faz UM único POST e devolve o MESMO id ... [0m[32mok[0m [0m[38;5;245m(598µs)[0m
+IA-047 test action: sem idempotencyKey, o mesmo pedido deriva a MESMA chave (1 POST) ... [0m[32mok[0m [0m[38;5;245m(676µs)[0m
+X025 pause: repassa o motivo (p_pause_reason) e o profiles.id do JWT (p_actor_id) ... [0m[32mok[0m [0m[38;5;245m(232µs)[0m
+X025 pause: motivo acima de 500 caracteres → 400 e nenhuma transição ... [0m[32mok[0m [0m[38;5;245m(216µs)[0m
+X025 start: queda de conexão pausa e grava 1 connection_failed com o status lido ... [0m[32mok[0m [0m[38;5;245m(357µs)[0m
+X025 continue: lote com 2 suprimidos → 1 evento agregado skipped_suppressed ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"fe3a6a60","ms":0,"msg":"completed 200","status":200,"durationMs":0,"correlationId":"ccfba9cb-b60a-4f0a-9286-7e5a78abc4ba","campaign_id":"campaign-dispatch-001","sent":0,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X025 continue: lote com 2 suprimidos → 1 evento agregado skipped_suppressed ... [0m[32mok[0m [0m[38;5;245m(428µs)[0m
+R2-INF-016 start: falha do kick → 500 sanitizado (sem detalhe do banco) ... [0m[32mok[0m [0m[38;5;245m(544µs)[0m
+X062 parseTalkxMediaReference: aceita o caminho nu do bucket do Talk X ... [0m[32mok[0m [0m[38;5;245m(126µs)[0m
+X062 parseTalkxMediaReference: recusa travessia, barra invertida, segmento vazio e URL completa ... [0m[32mok[0m [0m[38;5;245m(63µs)[0m
+X062 mediaFileNameFromReference: o nome sai do último segmento, sem query ... [0m[32mok[0m [0m[38;5;245m(75µs)[0m
+X062 resolveTalkxMediaUrl: caminho nu é assinado no bucket talkx-media ... [0m[32mok[0m [0m[38;5;245m(135µs)[0m
+X062 resolveTalkxMediaUrl: URL privada do kernel (whatsapp-media) continua sendo assinada ... [0m[32mok[0m [0m[38;5;245m(333µs)[0m
+X062 resolveTalkxMediaUrl: caminho inseguro não vira objeto assinado (devolve a origem) ... [0m[32mok[0m [0m[38;5;245m(107µs)[0m
+X062 resolveTalkxMediaUrl: falha do Storage SOBE em vez de devolver a URL crua ... [0m[32mok[0m [0m[38;5;245m(252µs)[0m
+X062 action=test: documento vai com a URL ASSINADA e o nome do arquivo ... [0m[32mok[0m [0m[38;5;245m(583µs)[0m
+X062 action=test: falha ao assinar a mídia → 502 e NENHUM POST ao provedor ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"error","fn":"talkx-send","rid":"7a46acc6","ms":0,"msg":"test_media_sign_failed","correlationId":"61878e2a-c056-44a1-965e-23e2b7f3907b","error":"[object Object]"}
+[0m[38;5;245m----- post-test output end -----[0m
+X062 action=test: falha ao assinar a mídia → 502 e NENHUM POST ao provedor ... [0m[32mok[0m [0m[38;5;245m(350µs)[0m
+X062 continue: destinatário com documento recebe a URL ASSINADA e o nome do arquivo ...
+[0m[38;5;245m------- post-test output -------[0m
+{"level":"info","fn":"talkx-send","rid":"47835846","ms":1000,"msg":"completed 200","status":200,"durationMs":1000,"correlationId":"5a0c55e7-8875-4832-8ebf-f19a8a389682","campaign_id":"campaign-dispatch-001","sent":1,"failed":0,"outcomeUnknown":0}
+[0m[38;5;245m----- post-test output end -----[0m
+X062 continue: destinatário com documento recebe a URL ASSINADA e o nome do arquivo ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+
+[0m[32mok[0m | 145 passed | 0 failed [0m[38;5;245m(669ms)[0m
+

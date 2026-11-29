@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=fundir-webhooks-evolution-messages-api-p
+ID=26101714143161
+BRANCH=v2/fundir-webhooks-evolution-messages-api-p-26101714143161
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:14:51-03:00
+KANBAN=t_46887e39
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-26101714143161
+PRONTO_SHA=c2b48202d6cd5504ca0f9d21142d16d08e90dc93

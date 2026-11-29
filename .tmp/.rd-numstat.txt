@@ -1,0 +1,6 @@
+171	0	supabase/functions/_shared/__tests__/evolution-presence-real.test.ts
+39	0	supabase/functions/_shared/evolution-api-proxy.ts
+51	4	supabase/functions/_shared/evolution-webhook-handlers.ts
+364	0	supabase/functions/_shared/evolution-webhook-messages.ts
+174	21	supabase/functions/connection-health-check/index.test.ts
+427	50	supabase/functions/connection-health-check/index.ts

@@ -1,0 +1,119 @@
+// Presenca ("digitando") do CONTATO - PD-68.
+//
+// Seguranca: este handler so e alcancado pelo caminho ja validado do
+// evolution-webhook (gate R2-API-021 - assinatura HMAC/EVOLUTION_WEBHOOK_SECRET
+// ou instanceToken por instancia - roda ANTES de qualquer handler; ver
+// evolution-webhook/index.ts). Aqui dentro o guard residual e fail-closed: sem
+// instancia registrada (getConnectionByInstance) ou sem contato correspondente,
+// NADA e publicado.
+//
+// Um JID de difusao (`@broadcast`, inclui `status@broadcast`) NAO e contato: e
+// descartado antes de qualquer acesso ao banco.
+// deno-lint-ignore no-explicit-any
+export async function handlePresenceUpdate(supabase: EvolutionDbClient, instance: string, data: unknown) {
+  const presenceData = isRecord(data) ? data : {};
+  const jid = ((presenceData.id as string) || (presenceData.remoteJid as string) || '').trim();
+  if (!jid) return;
+
+  if (jid.endsWith('@broadcast')) return;
+
+  const presences = presenceData.presences as Record<string, Record<string, unknown>> | undefined;
+  const isGroup = jid.endsWith('@g.us');
+
+  // Quem digita: em grupo, o AUTOR e a chave de `presences` (participant) e o JID
+  // do evento e o chat (o proprio grupo). No 1:1 os dois coincidem.
+  let isComposing = false;
+  let typingParticipant: string | null = null;
+  // Presenca REAL (online/offline) do contato - so existe no 1:1 (R2-INB-030).
+  let online = false;
+  let offline = false;
+
+  if (presences) {
+    const entradas = Object.entries(presences);
+    if (isGroup) {
+      // Em grupo o AUTOR e a chave de `presences`. Transmitimos tambem quando o
+      // estado NAO e 'composing' (paused/available/sem status): o fim da digitacao
+      // precisa chegar ao painel como `typing:false`, senao o indicador nunca apaga.
+      const autor = entradas.find(
+        ([, p]) => p?.lastKnownPresence === "composing" || p?.status === "composing",
+      ) ?? entradas[0];
+      typingParticipant = autor ? autor[0] : null;
+      isComposing = !!autor &&
+        (autor[1]?.lastKnownPresence === "composing" || autor[1]?.status === "composing");
+    } else {
+      // O GO entrega dois envelopes aqui: ChatPresence {presences:{jid:{lastKnownPresence}}}
+      // com composing/paused, e Presence {status} com online/offline (as vezes
+      // available/unavailable). Colhemos TODOS os estados e derivamos digitando e
+      // presenca real.
+      const estados: string[] = [];
+      for (const [, p] of entradas) {
+        const valor = p?.lastKnownPresence ?? p?.status;
+        if (typeof valor === 'string') estados.push(valor.toLowerCase());
+      }
+      isComposing = estados.includes('composing');
+      online = estados.some((e) => e === 'online' || e === 'available');
+      offline = estados.some((e) => e === 'offline' || e === 'unavailable');
+    }
+  } else {
+    const directStatus = presenceData.status as string || presenceData.lastKnownPresence as string;
+    isComposing = directStatus === "composing";
+    if (isGroup) {
+      typingParticipant = (presenceData.participant as string) || (presenceData.participantJid as string) || null;
+    } else if (typeof directStatus === 'string') {
+      const estado = directStatus.toLowerCase();
+      online = estado === 'online' || estado === 'available';
+      offline = estado === 'offline' || estado === 'unavailable';
+    }
+  }
+
+  // Grupo sem autor identificavel degrada EXPLICITAMENTE: um broadcast anonimo no
+  // canal do grupo diria que "alguem" digita sem provar quem - melhor nao avisar.
+  if (isGroup && !typingParticipant) return;
+
+  const phone = normalizePhone(jid);
+  if (!phone) return;
+
+  const connection = await getConnectionByInstance(supabase, instance);
+  if (!connection) return;
+
+  const contact = await getContactByPhone(supabase, phone, connection.id);
+  if (!contact) return;
+
+  // Canal do CHAT (o proprio grupo e um contato com phone = id sem sufixo), nunca
+  // um canal derivado do participant - o painel escuta `typing:<conversationId>`.
+  const channel = supabase.channel(`typing:${contact.id}`);
+  const payload = isGroup
+    ? {
+      // `typing`/`participant` sao o contrato de grupo; `isTyping` segue junto
+      // porque e o campo que `useTypingPresence` ja le em `contact_typing` - sem
+      // ele o indicador nao acenderia.
+      typing: isComposing,
+      isTyping: isComposing,
+      participant: typingParticipant,
+      timestamp: new Date().toISOString(),
+    }
+    : { isTyping: isComposing, contactId: contact.id, timestamp: new Date().toISOString() };
+  await channel.send({ type: 'broadcast', event: 'contact_typing', payload });
+  supabase.removeChannel(channel);
+
+  // Presenca ONLINE/OFFLINE real do contato (so no 1:1 - grupo nao tem presenca
+  // propria). Grava so o estado e os horarios.
+  if (!isGroup && (online || offline)) {
+    const agora = new Date().toISOString();
+    const updateData: Record<string, unknown> = {
+      presence_status: online ? 'online' : 'offline',
+      presence_updated_at: agora,
+    };
+    if (offline) {
+      // "Visto por ultimo" so avanca na TRANSICAO online -> offline: um contato que
+      // o WhatsApp ja mandava como offline nao reescreve (nem inventa) esse horario.
+      const { data: atual } = await supabase
+        .from('contacts')
+        .select('presence_status')
+        .eq('id', contact.id)
+        .maybeSingle();
+      if (atual?.presence_status === 'online') updateData.last_seen_at = agora;
+    }
+    await supabase.from('contacts').update(updateData).eq('id', contact.id);
+  }
+}

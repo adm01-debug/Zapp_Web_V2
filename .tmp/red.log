@@ -1,0 +1,61 @@
+[0m[32mCheck[0m supabase/functions/_shared/evolution-webhook-messages.ts
+[0m[32mCheck[0m supabase/functions/_shared/evolution-webhook-handlers.ts
+[0m[32mCheck[0m supabase/functions/_shared/evolution-api-proxy.ts
+[0m[32mCheck[0m supabase/functions/connection-health-check/index.ts
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'presences'.
+    if (presences) {
+[0m[31m        ~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/_shared/evolution-webhook-handlers.ts[0m:[0m[33m223[0m:[0m[33m9[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'presences'.
+      for (const [, pState] of Object.entries(presences)) {
+[0m[31m                                              ~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/_shared/evolution-webhook-handlers.ts[0m:[0m[33m224[0m:[0m[33m47[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'lastKnownPresence' does not exist on type '{}'.
+        const valor = pState?.lastKnownPresence ?? pState?.status;
+[0m[31m                              ~~~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/_shared/evolution-webhook-handlers.ts[0m:[0m[33m225[0m:[0m[33m31[0m
+
+[0m[1mTS2339 [0m[ERROR]: Property 'status' does not exist on type '{}'.
+        const valor = pState?.lastKnownPresence ?? pState?.status;
+[0m[31m                                                           ~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/_shared/evolution-webhook-handlers.ts[0m:[0m[33m225[0m:[0m[33m60[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'isComposing'.
+    isComposing = directStatus === 'composing';
+[0m[31m    ~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/_shared/evolution-webhook-handlers.ts[0m:[0m[33m275[0m:[0m[33m5[0m
+
+[0m[1mTS2554 [0m[ERROR]: Expected 1 arguments, but got 2.
+  const channel = supabase.channel(`typing:${contact.id}`, { config: { private: true } });
+[0m[31m                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/_shared/evolution-webhook-handlers.ts[0m:[0m[33m287[0m:[0m[33m60[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'isComposing'.
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/_shared/evolution-webhook-handlers.ts[0m:[0m[33m288[0m:[0m[33m89[0m
+
+[0m[1mTS2345 [0m[ERROR]: Argument of type '{ connection_id: string; instance_id: string; phone: string | null; }' is not assignable to parameter of type 'AlertToCreate'.
+  Type '{ connection_id: string; instance_id: string; phone: string | null; }' is missing the following properties from type 'AlertToCreate': kind, reason
+                    alertsToCreate.push({ connection_id: conn.id, instance_id: conn.instance_id, phone: conn.phone_number });
+[0m[31m                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/connection-health-check/index.ts[0m:[0m[33m620[0m:[0m[33m41[0m
+
+[0m[1mTS18004 [0m[ERROR]: No value exists in scope for the shorthand property 'title'. Either declare one or provide an initializer.
+        title,
+[0m[31m        ~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/connection-health-check/index.ts[0m:[0m[33m692[0m:[0m[33m9[0m
+
+[0m[1mTS18004 [0m[ERROR]: No value exists in scope for the shorthand property 'message'. Either declare one or provide an initializer.
+        message,
+[0m[31m        ~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/connection-health-check/index.ts[0m:[0m[33m693[0m:[0m[33m9[0m
+
+[0m[1mTS2304 [0m[ERROR]: Cannot find name 'newAlerts'.
+    for (const alert of newAlerts) {
+[0m[31m                        ~~~~~~~~~[0m
+    at [0m[36mfile:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-webhooks-evolution-messages-api-p-26101714143161/supabase/functions/connection-health-check/index.ts[0m:[0m[33m713[0m:[0m[33m25[0m
+
+Found 11 errors.
+
+[0m[1m[31merror[0m: Type checking failed.

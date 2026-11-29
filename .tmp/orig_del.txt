@@ -1,0 +1,46 @@
+-// Quando chega uma mensagem NOVA do contato, a conexão está FORA do horário
+-// comercial (`is_within_business_hours`), a conexão tem `away_messages` ativa e
+-// a conversa NÃO tem atendente atribuído, o webhook envia a mensagem de
+-// ausência pela MESMA rota que o app usa:
+-// Nada de fetch solto: o envio usa `evoFetch` e o token da instância
+-// (`resolveInstanceToken`), exatamente como a edge `message-delivery`.
+-// Idempotência: o `client_message_id` é DETERMINÍSTICO por (contato, janela de
+-// cooldown) e quem deduplica é o UNIQUE `ux_messages_contact_client_message_id`
+-// — reprocessar o mesmo evento não reenvia. Cooldown: além da janela atual, a
+-// janela ANTERIOR também é conferida; assim o intervalo entre duas ausências
+-// nunca fica menor que o cooldown (a borda da janela não fura o limite).
+-// `agent_id` = dono da conexão (`whatsapp_connections.created_by`): o pipeline
+-// exige um perfil ATIVO (igual a `enqueue_outbound_message`) e uma mensagem de
+-// sistema não tem atendente humano. Sem dono/perfil ativo a ausência NÃO sai
+-/** Intervalo mínimo entre duas mensagens de ausência para o MESMO contato. */
+-export const AWAY_MESSAGE_COOLDOWN_HOURS = 12;
+-/** `delivery_claimed_by` — identifica o produtor no claim oficial. */
+-/** Índice da janela de cooldown (tamanho = cooldown) no relógio absoluto. */
+-export function awayWindowIndex(nowMs: number): number {
+-  return Math.floor(nowMs / (AWAY_MESSAGE_COOLDOWN_HOURS * 3_600_000));
+- * `client_message_id` determinístico (UUID) para (contato, janela). FNV-1a de
+- * 32 bits em 4 pistas → 128 bits; dois isolates produzem o MESMO id para o
+- * mesmo par, então o UNIQUE do banco — e não uma consulta prévia — é quem
+-export function awayClientMessageId(contactId: string, windowIndex: number): string {
+-  const semente = `${contactId}|away|${windowIndex}`;
+- * Envia a mensagem de ausência da conexão ao contato, no máximo uma vez por
+- * janela de cooldown. NUNCA lança: falha aqui é registrada e o processamento da
+- * mensagem recebida segue (a ausência não pode derrubar o webhook).
+-    // Conversa com atendente ativo: a ausência é exatamente o oposto disso.
+-    const { data: cfg, error: cfgErr } = await supabase.from("away_messages")
+-      .select("content, is_enabled").eq("whatsapp_connection_id", connectionId).maybeSingle();
+-    if (cfgErr) { console.warn("[AWAY] away_messages read failed:", cfgErr.message); return; }
+-    const content = typeof cfg?.content === "string" ? cfg.content.trim() : "";
+-    if (!cfg || cfg.is_enabled !== true || content.length === 0) return;
+-
+-    const { data: aberto, error: bhErr } = await supabase.rpc("is_within_business_hours", {
+-      connection_id: connectionId,
+-    if (bhErr) { console.warn("[AWAY] is_within_business_hours failed (fail-closed):", bhErr.message); return; }
+-    if (aberto === true) return; // dentro do horário comercial: não envia
+-    const janela = awayWindowIndex(nowMs);
+-    const clientMessageId = awayClientMessageId(contactId, janela);
+-    const { data: anteriores, error: priorErr } = await supabase.from("messages")
+-      .select("id").eq("contact_id", contactId)
+-      .in("client_message_id", [clientMessageId, awayClientMessageId(contactId, janela - 1)]).limit(1);
+-    if (priorErr) { console.warn("[AWAY] cooldown read failed (fail-closed):", priorErr.message); return; }
+-    if (Array.isArray(anteriores) && anteriores.length > 0) return; // cooldown ativo

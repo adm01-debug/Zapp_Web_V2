@@ -1,0 +1,102 @@
+[0m[32mCheck[0m supabase/functions/connection-health-check/index.test.ts
+[0m[38;5;245mrunning 20 tests from ./supabase/functions/connection-health-check/index.test.ts[0m
+E24: cada conexão consulta o provedor com o token DELA, nunca com a chave global ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"3721f870","ms":2,"msg":"completed 200","status":200,"durationMs":2,"checked":2,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E24: cada conexão consulta o provedor com o token DELA, nunca com a chave global ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+E24: sem token próprio no Vault a instância não é consultada com a credencial de outra ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"87814bbb","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E24: sem token próprio no Vault a instância não é consultada com a credencial de outra ... [0m[32mok[0m [0m[38;5;245m(360µs)[0m
+E24: falha ao LER a credencial do Vault não usa a rede e registra o motivo ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"388f678d","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E24: falha ao LER a credencial do Vault não usa a rede e registra o motivo ... [0m[32mok[0m [0m[38;5;245m(501µs)[0m
+E25: GO logada SEM socket (Connected:false, LoggedIn:true) → degraded, nunca healthy ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"25aa133b","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E25: GO logada SEM socket (Connected:false, LoggedIn:true) → degraded, nunca healthy ... [0m[32mok[0m [0m[38;5;245m(368µs)[0m
+E26: duas detecções iguais da mesma queda produzem UM único alerta ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"7041ba87","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":1}
+{"level":"info","fn":"connection-health-check","rid":"2ea73cc7","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E26: duas detecções iguais da mesma queda produzem UM único alerta ... [0m[32mok[0m [0m[38;5;245m(762µs)[0m
+E28: 401 do provedor vira no_credentials — sem alerta de queda e sem sobrescrever o status ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"b3f10394","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+E28: 401 do provedor vira no_credentials — sem alerta de queda e sem sobrescrever o status ... [0m[32mok[0m [0m[38;5;245m(305µs)[0m
+N-162: Bearer de agente (sem admin/supervisor) recebe 403 ... [0m[32mok[0m [0m[38;5;245m(228µs)[0m
+N-162: Admin com Bearer passa pela autorização ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"edf0e600","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: Admin com Bearer passa pela autorização ... [0m[32mok[0m [0m[38;5;245m(420µs)[0m
+N-162: Cron com segredo dedicado continua funcionando (sem restrição de papel) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"adce752b","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: Cron com segredo dedicado continua funcionando (sem restrição de papel) ... [0m[32mok[0m [0m[38;5;245m(457µs)[0m
+N-162: x-cron-secret INVÁLIDO + Bearer sem privilégio continua 403 (não pula a checagem) ... [0m[32mok[0m [0m[38;5;245m(357µs)[0m
+N-162: limite é por USUÁRIO — mesmo usuário em IPs diferentes é bloqueado com 429 ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"93c9252e","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"5de26375","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"c73166fa","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"63d2041b","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"4396dfba","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"7d5ad8de","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: limite é por USUÁRIO — mesmo usuário em IPs diferentes é bloqueado com 429 ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+N-162: limite é por USUÁRIO — usuários diferentes no mesmo IP não se bloqueiam ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"7794eff4","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"14b94e84","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"fc747eed","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"d431f696","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"51f5158e","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"84c54d2d","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+{"level":"info","fn":"connection-health-check","rid":"5f41239f","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: limite é por USUÁRIO — usuários diferentes no mesmo IP não se bloqueiam ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+N-162: service key interna continua passando sem exigir papel ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"816c6d11","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+N-162: service key interna continua passando sem exigir papel ... [0m[32mok[0m [0m[38;5;245m(371µs)[0m
+CA2: queda detectada pelo monitor grava a transição em audit_logs, no formato que o diálogo lê ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"b3d1acb1","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":1}
+{"level":"info","fn":"connection-health-check","rid":"7a1231eb","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+CA2: queda detectada pelo monitor grava a transição em audit_logs, no formato que o diálogo lê ... [0m[32mok[0m [0m[38;5;245m(460µs)[0m
+CA2: reconexão detectada pelo monitor grava connection_connected ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"19006adc","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+CA2: reconexão detectada pelo monitor grava connection_connected ... [0m[32mok[0m [0m[38;5;245m(291µs)[0m
+CA2: checagem SEM transição não grava linha de trilha ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"a236fe14","ms":0,"msg":"completed 200","status":200,"durationMs":0,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+CA2: checagem SEM transição não grava linha de trilha ... [0m[32mok[0m [0m[38;5;245m(243µs)[0m
+alvo único: verifica SÓ a instância pedida, não varre as demais ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"4c96a949","ms":1,"msg":"completed 200","status":200,"durationMs":1,"checked":1,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+alvo único: verifica SÓ a instância pedida, não varre as demais ... [0m[32mok[0m [0m[38;5;245m(439µs)[0m
+alvo único desconhecido: 404 neutro, sem rede e sem vazar o nome ... [0m[32mok[0m [0m[38;5;245m(161µs)[0m
+alvo com formato inválido: recusa ANTES da rede e sem refletir o valor ... [0m[32mok[0m [0m[38;5;245m(129µs)[0m
+sem alvo: varredura com concorrência LIMITADA (no máximo 3 em voo) ...
+[0m[38;5;245m------- output -------[0m
+{"level":"info","fn":"connection-health-check","rid":"1e594597","ms":34,"msg":"completed 200","status":200,"durationMs":34,"checked":7,"alerts":0}
+[0m[38;5;245m----- output end -----[0m
+sem alvo: varredura com concorrência LIMITADA (no máximo 3 em voo) ... [0m[32mok[0m [0m[38;5;245m(33ms)[0m
+
+[0m[32mok[0m | 20 passed | 0 failed [0m[38;5;245m(55ms)[0m
+
