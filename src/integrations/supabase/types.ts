@@ -14579,6 +14579,21 @@ export type Database = {
         Returns: number
       }
       reassign_overloaded_agents: { Args: never; Returns: number }
+      messages_daily_counts: {
+        Args: { p_from: string; p_to: string }
+        Returns: { dia: string; total: number }[]
+      }
+      nps_metrics: {
+        Args: { p_from?: string; p_to?: string }
+        Returns: {
+          total_responses: number
+          promoters: number
+          passives: number
+          detractors: number
+          nps_score: number
+          avg_score: number
+        }[]
+      }
       recalcular_retencao_copiloto: {
         Args: { p_dias?: number }
         Returns: number

@@ -43,7 +43,7 @@ function MetricCard({ icon: Icon, label, value, color }: {
 }
 
 export function NPSDashboard() {
-  const { surveys, isLoading, metrics, error, isTruncated, refetch } = useNPSSurveys();
+  const { surveys, isLoading, metrics, error, isMetricTruncated, refetch } = useNPSSurveys();
 
   const recentSurveys = useMemo(() => surveys.slice(0, 10), [surveys]);
 
@@ -138,12 +138,13 @@ export function NPSDashboard() {
         <p className="text-sm text-muted-foreground">Meça a lealdade dos seus clientes</p>
       </div>
 
-      {/* A agregação é feita no cliente sobre as respostas mais recentes: quando o
-          teto de leitura é atingido, o número precisa dizer em que base se apoia. */}
-      {isTruncated && (
+      {/* O indicador é agregado no banco (DASH-034). Este aviso só aparece quando a
+          RPC falhou e o cálculo caiu na lista de respostas recentes — aí o número
+          precisa dizer em que base se apoia. */}
+      {isMetricTruncated && (
         <p data-testid="nps-truncation-notice" className="text-xs text-warning">
-          Baseado nas últimas {NPS_SURVEY_LIMIT} respostas respondidas — pesquisas mais antigas podem
-          estar fora do cálculo.
+          Baseado nas últimas {NPS_SURVEY_LIMIT} respostas — pesquisas mais antigas estão fora
+          deste cálculo.
         </p>
       )}
 
