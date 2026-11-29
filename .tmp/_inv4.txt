@@ -1,0 +1,62 @@
+== 4c365fc323 chat.ts diff ==
+commit 4c365fc32314d9b1965360d037d5e9fd1e39cbdd
+Author: Hermes Senior <hermes-senior@promobrindes.local>
+Date:   Tue Oct 13 00:43:32 2026 -0300
+
+    fix(tags): ajustar tipos e testes que ainda usavam tags de contato
+
+diff --git a/src/types/chat.ts b/src/types/chat.ts
+index e06aeede4c..1c47251473 100644
+--- a/src/types/chat.ts
++++ b/src/types/chat.ts
+@@ -69,6 +69,9 @@ export interface ConversationContact {
+   email?: string | null;
+   avatar_url?: string | null;
+   avatar?: string | null;
++  /** Marcador de VIP/bloqueio (contacts.tags) — o hook de ações rápidas lê daqui.
++   *  Transitório: os cartões de VIP e bloqueio migram para is_vip/blocked_at. */
++  tags?: string[] | null;
+   company?: string | null;
+   job_title?: string | null;
+   assigned_to?: string | null;
+== chat.ts 55-90 ==
+  interactive?: InteractiveMessage | null;
+  location?: LocationMessage | null;
+  transcriptionStatus?: string | null;
+  reactions?: MessageReaction[];
+  conversationId?: string;
+}
+
+
+export interface ConversationContact {
+  id: string;
+  name: string;
+  surname?: string | null;
+  nickname?: string | null;
+  phone: string;
+  email?: string | null;
+  avatar_url?: string | null;
+  avatar?: string | null;
+  /** Marcador de VIP/bloqueio (contacts.tags) — o hook de ações rápidas lê daqui.
+   *  Transitório: os cartões de VIP e bloqueio migram para is_vip/blocked_at. */
+  tags?: string[] | null;
+  company?: string | null;
+  job_title?: string | null;
+  assigned_to?: string | null;
+  queue_id?: string | null;
+  /** SLA de 1a resposta canônico do banco (embed do relacionamento conversation_sla;
+   *  relação 1:N — o PostgREST devolve array; usamos o item mais recente) */
+  conversation_sla?: Array<{
+    first_response_at: string | null;
+    first_message_at: string | null;
+    first_response_breached: boolean | null;
+  }> | null;
+  created_at?: string;
+  createdAt?: Date;
+  updated_at?: string;
+  whatsapp_connection_id?: string | null;
+  contact_type?: string | null;
+== defs of Conversation/ConversationContact ==
+src/types/chat.ts:63:export interface ConversationContact {
+src/types/chat.ts:106:export interface Conversation {
+src/hooks/chat/useRealtimeMessages.ts:28:export type ConversationContact = ContactRow;

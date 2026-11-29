@@ -1,0 +1,35 @@
+== show 57074c70c4 stats ==
+57074c70c4212b8b1c857ded8bbf5d110ff1b68e fix(tags): limpar tags de contato em adapters e testes de contrato
+
+ src/adapters/inboxAdapter.ts                                   |  1 -
+ src/components/contacts/__tests__/ContactCardInfo.test.tsx     |  1 -
+ src/components/contacts/__tests__/FilterPresets.test.tsx       |  2 +-
+ .../contacts/__tests__/tipografiaPisoEscalaContatos.test.tsx   |  4 +---
+ src/components/inbox/__tests__/ChatTransferContract.test.tsx   |  1 -
+ .../inbox/__tests__/ContactDetails.quickActions.test.tsx       |  1 -
+ .../contact-details/__tests__/Contact360Helpers.fuso.test.tsx  |  1 -
+ src/hooks/__tests__/useUrlFilters.test.tsx                     |  7 -------
+ src/hooks/crm/__tests__/useContactCrm360.test.ts               | 10 +++++-----
+ 9 files changed, 7 insertions(+), 21 deletions(-)
+== inboxAdapter no 57074c70c4 ==
+commit 57074c70c4212b8b1c857ded8bbf5d110ff1b68e
+Author: Hermes Senior <hermes-senior@promobrindes.local>
+Date:   Tue Oct 13 00:50:02 2026 -0300
+
+    fix(tags): limpar tags de contato em adapters e testes de contrato
+
+diff --git a/src/adapters/inboxAdapter.ts b/src/adapters/inboxAdapter.ts
+index f1af7f3f69..9fc06d9912 100644
+--- a/src/adapters/inboxAdapter.ts
++++ b/src/adapters/inboxAdapter.ts
+@@ -105,7 +105,6 @@ export function mapRealtimeConversationToConversation(rc: ConversationWithMessag
+     unreadCount: rc.unreadCount,
+     status: 'open',
+     priority,
+-    tags: rc.contact.tags || [],
+     createdAt: new Date(rc.contact.created_at),
+     updatedAt: new Date(rc.contact.updated_at),
+     firstResponseAt: slaOpen
+== ancestor? ==
+401 ancestor NO
+e388 NO

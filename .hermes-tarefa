@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=remover-tags-banco
+ID=2610130119031f
+BRANCH=v2/remover-tags-banco-2610130119031f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/remover-tags-banco-2610130119031f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T01:19:34-03:00
+KANBAN=t_b7b5d9f3
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/remover-tags-banco-2610130119031f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130119031f
+APLICADA_LOCAL=20261014102610_remove_tags.sql sha=8dd4b73ff60860d8

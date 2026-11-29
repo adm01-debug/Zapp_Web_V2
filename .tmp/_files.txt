@@ -1,0 +1,46 @@
+== local branches dia/ ==
+HERMES-GUARD (git): git branch com escrita é proibido
+HERMES-GUARD: o branch da tarefa (v2/remover-tags-banco-2610130119031f) já existe; não crie, apague nem renomeie branches.
+== commits tocando evolutionAdapter ==
+df6fa610da fix(talkx): origem do lead fica em breve e o contato do WhatsApp traz a origem
+ad53647fbb feat(db): bloqueio de contato em campo proprio com RPC e trilha
+2b4ce03552 fix(contatos): contato derivado do WhatsApp com is_vip=false (contrato do campo novo)
+43f7ca8d89 fix(banco): corrige refazer envio de grupo
+619876b621 feat(db): bloqueio de contato em campo proprio com RPC e trilha
+4e24bbc189 fix(contatos): contato derivado do WhatsApp com is_vip=false (contrato do campo novo)
+ebbd799466 fix(messages): preserva remetente de grupo em rebase
+e99f275764 feat(edge): presenca online/offline real do contato no webhook
+== inboxAdapter ==
+57074c70c4 fix(tags): limpar tags de contato em adapters e testes de contrato
+252a22940b fix(sla): cronometro do contato reinicia a cada nova mensagem do cliente
+230887d193 fix(tags): limpar tags de contato em adapters e testes de contrato
+3dbc764f66 feat(ia): unifica vocabulario e contrato da analise de IA (IA-021..IA-030) (#1279)
+9aaeffd464 feat(messages): atomic outbound delivery (#330)
+2cdcbcdf0d redesign(inbox): fidelidade carvão — lista, header, input, 7 abas (#301)
+f7058f01fd chore(db): sincronizar artefatos com o banco [auto] (#232)
+7863f30432 fix(sla): P1s da auditoria — base correta, trigger universal, ChatPopup envia de verdade (#199)
+== useGmail ==
+2fa70e77dd feat(gmail): hook de gerenciamento de marcadores com atualizacao otimista (PE-94)
+aafe2e5b92 feat(realtime): ressincroniza paineis ao reconectar e proibe canal de nome fixo
+df84f09980 feat(email): lista busca no corpo e no anexo via search_email_threads
+f9ba79c5ed feat(email): hook de contas Gmail expõe estado de sincronização e reauth
+763794f889 feat(email): lista busca no corpo e no anexo via search_email_threads
+cc8a58ed2b feat(email): lista busca no corpo e no anexo via search_email_threads
+f687246f7e feat(email): hook de contas Gmail expõe estado de sincronização e reauth
+ddd65c60ad feat(email): hook de contas Gmail expõe estado de sincronização e reauth
+== quickActions test ==
+35faf12b59 refactor(inbox): VIP e bloqueio de contato por campo proprio (RPC), sem tags
+8d9db103a7 fix(inbox): arquiva por estado sem perder o responsável e transfere em lote pela RPC
+ab6a87cacf refactor(inbox): useContactQuickActions não grava mais etiquetas de contato
+2f30dcfdb7 refactor(inbox): VIP e bloqueio de contato por campo proprio (RPC), sem tags
+57074c70c4 fix(tags): limpar tags de contato em adapters e testes de contrato
+4360a87751 chore(tags): remove a função de tags do inbox (filtros, detalhes, aba de IA, busca global, lista, cabeçalho, popup)
+a47e79c571 fix(hooks): arquivar conversa grava o estado arquivada pela RPC (individual, em massa e no genérico)
+230887d193 fix(tags): limpar tags de contato em adapters e testes de contrato
+== contact-bulk test ==
+c1a3f5e162 refactor(tags): remover tags de contato e conversa de hooks, servicos e tipos
+7335070fae refactor(tags): remover tags de contato e conversa de hooks, servicos e tipos
+c569cb1e89 fix(multiplix): resolve rebase em dia/09/10 e porta TL-007/TL-010/TL-015 (TL-006)
+ecfdb26ffd feat: lote 2026-10-09 (correções e melhorias da fábrica) (#1911)
+7b8df9d702 test(qualidade): testes de ações de inbox (encaminhar, ações em massa, contatos em massa)
+cbe2235b91 test(qualidade): testes de ações de inbox (encaminhar, ações em massa, contatos em massa)

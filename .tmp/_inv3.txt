@@ -1,0 +1,44 @@
+== c1a3f5e162 stat ==
+c1a3f5e162b0c881f25b158ec6a5bb3f3533865d refactor(tags): remover tags de contato e conversa de hooks, servicos e tipos
+
+ src/components/contacts/ContactBulkTagDialog.tsx   | 237 ---------------------
+ .../contacts/ContactSearchWithSuggestions.tsx      |  12 +-
+ src/components/contacts/ContactToolbar.tsx         |   4 +-
+ src/components/contacts/ContactsView.tsx           |   4 +-
+ src/components/contacts/FilterPresets.tsx          |   3 +-
+ .../__tests__/ContactBulkTagDialog.test.tsx        | 141 ------------
+ src/components/contacts/useContactsViewState.ts    |   7 +-
+ src/components/inbox/InboxFilters.tsx              |   3 +-
+ .../InboxFilters.nomes-seletores.test.tsx          |   4 -
+ .../layout/__tests__/cabecalho-grupo-crm.test.tsx  |   1 -
+ .../talkx/__tests__/TalkXSegments.groups.test.tsx  |   4 +-
+ .../__tests__/ContactsView.v2Flags.test.tsx        |   6 -
+ src/hooks/crm/__tests__/useContactCrm360.test.ts   |   5 +-
+ src/hooks/crm/__tests__/useContactsSearch.test.tsx |  24 +--
+ src/hooks/crm/useContactCrm360.ts                  |  14 +-
+ src/hooks/crm/useContactsSearch.ts                 |  12 +-
+ .../__tests__/useContactQuickActions.test.tsx      |  40 ----
+ .../useInboxFilterTags.camada-servico.test.tsx     |  46 ----
+ .../useInboxFilterTags.paginacao.test.tsx          |  69 ------
+ src/hooks/inbox/chipCounts.ts                      |   6 -
+ src/hooks/inbox/useContactQuickActions.ts          |  38 ----
+ src/hooks/inbox/useInboxFilterTags.ts              |  22 --
+ src/hooks/inbox/useInboxFilters.ts                 |   4 +-
+ .../__tests__/useTalkXSegments.test.ts             |   4 +-
+ src/hooks/integrations/useTalkXSegments.ts         |   7 +-
+ src/hooks/system/useUrlFilters.ts                  |  14 --
+ src/hooks/voice/voiceActionPlan.ts                 |   4 +-
+ src/lib/tags.ts                                    |  22 --
+ .../__tests__/contact-bulk.service.test.ts         | 193 +----------------
+ src/services/__tests__/inbox.service.test.ts       |  78 -------
+ src/services/contact-bulk.service.ts               |  64 +-----
+ src/services/contact.service.ts                    |  10 -
+ src/services/inbox.service.ts                      |  41 ----
+ src/types/chat.ts                                  |   2 -
+ src/types/contact360.ts                            |   1 -
+ src/types/contactSearch.ts                         |   1 -
+ 36 files changed, 42 insertions(+), 1105 deletions(-)
+== chat.ts: tags lines ==
+72:  /** Marcador de VIP/bloqueio (contacts.tags) — o hook de ações rápidas lê daqui.
+74:  tags?: string[] | null;
+== RealtimeContact def ==

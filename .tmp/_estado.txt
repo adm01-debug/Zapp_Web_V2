@@ -1,0 +1,48 @@
+### git log
+fac86c26a8 feat(db): migration remove tags de contato/conversa com rollback e prova no banco local
+35faf12b59 refactor(inbox): VIP e bloqueio de contato por campo proprio (RPC), sem tags
+5ddbbebfb5 fix(ai-tags): tira o lastMessage nao renderizado do ticket (tsc verde)
+a897e36832 test(tags): provar que ?tags= de link antigo e ignorado
+57074c70c4 fix(tags): limpar tags de contato em adapters e testes de contrato
+4c365fc323 fix(tags): ajustar tipos e testes que ainda usavam tags de contato
+c1a3f5e162 refactor(tags): remover tags de contato e conversa de hooks, servicos e tipos
+85fbbfcbdf refactor(talkx): remove a segmentacao por tag de contato dos filtros de publico
+9561e71e66 refactor(contatos): remove funcionalidade de tags/etiquetas do front
+4360a87751 chore(tags): remove a função de tags do inbox (filtros, detalhes, aba de IA, busca global, lista, cabeçalho, popup)
+ae75141098 feat(settings): remove o módulo de etiquetas automáticas da configuração, dos relatórios e do catálogo
+d80b7ede34 refactor(ia): etiquetas de contato somem; labels.* segue recebido e ignorado
+60fb5d131c refactor(ia): remove o fluxo de etiquetas da camada de IA
+619876b621 feat(db): bloqueio de contato em campo proprio com RPC e trilha
+f078a1178f test(contatos): contato derivado do WhatsApp nasce com is_vip=false
+0504a71fb3 refactor(banco): migration do VIP no nome do cartao e search_path pg_catalog, public
+4e24bbc189 fix(contatos): contato derivado do WhatsApp com is_vip=false (contrato do campo novo)
+0f1ef58355 fix(banco): VIP só com a coluna e a RPC pedidas (sem RPC de listagem)
+d710e4de09 chore(types): is_vip e RPCs de VIP no types.ts gerado
+eaa56f68c5 feat(banco): campo is_vip, backfill da etiqueta e RPCs de VIP
+96dd72dc5f chore(edge-deploy): regenera o manifesto de deploy das Edge Functions
+a3e05d54dc test(email): tempo real e acessibilidade dos alertas de e-mail não lido
+0ca0e1c4df fix(app): auto-recuperacao zera contador e limpa erro ao trocar de rota
+e62d8cf13c test(design-system): contraste WCAG AA do violeta nos 2 usos reais
+eafb38f763 fix(auth): volta para a tela pedida depois do login
+### status
+### .tmp
+total 164
+drwxrwxr-x  2 joaquim_ataides joaquim_ataides  4096 Oct 14 09:01 .
+drwxrwxr-x 23 joaquim_ataides joaquim_ataides  4096 Oct 14 08:10 ..
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  2147 Oct 14 09:01 _estado.txt
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides   632 Oct 14 07:58 body.py
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  9129 Oct 14 07:58 body.txt
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  9129 Oct 14 08:59 body_now.txt
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  3674 Oct 14 07:27 build.py
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  8046 Oct 14 07:32 build2.py
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides 19676 Oct 14 07:32 build_test.py
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  5202 Oct 14 07:29 cartao.md
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides 13284 Oct 14 07:20 defs.sql
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides 29666 Oct 14 07:22 defs2.sql
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides   236 Oct 14 07:58 dump.py
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  2299 Oct 14 07:19 dump1.sql
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides   921 Oct 14 07:58 findkb.py
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  3134 Oct 14 07:09 relato.md
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  4953 Oct 14 08:17 types-edicao-bloqueada.patch
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  4532 Oct 14 07:46 types_edit.mjs
+-rw-rw-r--  1 joaquim_ataides joaquim_ataides  2135 Oct 14 07:38 types_edit.py

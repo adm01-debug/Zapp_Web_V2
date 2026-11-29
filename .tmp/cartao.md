@@ -1,0 +1,25 @@
+ESPECIALISTA DA ÁREA: workersql (banco, migrations e RLS). Abra a skill de área do seu perfil antes de editar. A PRIMEIRA LINHA do `.tmp/relato.md` deve ser EXATAMENTE `Especialista: workersql`; o relato lista arquivos tocados, testes e o que ficou por ser outro conceito.
+ORDEM DO JOAQUIM (12/10/2026): a FUNÇÃO DE TAGS não deve existir. Este cartão REMOVE do sistema tags/etiquetas de CONTATO e de CONVERSA, etiquetas automáticas de IA e o que depende delas. FICAM (outros conceitos com o mesmo nome; NÃO toque): tags de e-mail/Gmail (`email_threads.tags`, `thread.tags`), tags de artigos da base de conhecimento (`knowledge_base_articles.tags`), tags dos MODELOS do Talk X (`talkx_templates.tags`, editor de modelo), `sales_deals.tags`, tags de produto do catálogo externo, etiquetas da instância do WhatsApp (Evolution) na tela de conexões, selos visuais chamados "tag" na interface (ex.: tag "Atrasada" do Quadro de Tarefas) e o contrato com CRM externo (`crm-integration-contract`). Se um arquivo misturar os dois, remova só a parte de contato/conversa e liste no relato o que deixou e por quê. Selo VIP derivado da tag `vip` SOME junto (decisão D-T2). Plano completo: `docs/plans/PLANO_REMOCAO_TAGS_2026-10-12.md` (enquanto não integrado, `~/hermes-workspaces/.assets/remover-tags/PLANO_REMOCAO_TAGS_2026-10-12.md`).
+Regras: o cartão PRECISA compilar e passar sozinho (`zapp-verify . --rapido` verde): não remova um membro exportado que ainda tenha consumidor fora dos seus arquivos; atualize ou apague os testes dos arquivos que tocar (liste no relato); nenhum texto de tag/etiqueta de contato fica visível ao usuário; sem dependência nova; sem migration (salvo o cartão de banco); nada sai do sistema. Antes de apagar, confirme no código ATUAL (a branch do dia mudou desde o plano). Se algo já estiver removido, prove no relato.
+
+DEPENDÊNCIA: este cartão parte do trabalho dos cartões pai, que podem estar done mas NÃO integrados. Se o que eles fazem não estiver no seu workspace, ache o commit em `~/hermes-workspaces/.v2-fila/*.json` (campo `cartao` = id do pai) e traga a FAIXA inteira: `git cherry-pick --empty=drop $(git rev-list --reverse --no-merges <base_dia do JSON do pai>..<sha do pai>)`; se `git merge-base --is-ancestor <sha> HEAD` já for verdade, não traga. Só bloqueie se houver conflito que você não resolva, dizendo o arquivo.
+
+PROBLEMA
+Depois do código sem tags, o banco tem sobras: coluna `contacts.tags` (3 contatos preenchidos) e índice `idx_contacts_tags_gin`; tabela `ai_conversation_tags` (0 linhas, 6 políticas, 3 índices); funções `replace_ai_conversation_tags`, `add_wa_tag_if_not_exists`, `remove_wa_tag_by_prefix`, `remove_wa_label_from_all_contacts`, `rename_wa_label_on_all_contacts`, `talkx_segment_tags`; e funções cujo corpo trata tags de contato: `merge_contacts_atomic` (campo tags da mescla), `search_contacts` (parâmetro `tag_filter`), `talkx_resolve_audience` e `talkx_audience_query` (campo de regra `tags`). Não mexer: `email_threads.tags`, `knowledge_base_articles.tags`, `talkx_templates.tags` e versões, `sales_deals.tags` e as funções de modelo do Talk X.
+
+O QUE FAZER
+1. Confirme no banco LOCAL (migrations reais) que nada do código atual ainda lê `contacts.tags` ou `ai_conversation_tags` (`git grep` em `src/` e `supabase/functions/`); se achar uso, BLOQUEIE dizendo o arquivo (os cartões TG-A a TG-F ainda não terminaram).
+2. Migration nova ADITIVA com `-- Rollback:` completo no topo (recria coluna, índice, tabela, políticas, índices e funções com os corpos atuais). Ordem: (1) arquivar as linhas de `contacts.tags` numa tabela `arquivo_contacts_tags_20261012 (contact_id, tags, arquivado_em)` com RLS ligada e SEM política (só `service_role` lê), para reverter sem perder dado; (2) `CREATE OR REPLACE` de `merge_contacts_atomic`, `talkx_resolve_audience` e `talkx_audience_query` sem tratar tags, preservando assinatura, `SET search_path`, `SECURITY` e grants; (3) `search_contacts`: recriar SEM o parâmetro `tag_filter` (DROP da assinatura antiga e CREATE da nova, grants preservados); (4) DROP das funções de tag listadas; (5) DROP da tabela `ai_conversation_tags` (políticas e índices vão junto); (6) DROP do índice e da coluna `contacts.tags`.
+3. Prove no banco LOCAL com o papel real: a migration aplica e o rollback restaura; as 3 linhas arquivadas voltam; mesclar contatos, buscar contatos e resolver público do Talk X seguem funcionando; as colunas e funções que FICAM (e-mail, base de conhecimento, modelos) intactas. Atualize `src/integrations/supabase/types.ts` pelo fluxo do repositório.
+4. Deixe a prova versionada em `supabase/tests/`. Produção NUNCA: a migration só entra no repositório; quem aplica é o Joaquim na promoção (diga isso no relato, com a contagem de linhas arquivadas).
+
+ARQUIVOS QUE PODE TOCAR
+- supabase/migrations/<timestamp>_remove_tags.sql (novo)
+- supabase/tests/remove_tags.sql (novo)
+- src/integrations/supabase/types.ts (regenerado)
+
+CRITÉRIO DE PRONTO
+1. Migration com arquivo, `Rollback:` e prova no banco local.
+2. Funções que ficam continuam funcionando.
+3. Nada aplicado em produção.
+4. zapp-verify . --rapido verde.

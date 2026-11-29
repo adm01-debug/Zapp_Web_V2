@@ -1,0 +1,10 @@
+psql:supabase/tests/remove_tags.sql:104: NOTICE:  T0 OK: coluna, indice, tabela e as 6 RPCs de etiqueta sumiram
+psql:supabase/tests/remove_tags.sql:131: NOTICE:  T1 OK: arquivo com RLS, sem policy, so service_role le, 3 linhas
+psql:supabase/tests/remove_tags.sql:159: NOTICE:  T2 OK: mescla funciona e o campo tags e recusado
+psql:supabase/tests/remove_tags.sql:171: NOTICE:  T3 OK: search_contacts funciona na assinatura nova (sem tag_filter)
+psql:supabase/tests/remove_tags.sql:204: NOTICE:  T4 OK: publico do Talk X funciona e nao trata mais tag de contato
+psql:supabase/tests/remove_tags.sql:222: NOTICE:  T5 OK: ACL de search_contacts preservada (authenticated + service_role)
+psql:supabase/tests/remove_tags.sql:243: NOTICE:  T6 OK: e-mail, base de conhecimento, modelos do Talk X e negocios intactos
+>>> T7: executando o rollback do cabecalho da migration
+psql:supabase/tests/remove_tags.sql:324: NOTICE:  T7 OK: o rollback devolve coluna, indice, tabela, RPCs, contratos e as 3 etiquetas
+psql:supabase/tests/remove_tags.sql:350: NOTICE:  T8 OK: a regra de arquivamento guarda as 3 linhas e e idempotente

@@ -1,0 +1,95 @@
+### evolutionAdapter 130-150
+export function derivedToConversationContact(dc: DerivedContact): ConversationContact {
+  return {
+    id: dc.remoteJid, // Use jid as ID since evolution_contacts is empty
+    name: dc.pushName || dc.phone,
+    surname: null,
+    nickname: dc.pushName,
+    phone: dc.phone,
+    email: null,
+    avatar_url: null,
+    // Contato derivado do WhatsApp nunca nasce bloqueado (o bloqueio e estado do cadastro).
+    blocked_at: null,
+    blocked_by: null,
+    tags: null,
+    company: null,
+    // Contato derivado do WhatsApp nao traz endereco: so existe no cadastro manual.
+    postal_code: null,
+    address: null,
+    address_number: null,
+    neighborhood: null,
+    city: null,
+    state: null,
+### inboxAdapter 35-50
+    ...(row.message_type === 'location' ? { location: parseLocation(row.content) } : {}),
+  };
+}
+
+export function mapRealtimeContactToContact(rc: RealtimeContact): ConversationContact {
+  return {
+    ...rc,
+    avatar: rc.avatar_url || undefined,
+    createdAt: new Date(rc.created_at),
+    tags: rc.tags || [],
+    conversation_status: rc.conversation_status as ConversationContact['conversation_status'],
+  };
+}
+
+export function mapRealtimeMessageToMessage(rm: RealtimeMessage, conversationId?: string): Message {
+  return {
+### useGmail 110-130
+
+      // Caminho legado (opt-in): o consumidor enxerga o conjunto completo e filtra em
+      // memória. Mantido só para telas que ainda não migraram para a página do servidor.
+      if (effectiveListQuery.full) {
+        const rows = await collectEmailPages<EmailThread>(async (from, to) => {
+          const { data, error } = await supabase
+            .from('email_threads')
+            .select('*, contact:contacts(id, name, email, avatar_url, phone, company, job_title, tags)')
+            .eq('gmail_account_id', activeAccount.id)
+            .order('last_message_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(from, to);
+          if (error) throw error;
+          return (data || []) as EmailThread[];
+        });
+        if (rows.length === 0) return { rows, total: 0 };
+        const attachmentRows = await Promise.all(chunkEmailIds(rows.map(row => row.id)).map(async threadIds => {
+          const { data, error } = await supabase
+            .from('email_messages')
+            .select('thread_id')
+            .eq('gmail_account_id', activeAccount.id)
+### quickActions test 80-95
+    id: 'c1',
+    name: 'Maria Silva',
+    phone: '+5511999999999',
+    tags: [],
+    conversation_status: 'open',
+  },
+  unreadCount: 0,
+  status: 'open',
+  priority: 'low',
+  tags: [],
+  createdAt: new Date('2026-10-01'),
+  updatedAt: new Date('2026-10-05'),
+};
+
+// DropdownMenuTrigger do Radix abre no pointerdown, não no click
+// (mesmo padrão de ContactActionButtons.test.tsx).
+### contact-bulk test 190-205
+
+    expect(outcome).toEqual({ succeeded: [], refused: ['c1'], failed: [] });
+  });
+
+  it('erro do SDK marca TODOS os ids como failed, com o mesmo erro, e nada como sucesso', async () => {
+    const error = { message: 'permission denied for table contacts', code: '42501' };
+    updateQueue.push({ data: null, error });
+
+    const outcome = await applyContactFieldUpdate(['c1', 'c2'], { tags: ['x'] });
+
+    expect(outcome.succeeded).toEqual([]);
+    expect(outcome.refused).toEqual([]);
+    expect(outcome.failed).toEqual([
+      { id: 'c1', error },
+      { id: 'c2', error },
+    ]);

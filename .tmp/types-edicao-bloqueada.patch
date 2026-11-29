@@ -1,0 +1,160 @@
+diff --git a/src/integrations/supabase/types.ts b/src/integrations/supabase/types.ts
+index 3c190c4323..8fc869c19c 100644
+--- a/src/integrations/supabase/types.ts
++++ b/src/integrations/supabase/types.ts
+@@ -283,41 +283,6 @@ export type Database = {
+         }
+         Relationships: []
+       }
+-      ai_conversation_tags: {
+-        Row: {
+-          confidence: number | null
+-          contact_id: string
+-          created_at: string | null
+-          id: string
+-          source: string | null
+-          tag_name: string
+-        }
+-        Insert: {
+-          confidence?: number | null
+-          contact_id: string
+-          created_at?: string | null
+-          id?: string
+-          source?: string | null
+-          tag_name: string
+-        }
+-        Update: {
+-          confidence?: number | null
+-          contact_id?: string
+-          created_at?: string | null
+-          id?: string
+-          source?: string | null
+-          tag_name?: string
+-        }
+-        Relationships: [
+-          {
+-            foreignKeyName: "ai_conversation_tags_contact_id_fkey"
+-            columns: ["contact_id"]
+-            isOneToOne: false
+-            referencedRelation: "contacts"
+-            referencedColumns: ["id"]
+-          },
+-        ]
+-      }
+       ai_jobs: {
+         Row: {
+           attempt_count: number
+@@ -611,6 +576,24 @@ export type Database = {
+         }
+         Relationships: []
+       }
++      arquivo_contacts_tags_20261012: {
++        Row: {
++          arquivado_em: string
++          contact_id: string
++          tags: string[]
++        }
++        Insert: {
++          arquivado_em?: string
++          contact_id: string
++          tags: string[]
++        }
++        Update: {
++          arquivado_em?: string
++          contact_id?: string
++          tags?: string[]
++        }
++        Relationships: []
++      }
+       audio_meme_favorites: {
+         Row: {
+           created_at: string
+@@ -2245,7 +2228,6 @@ export type Database = {
+           risk_score: number | null
+           state: string | null
+           surname: string | null
+-          tags: string[] | null
+           updated_at: string
+           whatsapp_connection_id: string | null
+         }
+@@ -2291,7 +2273,6 @@ export type Database = {
+           risk_score?: number | null
+           state?: string | null
+           surname?: string | null
+-          tags?: string[] | null
+           updated_at?: string
+           whatsapp_connection_id?: string | null
+         }
+@@ -2337,7 +2318,6 @@ export type Database = {
+           risk_score?: number | null
+           state?: string | null
+           surname?: string | null
+-          tags?: string[] | null
+           updated_at?: string
+           whatsapp_connection_id?: string | null
+         }
+@@ -10415,10 +10395,6 @@ export type Database = {
+         Args: { p_profile_id: string; p_xp: number }
+         Returns: Json
+       }
+-      add_wa_tag_if_not_exists: {
+-        Args: { p_contact_id: string; p_prefix: string; p_tag: string }
+-        Returns: undefined
+-      }
+       admin_set_role: {
+         Args: {
+           _role: Database["public"]["Enums"]["app_role"]
+@@ -11914,18 +11890,6 @@ export type Database = {
+         Args: { p_conversation_id: string; p_profile_id: string }
+         Returns: Json
+       }
+-      remove_wa_label_from_all_contacts: {
+-        Args: { p_label_prefix: string }
+-        Returns: undefined
+-      }
+-      remove_wa_tag_by_prefix: {
+-        Args: { p_contact_id: string; p_prefix: string }
+-        Returns: undefined
+-      }
+-      rename_wa_label_on_all_contacts: {
+-        Args: { p_label_prefix: string; p_new_tag: string }
+-        Returns: undefined
+-      }
+       reorder_multiplix_blocks: {
+         Args: { p_block_ids: string[]; p_dispatch_id: string }
+         Returns: {
+@@ -11933,10 +11897,6 @@ export type Database = {
+           block_order: number
+         }[]
+       }
+-      replace_ai_conversation_tags: {
+-        Args: { p_contact_id: string; p_tags: Json }
+-        Returns: Json
+-      }
+       replace_talkx_draft_recipients: {
+         Args: { p_campaign_id: string; p_contact_ids: string[] }
+         Returns: number
+@@ -12016,7 +11976,6 @@ export type Database = {
+           search_term?: string
+           sort_direction?: string
+           sort_field?: string
+-          tag_filter?: string
+         }
+         Returns: {
+           address: string
+@@ -12039,7 +11998,6 @@ export type Database = {
+           postal_code: string
+           state: string
+           surname: string
+-          tags: string[]
+           total_count: number
+           updated_at: string
+         }[]
+@@ -12364,7 +12322,6 @@ export type Database = {
+           typing_delay_min: number
+         }[]
+       }
+-      talkx_segment_tags: { Args: { p_segment: string }; Returns: Json }
+       talkx_set_campaign_investment: {
+         Args: { p_campaign_id: string; p_investment: number }
+         Returns: Json

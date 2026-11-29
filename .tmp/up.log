@@ -1,0 +1,146 @@
+migrations: 811 ok, 21 falha(s) de 834 (1 reaplicadas como supabase_admin) | seed: ok | 478s
+[rls] só produção=1 só local=3 diferentes=0
+    só produção: ai_conversation_tags
+    só local: ai_usage_outbox
+    só local: arquivo_contacts_tags_20261012
+    só local: contact_block_audit
+[columns] só produção=7 só local=27 diferentes=0
+    só produção: ai_conversation_tags.confidence
+    só produção: ai_conversation_tags.contact_id
+    só produção: ai_conversation_tags.created_at
+    só produção: ai_conversation_tags.id
+    só produção: ai_conversation_tags.source
+    só produção: ai_conversation_tags.tag_name
+    só produção: contacts.tags
+    só local: ai_jobs.effect_started_at
+    só local: ai_usage_outbox.created_at
+    só local: ai_usage_outbox.id
+    só local: ai_usage_outbox.motivo
+    só local: ai_usage_outbox.payload
+    só local: ai_usage_outbox.processed_at
+    só local: ai_usage_outbox.tentativas
+    só local: arquivo_contacts_tags_20261012.arquivado_em
+[indexes] só produção=5 só local=9 diferentes=0
+    só produção: ai_conversation_tags.ai_conversation_tags_contact_tag_uidx
+    só produção: ai_conversation_tags.ai_conversation_tags_pkey
+    só produção: ai_conversation_tags.idx_ai_conversation_tags_contact_id
+    só produção: contacts.idx_contacts_tags_gin
+    só produção: conversation_closures.conversation_closures_contact_day_uidx
+    só local: ai_usage_outbox.ai_usage_outbox_pkey
+    só local: ai_usage_outbox.idx_ai_usage_outbox_pendentes
+    só local: arquivo_contacts_tags_20261012.arquivo_contacts_tags_20261012_pkey
+    só local: contact_block_audit.contact_block_audit_pkey
+    só local: contact_block_audit.idx_contact_block_audit_contact
+    só local: contact_block_audit.idx_contact_block_audit_recent
+    só local: contacts.idx_contacts_blocked_at
+    só local: conversation_tasks.uq_conversation_tasks_migrated_from_reminder
+[defaults] só produção=5 só local=11 diferentes=0
+    só produção: ai_conversation_tags.confidence
+    só produção: ai_conversation_tags.created_at
+    só produção: ai_conversation_tags.id
+    só produção: ai_conversation_tags.source
+    só produção: contacts.tags
+    só local: ai_usage_outbox.created_at
+    só local: ai_usage_outbox.id
+    só local: ai_usage_outbox.tentativas
+    só local: arquivo_contacts_tags_20261012.arquivado_em
+    só local: contact_block_audit.id
+    só local: contact_block_audit.performed_at
+    só local: contact_block_audit.performed_by_db_role
+    só local: contacts.is_vip
+[policies] só produção=5 só local=5 diferentes=0
+    só produção: ai_conversation_tags."Admins can delete ai tags"
+    só produção: ai_conversation_tags."Admins can update ai tags"
+    só produção: ai_conversation_tags."Agents can delete tags on assigned contacts"
+    só produção: ai_conversation_tags."Authenticated can view ai tags"
+    só produção: ai_conversation_tags."Users can insert ai tags for assigned contacts"
+    só local: ai_usage_outbox.ai_usage_outbox_service_role
+    só local: contact_block_audit.contact_block_audit_block_authenticated_delete
+    só local: contact_block_audit.contact_block_audit_block_authenticated_insert
+    só local: contact_block_audit.contact_block_audit_block_authenticated_update
+    só local: contact_block_audit.contact_block_audit_select_admin_supervisor
+[triggers] só produção=0 só local=6 diferentes=1
+    só local: contacts.trg_audit_contact_block_change
+    só local: contacts.trg_audit_contact_vip_change
+    só local: conversation_closures.trg_reject_repeated_conversation_closure_without_reopen
+    só local: department_invitations.department_invitations_code_format_insert_trg
+    só local: messages.trg_guard_message_provenance_fields
+    só local: team_message_reactions.team_reactions_force_conversation_id_trig
+    diferente: team_message_receipts.team_receipts_fill_conversation_id_trig
+[functions] só produção=10 só local=20 diferentes=34
+    só produção: f:add_wa_tag_if_not_exists(p_contact_id uuid, p_prefix text, p_tag text)
+    só produção: f:persist_conversation_analysis(p_contact_id uuid, p_analysis jsonb, p_analyzed_at timestamp with time zone)
+    só produção: f:remove_wa_label_from_all_contacts(p_label_prefix text)
+    só produção: f:remove_wa_tag_by_prefix(p_contact_id uuid, p_prefix text)
+    só produção: f:rename_wa_label_on_all_contacts(p_label_prefix text, p_new_tag text)
+    só produção: f:replace_ai_conversation_tags(p_contact_id uuid, p_tags jsonb)
+    só produção: f:resolve_talkx_outcome_unknown(p_recipient_id uuid, p_resolution text, p_note text, p_confirm_duplicate_risk 
+    só produção: f:retry_talkx_recipients(p_campaign_id uuid, p_recipient_ids uuid[])
+    só local: f:audit_contact_block_change()
+    só local: f:audit_contact_vip_change()
+    só local: f:backfill_reminders_to_conversation_tasks()
+    só local: f:enforce_department_invitations_code_format_on_insert()
+    só local: f:get_department_whatsapp_config(p_department_id uuid)
+    só local: f:get_department_whatsapp_mode(p_department_id uuid)
+    só local: f:get_inbox_contact_summaries(p_contact_ids uuid[])
+    só local: f:grant_agent_achievement_internal(p_profile_id uuid, p_type text, p_name text, p_description text, p_xp_rewar
+    diferente: f:accept_department_invite(p_code text)
+    diferente: f:ai_usage_cost_summary(p_since timestamp with time zone, p_until timestamp with time zone, p_top_functions in
+    diferente: f:claim_ai_jobs(p_worker text, p_limit integer, p_lease_seconds integer)
+    diferente: f:complete_multiplix_dispatch_if_drained(p_dispatch_id uuid)
+    diferente: f:complete_multiplix_dispatch_if_items_drained(p_dispatch_id uuid)
+    diferente: f:count_searchbox_sessions_this_month()
+    diferente: f:create_department_invite(p_department_id uuid, p_max_uses integer, p_expires_hours integer)
+    diferente: f:create_team_group_conversation(p_name text, p_member_ids uuid[], p_department_id uuid)
+[constraints] só produção=4 só local=8 diferentes=3
+    só produção: relation:ai_conversation_tags.ai_conversation_tags_contact_id_fkey
+    só produção: relation:ai_conversation_tags.ai_conversation_tags_pkey
+    só produção: relation:ai_conversation_tags.ai_conversation_tags_source_known
+    só produção: relation:department_invitations.department_invitations_code_format
+    só local: relation:ai_usage_outbox.ai_usage_outbox_pkey
+    só local: relation:arquivo_contacts_tags_20261012.arquivo_contacts_tags_20261012_pkey
+    só local: relation:contact_block_audit.contact_block_audit_operation_check
+    só local: relation:contact_block_audit.contact_block_audit_pkey
+    só local: relation:contact_block_audit.contact_block_audit_shape_check
+    só local: relation:conversation_tasks.conversation_tasks_migrated_from_reminder_id_fkey
+    só local: relation:department_invitations.department_invitations_status_check
+    só local: relation:department_invitations.department_invitations_use_count_within_max
+    diferente: relation:department_audit_logs.department_audit_logs_action_check
+    diferente: relation:team_messages.team_messages_content_not_empty
+    diferente: relation:team_messages.team_messages_media_consistency
+[routine_grants] só produção=37 só local=49 diferentes=0
+    só produção: f:add_wa_tag_if_not_exists(p_contact_id uuid, p_prefix text, p_tag text)|authenticated|EXECUTE|grantor=postgre
+    só produção: f:add_wa_tag_if_not_exists(p_contact_id uuid, p_prefix text, p_tag text)|postgres|EXECUTE|grantor=postgres
+    só produção: f:add_wa_tag_if_not_exists(p_contact_id uuid, p_prefix text, p_tag text)|service_role|EXECUTE|grantor=postgres
+    só produção: f:effective_role(_user_id uuid)|authenticated|EXECUTE|grantor=postgres
+    só produção: f:fn_list_audio_meme_categories()|authenticated|EXECUTE|grantor=postgres
+    só produção: f:is_country_allowed(check_country_code text)|authenticated|EXECUTE|grantor=postgres
+    só produção: f:is_country_blocked(check_country_code text)|authenticated|EXECUTE|grantor=postgres
+    só produção: f:is_ip_blocked(check_ip text)|authenticated|EXECUTE|grantor=postgres
+    só local: f:audit_contact_block_change()|postgres|EXECUTE|grantor=postgres
+    só local: f:audit_contact_vip_change()|authenticated|EXECUTE|grantor=postgres
+    só local: f:audit_contact_vip_change()|postgres|EXECUTE|grantor=postgres
+    só local: f:audit_contact_vip_change()|service_role|EXECUTE|grantor=postgres
+    só local: f:backfill_reminders_to_conversation_tasks()|postgres|EXECUTE|grantor=postgres
+    só local: f:backfill_reminders_to_conversation_tasks()|service_role|EXECUTE|grantor=postgres
+    só local: f:enforce_department_invitations_code_format_on_insert()|authenticated|EXECUTE|grantor=postgres
+    só local: f:enforce_department_invitations_code_format_on_insert()|postgres|EXECUTE|grantor=postgres
+[relation_grants] só produção=40 só local=43 diferentes=0
+    só produção: r:public.ai_conversation_tags|anon|DELETE|grantor=postgres
+    só produção: r:public.ai_conversation_tags|anon|INSERT|grantor=postgres
+    só produção: r:public.ai_conversation_tags|anon|MAINTAIN|grantor=postgres
+    só produção: r:public.ai_conversation_tags|anon|REFERENCES|grantor=postgres
+    só produção: r:public.ai_conversation_tags|anon|SELECT|grantor=postgres
+    só produção: r:public.ai_conversation_tags|anon|TRIGGER|grantor=postgres
+    só produção: r:public.ai_conversation_tags|anon|TRUNCATE|grantor=postgres
+    só produção: r:public.ai_conversation_tags|anon|UPDATE|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|DELETE|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|INSERT|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|MAINTAIN|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|REFERENCES|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|SELECT|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|TRIGGER|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|TRUNCATE|grantor=postgres
+    só local: r:public.ai_usage_outbox|postgres|UPDATE|grantor=postgres
+ESTRUTURA: 333 diferença(s) em relação ao retrato da produção
+TRAVAS: conferidas (DNS da produção preso, agendador desligado, pg_net sem envio)
