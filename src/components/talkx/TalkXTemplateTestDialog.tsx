@@ -150,7 +150,7 @@ export function TalkXTemplateTestDialog({ template, open, onClose, contentOverri
         <div>
           <Label className="text-xs text-foreground-secondary">Texto a enviar</Label>
           <Select value={variantId || 'base'} onValueChange={(v) => setVariantId(v === 'base' ? '' : v)}>
-            <SelectTrigger className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Texto a enviar" className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="base">Texto-base</SelectItem>
               {variants.map((v) => <SelectItem key={v.id} value={v.id}>Variante {v.label}</SelectItem>)}
@@ -167,7 +167,7 @@ export function TalkXTemplateTestDialog({ template, open, onClose, contentOverri
           <p className="text-2xs text-dash-red mt-1.5">Nenhuma conexão conectada. Conecte um WhatsApp para testar.</p>
         ) : (
           <Select value={connection} onValueChange={setConnectionId}>
-            <SelectTrigger className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue placeholder="Escolha a conexão" /></SelectTrigger>
+            <SelectTrigger aria-label="Conexão que envia" className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue placeholder="Escolha a conexão" /></SelectTrigger>
             <SelectContent>
               {connectionList.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
             </SelectContent>

@@ -51,9 +51,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 45. [DASH-053](<resolua-a-o-por-fatos-operacionais-dash053.md>) — Resolução por fatos operacionais · **P1** · ✅ JÁ PRONTO (28/11/2026)
 46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · ✅ JÁ PRONTO (28/11/2026)
 47. [DASH-068](<total-de-alertas-a-lista-recente-dash068.md>) — Total de alertas ≠ lista recente · **P1** · NAO_INICIADO
-48. [DASH-075](<previsa-o-sem-95-de-confiana-a-dash075.md>) — Previsão sem "95% de confiança" · **P1** · NAO_INICIADO
+48. [DASH-075](<previsa-o-sem-95-de-confiana-a-dash075.md>) — Previsão sem "95% de confiança" · **P1** · ✅ FEITO 29/11/2026
 49. [DASH-084](<execua-a-o-idempotente-dash084.md>) — Execução idempotente · **P1** · NAO_INICIADO · depende: DASH-083
-50. [DASH-CONTROLS-001](<previsa-o-heura-stica-95-35-dashcontrols001.md>) — Previsão heurística (95%, 35) · **P1** · NAO_INICIADO
+50. [DASH-CONTROLS-001](<previsa-o-heura-stica-95-35-dashcontrols001.md>) — Previsão heurística (95%, 35) · **P1** · ✅ FEITO 29/11/2026
 51. [A11Y-02](<combobox-de-filtros-sem-nome-acessa-vel-a11y02.md>) — Combobox de filtros sem nome acessível · **P1** · ✅ JÁ PRONTO (28/11/2026)
 52. [A11Y-04](<bota-es-sa-a-cone-sem-nome-a11y04.md>) — Botões só ícone sem nome · **P1** · ✅ JÁ PRONTO (28/11/2026)
 53. [IA-127](<lista-fechada-de-vozes-modelos-tts-ia127.md>) — Lista fechada de vozes/modelos TTS · **P1** · NAO_INICIADO
@@ -70,19 +70,19 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · NAO_INICIADO
 65. [U04](<selo-no-a-cone-de-e-mail-do-painel-u04.md>) — Selo no ícone de e-mail do painel · **P1** · NAO_INICIADO
 66. [A11Y-CRM-02](<abas-da-conversa-sem-nome-1536-px-a11ycrm02.md>) — Abas da conversa sem nome < 1536 px · **P1** · ✅ JÁ PRONTO (28/11/2026)
-67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · NAO_INICIADO
-68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · NAO_INICIADO
+67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · ✅ FEITO 29/11/2026
+68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · ✅ FEITO 29/11/2026
 69. [SEC-01](<mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md>) — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 70. [SEC-02](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · ✅ JÁ PRONTO (28/11/2026)
-73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · NAO_INICIADO
+73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · ✅ FEITO 29/11/2026
 74. [PAR-078](<rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md>) — Rebalanceamento de filas e escalonamento de SLA · **P1** · NAO_INICIADO
 75. [SLA-ESC](<escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md>) — Escalonamento automático de SLA (DOC-CRON-001) · **P1** · NAO_INICIADO
 76. [Y17-01](<bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md>) — Botões só de ícone sem nome (142 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 77. [Y17-02](<barras-de-progresso-sem-nome-38-na-s-y1702.md>) — Barras de progresso sem nome (38 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
-78. [Y17-03](<rolagem-horizontal-no-celular-em-queues-comparis-y1703.md>) — Rolagem horizontal no celular em /queues/comparison · **P1** · NAO_INICIADO
-79. [Y17-04](<contraste-de-selos-60-na-s-y1704.md>) — Contraste de selos (60 nós) · **P1** · NAO_INICIADO
+78. [Y17-03](<rolagem-horizontal-no-celular-em-queues-comparis-y1703.md>) — Rolagem horizontal no celular em /queues/comparison · **P1** · ✅ FEITO 29/11/2026
+79. [Y17-04](<contraste-de-selos-60-na-s-y1704.md>) — Contraste de selos (60 nós) · **P1** · ✅ FEITO 29/11/2026
 80. [E24](<service-role-fora-do-repo-e24.md>) — Service role fora do repo · **P1** · NAO_INICIADO
 81. [031](<sentry-front-edges-031.md>) — Sentry front + edges · **P1** · NAO_INICIADO
 82. [032](<sentry-front-edges-032.md>) — Sentry front + edges · **P1** · NAO_INICIADO
