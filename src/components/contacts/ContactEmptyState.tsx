@@ -1,72 +1,69 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import {
-  UserPlus, Search, Users, Filter, MessageSquareOff, AlertTriangle,
+  UserPlus, Search, Users, Filter,
 } from 'lucide-react';
 
 interface ContactEmptyStateProps {
-  type: 'no-contacts' | 'no-results' | 'filtered-empty' | 'unavailable' | 'error';
+  type: 'no-contacts' | 'no-results' | 'filtered-empty';
   searchQuery?: string;
   activeFilters?: number;
   onAddContact?: () => void;
   onClearSearch?: () => void;
   onClearFilters?: () => void;
-  /** ZD-047 — mensagem técnica/contexto do erro e ação de tentar de novo. */
-  errorMessage?: string;
-  onRetry?: () => void;
 }
-
-/** Ícones das dicas do estado "sem contatos" — antes eram emojis (📱🏷️📊). */
-const DICAS = [
-  { Icon: MessageSquareOff, title: 'WhatsApp', desc: 'Integre conversas' },
-  { Icon: Filter, title: 'Tags', desc: 'Organize por categorias' },
-  { Icon: Users, title: 'Analytics', desc: 'Acompanhe métricas' },
-];
 
 export function ContactEmptyState({
   type, searchQuery, activeFilters = 0,
   onAddContact, onClearSearch, onClearFilters,
-  errorMessage, onRetry,
 }: ContactEmptyStateProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
+      initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-      className="flex min-h-[445px] max-[559px]:min-h-[500px] flex-col items-center justify-center gap-[10px] text-center px-5 py-[35px] rounded-[12px] border border-[hsl(var(--contacts-line))] bg-[hsl(var(--contacts-panel))] col-span-full text-xs text-muted-foreground"
-      role={type === 'error' ? 'alert' : 'status'}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+      className="flex flex-col items-center justify-center py-16 px-8"
     >
-      {type === 'no-contacts' && <Users className="w-8 h-8 text-[hsl(var(--contacts-quiet))]" />}
-      {type === 'no-results' && <Search className="w-8 h-8 text-[hsl(var(--contacts-quiet))]" />}
-      {type === 'filtered-empty' && <Filter className="w-8 h-8 text-[hsl(var(--contacts-quiet))]" />}
-      {type === 'unavailable' && <MessageSquareOff className="w-8 h-8 text-[hsl(var(--contacts-quiet))]" />}
-      {type === 'error' && <AlertTriangle className="w-8 h-8 text-warning" />}
+      {/* Icon tile */}
+      <div className="w-[60px] h-[60px] rounded-xl bg-kpi-blue flex items-center justify-center mb-6">
+        {type === 'no-contacts' && <Users className="w-[26px] h-[26px] text-kpi-blue-fg" />}
+        {type === 'no-results' && <Search className="w-[26px] h-[26px] text-kpi-blue-fg" />}
+        {type === 'filtered-empty' && <Filter className="w-[26px] h-[26px] text-kpi-blue-fg" />}
+      </div>
 
+      {/* Text content */}
       {type === 'no-contacts' && (
         <>
-          <h3 className="font-display text-lg sm:text-[23px] leading-tight font-semibold text-foreground mt-[5px]">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             Comece sua base de contatos
           </h3>
-          <p className="max-w-[480px] leading-relaxed">
+          <p className="text-sm text-muted-foreground text-center max-w-sm mb-6 leading-relaxed">
             Adicione seu primeiro contato manualmente para começar sua base de contatos
           </p>
-          {onAddContact && (
-            <Button onClick={onAddContact} className="mt-2 gap-2 bg-success hover:bg-success/90 text-success-foreground">
-              <UserPlus className="w-4 h-4" />
-              Novo Contato
-            </Button>
-          )}
+          <div className="flex items-center gap-3">
+            {onAddContact && (
+              <Button onClick={onAddContact} className="gap-2 bg-success hover:bg-success/90 text-success-foreground">
+                <UserPlus className="w-4 h-4" />
+                Novo Contato
+              </Button>
+            )}
+          </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-4 max-w-md max-[559px]:grid-cols-1">
-            {DICAS.map(({ Icon, title, desc }) => (
+          {/* Quick tips */}
+          <div className="mt-8 grid grid-cols-3 gap-4 max-w-md">
+            {[
+              { icon: '📱', title: 'WhatsApp', desc: 'Integre conversas' },
+              { icon: '🏷️', title: 'Tags', desc: 'Organize por categorias' },
+              { icon: '📊', title: 'Analytics', desc: 'Acompanhe métricas' },
+            ].map((tip) => (
               <motion.div
-                key={title}
+                key={tip.title}
                 whileHover={{ y: -2 }}
-                className="text-center p-3 rounded-[11px] bg-muted/30 border border-[hsl(var(--contacts-line))]"
+                className="text-center p-3 rounded-xl bg-muted/30 border border-border/20"
               >
-                <Icon className="w-[18px] h-[18px] mx-auto text-[hsl(var(--contacts-quiet))]" />
-                <p className="text-xs font-medium text-foreground mt-1">{title}</p>
-                <p className="text-xs text-muted-foreground">{desc}</p>
+                <span className="text-2xl">{tip.icon}</span>
+                <p className="text-xs font-medium text-foreground mt-1">{tip.title}</p>
+                <p className="text-xs text-muted-foreground">{tip.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -75,23 +72,23 @@ export function ContactEmptyState({
 
       {type === 'no-results' && (
         <>
-          <h3 className="font-display text-lg sm:text-[23px] leading-tight font-semibold text-foreground mt-[5px]">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             Nenhum resultado encontrado
           </h3>
-          <p className="max-w-[480px] leading-relaxed">
+          <p className="text-sm text-muted-foreground text-center max-w-sm mb-5 leading-relaxed">
             Não encontramos contatos com{' '}
             <span className="font-medium text-foreground">"{searchQuery}"</span>.
             Tente outro termo ou limpe a busca.
           </p>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+          <div className="flex items-center gap-3">
             {onClearSearch && (
-              <Button variant="outline" onClick={onClearSearch} className="gap-2 text-xs">
+              <Button variant="outline" onClick={onClearSearch} className="gap-2">
                 <Search className="w-4 h-4" />
                 Limpar Busca
               </Button>
             )}
             {onAddContact && (
-              <Button variant="ghost" onClick={onAddContact} className="gap-2 text-xs text-muted-foreground">
+              <Button variant="ghost" onClick={onAddContact} className="gap-2 text-muted-foreground">
                 <UserPlus className="w-4 h-4" />
                 Criar Contato
               </Button>
@@ -102,45 +99,17 @@ export function ContactEmptyState({
 
       {type === 'filtered-empty' && (
         <>
-          <h3 className="font-display text-lg sm:text-[23px] leading-tight font-semibold text-foreground mt-[5px]">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             Sem contatos neste filtro
           </h3>
-          <p className="max-w-[480px] leading-relaxed">
+          <p className="text-sm text-muted-foreground text-center max-w-sm mb-5 leading-relaxed">
             Os {activeFilters} filtro{activeFilters > 1 ? 's' : ''} aplicado{activeFilters > 1 ? 's' : ''} não retornaram resultados.
             Tente ajustar os critérios.
           </p>
           {onClearFilters && (
-            <Button variant="outline" onClick={onClearFilters} className="mt-2 gap-2 text-xs">
+            <Button variant="outline" onClick={onClearFilters} className="gap-2">
               <Filter className="w-4 h-4" />
               Limpar Filtros
-            </Button>
-          )}
-        </>
-      )}
-
-      {type === 'unavailable' && (
-        <>
-          <h3 className="font-display text-lg sm:text-[23px] leading-tight font-semibold text-foreground mt-[5px]">
-            Mensagens indisponíveis
-          </h3>
-          <p className="max-w-[480px] leading-relaxed">
-            A integração de mensagens não está disponível agora. Os contatos continuam
-            acessíveis normalmente.
-          </p>
-        </>
-      )}
-
-      {type === 'error' && (
-        <>
-          <h3 className="font-display text-lg sm:text-[23px] leading-tight font-semibold text-foreground mt-[5px]">
-            Não foi possível carregar os contatos
-          </h3>
-          <p className="max-w-[480px] leading-relaxed">
-            {errorMessage || 'Ocorreu um erro inesperado ao buscar a lista. Tente novamente.'}
-          </p>
-          {onRetry && (
-            <Button variant="outline" onClick={onRetry} className="mt-2 gap-2 text-xs">
-              Tentar novamente
             </Button>
           )}
         </>

@@ -58,11 +58,6 @@ vi.mock('@/hooks/crm/useContactCustomFields', () => ({
 vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
-
-// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
-vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
-  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
-}));
 // X051: a revisão do wizard resolve o disparo pelo controlador único
 // (`useTalkXLifecycle` → `useTalkX`, que usa react-query). Sem a porta mockada o
 // passo 4 cairia em "No QueryClient set"; este teste anda pelos quatro passos e
@@ -96,11 +91,6 @@ vi.mock('@/hooks/integrations/useTalkXCampaignSummary', () => ({
 // `importOriginal` mantém os helpers puros do módulo (`buildTalkxLinkPlaceholder`),
 // que o wizard usa para montar as variáveis conhecidas do editor.
 vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
-// X076/IA-161 — StepMessage agora chama useTalkxAi (useMutation); dublamos aqui
-// porque este teste não exerce a funcionalidade de IA, só a navegação pelo stepper.
-vi.mock('@/hooks/talkx/useTalkxAi', () => ({
-  useTalkxAi: () => ({ mutate: vi.fn(), isPending: false }),
-}));
 vi.mock('@/hooks/integrations/useTalkXLinks', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/hooks/integrations/useTalkXLinks')>();
   return {
@@ -113,13 +103,6 @@ vi.mock('@/hooks/integrations/useTalkXLinks', async (importOriginal) => {
     }),
   };
 });
-
-// X076 — variacao de mensagem por IA: o wizard chama useTalkxAi() no passo
-// Mensagem; sem este mock o render do StepMessage lanca erro quando o hook
-// nao existe em main (factory resolve sem arquivo fisico no Vitest).
-vi.mock('@/hooks/talkx/useTalkxAi', () => ({
-  useTalkxAi: () => ({ mutate: vi.fn(), isPending: false, isError: false, data: undefined }),
-}));
 
 import { TalkXCampaignWizard } from '@/components/talkx/TalkXCampaignWizard';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';

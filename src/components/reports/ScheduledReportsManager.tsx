@@ -121,7 +121,7 @@ export function ScheduledReportsManager() {
             <div className="space-y-2">
               <Label>Tipo de Relatório</Label>
               <Select value={mgr.editingReport.report_type || 'dashboard_summary'} onValueChange={(value) => mgr.setEditingReport(prev => ({ ...prev, report_type: value }))}>
-                <SelectTrigger aria-label="Tipo de Relatório"><SelectValue /></SelectTrigger>
+                <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {REPORT_TYPES.map(t => {
                     const TIcon = ICON_MAP[t.icon] || BarChart3;
@@ -138,14 +138,14 @@ export function ScheduledReportsManager() {
               <div className="space-y-2">
                 <Label>Frequência</Label>
                 <Select value={mgr.editingReport.frequency || 'weekly'} onValueChange={(value) => mgr.setEditingReport(prev => ({ ...prev, frequency: value }))}>
-                  <SelectTrigger aria-label="Frequência"><SelectValue /></SelectTrigger>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>{FREQUENCIES.map(f => <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
                 <Label>Formato</Label>
                 <Select value={mgr.editingReport.format || 'pdf'} onValueChange={(value) => mgr.setEditingReport(prev => ({ ...prev, format: value }))}>
-                  <SelectTrigger aria-label="Formato"><SelectValue /></SelectTrigger>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>{FORMATS.map(f => <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>)}</SelectContent>
                 </Select>
               </div>

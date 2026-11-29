@@ -9,8 +9,6 @@ import { SALE_STAGE_META, isSaleStage } from '@/data/copilot/sale-stages';
 import type { RadarCardId } from '@/hooks/copilot/useRadarPanel';
 import type { CopilotSessionState } from '@/hooks/copilot/useCopilotSession';
 import type { LiveSuggestion } from '@/hooks/copilot/useLiveSuggestions';
-import { DecisionMakerBadge } from './DecisionMakerBadge';
-import { StakeholdersCard } from './StakeholdersCard';
 
 // ─── Card base ────────────────────────────────────────────────
 interface CardProps {
@@ -191,7 +189,7 @@ interface AlertsCardProps {
 
 export function AlertsCard({ alerts, collapsed, onToggle }: AlertsCardProps) {
   const badge = alerts.length > 0 ? (
-    <span className="ml-auto mr-1 rounded-full bg-warning px-1 text-[9px] font-bold text-warning-foreground">{alerts.length}</span>
+    <span className="ml-auto mr-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">{alerts.length}</span>
   ) : null;
 
   return (
@@ -246,18 +244,19 @@ interface DecisionMakerCardProps {
 export function DecisionMakerCard({ decisionRole, stakeholders, collapsed, onToggle }: DecisionMakerCardProps) {
   return (
     <CardBase id="decision_maker" title="Quem decide" icon={<User className="h-3.5 w-3.5" />} collapsed={collapsed} onToggle={onToggle}>
-      {(!decisionRole || decisionRole === 'unknown') && (!stakeholders || stakeholders.length === 0) ? (
+      {!decisionRole && (!stakeholders || stakeholders.length === 0) ? (
         <p className="pt-1 text-[10px] text-muted-foreground italic">Não identificado ainda.</p>
       ) : (
-        <div className="pt-1 space-y-1.5">
+        <div className="pt-1 space-y-1">
           {decisionRole && (
-            <DecisionMakerBadge role={decisionRole} />
+            <p className="text-[11px]">Papel: <span className="font-semibold">{decisionRole}</span></p>
           )}
-          {stakeholders && stakeholders.length > 0 && (
-            <StakeholdersCard
-              stakeholders={stakeholders.map((s) => ({ name: s.name, role: s.role }))}
-            />
-          )}
+          {stakeholders?.map((s: { name: string; role?: string }, i: number) => (
+            <div key={i} className="rounded bg-muted/40 px-2 py-1 text-[11px]">
+              <span className="font-medium">{s.name}</span>
+              {s.role && <span className="text-muted-foreground"> · {s.role}</span>}
+            </div>
+          ))}
         </div>
       )}
     </CardBase>

@@ -6,13 +6,6 @@ import { verifyGmailOidcRequest } from "../_shared/hmac-validation.ts";
 import { extractAttachments, ensureValidToken, isGmailReauthError, recordGmailAccountFailure, resetGmailHistoryCursor } from "../_shared/gmail-helpers.ts";
 
 const GMAIL_API = "https://gmail.googleapis.com/gmail/v1/users/me";
-/**
- * S08-003: toda chamada a Gmail API aqui tem prazo. O laco de history vai a
- * HISTORY_MAX_PAGES paginas e o de mensagens percorre cada id novo; sem prazo,
- * uma resposta que nunca chega pendura a entrega do Pub/Sub inteira e o worker
- * da edge fica ocupado ate o teto da plataforma.
- */
-const GMAIL_TIMEOUT_MS = 15_000;
 
 const PubSubSchema = z.object({
   message: z.object({
@@ -142,69 +135,33 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
       return jsonResponse({ acknowledged: true, reauth_required: true }, 200, req);
     }
 
-    // Fetch history changes, seguindo nextPageToken até esgotar: history.list
-    // é paginado pela API do Gmail — com página única, mensagens das páginas
-    // seguintes eram perdidas silenciosamente (sem log, sem retry).
-    const historyRecords: { messagesAdded?: { message: { id: string; labelIds?: string[] } }[] }[] = [];
-    let latestHistoryId: string | undefined;
-    let pageToken: string | undefined;
-    let historyExpired = false;
-    const seenHistoryPageTokens = new Set<string>();
-    const HISTORY_MAX_PAGES = 100;
-    let historyPages = 0;
+    // Fetch history changes
+    const historyResponse = await fetch(
+      `${GMAIL_API}/history?startHistoryId=${account.history_id}&historyTypes=messageAdded&labelFilterBehavior=include&labelIds=INBOX`,
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
 
-    do {
-      const params = new URLSearchParams({
-        startHistoryId: account.history_id,
-        historyTypes: "messageAdded",
-        labelFilterBehavior: "include",
-        labelIds: "INBOX",
-      });
-      if (pageToken) params.set("pageToken", pageToken);
-
-      // S08-003: prazo POR PAGINA. O laco vai a HISTORY_MAX_PAGES paginas; sem
-      // prazo uma pagina presa pendura a entrega do Pub/Sub inteira.
-      const historyResponse = await fetch(`${GMAIL_API}/history?${params.toString()}`, {
-        headers: { Authorization: `Bearer ${accessToken}` },
-        signal: AbortSignal.timeout(GMAIL_TIMEOUT_MS),
-      });
-
-      if (!historyResponse.ok) {
-        if (historyResponse.status === 404) {
-          historyExpired = true;
-          break;
+    if (!historyResponse.ok) {
+      if (historyResponse.status === 404) {
+        log.warn("History ID expired, marking for full resync");
+        // R2-API-011A: CAS sobre o history_id LIDO — se outro fluxo já moveu o
+        // cursor, o 404 atrasado não pode limpar/retroceder o cursor novo.
+        const reset = await resetGmailHistoryCursor(supabase, account.id, account.history_id);
+        if (reset === "conflict") {
+          log.info("History cursor moved by another flow; keeping newer cursor");
+          return jsonResponse({ acknowledged: true, resync_needed: false, conflict: true }, 200, req);
         }
-        throw new Error(`History fetch failed: ${historyResponse.status}`);
-      }
 
-      const page = await historyResponse.json();
-      historyRecords.push(...(page.history || []));
-      latestHistoryId = page.historyId || latestHistoryId;
-      historyPages += 1;
-      if (page.nextPageToken) {
-        if (seenHistoryPageTokens.has(page.nextPageToken)) throw new Error("Gmail history sync received a repeated page token");
-        seenHistoryPageTokens.add(page.nextPageToken);
+        return jsonResponse({ acknowledged: true, resync_needed: true }, 200, req);
       }
-      pageToken = page.nextPageToken;
-      if (pageToken && historyPages >= HISTORY_MAX_PAGES) throw new Error("Gmail history sync exceeded the safe pagination limit");
-    } while (pageToken);
-
-    if (historyExpired) {
-      log.warn("History ID expired, marking for full resync");
-      // R2-API-011A: CAS sobre o history_id LIDO — se outro fluxo já moveu o
-      // cursor, o 404 atrasado não pode limpar/retroceder o cursor novo.
-      const reset = await resetGmailHistoryCursor(supabase, account.id, account.history_id);
-      if (reset === "conflict") {
-        log.info("History cursor moved by another flow; keeping newer cursor");
-        return jsonResponse({ acknowledged: true, resync_needed: false, conflict: true }, 200, req);
-      }
-
-      return jsonResponse({ acknowledged: true, resync_needed: true }, 200, req);
+      throw new Error(`History fetch failed: ${historyResponse.status}`);
     }
+
+    const historyData = await historyResponse.json();
 
     // Collect new message IDs
     const newMessageIds = new Set<string>();
-    for (const record of historyRecords) {
+    for (const record of historyData.history || []) {
       for (const added of record.messagesAdded || []) {
         if (added.message.labelIds?.includes("INBOX")) {
           newMessageIds.add(added.message.id);
@@ -214,37 +171,14 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
 
     log.info(`Found ${newMessageIds.size} new messages`, { email: emailAddress });
 
-    // S08-003 (revisao da PR #3215): mensagem que nao foi persistida NAO pode
-    // deixar o cursor avancar. O prazo de 15 s criou um caminho novo para o
-    // catch por mensagem; sem esta trava, uma leitura lenta abortada era
-    // engolida, o cursor passava por cima e o e-mail nunca mais era visto --
-    // nem pelo cron, que parte do mesmo cursor. Mesma regra que o cron ja
-    // aplica em runGmailCronIncrementalSync ("cursor preservado").
-    let mensagensFalhadas = 0;
-    // Revisao do Devin/Codex na #3215: 404 e ausencia DEFINITIVA (a mensagem foi
-    // apagada entre o history e a leitura). Contar como falha travaria o cursor
-    // para sempre -- nem este webhook nem o cron de 1 min veriam os e-mails
-    // seguintes enquanto o history continuasse valido. 404 nao bloqueia o cursor;
-    // timeout, 429 e 5xx continuam bloqueando.
-    let mensagensAusentes = 0;
-
     // Process each new message
     for (const msgId of newMessageIds) {
       try {
         const msgResponse = await fetch(`${GMAIL_API}/messages/${msgId}?format=full`, {
           headers: { Authorization: `Bearer ${accessToken}` },
-          signal: AbortSignal.timeout(GMAIL_TIMEOUT_MS),
         });
 
-        if (!msgResponse.ok) {
-          if (msgResponse.status === 404) {
-            log.warn("Mensagem nao existe mais no Gmail; cursor pode avancar", { msgId });
-            mensagensAusentes += 1;
-          } else {
-            mensagensFalhadas += 1;
-          }
-          continue;
-        }
+        if (!msgResponse.ok) continue;
         const msg = await msgResponse.json();
 
         const headers = msg.payload.headers || [];
@@ -346,42 +280,22 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
             .eq("id", thread.id);
         }
       } catch (err: unknown) {
-        mensagensFalhadas += 1;
         log.error(`Error processing message ${msgId}`, { error: err instanceof Error ? err.message : String(err) });
       }
     }
 
-    // Falhou alguma mensagem: preserva o cursor e devolve 200. O 200 e
-    // deliberado (ver o comentario do reauth acima) -- o que garante a nova
-    // tentativa e o cursor PARADO: a proxima notificacao do Pub/Sub e o cron
-    // de 1 minuto partem do mesmo history_id e tornam a ver a mensagem.
-    const processadas = newMessageIds.size - mensagensFalhadas - mensagensAusentes;
-    if (mensagensFalhadas > 0) {
-      log.warn("Mensagem nao persistida; cursor preservado para nova tentativa", { falhas: mensagensFalhadas, ausentes: mensagensAusentes, total: newMessageIds.size });
-      log.done(200, { processed: processadas, falhas: mensagensFalhadas, ausentes: mensagensAusentes, cursor_preservado: true });
-      return jsonResponse({ acknowledged: true, processed: processadas, falhas: mensagensFalhadas, ausentes: mensagensAusentes, cursor_preservado: true }, 200, req);
-    }
-
-    // Update history_id — CAS pelo valor LIDO no início (igual a
-    // resetGmailHistoryCursor): se o sync por cron rodou concorrente e já
-    // moveu o cursor, esta escrita não pode retroceder o cursor novo e
-    // causar reprocessamento ou perda de eventos.
-    const { data: historyUpdateRows, error: historyUpdateError } = await supabase.from("gmail_accounts").update({
-      history_id: latestHistoryId || newHistoryId.toString(),
+    // Update history_id
+    await supabase.from("gmail_accounts").update({
+      history_id: historyData.historyId || newHistoryId.toString(),
       last_sync_at: new Date().toISOString(),
-    }).eq("id", account.id).eq("history_id", account.history_id).select("id");
-    if (historyUpdateError) {
-      log.error("Failed to persist Gmail history cursor", { error: historyUpdateError.message });
-    } else if (!historyUpdateRows?.length) {
-      log.info("History cursor moved by another flow; keeping newer cursor");
-    }
+    }).eq("id", account.id);
 
-    log.done(200, { processed: processadas, ausentes: mensagensAusentes });
-    return jsonResponse({ acknowledged: true, processed: processadas, ausentes: mensagensAusentes }, 200, req);
+    log.done(200, { processed: newMessageIds.size });
+    return jsonResponse({ acknowledged: true, processed: newMessageIds.size }, 200, req);
   } catch (error) {
     log.error("Gmail Webhook error", { error: error instanceof Error ? error.message : String(error) });
     log.done(200);
-    return jsonResponse({ acknowledged: true }, 200, req);
+    return jsonResponse({ acknowledged: true, error: error instanceof Error ? error.message : "Unknown error" }, 200, req);
   }
 }
 

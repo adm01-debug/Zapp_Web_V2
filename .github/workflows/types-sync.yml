@@ -404,25 +404,10 @@ jobs:
 
       - name: Aplicar candidatos no worktree
         run: |
-          # O Gate 3 compara catalogo ANTIGO x NOVO. Este passo sobrescreve o
-          # catalogo do worktree com o candidato, entao a copia de antes do
-          # sobrescrito tem de ser guardada aqui — sem ela o gate comparava o
-          # candidato consigo mesmo e nunca bloqueava nada.
-          cp supabase/schema-catalog.json /tmp/catalog.old.json
           if [ "${{ needs.ler-banco.outputs.types_changed }}" = true ]; then cp /tmp/types.new.ts src/integrations/supabase/types.ts; fi
           if [ "${{ needs.ler-banco.outputs.catalog_changed }}" = true ]; then cp /tmp/catalog.new.json supabase/schema-catalog.json; fi
           if [ "${{ needs.ler-banco.outputs.manifest_changed }}" = true ]; then cp /tmp/manifest.new.json supabase/schema-manifest.json; fi
           if [ "${{ needs.ler-banco.outputs.grants_changed }}" = true ]; then cp /tmp/grants.new.json scripts/db-audit/grants-baseline.json; fi
-
-      - name: Regerar as contagens de docs/DB-INVENTORY.md a partir do catalogo
-        # A guarda scripts/ci/db-inventory-doc.unit.mjs compara o documento com o
-        # catalogo. Sem este passo, todo objeto novo no banco quebrava a guarda e
-        # CONGELAVA esta PR ate alguem editar o markdown a mao (#3256 e de novo em
-        # 18/11/2026, com as colunas e RPCs do X065). O gerador toca so a tabela de
-        # contagens; o inventario de tabelas, com status e consumidores, segue
-        # sendo curadoria humana.
-        if: needs.ler-banco.outputs.catalog_changed == 'true'
-        run: node scripts/db/gen-db-inventory.mjs
 
       - name: Setup Bun
         if: needs.ler-banco.outputs.schema_changed == 'true'
@@ -497,7 +482,7 @@ jobs:
           # F-01 (auditoria 2026-09-27): mesmo pipefail dos Gates 1 e 2 — sem ele o
           # tee sempre saia 0 e o gate passava mesmo com o script bloqueando.
           set -o pipefail
-          if node scripts/db-audit/check-remocoes-destrutivas.mjs /tmp/catalog.old.json /tmp/catalog.new.json 2>&1 | tee /tmp/gate3.log; then
+          if node scripts/db-audit/check-remocoes-destrutivas.mjs supabase/schema-catalog.json /tmp/catalog.new.json 2>&1 | tee /tmp/gate3.log; then
             echo "passed=true" >> "$GITHUB_OUTPUT"
           else
             echo "passed=false" >> "$GITHUB_OUTPUT"
@@ -653,7 +638,7 @@ jobs:
           steps.gate1.outputs.passed == 'true' &&
           steps.gate2.outputs.passed == 'true' &&
           steps.gate3.outputs.passed == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8 # v8.1.2
         env:
           HUSKY: '0'  # Evita que o hook pre-push do Husky bloqueie o push interno da action
         with:
@@ -681,7 +666,6 @@ jobs:
             supabase/schema-manifest.json
             scripts/db-audit/grants-baseline.json
             scripts/db-audit/known-violations.json
-            docs/DB-INVENTORY.md
 
       - name: Exigir PR criado ou atualizado
         if: >-

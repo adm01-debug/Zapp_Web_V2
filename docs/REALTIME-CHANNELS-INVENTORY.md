@@ -57,6 +57,7 @@ canal (o corte por linha é a RLS da tabela); `usuário`/`contato`/`conversa`/`m
 | `sla-breaches` | `conversation_sla` | — | global | `src/hooks/sla/useSLANotifications.ts:67` |
 | `warroom-alerts-realtime` | `warroom_alerts` | — | global | `src/hooks/business/useWarRoomAlerts.ts:128` |
 | `work-items:{profileId}:{rand}` | `conversation_tasks` | `created_by=eq.{profileId}` | usuário | `src/hooks/tasks/useMyWorkItems.ts:262` |
+| `transcription-{messageId}` | `messages` | `id=eq.{messageId}` | mensagem | `src/components/inbox/AudioMessagePlayer.tsx:45` |
 | `transcription-notifications` | `messages` | — | global | `src/hooks/communication/useTranscriptionNotifications.ts:39` |
 | `message-status-{contactId}` | `messages` | `contact_id=eq.{contactId}` | conversa | `src/hooks/chat/useMessageStatus.ts:67` |
 | `reactions:{messageId}` | `message_reactions` | `message_id=eq.{messageId}` | mensagem | `src/hooks/chat/useMessageReactions.ts:35` |
@@ -75,6 +76,7 @@ canal (o corte por linha é a RLS da tabela); `usuário`/`contato`/`conversa`/`m
 | `disconnect-banner` | `whatsapp_connections` | — | global | `src/components/alerts/EvolutionDisconnectBanner.tsx:39` |
 | `whatsapp-connections-changes` | `whatsapp_connections` | — | global | `src/hooks/inbox/useConnectionsManager.ts:105` |
 | `connections-health` | `whatsapp_connections` | — | global | `src/hooks/connections/useConnectionsHealth.ts:216` |
+| `talkx-mon-{campaignId}` | `talkx_campaigns`, `talkx_recipients` | `id=eq.{campaignId}` / `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXLiveMonitor.tsx:89` |
 | `talkx-logs-{campaignId}` | `talkx_recipients` | `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXCampaignRunning.tsx:523` |
 | `talkx:campaigns` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkX.ts:177` |
 | `talkx:campaigns:list` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkXCampaignList.ts:407` |

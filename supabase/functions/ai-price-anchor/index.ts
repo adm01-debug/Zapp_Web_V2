@@ -3,7 +3,6 @@ import { parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { generateWithRouting, type GenerateParams, type GenerateResult } from "../_shared/ai-generate.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { parseJsonObject } from "../_shared/ai-json.ts";
 import { PriceAnchorEnvelope, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { AiPriceAnchorSchema } from "../_shared/schemas.ts";
 
@@ -95,7 +94,11 @@ Analise a situação e responda APENAS em JSON:
     const content = (data as { choices?: Array<{ message?: { content?: unknown } }> })
       .choices?.[0]?.message?.content;
 
-    const rawOutput = parseJsonObject(content as string);
+    let rawOutput: unknown = null;
+    try {
+      const jsonMatch = (content as string).match(/\{[\s\S]*\}/);
+      if (jsonMatch) rawOutput = JSON.parse(jsonMatch[0]);
+    } catch { rawOutput = null; }
 
     const validated = parseModelOutput(PriceAnchorEnvelope, rawOutput);
     if (!validated.ok) {

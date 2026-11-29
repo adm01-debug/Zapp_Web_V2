@@ -33,7 +33,7 @@
  * para o gate de catálogo continuar vendo os literais de RPC no chamador.
  */
 
-export type EvolutionActionKind = 'control' | 'send' | 'read' | 'message';
+export type EvolutionActionKind = 'control' | 'send' | 'read';
 
 /**
  * Ações que mudam estado/configuração da conexão, da instância, da conta, das
@@ -49,12 +49,6 @@ export const CONTROL_ACTIONS: ReadonlySet<string> = new Set([
   'create-instance',
   'create-connection',
   'connect',
-  // pairing-code: gera o código de pareamento do aparelho na Evolution API
-  // (sem QR) — mesma classe de connect, exige admin/supervisor.
-  'pairing-code',
-  // reparo da credencial da instância: busca o token atual na GO (chave
-  // global, /instance/all) e grava no Vault — nunca devolve o token.
-  'sync-instance-token',
   'delete-instance',
   'restart-instance',
   'disconnect',
@@ -65,8 +59,6 @@ export const CONTROL_ACTIONS: ReadonlySet<string> = new Set([
   'update-profile-picture',
   'remove-profile-picture',
   'update-privacy',
-  // presença da CONTA (online/offline para todos os contatos) — restaurada após o #2054
-  'set-presence',
   // grupos (escrita)
   'create-group',
   'update-group-name',
@@ -77,27 +69,19 @@ export const CONTROL_ACTIONS: ReadonlySet<string> = new Set([
   'accept-invite',
   'leave-group',
   'update-group-picture',
-  // mensagens temporárias do grupo — restaurada após o #2054
-  'toggle-ephemeral',
   // etiquetas / bloqueio
   'handle-label',
   'update-block-status',
-  // mensagens: editar/apagar saíram daqui para MESSAGE_AUTHOR_ACTIONS (decisão
-  // do dono, 2026-11-13 — o autor edita/apaga a PRÓPRIA mensagem).
+  // mensagens — editar/apagar conteúdo (inclusive "para todos") destrói ou
+  // reescreve a trilha de mensagens: restrito a admin/supervisor.
+  'delete-message',
+  'update-message',
+  'edit-message',
+  'delete-for-everyone',
   // R2EXT-AGENDA: leituras de dado instance-wide (fora da visibilidade do
   // agente) e de configuração/credencial do provedor passam a exigir
   // admin/supervisor. (SL-075 removeu integrações e rotas legadas do handler.)
   'find-contacts', 'find-messages',
-  // Status/Stories lidos de `status@broadcast`: instance-wide (de toda a base),
-  // mesma regra de find-messages — admin/supervisor.
-  'find-status-messages',
-  // configuração da instância/conexão (restauradas após o #2054: têm tela)
-  'get-settings', 'set-settings', 'get-webhook',
-  // restauradas após o #2054 (decisão do dono): conversas do aparelho (instance-wide),
-  // templates da Meta (configuração comercial) e catálogo/coleções de business
-  'find-chats',
-  'create-template', 'find-templates', 'delete-template',
-  'get-catalog', 'get-collections',
   'get-media-base64',
   // perfil da conta/conexão (config) e de número arbitrário (fora da carteira)
   'fetch-profile', 'fetch-profile-picture', 'fetch-business-profile',
@@ -133,30 +117,10 @@ export const SEND_ACTIONS: ReadonlySet<string> = new Set([
   'send-ptv',
   'send-reaction',
   'send-chat-presence',
-  // template (WhatsApp Business) com destinatário — restaurada após o #2054
-  'send-template',
-  // oferta de chamada para o número (toque no aparelho) — restaurada após o #2054
-  'offer-call',
   // mutações de estado da conversa no provedor (não entregam conteúdo, mas
   // seguem o mesmo escopo: o contato da conversa)
   'mark-read',
-  'mark-unread',
   'archive-chat',
-]);
-
-/**
- * P1-GO-5 (auditoria Conversas 2026-11-13, decisão do dono): editar/apagar
- * mensagem. Admin/supervisor seguem com acesso total; o atendente pode editar ou
- * apagar SÓ a mensagem que ELE enviou. A autoria é verificada no servidor
- * (`messages.external_id` = id do provedor no corpo, `sender = 'agent'`,
- * `agent_id` = perfil do chamador, conexão da mensagem = instância da chamada);
- * o corpo do chamador nunca decide sozinho.
- */
-export const MESSAGE_AUTHOR_ACTIONS: ReadonlySet<string> = new Set([
-  'delete-message',
-  'update-message',
-  'edit-message',
-  'delete-for-everyone',
 ]);
 
 /**
@@ -181,8 +145,6 @@ export const READ_ACTIONS: ReadonlySet<string> = new Set([
   'group-info',
   'group-participants',
   'group-invite-code',
-  // prévia de um convite (nome/participantes) antes de aceitar — restaurada após o #2054
-  'invite-info',
 ]);
 
 /**
@@ -193,7 +155,6 @@ export const READ_ACTIONS: ReadonlySet<string> = new Set([
  */
 export function classifyEvolutionAction(action: string): EvolutionActionKind {
   if (CONTROL_ACTIONS.has(action)) return 'control';
-  if (MESSAGE_AUTHOR_ACTIONS.has(action)) return 'message';
   if (SEND_ACTIONS.has(action)) return 'send';
   if (READ_ACTIONS.has(action)) return 'read';
   return 'control';
@@ -223,70 +184,6 @@ export function decideSendAuthz(opts: {
     allowed: false,
     status: 403,
     message: 'Sem permissão para enviar para este contato/conexão.',
-  };
-}
-
-/**
- * Id do provedor (WhatsApp) da mensagem-alvo de editar/apagar.
- *
- * Cada ação repassa ao provedor um campo DIFERENTE (delete-message manda `id`;
- * update-message manda `key.id`; edit-message e delete-for-everyone repassam o
- * corpo inteiro, e o tradutor GO lê `id`, `key.id` ou `messageId`). Por isso a
- * autoria NÃO pode ser checada num campo e o envio sair por outro: aqui TODOS os
- * campos de id presentes (`messageId`, `id`, `key.id`) precisam ser string não
- * vazia (até 512) e IGUAIS entre si. Se algum vier com outro tipo, ou se dois
- * divergirem (ex.: `{messageId: "MINHA", id: "DE_OUTRO"}`), devolve null e o gate
- * nega com 403 — o id checado é exatamente o id que chega ao provedor.
- */
-export function extractTargetMessageExternalId(body: Record<string, unknown>): string | null {
-  const key = body.key && typeof body.key === 'object' ? body.key as Record<string, unknown> : null;
-  const presentes = [body.messageId, body.id, key?.id].filter((v) => v !== undefined && v !== null);
-  if (presentes.length === 0) return null;
-  const ids = new Set<string>();
-  for (const candidate of presentes) {
-    if (typeof candidate !== 'string') return null;
-    const value = candidate.trim();
-    if (value.length === 0 || value.length > 512 || value !== candidate) return null;
-    ids.add(value);
-  }
-  return ids.size === 1 ? [...ids][0] : null;
-}
-
-/** Linha de `messages` relevante para decidir autoria (lida com service role). */
-export interface MessageAuthorRow {
-  sender: string | null;
-  agent_id: string | null;
-  /** instance_id da conexão gravada na mensagem (null se a mensagem não tem conexão). */
-  connection_instance: string | null;
-}
-
-/**
- * Decisão de editar/apagar mensagem: admin/supervisor sempre; atendente só a
- * própria mensagem enviada pela MESMA instância da chamada. Sem linha, sem
- * perfil, de outro autor, recebida do contato ou de outra instância: 403.
- */
-export function decideMessageAuthorAuthz(opts: {
-  isAdminOrSupervisor: boolean;
-  callerProfileId: string | null;
-  instance: string;
-  message: MessageAuthorRow | null;
-}): EvolutionAuthzDecision {
-  if (opts.isAdminOrSupervisor) return { allowed: true };
-  const m = opts.message;
-  if (
-    opts.callerProfileId
-    && m
-    && m.sender === 'agent'
-    && m.agent_id === opts.callerProfileId
-    && m.connection_instance !== null
-    && m.connection_instance === opts.instance
-  ) {
-    return { allowed: true };
-  }
-  return {
-    allowed: false,
-    status: 403,
-    message: 'Você só pode editar ou apagar mensagens enviadas por você.',
   };
 }
 

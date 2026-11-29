@@ -32,7 +32,7 @@ export function AchievementsStatsHeader({ achievements, total, stats }: Achievem
             <span className="text-sm font-medium text-foreground">Progresso para Nível {stats.level + 1}</span>
             <span className="text-xs text-muted-foreground">{stats.xp.toLocaleString()} / {xpForNextLevel(stats.level).toLocaleString()} XP</span>
           </div>
-          <Progress value={levelProgress(stats.xp, stats.level)} aria-label="Progresso de nível" className="h-2" />
+          <Progress value={levelProgress(stats.xp, stats.level)} className="h-2" />
         </motion.div>
       )}
 

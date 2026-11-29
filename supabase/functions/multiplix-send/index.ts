@@ -10,8 +10,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { enforceRateLimit, getCorsHeaders, handleCors, Logger } from "../_shared/validation.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
-import { isInstancePaused } from "../_shared/instance_pause.ts";
-import { AUTO_PAUSE_MINUTES, AUTO_PAUSE_REASON } from "../_shared/instance-pause-actions.ts";
 import { DEFAULT_SCHEDULE_TIMEZONE, deliveryWindowStatus } from "../_shared/talkx-window.ts";
 import { resolvePrivateBucketUrl } from "../_shared/evolution-api-proxy.ts";
 import { liveTalkXInstanceId } from "../_shared/talkx-delivery-connection.ts";
@@ -146,23 +144,6 @@ function uuidOrNull(value: string | null | undefined): string | null {
 // abre a ENTRADA apenas: o dono continua exigido por `canManageDispatch`.
 const DISPATCH_CREATE_PERMISSION = "multiplix.dispatch.create";
 
-/**
- * Código estável de um erro do PostgREST para o corpo de um 4xx. Só o texto que
- * já é um código (`RAISE EXCEPTION 'talkx_campaign_not_found'`) passa; qualquer
- * outra mensagem do Postgres (nome de coluna/função, timeout, permissão) vira o
- * SQLSTATE ou `fallback` — nunca o texto cru.
- */
-export function safeDbErrorCode(
-  error: { message?: unknown; code?: unknown } | null | undefined,
-  fallback = "transition_failed",
-): string {
-  const message = error?.message;
-  if (typeof message === "string" && /^[a-z0-9_]{1,80}$/.test(message)) return message;
-  const code = error?.code;
-  if (typeof code === "string" && /^[A-Za-z0-9_]{1,16}$/.test(code)) return code;
-  return fallback;
-}
-
 export async function handleMultiplixSend(
   req: Request,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -295,7 +276,7 @@ export async function handleMultiplixSend(
         p_action: dispatchAction,
       });
       if (error) {
-        return new Response(JSON.stringify({ error: safeDbErrorCode(error) }), { status: 409, headers });
+        return new Response(JSON.stringify({ error: error.message }), { status: 409, headers });
       }
       const transition = Array.isArray(data) ? data[0] : data;
       return new Response(JSON.stringify({ success: true, status: transition?.current_status }), { headers });
@@ -314,19 +295,6 @@ export async function handleMultiplixSend(
 
     if (!(await canManageDispatch(initialDispatch.created_by))) {
       return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers });
-    }
-
-    // Regra do dono (regras.md §8): iniciar rascunho / materializar fila e irreversivel e
-    // passa pelo `confirm` (multiplix-dispatch, F51). O banco ja recusa
-    // (transition_multiplix_dispatch -> multiplix_dispatch_confirm_required, migration
-    // 20261114130000); aqui a recusa vem ANTES de qualquer escrita — fixar a conexao num
-    // rascunho subiria a versao revisada e o confirm seguinte cairia em review_stale. O
-    // pausado legado sem fila e reconhecido pelo motivo; outro pausado sem fila o banco barra.
-    if (
-      initialDispatch.status === "draft"
-      || (initialDispatch.status === "paused" && initialDispatch.pause_reason === "legacy_queue_unmaterialized")
-    ) {
-      return new Response(JSON.stringify({ error: "multiplix_dispatch_confirm_required" }), { status: 409, headers });
     }
 
     // Conexao WhatsApp: usa a escolhida no dispatch; sem uma, cai na primeira
@@ -382,7 +350,7 @@ export async function handleMultiplixSend(
       p_action: "start",
     });
     if (transitionError) {
-      return new Response(JSON.stringify({ error: safeDbErrorCode(transitionError) }), { status: 409, headers });
+      return new Response(JSON.stringify({ error: transitionError.message }), { status: 409, headers });
     }
 
     // MX01: NUNCA disparar antes de materializar a fila por itens. O composer
@@ -394,8 +362,8 @@ export async function handleMultiplixSend(
     // O disparo AGENDADO tambem nasce sem bloco/item. Nesse caminho o cron acabou
     // de transicionar 'scheduled' -> 'sending' antes de chamar este worker. Os
     // legados que ja estavam em 'sending' quando a migration entrou foram pausados
-    // uma unica vez com `legacy_queue_unmaterialized`; desde a 20261114130000 eles
-    // so voltam pelo `confirm` (que ja gera a fila) — aqui a chamada vira no-op.
+    // uma unica vez com `legacy_queue_unmaterialized`; eles so chegam aqui depois
+    // do clique Retomar.
     const { error: materializeError } = await supabase.rpc("multiplix_materialize_legacy_queue", {
       p_dispatch_id: dispatchId,
       p_correlation_id: uuidOrNull(correlationId),
@@ -902,20 +870,12 @@ export async function handleMultiplixSend(
           const beforeSendInstanceToken = beforeSendInstanceId
             ? await resolveInstanceToken(beforeSendInstanceId)
             : null;
-          // C121: instancia pausada (operador/sistema) — o disparo pausa junto, com motivo proprio.
-          const beforeSendInstancePaused = beforeSendInstanceId
-            ? await isInstancePaused(supabase, beforeSendInstanceId)
-            : false;
-          if (beforeSend?.status !== "sending" || !beforeSendWindowStatus.allowed || !beforeSendInstanceId || !beforeSendInstanceToken || beforeSendInstancePaused) {
+          if (beforeSend?.status !== "sending" || !beforeSendWindowStatus.allowed || !beforeSendInstanceId || !beforeSendInstanceToken) {
             if (beforeSend?.status === "sending") {
               // F10c: janela fechada no meio do disparo -> 'outside_window' (o cron
               // retoma); conexao ou token da instancia caiu -> 'connection_lost'
-              // (exige operador). C121: instancia pausada -> 'instance_paused'.
-              await pauseDispatch(
-                !beforeSendInstanceId || !beforeSendInstanceToken ? "connection_lost"
-                  : !beforeSendWindowStatus.allowed ? "outside_window"
-                  : "instance_paused",
-              );
+              // (exige operador).
+              await pauseDispatch(beforeSendInstanceId && beforeSendInstanceToken ? "outside_window" : "connection_lost");
             }
             const { data: released, error: releaseError } = await supabase.rpc("release_multiplix_item_claim", {
               p_item_id: item.item_id,
@@ -1046,31 +1006,6 @@ export async function handleMultiplixSend(
               // attempt_count do item + 1 e a tentativa que acabou de falhar (o claim ja
               // incrementou no banco; o valor que list_multiplix_claimable_items devolve e o
               // anterior).
-              // C121/IP1: limite de envio do provedor aqui tambem pausa a instancia por
-              // 30 min. Este e o terceiro caminho de entrega (o disparo chama o adaptador
-              // direto, sem passar pelo proxy da evolution-api nem pelo message-delivery):
-              // sem isto os demais destinatarios do disparo e os envios do inbox seguiam
-              // liberados na mesma instancia que o provedor acabou de limitar. Falha ao
-              // registrar nao altera o reagendamento.
-              // A condicao usa o codigo ESTAVEL do kernel (providerErrorInfo), nao o
-              // status cru: o literal do status na linha faria a guarda F53
-              // (multiplix-dispatch/__tests__/f53-rate-limit.test.ts) cobrar Retry-After
-              // aqui, e esta linha nao monta resposta nenhuma.
-              // Só com conexao FIXA no disparo. A retomada (migration 20261115020000,
-              // linhas 146-148) descarta de proposito disparo sem conexao fixa, porque nao
-              // da para saber qual instancia medir — pausar aqui deixaria o disparo preso
-              // em instance_paused ate alguem mexer a mao. Sem conexao fixa fica o
-              // reagendamento com backoff, que e o comportamento de hoje. Achado do Devin.
-              if (providerError.code === "rate_limited" && beforeSendInstanceId && beforeSend?.whatsapp_connection_id) {
-                const { error: autoPauseError } = await supabase.rpc("auto_pause_instance", {
-                  p_instance: beforeSendInstanceId,
-                  p_minutes: AUTO_PAUSE_MINUTES,
-                  p_reason: AUTO_PAUSE_REASON,
-                });
-                if (autoPauseError) {
-                  log.warn("auto_pause_instance falhou", { correlationId, itemId: item.item_id, code: autoPauseError.code });
-                }
-              }
               const attempt = (typeof item.attempt_count === "number" ? item.attempt_count : 0) + 1;
               const decision = planRetry(providerError, attempt);
               // Sem retryAfter o kernel ja decidiu dead_letter (attempt >= MAX_ATTEMPTS).

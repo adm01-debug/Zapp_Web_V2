@@ -28,25 +28,6 @@ describe('Talk X route contract (X052)', () => {
     expect(parsed.needsNormalization).toBe(false);
   });
 
-  // X145: o Monitor passou a ser aba; o endereço antigo (?screen=monitor sem tab)
-  // continua abrindo o Monitor em vez de cair na Visão geral.
-  it('tab=monitor é aba conhecida e não pede normalização', () => {
-    const parsed = parseTalkXRoute('?view=talkx&tab=monitor&campaign=c9');
-    expect(parsed.tab).toBe('monitor');
-    expect(parsed.campaign).toBe('c9');
-    expect(parsed.needsNormalization).toBe(false);
-  });
-
-  it('?screen=monitor sem tab abre a aba Monitor (link antigo)', () => {
-    const parsed = parseTalkXRoute('?view=talkx&campaign=c9&screen=monitor');
-    expect(parsed.tab).toBe('monitor');
-    expect(parsed.needsNormalization).toBe(false);
-  });
-
-  it('tab explícito vence o screen=monitor antigo', () => {
-    const parsed = parseTalkXRoute('?view=talkx&tab=analytics&campaign=c9&screen=monitor');
-    expect(parsed.tab).toBe('analytics');
-  });
   it('tab=campaigns é alias de overview', () => {
     const parsed = parseTalkXRoute('?view=talkx&tab=campaigns');
     expect(parsed.tab).toBe('overview');
@@ -191,10 +172,10 @@ describe('Talk X screen routing (TL-152)', () => {
     expect(unknown.needsNormalization).toBe(true);
   });
 
-  it('?screen=report abre o relatório (tela 14, X163)', () => {
+  it('?screen=report é normalização (sem tela de relatório: não reescreve para outra tela)', () => {
     const report = parseTalkXScreenRoute('?campaign=cmp_1&screen=report');
-    expect(report.route).toEqual({ campaignId: 'cmp_1', screen: 'report' });
-    expect(report.needsNormalization).toBe(false);
+    expect(report.route).toBeNull();
+    expect(report.needsNormalization).toBe(true);
   });
 
   it('campaign malformado é normalização', () => {
@@ -239,7 +220,7 @@ describe('Talk X screen routing (TL-152)', () => {
     expect(screenForStatus('scheduled')).toBe('scheduled');
     expect(screenForStatus('sending')).toBe('running');
     expect(screenForStatus('paused')).toBe('paused');
-    expect(screenForStatus('completed')).toBe('report');
+    expect(screenForStatus('completed')).toBe('monitor');
     expect(screenForStatus('cancelled')).toBe('monitor');
     expect(screenForStatus(null)).toBe('monitor');
     expect(screenForStatus(undefined)).toBe('monitor');

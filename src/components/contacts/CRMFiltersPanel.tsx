@@ -55,7 +55,7 @@ export function CRMFiltersPanel({ filters, params, onFilter, onClear, activeCoun
           value={params.cliente_ativado === true ? 'ativo' : params.cliente_ativado === false ? 'inativo' : '_all'}
           onValueChange={(v) => onFilter('cliente_ativado', v === '_all' ? undefined : v === 'ativo')}
         >
-          <SelectTrigger aria-label="Status cliente" className="h-8 text-xs"><SelectValue placeholder="Todos" /></SelectTrigger>
+          <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Todos" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="_all">Todos</SelectItem>
             <SelectItem value="ativo">Ativo</SelectItem>
@@ -70,7 +70,7 @@ export function CRMFiltersPanel({ filters, params, onFilter, onClear, activeCoun
           value={params.ja_comprou === true ? 'sim' : params.ja_comprou === false ? 'nao' : '_all'}
           onValueChange={(v) => onFilter('ja_comprou', v === '_all' ? undefined : v === 'sim')}
         >
-          <SelectTrigger aria-label="Já comprou?" className="h-8 text-xs"><SelectValue placeholder="Todos" /></SelectTrigger>
+          <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Todos" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="_all">Todos</SelectItem>
             <SelectItem value="sim">Sim</SelectItem>
@@ -90,7 +90,7 @@ function FilterSelect({ label, value, options, onChange }: {
     <div className="space-y-1.5">
       <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{label}</label>
       <Select value={value || '_all'} onValueChange={onChange}>
-        <SelectTrigger aria-label={label} className="h-8 text-xs"><SelectValue placeholder="Todos" /></SelectTrigger>
+        <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Todos" /></SelectTrigger>
         <SelectContent>
           <SelectItem value="_all">Todos</SelectItem>
           {options.map((v) => (<SelectItem key={v} value={v} className="text-xs">{v}</SelectItem>))}

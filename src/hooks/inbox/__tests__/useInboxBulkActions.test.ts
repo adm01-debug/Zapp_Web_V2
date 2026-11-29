@@ -31,11 +31,9 @@ interface RecordedCall {
   payload?: unknown;
   columns?: string;
   filters: Record<string, unknown>;
-  /** p_restore da RPC de lote (desfazer de arquivamento de conversa encerrada). */
-  restore?: boolean;
 }
 interface UndoOptions {
-  successMessage: string | ((result: unknown) => string);
+  successMessage: string;
   undoMessage?: string;
   action: () => Promise<unknown>;
   undoAction: () => Promise<void>;
@@ -43,7 +41,7 @@ interface UndoOptions {
 }
 
 const mocks = vi.hoisted(() => ({
-  toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
+  toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
   execute: vi.fn(),
   invoke: vi.fn(),
   from: vi.fn(),
@@ -70,18 +68,10 @@ let selectQueue: DbResult[] = [];
 let recorded: RecordedCall[] = [];
 let updateGate: Promise<void> | null = null;
 let lastUndo: UndoOptions | null = null;
-let lastResult: unknown = undefined;
-/** Texto do toast de sucesso como o useUndoableAction monta (string ou função do resultado). */
-function sucesso(): string | undefined {
-  const msg = lastUndo?.successMessage;
-  return typeof msg === 'function' ? msg(lastResult) : msg;
-}
 // Estado da RPC de transferência: cada `p_contact_id` pode falhar de forma
 // independente, então o mapa abaixo permite provar o caminho de sucesso PARCIAL.
 let rpcFailures: Record<string, unknown> = {};
 let rpcCalls: { name: string; args: Record<string, unknown> }[] = [];
-
-const ECHO_ROWS: DbResult = { data: '__echo__' };
 
 function buildChain(
   call: RecordedCall,
@@ -101,12 +91,7 @@ function buildChain(
     // controlado) também vale quando o UPDATE pede as linhas de volta.
     select: () => chain,
     then: (onFulfilled: (v: unknown) => unknown, onRejected?: (e: unknown) => unknown) => {
-      // Sem resultado enfileirado, um UPDATE com `.select('id')` devolve as linhas que o
-      // filtro atingiu (todas as do `.in('id', …)`), como o PostgREST faria.
-      const final = result === ECHO_ROWS
-        ? { data: ((call.filters.id as string[] | undefined) ?? []).map((id) => ({ id })), error: null }
-        : result;
-      const base = opts.delayUntil ? opts.delayUntil.then(() => final) : Promise.resolve(final);
+      const base = opts.delayUntil ? opts.delayUntil.then(() => result) : Promise.resolve(result);
       return base.then(onFulfilled, onRejected);
     },
   };
@@ -171,35 +156,10 @@ beforeEach(() => {
 
   mocks.execute.mockImplementation(async (options: UndoOptions) => {
     lastUndo = options;
-    lastResult = await options.action();
+    await options.action();
   });
   mocks.invoke.mockResolvedValue({ data: { updated: 0, processed: 0 }, error: null });
   mocks.rpc.mockImplementation(async (name: string, args: Record<string, unknown>) => {
-    // P1-2: arquivar/desfazer passam pela RPC de lote `set_conversations_status`
-    // (UPDATE direto em conversation_status é recusado no banco). O dublê registra
-    // a chamada no MESMO formato de "update em contacts" (payload + filtros id e
-    // status esperado) e consome a mesma fila de resultados — os casos continuam
-    // provando o que vai para o banco.
-    if (name === 'set_conversations_status') {
-      const call: RecordedCall = {
-        table: 'contacts',
-        op: 'update',
-        payload: { conversation_status: args.p_next },
-        filters: {
-          id: args.p_contact_ids,
-          ...(args.p_expected_current ? { conversation_status: args.p_expected_current } : {}),
-        },
-        ...(args.p_restore ? { restore: true } : {}),
-      };
-      recorded.push(call);
-      if (updateGate) await updateGate;
-      const result = updateQueue.shift() ?? ECHO_ROWS;
-      if (result !== ECHO_ROWS && result.error) return { data: null, error: result.error };
-      const ids = result === ECHO_ROWS
-        ? (args.p_contact_ids as string[])
-        : ((result.data as Array<{ id: string }> | null) ?? []).map((row) => row.id);
-      return { data: ids.map((id) => ({ contact_id: id, previous_status: null })), error: null };
-    }
     rpcCalls.push({ name, args });
     const failure = rpcFailures[args.p_contact_id as string];
     if (failure) return { data: null, error: failure };
@@ -210,7 +170,7 @@ beforeEach(() => {
     update: (payload: unknown) => {
       const call: RecordedCall = { table, op: 'update', payload, filters: {} };
       recorded.push(call);
-      return buildChain(call, updateQueue.shift() ?? ECHO_ROWS, {
+      return buildChain(call, updateQueue.shift() ?? { data: null, error: null }, {
         delayUntil: updateGate,
       });
     },
@@ -590,7 +550,7 @@ describe('useInboxBulkActions — bulkArchive', () => {
       filters: { id: [c1, c2] },
     });
     expect(mocks.execute).toHaveBeenCalledTimes(1);
-    expect(sucesso()).toBe('2 contato(s) arquivado(s)');
+    expect(lastUndo?.successMessage).toBe('2 contato(s) arquivado(s)');
     expect(lastUndo?.undoMessage).toBe('Arquivamento desfeito');
     expect(contactUpdates()[0]).toMatchObject({
       payload: { conversation_status: 'archived' },
@@ -606,55 +566,16 @@ describe('useInboxBulkActions — bulkArchive', () => {
     });
 
     const restores = contactUpdates().slice(1);
-    // 'pending' é legado (fora de regras.md §4.1): o desfazer devolve a 'open', e só
-    // quem AINDA está arquivado.
-    expect(restores).toHaveLength(1);
-    expect(restores[0]).toMatchObject({
-      payload: { conversation_status: 'open' },
-      filters: { id: [c1, c2], conversation_status: 'archived' },
-    });
+    expect(restores).toHaveLength(2);
+    expect(restores[0]).toMatchObject({ payload: { conversation_status: 'open' }, filters: { id: [c1] } });
+    expect(restores[1]).toMatchObject({ payload: { conversation_status: 'pending' }, filters: { id: [c2] } });
     expect(refetch).toHaveBeenCalledTimes(2);
   });
 
-  it('lote acima de 500 com erro num pedaço do meio: mantém o desfazer das já arquivadas, recarrega e avisa', async () => {
-    const ids = Array.from({ length: 501 }, (_, i) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`);
-    selectQueue.push({ data: ids.map((id) => ({ id, conversation_status: 'open' })), error: null });
-    // 1º pedaço (500) passa; o 2º (1 id) falha no banco.
-    updateQueue.push(ECHO_ROWS, { data: null, error: { message: 'statement timeout', code: '57014' } });
-    const { result, refetch } = renderInbox();
-    selectIds(result, ids);
-
-    await act(async () => {
-      await result.current.bulkArchive();
-    });
-
-    expect(contactUpdates()).toHaveLength(2);
-    expect((contactUpdates()[0].filters as { id: string[] }).id).toHaveLength(500);
-    expect((contactUpdates()[1].filters as { id: string[] }).id).toEqual([ids[500]]);
-    expect(sucesso()).toBe('500 contato(s) arquivado(s)');
-    expect(mocks.toast.warning).toHaveBeenCalledWith('500 de 501 arquivados — o restante falhou. Tente de novo.');
-    expect(mocks.toast.error).not.toHaveBeenCalled();
-    expect(result.current.selectedIds.size).toBe(0);
-    expect(refetch).toHaveBeenCalledTimes(1);
-    expect(typeof lastUndo?.undoAction).toBe('function');
-
-    // O desfazer restaura e conta só as 500 que o banco arquivou (a 501ª nunca foi).
-    await act(async () => {
-      await lastUndo?.undoAction();
-    });
-    const restores = contactUpdates().slice(2);
-    expect(restores).toHaveLength(1);
-    expect((restores[0].filters as { id: string[] }).id).toEqual(ids.slice(0, 500));
-    expect(mocks.toast.info).not.toHaveBeenCalledWith(expect.stringContaining('restaurados'));
-    expect(mocks.toast.warning).toHaveBeenCalledTimes(1);
-  });
-
-  // 'waiting' não é arquivada (decisão do dono, 2026-11-13); 'resolved' volta pelo modo
-  // restore da RPC de lote (sem gravar outro encerramento).
-  it('desfazer: original resolved volta em UMA chamada em modo restore — sem novo encerramento', async () => {
+  it('desfazer: original fora de open/pending (waiting/resolved) volta como "open" — archived só transita para open/pending no banco', async () => {
     selectQueue.push({
       data: [
-        { id: c1, conversation_status: 'resolved' },
+        { id: c1, conversation_status: 'waiting' },
         { id: c2, conversation_status: 'resolved' },
       ],
       error: null,
@@ -670,68 +591,8 @@ describe('useInboxBulkActions — bulkArchive', () => {
     });
 
     const restores = contactUpdates().slice(1);
-    // Uma chamada só, em modo restore: archived -> resolved no banco SEM novo encerramento
-    // (pela RPC comum o 2º passo gravaria outro encerramento e o banco recusaria com 23505).
     expect(restores).toHaveLength(1);
-    expect(restores[0]).toMatchObject({ payload: { conversation_status: 'resolved' }, filters: { id: [c1, c2], conversation_status: 'archived' }, restore: true });
-  });
-
-  it('desfazer com mistura de status e falha no grupo resolved: segue os outros grupos, recarrega a lista e avisa "X de Y"', async () => {
-    selectQueue.push({
-      data: [
-        { id: c1, conversation_status: 'open' },
-        { id: c2, conversation_status: 'resolved' },
-        { id: c3, conversation_status: 'resolved' },
-      ],
-      error: null,
-    });
-    const { result, refetch } = renderInbox();
-    selectIds(result, [c1, c2, c3]);
-    await act(async () => {
-      await result.current.bulkArchive();
-    });
-    refetch.mockClear();
-
-    // undo: [open c1] ok · [restore c2,c3 → resolved] FALHA
-    updateQueue.push(
-      { data: [{ id: c1 }], error: null },
-      { data: null, error: { message: 'Invalid conversation_status transition' } },
-    );
-    let thrown: unknown = null;
-    await act(async () => {
-      try { await lastUndo?.undoAction(); } catch (e) { thrown = e; }
-    });
-
-    const restores = contactUpdates().slice(1);
-    // O grupo que falha não impede o outro; nenhum "fallback" extra.
-    expect(restores).toHaveLength(2);
-    expect(thrown).toBeInstanceOf(Error);
-    expect(refetch).toHaveBeenCalledTimes(1);
-    expect(mocks.toast.warning).toHaveBeenCalledWith('1 de 3 restaurados');
-  });
-
-  it('desfazer não força de volta quem saiu do arquivo na janela: cada passo filtra o status esperado e só segue com os ids devolvidos', async () => {
-    selectQueue.push({ data: [{ id: c1, conversation_status: 'resolved' }, { id: c2, conversation_status: 'resolved' }], error: null });
-    const { result, refetch } = renderInbox();
-    selectIds(result, [c1, c2]);
-    await act(async () => {
-      await result.current.bulkArchive();
-    });
-    refetch.mockClear();
-
-    // c1 foi reaberto por mensagem nova: o restore (filtrado por archived) só devolve c2.
-    updateQueue.push({ data: [{ id: c2 }], error: null });
-    await act(async () => {
-      await lastUndo?.undoAction();
-    });
-
-    const restores = contactUpdates().slice(1);
-    // Uma chamada, só para quem AINDA está arquivado (o banco filtra por p_expected_current).
-    expect(restores).toHaveLength(1);
-    expect(restores[0]).toMatchObject({ payload: { conversation_status: 'resolved' }, filters: { id: [c1, c2], conversation_status: 'archived' }, restore: true });
-    expect(refetch).toHaveBeenCalledTimes(1);
-    expect(mocks.toast.info).toHaveBeenCalledWith('1 de 2 restaurados — as demais já tinham sido reabertas');
-    expect(mocks.toast.warning).not.toHaveBeenCalled();
+    expect(restores[0]).toMatchObject({ payload: { conversation_status: 'open' }, filters: { id: [c1, c2] } });
   });
 
   it('desfazer: contato já archived antes da seleção NÃO é aberto — excluído do lote desde o início', async () => {
@@ -754,7 +615,7 @@ describe('useInboxBulkActions — bulkArchive', () => {
       payload: { conversation_status: 'archived' },
       filters: { id: [c1] },
     });
-    expect(sucesso()).toBe('1 contato(s) arquivado(s)');
+    expect(lastUndo?.successMessage).toBe('1 contato(s) arquivado(s)');
 
     await act(async () => {
       await lastUndo?.undoAction();
@@ -764,54 +625,6 @@ describe('useInboxBulkActions — bulkArchive', () => {
     expect(restores).toHaveLength(1);
     expect(restores[0]).toMatchObject({ payload: { conversation_status: 'open' }, filters: { id: [c1] } });
     expect(refetch).toHaveBeenCalledTimes(2);
-  });
-
-  it('decisão do dono (2026-11-13): conversa aguardando é pulada no lote e o operador é avisado', async () => {
-    selectQueue.push({
-      data: [
-        { id: c1, conversation_status: 'open' },
-        { id: c2, conversation_status: 'waiting' },
-      ],
-      error: null,
-    });
-    const { result } = renderInbox();
-    selectIds(result, [c1, c2]);
-
-    await act(async () => {
-      await result.current.bulkArchive();
-    });
-
-    expect(contactUpdates()[0]).toMatchObject({ payload: { conversation_status: 'archived' }, filters: { id: [c1] } });
-    expect(sucesso()).toBe('1 contato(s) arquivado(s)');
-    expect(mocks.toast.info).toHaveBeenCalledWith(
-      '1 conversa(s) aguardando atendimento não foram arquivadas — atenda ou encerre antes.',
-    );
-  });
-
-  it('revisão #3037: o toast de sucesso conta o que o BANCO arquivou, não o que foi pedido', async () => {
-    selectQueue.push({ data: [{ id: c1, conversation_status: 'open' }, { id: c2, conversation_status: 'open' }], error: null });
-    // A RPC de lote só confirma c1 (c2 perdeu a permissão no meio-tempo).
-    updateQueue.push({ data: [{ id: c1 }], error: null });
-    const { result } = renderInbox();
-    selectIds(result, [c1, c2]);
-    await act(async () => {
-      await result.current.bulkArchive();
-    });
-    expect(sucesso()).toBe('1 contato(s) arquivado(s)');
-  });
-
-  it('decisão do dono: só conversas aguardando selecionadas — nada é arquivado', async () => {
-    selectQueue.push({ data: [{ id: c1, conversation_status: 'waiting' }], error: null });
-    const { result } = renderInbox();
-    selectIds(result, [c1]);
-
-    await act(async () => {
-      await result.current.bulkArchive();
-    });
-
-    expect(contactUpdates()).toHaveLength(0);
-    expect(mocks.execute).not.toHaveBeenCalled();
-    expect(mocks.toast.info).toHaveBeenCalledWith('Nenhum contato disponível para arquivar');
   });
 
   it('sem seleção não lê nem arquiva nada', async () => {

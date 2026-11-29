@@ -108,14 +108,6 @@ const CASES: Row[] = [
   // Block / unblock (duas mensagens distintas)
   { name: 'updateBlockStatus(block)', action: 'update-block-status', body: { instanceName, number, status: 'block' }, success: 'Contato bloqueado', run: (a) => a.updateBlockStatus(instanceName, number, 'block') },
   { name: 'updateBlockStatus(unblock)', action: 'update-block-status', body: { instanceName, number, status: 'unblock' }, success: 'Contato desbloqueado', run: (a) => a.updateBlockStatus(instanceName, number, 'unblock') },
-  // Restauradas após o #2054 (decisão do dono)
-  { name: 'findChats', action: 'find-chats', body: { instanceName, page: 1, offset: 50 }, run: (a) => a.findChats(instanceName, 1, 50) },
-  { name: 'offerCall', action: 'offer-call', body: { instanceName, number, isVideo: false, callDuration: 5 }, run: (a) => a.offerCall(instanceName, number, false, 5) },
-  { name: 'createTemplate', action: 'create-template', body: { instanceName, name: 'boas_vindas', language: 'pt_BR' }, success: 'Template enviado para aprovação', run: (a) => a.createTemplate(instanceName, { name: 'boas_vindas', language: 'pt_BR' }) },
-  { name: 'findTemplates', action: 'find-templates', body: { instanceName }, run: (a) => a.findTemplates(instanceName) },
-  { name: 'deleteTemplate', action: 'delete-template', body: { instanceName, name: 'boas_vindas' }, success: 'Template excluído', run: (a) => a.deleteTemplate(instanceName, { name: 'boas_vindas' }) },
-  { name: 'getBusinessCatalog', action: 'get-catalog', body: { instanceName, number, limit: 20, cursor: undefined }, run: (a) => a.getBusinessCatalog(instanceName, number, 20) },
-  { name: 'getBusinessCollections', action: 'get-collections', body: { instanceName, number, limit: 20, cursor: undefined }, run: (a) => a.getBusinessCollections(instanceName, number, 20) },
 ];
 
 beforeEach(() => {
@@ -166,7 +158,7 @@ describe('mapeamento ação -> payload da edge function', () => {
     const recompostas = [
       'isLoading',
       // useEvolutionInstance
-      'createInstance', 'createConnection', 'listInstances', 'connectInstance', 'syncInstanceToken', 'getInstanceStatus',
+      'createInstance', 'createConnection', 'listInstances', 'connectInstance', 'getInstanceStatus',
       'getInstanceInfo', 'restartInstance', 'disconnectInstance', 'deleteInstance', 'setPresence',
       'setSettings', 'getSettings', 'setWebhook', 'getWebhook',
       // useEvolutionMessaging
@@ -190,11 +182,9 @@ describe('mapeamento ação -> payload da edge function', () => {
       expect(typeof (result.current as Record<string, unknown>)[nome]).toBe('function');
     }
 
-    // Integrações sem equivalente na GO seguem fora. As ações restauradas após o #2054
-    // (findChats, offerCall, templates da Meta, catálogo) voltaram por decisão do dono e
-    // respondem `notSupported` na GO — viram erro no callApi, não sucesso.
+    // Nenhuma ação sem equivalente na Evolution GO pode ter sobrado exposta.
     const semEquivalenteNaGo = [
-      'findMessages', 'findStatusMessages',
+      'findChats', 'findMessages', 'findStatusMessages',
       'setChatwoot', 'getChatwoot', 'deleteChatwoot',
       'setTypebot', 'getTypebot', 'deleteTypebot', 'getTypebotSessions', 'changeTypebotStatus', 'startTypebot',
       'setOpenAI', 'getOpenAI', 'deleteOpenAI',
@@ -202,6 +192,8 @@ describe('mapeamento ação -> payload da edge function', () => {
       'setFlowise', 'getFlowise', 'deleteFlowise',
       'setEvolutionBot', 'getEvolutionBot', 'deleteEvolutionBot',
       'setRabbitMQ', 'getRabbitMQ', 'setSQS', 'getSQS',
+      'createTemplate', 'findTemplates', 'deleteTemplate',
+      'offerCall', 'getBusinessCatalog', 'getBusinessCollections',
       'setProxy', 'getProxy',
       'setEvoAI', 'getEvoAI', 'deleteEvoAI',
       'setN8N', 'getN8N', 'deleteN8N',
@@ -309,7 +301,7 @@ describe('erros', () => {
     expect(h.toast.error).toHaveBeenCalledWith('network down');
   });
 
-  it('403 da edge function mostra no toast a mensagem pt-BR do servidor, não o texto técnico do supabase-js', async () => {
+  it.fails('403 da edge function mostra no toast a mensagem pt-BR do servidor, não o texto técnico do supabase-js', async () => {
     h.invoke.mockResolvedValue({
       data: null,
       error: functionsHttpError('Sem permissão para atualizar o nome desta conexão.', 403),

@@ -8,8 +8,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { assertBlocking, conditionOf, jobOf, onlyStep, permission, shellCode, stepsOf } from './workflow-test-support.mjs';
 import {
   executar,
@@ -62,13 +61,6 @@ test('main nunca entra, mesmo antiga e sem PR', () => {
   assert.deepEqual(r.elegiveis, []);
   assert.deepEqual(r.fora.principal, ['main']);
   assert.doesNotMatch(relatorio(r), /--delete main/);
-});
-
-test('contexto (branch gerada pelo workflow) nunca entra, mesmo antiga e sem PR', () => {
-  const r = classificar([eq('contexto', 400)]);
-  assert.deepEqual(r.elegiveis, []);
-  assert.deepEqual(r.fora.principal, ['contexto']);
-  assert.doesNotMatch(relatorio(r), /--delete contexto/);
 });
 
 test('branch protegida nunca entra', () => {
@@ -160,7 +152,7 @@ test('arquivo de protegidas ausente (API falhou): nenhum comando gerado', () => 
   assert.doesNotMatch(r.saida, /git push origin --delete/);
 });
 
-const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'branch-podaveis.mjs');
+const SCRIPT = new URL('./branch-podaveis.mjs', import.meta.url).pathname;
 
 test('CLI: sempre exit 0; aviso ::warning:: quando não gera comando', () => {
   const r = spawnSync(process.execPath, [SCRIPT, '--equivalentes', '/nao/existe'], { encoding: 'utf8' });

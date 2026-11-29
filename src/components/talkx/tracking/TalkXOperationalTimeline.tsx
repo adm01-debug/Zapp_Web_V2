@@ -73,7 +73,7 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex items-center gap-1 text-2xs font-semibold text-[hsl(var(--primary-text))] hover:text-primary"
+            className="inline-flex items-center gap-1 text-2xs font-semibold text-primary-glow hover:text-primary"
           >
             Ver todos
             <ArrowRight className="h-3.5 w-3.5" />
@@ -105,7 +105,7 @@ export function TalkXOperationalTimeline({ campaignId }: { campaignId: string })
           <SheetHeader className="space-y-3 border-b border-border/60 px-4 py-3 text-left">
             <SheetTitle className="text-[15px]">Linha do Tempo Operacional</SheetTitle>
             <Select value={kind} onValueChange={setKind}>
-              <SelectTrigger aria-label="Tipo de evento da linha do tempo" className="h-8 w-full bg-input/40 text-xs">
+              <SelectTrigger className="h-8 w-full bg-input/40 text-xs">
                 <SelectValue placeholder="Todos os tipos" />
               </SelectTrigger>
               <SelectContent>

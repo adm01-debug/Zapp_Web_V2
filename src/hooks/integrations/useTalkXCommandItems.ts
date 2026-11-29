@@ -33,10 +33,7 @@ export function useTalkXCommandItems(onNavigate?: (view: string) => void, open?:
   const enabled = !!open;
 
   const campaignsQuery = useQuery({
-    // 'cmd-palette' isola esta query do cache compartilhado com useTalkX.ts
-    // (que usa select completo). Sem a subchave, Ctrl+K regrava o cache com
-    // select('id,name,status').limit(50) e as telas de campanha perdem campos.
-    queryKey: ['talkx-campaigns', 'cmd-palette'],
+    queryKey: ['talkx-campaigns'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('talkx_campaigns')
@@ -51,8 +48,7 @@ export function useTalkXCommandItems(onNavigate?: (view: string) => void, open?:
   });
 
   const segmentsQuery = useQuery({
-    // 'cmd-palette' isola esta query do cache compartilhado com useTalkXSegments
-    queryKey: ['talkx-segments', 'cmd-palette'],
+    queryKey: ['talkx-segments'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('talkx_segments')
@@ -67,8 +63,7 @@ export function useTalkXCommandItems(onNavigate?: (view: string) => void, open?:
   });
 
   const templatesQuery = useQuery({
-    // 'cmd-palette' isola esta query do cache compartilhado com useTalkXTemplates
-    queryKey: ['talkx-templates', 'cmd-palette'],
+    queryKey: ['talkx-templates'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('talkx_templates')

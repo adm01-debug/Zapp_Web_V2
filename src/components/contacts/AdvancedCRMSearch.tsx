@@ -83,7 +83,7 @@ function AdvancedCRMSearchInner({ onSelectContact, className }: AdvancedCRMSearc
           </SheetContent>
         </Sheet>
         <Select value={params.sort_by || 'relevance'} onValueChange={(v) => setSortBy(v as 'relevance' | 'name' | 'relationship_score' | 'recent')}>
-          <SelectTrigger aria-label="Ordenar por" className="h-9 w-[130px] text-xs"><ArrowUpDown className="w-3 h-3 mr-1" /><SelectValue /></SelectTrigger>
+          <SelectTrigger className="h-9 w-[130px] text-xs"><ArrowUpDown className="w-3 h-3 mr-1" /><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="relevance">Relevância</SelectItem>
             <SelectItem value="relationship_score">Score</SelectItem>

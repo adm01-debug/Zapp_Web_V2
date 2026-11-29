@@ -5,15 +5,6 @@
 #   avisa: operador que disparou o workflow
 
 name: V043-V065 Vercel Env Cleanup
-# 14/11/2026: este workflow foi removido por engano e restaurado no mesmo dia. A remocao
-# se apoiou em docs/prod-readiness.md (item X24), que dizia haver 8 variaveis e nenhuma
-# da lista. Medido direto na API da Vercel (GET /v9/projects/<id>/env) em 14/11: sao 20
-# variaveis e 12 estao na lista de remocao, das quais 7 sao SEGREDO DE SERVIDOR no target
-# preview -- SUPABASE_SERVICE_ROLE_KEY, SUPABASE_SECRET_KEY, SUPABASE_JWT_SECRET,
-# POSTGRES_PASSWORD, POSTGRES_URL, POSTGRES_PRISMA_URL e POSTGRES_URL_NON_POOLING.
-# O AGENTS.md proibe segredo de servidor na Vercel, entao a limpeza segue pendente.
-# Atencao: VERCEL_READONLY_TOKEN nao apaga nada; DRY_RUN=1 lista, DRY_RUN=0 exige token
-# com escrita. Enquanto o secret for o de leitura, este workflow serve para AUDITAR.
 
 permissions:
   contents: read

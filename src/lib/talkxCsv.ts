@@ -29,10 +29,9 @@ const BOM = '﻿';
 const SEP = ';';
 
 function esc(value: unknown): string {
-  let str = String(value ?? '');
+  const str = String(value ?? '');
   // CSV-injection guard: prefixar com ' células que iniciam com chars perigosos
-  // (e seguir para a regra de aspas: o prefixo não protege `;` nem quebra de linha)
-  if (/^[=+\-@\t\r]/.test(str)) str = `'${str}`;
+  if (/^[=+\-@\t\r]/.test(str)) return `'${str}`;
   // Encapsular em aspas quando o valor contém sep, nova linha ou aspas duplas
   if (str.includes('"') || str.includes(SEP) || str.includes('\n') || str.includes('\r')) {
     return `"${str.replace(/"/g, '""')}"`;

@@ -27,7 +27,6 @@ import { z, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { logAiUsageDetached, extractTokenUsage, extractUserIdFromRequest, medirStream, registrarConsumoDeDiagnostico } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { callLovableAI, callOpenAICompatible, callCustomWebhook, withRetry } from "../_shared/ai-providers.ts";
-import { validateAiProviderSecretName } from "../_shared/ai-provider-egress.ts";
 import {
   AiRoutingError,
   resolveProvider,
@@ -38,7 +37,6 @@ import {
   filterExtraBody,
   type AiProviderRow,
 } from "../_shared/ai-routing.ts";
-import { isAiProviderEnabled } from "../_shared/ai-feature-flags.ts";
 import {
   AiCapabilityError,
   assertCapabilities,
@@ -114,16 +112,9 @@ function requireProviderSecret(secretName: string | null): string {
   if (!secretName) {
     throw new ProviderConfigError("api_key_secret_name nao configurado para este provedor.");
   }
-  // IA-EGRESS-001: nome vem do banco (configurável). Só passa nome que esteja na
-  // ALLOWLIST explícita de credenciais de provedor — qualquer outro secret
-  // (de infraestrutura ou não enumerado) não pode virar credencial de provedor.
-  const secretValidation = validateAiProviderSecretName(secretName);
-  if (!secretValidation.ok) {
-    throw new ProviderConfigError(`Nome de secret inválido para este provedor: ${secretValidation.reason}.`);
-  }
-  const value = Deno.env.get(secretValidation.value);
+  const value = Deno.env.get(secretName);
   if (!value) {
-    throw new ProviderConfigError(`Segredo ${secretValidation.value} nao encontrado nos secrets (Deno.env).`);
+    throw new ProviderConfigError(`Segredo ${secretName} nao encontrado nos secrets (Deno.env).`);
   }
   return value;
 }
@@ -351,17 +342,7 @@ function dispatchProvider(
     case 'custom_agent': {
       if (!provider.api_endpoint) throw new ProviderConfigError("Endpoint nao configurado para este agente/webhook.");
       const secretName = provider.api_key_secret_name;
-      // IA-EGRESS-001: o webhook também manda a chave por cabeçalho; o nome do
-      // secret vem do banco (configurável) e só passa se estiver na allowlist de
-      // credenciais de provedor.
-      let apiKey: string | undefined;
-      if (secretName) {
-        const secretValidation = validateAiProviderSecretName(secretName);
-        if (!secretValidation.ok) {
-          throw new ProviderConfigError(`Nome de secret inválido para este provedor: ${secretValidation.reason}.`);
-        }
-        apiKey = Deno.env.get(secretValidation.value) ?? undefined;
-      }
+      const apiKey = secretName ? Deno.env.get(secretName) ?? undefined : undefined;
       // `callCustomWebhook` não recebe `options` (desenho congelado): sem teto próprio aqui.
       const config = webhookProviderConfig(provider.config);
       return () => callCustomWebhook({ endpoint: provider.api_endpoint!, apiKey, messages, config });
@@ -719,17 +700,6 @@ export async function handleAiProxy(req: Request): Promise<Response> {
 
     log.info("Routing AI call", { provider: providerName, type: providerType, use_for, model: routing.model });
 
-    // SL-010 / IA-009 §2.2 — provedor DESLIGADO não é tocado nem por esta rota.
-    // O gate do `ai-generate` cobre o roteador de produto; aqui é a rota de transporte,
-    // que integração externa e bundle velho chamam direto. Sem esta checagem o kill
-    // switch valeria só no caminho que ninguém usa para burlar. Diagnóstico (`test:true`)
-    // sai antes, de propósito: ele existe para medir um provedor específico.
-    if (!(await isAiProviderEnabled(providerType))) {
-      const motivo = `Provedor de IA (${providerType}) desligado em feature_flags.`;
-      log.warn("Provedor desligado por feature flag", { provider: providerName, type: providerType });
-      return jsonResponse({ error: { code: "AI_DISABLED", message: motivo } }, 503, req);
-    }
-
     // IA-036: capacidade declarada ANTES do dispatch — o cliente recebe o `code` da
     // capacidade (mesmo formato do erro de roteamento), não um 5xx opaco.
     try {
@@ -776,10 +746,7 @@ export async function handleAiProxy(req: Request): Promise<Response> {
       const target = rows.find((row) => row?.id === fallbackProviderId) ?? null;
       if (target === null) return null;
       // Mesma linha da origem e provedor desligado não são destinos aceitáveis.
-      // O destino do fallback também respeita o kill switch do §2.2.
-      if (target.id !== provider.id && target.is_active === true) {
-        return (await isAiProviderEnabled(target.provider_type)) ? target : null;
-      }
+      if (target.id !== provider.id && target.is_active === true) return target;
       return null;
     };
 

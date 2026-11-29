@@ -1,7 +1,7 @@
 # Inventário de objetos do banco — `public`
 
 **Fonte de verdade:** `supabase/schema-catalog.json` — snapshot versionado de `postgres`.`public`
-(campo `generated_at`: 2026-11-14, regenerado por
+(campo `generated_at`: 2026-10-16, regenerado por
 `scripts/db-audit/catalog.sql` e conferido contra o banco oficial pelo workflow `db-live-guard.yml`
 (ver `scripts/db-audit/README.md`).
 Este documento não substitui o catálogo: ele dá o que o catálogo não tem — **propósito, status de
@@ -40,13 +40,13 @@ confere que todo caminho listado é consumidor de verdade; ela não obriga a lis
 
 | Objeto | Quantidade |
 |---|---|
-| Tabelas (`tables`) | 216 |
+| Tabelas (`tables`) | 210 |
 | Views (`views`) | 13 |
-| Colunas (`columns`) | 2411 |
-| Funções (`functions`) | 414 |
-| Assinaturas de função (`function_signatures`) | 416 |
-| Funções de gatilho (`trigger_functions`) | 104 |
-| Restrições de verificação (`check_constraints`) | 263 |
+| Colunas (`columns`) | 2338 |
+| Funções (`functions`) | 387 |
+| Assinaturas de função (`function_signatures`) | 390 |
+| Funções de gatilho (`trigger_functions`) | 96 |
+| Restrições de verificação (`check_constraints`) | 244 |
 
 As tabelas estão inventariadas uma a uma na seção seguinte. Views, funções, colunas e restrições
 têm o inventário completo no catálogo (`supabase/schema-catalog.json`) e o manifesto com hash de
@@ -61,12 +61,11 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `_zapp_mig133_log` | Log de execução da migration 133 no replay local | parcial | `scripts/db-audit/replay-local.sh` |
 | `agent_achievements` | Conquistas de gamificação do agente (tipo, nome e XP ganho) | ativo | `src/components/gamification/AchievementsSystem.tsx`, `src/components/gamification/__tests__/AchievementToast.test.tsx`, `src/components/gamification/__tests__/AchievementsSystem.test.tsx` … |
 | `agent_mini_game_xp_daily` | XP diário do mini-game de gamificação do agente | roadmap | — |
-| `agent_presence` | Presença do agente (status e carimbo de atualização) | ativo | `src/hooks/crm/useAgentPresence.ts`, `src/hooks/business/useWarRoomData.ts`, `src/components/agents/__tests__/AgentsView.capacidade.test.tsx` … |
+| `agent_presence` | Presença do agente (status e carimbo de atualização) | ativo | `src/components/admin/CrisisRoom.tsx`, `src/components/admin/__tests__/CrisisRoom.metricas.test.tsx`, `src/components/agents/__tests__/AgentsView.capacidade.test.tsx` … |
 | `agent_skills` | Habilidades cadastradas por agente, base do roteamento por skill | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/settings/SkillBasedRoutingSettings.tsx`, `src/components/settings/__tests__/SkillBasedRoutingSettings.skills-assign.test.tsx` … |
 | `agent_stats` | Agregado de gamificação do agente (XP, nível, enviadas, conquistas) | ativo | `src/components/dashboard/AgentPerformancePanel.tsx`, `src/components/gamification/AchievementsSystem.tsx`, `src/components/gamification/AchievementsStats.tsx` … |
 | `agent_visibility_grants` | Concessões de visibilidade de um agente sobre outro | ativo | `src/components/admin/VisibilityGrantsManager.tsx`, `src/components/admin/__tests__/VisibilityGrantsManager.a11y.test.tsx`, `scripts/db-audit/crm-sync-outbox-behavior.test.sh` … |
-| `ai_budget_reservations` | Reserva de tokens/orçamento por execução de função de IA | ativo | `src/hooks/analytics/useAIBudgetSummary.ts`, `scripts/qa/prova-orcamento-rate-limit.sh` |
-| `assistant_profiles` | Perfil do assistente pessoal por usuario (atuacao, tom, autonomia e motor RADAR) | ativo | `src/hooks/assistant/useAssistantProfile.ts` |
+| `ai_budget_reservations` | Reserva de tokens/orçamento por execução de função de IA | parcial | `scripts/qa/prova-orcamento-rate-limit.sh` |
 | `ai_conversation_tags` | Tags sugeridas pela IA em conversa/contato, com confiança e origem | ativo | `src/components/docs/__tests__/SystemFeaturesView.test.tsx`, `src/hooks/crm/__tests__/useContactEnrichedData.test.tsx`, `src/services/contact.service.ts` … |
 | `ai_jobs` | Fila de jobs de IA (payload, idempotência, tentativas e estado) | ativo | `src/lib/aiJobs/status.ts`, `supabase/functions/_shared/__tests__/effect-reconcile.test.ts`, `supabase/functions/_shared/ai-jobs.ts` … |
 | `ai_model_prices` | Preço por fornecedor/modelo e unidade de cobrança de IA | ativo | `supabase/functions/_shared/ai-usage.ts`, `supabase/functions/talkx-ai/index.test.ts`, `supabase/functions/talkx-ai/index.ts` … |
@@ -74,13 +73,12 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `ai_usage_logs` | Log de uso de IA por chamada (tokens, modelo e função) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/admin/__tests__/AIUsageDashboard.estado-a11y.test.tsx`, `src/components/inbox/AIConversationAssistant.tsx` … |
 | `ai_usage_outbox` | Fila de saída de uso de IA para drenagem assíncrona | ativo | `supabase/functions/ai-usage-outbox-drain/index.ts`, `supabase/functions/_shared/ai-usage.ts` |
 | `allowed_countries` | Países liberados no bloqueio geográfico | ativo | `src/components/security/__tests__/GeoBlockingPanel.confirmacao.test.tsx`, `src/hooks/system/__tests__/useGeoBlocking.test.ts`, `src/hooks/system/useGeoBlocking.ts` … |
-| `app_settings` | Configurações globais da aplicação (chave-valor). Hoje a chave `trusted_domains` define quais domínios de e-mail recebem o papel `agent` no cadastro automático (`handle_new_user_role()`) | ativo | `src/pages/admin/trustedDomains.ts`, `src/pages/admin/useTrustedDomains.ts` |
+| `app_settings` | Configurações globais da aplicação (chave-valor) | roadmap | — |
 | `audio_meme_favorites` | Áudios e memes favoritados por usuário | ativo | `src/hooks/communication/__tests__/useAudioMemes.realtime.test.tsx`, `src/hooks/communication/useAudioMemes.ts` |
 | `audio_memes` | Biblioteca de áudios e memes disponíveis no chat | ativo | `src/components/settings/MediaLibraryAdmin.tsx`, `src/components/settings/__tests__/MediaLibraryAdmin.resolucao.test.tsx`, `src/components/settings/__tests__/MediaLibraryAdmin.test.tsx` … |
 | `audit_logs` | Trilha de auditoria de ações do sistema (usuário, ação, entidade) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/admin/__tests__/MediaMigrationTool.test.tsx`, `src/components/admin/__tests__/useAdminData.erros-auditoria.test.ts` … |
 | `auto_close_config` | Configuração do fechamento automático por inatividade da conversa | ativo | `src/components/settings/AutomationSettings.tsx`, `src/hooks/__tests__/useUserSettings.test.tsx`, `src/hooks/inbox/useAutoCloseConversations.ts` … |
 | `automations` | Automações client-side (gatilho, configuração e estado) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/__tests__/CT70_reduzirMovimentoAutomacaoIa.test.tsx`, `src/components/automations/AutomationsManager.tsx` … |
-| `away_message_log` | Registro de envio de mensagem de ausência por contato e conexão (evita reenvio na mesma ausência). Criada pela migration `20261113170200_away_message_rpcs.sql`, com RLS ligada e sem policy: o acesso é só pelas RPCs `record_away_message` e `should_send_away_message` (SECURITY DEFINER) da mesma migration. O status é `roadmap` porque a varredura deste inventário não cobre `supabase/migrations/`, não por falta de consumidor | roadmap | — |
 | `away_messages` | Mensagens de ausência por conexão de WhatsApp | ativo | `src/components/settings/MessagesSettings.tsx`, `src/components/settings/__tests__/MessagesSettings.test.tsx`, `src/hooks/__tests__/useUserSettings.test.tsx` … |
 | `blocked_countries` | Países bloqueados no bloqueio geográfico, com motivo | ativo | `src/hooks/system/__tests__/useGeoBlocking.test.ts`, `src/hooks/system/useGeoBlocking.ts`, `scripts/db-audit/network-policy-rpc.test.sh` … |
 | `blocked_ips` | IPs bloqueados, com motivo, autor e validade | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/security/BlockedIPDialogs.tsx`, `src/components/security/BlockedIPsPanel.tsx` … |
@@ -97,16 +95,15 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `channel_routing_rules` | Regras de roteamento por canal para fila, com prioridade e condições | ativo | `src/components/omnichannel/ChannelRoutingRules.tsx`, `src/components/omnichannel/__tests__/ChannelRoutingRules.a11y.test.tsx`, `src/components/omnichannel/__tests__/cadastroSemExecutor.test.tsx` … |
 | `chatbot_executions` | Execuções dos fluxos de chatbot, com nó atual e variáveis | ativo | `src/components/chatbot/ChatbotExecutionsDashboard.tsx`, `src/components/chatbot/ChatbotHonestNotice.tsx` |
 | `chatbot_flows` | Fluxos de chatbot (gatilho, nós e publicação) | ativo | `src/components/chatbot/ChatbotExecutionsDashboard.tsx`, `src/components/chatbot/ChatbotHonestNotice.tsx`, `src/components/settings/ChatbotL1Config.tsx` … |
-| `city_whitelist` | Cidades liberadas para operação, com quem autorizou e quando | ativo | `src/hooks/security/useCityWhitelist.ts`, `supabase/functions/_shared/request-policy.ts`, `scripts/db-audit/city-whitelist-network-policy.test.sh` |
 | `client_wallet_rules` | Regras da carteira de clientes por agente e conexão | ativo | `src/hooks/business/__tests__/useClientWallet.test.tsx`, `src/hooks/business/useClientWallet.ts` |
 | `connection_alert_preferences` | Preferências de alerta de saúde da conexão por usuário. | ativo | `src/components/alerts/__tests__/EvolutionDisconnectBanner.a11y.test.tsx`, `src/components/alerts/__tests__/EvolutionDisconnectBanner.behavior.test.tsx`, `src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-manutencao.test.tsx` … |
 | `connection_health_logs` | Histórico de saúde das conexões (latência, estado e erro) | ativo | `src/components/diagnostics/ConnectionHealthPanel.tsx`, `src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx`, `src/components/monitoring/MonitoringEventTimeline.tsx` … |
-| `contact_block_audit` | Trilha de bloqueios e desbloqueios de contato | ativo | `src/components/security/ContactAuditTrailPanel.tsx`, `src/hooks/__tests__/useContactAuditTrail.test.tsx`, `src/hooks/security/useContactAuditTrail.ts` … |
+| `contact_block_audit` | Trilha de bloqueios e desbloqueios de contato | roadmap | — |
 | `contact_custom_fields` | Campos personalizados por contato (nome, valor e tipo) | ativo | `src/components/talkx/TalkXCampaignWizard.tsx`, `src/components/talkx/TalkXWizardDelivery.tsx`, `src/components/talkx/__tests__/talkxSharedPersonalizePreview.test.ts` … |
-| `contact_deletion_audit` | Trilha de exclusões de contato (operação, janela e autor) | ativo | `src/components/security/ContactAuditTrailPanel.tsx`, `src/hooks/__tests__/useContactAuditTrail.test.tsx`, `src/hooks/security/useContactAuditTrail.ts` … |
+| `contact_deletion_audit` | Trilha de exclusões de contato (operação, janela e autor) | roadmap | — |
 | `contact_identity_map` | Mapa de identidades do WhatsApp (lid ↔ jid) visto no webhook | ativo | `supabase/functions/_shared/evolution-webhook-messages.ts`, `scripts/db-audit/anon-privileges-contact-messages.test.sh`, `scripts/db-audit/inbox-contact-authorization.test.sh` |
 | `contact_notes` | Notas internas do contato, com autor | ativo | `src/components/contacts/ContactActivityTimeline.tsx`, `src/components/contacts/ContactNotes.tsx`, `src/components/contacts/__tests__/ContactActivityTimeline.eventos.test.tsx` … |
-| `contact_protection_policy` | Política de proteção de contato por regra de negócio | ativo | `src/hooks/security/useContactProtectionPolicy.ts` |
+| `contact_protection_policy` | Política de proteção de contato por regra de negócio | roadmap | — |
 | `contacts` | Cadastro central de contatos (telefone, e-mail, dono e campos de CRM) | ativo | `src/App.tsx`, `src/__tests__/a11y/icon-buttons-baseline.json`, `src/__tests__/coverage-catalogo.test.ts` … |
 | `copilot_conversation_scores` | Scores de qualidade de conversa do copilot de vendas | parcial | `scripts/db-audit/check-live-invariants.sql`, `scripts/db-audit/migration-evidence.json` |
 | `copilot_feedback` | Feedback do vendedor sobre sugestões do copilot (aceitou, editou, descartou; distância de edição) | ativo | `src/hooks/copilot/useCopilotFeedback.ts` |
@@ -115,7 +112,6 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `copilot_learning_moments` | Momentos de aprendizado identificados pelo copilot | parcial | `scripts/db-audit/check-live-invariants.sql`, `scripts/db-audit/migration-evidence.json` |
 | `copilot_objection_catalog` | Catálogo de objeções para treinamento do copilot | parcial | `scripts/db-audit/check-live-invariants.sql`, `scripts/db-audit/migration-evidence.json` |
 | `copilot_outcomes` | Resultados e desfechos registrados pelo copilot | parcial | `scripts/db-audit/check-live-invariants.sql`, `scripts/db-audit/migration-evidence.json`, `scripts/db-audit/replay-known-failures.json` |
-| `copilot_retention_aggregates` | Agregados diários de uso do copiloto RADAR por perfil (sessões abertas, ticks, insights, brinde completo e temperatura média) | ativo | `src/hooks/copilot/useCopilotRetention.ts`, `src/pages/admin/CopilotRetentionPage.tsx`, `src/pages/lazyViews.ts` |
 | `copilot_seller_settings` | Configurações do copilot por vendedor | parcial | `scripts/db-audit/check-live-invariants.sql`, `scripts/db-audit/migration-evidence.json` |
 | `copilot_sessions` | Sessões ativas do copilot por agente e conversa | ativo | `src/hooks/copilot/useSupervisorInsights.ts`, `supabase/functions/copilot-live/index.ts` |
 | `copilot_usage` | Log de uso do copilot por conversa e agente | parcial | `scripts/db-audit/check-live-invariants.sql`, `scripts/db-audit/migration-evidence.json` |
@@ -123,7 +119,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `conversation_closures` | Fechamentos de conversa (motivo, desfecho e classificação) | ativo | `src/components/inbox/CRMAutoSync.tsx`, `src/components/inbox/__tests__/CRMAutoSync.fsm.test.tsx`, `src/components/reports/PeriodComparison.tsx` … |
 | `conversation_events` | Eventos da conversa (transferência, mudança de estado e autor) | ativo | `src/components/contacts/ContactActivityTimeline.tsx`, `src/components/contacts/__tests__/ContactActivityTimeline.eventos.test.tsx`, `src/components/contacts/__tests__/ContactActivityTimeline.nota.test.tsx` … |
 | `conversation_memory` | Memória da conversa para a IA (fatos, objeções e promessas) | ativo | `src/hooks/chat/__tests__/useNextBestAction.test.tsx` … |
-| `conversation_sla` | Marcos de SLA por conversa (primeira mensagem, primeira resposta, resolução) | ativo | `src/adapters/inboxAdapter.ts`, `src/components/inbox/ContactDetails.tsx`, `src/components/inbox/VirtualizedRealtimeList.tsx` … |
+| `conversation_sla` | Marcos de SLA por conversa (primeira mensagem, primeira resposta, resolução) | ativo | `src/adapters/inboxAdapter.ts`, `src/components/admin/CrisisRoom.tsx`, `src/components/admin/__tests__/CrisisRoom.canais.test.tsx` … |
 | `conversation_snoozes` | Adiamentos de conversa (até quando e por quem) | ativo | `src/components/inbox/chat/useChatPanelHandlers.ts`, `src/hooks/chat/__tests__/useConversationActions.snooze.test.ts`, `src/hooks/chat/__tests__/useConversationActions.test.ts` … |
 | `conversation_tasks` | Tarefas ligadas à conversa (título, responsável e prazo) | ativo | `src/components/inbox/tabs/Crm360Tab.tsx`, `src/hooks/chat/__tests__/useConversationHistoryTimeline.janela.test.tsx`, `src/hooks/chat/__tests__/useConversationHistoryTimeline.test.ts` … |
 | `crisis_room_alerts` | Alertas de sala de crise (severidade, métrica, valor e limite) | roadmap | — |
@@ -159,13 +155,13 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `knowledge_base_articles` | Artigos da base de conhecimento usada pela IA e pelo chatbot | ativo | `src/components/knowledge/__tests__/KnowledgeBaseView.erro.test.tsx`, `src/components/settings/ChatbotL1Config.tsx`, `src/components/settings/__tests__/ChatbotL1Config.test.tsx` … |
 | `knowledge_base_files` | Arquivos anexados aos artigos da base de conhecimento | ativo | `src/hooks/integrations/__tests__/useKnowledgeBase.erro.test.tsx`, `src/hooks/integrations/__tests__/useKnowledgeBase.fileActions.test.tsx`, `src/hooks/integrations/__tests__/useKnowledgeBase.uploadIngest.test.tsx` … |
 | `link_preview_cache` | Cache da prévia de links, com validade por hash de URL | ativo | `supabase/functions/fetch-link-preview/index.test.ts`, `supabase/functions/fetch-link-preview/index.ts` |
-| `link_preview_cache_metrics` | Métricas de limpeza do cache de prévia (removidos, restantes e tempo) | ativo | `src/hooks/__tests__/useLinkPreviewCacheMetrics.test.tsx`, `src/hooks/system/useLinkPreviewCacheMetrics.ts` |
+| `link_preview_cache_metrics` | Métricas de limpeza do cache de prévia (removidos, restantes e tempo) | roadmap | — |
 | `login_attempts` | Tentativas de login por e-mail e IP, base do bloqueio de conta | ativo | `supabase/functions/auth-login/index.test.ts`, `scripts/db-audit/login_gate_rpc.test.sh`, `scripts/db-audit/scope-public-policies-authenticated.test.sh` |
 | `message_attempts` | Tentativas de envio de mensagem (latência e desfecho) | ativo | `src/components/inbox/chat/messageSendTimeline.ts` |
-| `message_favorites` | Mensagens marcadas como favoritas pelo usuário | ativo | `src/components/inbox/chat/MessageHoverToolbar.tsx`, `src/hooks/chat/useMessageFavorites.ts` |
-| `message_pins` | Mensagens fixadas em conversa | ativo | `src/components/inbox/chat/MessageHoverToolbar.tsx`, `src/hooks/chat/useMessagePins.ts` |
+| `message_favorites` | Mensagens marcadas como favoritas pelo usuário | roadmap | — |
+| `message_pins` | Mensagens fixadas em conversa | roadmap | — |
 | `message_reactions` | Reações em mensagens do chat | ativo | `src/hooks/__tests__/useMessageReactions.test.tsx`, `src/hooks/chat/__tests__/useMessageReactions.transport-rejection.test.tsx`, `src/hooks/chat/useMessageReactions.ts` … |
-| `message_reports` | Denúncias de mensagem (tipo e autor) | ativo | `src/components/inbox/chat/MessageHoverToolbar.tsx`, `src/hooks/chat/useReportMessage.ts` |
+| `message_reports` | Denúncias de mensagem (tipo e autor) | roadmap | — |
 | `message_templates` | Modelos de mensagem e atalhos do usuário | ativo | `src/components/onboarding/checklistSteps.ts`, `src/hooks/__tests__/useOnboardingChecklist.test.tsx`, `src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx` … |
 | `messages` | Mensagens de conversa (contato, conexão, remetente, conteúdo e tipo) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/__tests__/smoke.test.ts`, `src/adapters/__tests__/evolutionAdapter.unsupported-message-types.test.ts` … |
 | `meta_capi_events` | Eventos enviados à Meta Conversions API (nome, hora e origem) | ativo | `src/hooks/integrations/useMetaCAPIData.ts` |
@@ -215,20 +211,19 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `security_acl_alerts` | Alertas de ACL de segurança (violação de política e IP) | ativo | `src/components/security/AclAlertsPanel.tsx` |
 | `security_alerts` | Alertas de segurança (tipo, severidade e IP de origem) | ativo | `src/components/security/RateLimitRealtimeAlerts.tsx`, `src/components/security/SecurityOverview.tsx`, `src/hooks/system/__tests__/useSecurityPushNotifications.test.ts` … |
 | `sicoob_contact_mapping` | Mapeamento entre contato do Zapp, usuário Sicoob e agente | parcial | `scripts/db-audit/anon-privileges-contact-messages.test.sh`, `scripts/db-audit/inbox-contact-authorization.test.sh`, `scripts/db-audit/profiles-can-download-authorization.test.sh` |
-| `sla_alert_events` | Eventos de alerta de SLA disparados por violação | ativo | `src/components/sla/SLAAlertHistoryPanel.tsx`, `src/hooks/sla/__tests__/useSlaAlertEvents.test.tsx`, `src/hooks/sla/slaAlertPreferences.ts` … |
-| `sla_alert_preferences` | Preferências de recebimento de alertas de SLA por usuário | ativo | `src/components/sla/SLAAlertPreferencesCard.tsx`, `src/hooks/sla/__tests__/useSlaAlertPreferences.test.tsx`, `src/hooks/sla/slaAlertPreferences.ts` … |
+| `sla_alert_events` | Eventos de alerta de SLA disparados por violação | roadmap | — |
+| `sla_alert_preferences` | Preferências de recebimento de alertas de SLA por usuário | roadmap | — |
 | `sla_configurations` | Configurações de SLA (tempo de primeira resposta e de resolução) | ativo | `src/hooks/__tests__/helpers/alertBehaviorTestKit.ts`, `src/hooks/sla/__tests__/useSLAConfigurations.test.tsx`, `src/hooks/sla/useApplicableSLA.ts` … |
 | `sla_rules` | Regras de SLA por prioridade, fila ou contato | ativo | `src/hooks/__tests__/helpers/alertBehaviorTestKit.ts`, `src/hooks/sla/__tests__/useApplicableSLA.test.tsx`, `src/hooks/sla/__tests__/useContactSlaTimeline.test.tsx` … |
 | `stickers` | Figurinhas do chat, por categoria e autor | ativo | `src/components/inbox/StickerPicker.tsx`, `src/components/inbox/__tests__/StickerPicker.catalogo.test.tsx`, `src/components/inbox/chat/MessageBubble.tsx` … |
-| `talkx_ai_requests` | Trilha de chamadas de IA do TalkX (tipo, entidade, tokens, custo e status) | ativo | `supabase/functions/talkx-ai/index.ts`, `supabase/functions/talkx-ai/index.test.ts`, `scripts/db-audit/talkx-ai-requests-trail.test.mjs` |
-| `talkx_alerts` | Alertas do motor TalkX (tipo, campanha e payload) | ativo | `src/components/talkx/TalkXLiveMonitor.tsx`, `src/components/talkx/tracking/TalkXEngineAlertsCard.tsx`, `src/hooks/integrations/useTalkXEngineAlerts.ts` … |
+| `talkx_alerts` | Alertas do motor TalkX (tipo, campanha e payload) | parcial | `scripts/db-audit/talkx-alerts-outcome-unknown-lote.test.sh`, `scripts/db-audit/talkx-engine-health.test.sh`, `scripts/db-audit/talkx-expurgo-escopo-ai-jobs.test.sh` … |
 | `talkx_blacklist` | Lista de supressão do TalkX (contato, motivo e origem) | ativo | `src/components/talkx/TalkXSuppression.tsx`, `src/components/talkx/__tests__/TalkXSuppression.actions.test.tsx`, `src/components/talkx/__tests__/TalkXSuppression.atividade.test.tsx` … |
 | `talkx_campaign_events` | Eventos de campanha TalkX (tipo, mensagem e ator) | ativo | `src/components/talkx/TalkXSuppression.tsx`, `src/components/talkx/__tests__/TalkXCampaignRunning.checklist.test.tsx`, `src/components/talkx/__tests__/TalkXResumeChecklist.test.tsx` … |
 | `talkx_campaign_segments` | Segmentos usados por cada campanha TalkX, em ordem | ativo | `src/components/talkx/__tests__/TalkXCampaignRunning.checklist.test.tsx`, `src/components/talkx/__tests__/TalkXResumeChecklist.test.tsx`, `src/components/talkx/tracking/talkxSegmentProgress.ts` … |
 | `talkx_campaigns` | Campanhas TalkX (modelo, variáveis, ritmo de digitação e estado) | ativo | `src/components/talkx/TalkXLiveMonitor.tsx`, `src/components/talkx/__tests__/TalkXA11yNomePapel.test.tsx`, `src/components/talkx/__tests__/TalkXLiveMonitor.kpiRow.test.tsx` … |
 | `talkx_contact_attributes` | Atributos de contato derivados pelo TalkX (RFM e engajamento) | parcial | `scripts/db-audit/talkx-contact-attributes.test.sh` |
-| `talkx_conversions` | Conversões atribuídas aos links das campanhas TalkX | ativo | `src/hooks/integrations/useTalkXCampaignRevenue.ts`, `scripts/db-audit/talkx-conversion-defaults.test.sh`, `scripts/db-audit/talkx-e90-links-contract.test.mjs` … |
-| `talkx_data_jobs` | Jobs de dados do TalkX (carga de atributos RFM e enriquecimento) | ativo | `src/components/talkx/tracking/TalkXDataJobsCard.tsx`, `src/components/talkx/tracking/talkxDataJobs.ts`, `src/hooks/integrations/useTalkXDataJobs.ts` |
+| `talkx_conversions` | Conversões atribuídas aos links das campanhas TalkX | parcial | `scripts/db-audit/talkx-conversion-defaults.test.sh`, `scripts/db-audit/talkx-e90-links-contract.test.mjs`, `scripts/db-audit/talkx-links-conversions.test.sh` … |
+| `talkx_data_jobs` | Jobs de dados do TalkX (carga de atributos RFM e enriquecimento) | roadmap | — |
 | `talkx_delivery_log` | Log de entrega das campanhas TalkX (tentativa, etapa e desfecho) | ativo | `supabase/functions/talkx-send/_test-utils.ts`, `supabase/functions/talkx-send/index.ts`, `supabase/functions/talkx-send/r3-delta-011-excecao-nao-perde-log.test.ts` … |
 | `talkx_help_views` | Visualizações da central de ajuda do TalkX por usuário | ativo | `src/components/talkx/TalkXHelp.tsx`, `src/components/talkx/help/recordTalkXHelpView.ts` |
 | `talkx_link_clicks` | Cliques nos links das campanhas TalkX | ativo | `src/components/talkx/__tests__/TalkXLinksManager.test.tsx`, `src/components/talkx/report/TalkXCampaignReport.tsx`, `src/hooks/integrations/__tests__/useTalkXInsights.defeito-223.test.tsx` … |
@@ -241,7 +236,6 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `talkx_segments` | Segmentos de audiência reutilizáveis do TalkX | ativo | `src/components/talkx/TalkXCampaignRunning.tsx`, `src/components/talkx/__tests__/TalkXCampaignRunning.segmentoPico.test.tsx`, `src/components/talkx/__tests__/TalkXSegments.builder.test.tsx` … |
 | `talkx_settings` | Configurações chave-valor do TalkX | ativo | `src/components/talkx/__tests__/TalkXCampaignRunning.checklist.test.tsx`, `src/components/talkx/__tests__/TalkXResumeChecklist.test.tsx`, `src/hooks/integrations/__tests__/useTalkXResumeChecklist.test.tsx` … |
 | `talkx_storage_purge_queue` | Fila de limpeza de objetos de storage do Talk X. | ativo | `supabase/functions/talkx-storage-purge/index.test.ts`, `supabase/functions/talkx-storage-purge/index.ts`, `scripts/db-audit/talkx-tick-expurgo.test.sh` |
-| `talkx_suppression_reasons` | Catálogo de motivos de supressão do TalkX (código, rótulo, tom e motivos do sistema) | ativo | `src/components/talkx/__tests__/TalkXSuppressionReasons.test.tsx`, `scripts/db-audit/talkx-suppression-reasons.smoke.sh` |
 | `talkx_template_variants` | Variantes de template do TalkX (rótulo, conteúdo e mídia) | ativo | `src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx`, `src/hooks/integrations/__tests__/useTalkXTemplates.test.ts`, `src/hooks/integrations/useTalkXTemplates.ts` … |
 | `talkx_template_versions` | Histórico de versões dos templates do TalkX | ativo | `src/components/talkx/useCampaignEditor.ts`, `src/hooks/integrations/__tests__/useTalkXTemplates.test.ts`, `src/hooks/integrations/useTalkX.ts` … |
 | `talkx_templates` | Templates de mensagem do TalkX (categoria, conteúdo e mídia) | ativo | `src/components/talkx/__tests__/TalkXCampaignRunning.checklist.test.tsx`, `src/components/talkx/__tests__/TalkXResumeChecklist.test.tsx`, `src/components/talkx/__tests__/useCampaignEditor.test.tsx` … |
@@ -263,7 +257,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `voip_profile_credentials` | Credenciais de ramal VoIP por usuário (SIP e autenticação) | roadmap | — |
 | `warroom_alerts` | Alertas do war-room (tipo, origem e leitura) | ativo | `src/components/dashboard/__tests__/WarRoomDashboard.estado-a11y.test.tsx`, `src/hooks/__tests__/useWarRoomAlerts.test.tsx`, `src/hooks/business/useWarRoomAlerts.ts` … |
 | `webauthn_challenges` | Desafios WebAuthn pendentes, com validade | ativo | `supabase/functions/webauthn/index.test.ts`, `supabase/functions/webauthn/index.ts` |
-| `webhook_failures` | Falhas de webhook registradas (endpoint, evento e payload truncado) | ativo | `supabase/functions/_shared/webhook-dead-letter.ts`, `supabase/functions/evolution-webhook/index.ts`, `supabase/functions/webhook-replay/index.ts` |
+| `webhook_failures` | Falhas de webhook registradas (endpoint, evento e payload truncado) | parcial | `.github/workflows/db-migrate.yml`, `scripts/ci/db-migrate-contratos.unit.mjs`, `scripts/db-audit/check-webhook-failures-acl.sql` … |
 | `webhook_rate_limits` | Contador de webhooks por instância e tipo de evento, em janela | ativo | `supabase/functions/metrics/index.test.ts`, `supabase/functions/metrics/index.ts` |
 | `whatsapp_connection_queues` | Vínculo entre conexão de WhatsApp e fila de atendimento | ativo | `src/hooks/__tests__/useConnectionQueues.test.tsx`, `src/hooks/inbox/useConnectionQueues.ts`, `scripts/db-audit/dispatch-scheduled-messages.test.sh` … |
 | `whatsapp_connections` | Conexões de WhatsApp (instância, telefone, estado e QR) | ativo | `src/__tests__/rls-boundary.test.ts`, `src/components/admin/__tests__/CrisisRoom.canais.test.tsx`, `src/components/agents/ConnectionsHeader.tsx` … |
@@ -286,13 +280,9 @@ inventário apura hoje:
 - `link_preview_cache_metrics` e `mfa_sessions` (§8.2, "via de escrita ausente ou acoplamento
   mínimo") também estão como `roadmap`: nenhum arquivo do repositório as cita — o efeito que a
   auditoria descrevia (limpeza por cron, policy esperando o produtor) vive no banco, não aqui.
-- `ai_budget_reservations` é `parcial`: só o ferramental (`scripts/db-audit/`,
-  `scripts/qa/`, `.github/workflows/`) a cita. `talkx_alerts` saiu dessa lista e virou
-  `ativo`: o card "Alertas do motor" lê os alertas abertos no acompanhamento da campanha
-  (`src/hooks/integrations/useTalkXEngineAlerts.ts`, montado em `TalkXLiveMonitor.tsx`).
-  `webhook_failures` passou a `ativo` (E35): o ingest de mensagem recebida grava nela
-  (`_shared/webhook-dead-letter.ts`), o roteador responde 503 para pedir reenvio em falha
-  transitória e a Edge `webhook-replay` reprocessa a fila. `multiplix_audience_members`, `multiplix_audiences`, `talkx_campaign_segments` e
-  `talkx_conversions` saíram dessa lista: viraram `ativo` (consumidoras de produto).
+- `ai_budget_reservations`, `talkx_alerts`, `talkx_conversions` e
+  `webhook_failures` são `parcial`: só o ferramental (`scripts/db-audit/`, `scripts/qa/`,
+  `.github/workflows/`) as cita. `multiplix_audience_members`, `multiplix_audiences` e
+  `talkx_campaign_segments` saíram dessa lista: viraram `ativo` (consumidoras de produto).
 
 As contagens de 28/08 (124 tabelas) são históricas; o catálogo de hoje tem 210.

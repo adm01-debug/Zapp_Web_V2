@@ -48,16 +48,6 @@ describe('useObjectionHandler', () => {
     expect(result.current.type).toBe('concorrente');
   });
 
-  // "barato" solto (sem "sai mais barato") é objeção de preço: sem o gatilho, o
-  // vendedor não recebia roteiro nenhum em "quero algo mais barato".
-  it('detecta objeção de preço com "barato" solto', () => {
-    const { result } = renderHook(() =>
-      useObjectionHandler({ clientText: 'Quero algo mais barato.' }),
-    );
-    expect(result.current.detected).toBe(true);
-    expect(result.current.type).toBe('preco');
-  });
-
   it('detecta "vou pensar" como objeção genérica', () => {
     const { result } = renderHook(() =>
       useObjectionHandler({ clientText: 'Vou pensar e te retorno.' }),
@@ -71,16 +61,5 @@ describe('useObjectionHandler', () => {
       useObjectionHandler({ clientText: 'Vou pensar, mas gostei bastante.' }),
     );
     expect(result.current.isSmokescreen).toBe(true);
-  });
-
-  // Com duas categorias no mesmo texto, vence a que tem MAIS gatilhos, não a
-  // primeira da lista. Aqui "prazo" casa 1 gatilho e aparece antes de
-  // "concorrente", que casa 2 ("cotei" e "outra empresa") e é a objeção real.
-  it('com mais de uma categoria no texto, escolhe a de mais gatilhos', () => {
-    const { result } = renderHook(() =>
-      useObjectionHandler({ clientText: 'Cotei em outra empresa, o prazo deles é melhor.' }),
-    );
-    expect(result.current.detected).toBe(true);
-    expect(result.current.type).toBe('concorrente');
   });
 });

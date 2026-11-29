@@ -241,12 +241,9 @@ test("stripInstanceToken declarado em escopo de módulo, não dentro de create-c
 test("delete-instance: requer admin e limpa a linha em whatsapp_connections após sucesso", () => {
   const deleteAt = apiSrc.indexOf("if (action === 'delete-instance')");
   assert.notEqual(deleteAt, -1);
-  const block = apiSrc.slice(deleteAt, deleteAt + 4500);
+  const block = apiSrc.slice(deleteAt, deleteAt + 1200);
 
-  // A exigência subiu de requireAdmin() (que aceita supervisor) para isCallerAdmin():
-  // excluir conexão apaga a instância no provedor, então o gate precisa ser is_admin
-  // estrito — igual à policy de DELETE de whatsapp_connections.
-  assert.match(block, /await isCallerAdmin\(\)/, "delete-instance precisa checar isCallerAdmin()");
+  assert.match(block, /await requireAdmin\(\)/, "delete-instance precisa checar requireAdmin()");
   assert.match(block, /whatsapp_connections'\)\.delete\(\)\.eq\('instance_id'/, "delete-instance precisa deletar a linha em whatsapp_connections");
   // A limpeza só roda quando não há erro — precisa estar dentro de um guard de !error
   assert.match(block, /if \(!deleteBody\?\.error\)/, "delete-instance: limpeza do banco só pode rodar quando a GO não retornou erro");
@@ -277,23 +274,4 @@ test("proxyToEvolution: erro não expõe corpo bruto da GO via campo 'details'",
     proxySrc, /details:\s*data\b/,
     "proxyToEvolution não pode expor o corpo raw da GO no campo 'details' — pode vazar tokens de integrações (chatwoot, openai, etc.)",
   );
-});
-
-test("rotas da Evolution V2 com chamador no front permanecem explícitas no handler", () => {
-  // Este contrato existia e foi apagado no #2054 junto com as próprias rotas —
-  // que tinham chamador no front e passaram a responder 404 "Unknown action"
-  // (admin) ou 403 (agente). Restaurado para as rotas restauradas: sumir com
-  // uma delas exige decisão explícita (e apagar também o chamador).
-  for (const action of [
-    "set-settings", "get-settings", "get-webhook", "set-presence", "send-template",
-    "mark-unread", "invite-info", "toggle-ephemeral", "find-status-messages",
-    // decisão do dono (12/11): restauradas e com tela
-    "find-chats", "offer-call", "create-template", "find-templates", "delete-template",
-    "get-catalog", "get-collections",
-  ]) {
-    assert.match(
-      apiSrc, new RegExp(`action === '${action}'`),
-      `action ${action} precisa continuar explícita no handler (há chamador no front)`,
-    );
-  }
 });

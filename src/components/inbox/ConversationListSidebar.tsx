@@ -239,16 +239,10 @@ export function ConversationListSidebar({
       // Rejeita pra quem chamou não fechar o diálogo como se tivesse dado certo.
       throw new Error('Ações de conversa indisponíveis');
     }
-    const alvo = (inboxFilters.filteredConversations ?? []).find(
-      (c: { contact: { id: string; assigned_to?: string | null } }) => c.contact.id === transferTarget,
-    );
-    await conversationActions.transferContact(
-      transferTarget, type, targetId, note,
-      alvo ? alvo.contact.assigned_to ?? null : undefined,
-    );
+    await conversationActions.transferContact(transferTarget, type, targetId, note);
     inbox.refetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mesmo motivo acima.
-  }, [transferTarget, conversationActions, inbox.refetch, inboxFilters.filteredConversations]);
+  }, [transferTarget, conversationActions, inbox.refetch]);
 
   // Se a conversa sumir da lista em tempo real (ex: outro agente ja
   // resolveu/moveu) enquanto o dialogo de Resolver/Transferir esta aberto

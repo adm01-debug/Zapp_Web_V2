@@ -1,5 +1,3 @@
-// Primeiro de tudo: Zod sem `new Function` (CSP sem unsafe-eval). Ver src/lib/zodJitless.ts.
-import "./lib/zodJitless";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
@@ -69,41 +67,7 @@ ReactDOM.createRoot(rootElement).render(
 );
 
 // Accessibility auditing in development mode, deferred so it never blocks preview boot.
-//
-// Fica FORA da automacao (`navigator.webdriver`). O E2E roda contra este mesmo
-// dev server, e aqui o custo nao e' o aviso no console: o dev server entrega
-// 4.559.240 bytes de `@axe-core/react` (medido em 16/11/2026) para dentro da
-// pagina, e o `axe.default(..., 1000, ...)` abaixo re-audita a arvore React
-// INTEIRA a cada ciclo de render, para sempre. Somado ao `axe.min.js` que as
-// specs injetam por conta propria (+580 KB), isso derrubava o processo de
-// conteudo do Firefox com `Page crashed` nos testes do painel CRM
-// (`e2e/email-navy-visual.spec.ts:343` e `:418`).
-//
-// Nenhuma cobertura se perde: toda spec que afere acessibilidade injeta o
-// proprio axe (`addScriptTag`) e afirma `violations` — ver
-// `a11y-tarefas-dashboard.spec.ts:16`, `monitoring.spec.ts:28` e
-// `email-navy-visual.spec.ts:154`. Esta auditoria do app so escreve aviso no
-// console; nao afirma nada.
-// `navigator.webdriver` sozinho NAO resolveu o `Page crashed`: depois de o adicionar
-// (#3190, 16/11), o crash parou de sortear vitima e passou a cair SEMPRE em
-// `email-navy-visual.spec.ts:343`, nas duas tentativas, em 8 de 8 tentativas de 4 jobs
-// de CI (134120598224, 134152512413, 135270304713, 135270180565) -- e so no Firefox.
-//
-// MEDIDO: `navigator.webdriver` e `true` no Chromium do Playwright, o que explica
-// `chromium-email-navy` e `webkit-email-navy` nunca caírem.
-// NAO VERIFICADO: o valor dele no Firefox do Playwright. Nao ha binario de Firefox neste
-// ambiente e o download e barrado pelo proxy de egress. O que se sabe do codigo e que o
-// Playwright nao seta esse campo em JS (`grep -rn webdriver node_modules/playwright-core/lib/`
-// devolve um unico comentario) e que o Firefox dele sobe sob Juggler, sem Marionette.
-//
-// Independente do mecanismo, depender de adivinhar o browser e frágil. `VITE_A11Y_AUDIT_CONTINUO`
-// e explicita e vale nos tres engines: o proprio `playwright.config.ts` a define no dev
-// server que o E2E sobe.
-if (
-  import.meta.env.DEV
-  && import.meta.env.VITE_A11Y_AUDIT_CONTINUO !== 'off'
-  && !navigator.webdriver
-) {
+if (import.meta.env.DEV) {
   window.setTimeout(() => {
     import('@axe-core/react').then((axe) => {
       axe.default(React, ReactDOM, 1000, undefined, undefined, (results) => {

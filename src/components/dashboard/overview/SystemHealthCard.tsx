@@ -77,7 +77,6 @@ function SystemHealthContent({ result, onOpenDiagnostics }: { result: SystemHeal
               tone={PILL_TONE[item.status]}
               height={4}
               className="my-1"
-              label={`Saúde: ${item.label}`}
             />
             <p className="text-2xs text-foreground-secondary truncate">{item.summary}</p>
           </div>

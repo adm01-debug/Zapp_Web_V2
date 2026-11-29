@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   CalendarDays, Clock, Gauge, ShieldCheck, Users, MessageSquare, Target, Bookmark, Ban, FileText,
-  Sliders, Smartphone, ShieldAlert, Check, Rocket, Pencil, AlertTriangle, FlaskConical,
+  Sliders, Smartphone, ShieldAlert, Check, Rocket, Pencil, AlertTriangle,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -17,9 +17,7 @@ import { IconTile, WhatsAppBubble, RailCard, MetaRow, InsightCard, OBJECTIVES, S
 import { useTalkXLifecycle, TalkXLifecycleDialog } from './useTalkXLifecycle';
 import type { TalkXPreviewInteractive } from './TalkXMessagePreview';
 import { TalkXNoData } from './kit/states';
-import { TalkXTestSendCard } from './tracking/TalkXTestSendCard';
 import { useTalkXInsights } from '@/hooks/integrations/useTalkXInsights';
-import { useTalkXLaunchChecks, type TalkXLaunchCheck } from '@/hooks/integrations/useTalkXLaunchChecks';
 import { formatScheduleRelative, type WizardStep } from './useCampaignEditor';
 import { useContactCustomFields } from '@/hooks/crm/useContactCustomFields';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
@@ -82,7 +80,7 @@ export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
             </div>
             <div>
               <Label className="text-xs text-foreground-secondary">Fuso horário</Label>
-              <Select value={ed.scheduleTimezone} onValueChange={ed.setScheduleTimezone}><SelectTrigger aria-label="Fuso horário" className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue /></SelectTrigger><SelectContent><SelectItem key="America/Sao_Paulo" value="America/Sao_Paulo">America/Sao Paulo</SelectItem><SelectItem key="America/Manaus" value="America/Manaus">America/Manaus</SelectItem><SelectItem key="America/Belem" value="America/Belem">America/Belem</SelectItem><SelectItem key="America/Fortaleza" value="America/Fortaleza">America/Fortaleza</SelectItem><SelectItem key="America/Recife" value="America/Recife">America/Recife</SelectItem><SelectItem key="America/Cuiaba" value="America/Cuiaba">America/Cuiaba</SelectItem><SelectItem key="America/Porto_Velho" value="America/Porto_Velho">America/Porto Velho</SelectItem><SelectItem key="America/Rio_Branco" value="America/Rio_Branco">America/Rio Branco</SelectItem><SelectItem key="America/New_York" value="America/New_York">America/New York</SelectItem><SelectItem key="America/Chicago" value="America/Chicago">America/Chicago</SelectItem><SelectItem key="America/Los_Angeles" value="America/Los_Angeles">America/Los Angeles</SelectItem><SelectItem key="America/Buenos_Aires" value="America/Buenos_Aires">America/Buenos Aires</SelectItem><SelectItem key="America/Santiago" value="America/Santiago">America/Santiago</SelectItem><SelectItem key="America/Bogota" value="America/Bogota">America/Bogota</SelectItem><SelectItem key="America/Lima" value="America/Lima">America/Lima</SelectItem><SelectItem key="Europe/London" value="Europe/London">Europe/London</SelectItem><SelectItem key="Europe/Lisbon" value="Europe/Lisbon">Europe/Lisbon</SelectItem><SelectItem key="UTC" value="UTC">UTC</SelectItem></SelectContent></Select>
+              <Select value={ed.scheduleTimezone} onValueChange={ed.setScheduleTimezone}><SelectTrigger className="mt-1.5 h-10 bg-input/40 border-border/70"><SelectValue /></SelectTrigger><SelectContent><SelectItem key="America/Sao_Paulo" value="America/Sao_Paulo">America/Sao Paulo</SelectItem><SelectItem key="America/Manaus" value="America/Manaus">America/Manaus</SelectItem><SelectItem key="America/Belem" value="America/Belem">America/Belem</SelectItem><SelectItem key="America/Fortaleza" value="America/Fortaleza">America/Fortaleza</SelectItem><SelectItem key="America/Recife" value="America/Recife">America/Recife</SelectItem><SelectItem key="America/Cuiaba" value="America/Cuiaba">America/Cuiaba</SelectItem><SelectItem key="America/Porto_Velho" value="America/Porto_Velho">America/Porto Velho</SelectItem><SelectItem key="America/Rio_Branco" value="America/Rio_Branco">America/Rio Branco</SelectItem><SelectItem key="America/New_York" value="America/New_York">America/New York</SelectItem><SelectItem key="America/Chicago" value="America/Chicago">America/Chicago</SelectItem><SelectItem key="America/Los_Angeles" value="America/Los_Angeles">America/Los Angeles</SelectItem><SelectItem key="America/Buenos_Aires" value="America/Buenos_Aires">America/Buenos Aires</SelectItem><SelectItem key="America/Santiago" value="America/Santiago">America/Santiago</SelectItem><SelectItem key="America/Bogota" value="America/Bogota">America/Bogota</SelectItem><SelectItem key="America/Lima" value="America/Lima">America/Lima</SelectItem><SelectItem key="Europe/London" value="Europe/London">Europe/London</SelectItem><SelectItem key="Europe/Lisbon" value="Europe/Lisbon">Europe/Lisbon</SelectItem><SelectItem key="UTC" value="UTC">UTC</SelectItem></SelectContent></Select>
             </div>
           </div>
         )}
@@ -134,59 +132,6 @@ export function TalkXWizardDelivery({ ed }: { ed: WizardState }) {
           </div>
         </div>
       </Section>
-
-      {/* X065 — entrada do teste A/B. As colunas e o painel de resultado já
-          existiam; sem este controle `ab_enabled` nascia falso e o teste era
-          inalcançável pelo app. Só aparece com template escolhido: a variante
-          vem do template, não da mensagem livre. */}
-      {ed.templateId && (
-        <Section icon={FlaskConical} color="violet" title="Teste A/B" subtitle="Divide o público entre as variantes do template e compara o resultado.">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            <label className="flex items-start gap-3 rounded-xl border border-border/60 bg-input/20 p-3 cursor-pointer">
-              <Checkbox
-                checked={ed.abEnabled}
-                onCheckedChange={(v) => ed.setAbEnabled(!!v)}
-                className="mt-0.5"
-                aria-label="Ativar teste A/B nesta campanha"
-              />
-              <div>
-                <p className="text-[13px] font-medium text-foreground">Ativar teste A/B</p>
-                <p className="text-2xs text-foreground-secondary">Cada contato recebe sempre a mesma variante; o resultado por variante aparece na aba Resultados durante o envio.</p>
-              </div>
-            </label>
-            {ed.abEnabled && (
-              <div className="rounded-xl border border-border/60 bg-input/20 p-3 space-y-2.5">
-                <div className="space-y-1">
-                  <label htmlFor="ab-metric" className="text-2xs font-semibold text-foreground-secondary">Métrica que decide a vencedora</label>
-                  <select
-                    id="ab-metric"
-                    value={ed.abMetric}
-                    onChange={(e) => ed.setAbMetric(e.target.value as typeof ed.abMetric)}
-                    className="w-full rounded-lg border border-border/60 bg-background px-2 py-1.5 text-[13px] text-foreground"
-                  >
-                    <option value="reply_rate">Taxa de resposta</option>
-                    <option value="click_rate">Taxa de clique</option>
-                    <option value="delivery_rate">Taxa de entrega</option>
-                  </select>
-                </div>
-                <div className="space-y-1">
-                  <label htmlFor="ab-min-sample" className="text-2xs font-semibold text-foreground-secondary">Amostra mínima por variante</label>
-                  <Input
-                    id="ab-min-sample"
-                    type="number"
-                    min={1}
-                    max={1000000}
-                    value={ed.abMinSample}
-                    onChange={(e) => ed.setAbMinSample(Number(e.target.value))}
-                    className="h-8 text-[13px]"
-                  />
-                  <p className="text-2xs text-foreground-secondary">A comparação só aparece quando CADA variante atingir este número.</p>
-                </div>
-              </div>
-            )}
-          </div>
-        </Section>
-      )}
 
       <Section icon={ShieldCheck} color="amber" title="Confirmação e supressão" subtitle="Evita o envio para contatos que não devem receber.">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -346,16 +291,7 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
   const waOk = !!connection;
   const audienceOk = ed.eligibleCount > 0 || !!campaign;
   const allGood = waOk && audienceOk && (ed.messageTemplate.trim().length > 0 || (ed.hasMedia && ed.mediaUrl.trim().length > 0));
-  // X120 — a mesma conferência feita no navegador acima também roda no SERVIDOR
-  // (`talkx_campaign_launch_checks`, sobre o rascunho gravado). O que o servidor
-  // marca como `block` desabilita o botão, mesmo que a tela diga que está tudo ok;
-  // `warn` só aparece listado.
-  const { checks: serverChecks, blockers: serverBlockers } = useTalkXLaunchChecks(campaign?.id ?? null);
-  const serverWarnings = React.useMemo(
-    () => (serverChecks ?? []).filter((c) => c.severity === 'warn'),
-    [serverChecks],
-  );
-  const launchAllowed = allGood && ed.canProceed[4] && !ed.saving && serverBlockers.length === 0;
+  const launchAllowed = allGood && ed.canProceed[4] && !ed.saving;
   // T09 — CTA do template na prévia: só o que o template carrega (nunca inventado).
   const templateInteractive = templatePreviewInteractive(ed.selectedTemplate);
   // T09 — 2 recomendações REAIS do motor (horário ideal + template campeão).
@@ -402,18 +338,6 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
 
       <Section icon={Smartphone} color="green" title="Prévia no WhatsApp" subtitle="Veja como sua mensagem será exibida para o contato.">
         <WhatsAppBubble text={personalizePreview(ed.messageTemplate, sample, sampleCustomValues)} mediaUrl={ed.hasMedia ? ed.mediaUrl : null} mediaType={ed.hasMedia ? ed.mediaType : null} senderName={connection?.name ?? 'ZAPP'} interactive={templateInteractive} />
-        {/* E47 — o envio de teste da campanha só existia na edge (`talkx-send`,
-            action `test`): o operador lançava sem ver a mensagem real chegar no
-            WhatsApp. O card usa a conexão e a mídia escolhidas nesta campanha. */}
-        <div className="mt-4">
-          <TalkXTestSendCard
-            connectionId={ed.connectionId ?? null}
-            message={ed.messageTemplate}
-            mediaUrl={ed.hasMedia ? ed.mediaUrl : null}
-            mediaType={ed.hasMedia ? ed.mediaType : null}
-            sendTest={ed.sendTest}
-          />
-        </div>
       </Section>
 
       <div className="space-y-4 min-w-0">
@@ -451,27 +375,11 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
           ))}
         </RailCard>
 
-        {(serverBlockers.length > 0 || serverWarnings.length > 0) && (
-          <RailCard icon={ShieldAlert} color={serverBlockers.length > 0 ? 'red' : 'amber'} title="Conferência do servidor" subtitle="Checagens feitas sobre o rascunho gravado.">
-            <div className="space-y-2">
-              {[...serverBlockers, ...serverWarnings].map((check: TalkXLaunchCheck) => (
-                <div key={check.code} className="flex items-start gap-2.5">
-                  <span className={cn('mt-1 w-2 h-2 rounded-full shrink-0', check.severity === 'block' ? 'bg-dash-red' : 'bg-dash-amber')} />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-foreground">{check.severity === 'block' ? 'Bloqueio' : 'Aviso'}</p>
-                    <p className="text-xs text-foreground-secondary leading-snug">{check.message || check.code}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </RailCard>
-        )}
-
-        <div className={cn('rounded-2xl border p-4 flex items-start gap-3', allGood && serverBlockers.length === 0 ? 'border-dash-green/40 bg-dash-green/10' : 'border-dash-amber/40 bg-dash-amber/10')}>
-          <div className={cn('w-9 h-9 rounded-full flex items-center justify-center shrink-0', allGood && serverBlockers.length === 0 ? 'bg-dash-green text-white' : 'bg-dash-amber text-black')}>{allGood && serverBlockers.length === 0 ? <Check className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}</div>
+        <div className={cn('rounded-2xl border p-4 flex items-start gap-3', allGood ? 'border-dash-green/40 bg-dash-green/10' : 'border-dash-amber/40 bg-dash-amber/10')}>
+          <div className={cn('w-9 h-9 rounded-full flex items-center justify-center shrink-0', allGood ? 'bg-dash-green text-white' : 'bg-dash-amber text-black')}>{allGood ? <Check className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}</div>
           <div>
-            <p className="text-sm font-bold text-foreground">{allGood && serverBlockers.length === 0 ? 'Tudo pronto para lançar!' : 'Pendências antes de lançar'}</p>
-            <p className="text-xs text-foreground-secondary">{serverBlockers.length > 0 ? serverBlockers[0].message || 'O servidor encontrou um bloqueio para o lançamento.' : allGood ? 'Sua campanha está configurada e em conformidade com as políticas do WhatsApp.' : !waOk ? 'Selecione uma conexão WhatsApp ativa.' : !audienceOk ? 'Nenhum contato elegível no público.' : 'Escreva a mensagem da campanha.'}</p>
+            <p className="text-sm font-bold text-foreground">{allGood ? 'Tudo pronto para lançar!' : 'Pendências antes de lançar'}</p>
+            <p className="text-xs text-foreground-secondary">{allGood ? 'Sua campanha está configurada e em conformidade com as políticas do WhatsApp.' : !waOk ? 'Selecione uma conexão WhatsApp ativa.' : !audienceOk ? 'Nenhum contato elegível no público.' : 'Escreva a mensagem da campanha.'}</p>
           </div>
         </div>
 

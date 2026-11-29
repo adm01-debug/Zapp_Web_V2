@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
-import { withoutTestFixtureConnections } from '@/lib/whatsapp/sendConnection';
 
 export interface WhatsAppStatusMessage {
   id: string;
@@ -124,31 +123,6 @@ const extractStatusRecords = (data: unknown): WhatsAppStatusMessage[] => {
 /**
  * Hook to fetch WhatsApp status (stories) and presence for a contact
  */
-/**
- * Status/Stories é recurso OPCIONAL do painel do contato. Instâncias em que a
- * leitura não está disponível para esta sessão — a Edge recusou (403: leitura
- * instance-wide é só de admin/supervisor), não tem a rota (404: Edge antiga) ou
- * o provedor não suporta histórico (`notSupported`, Evolution GO) — ficam
- * lembradas aqui até recarregar a página: abrir outro contato não refaz a
- * chamada (antes, cada abertura do ContactDetails gerava um 404 no console).
- * Falha passageira (rede, 5xx, instância desconectada) NÃO entra: só vira lista
- * vazia e a próxima abertura tenta de novo.
- */
-const statusIndisponivelPorInstancia = new Set<string>();
-
-/** Só para testes: zera a memória de instâncias sem Status. */
-export function __resetStatusIndisponivelParaTestes(): void {
-  statusIndisponivelPorInstancia.clear();
-}
-
-const STATUS_HTTP_PERMANENTES = new Set([401, 403, 404, 405, 501]);
-
-function statusIndisponivelDefinitivo(result: { data?: unknown; error?: unknown }): boolean {
-  if ((result.data as { notSupported?: boolean } | null)?.notSupported === true) return true;
-  const ctx = (result.error as { context?: { status?: number } } | null | undefined)?.context;
-  return typeof ctx?.status === 'number' && STATUS_HTTP_PERMANENTES.has(ctx.status);
-}
-
 export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData {
   const [statusMessages, setStatusMessages] = useState<WhatsAppStatusMessage[]>([]);
   const [presence, setPresence] = useState<WhatsAppPresenceInfo>({ isOnline: false, lastSeen: null, loading: true });
@@ -188,16 +162,14 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
     let connectionId = contact?.whatsapp_connection_id;
 
     if (!connectionId) {
-      // P0-1: contato sem conexão própria cai numa conexão viva — nunca na de
-      // teste do E2E. Lista curta (poucas conexões) filtrada aqui.
-      const { data: connections } = await supabase
+      const { data: connection } = await supabase
         .from('whatsapp_connections')
-        .select('id, instance_id, name')
+        .select('id')
         .eq('status', 'connected')
-        .order('updated_at', { ascending: false })
-        .limit(10);
+        .limit(1)
+        .maybeSingle();
 
-      connectionId = withoutTestFixtureConnections(connections)[0]?.id;
+      connectionId = connection?.id;
     }
 
     if (!connectionId) {
@@ -239,29 +211,20 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
         return;
       }
 
-      // Só a leitura dos status. Antes ia junto um `send-chat-presence`
-      // 'paused' para o CONTATO a cada abertura da aba — o cliente recebia um
-      // sinal de presença sem o atendente estar digitando. Presença só sai do
-      // compositor, quando o atendente digita de fato.
-      const consultarStatus = !statusIndisponivelPorInstancia.has(resolvedInstance);
       const [statusResult] = await Promise.allSettled([
-        consultarStatus
-          ? supabase.functions.invoke('evolution-api/find-status-messages', {
-              method: 'POST',
-              body: { instanceName: resolvedInstance, page: 1, offset: 200 },
-            })
-          : Promise.resolve({ data: [], error: null }),
+        supabase.functions.invoke('evolution-api/find-status-messages', {
+          method: 'POST',
+          body: { instanceName: resolvedInstance, page: 1, offset: 200 },
+        }),
+        supabase.functions.invoke('evolution-api/send-chat-presence', {
+          method: 'POST',
+          body: { instanceName: resolvedInstance, number: phone, presence: 'paused', delay: 0 },
+        }),
       ]);
 
       if (!mountedRef.current) return;
 
-      if (statusResult.status === 'fulfilled' && statusResult.value.error) {
-        // Recurso opcional: falha vira lista vazia, sem erro na tela nem no console.
-        if (statusIndisponivelDefinitivo(statusResult.value)) statusIndisponivelPorInstancia.add(resolvedInstance);
-        log.debug('Status do WhatsApp indisponível para a instância', resolvedInstance);
-        setStatusMessages([]);
-      } else if (statusResult.status === 'fulfilled') {
-        if (statusIndisponivelDefinitivo(statusResult.value)) statusIndisponivelPorInstancia.add(resolvedInstance);
+      if (statusResult.status === 'fulfilled') {
         const allStatuses = extractStatusRecords(statusResult.value.data);
         const phoneNeedles = buildPhoneNeedles(phone);
         const normalizedContactName = contactName?.trim().toLowerCase() ?? null;

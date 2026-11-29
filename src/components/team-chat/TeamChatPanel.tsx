@@ -11,7 +11,6 @@ import { AddMembersDialog } from './AddMembersDialog';
 import { TeamChatHeader } from './TeamChatHeader';
 import { TeamChatInputArea } from './TeamChatInputArea';
 import { TeamMessageItem } from './TeamMessageItem';
-import { TeamPerformancePanel } from './TeamPerformancePanel';
 import { useTeamChatPanel } from './useTeamChatPanel';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
@@ -80,7 +79,8 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
       <div className="flex flex-col h-full w-full relative">
         <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
           showSearch={false} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
-          onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed} />
+          onToggleSearch={() => {}} onAddMembers={() => {}} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
+          onToggleMute={() => {}} />
         <div className="flex-1 flex flex-col items-center justify-center gap-4 p-8 bg-muted/5">
           <div className="rounded-full bg-muted p-4">
             <Lock className="w-8 h-8 text-muted-foreground" aria-hidden />
@@ -99,10 +99,9 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
   return (
     <div className="flex flex-col h-full w-full relative">
       <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
-        showSearch={s.showSearch} showPerformance={s.showStats} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
+        showSearch={s.showSearch} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
         canTransferDepartment={s.canTransferDepartment}
         onToggleSearch={() => { s.setShowSearch(!s.showSearch); if (s.showSearch) s.setSearchQuery(''); }}
-        onTogglePerformance={() => s.setShowStats(!s.showStats)}
         onAddMembers={() => s.setShowAddMembers(true)} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
         onToggleMute={() => s.muteMutation.mutate({ conversationId: conversation.id, muted: !s.isMuted })} />
 
@@ -121,8 +120,6 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           </motion.div>
         )}
       </AnimatePresence>
-
-      {s.showStats && <TeamPerformancePanel conversationId={conversation.id} />}
 
       <div ref={s.scrollRef} className="flex-1 overflow-auto p-4 space-y-1 bg-muted/5" onScroll={handleScroll} role="log" aria-label="Mensagens da conversa" aria-live="polite">
         {s.isLoading ? (

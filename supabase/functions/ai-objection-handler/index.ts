@@ -3,7 +3,6 @@ import { parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { generateWithRouting, type GenerateParams, type GenerateResult } from "../_shared/ai-generate.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { parseJsonObject } from "../_shared/ai-json.ts";
 import { ObjectionHandlerEnvelope, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { AiObjectionHandlerSchema } from "../_shared/schemas.ts";
 import { Logger } from "../_shared/validation.ts";
@@ -73,9 +72,7 @@ Analise o texto do cliente e responda APENAS em JSON:
 
 isSmokescreen = true quando há sinal de compra junto à objeção (ex: "gostei mas tá caro").
 confidence = 0 quando não há objeção.
-${context ? `Contexto adicional: ${context}` : ''}
-
-Quando o contexto trouxer "Objeções conhecidas e tratamento que já funcionou", prefira esse tratamento ao genérico — é o que já deu certo com este perfil de usuário.`;
+${context ? `Contexto adicional: ${context}` : ''}`;
 
     const conversationHistory = Array.isArray(messages)
       ? messages.slice(-10).map((m) => ({
@@ -110,7 +107,13 @@ Quando o contexto trouxer "Objeções conhecidas e tratamento que já funcionou"
     const content = (data as { choices?: Array<{ message?: { content?: unknown } }> })
       .choices?.[0]?.message?.content;
 
-    const rawOutput = parseJsonObject(content as string);
+    let rawOutput: unknown = null;
+    try {
+      const jsonMatch = (content as string).match(/\{[\s\S]*\}/);
+      if (jsonMatch) rawOutput = JSON.parse(jsonMatch[0]);
+    } catch {
+      rawOutput = null;
+    }
 
     const validated = parseModelOutput(ObjectionHandlerEnvelope, rawOutput);
     if (!validated.ok) {

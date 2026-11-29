@@ -235,14 +235,6 @@ jobs:
           POSTGREST_TEST_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh node --test scripts/db-audit/talkx-engine-window-contract.test.mjs
 
-      # X076/IA-161: a edge `talkx-ai` ja grava em `talkx_ai_requests` e le os
-      # dois tetos em `talkx_settings`; sem esta migration ela recusa toda chamada
-      # com `ai_disabled`. Mesmo isolamento do contrato acima.
-      - name: Provar trilha de IA do Talk X em PostgreSQL descartavel
-        env:
-          TALKX_AI_TRAIL_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh node --test scripts/db-audit/talkx-ai-requests-trail.test.mjs
-
       # E47: instala o docker-shim no PATH antes do primeiro step que usa docker.
       # A partir daqui, `docker` aponta para o shim que roteia run/exec/rm para
       # o serviço postgres compartilhado. SKIP_DOCKER_SHIM=1 no step do PostgREST
@@ -286,14 +278,6 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/catalog-manifest.test.sh
 
-      # Tres containers no mesmo run (estado anterior, migration aplicada e copia
-      # mutada): o shim mapeia um container a um unico banco, entao docker real.
-      - name: Provar bloqueio de login por cidade no PostgreSQL descartavel
-        env:
-          CITY_POLICY_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-          SKIP_DOCKER_SHIM: "1"
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/city-whitelist-network-policy.test.sh
-
       - name: Provar politica confiavel do rate limit do catalogo
         env:
           CATALOG_RATE_LIMIT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
@@ -324,17 +308,6 @@ jobs:
       - name: Simular contrato de acesso da auto-reconexao de conexoes
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/auto-reconnect-logs.test.sh
 
-      # Exclusao de conexao: a policy de DELETE exigia so is_admin_or_supervisor,
-      # entao o SUPERVISOR apagava a conexao pela tabela e a Edge (service_role,
-      # que ignora RLS) apagava a instancia no provedor em nome dele. O harness
-      # aplica a migration sobre PostgreSQL descartavel e prova, por papel, que
-      # so o admin apaga e que INSERT/UPDATE do supervisor seguem valendo.
-      - name: Simular autorizacao admin-only da exclusao de conexao
-        env:
-          CONN_DELETE_ADMIN_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-          SKIP_DOCKER_SHIM: "1"
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/connections-delete-admin-only.test.sh
-
       # Harness descartavel na mesma major do banco oficial. Exercita o SQL real e
       # prova que cada regressao de ACL/contrato encerra com codigo nao zero.
       - name: Simular regressões do contrato mcp_exec
@@ -347,15 +320,6 @@ jobs:
           WEBHOOK_ACL_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/check-webhook-failures-acl.test.sh
 
-      # E35: a dead-letter só serve se o evento puder ser REPROCESSADO. O harness
-      # aplica as migrations reais e prova que external_id/replay_payload existem,
-      # que o índice parcial da fila ignora o já resolvido e que o ACL continua
-      # fechado (service_role grava/lê o replay; anon e authenticated negados).
-      - name: Simular regressão da dead-letter reprocessável de webhooks (E35)
-        env:
-          WEBHOOK_REPLAY_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/check-webhook-failures-replay.test.sh
-
       # SEC-RLS_CONTATOS_MENSAGENS-05 (P2 defesa em profundidade): 17 tabelas de
       # contatos/mensagens concediam a `anon` os 8 privilegios de tabela (inclusive
       # TRUNCATE, que ignora RLS). O harness reproduz a ACL legada, aplica a migration
@@ -367,19 +331,6 @@ jobs:
           ANON_PRIVS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/anon-privileges-contact-messages.test.sh
-
-      # N-127/N-127b (resgate): template do Talk X em campanha nao pode ser apagado —
-      # o DELETE direto na tabela era aceito pela policy de dono/staff e a FK
-      # ON DELETE SET NULL orfava a campanha. O harness prova o delta em PostgreSQL 17
-      # descartavel (duplicar copia conteudo e variantes, arquivar preserva updated_at,
-      # trigger BEFORE DELETE recusa 'talkx_template_in_use', delete RPC atomico contra
-      # campanha concorrente). SKIP_DOCKER_SHIM=1 porque cria os papeis
-      # anon/authenticated/service_role (globais no cluster) e inicia container proprio.
-      - name: Provar trava de exclusao de template do Talk X (N-127/N-127b)
-        env:
-          TALKX_N127_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-          SKIP_DOCKER_SHIM: "1"
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-template-duplicate-archive-delete.test.sh
 
       # M-DB-02: nenhuma SECURITY DEFINER de public com EXECUTE para PUBLIC/anon
       # (a T26 abriu uma assim por create or replace com parametro novo).
@@ -397,26 +348,6 @@ jobs:
         env:
           SECD_CALLER_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/secd-caller-check.test.sh
-
-      # As 3 tabelas de supervisor do Copiloto (Fase 13): o endurecimento de
-      # 20261107133000 escopou tudo pelo AUTOR da linha e derrubou o lado do
-      # supervisor — pedido de ajuda que ninguem le, nota de conversa que
-      # qualquer vendedor grava (e trava, por ser PK) e momento de aprendizado
-      # que qualquer um marca. A prova aplica o estado de autoria, mostra as 3
-      # falhas, aplica a correcao e confere papel por papel.
-      - name: Simular RLS de supervisor do Copiloto (Fase 13)
-        env:
-          COPILOT_RLS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/copilot-rls-supervisor.test.sh
-
-      # Fechar um tick do Copiloto em duas chamadas (UPDATE da sessao, depois
-      # INSERT dos insights) deixa o cursor adiantado quando o INSERT falha: a
-      # analise paga ao provedor e perdida em silencio. A prova reproduz a perda
-      # em duas chamadas e mostra que pela funcao nada e gravado.
-      - name: Simular tick do Copiloto atomico (commit_copilot_tick)
-        env:
-          COMMIT_TICK_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/commit-copilot-tick.test.sh
 
       # Guarda geral dos invariantes do banco vivo (nao vacua, nao frouxa): RLS em toda
       # tabela de public, security_invoker em toda view, matview exposta a anon/authenticated,
@@ -437,28 +368,6 @@ jobs:
         env:
           CRM_OUTBOX_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/crm-sync-outbox-behavior.test.sh
-
-      # Resgate de claude/chore-secdef-guard-ci-test-261107-1600 (nunca mergeada). A correcao do
-      # guard esta na main (20261107153000_fix_gamification_streak_resolutions_guard.sql:15-18 e
-      # :48-51), mas nada no CI exercitava o CORPO do guard — scripts/db-tests/01-security-grants.sql:12
-      # so confere a lista de grants. Sem esta prova, o padrao quebrado
-      # `auth.role() = 'authenticated' AND NOT` volta em silencio na proxima migration e a
-      # gamificacao do agente trava de novo.
-      - name: Provar guard canônico de gamificação (update_agent_streak / increment_agent_resolutions)
-        env:
-          SECDEF_GUARD_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/secdef-guard-check.test.sh
-
-      # Resgate de claude/feat-talkx-x070-suppression-reasons-261101-2230 (nunca mergeada). A X070
-      # existe na main (20261108100000_talkx_suppression_reasons.sql), mas o
-      # scripts/db-audit/talkx-suppression-reasons.smoke.sh:2-4 se declara conferencia pos-deploy
-      # ("nao e teste de CI") e checa catalogo, nao comportamento por papel. Nada provava que um
-      # atendente comum nao inventa motivo de supressao, nem que a FK recusa codigo inexistente
-      # (23503).
-      - name: Provar contrato por papel dos motivos de supressão do Talk X (X070)
-        env:
-          TALKX_SUPPR_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-suppression-reasons.test.sh
 
       # E47: SKIP_DOCKER_SHIM=1 — o contrato runtime inclui proof.database === 'postgres'.
       # Com o shim o banco criado é shim_zapp_v2_inbox_authz_test_<PID> e
@@ -527,16 +436,6 @@ jobs:
         env:
           AI_USAGE_COST_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ai-usage-cost-window-open.test.sh
-
-      # IA-055 §2: o custo cobrava `unit_price * total_tokens` — um preço único
-      # para entrada e saída quando o fornecedor cobra a saída de 4x a 14x mais
-      # caro. O erro aparecia como número medido (deepseek-flash: −89% ou +53%
-      # conforme o preço escolhido). Aqui o SQL roda de verdade: preço por ponta,
-      # fallback declarado para o preço único e modelo sem tarifa nunca zerado.
-      - name: Simular preço de entrada e saída no custo de IA (IA-055 §2)
-        env:
-          AI_USAGE_PRICE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/ai-usage-price-input-output.test.sh
 
       # DASH-ACCEPTANCE-001: as suítes supabase/tests/*.sql rodam como
       # service_role (BYPASSRLS) — nunca provam enforcement. Aqui as RPCs do
@@ -750,43 +649,6 @@ jobs:
         env:
           TALKX_BLACKLIST_AUDIT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-blacklist-audit-trigger.test.sh
-      # 20261112160000: a 20261011003007 esta no ledger mas os objetos nao estao no banco.
-      # A prova reproduz essa deriva (migrations reais sem a 20261011003007, default ACL do
-      # Supabase), aplica a reconciliacao 2x e prova gatilho de auditoria ligado ao corpo da
-      # X070 na ordem certa, DELETE barrado para todo papel, ACLs higienizadas, pre-condicao
-      # fechada e rollback. SKIP_DOCKER_SHIM=1: usa um segundo banco (espelho) no container.
-      - name: Simular reconciliacao da blacklist Talk X com a 20261011003007
-        env:
-          TALKX_BLACKLIST_RECONCILIA_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-          SKIP_DOCKER_SHIM: "1"
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash supabase/tests/db-audit/talkx-blacklist-reconcilia.test.sh
-      # 20261113172000: recria public.app_role sem 'special_agent' (papel extinto em 2026-11-03).
-      # A prova monta o estado de producao (migrations reais + harness das 21 policies, view e
-      # funcoes dependentes), prova guardas fechadas, aplica 2x, compara policies/view/ACL
-      # antes x depois, roda papeis reais, sessao aberta antes da troca e rollback.
-      # SKIP_DOCKER_SHIM=1: usa um segundo banco (espelho) e uma sessao psql longa no container.
-      - name: Simular remocao do rotulo special_agent do enum app_role
-        env:
-          REMOVE_ENUM_SPECIAL_AGENT_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-          SKIP_DOCKER_SHIM: "1"
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash supabase/tests/db-audit/remove-enum-special-agent.test.sh
-      # 20261113130000..130300 e 171300..171600 (auditoria Conversas): envio sem conexao de
-      # teste, transferencia unica/CAS, FSM so por RPC (inclui restore e transferencia
-      # concorrente segurando a trava), closed_by do autor, varredura e agendadas. Migrations
-      # reais aplicadas 2x sobre harness minimo, papeis reais via SET ROLE + jwt claims.
-      - name: Simular auditoria Conversas P0/P1 (FSM so por RPC, envio, transferencia, varredura)
-        env:
-          CONVERSAS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash supabase/tests/db-audit/conversas-p0-p1-20261113.test.sh
-      # 20261114130000 (Multiplix, regras.md §8): 'start' de rascunho/pausado SEM fila exige o
-      # confirm; confirm cobre rascunho do composer (bloco do template, conexao) e legado
-      # pausado; gatilho de versao do F05 sem 42703. Cadeia real f51c/f59/mx01 + harness,
-      # aplicada 2x, rollback do cabecalho e reaplicacao. SKIP_DOCKER_SHIM=1: cria papeis.
-      - name: Simular Multiplix start exige confirmacao (retomar so com fila)
-        env:
-          MULTIPLIX_START_CONFIRM_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-          SKIP_DOCKER_SHIM: "1"
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash supabase/tests/db-audit/multiplix-start-exige-confirmacao.test.sh
       - name: Simular publicação Realtime da blacklist Talk X com escopo de colunas
         env:
           TALKX_BLACKLIST_REALTIME_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
@@ -1059,10 +921,6 @@ jobs:
         env:
           TALKX_AB_WEIGHTS_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-ab-weights.test.sh
-      - name: Provar o teste A/B de campanha do Talk X (X065)
-        env:
-          TALKX_AB_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
-        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-ab.test.sh
       - name: Saude de segmento (N-116)
         env:
           TALKX_SEGMENT_HEALTH_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
@@ -1697,24 +1555,6 @@ jobs:
       # Estes contratos mantêm containers próprios ou exercitam o shim/harness.
       # SKIP_DOCKER_SHIM garante PostgreSQL real e isolado por teste, sem tocar
       # no serviço compartilhado do job. A imagem usada pelo tag é fixada por digest.
-      - name: Provar EXECUTE de merge_brinde_state (Postgres compartilhado do job)
-        # O teste cria banco proprio e precisa ser SUPERUSUARIO (cria as roles do
-        # projeto e mexe em default ACL). Ele le POSTGRES_SERVICE_* e fala com o
-        # service container deste job por TCP; sem essas variaveis (dev local) cai
-        # no socket Unix com peer auth.
-        #
-        # Por que NAO o cluster nativo do runner: ele ja vem na porta 5432, a mesma
-        # que o service container publica no host, e o `postgresql.service` do Ubuntu
-        # retorna 0 mesmo quando a instancia nao sobe -- o socket
-        # /var/run/postgresql/.s.PGSQL.5432 nunca aparece. Duas tentativas por esse
-        # caminho falharam (runs 43633207624 e o da PR #3120).
-        #
-        # Por que NAO o docker-shim: ele roteia `docker run` para este mesmo servico,
-        # e o teste nao usa docker -- fala psql direto.
-        env:
-          SKIP_DOCKER_SHIM: "1"
-        run: bash scripts/db-audit/merge-brinde-state-execute-grant.test.sh
-
       - name: Provar contratos shell restantes em serviços descartáveis
         env:
           SKIP_DOCKER_SHIM: "1"
@@ -1726,13 +1566,11 @@ jobs:
             scripts/db-audit/conversation-closures-reopen-same-day.test.sh
             scripts/db-audit/crisis-room-snapshot.test.sh
             scripts/db-audit/cron-remocao-vacuum-messages.test.sh
-            scripts/db-audit/department-invites-select-admin-only.test.sh
             scripts/db-audit/docker-shim.test.sh
             scripts/db-audit/e44-whatsapp-connections-anon-grants.test.sh
             scripts/db-audit/ia131-audio-stt-cadeia.test.sh
             scripts/db-audit/ia131-audio-stt-openrouter.test.sh
             scripts/db-audit/login_gate_rpc.test.sh
-            scripts/db-audit/merge-contacts-phone-secundario.test.sh
             scripts/db-audit/message-attempts-log.test.sh
             scripts/db-audit/message-reactions-author-model.test.sh
             scripts/db-audit/message-reactions-autoria.test.sh

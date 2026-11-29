@@ -82,14 +82,13 @@ describe('TalkXView — SectionErrorBoundary isola o bloco que falha (Parte 7)',
     expect(screen.getByRole('tab', { name: /Visão geral/ })).toBeInTheDocument();
   });
 
-  it('Monitor ao vivo lançando mostra o aviso no lugar do bloco e mantém a navegação do módulo', async () => {
+  it('Monitor ao vivo lançando mostra o aviso no lugar do bloco e mantém o botão de voltar', async () => {
     window.history.replaceState(null, '', '/?view=talkx&campaign=cmp_done&screen=monitor');
     render(<TalkXView />);
 
     expect(await screen.findByText(/Erro em "Monitor ao vivo"/)).toBeInTheDocument();
-    // X145: o Monitor virou aba — a tela não caiu e a volta para a lista continua
-    // a um clique (aba "Visão geral"); o cabeçalho com "Nova campanha" segue de pé.
-    expect(screen.getByRole('tab', { name: /Visão geral/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Nova campanha/ })).toBeInTheDocument();
+    // A tela do monitor não foi derrubada (não caiu na lista nem ficou vazia).
+    expect(screen.getByRole('button', { name: /Voltar/ })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Nova campanha/ })).not.toBeInTheDocument());
   });
 });
