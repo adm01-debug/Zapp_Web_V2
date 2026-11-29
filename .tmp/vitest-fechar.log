@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/testes-barra-ferramentas-tarefas-26101208397609
+
+stderr | src/components/tasks/__tests__/TasksFilterBar.test.tsx > Etapa 046 — busca por texto (digitação, debounce e limpar) > a digitação anda na hora e o recorte só chega depois do debounce, sem `q` na URL
+In HTML, <li> cannot be a descendant of <li>.
+This will cause a hydration error.
+
+  ...
+    <QueryClientProvider client={{}}>
+      <TasksModule>
+        <div data-testid="tasks-module" className="flex flex-...">
+          <div>
+          <PageHeader variant="plain" title="Tarefas" subtitle="0 abertas ..." breadcrumbs={[...]}>
+            <header className="flex flex-...">
+              <div className="flex items...">
+                <Breadcrumb>
+                  <nav ref={null} aria-label="breadcrumb">
+                    <BreadcrumbList>
+                      <ol ref={null} className="flex flex-...">
+                        <BreadcrumbItem>
+                        <BreadcrumbItem>
+>                         <li ref={null} className="inline-flex items-center gap-1.5">
+                            <BreadcrumbSeparator>
+>                             <li role="presentation" aria-hidden="true" className={"[&>svg]:size-3.5"}>
+                            ...
+              ...
+          ...
+
+<li> cannot contain a nested <li>.
+See this log for the ancestor stack trace.
+
+·····-···
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 1 todo (9)
+   Start at  08:49:20
+   Duration  9.58s (transform 1.73s, setup 381ms, import 3.00s, tests 4.90s, environment 1.03s)
+
