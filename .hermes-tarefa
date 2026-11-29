@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=quickadd-mais-opcoes-etapa-171
+ID=2610161143c3de
+BRANCH=v2/quickadd-mais-opcoes-etapa-171-2610161143c3de
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/quickadd-mais-opcoes-etapa-171-2610161143c3de
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T11:43:51-03:00
+KANBAN=t_12ddcaaf
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/quickadd-mais-opcoes-etapa-171-2610161143c3de/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610161143c3de
