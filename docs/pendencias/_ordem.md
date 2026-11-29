@@ -43,7 +43,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 37. [IA-184](<testes-de-injea-a-o-de-prompt-ia184.md>) — Testes de injeção de prompt · **P1** · ✅ IMPLEMENTADO (29/11/2026)
 38. [B4](<allowlist-de-vozes-modelos-tts-b4.md>) — Allowlist de vozes/modelos TTS · **P1** · NAO_INICIADO
 39. [DASH-006](<diciona-rio-de-indicadores-dash006.md>) — Dicionário de indicadores · **P1** · NAO_INICIADO
-40. [DASH-022](<autoria-e-fila-do-momento-do-fato-dash022.md>) — Autoria e fila do momento do fato · **P1** · NAO_INICIADO
+40. [DASH-022](<autoria-e-fila-do-momento-do-fato-dash022.md>) — Autoria e fila do momento do fato · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
 41. [DASH-024](<estoque-a-fluxo-dash024.md>) — Estoque × fluxo · **P1** · NAO_INICIADO
 42. [DASH-032](<metas-agregadas-no-servidor-dash032.md>) — Metas agregadas no servidor · **P1** · NAO_INICIADO
 43. [DASH-034](<nps-sem-teto-de-500-dash034.md>) — NPS sem teto de 500 · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
