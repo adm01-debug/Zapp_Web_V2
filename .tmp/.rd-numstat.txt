@@ -1,0 +1,5 @@
+305	0	src/components/tasks/__tests__/NewTaskDialog.acordeao-rodape.test.tsx
+170	0	src/components/tasks/__tests__/NewTaskDialog.responsivo.test.tsx
+90	6	src/components/tasks/shared/NewTaskDialog.tsx
+51	0	src/components/tasks/shared/new-task/NewTaskFooter.tsx
+81	0	src/components/tasks/shared/new-task/TaskPreview.tsx

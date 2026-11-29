@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=verifica-etapa169-gate-final
+ID=2610161406af8d
+BRANCH=v2/verifica-etapa169-gate-final-2610161406af8d
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/verifica-etapa169-gate-final-2610161406af8d
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T14:07:01-03:00
+KANBAN=t_53ba2007
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/verifica-etapa169-gate-final-2610161406af8d/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610161406af8d
