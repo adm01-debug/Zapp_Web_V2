@@ -2,142 +2,142 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5191812994ef42c100afe9d3afff331a266a4a57",
+  "commit": "f5373f7c7642f2aa7453039e8cf126f1769a8919",
   "branch": "main",
-  "data_commit": "2026-11-25T07:44:09-03:00",
+  "data_commit": "2026-11-28T19:26:17-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
    {
-    "sha": "51918129",
-    "data": "2026-11-25",
-    "assunto": "chore: aposenta acervo de resgate 261118 lote3 ja triado (1.029 arquivos, zero perdas) (#3371)"
+    "sha": "f5373f7c",
+    "data": "2026-11-28",
+    "assunto": "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)"
    },
    {
-    "sha": "06a1cbe6",
-    "data": "2026-11-25",
-    "assunto": "feat(automacao): recupera harness local da PR #2926 sobre o main atual (#3366)"
+    "sha": "de83dab8",
+    "data": "2026-11-28",
+    "assunto": "feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)"
    },
    {
-    "sha": "6d87cf6c",
-    "data": "2026-11-25",
-    "assunto": "feat(ci): restaura a fila de merge serial (auto-update-pr-branch) (#3368)"
+    "sha": "e4f1c2cc",
+    "data": "2026-11-28",
+    "assunto": "feat: Monitor le os numeros da RPC talkx_monitor_panel (X140) (#3437)"
    },
    {
-    "sha": "e1a545c6",
-    "data": "2026-11-24",
-    "assunto": "feat(manutencao): porta o harness de manutencao completo da PR #2926 (#3370)"
+    "sha": "9b8092cf",
+    "data": "2026-11-28",
+    "assunto": "feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)"
    },
    {
-    "sha": "21396b9c",
-    "data": "2026-11-24",
-    "assunto": "fix(ci): exige Replay local das migrations na main (#3367)"
+    "sha": "30bb8712",
+    "data": "2026-11-28",
+    "assunto": "feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)"
    },
    {
-    "sha": "06d10c80",
-    "data": "2026-11-24",
-    "assunto": "fix(ci): guard enxerga wrapper que passa o nome da edge — gmail-send e gmail-sync saem de orfas (#3365)"
+    "sha": "5618ef57",
+    "data": "2026-11-27",
+    "assunto": "test: recupera guardas TalkX X051 e inventario de repo (#3432)"
    },
    {
-    "sha": "f6d0d50c",
-    "data": "2026-11-24",
-    "assunto": "chore(resgate): preserva dossiês e mapas do resgate na main (#3364)"
+    "sha": "b40c422b",
+    "data": "2026-11-26",
+    "assunto": "fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)"
    },
    {
-    "sha": "7d4d196e",
-    "data": "2026-11-24",
-    "assunto": "feat(inbox): analise de imagem do Copiloto no painel de conversa (#3362)"
+    "sha": "b7a8641b",
+    "data": "2026-11-27",
+    "assunto": "feat(journey): recupera o hook da timeline do historico (J08) (#3429)"
    },
    {
-    "sha": "c3127e8f",
-    "data": "2026-11-24",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3361)"
+    "sha": "f9097fe7",
+    "data": "2026-11-27",
+    "assunto": "chore(audit): reauditoria GitHub Actions 2026-11-26 (#3403)"
    },
    {
-    "sha": "697de6eb",
-    "data": "2026-11-24",
-    "assunto": "chore: remove teardown de produção morto do E2E e dropa as 2 RPCs órfãs (#3360)"
+    "sha": "196b1bae",
+    "data": "2026-11-27",
+    "assunto": "feat(talkx): tela para arquivar, duplicar, excluir e testar template (#3426)"
    },
    {
-    "sha": "feee9f79",
-    "data": "2026-11-24",
-    "assunto": "fix(tarefas): restaura o foco da captura apos o commit, sem corrida (#3359)"
+    "sha": "c6865c72",
+    "data": "2026-11-27",
+    "assunto": "feat(admin): aba Tarefas agendadas passa a ver todos os 30 jobs do banco (#3422)"
    },
    {
-    "sha": "36701c06",
-    "data": "2026-11-24",
-    "assunto": "fix(ci): volta o pin do scorecard-action para v2.5.0 (#3358)"
+    "sha": "1c90916b",
+    "data": "2026-11-26",
+    "assunto": "fix(talkx): trilha do envio de teste volta a ser legivel (grant select) (#3410)"
    },
    {
-    "sha": "1437a664",
-    "data": "2026-11-24",
-    "assunto": "infra: alinha o timeout do job E2E com a duracao real (~10 min) (#3355)"
+    "sha": "c0a66203",
+    "data": "2026-11-26",
+    "assunto": "feat: tela da fila da dead-letter de webhooks com replay (#3424)"
    },
    {
-    "sha": "5e609b75",
-    "data": "2026-11-24",
-    "assunto": "fix(e2e): retenta o pull em falha transiente de rede do registry (#3357)"
+    "sha": "5bddef57",
+    "data": "2026-11-26",
+    "assunto": "fix(db): ledger de orçamento de IA fica visível (resumo agregado para admin) (#3419)"
    },
    {
-    "sha": "83a70c3e",
-    "data": "2026-11-24",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3356)"
+    "sha": "809dc4b6",
+    "data": "2026-11-26",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3425)"
    },
    {
-    "sha": "592ffa7f",
-    "data": "2026-11-24",
-    "assunto": "fix: elimina o flake de meia-noite do contrato do monitor (vs_yesterday) (#3353)"
+    "sha": "f3061b66",
+    "data": "2026-11-26",
+    "assunto": "fix: painel mostra o orçamento de envio da campanha (talkx_campaign_pace destravado para admin) (#3406)"
    },
    {
-    "sha": "45a65087",
-    "data": "2026-11-24",
-    "assunto": "fix(e2e): serve as 4 imagens restantes pelo mirror ghcr.io do mesmo digest (#3352)"
+    "sha": "4465e392",
+    "data": "2026-11-26",
+    "assunto": "feat(copiloto): tela de retenção do copiloto RADAR (agregado diário por atendente) (#3418)"
    },
    {
-    "sha": "38ee260d",
-    "data": "2026-11-24",
-    "assunto": "chore: corrige o comentario do E2E do Firefox no ci.yml (causa nao e memoria) (#3349)"
+    "sha": "12371410",
+    "data": "2026-11-26",
+    "assunto": "fix: restaura paridade de RLS entre producao e o replay das migrations (12 policies de admin) (#3401)"
    },
    {
-    "sha": "e586a725",
-    "data": "2026-11-24",
-    "assunto": "fix(e2e): tira o postgrest do ECR anonimo e reconhece a cota \"Data limit exceeded\" (#3351)"
+    "sha": "31dd9f0f",
+    "data": "2026-11-26",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3421)"
    },
    {
-    "sha": "972831d7",
-    "data": "2026-11-24",
-    "assunto": "fix(e2e): casa o titulo real do dialog de mesclagem (#3350)"
+    "sha": "d91ac94f",
+    "data": "2026-11-26",
+    "assunto": "fix(db): cron de retenção do copiloto nunca gravou (subquery + kind errado) (#3417)"
    },
    {
-    "sha": "7dff0402",
-    "data": "2026-11-23",
-    "assunto": "chore(docs): fecha X076 e corrige estado real da IA-161 (#3346)"
+    "sha": "4e81b2b1",
+    "data": "2026-11-26",
+    "assunto": "feat(admin): aba Orçamento no Consumo IA — reservado x consumido do ledger (#3420)"
    },
    {
-    "sha": "e5d1a17d",
-    "data": "2026-11-23",
-    "assunto": "fix(e2e): destrava o Firefox tirando o axe do painel CRM em 320px (#3348)"
+    "sha": "96edd3a8",
+    "data": "2026-11-26",
+    "assunto": "feat(admin): dominios confiaveis do cadastro automatico ganham tela (#3416)"
    },
    {
-    "sha": "442bcfb1",
-    "data": "2026-11-23",
-    "assunto": "fix(e2e): desambigua locators de Contatos após o redesign do módulo (#3347)"
+    "sha": "9d6d73a6",
+    "data": "2026-11-26",
+    "assunto": "feat(sla): alertas de SLA ganham trilha auditavel, resolucao e preferencias por usuario (#3411)"
    },
    {
-    "sha": "d7fa274c",
-    "data": "2026-11-23",
-    "assunto": "fix: tira o WebRender/DMABUF do caminho no E2E do Firefox (#3345)"
+    "sha": "f5a9f52f",
+    "data": "2026-11-26",
+    "assunto": "feat(talkx): painel dos jobs de dados nas configuracoes (#3415)"
    },
    {
-    "sha": "d58476e7",
-    "data": "2026-11-23",
-    "assunto": "chore: sincroniza pin e digest do Playwright no bump de 16 dependencias (#3344)"
+    "sha": "1fad01a7",
+    "data": "2026-11-26",
+    "assunto": "feat(admin): historico das limpezas do cache de previas ganha tela (#3414)"
    }
   ],
-  "arquivos_mudados_7d": 4381,
+  "arquivos_mudados_7d": 1822,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 1915
+    "mudancas": 2170
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 737
+    "mudancas": 727
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -160,12 +160,12 @@
     "mudancas": 429
    },
    {
-    "pasta": "analise-prs/resgate-261118-lote3/fix",
-    "mudancas": 424
+    "pasta": "src/components/talkx",
+    "mudancas": 426
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 369
+    "pasta": "analise-prs/resgate-261118-lote3/fix",
+    "mudancas": 424
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,19 +173,19 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 238
+    "mudancas": 252
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
     "mudancas": 232
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 155
+    "pasta": "src/hooks/integrations",
+    "mudancas": 169
    },
    {
-    "pasta": "src/hooks/integrations",
-    "mudancas": 146
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 161
    },
    {
     "pasta": "src/components/contacts",
@@ -202,47 +202,43 @@
     "mudancas": 36
    },
    {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 29
+   },
+   {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "mudancas": 28
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 27
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 16
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 14
+    "mudancas": 18
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 13
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 17
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "docs/agentes/github-ci.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 10
    },
    {
@@ -250,15 +246,31 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 8
    },
    {
-    "arquivo": "RELATORIO_CI.md",
+    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/ci/eslint-baseline.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/talkx/TalkXView.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 6
    },
    {
@@ -270,42 +282,30 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/TalkXView.tsx",
+    "arquivo": "scripts/db-audit/known-violations.json",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/message-delivery/index.test.ts",
+    "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/message-delivery/index.ts",
+    "arquivo": "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/types-sync.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "TESTING_CONVENTION.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/audits/edge-functions-authz-coverage.md",
-    "mudancas": 5
+    "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 283
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 10
+    "commits": 13
    },
    {
     "autor": "dependabot[bot]",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14786,
-  "arquivos_codigo": 5140,
-  "linhas_codigo": 952861,
-  "rotas": 18,
+  "arquivos_total": 14936,
+  "arquivos_codigo": 5259,
+  "linhas_codigo": 974171,
+  "rotas": 21,
   "rotas_http_backend": 11,
-  "vistas_por_id": 55,
-  "itens_menu": 61,
+  "vistas_por_id": 56,
+  "itens_menu": 62,
   "modulos": 149,
-  "componentes": 935,
-  "hooks": 515,
-  "edge_functions": 93,
-  "tabelas": 223,
-  "migrations": 1153,
+  "componentes": 959,
+  "hooks": 542,
+  "edge_functions": 94,
+  "tabelas": 224,
+  "migrations": 1169,
   "cron_jobs": 29,
-  "testes": 2822,
+  "testes": 2877,
   "workflows": 26,
-  "scripts": 453,
-  "docs_md": 3986
+  "scripts": 458,
+  "docs_md": 3989
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -484,7 +484,7 @@
   },
   "e2e/inbox-contact-sidebar.spec.ts": {
    "arquivos": 1,
-   "linhas": 165
+   "linhas": 168
   },
   "e2e/inbox-contraste.spec.ts": {
    "arquivos": 1,
@@ -631,16 +631,16 @@
    "linhas": 337
   },
   "scripts/ci": {
-   "arquivos": 230,
-   "linhas": 50283
+   "arquivos": 231,
+   "linhas": 50524
   },
   "scripts/db": {
    "arquivos": 2,
    "linhas": 142
   },
   "scripts/db-audit": {
-   "arquivos": 95,
-   "linhas": 17803
+   "arquivos": 96,
+   "linhas": 17949
   },
   "scripts/db-tests": {
    "arquivos": 3,
@@ -675,8 +675,8 @@
    "linhas": 845
   },
   "scripts/inventario": {
-   "arquivos": 4,
-   "linhas": 830
+   "arquivos": 5,
+   "linhas": 897
   },
   "scripts/lib": {
    "arquivos": 2,
@@ -724,7 +724,7 @@
   },
   "scripts/vercel": {
    "arquivos": 2,
-   "linhas": 368
+   "linhas": 376
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2315,
-   "linhas": 394110
+   "arquivos": 2361,
+   "linhas": 401785
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1032,
-   "linhas": 167285
+   "arquivos": 1082,
+   "linhas": 176406
   },
   "src/i18n": {
    "arquivos": 2,
@@ -768,19 +768,19 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 16031
+   "linhas": 16126
   },
   "src/lib": {
-   "arquivos": 300,
-   "linhas": 40450
+   "arquivos": 302,
+   "linhas": 40641
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 75,
-   "linhas": 11416
+   "arquivos": 84,
+   "linhas": 12200
   },
   "src/providers": {
    "arquivos": 10,
@@ -788,15 +788,15 @@
   },
   "src/routes": {
    "arquivos": 2,
-   "linhas": 225
+   "linhas": 252
   },
   "src/segments": {
    "arquivos": 2,
    "linhas": 393
   },
   "src/services": {
-   "arquivos": 38,
-   "linhas": 5992
+   "arquivos": 39,
+   "linhas": 6059
   },
   "src/styles": {
    "arquivos": 10,
@@ -815,8 +815,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 432,
-   "linhas": 130462
+   "arquivos": 440,
+   "linhas": 133311
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -824,7 +824,7 @@
   },
   "tests/contracts": {
    "arquivos": 97,
-   "linhas": 21249
+   "linhas": 21285
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -842,7 +842,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 15958
+   "linhas": 16053
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -854,7 +854,11 @@
   },
   {
    "arquivo": "supabase/functions/evolution-api/index.ts",
-   "linhas": 1610
+   "linhas": 1749
+  },
+  {
+   "arquivo": "supabase/functions/_shared/evolution-webhook-messages.ts",
+   "linhas": 1549
   },
   {
    "arquivo": "scripts/ci/ci-local.mjs",
@@ -863,10 +867,6 @@
   {
    "arquivo": "supabase/functions/talkx-send/index.ts",
    "linhas": 1488
-  },
-  {
-   "arquivo": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "linhas": 1483
   },
   {
    "arquivo": "supabase/functions/_shared/ai-usage.ts",
@@ -878,7 +878,7 @@
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1286
+   "linhas": 1289
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
@@ -889,16 +889,16 @@
    "linhas": 1228
   },
   {
-   "arquivo": "supabase/functions/connection-health-check/index.ts",
-   "linhas": 1145
-  },
-  {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 1143
+   "linhas": 1160
   },
   {
    "arquivo": "supabase/functions/_shared/ai-generate.ts",
-   "linhas": 1090
+   "linhas": 1159
+  },
+  {
+   "arquivo": "supabase/functions/connection-health-check/index.ts",
+   "linhas": 1145
   },
   {
    "arquivo": "scripts/ci/ci-local-lib.mjs",
@@ -937,17 +937,17 @@
    "linhas": 992
   },
   {
-   "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/auth/extend-second-pass.py",
-   "linhas": 975
+   "arquivo": "supabase/functions/ai-proxy/index.ts",
+   "linhas": 986
   }
  ],
  "qualidade": {
-  "any": 390,
+  "any": 397,
   "console_log": 505,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 54,
-  "arquivos_acima_500_linhas": 114
+  "arquivos_acima_500_linhas": 116
  },
  "todos": [
   {
@@ -1059,6 +1059,12 @@
    "texto": "contato com qualquer mensagem de agente no"
   },
   {
+   "arquivo": "src/components/talkx/TalkXTemplateTestDialog.tsx",
+   "linha": 100,
+   "tipo": "TODO",
+   "texto": "render (loop). A origem da busca é"
+  },
+  {
    "arquivo": "src/components/talkx/__tests__/TalkXSegments.filtrosPaginacao.test.tsx",
    "linha": 31,
    "tipo": "TODO",
@@ -1075,12 +1081,6 @@
    "linha": 193,
    "tipo": "TODO",
    "texto": "controle novo do cartão tem alvo de >= 40 px nas"
-  },
-  {
-   "arquivo": "src/components/tasks/list/taskRowCells.tsx",
-   "linha": 17,
-   "tipo": "TODO",
-   "texto": "arquivo prazoCompleto.tsx não implementado — inline temporário abaixo"
   },
   {
    "arquivo": "src/components/team-chat/__tests__/team-chat-exhaustive-audit.test.ts",
@@ -1383,9 +1383,7 @@
    "src/components/inbox/MessageContextActions.tsx",
    "src/components/inbox/MessagePreview.tsx",
    "src/components/inbox/SentimentIndicator.tsx",
-   "src/components/inbox/tabs/journey/JourneyFilters.tsx",
-   "src/components/inbox/tabs/journey/JourneyStatsHero.tsx",
-   "src/components/inbox/tabs/journey/JourneyTimeline.tsx",
+   "src/components/inbox/tabs/ContactStatsStrip.tsx",
    "src/components/inbox/TemplatesWithVariables.tsx",
    "src/components/mfa/MFABackupCodes.tsx",
    "src/components/payments/PaymentLinksView.tsx",
