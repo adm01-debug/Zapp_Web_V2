@@ -5,10 +5,9 @@ import { MobilePullToRefreshIndicator } from '@/components/mobile/MobilePullToRe
 import { VirtualizedRealtimeList } from './VirtualizedRealtimeList';
 import { ErrorBoundary } from '@/components/errors/ErrorBoundary';
 import { BulkActionsToolbar } from './BulkActionsToolbar';
-import { InboxFilters, type InboxSavedFiltersIntegration } from './InboxFilters';
+import { InboxFilters } from './InboxFilters';
 import { FILTER_OPTIONS } from './ContactTypeFilter';
 import { StatusChips } from './conversation-list/StatusChips';
-import { RealtimeStatusBadge } from './RealtimeStatusBadge';
 import type { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,7 +16,6 @@ import { MessageSquare, RefreshCw, Search as SearchIcon, X } from 'lucide-react'
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { CloseConversationDialog } from './CloseConversationDialog';
-import { chipDoStatusReaberto } from './conversation-list/reopenChip';
 import { TransferDialog, type TransferTargetType } from './TransferDialog';
 import { ZenModeToggle } from '@/components/layout/ZenModeToggle';
 import { useLayoutContext } from '@/contexts/LayoutContext';
@@ -65,9 +63,8 @@ interface ConversationListSidebarProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- retorno do gesto legado inclui handlers dinâmicos.
   pullToRefresh: any;
   conversationActions?: ReturnType<typeof useConversationActions>;
-  onOpenTalkMe?: React.MouseEventHandler<HTMLButtonElement>;
+  onOpenTalkMe?: () => void;
   talkMeCount?: number | null;
-  talkMeCountUnavailable?: boolean;
   talkMeLoading?: boolean;
   talkMeQueueName?: string;
   talkMeEnabled?: boolean;
@@ -81,7 +78,6 @@ export function ConversationListSidebar({
   conversationActions,
   onOpenTalkMe = () => undefined,
   talkMeCount = null,
-  talkMeCountUnavailable = false,
   talkMeLoading = false,
   talkMeQueueName,
   talkMeEnabled = false,
@@ -89,15 +85,6 @@ export function ConversationListSidebar({
   const isMobile = useIsMobile();
   const { isZen = false, toggleZen } = useLayoutContext();
   const contactSearchRef = useRef<HTMLInputElement>(null);
-  const talkMeQueueSuffix = talkMeQueueName ? ` em ${talkMeQueueName}` : '';
-  const talkMeWaitingLabel = talkMeCount === null
-    ? ''
-    : `${talkMeCount} ${talkMeCount === 1 ? 'atendimento aguardando' : 'atendimentos aguardando'}`;
-  const talkMeStatusLabel = talkMeCountUnavailable
-    ? 'contagem de atendimentos indisponível'
-    : talkMeWaitingLabel;
-  const talkMeAccessibleStatus = talkMeStatusLabel ? `: ${talkMeStatusLabel}` : '';
-  const talkMeTitleStatus = talkMeStatusLabel ? ` — ${talkMeStatusLabel}` : '';
 
   /* ── Largura ajustável da lista (desktop) ─────────────────────────────── */
   const sidebarRef = useRef<HTMLDivElement>(null);
@@ -217,21 +204,6 @@ export function ConversationListSidebar({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- inbox é `any` (tipo de useRealtimeInbox()), então o linter não vê inbox.refetch como estável; dep no objeto inteiro reproduziria o bug do #810 (inbox é novo a cada render).
   }, [conversationActions, inbox.refetch]);
 
-  const handleReopen = useCallback(async (contactId: string) => {
-    if (!conversationActions) {
-      toast.error('Ação indisponível — tente recarregar a página');
-      // Rejeita para quem chamou (a linha) não fechar a confirmação como se tivesse dado certo.
-      throw new Error('Ações de conversa indisponíveis');
-    }
-    const resultado = await conversationActions.reopenConversation(contactId);
-    if (!resultado) throw new Error('Falha ao reabrir conversa');
-    // A conversa sai do chip Resolvidas/Arquivadas: leva a lista para o chip onde ela
-    // agora aparece (Aguardando se sem responsável, Em atendimento se atribuída).
-    inboxFilters.setChipTab(chipDoStatusReaberto(resultado.status));
-    inbox.refetch();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- inbox é `any` (tipo de useRealtimeInbox()): mesmo motivo do handleArchive acima.
-  }, [conversationActions, inboxFilters.setChipTab, inbox.refetch]);
-
   const handleListTransfer = useCallback(async (type: TransferTargetType, targetId: string, note?: string) => {
     if (!transferTarget) return;
     if (!conversationActions) {
@@ -239,16 +211,10 @@ export function ConversationListSidebar({
       // Rejeita pra quem chamou não fechar o diálogo como se tivesse dado certo.
       throw new Error('Ações de conversa indisponíveis');
     }
-    const alvo = (inboxFilters.filteredConversations ?? []).find(
-      (c: { contact: { id: string; assigned_to?: string | null } }) => c.contact.id === transferTarget,
-    );
-    await conversationActions.transferContact(
-      transferTarget, type, targetId, note,
-      alvo ? alvo.contact.assigned_to ?? null : undefined,
-    );
+    await conversationActions.transferContact(transferTarget, type, targetId, note);
     inbox.refetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mesmo motivo acima.
-  }, [transferTarget, conversationActions, inbox.refetch, inboxFilters.filteredConversations]);
+  }, [transferTarget, conversationActions, inbox.refetch]);
 
   // Se a conversa sumir da lista em tempo real (ex: outro agente ja
   // resolveu/moveu) enquanto o dialogo de Resolver/Transferir esta aberto
@@ -280,41 +246,6 @@ export function ConversationListSidebar({
     inboxFilters.setSearch('');
     contactSearchRef.current?.focus();
   }, [inboxFilters]);
-
-  // Menu "Filtros salvos": o filtro atual é o chip de status, o tipo de contato e a
-  // fila (a busca digitada nunca entra no preset). Aplicar um preset passa pelos
-  // mesmos setters do painel Filtros, então o storage do dono e a URL (?type=)
-  // continuam sendo atualizados num lugar só (useInboxFilters).
-  const setChipTab = inboxFilters.setChipTab;
-  const setContactType = inboxFilters.handleContactTypeChange;
-  const setQueueId = inboxFilters.setSelectedQueueId;
-  const savedFilters = useMemo<InboxSavedFiltersIntegration | undefined>(
-    () =>
-      typeof setChipTab === 'function' &&
-      typeof setContactType === 'function' &&
-      typeof setQueueId === 'function'
-        ? {
-            current: {
-              chipTab: inboxFilters.chipTab,
-              contactType: inboxFilters.selectedContactType ?? null,
-              queueId: inboxFilters.selectedQueueId ?? null,
-            },
-            onApply: (content) => {
-              setChipTab(content.chipTab);
-              setContactType(content.contactType);
-              setQueueId(content.queueId);
-            },
-          }
-        : undefined,
-    [
-      inboxFilters.chipTab,
-      inboxFilters.selectedContactType,
-      inboxFilters.selectedQueueId,
-      setChipTab,
-      setContactType,
-      setQueueId,
-    ]
-  );
 
   return (
     <div
@@ -380,16 +311,12 @@ export function ConversationListSidebar({
             <div className="flex items-center gap-1.5 mt-1">
               <span className={cn('w-2 h-2 rounded-full shrink-0', inbox.isOnline ? 'bg-success' : 'bg-destructive')} />
               <span className="text-[13px] text-muted-foreground truncate">{inbox.cachedConversations.length.toLocaleString('pt-BR')} conversas</span>
-              <RealtimeStatusBadge className="ml-auto shrink-0" />
             </div>
           </div>
         )}
 
         <StatusChips
-          // Os números vêm de useInboxFilters.chipCounts: já recortados pela
-          // busca, pelos filtros, pelo "Mostrar todos" e pela fila — as mesmas
-          // regras de filteredConversations, para o chip e a lista nunca divergirem.
-          counts={inboxFilters.chipCounts}
+          conversations={inbox.conversations}
           chipTab={inboxFilters.chipTab}
           onChipTabChange={inboxFilters.setChipTab}
         />
@@ -408,7 +335,6 @@ export function ConversationListSidebar({
                 onContactTypeChange={inboxFilters.handleContactTypeChange}
                 selectedQueueId={inboxFilters.selectedQueueId}
                 onQueueChange={inboxFilters.setSelectedQueueId}
-                savedFilters={savedFilters}
               />
             </div>
           )}
@@ -432,13 +358,12 @@ export function ConversationListSidebar({
           {isMobile && talkMeEnabled && (
             <LiquidMetalButton
               data-testid="talk-me-button-mobile"
-              data-talkme-trigger="1"
               label="TALK ME"
               count={talkMeCount}
               loading={talkMeLoading}
               compact
-              aria-label={`TALK ME${talkMeAccessibleStatus}${talkMeQueueSuffix}`}
-              title={`Abrir TALK ME${talkMeTitleStatus}${talkMeQueueSuffix}`}
+              aria-label={`TALK ME${talkMeCount === null ? '' : `: ${talkMeCount} atendimentos aguardando`}${talkMeQueueName ? ` em ${talkMeQueueName}` : ''}`}
+              title={`Abrir atendimentos aguardando${talkMeQueueName ? ` em ${talkMeQueueName}` : ''}`}
               onClick={onOpenTalkMe}
             />
           )}
@@ -454,7 +379,6 @@ export function ConversationListSidebar({
               onContactTypeChange={inboxFilters.handleContactTypeChange}
               selectedQueueId={inboxFilters.selectedQueueId}
               onQueueChange={inboxFilters.setSelectedQueueId}
-              savedFilters={savedFilters}
               onRefetch={inbox.refetch}
               isRefetching={inbox.loading}
             />
@@ -565,31 +489,31 @@ export function ConversationListSidebar({
                 {filtersHideAll && hasShortcuts && (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2" data-testid="inbox-empty-shortcuts">
                     {canShowWaiting && (
-                      <Button type="button" variant="outline" size="sm" className="h-8 text-2xs"
+                      <Button type="button" variant="outline" size="sm" className="h-8 text-[11px]"
                         onClick={() => inboxFilters.setChipTab('waiting')}>
                         Ver aguardando ({countWaiting})
                       </Button>
                     )}
                     {canShowAttending && (
-                      <Button type="button" variant="outline" size="sm" className="h-8 text-2xs"
+                      <Button type="button" variant="outline" size="sm" className="h-8 text-[11px]"
                         onClick={() => inboxFilters.setChipTab('attending')}>
                         Ver atendendo ({countAttending})
                       </Button>
                     )}
                     {canShowUnread && (
-                      <Button type="button" variant="outline" size="sm" className="h-8 text-2xs"
+                      <Button type="button" variant="outline" size="sm" className="h-8 text-[11px]"
                         onClick={() => inboxFilters.setChipTab('unread')}>
                         Ver não lidas ({countUnread})
                       </Button>
                     )}
                     {canShowAllAgents && (
-                      <Button type="button" variant="outline" size="sm" className="h-8 text-2xs"
+                      <Button type="button" variant="outline" size="sm" className="h-8 text-[11px]"
                         onClick={() => inboxFilters.setShowAll(true)}>
                         Ver todos os atendentes
                       </Button>
                     )}
                     {canClearTypeFilter && (
-                      <Button type="button" variant="outline" size="sm" className="h-8 text-2xs"
+                      <Button type="button" variant="outline" size="sm" className="h-8 text-[11px]"
                         onClick={() => inboxFilters.handleContactTypeChange(null)}>
                         Limpar filtro de tipo
                       </Button>
@@ -624,7 +548,6 @@ export function ConversationListSidebar({
               onTransfer={(contactId) => setTransferTarget(contactId)}
               onSnooze={(contactId, duration) => conversationActions?.snoozeConversation(contactId, duration)}
               onArchive={handleArchive}
-              onReopen={handleReopen}
             />
           </ErrorBoundary>
         )}

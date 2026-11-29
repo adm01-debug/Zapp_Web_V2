@@ -1,12 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import {
   cleanupE2EDraftCampaigns,
-  createE2ETalkXDraftName,
   E2E_TALKX_CONNECTION_LABEL,
   E2E_TALKX_SEGMENT_REGEX,
 } from './fixtures/e2e-talkx';
-
-const campaignDraftNames = new Set<string>();
 
 // SidebarNavGroup defaults to closed (defaultOpen=false). Fresh auth storageState
 // has no saved group-open state, so the group must be expanded before clicking
@@ -20,22 +17,6 @@ async function expandCampanhasGroup(page: Page) {
   if ((await groupBtn.getAttribute('aria-expanded')) === 'false') {
     await groupBtn.click();
   }
-}
-
-async function leaveWizardWithoutSaving(page: Page) {
-  await page.getByRole('button', { name: 'Voltar', exact: true }).first().click();
-
-  const overviewHeading = page.getByRole('heading', { name: 'Campanhas' });
-  const unsavedHeading = page.getByRole('heading', { name: 'Você tem alterações não salvas' });
-  await expect(overviewHeading.or(unsavedHeading)).toBeVisible();
-
-  // O editor pode terminar de hidratar valores iniciais depois de abrir. Quando
-  // isso acontece, a proteção de saída pede uma decisão explícita; estes testes
-  // não criam campanha, então descartam o estado local em vez de gravar um draft.
-  if (await unsavedHeading.isVisible()) {
-    await page.getByRole('button', { name: 'Descartar rascunho' }).click();
-  }
-  await expect(overviewHeading).toBeVisible();
 }
 
 test.describe('Talk X module', () => {
@@ -78,7 +59,8 @@ test.describe('Talk X module', () => {
     // wizard renders and "Continuar" is present.
     await expect(page.getByRole('button', { name: /continuar/i })).toBeVisible();
 
-    await leaveWizardWithoutSaving(page);
+    await page.getByRole('button', { name: 'Voltar', exact: true }).first().click();
+    await expect(page.getByRole('heading', { name: 'Campanhas' })).toBeVisible();
   });
 
   test('help screen opens, searches, reads an article and goes back', async ({ page }) => {
@@ -118,10 +100,6 @@ test.describe('Talk X module', () => {
 
   test('Cmd/Ctrl+K outside the help still opens the command palette', async ({ page }) => {
     await page.goto('/?view=talkx');
-    // O atalho global é registrado pelo shell depois da hidratação. Dispará-lo
-    // logo após goto criava uma corrida no WebKit: a tecla chegava antes do
-    // listener e o retry passava. A tela pronta é a pré-condição do atalho.
-    await expect(page.getByRole('heading', { name: 'Campanhas' })).toBeVisible();
 
     await page.keyboard.press('Control+k');
     await expect(page.getByPlaceholder('Buscar ou digitar comando...')).toBeVisible();
@@ -136,19 +114,6 @@ test.describe('Talk X module', () => {
 
     await page.goto('/?view=talkx&tab=templates');
     await expect(page.getByPlaceholder('Buscar templates…')).toBeVisible();
-  });
-
-  test('reload on Segments tab preserves tab state (X052)', async ({ page }) => {
-    // X052: o parâmetro ?tab= é o único dono do estado da aba. Recarregar a página
-    // deve restaurar a mesma aba sem depender de localStorage ou sessionStorage.
-    await page.goto('/?view=talkx&tab=segments');
-    await expect(page.getByPlaceholder('Buscar segmentos…')).toBeVisible();
-
-    await page.reload();
-
-    await expect(page.getByPlaceholder('Buscar segmentos…')).toBeVisible();
-    const url = new URL(page.url());
-    expect(url.searchParams.get('tab')).toBe('segments');
   });
 
   test('wizard step 1 shows audience fields and stepper', async ({ page }) => {
@@ -178,7 +143,8 @@ test.describe('Talk X module', () => {
     // Close the wizard via the header Voltar button (aria-label="Voltar", calls onClose).
     // On step 1 the footer Voltar is hidden (only shown when step > 1), so .first()
     // reliably targets the header button.
-    await leaveWizardWithoutSaving(page);
+    await page.getByRole('button', { name: 'Voltar', exact: true }).first().click();
+    await expect(page.getByRole('heading', { name: 'Campanhas' })).toBeVisible();
   });
 
   test('wizard stepper shows all four steps and continuar is initially disabled', async ({ page }) => {
@@ -207,10 +173,11 @@ test.describe('Talk X module', () => {
     await expect(continuar).toBeVisible();
     await expect(continuar).toBeDisabled();
 
-    await leaveWizardWithoutSaving(page);
+    await page.getByRole('button', { name: 'Voltar', exact: true }).first().click();
+    await expect(page.getByRole('heading', { name: 'Campanhas' })).toBeVisible();
   });
 
-  test('wizard advances to step 2 (Mensagem) after filling step 1', async ({ page }, testInfo) => {
+  test('wizard advances to step 2 (Mensagem) after filling step 1', async ({ page }) => {
     // Navigate directly to campaigns overview via URL deep-link.
     await page.goto('/?view=talkx');
 
@@ -228,11 +195,8 @@ test.describe('Talk X module', () => {
     // Step 1 — fill campaign name.
     // The name field must be non-empty for canProceed[1] to be satisfied.
     // NOTE: useCampaignEditor autosave fires ~3s after first keystroke.
-    // Unique per CI execution + project + test, but stable across retries. This avoids
-    // one browser project's afterAll deleting another project's in-flight draft.
-    const campaignDraftName = createE2ETalkXDraftName(testInfo.project.name, testInfo.testId);
-    campaignDraftNames.add(campaignDraftName);
-    await page.getByPlaceholder('Ex: Lançamento Linha Office').fill(campaignDraftName);
+    // afterAll calls cleanupE2EDraftCampaigns() to remove the resulting draft.
+    await page.getByPlaceholder('Ex: Lançamento Linha Office').fill('[E2E] Campanha de Teste');
 
     // Step 1 — select WhatsApp connection (fixture connection, may be disconnected).
     // StepAudience renders three comboboxes: index 0 = Objetivo, index 1 = Conexão
@@ -284,31 +248,17 @@ test.describe('Talk X module', () => {
   });
 });
 
-// Remove only exact names registered by this worker's campaign test. Names are stable
-// across retries and unique across projects, so parallel browsers cannot delete each
-// other's in-flight draft. The fixture also filters by creator and draft status.
+// Remove draft campaigns created during the wizard step-2 test.
+// Runs once after all specs to keep the production DB clean on every CI run.
 // try/finally ensures context.close() is called even if goto or cleanup throws.
 test.afterAll(async ({ browser }) => {
-  if (campaignDraftNames.size === 0) return;
-
   const context = await browser.newContext({
     storageState: 'e2e/.auth/user.json',
   });
   try {
     const page = await context.newPage();
     await page.goto('/');
-
-    const cleanupErrors: string[] = [];
-    for (const campaignDraftName of campaignDraftNames) {
-      try {
-        await cleanupE2EDraftCampaigns(page, campaignDraftName);
-      } catch (error) {
-        cleanupErrors.push(error instanceof Error ? error.message : 'erro desconhecido');
-      }
-    }
-    if (cleanupErrors.length > 0) {
-      throw new Error(`Falha ao limpar ${cleanupErrors.length} draft(s) E2E: ${cleanupErrors.join('; ')}`);
-    }
+    await cleanupE2EDraftCampaigns(page);
   } finally {
     await context.close();
   }

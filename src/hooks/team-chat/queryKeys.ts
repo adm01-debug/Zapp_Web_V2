@@ -23,16 +23,6 @@ export const queryKeys = {
       ? ['team-conversations']
       : ['team-conversations', profileId],
   messages: (conversationId: string | null): QueryKey => ['team-messages', conversationId],
-  /**
-   * Estado de leitura agregado (view `team_message_read_state`). A raiz
-   * (sem `idsKey`) é a chave que a invalidação por prefixo usa quando chega
-   * recibo ao vivo; a chave da query acrescenta os ids próprios da página,
-   * ordenados, para que a mesma página não gere chave nova a cada render.
-   */
-  readState: (conversationId: string | null, idsKey?: string): QueryKey =>
-    idsKey === undefined
-      ? ['team-message-read-state', conversationId]
-      : ['team-message-read-state', conversationId, idsKey],
   reactions: (conversationId: string): QueryKey => ['team-reactions', conversationId],
   /** O último elemento é o `join` dos ids: a chave histórica juntava os membros assim. */
   members: (conversationId: string, memberIds: string[]): QueryKey => [
@@ -41,12 +31,6 @@ export const queryKeys = {
     memberIds.join(','),
   ],
   memberProfile: (profileId: string): QueryKey => ['team-member-profile', profileId],
-  /**
-   * HZ-28: aniversarios da equipe (RPC `get_team_birthdays`). Sem id de conversa de
-   * proposito — a RPC devolve a lista inteira de perfis ativos com aniversario, entao
-   * o cache e um so e a conversa (direta ou grupo) so filtra o que ja veio.
-   */
-  teamBirthdays: (): QueryKey => ['team-birthdays-rpc'],
   performance: (conversationId: string): QueryKey => [
     'departmentChat',
     'performance',

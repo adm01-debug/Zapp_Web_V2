@@ -11,15 +11,14 @@ import {
   type ApproveResetCallerClient,
   type ApproveResetEmailClient,
 } from "./index.ts";
-import { resetRateLimitServiceClient } from "../_shared/validation.ts";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-const CALLER_ID = "10000000-0000-4000-8000-00000000000a";
-const TARGET_USER_ID = "20000000-0000-4000-8000-00000000000b";
-const REQUEST_ID = "30000000-0000-4000-8000-00000000000c";
+const CALLER_ID = "10000000-0000-0000-0000-00000000000a";
+const TARGET_USER_ID = "20000000-0000-0000-0000-00000000000b";
+const REQUEST_ID = "30000000-0000-0000-0000-00000000000c";
 const CANONICAL = "https://zapp-web-v2.vercel.app";
 
 interface DbCall {
@@ -45,18 +44,9 @@ function fakeCaller(opts: { isAdmin?: boolean; userId?: string | null } = {}) {
 
 function fakeAdmin(
   row: Record<string, unknown> | null,
-  opts: {
-    updateError?: { message: string };
-    auditError?: { message: string };
-    /** Linhas devolvidas pelo UPDATE (o CAS: [] = nenhuma linha casou). */
-    updateRows?: Array<{ id: string }> | null;
-    /** `profiles.is_active` do caller, lido pela checagem de perfil ativo (default: ativo). */
-    profileActive?: boolean | null;
-    profileError?: { message: string } | null;
-  } = {},
+  opts: { updateError?: { message: string }; auditError?: { message: string } } = {},
 ) {
   const calls: DbCall[] = [];
-  const filters: string[] = [];
   const admin = {
     from(table: string) {
       let op = "";
@@ -78,23 +68,10 @@ function fakeAdmin(
           payload = p;
           return builder;
         },
-        eq: (col: string, val: unknown) => {
-          filters.push(`${table}.${col}=${String(val)}`);
-          return builder;
-        },
+        eq: () => builder,
         single: () => {
           calls.push({ table, op: op || "select" });
           return Promise.resolve({ data: row, error: row ? null : { message: "not found" } });
-        },
-        maybeSingle: () => {
-          calls.push({ table, op: op || "select" });
-          if (table === "profiles") {
-            return Promise.resolve({
-              data: opts.profileActive === undefined ? { is_active: true } : { is_active: opts.profileActive },
-              error: opts.profileError ?? null,
-            });
-          }
-          return Promise.resolve({ data: row, error: null });
         },
         then: (
           onOk: (v: { data: unknown; error: unknown }) => unknown,
@@ -102,7 +79,7 @@ function fakeAdmin(
         ) => {
           calls.push({ table, op, payload });
           const result = op === "update"
-            ? { data: opts.updateRows === undefined ? [{ id: REQUEST_ID }] : opts.updateRows, error: opts.updateError ?? null }
+            ? { data: null, error: opts.updateError ?? null }
             : op === "insert"
             ? { data: null, error: opts.auditError ?? null }
             : { data: null, error: null };
@@ -112,7 +89,7 @@ function fakeAdmin(
       return builder;
     },
   } as unknown as ApproveResetAdminClient;
-  return { admin, calls, filters };
+  return { admin, calls };
 }
 
 function fakeEmail(opts: { error?: { message: string } | null } = {}) {
@@ -135,7 +112,7 @@ const env = (name: string) => {
   throw new Error(`env inesperado: ${name}`);
 };
 
-const baseDeps = { env, enforceRateLimit: async () => ({ allowed: true }) };
+const baseDeps = { env, checkRateLimit: () => ({ allowed: true }) };
 
 function makeRequest(body: unknown, headers: Record<string, string> = {}): Request {
   return new Request("https://stub.supabase.co/functions/v1/approve-password-reset", {
@@ -181,34 +158,6 @@ Deno.test("supervisor (não-admin) NÃO decide reset — 403 e nenhum efeito", a
   );
   assert(email.calls.length === 0, "supervisor não pode disparar e-mail");
   assert(calls.length === 0, "supervisor não pode tocar o banco");
-});
-
-Deno.test("admin DESATIVADO (is_active=false) NÃO decide reset — 403 e nenhum efeito", async () => {
-  // t_qa-sweep-isactive: is_admin confere só o ROLE; o JWT de um admin
-  // desativado continua válido até expirar. Sem reconsultar profiles.is_active
-  // no momento da ação, este handler aprovava o reset de terceiros mesmo com
-  // o admin já desativado.
-  const { caller } = fakeCaller({ isAdmin: true });
-  const { admin, calls } = fakeAdmin(pendingRow(), { profileActive: false });
-  const email = fakeEmail();
-
-  const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
-    ...baseDeps,
-    caller,
-    admin,
-    emailClient: email.client,
-  });
-
-  assert(res.status === 403, `admin desativado deve receber 403, veio ${res.status}`);
-  assert(email.calls.length === 0, "admin desativado não pode disparar e-mail");
-  assert(
-    !calls.some((c) => c.table === "password_reset_requests"),
-    `admin desativado não pode tocar password_reset_requests: ${JSON.stringify(calls)}`,
-  );
-  assert(
-    !calls.some((c) => c.table === "audit_logs"),
-    `admin desativado não pode gerar auditoria de decisão: ${JSON.stringify(calls)}`,
-  );
 });
 
 Deno.test("admin aprova: e-mail sai pelo GoTrue e a resposta NÃO traz link", async () => {
@@ -386,88 +335,12 @@ Deno.test("rate limit responde 429 antes de qualquer efeito", async () => {
 
   const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
     env,
-    enforceRateLimit: async () => ({ allowed: false }),
+    checkRateLimit: () => ({ allowed: false }),
     caller,
     admin,
     emailClient: email.client,
   });
 
   assert(res.status === 429, `veio ${res.status}`);
-  assert(res.headers.get("Retry-After") === null, "o 429 omite Retry-After sem reset confirmado pelo limiter");
   assert(email.calls.length === 0 && calls.length === 0, "rate limit não pode ter efeito");
-});
-
-Deno.test("rate limit por USUARIO pos-auth: limite persistente por conta -> 429", async () => {
-  const { caller } = fakeCaller();
-  const { admin, calls } = fakeAdmin(pendingRow());
-  const email = fakeEmail();
-  const keys: string[] = [];
-
-  const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
-    env,
-    enforceRateLimit: async (key) => {
-      keys.push(key);
-      return { allowed: !key.includes(":user:") };
-    },
-    caller,
-    admin,
-    emailClient: email.client,
-  });
-
-  assert(res.status === 429, `veio ${res.status}`);
-  assert(res.headers.get("Retry-After") === null, "o limiter persistente não retorna o instante exato de reset");
-  assert(
-    keys.length === 2 && keys[0] === "approve-reset:unknown" && keys[1] === `approve-reset:user:${CALLER_ID}`,
-    `chaves inesperadas: ${JSON.stringify(keys)}`,
-  );
-  assert(email.calls.length === 0 && calls.length === 0, "limite por usuário não pode ter efeito");
-});
-
-Deno.test("aprovação concorrente: UPDATE afeta 0 linhas -> 409 e nada auditado", async () => {
-  // O CAS (WHERE id=... AND status='pending') não casa porque outro pedido
-  // concorrente já aprovou. Sem a guarda de linhas afetadas, este handler
-  // reescreveria reviewed_by de quem venceu e auditaria "approved" de novo.
-  const { caller } = fakeCaller();
-  const { admin, calls, filters } = fakeAdmin(pendingRow(), { updateRows: [] });
-  const email = fakeEmail();
-
-  const res = await handleApprovePasswordResetRequest(makeRequest(APPROVE_BODY), {
-    ...baseDeps,
-    caller,
-    admin,
-    emailClient: email.client,
-  });
-
-  assert(res.status === 409, `esperado 409, veio ${res.status}`);
-  assert(
-    filters.includes("password_reset_requests.status=pending"),
-    `o UPDATE deve filtrar status='pending': ${JSON.stringify(filters)}`,
-  );
-  assert(
-    !calls.some((c) => c.table === "audit_logs" && c.op === "insert"),
-    `perdedor do corrida não pode auditar 'approved': ${JSON.stringify(calls)}`,
-  );
-});
-
-Deno.test("rejeição concorrente: UPDATE afeta 0 linhas -> 409 e nada auditado", async () => {
-  const { caller } = fakeCaller();
-  const { admin, calls, filters } = fakeAdmin(pendingRow(), { updateRows: [] });
-  const email = fakeEmail();
-
-  const res = await handleApprovePasswordResetRequest(makeRequest(REJECT_BODY), {
-    ...baseDeps,
-    caller,
-    admin,
-    emailClient: email.client,
-  });
-
-  assert(res.status === 409, `esperado 409, veio ${res.status}`);
-  assert(
-    filters.includes("password_reset_requests.status=pending"),
-    `o UPDATE deve filtrar status='pending': ${JSON.stringify(filters)}`,
-  );
-  assert(
-    !calls.some((c) => c.table === "audit_logs" && c.op === "insert"),
-    `nada pode ser auditado quando o CAS não casa: ${JSON.stringify(calls)}`,
-  );
 });

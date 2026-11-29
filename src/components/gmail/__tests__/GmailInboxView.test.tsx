@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createElement, createContext, useContext } from 'react';
+import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import GmailInboxView from '../GmailInboxView';
-import type { EmailThread, GmailAccount, EmailLabel, EmailThreadListQueryWithStatus } from '@/hooks/integrations/useGmail';
+import type { EmailThread, GmailAccount, EmailLabel } from '@/hooks/integrations/useGmail';
 
 // framer-motion: AnimatePresence passes through children, motion stubs strip animation props
 const ANIMATION_PROPS = new Set(['initial', 'animate', 'exit', 'whileHover', 'whileTap', 'variants', 'transition', 'layout']);
@@ -13,34 +13,22 @@ function makeMotionEl(tag: string) {
     return createElement(tag, safe, children as React.ReactNode);
   };
 }
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-      motion: new Proxy({}, { get: (_t, prop: string) => makeMotionEl(prop === 'button' ? 'button' : 'div') }),
-      useReducedMotion: vi.fn(() => null),
-  };
-});
+vi.mock('framer-motion', () => ({
+  AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  motion: new Proxy({}, { get: (_t, prop: string) => makeMotionEl(prop === 'button' ? 'button' : 'div') }),
+}));
 
-// Select uses Radix portal — mock to avoid jsdom issues. O contexto entrega o
-// `onValueChange` para que os itens clicáveis exercitem o filtro de status.
-const SelectCtx = createContext<(value: string) => void>(() => {});
+// Select uses Radix portal — mock to avoid jsdom issues
 vi.mock('@/components/ui/select', () => ({
-  Select: ({ children, value, onValueChange }: { children: ReactNode; value?: string; onValueChange?: (v: string) => void }) => (
-    <SelectCtx.Provider value={onValueChange ?? (() => {})}>
-      <div data-testid="select" data-value={value}>
-        {children}
-      </div>
-    </SelectCtx.Provider>
+  Select: ({ children, value }: { children: ReactNode; value?: string; onValueChange?: (v: string) => void }) => (
+    <div data-testid="select" data-value={value}>
+      {children}
+    </div>
   ),
   SelectTrigger: ({ children, ...props }: { children: ReactNode; [key: string]: unknown }) => <div {...props}>{children}</div>,
   SelectValue: ({ placeholder, ...props }: { placeholder?: string; [key: string]: unknown }) => <span {...props}>{placeholder}</span>,
   SelectContent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-  SelectItem: ({ children, value }: { children: ReactNode; value: string }) => {
-    const onValueChange = useContext(SelectCtx);
-    return <button onClick={() => onValueChange(value)}>{children}</button>;
-  },
+  SelectItem: ({ children, onClick }: { children: ReactNode; value?: string; onClick?: () => void }) => <button onClick={onClick}>{children}</button>,
 }));
 
 // ScrollArea: simple div wrapper
@@ -81,16 +69,10 @@ const config: {
   threads: EmailThread[];
   threadsLoading: boolean;
   threadsError: Error | null;
-  threadsTotalCount: number;
-  threadsPageCount: number;
   labels: EmailLabel[];
   unreadCount: number;
   starredCount: number;
   syncInboxPending: boolean;
-  /** Última consulta que a tela mandou ao hook (filtros + página). */
-  listQuery: EmailThreadListQueryWithStatus | null;
-  /** Todas as consultas, para contar quantas vezes a tela reconsultou. */
-  listQueries: EmailThreadListQueryWithStatus[];
 } = {
   activeAccount: {
     id: 'acc1',
@@ -106,49 +88,34 @@ const config: {
   threads: [],
   threadsLoading: false,
   threadsError: null,
-  threadsTotalCount: 0,
-  threadsPageCount: 1,
   labels: [],
   unreadCount: 0,
   starredCount: 0,
   syncInboxPending: false,
-  listQuery: null,
-  listQueries: [],
 };
 
 const syncInboxMutate = vi.fn();
-const connectGmailMutate = vi.fn();
 const subscribeToThreads = vi.fn(() => vi.fn());
 const refetchAccounts = vi.fn();
 const refetchThreads = vi.fn();
 
 vi.mock('@/hooks/integrations/useGmail', () => ({
-  useGmail: (_accountId?: string, _requestedThreadId?: string | null, listQuery?: EmailThreadListQueryWithStatus) => {
-    if (listQuery) {
-      config.listQuery = listQuery;
-      config.listQueries.push(listQuery);
-    }
-    return {
-      accounts: [],
-      activeAccount: config.activeAccount,
-      accountsLoading: config.accountsLoading,
-      accountsError: config.accountsError,
-      refetchAccounts,
-      threads: config.threads,
-      threadsLoading: config.threadsLoading,
-      threadsError: config.threadsError,
-      refetchThreads,
-      threadsTotalCount: config.threadsTotalCount,
-      threadsPageCount: config.threadsPageCount,
-      labels: config.labels,
-      unreadCount: config.unreadCount,
-      starredCount: config.starredCount,
-      syncInbox: { mutate: syncInboxMutate, isPending: config.syncInboxPending },
-      connectGmail: { mutate: connectGmailMutate, isPending: false },
-      needsReconnect: config.activeAccount?.sync_status === 'reauth_required',
-      subscribeToThreads,
-    };
-  },
+  useGmail: () => ({
+    accounts: [],
+    activeAccount: config.activeAccount,
+    accountsLoading: config.accountsLoading,
+    accountsError: config.accountsError,
+    refetchAccounts,
+    threads: config.threads,
+    threadsLoading: config.threadsLoading,
+    threadsError: config.threadsError,
+    refetchThreads,
+    labels: config.labels,
+    unreadCount: config.unreadCount,
+    starredCount: config.starredCount,
+    syncInbox: { mutate: syncInboxMutate, isPending: config.syncInboxPending },
+    subscribeToThreads,
+  }),
 }));
 
 function makeThread(overrides: Partial<EmailThread> = {}): EmailThread {
@@ -189,17 +156,12 @@ describe('GmailInboxView', () => {
     config.threads = [];
     config.threadsLoading = false;
     config.threadsError = null;
-    config.threadsTotalCount = 0;
-    config.threadsPageCount = 1;
     config.labels = [];
     config.unreadCount = 0;
     config.starredCount = 0;
     config.syncInboxPending = false;
-    config.listQuery = null;
-    config.listQueries = [];
     window.history.replaceState({}, '', '/');
     syncInboxMutate.mockClear();
-    connectGmailMutate.mockClear();
     refetchAccounts.mockClear();
     refetchThreads.mockClear();
     subscribeToThreads.mockClear().mockReturnValue(vi.fn());
@@ -221,87 +183,60 @@ describe('GmailInboxView', () => {
     expect(screen.getByText('Orçamento solicitado')).toBeInTheDocument();
   });
 
-  // OTH-005 (tela antiga): a pasta/estado/busca vão ao servidor ANTES da paginação;
-  // filtrar o array em memória mostraria só o que caiu na página.
-  it('pasta inicial (Inbox) consulta o rótulo INBOX e não filtra em memória', () => {
-    config.threads = [makeThread({ subject: 'Thread com outro rótulo', label_ids: ['SPAM'] })];
-    render(<GmailInboxView />);
-    expect(config.listQuery).toMatchObject({ labelId: 'INBOX', filter: 'all', page: 1, threadStatus: undefined });
-    // quem filtraria por `label_ids` em memória esconderia esta thread da lista
-    expect(screen.getByText('Thread com outro rótulo')).toBeInTheDocument();
-  });
-
-  it('pasta Não lidos pede o estado da thread ao servidor', async () => {
-    config.threads = [makeThread({ subject: 'Qualquer thread' })];
-    render(<GmailInboxView />);
-    fireEvent.click(screen.getByRole('button', { name: /não lidos/i }));
-    await waitFor(() => expect(config.listQuery).toMatchObject({ filter: 'unread', labelId: 'all', page: 1 }));
-  });
-
-  it('pasta Favoritos pede o estado da thread ao servidor', async () => {
-    config.threads = [makeThread({ subject: 'Qualquer thread' })];
+  it('pasta Favoritos exibe apenas threads com is_starred=true', async () => {
+    config.threads = [
+      makeThread({ subject: 'Email normal', is_starred: false }),
+      makeThread({ subject: 'Email favorito', is_starred: true }),
+    ];
     render(<GmailInboxView />);
     fireEvent.click(screen.getByRole('button', { name: /favoritos/i }));
-    await waitFor(() => expect(config.listQuery).toMatchObject({ filter: 'starred', labelId: 'all', page: 1 }));
+    await waitFor(() => {
+      expect(screen.queryByText('Email normal')).not.toBeInTheDocument();
+      expect(screen.getByText('Email favorito')).toBeInTheDocument();
+    });
   });
 
-  it('pasta Importantes usa o rótulo IMPORTANT que a sincronização agrega em label_ids', async () => {
-    config.threads = [makeThread({ subject: 'Qualquer thread' })];
+  it('pasta Não lidos exibe apenas threads com is_unread=true', async () => {
+    config.threads = [
+      makeThread({ subject: 'Email lido', is_unread: false }),
+      makeThread({ subject: 'Email nao lido', is_unread: true }),
+    ];
     render(<GmailInboxView />);
-    fireEvent.click(screen.getByRole('button', { name: /importantes/i }));
-    await waitFor(() => expect(config.listQuery).toMatchObject({ labelId: 'IMPORTANT', filter: 'all' }));
+    fireEvent.click(screen.getByRole('button', { name: /não lidos/i }));
+    await waitFor(() => {
+      expect(screen.queryByText('Email lido')).not.toBeInTheDocument();
+      expect(screen.getByText('Email nao lido')).toBeInTheDocument();
+    });
   });
 
-  it('pasta Spam vira labelId SPAM na consulta do servidor', async () => {
-    config.threads = [makeThread({ subject: 'Qualquer thread' })];
+  it('pasta Spam exibe só threads com o rótulo SPAM em label_ids', async () => {
+    config.threads = [
+      makeThread({ subject: 'Email da caixa' }),
+      makeThread({ subject: 'Oferta suspeita', label_ids: ['SPAM'] }),
+    ];
     render(<GmailInboxView />);
+    expect(screen.queryByText('Oferta suspeita')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /spam/i }));
-    await waitFor(() => expect(config.listQuery).toMatchObject({ labelId: 'SPAM', page: 1 }));
+    await waitFor(() => {
+      expect(screen.getByText('Oferta suspeita')).toBeInTheDocument();
+      expect(screen.queryByText('Email da caixa')).not.toBeInTheDocument();
+    });
   });
 
-  it('marcador personalizado do hook aparece na barra e vira labelId na consulta', async () => {
+  it('marcador personalizado do hook aparece na barra e filtra a lista', async () => {
     config.labels = [
       { id: 'l1', gmail_label_id: 'Label_9', name: 'Clientes VIP', label_type: 'user', color: '#7c3aed', message_count: 0, unread_count: 0 },
     ];
-    config.threads = [makeThread({ subject: 'Thread marcada', label_ids: ['INBOX', 'Label_9'] })];
+    config.threads = [
+      makeThread({ subject: 'Thread comum' }),
+      makeThread({ subject: 'Thread marcada', label_ids: ['INBOX', 'Label_9'] }),
+    ];
     render(<GmailInboxView />);
     fireEvent.click(screen.getByRole('button', { name: /clientes vip/i }));
-    await waitFor(() => expect(config.listQuery).toMatchObject({ labelId: 'Label_9' }));
-    expect(screen.getByText('Thread marcada')).toBeInTheDocument();
-  });
-
-  it('trocar de pasta volta para a página 1', async () => {
-    config.threads = [makeThread({ subject: 'Thread da página 2' })];
-    config.threadsTotalCount = 60;
-    config.threadsPageCount = 3;
-    render(<GmailInboxView />);
-    fireEvent.click(screen.getByRole('button', { name: 'Próxima página' }));
-    await waitFor(() => expect(config.listQuery?.page).toBe(2));
-    fireEvent.click(screen.getByRole('button', { name: /lixeira/i }));
-    await waitFor(() => expect(config.listQuery).toMatchObject({ labelId: 'TRASH', page: 1 }));
-  });
-
-  it('busca consulta o servidor só depois da pausa de digitação e volta para a página 1', async () => {
-    config.threads = [makeThread({ subject: 'Proposta de parceria' })];
-    config.threadsTotalCount = 60;
-    config.threadsPageCount = 3;
-    render(<GmailInboxView />);
-    fireEvent.click(screen.getByRole('button', { name: 'Próxima página' }));
-    await waitFor(() => expect(config.listQuery?.page).toBe(2));
-    fireEvent.change(screen.getByPlaceholderText('Buscar emails...'), { target: { value: '  parceria ' } });
-    await waitFor(() => expect(config.listQuery).toMatchObject({ search: 'parceria', page: 1 }));
-  });
-
-  it('paginação: a próxima página pede a página seguinte e a lista mostra o que voltou', async () => {
-    config.threads = [makeThread({ subject: 'Thread da página 1' })];
-    config.threadsTotalCount = 45;
-    config.threadsPageCount = 3;
-    render(<GmailInboxView />);
-    expect(screen.getByText('Página 1 de 3 · 45 emails')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Página anterior' })).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Próxima página' }));
-    await waitFor(() => expect(config.listQuery?.page).toBe(2));
-    expect(screen.getByText('Thread da página 1')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('Thread marcada')).toBeInTheDocument();
+      expect(screen.queryByText('Thread comum')).not.toBeInTheDocument();
+    });
   });
 
   it('a pasta selecionada vai para a URL e carrega aria-current', async () => {
@@ -316,10 +251,27 @@ describe('GmailInboxView', () => {
 
   it('abre já na pasta indicada pela URL', () => {
     window.history.replaceState({}, '', '/?pasta=IMPORTANT');
-    config.threads = [makeThread({ subject: 'Thread importante' })];
+    config.threads = [
+      makeThread({ subject: 'Importante', is_important: true }),
+      makeThread({ subject: 'Comum', is_important: false }),
+    ];
     render(<GmailInboxView />);
-    expect(config.listQuery).toMatchObject({ labelId: 'IMPORTANT' });
+    expect(screen.getByText('Importante')).toBeInTheDocument();
+    expect(screen.queryByText('Comum')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /importantes/i })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('busca filtra threads pelo assunto', async () => {
+    config.threads = [
+      makeThread({ subject: 'Proposta de parceria' }),
+      makeThread({ subject: 'Fatura vencida' }),
+    ];
+    render(<GmailInboxView />);
+    fireEvent.change(screen.getByPlaceholderText('Buscar emails...'), { target: { value: 'parceria' } });
+    await waitFor(() => {
+      expect(screen.getByText('Proposta de parceria')).toBeInTheDocument();
+      expect(screen.queryByText('Fatura vencida')).not.toBeInTheDocument();
+    });
   });
 
   it('botão Compor exibe o EmailComposer', async () => {
@@ -349,20 +301,6 @@ describe('GmailInboxView', () => {
   it('subscribeToThreads é chamado no mount', () => {
     render(<GmailInboxView />);
     expect(subscribeToThreads).toHaveBeenCalled();
-  });
-
-  it('consulta da lista em andamento mostra o carregador', () => {
-    config.threadsLoading = true;
-    render(<GmailInboxView />);
-    expect(screen.getByRole('status', { name: 'Carregando emails' })).toBeInTheDocument();
-    expect(screen.queryByText('Nenhum email nesta pasta')).not.toBeInTheDocument();
-  });
-
-  it('pasta sem threads mostra o estado vazio com o convite para sincronizar', () => {
-    config.threads = [];
-    render(<GmailInboxView />);
-    expect(screen.getByText('Nenhum email nesta pasta')).toBeInTheDocument();
-    expect(screen.queryByRole('navigation', { name: 'Paginação de emails' })).not.toBeInTheDocument();
   });
 
   // R2-API-059: falha de consulta não é ausência de dado (conta desconectada ou inbox vazio).
@@ -409,31 +347,5 @@ describe('GmailInboxView', () => {
     expect(trigger).toHaveAttribute('aria-label', 'Filtro de status');
     // o valor visível segue exibido dentro do controle
     expect(trigger?.textContent?.trim().length).toBeGreaterThan(0);
-  });
-
-  it('filtro de status escolhido vai ao servidor e volta para a página 1', async () => {
-    config.threads = [makeThread({ subject: 'Thread arquivada' })];
-    render(<GmailInboxView />);
-    expect(config.listQuery?.threadStatus).toBeUndefined();
-    fireEvent.click(screen.getByRole('button', { name: 'Arquivado' }));
-    await waitFor(() => expect(config.listQuery).toMatchObject({ threadStatus: 'archived', page: 1 }));
-  });
-
-  it('conta em reauth_required: Sync vira Reconectar e não sincroniza (evita 409 a cada clique)', () => {
-    config.activeAccount = { ...config.activeAccount!, sync_status: 'reauth_required' };
-    render(<GmailInboxView />);
-    expect(screen.queryByRole('button', { name: /^Sync$/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Sincronizar emails' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Reconectar' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Reconectar Gmail' }));
-    expect(connectGmailMutate).toHaveBeenCalledTimes(2);
-    expect(syncInboxMutate).not.toHaveBeenCalled();
-  });
-
-  it('conta sincronizada mantém o botão Sync', () => {
-    render(<GmailInboxView />);
-    fireEvent.click(screen.getByRole('button', { name: /Sync/ }));
-    expect(syncInboxMutate).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('button', { name: 'Reconectar' })).not.toBeInTheDocument();
   });
 });

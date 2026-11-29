@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { log } from '@/lib/logger';
-import { conversationTabCountsKey } from '@/hooks/chat/useConversationTabCounts';
 import { ViewersIndicator } from './collaboration/ViewersIndicator';
 import { InternalNotesPanel } from './collaboration/InternalNotesPanel';
 import { HandoffDialog, type HandoffResult } from './collaboration/HandoffDialog';
-import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
 
 interface RealtimeCollaborationProps {
   contactId: string;
@@ -22,28 +20,6 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 export function RealtimeCollaboration({ contactId, className }: RealtimeCollaborationProps) {
   const [handoffOpen, setHandoffOpen] = useState(false);
   const queryClient = useQueryClient();
-
-  // `contacts.queue_id` decide o filtro da lista de destinos no diálogo: sem
-  // fila, o guard só permite atribuir para o próprio usuário (mesma regra do
-  // TransferDialog). Em erro/falha fica `undefined` → tratado como sem fila,
-  // o lado conservador (nunca oferece um destino que o trigger vai recusar).
-  // O mesmo SELECT traz o dono atual (`assigned_to`): ele vai para a RPC como
-  // `p_expected_agent_id` (compare-and-set — se outro atendente transferiu antes,
-  // a RPC recusa com 40001 em vez de sobrescrever).
-  const { data: contactRouting } = useQuery({
-    queryKey: ['contact-queue-owner', contactId],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('contacts')
-        .select('queue_id, assigned_to')
-        .eq('id', contactId)
-        .maybeSingle();
-      if (error) throw error;
-      const row = data as { queue_id?: string | null; assigned_to?: string | null } | null;
-      return { queueId: row?.queue_id ?? null, assignedTo: row?.assigned_to ?? null };
-    },
-    enabled: UUID_RE.test(contactId),
-  });
 
   // Antes deste fix o update em `contacts` era escrito sem ler `error` nem as
   // linhas afetadas e o insert da nota também não era conferido: com a policy
@@ -62,31 +38,16 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
 
     const trimmedComment = comment.trim();
 
-    const { data: eventId, error: transferError } = await transferConversation({
-      contactId,
-      toAgentId: agentId,
-      note: trimmedComment || undefined,
-      // Dono lido do banco (null = sem dono); sem leitura ainda, sem compare-and-set.
-      expectedAgentId: contactRouting ? contactRouting.assignedTo : undefined,
+    const { data: eventId, error: transferError } = await supabase.rpc('transfer_conversation', {
+      p_contact_id: contactId,
+      p_to_agent_id: agentId,
+      p_to_queue_id: null,
+      p_note: trimmedComment || null,
     });
-    if (transferError) {
-      // 40001: alguém transferiu/assumiu antes — o diálogo mostra a mensagem clara.
-      if (transferError.code === '40001') throw new Error(transferErrorMessage(transferError, ''));
-      throw transferError;
-    }
+    if (transferError) throw transferError;
     if (!eventId) {
       throw new Error('Nenhuma transferência foi gravada.');
     }
-
-    // A atribuição/fila do contato mudou: os contadores das abas e as DUAS
-    // famílias de notas (painel de notas internas e a lista do contato, que a
-    // nota de handoff alimenta) ficam velhos independentemente de a nota ter
-    // sido salva. `contact-notes` é invalidado pela família porque a chave
-    // inclui o id do usuário (ver `contactNotesKey`).
-    void queryClient.invalidateQueries({ queryKey: conversationTabCountsKey(contactId) });
-    void queryClient.invalidateQueries({ queryKey: ['contact-queue-owner', contactId] });
-    void queryClient.invalidateQueries({ queryKey: ['contact-notes'] });
-    void queryClient.invalidateQueries({ queryKey: ['internal-notes', contactId] });
 
     let noteSaved = true;
     if (trimmedComment) {
@@ -113,6 +74,8 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
         // Sem conteúdo da nota no log (dado de cliente/conversa).
         log.warn('[RealtimeCollaboration] Nota de handoff não pôde ser salva.');
         noteSaved = false;
+      } else {
+        void queryClient.invalidateQueries({ queryKey: ['internal-notes', contactId] });
       }
     }
 
@@ -128,7 +91,7 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
         </Button>
       </div>
       <InternalNotesPanel contactId={contactId} />
-      <HandoffDialog open={handoffOpen} onOpenChange={setHandoffOpen} contactId={contactId} queueId={contactRouting?.queueId} onHandoff={handleHandoff} />
+      <HandoffDialog open={handoffOpen} onOpenChange={setHandoffOpen} contactId={contactId} onHandoff={handleHandoff} />
     </div>
   );
 }

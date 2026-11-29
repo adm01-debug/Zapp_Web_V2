@@ -10,16 +10,6 @@ const LONG_PRESS_MS = 400;
  */
 export const VOLUME_PANEL_ATTRIBUTE = 'data-volume-panel';
 
-/**
- * Marca do GATILHO do controle de volume (alertas e mídias). O atalho global `M`
- * (mudo do áudio em reprodução) cede o toque quando o foco já está aqui: neste
- * controle quem responde ao `M` é o `useVolumeRocker` (E16) — e no gatilho dos
- * ALERTAS ele muda o mudo dos ALERTAS, não o das mídias. Como o registry captura
- * na janela e faz `stopPropagation`, sem esta marca o `M` local ficaria
- * inalcançável.
- */
-export const VOLUME_CONTROL_ATTRIBUTE = 'data-volume-control';
-
 /** O nó está no controle (gatilho) ou dentro do painel montado em portal. */
 function dentroDoControle(node: EventTarget | null, root: HTMLElement | null): boolean {
   if (!(node instanceof Element)) return false;
@@ -57,7 +47,6 @@ export interface VolumeRocker {
   handleTriggerClick: () => void;
   handlePointerDown: () => void;
   handleTriggerKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
-  handleCloseAutoFocus: (event: Event) => void;
 }
 
 /** O mínimo que os dois caminhos de teclado (botão e container) precisam do evento. */
@@ -253,25 +242,6 @@ export function useVolumeRocker({
     [enabled, onAdjust, onToggleMute, step, setOpen],
   );
 
-  const handleCloseAutoFocus = useCallback((event: Event) => {
-    // Sem PopoverTrigger, o FocusScope do Radix não conhece o botão de origem.
-    // Impedimos o fallback tardio (que no Chromium real mandava o foco ao body)
-    // e restauramos o gatilho somente quando o foco ainda estava no controle.
-    // Clique/tab deliberado para outro elemento continua preservado.
-    event.preventDefault();
-    const active = document.activeElement;
-    // O autofocus tardio de um painel antigo pode ocorrer depois de uma
-    // reabertura imediata. Se o foco já está no painel novo, ele é soberano.
-    if (active instanceof Element && active.closest(`[${VOLUME_PANEL_ATTRIBUTE}]`)) return;
-    const focoExterno = active instanceof Element
-      && active !== document.body
-      && active !== document.documentElement
-      && !rootRef.current?.contains(active);
-    if (!focoExterno) {
-      rootRef.current?.querySelector<HTMLButtonElement>(`button[${VOLUME_CONTROL_ATTRIBUTE}]`)?.focus();
-    }
-  }, [rootRef]);
-
   return {
     open,
     setOpen,
@@ -279,6 +249,5 @@ export function useVolumeRocker({
     handleTriggerClick,
     handlePointerDown,
     handleTriggerKeyDown,
-    handleCloseAutoFocus,
   };
 }

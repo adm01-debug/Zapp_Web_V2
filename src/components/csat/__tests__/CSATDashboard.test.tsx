@@ -9,17 +9,12 @@ vi.mock('@/hooks/business/useCSAT', () => ({
   useCSAT: vi.fn(),
 }));
 
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: {
-        div: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) =>
-          <div {...props}>{children}</div>,
-      },
-      useReducedMotion: vi.fn(() => null),
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) =>
+      <div {...props}>{children}</div>,
+  },
+}));
 
 const mockUseCSAT = vi.mocked(useCSAT);
 

@@ -57,37 +57,13 @@ const edgesReais = fs.readdirSync(dirFuncoes, { withFileTypes: true })
   .filter((n) => fs.existsSync(path.join(dirFuncoes, n, 'index.ts')))
   .sort();
 
-// `invoke(` = chamada direta do supabase-js; `invokeEdge(` = wrapper central do front
-// (src/lib/invokeEdge.ts) que injeta o id de correlacao — mesmo chamador de front, grupo A.
-// A forma com generic (`invokeEdge<X>('edge')`, inclusive multi-linha) e coberta por
-// `linhasDaInvocacao`, porque a busca por linha nao enxerga o nome depois do `>`.
+const invoca = (n) => new RegExp(`invoke\\(\\s*['"\`]${n}['"\`]`);
 const rota = (n) => new RegExp(`/functions/v1/${n}(?![\\w-])`);
 const CRON = /cron\.schedule|net\.http_post|pg_cron|supabase_functions\.http_request|http_request_queue/i;
 
 const srcTs = andar(path.join(raiz, 'src'), (n) => /\.(ts|tsx)$/.test(n)).filter((p) => !ehTeste(p));
 const funcoesTs = andar(dirFuncoes, (n) => /\.ts$/.test(n)).filter((p) => !ehTeste(p));
 const migracoes = andar(path.join(raiz, 'supabase/migrations'), (n) => n.endsWith('.sql'));
-
-// `invokeEdge<Resultado>(` e o generic quebrado em várias linhas são a forma
-// normal do wrapper no front (src/lib/invokeEdge.ts). A busca por linha não
-// enxerga o nome da edge quando ela está DEPOIS do `>` do generic, e publicar
-// grupo B nesse caso esconde um chamador de front real (o grupo A vence B).
-// `call<Algo>Function(` cobre o wrapper que recebe o NOME da edge como primeiro
-// argumento em vez da URL (src/hooks/gmail/gmailApi.ts: `callGmailFunction('gmail-send')`,
-// usado por src/hooks/integrations/useGmail.ts e useGmailLabels.ts): sem ele,
-// `gmail-send` e `gmail-sync` ficavam publicadas como órfãs tendo chamador no front.
-const RE_INVOCACAO = /\b(?:invoke(?:Edge)?|call\w*Function)\s*(?:<[\s\S]{0,400}?>)?\s*\(\s*(['"`])([\w.-]+)\1/g;
-
-/** Linhas (1-based) de `arquivo` que invocam `nome`, inclusive com generic multi-linha. */
-function linhasDaInvocacao(arquivo, nome) {
-  const texto = fs.readFileSync(arquivo, 'utf8');
-  const achadas = [];
-  for (const m of texto.matchAll(RE_INVOCACAO)) {
-    if (m[2] !== nome) continue;
-    achadas.push(texto.slice(0, m.index + m[0].indexOf(m[2])).split('\n').length);
-  }
-  return achadas;
-}
 
 const linhasConfigSupabase = linhasDe(path.join(raiz, 'supabase/config.toml'));
 const funcoesExternasConfig = new Map();
@@ -103,18 +79,16 @@ function chamadores(nome) {
   const deCron = [];
   const deConfig = [];
   for (const p of srcTs) {
-    for (const linha of linhasDaInvocacao(p, nome)) doFront.push(`${relativo(p)}:${linha}`);
     const ls = linhasDe(p);
     for (let i = 0; i < ls.length; i++) {
-      if (rota(nome).test(ls[i])) doFront.push(`${relativo(p)}:${i + 1}`);
+      if (invoca(nome).test(ls[i]) || rota(nome).test(ls[i])) doFront.push(`${relativo(p)}:${i + 1}`);
     }
   }
   for (const p of funcoesTs) {
     if (relativo(p).startsWith(`supabase/functions/${nome}/`)) continue;
-    for (const linha of linhasDaInvocacao(p, nome)) deOutraEdge.push(`${relativo(p)}:${linha}`);
     const ls = linhasDe(p);
     for (let i = 0; i < ls.length; i++) {
-      if (rota(nome).test(ls[i])) deOutraEdge.push(`${relativo(p)}:${i + 1}`);
+      if (invoca(nome).test(ls[i]) || rota(nome).test(ls[i])) deOutraEdge.push(`${relativo(p)}:${i + 1}`);
     }
   }
   for (const p of migracoes) {
@@ -133,6 +107,19 @@ function grupoPublicadoEsperado(c) {
   if (c.deCron.length > 0) return 'C';
   if (c.deConfig.length > 0) return 'D';
   return 'E';
+}
+
+function totaisPorColunaMarkdown(doc, titulo) {
+  const inicio = doc.indexOf(`## ${titulo}`);
+  assert.notEqual(inicio, -1, `${titulo} não encontrado`);
+  const resto = doc.slice(inicio);
+  const fimRel = resto.slice(1).search(/\n## /);
+  const bloco = fimRel >= 0 ? resto.slice(0, fimRel + 1) : resto;
+  const totais = new Map();
+  for (const m of bloco.matchAll(/^\| (\*\*)?([A-Za-z]+|[A-E]|total)\1? \| (\*\*)?(\d+)\3? \|$/gm)) {
+    totais.set(m[2], Number(m[4]));
+  }
+  return totais;
 }
 
 const LACUNA_ORFA = 'sem chamador no repositório';
@@ -212,16 +199,30 @@ test('ESTADO.md publica o grupo do primeiro chamador real na ordem A→B→C→D
   }
 });
 
-test('ESTADO.md mantém a lista de órfãs sincronizada com a tabela publicada', () => {
+test('ESTADO.md mantém totais e lista de órfãs sincronizados com a tabela publicada', () => {
   const doc = lerDoc('ESTADO.md');
   assert.ok(doc.includes('existe em `supabase/functions/`'), 'ESTADO.md precisa limitar órfã ao que o repo comprova');
   assert.ok(!doc.includes('existe e é deployada'), 'ESTADO.md não pode afirmar deploy sem prova no repositório');
-  // A lista de órfãs é comparada como CONJUNTO (linhas grupo E), nunca por contagem global:
-  // assim duas entregas empilhadas não se invalidam só porque uma mexeu no resumo da outra.
   const tabela = tabelaDoEstado();
+  const contagem = new Map(['A', 'B', 'C', 'D', 'E'].map((g) => [g, tabela.filter((l) => l.grupo === g).length]));
+  const totais = totaisPorColunaMarkdown(doc, 'Totais');
+  for (const grupo of ['A', 'B', 'C', 'D', 'E']) {
+    assert.equal(totais.get(grupo), contagem.get(grupo), `total do grupo ${grupo} em ESTADO.md divergiu da tabela`);
+  }
+  assert.equal(totais.get('total'), tabela.length, 'total geral de ESTADO.md divergiu da tabela');
+
+  const cabecalhoOrfas = doc.match(/## Órfãs \((\d+)\)/);
+  assert.ok(cabecalhoOrfas, 'ESTADO.md não tem cabeçalho de órfãs com contagem');
+  assert.equal(Number(cabecalhoOrfas[1]), contagem.get('E'), 'contagem do cabeçalho de órfãs divergiu da tabela');
+
   const listaOrfas = [...doc.matchAll(/^- `([\w-]+)`$/gm)].map((m) => m[1]).sort();
   const orfasDaTabela = tabela.filter((l) => l.grupo === 'E').map((l) => l.edge).sort();
   assert.deepEqual(listaOrfas, orfasDaTabela, 'lista Órfãs de ESTADO.md divergiu das linhas grupo E');
+});
+
+test('total de edges do cabeçalho do ESTADO.md bate com a tabela', () => {
+  const total = Number((lerDoc('ESTADO.md').match(/Base: .*?\.\s*(\d+) edges/) || [])[1]);
+  assert.equal(total, edgesReais.length, 'o cabeçalho do ESTADO.md ficou para trás do número de edges');
 });
 
 // ------------------------------------------------------- views (FEATURE_REGISTRY.md)
@@ -298,10 +299,26 @@ function tabelaDoRegistro() {
 test('FEATURE_REGISTRY.md lista exatamente as views do ViewRouter', () => {
   const linhasRegistro = tabelaDoRegistro();
   assert.ok(viewsReais.length > 0, 'nenhuma view encontrada — o teste perdeu o alvo');
+  const totalCabecalho = Number((lerDoc('FEATURE_REGISTRY.md').match(/Base: .*?\.\s*(\d+) views/) || [])[1]);
+  assert.equal(totalCabecalho, viewsReais.length, 'o cabeçalho de FEATURE_REGISTRY.md ficou para trás do número de views');
   const noDoc = linhasRegistro.map((l) => l.view);
   assert.equal(new Set(noDoc).size, noDoc.length, 'FEATURE_REGISTRY.md repete uma view');
   const esperadas = viewsReais.map((v) => v.view).sort();
   assert.deepEqual(noDoc.slice().sort(), esperadas);
+});
+
+test('FEATURE_REGISTRY.md mantém totais sincronizados com a tabela publicada', () => {
+  const doc = lerDoc('FEATURE_REGISTRY.md');
+  const tabela = tabelaDoRegistro();
+  const totais = totaisPorColunaMarkdown(doc, 'Totais');
+  for (const classe of ['Full', 'Partial', 'Suggested']) {
+    assert.equal(
+      totais.get(classe),
+      tabela.filter((l) => l.classe === classe).length,
+      `total ${classe} de FEATURE_REGISTRY.md divergiu da tabela`,
+    );
+  }
+  assert.equal(totais.get('total'), tabela.length, 'total geral de FEATURE_REGISTRY.md divergiu da tabela');
 });
 
 test('FEATURE_REGISTRY.md descreve componente, arquivo e classificação reais', () => {
@@ -405,7 +422,7 @@ test('TESTING_CONVENTION.md descreve os runners reais (configs, scripts e CI)', 
     assert.ok(doc.includes(trecho), `TESTING_CONVENTION.md não cita o passo real da CI: \`${trecho}\``);
   }
   const comandoNodeCi = comandoFoldedDaCi(ci, 'node --test scripts/ci/*.unit.mjs');
-  const comandoNodeDoc = doc.match(/`(node --test scripts\/ci\/\*\.unit\.mjs[^`]*)`/);
+  const comandoNodeDoc = doc.match(/`(node --test scripts\/ci\/\*\.unit\.mjs[^`]+)`/);
   assert.ok(comandoNodeDoc, 'TESTING_CONVENTION.md não cita o comando node:test da CI');
   assert.equal(
     normalizaEspacos(comandoNodeDoc[1]),

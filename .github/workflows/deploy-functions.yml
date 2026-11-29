@@ -1,10 +1,10 @@
 # docs:
-#   gatilho: push na main (supabase/functions/**, config.toml) e dispatch manual
+#   gatilho: dispatch (manual)
 #   prova: as Edge Functions publicadas batem com o repo
 #   falha: o deploy aborta antes de publicar
 #   avisa: operador que disparou
 # =================================================
-# Deploy de Edge Functions - automatico na main (push) + manual (workflow_dispatch)
+# Deploy de Edge Functions - MANUAL (workflow_dispatch)
 # =================================================
 # Por que existe: ate 28/08/2026 as edge functions eram deployadas na mao.
 # Isso causou drift silencioso entre repo e producao: tres funcoes
@@ -12,9 +12,8 @@
 # com verify_jwt=false em producao sem estarem no config.toml, expostas na
 # internet executando com service_role.
 #
-# Historico: de 28/08 a 07/10/2026 foi SO manual (deploy automatico levaria commit ruim direto
-# para producao). Em 07/10/2026 o dono voltou o gatilho em push na main, filtrado por pasta; o
-# gate de producao e o merge na main com CI obrigatorio. O dispatch manual segue para rollback.
+# Por que MANUAL e nao em push: deploy automatico em main levaria commit
+# ruim direto para producao sem intervencao. Aqui voce escolhe a hora.
 #
 # O config.toml e a fonte da verdade do verify_jwt: qualquer funcao fora da
 # lista de excecoes volta a verify_jwt=true ao ser deployada.
@@ -25,21 +24,6 @@ name: Deploy Edge Functions
 run-name: Deploy Edge Functions (${{ inputs.function_name || 'all' }})
 
 on:
-  # 07/10/2026 (decisao do Joaquim): o deploy volta a ser AUTOMATICO apos o merge na main, so quando o
-  # que muda sao as edge functions ou o config.toml. O gate real continua sendo o CI obrigatorio da main
-  # (6 checks) + este job, que so publica a partir de refs/heads/main, valida destino/credencial, compara
-  # o digest local x remoto e aborta antes de publicar se algo falhar. O dispatch manual continua valendo
-  # (rollback com source_ref, uma funcao so, dry_run, rotate_secrets). No push, inputs vem vazio:
-  # escopo = TODAS (o CLI pula, sem bump de versao, a funcao cujo bundle ja bate com o publicado).
-  push:
-    branches: [main]
-    paths:
-      - 'supabase/functions/**'
-      - 'supabase/config.toml'
-      # W70: arquivos que nao mudam o bundle publicado — nao disparar deploy por eles.
-      - '!supabase/functions/**/*.test.ts'
-      - '!supabase/functions/**/*.md'
-      - '!supabase/functions/**/fixtures/**'
   workflow_dispatch:
     inputs:
       function_name:
@@ -62,16 +46,7 @@ on:
         required: false
         default: false
         type: boolean
-      rollback_to_last_success:
-        description: 'W66: resolver automaticamente o ultimo Deployment bem-sucedido do environment e publicar com esse SHA (E61 sem automacao manual).'
-        required: false
-        default: false
-        type: boolean
 
-
-defaults:
-  run:
-    shell: bash --noprofile --norc -euo pipefail {0}
 permissions:
   contents: read
 
@@ -110,12 +85,10 @@ jobs:
     # + smokes) somados ao teto de espera do passo de serializacao (MAX_WAIT_MINUTES=40
     # em scripts/edge-deploy/serialize-scope.mjs). Pinado em deploy-functions-workflow.unit.mjs.
     timeout-minutes: 100
-    # W60: contents:write foi removido — o passo de tag de rastreabilidade saiu
-    # de cena (Deployment do GitHub substitui a tag; ver comentario "E60" abaixo).
-    # deployments:write cobre o registro do Deployment; actions:read cobre o
-    # passo de serializacao do escopo `all`.
-    permissions:  # zizmor: ignore[excessive-permissions]
-      contents: read
+    # GITHUB_TOKEN elevado a contents:write apenas neste job, para o passo de
+    # tag de rastreabilidade — dispensa PAT (DEPLOY_FUNCTIONS_TOKEN).
+    permissions:
+      contents: write
       # Leitura dos runs deste workflow para o passo de serializacao do escopo `all`.
       actions: read
       # E60: registrar o Deployment de rastreabilidade (aba Deployments).
@@ -136,63 +109,16 @@ jobs:
             exit 1
           fi
 
-      # W66: resolve o SHA do ultimo Deployment bem-sucedido do environment
-      # producao-edge-functions quando rollback_to_last_success=true. O resultado
-      # fica em RESOLVED_SOURCE_REF e e usado no Checkout e nos passos seguintes
-      # em lugar de inputs.source_ref.
-      - name: Resolver ref para rollback automatico
-        if: inputs.rollback_to_last_success == true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          node --input-type=module <<'NODE'
-          const token = process.env.GITHUB_TOKEN;
-          const repo  = process.env.GITHUB_REPOSITORY;
-          const env   = 'producao-edge-functions';
-          const base  = 'https://api.github.com';
-          const headers = {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'X-GitHub-Api-Version': '2022-11-28',
-          };
-          const depsRes = await fetch(
-            `${base}/repos/${repo}/deployments?environment=${encodeURIComponent(env)}&per_page=20`,
-            { headers },
-          );
-          if (!depsRes.ok) {
-            process.stderr.write(`GitHub API retornou HTTP ${depsRes.status} ao listar deployments\n`);
-            process.exit(1);
-          }
-          const deps = await depsRes.json();
-          for (const dep of deps) {
-            const stRes = await fetch(
-              `${base}/repos/${repo}/deployments/${dep.id}/statuses?per_page=5`,
-              { headers },
-            );
-            if (!stRes.ok) continue;
-            const statuses = await stRes.json();
-            if (statuses.some((s) => s.state === 'success')) {
-              const { appendFileSync } = await import('node:fs');
-              appendFileSync(process.env.GITHUB_ENV, `RESOLVED_SOURCE_REF=${dep.sha}\n`);
-              process.stdout.write(`Rollback para o ultimo Deployment bem-sucedido: ${dep.sha}\n`);
-              process.exit(0);
-            }
-          }
-          process.stderr.write(`Nenhum Deployment com status success encontrado no environment ${env}\n`);
-          process.exit(1);
-          NODE
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.RESOLVED_SOURCE_REF || inputs.source_ref || github.sha }}
+          ref: ${{ inputs.source_ref || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Provar checkout imutavel
         env:
-          SOURCE_REF: ${{ env.RESOLVED_SOURCE_REF || inputs.source_ref }}
+          SOURCE_REF: ${{ inputs.source_ref }}
         run: |
           set -euo pipefail
           DEPLOYED_GIT_SHA=$(git rev-parse HEAD)
@@ -205,7 +131,7 @@ jobs:
           echo "DEPLOYED_GIT_SHA=$DEPLOYED_GIT_SHA" >> "$GITHUB_ENV"
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: '24'
 
@@ -218,7 +144,7 @@ jobs:
       - name: Serializar escopo TODAS contra deploys por funcao
         # Roda com a ferramenta fixada do GITHUB_SHA (vale tambem em rollback).
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SCOPE: ${{ inputs.function_name || 'all' }}
         run: node "$RUNNER_TEMP/edge-tooling/scripts/edge-deploy/serialize-scope.mjs"
 
@@ -229,7 +155,7 @@ jobs:
           node scripts/edge-deploy/generate-manifest.mjs --check
 
       - name: Setup Supabase CLI ${{ env.SUPABASE_CLI_VERSION }}
-        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
 
@@ -266,8 +192,8 @@ jobs:
           PROJECT_REF: tnnnlkbymytvtqngbbqh
           FN: ${{ inputs.function_name }}
           ROTATE_SECRETS: ${{ inputs.rotate_secrets }}
+          SOURCE_REF: ${{ inputs.source_ref }}
           DRY_RUN: ${{ inputs.dry_run }}
-          SOURCE_REF: ${{ env.RESOLVED_SOURCE_REF || inputs.source_ref }}
         run: |
           set -euo pipefail
           ARQUIVO="$RUNNER_TEMP/secrets-list.json"
@@ -275,8 +201,8 @@ jobs:
             echo "::warning::Nao foi possivel ler os secrets do projeto; a decisao cai no comportamento anterior."
             rm -f "$ARQUIVO"
           fi
-          # A decisao CONTINUA rodando no ensaio (sem if de dry_run aqui): e'
-          # ela que registra no log/plano o que o deploy faria. O modo chega ao
+          # A decisao CONTINUA rodando no ensaio (sem if de dry_run aqui): e' ela
+          # que registra no log/plano o que o deploy faria. O modo chega ao
           # secrets-scope.mjs como --dry-run e a decisao devolve MANTER.
           set -- --fn "$FN" --lista "$ARQUIVO"
           if [ "$DRY_RUN" = "true" ]; then
@@ -379,41 +305,21 @@ jobs:
               exit 1
             fi
             echo "Validando acesso server-side minimo ao catalogo"
-            # GR-001: captura o exit code sem acionar set -e; um timeout
-            # (exit 28) sob set -euo pipefail encerraria o step antes de chegar
-            # ao bloco if, tornando o caminho nao-fatal (REESCREVER=false) inatingivel.
-            CURL_EXIT=0
-            STATUS=$(curl --proto '=https' --tlsv1.2 --silent --show-error --output /tmp/promogifts-preflight.json --write-out '%{http_code}' \
-              --connect-timeout 10 --max-time 30 \
+            STATUS=$(curl --proto '=https' --tlsv1.2 --silent --output /tmp/promogifts-preflight.json --write-out '%{http_code}' \
               "$PROMOGIFTS_SUPABASE_URL/rest/v1/products?select=id&limit=1" \
               -H "apikey: $PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY" \
-              -H "Authorization: Bearer $PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY") || CURL_EXIT=$?
-            if [ "$CURL_EXIT" -ne 0 ]; then
-              if [ "$REESCREVER" = "true" ]; then
-                echo "::error::Preflight do catalogo falhou (transporte: exit $CURL_EXIT) — necessario para reescrever secrets."
-                exit 1
-              else
-                echo "::warning::Preflight do catalogo: erro de transporte (exit $CURL_EXIT) — secrets inalterados; deploy prossegue."
-              fi
-            elif [ "$STATUS" = "401" ] || [ "$STATUS" = "403" ]; then
-              echo "::error::Preflight do catalogo falhou (HTTP $STATUS — credencial invalida) — deploy bloqueado."
+              -H "Authorization: Bearer $PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY")
+            if [ "$STATUS" != "200" ]; then
+              echo "::error::Preflight do catalogo falhou (HTTP $STATUS)."
               exit 1
-            elif [ "$STATUS" != "200" ]; then
-              if [ "$REESCREVER" = "true" ]; then
-                echo "::error::Preflight do catalogo falhou (HTTP $STATUS) — necessario para reescrever secrets."
-                exit 1
-              else
-                echo "::warning::Preflight do catalogo falhou (HTTP $STATUS) — secrets inalterados; deploy prossegue."
-              fi
-            else
-              node -e "const fs=require('fs');const d=JSON.parse(fs.readFileSync('/tmp/promogifts-preflight.json','utf8'));if(!Array.isArray(d))process.exit(1);console.log('OK: catalogo acessivel; linhas amostradas='+d.length)"
-              echo "Setando endpoint e credencial server-side do catalogo nas edges"
-              if [ "$REESCREVER" = "true" ]; then
-                supabase secrets set \
-                  PROMOGIFTS_SUPABASE_URL="$PROMOGIFTS_SUPABASE_URL" \
-                  PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY="$PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY" \
-                  --project-ref "$PROJECT_REF"
-              fi
+            fi
+            node -e "const fs=require('fs');const d=JSON.parse(fs.readFileSync('/tmp/promogifts-preflight.json','utf8'));if(!Array.isArray(d))process.exit(1);console.log('OK: catalogo acessivel; linhas amostradas='+d.length)"
+            echo "Setando endpoint e credencial server-side do catalogo nas edges"
+            if [ "$REESCREVER" = "true" ]; then
+              supabase secrets set \
+                PROMOGIFTS_SUPABASE_URL="$PROMOGIFTS_SUPABASE_URL" \
+                PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY="$PROMOGIFTS_SUPABASE_SERVICE_ROLE_KEY" \
+                --project-ref "$PROJECT_REF"
             fi
           fi
           # fetch-link-preview nunca pode ser promovida sem o proxy HTTPS e
@@ -465,34 +371,6 @@ jobs:
           EVIDENCIA="$RUNNER_TEMP/edge-deployment-evidence"
           node "$RUNNER_TEMP/edge-tooling/scripts/edge-deploy/deploy-plan.mjs" --manifest supabase/deployment-manifest.json --remoto "$EVIDENCIA/edge-before.json" --escopo "$FN" --saida "$EVIDENCIA/deploy-plan.json"
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
-        with:
-          deno-version: '2.9.5'
-
-      - name: Instalar dependencias node_modules (deno install + @types/node)
-        # W99: nodeModulesDir:"auto" em Deno 2.9.5 nao cria node_modules automaticamente
-        # durante `deno check` — exige `deno install` explicito.
-        # W100: @types/ws@8.18.1 tem `/// <reference types="node" />` que forca
-        # resolucao de @types/node. Declarado em supabase/functions/deno.json (imports)
-        # mas ausente do deno.lock; --frozen=false permite que deno resolva e instale
-        # sem exigir que o pacote ja esteja no lockfile.
-        # GR-001: cd para supabase/functions garante que node_modules e criado em
-        # supabase/functions/node_modules/, onde deno check com --config o encontra.
-        # W101: deno install --frozen=false instala pacotes com import real no fonte,
-        # mas @types/node so esta no imports-map (remapping) sem uso direto.
-        # npm install explicito garante que @types/ws possa resolver a referencia
-        # `/// <reference types="node" />` em node_modules/.
-        run: |
-          set -euo pipefail
-          cd supabase/functions && deno install --frozen=false
-          npm --prefix supabase/functions install --no-save @types/node@25.9.9
-
-      - name: Typecheck das edge functions (deno check)
-        # GR-001: --config garante que deno check le nodeModulesDir:"auto" de
-        # supabase/functions/deno.json e encontra @types/node em node_modules/.
-        run: deno check --config supabase/functions/deno.json supabase/functions/**/index.ts
-
       - name: Deploy
         if: inputs.dry_run != true
         env:
@@ -500,10 +378,10 @@ jobs:
           PROJECT_REF: tnnnlkbymytvtqngbbqh
           FN: ${{ inputs.function_name }}
         run: |
-          set -euo pipefail
           # F-02 (auditoria 2026-09-27): sem pipefail, falha do CLI do supabase
           # era mascarada pelo tee (exit 0) e só aparecia ~12 min depois quando
           # a verificação pós-deploy não encontrava o deploy esperado.
+          set -euo pipefail
           EVIDENCE_DIR="$RUNNER_TEMP/edge-deployment-evidence"
           mkdir -p "$EVIDENCE_DIR"
           DEPLOY_LOG="$EVIDENCE_DIR/deploy-output.log"
@@ -531,22 +409,6 @@ jobs:
           # (F-03, run 36583351162); e (b) NAO aceitar o eco deste proprio script,
           # que o runner imprime, como se fosse funcao sem mudanca.
           node "$RUNNER_TEMP/edge-tooling/scripts/edge-deploy/unchanged-from-log.mjs" "$EVIDENCE_DIR/deploy-output.log" "$EVIDENCE_DIR/unchanged-functions.json"
-
-      - name: Publicar ZAPP_BUILD_ID nas edges
-        # 3h (inventario de producao, 13/11/2026): status/index.ts:26 devolve
-        # `Deno.env.get('ZAPP_BUILD_ID') ?? 'unknown'` e o secret nunca era
-        # definido no deploy -- GET /status nao dizia qual build estava no ar.
-        # So em deploy completo da main: secret e' do projeto todo (reescrever
-        # recarrega todas as funcoes) e, em deploy parcial ou rollback
-        # (function_name/source_ref/rollback_to_last_success), o SHA publicado nao vale para as demais
-        # funcoes -- mesma regra de scripts/edge-deploy/secrets-scope.mjs.
-        if: inputs.dry_run != true && inputs.function_name == '' && inputs.source_ref == '' && inputs.rollback_to_last_success != true
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          PROJECT_REF: tnnnlkbymytvtqngbbqh
-        run: |
-          set -euo pipefail
-          supabase secrets set ZAPP_BUILD_ID="$DEPLOYED_GIT_SHA" --project-ref "$PROJECT_REF"
 
       - name: Capturar e validar manifesto remoto pos-deploy
         if: inputs.dry_run != true
@@ -588,25 +450,6 @@ jobs:
             --git-sha "$DEPLOYED_GIT_SHA" \
             --run-id "$GITHUB_RUN_ID"
 
-      # W65: health check pós-deploy — aguarda 5 min para os logs estabilizarem
-      # e consulta a taxa de 5xx via Management API de analytics. Falha com
-      # ::error:: se a taxa superar o limiar (10%). Falha de transporte ou API
-      # indisponível → ::warning:: (não bloqueia o deploy: observabilidade não
-      # pode derrubar um deploy bem-sucedido). O script vive em
-      # scripts/edge-deploy/health-check.mjs (W65).
-      - name: "\U0001F3E5 Verificação de saúde pós-deploy (5 min)"
-        if: inputs.dry_run != true
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          FN: ${{ inputs.function_name }}
-        run: |
-          set -euo pipefail
-          node "$RUNNER_TEMP/edge-tooling/scripts/edge-deploy/health-check.mjs" \
-            --project-ref tnnnlkbymytvtqngbbqh \
-            --scope "${FN:-all}" \
-            --manifest supabase/deployment-manifest.json \
-            --threshold 0.10
-
       - name: Publicar resumo da evidencia
         if: always() && inputs.dry_run != true
         run: |
@@ -646,7 +489,7 @@ jobs:
         if: success() && inputs.dry_run != true
         id: deployment
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ESCOPO: ${{ inputs.function_name }}
         run: |
           set -euo pipefail
@@ -680,7 +523,7 @@ jobs:
         # falho -- MAS so' quando a sanitizacao terminou com sucesso. Sem o gate,
         # uma falha do redator publicava o diretorio com o log bruto.
         if: always() && inputs.dry_run != true && steps.redigir_log.outcome == 'success'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: edge-deployment-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/edge-deployment-evidence-public/

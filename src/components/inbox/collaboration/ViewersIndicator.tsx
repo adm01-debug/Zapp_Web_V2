@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { getLogger } from '@/lib/logger';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -9,9 +8,6 @@ import { Eye, Edit3 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { subscribeTypingByUser } from '@/hooks/chat/typingPresenceStore';
-
-const log = getLogger('ViewersIndicator');
 
 interface Viewer {
   id: string;
@@ -32,72 +28,41 @@ export function useConversationViewers(contactId: string) {
       config: { presence: { key: user.id } },
     });
 
-    // Quem está digitando AGORA: o `track` abaixo (status "estou vendo a tela")
-    // manda `is_typing: false` uma vez e nunca é atualizado — por isso o aviso
-    // nunca acendia. A fonte real é o `useTypingPresence` do campo de mensagem,
-    // que publica no `typingPresenceStore` (mesmo id desta conversa). NÃO abrimos
-    // um segundo canal `typing:${contactId}` aqui: `supabase.channel(topic)`
-    // devolve o MESMO objeto já assinado pelo ChatPanel, e adicionar um listener
-    // de presença num canal já assinado lança exceção (RealtimeChannel.on) —
-    // além de o cleanup daqui derrubar o canal que o chat ainda usa.
-    let typingByUserId: Record<string, boolean> = {};
-
-    const buildViewers = () => {
-      const state = channel.presenceState();
-      const presentViewers: Viewer[] = [];
-      Object.entries(state).forEach(([userId, presences]) => {
-        if (userId !== user.id && Array.isArray(presences) && presences.length > 0) {
-          const presence = presences[0] as Record<string, unknown>;
-          presentViewers.push({
-            id: userId,
-            name: (presence.name as string) || 'Agente',
-            avatar_url: (presence.avatar_url as string) || null,
-            is_typing: typingByUserId[userId] ?? ((presence.is_typing as boolean) || false),
-            last_seen: new Date(),
-          });
-        }
-      });
-      setViewers(presentViewers);
-    };
-
-    const unsubscribeTyping = subscribeTypingByUser(contactId, (typing) => {
-      typingByUserId = typing;
-      buildViewers();
-    });
-
     channel
-      .on('presence', { event: 'sync' }, buildViewers)
-      .subscribe((status) => {
+      .on('presence', { event: 'sync' }, () => {
+        const state = channel.presenceState();
+        const presentViewers: Viewer[] = [];
+        Object.entries(state).forEach(([userId, presences]) => {
+          if (userId !== user.id && Array.isArray(presences) && presences.length > 0) {
+            const presence = presences[0] as Record<string, unknown>;
+            presentViewers.push({
+              id: userId,
+              name: (presence.name as string) || 'Agente',
+              avatar_url: (presence.avatar_url as string) || null,
+              is_typing: (presence.is_typing as boolean) || false,
+              last_seen: new Date(),
+            });
+          }
+        });
+        setViewers(presentViewers);
+      })
+      .subscribe(async (status) => {
         if (status === 'SUBSCRIBED') {
-          // Sem handler, uma falha de rede no select (ou no track) vira
-          // unhandled promise rejection e some — o canal fica sem a presença
-          // do próprio agente sem nenhum aviso.
-          void supabase
+          const { data: profile } = await supabase
             .from('profiles')
             .select('name, avatar_url')
             .eq('user_id', user.id)
-            .maybeSingle()
-            .then(({ data: profile }) =>
-              channel.track({
-                name: profile?.name || 'Agente',
-                avatar_url: profile?.avatar_url || null,
-                is_typing: false,
-                online_at: new Date().toISOString(),
-              })
-            )
-            .then(undefined, (err: unknown) => {
-              log.warn('[ViewersIndicator] Falha ao registrar presença do viewer:', err);
-            });
+            .maybeSingle();
+          await channel.track({
+            name: profile?.name || 'Agente',
+            avatar_url: profile?.avatar_url || null,
+            is_typing: false,
+            online_at: new Date().toISOString(),
+          });
         }
       });
 
-    return () => {
-      // Fecha a inscrição antes de remover o canal: sem o unsubscribe o
-      // socket pode continuar recebendo eventos do canal já removido.
-      void channel.unsubscribe();
-      void supabase.removeChannel(channel).catch(() => {});
-      unsubscribeTyping();
-    };
+    return () => { supabase.removeChannel(channel); };
   }, [contactId, user?.id]);
 
   return viewers;

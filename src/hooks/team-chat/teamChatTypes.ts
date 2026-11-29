@@ -21,9 +21,9 @@ export type TeamMessagePageRow = Functions['get_team_messages_page']['Returns'][
 
 /**
  * Vocabulário do CHECK `team_conversations_type_check`: é o que o banco aceita.
- * `TeamConversation.type` usa este vocabulário inteiro desde que a tela passou a
- * tratar a conversa de departamento (transferência de departamento: o painel
- * precisa distinguir `department` de `group` para liberar o seletor).
+ * A tela de Team Chat hoje só desenha `direct` e `group`, então
+ * `TeamConversation.type` continua com esses dois — conversa de departamento
+ * entra quando a tela tratar dela.
  */
 export type TeamConversationType = 'direct' | 'group' | 'department';
 /** Mesmo vocabulário do CHECK `team_conversation_members_member_role_check`. */
@@ -47,23 +47,13 @@ export const DEPARTMENT_AUDIT_ACTIONS = [
   'create_group',
   'delete_group',
   'whatsapp_updated',
-  'access_requested',
-  'invite_created',
-  'invite_revoked',
-  'invite_accepted',
-  'member_added',
-  'member_removed',
-  'department_transferred',
-  // Ações ainda emitidas pelos hooks legados enquanto migram para RPCs.
-  'add_member',
-  'delete_invite',
 ] as const;
 
 export type DepartmentAuditAction = (typeof DEPARTMENT_AUDIT_ACTIONS)[number];
 
 export interface TeamConversation {
   id: string;
-  type: TeamConversationType;
+  type: 'direct' | 'group';
   name: string | null;
   avatar_url: string | null;
   created_by: string | null;

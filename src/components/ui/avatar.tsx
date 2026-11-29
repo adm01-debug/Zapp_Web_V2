@@ -170,7 +170,7 @@ function AvatarGroup({ avatars, max = 4, size = 'default', className }: AvatarGr
     <div className={cn("flex -space-x-2", className)}>
       {visibleAvatars.map((avatar, index) => (
         <Avatar 
-          key={`${avatar.src ?? ''}-${avatar.alt ?? ''}-${avatar.fallback ?? ''}-${index}`}
+          key={index} 
           size={size}
           className="ring-2 ring-background"
         >

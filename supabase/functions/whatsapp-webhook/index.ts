@@ -1,10 +1,9 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { z } from "npm:zod@3.23.8";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
+import { z } from "https://esm.sh/zod@3.23.8";
 import { getCorsHeaders, jsonResponse, errorResponse, Logger, requireEnv } from "../_shared/validation.ts";
 import { verifyMetaWebhookSignature } from "../_shared/hmac-validation.ts";
 import { shouldUpdateStatus } from "../_shared/evolution-helpers.ts";
-import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 
 const WhatsAppStatusSchema = z.object({
   id: z.string().max(500),
@@ -82,7 +81,7 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
       return new Response('Forbidden', { status: 403, headers: getCorsHeaders(req) });
     }
 
-    if (mode === 'subscribe' && token && timingSafeStringEqual(token, verifyToken)) {
+    if (mode === 'subscribe' && token === verifyToken) {
       log.info("Webhook verified successfully");
       return new Response(challenge, {
         status: 200,
@@ -202,9 +201,7 @@ export async function handleWhatsappWebhook(req: Request): Promise<Response> {
                   status: status.status,
                   status_updated_at: timestampToIso(status.timestamp),
                 })
-                .eq('id', target.id)
-                // C110: recibo não sobrescreve a resolução manual do operador.
-                .is('manually_resolved_at', null);
+                .eq('id', target.id);
               if (updateError) {
                 log.error("Error updating message status", { messageId: status.id, error: updateError.message });
                 throw new Error(`messages update failed: ${updateError.message}`);

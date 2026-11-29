@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,9 +6,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Plus, Edit2, Trash2, Copy, Eye, Search, FileText, Send, CheckCircle2, Clock, XCircle, Loader2, Variable, Globe } from 'lucide-react';
+import { Plus, Edit2, Trash2, Copy, Eye, Search, FileText, Send, CheckCircle2, Clock, XCircle, Loader2, Variable } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import {
@@ -17,8 +15,6 @@ import {
   STATUS_BADGES, EMPTY_TEMPLATE, type WhatsAppTemplate,
 } from '@/hooks/integrations/useWhatsAppTemplates';
 import { useUserRole } from '@/hooks/system/useUserRole';
-import { MetaTemplatesDialog } from './MetaTemplatesDialog';
-import { SendTemplateDialog } from './SendTemplateDialog';
 
 const STATUS_ICONS: Record<string, React.ElementType> = {
   CheckCircle2, Clock, XCircle, FileText,
@@ -34,20 +30,15 @@ export function WhatsAppTemplatesManager() {
     handlePreview, renderPreviewContent, openNew, openEdit,
   } = useWhatsAppTemplates();
 
-  // A RLS permite escrita a admin e supervisor; agentes podem apenas consultar.
-  // O gate acompanha essa permissão para não oferecer ações que falhariam no banco.
-  const { isSupervisor: canWrite } = useUserRole();
+  // R2-MOD-067 / gate de escrita: a rota `wa-templates` é STAFF (admin +
+  // supervisor), mas as políticas de escrita de `whatsapp_templates` são
+  // admin-only (20260315123034 cria "Admins can manage templates";
+  // 20260317222534 troca o insert por "Admins can insert templates"). Sem o
+  // gate, o supervisor clica e o banco recusa com erro de RLS no toast.
+  const { isAdmin } = useUserRole();
 
   // CT-70 — com "reduzir movimento" ligado, as linhas aparecem sem fade.
   const prefersReducedMotion = useReducedMotion();
-
-  // Exclusão de template é irreversível: o clique abre a confirmação e só o
-  // "Excluir" do diálogo chama `handleDelete` (cancelar não apaga nada).
-  const [pendingDelete, setPendingDelete] = useState<WhatsAppTemplate | null>(null);
-  // Templates oficiais na Meta (find/create/delete-template, restauradas após o #2054).
-  const [metaAberto, setMetaAberto] = useState(false);
-  // Envio pelo `send-template` da Edge (template aprovado pela Meta).
-  const [templateParaEnviar, setTemplateParaEnviar] = useState<WhatsAppTemplate | null>(null);
 
   return (
     <div className="space-y-4 md:space-y-6 w-full min-w-0">
@@ -55,15 +46,9 @@ export function WhatsAppTemplatesManager() {
         <div>
           <h2 className="text-lg md:text-xl font-bold text-foreground">Templates WhatsApp</h2>
           <p className="text-xs md:text-sm text-muted-foreground">Gerencie templates oficiais aprovados pelo WhatsApp Business API</p>
-          {!canWrite && <p className="text-xs text-muted-foreground mt-1">Somente administradores e supervisores podem criar, editar ou excluir templates.</p>}
+          {!isAdmin && <p className="text-xs text-muted-foreground mt-1">Somente administradores podem criar, editar, duplicar ou excluir modelos.</p>}
         </div>
-        {canWrite && (
-          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-            <Button variant="outline" onClick={() => setMetaAberto(true)} className="gap-2 w-full sm:w-auto"><Globe className="w-4 h-4" />Templates na Meta</Button>
-            <Button onClick={openNew} className="gap-2 bg-primary hover:bg-primary/90 w-full sm:w-auto"><Plus className="w-4 h-4" />Novo Template</Button>
-          </div>
-        )}
-        {canWrite && metaAberto && <MetaTemplatesDialog open onOpenChange={setMetaAberto} localTemplates={templates} />}
+        {isAdmin && <Button onClick={openNew} className="gap-2 bg-primary hover:bg-primary/90 w-full sm:w-auto"><Plus className="w-4 h-4" />Novo Template</Button>}
       </div>
 
       <div className="flex gap-3 flex-wrap">
@@ -98,7 +83,7 @@ export function WhatsAppTemplatesManager() {
             <div className="p-8 text-center">
               <FileText className="w-12 h-12 mx-auto text-muted-foreground mb-3" />
               <p className="text-muted-foreground">Nenhum template encontrado</p>
-              {canWrite && <Button variant="outline" className="mt-4" onClick={openNew}><Plus className="w-4 h-4 mr-2" />Criar primeiro template</Button>}
+              {isAdmin && <Button variant="outline" className="mt-4" onClick={openNew}><Plus className="w-4 h-4 mr-2" />Criar primeiro template</Button>}
             </div>
           ) : (
             <Table>
@@ -134,11 +119,13 @@ export function WhatsAppTemplatesManager() {
                         <TableCell className="text-right">
                           <div className="flex gap-1 justify-end">
                             <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Visualizar ${template.name}`} onClick={() => handlePreview(template)}><Eye className="w-4 h-4" /></Button>
-                            {/* Só template "Aprovado (local)": o status é do cadastro local, não confirmação da Meta. */}
-                            {canWrite && template.status === 'approved' && <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Enviar ${template.name}`} title="Enviar (aprovado no cadastro local)" onClick={() => setTemplateParaEnviar(template)}><Send className="w-4 h-4" /></Button>}
-                            {canWrite && <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Editar ${template.name}`} onClick={() => openEdit(template)}><Edit2 className="w-4 h-4" /></Button>}
-                            {canWrite && <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Duplicar ${template.name}`} onClick={() => handleDuplicate(template)}><Copy className="w-4 h-4" /></Button>}
-                            {canWrite && <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" aria-label={`Excluir ${template.name}`} onClick={() => setPendingDelete(template)}><Trash2 className="w-4 h-4" /></Button>}
+                            {isAdmin && (
+                              <>
+                                <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Editar ${template.name}`} onClick={() => openEdit(template)}><Edit2 className="w-4 h-4" /></Button>
+                                <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Duplicar ${template.name}`} onClick={() => handleDuplicate(template)}><Copy className="w-4 h-4" /></Button>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" aria-label={`Excluir ${template.name}`} onClick={() => handleDelete(template.id)}><Trash2 className="w-4 h-4" /></Button>
+                              </>
+                            )}
                           </div>
                         </TableCell>
                       </motion.tr>
@@ -242,26 +229,6 @@ export function WhatsAppTemplatesManager() {
           )}
         </DialogContent>
       </Dialog>
-
-      <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => { if (!open) setPendingDelete(null); }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Excluir template?</AlertDialogTitle>
-            <AlertDialogDescription>
-              {pendingDelete ? <>O template <span className="font-semibold text-foreground">&quot;{pendingDelete.name}&quot;</span> será removido. </> : null}
-              Esta ação não pode ser desfeita.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={() => { if (pendingDelete) handleDelete(pendingDelete.id); setPendingDelete(null); }}
-            >Excluir</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-      <SendTemplateDialog template={templateParaEnviar} onOpenChange={(aberto) => { if (!aberto) setTemplateParaEnviar(null); }} />
     </div>
   );
 }

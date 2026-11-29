@@ -19,10 +19,9 @@
  *   - O scheduler NÃO mexe em status 'sending' — isso é do tick (X012). Aqui só
  *     saem 'start' para agendadas vencidas e retomadas de pausas elegíveis.
  */
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { getCorsHeaders, handleCors, internalErrorResponse, Logger } from "../_shared/validation.ts";
 import { AUTO_RESUME_REASONS, connectionStatusResolver, selectResumableCampaigns } from "../_shared/talkx-resume-policy.ts";
-import { isInstancePaused } from "../_shared/instance_pause.ts";
 import { parseBusinessHours, type BusinessHours } from "../_shared/talkx-window.ts";
 import { timingSafeEqual } from "../_shared/hmac-validation.ts";
 
@@ -47,17 +46,6 @@ export const TALKX_SEND_TIMEOUT_MS = 10_000;
  * pina que ela é usada.
  */
 const CRON_SECRET_RPC = "get_talkx_cron_secret";
-
-/**
- * Recorrência (diária/semanal): RPC service_role que, a partir de uma ocorrência
- * 'completed', cria a próxima como 'scheduled' já sem quem recebeu em qualquer
- * ocorrência anterior da série. Em `const` pelo mesmo motivo de CRON_SECRET_RPC
- * (guard de acoplamento código↔banco). Pausada/cancelada nunca chega aqui: a RPC
- * só age sobre 'completed'.
- */
-const RECURRENCE_RPC = "schedule_next_talkx_recurrence";
-/** Teto de séries avançadas por tick (as demais ficam para o tick seguinte). */
-export const MAX_RECURRENCES_PER_TICK = 10;
 
 /**
  * Seam de teste: tudo que o handler precisa do mundo externo pode ser injetado,
@@ -193,38 +181,16 @@ export async function handleTalkxScheduler(
         .filter((id): id is string => typeof id === "string"),
     )];
     const connectionStatusById = new Map<string, string | null>();
-    const instanceIdByConnection = new Map<string, string>();
     if (connectionIds.length > 0) {
       const { data: connections, error: connectionsErr } = await supabase
         .from("whatsapp_connections")
-        .select("id, status, instance_id")
+        .select("id, status")
         .in("id", connectionIds);
       if (connectionsErr) {
         log.error("Error fetching connections for auto-resume", { error: connectionsErr.message });
       }
       for (const connection of connections ?? []) {
         connectionStatusById.set(connection.id as string, (connection.status as string | null) ?? null);
-        if (typeof connection.instance_id === "string") instanceIdByConnection.set(connection.id as string, connection.instance_id);
-      }
-    }
-
-    // C121: instâncias ainda em pausa entre as campanhas pausadas por `instance_paused`.
-    // Fail-CLOSED aqui, ao contrário do envio: a RPC indisponível deixa a instância como
-    // "pausada" e a campanha fica parada. Retomar sem saber se a pausa acabou voltaria a
-    // enviar pela instância que o operador mandou parar; o envio tem o fail-open porque lá
-    // o risco é o oposto (derrubar entrega boa).
-    const pausedInstances = new Set<string>();
-    const instancePauseUnknown = new Set<string>();
-    for (const campaign of pausedCampaigns ?? []) {
-      if (campaign.pause_reason !== "instance_paused") continue;
-      const instanceId = instanceIdByConnection.get(campaign.whatsapp_connection_id as string);
-      if (!instanceId || pausedInstances.has(instanceId) || instancePauseUnknown.has(instanceId)) continue;
-      const rpcErrors: Array<string | undefined> = [];
-      const stillPaused = await isInstancePaused(supabase, instanceId, (code) => rpcErrors.push(code));
-      if (rpcErrors.length > 0) {
-        instancePauseUnknown.add(instanceId);
-      } else if (stillPaused) {
-        pausedInstances.add(instanceId);
       }
     }
 
@@ -253,10 +219,6 @@ export async function handleTalkxScheduler(
       connectionStatusResolver(connectionStatusById),
       now,
       businessHours,
-      (campaign) => {
-        const instanceId = instanceIdByConnection.get(campaign.whatsapp_connection_id as string);
-        return instanceId ? (pausedInstances.has(instanceId) || instancePauseUnknown.has(instanceId)) : false;
-      },
     );
 
     // X015: no máximo 1 retomada por conexão. selectResumableCampaigns devolve só a
@@ -293,45 +255,9 @@ export async function handleTalkxScheduler(
       resumeCandidates.push(decision);
     }
 
-    // ── 2c. Recorrência: ocorrências concluídas sem sucessora ───────────────────────
-    // A nova ocorrência nasce 'scheduled' e dispara pelo passo 1 de um tick futuro.
-    // Falha aqui nunca derruba o tick: a ocorrência continua sem sucessora e é
-    // tentada de novo no próximo.
-    let recurrenceScheduled = 0;
-    // Refazer 2, Ponto 3: falha da RPC de avanço é contada e devolvida em
-    // recurrence_errors — exibir "0 recorrências" com erro real seria
-    // informação falsa. O tick continua (200) para uma série quebrada não
-    // derrubar os envios devidos, mas o erro fica visível no retorno e no log.
-    let recurrenceErrors = 0;
-    const { data: recurringDone, error: recurrenceErr } = await supabase
-      .from("talkx_campaigns")
-      .select("id")
-      .eq("status", "completed")
-      .not("recurrence_frequency", "is", null)
-      .is("recurrence_next_campaign_id", null)
-      .is("recurrence_closed_at", null)
-      .limit(MAX_RECURRENCES_PER_TICK);
-    if (recurrenceErr) {
-      recurrenceErrors += 1;
-      log.error("Error fetching recurring campaigns", { error: recurrenceErr.message });
-    }
-    for (const row of recurringDone ?? []) {
-      const { data: outcome, error: rpcErr } = await supabase.rpc(RECURRENCE_RPC, { p_campaign_id: row.id });
-      if (rpcErr) {
-        recurrenceErrors += 1;
-        log.error(`Recurrence failed for campaign ${row.id}`, { error: rpcErr.message });
-        continue;
-      }
-      const scheduled = (outcome as { scheduled?: unknown } | null)?.scheduled === true;
-      if (scheduled) recurrenceScheduled += 1;
-      log.info(`Recurrence ${scheduled ? "scheduled next occurrence" : "not scheduled"}: ${row.id}`, {
-        outcome: outcome as Record<string, unknown> | null,
-      });
-    }
-
     if (!dueCampaigns?.length && !resumeCandidates.length) {
       return new Response(
-        JSON.stringify({ success: true, message: "No campaigns due or resumable", checked_at: nowIso, recurrence_scheduled: recurrenceScheduled, recurrence_errors: recurrenceErrors }),
+        JSON.stringify({ success: true, message: "No campaigns due or resumable", checked_at: nowIso }),
         { headers }
       );
     }
@@ -353,12 +279,7 @@ export async function handleTalkxScheduler(
           'talkx_campaign_window_open',
           { p_campaign_id: campaign.id, p_at: nowIso },
         );
-        // A RPC é RETURNS TABLE(allowed, reason, next_window): o PostgREST devolve
-        // um array de linhas. `true` puro segue aceito (contrato antigo).
-        const windowRow = Array.isArray(windowOpen) ? windowOpen[0] : windowOpen;
-        const isWindowOpen = windowOpen === true
-          || (windowRow as { allowed?: unknown } | null | undefined)?.allowed === true;
-        if (winErr || !isWindowOpen) {
+        if (winErr || windowOpen !== true) {
           log.info(`Campanha fora da janela de envio: ${campaign.name} (${campaign.id})`, {
             campaignId: campaign.id,
             windowOpen,
@@ -414,8 +335,6 @@ export async function handleTalkxScheduler(
         started: results.filter((r) => r.success && r.action === 'start').length,
         resumed: results.filter((r) => r.success && r.action === 'resume').length,
         failed: results.filter((r) => !r.success).length,
-        recurrence_scheduled: recurrenceScheduled,
-        recurrence_errors: recurrenceErrors,
         details: results,
       }),
       { headers }

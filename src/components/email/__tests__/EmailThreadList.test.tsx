@@ -9,19 +9,14 @@ import { EmailThreadList } from '../EmailThreadList';
 import type { EmailThread } from '@/hooks/integrations/useGmail';
 import { EMAIL_THREAD_DEFAULT_FILTERS, EMAIL_THREAD_PAGE_SIZE } from '@/lib/emailThreadQuery';
 
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: new Proxy({}, {
-        get: (_t: unknown, prop: string) => {
-          if (prop === 'button' || prop === 'div') return ({ children, ...props }: Record<string, unknown>) => <button type="button" {...props}>{children as React.ReactNode}</button>;
-          return ({ children }: Record<string, unknown>) => <div>{children as React.ReactNode}</div>;
-        },
-      }),
-      useReducedMotion: vi.fn(() => null),
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: new Proxy({}, {
+    get: (_t: unknown, prop: string) => {
+      if (prop === 'button' || prop === 'div') return ({ children, ...props }: Record<string, unknown>) => <button type="button" {...props}>{children as React.ReactNode}</button>;
+      return ({ children }: Record<string, unknown>) => <div>{children as React.ReactNode}</div>;
+    },
+  }),
+}));
 
 function makeThread(overrides: Partial<EmailThread> = {}): EmailThread {
   return {
@@ -119,24 +114,5 @@ describe('EmailThreadList (OTH-005)', () => {
     render(<EmailThreadList {...baseProps} threads={[makeThread()]} filters={{ ...EMAIL_THREAD_DEFAULT_FILTERS, filter: 'unread', period: '30d', search: 'Maria' }} />);
     expect(screen.getByPlaceholderText('Buscar...')).toHaveValue('Maria');
     expect(screen.getByText('Limpar')).toBeInTheDocument();
-  });
-
-  it('needsReconnect: sincronizar vira "Reconectar Gmail" (cabeçalho e inbox vazio)', () => {
-    const onSync = vi.fn();
-    const onReconnect = vi.fn();
-    render(<EmailThreadList {...baseProps} threads={[]} totalCount={0} onSync={onSync} needsReconnect onReconnect={onReconnect} />);
-    expect(screen.queryByRole('button', { name: 'Sincronizar conversas' })).not.toBeInTheDocument();
-    expect(screen.queryByText(/Sincronizar agora/)).not.toBeInTheDocument();
-    const botoes = screen.getAllByRole('button', { name: /Reconectar Gmail/ });
-    expect(botoes).toHaveLength(2);
-    botoes.forEach((b) => fireEvent.click(b));
-    expect(onReconnect).toHaveBeenCalledTimes(2);
-    expect(onSync).not.toHaveBeenCalled();
-  });
-
-  it('sem needsReconnect o botão de sincronizar continua', () => {
-    render(<EmailThreadList {...baseProps} threads={[]} totalCount={0} />);
-    expect(screen.getByRole('button', { name: 'Sincronizar conversas' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Reconectar Gmail/ })).not.toBeInTheDocument();
   });
 });

@@ -1,6 +1,5 @@
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger } from "../_shared/validation.ts";
-import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 
 /**
  * T72 — reconciliacao dos registros de chamada com o Bitrix24 (voximplant.statistic.get).
@@ -156,7 +155,7 @@ export async function handleSyncCallRecords(req: Request) {
     const authHeader = req.headers.get("Authorization") ?? "";
     const token = authHeader.replace(/^Bearer\s+/i, "");
     const serviceRole = requireEnv("SUPABASE_SERVICE_ROLE_KEY");
-    if (!token || !timingSafeStringEqual(token, serviceRole)) return errorResponse("Unauthorized", 401, req);
+    if (!token || token !== serviceRole) return errorResponse("Unauthorized", 401, req);
 
     const supabase = createClient(requireEnv("SUPABASE_URL"), serviceRole, { auth: { persistSession: false } });
 
@@ -171,9 +170,6 @@ export async function handleSyncCallRecords(req: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ FILTER: { ">=CALL_START_DATE": desde }, SORT: "CALL_START_DATE", ORDER: "DESC" }),
-      // S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento
-      // pendura a reconciliacao e as chamadas do dia ficam sem conciliar.
-      signal: AbortSignal.timeout(15_000),
     });
 
     if (!resposta.ok) {

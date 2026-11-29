@@ -2,11 +2,10 @@
  * Shared Zod schemas for Edge Function input validation.
  * Import: import { z, parseBody, ... } from "../_shared/schemas.ts";
  */
-import { z } from "npm:zod@3.23.8";
+import { z } from "https://esm.sh/zod@3.23.8";
 // E45: a lista de ações válidas do `evolution-api` NÃO é reescrita aqui — vem
 // dos conjuntos que o próprio handler usa para autorizar (fonte única).
-import { CONTROL_ACTIONS, MESSAGE_AUTHOR_ACTIONS, READ_ACTIONS, SEND_ACTIONS } from "./evolution-control-authz.ts";
-import { allowedOriginFor } from "./cors-origins.ts";
+import { CONTROL_ACTIONS, READ_ACTIONS, SEND_ACTIONS } from "./evolution-control-authz.ts";
 
 export { z };
 
@@ -148,60 +147,6 @@ export const AiChurnAnalysisSchema = z.object({
 
 export const AiClassifyTicketsSchema = z.object({
   limit: z.number().int().min(1).max(200).optional().default(50),
-});
-
-// ─── Schemas de input das capacidades RADAR AI ───────────────
-export const AiObjectionHandlerSchema = z.object({
-  messages: z.array(MessageSchema).max(50),
-  clientText: z.string().max(2000).optional(),
-  context: z.string().max(500).optional(),
-  requestId: z.string().uuid().optional(),
-});
-
-export const AiPriceAnchorSchema = z.object({
-  messages: z.array(MessageSchema).max(50),
-  clientText: z.string().max(2000).optional(),
-  productType: z.string().max(100).optional(),
-  unitPrice: z.number().min(0).optional(),
-  context: z.string().max(500).optional(),
-  requestId: z.string().uuid().optional(),
-});
-
-export const AiLossRiskSchema = z.object({
-  messages: z.array(MessageSchema).max(50),
-  daysSinceLastContact: z.number().int().min(0).optional(),
-  context: z.string().max(500).optional(),
-  requestId: z.string().uuid().optional(),
-});
-
-export const AiDeadlineCalculatorSchema = z.object({
-  messages: z.array(MessageSchema).max(50),
-  eventDate: z.string().optional(),
-  productType: z.string().max(100).optional(),
-  context: z.string().max(500).optional(),
-  requestId: z.string().uuid().optional(),
-});
-
-export const AiLeadTemperatureSchema = z.object({
-  messages: z.array(MessageSchema).max(50),
-  context: z.string().max(500).optional(),
-  requestId: z.string().uuid().optional(),
-});
-
-export const AiProductRecommendationSchema = z.object({
-  messages: z.array(MessageSchema).max(50),
-  eventType: z.string().max(100).optional(),
-  budget: z.number().min(0).optional(),
-  quantity: z.number().int().min(1).optional(),
-  context: z.string().max(500).optional(),
-  requestId: z.string().uuid().optional(),
-});
-
-export const AiMultimodalAnalysisSchema = z.object({
-  imageUrl: z.string().url(),
-  context: z.string().max(500).optional(),
-  conversationContext: z.string().max(1000).optional(),
-  requestId: z.string().uuid().optional(),
 });
 
 // ─── ElevenLabs schemas ──────────────────────────────────────
@@ -406,10 +351,7 @@ export const DetectNewDeviceSchema = z.object({
 
 // ─── Scheduled Report ────────────────────────────────────────
 export const ScheduledReportSchema = z.object({
-  reportId: z.string().uuid("reportId must be a valid UUID").optional(),
-  configId: z.string().uuid("configId must be a valid UUID").optional(),
-}).refine((body) => (body.configId !== undefined) !== (body.reportId !== undefined), {
-  message: "Informe exatamente um campo: configId (dashboard) ou reportId (legado)",
+  reportId: z.string().uuid("reportId must be a valid UUID"),
 });
 
 // ─── Gmail Send ──────────────────────────────────────────────
@@ -474,8 +416,7 @@ export const WebAuthnActionSchema = z.object({
 
 // ─── External DB Bridge ─────────────────────────────────────
 export const ExternalDbBridgeSchema = z.object({
-  // Z019: insert/update/delete removidos — allowlist só permite select/rpc.
-  action: z.enum(['select', 'rpc']),
+  action: z.enum(['select', 'rpc', 'insert', 'update', 'delete']),
   table: z.string().max(100).optional(),
   rpc: z.string().max(100).optional(),
   params: z.record(z.unknown()).optional(),
@@ -684,7 +625,7 @@ export function parseBody<T>(schema: z.ZodSchema<T>, data: unknown):
  */
 export function validationErrorResponse(
   source: { issues?: FieldError[]; error?: string } | z.ZodError | FieldError[],
-  req?: Request,
+  _req?: Request,
   contractVersion: 1 | 2 = 1,
 ): Response {
   let fields: FieldError[];
@@ -701,19 +642,9 @@ export function validationErrorResponse(
     status: 422,
     headers: {
       'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': allowedOriginFor(req),
+      'Access-Control-Allow-Origin': 'https://zapp-web-v2.vercel.app',
       'x-contract-version': String(contractVersion),
-      // Mesmo conjunto de SECURITY_HEADERS em validation.ts (duplicado aqui,
-      // não importado, para manter este módulo importável em Node p/ testes).
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'DENY',
-      'X-XSS-Protection': '1; mode=block',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       'Cache-Control': 'no-store',
-      'Content-Security-Policy-Report-Only':
-        "default-src 'none'; script-src 'none'; object-src 'none'; report-uri /csp-report",
       Vary: 'Origin',
     },
   });
@@ -789,17 +720,15 @@ export const AvatarsRefreshHeadersSchema = z.object({
 // src/hooks/evolution/useEvolutionApiCore.ts:29). O schema valida o CORPO:
 // quando `action` vem nele, tem de ser uma ação que o handler implementa.
 //
-// A lista NÃO é reescrita aqui de propósito: `CONTROL_ACTIONS ∪
-// MESSAGE_AUTHOR_ACTIONS ∪ SEND_ACTIONS ∪ READ_ACTIONS` já é a fonte única usada
-// para autorizar, e o teste
+// A lista NÃO é reescrita aqui de propósito: `CONTROL_ACTIONS ∪ SEND_ACTIONS ∪
+// READ_ACTIONS` já é a fonte única usada para autorizar, e o teste
 // `_shared/__tests__/evolution-control-authz.test.ts` ("matriz é exaustiva")
-// prova, lendo o fonte do handler, que os quatro conjuntos cobrem exatamente
+// prova, lendo o fonte do handler, que os três conjuntos cobrem exatamente
 // todos os `action === '...'` de `evolution-api/index.ts`. Duplicar os 113
 // literais criaria uma segunda lista para dessincronizar (uma ação nova no
 // handler seria recusada em 422 até alguém lembrar de copiá-la para cá).
 export const EVOLUTION_API_ACTIONS: readonly string[] = [
   ...CONTROL_ACTIONS,
-  ...MESSAGE_AUTHOR_ACTIONS,
   ...SEND_ACTIONS,
   ...READ_ACTIONS,
 ].sort();
@@ -815,135 +744,25 @@ export const EVOLUTION_API_ACTIONS: readonly string[] = [
 // `''`, caía na checagem do E17 e seguia o mesmo caminho — `null` continua
 // equivalente a "ausente". O que passa a ser recusado é o TIPO errado
 // (`{instanceName: 5}` virava `"5"` e mirava uma instância inexistente).
-// E17/B2 (12/10/2026): o NOME da instância vira path/query da URL que vai ao
-// provedor (`/instance/delete/${instance}`, `?instanceName=${instance}`). Sem um
-// conjunto de caracteres, um nome com `/`, `?`, `#` ou espaço reescrevia a rota
-// (path traversal / injeção de query). O app só gera `[a-z0-9_]` (front
-// generateInstanceName) e as conexões legadas são alfanuméricas; o conjunto
-// aceita também `-` e maiúsculas para não quebrar nomes já gravados. Recusa
-// (422) em vez de escapar-e-seguir: nome fora do conjunto é payload inválido.
-export const INSTANCE_NAME_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
-
 export const EvolutionApiRequestSchema = z.object({
   action: z.enum(EVOLUTION_API_ACTIONS as [string, ...string[]], {
     errorMap: () => ({ message: 'Ação desconhecida: não é uma ação suportada pelo evolution-api.' }),
   }).nullish(),
   instanceName: z.string().max(200).nullish(),
   instance: z.string().max(200).nullish(),
-  // offer-call: duração limitada como no offerCallSchema da Evolution v2 (1 a 15 s).
-  callDuration: z.number().int().min(1, 'callDuration mínimo: 1 s').max(15, 'callDuration máximo: 15 s (offerCallSchema da Evolution v2)').nullish(),
-  isVideo: z.boolean().nullish(),
-}).passthrough().superRefine((value, ctx) => {
-  const raw = (value as { instanceName?: unknown; instance?: unknown });
-  // `instanceName: ""` com `instance` preenchido é ambíguo: o handler escolhe a
-  // instância por `instanceName || instance` (string vazia é falsy) e usaria o
-  // segundo campo. Recusa em vez de adivinhar qual dos dois vale.
-  if (raw.instanceName === '' && typeof raw.instance === 'string' && raw.instance.length > 0) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ['instanceName'],
-      message: 'instanceName vazio com instance preenchido — envie só um dos dois.',
-    });
-    return;
-  }
-  // Valida EXATAMENTE o valor que o handler usa (resolveEvolutionInstanceName).
-  // Antes a checagem olhava `instanceName ?? instance` e o handler usava
-  // `instanceName || instance`: com `instanceName: ""` a validação via a string
-  // vazia (e pulava) enquanto o handler montava a URL com `instance` sem checagem.
-  const candidate = resolveEvolutionInstanceName(raw);
-  if (candidate.length === 0) return;
-  if (INSTANCE_NAME_PATTERN.test(candidate)) return;
-  ctx.addIssue({
-    code: z.ZodIssueCode.custom,
-    path: [typeof raw.instanceName === 'string' && raw.instanceName.length > 0 ? 'instanceName' : 'instance'],
-    message: 'Nome de instância inválido — use apenas letras, números, "-" e "_" (até 128 caracteres).',
-  });
-});
-
-/**
- * Instância alvo de uma chamada à `evolution-api`: fonte ÚNICA usada tanto pela
- * validação do schema quanto pelo handler, para que o valor validado seja o
- * mesmo que vira path/query da URL do provedor. `instanceName` tem precedência;
- * `instance` é o alias legado. Tipos não-string viram '' (o schema já os recusa).
- */
-export function resolveEvolutionInstanceName(body: { instanceName?: unknown; instance?: unknown }): string {
-  if (typeof body.instanceName === 'string' && body.instanceName.length > 0) return body.instanceName;
-  if (typeof body.instance === 'string' && body.instance.length > 0) return body.instance;
-  return '';
-}
-
-/**
- * JID de grupo do WhatsApp (`<dígitos>@g.us`, ou o formato antigo
- * `<dígitos>-<dígitos>@g.us`). Usado onde o JID vira query string da URL do
- * provedor (`group-invite-code`): fora desse formato é payload inválido.
- */
-export const GROUP_JID_PATTERN = /^[0-9]{1,32}(-[0-9]{1,32})?@g\.us$/;
-
-/**
- * Número ou JID de contato aceito onde o valor vira query string da URL do
- * provedor (`fetch-profile-picture`): dígitos (com `+` opcional) ou JID de
- * usuário/LID/grupo. Qualquer outro caractere (`&`, `#`, `/`, espaço) é recusado.
- */
-export const WHATSAPP_NUMBER_OR_JID_PATTERN = /^\+?[0-9]{1,32}(-[0-9]{1,32})?(@(s\.whatsapp\.net|c\.us|lid|g\.us))?$/;
+}).passthrough();
 
 /**
  * Ações globais — as ÚNICAS que não operam sobre uma instância (E17).
  * `list-instances` lista todas as instâncias da GO; `bootstrap-instance-token`
- * migra o token legado para o Vault; `reconcile-instances` compara o provedor
- * com whatsapp_connections (só leitura, só nomes). Todas as demais exigem o alvo.
+ * migra o token legado para o Vault. Todas as demais exigem o alvo.
  */
 export const EVOLUTION_API_INSTANCE_FREE_ACTIONS: readonly string[] = [
   'list-instances',
   'bootstrap-instance-token',
-  'reconcile-instances',
 ];
 
 /** `instance` (instanceName) é obrigatória para a ação? */
 export function evolutionApiRequiresInstance(action: string): boolean {
   return !EVOLUTION_API_INSTANCE_FREE_ACTIONS.includes(action);
-}
-
-// ─── Telefone brasileiro (create-connection) ─────────────────
-// Mesma regra do V3 (src/lib/phoneUtils.ts): 67 DDDs válidos + nono dígito do
-// celular antigo (DDD + 8 dígitos iniciando em 6-9). A saída é E.164 só-dígitos
-// COM o DDI 55 — o formato canônico do resto do Edge
-// (`_shared/messaging/phone.ts`). Recusa (nunca trunca/corrige em silêncio)
-// qualquer coisa fora disso: é o que impede gravar `phone_number` inválido e só
-// descobrir no pareamento.
-export const VALID_BR_DDDS: ReadonlySet<string> = new Set([
-  '11', '12', '13', '14', '15', '16', '17', '18', '19',
-  '21', '22', '24', '27', '28',
-  '31', '32', '33', '34', '35', '37', '38',
-  '41', '42', '43', '44', '45', '46',
-  '47', '48', '49',
-  '51', '53', '54', '55',
-  '61', '62', '63', '64', '65', '66', '67', '68', '69',
-  '71', '73', '74', '75', '77', '79',
-  '81', '82', '83', '84', '85', '86', '87', '88', '89',
-  '91', '92', '93', '94', '95', '96', '97', '98', '99',
-]);
-
-export type BrazilianPhoneResult =
-  | { ok: true; value: string }
-  | { ok: false; message: string };
-
-/** Normaliza/valida um telefone brasileiro para E.164 só-dígitos (DDI 55). */
-export function normalizeBrazilianPhone(raw: unknown): BrazilianPhoneResult {
-  const digits = String(raw ?? '').replace(/\D/g, '');
-  if (!digits) return { ok: false, message: 'Telefone é obrigatório.' };
-  let national = digits;
-  if (national.startsWith('55') && (national.length === 12 || national.length === 13)) {
-    national = national.slice(2);
-  }
-  if (national.length !== 10 && national.length !== 11) {
-    return { ok: false, message: 'Telefone inválido: informe DDD + número (10 ou 11 dígitos).' };
-  }
-  const ddd = national.slice(0, 2);
-  if (!VALID_BR_DDDS.has(ddd)) {
-    return { ok: false, message: `Telefone inválido: DDD ${ddd} não existe.` };
-  }
-  if (national.length === 10 && '6789'.includes(national[2])) {
-    national = `${national.slice(0, 2)}9${national.slice(2)}`;
-  }
-  return { ok: true, value: `55${national}` };
 }

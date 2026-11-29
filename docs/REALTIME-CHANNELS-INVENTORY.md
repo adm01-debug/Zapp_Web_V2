@@ -57,6 +57,7 @@ canal (o corte por linha é a RLS da tabela); `usuário`/`contato`/`conversa`/`m
 | `sla-breaches` | `conversation_sla` | — | global | `src/hooks/sla/useSLANotifications.ts:67` |
 | `warroom-alerts-realtime` | `warroom_alerts` | — | global | `src/hooks/business/useWarRoomAlerts.ts:128` |
 | `work-items:{profileId}:{rand}` | `conversation_tasks` | `created_by=eq.{profileId}` | usuário | `src/hooks/tasks/useMyWorkItems.ts:262` |
+| `transcription-{messageId}` | `messages` | `id=eq.{messageId}` | mensagem | `src/components/inbox/AudioMessagePlayer.tsx:45` |
 | `transcription-notifications` | `messages` | — | global | `src/hooks/communication/useTranscriptionNotifications.ts:39` |
 | `message-status-{contactId}` | `messages` | `contact_id=eq.{contactId}` | conversa | `src/hooks/chat/useMessageStatus.ts:67` |
 | `reactions:{messageId}` | `message_reactions` | `message_id=eq.{messageId}` | mensagem | `src/hooks/chat/useMessageReactions.ts:35` |
@@ -75,6 +76,7 @@ canal (o corte por linha é a RLS da tabela); `usuário`/`contato`/`conversa`/`m
 | `disconnect-banner` | `whatsapp_connections` | — | global | `src/components/alerts/EvolutionDisconnectBanner.tsx:39` |
 | `whatsapp-connections-changes` | `whatsapp_connections` | — | global | `src/hooks/inbox/useConnectionsManager.ts:105` |
 | `connections-health` | `whatsapp_connections` | — | global | `src/hooks/connections/useConnectionsHealth.ts:216` |
+| `talkx-mon-{campaignId}` | `talkx_campaigns`, `talkx_recipients` | `id=eq.{campaignId}` / `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXLiveMonitor.tsx:89` |
 | `talkx-logs-{campaignId}` | `talkx_recipients` | `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXCampaignRunning.tsx:523` |
 | `talkx:campaigns` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkX.ts:177` |
 | `talkx:campaigns:list` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkXCampaignList.ts:407` |
@@ -115,7 +117,7 @@ colocou (ou repôs) cada uma:
 | `message_reactions` | `20260413123216_c48f8862-af0c-48bd-8037-475fb9977550.sql` |
 | `team_messages`, `team_conversation_members`, `team_message_receipts` | `20260929240000_team_chat_e34_drift_mirror_metadata_realtime.sql` |
 | `talkx_recipients` | `20261003212707_talkx_receipts_replies.sql` |
-| `talkx_campaign_events` | `20260927500001_talkx_e27_realtime_campaign_events.sql` |
+| `talkx_campaign_events` | `20260927570000_talkx_e27_realtime_campaign_events.sql` |
 | `multiplix_recipients` | `20260927210000_multiplix_rls_hardening_realtime_pii.sql` |
 | `multiplix_dispatches` | `20260929620000_multiplix_realtime_column_scope.sql` |
 

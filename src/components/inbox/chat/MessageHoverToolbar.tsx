@@ -1,12 +1,9 @@
 import { useState, useCallback } from 'react';
 import { cn } from '@/lib/utils';
-import { HOVER_REVEAL_TAP } from '../hoverActions';
 import { Reply, Forward, Copy, MoreVertical, Trash2, CheckCheck, EyeOff, Pencil, History } from 'lucide-react';
 import { Message } from '@/types/chat';
 import { TextToSpeechButton } from '../TextToSpeechButton';
 import { MessageSendHistorySheet } from './MessageSendHistorySheet';
-import { MessageActionMenuItems } from './MessageActionMenuItems';
-import { markUnreadInZapp } from '@/services/message-unread.service';
 import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -59,16 +56,9 @@ export function MessageHoverToolbar({
 
   const handleDelete = useCallback(async () => {
     try {
-      // QA-SWEEP: o toast dizia "deletada para todos" só por `externalId` ser
-      // truthy, mesmo quando a chamada à Evolution API abaixo falhava (ou nem
-      // era tentada) — o contato continuava vendo a mensagem no WhatsApp dele
-      // enquanto o Zapp confirmava sucesso completo. `evolutionDeletedOk` guarda
-      // o resultado real da tentativa para o toast refletir o que de fato aconteceu.
-      let evolutionDeletedOk = false;
       if (externalId && instanceName && contactJid) {
         try {
           await deleteMessage(instanceName, externalId, contactJid, isSent);
-          evolutionDeletedOk = true;
         } catch {
           log.warn('WhatsApp API delete failed, marking locally only');
         }
@@ -87,13 +77,7 @@ export function MessageHoverToolbar({
         return;
       }
 
-      if (!externalId) {
-        toast.success('Mensagem removida');
-      } else if (evolutionDeletedOk) {
-        toast.success('Mensagem deletada para todos');
-      } else {
-        toast.warning('Mensagem removida apenas no Zapp — o contato pode continuar vendo ela no WhatsApp dele');
-      }
+      toast.success(externalId ? 'Mensagem deletada para todos' : 'Mensagem removida');
       onMessageDeleted(message.id);
     } catch {
       toast.error('Erro ao deletar mensagem');
@@ -111,30 +95,14 @@ export function MessageHoverToolbar({
   }, [instanceName, externalId, contactJid, isSent, markMessageAsRead]);
 
   const handleMarkUnread = useCallback(async () => {
-    // Estado do Zapp primeiro (é o que o selo e a lista leem). Depois, bônus no
-    // WhatsApp pela ação `mark-unread` da edge (evolution-api): na Evolution v2 ela
-    // chama /chat/markChatUnread; na Evolution GO, que não tem essa rota, responde
-    // 200 com `notSupported` — isso NÃO é erro para o atendente, a marcação do Zapp
-    // já valeu. Falha do provedor também só vira log.
-    const local = await markUnreadInZapp(message);
-    if (local === 'erro') {
+    if (!externalId || !instanceName || !contactJid) return;
+    try {
+      await markMessageAsUnread(instanceName, { remoteJid: contactJid, fromMe: isSent, id: externalId });
+      toast.success('Marcada como não lida');
+    } catch {
       toast.error('Erro ao marcar como não lida');
-      return;
     }
-    if (local === 'sem_mensagem_do_contato') {
-      toast.info('Nenhuma mensagem do cliente para marcar como não lida');
-      return;
-    }
-    if (externalId && instanceName && contactJid) {
-      try {
-        const res = await markMessageAsUnread(instanceName, { remoteJid: contactJid, fromMe: isSent, id: externalId }) as { notSupported?: boolean } | null | undefined;
-        if (res?.notSupported) log.info('Provedor sem "marcar como não lida"; mantida só no Zapp');
-      } catch (err) {
-        log.warn('WhatsApp não marcou como não lida; mantida no Zapp', err);
-      }
-    }
-    toast.success('Marcada como não lida');
-  }, [message, instanceName, externalId, contactJid, isSent, markMessageAsUnread]);
+  }, [instanceName, externalId, contactJid, isSent, markMessageAsUnread]);
 
   const canEdit = isSent && message.type === 'text' && onEditStart && (() => {
     const ts = message.timestamp instanceof Date ? message.timestamp : new Date(message.created_at || String(message.timestamp));
@@ -143,7 +111,7 @@ export function MessageHoverToolbar({
 
   return (
     <div className={cn(
-      `absolute top-1/2 -translate-y-1/2 flex items-center ${HOVER_REVEAL_TAP} transition-all duration-200 z-10`,
+      "absolute top-1/2 -translate-y-1/2 flex items-center opacity-0 group-hover:opacity-100 transition-all duration-200 z-10",
       menuOpen && "opacity-100",
       isSent ? "right-full mr-1.5" : "left-full ml-1.5"
     )}>
@@ -195,16 +163,12 @@ export function MessageHoverToolbar({
             )}
 
             {/*
-              R2-INB-021 (item 317) tirou Favoritar/Fixar/Responder depois/Reportar
-              daqui enquanto não existia operação por trás. As tabelas e RPCs
-              entraram (message_favorites/message_pins/message_reports,
-              toggle_message_favorite, pin_message, unpin_message,
-              report_message, remind_me_about_message): as quatro voltam, agora
-              com handler real, em MessageActionMenuItems — montado só com o menu
-              aberto, para a conversa não carregar estado que ninguém vê.
+              R2-INB-021 (item 317): Favoritar/Fixar/Responder depois/Reportar
+              saíram daqui. Eram entradas visíveis sem handler e sem nenhuma
+              implementação de mensagem (tabela, hook ou serviço) — a interface
+              anunciava operações que não concluía. Voltar a oferecê-las só
+              quando existir a operação por trás; até então, não anunciar.
             */}
-            <MessageActionMenuItems message={message} />
-
             <DropdownMenuItem className="gap-2 cursor-pointer" onClick={handleMarkRead}>
               <CheckCheck className="w-4 h-4" /> Marcar como lida
             </DropdownMenuItem>

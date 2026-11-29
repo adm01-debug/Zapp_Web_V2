@@ -8,8 +8,6 @@ const renderPainel = () => render(<TooltipProvider><NewCallPanel /></TooltipProv
 
 const dispatchStartCall = vi.fn();
 const hangup = vi.fn();
-const reconectarLinha = vi.fn();
-let sipReason: string | null = null;
 const buscarContatos = vi.fn();
 const contatoJoao = { id: 'c1', name: 'João Silva', phone: '11999998888' };
 let sessao = { status: 'idle' };
@@ -27,8 +25,7 @@ vi.mock('@/providers/CallSessionProvider', () => ({
     hangup,
     session: sessao,
     sipStatus,
-    sipReason,
-    reconectarLinha,
+    sipReason: null,
   }),
 }));
 vi.mock('@/hooks/calls/useCallChannels', () => ({
@@ -42,8 +39,6 @@ describe('NewCallPanel (T56/T59/T60)', () => {
   beforeEach(() => {
     dispatchStartCall.mockReset();
     hangup.mockReset();
-    reconectarLinha.mockReset();
-    sipReason = null;
     buscarContatos.mockReset().mockResolvedValue({ data: [contatoJoao] });
     sessao = { status: 'idle' };
     pendente = null;
@@ -105,35 +100,6 @@ describe('NewCallPanel (T56/T59/T60)', () => {
     pendente = '+5511911112222';
     renderPainel();
     expect(screen.getByTestId('tel-number-display').textContent).toContain('(11) 91111-2222');
-  });
-
-  it.each(['VoIP', 'WhatsApp'] as const)('preserva o país estrangeiro e não disca com %s disponível', (canal) => {
-    pendente = '+14155552671';
-    renderPainel();
-    const opcao = screen.getByRole('radio', { name: canal });
-    expect((opcao as HTMLButtonElement).disabled).toBe(false);
-    if (canal === 'WhatsApp') fireEvent.click(opcao);
-
-    const visor = screen.getByTestId('tel-number-display').querySelector('[aria-live="polite"]');
-    expect(visor?.textContent).toBe('+14155552671');
-    expect(screen.getByTestId('tel-number-incomplete').textContent).toBe('Número incompleto');
-    const cta = screen.getByTestId('tel-dial-button');
-    expect((cta as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(cta);
-    expect(dispatchStartCall).not.toHaveBeenCalled();
-    expect(hangup).not.toHaveBeenCalled();
-  });
-
-  it('mantém Cancelar em uma sessão ativa com número estrangeiro pendente', () => {
-    sessao = { status: 'active' };
-    pendente = '+14155552671';
-    renderPainel();
-    const cta = screen.getByTestId('tel-dial-button');
-    expect(cta.textContent).toContain('Cancelar');
-    expect((cta as HTMLButtonElement).disabled).toBe(false);
-    fireEvent.click(cta);
-    expect(hangup).toHaveBeenCalledTimes(1);
-    expect(dispatchStartCall).not.toHaveBeenCalled();
   });
 
   it('com a linha reconectando o CTA avisa em vez de discar', () => {
@@ -210,23 +176,5 @@ describe('NewCallPanel (T56/T59/T60)', () => {
 
     expect(dispatchStartCall).toHaveBeenCalledTimes(1);
     expect(dispatchStartCall.mock.calls[0][0]).not.toHaveProperty('contactId');
-  });
-
-  it('linha VoIP parada nesta aba: oferece "Reconectar linha" e o clique pede a reconexão', () => {
-    sipStatus = 'idle';
-    voip = { canDial: false, reason: 'voip_unavailable' };
-    renderPainel();
-    fireEvent.click(screen.getByTestId('tel-reconnect-line'));
-    expect(reconectarLinha).toHaveBeenCalledTimes(1);
-  });
-
-  it('não oferece reconectar com a linha registrada, conectando ou em outra aba', () => {
-    for (const [status, motivo] of [['registered', null], ['connecting', null], ['reconnecting', null], ['idle', 'line_in_use_other_tab']] as const) {
-      sipStatus = status;
-      sipReason = motivo;
-      const { unmount } = renderPainel();
-      expect(screen.queryByTestId('tel-reconnect-line')).toBeNull();
-      unmount();
-    }
   });
 });

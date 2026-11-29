@@ -13,11 +13,8 @@ export interface LeaderboardAgent {
   streak: number;
   messagesHandled: number;
   conversationsResolved: number;
-  // null = o agente nao tem amostra no periodo (nenhuma 1a resposta medida / nenhuma
-  // avaliacao CSAT). Nao confundir com 0: quem consome mostra "—" e deixa o agente
-  // FORA das medias da equipe (nao puxa o numero da equipe para baixo).
-  avgResponseTime: number | null;
-  satisfaction: number | null;
+  avgResponseTime: number;
+  satisfaction: number;
   rank: number;
   previousRank: number;
   achievements: string[];
@@ -43,19 +40,6 @@ interface LeaderboardRpcRow {
   rank: number;
 }
 
-/**
- * Teto da leitura do ranking. Os KPIs do topo da aba Equipe sao calculados sobre
- * TODA a equipe, entao p_limit=10 (que so servia para a tabela) deixava os totais
- * parciais e escondia os demais agentes. A RPC nao pagina (devolve um unico json
- * ordenado), portanto pedimos um teto alto de uma vez; se o retorno encostar no
- * teto, registramos aviso de que a leitura foi truncada (o servidor precisaria
- * expor o total da equipe -- pedido registrado ao worker sql).
- */
-export const TEAM_FETCH_LIMIT = 500;
-
-/** Agentes exibidos na TABELA de ranking; os KPIs usam a lista completa. */
-export const RANKING_TABLE_LIMIT = 10;
-
 export function useLeaderboard() {
   const [timeRange, setTimeRange] = useState<'today' | 'week' | 'month'>('week');
   const [agents, setAgents] = useState<LeaderboardAgent[]>([]);
@@ -69,12 +53,6 @@ export function useLeaderboard() {
   // período que já não é o atual (chegou depois da nova) é descartada, em vez de
   // voltar com a tela para o recorte anterior.
   const requisicaoRef = useRef(0);
-  // Snapshot do rank da ULTIMA leitura bem-sucedida, por profile_id. previousRank
-  // vem daqui (nao do rank recem-calculado) -- sem isso, previousRank = rank sempre
-  // e a seta de subiu/caiu e a celebracao de 1o lugar nunca disparam (bug confirmado
-  // em useLeaderboard.ts). Agente sem leitura anterior (1a carga ou recem-entrou no
-  // ranking) cai no fallback row.rank, sem variacao ficticia.
-  const previousRanksRef = useRef<Record<string, number>>({});
 
   // Antes, fetchLeaderboard tinha deps [] e sempre buscava agent_stats (contadores
   // all-time) -- o useEffect refazia a chamada ao trocar timeRange, mas a query
@@ -84,9 +62,10 @@ export function useLeaderboard() {
     const requisicao = requisicaoRef.current + 1;
     requisicaoRef.current = requisicao;
     try {
-      const { data, error } = await supabase.rpc('dashboard_leaderboard', {
+      // cast temporario: types.ts gerado ainda nao tem dashboard_leaderboard (RPC nova) -- sync automatico (PR #791) traz o tipo real em breve.
+      const { data, error } = await (supabase as any).rpc('dashboard_leaderboard', { // eslint-disable-line @typescript-eslint/no-explicit-any -- cast temporario ate sync de types
         p_period: period,
-        p_limit: TEAM_FETCH_LIMIT,
+        p_limit: 10,
       });
 
       // Resposta superada pelo período novo: descarta sem tocar no estado.
@@ -97,11 +76,6 @@ export function useLeaderboard() {
       setError(null);
       const rows = (data || []) as unknown as LeaderboardRpcRow[];
       if (rows.length === 0) { setAgents([]); return; }
-      // Encostou no teto: a equipe pode ser maior que o retorno. Sem um total vindo
-      // do servidor nao da para afirmar que estes sao todos, entao fica o aviso.
-      if (rows.length >= TEAM_FETCH_LIMIT) {
-        log.warn(`Ranking da equipe truncado em ${TEAM_FETCH_LIMIT} agentes; total real desconhecido.`);
-      }
 
       const profileIds = rows.map(r => r.profile_id);
       const { data: achievements } = await supabase
@@ -120,24 +94,19 @@ export function useLeaderboard() {
           achievementsByProfile[a.profile_id].push(a.achievement_type);
       });
 
-      const previousRanks = previousRanksRef.current;
       setAgents(rows.map(row => ({
         id: row.profile_id, profile_id: row.profile_id,
         name: row.name || 'Agente', avatar: row.avatar || undefined,
         xp: row.xp, level: row.level, streak: row.streak,
         messagesHandled: row.messages_handled,
         conversationsResolved: row.conversations_resolved,
-        // A RPC devolve 0 quando NAO ha amostra no periodo (nao distingue de um 0
-        // real); 0 vira null para a tela mostrar "—" e deixar o agente fora das medias.
-        avgResponseTime: row.avg_response_time > 0 ? row.avg_response_time : null,
-        satisfaction: row.satisfaction > 0 ? row.satisfaction : null,
-        rank: row.rank, previousRank: previousRanks[row.profile_id] ?? row.rank,
+        avgResponseTime: row.avg_response_time,
+        satisfaction: row.satisfaction,
+        rank: row.rank, previousRank: row.rank,
         achievements: (achievementsByProfile[row.profile_id] || []).slice(0, 5),
         achievementsCount: row.achievements_count,
         isOnline: row.is_online ?? false,
       })));
-      // Snapshot pra PROXIMA leitura comparar contra este rank (nao contra ele mesmo).
-      previousRanksRef.current = Object.fromEntries(rows.map(row => [row.profile_id, row.rank]));
     } catch (error) {
       log.error('Error fetching leaderboard:', error);
       // Só a leitura ATUAL publica o erro: uma resposta antiga que falhou depois da troca

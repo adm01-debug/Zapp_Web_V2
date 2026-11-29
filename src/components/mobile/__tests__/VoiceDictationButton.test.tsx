@@ -16,18 +16,13 @@ vi.mock('@/hooks/communication/useSpeechToText', () => ({
 }));
 
 // Mock framer-motion
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: {
-        div: ({ children, ...rest }: { children?: import("react").ReactNode } & Record<string, unknown>) => <div>{children}</div>,
-        span: ({ children, ...rest }: { children?: import("react").ReactNode } & Record<string, unknown>) => <span>{children}</span>,
-      },
-      AnimatePresence: ({ children }: { children?: import("react").ReactNode }) => <>{children}</>,
-      useReducedMotion: vi.fn(() => null),
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: ({ children, ...rest }: { children?: import("react").ReactNode } & Record<string, unknown>) => <div>{children}</div>,
+    span: ({ children, ...rest }: { children?: import("react").ReactNode } & Record<string, unknown>) => <span>{children}</span>,
+  },
+  AnimatePresence: ({ children }: { children?: import("react").ReactNode }) => <>{children}</>,
+}));
 
 // Mock tooltip
 vi.mock('@/components/ui/tooltip', () => ({

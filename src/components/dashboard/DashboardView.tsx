@@ -31,7 +31,6 @@ import { GreetingBanner } from './overview/GreetingBanner';
 import { DashboardTopBar } from './overview/DashboardTopBar';
 import { DashboardHeader } from './overview/DashboardHeader';
 import { DashboardKpiRow } from './overview/DashboardKpiRow';
-import { DailyMetricsKpis } from './overview/DailyMetricsKpis';
 import { VolumeChart } from './overview/VolumeChart';
 import { NowPanel } from './overview/NowPanel';
 import { DailyGoalsCard } from './overview/DailyGoalsCard';
@@ -43,10 +42,7 @@ import { AIToolsCard } from './overview/AIToolsCard';
 import { CsatCard } from './overview/CsatCard';
 import { SentimentTrendCard } from './overview/SentimentTrendCard';
 import { GamificationSection } from './overview/GamificationSection';
-import { WidgetConfigSheet } from './WidgetConfigSheet';
-import { useDashboardWidgets } from '@/hooks/analytics/useDashboardWidgets';
 import { useUserRole } from '@/hooks/system/useUserRole';
-import { DailyBriefStrip } from './DailyBriefStrip';
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
 
 const OVERVIEW_TAB = 'overview';
@@ -87,7 +83,7 @@ const DASHBOARD_TABS: DashboardTabDef[] = [
   { value: 'reports', label: 'Relatórios', icon: FileText },
 ];
 
-// Agent veem so as abas pessoais — RLS ja escopa os dados dele,
+// Agent/special_agent veem so as abas pessoais — RLS ja escopa os dados dele,
 // mas Analytics/Equipe/Sentimento/Relatorios sao paineis de gestao da operacao inteira.
 const AGENT_TAB_VALUES = new Set(['overview', 'goals', 'satisfaction']);
 
@@ -109,16 +105,19 @@ export function DashboardView() {
   // sino da faixa do topo já precisa de unreadMessages real na Fase 2). KPIs
   // e "Agora" (Fase 5-6) reaproveitam este mesmo `realtime`, nunca uma 2ª sub.
   const realtime = useRealtimeDashboard({ queueId: filters.queueId, agentId: filters.agentId });
-  // E31: fila/agente do filtro do topo propagados para a RPC dashboard_kpi —
-  // antes o dropdown era cosmético para este card (achado A9). Para não-staff,
-  // a RPC trava p_agent = auth.uid() no servidor (E33), independente do que
-  // filters.agentId trouxer.
-  // E34: o período escolhido no filtro do topo chega aos KPIs (`from` vira p_since). Em "hoje"
-  // não se manda janela: a RPC já parte do dia atual.
-  const kpiPeriodo = filters.period === 'today'
-    ? {}
-    : { from: filters.dateRange.from, until: filters.dateRange.to };
-  const { data: kpi, isPending } = useDashboardKpi({ queueId: filters.queueId, agentId: filters.agentId, ...kpiPeriodo });
+  // E31/E34: período, fila e agente do filtro do topo propagados para a RPC
+  // dashboard_kpi — antes o dropdown era cosmético para este card (achado A9) e
+  // o período era ignorado (E34). `filters.dateRange` é a janela [from, until)
+  // do período escolhido ("hoje" por padrão); a RPC devolve o período anterior
+  // de mesmo tamanho para o delta. Para não-staff, a RPC trava
+  // p_agent = auth.uid() no servidor (E33), independente do que filters.agentId
+  // trouxer.
+  const { data: kpi, isPending } = useDashboardKpi({
+    queueId: filters.queueId,
+    agentId: filters.agentId,
+    from: filters.dateRange.from,
+    until: filters.dateRange.to,
+  });
   const { rows: queueHealthRows, busiestQueue } = useQueueHealth(queueBreakdown, queues);
   const { data: recentEvents } = useRecentConversationEvents(4);
   const { agents: leaderboardAgents, timeRange, setTimeRange } = useLeaderboard();
@@ -128,10 +127,6 @@ export function DashboardView() {
   const { data: slaMetrics } = useSLAMetrics('today');
   const slaRateByAgent = new Map((slaMetrics?.byAgent ?? []).map((a) => [a.agentId, a.overallRate]));
   const queryClient = useQueryClient();
-  // Instância ÚNICA da personalização da Visão Geral: o painel "Personalizar"
-  // e a seção de Gamificação leem/escrevem o MESMO estado. Duas instâncias
-  // separadas fariam o toggle do painel não surtir efeito até recarregar.
-  const widgetConfig = useDashboardWidgets();
 
   // Agente só pode navegar para as próprias abas — bloqueia o vazamento por
   // clique nos cards (Ferramentas de IA → Sentimento → Relatórios etc.), já
@@ -182,9 +177,9 @@ export function DashboardView() {
 
       <div className="space-y-2.5">
         <DashboardHeader
-          filters={tab === OVERVIEW_TAB ? (
+          filters={(
             <DashboardFilters filters={filters} onFiltersChange={setFilters} onRefresh={handleRefresh} isRefreshing={isRefreshing} showTeamFilters={isStaff} />
-          ) : null}
+          )}
         />
 
         <Tabs value={tab} onValueChange={setTab}>
@@ -199,48 +194,22 @@ export function DashboardView() {
               <GreetingBanner personal={!isStaff} />
             </SectionErrorBoundary>
           </div>
-          <SectionErrorBoundary sectionName="Resumo do dia">
-            <DailyBriefStrip />
-          </SectionErrorBoundary>
-          {/* Personalização da Visão Geral: monta o WidgetConfigSheet (antes
-              existia o componente, mas nada o abria). Fica no topo da aba,
-              disponível para staff e agente — o layout persiste por navegador. */}
-          <div className="flex justify-end" data-testid="dash-personalizar">
-            <SectionErrorBoundary sectionName="Personalizar widgets">
-              <WidgetConfigSheet
-                widgets={widgetConfig.widgets}
-                isEditMode={widgetConfig.isEditMode}
-                setIsEditMode={widgetConfig.setIsEditMode}
-                onToggleVisibility={widgetConfig.toggleWidgetVisibility}
-                onUpdateSize={widgetConfig.updateWidgetSize}
-                onReorder={widgetConfig.reorderWidgets}
-                onReset={widgetConfig.resetToDefaults}
-              />
-            </SectionErrorBoundary>
-          </div>
           <DashboardZone id="numeros" title={filters.period === 'today' ? 'Números de hoje' : 'Números do período'}>
           <div data-testid="dash-kpis">
-            {/* E34: Resolvidas / Tempo de Resposta / SLA seguem o período do filtro (início do
-                período, via p_since). A RPC `dashboard_kpi` ainda NÃO recebe o fim (p_until):
-                num período que já terminou (ontem, intervalo passado) a contagem vai do início
-                até agora — o aviso diz isso em vez de deixar o rótulo sugerir o contrário. */}
+            {/* E34 (revisado em 13/10/2026): Resolvidas / Tempo de Resposta / SLA
+                agora seguem o período do filtro acima — dashboard_kpi recebe
+                p_from/p_until e devolve o período anterior de mesmo tamanho para o
+                delta (antes v_today/v_yesterday eram fixos no servidor e o período
+                era ignorado em silêncio; a tela avisava isso, aviso removido junto
+                com a correção). O rótulo da zona acompanha: "hoje" só quando o
+                período é hoje. Isso NÃO se estende ao gráfico de volume (só recebe
+                fila/agente, nunca recebeu período) nem ao card "Conversas Abertas"
+                (vem de dashboard_contact_counts, que respeita p_since/p_until). */}
             <SectionErrorBoundary sectionName="Indicadores">
-            {(filters.period === 'yesterday' || filters.period === 'custom') && (
-              <p className="text-2xs text-muted-foreground mb-1.5" data-testid="dash-kpis-period-notice">
-                Resolvidas, tempo de resposta e SLA contam do início do período selecionado até agora — o fim do período ainda não limita esses indicadores.
-              </p>
-            )}
             <DashboardKpiRow stats={stats} realtime={realtime} kpi={kpi} isStaff={isStaff} myActiveConversations={myActiveConversations} isLoading={isPending} />
             </SectionErrorBoundary>
           </div>
           </DashboardZone>
-          {isStaff && (
-            <DashboardZone id="evolucao" title="Últimos 7 dias">
-              <SectionErrorBoundary sectionName="KPIs dos últimos 7 dias">
-                <DailyMetricsKpis />
-              </SectionErrorBoundary>
-            </DashboardZone>
-          )}
           <DashboardZone id="operacao" title="Operação em tempo real">
           <div data-testid="dash-row2" className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1.9fr_1fr_1fr] gap-2.5">
             <SectionErrorBoundary sectionName="Gráfico de volume">
@@ -308,7 +277,7 @@ export function DashboardView() {
           </div>
           <div data-testid="dash-gamification">
             <SectionErrorBoundary sectionName="Gamificação">
-              <GamificationSection stats={stats} isStaff={isStaff} visibleWidgets={widgetConfig.visibleWidgets} />
+              <GamificationSection stats={stats} isStaff={isStaff} />
             </SectionErrorBoundary>
           </div>
           </DashboardZone>

@@ -1,6 +1,6 @@
 # ============================================
-# ZAPP-WEB .gitignore - Segurança Primeiro
-# =============================================
+# ZAPP-WEB .gitignore - Segurança Primeiro!
+# ============================================
 
 # ====================
 # SECRETS E AMBIENTE (CRÍTICO!)
@@ -60,7 +60,6 @@ out/
 .vite/
 *.tsbuildinfo
 coverage/
-.vitest-reports/
 .nyc_output/
 test-results/
 playwright-report/
@@ -88,8 +87,7 @@ Thumbs.db
 *:Zone.Identifier
 *.swp
 *.swo
-*`
-**~
+*~
 supabase/.branches/
 supabase/.temp/
 .supabase/
@@ -104,7 +102,7 @@ supabase/.temp/
 *.orig
 *.suo
 *.ntvs*
-*.jsproj
+*.njsproj
 *.sln
 *.sw?
 .eslintcache
@@ -129,22 +127,3 @@ docs/design/*.png
 # Worktrees isolados de agentes (Agent tool, isolation: worktree) — efêmeros, nunca versionar
 .claude/worktrees/
 .vercel
-
-# Python bytecode cache
-__pycache__/
-
-# gerado pelo contexto.yml na branch contexto (nunca em main); manual/ e texto humano e fica em main
-docs/contexto/*
-!docs/contexto/regras/
-docs/contexto/regras/*
-!docs/contexto/regras/manual/
-
-# CI local (scripts/ci/ci-local.mjs): logs e segredos ficam só na máquina
-.ci-local/
-.env.ci.local
-audit-report.txt
-audit-status.txt
-
-# Estado local privado dos novos adaptadores de automação
-/.tools/repo-automation/
-/.tools/graphify/local-state/

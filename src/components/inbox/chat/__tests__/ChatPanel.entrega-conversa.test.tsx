@@ -43,7 +43,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/lib/logger', () => ({
   log: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
   getLogger: () => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 vi.mock('@/hooks/chat/useTypingPresence', () => ({
@@ -77,10 +76,6 @@ vi.mock('@/components/inbox/chat/ChatSearchBar', () => ({
   },
 }));
 vi.mock('@/components/inbox/chat/ChatDialogs', () => ({ ChatDialogs: () => null }));
-const painelC110 = vi.hoisted(() => ({ props: [] as Array<Record<string, unknown>> }));
-vi.mock('@/components/inbox/chat/UnconfirmedMessagesPanel', () => ({
-  UnconfirmedMessagesPanel: (props: Record<string, unknown>) => { painelC110.props.push(props); return null; },
-}));
 vi.mock('@/components/inbox/chat/useChatPanelHandlers', () => ({
   useChatPanelHandlers: () => ({
     inputValue: '', inputRef: { current: null }, isSending: false, isRecordingAudio: false,
@@ -105,7 +100,6 @@ vi.mock('@/hooks/communication/useTextToSpeech', () => ({
     speak: vi.fn(), stop: vi.fn(), isLoading: false, isPlaying: false,
     currentMessageId: null, voiceId: '', setVoiceId: vi.fn(), speed: 1, setSpeed: vi.fn(),
   }),
-  LOCAL_VOICE_ID: 'local',
 }));
 vi.mock('@/hooks/system/useUserSettings', () => ({
   useUserSettings: () => ({ settings: {}, updateSettings: vi.fn(), saveSettings: vi.fn() }),
@@ -310,11 +304,5 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
     fireEvent.click(screen.getByRole('button', { name: 'Dispensar' }));
     await waitFor(() => expect(screen.queryByTestId('send-error-banner')).toBeNull());
     expect(screen.getByTestId('conversation-delivery-summary')).toBeInTheDocument();
-  });
-
-  it('C110: painel de entrega ambígua recebe o contato da conversa', () => {
-    painelC110.props = [];
-    renderPanel([]);
-    expect(painelC110.props[painelC110.props.length - 1]).toMatchObject({ contactId: 'contato-1' });
   });
 });

@@ -1,22 +1,12 @@
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash|Grep",
         "hooks": [
           {
             "type": "command",
-            "command": "G=$(command -v graphify || echo \"$HOME/.local/bin/graphify\"); [ -x \"$G\" ] || exit 0; exec \"$G\" hook-guard search",
+            "command": "command -v graphify >/dev/null 2>&1 || exit 0; graphify hook-guard search",
             "timeout": 10
           }
         ]
@@ -26,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "G=$(command -v graphify || echo \"$HOME/.local/bin/graphify\"); [ -x \"$G\" ] || exit 0; exec \"$G\" hook-guard read",
+            "command": "command -v graphify >/dev/null 2>&1 || exit 0; graphify hook-guard read",
             "timeout": 10
           }
         ]

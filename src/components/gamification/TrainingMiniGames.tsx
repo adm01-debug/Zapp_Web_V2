@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -8,58 +8,61 @@ import { useCelebration } from '@/components/effects/Confetti';
 import { GAMES, type GameType } from './miniGamesData';
 import { SpeedTypingGame, QuizGame, EmojiDecodeGame } from './MiniGameDialogs';
 
+const HIGH_SCORES_KEY = 'miniGameHighScores';
+
 /**
- * PB-18/D4: o cliente não credita XP (as RPCs de XP saem do alcance de
- * `authenticated`; o XP de verdade vem dos gatilhos de servidor). Os mini-games
- * guardam só o RECORDE PESSOAL, por `game.id`, em `miniGameHighScores`.
+ * Lê os recordes pessoais do `localStorage` protegido.
+ *
+ * O conteúdo é do usuário: pode ser `null`, JSON inválido ou um valor que não
+ * é registro de números (array, texto, `null`). Qualquer um desses tem de
+ * virar "ainda não jogou" em vez de derrubar a tela do dashboard. Além da
+ * leitura, o parse e a forma são validados; chave desconhecida ou valor que
+ * não seja número finito e não negativo é descartado.
  */
-const CHAVE_RECORDES = 'miniGameHighScores';
-
-interface TrainingMiniGamesProps {
-  /** Mantida por compatibilidade com o dashboard; os mini-games não creditam XP. */
-  onXPEarned?: (xp: number) => void;
-}
-
-type Recordes = Partial<Record<GameType, number>>;
-
-/** `localStorage` é do usuário: JSON inválido, forma errada ou acesso bloqueado viram "sem recordes". */
-function lerRecordes(): Recordes {
+function readHighScores(): Partial<Record<GameType, number>> {
   try {
-    const salvo: unknown = JSON.parse(localStorage.getItem(CHAVE_RECORDES) ?? '{}');
-    if (!salvo || typeof salvo !== 'object' || Array.isArray(salvo)) return {};
-    return Object.fromEntries(
-      Object.entries(salvo).filter(
-        ([id, valor]) =>
-          GAMES.some((game) => game.id === id) &&
-          typeof valor === 'number' &&
-          Number.isFinite(valor) &&
-          valor >= 0,
-      ),
-    ) as Recordes;
+    const saved = localStorage.getItem(HIGH_SCORES_KEY);
+    if (!saved) return {};
+    const parsed: unknown = JSON.parse(saved);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const stored = parsed as Record<string, unknown>;
+    const clean: Partial<Record<GameType, number>> = {};
+    for (const game of GAMES) {
+      const value = stored[game.id];
+      if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
+        clean[game.id] = value;
+      }
+    }
+    return clean;
   } catch {
+    // `localStorage` bloqueado (modo privado, cota, política) ou JSON corrompido:
+    // sem recorde persistido, mas o widget continua jogável na sessão.
     return {};
   }
 }
 
-export function TrainingMiniGames(_props: TrainingMiniGamesProps) {
+/** Persiste os recordes; falha de escrita nunca derruba a partida já jogada. */
+function writeHighScores(scores: Partial<Record<GameType, number>>) {
+  try {
+    localStorage.setItem(HIGH_SCORES_KEY, JSON.stringify(scores));
+  } catch {
+    // Sem persistência, o recorde vale só na sessão.
+  }
+}
+
+export function TrainingMiniGames() {
   const [selectedGame, setSelectedGame] = useState<GameType | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [highScores, setHighScores] = useState<Recordes>(lerRecordes);
+  const [score, setScore] = useState(0);
+  const [highScores, setHighScores] = useState<Partial<Record<GameType, number>>>(readHighScores);
   const { celebrate } = useCelebration();
-  // O diálogo publica a conclusão mais de uma vez (o efeito reexecuta a cada
-  // render), então o aviso e o recorde são tratados uma vez por partida.
-  const partidaConcluida = useRef(false);
 
   const saveHighScore = (game: GameType, newScore: number) => {
     const currentHigh = highScores[game] || 0;
     if (newScore > currentHigh) {
       const updated = { ...highScores, [game]: newScore };
       setHighScores(updated);
-      try {
-        localStorage.setItem(CHAVE_RECORDES, JSON.stringify(updated));
-      } catch {
-        /* escrita bloqueada: o recorde da sessão continua na tela */
-      }
+      writeHighScores(updated);
       return true;
     }
     return false;
@@ -67,16 +70,16 @@ export function TrainingMiniGames(_props: TrainingMiniGamesProps) {
 
   const handleGameComplete = (finalScore: number) => {
     const game = GAMES.find(g => g.id === selectedGame);
-    if (!game || partidaConcluida.current) return;
-    partidaConcluida.current = true;
-    const pontos = Number.isFinite(finalScore) ? Math.max(0, Math.trunc(finalScore)) : 0;
-    const isNewHighScore = saveHighScore(game.id, pontos);
-    if (isNewHighScore) celebrate({ title: '🏆 Novo Recorde!', subtitle: `${pontos} pontos!`, emoji: '🎮' });
-    setIsPlaying(false);
+    const isNewHighScore = saveHighScore(selectedGame!, finalScore);
+    if (isNewHighScore) celebrate({ title: '🏆 Novo Recorde!', subtitle: `${finalScore} pontos!`, emoji: '🎮' });
     toast({
-      title: `🎮 ${game.name} Completo!`,
-      description: `${pontos} pontos.${isNewHighScore ? ' Novo recorde!' : ''}`,
+      title: `🎮 ${game?.name} Completo!`,
+      description: isNewHighScore
+        ? `Novo recorde: ${finalScore} pontos!`
+        : `Você fez ${finalScore} pontos.`,
     });
+    setIsPlaying(false);
+    setScore(finalScore);
   };
 
   return (
@@ -91,7 +94,7 @@ export function TrainingMiniGames(_props: TrainingMiniGamesProps) {
             const highScore = highScores[game.id] || 0;
             return (
               <motion.button key={game.id} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
-                onClick={() => { setSelectedGame(game.id); setIsPlaying(true); partidaConcluida.current = false; }}
+                onClick={() => { setSelectedGame(game.id); setIsPlaying(true); setScore(0); }}
                 className="p-4 rounded-lg border hover:border-primary/50 text-left transition-colors">
                 <div className="flex items-start gap-3">
                   <div className="p-2 rounded-lg bg-primary/10"><Icon className="h-6 w-6 text-primary" /></div>
@@ -102,7 +105,6 @@ export function TrainingMiniGames(_props: TrainingMiniGamesProps) {
                     </div>
                     <p className="text-sm text-muted-foreground mt-1">{game.description}</p>
                     <div className="flex items-center gap-3 mt-2">
-                      <Badge variant="secondary" className="text-xs">Recorde pessoal</Badge>
                       {highScore > 0 && <Badge variant="outline" className="text-xs"><Trophy className="h-3 w-3 mr-1" />{highScore}</Badge>}
                     </div>
                   </div>

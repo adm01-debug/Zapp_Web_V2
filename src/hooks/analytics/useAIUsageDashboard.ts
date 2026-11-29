@@ -82,6 +82,7 @@ export const FUNCTION_COLORS: Record<string, string> = {
   'ai-enhance-message': '#8b5cf6',
   'ai-conversation-analysis': '#f59e0b',
   'ai-conversation-summary': '#10b981',
+  'ai-auto-tag': '#ef4444',
   'chatbot-l1': '#06b6d4',
 };
 
@@ -90,6 +91,7 @@ export const FUNCTION_LABELS: Record<string, string> = {
   'ai-enhance-message': 'Reescrita de Mensagem',
   'ai-conversation-analysis': 'Análise de Conversa',
   'ai-conversation-summary': 'Resumo de Conversa',
+  'ai-auto-tag': 'Auto-Tag',
   'chatbot-l1': 'Chatbot L1',
 };
 
@@ -147,8 +149,6 @@ export interface CustosDoPeriodo {
   sem_tarifa: {
     modelo_sem_tarifa: number;
     sem_quantidade_medida: number;
-    /** Chamadas cuja grandeza o log nao registra (voz/audio): falta COLETA, nao preco. */
-    unidade_nao_medida?: number;
     motivo_unidade_nao_medida: string;
   } | null;
   por_funcao: Array<{ funcao: string; chamadas: number; chamadas_com_tarifa: number; custo_medido: number | null }> | null;
@@ -200,7 +200,7 @@ export function useAIUsageDashboard() {
     queryFn: async () => {
       // O tipo gerado ainda nao conhece esta RPC (types.ts e regenerado do banco,
       // que esta indisponivel); o cast some quando a regeneracao rodar.
-      const { data, error } = await (supabase.rpc.bind(supabase) as unknown as (
+      const { data, error } = await (supabase.rpc as unknown as (
         fn: string,
         args: Record<string, unknown>,
       ) => Promise<{ data: unknown; error: unknown }>)('ai_usage_summary', {
@@ -223,7 +223,7 @@ export function useAIUsageDashboard() {
   const { data: custos, refetch: refetchCustos } = useQuery({
     queryKey: ['ai-usage-cost', timeFilter],
     queryFn: async () => {
-      const { data, error } = await (supabase.rpc.bind(supabase) as unknown as (
+      const { data, error } = await (supabase.rpc as unknown as (
         fn: string,
         args: Record<string, unknown>,
       ) => Promise<{ data: unknown; error: unknown }>)('ai_usage_cost_summary', {
@@ -330,10 +330,6 @@ export function useAIUsageDashboard() {
       interno: dinheiro(custos.custo_interno),
       reconciliado: dinheiro(custos.custo_reconciliado),
       semTarifa,
-      // Separado de `semTarifa` de proposito: aqui nao falta preco, falta a
-      // coleta da grandeza (segundos de audio, caracteres de TTS).
-      semUnidade: custos.sem_tarifa?.unidade_nao_medida ?? 0,
-      motivoSemUnidade: custos.sem_tarifa?.motivo_unidade_nao_medida ?? null,
       variasMoedas: (custos.moedas?.length ?? 0) > 1 ? (custos.moedas ?? []).join(' + ') : null,
     };
   }, [custos]);

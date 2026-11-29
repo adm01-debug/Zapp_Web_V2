@@ -8,7 +8,6 @@ import {
   parseTalkXScreenRoute,
   formatTalkXRoute,
   replaceTalkXRoute,
-  replaceTalkXOpenRouteCleanup,
   screenForStatus,
   type TalkXRoute,
 } from '@/components/talkx/talkxRoute';
@@ -28,25 +27,6 @@ describe('Talk X route contract (X052)', () => {
     expect(parsed.needsNormalization).toBe(false);
   });
 
-  // X145: o Monitor passou a ser aba; o endereço antigo (?screen=monitor sem tab)
-  // continua abrindo o Monitor em vez de cair na Visão geral.
-  it('tab=monitor é aba conhecida e não pede normalização', () => {
-    const parsed = parseTalkXRoute('?view=talkx&tab=monitor&campaign=c9');
-    expect(parsed.tab).toBe('monitor');
-    expect(parsed.campaign).toBe('c9');
-    expect(parsed.needsNormalization).toBe(false);
-  });
-
-  it('?screen=monitor sem tab abre a aba Monitor (link antigo)', () => {
-    const parsed = parseTalkXRoute('?view=talkx&campaign=c9&screen=monitor');
-    expect(parsed.tab).toBe('monitor');
-    expect(parsed.needsNormalization).toBe(false);
-  });
-
-  it('tab explícito vence o screen=monitor antigo', () => {
-    const parsed = parseTalkXRoute('?view=talkx&tab=analytics&campaign=c9&screen=monitor');
-    expect(parsed.tab).toBe('analytics');
-  });
   it('tab=campaigns é alias de overview', () => {
     const parsed = parseTalkXRoute('?view=talkx&tab=campaigns');
     expect(parsed.tab).toBe('overview');
@@ -131,29 +111,6 @@ describe('Talk X route contract (X052)', () => {
     );
     expect(formatTalkXOpenRoute(source, null)).toBe('/?view=talkx&tab=segments');
   });
-
-  it('aponta só o item aberto malformado, para a tela reescrever sem tocar no resto', () => {
-    expect(parseTalkXRoute('?view=talkx&segment=').malformedOpen).toEqual(['segment']);
-    expect(parseTalkXRoute('?view=talkx&template=').malformedOpen).toEqual(['template']);
-    expect(parseTalkXRoute('?view=talkx&campaign=c1&campaign=c2').malformedOpen).toEqual(['campaign']);
-    // O válido convive com o malformado: só o malformado é apontado.
-    expect(parseTalkXRoute('?view=talkx&campaign=c1&segment=').malformedOpen).toEqual(['segment']);
-    // Endereço íntegro não pede normalização nenhuma.
-    expect(parseTalkXRoute('?view=talkx&campaign=c1&segment=s1').malformedOpen).toEqual([]);
-  });
-
-  it('replaceTalkXOpenRouteCleanup tira só o parâmetro malformado, sem entrada nova', () => {
-    window.history.replaceState(null, '', '/talkx?view=talkx&campaign=c1&segment=&tab=segments');
-    const antes = window.history.length;
-
-    replaceTalkXOpenRouteCleanup(['segment']);
-
-    const params = new URLSearchParams(window.location.search);
-    expect(params.has('segment')).toBe(false);
-    expect(params.get('campaign')).toBe('c1');
-    expect(params.get('tab')).toBe('segments');
-    expect(window.history.length).toBe(antes);
-  });
 });
 
 describe('Talk X screen routing (TL-152)', () => {
@@ -191,10 +148,10 @@ describe('Talk X screen routing (TL-152)', () => {
     expect(unknown.needsNormalization).toBe(true);
   });
 
-  it('?screen=report abre o relatório (tela 14, X163)', () => {
+  it('?screen=report é normalização (sem tela de relatório: não reescreve para outra tela)', () => {
     const report = parseTalkXScreenRoute('?campaign=cmp_1&screen=report');
-    expect(report.route).toEqual({ campaignId: 'cmp_1', screen: 'report' });
-    expect(report.needsNormalization).toBe(false);
+    expect(report.route).toBeNull();
+    expect(report.needsNormalization).toBe(true);
   });
 
   it('campaign malformado é normalização', () => {
@@ -238,8 +195,8 @@ describe('Talk X screen routing (TL-152)', () => {
     expect(screenForStatus('draft')).toBe('wizard');
     expect(screenForStatus('scheduled')).toBe('scheduled');
     expect(screenForStatus('sending')).toBe('running');
-    expect(screenForStatus('paused')).toBe('paused');
-    expect(screenForStatus('completed')).toBe('report');
+    expect(screenForStatus('paused')).toBe('running');
+    expect(screenForStatus('completed')).toBe('monitor');
     expect(screenForStatus('cancelled')).toBe('monitor');
     expect(screenForStatus(null)).toBe('monitor');
     expect(screenForStatus(undefined)).toBe('monitor');

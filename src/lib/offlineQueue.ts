@@ -14,8 +14,6 @@
  * quebrar o envio.
  */
 
-import { offlineQueueDrainLock, type CrossTabDrainLock } from './crossTabDrainLock';
-
 export const OFFLINE_QUEUE_DATABASE = 'zapp-offline-outbox';
 export const OFFLINE_QUEUE_DATABASE_VERSION = 1;
 export const OFFLINE_QUEUE_STORE = 'outbound_messages';
@@ -30,11 +28,6 @@ export interface OfflineQueuedMessage {
   caption: string | null;
   replyToId: string | null;
   whatsappConnectionId: string | null;
-  /**
-   * Atendente dono do item: a drenagem só processa mensagens do usuário atual. Item
-   * sem dono (gravado antes deste campo existir) segue o comportamento antigo e drena.
-   */
-  userId?: string;
   /** Ordem de drenagem. Sempre único e crescente (a fila respeita a ordem de composição). */
   enqueuedAt: number;
   /** Tentativas de drenagem já feitas — observabilidade, não decide nada. */
@@ -55,24 +48,11 @@ export interface OfflineQueueDrainResult {
   sent: number;
   /** Mensagens que continuam na fila. */
   remaining: number;
-  /**
-   * PK-28: `true` quando OUTRA aba está drenando e esta não tocou a fila. A fila
-   * é o mesmo IndexedDB para todas as abas: entregar em paralelo mandaria cada
-   * mensagem duas vezes. A aba que perdeu a trava não entrega nada — e é o
-   * `remaining` já conhecido que alimenta o aviso de pendentes.
-   */
-  outraAba?: boolean;
 }
 
 export interface OfflineQueueDrainOptions {
   /** Chamado quando a drenagem falha (sem mensagem quando a leitura da fila falha). */
   onError?: OfflineQueueErrorHandler;
-  /**
-   * Filtro de entrega: mensagem que NÃO passa fica intocada na fila (sem tentativa,
-   * sem baixa, sem contar como enviada) e não interrompe as demais. É o que impede
-   * o texto de um atendente de sair pela sessão de outro na mesma máquina.
-   */
-  shouldDeliver?: (message: OfflineQueuedMessage) => boolean;
 }
 
 /** Handler de erro da fila: recebe a mensagem quando a falha foi da entrega dela. */
@@ -92,11 +72,6 @@ export interface OfflineQueue {
 export interface OfflineQueueOptions {
   driver?: OfflineQueueDriver;
   now?: () => number;
-  /**
-   * Trava de drenagem entre abas (PK-28). Padrão: `offlineQueueDrainLock`.
-   * `null` desliga a coordenação (aba única / teste de regra da fila).
-   */
-  lock?: CrossTabDrainLock | null;
 }
 
 /** Driver de memória: fallback de ambiente sem IndexedDB e base dos testes de regra. */
@@ -206,13 +181,9 @@ export function resolveOfflineQueueDriver(): OfflineQueueDriver {
 export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQueue {
   const driver = options.driver ?? resolveOfflineQueueDriver();
   const now = options.now ?? (() => Date.now());
-  const lock = options.lock !== undefined ? options.lock : offlineQueueDrainLock;
   const listeners = new Set<() => void>();
   let snapshot = 0;
   let draining: Promise<OfflineQueueDrainResult> | null = null;
-  // Incrementa em `clear()` (logout): a drenagem em voo confere antes de cada put/remove
-  // para não ressuscitar item apagado.
-  let generation = 0;
 
   function commitSnapshot(next: number): void {
     if (next === snapshot) return;
@@ -230,16 +201,15 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     commitSnapshot((await driver.readAll()).length);
   }
 
-  /** Corpo da drenagem, sem coordenação entre abas: quem chama já é o dono. */
-  async function executar(
+  async function drain(
     deliver: (message: OfflineQueuedMessage) => Promise<void>,
     drainOptions: OfflineQueueDrainOptions = {},
   ): Promise<OfflineQueueDrainResult> {
+    // Uma drenagem por vez: dois gatilhos de `online` próximos não podem entregar
+    // a mesma mensagem duas vezes.
+    if (draining) return draining;
+    const run = (async (): Promise<OfflineQueueDrainResult> => {
       let sent = 0;
-      const startGeneration = generation;
-      // Itens que `shouldDeliver` rejeita (outro usuário) não contam para o usuário atual.
-      const mine = (all: OfflineQueuedMessage[]): number =>
-        drainOptions.shouldDeliver ? all.filter((item) => drainOptions.shouldDeliver!(item)).length : all.length;
       let pending: OfflineQueuedMessage[];
       try {
         pending = await list();
@@ -247,17 +217,10 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
         drainOptions.onError?.(error);
         return { sent: 0, remaining: snapshot };
       }
-      commitSnapshot(mine(pending));
+      commitSnapshot(pending.length);
       for (const message of pending) {
-        if (drainOptions.shouldDeliver && !drainOptions.shouldDeliver(message)) continue;
-        if (generation !== startGeneration) break;
         try {
           await driver.put({ ...message, attempts: message.attempts + 1 });
-          if (generation !== startGeneration) {
-            // `clear()` rodou durante o put: desfaz a ressurreição e não entrega.
-            await driver.remove(message.clientMessageId);
-            break;
-          }
           await deliver(message);
         } catch (error) {
           // Para na primeira falha: a ordem de composição vale mais que a vazão.
@@ -266,10 +229,9 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
         }
         // A entrega já aconteceu: conta como enviada mesmo se a baixa local falhar.
         sent += 1;
-        if (generation !== startGeneration) break;
         try {
           await driver.remove(message.clientMessageId);
-          commitSnapshot(mine(await driver.readAll()));
+          commitSnapshot((await driver.readAll()).length);
         } catch (error) {
           // A baixa local falhou depois da entrega: a mensagem fica na fila e a
           // próxima drenagem a reenvia — a chave `clientMessageId` (item 024)
@@ -281,31 +243,11 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       }
       let remaining = snapshot;
       try {
-        remaining = mine(await driver.readAll());
+        remaining = (await driver.readAll()).length;
       } catch (error) {
         drainOptions.onError?.(error);
       }
       return { sent, remaining };
-  }
-
-  /**
-   * Uma drenagem por aba por vez E uma aba por vez (PK-28): a fila é o MESMO
-   * IndexedDB para todas as abas da origem, então dois gatilhos de `online` em
-   * abas diferentes entregariam as mesmas mensagens em dobro. Quem não pega a
-   * trava devolve `outraAba: true` sem tocar na fila.
-   */
-  async function drain(
-    deliver: (message: OfflineQueuedMessage) => Promise<void>,
-    drainOptions: OfflineQueueDrainOptions = {},
-  ): Promise<OfflineQueueDrainResult> {
-    // Uma drenagem por vez NESTA aba: dois gatilhos de `online` próximos não
-    // podem entregar a mesma mensagem duas vezes.
-    if (draining) return draining;
-    const run = (async (): Promise<OfflineQueueDrainResult> => {
-      if (!lock) return executar(deliver, drainOptions);
-      const resultado = await lock.runExclusive(() => executar(deliver, drainOptions));
-      if (!resultado.ran) return { sent: 0, remaining: snapshot, outraAba: true };
-      return resultado.value ?? { sent: 0, remaining: snapshot };
     })();
     draining = run;
     try {
@@ -333,7 +275,6 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     list,
     remove,
     async clear() {
-      generation += 1;
       await driver.clear();
       commitSnapshot(0);
     },
@@ -363,43 +304,13 @@ export type OnlineScope = Pick<Window, 'addEventListener' | 'removeEventListener
 export function drainOfflineQueueOnReconnect(
   queue: OfflineQueue,
   deliver: (message: OfflineQueuedMessage) => Promise<void>,
-  options: {
-    scope?: OnlineScope | null;
-    onError?: OfflineQueueErrorHandler;
-    shouldDeliver?: (message: OfflineQueuedMessage) => boolean;
-  } = {},
+  options: { scope?: OnlineScope | null; onError?: OfflineQueueErrorHandler } = {},
 ): () => void {
   const scope = options.scope !== undefined ? options.scope : typeof window === 'undefined' ? null : window;
   if (!scope) return () => {};
   const handleOnline = () => {
-    void queue.drain(deliver, { onError: options.onError, shouldDeliver: options.shouldDeliver });
+    void queue.drain(deliver, { onError: options.onError });
   };
   scope.addEventListener('online', handleOnline);
   return () => scope.removeEventListener('online', handleOnline);
-}
-
-/**
- * Drenagem de ABERTURA (item 025): o cenário que o evento `online` não alcança
- * é o usuário que compõe offline, fecha a aba e reabre já com rede — nenhum
- * `online` dispara e a mensagem fica parada no IndexedDB até a próxima
- * queda/volta de rede. Quem chama é o efeito de sessão autenticada (a fila é
- * por usuário: nunca antes do login).
- *
- * Só drena quando a aba está online (`navigator.onLine !== false`): offline não
- * há o que tentar agora, e a drenagem de reconexão cuida disso. Ordem e dedupe
- * são os do `drain` — uma drenagem por vez e chave estável `clientMessageId`.
- * Devolve `null` quando não era hora de drenar.
- */
-export function drainOfflineQueueOnOpen(
-  queue: OfflineQueue,
-  deliver: (message: OfflineQueuedMessage) => Promise<void>,
-  options: {
-    online?: boolean;
-    onError?: OfflineQueueErrorHandler;
-    shouldDeliver?: (message: OfflineQueuedMessage) => boolean;
-  } = {},
-): Promise<OfflineQueueDrainResult | null> {
-  const online = options.online ?? (typeof navigator === 'undefined' ? true : navigator.onLine !== false);
-  if (!online) return Promise.resolve(null);
-  return queue.drain(deliver, { onError: options.onError, shouldDeliver: options.shouldDeliver });
 }

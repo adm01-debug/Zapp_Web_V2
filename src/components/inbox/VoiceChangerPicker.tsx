@@ -13,9 +13,6 @@ import { zappTransition } from '@/lib/motion';
 /** Aviso único quando o navegador recusa a reprodução por gesto/autoplay. */
 const PLAYBACK_BLOCKED = 'O navegador bloqueou a reprodução. Toque no botão de novo.';
 
-/** Teto da gravação: a Edge `voice-changer` recusa áudio acima de ~10 MB (≈60 s de webm). */
-const MAX_RECORDING_MS = 60_000;
-
 const VOICE_PRESETS = [
   // Masculinas
   { id: 'grave', emoji: '🎤', label: 'Grave', cat: 'masc' },
@@ -46,30 +43,14 @@ const VOICE_PRESETS = [
   { id: 'reindeer', emoji: '🦌', label: 'Rena', cat: 'theme' },
 ] as const;
 
-/** Resultado do envio: `false` (ou rejeição) conta como falha e preserva a prévia. */
-type ResultadoEnvioVoz = void | boolean;
-
 interface VoiceChangerPickerProps {
-  /**
-   * Entrega o áudio JÁ transformado como `Blob` para o MESMO caminho do áudio
-   * gravado — bucket privado (`audio-messages` no inbox, `team-chat-files` no
-   * chat interno) na pasta do contato/conversa, com locator assinado na
-   * leitura.
-   *
-   * Antes o picker subia o mp3 em `audio-memes/voice-changer/<ts>_<uuid>.mp3`
-   * (bucket público, cache de um ano): a policy de INSERT de `audio-memes` só
-   * aceita a pasta `auth.uid()` ou admin/supervisor, então atendente comum
-   * levava "Erro ao enviar áudio", e quando passava o áudio do cliente ficava
-   * com URL pública permanente.
-   *
-   * Pode ser síncrono ou assíncrono; devolver `false` ou rejeitar conta como
-   * falha e preserva a prévia (regressão #350).
-   */
-  onSendAudioBlob: (blob: Blob) => ResultadoEnvioVoz | Promise<ResultadoEnvioVoz>;
+  /** Pode ser síncrono ou assíncrono: o popover só fecha depois que o envio da
+      mensagem confirma o sucesso. */
+  onSendAudio: (audioUrl: string) => void | Promise<void>;
   disabled?: boolean;
 }
 
-export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPickerProps) {
+export function VoiceChangerPicker({ onSendAudio, disabled }: VoiceChangerPickerProps) {
   const [open, setOpen] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [selectedVoice, setSelectedVoice] = useState('grave');
@@ -106,20 +87,8 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
   const streamRef = useRef<MediaStream | null>(null);
   const mountedRef = useRef(true);
   const openRef = useRef(false);
-  /** Timer do teto de gravação (60 s). */
-  const recordingTimerRef = useRef<number | null>(null);
-  /** Aborto da transformação em voo: disparado ao fechar o popover/desmontar. */
-  const transformAbortRef = useRef<AbortController | null>(null);
-
-  const limparTimerGravacao = useCallback(() => {
-    if (recordingTimerRef.current !== null) {
-      window.clearTimeout(recordingTimerRef.current);
-      recordingTimerRef.current = null;
-    }
-  }, []);
 
   const releaseCapture = useCallback(() => {
-    limparTimerGravacao();
     const recorder = mediaRecorderRef.current;
     if (recorder) {
       recorder.ondataavailable = null;
@@ -131,13 +100,10 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
       streamRef.current.getTracks().forEach(t => t.stop());
       streamRef.current = null;
     }
-  }, [limparTimerGravacao]);
+  }, []);
 
   const cleanup = useCallback(() => {
     if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
-    // Fechar o popover cancela uma transformação em voo: a resposta tardia não
-    // pode reaparecer depois que o usuário saiu da tela.
-    transformAbortRef.current?.abort();
     releaseCapture();
     if (transformedUrl) URL.revokeObjectURL(transformedUrl);
     setRecordedBlob(null);
@@ -155,7 +121,6 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
-      transformAbortRef.current?.abort();
       releaseCapture();
     };
   }, [releaseCapture]);
@@ -163,14 +128,6 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
   useEffect(() => {
     openRef.current = open;
   }, [open]);
-
-  const stopRecording = useCallback(() => {
-    limparTimerGravacao();
-    if (mediaRecorderRef.current?.state === 'recording') {
-      mediaRecorderRef.current.stop();
-    }
-    setIsRecording(false);
-  }, [limparTimerGravacao]);
 
   const startRecording = useCallback(async () => {
     try {
@@ -200,40 +157,23 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
       mediaRecorderRef.current = recorder;
       setIsRecording(true);
       setTransformedUrl(null);
-      // Teto de 60 s: sem corte, uma gravação esquecida só falharia no upload
-      // (a Edge recusa acima de ~10 MB). Encerra a gravação e avisa.
-      recordingTimerRef.current = window.setTimeout(() => {
-        recordingTimerRef.current = null;
-        toast.warning('Gravação limitada a 60 segundos');
-        stopRecording();
-      }, MAX_RECORDING_MS);
-    } catch (err) {
-      // O motivo real muda a ação do usuário: permissão negada, microfone
-      // ausente e formato não suportado pedem coisas diferentes.
-      const nome = err instanceof DOMException ? err.name : '';
-      if (nome === 'NotAllowedError' || nome === 'SecurityError') {
-        toast.error('Permissão de microfone negada. Libere o acesso no navegador.');
-      } else if (nome === 'NotFoundError') {
-        toast.error('Nenhum microfone encontrado neste dispositivo.');
-      } else if (nome === 'NotSupportedError') {
-        toast.error('Este navegador não grava áudio neste formato.');
-      } else {
-        toast.error('Não foi possível acessar o microfone');
-      }
+    } catch {
+      toast.error('Não foi possível acessar o microfone');
     }
-  }, [stopRecording]);
+  }, []);
+
+  const stopRecording = useCallback(() => {
+    if (mediaRecorderRef.current?.state === 'recording') {
+      mediaRecorderRef.current.stop();
+    }
+    setIsRecording(false);
+  }, []);
 
   const transformVoice = useCallback(async () => {
     if (!recordedBlob) return;
     setIsTransforming(true);
     setTransformError(null);
     if (transformedUrl) { URL.revokeObjectURL(transformedUrl); setTransformedUrl(null); }
-
-    // Uma transformação por vez: se o usuário pedir outra voz, a anterior é
-    // abortada em vez de competir para pintar a prévia.
-    transformAbortRef.current?.abort();
-    const controller = new AbortController();
-    transformAbortRef.current = controller;
 
     try {
       const formData = new FormData();
@@ -251,7 +191,6 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
             'apikey': SUPABASE_ANON_KEY,
           },
           body: formData,
-          signal: controller.signal,
         }
       );
 
@@ -261,23 +200,17 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
       }
 
       const audioBlob = await response.blob();
-      // O popover pode ter fechado (ou o componente desmontado) enquanto a Edge
-      // respondia: o blob tardio não vira prévia nem cria URL órfã.
-      if (controller.signal.aborted || !mountedRef.current || !openRef.current) return;
       const url = URL.createObjectURL(audioBlob);
       setTransformedUrl(url);
       toast.success('Voz transformada! 🎭');
     } catch (err) {
-      // Cancelamento não é erro do usuário: sai sem toast nem aviso inline.
-      if (controller.signal.aborted) return;
       const msg = err instanceof Error ? err.message : 'desconhecido';
       // Aviso inline (com "Tentar de novo") além do toast: o usuário não perde
       // a gravação e recupera o fluxo sem regravar.
       setTransformError(msg);
       toast.error(`Erro ao transformar voz: ${msg}`);
     } finally {
-      if (transformAbortRef.current === controller) transformAbortRef.current = null;
-      if (mountedRef.current) setIsTransforming(false);
+      setIsTransforming(false);
     }
   }, [recordedBlob, selectedVoice, transformedUrl]);
 
@@ -315,14 +248,17 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
     try {
       const response = await fetch(transformedUrl);
       const blob = await response.blob();
-      // O upload é do caminho do áudio gravado (bucket privado, pasta do
-      // contato/conversa) e fica com quem conhece essa pasta — o picker só
-      // entrega o Blob. O envio da mensagem pode ser síncrono ou assíncrono e
-      // pode falhar (`false` ou rejeição). Só fecha o popover e limpa a prévia
-      // DEPOIS da confirmação de sucesso — assim uma falha preserva
-      // `transformedUrl` para o usuário tentar de novo (#350).
-      const resultado = await onSendAudioBlob(blob);
-      if (resultado === false) throw new Error('Envio de áudio não confirmado');
+      const path = `voice-changer/${Date.now()}_${crypto.randomUUID()}.mp3`;
+      const { error: uploadError } = await supabase.storage
+        .from('audio-memes')
+        .upload(path, blob, { contentType: 'audio/mpeg', cacheControl: '31536000' });
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage.from('audio-memes').getPublicUrl(path);
+      // O envio da mensagem pode ser síncrono ou assíncrono e pode falhar. Só
+      // fecha o popover e limpa a prévia DEPOIS da confirmação de sucesso —
+      // assim uma falha preserva `transformedUrl` para o usuário tentar de novo.
+      await onSendAudio(urlData.publicUrl);
       setOpen(false);
       cleanup();
       toast.success('Áudio enviado! 🎤');
@@ -331,7 +267,7 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
     } finally {
       setIsSending(false);
     }
-  }, [transformedUrl, isSending, onSendAudioBlob, cleanup]);
+  }, [transformedUrl, isSending, onSendAudio, cleanup]);
 
   return (
     <Tooltip>
@@ -386,8 +322,7 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
                     <Button
                       onClick={startRecording}
                       size="lg"
-                      aria-label="Gravar áudio"
-                      className="rounded-full w-16 h-16 bg-primary hover:bg-primary/90 [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:min-h-[44px]"
+                      className="rounded-full w-16 h-16 bg-primary hover:bg-primary/90"
                     >
                       <Mic className="w-7 h-7" />
                     </Button>
@@ -405,8 +340,7 @@ export function VoiceChangerPicker({ onSendAudioBlob, disabled }: VoiceChangerPi
                         onClick={stopRecording}
                         size="lg"
                         variant="destructive"
-                        aria-label="Parar gravação"
-                        className="rounded-full w-16 h-16 [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:min-h-[44px]"
+                        className="rounded-full w-16 h-16"
                       >
                         <MicOff className="w-7 h-7" />
                       </Button>

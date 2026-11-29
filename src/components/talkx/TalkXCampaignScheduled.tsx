@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
@@ -17,14 +17,14 @@ import {
 } from '@/components/ui/alert-dialog';
 import { GhostButton, PrimaryButton } from '@/components/dashboard/overview/DashboardCard';
 import { cn } from '@/lib/utils';
-import { IconTile, RailCard, MetaRow, fmtInt, WhatsAppBubble, SPEED_PROFILES } from './talkxShared';
+import { IconTile, RailCard, MetaRow, fmtDateTime, fmtInt, WhatsAppBubble, SPEED_PROFILES } from './talkxShared';
 import { TalkXEmptyState, TalkXQueryBoundary, TalkXSkeletonRows } from './kit/states';
 import { DEFAULT_SCHEDULE_TIMEZONE, localToUTCInTimezone, utcToLocalInTimezone } from './useCampaignEditor';
 import { intervalForProfile } from './talkxLimits';
 import { campaignBlockingChecks, formatTalkXScheduleLabel } from './talkxScheduleStatus';
 import { TalkXLifecycleDialog, useTalkXLifecycle } from './useTalkXLifecycle';
 import { TalkXScheduleTimeline } from './TalkXScheduleTimeline';
-import { useTalkX, type TalkXCampaign, type TalkXRecurrenceFrequency } from '@/hooks/integrations/useTalkX';
+import { useTalkX, type TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { useTalkXConnectionStatus } from '@/hooks/integrations/useTalkXConnectionStatus';
 import { toast } from 'sonner';
 
@@ -75,17 +75,6 @@ const TIMEZONES = [
   ['Europe/London', 'Europe/London'],
   ['Europe/Lisbon', 'Europe/Lisboa'],
   ['UTC', 'UTC'],
-] as const;
-
-/** 0 = domingo … 6 = sábado, a mesma numeração de `extract(dow)` no banco. */
-const WEEKDAYS = [
-  { value: 0, short: 'D', label: 'Domingo' },
-  { value: 1, short: 'S', label: 'Segunda' },
-  { value: 2, short: 'T', label: 'Terça' },
-  { value: 3, short: 'Q', label: 'Quarta' },
-  { value: 4, short: 'Q', label: 'Quinta' },
-  { value: 5, short: 'S', label: 'Sexta' },
-  { value: 6, short: 'S', label: 'Sábado' },
 ] as const;
 
 interface Props {
@@ -164,52 +153,6 @@ function fmtIntervalRange(intervalMs: [number, number]): string {
   return `${Math.round(intervalMs[0] / 1000)}–${Math.round(intervalMs[1] / 1000)}s`;
 }
 
-interface TalkXScheduleSnapshot {
-  timezone: string;
-  date: string;
-  time: string;
-  repeat: 'none' | TalkXRecurrenceFrequency;
-  repeatWeekdays: number[];
-  repeatEndDate: string;
-  windowEnabled: boolean;
-  windowStart: string;
-  windowEnd: string;
-  bizHours: boolean;
-  speedProfile: 'slow' | 'moderate' | 'fast';
-  sendInterval: [number, number];
-  confirmConsent: boolean;
-}
-
-/**
- * X140 (QA) — a mesma forma usada para inicializar os campos do editor,
- * derivada da campanha REALMENTE salva. Serve de base para `isDirty`: compara
- * o que a tela tem em mãos com o que está salvo, em vez de assumir que estão
- * sincronizados.
- */
-function deriveScheduleSnapshot(campaign: TalkXCampaign): TalkXScheduleSnapshot {
-  const timezone = campaign.schedule_timezone || DEFAULT_SCHEDULE_TIMEZONE;
-  const local = campaign.scheduled_at ? utcToLocalInTimezone(campaign.scheduled_at, timezone) : '';
-  const fallback = intervalForProfile(campaign.speed_profile ?? 'moderate');
-  const repeat = campaign.recurrence_frequency ?? 'none';
-  return {
-    timezone,
-    date: local ? local.split('T')[0] ?? '' : '',
-    time: local ? local.split('T')[1] ?? '09:00' : '09:00',
-    repeat,
-    repeatWeekdays: repeat === 'weekly' ? [...(campaign.recurrence_weekdays ?? [])].sort((a, b) => a - b) : [],
-    repeatEndDate: repeat !== 'none' && campaign.recurrence_end_at
-      ? utcToLocalInTimezone(campaign.recurrence_end_at, timezone).split('T')[0] ?? ''
-      : '',
-    windowEnabled: !!campaign.send_window_start,
-    windowStart: campaign.send_window_start ? campaign.send_window_start.slice(0, 5) : '08:00',
-    windowEnd: campaign.send_window_end ? campaign.send_window_end.slice(0, 5) : '18:00',
-    bizHours: campaign.business_hours_only ?? false,
-    speedProfile: campaign.speed_profile ?? 'moderate',
-    sendInterval: [campaign.send_interval_min ?? fallback[0], campaign.send_interval_max ?? fallback[1]],
-    confirmConsent: campaign.confirm_consent ?? false,
-  };
-}
-
 function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEditorProps) {
   const { updateCampaign } = useTalkX();
   // X120/TL-151: o selo de "pronta" depende do estado real da linha WhatsApp.
@@ -238,12 +181,6 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
   const [localTime, setLocalTime] = useState<string>(() => (
     campaign.scheduled_at ? utcToLocalInTimezone(campaign.scheduled_at, initialTimezone).split('T')[1] ?? '09:00' : '09:00'
   ));
-  // Repetição: 'none' = não repete. "Personalizado" aparece desabilitado no seletor.
-  const [repeat, setRepeat] = useState<'none' | TalkXRecurrenceFrequency>(campaign.recurrence_frequency ?? 'none');
-  const [repeatWeekdays, setRepeatWeekdays] = useState<number[]>(campaign.recurrence_weekdays ?? []);
-  const [repeatEndDate, setRepeatEndDate] = useState<string>(() => (
-    campaign.recurrence_end_at ? utcToLocalInTimezone(campaign.recurrence_end_at, initialTimezone).split('T')[0] ?? '' : ''
-  ));
   const [windowEnabled, setWindowEnabled] = useState<boolean>(!!campaign.send_window_start);
   const [windowStart, setWindowStart] = useState<string>(campaign.send_window_start?.slice(0, 5) ?? '08:00');
   const [windowEnd, setWindowEnd] = useState<string>(campaign.send_window_end?.slice(0, 5) ?? '18:00');
@@ -261,37 +198,6 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
   const [cancelOpen, setCancelOpen] = useState(false);
 
   const minimumDate = todayInTimezone(localTz);
-
-  // X140 (QA) — `updated_at` salvo quando o editor foi aberto; serve de base
-  // para a concorrência otimista do `handleSave` (bug 2: duas sessões editando
-  // o mesmo agendamento podiam se sobrescrever em silêncio, last-write-wins).
-  const baseUpdatedAtRef = useRef(campaign.updated_at);
-
-  // X140 (QA) — edição pendente: a tela diverge do que está de fato salvo.
-  // "Iniciar agora" descartava essa edição em silêncio (bug 1) porque disparava
-  // direto, sem passar pelo que o operador ainda não salvou.
-  const isDirty = useMemo(() => {
-    const saved = deriveScheduleSnapshot(campaign);
-    const current: TalkXScheduleSnapshot = {
-      timezone: localTz,
-      date: localDate,
-      time: localTime,
-      repeat,
-      repeatWeekdays: repeat === 'weekly' ? [...repeatWeekdays].sort((a, b) => a - b) : [],
-      repeatEndDate: repeat !== 'none' ? repeatEndDate : '',
-      windowEnabled,
-      windowStart: windowEnabled ? windowStart : '08:00',
-      windowEnd: windowEnabled ? windowEnd : '18:00',
-      bizHours,
-      speedProfile,
-      sendInterval,
-      confirmConsent,
-    };
-    return JSON.stringify(saved) !== JSON.stringify(current);
-  }, [
-    campaign, localTz, localDate, localTime, repeat, repeatWeekdays, repeatEndDate,
-    windowEnabled, windowStart, windowEnd, bizHours, speedProfile, sendInterval, confirmConsent,
-  ]);
 
   const messagesPerMinute = useMemo(() => {
     const avg = ((campaign.typing_delay_min + campaign.typing_delay_max) / 2 + (sendInterval[0] + sendInterval[1]) / 2) / 1000;
@@ -313,21 +219,6 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
       toast.error(error instanceof Error ? error.message : 'Não foi possível alterar o fuso horário.');
     }
   }, [localDate, localTime, localTz]);
-
-  const handleRepeatChange = useCallback((next: string) => {
-    const value = next as 'none' | TalkXRecurrenceFrequency;
-    setRepeat(value);
-    // Semanal sem dia escolhido parte do dia da semana da data de início.
-    if (value === 'weekly' && repeatWeekdays.length === 0 && localDate) {
-      setRepeatWeekdays([new Date(`${localDate}T12:00:00`).getDay()]);
-    }
-  }, [localDate, repeatWeekdays.length]);
-
-  const toggleWeekday = useCallback((day: number) => {
-    setRepeatWeekdays((current) => (
-      current.includes(day) ? current.filter((d) => d !== day) : [...current, day]
-    ));
-  }, []);
 
   const handleSpeedProfileChange = useCallback((next: string) => {
     const profile = next as 'slow' | 'moderate' | 'fast';
@@ -351,41 +242,14 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
       toast.error('O fim da janela de envio deve ser posterior ao início.');
       return;
     }
-    if (repeat === 'weekly' && repeatWeekdays.length === 0) {
-      toast.error('Escolha ao menos um dia da semana para repetir.');
-      return;
-    }
-    if (repeat !== 'none' && repeatEndDate && repeatEndDate < localDate) {
-      toast.error('A data de término da repetição deve ser igual ou posterior à data de início.');
-      return;
-    }
-    // X140 (QA, bug 2) — concorrência otimista simples: se `updated_at` mudou
-    // desde que este editor abriu, outra aba/sessão já salvou por cima; avisa
-    // em vez de sobrescrever (last-write-wins silencioso).
-    if (campaign.updated_at !== baseUpdatedAtRef.current) {
-      toast.error('Esta campanha foi alterada em outra aba ou por outra pessoa nesse meio tempo. Saia e abra de novo para salvar com os dados mais recentes.');
-      return;
-    }
     setSaving(true);
     try {
       const scheduledAt = localToUTCInTimezone(`${localDate}T${localTime}`, localTz);
       if (new Date(scheduledAt).getTime() <= Date.now()) {
         throw new Error('O agendamento deve estar no futuro no fuso selecionado.');
       }
-      // Só envia as colunas de recorrência quando há o que gravar: salvar um
-      // agendamento simples não depende da migration de recorrência estar aplicada.
-      const recurrence = repeat === 'none' && !campaign.recurrence_frequency
-        ? {}
-        : {
-          recurrence_frequency: repeat === 'none' ? null : repeat,
-          recurrence_weekdays: repeat === 'weekly' ? [...repeatWeekdays].sort((a, b) => a - b) : null,
-          recurrence_end_at: repeat !== 'none' && repeatEndDate
-            ? localToUTCInTimezone(`${repeatEndDate}T23:59`, localTz)
-            : null,
-        };
-      const saved = await updateCampaign.mutateAsync({
+      await updateCampaign.mutateAsync({
         id: campaign.id,
-        ...recurrence,
         scheduled_at: scheduledAt,
         schedule_timezone: localTz,
         send_window_start: windowEnabled ? `${windowStart}:00` : null,
@@ -397,32 +261,13 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
         respect_suppression: respectSuppression,
         confirm_consent: confirmConsent,
       });
-      // Atualiza a base da concorrência otimista para o `updated_at` recém-gravado.
-      baseUpdatedAtRef.current = saved?.updated_at ?? baseUpdatedAtRef.current;
       toast.success('Agendamento atualizado.');
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Erro ao salvar agendamento.');
     } finally {
       setSaving(false);
     }
-  }, [campaign, repeat, repeatWeekdays, repeatEndDate, localDate, localTime, localTz, windowEnabled, windowStart, windowEnd, bizHours, speedProfile, sendInterval, respectSuppression, confirmConsent, updateCampaign, saving]);
-
-  // X140 (QA, bugs 1 e 3) — guarda ÚNICA antes de abrir a confirmação do
-  // disparo: edição pendente descartava silenciosamente o que o operador
-  // mexeu na tela sem salvar (bug 1), e uma pendência real (linha, público ou
-  // mensagem) não travava o clique (bug 3). As duas precisam ser resolvidas
-  // ANTES — nenhuma abre o diálogo de "Confirmar disparo?".
-  const handleStartNow = useCallback(() => {
-    if (isDirty) {
-      toast.error('Salve o agendamento antes de iniciar: há alterações nesta tela que ainda não foram salvas.');
-      return;
-    }
-    if (blockers.length > 0) {
-      toast.error(blockers.length === 1 ? blockers[0] : `Resolva as pendências antes de iniciar: ${blockers.join(' ')}`);
-      return;
-    }
-    lifecycle.request({ kind: 'start', target: campaign });
-  }, [isDirty, blockers, lifecycle, campaign]);
+  }, [campaign, localDate, localTime, localTz, windowEnabled, windowStart, windowEnd, bizHours, speedProfile, sendInterval, respectSuppression, confirmConsent, updateCampaign, saving]);
 
   const handleCancelSchedule = useCallback(async () => {
     setCancelOpen(false);
@@ -469,7 +314,7 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
               <p className="text-2xs text-muted-foreground">{campaign.description}</p>
             ) : null}
           </div>
-          <span className="text-2xs px-2 py-0.5 rounded-full bg-info/15 text-info border border-info/30 font-medium hidden sm:inline">
+          <span className="text-[11px] px-2 py-0.5 rounded-full bg-info/15 text-info border border-info/30 font-medium hidden sm:inline">
             Talk X · Agendamento de campanha
           </span>
         </div>
@@ -548,66 +393,6 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-
-            <div className="rounded-xl border border-border/60 bg-input/20 p-3 space-y-3">
-              <div>
-                <Label htmlFor="talkx-repeat" className="text-2xs text-muted-foreground mb-1.5 block">Repetição</Label>
-                <Select value={repeat} onValueChange={handleRepeatChange}>
-                  <SelectTrigger id="talkx-repeat" className="h-9 bg-input/40 border-border/70 text-[13px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="none">Não repetir</SelectItem>
-                    <SelectItem value="daily">Diariamente</SelectItem>
-                    <SelectItem value="weekly">Semanalmente</SelectItem>
-                    <SelectItem value="custom" disabled>Personalizado (em breve)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              {repeat === 'weekly' && (
-                <div role="group" aria-label="Dias da semana" className="flex gap-1.5">
-                  {WEEKDAYS.map((day) => {
-                    const active = repeatWeekdays.includes(day.value);
-                    return (
-                      <button
-                        key={day.value}
-                        type="button"
-                        aria-label={day.label}
-                        aria-pressed={active}
-                        onClick={() => toggleWeekday(day.value)}
-                        className={cn(
-                          'h-8 w-8 rounded-full border text-xs font-semibold',
-                          active
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-border/70 bg-input/40 text-muted-foreground hover:bg-muted/50',
-                        )}
-                      >
-                        {day.short}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-              {repeat !== 'none' && (
-                <>
-                  <div>
-                    <Label htmlFor="talkx-repeat-end" className="text-2xs text-muted-foreground mb-1.5 block">Repetir até (opcional)</Label>
-                    <Input
-                      id="talkx-repeat-end"
-                      type="date"
-                      value={repeatEndDate}
-                      min={localDate || minimumDate}
-                      onChange={(e) => setRepeatEndDate(e.target.value)}
-                      className="h-9 bg-input/40 border-border/70 text-[13px]"
-                    />
-                  </div>
-                  <p className="text-2xs text-muted-foreground">
-                    Cada ocorrência usa os mesmos segmentos e não envia de novo para quem já recebeu em uma ocorrência anterior.
-                    Pausar ou cancelar a campanha interrompe a repetição.
-                  </p>
-                </>
-              )}
             </div>
 
             <div className="flex items-center justify-between">
@@ -741,18 +526,7 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
                 const day = String(d.getDate()).padStart(2, '0');
                 setLocalDate(`${y}-${m}-${day}`);
               }}
-              // O Calendar base pinta `day_today` com "bg-accent text-accent-foreground" e o
-              // tailwind-merge deixa essa classe por último: quando o dia de fora é o de hoje,
-              // ele herdava a cor de destaque e o par de contraste do dia de fora se perdia.
-              // Aqui o dia de fora mantém a cor secundária nos dois casos — é texto de apoio.
-              classNames={{
-                day_outside:
-                  'day-outside text-muted-foreground aria-selected:bg-accent/50 aria-selected:text-muted-foreground',
-                // Só o fundo: a cor do TEXTO é decidida por dia de fora / selecionado. Declarar
-                // `text-accent-foreground` aqui vencia o dia de fora (a categoria `today` do
-                // react-day-picker vem antes da `outside`) e quebrava o par de contraste.
-                day_today: 'bg-accent',
-              }}
+              classNames={{ day_outside: 'day-outside text-muted-foreground aria-selected:bg-accent/50 aria-selected:text-muted-foreground' }}
               className="rounded-lg border border-border/60 bg-card/50 mx-auto"
             />
             {/* A11: a linha do tempo lê o ESTADO EM EDIÇÃO (data, hora, fuso e
@@ -818,7 +592,7 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
         <GhostButton icon={XCircle} onClick={() => setCancelOpen(true)} className="text-destructive hover:bg-destructive/10 border-destructive/30">
           Cancelar agendamento
         </GhostButton>
-        <PrimaryButton icon={Play} onClick={handleStartNow} className="shadow-[var(--shadow-glow-primary)]">
+        <PrimaryButton icon={Play} onClick={() => { lifecycle.request({ kind: 'start', target: campaign }); }} className="shadow-[var(--shadow-glow-primary)]">
           {lifecycle.isPending ? 'Iniciando…' : 'Iniciar agora'}
         </PrimaryButton>
       </div>

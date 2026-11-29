@@ -72,32 +72,4 @@ describe('sidebarSections — migração do localStorage (etapa 44)', () => {
     localStorage.setItem(NEW_KEY, JSON.stringify(['professional', 'singu']));
     expect(getStoredSidebarState()).toEqual(['professional', 'singu']);
   });
-
-  // Seção nova "Entrega de mensagens" (2026-10-16): mesma regra de intelligence —
-  // valor conhecido a mais, chave de storage intacta. Cobre a regressão de o valor
-  // novo não entrar em SIDEBAR_SECTIONS (aí o default viraria "tudo fechado").
-  it('a seção nova delivery é conhecida e persiste ao reabrir', () => {
-    saveSidebarState(['delivery']);
-    expect(getStoredSidebarState()).toEqual(['delivery']);
-  });
-
-  it('sem preferência gravada o delivery já vem aberto no default', () => {
-    expect(DEFAULT_OPEN_SECTIONS).toContain('delivery');
-  });
-});
-
-// Seções restauradas em 2026-11-12 (Memória da conversa e Atendimento): valores
-// conhecidos que começam recolhidos — não entram no default aberto.
-describe('sidebarSections — memoria e atendimento (2026-11-12)', () => {
-  beforeEach(() => localStorage.clear());
-
-  it('memoria e atendimento são conhecidas e persistem ao reabrir', () => {
-    saveSidebarState(['memoria', 'atendimento']);
-    expect(getStoredSidebarState()).toEqual(['memoria', 'atendimento']);
-  });
-
-  it('começam recolhidas: ficam fora do default aberto', () => {
-    expect(DEFAULT_OPEN_SECTIONS).not.toContain('memoria');
-    expect(DEFAULT_OPEN_SECTIONS).not.toContain('atendimento');
-  });
 });

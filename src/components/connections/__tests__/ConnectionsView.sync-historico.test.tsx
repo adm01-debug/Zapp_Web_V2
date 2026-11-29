@@ -11,9 +11,6 @@ import React from 'react';
  */
 const h = vi.hoisted(() => ({
   toast: vi.fn(),
-  success: vi.fn(),
-  error: vi.fn(),
-  warning: vi.fn(),
   invoke: vi.fn(),
   connections: [] as Array<Record<string, unknown>>,
 }));
@@ -30,10 +27,7 @@ vi.mock('@/integrations/supabase/client', () => ({
     functions: { invoke: h.invoke },
   },
 }));
-// Padrão do app: sonner (a view não usa mais @/hooks/ui/use-toast).
-vi.mock('sonner', () => ({
-  toast: Object.assign(h.toast, { success: h.success, error: h.error, warning: h.warning }),
-}));
+vi.mock('@/hooks/ui/use-toast', () => ({ toast: h.toast }));
 
 vi.mock('@/hooks/inbox/useConnectionsManager', () => ({
   useConnectionsManager: () => ({
@@ -62,14 +56,9 @@ vi.mock('@/hooks/inbox/useConnectionsManager', () => ({
 vi.mock('@/hooks/system/useUserRole', () => ({
   useUserRole: () => ({ isAdmin: true, isSupervisor: true, roles: ['admin'], loading: false }),
 }));
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    useReducedMotion: () => false,
-      motion: { div: ({ children }: { children?: React.ReactNode }) => <div>{children}</div> },
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: { div: ({ children }: { children?: React.ReactNode }) => <div>{children}</div> },
+}));
 vi.mock('@/components/ui/motion', () => ({
   motion: { div: ({ children }: { children?: React.ReactNode }) => <div>{children}</div> },
   StaggeredList: ({ children, className }: { children?: React.ReactNode; className?: string }) => <div className={className}>{children}</div>,
@@ -89,7 +78,6 @@ vi.mock('../BusinessHoursDialog', () => ({ BusinessHoursDialog: () => null }));
 vi.mock('../ConnectionQueuesDialog', () => ({ ConnectionQueuesDialog: () => null }));
 vi.mock('../InstanceSettingsDialog', () => ({ InstanceSettingsDialog: () => null }));
 vi.mock('../NumberReputationMonitor', () => ({ NumberReputationMonitor: () => null }));
-vi.mock('../InstancePausesPanel', () => ({ InstancePausesPanel: () => null }));
 vi.mock('@/components/effects/AuroraBorealis', () => ({ AuroraBorealis: () => null }));
 vi.mock('@/components/dashboard/FloatingParticles', () => ({ FloatingParticles: () => null }));
 
@@ -111,9 +99,6 @@ const conexao = {
 beforeEach(() => {
   cleanup();
   h.toast.mockClear();
-  h.success.mockClear();
-  h.error.mockClear();
-  h.warning.mockClear();
   h.invoke.mockReset();
   h.connections = [{ ...conexao }];
 });
@@ -131,11 +116,10 @@ describe('ConnectionsView — histórico não suportado (Evolution GO)', () => {
     await waitFor(() => expect(h.invoke).toHaveBeenCalledWith('evolution-sync', expect.objectContaining({
       body: expect.objectContaining({ action: 'sync-all-messages', instanceName: 'inst-1' }),
     })));
-    await waitFor(() => expect(h.warning).toHaveBeenCalledWith(
-      'Histórico não suportado',
-      { description: 'Histórico não é suportado na GO.' },
+    await waitFor(() => expect(h.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Histórico não suportado', description: 'Histórico não é suportado na GO.' }),
     ));
-    expect(h.success).not.toHaveBeenCalled();
+    expect(h.toast).not.toHaveBeenCalledWith(expect.objectContaining({ title: 'Sincronização concluída!' }));
     // a ação some depois do aviso
     await waitFor(() => expect(screen.queryByText('Sincronizar Histórico')).toBeNull());
   });
@@ -146,11 +130,9 @@ describe('ConnectionsView — histórico não suportado (Evolution GO)', () => {
 
     fireEvent.click(await screen.findByText('Sincronizar Histórico'));
 
-    await waitFor(() => expect(h.success).toHaveBeenCalledWith(
-      'Sincronização concluída!',
-      { description: '12 mensagens sincronizadas de 3 contatos.' },
+    await waitFor(() => expect(h.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Sincronização concluída!', description: '12 mensagens sincronizadas de 3 contatos.' }),
     ));
-    expect(h.toast).toHaveBeenCalledWith('Sincronizando histórico...', { description: 'Isso pode levar alguns minutos.' });
     expect(screen.getByText('Sincronizar Histórico')).toBeTruthy();
   });
 });
@@ -163,9 +145,6 @@ describe('ConnectionsView — health check por conexão', () => {
     fireEvent.click(await screen.findByText('Checar agora'));
 
     await waitFor(() => expect(h.invoke).toHaveBeenCalledWith('connection-health-check', expect.objectContaining({ method: 'POST' })));
-    await waitFor(() => expect(h.success).toHaveBeenCalledWith(
-      'Health check concluído',
-      { description: '2 conexão(ões) verificada(s).' },
-    ));
+    await waitFor(() => expect(h.toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Health check concluído' })));
   });
 });

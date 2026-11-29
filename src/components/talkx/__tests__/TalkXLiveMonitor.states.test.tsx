@@ -27,12 +27,8 @@ const h = vi.hoisted(() => ({
   recipientsPending: false,
   rateError: null as Error | null,
   eventsError: null as Error | null,
-  liveStatus: 'live' as 'connecting' | 'live' | 'degraded' | 'offline',
-  panelPollMs: null as number | null,
-  monitorInterval: null as number | false | null,
   refetchRate: vi.fn(),
   refetchEvents: vi.fn(),
-  refetchRecipients: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -103,49 +99,13 @@ vi.mock('@/hooks/integrations/useTalkXConnectionStatus', () => ({
   useTalkXConnectionStatus: () => ({ status: null, label: null, loading: false }),
 }));
 
-vi.mock('@/hooks/integrations/useTalkXLiveChannel', () => ({
-  useTalkXLiveChannel: () => ({
-    status: h.liveStatus,
-    live: h.liveStatus === 'live',
-    degraded: h.liveStatus === 'degraded',
-    offline: h.liveStatus === 'offline',
-    panelPollMs: h.panelPollMs,
-    tablePollMs: h.panelPollMs,
-  }),
-}));
-
-// X144: destinatários vêm da RPC paginada; o bloco só olha estado e refetch.
-vi.mock('@/hooks/integrations/useTalkXRecipientsPage', () => ({
-  useTalkXRecipientsPage: () => ({
-    rows: [],
-    kpis: { total: 0, sent: 0, delivered: 0, failed: 0, pending: 0, outcome_unknown: 0 },
-    total: 0,
-    hasMore: false,
-    isLoading: h.recipientsPending,
-    isFetchingMore: false,
-    isError: h.recipientsError !== null,
-    error: h.recipientsError,
-    loadMore: vi.fn(),
-    refetch: h.refetchRecipients,
-  }),
-}));
-
 vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
-  useTalkXMonitor: (
-    _campaignId: string,
-    _statusFilter?: string,
-    interval?: number | false,
-  ) => {
-    // Só a consulta do painel (a que recebe statusFilter) carrega o intervalo; a da
-    // Saúde da Campanha não passa o 3º argumento. Guardamos o do painel.
-    if (interval !== undefined) h.monitorInterval = interval;
-    return {
-      rateByMinute: [],
-      isLoading: false,
-      isError: h.rateError !== null,
-      refetch: h.refetchRate,
-    };
-  },
+  useTalkXMonitor: () => ({
+    rateByMinute: [],
+    isLoading: false,
+    isError: h.rateError !== null,
+    refetch: h.refetchRate,
+  }),
 }));
 
 import { TalkXLiveMonitor } from '../TalkXLiveMonitor';
@@ -175,12 +135,8 @@ beforeEach(() => {
   h.recipientsPending = false;
   h.rateError = null;
   h.eventsError = null;
-  h.liveStatus = 'live';
-  h.panelPollMs = null;
-  h.monitorInterval = null;
   h.refetchRate = vi.fn();
   h.refetchEvents = vi.fn();
-  h.refetchRecipients = vi.fn();
 });
 
 describe('matriz de estados — TalkXLiveMonitor (X047c)', () => {
@@ -234,11 +190,10 @@ describe('matriz de estados — TalkXLiveMonitor (X047c)', () => {
     expect(within(section).queryByText('Nenhum destinatário encontrado')).toBeNull();
 
     const campaignBefore = campaignCalls().length;
-    h.refetchRecipients.mockClear();
+    const recipientsBefore = recipientCalls().length;
     fireEvent.click(within(section).getByRole('button', { name: /Tentar novamente/ }));
 
-    // X144: a lista vem da RPC paginada; o retry do bloco é o refetch dela.
-    await waitFor(() => expect(h.refetchRecipients).toHaveBeenCalled());
+    await waitFor(() => expect(recipientCalls().length).toBeGreaterThan(recipientsBefore));
     expect(campaignCalls().length).toBe(campaignBefore);
     expect(screen.getByText('Campanha X047')).toBeTruthy();
   });
@@ -283,23 +238,5 @@ describe('matriz de estados — TalkXLiveMonitor (X047c)', () => {
 
     fireEvent.click(within(section).getByRole('button', { name: /Tentar novamente/ }));
     expect(h.refetchEvents).toHaveBeenCalled();
-  });
-
-  it('canal ao vivo (live=true): o componente desliga o polling do painel passando false', async () => {
-    h.liveStatus = 'live';
-    h.panelPollMs = null;
-    renderMonitor();
-
-    await waitFor(() => expect(screen.getByText('Campanha X047')).toBeTruthy());
-    expect(h.monitorInterval).toBe(false);
-  });
-
-  it('canal degradado (live=false): o componente passa o panelPollMs do canal ao painel', async () => {
-    h.liveStatus = 'degraded';
-    h.panelPollMs = 15_000;
-    renderMonitor();
-
-    await waitFor(() => expect(screen.getByText('Campanha X047')).toBeTruthy());
-    expect(h.monitorInterval).toBe(15_000);
   });
 });

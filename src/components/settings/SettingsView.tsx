@@ -3,16 +3,17 @@ import { NPSDashboard } from '@/components/nps/NPSDashboard';
 import { FollowUpSequences } from '@/components/settings/FollowUpSequences';
 import { QuickRepliesManager } from '@/components/inbox/QuickRepliesManager';
 import { StickerManager } from '@/components/inbox/stickers/StickerManager';
-import { Skeleton, SkeletonRegion } from '@/components/ui/skeleton';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
-  Clock, MessageSquare, Bell, Palette, RefreshCw,
+  Clock, MessageSquare, Bell, Palette, Save, RefreshCw, Loader2,
   Keyboard, Volume2, ArrowRight, Package, Globe, TrendingUp, Settings,
-  MessageSquareHeart, Bot, Brain, Users, UserRound,
+  Tags, MessageSquareHeart, Bot, Brain, Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { AIAutoTagsConfig } from '@/components/settings/AIAutoTagsConfig';
 import { AIProvidersManager } from '@/components/settings/AIProvidersManager';
-import { AssistantProfileSettings } from '@/components/settings/AssistantProfileSettings';
 import { CSATAutoConfig } from '@/components/settings/CSATAutoConfig';
 import { ChatbotL1Config } from '@/components/settings/ChatbotL1Config';
 import { LanguageSelector } from '@/components/settings/LanguageSelector';
@@ -45,9 +46,9 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
   automation: { label: 'Automação', icon: RefreshCw, staffOnly: true },
   routing: { label: 'Roteamento', icon: Users, staffOnly: true },
   followup: { label: 'Follow-up', icon: ArrowRight, staffOnly: true },
+  'ai-tags': { label: 'Tags IA', icon: Tags, staffOnly: true },
   'chatbot-l1': { label: 'Chatbot L1', icon: Bot, staffOnly: true },
   'ai-providers': { label: 'Gestão IA', icon: Brain, staffOnly: true },
-  'assistant-profile': { label: 'Assistente', icon: UserRound, staffOnly: false },
   csat: { label: 'CSAT', icon: MessageSquareHeart, staffOnly: true },
   nps: { label: 'NPS', icon: TrendingUp, staffOnly: true },
   notifications: { label: 'Notificações', icon: Bell, staffOnly: false },
@@ -66,17 +67,17 @@ const TABS_META: Record<string, { label: string; icon: LucideIcon; staffOnly: bo
 // de midia. A ordem das abas dentro do grupo preserva a ordem original da barra.
 const TAB_GROUPS: { id: string; label: string; icon: LucideIcon; tabs: string[] }[] = [
   { id: 'atendimento', label: 'Atendimento', icon: MessageSquare, tabs: ['schedule', 'messages', 'automation', 'routing', 'followup'] },
-  { id: 'ia', label: 'Inteligência artificial', icon: Bot, tabs: ['chatbot-l1', 'ai-providers', 'assistant-profile'] },
+  { id: 'ia', label: 'Inteligência artificial', icon: Bot, tabs: ['ai-tags', 'chatbot-l1', 'ai-providers'] },
   { id: 'qualidade', label: 'Qualidade', icon: MessageSquareHeart, tabs: ['csat', 'nps'] },
   { id: 'aparencia', label: 'Aparência', icon: Palette, tabs: ['notifications', 'appearance', 'shortcuts', 'sounds'] },
   { id: 'sistema', label: 'Sistema', icon: Settings, tabs: ['global', 'media'] },
 ];
 
 export function SettingsView() {
-  const { settings, isLoading, isSaving, updateSettings, saveAppearanceSettings } = useUserSettings();
+  const { settings, isLoading, isSaving, updateSettings, saveSettings, toggleWorkDay } = useUserSettings();
   const { resetOnboarding } = useOnboarding();
   const { isAdmin, isSupervisor } = useUserRole();
-  // Agent so vem as 4 abas pessoais — o resto configura a
+  // Agent/special_agent so vem as 4 abas pessoais — o resto configura a
   // operacao inteira (horario, roteamento, IA, integracoes...), nao o usuario.
   const isStaff = isAdmin || isSupervisor;
 
@@ -107,9 +108,15 @@ export function SettingsView() {
       title="Configurações"
       subtitle="Configure o comportamento da plataforma"
       icon={<Settings className="w-5 h-5" />}
+      actions={
+        <Button onClick={saveSettings} disabled={isSaving || isLoading} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+          {isSaving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
+          Salvar Alterações
+        </Button>
+      }
     >
       {isLoading ? (
-        <SkeletonRegion className="space-y-4" label="Carregando configurações">
+        <div className="space-y-4">
           {/* Skeleton tabs bar */}
           <div className="flex gap-2 overflow-hidden">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -143,7 +150,7 @@ export function SettingsView() {
               ))}
             </div>
           </div>
-        </SkeletonRegion>
+        </div>
       ) : (
       <Tabs value={activeTab} onValueChange={setSelectedTab} className="space-y-4">
         {/* Nivel 1 — grupos logicos. Substitui a barra horizontal unica de 16
@@ -224,7 +231,7 @@ export function SettingsView() {
         </TabsContent>
 
         <TabsContent value="appearance">
-          <AppearanceSettings settings={settings} updateSettings={updateSettings} onResetOnboarding={handleResetOnboarding} isSaving={isSaving} onSave={saveAppearanceSettings} />
+          <AppearanceSettings settings={settings} updateSettings={updateSettings} onResetOnboarding={handleResetOnboarding} />
         </TabsContent>
 
         <TabsContent value="shortcuts">
@@ -270,6 +277,12 @@ export function SettingsView() {
         )}
 
         {isStaff && (
+          <TabsContent value="ai-tags">
+            <AIAutoTagsConfig />
+          </TabsContent>
+        )}
+
+        {isStaff && (
           <TabsContent value="csat">
             <CSATAutoConfig />
           </TabsContent>
@@ -292,10 +305,6 @@ export function SettingsView() {
             <AIProvidersManager />
           </TabsContent>
         )}
-
-        <TabsContent value="assistant-profile">
-          <AssistantProfileSettings />
-        </TabsContent>
       </Tabs>
       )}
     </PageTemplate>

@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -7,32 +8,24 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useActionFeedback } from '@/hooks/ui/useActionFeedback';
 import { getLogger } from '@/lib/logger';
-import { useQueryClient } from '@tanstack/react-query';
 
 const log = getLogger('AvatarUpload');
 
 /**
- * C-1 — o upload usa nome estável por usuário (`<id>/avatar.<ext>`, com
- * `upsert`); se a extensão muda (jpg -> webp) o arquivo antigo ficava órfão.
- * O formato anterior vem da listagem da pasta; se ela falha, da extensão da
- * URL salva no perfil (`.../avatar.png?t=1`).
+ * Extensão de `avatars/<user_id>/avatar.<ext>` a partir da URL pública.
+ * Descarta o `?t=` que o upload usa para furar o cache.
  */
-function formatoAnterior(listados: Array<{ name: string }> | null, extNova: string): string | null {
-  const nova = `avatar.${extNova.toLowerCase()}`;
-  return listados?.find((o) => /^avatar\.[a-z0-9]+$/i.test(o.name) && o.name.toLowerCase() !== nova)?.name ?? null;
-}
-
-/** A lista falhou: a extensão da URL do perfil é a candidata (best-effort). */
-function formatoDaUrl(avatarUrl: string | null | undefined, extNova: string): string | null {
-  const achado = avatarUrl?.split('?')[0].split('#')[0].match(/\/avatar\.([A-Za-z0-9]+)$/);
-  if (achado && `avatar.${achado[1].toLowerCase()}` !== `avatar.${extNova.toLowerCase()}`) return `avatar.${achado[1]}`;
-  return null;
+function extensaoDaUrlDoAvatar(avatarUrl: string | null | undefined): string | null {
+  if (!avatarUrl) return null;
+  const nome = (avatarUrl.split('?')[0].split('/').pop() ?? '').toLowerCase();
+  const ponto = nome.lastIndexOf('.');
+  return ponto === -1 ? null : nome.slice(ponto + 1) || null;
 }
 
 export function AvatarUpload() {
   const { user, profile, refreshProfile } = useAuth();
-  const feedback = useActionFeedback();
   const queryClient = useQueryClient();
+  const feedback = useActionFeedback();
   const [uploading, setUploading] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -47,28 +40,31 @@ export function AvatarUpload() {
     }
 
     setUploading(true);
-    const ext = file.name.split('.').pop() ?? 'png';
-    // C-1: nome estável por usuário — trocar a foto sobrescreve o próprio
-    // arquivo (a troca de `avatar-<ts>.<ext>` único deixava órfã a cada envio).
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
     const filePath = `${user.id}/avatar.${ext}`;
-    const previousUrl = avatarUrl ?? profile?.avatar_url ?? null;
-    // Formato anterior antes do upload: a lista diz o que está na pasta; se
-    // ela falha, a extensão da URL do perfil é a candidata (best-effort).
-    let listados: Array<{ name: string }> | null = null;
-    let listaFalhou = false;
-    try {
-      const listado = await supabase.storage.from('avatars').list(user.id);
-      if (listado.error) listaFalhou = true;
-      else listados = (listado.data ?? []) as Array<{ name: string }>;
-    } catch {
-      listaFalhou = true;
-    }
-    // Lista ok: manda embora o que ela disser; lista falha: candidata da URL.
-    const antigo = formatoAnterior(listados, ext) ?? (listaFalhou ? formatoDaUrl(previousUrl, ext) : null);
 
     await feedback.withFeedback(
       async () => {
-        // Upload to storage (nome estável + upsert: mesma extensão sobrescreve)
+        // A foto vive em `avatars/<user_id>/avatar.<ext>`. Trocar a extensão
+        // (jpg -> webp) grava um arquivo NOVO e deixa o anterior na pasta; como o
+        // bucket é público, o órfão continua servível pela URL antiga. Listamos
+        // antes de subir para apagar só o formato que ficou para trás.
+        const { data: arquivosExistentes, error: erroDeListagem } = await supabase.storage
+          .from('avatars')
+          .list(user.id, { limit: 100 });
+        if (erroDeListagem) {
+          // Não dá para "sem resultados": sem a lista, cai na extensão que a URL
+          // do perfil já aponta — é o único candidato a órfão que conhecemos.
+          log.warn('Falha ao listar avatares antigos:', erroDeListagem);
+        }
+        const extAnterior = extensaoDaUrlDoAvatar(profile?.avatar_url);
+        const orfaos = erroDeListagem
+          ? (extAnterior && extAnterior !== ext ? [`${user.id}/avatar.${extAnterior}`] : [])
+          : (arquivosExistentes ?? [])
+              .filter((arquivo) => arquivo.name.startsWith('avatar.') && arquivo.name !== `avatar.${ext}`)
+              .map((arquivo) => `${user.id}/${arquivo.name}`);
+
+        // Upload to storage
         const { error: uploadError } = await supabase.storage
           .from('avatars')
           .upload(filePath, file, { upsert: true });
@@ -88,22 +84,20 @@ export function AvatarUpload() {
           .eq('user_id', user.id);
         if (updateError) throw updateError;
 
+        // Limpeza do formato antigo: falha aqui não derruba a troca já gravada.
+        if (orfaos.length > 0) {
+          const { error: removeError } = await supabase.storage.from('avatars').remove(orfaos);
+          if (removeError) log.warn('Falha ao apagar o avatar antigo:', removeError);
+        }
+
         setAvatarUrl(urlWithCache);
         await refreshProfile();
 
-        // Remove o formato antigo para não acumular órfão; mesma extensão não
-        // remove nada (o upsert já sobrescreveu o próprio arquivo).
-        if (antigo) {
-          const { error: removeError } = await supabase.storage
-            .from('avatars')
-            .remove([`${user.id}/${antigo}`]);
-          if (removeError) log.warn('Falha ao remover avatar antigo do bucket', removeError);
-        }
-
-        // C-1: a foto nova tem que aparecer no app inteiro — invalida a lista
-        // de membros e o perfil do usuário.
-        await queryClient.invalidateQueries({ queryKey: ['team-profiles-rpc'] });
-        await queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+        // O avatar do perfil também é lido pelo cache do react-query (lista de
+        // membros e perfil do usuário). Sem invalidar, o app inteiro continua
+        // mostrando a foto antiga até o staleTime vencer.
+        queryClient.invalidateQueries({ queryKey: ['team-profiles-rpc'] });
+        queryClient.invalidateQueries({ queryKey: ['user-profile'] });
       },
       {
         loadingMessage: 'Enviando foto...',
@@ -126,13 +120,6 @@ export function AvatarUpload() {
         if (error) throw error;
         setAvatarUrl(null);
         await refreshProfile();
-
-        // C-1: remover a foto tambem tem que aparecer no app inteiro. Sem isto
-        // a lista de membros (`team-profiles-rpc`) segue servindo a foto
-        // apagada, porque `refreshProfile` so refaz o perfil da sessao e nao
-        // toca no cache do react-query -- mesma invalidacao que o upload faz.
-        await queryClient.invalidateQueries({ queryKey: ['team-profiles-rpc'] });
-        await queryClient.invalidateQueries({ queryKey: ['user-profile'] });
       },
       {
         successMessage: 'Foto removida!',

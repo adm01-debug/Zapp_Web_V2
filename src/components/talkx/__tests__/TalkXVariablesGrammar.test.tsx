@@ -12,22 +12,6 @@ vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
 
-// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
-vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
-  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
-}));
-
-// X051: a revisão do wizard passou a resolver o disparo pelo controlador único
-// (`useTalkXLifecycle` → `useTalkX`, que usa react-query). Sem a porta mockada
-// este teste cairia em "No QueryClient set"; as operações não são exercitadas
-// nem asseridas aqui.
-vi.mock('@/hooks/integrations/useTalkX', () => ({
-  useTalkX: () => ({
-    startCampaign: vi.fn(), pauseCampaign: vi.fn(), cancelCampaign: vi.fn(),
-    updateCampaign: { mutateAsync: vi.fn() },
-  }),
-}));
-
 import { TalkXMessageEditor } from '../TalkXMessageEditor';
 import { TalkXWizardReview } from '../TalkXWizardDelivery';
 import { personalizePreview } from '../talkxShared';

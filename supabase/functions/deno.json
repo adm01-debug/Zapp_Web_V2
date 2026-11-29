@@ -1,1 +1,7 @@
-{"lock":"../../scripts/ci/deno.lock","nodeModulesDir":"auto","compilerOptions":{"skipLibCheck":true},"imports":{"@types/node":"npm:@types/node@25.9.9"}}
+{
+  "lock": {
+    "path": "../../scripts/ci/deno.lock",
+    "frozen": true
+  },
+  "nodeModulesDir": "none"
+}

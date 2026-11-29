@@ -6,7 +6,6 @@ import { MessageRow } from '@/types/chat';
 import { ContactRow } from '@/types/contact';
 import { RealtimeService } from '@/services/realtime.service';
 import { useSupabaseRealtime } from '../realtime/useSupabaseRealtime';
-import { GLOBAL_CONTACTS_CHANNEL, GLOBAL_MESSAGES_CHANNEL } from '../realtime/globalChannels';
 import { sendMessageToContact } from '../realtime/messageSender';
 import {
   normalizeMessage, buildConversation,
@@ -213,7 +212,7 @@ export function useRealtimeMessages() {
   // depois. Os dois canais compartilham o callback: o limite por identidade em
   // useSupabaseRealtime colapsa os dois gatilhos em uma unica busca.
   useSupabaseRealtime<RealtimeMessage>({
-    channelName: GLOBAL_MESSAGES_CHANNEL,
+    channelName: 'global-messages-realtime',
     table: 'messages',
     onInsert: handleNewMessage,
     onUpdate: handleMessageUpdate,
@@ -222,7 +221,7 @@ export function useRealtimeMessages() {
   });
 
   useSupabaseRealtime<ConversationContact>({
-    channelName: GLOBAL_CONTACTS_CHANNEL,
+    channelName: 'global-contacts-realtime',
     table: 'contacts',
     onUpdate: handleContactUpdate,
     enabled: true,
@@ -247,8 +246,8 @@ export function useRealtimeMessages() {
     return () => window.removeEventListener('zapp:contact-status-changed', handler);
   }, [commitConversations]);
 
-  const sendMessage = async (contactId: string, content: string, messageType: string = 'text', mediaUrl?: string, mediaPayload?: string, replyToId?: string | null, clientMessageId?: string) => {
-    return sendMessageToContact(contactId, content, messageType, mediaUrl, mediaPayload, replyToId, clientMessageId);
+  const sendMessage = async (contactId: string, content: string, messageType: string = 'text', mediaUrl?: string, mediaPayload?: string, replyToId?: string | null) => {
+    return sendMessageToContact(contactId, content, messageType, mediaUrl, mediaPayload, replyToId);
   };
 
   const markAsRead = async (contactId: string) => {
@@ -264,14 +263,7 @@ export function useRealtimeMessages() {
         )
       );
     } catch (err) {
-      // Falha silenciosa é mentira: o contador local continuava marcando não lidas
-      // e o operador não sabia que a leitura não foi registrada no banco. O estado
-      // só é comitado no sucesso (linha acima), então nada aqui precisa reverter —
-      // o contador segue com o valor REAL da conversa.
       log.error('Error in markAsRead hook:', err);
-      void import('sonner').then(({ toast }) => {
-        toast.error('Não foi possível marcar a conversa como lida');
-      });
     }
   };
 

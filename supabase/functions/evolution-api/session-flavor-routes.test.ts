@@ -128,50 +128,31 @@ function sessionRequest(action: string, body: Record<string, unknown> = {}): Req
   });
 }
 
-let runActionTail: Promise<void> = Promise.resolve();
-
 /** Roda o handler com flavor/URL controlados e devolve a resposta + o que foi observado. */
 async function runAction(
   flavor: EvolutionFlavor,
   action: SessionAction,
   route: ProviderRoute,
-  actionBody: Record<string, unknown> = {},
 ): Promise<{ status: number; body: any; calls: ProviderCall[]; writes: Write[] }> {
-  // Os testes Deno podem executar em paralelo; o handler lê config pelo env
-  // global. Serializamos esse seam para que cada cenário use seu próprio flavor,
-  // URL e chaves, sem interferência entre providers locais.
-  const previousRun = runActionTail;
-  let releaseRun!: () => void;
-  runActionTail = new Promise<void>((resolve) => { releaseRun = resolve; });
-  await previousRun;
-
+  const fake = startFakeProvider(route);
   const writes: Write[] = [];
-  let previousFlavor: string | undefined;
-  let previousUrl: string | undefined;
-  let previousKey: string | undefined;
-  let previousToken: string | undefined;
-  let previousName: string | undefined;
-  let environmentCaptured = false;
-  let fake: ReturnType<typeof startFakeProvider> | null = null;
+  const previousFlavor = Deno.env.get("EVOLUTION_API_FLAVOR");
+  const previousUrl = Deno.env.get("EVOLUTION_API_URL");
+  const previousKey = Deno.env.get("EVOLUTION_API_KEY");
+  const previousToken = Deno.env.get("EVOLUTION_INSTANCE_TOKEN");
+  const previousName = Deno.env.get("EVOLUTION_INSTANCE_NAME");
+  Deno.env.set("EVOLUTION_API_FLAVOR", flavor);
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_KEY", GLOBAL_KEY);
+  Deno.env.set("EVOLUTION_INSTANCE_TOKEN", INSTANCE_TOKEN);
+  // TRA-002/#18: `EVOLUTION_INSTANCE_TOKEN` é a credencial da instância PADRÃO;
+  // declaramos a fixture como padrão para que o ciclo de sessão GO use o token
+  // de instância (e não a key global). Sem esta declaração a rota GO falha
+  // fechada, como manda o contrato (prova: o caso negativo abaixo).
+  Deno.env.set("EVOLUTION_INSTANCE_NAME", INSTANCE);
+  resetInstanceTokenCache();
   try {
-    previousFlavor = Deno.env.get("EVOLUTION_API_FLAVOR");
-    previousUrl = Deno.env.get("EVOLUTION_API_URL");
-    previousKey = Deno.env.get("EVOLUTION_API_KEY");
-    previousToken = Deno.env.get("EVOLUTION_INSTANCE_TOKEN");
-    previousName = Deno.env.get("EVOLUTION_INSTANCE_NAME");
-    environmentCaptured = true;
-    fake = startFakeProvider(route);
-    Deno.env.set("EVOLUTION_API_FLAVOR", flavor);
-    Deno.env.set("EVOLUTION_API_URL", fake.url);
-    Deno.env.set("EVOLUTION_API_KEY", GLOBAL_KEY);
-    Deno.env.set("EVOLUTION_INSTANCE_TOKEN", INSTANCE_TOKEN);
-    // TRA-002/#18: `EVOLUTION_INSTANCE_TOKEN` é a credencial da instância PADRÃO;
-    // declaramos a fixture como padrão para que o ciclo de sessão GO use o token
-    // de instância (e não a key global). Sem esta declaração a rota GO falha
-    // fechada, como manda o contrato (prova: o caso negativo abaixo).
-    Deno.env.set("EVOLUTION_INSTANCE_NAME", INSTANCE);
-    resetInstanceTokenCache();
-    const res = await handleEvolutionApi(sessionRequest(action, actionBody), {
+    const res = await handleEvolutionApi(sessionRequest(action), {
       callerClient: makeCallerClient(),
       supabase: makeServiceClient(writes),
     });
@@ -180,22 +161,16 @@ async function runAction(
     try { body = text ? JSON.parse(text) : null; } catch { body = { raw: text }; }
     return { status: res.status, body, calls: [...fake.calls], writes };
   } finally {
-    try {
-      if (environmentCaptured) {
-        const restore = (key: string, value: string | undefined) => {
-          if (value === undefined) Deno.env.delete(key);
-          else Deno.env.set(key, value);
-        };
-        restore("EVOLUTION_API_FLAVOR", previousFlavor);
-        restore("EVOLUTION_API_URL", previousUrl);
-        restore("EVOLUTION_API_KEY", previousKey);
-        restore("EVOLUTION_INSTANCE_TOKEN", previousToken);
-        restore("EVOLUTION_INSTANCE_NAME", previousName);
-      }
-      if (fake) await fake.stop();
-    } finally {
-      releaseRun();
-    }
+    const restore = (key: string, value: string | undefined) => {
+      if (value === undefined) Deno.env.delete(key);
+      else Deno.env.set(key, value);
+    };
+    restore("EVOLUTION_API_FLAVOR", previousFlavor);
+    restore("EVOLUTION_API_URL", previousUrl);
+    restore("EVOLUTION_API_KEY", previousKey);
+    restore("EVOLUTION_INSTANCE_TOKEN", previousToken);
+    restore("EVOLUTION_INSTANCE_NAME", previousName);
+    await fake.stop();
   }
 }
 
@@ -389,6 +364,7 @@ Deno.test("R2-API-015 disconnect GO: DELETE /instance/logout (sem instância no 
   assertEquals(body.error, undefined);
   assertEquals(writes.find((w) => w.table === "whatsapp_connections")?.patch, { status: "disconnected" });
 });
+
 Deno.test("R2-API-015 disconnect v2: DELETE /instance/logout/{instância} com a chave global", async () => {
   const { body, calls, writes } = await runAction("v2", "disconnect", (req, url) =>
     req.method === "DELETE" && url.pathname === `/instance/logout/${INSTANCE}`
@@ -400,4 +376,46 @@ Deno.test("R2-API-015 disconnect v2: DELETE /instance/logout/{instância} com a 
   assertEquals(calls[0].apikey, GLOBAL_KEY, "disconnect v2 autentica com a chave global");
   assertEquals(body.error, undefined);
   assertEquals(writes.find((w) => w.table === "whatsapp_connections")?.patch, { status: "disconnected" });
+});
+
+// ─── TRA-002/#18: a matriz GO não reabre a credencial global da padrão ───
+
+Deno.test("R2-API-015/TRA-002 status GO: conexão que NÃO é a padrão e sem token no Vault nega sem tocar o provedor", async () => {
+  const fake = startFakeProvider(() => json({ status: "connected" }));
+  const previousFlavor = Deno.env.get("EVOLUTION_API_FLAVOR");
+  const previousUrl = Deno.env.get("EVOLUTION_API_URL");
+  const previousKey = Deno.env.get("EVOLUTION_API_KEY");
+  const previousToken = Deno.env.get("EVOLUTION_INSTANCE_TOKEN");
+  const previousName = Deno.env.get("EVOLUTION_INSTANCE_NAME");
+  Deno.env.set("EVOLUTION_API_FLAVOR", "go");
+  Deno.env.set("EVOLUTION_API_URL", fake.url);
+  Deno.env.set("EVOLUTION_API_KEY", GLOBAL_KEY);
+  Deno.env.set("EVOLUTION_INSTANCE_TOKEN", INSTANCE_TOKEN);
+  // A padrão declarada é a fixture; a conexão consultada é OUTRA (CONN_B).
+  Deno.env.set("EVOLUTION_INSTANCE_NAME", INSTANCE);
+  resetInstanceTokenCache();
+  try {
+    const res = await handleEvolutionApi(
+      sessionRequest("status", { instanceName: "CONN_B" }),
+      { callerClient: makeCallerClient(), supabase: makeServiceClient([], null) },
+    );
+    const body = await res.json();
+    assertEquals(
+      fake.calls.length,
+      0,
+      "conexão sem token no Vault não pode autenticar com a credencial da padrão",
+    );
+    assertEquals(body.error, true);
+  } finally {
+    const restore = (key: string, value: string | undefined) => {
+      if (value === undefined) Deno.env.delete(key);
+      else Deno.env.set(key, value);
+    };
+    restore("EVOLUTION_API_FLAVOR", previousFlavor);
+    restore("EVOLUTION_API_URL", previousUrl);
+    restore("EVOLUTION_API_KEY", previousKey);
+    restore("EVOLUTION_INSTANCE_TOKEN", previousToken);
+    restore("EVOLUTION_INSTANCE_NAME", previousName);
+    await fake.stop();
+  }
 });

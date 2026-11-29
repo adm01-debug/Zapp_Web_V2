@@ -14,7 +14,7 @@
  * Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1
  */
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { handleAiKbIngest } from "./index.ts";
 import {
   extractKbText,
@@ -228,16 +228,6 @@ function comAuthFalsa(userId: string | null): { restaurar: () => void; urls: str
       return Promise.resolve(
         new Response(JSON.stringify({ id: userId }), {
           status: userId ? 200 : 401,
-          headers: { "content-type": "application/json" },
-        }),
-      );
-    }
-    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
-    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
-    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
-      return Promise.resolve(
-        new Response(JSON.stringify({ is_active: true }), {
-          status: 200,
           headers: { "content-type": "application/json" },
         }),
       );

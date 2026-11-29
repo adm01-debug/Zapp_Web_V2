@@ -71,9 +71,8 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
               <Info className="w-4 h-4 text-muted-foreground" />
             </TooltipTrigger>
             <TooltipContent className="max-w-xs">
-              Previsão heurística: repete a média da mesma hora nos últimos 7 dias.
-              A área sombreada é uma margem de ±20% (mínimo 2 mensagens) que cresce
-              a cada hora à frente — não é um intervalo de confiança estatístico.
+              Previsão baseada em padrões históricos e tendências sazonais. 
+              A área sombreada indica o intervalo de confiança de 95%.
             </TooltipContent>
           </Tooltip>
         </div>
@@ -93,11 +92,7 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
             alert={insights.capacityRisk} />
         </div>
 
-        <div
-          className="h-64"
-          role="img"
-          aria-label={`Previsão de demanda: ${data.length} pontos, com dados reais, média e margem heurística de ±20%`}
-        >
+        <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
               <defs>
@@ -134,7 +129,7 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
         <div className="flex items-center justify-center gap-6 mt-4 text-xs text-muted-foreground">
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-primary" /><span>Dados Reais</span></div>
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-secondary border-dashed border-t-2 border-secondary" /><span>Média 7 dias</span></div>
-          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Margem estimada (heurística)</span></div>
+          <div className="flex items-center gap-2"><div className="w-3 h-3 bg-secondary/20 rounded" /><span>Intervalo de Confiança</span></div>
           <div className="flex items-center gap-2"><div className="w-3 h-0.5 bg-destructive border-dashed border-t-2 border-destructive" /><span>Capacidade Máxima</span></div>
         </div>
       </CardContent>

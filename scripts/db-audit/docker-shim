@@ -6,7 +6,6 @@
 #   run --name N ...   -> CREATE DATABASE shim_N; snapshot roles; return fake ID
 #   logs N             -> fake "PostgreSQL ready" output (wait_for_postgres)
 #   exec N psql ...    -> psql directly against the service's isolated DB
-#   exec N pg_isready  -> pg_isready against the shared service (W51)
 #   rm [-f] N          -> DROP DB + DROP new roles since snapshot
 #   pull               -> no-op (service image is already running)
 #   tag                -> no-op
@@ -51,39 +50,15 @@ case "${1:-}" in
       exec "$DOCKER_REAL" run "$@"
     fi
     db="$(_sanitize "$cname")"
-    if ! mkdir -p "$STATE"; then
-      printf 'docker-shim: diretório de estado indisponível; criação abortada\n' >&2
-      exit 1
-    fi
-    if ! roles_before="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
-      printf 'docker-shim: falha ao capturar snapshot de roles; criação abortada\n' >&2
-      exit 1
-    fi
-    if ! state_tmp="$(mktemp -d "$STATE/.snapshot.XXXXXX")"; then
-      printf 'docker-shim: não foi possível preparar o snapshot de roles; criação abortada\n' >&2
-      exit 1
-    fi
-    # Só publica o marcador após persistir o snapshot completo. Uma escrita
-    # parcial não pode parecer um snapshot vazio legítimo durante o cleanup.
-    if ! printf '%s' "$db" > "$state_tmp/db" ||
-       ! printf '%s\n' "$roles_before" > "$state_tmp/roles" ||
-       ! mv -T -- "$state_tmp/roles" "$STATE/$cname.roles" ||
-       ! mv -T -- "$state_tmp/db" "$STATE/$cname.db"; then
-      rm -rf -- "$state_tmp"
-      printf 'docker-shim: falha ao persistir estado/snapshot de roles; criação abortada\n' >&2
-      exit 1
-    fi
-    rmdir -- "$state_tmp"
+    mkdir -p "$STATE"
+    printf '%s' "$db" > "$STATE/$cname.db"
+    _svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" \
+      > "$STATE/$cname.roles" 2>/dev/null || true
     # Two separate calls: psql wraps multi-statement -c in a transaction,
     # and CREATE DATABASE cannot run inside a transaction block.
     _svc -d postgres -c "DROP DATABASE IF EXISTS \"$db\" WITH (FORCE);" > /dev/null 2>&1 || true
-    if _svc -d postgres -c "CREATE DATABASE \"$db\";" > /dev/null; then
-      printf 'shimid_%s\n' "$cname"
-    else
-      status=$?
-      printf 'docker-shim: falha ao criar banco; estado preservado para inspeção/limpeza\n' >&2
-      exit "$status"
-    fi
+    _svc -d postgres -c "CREATE DATABASE \"$db\";" > /dev/null
+    printf 'shimid_%s\n' "$cname"
     ;;
 
   logs)
@@ -125,11 +100,6 @@ case "${1:-}" in
     db="$(< "$STATE/$cname.db")"
     exec_cmd="${1:-}"
     shift 2>/dev/null || true
-    if [[ "$exec_cmd" == "pg_isready" ]]; then
-      # W51: route pg_isready to the shared service; ignore any -d/-h/-p/-U args from caller.
-      PGPASSWORD="$PG_PASS" pg_isready -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER"
-      exit $?
-    fi
     if [[ "$exec_cmd" != "psql" ]]; then
       printf 'docker-shim: exec "%s" unsupported on shim container\n' "$exec_cmd" >&2
       exit 1
@@ -165,24 +135,14 @@ case "${1:-}" in
       exec "$DOCKER_REAL" rm "${orig[@]}"
     fi
     db="$(< "$STATE/$cname.db")"
-    # A leitura abreviada com redirecionamento/|| não imprime o conteúdo no Bash.
-    # Snapshot vazio é válido; falha de leitura não autoriza remover roles antigos.
-    if ! old="$(cat -- "$STATE/$cname.roles" 2>/dev/null)"; then
-      printf 'docker-shim: snapshot de roles ausente ou ilegível; limpeza abortada sem remover banco ou roles\n' >&2
-      exit 1
-    fi
+    old="$(< "$STATE/$cname.roles" 2>/dev/null || true)"
     # Drop database FIRST so its objects (ALTER DEFAULT PRIVILEGES grants) are
     # removed before we try to drop roles that depend on them.  If roles are
     # dropped first, service_role fails silently and leaks into the next test.
     _svc -d postgres -c "DROP DATABASE IF EXISTS \"$db\" WITH (FORCE);" > /dev/null 2>&1 || true
-    if ! cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null)"; then
-      printf 'docker-shim: falha ao listar roles atuais; limpeza de roles abortada e estado preservado\n' >&2
-      exit 1
-    fi
+    cur="$(_svc -d postgres -tAX -c "SELECT rolname FROM pg_roles ORDER BY rolname" 2>/dev/null || true)"
     while IFS= read -r role; do
       [[ -z "$role" ]] && continue
-      [[ "$role" == pg_* ]] && continue  # nunca dropar roles built-in do PostgreSQL (pg_read_all_settings, pg_create_subscription, etc.)
-      [[ "$role" == "postgres" ]] && continue  # superusuário padrão não pode ser dropado
       _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\";" > /dev/null 2>&1 || true
     done < <(comm -23 <(printf '%s\n' "$cur" | sort) <(printf '%s\n' "$old" | sort))
     rm -f "$STATE/$cname.db" "$STATE/$cname.roles"

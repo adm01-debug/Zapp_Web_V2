@@ -1,9 +1,7 @@
-import { useState } from 'react';
 import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { MoveDepartmentDialog } from './MoveDepartmentDialog';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   DropdownMenu,
@@ -16,7 +14,6 @@ import {
 import {
   ArrowLeft,
   ArrowLeftRight,
-  Building2,
   Users,
   User,
   UserPlus,
@@ -44,18 +41,14 @@ interface TeamChatHeaderProps {
   speed: number;
   showSearch: boolean;
   showStats?: boolean;
-  showPerformance?: boolean;
   isMuted?: boolean;
   canTransfer?: boolean;
-  /** Move a conversa de departamento (RPC guardada). Vem de `useTeamChatPanel`. */
-  canTransferDepartment?: boolean;
   isGroupCreator?: boolean;
   onBack: () => void;
   onToggleDetails?: () => void;
-  onToggleSearch?: () => void;
+  onToggleSearch: () => void;
   onToggleStats?: () => void;
-  onTogglePerformance?: () => void;
-  onAddMembers?: () => void;
+  onAddMembers: () => void;
   onVoiceChange: (voiceId: string) => void;
   onSpeedChange: (speed: number) => void;
   onToggleMute?: () => void;
@@ -71,16 +64,13 @@ export function TeamChatHeader({
   speed,
   showSearch,
   showStats,
-  showPerformance,
   isMuted,
   canTransfer,
-  canTransferDepartment,
   isGroupCreator,
   onBack,
   onToggleDetails,
   onToggleSearch,
   onToggleStats,
-  onTogglePerformance,
   onAddMembers,
   onVoiceChange: _onVoiceChange,
   onSpeedChange,
@@ -90,9 +80,6 @@ export function TeamChatHeader({
   onLeaveGroup,
 }: TeamChatHeaderProps) {
   const isGroup = conversation.type === 'group';
-  // O diálogo fica montado com o cabeçalho para sobreviver ao erro do banco
-  // (fechar no erro esconderia o motivo de a conversa não ter mudado).
-  const [showMoveDepartment, setShowMoveDepartment] = useState(false);
 
   return (
     <div className="flex items-center justify-between px-3 md:px-5 h-[56px] md:h-[65px] pr-24 border-b border-border bg-card shrink-0" role="banner" aria-label="Cabeçalho da conversa">
@@ -117,7 +104,6 @@ export function TeamChatHeader({
       </div>
 
       <div className="flex items-center gap-0.5">
-        {onToggleSearch && (
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -134,7 +120,6 @@ export function TeamChatHeader({
           </TooltipTrigger>
           <TooltipContent side="bottom">Buscar mensagens (⌘K)</TooltipContent>
         </Tooltip>
-        )}
 
         {onToggleStats !== undefined && (
           <Tooltip>
@@ -155,26 +140,23 @@ export function TeamChatHeader({
           </Tooltip>
         )}
 
-        {onTogglePerformance && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className={cn('w-9 h-9 text-muted-foreground hover:text-foreground hover:bg-muted', showPerformance && 'text-primary bg-primary/10')}
-                onClick={onTogglePerformance}
-                aria-label={showPerformance ? 'Fechar performance' : 'Ver performance'}
-                aria-pressed={showPerformance}
-              >
-                <Activity className="w-[18px] h-[18px]" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">Performance</TooltipContent>
-          </Tooltip>
-        )}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="w-9 h-9 text-muted-foreground/40 cursor-not-allowed"
+              disabled
+              aria-label="Performance (em breve)"
+            >
+              <Activity className="w-[18px] h-[18px]" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">Performance (em breve)</TooltipContent>
+        </Tooltip>
 
-        {isGroup && onAddMembers && (
+        {isGroup && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -244,12 +226,6 @@ export function TeamChatHeader({
                 Transferir departamento
               </DropdownMenuItem>
             )}
-            {canTransferDepartment && (
-              <DropdownMenuItem onClick={() => setShowMoveDepartment(true)}>
-                <Building2 className="w-4 h-4 mr-2" />
-                Mover para outro departamento
-              </DropdownMenuItem>
-            )}
             {isGroup && isGroupCreator && onRenameGroup && (
               <DropdownMenuItem onClick={onRenameGroup}>
                 <Pencil className="w-4 h-4 mr-2" />
@@ -298,14 +274,6 @@ export function TeamChatHeader({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-
-      {showMoveDepartment && (
-        <MoveDepartmentDialog
-          open={showMoveDepartment}
-          onOpenChange={setShowMoveDepartment}
-          conversation={conversation}
-        />
-      )}
     </div>
   );
 }

@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { ChevronLeft, Home } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
@@ -101,27 +100,25 @@ export function PageHeader({
                   const isLast = index === restCrumbs.length - 1;
 
                   return (
-                    <Fragment key={crumb.label}>
+                    <BreadcrumbItem key={crumb.label}>
                       <BreadcrumbSeparator />
-                      <BreadcrumbItem>
-                        {isLast ? (
-                          <BreadcrumbPage className="font-semibold text-foreground">{crumb.label}</BreadcrumbPage>
-                        ) : (
-                          <BreadcrumbLink
-                            href={crumb.href}
-                            onClick={(e) => {
-                              if (crumb.onClick) {
-                                e.preventDefault();
-                                crumb.onClick();
-                              }
-                            }}
-                            className="hover:text-foreground transition-colors"
-                          >
-                            {crumb.label}
-                          </BreadcrumbLink>
-                        )}
-                      </BreadcrumbItem>
-                    </Fragment>
+                      {isLast ? (
+                        <BreadcrumbPage className="font-semibold text-foreground">{crumb.label}</BreadcrumbPage>
+                      ) : (
+                        <BreadcrumbLink
+                          href={crumb.href}
+                          onClick={(e) => {
+                            if (crumb.onClick) {
+                              e.preventDefault();
+                              crumb.onClick();
+                            }
+                          }}
+                          className="hover:text-foreground transition-colors"
+                        >
+                          {crumb.label}
+                        </BreadcrumbLink>
+                      )}
+                    </BreadcrumbItem>
                   );
                 })}
               </BreadcrumbList>

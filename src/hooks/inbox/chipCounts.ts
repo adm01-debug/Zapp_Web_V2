@@ -72,7 +72,7 @@ export const isOpenActive = (c: ConversationWithMessages): boolean =>
 
 /** Em atendimento = responsável é o perfil do usuário. */
 export const isAttending = (c: ConversationWithMessages, profileId: string | undefined): boolean =>
-  profileId != null && c.contact.assigned_to === profileId;
+  c.contact.assigned_to === profileId;
 
 /** Aguardando = estado persistido 'waiting' (não mais "sem responsável"). */
 export const isWaiting = (c: ConversationWithMessages): boolean =>
@@ -138,6 +138,12 @@ export function passesExtraFilters(
         (filters.status.includes('pending') && c.contact.conversation_status === 'waiting') ||
         (filters.status.includes('resolved') && c.contact.conversation_status === 'resolved');
       if (!ok) return false;
+    }
+
+    // Etiquetas — basta uma em comum.
+    if (filters.tags?.length > 0) {
+      const ctags = (c.contact as { tags?: string[] }).tags || [];
+      if (!filters.tags.some((name) => ctags.includes(name))) return false;
     }
 
     // Atendente.

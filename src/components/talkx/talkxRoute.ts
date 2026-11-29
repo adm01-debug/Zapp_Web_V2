@@ -20,7 +20,7 @@ export {
 } from './talkxWizardRoute';
 export { parseTalkXWizardRoute };
 
-export const TALKX_TABS = ['overview', 'segments', 'templates', 'suppression', 'monitor', 'analytics'] as const;
+export const TALKX_TABS = ['overview', 'segments', 'templates', 'suppression', 'analytics'] as const;
 export type TalkXTab = (typeof TALKX_TABS)[number];
 
 // `tab=campaigns` é alias de `overview`: a listagem de campanhas mora na Visão geral
@@ -34,8 +34,6 @@ export type ParsedTalkXRoute = TalkXTabRoute & {
   campaign?: string;
   segment?: string;
   template?: string;
-  /** Item aberto rejeitado (vazio/duplicado): o endereço precisa ser reescrito sem ele. */
-  malformedOpen: TalkXOpenKind[];
   /** O wizard mantém um dono só (talkxWizardRoute.ts); o sinal de normalização
    * dele vive dentro de `wizard`, separado do sinal deste parser. */
   wizard: ParsedTalkXWizardRoute;
@@ -87,13 +85,6 @@ export function parseTalkXRoute(search: string): ParsedTalkXRoute {
     else needsNormalization = true; // duplicado ou desconhecido: não escolhe aba por conta própria
   }
 
-  // X145 — `?screen=monitor` é o endereço antigo do Monitor (tela cheia, sem abas).
-  // O link gravado continua abrindo o Monitor, agora pela aba; sem isso o endereço
-  // cairia na Visão geral. Só vale quando a URL não traz `tab` (com `tab=` explícito
-  // a aba digitada manda).
-  const screenRoute = parseTalkXScreenRoute(search);
-  if (rawTab === undefined && screenRoute.route?.screen === 'monitor') tab = 'monitor';
-
   let sub: string | undefined;
   if (rawSub !== undefined) {
     if (rawSub === null || rawSub.trim() === '') needsNormalization = true;
@@ -103,9 +94,7 @@ export function parseTalkXRoute(search: string): ParsedTalkXRoute {
   const campaign = readOpenTarget(params, 'campaign');
   const segment = readOpenTarget(params, 'segment');
   const template = readOpenTarget(params, 'template');
-  const malformed = { campaign: campaign.malformed, segment: segment.malformed, template: template.malformed };
-  const malformedOpen = OPEN_TARGETS.filter((kind) => malformed[kind]);
-  if (malformedOpen.length) needsNormalization = true;
+  if (campaign.malformed || segment.malformed || template.malformed) needsNormalization = true;
 
   return {
     tab,
@@ -113,7 +102,6 @@ export function parseTalkXRoute(search: string): ParsedTalkXRoute {
     campaign: campaign.id,
     segment: segment.id,
     template: template.id,
-    malformedOpen,
     wizard: parseTalkXWizardRoute(search),
     needsNormalization,
   };
@@ -141,18 +129,6 @@ export function replaceTalkXTabRoute(route: TalkXTabRoute): void {
   window.history.replaceState(null, '', formatTalkXTabRoute(new URL(window.location.href), route));
 }
 
-/**
- * X052/TL-109 — normaliza só o item aberto rejeitado (vazio/duplicado): remove do
- * endereço exatamente os parâmetros malformados e preserva os válidos (inclusive
- * `campaign`, que é do roteamento de tela). `replace` de propósito: corrigir um
- * endereço ambíguo não pode criar entrada nova no histórico.
- */
-export function replaceTalkXOpenRouteCleanup(malformed: readonly TalkXOpenKind[]): void {
-  const url = new URL(window.location.href);
-  for (const kind of malformed) url.searchParams.delete(kind);
-  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-}
-
 export function formatTalkXOpenRoute(current: URL, target: TalkXOpenTarget): string {
   const url = new URL(current.href);
   for (const kind of OPEN_TARGETS) url.searchParams.delete(kind);
@@ -171,7 +147,7 @@ export function replaceTalkXOpenRoute(target: TalkXOpenTarget): void {
 
 // --- Screen routing (TL-152): campaign monitor screen via ?screen= ---
 
-export type TalkXScreen = 'monitor' | 'scheduled' | 'running' | 'paused' | 'report';
+export type TalkXScreen = 'monitor' | 'scheduled' | 'running';
 export type TalkXScreenTarget = TalkXScreen | 'wizard';
 
 export type TalkXRoute = {
@@ -184,14 +160,14 @@ export type ParsedTalkXScreenRoute = {
   needsNormalization: boolean;
 };
 
-const SCREENS = new Set<string>(['monitor', 'scheduled', 'running', 'paused', 'report']);
+const SCREENS = new Set<string>(['monitor', 'scheduled', 'running']);
 const CAMPAIGN_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 
 /**
  * A situação da campanha decide a tela de acompanhamento.
- * `paused` tem tela própria (TalkXCampaignPaused, X156/T13); `completed` abre o
- * relatório (TalkXCampaignReport, tela 14 — X143/X163). `cancelled` segue no
- * monitor em leitura: o relatório ainda não mostra os "não enviados" (X163).
+ * `paused` cai na tela running e `completed`/`cancelled` caem no monitor em
+ * leitura (X143: a tela de relatório ainda não existe; sem tela própria, o
+ * endereço nunca é `?screen=report`).
  */
 export function screenForStatus(status: string | null | undefined): TalkXScreenTarget {
   switch (status) {
@@ -202,9 +178,8 @@ export function screenForStatus(status: string | null | undefined): TalkXScreenT
     case 'sending':
       return 'running';
     case 'paused':
-      return 'paused';
+      return 'running';
     case 'completed':
-      return 'report';
     case 'cancelled':
       return 'monitor';
     default:

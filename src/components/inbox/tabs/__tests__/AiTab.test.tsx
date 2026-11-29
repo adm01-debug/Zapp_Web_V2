@@ -26,27 +26,15 @@ vi.mock('../../AISuggestions', () => ({
     <button onClick={() => onSelectSuggestion('sugestão de teste')}>mock-ai-suggestions</button>
   ),
 }));
-vi.mock('../AssistantAgendaCard', () => ({
-  AssistantAgendaCard: () => <div>mock-assistant-agenda</div>,
-}));
 vi.mock('../../ConversationSummary', () => ({ ConversationSummary: () => <div>mock-summary</div> }));
 vi.mock('../../ObjectionDetector', () => ({ ObjectionDetector: () => <div>mock-objections</div> }));
-vi.mock('../../contact-details/AIInsightsWidget', () => ({
-  AIInsightsWidget: ({ contactId }: { contactId: string }) => <div>mock-ai-insights {contactId}</div>,
-}));
-vi.mock('../../KnowledgeBaseSearchPanel', () => ({
-  KnowledgeBaseSearchPanel: ({ onInsertText }: { onInsertText: (text: string) => void }) => (
-    <button onClick={() => onInsertText('artigo da base')}>mock-kb-usar</button>
-  ),
-}));
 
 function chain() {
   const q: Record<string, unknown> = {};
   q.select = () => q;
   q.eq = () => q;
   q.order = () => q;
-  q.limit = () => q;
-  q.maybeSingle = () => Promise.resolve({ data: null, error: null });
+  q.limit = () => Promise.resolve({ data: [], error: null });
   return q;
 }
 
@@ -107,18 +95,5 @@ describe('AiTab', () => {
   it('produtos vazios mostra o empty state honesto', async () => {
     renderTab();
     expect(await screen.findByText('Nenhum produto cadastrado')).toBeInTheDocument();
-  });
-
-  it('mostra os cards restaurados "Insights da IA" e "Base de conhecimento"', () => {
-    renderTab();
-    expect(screen.getByText('Insights da IA')).toBeInTheDocument();
-    expect(screen.getByText('mock-ai-insights contact-1')).toBeInTheDocument();
-    expect(screen.getByText('Base de conhecimento')).toBeInTheDocument();
-  });
-
-  it('"Usar" de um artigo da base vai para a caixa de resposta (onUseSuggestion)', () => {
-    const { onUseSuggestion } = renderTab();
-    fireEvent.click(screen.getByText('mock-kb-usar'));
-    expect(onUseSuggestion).toHaveBeenCalledWith('artigo da base');
   });
 });

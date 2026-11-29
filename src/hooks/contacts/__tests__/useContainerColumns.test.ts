@@ -30,21 +30,18 @@ class Container {
   constructor(width: number) {
     this.largura = width;
     this.element = document.createElement('div');
-    Object.defineProperty(this.element, 'getBoundingClientRect', {
-      configurable: true,
-      value: () =>
-        ({
-          width: this.largura,
-          height: 0,
-          top: 0,
-          left: 0,
-          right: this.largura,
-          bottom: 0,
-          x: 0,
-          y: 0,
-          toJSON: () => ({}),
-        }) as DOMRect,
-    });
+    this.element.getBoundingClientRect = () =>
+      ({
+        width: this.largura,
+        height: 0,
+        top: 0,
+        left: 0,
+        right: this.largura,
+        bottom: 0,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }) as DOMRect;
     document.body.appendChild(this.element);
   }
 
@@ -127,12 +124,10 @@ describe('resolveContainerColumns — regra do design nos 4 limites', () => {
 });
 
 describe('clampColumnsPreference', () => {
-  it('mantém 2..6 e traz valores fora da faixa para o limite', () => {
+  it('mantém 2..4 e traz valores fora da faixa para o limite', () => {
     expect(clampColumnsPreference(3)).toBe(3);
     expect(clampColumnsPreference(1)).toBe(1);
-    expect(clampColumnsPreference(5)).toBe(5);
-    expect(clampColumnsPreference(6)).toBe(6);
-    expect(clampColumnsPreference(9)).toBe(6);
+    expect(clampColumnsPreference(9)).toBe(4);
     expect(clampColumnsPreference(Number.NaN)).toBe(2);
   });
 });

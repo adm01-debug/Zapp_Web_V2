@@ -80,23 +80,21 @@ export function BoardColumn({
     : visibleItems.length > 0 ? String(visibleItems.length) : '';
 
   return (
-    // Etapa 099: a coluna deixou de ser item de flexbox do carrossel e virou
-    // ITEM DE GRELHA. O trilho decide quantas caem por linha (`grid-cols-1` na
-    // tela estreita, 2/3/5 em md/lg/xl) e a coluna só impõe o piso:
-    //   • `md:min-w-[200px]` — o mesmo piso legível da E16, que cabe nas 2
-    //     faixas de 768px e nas 3 de 1024px (conta no teste da etapa 099);
-    //   • `xl:min-w-0` — a partir de 1280px quem manda é a faixa `minmax(0,1fr)`
-    //     da grelha: as cinco colunas aparecem sem rolagem horizontal (5×200+48
-    //     não caberia em 1280 com a sidebar aberta: 5 faixas dão ~180px cada).
+    // E16: as colunas DIVIDEM a largura do trilho (`flex-1`) com um piso legível de 200px.
+    // Antes eram fixas em 232px (260px no `xl`): as cinco somavam 1348px e não cabiam em
+    // 1440 com sidebar aberta e gutter dos dois lados (1440 − 256 − 2×36 = 1112px).
+    // Agora o piso do conjunto é 5×200 + 4×12 = 1048px, então cabe em 1440 sem rolagem.
+    // Abaixo de 1048px de trilho, o flexbox não encolhe mais e o `overflow-x-auto` + snap
+    // assume. As setas/‹› e os dots existem só no corte mobile de `pointerMedia.ts`
+    // (`max-width: 767px`); em larguras intermediárias, a condução é o próprio scroll.
     <div
       data-board-column={status}
       {...(realceEspera ? { 'data-testid': 'board-waiting-emphasis' } : {})}
       className={[
-        'flex flex-col min-w-0 md:min-w-[200px] xl:min-w-0 h-full min-h-0 rounded-[14px] border bg-card overflow-hidden',
-        // Etapa 093: recolhida, a coluna para de dividir a largura e fica só com
-        // o cabeçalho — `w-full` respeita a faixa que a grelha deu a ela (nada
-        // de largura fixa, que estouraria a faixa de ~180px do `xl`).
-        colapsada ? 'w-full' : '',
+        'flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start',
+        // Etapa 093: recolhida, a coluna para de dividir a largura (`flex-none`)
+        // e mantém o piso de 200px — o cabeçalho é o que sobra.
+        colapsada ? 'flex-none w-[200px]' : '',
         // Etapa 83: recusa por limite cheio — a BORDA muda sempre (o aviso não
         // depende de animação); o tranco curto só existe sem movimento reduzido.
         shake ? 'border-destructive motion-safe:animate-wiggle' : 'border-border/70',
@@ -112,7 +110,7 @@ export function BoardColumn({
       ].join(' ')}>
         <span className="min-w-0 shrink-0 truncate text-[13px] font-semibold">{col.label}</span>
         {/* Etapa 080: o subtítulo curto fica à vista; a política longa continua no tooltip do ⓘ. */}
-        <span className="min-w-0 flex-1 truncate text-2xs text-muted-foreground">{col.subtitle}</span>
+        <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">{col.subtitle}</span>
         {headerCount && (
           <span className={`shrink-0 text-xs font-bold tabular-nums ${hardFull ? 'text-destructive' : ''}`}>
             {headerCount}
@@ -185,7 +183,7 @@ export function BoardColumn({
             {dragDisabled && (
               <p
                 data-testid="board-longpress-hint"
-                className="px-1 pb-1 text-2xs text-muted-foreground"
+                className="px-1 pb-1 text-[11px] text-muted-foreground"
               >
                 {pressao.armado ? 'Arraste o cartão' : 'Pressione e segure para arrastar'}
               </p>
@@ -195,7 +193,7 @@ export function BoardColumn({
             {snapshot.isDraggingOver && (
               <p
                 data-testid="board-drop-target"
-                className="rounded-lg border border-primary/40 bg-primary/10 px-2 py-1 text-2xs font-medium text-foreground"
+                className="rounded-lg border border-primary/40 bg-primary/10 px-2 py-1 text-[11px] font-medium text-foreground"
               >
                 {dicaSolta}
               </p>
@@ -227,7 +225,7 @@ export function BoardColumn({
                     {/* Etapa 092: no Concluído, cada cartão traz o check verde e a
                         data da conclusão (a mesma regra de dia do módulo). */}
                     {status === 'done' && (
-                      <div data-testid="done-stamp" className="flex items-center gap-1 px-1 pb-1 text-2xs">
+                      <div data-testid="done-stamp" className="flex items-center gap-1 px-1 pb-1 text-[11px]">
                         <Check className="h-3 w-3 shrink-0 text-success" aria-hidden="true" />
                         <span className="text-muted-foreground">
                           {formatWorkItemDate(item.completed_at, { format: 'day' }) ?? 'Concluída'}
@@ -288,7 +286,7 @@ export function BoardColumn({
         <div data-testid="capture-card" className="border-t border-border/50 p-2">
           <div className="rounded-xl border border-dashed border-border/70 bg-card/50 p-2">
             <QuickAdd onAdd={onCreate} defaultStatus="backlog" compact placeholder="Capturar tarefa…" />
-            <p className="px-1 pt-1 text-2xs text-muted-foreground">Pressione Enter para criar</p>
+            <p className="px-1 pt-1 text-[11px] text-muted-foreground">Pressione Enter para criar</p>
           </div>
         </div>
       )}
@@ -297,7 +295,7 @@ export function BoardColumn({
       {limit.hard != null && (
         <div
           data-testid={`col-limit-footer-${status}`}
-          className="flex items-center gap-1.5 border-t border-border/50 px-3 py-2 text-2xs text-muted-foreground"
+          className="flex items-center gap-1.5 border-t border-border/50 px-3 py-2 text-[11px] text-muted-foreground"
         >
           <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Seu limite é de {limit.hard} tarefas em execução.</span>

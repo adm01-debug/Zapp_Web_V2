@@ -12,7 +12,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { CheckCircle2, Copy, ContactRound, Plus, Trash2 } from 'lucide-react';
+import { CheckCircle2, Copy, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Contact } from './useContactsCRUD';
 
@@ -79,7 +79,7 @@ export function ContactDialogs({
                   type="button"
                   aria-label="Novo contato"
                   data-testid="contact-create-fab"
-                  className="group fixed z-20 after:content-[''] after:absolute after:inset-0 right-4 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] md:right-6 md:bottom-24 w-14 h-14 rounded-full bg-success text-success-foreground shadow-[0_8px_24px_-10px_hsl(var(--success)/.8)] hover:bg-success/90 hover:scale-105 active:scale-95 transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="group fixed z-20 right-4 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] md:right-6 md:bottom-24 w-14 h-14 rounded-full bg-success text-success-foreground shadow-[0_8px_24px_-10px_hsl(var(--success)/.8)] hover:bg-success/90 hover:scale-105 active:scale-95 transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <span
                     aria-hidden="true"
@@ -96,18 +96,9 @@ export function ContactDialogs({
           </Tooltip>,
           document.body,
         )}
-        <DialogContent
-          aria-describedby={undefined}
-          className="max-h-[90vh] max-w-[620px] overflow-y-auto rounded-[17px] border-[hsl(var(--contacts-line))] bg-[hsl(var(--contacts-panel))]"
-        >
+        <DialogContent aria-describedby={undefined} className="max-w-lg">
           <DialogHeader>
-            <span className="flex items-center gap-[8px] text-xs text-[hsl(var(--contacts-muted))]">
-              <ContactRound className="h-4 w-4 text-[hsl(var(--contacts-blue))]" aria-hidden="true" />
-              Contatos / Cadastro
-            </span>
-            <DialogTitle className="mt-[9px] font-display text-[26px] font-medium leading-[1.15] tracking-[-.4px] text-[hsl(var(--contacts-ink))]">
-              Adicionar Contato
-            </DialogTitle>
+            <DialogTitle>Adicionar Contato</DialogTitle>
           </DialogHeader>
           <ContactForm
             values={newContact}
@@ -122,18 +113,9 @@ export function ContactDialogs({
 
       {/* Edit Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent
-          aria-describedby={undefined}
-          className="max-h-[90vh] max-w-[620px] overflow-y-auto rounded-[17px] border-[hsl(var(--contacts-line))] bg-[hsl(var(--contacts-panel))]"
-        >
+        <DialogContent aria-describedby={undefined} className="max-w-lg">
           <DialogHeader>
-            <span className="flex items-center gap-[8px] text-xs text-[hsl(var(--contacts-muted))]">
-              <ContactRound className="h-4 w-4 text-[hsl(var(--contacts-blue))]" aria-hidden="true" />
-              Contatos / Edição
-            </span>
-            <DialogTitle className="mt-[9px] font-display text-[26px] font-medium leading-[1.15] tracking-[-.4px] text-[hsl(var(--contacts-ink))]">
-              Editar Contato
-            </DialogTitle>
+            <DialogTitle>Editar Contato</DialogTitle>
           </DialogHeader>
           {editingContact && (
             <ContactForm
@@ -190,11 +172,9 @@ export function ContactDialogs({
 
       {/* Delete Dialog */}
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <AlertDialogContent className="rounded-[17px] border-[hsl(var(--contacts-line))] bg-[hsl(var(--contacts-panel))]">
+        <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-display text-[24px] font-medium tracking-[-.3px] text-[hsl(var(--contacts-ink))]">
-              Excluir contato
-            </AlertDialogTitle>
+            <AlertDialogTitle>Excluir contato</AlertDialogTitle>
             <AlertDialogDescription>
               Tem certeza que deseja excluir <strong>{deleteTarget?.name}</strong>? Esta ação não pode ser desfeita.
             </AlertDialogDescription>

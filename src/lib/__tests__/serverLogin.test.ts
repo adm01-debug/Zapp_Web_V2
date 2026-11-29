@@ -29,21 +29,22 @@ describe('serverLogin', () => {
     const r = await serverLogin('a@b.co', 'secret');
     expect(r).toEqual({ ok: true, accessToken: 'at', refreshToken: 'rt' });
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe('https://proj.supabase.co/functions/v1/auth-login');
+    expect(url).toBe('https://proj.supabase.co/functions/v1/auth-login?forceFunctionRegion=us-west-2');
     expect(init.headers.apikey).toBe('anon-key');
     expect(init.headers.Authorization).toBe('Bearer anon-key');
     expect(JSON.parse(init.body)).toMatchObject({ email: 'a@b.co', password: 'secret' });
   });
 
-  it('nao forca regiao na invocacao: usa roteamento padrao do Supabase', async () => {
-    // GR-012: forceFunctionRegion=us-west-2 causava falha de conexao DB na edge
-    // (a regiao us-west-2 nao tem acesso ao banco). Roteamento padrao e correto.
+  it('fixa a regiao us-west-2 na invocacao (banco/GoTrue vivem la — T06)', async () => {
+    // O auth-login faz ~5 round-trips ao banco/GoTrue. Sem o pin a edge roda na
+    // regiao do usuario (sa-east-1 no Brasil) e cada salto cruza o continente:
+    // p50 medido 925ms em sa-east-1 contra 101ms em us-east-1 (T06).
     fetchMock.mockResolvedValue(jsonResponse(200, { access_token: 'at', refresh_token: 'rt' }));
     await serverLogin('a@b.co', 'secret');
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).not.toContain('forceFunctionRegion');
+    expect(url).toContain('forceFunctionRegion=us-west-2');
     // x-region exigiria liberar o header no preflight CORS (getCorsHeaders lista
-    // os headers permitidos); confirmamos que nenhum dos dois e enviado.
+    // os headers permitidos); o query param e o caminho documentado para browser.
     expect(init.headers['x-region']).toBeUndefined();
   });
 
@@ -119,6 +120,7 @@ describe('serverLogin', () => {
   it.each([
     ['rede', () => { throw new TypeError('Failed to fetch'); }],
     ['5xx', () => jsonResponse(500, { error: 'Internal error' })],
+    ['429', () => jsonResponse(429, { error: 'Rate limit exceeded' })],
     ['200 sem tokens', () => jsonResponse(200, { ok: true })],
     ['corpo nao-JSON', () => new Response('<html>', { status: 502 })],
   ])('%s vira unavailable para o chamador cair no signInWithPassword', async (_name, impl) => {
@@ -127,87 +129,6 @@ describe('serverLogin', () => {
     expect(r.ok).toBe(false);
     if (r.ok) throw new Error('unreachable');
     expect(r.unavailable).toBe(true);
-  });
-
-  /** Resposta 429 da edge `auth-login`, com o corpo generico dela. */
-  const rateLimitedResponse = (headers: Record<string, string> = {}) =>
-    new Response(JSON.stringify({ error: 'Rate limit exceeded' }), {
-      status: 429,
-      headers: { 'Content-Type': 'application/json', ...headers },
-    });
-
-  /**
-   * O BUG: o 429 do rate limit da edge caia no ramo generico e a pessoa lia
-   * "Login temporariamente indisponivel. Tente novamente em instantes." — como se
-   * o servico estivesse fora. Sao MUITAS TENTATIVAS: mensagem propria, e por isso
-   * o 429 sai da lista acima (deixou de ser `unavailable`).
-   */
-  it('429 tem mensagem propria e nao e indisponivel nem lockout de conta', async () => {
-    fetchMock.mockResolvedValue(rateLimitedResponse());
-    const r = await serverLogin('a@b.co', 'x');
-    expect(r.ok).toBe(false);
-    if (r.ok) throw new Error('unreachable');
-    expect(r.unavailable).toBe(false);
-    if (!('rateLimited' in r)) throw new Error('esperava rateLimited');
-    expect(r.rateLimited).toBe(true);
-    expect(r.error).toBe('Muitas tentativas de login. Aguarde alguns minutos.');
-    expect(r.error).not.toMatch(/indisponivel/i);
-    // Nem lockout: a senha nao foi conferida, entao nao ha tentativa contabilizada
-    // (com attempts > 0 a tela de login anunciaria "N tentativas restantes").
-    expect(r.lock.isLocked).toBe(false);
-    expect(r.lock.attempts).toBe(0);
-  });
-
-  it('429 nao revela se a conta existe: a mensagem nao depende do corpo da edge', async () => {
-    // A edge usa o mesmo "Rate limit exceeded" para o limite por IP e por e-mail;
-    // a mensagem do front nao pode derivar de nada disso nem do e-mail digitado.
-    fetchMock.mockResolvedValueOnce(rateLimitedResponse());
-    const porIp = await serverLogin('nao-existe@b.co', 'x');
-    fetchMock.mockResolvedValueOnce(
-      new Response(JSON.stringify({ error: 'Email rate limit exceeded' }), { status: 429 }),
-    );
-    const porEmail = await serverLogin('existe@b.co', 'x');
-    if (porIp.ok || porEmail.ok) throw new Error('unreachable');
-    expect(porIp.error).toBe(porEmail.error);
-    expect(String(porIp.error)).not.toMatch(/@|conta|existe|senha/i);
-  });
-
-  it('429 sem corpo JSON (proxy/CDN) ainda vira rateLimited, com a mensagem generica', async () => {
-    // O ramo do 429 nao pode depender do corpo: um 429 de proxy/CDN vem HTML.
-    fetchMock.mockResolvedValue(new Response('<html>429</html>', { status: 429 }));
-    const r = await serverLogin('a@b.co', 'x');
-    if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
-    expect(r.error).toBe('Muitas tentativas de login. Aguarde alguns minutos.');
-    expect(r.retryAfterSeconds).toBeNull();
-  });
-
-  it('429 usa o Retry-After em segundos quando a edge o envia', async () => {
-    fetchMock.mockResolvedValue(rateLimitedResponse({ 'Retry-After': '45' }));
-    const r = await serverLogin('a@b.co', 'x');
-    if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
-    expect(r.retryAfterSeconds).toBe(45);
-    expect(r.error).toBe('Muitas tentativas de login. Tente novamente em 45s.');
-  });
-
-  it('429 aceita Retry-After como data HTTP', async () => {
-    const em90s = new Date(Date.now() + 90_000).toUTCString();
-    fetchMock.mockResolvedValue(rateLimitedResponse({ 'Retry-After': em90s }));
-    const r = await serverLogin('a@b.co', 'x');
-    if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
-    expect(r.retryAfterSeconds).toBeGreaterThan(60);
-    expect(r.retryAfterSeconds).toBeLessThanOrEqual(90);
-    expect(r.error).toContain('min.');
-  });
-
-  it('Retry-After ilegivel ou no passado nao vira espera inventada', async () => {
-    const casos = ['em breve', '0', new Date(Date.now() - 60_000).toUTCString()];
-    for (const valor of casos) {
-      fetchMock.mockResolvedValue(rateLimitedResponse({ 'Retry-After': valor }));
-      const r = await serverLogin('a@b.co', 'x');
-      if (r.ok || !('rateLimited' in r)) throw new Error('esperava rateLimited');
-      expect(r.retryAfterSeconds).toBeNull();
-      expect(r.error).toBe('Muitas tentativas de login. Aguarde alguns minutos.');
-    }
   });
 
   /**

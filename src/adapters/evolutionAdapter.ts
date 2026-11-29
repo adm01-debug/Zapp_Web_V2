@@ -16,8 +16,6 @@ export function jidToPhone(jid: string): string {
   return jid.replace(/@.*$/, '');
 }
 
-const CAMPOS_ENTREGA_PD79 = { delivery_post_started_at: null, manually_resolved_at: null } as const;
-
 /**
  * Convert an EvolutionMessage into the frontend's RealtimeMessage shape.
  *
@@ -36,8 +34,6 @@ export function evolutionToRealtimeMessage(evo: EvolutionMessage): NormalizedRea
     agent_id: evo.from_me ? 'system' : null,
     content: evo.content || evo.caption || '',
     sender: evo.from_me || evo.direction === 'outbound' ? 'agent' : 'contact',
-    sender_participant_jid: null,
-    sender_display_name: null,
     message_type: classification.messageType,
     ...(classification.unsupportedKind ? { unsupportedKind: classification.unsupportedKind } : {}),
     media_url: evo.media_url,
@@ -48,10 +44,10 @@ export function evolutionToRealtimeMessage(evo: EvolutionMessage): NormalizedRea
     updated_at: evo.created_at,
     external_id: evo.message_id,
     whatsapp_connection_id: null,
-    whatsapp_group_id: null,
     channel_connection_id: null,
     channel_type: 'whatsapp',
     is_edited: false,
+    transcribed_at: null,
     transcription: null,
     transcription_status: null,
     is_deleted: evo.deleted_at != null,
@@ -72,9 +68,6 @@ export function evolutionToRealtimeMessage(evo: EvolutionMessage): NormalizedRea
     media_meta: null,
     ptt: null,
     reply_to_id: null,
-    transcribed_at: null,
-    // Colunas da migration 20261111160000. Por spread: o tipo gerado antigo não as tem e o novo exige.
-    ...CAMPOS_ENTREGA_PD79,
   };
 }
 
@@ -142,13 +135,8 @@ export function derivedToConversationContact(dc: DerivedContact): ConversationCo
     surname: null,
     nickname: dc.pushName,
     phone: dc.phone,
-    // Espelha a coluna gerada de `contacts` para o ContactRow sintético.
-    phone_search_digits: dc.phone.replace(/[^0-9]/g, ''),
     email: null,
     avatar_url: null,
-    // Contato derivado do WhatsApp nunca nasce bloqueado (o bloqueio e estado do cadastro).
-    blocked_at: null,
-    blocked_by: null,
     tags: null,
     company: null,
     // Contato derivado do WhatsApp nao traz endereco: so existe no cadastro manual.
@@ -191,14 +179,7 @@ export function derivedToConversationContact(dc: DerivedContact): ConversationCo
     avatar_fetch_attempted_at: null,
     conversation_status: 'open',
     conversation_status_changed_at: null,
-    // Presenca real do WhatsApp: contato derivado apenas do historico nao tem
-    // evento de presenca associado, entao o estado e ausencia (colunas nullable).
-    presence_status: null,
-    presence_updated_at: null,
-    last_seen_at: null,
     is_lid_legacy: false,
-    // Contato derivado do WhatsApp nao esta no cadastro: nunca recebeu o selo VIP.
-    is_vip: false,
   };
 }
 

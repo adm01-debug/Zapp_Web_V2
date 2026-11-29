@@ -3,31 +3,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { rpc, invoke } = vi.hoisted(() => ({ rpc: vi.fn(), invoke: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    rpc,
-    functions: { invoke },
-    auth: { onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })) },
-  },
+  supabase: { rpc, functions: { invoke } },
 }));
 
-import { SUPABASE_URL } from '@/config/supabase';
 import { sendOutboundMessage, sendRichOutboundMessage } from '../outbound-message.service';
 import { crossTabSendDedupe } from '@/lib/crossTabSendDedupe';
 import { offlineSendQueue } from '@/lib/offlineQueue';
 import { sendThrottle } from '@/lib/sendThrottle';
 
-/** Sessão persistida pelo supabase-js: é o que `readAuthenticatedUserId` lê. */
-function autenticarComo(userId: string): void {
-  localStorage.setItem(`sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`, JSON.stringify({ access_token: 'token-de-teste', user: { id: userId } }));
-}
-
 describe('sendOutboundMessage', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     vi.clearAllMocks();
-    localStorage.clear();
-    // Enviar mensagem exige atendente logado: os casos da fila offline rodam como o usuário A.
-    autenticarComo('atendente-a');
     vi.stubGlobal('crypto', { randomUUID: () => '0c5d8df5-430d-4f46-8c0a-764be035116a' });
     // `sendThrottle` é um singleton do módulo: as reservas de um caso ficariam de
     // pé para o próximo e a drenagem do caso da fila offline sairia só depois do
@@ -61,14 +48,9 @@ describe('sendOutboundMessage', () => {
       p_content: 'Olá', p_message_type: 'text', p_media_url: undefined,
       p_reply_to_id: undefined, p_whatsapp_connection_id: undefined, p_caption: undefined,
     });
-    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
+    expect(invoke).toHaveBeenCalledWith('message-delivery', {
       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
-      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
-      headers: expect.objectContaining({
-        'x-request-id': expect.any(String),
-        'x-correlation-id': expect.any(String),
-      }),
-    }));
+    });
   });
 
   it('does not dispatch when authorization or validation prevents enqueueing', async () => {
@@ -146,14 +128,9 @@ describe('sendOutboundMessage', () => {
       p_message_type: 'poll',
       p_delivery_payload: { name: 'Cor', values: ['Azul', 'Carvão'], selectableCount: 1 },
     }));
-    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
+    expect(invoke).toHaveBeenCalledWith('message-delivery', {
       body: { messageId: '56bb3f25-ad35-40b9-adcd-d10f4a98752d' },
-      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
-      headers: expect.objectContaining({
-        'x-request-id': expect.any(String),
-        'x-correlation-id': expect.any(String),
-      }),
-    }));
+    });
   });
 
   it('com a rede caída a mensagem espera na fila local e sai sozinha na reconexão (SL-070/025)', async () => {
@@ -187,69 +164,9 @@ describe('sendOutboundMessage', () => {
       p_client_message_id: '0c5d8df5-430d-4f46-8c0a-764be035116a',
       p_content: 'composta offline',
     }));
-    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
+    expect(invoke).toHaveBeenCalledWith('message-delivery', {
       body: { messageId: 'e23ca9d2-99a8-45d2-a3fe-df344fb9b2cc' },
-      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
-      headers: expect.objectContaining({
-        'x-request-id': expect.any(String),
-        'x-correlation-id': expect.any(String),
-      }),
-    }));
-  });
-
-  it('a fila é do usuário: trocar de atendente na mesma máquina não envia o texto alheio (fila offline)', async () => {
-    await offlineSendQueue.clear();
-    autenticarComo('atendente-a');
-    Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
-    try {
-      await sendOutboundMessage({ contactId: 'contato-fila', content: 'texto do A', clientMessageId: 'fila-do-a' });
-    } finally {
-      delete (navigator as unknown as Record<string, unknown>).onLine;
-    }
-    // O dono vai gravado no item.
-    expect((await offlineSendQueue.list()).map((item) => item.userId)).toEqual(['atendente-a']);
-
-    // B entra na mesma máquina e a rede volta: a fila do A não é dele.
-    autenticarComo('atendente-b');
-    rpc.mockResolvedValue({ data: { id: 'srv-fila', status: 'sending', external_id: null }, error: null });
-    window.dispatchEvent(new Event('online'));
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(rpc).not.toHaveBeenCalled();
-    expect((await offlineSendQueue.list()).map((item) => item.clientMessageId)).toEqual(['fila-do-a']);
-
-    // O A volta e a fila dele drena com a chave original.
-    autenticarComo('atendente-a');
-    window.dispatchEvent(new Event('online'));
-    await vi.waitFor(() => expect(rpc).toHaveBeenCalledWith('enqueue_outbound_message', expect.objectContaining({
-      p_client_message_id: 'fila-do-a',
-      p_content: 'texto do A',
-    })));
-  });
-
-  it('sem sessão legível não enfileira offline: falha em vez de gravar item sem dono', async () => {
-    await offlineSendQueue.clear();
-    localStorage.clear();
-    Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
-    try {
-      await expect(sendOutboundMessage({ contactId: 'contato-fila', content: 'sem dono' })).rejects.toThrow(/Sessão expirada/);
-    } finally {
-      delete (navigator as unknown as Record<string, unknown>).onLine;
-    }
-    expect(await offlineSendQueue.list()).toEqual([]);
-  });
-
-  it('item legado sem userId nunca drena, mesmo com sessão ativa', async () => {
-    await offlineSendQueue.clear();
-    await offlineSendQueue.enqueue({
-      clientMessageId: 'legado-sem-dono', contactId: 'contato-fila', content: 'texto sem dono', messageType: 'text',
-      mediaUrl: null, caption: null, replyToId: null, whatsappConnectionId: null,
     });
-    rpc.mockResolvedValue({ data: { id: 'srv', status: 'sending', external_id: null }, error: null });
-    window.dispatchEvent(new Event('online'));
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(rpc).not.toHaveBeenCalled();
-    expect((await offlineSendQueue.list()).map((item) => item.clientMessageId)).toEqual(['legado-sem-dono']);
-    await offlineSendQueue.clear();
   });
 
   it('aba que perde a disputa de dedupe não dispara enqueue nem despacho (SL-070/026)', async () => {
@@ -416,14 +333,7 @@ describe('sendOutboundMessage', () => {
     // Ação NOVA: id novo no enqueue e um despacho de verdade (nada de idempotent).
     const ids = rpc.mock.calls.map(([, args]) => args.p_client_message_id);
     expect(ids).toEqual(['acao-2']);
-    expect(invoke).toHaveBeenCalledWith('message-delivery', expect.objectContaining({
-      body: { messageId: 'srv-online' },
-      // PE-16: o despacho carrega o id de correlação que o log do cliente mostra.
-      headers: expect.objectContaining({
-        'x-request-id': expect.any(String),
-        'x-correlation-id': expect.any(String),
-      }),
-    }));
+    expect(invoke).toHaveBeenCalledWith('message-delivery', { body: { messageId: 'srv-online' } });
   });
 
   // Critério de pronto 2 — o duplo clique online continua sendo UMA ação: as

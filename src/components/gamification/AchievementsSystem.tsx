@@ -24,7 +24,7 @@ interface AchievementsSystemProps {
 }
 
 export const AchievementsSystem = ({ showCompact = false }: AchievementsSystemProps) => {
-  const { achievements, achievementsTotal, stats, isLoading, isError } = useAgentGamification();
+  const { achievements, stats, isLoading, isError } = useAgentGamification();
 
   if (isLoading) {
     return <Card><CardContent className="flex items-center justify-center h-64"><div className="animate-pulse text-muted-foreground">Carregando conquistas...</div></CardContent></Card>;
@@ -53,7 +53,7 @@ export const AchievementsSystem = ({ showCompact = false }: AchievementsSystemPr
             <div className="flex items-center gap-2"><Trophy className="h-5 w-5 text-warning" /><h1 className="text-lg font-semibold leading-none tracking-tight">Conquistas</h1></div>
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="gap-1"><Crown className="h-3 w-3" />Nível {level}</Badge>
-              <Badge variant="secondary">{achievementsTotal} conquistas</Badge>
+              <Badge variant="secondary">{achievements.length} conquistas</Badge>
             </div>
           </div>
         </CardHeader>
@@ -62,7 +62,7 @@ export const AchievementsSystem = ({ showCompact = false }: AchievementsSystemPr
             <span className="text-muted-foreground">{totalXp} XP</span>
             <span className="text-muted-foreground">{Math.max(0, xpForNextLevel(level) - totalXp)} XP para nível {level + 1}</span>
           </div>
-          <Progress value={levelProgress(totalXp, level)} aria-label="Progresso de nível" className="h-2" />
+          <Progress value={levelProgress(totalXp, level)} className="h-2" />
           {recentAchievements.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {recentAchievements.map(a => <Badge key={a.id} variant="secondary" className="text-3xs">{a.achievement_name}</Badge>)}

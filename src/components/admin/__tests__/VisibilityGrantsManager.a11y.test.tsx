@@ -12,8 +12,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (tabela: string) => {
       const mockData = {
-        user_roles: [{ id: 'ur1', user_id: 'u1', role: 'agent' }],
-        profiles: [{ id: 'p1', user_id: 'u1', name: 'Ana Agente', email: 'ana@test.local' }],
+        user_roles: [{ id: 'ur1', user_id: 'u1', role: 'special_agent' }],
+        profiles: [{ id: 'p1', user_id: 'u1', name: 'Ana Especial', email: 'ana@test.local' }],
         agent_visibility_grants: [],
       };
       return {
@@ -51,14 +51,14 @@ describe('a11y: seletores de visibilidade têm nome acessível (N-065)', () => {
     const selects = await screen.findAllByRole('combobox');
     expect(selects).toHaveLength(2);
 
-    expect(screen.getByRole('combobox', { name: 'Agente' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Agente Especial' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Pode ver contatos de' })).toBeInTheDocument();
 
     // associação programática rótulo <-> controle (N-065)
-    const agentTrigger = screen.getByRole('combobox', { name: 'Agente' });
+    const specialTrigger = screen.getByRole('combobox', { name: 'Agente Especial' });
     const targetTrigger = screen.getByRole('combobox', { name: 'Pode ver contatos de' });
     for (const [trigger, labelId, forId] of [
-      [agentTrigger, 'grant-agent-select-label', 'grant-agent-select'],
+      [specialTrigger, 'special-agent-select-label', 'special-agent-select'],
       [targetTrigger, 'target-agent-select-label', 'target-agent-select'],
     ] as const) {
       expect(trigger.getAttribute('id')).toBe(forId);
@@ -69,6 +69,6 @@ describe('a11y: seletores de visibilidade têm nome acessível (N-065)', () => {
     }
 
     // <Select> (Root) não carrega aria-label espúrio
-    expect(document.querySelector('[aria-label="Agente"]')).toBeNull();
+    expect(document.querySelector('[aria-label="Agente Especial"]')).toBeNull();
   });
 });

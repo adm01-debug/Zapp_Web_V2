@@ -75,6 +75,11 @@ const DEFEITOS: readonly Finding[] = [
     what: 'CSAT ausente vira 0 em meta/notificação',
   },
   {
+    file: 'src/hooks/business/useWarRoomData.ts',
+    pattern: /Number\(agentStats\?\.customer_satisfaction_score\) \|\| 0/,
+    what: 'CSAT ausente vira 0 no war room',
+  },
+  {
     file: 'src/components/inbox/ai-tools/SentimentTab.tsx',
     pattern: /Math\.max\(item\.sentiment_score, 5\)/,
     what: 'nota NULL vira barra de 5% na evolução (ausência desenhada como dado)',
@@ -99,6 +104,11 @@ const CHAVE_EN: readonly Finding[] = [
     what: 'switch de sentimento chaveado EN; recebe conversation.sentiment (pt-BR) → sempre neutro',
   },
   {
+    file: 'src/components/inbox/SentimentIndicator.tsx',
+    pattern: /export type SentimentLevel = 'positive' \| 'neutral' \| 'negative' \| 'critical';/,
+    what: 'vocabulário EN local, sem passar pelo canônico (componente sem chamadores hoje)',
+  },
+  {
     file: 'src/components/contacts/ContactAdvancedFilters.tsx',
     pattern: /value: 'positive', label: 'Positivo'/,
     what: 'opções de filtro EN, mas o prop setFilterSentiment nunca é passado → filtro morto',
@@ -112,6 +122,11 @@ const CHAVE_EN: readonly Finding[] = [
     file: 'src/components/dashboard/AIStatsWidget.tsx',
     pattern: /type SentimentType = 'positive' \| 'negative' \| 'neutral';/,
     what: 'tipo/dataKey EN (consistente com useAIStats, mas herda o contador morto)',
+  },
+  {
+    file: 'src/components/inbox/SentimentIndicator.tsx',
+    pattern: /if \(score >= 70\) return 'positive';/,
+    what: 'limiares de score → nível EN, duplicando a semântica de faixa fora do canônico',
   },
 ];
 
@@ -171,17 +186,10 @@ describe('IA-SENTIMENT-001 — consumidores do Dashboard corrigidos', () => {
     expect(src).not.toMatch(/r\.sentiment === 'negativo'/);
   });
 
-  it('SentimentHelpers classifica o score numérico sem comparar vocabulário textual cru', () => {
+  it('SentimentHelpers classifica pela classe canônica, sem `else` → neutro', () => {
     const src = stripComments(read('src/components/dashboard/SentimentHelpers.tsx'));
-    expect(src).toMatch(/score\s*>=\s*0\.3/);
-    expect(src).toMatch(/score\s*>=\s*-0\.3/);
+    expect(src).toMatch(/classifySentiment\(/);
     expect(src).not.toMatch(/a\.sentiment === 'negativo'/);
-  });
-
-  it('SentimentIndicator traduz o valor cru pelo mapeador canônico de nível', () => {
-    const src = stripComments(read('src/components/inbox/SentimentIndicator.tsx'));
-    expect(src).toMatch(/import\s*\{[^}]*sentimentLevel[^}]*\}\s*from\s*'@\/lib\/sentiment-level'/);
-    expect(src).not.toMatch(/export type SentimentLevel\s*=\s*'positive'/);
   });
 });
 
@@ -211,19 +219,5 @@ describe('PR-1 — defeitos corrigidos (o padrão defeituoso não pode voltar)',
     const sql = read('supabase/migrations/20260930500000_ai_block03_pr1_drop_defaults_sentiment.sql');
     expect(sql).toMatch(/create or replace function public\.enqueue_crm_sync_from_closure/);
     expect(sql).not.toMatch(/COALESCE\(v_contact\.ai_sentiment, 'neutral'\)/);
-  });
-});
-
-/**
- * War Room pelos RPCs (12/10): a leitura dos agentes passou para o RPC `warroom_agent_today` e o
- * defeito `Number(agentStats?.customer_satisfaction_score) || 0` saiu do inventário de pendências.
- * Agora é ratchet INVERSO: o `|| 0` não pode voltar e o `null` do RPC (ausência de avaliação no dia)
- * tem de permanecer `null`, para a tela desenhar '—' em vez de "0 de satisfação".
- */
-describe('War Room pelos RPCs — ausência de CSAT não vira 0', () => {
-  it('useWarRoomData preserva o null do RPC em vez de coagir para 0', () => {
-    const src = stripComments(read('src/hooks/business/useWarRoomData.ts'));
-    expect(src).not.toMatch(/customer_satisfaction_score\)\s*\|\|\s*0/);
-    expect(src).toMatch(/satisfaction:\s*r\.satisfaction\s*\?\?\s*null/);
   });
 });

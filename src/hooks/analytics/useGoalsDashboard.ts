@@ -2,7 +2,8 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { goalPeriodRange } from '@/lib/localDay';
+import { startOfDay, endOfDay, startOfMonth, endOfMonth, startOfWeek, endOfWeek } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { MessageSquare, Users, CheckCircle2 } from 'lucide-react';
 
 export interface Goal {
@@ -15,12 +16,11 @@ export interface Goal {
   icon: React.ElementType;
   color: string;
   priority: 'high' | 'medium' | 'low';
-  hasData?: boolean;
 }
 
 export const PERIOD_OPTIONS = [
   { value: 'today', label: 'Hoje' },
-  { value: 'week', label: 'Esta Semana (seg a dom)' },
+  { value: 'week', label: 'Esta Semana' },
   { value: 'month', label: 'Este Mês' },
 ];
 
@@ -29,6 +29,16 @@ const DEFAULT_GOALS = {
   contacts_handled: { daily: 10, weekly: 50, monthly: 200 },
   resolution_rate: { daily: 80, weekly: 80, monthly: 85 },
 };
+
+function getDateRange(period: string) {
+  const now = new Date();
+  switch (period) {
+    case 'today': return { from: startOfDay(now), to: endOfDay(now) };
+    case 'week': return { from: startOfWeek(now, { locale: ptBR }), to: endOfWeek(now, { locale: ptBR }) };
+    case 'month': return { from: startOfMonth(now), to: endOfMonth(now) };
+    default: return { from: startOfDay(now), to: endOfDay(now) };
+  }
+}
 
 function getGoalTarget(
   goalType: string, period: string,
@@ -76,11 +86,9 @@ export function useGoalsDashboard() {
   const previousOverallComplete = useRef(false);
   const { user } = useAuth();
 
-  // A MESMA janela de período do aviso de conquista (useGoalNotifications), inclusive a
-  // semana de segunda a domingo — as duas telas não podem contar recortes diferentes.
-  const dateRange = useMemo(() => goalPeriodRange(period), [period]);
+  const dateRange = useMemo(() => getDateRange(period), [period]);
 
-  const { data: profile, isLoading: loadingProfile } = useQuery({
+  const { data: profile } = useQuery({
     queryKey: ['my-profile', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
@@ -91,45 +99,38 @@ export function useGoalsDashboard() {
     enabled: !!user?.id,
   });
 
-  // Contagem vinda do SERVIDOR (`count: exact, head: true`), sem baixar linha: o PostgREST
-  // corta a resposta em 1.000 linhas, então contar no cliente travava a meta em 1.000 e uma
-  // meta mensal de 1.500 nunca fechava.
-  const { data: messagesCount, isLoading: loadingMessages } = useQuery({
+  const { data: messagesData, isLoading: loadingMessages } = useQuery({
     queryKey: ['goals-messages', period, profile?.id],
     queryFn: async () => {
-      if (!profile?.id) return 0;
-      const { count, error } = await supabase.from('messages').select('id', { count: 'exact', head: true })
-        .eq('agent_id', profile.id).eq('sender', 'agent')
-        .gte('created_at', dateRange.from.toISOString()).lte('created_at', dateRange.to.toISOString());
+      if (!profile?.id) return [];
+      const { data, error } = await supabase.from('messages').select('id, sender, created_at')
+        .eq('agent_id', profile.id).gte('created_at', dateRange.from.toISOString()).lte('created_at', dateRange.to.toISOString());
       if (error) throw error;
-      return count ?? 0;
+      return data || [];
     },
     enabled: !!profile?.id,
   });
 
-  const { data: contactsCount, isLoading: loadingContacts } = useQuery({
+  const { data: contactsData, isLoading: loadingContacts } = useQuery({
     queryKey: ['goals-contacts', period, profile?.id],
     queryFn: async () => {
-      if (!profile?.id) return 0;
-      const { count, error } = await supabase.from('contacts').select('id', { count: 'exact', head: true })
+      if (!profile?.id) return [];
+      const { data, error } = await supabase.from('contacts').select('id, created_at')
         .eq('assigned_to', profile.id).gte('created_at', dateRange.from.toISOString()).lte('created_at', dateRange.to.toISOString());
       if (error) throw error;
-      return count ?? 0;
+      return data || [];
     },
     enabled: !!profile?.id,
   });
 
-  const { data: resolvedContactsCount, isLoading: loadingAnalyses } = useQuery({
-    queryKey: ['goals-resolved-contacts', period, profile?.id],
+  const { data: analysesData, isLoading: loadingAnalyses } = useQuery({
+    queryKey: ['goals-analyses', period, profile?.id],
     queryFn: async () => {
-      if (!profile?.id) return 0;
-      const { count, error } = await supabase.from('contacts').select('id', { count: 'exact', head: true })
-        .eq('assigned_to', profile.id)
-        .eq('conversation_status', 'resolved')
-        .gte('created_at', dateRange.from.toISOString())
-        .lte('created_at', dateRange.to.toISOString());
+      if (!profile?.id) return [];
+      const { data, error } = await supabase.from('conversation_analyses').select('id, status, created_at')
+        .eq('analyzed_by', profile.id).gte('created_at', dateRange.from.toISOString()).lte('created_at', dateRange.to.toISOString());
       if (error) throw error;
-      return count ?? 0;
+      return data || [];
     },
     enabled: !!profile?.id,
   });
@@ -146,11 +147,11 @@ export function useGoalsDashboard() {
   });
 
   const goals = useMemo((): Goal[] => {
-    const messagesSent = messagesCount ?? 0;
-    const contactsHandled = contactsCount ?? 0;
-    const resolvedContacts = resolvedContactsCount ?? 0;
-    const hasResolutionData = contactsHandled > 0;
-    const resolutionRate = hasResolutionData ? Math.round((resolvedContacts / contactsHandled) * 100) : 0;
+    const messagesSent = messagesData?.filter(m => m.sender === 'agent').length || 0;
+    const contactsHandled = contactsData?.length || 0;
+    const totalAnalyses = analysesData?.length || 0;
+    const resolvedAnalyses = analysesData?.filter(a => a.status === 'resolvido').length || 0;
+    const resolutionRate = totalAnalyses > 0 ? Math.round((resolvedAnalyses / totalAnalyses) * 100) : 0;
 
     // E42: bug de precedência — `!x === false` avalia (!x) === false, então
     // "sem config" (x undefined) virava SEMPRE inativo em vez de "usar
@@ -174,20 +175,18 @@ export function useGoalsDashboard() {
     if (isResolutionGoalActive) {
       allGoals.push({ id: 'resolution-rate', label: 'Taxa de Resolução', description: 'Percentual de conversas resolvidas',
         target: getGoalTarget('resolution_rate', period, customGoals), current: resolutionRate, unit: '%',
-        icon: CheckCircle2, color: 'hsl(var(--chart-3))', priority: 'medium', hasData: hasResolutionData });
+        icon: CheckCircle2, color: 'hsl(var(--chart-3))', priority: 'medium' });
     }
     return allGoals;
-  }, [messagesCount, contactsCount, resolvedContactsCount, period, customGoals]);
+  }, [messagesData, contactsData, analysesData, period, customGoals]);
 
   const overallProgress = useMemo(() => {
-    const active = goals.filter(g => g.hasData !== false);
-    if (active.length === 0) return 0;
-    return Math.round(active.reduce((acc, g) => acc + Math.min((g.current / g.target) * 100, 100), 0) / active.length);
+    if (goals.length === 0) return 0;
+    return Math.round(goals.reduce((acc, g) => acc + Math.min((g.current / g.target) * 100, 100), 0) / goals.length);
   }, [goals]);
 
   const completedGoals = useMemo(() => goals.filter(g => g.current >= g.target).length, [goals]);
-  // Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.
-  const isLoading = loadingProfile || loadingMessages || loadingContacts || loadingAnalyses;
+  const isLoading = loadingMessages || loadingContacts || loadingAnalyses;
 
   useEffect(() => {
     if (isLoading || goals.length === 0) return;

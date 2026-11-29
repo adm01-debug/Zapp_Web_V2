@@ -22,20 +22,16 @@ const audioState = vi.hoisted(() => ({
 vi.mock('sonner', () => ({ toast: toastMock }));
 
 // Pass-through do framer-motion (jsdom não conclui AnimatePresence).
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: {
-        div: React.forwardRef((props: Record<string, unknown>, ref: unknown) => {
-          const { whileHover, whileTap, initial, animate, exit, transition, variants, ...rest } = props;
-          return React.createElement('div', { ...rest, ref });
-        }),
-      },
-      AnimatePresence: ({ children }: { children: ReactNode }) => children,
-      useReducedMotion: () => false,
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: React.forwardRef((props: Record<string, unknown>, ref: unknown) => {
+      const { whileHover, whileTap, initial, animate, exit, transition, variants, ...rest } = props;
+      return React.createElement('div', { ...rest, ref });
+    }),
+  },
+  AnimatePresence: ({ children }: { children: ReactNode }) => children,
+  useReducedMotion: () => false,
+}));
 
 vi.mock('@/components/ui/popover', () => ({
   Popover: ({
@@ -182,7 +178,7 @@ describe('VoiceChangerPicker — falhas de transformação e de reprodução', (
 
   // Percorre o caminho real: abre -> grava -> para, parando no estado gravado.
   async function prepararGravacao() {
-    render(<VoiceChangerPicker onSendAudioBlob={vi.fn()} />);
+    render(<VoiceChangerPicker onSendAudio={vi.fn()} />);
     act(() => {
       popoverState.onOpenChange?.(true);
     });

@@ -1,5 +1,5 @@
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, internalErrorResponse, jsonResponse, requireEnv, Logger } from "../_shared/validation.ts";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
+import { handleCors, errorResponse, jsonResponse, requireEnv, Logger } from "../_shared/validation.ts";
 import { ExternalDbBridgeSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 
 // ─── Allowlist of tables and operations ───────────────────────────────────
@@ -19,67 +19,6 @@ const RPC_ALLOWLIST: ReadonlySet<string> = new Set<string>([
   "get_external_message_count",
 ]);
 
-// Parâmetros de query que o PostgREST interpreta como CONTROLE, não como coluna:
-// um "filtro" com esse nome viraria `?select=eq.x`/`?or=eq.(...)`/`?limit=eq.1`
-// ao lado dos parâmetros reais montados pelo supabase-js.
-const POSTGREST_RESERVED: ReadonlySet<string> = new Set([
-  'select', 'or', 'and', 'not', 'order', 'limit', 'offset', 'on_conflict', 'columns',
-]);
-
-export function validIdentifier(value: unknown): value is string {
-  return typeof value === 'string' && /^[a-z_][a-z0-9_]{0,62}$/i.test(value)
-    && !POSTGREST_RESERVED.has(value.toLowerCase());
-}
-const FILTER_OPERATORS: ReadonlySet<string> = new Set([
-  'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in',
-]);
-const MAX_FILTERS = 20;
-const MAX_IN_ITEMS = 1000;
-
-type Scalar = string | number | boolean;
-type ValidFilter = { column: string; operator: string; value: Scalar | null };
-
-function isScalar(value: unknown): value is Scalar {
-  return typeof value === 'string' || typeof value === 'boolean'
-    || (typeof value === 'number' && Number.isFinite(value));
-}
-
-/** Item de lista do `in`: string sempre entre aspas (vírgula/parêntese/aspas escapados). */
-function inListItem(value: Scalar): string {
-  if (typeof value !== 'string') return String(value);
-  return `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-/**
- * Valida `params.filters`: array de objetos `{ column, operator, value }`, coluna
- * identificador simples (sem nome reservado do PostgREST), operador da allowlist,
- * valor escalar — e, no `in`, array de escalares que vira `("a","b")`. Qualquer
- * outra forma é erro do PEDIDO (400), não do servidor (antes: TypeError → 500).
- */
-export function parseFilters(raw: unknown): ValidFilter[] | null {
-  if (raw === undefined) return [];
-  if (!Array.isArray(raw) || raw.length > MAX_FILTERS) return null;
-  const filters: ValidFilter[] = [];
-  for (const item of raw) {
-    if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
-    const { column, operator, value } = item as Record<string, unknown>;
-    if (!validIdentifier(column) || typeof operator !== 'string' || !FILTER_OPERATORS.has(operator)) return null;
-    if (operator === 'in') {
-      if (!Array.isArray(value) || value.length < 1 || value.length > MAX_IN_ITEMS || !value.every(isScalar)) return null;
-      filters.push({ column, operator, value: `(${value.map(inListItem).join(',')})` });
-      continue;
-    }
-    if (operator === 'is') {
-      if (value !== null && value !== true && value !== false) return null;
-      filters.push({ column, operator, value: value === null ? 'null' : String(value) });
-      continue;
-    }
-    if (!isScalar(value)) return null;
-    filters.push({ column, operator, value });
-  }
-  return filters;
-}
-
 function isOperationAllowed(action: string, table?: string | null, rpc?: string | null): boolean {
   if (action === "rpc") return !!rpc && RPC_ALLOWLIST.has(rpc);
   if (!table) return false;
@@ -88,7 +27,7 @@ function isOperationAllowed(action: string, table?: string | null, rpc?: string 
   return (ops as ReadonlyArray<string>).includes(action);
 }
 
-// ─── Telemetry helper ──────────────────────────────────
+// ─── Telemetry helper ─────────────────────────────────────────
 interface TelemetryPayload {
   operation: string;
   table_name?: string | null;
@@ -217,30 +156,17 @@ export async function handleExternalDbBridge(
 
     try {
       if (action === "select" && table) {
-        // Z018: rejeitar `select` com `(` previne injeção de função PostgREST.
-        const selectParam = params?.select as string | undefined;
-        if (selectParam && selectParam.includes('(')) {
-          return errorResponse("Invalid select parameter", 400, req);
-        }
-        // Valida filtros ANTES de montar a query privilegiada.
-        const filters = parseFilters(params?.filters);
-        if (!filters) {
-          return errorResponse("Invalid filter column or operator", 400, req);
-        }
         // deno-lint-ignore no-explicit-any
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let query: any = supabaseAdmin.from(table).select(selectParam || "*", {
+        let query: any = supabaseAdmin.from(table).select(params?.select as string || "*", {
           count: (countMode as "exact" | "planned" | "estimated") || undefined,
         });
-        for (const f of filters) {
-          query = query.filter(f.column, f.operator, f.value);
-        }
-        if (params?.order !== undefined) {
-          const ord = params.order as { column?: unknown; ascending?: unknown } | null;
-          if (!ord || typeof ord !== 'object' || Array.isArray(ord) || !validIdentifier(ord.column)
-              || (ord.ascending !== undefined && typeof ord.ascending !== 'boolean')) {
-            return errorResponse("Invalid order column", 400, req);
+        if (params?.filters) {
+          for (const f of params.filters as Array<{ column: string; operator: string; value: unknown }>) {
+            query = query.filter(f.column, f.operator, f.value);
           }
+        }
+        if (params?.order) {
+          const ord = params.order as { column: string; ascending?: boolean };
           query = query.order(ord.column, { ascending: ord.ascending ?? true });
         }
         if (limit) query = query.limit(limit);
@@ -255,6 +181,35 @@ export async function handleExternalDbBridge(
         if (error) throw error;
         result = data;
         recordCount = Array.isArray(data) ? data.length : 1;
+      } else if (action === "insert" && table) {
+        const { data, error } = await supabaseAdmin.from(table).insert(params?.rows || params).select();
+        if (error) throw error;
+        result = data;
+        recordCount = Array.isArray(data) ? data.length : 1;
+      } else if (action === "update" && table) {
+        // deno-lint-ignore no-explicit-any
+        let query: any = supabaseAdmin.from(table).update(params?.values || {});
+        if (params?.match) {
+          for (const [k, v] of Object.entries(params.match)) {
+            query = query.eq(k, v as string);
+          }
+        }
+        const { data, error } = await query.select();
+        if (error) throw error;
+        result = data;
+        recordCount = Array.isArray(data) ? data.length : 0;
+      } else if (action === "delete" && table) {
+        // deno-lint-ignore no-explicit-any
+        let query: any = supabaseAdmin.from(table).delete();
+        if (params?.match) {
+          for (const [k, v] of Object.entries(params.match)) {
+            query = query.eq(k, v as string);
+          }
+        }
+        const { data, error } = await query.select();
+        if (error) throw error;
+        result = data;
+        recordCount = Array.isArray(data) ? data.length : 0;
       } else {
         return errorResponse("Invalid action or missing table/rpc", 400, req);
       }
@@ -283,10 +238,11 @@ export async function handleExternalDbBridge(
 
     if (queryError) {
       log.done(500, { severity, durationMs: Math.round(durationMs) });
-      // Z015: internalErrorResponse envia "Internal server error" ao cliente —
-      // o erro bruto do banco (nome de tabela/coluna/SQL interno) fica só na
-      // telemetria (error_message acima) e no log server-side.
-      return internalErrorResponse(new Error(queryError), req);
+      // errorResponse (nao jsonResponse) para status 500: sanitiza a mensagem
+      // antes de expor ao cliente externo, que poderia revelar nome de
+      // tabela/coluna/SQL interno via queryError (js/stack-trace-exposure).
+      // queryError ja vai completo para a telemetria (error_message acima).
+      return errorResponse(queryError, 500, req);
     }
 
     log.done(200, { severity, durationMs: Math.round(durationMs) });

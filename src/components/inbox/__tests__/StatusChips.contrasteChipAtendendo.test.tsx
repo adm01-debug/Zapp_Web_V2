@@ -25,10 +25,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StatusChips } from '../conversation-list/StatusChips';
 import type { ConversationWithMessages } from '@/hooks/chat/useRealtimeMessages';
 
-// Só o hook de dados é dublado (o componente exige AuthProvider via useAuth);
-// os botões/chips são os REAIS — nenhum primitivo de UI é mockado.
+// O contador do chip é do `profile.id`, não do auth id (#349) — o perfil logado é o único
+// com a conversa atribuída, então "Em atendimento" fica com 1.
 vi.mock('@/hooks/auth/useAuth', () => ({
-  useAuth: () => ({ user: { id: 'auth-user-1' }, profile: { id: 'perfil-atual-1' } }),
+  useAuth: () => ({ user: { id: 'auth-1' }, profile: { id: 'perfil-1' } }),
 }));
 
 // ─── WCAG 2.1: HSL (formato dos tokens) → sRGB → razão de contraste ─────────
@@ -79,7 +79,7 @@ function tokensDoBloco(css: string, cabecalho: string): Record<string, Rgb> {
         for (const t of Array.from(
           limpo
             .slice(abre + 1, j)
-            .matchAll(/--([/\w-]+):\s*(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%\s*(?:!important\s*)?;/g)
+            .matchAll(/--([\w-]+):\s*(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%\s*;/g),
         )) {
           out[t[1]] = hslParaRgb(Number(t[2]), Number(t[3]), Number(t[4]));
         }
@@ -122,7 +122,7 @@ function tokenDoChipNoAltoContrasteClaro(css: string): string | null {
   const regra = limpo.match(/([^{}]*\.status-chip-active[^{}]*)\{([^}]*)\}/);
   if (!regra) return null;
   const [, seletor, declaracoes] = regra;
-  if (!/.high-contrast/.test(seletor) || !/:not\(\.dark\)/.test(seletor)) return null;
+  if (!/\.high-contrast/.test(seletor) || !/:not\(\.dark\)/.test(seletor)) return null;
   const cor = declaracoes.match(/color:\s*hsl\(var\(--([a-z0-9-]+)\)\)/);
   return cor ? cor[1] : null;
 }
@@ -135,11 +135,7 @@ const TINTA_CHIP_HC_CLARO = tokenDoChipNoAltoContrasteClaro(A11Y);
  * Tokens que a lista de classes de fato resolve, para um tipo (`bg-`/`text-`). `text-xs` (e
  * qualquer outro utilitário) não é token de cor e cai fora porque não existe em `tokens.css`.
  */
-function tokensDaClasse(
-  className: string,
-  tipo: 'bg' | 'text',
-  vars: Record<string, Rgb>
-): string[] {
+function tokensDaClasse(className: string, tipo: 'bg' | 'text', vars: Record<string, Rgb>): string[] {
   const achados: string[] = [];
   for (const classe of className.split(/\s+/)) {
     const m = classe.match(new RegExp(`^${tipo}-([a-z0-9-]+)(?:/\\d+)?$`));
@@ -148,9 +144,14 @@ function tokensDaClasse(
   return achados;
 }
 
-// A classe `status-chip-active` (auditada abaixo) só depende de `chipTab === 'attending'`
-// — `conversations` alimenta apenas o número do badge, que este teste não verifica.
-const conversations: ConversationWithMessages[] = [];
+const conversations: ConversationWithMessages[] = [
+  {
+    contact: { id: 'c1', assigned_to: 'perfil-1' } as ConversationWithMessages['contact'],
+    messages: [{ id: 'm1' } as never],
+    unreadCount: 0,
+    lastMessage: null,
+  },
+];
 
 /** Renderiza o `StatusChips` REAL com o chip "Em atendimento" ATIVO e devolve o par fundo×texto. */
 function medirChipAtendendo(): { fundo: string; base: string } {
@@ -175,12 +176,9 @@ describe('Y18-7 — o chip de status ATIVO fecha a régua AA nos quatro temas', 
   it('o tema de alto contraste troca a tinta do chip no CLARO por um token existente', () => {
     expect(
       TINTA_CHIP_HC_CLARO,
-      'regra `.high-contrast:not(.dark) .status-chip-active` ausente em src/styles/accessibility.css'
+      'regra `.high-contrast:not(.dark) .status-chip-active` ausente em src/styles/accessibility.css',
     ).not.toBeNull();
-    expect(
-      CLARO[TINTA_CHIP_HC_CLARO!],
-      `--${TINTA_CHIP_HC_CLARO} não existe em tokens.css`
-    ).toBeDefined();
+    expect(CLARO[TINTA_CHIP_HC_CLARO!], `--${TINTA_CHIP_HC_CLARO} não existe em tokens.css`).toBeDefined();
   });
 
   for (const [nome, tokens] of ESTADOS) {
@@ -189,7 +187,7 @@ describe('Y18-7 — o chip de status ATIVO fecha a régua AA nos quatro temas', 
       const tinta = nome === 'alto contraste' && TINTA_CHIP_HC_CLARO ? TINTA_CHIP_HC_CLARO : base;
       expect(
         razao(tokens[tinta], tokens[fundo]),
-        `${nome}: ${tinta} sobre ${fundo}`
+        `${nome}: ${tinta} sobre ${fundo}`,
       ).toBeGreaterThanOrEqual(LIMIAR_TEXTO);
     });
   }

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import {
-  Sparkles, MessageSquare, FileText, ShieldQuestion, Zap, Package, Smile, Meh, Frown, AlertTriangle, ChevronRight, Brain, Lightbulb, BookOpen,
+  Sparkles, MessageSquare, FileText, ShieldQuestion, Zap, Package, Smile, Meh, Frown, AlertTriangle, ChevronRight,
 } from 'lucide-react';
 import { normalizeSentiment, type Sentiment } from '@/lib/ai-vocabulary';
 import { cn } from '@/lib/utils';
@@ -11,17 +11,9 @@ import { useNextBestAction } from '@/hooks/chat/useNextBestAction';
 import { useRecommendedProducts } from '@/hooks/chat/useRecommendedProducts';
 import { useContactLeadScore } from '@/hooks/crm/useContactCrm360';
 import { SectionCard } from './SectionCard';
-import { AssistantAgendaCard } from './AssistantAgendaCard';
-import { AssistantAskCard } from './AssistantAskCard';
 import { AISuggestions } from '../AISuggestions';
 import { ConversationSummary } from '../ConversationSummary';
 import { ObjectionDetector } from '../ObjectionDetector';
-import { CopilotPanel } from '../copilot/CopilotPanel';
-import { LiveSuggestions } from '../copilot/LiveSuggestions';
-import { KnowledgeBaseSearchPanel } from '../KnowledgeBaseSearchPanel';
-import { AIInsightsWidget } from '../contact-details/AIInsightsWidget';
-import { useCopilotSession } from '@/hooks/copilot/useCopilotSession';
-import { useLiveSuggestions } from '@/hooks/copilot/useLiveSuggestions';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { Conversation, Message } from '@/types/chat';
 
@@ -44,12 +36,9 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
   const contactName = conversation.contact.name;
   const [showAllActions, setShowAllActions] = useState(false);
 
-  const { data: latestAnalysis, isError: analysisError, refetch: refetchAnalysis } = useLatestAnalysis(contactId);
+  const { data: latestAnalysis } = useLatestAnalysis(contactId);
   const { actions: nextActions, loading: nextActionsLoading } = useNextBestAction(contactId, contactName);
   const { data: leadScoreData } = useContactLeadScore(contactId);
-
-  const { session, refresh: refreshSession } = useCopilotSession(contactId);
-  const live = useLiveSuggestions(session?.id ?? null, refreshSession);
 
   const interesses = useMemo(() => conversation.contact.tags ?? [], [conversation.contact.tags]);
   const { data: products = [], isLoading: productsLoading } = useRecommendedProducts(contactId, interesses);
@@ -86,65 +75,13 @@ export function AiTab({ conversation, messages, onUseSuggestion }: AiTabProps) {
           <p className="text-[15px] font-semibold text-foreground">Assistente IA</p>
           <p className="text-[13px] text-muted-foreground truncate">Seu copiloto para conversas mais produtivas</p>
         </div>
-        {analysisError ? (
-          <span
-            role="alert"
-            data-testid="analysis-error"
-            className="text-xs text-destructive shrink-0 inline-flex items-center gap-1.5"
-          >
-            <AlertTriangle className="w-3.5 h-3.5" />
-            Não foi possível carregar a análise
-            <button
-              type="button"
-              onClick={() => { void refetchAnalysis(); }}
-              className="font-semibold text-primary hover:underline"
-            >
-              Tentar novamente
-            </button>
-          </span>
-        ) : (
-          <span className="text-xs text-muted-foreground shrink-0 inline-flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-            {analysisStatusLabel}
-          </span>
-        )}
+        <span className="text-xs text-muted-foreground shrink-0 inline-flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+          {analysisStatusLabel}
+        </span>
       </div>
 
-      <SectionCard icon={Brain} title="Copiloto B·R·I·N·D·E" tone="purple">
-        <CopilotPanel conversation={conversation} messages={messages} />
-      </SectionCard>
-
-      <SectionCard icon={Lightbulb} title="Plays em tempo real" tone="purple">
-        <LiveSuggestions
-          suggestions={live.suggestions}
-          loading={live.loading}
-          onUse={onUseSuggestion}
-          onUseSplit={(parts) => onUseSuggestion(parts.join('\n'))}
-          onRefresh={() => {
-            refreshSession();
-            live.refresh();
-          }}
-        />
-      </SectionCard>
-
-      <AssistantAskCard contactId={contactId} contactName={contactName} />
-
-      <AssistantAgendaCard
-        contactId={contactId}
-        contactName={contactName}
-        lastContactMessage={lastContactMessages[lastContactMessages.length - 1] ?? null}
-      />
-
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        {/* Restaurados em 2026-11-12 (saíram como órfãos na #1886). */}
-        <SectionCard icon={Sparkles} title="Insights da IA" subtitle="Ações, abordagem DISC e última interação do CRM" tone="purple">
-          <AIInsightsWidget contactId={contactId} />
-        </SectionCard>
-
-        <SectionCard icon={BookOpen} title="Base de conhecimento" subtitle="Pesquise artigos e use na resposta" tone="blue">
-          <KnowledgeBaseSearchPanel onInsertText={onUseSuggestion} />
-        </SectionCard>
-
         <SectionCard icon={MessageSquare} title="Sugestão de resposta" tone="blue">
           <p className="text-xs text-muted-foreground -mt-1">Gere uma sugestão de resposta com base nas últimas mensagens.</p>
           <AISuggestions messages={messages} contactName={contactName} contactId={contactId} onSelectSuggestion={onUseSuggestion} />

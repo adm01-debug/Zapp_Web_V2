@@ -13,7 +13,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { StepProgress, Step } from '@/components/ui/step-progress';
 import { nodeTypes, AddNodeDialog, EditNodeDialog } from './ChatbotNodeDialogs';
-import { ChatbotHonestNotice } from './ChatbotHonestNotice';
 import {
   EDGE_CONDITIONS, DEFAULT_CONDITION_OPERATOR, conditionOperatorLabel, findIncompleteNodes,
 } from './chatbotNodeConfig';
@@ -45,10 +44,6 @@ export function ChatbotFlowEditor({ flow, onSave, onClose }: Props) {
 
   const incompletos = useMemo(() => findIncompleteNodes(nodes), [nodes]);
   const mostrarErroSalvar = tentouSalvar && incompletos.length > 0;
-  // O editor permite criar mais de um nó Início (AddNodeDialog não distingue
-  // tipos); só o primeiro é o Início canônico e fica protegido — um Início
-  // duplicado tem que poder ser removido pela UI.
-  const primeiroInicioId = useMemo(() => nodes.find(n => n.type === 'start')?.id, [nodes]);
 
   const addNode = useCallback((type: ChatbotNode['type']) => {
     const newNode: ChatbotNode = {
@@ -115,7 +110,6 @@ export function ChatbotFlowEditor({ flow, onSave, onClose }: Props) {
       <div className="flex-1 flex">
         <ScrollArea className="flex-1 p-6">
           <div className="min-h-full space-y-3">
-            <ChatbotHonestNotice />
             <AnimatePresence mode="popLayout">
               {nodes.map((node, index) => {
                 const config = nodeTypes[node.type] || nodeTypes.message;
@@ -136,7 +130,7 @@ export function ChatbotFlowEditor({ flow, onSave, onClose }: Props) {
                           </div>
                           <div className="flex items-center gap-1">
                             <Button size="icon" variant="ghost" className="h-6 w-6" onClick={e => { e.stopPropagation(); setEditingNode(node); }} aria-label="Editar nó"><MessageSquare className="w-3 h-3" /></Button>
-                            {(node.type !== 'start' || node.id !== primeiroInicioId) && <Button size="icon" variant="ghost" className="h-6 w-6 text-destructive" onClick={e => { e.stopPropagation(); removeNode(node.id); }} aria-label="Remover nó"><Trash2 className="w-3 h-3" /></Button>}
+                            {node.type !== 'start' && <Button size="icon" variant="ghost" className="h-6 w-6 text-destructive" onClick={e => { e.stopPropagation(); removeNode(node.id); }} aria-label="Remover nó"><Trash2 className="w-3 h-3" /></Button>}
                           </div>
                         </div>
                         {node.data.content && <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{node.data.content}</p>}

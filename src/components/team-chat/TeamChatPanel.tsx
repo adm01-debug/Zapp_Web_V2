@@ -11,7 +11,6 @@ import { AddMembersDialog } from './AddMembersDialog';
 import { TeamChatHeader } from './TeamChatHeader';
 import { TeamChatInputArea } from './TeamChatInputArea';
 import { TeamMessageItem } from './TeamMessageItem';
-import { TeamPerformancePanel } from './TeamPerformancePanel';
 import { useTeamChatPanel } from './useTeamChatPanel';
 
 /* eslint-disable react-hooks/refs, react-hooks/immutability */
@@ -80,7 +79,8 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
       <div className="flex flex-col h-full w-full relative">
         <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
           showSearch={false} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
-          onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed} />
+          onToggleSearch={() => {}} onAddMembers={() => {}} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
+          onToggleMute={() => {}} />
         <div className="flex-1 flex flex-col items-center justify-center gap-4 p-8 bg-muted/5">
           <div className="rounded-full bg-muted p-4">
             <Lock className="w-8 h-8 text-muted-foreground" aria-hidden />
@@ -99,10 +99,8 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
   return (
     <div className="flex flex-col h-full w-full relative">
       <TeamChatHeader conversation={conversation} showDetails={showDetails} voiceId={s.tts.voiceId} speed={s.tts.speed}
-        showSearch={s.showSearch} showPerformance={s.showStats} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
-        canTransferDepartment={s.canTransferDepartment}
+        showSearch={s.showSearch} isMuted={s.isMuted} onBack={onBack} onToggleDetails={onToggleDetails}
         onToggleSearch={() => { s.setShowSearch(!s.showSearch); if (s.showSearch) s.setSearchQuery(''); }}
-        onTogglePerformance={() => s.setShowStats(!s.showStats)}
         onAddMembers={() => s.setShowAddMembers(true)} onVoiceChange={s.tts.setVoiceId} onSpeedChange={s.tts.setSpeed}
         onToggleMute={() => s.muteMutation.mutate({ conversationId: conversation.id, muted: !s.isMuted })} />
 
@@ -114,28 +112,19 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
               <Input ref={s.searchInputRef} value={s.searchQuery} onChange={e => s.setSearchQuery(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Escape') { s.setShowSearch(false); s.setSearchQuery(''); } }}
                 placeholder="Buscar nas mensagens..." className="h-8 text-sm" />
-              {s.searchQuery && !s.isSearching && !s.searchError && !s.searchBelowMinChars && <span className="text-xs text-muted-foreground whitespace-nowrap">{s.filteredMessages.length}{s.searchIsCapped ? '+' : ''} resultado{s.filteredMessages.length !== 1 ? 's' : ''}</span>}
-              {s.searchBelowMinChars && <span className="text-xs text-muted-foreground whitespace-nowrap">Digite ao menos 2 caracteres</span>}
+              {s.searchQuery && !s.isSearching && !s.searchError && <span className="text-xs text-muted-foreground whitespace-nowrap">{s.filteredMessages.length} resultado{s.filteredMessages.length !== 1 ? 's' : ''}</span>}
               <Button size="icon" variant="ghost" className="h-7 w-7 shrink-0" onClick={() => { s.setShowSearch(false); s.setSearchQuery(''); }} aria-label="Fechar busca"><X className="w-3.5 h-3.5" /></Button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {s.showStats && <TeamPerformancePanel conversationId={conversation.id} />}
-
       <div ref={s.scrollRef} className="flex-1 overflow-auto p-4 space-y-1 bg-muted/5" onScroll={handleScroll} role="log" aria-label="Mensagens da conversa" aria-live="polite">
         {s.isLoading ? (
           <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <div key={i} className={cn("flex", i % 2 === 0 ? "justify-start" : "justify-end")}><Skeleton className="h-10 rounded-2xl" style={{ width: 120 + (i % 3) * 60 }} /></div>)}</div>
         ) : s.searchError ? (
           <div role="alert" className="flex items-center justify-center gap-2 py-12 text-sm text-destructive">
-            <AlertCircle className="w-4 h-4" aria-hidden /> Não foi possível buscar as mensagens. Tente novamente.
-            <Button variant="outline" size="sm" onClick={s.retrySearch}>Tentar novamente</Button>
-          </div>
-        ) : s.messagesError ? (
-          <div role="alert" className="flex items-center justify-center gap-2 py-12 text-sm text-destructive">
-            <AlertCircle className="w-4 h-4" aria-hidden /> Não foi possível carregar as mensagens.
-            <Button variant="outline" size="sm" onClick={() => { void s.refetchMessages(); }}>Tentar novamente</Button>
+            <AlertCircle className="w-4 h-4" aria-hidden /> {s.searchError}
           </div>
         ) : s.isSearching ? (
           <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
@@ -149,7 +138,7 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
               <div className="flex justify-center py-2">
                 <Button variant="ghost" size="sm" className="gap-2 text-xs text-muted-foreground" disabled={s.isFetchingOlder} onClick={() => { void s.fetchOlderMessages(); }}>
                   {s.isFetchingOlder && <Loader2 className="w-3.5 h-3.5 motion-safe:animate-spin" aria-hidden />}
-                  {s.olderError ? 'Não foi possível carregar. Tentar novamente' : 'Carregar mensagens anteriores'}
+                  Carregar mensagens anteriores
                 </Button>
               </div>
             )}

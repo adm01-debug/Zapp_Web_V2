@@ -36,8 +36,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('@/lib/logger', () => ({
   log: { debug: vi.fn(), warn: vi.fn(), error: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 vi.mock('@/hooks/chat/useTypingPresence', () => ({
@@ -69,7 +67,6 @@ vi.mock('@/hooks/communication/useTextToSpeech', () => ({
     speed: 1,
     setSpeed: vi.fn(),
   }),
-  LOCAL_VOICE_ID: 'local',
 }));
 
 vi.mock('@/hooks/system/useUserSettings', () => ({
@@ -150,7 +147,6 @@ vi.mock('../chat/ChatInputArea', () => ({ ChatInputArea: () => null }));
 vi.mock('../chat/ChatDragOverlay', () => ({ ChatDragOverlay: () => null }));
 vi.mock('../chat/ChatQuickRepliesPopover', () => ({ ChatQuickRepliesPopover: () => null }));
 vi.mock('../chat/ChatSearchBar', () => ({ ChatSearchBar: () => null }));
-vi.mock('../chat/UnconfirmedMessagesPanel', () => ({ UnconfirmedMessagesPanel: () => null }));
 
 vi.mock('../chat/ChatDialogs', () => ({
   ChatDialogs: (props: Record<string, unknown>) => {

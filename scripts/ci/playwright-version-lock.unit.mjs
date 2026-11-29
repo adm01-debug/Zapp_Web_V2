@@ -61,12 +61,18 @@ test('N-022: o pin do Playwright nos workflows é a versão do bun.lock', async 
 
   const workflows = (await readdir(DIR_WF)).filter((f) => f.endsWith('.yml')).sort();
   const divergencias = [];
+  let pinados = 0;
 
   for (const nome of workflows) {
     const texto = await readFile(new URL(nome, DIR_WF), 'utf8');
+    pinados += [...texto.matchAll(new RegExp(WF_PIN.source, 'gu'))].length;
     divergencias.push(...pinsDivergentes(texto, nome, lock));
   }
 
+  assert.ok(
+    pinados > 0,
+    'nenhum workflow pina playwright@<versão> — a comparação ficaria vazia',
+  );
   assert.deepEqual(
     divergencias,
     [],
@@ -84,12 +90,12 @@ test('N-022: o pin do Playwright nos workflows é a versão do bun.lock', async 
 test('N-022: aponta o pin divergente e ignora o que não é pin do Playwright', () => {
   const texto = [
     '        run: bunx playwright@1.62.0 install --with-deps chromium', // divergente
-    '        run: bunx playwright@1.64.1 install-deps chromium', // ok
+    '        run: bunx playwright@1.63.0 install-deps chromium', // ok
     '        run: bun i playwright-core', // dependência, não é pin
     '        uses: microsoft/playwright-github-action@v1', // ação, não é pin
   ].join('\n');
-  assert.deepEqual(pinsDivergentes(texto, 'e2e-talkx.yml', '1.64.1'), [
-    { nome: 'e2e-talkx.yml', linha: 1, pinado: '1.62.0', esperado: '1.64.1' },
+  assert.deepEqual(pinsDivergentes(texto, 'e2e-talkx.yml', '1.63.0'), [
+    { nome: 'e2e-talkx.yml', linha: 1, pinado: '1.62.0', esperado: '1.63.0' },
   ]);
 });
 
@@ -100,21 +106,4 @@ test('N-022: lock sem a versão do Playwright falha (não passa vazio)', () => {
 test('N-022: lock com playwright e @playwright/test divergentes falha', () => {
   const texto = '"playwright": ["playwright@1.63.0"],\n"@playwright/test": ["@playwright/test@1.62.0"]';
   assert.throws(() => versaoPlaywrightDoLock(texto), /divergem/);
-});
-
-
-// O pin do driver fora dos workflows tambem segue o lock. O modulo de politica da
-// prova de rede roda DENTRO dos containers: se VERSION/DRIVER ficarem para tras,
-// `network-proof.mjs` falha em runtime (`driver-version`) num job de dispatch,
-// longe do PR que bumpou o Playwright. Foi este o defeito que escapou no bump.
-test('N-022: VERSION/DRIVER de network-proof-policy seguem o lock e o digest pinado', async () => {
-  const lock = versaoPlaywrightDoLock(await readFile(BUN_LOCK, 'utf8'));
-  const politica = await readFile(new URL('scripts/e2e-isolated/network-proof-policy.mjs', RAIZ), 'utf8');
-  const versao = /export const VERSION = '([^']+)'/u.exec(politica)?.[1];
-  const driver = /export const DRIVER = '([^']+)'/u.exec(politica)?.[1];
-  assert.ok(versao, 'network-proof-policy.mjs nao declara VERSION com literal');
-  assert.ok(driver, 'network-proof-policy.mjs nao declara DRIVER com literal');
-  const imagens = JSON.parse(await readFile(new URL('scripts/e2e-isolated/images.lock.json', RAIZ), 'utf8'));
-  assert.equal(versao, lock, `network-proof-policy.mjs VERSION=${versao} (bun.lock: ${lock})`);
-  assert.equal(driver, imagens.images.driver, 'network-proof-policy.mjs DRIVER divergente de images.lock.json');
 });

@@ -1,4 +1,4 @@
-import { z } from '@/lib/zod';
+import { z } from 'zod';
 
 export const contatoSchema = z.object({
   nome: z.string().min(1),

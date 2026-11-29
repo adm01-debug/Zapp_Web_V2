@@ -37,28 +37,20 @@ vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn() }));
 
 vi.mock('@/lib/logger', () => ({
   log: { error: vi.fn(), info: vi.fn(), debug: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: {
-        div: React.forwardRef((props: Record<string, unknown>, ref: unknown) => {
-          const { whileHover, whileTap, initial, animate, exit, transition, variants, ...rest } = props;
-          void whileHover; void whileTap; void initial; void animate; void exit; void transition; void variants;
-          return React.createElement('div', { ...rest, ref });
-        }),
-      },
-      AnimatePresence: ({ children }: { children?: React.ReactNode }) => children,
-      useReducedMotion: vi.fn(() => null),
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: React.forwardRef((props: Record<string, unknown>, ref: unknown) => {
+      const { whileHover, whileTap, initial, animate, exit, transition, variants, ...rest } = props;
+      void whileHover; void whileTap; void initial; void animate; void exit; void transition; void variants;
+      return React.createElement('div', { ...rest, ref });
+    }),
+  },
+  AnimatePresence: ({ children }: { children?: React.ReactNode }) => children,
+}));
 
 import { AudioMessagePlayer } from '../AudioMessagePlayer';
-import { supabase } from '@/integrations/supabase/client';
 
 const props = { audioUrl: 'https://test.com/audio.webm', messageId: 'msg-1', isSent: false };
 
@@ -119,18 +111,5 @@ describe('PE-55 — o cliente só lê a transcrição; quem grava é o servidor'
     await waitFor(() => expect(invokeMock).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByText(/transcrição anterior/)).toBeInTheDocument());
     expect(fromMock).not.toHaveBeenCalled();
-  });
-
-  it('P1-9: a bolha de áudio não abre canal realtime próprio; a transcrição chega pelas props', async () => {
-    const { rerender } = render(<AudioMessagePlayer {...props} transcriptionStatus="pending" />);
-    expect(supabase.channel).not.toHaveBeenCalled();
-
-    // O UPDATE da linha chegou pelo canal da conversa (useMessages) → novas props.
-    rerender(<AudioMessagePlayer {...props} transcriptionStatus="processing" />);
-    await waitFor(() => expect(screen.getByText('Transcrevendo...')).toBeInTheDocument());
-
-    rerender(<AudioMessagePlayer {...props} transcriptionStatus="completed" existingTranscription="chegou pelo realtime da conversa" />);
-    await waitFor(() => expect(screen.getByText(/chegou pelo realtime da conversa/)).toBeInTheDocument());
-    expect(supabase.channel).not.toHaveBeenCalled();
   });
 });

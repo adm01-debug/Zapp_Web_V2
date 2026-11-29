@@ -191,8 +191,6 @@ interface MockOpts {
   voiceAssets?: Record<string, { caminho: string | null; invalidated_at?: string | null }>;
   /** MX02/F70: a RPC que grava o snapshot falha (erro transitorio do banco) */
   snapshotRpcError?: boolean;
-  /** §8: a transicao 'start' recusada pelo banco (ex.: multiplix_dispatch_confirm_required). */
-  transitionStartError?: string;
   /** cota diaria restante da conexao (F17); null desliga a checagem */
   dailyRemaining?: number | null;
   /** F11a: reivindicacao que nao devolve token (lease de outro worker) */
@@ -201,8 +199,6 @@ interface MockOpts {
   windowClosesAfterStart?: boolean;
   /** MX07: resposta da RPC get_instance_token (null = instância sem token cadastrado) */
   instanceToken?: string | null;
-  /** C121: resposta da RPC is_instance_paused (default: instancia nao pausada) */
-  instancePaused?: boolean;
   /** R2-API-013: a RPC do heartbeat se comporta como o PostgrestBuilder do supabase-js --
    * builder THENABLE LAZY, que so despacha a requisicao quando alguem consome a promessa. */
   lazyHeartbeat?: boolean;
@@ -348,10 +344,6 @@ function mockDeps(opts: MockOpts, ctx: MockCtx): any {
             return Promise.resolve({ data: opts.cronVaultResult ?? null, error: null });
           case "is_admin_or_supervisor":
             return Promise.resolve({ data: opts.isAdminOrSupervisor === true, error: null });
-          // C121: o `default` deste stub responde `true` a RPC desconhecida — sem este
-          // caso explicito toda instancia pareceria pausada e nenhum envio sairia.
-          case "is_instance_paused":
-            return Promise.resolve({ data: opts.instancePaused === true, error: null });
           case "user_has_permission": {
             // F25/MX09: nomes de permissao diferentes decidem entradas
             // diferentes — o stub responde pela permissao PEDIDA, em vez de um
@@ -363,9 +355,6 @@ function mockDeps(opts: MockOpts, ctx: MockCtx): any {
           case "transition_multiplix_dispatch": {
             // Espelha o efeito no estado do mock para o motor enxergar a
             // transicao seguinte (ex.: pause -> 'paused').
-            if (opts.transitionStartError && args.p_action === "start") {
-              return Promise.resolve({ data: null, error: { message: opts.transitionStartError, code: "55000" } });
-            }
             if (ctx.dispatch && args.p_action === "pause") ctx.dispatch = { ...ctx.dispatch, status: "paused" };
             if (ctx.dispatch && args.p_action === "start") {
               ctx.dispatch = { ...ctx.dispatch, status: "sending" };
@@ -628,10 +617,6 @@ function stubProviderComMidia(id = "WAMID-TESTE-1") {
   const urls: string[] = [];
   const posts: { url: string; body: Record<string, unknown> }[] = [];
   const original = globalThis.fetch;
-  const mediaHostsAnterior = Deno.env.get("MEDIA_EGRESS_ALLOWED_HOSTS");
-  const mediaHosts = new Set((mediaHostsAnterior ?? "").split(",").map((host) => host.trim()).filter(Boolean));
-  mediaHosts.add("exemplo.test");
-  Deno.env.set("MEDIA_EGRESS_ALLOWED_HOSTS", [...mediaHosts].join(","));
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   globalThis.fetch = ((input: any, initArg?: { body?: string }) => {
     const url = typeof input === "string" ? input : String(input?.url ?? input);
@@ -667,15 +652,7 @@ function stubProviderComMidia(id = "WAMID-TESTE-1") {
       json: () => Promise.resolve({ key: { id } }),
     });
   }) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
-  return {
-    urls,
-    posts,
-    restore: () => {
-      globalThis.fetch = original;
-      if (mediaHostsAnterior === undefined) Deno.env.delete("MEDIA_EGRESS_ALLOWED_HOSTS");
-      else Deno.env.set("MEDIA_EGRESS_ALLOWED_HOSTS", mediaHostsAnterior);
-    },
-  };
+  return { urls, posts, restore: () => { globalThis.fetch = original; } };
 }
 
 function stubProviderSuccess(id = "WAMID-TESTE-1") {
@@ -723,21 +700,17 @@ function batchSendingOpts(phonePrefix: string, length = 25): MockOpts {
     dispatch: dispatchRow({ status: "sending", total_recipients: length }),
     recipients,
     suppressedPhones: recipients.map((r) => String(r.destino_e164)),
-    connection: { id: "conn-001", status: "connected", instance_id: "PRINCIPAL" },
   };
 }
 
-/** Opcoes base de um disparo PAUSADO com fila visto por um JWT (fluxo de start = Retomar).
- * Rascunho nao inicia mais pelo worker (regra §8, migration 20261114130000): vai pelo confirm. */
+/** Opcoes base de um disparo em 'draft' visto por um JWT (fluxo de start). */
 function startRequestOpts(overrides: Partial<MockOpts> = {}): MockOpts {
   return {
     authUser: { id: "user-000" },
     isAdminOrSupervisor: false,
     manageAll: false,
-    dispatchCreate: true,
     ownProfileId: "profile-me",
-    dispatch: dispatchRow({ status: "paused", pause_reason: "connection_lost", created_by: "profile-me" }),
-    connection: { id: "conn-001", status: "connected", instance_id: "PRINCIPAL" },
+    dispatch: dispatchRow({ status: "draft", created_by: "profile-me" }),
     ...overrides,
   };
 }
@@ -860,7 +833,7 @@ Deno.test("F06: manage_all inicia disparo de outro dono → permitido", async ()
   const { ctx, status } = await runWithJwt(startRequestOpts({
     authUser: { id: "user-005" },
     manageAll: true,
-    dispatch: dispatchRow({ status: "paused", created_by: "profile-outro" }),
+    dispatch: dispatchRow({ status: "draft", created_by: "profile-outro" }),
   }));
   assert(status === 200, `esperado 200 (manage_all), recebido ${status}`);
   const start = rpcs(ctx, "transition_multiplix_dispatch").find((call) => call.args.p_action === "start");
@@ -876,60 +849,12 @@ Deno.test("F06 (bug 01/10/2026): admin COM multiplix.dispatch.manage_all inicia 
     authUser: { id: "user-006" },
     isAdminOrSupervisor: true,
     manageAll: true,
-    dispatch: dispatchRow({ status: "paused", created_by: "profile-outro" }),
+    dispatch: dispatchRow({ status: "draft", created_by: "profile-outro" }),
   }));
   assert(status === 200, `esperado 200 (admin com manage_all), recebido ${status}`);
   assert(
     rpcs(ctx, "transition_multiplix_dispatch").some((call) => call.args.p_action === "start"),
     "esperava a transicao de start do disparo alheio com manage_all",
-  );
-});
-
-// ------------------------------------------------- §8: iniciar exige confirmacao
-// Regra do dono: RETOMAR pausado com fila e um clique; INICIAR rascunho / MATERIALIZAR a fila
-// legada exige o confirm (multiplix-dispatch). O worker recusa antes de qualquer escrita e o
-// banco (migration 20261114130000) recusa de novo na transicao.
-
-Deno.test("§8: start de RASCUNHO pelo worker → 409 multiplix_dispatch_confirm_required, sem transicao nem fila", async () => {
-  const opts = startRequestOpts({ dispatch: dispatchRow({ status: "draft", whatsapp_connection_id: null, created_by: "profile-me" }) });
-  const ctx = newCtx(opts);
-  const res = await handleMultiplixSend(makePost({ bearer: TEST_JWT }), mockDeps(opts, ctx));
-  assert(res.status === 409, `esperado 409, recebido ${res.status}`);
-  const body = await res.json();
-  assert(body.error === "multiplix_dispatch_confirm_required", `codigo inesperado: ${JSON.stringify(body)}`);
-  assert(rpcs(ctx, "transition_multiplix_dispatch").length === 0, "rascunho nao pode transicionar pelo worker");
-  assert(rpcs(ctx, "multiplix_materialize_legacy_queue").length === 0, "rascunho nao pode materializar fila pelo worker");
-});
-
-Deno.test("§8: Retomar de LEGADO pausado sem fila → 409 confirm_required (nao materializa num clique)", async () => {
-  const opts = startRequestOpts({
-    dispatch: dispatchRow({ status: "paused", pause_reason: "legacy_queue_unmaterialized", created_by: "profile-me" }),
-  });
-  const ctx = newCtx(opts);
-  const res = await handleMultiplixSend(makePost({ bearer: TEST_JWT }), mockDeps(opts, ctx));
-  assert(res.status === 409, `esperado 409, recebido ${res.status}`);
-  const body = await res.json();
-  assert(body.error === "multiplix_dispatch_confirm_required", `codigo inesperado: ${JSON.stringify(body)}`);
-  assert(rpcs(ctx, "transition_multiplix_dispatch").length === 0, "legado sem fila nao pode transicionar num clique");
-  assert(rpcs(ctx, "multiplix_materialize_legacy_queue").length === 0, "legado sem fila nao pode materializar num clique");
-});
-
-Deno.test("§8: banco recusa o start (pausado sem fila) → 409 com o codigo do banco e NENHUMA materializacao", async () => {
-  const opts = startRequestOpts({ transitionStartError: "multiplix_dispatch_confirm_required" });
-  const ctx = newCtx(opts);
-  const res = await handleMultiplixSend(makePost({ bearer: TEST_JWT }), mockDeps(opts, ctx));
-  assert(res.status === 409, `esperado 409, recebido ${res.status}`);
-  const body = await res.json();
-  assert(body.error === "multiplix_dispatch_confirm_required", `codigo inesperado: ${JSON.stringify(body)}`);
-  assert(rpcs(ctx, "multiplix_materialize_legacy_queue").length === 0, "recusa do banco nao pode seguir para a materializacao");
-});
-
-Deno.test("§8: Retomar de pausado COM fila segue um clique (transicao start + worker)", async () => {
-  const { ctx, status } = await runWithJwt(startRequestOpts());
-  assert(status === 200, `esperado 200, recebido ${status}`);
-  assert(
-    rpcs(ctx, "transition_multiplix_dispatch").some((call) => call.args.p_action === "start"),
-    "retomar pausado com fila devia transicionar start",
   );
 });
 
@@ -948,7 +873,7 @@ Deno.test("F25/MX09: JWT com multiplix.dispatch.create (sem admin/supervisor, se
     manageAll: false,
     dispatchCreate: true,
     ownProfileId: "profile-me",
-    dispatch: dispatchRow({ status: "paused", created_by: "profile-me" }),
+    dispatch: dispatchRow({ status: "draft", created_by: "profile-me" }),
   }));
   assert(status === 200, `esperado 200 (dono com multiplix.dispatch.create), recebido ${status}`);
   assert(
@@ -1096,30 +1021,6 @@ Deno.test("F17: sem cota diária sobrando o disparo é pausado com motivo 'daily
   assert(pause.args.p_pause_reason === "daily_limit", `motivo esperado 'daily_limit', veio ${pause.args.p_pause_reason}`);
   assert(rpcs(ctx, "claim_multiplix_item").length === 0, "nao deveria reivindicar destinatario sem cota");
   assert(providerPosts === 0, `nenhum POST ao provedor era esperado, houve ${providerPosts}`);
-});
-
-Deno.test("MX01: UUID valido e preservado em p_correlation_id na materializacao da fila legada", async () => {
-  const phones = ["5511900009005"];
-  const opts: MockOpts = {
-    cronVaultResult: TEST_CRON_SECRET,
-    dispatch: dispatchRow({ status: "scheduled", scheduledAt: "2026-01-01T00:00:00Z" }),
-    recipients: phones.map((p) => recipientRow(1, p)),
-  };
-  const ctx = newCtx(opts);
-  const provider = stubProviderFetch();
-  try {
-    await handleMultiplixSend(makePost({ cronSecret: TEST_CRON_SECRET }), mockDeps(opts, ctx));
-    const calls = rpcs(ctx, "multiplix_materialize_legacy_queue");
-    assert(calls.length > 0, "a RPC multiplix_materialize_legacy_queue deve ter sido chamada");
-    const pCorrelationId = calls[0].args.p_correlation_id as string | null;
-    assert(pCorrelationId !== null, "p_correlation_id nao deve ser null para UUID valido");
-    assert(
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(pCorrelationId),
-      `p_correlation_id deve ser UUID 8-4-4-4-12, veio: ${pCorrelationId}`,
-    );
-  } finally {
-    provider.restore();
-  }
 });
 
 Deno.test("F17: com cota sobrando o disparo segue (não pausa por cota)", async () => {
@@ -1338,24 +1239,6 @@ Deno.test("F10: janela que fecha no meio do disparo pausa com motivo 'outside_wi
   assert(pause.args.p_pause_reason === "outside_window", `motivo esperado 'outside_window', veio ${pause.args.p_pause_reason}`);
   assert(rpcs(ctx, "claim_multiplix_item").length === 0, "nao pode reivindicar com a janela fechada");
   assert(providerPosts === 0, "nao pode enviar com a janela fechada");
-});
-
-Deno.test("C121: instancia pausada pausa o disparo com motivo 'instance_paused' e nao envia", async () => {
-  // A pausa da instancia vale para TODO caminho de envio: aqui o disparo para com o
-  // motivo proprio (a janela esta aberta e a conexao de pe, entao 'outside_window' e
-  // 'connection_lost' estariam errados) e nada vai ao provedor.
-  const opts: MockOpts = {
-    cronVaultResult: TEST_CRON_SECRET,
-    dispatch: dispatchRow({ status: "sending" }),
-    recipients: [recipientRow(1, "5511922222222")],
-    suppressedPhones: [],
-    instancePaused: true,
-  };
-  const { ctx, providerPosts } = await runWithProviderBlocked(opts);
-  const pause = rpcs(ctx, "transition_multiplix_dispatch").find((call) => call.args.p_action === "pause");
-  assert(pause, "esperava pausa quando a instancia esta pausada");
-  assert(pause.args.p_pause_reason === "instance_paused", `motivo esperado 'instance_paused', veio ${pause.args.p_pause_reason}`);
-  assert(providerPosts === 0, "nao pode enviar com a instancia pausada");
 });
 
 // ------------------------------------------------------------------- F11a (laco)
@@ -2053,36 +1936,6 @@ Deno.test("F60: erro do item que NAO e permanente nao marca risco (nao pausa por
 // duplicar mensagem) - por isso a guarda abaixo.
 // -----------------------------------------------------------------------------
 
-// C121/IP1: a auto-pausa do 429 vale so com conexao FIXA no disparo. A retomada
-// (migration 20261115020000, linhas 146-148) descarta disparo sem conexao fixa de
-// proposito, porque nao da para saber qual instancia medir; pausar nesse caso
-// deixaria o disparo preso em instance_paused ate alguem mexer a mao. Sem conexao
-// fixa fica o reagendamento com backoff. Achado do Devin na #3144.
-Deno.test("C121/IP1: 429 em disparo SEM conexao fixa reagenda mas NAO pausa a instancia", async () => {
-  const opts: MockOpts = {
-    cronVaultResult: TEST_CRON_SECRET,
-    dispatch: dispatchRow({ status: "sending", total_recipients: 1, whatsapp_connection_id: null }),
-    recipients: [recipientRow(1, "5511955550701")],
-  };
-  const ctx = newCtx(opts);
-  const provider = stubProviderRejecting({ error: { code: "429", message: "too many requests" } }, 429);
-  try {
-    const res = await handleMultiplixSend(makePost({ cronSecret: TEST_CRON_SECRET }), mockDeps(opts, ctx));
-    assert(res.status === 200, `esperado 200, recebido ${res.status}`);
-    await res.json();
-  } finally {
-    provider.restore();
-  }
-  assert(
-    rpcs(ctx, "auto_pause_instance").length === 0,
-    "sem conexao fixa a pausa deixaria o disparo preso: nao pode pausar",
-  );
-  assert(
-    rpcs(ctx, "reschedule_multiplix_item").length === 1,
-    "o item ainda tem de voltar para a fila com backoff",
-  );
-});
-
 Deno.test("MX05: 429 do provedor reagenda o item com backoff limitado (nunca 'failed' terminal)", async () => {
   const opts: MockOpts = {
     cronVaultResult: TEST_CRON_SECRET,
@@ -2137,11 +1990,6 @@ Deno.test("MX05: 429 do provedor reagenda o item com backoff limitado (nunca 'fa
   assert(payload.provider_status === 429, `provider_status inesperado: ${String(payload.provider_status)}`);
   // E o item nao conta como falha na resposta do worker.
   assert(corpo.failed === 0, `o reagendamento nao pode contar como falha: ${JSON.stringify(corpo)}`);
-  // C121/IP1: o 429 tambem pausa a instancia 30 min, senao os demais destinatarios e o
-  // inbox seguem enviando pela instancia que o provedor acabou de limitar.
-  const pausas = rpcs(ctx, "auto_pause_instance");
-  assert(pausas.length === 1, `429 do disparo tem de registrar a pausa automatica (chamadas: ${pausas.length})`);
-  assert(pausas[0].args.p_minutes === 30, `a pausa automatica e de 30 min, veio ${String(pausas[0].args.p_minutes)}`);
 });
 
 Deno.test("MX05/guarda: erro PERMANENTE continua indo para dead letter (nao vira retentativa)", async () => {

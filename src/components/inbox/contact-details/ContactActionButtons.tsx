@@ -10,6 +10,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnabled';
 import { useSyncToCRM } from '@/hooks/integrations/useSyncToCRM';
 import type { Conversation } from '@/types/chat';
 import { RealtimeCollaboration } from '../RealtimeCollaboration';
@@ -17,7 +18,6 @@ import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { dispatchStartCall } from '@/lib/calls/events';
 import { useFeatureFlag } from '@/hooks/system/useFeatureFlag';
 import { useContactUnreadEmails } from '@/hooks/gmail/useContactUnreadEmails';
-import { canArchiveConversation } from '@/hooks/inbox/conversationArchive';
 
 interface ContactActionButtonsProps {
   contact: { id: string; name: string; phone: string; email?: string; avatar?: string | null };
@@ -30,14 +30,7 @@ interface ContactActionButtonsProps {
 
 function CrmSyncMenuItem({ conversation }: { conversation: Conversation }) {
   const { syncConversationAsync, isSyncing, isConfigured } = useSyncToCRM();
-  // Sem CRM configurado o item não some sem explicação: fica desabilitado com o motivo.
-  if (!isConfigured) {
-    return (
-      <DropdownMenuItem disabled className="gap-2 text-xs">
-        <RefreshCw className="w-3.5 h-3.5 text-muted-foreground" />CRM não configurado
-      </DropdownMenuItem>
-    );
-  }
+  if (!isConfigured) return null;
 
   const handleCrmSync = async () => {
     try {
@@ -135,6 +128,7 @@ const Tile = React.forwardRef<HTMLButtonElement, TileProps>(function Tile(
 export function ContactActionButtons({
   contact, conversation, hasExpandedSections, onCollapseAll, onQuickAction, onStartCall,
 }: ContactActionButtonsProps) {
+  const crmIntegrationEnabled = useCRMIntegrationEnabled();
   const videoCallEnabled = useFeatureFlag('video_call', false);
   // U04 — e-mails recebidos e ainda não lidos do contato (hook U02, D02/D03). O
   // número vira selo no ícone de E-mail e entra no nome acessível do botão. Só
@@ -222,16 +216,13 @@ export function ContactActionButtons({
             <DropdownMenuItem onClick={() => onQuickAction?.('edit')} className="gap-2 text-xs">
               <Briefcase className="w-3.5 h-3.5 text-primary" />Editar Contato
             </DropdownMenuItem>
-            {/* Decisão do dono (2026-11-13): conversa aguardando não é arquivada; já arquivada também não. */}
-            {canArchiveConversation(conversation?.contact?.conversation_status) && (
-              <DropdownMenuItem onClick={() => onQuickAction?.('archive')} className="gap-2 text-xs">
-                <Archive className="w-3.5 h-3.5 text-muted-foreground" />Arquivar
-              </DropdownMenuItem>
-            )}
+            <DropdownMenuItem onClick={() => onQuickAction?.('archive')} className="gap-2 text-xs">
+              <Archive className="w-3.5 h-3.5 text-muted-foreground" />Arquivar
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={() => onQuickAction?.('block')} className="gap-2 text-xs text-destructive">
               <Ban className="w-3.5 h-3.5" />Bloquear
             </DropdownMenuItem>
-            {conversation && <CrmSyncMenuItem conversation={conversation} />}
+            {crmIntegrationEnabled && conversation && <CrmSyncMenuItem conversation={conversation} />}
             {hasExpandedSections && onCollapseAll && (
               <DropdownMenuItem onClick={onCollapseAll} className="gap-2 text-xs">
                 <ChevronsDownUp className="w-3.5 h-3.5 text-muted-foreground" />Recolher seções

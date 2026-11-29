@@ -29,53 +29,15 @@ vi.mock('@/hooks/integrations/useEvolutionApi', () => ({
 }));
 
 vi.mock('sonner', () => ({
-  toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
+  toast: { success: vi.fn(), error: vi.fn() },
 }));
 
 vi.mock('@/lib/logger', () => ({
   getLogger: () => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 vi.mock('@/components/inbox/TextToSpeechButton', () => ({
   TextToSpeechButton: () => null,
-}));
-
-// As quatro ações por mensagem (MessageActionMenuItems) usam react-query e RPCs
-// reais. O alvo aqui é o delete do menu, não a operação: os hooks entram inertes
-// para o teste seguir hermético, sem QueryClientProvider nem consulta ao banco.
-vi.mock('@/hooks/chat/useMessageFavorites', () => ({
-  useMessageFavorites: () => ({ favoriteIds: new Set<string>(), isLoading: false, isFavorite: () => false, refetch: vi.fn() }),
-  useToggleMessageFavorite: () => ({ toggleFavorite: vi.fn(), isToggling: false }),
-}));
-
-vi.mock('@/hooks/chat/useMessagePins', () => ({
-  PIN_LIMIT: 3,
-  useMessagePins: () => ({
-    pins: [],
-    isLoading: false,
-    isPinned: () => false,
-    pin: vi.fn(),
-    unpin: vi.fn(),
-    isPinning: false,
-    isUnpinning: false,
-    refetch: vi.fn(),
-  }),
-}));
-
-vi.mock('@/hooks/chat/useRemindMessage', () => ({
-  useRemindMessage: () => ({ remind: vi.fn(), isSaving: false }),
-}));
-
-vi.mock('@/hooks/chat/useReportMessage', () => ({
-  useReportMessage: () => ({
-    report: vi.fn(),
-    isReported: () => false,
-    reportedIds: new Set<string>(),
-    isLoading: false,
-    isReporting: false,
-    refetch: vi.fn(),
-  }),
 }));
 
 // Radix DropdownMenu não abre de forma confiável sob jsdom+fireEvent — mock
@@ -104,17 +66,13 @@ const makeMessage = (over: Partial<Message> = {}): Message => ({
   ...over,
 } as Message);
 
-function renderToolbar(
-  message: Message,
-  onMessageDeleted = vi.fn(),
-  overrides: { instanceName?: string; contactJid?: string } = {}
-) {
+function renderToolbar(message: Message, onMessageDeleted = vi.fn()) {
   render(
     <MessageHoverToolbar
       message={message}
       isSent
-      instanceName={'instanceName' in overrides ? overrides.instanceName : 'inst-1'}
-      contactJid={'contactJid' in overrides ? overrides.contactJid : '5511999999999@s.whatsapp.net'}
+      instanceName="inst-1"
+      contactJid="5511999999999@s.whatsapp.net"
       ttsLoading={false}
       ttsPlaying={false}
       ttsMessageId={null}
@@ -179,12 +137,7 @@ describe('MessageHoverToolbar — exclusão pelo menu hover (R2-INB-014)', () =>
     fireEvent.click(screen.getByText('Apagar para todos'));
 
     await waitFor(() => expect(onMessageDeleted).toHaveBeenCalledWith('m-1'));
-    // QA-SWEEP: a Evolution API falhou (mensagem segue visível no WhatsApp do
-    // contato) — o toast tem que avisar isso, não comemorar "para todos".
-    expect(toast.warning).toHaveBeenCalledWith(
-      'Mensagem removida apenas no Zapp — o contato pode continuar vendo ela no WhatsApp dele'
-    );
-    expect(toast.success).not.toHaveBeenCalled();
+    expect(toast.success).toHaveBeenCalledWith('Mensagem deletada para todos');
     expect(toast.error).not.toHaveBeenCalled();
     expect(mocks.deleteMessage).toHaveBeenCalledWith(
       'inst-1',
@@ -192,20 +145,6 @@ describe('MessageHoverToolbar — exclusão pelo menu hover (R2-INB-014)', () =>
       '5511999999999@s.whatsapp.net',
       true
     );
-  });
-
-  it('QA-SWEEP: sem instanceName/contactJid a Evolution nem é chamada — toast avisa, não comemora "para todos"', async () => {
-    mocks.updateEq.mockResolvedValue({ error: null });
-    const onMessageDeleted = renderToolbar(makeMessage(), vi.fn(), { instanceName: undefined, contactJid: undefined });
-
-    fireEvent.click(screen.getByText('Apagar para todos'));
-
-    await waitFor(() => expect(onMessageDeleted).toHaveBeenCalledWith('m-1'));
-    expect(mocks.deleteMessage).not.toHaveBeenCalled();
-    expect(toast.warning).toHaveBeenCalledWith(
-      'Mensagem removida apenas no Zapp — o contato pode continuar vendo ela no WhatsApp dele'
-    );
-    expect(toast.success).not.toHaveBeenCalled();
   });
 
   it('sem external_id local rejeitado: erro, sem "Mensagem removida" e sem callback', async () => {

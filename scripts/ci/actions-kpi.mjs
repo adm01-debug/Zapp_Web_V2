@@ -121,63 +121,6 @@ export function corpoDoKpi(runs, jobs, { janelaDias = 7, agora = Date.now(), tit
   ].join('\n');
 }
 
-// GA93: percentil de duracoes (p50/p95 por workflow, em minutos).
-export function percentil(valores, p) {
-  const xs = [...(valores ?? [])].filter(Number.isFinite).sort((a, b) => a - b);
-  if (!xs.length) return 0;
-  const pos = Math.min(xs.length - 1, Math.floor((p / 100) * xs.length));
-  return Math.round(xs[pos] * 10) / 10;
-}
-
-// GA93: monta o kpi.json por arquivo de workflow (chave = nome do .yml, que e o
-// que o render-workflow-docs le). `mapaNomeArquivo` traduz `run.name` (nome
-// amigavel do workflow) para o arquivo .yml — construido lendo o `name:` de cada
-// YAML. Campos por arquivo: custo_semana_min, taxa_falha_7d (lidos pelo render),
-// cancelados_precoces (cancelado com < 1 min, nem comecou), minutos_desperdicados
-// (soma dos cancelados), p50_min/p95_min e causas (contagem por conclusion).
-export function montarKpi(runs, jobs, { janelaDias = 7, agora = Date.now(), mapaNomeArquivo = {} } = {}) {
-  const naJanela = runsNaJanela(runs, { janelaDias, agora });
-  const porArquivo = new Map();
-  const paraArquivo = (nome) => mapaNomeArquivo[nome] ?? nome;
-  for (const run of naJanela) {
-    const arq = paraArquivo(run.name || run.workflow_id || '(sem nome)');
-    if (!porArquivo.has(arq)) {
-      porArquivo.set(arq, { runs: [], conclusoes: {}, canceladosPrecoces: 0, minutosDesperdicados: 0 });
-    }
-    const e = porArquivo.get(arq);
-    e.runs.push(run);
-    const c = run.conclusion ?? 'desconhecida';
-    e.conclusoes[c] = (e.conclusoes[c] ?? 0) + 1;
-    const min = duracaoMinutos(run);
-    if (CANCELADOS.has(run.conclusion)) {
-      e.minutosDesperdicados = Math.round((e.minutosDesperdicados + min) * 10) / 10;
-      if (min < 1) e.canceladosPrecoces += 1;
-    }
-  }
-  const saidas = {};
-  for (const [arq, e] of porArquivo) {
-    const duracoes = e.runs.map(duracaoMinutos);
-    const falhas = e.runs.filter((r) => FALHAS.has(r.conclusion)).length;
-    saidas[arq] = {
-      custo_semana_min: Math.round(duracoes.reduce((a, b) => a + b, 0) * 10) / 10,
-      taxa_falha_7d: e.runs.length ? Math.round((falhas / e.runs.length) * 1000) / 10 : 0,
-      cancelados_precoces: e.canceladosPrecoces,
-      minutos_desperdicados: e.minutosDesperdicados,
-      p50_min: percentil(duracoes, 50),
-      p95_min: percentil(duracoes, 95),
-      causas: e.conclusoes,
-    };
-  }
-  return saidas;
-}
-
-export async function gravarKpi(caminho, kpi) {
-  const { writeFileSync, mkdirSync } = await import('node:fs');
-  const { dirname } = await import('node:path');
-  mkdirSync(dirname(caminho), { recursive: true });
-  writeFileSync(caminho, `${JSON.stringify(kpi, null, 2)}\n`);
-}
-
 // ---------------------------------------------------------------- CLI
 const API = process.env.GITHUB_API_URL || 'https://api.github.com';
 const CABECALHOS = (token) => ({
@@ -186,18 +129,14 @@ const CABECALHOS = (token) => ({
   'X-GitHub-Api-Version': '2022-11-28',
 });
 
-async function pedir(caminho, token, { metodo = 'GET', corpo, tentativas = 4, delaysMs = [5000, 10000, 20000] } = {}) {
-  for (let i = 0; i < tentativas; i++) {
-    const r = await fetch(`${API}${caminho}`, {
-      method: metodo,
-      headers: { ...CABECALHOS(token), ...(corpo ? { 'Content-Type': 'application/json' } : {}) },
-      body: corpo ? JSON.stringify(corpo) : undefined,
-    });
-    if (r.ok) return r.json();
-    const transitorio = r.status === 502 || r.status === 503 || r.status === 504;
-    if (!transitorio || i >= tentativas - 1) throw new Error(`${metodo} ${caminho} -> ${r.status}`);
-    await new Promise((res) => setTimeout(res, delaysMs[Math.min(i, delaysMs.length - 1)]));
-  }
+async function pedir(caminho, token, { metodo = 'GET', corpo } = {}) {
+  const r = await fetch(`${API}${caminho}`, {
+    method: metodo,
+    headers: { ...CABECALHOS(token), ...(corpo ? { 'Content-Type': 'application/json' } : {}) },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+  if (!r.ok) throw new Error(`${metodo} ${caminho} -> ${r.status}`);
+  return r.json();
 }
 
 // Pagina os runs ate cobrir a janela inteira. `pedir` e' injetavel para o teste
@@ -260,11 +199,9 @@ export async function publicarIssue({ repo, token, marca, corpo }) {
   const abertas = await pedir(`/repos/${repo}/issues?state=open&labels=kpi-actions&per_page=10`, token);
   const existente = (abertas ?? []).find((i) => !i.pull_request && String(i.title).startsWith('[kpi-actions]'));
   if (existente) {
-    // W92: atualiza o titulo tambem para refletir a semana corrente
-    // (sem isso o titulo fica preso na semana em que a issue foi criada).
     await pedir(`/repos/${repo}/issues/${existente.number}`, token, {
       metodo: 'PATCH',
-      corpo: { title: marca, body: corpo },
+      corpo: { body: corpo },
     });
     return { acao: 'atualizada', numero: existente.number };
   }
@@ -284,28 +221,7 @@ async function principal() {
   }
   const janela = Number(process.env.JANELA_DIAS ?? 7);
   const runs = await coletarRuns({ repo, token, janelaDias: janela });
-  // Limita a 50 runs mais recentes para evitar timeout (1 req HTTP por run).
-  const jobs = await coletarJobs(runsNaJanela(runs, { janelaDias: janela }).slice(0, 50), { repo, token });
-  // GA93: mapa nome-amigavel -> arquivo .yml. O render-workflow-docs indexa o
-  // kpi.json por arquivo, nao pelo `name:` do workflow.
-  const mapaNomeArquivo = {};
-  try {
-    const { readdirSync, readFileSync } = await import('node:fs');
-    const { join, dirname: dir } = await import('node:path');
-    const { fileURLToPath } = await import('node:url');
-    const dirWf = join(dir(fileURLToPath(import.meta.url)), '..', '..', '.github', 'workflows');
-    for (const arq of readdirSync(dirWf).filter((f) => f.endsWith('.yml'))) {
-      const m = /^name:\s*(.+?)\s*$/m.exec(readFileSync(join(dirWf, arq), 'utf8'));
-      if (m) mapaNomeArquivo[m[1]] = arq;
-    }
-  } catch {
-    // fora do repo (teste): as chaves ficam com o nome amigavel.
-  }
-  if (process.env.KPI_JSON_PATH) {
-    const kpi = montarKpi(runs, jobs, { janelaDias: janela, mapaNomeArquivo });
-    await gravarKpi(process.env.KPI_JSON_PATH, kpi);
-    console.log(`kpi.json gravado em ${process.env.KPI_JSON_PATH}`);
-  }
+  const jobs = await coletarJobs(runsNaJanela(runs, { janelaDias: janela }), { repo, token });
   const corpo = corpoDoKpi(runs, jobs, { janelaDias: janela });
   console.log(corpo);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, corpo + '\n');

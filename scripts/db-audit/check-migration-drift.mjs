@@ -17,15 +17,6 @@
  *                   desliga este retry -- use quando o transporte ja repete
  *                   (PSQL_CONNECT_RETRIES em psql-environment.mjs), senao as
  *                   duas camadas se multiplicam.
- *
- * Contrato de exit code (consumido por lote-pendente.mjs, db-live-guard.yml,
- * types-sync.yml e db-guard.yml):
- *   0  sem drift
- *   1  drift real ou entrada local invalida
- *   2  somente apply-pendente (estado esperado entre o merge e o apply)
- *   3  falha de infraestrutura ao ler migrations/evidencias ou ao consultar o
- *      ledger. Nunca se confunde com 2: "apply aguardado" e neutro e o CI trata
- *      como sucesso em push, enquanto 3 precisa ficar visivel como falha.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -44,15 +35,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/;
 const LEDGER_STATEMENTS_HASH_DOMAIN = 'zapp-migration-ledger-statements-v1\0';
 const COMMENT_ONLY_KIND = 'ledger-only/comment-only';
 const NAME_ONLY_KIND = 'ledger-only/name-and-file-pinned';
-const REGISTERED_TOMBSTONE_KIND = 'ledger-archive/registered-tombstone';
-const PINNED_MARKER_KIND = 'ledger-divergence/pinned-sql-marker';
 const PINNED_REPLAY_KIND = 'ledger-divergence/pinned-replay';
-
-// Exit codes nomeados: o contrato esta documentado no cabecalho deste arquivo.
-const EXIT_OK = 0;
-const EXIT_DRIFT = 1;
-const EXIT_APPLY_PENDENTE = 2;
-const EXIT_FALHA_INFRA = 3;
 const PINNED_REPLAY_REASONS = new Set([
   'endpoint-literal-update',
   'ledger-summary',
@@ -198,18 +181,6 @@ function loadEvidence(filePath) {
           'file_sha256', 'filename', 'justification', 'kind', 'ledger_name',
           'version',
         ]
-        : item.kind === REGISTERED_TOMBSTONE_KIND
-            ? [
-              'archive_file_sha256', 'archive_path', 'archive_sql_sha256',
-              'file_sha256', 'filename', 'justification', 'kind', 'ledger_name',
-              'ledger_sql_sha256', 'ledger_statements_sha256', 'version',
-            ]
-            : item.kind === PINNED_MARKER_KIND
-              ? [
-                'file_sha256', 'file_sql_sha256', 'filename', 'justification',
-                'kind', 'ledger_name', 'ledger_sql_marker_sha256',
-                'ledger_statements_sha256', 'reason', 'version',
-              ]
         : item.kind === PINNED_REPLAY_KIND
         ? [
           'file_sha256', 'file_sql_sha256', 'filename', 'justification', 'kind',
@@ -262,41 +233,7 @@ function loadEvidence(filePath) {
       fail('precisa de justificativa factual entre 40 e 1000 caracteres');
     }
 
-    if (item.kind === COMMENT_ONLY_KIND || item.kind === NAME_ONLY_KIND
-        || item.kind === REGISTERED_TOMBSTONE_KIND) {
-      if (match && typeof item.ledger_name === 'string'
-          && normalizeLedgerName(item.version, item.ledger_name) !== match[2]) {
-        fail('possui ledger_name divergente do filename');
-      }
-      if (item.kind === REGISTERED_TOMBSTONE_KIND) {
-        if (item.archive_path !== `_superseded/${item.filename}`) {
-          fail('possui archive_path fora do caminho canonico');
-        }
-        if (typeof item.archive_file_sha256 !== 'string'
-            || !SHA256_RE.test(item.archive_file_sha256)) {
-          fail('possui archive_file_sha256 invalido');
-        }
-        if (typeof item.archive_sql_sha256 !== 'string'
-            || !SHA256_RE.test(item.archive_sql_sha256)) {
-          fail('possui archive_sql_sha256 invalido');
-        }
-        if (typeof item.ledger_sql_sha256 !== 'string'
-            || !SHA256_RE.test(item.ledger_sql_sha256)) {
-          fail('possui ledger_sql_sha256 invalido');
-        }
-        if (item.archive_sql_sha256 !== item.ledger_sql_sha256) {
-          fail('exige SQL canonico identico entre archive e ledger');
-        }
-      }
-    } else if (item.kind === PINNED_MARKER_KIND) {
-      if (typeof item.file_sql_sha256 !== 'string' || !SHA256_RE.test(item.file_sql_sha256)) {
-        fail('possui file_sql_sha256 invalido');
-      }
-      if (typeof item.ledger_sql_marker_sha256 !== 'string'
-          || !SHA256_RE.test(item.ledger_sql_marker_sha256)) {
-        fail('possui ledger_sql_marker_sha256 invalido');
-      }
-      if (item.reason !== 'safer-replay') fail('possui reason nao permitido');
+    if (item.kind === COMMENT_ONLY_KIND || item.kind === NAME_ONLY_KIND) {
       if (match && typeof item.ledger_name === 'string'
           && normalizeLedgerName(item.version, item.ledger_name) !== match[2]) {
         fail('possui ledger_name divergente do filename');
@@ -411,7 +348,7 @@ function loadMigrations(dir, evidence) {
     const rawHash = sha256(buffer);
     const hasCode = hasSqlCode(content);
     const blank = content.replace(/^﻿/, '').trim() === '';
-    const commentOnly = !hasCode && !blank && /--|\/*\*/u.test(content);
+    const commentOnly = !hasCode && !blank && /--|\/\*/u.test(content);
     if (buffer.includes(0)) errors.push(`arquivo contem byte NUL: ${entry.name}`);
     if (!hasCode && !commentOnly) errors.push(`arquivo vazio ou sem SQL: ${entry.name}`);
 
@@ -458,34 +395,6 @@ function loadMigrations(dir, evidence) {
     } else if (exception.kind === NAME_ONLY_KIND) {
       if (!migration.hasCode) {
         errors.push(`excecao name-and-file-pinned exige SQL executavel: ${migration.fileName}`);
-      }
-    } else if (exception.kind === REGISTERED_TOMBSTONE_KIND) {
-      if (!migration.commentOnly) {
-        errors.push(`excecao registered-tombstone exige arquivo ativo somente de comentarios: ${migration.fileName}`);
-      }
-      const archivePath = path.join(dir, exception.archive_path);
-      const archiveDir = path.dirname(archivePath);
-      try {
-        const dirStat = fs.lstatSync(archiveDir);
-        const fileStat = fs.lstatSync(archivePath);
-        if (!dirStat.isDirectory() || dirStat.isSymbolicLink()
-            || !fileStat.isFile() || fileStat.isSymbolicLink()) {
-          errors.push(`archive nao regular ou symlink em ${migration.version}`);
-          continue;
-        }
-        const archiveBuffer = fs.readFileSync(archivePath);
-        const archiveContent = archiveBuffer.toString('utf8');
-        if (!hasSqlCode(archiveContent)) {
-          errors.push(`archive exige SQL executavel em ${migration.version}`);
-        }
-        if (sha256(archiveBuffer) !== exception.archive_file_sha256) {
-          errors.push(`archive_file_sha256 divergente em ${migration.version}`);
-        }
-        if (sha256(canonicalSql(archiveContent)) !== exception.archive_sql_sha256) {
-          errors.push(`archive_sql_sha256 divergente em ${migration.version}`);
-        }
-      } catch (error) {
-        errors.push(`archive ausente ou ilegivel em ${migration.version}: ${error.code || 'erro'}`);
       }
     } else {
       if (!migration.hasCode) {
@@ -627,29 +536,18 @@ function parseLedger(raw) {
     });
   }
 
-  const duplicateVersions = [];
   const seen = new Set();
   for (const record of records) {
-    if (seen.has(record.version)) {
-      errors.push(`versao duplicada no ledger: ${record.version}`);
-      duplicateVersions.push(record.version);
-    }
+    if (seen.has(record.version)) errors.push(`versao duplicada no ledger: ${record.version}`);
     seen.add(record.version);
   }
 
-  return {
-    records: records.sort((a, b) => a.version.localeCompare(b.version)),
-    errors,
-    duplicateVersions,
-  };
+  return { records: records.sort((a, b) => a.version.localeCompare(b.version)), errors };
 }
 
-function compare(migrations, records, exceptionsByVersion, { duplicateVersions = [] } = {}) {
+function compare(migrations, records, exceptionsByVersion) {
   const errors = [];
   const warnings = [];
-  // W21: uma classe por version para --classificar; apply-pendente e a unica
-  // nao fatal (migration mergeada antes do apply do lote).
-  const classifications = [];
   const byFileVersion = new Map(migrations.map((migration) => [migration.version, migration]));
   const byLedgerVersion = new Map(records.map((record) => [record.version, record]));
   const withoutRecord = migrations.filter(({ version }) => !byLedgerVersion.has(version));
@@ -660,22 +558,10 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
   for (const record of records) {
     if (typeof record.name === 'string'
         && (record.name !== record.name.trim() || /[\0-\x1f\x7f]/u.test(record.name))) {
-      errors.push(divergenceLine(record.version, null, record.name, 'name malformado no ledger'));
       errors.push(`name malformado no ledger para ${record.version}`);
-      // W21: o name e conteudo do ledger; sem esta linha o erro nao aparecia em
-      // nenhuma classe e --classificar saia com exit 0.
-      classifications.push({
-        version: record.version,
-        disco: byFileVersion.get(record.version)?.fileName ?? '-',
-        ledger: JSON.stringify(record.name),
-        classe: 'conteudo-divergente',
-      });
     }
   }
 
-  // W21: os erros deste bloco sao apply-pendente (neutro); o intervalo
-  // [applyPendenteStart, applyPendenteEnd) sai de driftErrors.
-  const applyPendenteStart = errors.length;
   if (withoutRecord.length) {
     errors.push('Arquivo no repo sem registro no banco (db push tentaria aplicar):');
     for (const { version, fileName } of withoutRecord) {
@@ -683,7 +569,6 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
       errors.push(`  ${version}  ${fileName}`);
     }
   }
-  const applyPendenteEnd = errors.length;
   if (withoutFile.length) {
     errors.push('Registro no banco sem arquivo no repo (DDL fora do Git):');
     for (const record of withoutFile) {
@@ -701,17 +586,6 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
     }
   }
 
-  for (const { version, fileName } of withoutRecord) {
-    classifications.push({ version, disco: fileName, ledger: '-', classe: 'apply-pendente' });
-  }
-  for (const record of withoutFile) {
-    const ledgerName = record.name ? normalizeLedgerName(record.version, record.name) : '-';
-    classifications.push({ version: record.version, disco: '-', ledger: ledgerName, classe: 'ledger-sem-arquivo' });
-  }
-  for (const version of duplicateVersions) {
-    classifications.push({ version, disco: '-', ledger: '-', classe: 'version-duplicada' });
-  }
-
   for (const migration of migrations) {
     const record = byLedgerVersion.get(migration.version);
     if (!record) continue;
@@ -720,18 +594,6 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
     const ledgerName = record.name
       ? normalizeLedgerName(record.version, record.name)
       : null;
-    // W21: chamada antes de CADA continue dos ramos de excecao e no fim do laco;
-    // sem isso drift real num ramo de excecao sai com exit 0 em --classificar.
-    const classifyIfDiverged = () => {
-      if (errors.length > errorsBeforeMigration) {
-        classifications.push({
-          version: migration.version,
-          disco: migration.fileName,
-          ledger: ledgerName ?? '-',
-          classe: 'conteudo-divergente',
-        });
-      }
-    };
 
     const sourceReferences = new Set();
     const sourceRe = /(?:source|fonte|file|arquivo)[^\n]{0,80}\b(\d{14}_[a-z0-9][a-z0-9_-]*\.sql)\b/giu;
@@ -784,7 +646,6 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
         }
       }
       if (errors.length === errorsBeforeMigration) verifiedEvidence += 1;
-      classifyIfDiverged();
       continue;
     }
 
@@ -809,48 +670,6 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
         }
       }
       if (errors.length === errorsBeforeMigration) pinnedWithoutHistoricalContent += 1;
-      classifyIfDiverged();
-      continue;
-    }
-
-    if (exception?.kind === PINNED_MARKER_KIND) {
-      if (!record.name || record.name !== exception.ledger_name) {
-        errors.push(`ledger_name divergente do manifesto em ${migration.version}`);
-      }
-      if (statementsHash !== exception.ledger_statements_sha256) {
-        errors.push(`ledger_statements_sha256 divergente do manifesto em ${migration.version}`);
-      }
-      if (ledgerSql || fileHashes.length !== 0 || sqlHashMarkers.invalid
-          || sqlHashMarkers.occurrences !== 1 || sqlHashes.length !== 1
-          || sqlHashes[0] !== exception.ledger_sql_marker_sha256) {
-        errors.push(`excecao pinned-sql-marker exige um marker SQL exato e nenhum SQL canonico em ${migration.version}`);
-      }
-      if (migration.sqlHash !== exception.file_sql_sha256) {
-        errors.push(`file_sql_sha256 divergente do manifesto em ${migration.version}`);
-      }
-      if (exception.file_sql_sha256 === exception.ledger_sql_marker_sha256) {
-        errors.push(`excecao pinned-sql-marker obsoleta em ${migration.version}`);
-      }
-      if (errors.length === errorsBeforeMigration) verifiedEvidence += 1;
-      classifyIfDiverged();
-      continue;
-    }
-
-    if (exception?.kind === REGISTERED_TOMBSTONE_KIND) {
-      if (!record.name || record.name !== exception.ledger_name) {
-        errors.push(`ledger_name divergente do manifesto em ${migration.version}`);
-      }
-      if (statementsHash !== exception.ledger_statements_sha256) {
-        errors.push(`ledger_statements_sha256 divergente do manifesto em ${migration.version}`);
-      }
-      if (ledgerSqlHash !== exception.ledger_sql_sha256) {
-        errors.push(`ledger_sql_sha256 divergente do manifesto em ${migration.version}`);
-      }
-      if (!ledgerSql) {
-        errors.push(`excecao registered-tombstone exige ledgerSql canonico nao vazio em ${migration.version}`);
-      }
-      if (errors.length === errorsBeforeMigration) verifiedEvidence += 1;
-      classifyIfDiverged();
       continue;
     }
 
@@ -886,7 +705,6 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
       // historicas de source e markers validos nao precisam apontar para o replay.
       // Markers malformados/conflitantes continuam falhando acima.
       if (errors.length === errorsBeforeMigration) verifiedEvidence += 1;
-      classifyIfDiverged();
       continue;
     }
 
@@ -977,28 +795,9 @@ function compare(migrations, records, exceptionsByVersion, { duplicateVersions =
         warnings.push(`${migration.version} (${migration.fileName})`);
       }
     }
-    classifyIfDiverged();
   }
 
-  const seenClass = new Set();
-  const uniqueClassifications = classifications.filter((item) => {
-    const key = `${item.version}\0${item.classe}`;
-    if (seenClass.has(key)) return false;
-    seenClass.add(key);
-    return true;
-  });
-  // Tudo que nao e apply-pendente e drift: --classificar falha com qualquer um
-  // destes, mesmo que (por um ramo futuro) ele nao tenha ganho classe.
-  const driftErrors = errors.filter((_, index) => index < applyPendenteStart || index >= applyPendenteEnd);
-
-  return {
-    errors,
-    driftErrors,
-    warnings,
-    verifiedEvidence,
-    pinnedWithoutHistoricalContent,
-    classifications: uniqueClassifications,
-  };
+  return { errors, warnings, verifiedEvidence, pinnedWithoutHistoricalContent };
 }
 
 function printErrors(errors) {
@@ -1017,11 +816,6 @@ function printDriftErrors(errors) {
 }
 
 function main() {
-  const argv = process.argv.slice(2);
-  // W21: --classificar separa apply-pendente (exit 2, neutro) de drift real
-  // (exit 1); lote-pendente.mjs e os workflows dependem deste exit code.
-  const classificar = argv.includes('--classificar');
-  const jsonOutput = argv.includes('--json');
   let evidence;
   let local;
   try {
@@ -1029,39 +823,19 @@ function main() {
     local = loadMigrations(DIR, evidence);
   } catch (error) {
     console.error(`FALHA: nao foi possivel ler migrations/evidencias: ${error.message}`);
-    return EXIT_FALHA_INFRA;
+    return 2;
   }
 
-  // E53: buffer status lines so divergence summary is first on stdout on drift path
-  const pendingStatus = [`arquivos validos em ${DIR}: ${local.migrations.length}`];
-  const flushStatus = () => {
-    if (!jsonOutput) for (const line of pendingStatus) console.log(line);
-    pendingStatus.length = 0;
-  };
+  console.log(`arquivos validos em ${DIR}: ${local.migrations.length}`);
   if (evidence.errors.length || local.errors.length) {
-    flushStatus();
     console.error('\nFALHA: migrations locais invalidas:');
     printErrors([...evidence.errors, ...local.errors].map((error) => `  ${error}`));
-    return EXIT_DRIFT;
+    return 1;
   }
 
   if (!url) {
-    flushStatus();
-    if (classificar && jsonOutput) {
-      console.log(JSON.stringify({
-        classificacoes: [],
-        totais: {
-          'apply-pendente': 0,
-          'ledger-sem-arquivo': 0,
-          'conteudo-divergente': 0,
-          'version-duplicada': 0,
-        },
-        erros: [],
-      }, null, 2));
-      return EXIT_OK;
-    }
     console.log('DESTINO_URL ausente - estrutura local validada; comparacao com ledger pulada.');
-    return EXIT_OK;
+    return 0;
   }
 
   let parsed;
@@ -1069,77 +843,24 @@ function main() {
     parsed = parseLedger(queryLedger());
   } catch (error) {
     console.error(`FALHA: ${error.message}`);
-    return EXIT_FALHA_INFRA;
+    return 2;
   }
 
-  pendingStatus.push(`registros em schema_migrations: ${parsed.records.length}`);
-  // W21: em --classificar a duplicata nao aborta, vira classe version-duplicada.
-  const parsedErrorsFiltrados = classificar
-    ? parsed.errors.filter((error) => !error.startsWith('versao duplicada no ledger: '))
-    : parsed.errors;
-  if (parsedErrorsFiltrados.length) {
-    flushStatus();
+  console.log(`registros em schema_migrations: ${parsed.records.length}`);
+  if (parsed.errors.length) {
     console.error('\nFALHA: ledger invalido:');
-    printErrors(parsedErrorsFiltrados.map((error) => `  ${error}`));
-    return EXIT_DRIFT;
+    printErrors(parsed.errors.map((error) => `  ${error}`));
+    return 1;
   }
 
-  const result = compare(local.migrations, parsed.records, local.exceptionsByVersion, {
-    duplicateVersions: parsed.duplicateVersions,
-  });
-
-  if (classificar) {
-    flushStatus();
-    const drift = result.classifications.filter((item) => item.classe !== 'apply-pendente');
-    const rows = result.classifications.sort((a, b) => a.version.localeCompare(b.version));
-    if (jsonOutput) {
-      const pendente = result.classifications.filter((item) => item.classe === 'apply-pendente');
-      console.log(JSON.stringify({
-        classificacoes: rows,
-        totais: {
-          'apply-pendente': pendente.length,
-          'ledger-sem-arquivo': drift.filter((item) => item.classe === 'ledger-sem-arquivo').length,
-          'conteudo-divergente': drift.filter((item) => item.classe === 'conteudo-divergente').length,
-          'version-duplicada': drift.filter((item) => item.classe === 'version-duplicada').length,
-        },
-        erros: result.driftErrors,
-      }, null, 2));
-    } else if (rows.length === 0) {
-      console.log('classificar: sem pendencias ou drift');
-    } else {
-      for (const item of rows) {
-        console.log(`${item.version} | ${safeDivergenceName(item.disco)} | ${safeDivergenceName(item.ledger)} | ${item.classe}`);
-      }
-    }
-    if (drift.length > 0 || result.driftErrors.length > 0) {
-      if (!jsonOutput) {
-        console.error(`\nFALHA (classificar): ${drift.length} item(ns) de drift real detectado(s)`);
-        if (result.driftErrors.length) {
-          console.error(`${result.driftErrors.length} erro(s) de drift:`);
-          printDriftErrors(result.driftErrors);
-        }
-      }
-      return EXIT_DRIFT;
-    }
-    // exit 2 para apply-pendente (neutro) — lote-pendente.mjs usa este codigo
-    return result.classifications.some((item) => item.classe === 'apply-pendente')
-      ? EXIT_APPLY_PENDENTE
-      : EXIT_OK;
-  }
-
+  const result = compare(local.migrations, parsed.records, local.exceptionsByVersion);
   if (result.errors.length) {
-    // E53 (G-03): resumo de 1 linha por divergencia como primeira coisa no stdout,
-    // no formato "version | disco | ledger | motivo", para filtrar com `grep '^[0-9]'`.
-    const summaryLines = result.errors.filter((e) => DIVERGENCE_LINE_RE.test(e));
-    for (const line of summaryLines) console.log(line);
-    flushStatus();
     console.error('\nFALHA: drift de migrations detectado:');
     printDriftErrors(result.errors);
     console.error('\nVer docs/MIGRATIONS.md para o procedimento de reconciliacao.');
-    return EXIT_DRIFT;
+    return 1;
   }
 
-  flushStatus();
   if (result.warnings.length) {
     console.warn(
       `ATENCAO: ${result.warnings.length} migration(s) legada(s) sem hash/SQL verificavel no ledger; `
@@ -1153,7 +874,7 @@ function main() {
     + `${result.verifiedEvidence} conteudo(s)/hash(es) historico(s) verificado(s); `
     + `${result.pinnedWithoutHistoricalContent} arquivo(s) legado(s) fixado(s) sem prova de conteudo historico.`,
   );
-  return EXIT_OK;
+  return 0;
 }
 
 process.exitCode = main();

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ElementType } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,7 +16,6 @@ import {
   type SoundTypeOption,
 } from '@/hooks/system/useNotificationSettings';
 import { previewSound } from '@/utils/notificationSounds';
-import { createStorageObjectId, sanitizeStorageFileName } from '@/lib/storage_object_upload';
 
 /**
  * A aba Sons lê E grava pelo MESMO hook que os alertas usam
@@ -82,7 +81,6 @@ const isSoundType = (valor: string): valor is SoundTypeOption =>
 export function SoundCustomizationPanel() {
   const { settings, updateSettings } = useNotificationSettings();
   const [playingSound, setPlayingSound] = useState<string | null>(null);
-  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Guardado só para mostrar que o arquivo foi ENVIADO — enviado não é aplicado.
   const [uploadedSoundPath, setUploadedSoundPath] = useState<string | null>(null);
 
@@ -91,16 +89,8 @@ export function SoundCustomizationPanel() {
     if (!settings.soundEnabled) return;
     previewSound(soundId, settings.soundVolume);
     setPlayingSound(`${categoria}-${soundId}`);
-    if (previewTimer.current) clearTimeout(previewTimer.current);
-    previewTimer.current = setTimeout(() => {
-      previewTimer.current = null;
-      setPlayingSound(null);
-    }, 500);
+    setTimeout(() => setPlayingSound(null), 500);
   };
-
-  useEffect(() => () => {
-    if (previewTimer.current) clearTimeout(previewTimer.current);
-  }, []);
 
   /** Mapeia a categoria da tela para o campo do hook canônico e grava nele. */
   const aplicarSom = (category: CategoryKey, soundId: SoundTypeOption) => {
@@ -130,7 +120,7 @@ export function SoundCustomizationPanel() {
     if (file.size > 2 * 1024 * 1024) { toast.error('Arquivo muito grande. Máximo: 2MB'); return; }
     try {
       const { supabase } = await import('@/integrations/supabase/client');
-      const { data, error } = await supabase.storage.from('audio-messages').upload(`custom-sounds/${createStorageObjectId()}-${sanitizeStorageFileName(file.name)}`, file);
+      const { data, error } = await supabase.storage.from('audio-messages').upload(`custom-sounds/${Date.now()}-${file.name}`, file);
       if (error) throw error;
       // Guarda o caminho devolvido pelo storage para não se perder. O arquivo é enviado,
       // NÃO vira preferência: os alertas tocam os 5 tipos do player (SOUND_CONFIGS).

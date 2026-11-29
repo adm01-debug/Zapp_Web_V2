@@ -5,17 +5,12 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { axe } from 'vitest-axe';
 import ConversationHeatmap from '../ConversationHeatmap';
 
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: {
-        div: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) =>
-          <div {...props}>{children}</div>,
-      },
-      useReducedMotion: () => false,
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: ({ children, ...props }: { children?: React.ReactNode; [key: string]: unknown }) =>
+      <div {...props}>{children}</div>,
+  },
+}));
 
 const mockData = [
   { day: 0, hour: 9, value: 5, count: 3 },
@@ -72,12 +67,6 @@ describe('ConversationHeatmap', () => {
     const secondButton = buttons[1];
     secondButton.click();
     expect(screen.getByRole('region', { name: /mapa de calor/i })).toBeInTheDocument();
-  });
-
-  it('célula do mapa tem nome acessível com dia, hora e valor e recebe foco', () => {
-    renderWithProviders(<ConversationHeatmap data={mockData} />);
-    const cell = screen.getByLabelText('Domingo, 10:00: 12 msgs');
-    expect(cell).toHaveAttribute('tabindex', '0');
   });
 
   it('nenhum aria-controls aponta para id inexistente', () => {

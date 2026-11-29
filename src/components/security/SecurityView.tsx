@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Shield, Key, Lock, Activity, Users, Bell, Smartphone, LayoutDashboard, Fingerprint, Globe, FileText, Gauge, ShieldAlert, ShieldCheck, Database } from 'lucide-react';
+import { Shield, Key, Lock, Activity, Users, Bell, Smartphone, LayoutDashboard, Fingerprint, Globe, FileText, Gauge, ShieldAlert } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -12,11 +12,8 @@ import { PasskeysPanel } from './PasskeysPanel';
 import { SecurityNotificationsPanel } from './SecurityNotificationsPanel';
 import { BlockedIPsPanel } from './BlockedIPsPanel';
 import { IPWhitelistPanel } from './IPWhitelistPanel';
-import { LoginBlockedLogPanel } from './LoginBlockedLogPanel';
 import { GeoBlockingPanel } from './GeoBlockingPanel';
-import { CityWhitelistPanel } from './CityWhitelistPanel';
 import { PasswordResetRequestsPanel } from './PasswordResetRequestsPanel';
-import { AclAlertsPanel } from './AclAlertsPanel';
 import { RateLimitRealtimeAlerts } from './RateLimitRealtimeAlerts';
 import { RateLimitConfigPanel } from './RateLimitConfigPanel';
 import { AuditLogDashboard } from './AuditLogDashboard';
@@ -135,15 +132,11 @@ export function SecurityView() {
                 <div className="space-y-6">
                   <BlockedIPsPanel />
                   <IPWhitelistPanel />
-                  <LoginBlockedLogPanel />
                 </div>
               </TabsContent>
 
               <TabsContent value="geo">
-                <div className="space-y-6">
-                  <GeoBlockingPanel />
-                  <CityWhitelistPanel />
-                </div>
+                <GeoBlockingPanel />
               </TabsContent>
 
               <TabsContent value="rate-limit">
@@ -161,8 +154,7 @@ export function SecurityView() {
               <TabsContent value="admin">
                 <div className="space-y-6">
                   <PasswordResetRequestsPanel />
-                  <AclAlertsPanel />
-
+                  
                   <div className="grid gap-6 md:grid-cols-2">
                     <Card>
                       <CardHeader>
@@ -181,71 +173,6 @@ export function SecurityView() {
                           onClick={() => navigate('/admin/rate-limit')}
                         >
                           Ver Dashboard
-                        </Button>
-                      </CardContent>
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                          <ShieldCheck className="w-5 h-5 text-primary" />
-                          Auditoria de Contatos
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground">
-                          Veja quem excluiu, restaurou, bloqueou ou desbloqueou cada contato
-                        </p>
-                        <Button 
-                          variant="outline" 
-                          className="mt-4"
-                          onClick={() => navigate('/admin/auditoria-contatos')}
-                        >
-                          Ver Trilha
-                        </Button>
-                      </CardContent>
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                          <ShieldCheck className="w-5 h-5 text-primary" />
-                          Proteção de Contatos
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground">
-                          Mascaramento, bloqueio de cópia/impressão, marca d'água e limite de fichas
-                          por papel
-                        </p>
-                        <Button 
-                          variant="outline" 
-                          className="mt-4"
-                          onClick={() => navigate('/admin/protecao-contatos')}
-                        >
-                          Configurar Proteção
-                        </Button>
-                      </CardContent>
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                          <Database className="w-5 h-5 text-primary" />
-                          Cache de Prévias de Link
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground">
-                          Histórico das limpezas automáticas: removidos, linhas restantes e tamanho
-                          da tabela a cada execução
-                        </p>
-                        <Button 
-                          variant="outline" 
-                          className="mt-4"
-                          onClick={() => navigate('/admin/cache-previas')}
-                        >
-                          Ver Histórico do Cache
                         </Button>
                       </CardContent>
                     </Card>

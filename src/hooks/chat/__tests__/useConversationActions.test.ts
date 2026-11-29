@@ -32,14 +32,6 @@ let eventsInsertResult: Record<string, unknown> = { error: null };
 const eventsInsertCalls: Record<string, unknown>[] = [];
 let transferRpcResult: Record<string, unknown> = { data: 'event-rpc-id', error: null };
 const transferRpcCalls: { name: string; args: Record<string, unknown> }[] = [];
-// Arquivar/desfazer passam pela RPC de estado em lote (a MESMA do /archive),
-// não por UPDATE em contacts: o responsável (assigned_to) fica intacto.
-let archiveRpcResult: Record<string, unknown> = { data: null, error: null };
-const archiveRpcCalls: { name: string; args: Record<string, unknown> }[] = [];
-// Status atual da conversa lido antes de arquivar (o Desfazer devolve esse valor).
-let contactConversationStatus = 'open';
-// Status anterior que a RPC devolve (null = o mesmo da leitura prévia).
-let rpcPreviousStatus: string | null = null;
 
 // favoriteContact/unfavoriteContact disparam _favBus, que aciona um
 // loadFavorites() assíncrono em segundo plano (sincroniza outras instâncias
@@ -52,15 +44,6 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'user-1' } } })) },
     rpc: vi.fn((name: string, args: Record<string, unknown>) => {
-      if (name === 'set_conversations_status') {
-        archiveRpcCalls.push({ name, args });
-        if (archiveRpcResult.error) return Promise.resolve(archiveRpcResult);
-        const ids = args.p_contact_ids as string[];
-        return Promise.resolve({
-          data: ids.map((id) => ({ contact_id: id, previous_status: rpcPreviousStatus ?? contactConversationStatus, outcome: 'changed' })),
-          error: null,
-        });
-      }
       transferRpcCalls.push({ name, args });
       if (name === 'transfer_conversation') return Promise.resolve(transferRpcResult);
       return Promise.resolve({ data: null, error: null });
@@ -132,11 +115,7 @@ vi.mock('@/integrations/supabase/client', () => ({
       }
       if (table === 'contacts') {
         return {
-          select: vi.fn((columns?: string) => resultChain(
-            columns?.includes('conversation_status')
-              ? { data: [{ id: 'contact-1', conversation_status: contactConversationStatus }], error: null }
-              : contactsSelectResult,
-          )),
+          select: vi.fn(() => resultChain(contactsSelectResult)),
           update: vi.fn((payload: unknown) => {
             contactsUpdateCalls.push(payload);
             return resultChain(contactsUpdateResult);
@@ -154,7 +133,6 @@ vi.mock('@/lib/undoToast', () => ({ undoToast: vi.fn() }));
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { toast } from 'sonner';
 import { undoToast } from '@/lib/undoToast';
-import { WAITING_CANNOT_ARCHIVE_MESSAGE } from '@/hooks/inbox/conversationArchive';
 
 let activeUnmount: (() => void) | null = null;
 function renderActionsHook() {
@@ -175,10 +153,6 @@ describe('useConversationActions', () => {
     contactsSelectResult = { data: { assigned_to: 'agent-original' }, error: null };
     contactsUpdateResult = { error: null };
     contactsUpdateCalls.length = 0;
-    archiveRpcResult = { data: null, error: null };
-    rpcPreviousStatus = null;
-    archiveRpcCalls.length = 0;
-    contactConversationStatus = 'open';
     pinnedInsertResult = { error: null };
     pinnedDeleteResult = { error: null };
     pinnedDeleteCalls.length = 0;
@@ -200,18 +174,14 @@ describe('useConversationActions', () => {
   });
 
   describe('archiveContact', () => {
-    it('arquiva pela RPC set_conversations_status (a mesma do /archive e do lote) e NÃO mexe no responsável', async () => {
+    it('desatribui o contato e oferece desfazer que restaura o assigned_to original', async () => {
       const { result } = await withProfileReady();
 
       await act(async () => {
         await result.current.archiveContact('contact-1');
       });
 
-      expect(archiveRpcCalls).toEqual([
-        { name: 'set_conversations_status', args: { p_contact_ids: ['contact-1'], p_next: 'archived' } },
-      ]);
-      // Arquivar é mudar o ESTADO: assigned_to (o responsável) fica intacto.
-      expect(contactsUpdateCalls).toEqual([]);
+      expect(contactsUpdateCalls).toEqual([{ assigned_to: null }]);
       expect(undoToast).toHaveBeenCalledTimes(1);
       const undoArgs = (undoToast as ReturnType<typeof vi.fn>).mock.calls[0][0];
       expect(undoArgs.message).toBe('Conversa arquivada');
@@ -220,43 +190,14 @@ describe('useConversationActions', () => {
         await undoArgs.onUndo();
       });
 
-      expect(archiveRpcCalls).toEqual([
-        { name: 'set_conversations_status', args: { p_contact_ids: ['contact-1'], p_next: 'archived' } },
-        {
-          name: 'set_conversations_status',
-          args: { p_contact_ids: ['contact-1'], p_next: 'open', p_expected_current: 'archived' },
-        },
+      expect(contactsUpdateCalls).toEqual([
+        { assigned_to: null },
+        { assigned_to: 'agent-original' },
       ]);
-      expect(contactsUpdateCalls).toEqual([]);
     });
 
-    it('anuncia o novo estado no evento que atualiza chip/lista sem esperar refetch', async () => {
-      const seen: unknown[] = [];
-      const handler = (e: Event) => seen.push((e as CustomEvent).detail);
-      window.addEventListener('zapp:contact-status-changed', handler);
-      try {
-        const { result } = await withProfileReady();
-
-        await act(async () => {
-          await result.current.archiveContact('contact-1');
-        });
-        expect(seen).toEqual([{ contactId: 'contact-1', status: 'archived' }]);
-
-        const undoArgs = (undoToast as ReturnType<typeof vi.fn>).mock.calls[0][0];
-        await act(async () => {
-          await undoArgs.onUndo();
-        });
-        expect(seen).toEqual([
-          { contactId: 'contact-1', status: 'archived' },
-          { contactId: 'contact-1', status: 'open' },
-        ]);
-      } finally {
-        window.removeEventListener('zapp:contact-status-changed', handler);
-      }
-    });
-
-    it('em erro na RPC, mostra toast de erro e não oferece desfazer', async () => {
-      archiveRpcResult = { data: null, error: { message: 'falhou' } };
+    it('em erro no update, mostra toast de erro e não oferece desfazer', async () => {
+      contactsUpdateResult = { error: { message: 'falhou' } };
       const { result } = await withProfileReady();
 
       await act(async () => {
@@ -264,72 +205,6 @@ describe('useConversationActions', () => {
       });
 
       expect(toast.error).toHaveBeenCalledWith('Erro ao arquivar conversa');
-      expect(undoToast).not.toHaveBeenCalled();
-    });
-
-    it('desfazer o arquivamento de conversa ENCERRADA devolve "resolved" (restore), não reabre como "open"', async () => {
-      contactConversationStatus = 'resolved';
-      const seen: unknown[] = [];
-      const handler = (e: Event) => seen.push((e as CustomEvent).detail);
-      window.addEventListener('zapp:contact-status-changed', handler);
-      try {
-        const { result } = await withProfileReady();
-
-        await act(async () => {
-          await result.current.archiveContact('contact-1');
-        });
-        const undoArgs = (undoToast as ReturnType<typeof vi.fn>).mock.calls[0][0];
-        archiveRpcCalls.length = 0;
-        seen.length = 0;
-        await act(async () => {
-          await undoArgs.onUndo();
-        });
-
-        // Volta a 'resolved' pelo modo restore da RPC (sem gravar outro encerramento).
-        expect(archiveRpcCalls).toEqual([
-          {
-            name: 'set_conversations_status',
-            args: { p_contact_ids: ['contact-1'], p_next: 'resolved', p_expected_current: 'archived', p_restore: true },
-          },
-        ]);
-        expect(seen).toEqual([{ contactId: 'contact-1', status: 'resolved' }]);
-      } finally {
-        window.removeEventListener('zapp:contact-status-changed', handler);
-      }
-    });
-
-    it('desfazer usa o status anterior CONFIRMADO pela RPC: reaberta por mensagem nova entre a leitura e o arquivamento volta a "open"', async () => {
-      contactConversationStatus = 'resolved';
-      rpcPreviousStatus = 'open';
-      const { result } = await withProfileReady();
-
-      await act(async () => {
-        await result.current.archiveContact('contact-1');
-      });
-      const undoArgs = (undoToast as ReturnType<typeof vi.fn>).mock.calls[0][0];
-      archiveRpcCalls.length = 0;
-      await act(async () => {
-        await undoArgs.onUndo();
-      });
-
-      expect(archiveRpcCalls).toEqual([
-        {
-          name: 'set_conversations_status',
-          args: { p_contact_ids: ['contact-1'], p_next: 'open', p_expected_current: 'archived' },
-        },
-      ]);
-    });
-
-    it('conversa aguardando continua não arquivável: avisa e não oferece desfazer', async () => {
-      contactConversationStatus = 'waiting';
-      const { result } = await withProfileReady();
-
-      await act(async () => {
-        await result.current.archiveContact('contact-1');
-      });
-
-      expect(archiveRpcCalls).toEqual([]);
-      expect(toast.error).toHaveBeenCalledWith(WAITING_CANNOT_ARCHIVE_MESSAGE);
       expect(undoToast).not.toHaveBeenCalled();
     });
   });
@@ -362,8 +237,8 @@ describe('useConversationActions', () => {
           args: {
             p_contact_id: 'contact-1',
             p_to_agent_id: 'agent-2',
-            p_to_queue_id: undefined,
-            p_note: undefined,
+            p_to_queue_id: null,
+            p_note: null,
           },
         },
       ]);
@@ -384,9 +259,9 @@ describe('useConversationActions', () => {
           name: 'transfer_conversation',
           args: {
             p_contact_id: 'contact-1',
-            p_to_agent_id: undefined,
+            p_to_agent_id: null,
             p_to_queue_id: 'queue-2',
-            p_note: undefined,
+            p_note: null,
           },
         },
       ]);
@@ -406,7 +281,7 @@ describe('useConversationActions', () => {
         name: 'transfer_conversation',
         args: {
           p_contact_id: 'contact-1',
-          p_to_agent_id: undefined,
+          p_to_agent_id: null,
           p_to_queue_id: 'queue-2',
           p_note: 'cliente pediu retorno',
         },
@@ -415,7 +290,7 @@ describe('useConversationActions', () => {
       expect(eventsInsertCalls).toEqual([]);
     });
 
-    it('nota vazia ou só espaços vira p_note undefined', async () => {
+    it('nota vazia ou só espaços vira p_note null', async () => {
       const { result } = await withProfileReady();
 
       await act(async () => {
@@ -424,8 +299,8 @@ describe('useConversationActions', () => {
 
       expect(transferRpcCalls[0].args).toMatchObject({
         p_to_agent_id: 'agent-2',
-        p_to_queue_id: undefined,
-        p_note: undefined,
+        p_to_queue_id: null,
+        p_note: null,
       });
       expect(eventsInsertCalls).toEqual([]);
     });
@@ -568,63 +443,6 @@ describe('useConversationActions', () => {
         await result.current.unfavoriteContact('contact-1');
       });
       await waitFor(() => expect(result.current.isFavorite('contact-1')).toBe(false));
-    });
-
-    it('pinConversation em erro: avisa e NÃO marca como fixado', async () => {
-      pinnedInsertResult = { error: { message: 'falhou' } };
-      const { result } = await withProfileReady();
-
-      await act(async () => {
-        await result.current.pinConversation('contact-1');
-      });
-
-      expect(toast.error).toHaveBeenCalledWith('Erro ao fixar conversa');
-      expect(result.current.isPinned('contact-1')).toBe(false);
-      expect(toast.success).not.toHaveBeenCalled();
-    });
-
-    it('unpinConversation em erro: avisa e mantém a conversa fixada', async () => {
-      const { result } = await withProfileReady();
-      await act(async () => {
-        await result.current.pinConversation('contact-1');
-      });
-      expect(result.current.isPinned('contact-1')).toBe(true);
-
-      pinnedDeleteResult = { error: { message: 'falhou' } };
-      await act(async () => {
-        await result.current.unpinConversation('contact-1');
-      });
-
-      expect(toast.error).toHaveBeenCalledWith('Erro ao desafixar conversa');
-      expect(result.current.isPinned('contact-1')).toBe(true);
-    });
-
-    it('favoriteContact em erro: avisa e NÃO favorita', async () => {
-      favoriteInsertResult = { error: { message: 'falhou' } };
-      const { result } = await withProfileReady();
-
-      await act(async () => {
-        await result.current.favoriteContact('contact-1');
-      });
-
-      expect(toast.error).toHaveBeenCalledWith('Erro ao favoritar contato');
-      expect(result.current.isFavorite('contact-1')).toBe(false);
-    });
-
-    it('unfavoriteContact em erro: avisa e mantém o favorito', async () => {
-      const { result } = await withProfileReady();
-      await act(async () => {
-        await result.current.favoriteContact('contact-1');
-      });
-      await waitFor(() => expect(result.current.isFavorite('contact-1')).toBe(true));
-
-      favoriteDeleteResult = { error: { message: 'falhou' } };
-      await act(async () => {
-        await result.current.unfavoriteContact('contact-1');
-      });
-
-      expect(toast.error).toHaveBeenCalledWith('Erro ao remover favorito');
-      await waitFor(() => expect(result.current.isFavorite('contact-1')).toBe(true));
     });
   });
 });

@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createFakeIndexedDb } from '@/test/fakeIndexedDb';
-import { createCrossTabDrainLock } from '../crossTabDrainLock';
 import {
   createIndexedDbOfflineQueueDriver,
   createMemoryOfflineQueueDriver,
@@ -157,55 +156,6 @@ describe('createOfflineQueue', () => {
   });
 });
 
-describe('createOfflineQueue — logout e usuário atual', () => {
-  it('clear() durante a drenagem em voo não ressuscita o item apagado', async () => {
-    const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
-    await queue.enqueue(mensagem(1));
-    await queue.enqueue(mensagem(2));
-    let entregues = 0;
-    const resultado = await queue.drain(async () => {
-      entregues += 1;
-      await queue.clear(); // logout no meio da entrega
-    });
-
-    expect(entregues).toBe(1);
-    expect(resultado.sent).toBe(1);
-    expect(await queue.list()).toEqual([]);
-    expect(queue.getSnapshot()).toBe(0);
-  });
-
-  it('clear() durante o put da drenagem desfaz a ressurreição e não entrega', async () => {
-    const base = createMemoryOfflineQueueDriver();
-    const driver: OfflineQueueDriver = {
-      ...base,
-      put: async (message) => {
-        await base.put(message);
-        if (message.attempts > 0) await queue.clear();
-      },
-    };
-    const queue = createOfflineQueue({ driver, lock: null });
-    await queue.enqueue(mensagem(1));
-    const deliver = vi.fn(async () => {});
-    await queue.drain(deliver);
-
-    expect(deliver).not.toHaveBeenCalled();
-    expect(await queue.list()).toEqual([]);
-  });
-
-  it('itens que shouldDeliver rejeita não entram em remaining nem no snapshot', async () => {
-    const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
-    await queue.enqueue({ ...mensagem(1), userId: 'a' });
-    await queue.enqueue({ ...mensagem(2), userId: 'b' });
-    await queue.enqueue({ ...mensagem(3), userId: 'b' });
-
-    const resultado = await queue.drain(async () => {}, { shouldDeliver: (item) => item.userId === 'a' });
-
-    expect(resultado).toEqual({ sent: 1, remaining: 0 });
-    expect(queue.getSnapshot()).toBe(0);
-    expect(await queue.list()).toHaveLength(2);
-  });
-});
-
 describe('driver em IndexedDB', () => {
   it('grava no store próprio e sobrevive a um reload da fila', async () => {
     const fake = createFakeIndexedDb();
@@ -277,76 +227,5 @@ describe('drainOfflineQueueOnReconnect', () => {
 
     expect(await queue.drain(async () => {}, { onError })).toEqual({ sent: 0, remaining: 0 });
     expect(onError).toHaveBeenCalledOnce();
-  });
-});
-
-/**
- * PK-28 · paridade doc 06: a fila é o MESMO IndexedDB para todas as abas da
- * origem e o evento `online` chega em todas elas. Sem coordenação, cada mensagem
- * da fila saía uma vez por aba.
- */
-describe('createOfflineQueue — drenagem entre abas (PK-28)', () => {
-  /** `LockManager` de mentira, só com a semântica de `ifAvailable`. */
-  function fakeLockManager() {
-    const tomadas = new Set<string>();
-    return {
-      request: async (
-        name: string,
-        options: { ifAvailable?: boolean } | undefined,
-        callback: (lock: { name: string } | null) => Promise<unknown>,
-      ) => {
-        if (options?.ifAvailable && tomadas.has(name)) return callback(null);
-        tomadas.add(name);
-        try {
-          return await callback({ name });
-        } finally {
-          tomadas.delete(name);
-        }
-      },
-    } as unknown as LockManager;
-  }
-
-  it('duas abas sobre a MESMA fila: só a dona da trava entrega; a outra vê a fila intocada', async () => {
-    const locks = fakeLockManager();
-    const driver = createMemoryOfflineQueueDriver();
-    const abaA = createOfflineQueue({ driver, lock: createCrossTabDrainLock({ locks, tabId: 'aba-a' }) });
-    const abaB = createOfflineQueue({ driver, lock: createCrossTabDrainLock({ locks, tabId: 'aba-b' }) });
-    await abaA.enqueue(mensagem(1));
-
-    let liberarA: () => void = () => {};
-    const Asegurou = new Promise<void>((resolve) => {
-      liberarA = resolve;
-    });
-    const entreguesA: string[] = [];
-    const entreguesB: string[] = [];
-
-    const drenagemA = abaA.drain(async (item) => {
-      entreguesA.push(item.content);
-      await Asegurou;
-    });
-    // Dá tempo da aba A entrar na trava antes da aba B tentar drenar.
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
-    const resultadoB = await abaB.drain(async (item) => {
-      entreguesB.push(item.content);
-    });
-
-    expect(resultadoB).toMatchObject({ sent: 0, outraAba: true });
-    expect(entreguesB).toEqual([]);
-
-    liberarA();
-    await expect(drenagemA).resolves.toEqual({ sent: 1, remaining: 0 });
-    expect(entreguesA).toEqual(['mensagem 1']);
-  });
-
-  it('sem trava injetada a drenagem segue o caminho de sempre (aba única)', async () => {
-    const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
-    await queue.enqueue(mensagem(1));
-
-    const entregues: string[] = [];
-    await expect(queue.drain(async (item) => {
-      entregues.push(item.content);
-    })).resolves.toEqual({ sent: 1, remaining: 0 });
-    expect(entregues).toEqual(['mensagem 1']);
   });
 });

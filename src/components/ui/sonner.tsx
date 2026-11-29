@@ -11,13 +11,6 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={resolvedTheme}
       className="toaster group"
       position="bottom-right"
-      // No celular (<=600px) o sonner alinha o aviso por `--mobile-offset-*` e o
-      // padrão dele (16px) deixava o aviso em cima da BottomNavigation e do
-      // MobileFAB. A barra ocupa 61px (borda + h-[60px]) e o topo do FAB fica a
-      // 132px do rodapé (bottom-[76px] + h-14); 140px = FAB + 8px de folga, mais
-      // a mesma área segura que a barra usa (`.safe-area-bottom`). No desktop
-      // nada muda: mobileOffset só vale em `max-width: 600px` (§ sonner 2.0.8).
-      mobileOffset={{ bottom: 'calc(140px + env(safe-area-inset-bottom, 0px))' }}
       expand={false}
       richColors
       closeButton
@@ -31,10 +24,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
           actionButton: 'group-[.toast]:bg-primary group-[.toast]:text-primary-foreground group-[.toast]:rounded-lg group-[.toast]:font-medium group-[.toast]:shadow-sm',
           cancelButton: 'group-[.toast]:bg-muted group-[.toast]:text-muted-foreground group-[.toast]:rounded-lg',
           closeButton: 'group-[.toast]:bg-card group-[.toast]:border-border/40 group-[.toast]:text-muted-foreground group-[.toast]:hover:text-foreground',
-          success: 'group-[.toaster]:!bg-success group-[.toaster]:!border-success group-[.toaster]:!text-success-foreground group-[.toaster]:backdrop-blur-xl [&_[data-title]]:!text-success-foreground [&_[data-description]]:!text-success-foreground',
-          error: 'group-[.toaster]:!bg-card group-[.toaster]:!border-destructive/60 group-[.toaster]:!text-[hsl(var(--destructive-text))] group-[.toaster]:backdrop-blur-xl [&_[data-title]]:!text-[hsl(var(--destructive-text))] [&_[data-description]]:!text-[hsl(var(--destructive-text))]',
-          warning: 'group-[.toaster]:!bg-card group-[.toaster]:!border-warning/60 group-[.toaster]:!text-[hsl(var(--warning-text))] group-[.toaster]:backdrop-blur-xl [&_[data-title]]:!text-[hsl(var(--warning-text))] [&_[data-description]]:!text-[hsl(var(--warning-text))]',
-          info: 'group-[.toaster]:!bg-card group-[.toaster]:!border-info/60 group-[.toaster]:!text-foreground group-[.toaster]:backdrop-blur-xl [&_[data-title]]:!text-foreground [&_[data-description]]:!text-foreground',
+          success: 'group-[.toaster]:!bg-success/10 group-[.toaster]:!border-success/30 group-[.toaster]:!text-success group-[.toaster]:backdrop-blur-xl',
+          error: 'group-[.toaster]:!bg-destructive/10 group-[.toaster]:!border-destructive/30 group-[.toaster]:!text-destructive group-[.toaster]:backdrop-blur-xl',
+          warning: 'group-[.toaster]:!bg-warning/10 group-[.toaster]:!border-warning/30 group-[.toaster]:!text-warning group-[.toaster]:backdrop-blur-xl',
+          info: 'group-[.toaster]:!bg-info/10 group-[.toaster]:!border-info/30 group-[.toaster]:!text-info group-[.toaster]:backdrop-blur-xl',
         },
       }}
       {...props}

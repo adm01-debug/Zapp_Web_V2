@@ -12,26 +12,11 @@
  *    Logo o nivel correto e h2 (h1 -> h2 -> h3, sem pular nivel).
  *  - o botao X (QueueAlertsDisplay.tsx) nao tinha nome; passa a ter
  *    "Dispensar alerta <tipo>".
- *
- * X048/recuperacao 17/11: o nome passou a trazer TAMBEM a fila --
- * "Dispensar alerta da fila <fila>: <tipo>". Sem a fila, duas filas em alerta do
- * mesmo tipo davam dois botoes de nome identico e quem usa leitor de tela nao
- * sabia qual estava dispensando. Os dois alertas deste fixture sao da MESMA fila
- * (q1 'Suporte'), em tipos diferentes, entao aqui a prova e que o tipo continua
- * no nome; a distincao entre filas e provada em
- * QueueAlertsDisplay.aria-fila.test.tsx.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { MemoryRouter } from 'react-router-dom';
-
-// Métrica REAL que a RPC `rpc_queue_goal_metrics()` devolve (cartão t_549f87e1). Desde PM-02 os
-// alertas da tela saem destes valores, e não mais da conta `membros ativos / aguardando`.
-const mockMetrics = vi.hoisted(() => [
-  { queue_id: 'q1', queue_name: 'Suporte', coverage: 'completa', contacts_open: 15, waiting_contacts: 15, avg_wait_minutes: null, assignment_rate: 20, received_contacts: 20, assigned_contacts: 4, messages_pending: null },
-  { queue_id: 'q2', queue_name: 'Vendas', coverage: 'completa', contacts_open: 0, waiting_contacts: 0, avg_wait_minutes: null, assignment_rate: 100, received_contacts: 0, assigned_contacts: 0, messages_pending: 0 },
-]);
 
 const mockQueues = [
   { id: 'q1', name: 'Suporte', color: '#3B82F6', is_active: true, max_wait_time_minutes: 30, priority: 1, description: null, created_at: '', updated_at: '' },
@@ -69,7 +54,6 @@ vi.mock('@/integrations/supabase/client', () => ({
       subscribe: vi.fn().mockReturnValue({ unsubscribe: vi.fn() }),
     }),
     removeChannel: vi.fn(),
-    rpc: vi.fn().mockResolvedValue({ data: mockMetrics, error: null }),
     from: vi.fn().mockImplementation((table: string) => {
       if (table === 'queues') {
         return {
@@ -107,7 +91,6 @@ vi.mock('@/hooks/ui/use-toast', () => ({
 vi.mock('@/lib/logger', () => ({
   log: { error: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn() },
   getLogger: () => ({ error: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 vi.mock('@/components/effects/AuroraBorealis', () => ({ AuroraBorealis: () => null }));
@@ -151,7 +134,7 @@ describe('QueuesView — alertas de fila usam a contagem real de espera (R2-QUE-
     expect(screen.getAllByText('15').length).toBeGreaterThanOrEqual(2);
   });
 
-  it('mantem a ordem de cabecalhos (h1->h2->h3) e da nome ao botao de dispensar por fila e tipo', async () => {
+  it('mantem a ordem de cabecalhos (h1->h2->h3) e da nome ao botao de dispensar por tipo', async () => {
     const { container } = renderView();
 
     await waitFor(() => {
@@ -174,11 +157,9 @@ describe('QueuesView — alertas de fila usam a contagem real de espera (R2-QUE-
     expect(levels.indexOf(2)).toBeGreaterThanOrEqual(0);
     expect(levels.indexOf(3)).toBeGreaterThan(levels.indexOf(2));
 
-    // Causa 2 — nome acessivel: o nome traz a fila E o tipo, entao dois alertas
-    // da mesma fila continuam distinguiveis pelo tipo, e duas filas no mesmo
-    // tipo passam a ser distinguiveis pela fila.
-    expect(screen.getByRole('button', { name: 'Dispensar alerta da fila Suporte: contatos aguardando' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Dispensar alerta da fila Suporte: taxa de atribuição' })).toBeInTheDocument();
+    // Causa 2 — nome acessivel: cada tipo de alerta da nome proprio ao botao X.
+    expect(screen.getByRole('button', { name: 'Dispensar alerta contatos aguardando' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dispensar alerta taxa de atribuição' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /^Dispensar alerta / })).toHaveLength(2);
 
     // axe — ordem de cabecalhos sem violacao.

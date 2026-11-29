@@ -25,9 +25,7 @@ const h = vi.hoisted(() => ({
   sendOutboundMessage: vi.fn(),
 }));
 
-vi.mock('@/lib/logger', () => ({ log: { debug: vi.fn(), warn: vi.fn(), error: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),}));
+vi.mock('@/lib/logger', () => ({ log: { debug: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: h.from } }));
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: h.toast }));
 vi.mock('@/services/outbound-message.service', () => ({ sendOutboundMessage: h.sendOutboundMessage }));
@@ -60,7 +58,6 @@ function chainOf(...results: Array<{ data: unknown }>) {
   const chain = {
     select: vi.fn(() => chain),
     eq: vi.fn(() => chain),
-    order: vi.fn(() => chain),
     limit: vi.fn(() => chain),
     maybeSingle,
   };
@@ -71,7 +68,7 @@ function chainOf(...results: Array<{ data: unknown }>) {
 function chainComInstancia() {
   return chainOf(
     { data: { whatsapp_connection_id: 'conn-1' } },
-    { data: { instance_id: 'inst-1', status: 'connected' } },
+    { data: { instance_id: 'inst-1' } },
   );
 }
 

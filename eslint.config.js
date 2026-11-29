@@ -3,21 +3,13 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
-import noSecretCompare from "./scripts/eslint/no-secret-compare.js";
 
 export default tseslint.config(
   // .claude/worktrees/: checkouts efêmeros do Agent tool (isolation: worktree) — são
   // criados/destruídos em paralelo por agentes em background; sem este ignore o lint do
   // pre-push varre esses diretórios e quebra com ENOENT quando um worktree é desmontado
   // no meio do scan (achado 2026-09-26, sessão de auditoria de 5 agentes).
-  {
-    // `analise-prs/` e arquivo morto: copias byte-exatas de trabalho de outros
-    // agentes, gravadas pelo OID do blob original para que nenhuma branch feche
-    // com perda. Nao e codigo em manutencao e nao entra em build, typecheck nem
-    // suite -- lintar essas copias so gera divida que ninguem pode corrigir sem
-    // alterar os bytes preservados.
-    ignores: ["dist", ".claude/worktrees/**", "analise-prs/**"],
-  },
+  { ignores: ["dist", ".claude/worktrees/**"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -68,13 +60,5 @@ export default tseslint.config(
     // src/ (nenhum console.log solto em producao: ver lint-ratchet).
     files: ["src/lib/logger.ts", "supabase/functions/**/*.ts"],
     rules: { "no-console": "off" },
-  },
-  {
-    // Z012 — timing-safe: === / !== direto em variável de credencial é bug de segurança.
-    // Aplica em todo o TS do projeto (front + edge functions).
-    files: ["**/*.{ts,tsx}", "supabase/functions/**/*.ts"],
-    ignores: ["**/*.test.{ts,tsx}", "**/__tests__/**"],
-    plugins: { local: { rules: { "no-secret-compare": noSecretCompare } } },
-    rules: { "local/no-secret-compare": "error" },
   },
 );

@@ -6,8 +6,8 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { GenericEmptyState } from '@/components/ui/GenericEmptyState';
-import { Mail, Search, RefreshCw, Pencil, Inbox, Loader2, Clock, AlertTriangle, ChevronLeft, ChevronRight, KeyRound } from 'lucide-react';
-import { useGmail, type EmailThread, type EmailThreadListQueryWithStatus, type EmailThreadStatusFilter } from '@/hooks/integrations/useGmail';
+import { Mail, Search, RefreshCw, Pencil, Inbox, Loader2, Clock, AlertTriangle } from 'lucide-react';
+import { useGmail, type EmailThread } from '@/hooks/integrations/useGmail';
 import { EMAIL_THREAD_DEFAULT_FILTERS } from '@/lib/emailThreadQuery';
 import { EmailThreadView } from './EmailThreadView';
 import { EmailComposer } from './EmailComposer';
@@ -16,90 +16,68 @@ import { GmailLabelSidebar } from './GmailLabelSidebar';
 
 const FOLDER_URL_PARAM = 'pasta';
 
-/** Espera do termo de busca antes de consultar o servidor (uma busca por rajada). */
-const SEARCH_DEBOUNCE_MS = 300;
-
 /** Pasta selecionada na URL (`?pasta=`); sem parâmetro, Inbox. */
 function readFolderFromUrl(): string {
   return new URLSearchParams(window.location.search).get(FOLDER_URL_PARAM) || 'INBOX';
 }
 
 /**
- * Tradução da pasta para o filtro que vai ao servidor. A lista pagina: filtrar o
- * array em memória mostraria só o que caiu na página, então pasta/estado viram
- * filtro do banco, aplicado ANTES da paginação (igual à tela nova de e-mail).
- * `UNREAD`/`STARRED` são estado da thread; as demais pastas — `IMPORTANT`
- * inclusive — valem pelo `gmail_label_id` em `label_ids`, que é de onde
- * `gmail-helpers.ts` deriva `is_important`/`status` na sincronização.
+ * A thread pertence à pasta? `UNREAD`/`STARRED`/`IMPORTANT` têm flag própria na
+ * linha; as demais (system e marcadores) valem pelo `gmail_label_id` em `label_ids`.
  */
-function folderQuery(folderId: string): { filter: 'all' | 'unread' | 'starred'; labelId: string } {
+function threadMatchesFolder(thread: EmailThread, folderId: string): boolean {
   switch (folderId) {
     case 'UNREAD':
-      return { filter: 'unread', labelId: 'all' };
+      return Boolean(thread.is_unread);
     case 'STARRED':
-      return { filter: 'starred', labelId: 'all' };
+      return Boolean(thread.is_starred);
+    case 'IMPORTANT':
+      return Boolean(thread.is_important);
     default:
-      return { filter: 'all', labelId: folderId };
+      return Boolean(thread.label_ids?.includes(folderId));
   }
 }
 
 export default function GmailInboxView() {
-  // OTH-005: a tela antiga pedia o conjunto completo (`full: true`) e filtrava em
-  // memória; agora ela usa a lista paginada — filtros e janela vão ao servidor.
-  const [page, setPage] = useState(1);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [activeLabel, setActiveLabel] = useState<string>(readFolderFromUrl);
-  const [statusFilter, setStatusFilter] = useState<'all' | EmailThreadStatusFilter>('all');
-
-  const listQuery = useMemo<EmailThreadListQueryWithStatus>(() => ({
-    ...EMAIL_THREAD_DEFAULT_FILTERS,
-    ...folderQuery(activeLabel),
-    search: debouncedSearch,
-    threadStatus: statusFilter === 'all' ? undefined : statusFilter,
-    page,
-  }), [activeLabel, debouncedSearch, statusFilter, page]);
-
+  // OTH-005: esta tela legada ainda filtra o conjunto completo em memoria (abas e busca
+  // local sobre o array); por isso pede o caminho `full` explicitamente.
   const {
-    activeAccount, accountsLoading, accountsError, refetchAccounts,
+    accounts, activeAccount, accountsLoading, accountsError, refetchAccounts,
     threads, threadsLoading, threadsError, refetchThreads,
-    threadsTotalCount, threadsPageCount,
-    labels, syncInbox, unreadCount, subscribeToThreads, needsReconnect, connectGmail,
-  } = useGmail(undefined, null, listQuery);
-  // Ajuste durante o render (react-hooks/set-state-in-effect proíbe setState síncrono
-  // dentro do efeito): se o total encolher — realtime ou filtro —, a página desce para
-  // a última disponível, em vez de ficar presa numa página que deixou de existir.
-  const [lastPageCount, setLastPageCount] = useState(threadsPageCount);
-  if (lastPageCount !== threadsPageCount) {
-    setLastPageCount(threadsPageCount);
-    if (!threadsLoading && page > Math.max(1, threadsPageCount)) setPage(Math.max(1, threadsPageCount));
-  }
+    labels, syncInbox, unreadCount, subscribeToThreads,
+  } = useGmail(undefined, null, { ...EMAIL_THREAD_DEFAULT_FILTERS, page: 1, full: true });
   const [selectedThread, setSelectedThread] = useState<EmailThread | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
   const [showComposer, setShowComposer] = useState(false);
+  const [activeLabel, setActiveLabel] = useState<string>(readFolderFromUrl);
+  const [statusFilter, setStatusFilter] = useState<string>('all');
 
   useEffect(() => { const unsub = subscribeToThreads(); return unsub; }, [subscribeToThreads]);
 
-  // Busca por rajada: só consulta o servidor depois da pausa de digitação.
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(searchQuery.trim()), SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
   // Voltar/avançar do navegador restaura a pasta da URL.
   useEffect(() => {
-    const syncFolderFromUrl = () => { setActiveLabel(readFolderFromUrl()); setPage(1); };
+    const syncFolderFromUrl = () => setActiveLabel(readFolderFromUrl());
     window.addEventListener('popstate', syncFolderFromUrl);
     return () => window.removeEventListener('popstate', syncFolderFromUrl);
   }, []);
 
   const selectFolder = useCallback((folderId: string) => {
     setActiveLabel(folderId);
-    setPage(1);
     const url = new URL(window.location.href);
     if (folderId === 'INBOX') url.searchParams.delete(FOLDER_URL_PARAM);
     else url.searchParams.set(FOLDER_URL_PARAM, folderId);
     window.history.pushState({}, '', url);
   }, []);
+
+  const filteredThreads = useMemo(() => {
+    let result = threads.filter((t) => threadMatchesFolder(t, activeLabel));
+    if (statusFilter !== 'all') result = result.filter(t => t.status === statusFilter);
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(t => t.subject?.toLowerCase().includes(q) || t.snippet?.toLowerCase().includes(q) || t.contact?.name?.toLowerCase().includes(q) || t.contact?.email?.toLowerCase().includes(q));
+    }
+    return result;
+  }, [threads, activeLabel, statusFilter, searchQuery]);
 
   // Contagem por pasta vem dos rótulos do hook (`email_labels.message_count`).
 
@@ -115,7 +93,7 @@ export default function GmailInboxView() {
     if (accountsLoading) {
       return (
         <div className="flex flex-col items-center justify-center h-full py-20" role="status">
-          <Loader2 aria-hidden="true" className="w-8 h-8 motion-safe:animate-spin text-muted-foreground mb-4" />
+          <Loader2 className="w-8 h-8 animate-spin text-muted-foreground mb-4" />
           <p className="text-sm text-muted-foreground">Verificando conta Gmail...</p>
         </div>
       );
@@ -151,16 +129,11 @@ export default function GmailInboxView() {
             {unreadCount > 0 && <Badge variant="default" className="text-3xs px-1.5 py-0">{unreadCount} novo{unreadCount > 1 ? 's' : ''}</Badge>}
           </div>
           <Button variant="default" size="sm" onClick={() => setShowComposer(true)}><Pencil className="w-3.5 h-3.5 mr-1" />Compor</Button>
-          {/* Conta em reauth_required: sincronizar só devolveria 409 de novo — o botão vira "Reconectar". */}
-          {needsReconnect ? (
-            <Button variant="outline" size="sm" onClick={() => connectGmail.mutate()} disabled={connectGmail.isPending} title="Sessão do Gmail expirada"><KeyRound className="w-3.5 h-3.5 mr-1" />Reconectar</Button>
-          ) : (
-            <Button variant="outline" size="sm" onClick={() => syncInbox.mutate({})} disabled={syncInbox.isPending}><RefreshCw className={`w-3.5 h-3.5 mr-1 ${syncInbox.isPending ? 'motion-safe:animate-spin' : ''}`} />Sync</Button>
-          )}
+          <Button variant="outline" size="sm" onClick={() => syncInbox.mutate({})} disabled={syncInbox.isPending}><RefreshCw className={`w-3.5 h-3.5 mr-1 ${syncInbox.isPending ? 'animate-spin' : ''}`} />Sync</Button>
         </div>
         <div className="flex items-center gap-2">
-          <div className="relative flex-1"><Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" /><Input value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }} placeholder="Buscar emails..." className="h-8 pl-8 text-sm" /></div>
-          <Select value={statusFilter} onValueChange={(value) => { setStatusFilter(value as 'all' | EmailThreadStatusFilter); setPage(1); }}><SelectTrigger className="w-[120px] h-8 text-xs" aria-label="Filtro de status"><SelectValue placeholder="Status" /></SelectTrigger><SelectContent><SelectItem value="all">Todos</SelectItem><SelectItem value="open">Aberto</SelectItem><SelectItem value="pending">Pendente</SelectItem><SelectItem value="resolved">Resolvido</SelectItem><SelectItem value="archived">Arquivado</SelectItem></SelectContent></Select>
+          <div className="relative flex-1"><Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" /><Input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Buscar emails..." className="h-8 pl-8 text-sm" /></div>
+          <Select value={statusFilter} onValueChange={setStatusFilter}><SelectTrigger className="w-[120px] h-8 text-xs" aria-label="Filtro de status"><SelectValue placeholder="Status" /></SelectTrigger><SelectContent><SelectItem value="all">Todos</SelectItem><SelectItem value="open">Aberto</SelectItem><SelectItem value="pending">Pendente</SelectItem><SelectItem value="resolved">Resolvido</SelectItem><SelectItem value="archived">Arquivado</SelectItem></SelectContent></Select>
         </div>
       </div>
 
@@ -180,7 +153,7 @@ export default function GmailInboxView() {
             </div>
           )}
           <ScrollArea className="flex-1 min-h-0">
-            {threadsLoading ? <div role="status" aria-busy="true" aria-live="polite" aria-label="Carregando emails" className="flex items-center justify-center py-16"><Loader2 aria-hidden="true" className="w-6 h-6 motion-safe:animate-spin text-muted-foreground" /></div>
+            {threadsLoading ? <div className="flex items-center justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
             : threadsFailedWithoutData ? (
               <GenericEmptyState
                 icon={AlertTriangle}
@@ -190,24 +163,13 @@ export default function GmailInboxView() {
                 onAction={() => { void refetchThreads?.(); }}
                 className="py-16"
               />
-            ) : threads.length === 0 ? (
+            ) : filteredThreads.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
                 <Inbox className="w-12 h-12 mb-3 opacity-20" /><p className="text-sm">{searchQuery ? 'Nenhum email encontrado' : 'Nenhum email nesta pasta'}</p>
-                {!searchQuery && (needsReconnect
-                  ? <Button variant="link" size="sm" className="mt-2" onClick={() => connectGmail.mutate()} disabled={connectGmail.isPending}>Reconectar Gmail</Button>
-                  : <Button variant="link" size="sm" className="mt-2" onClick={() => syncInbox.mutate({})}>Sincronizar emails</Button>)}
+                {!searchQuery && <Button variant="link" size="sm" className="mt-2" onClick={() => syncInbox.mutate({})}>Sincronizar emails</Button>}
               </div>
-            ) : <div>{threads.map((thread) => <ThreadListItem key={thread.id} thread={thread} isSelected={false} onClick={() => setSelectedThread(thread)} />)}</div>}
+            ) : <div>{filteredThreads.map((thread) => <ThreadListItem key={thread.id} thread={thread} isSelected={false} onClick={() => setSelectedThread(thread)} />)}</div>}
           </ScrollArea>
-          {threads.length > 0 && (
-            <nav aria-label="Paginação de emails" className="flex items-center justify-between gap-2 border-t px-3 py-1.5 text-3xs text-muted-foreground">
-              <span>Página {page} de {threadsPageCount} · {threadsTotalCount} email{threadsTotalCount > 1 ? 's' : ''}</span>
-              <div className="flex items-center gap-1">
-                <Button variant="outline" size="sm" className="h-7 w-7 p-0" aria-label="Página anterior" disabled={threadsLoading || page <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}><ChevronLeft className="w-3.5 h-3.5" /></Button>
-                <Button variant="outline" size="sm" className="h-7 w-7 p-0" aria-label="Próxima página" disabled={threadsLoading || page >= threadsPageCount} onClick={() => setPage((current) => Math.min(threadsPageCount, current + 1))}><ChevronRight className="w-3.5 h-3.5" /></Button>
-              </div>
-            </nav>
-          )}
         </div>
       </div>
 

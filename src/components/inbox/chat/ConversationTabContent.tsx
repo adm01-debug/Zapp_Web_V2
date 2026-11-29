@@ -44,15 +44,9 @@ function PanelFallback() {
 }
 
 /** Wrapper comum: scroll próprio + padding + boundary por seção. */
-function Panel({ name, tab, children }: { name: string; tab: ConversationTab; children: ReactNode }) {
+function Panel({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div
-      role="tabpanel"
-      id={`conversation-panel-${tab}`}
-      aria-labelledby={`conversation-tab-${tab}`}
-      tabIndex={0}
-      className="flex-1 min-h-0 overflow-y-auto p-4"
-    >
+    <div className="flex-1 min-h-0 overflow-y-auto p-4">
       <SectionErrorBoundary sectionName={name}>
         <Suspense fallback={<PanelFallback />}>{children}</Suspense>
       </SectionErrorBoundary>
@@ -69,16 +63,26 @@ interface ConversationTabContentProps {
   children: ReactNode;
   /** "Usar resposta" (aba IA) — leva o texto para o input do Chat e troca de aba. */
   onUseSuggestion?: (text: string) => void;
+  /** Perfil do agente logado — a SalesView grava como `created_by` nas compras. */
+  profileId?: string | null;
 }
 
 export function ConversationTabContent({
-  activeTab, onTabChange, conversation, messages, children, onUseSuggestion,
+  activeTab, onTabChange, conversation, messages, children, onUseSuggestion, profileId,
 }: ConversationTabContentProps) {
   const contactId = conversation.contact.id;
 
   // Ponte com o Chat: o painel registra o "rolar até a mensagem" (é ele quem conhece o
-  // virtualizador) e as abas Arquivos e Journey pedem a abertura por aqui.
+  // virtualizador) e a aba Arquivos pede a abertura por aqui.
   const scrollToMessageRef = useRef<((messageId: string) => void) | null>(null);
+  const navigation = useMemo<ChatMessageNavigation>(
+    () => ({
+      registerScrollToMessage: (handler) => {
+        scrollToMessageRef.current = handler;
+      },
+    }),
+    [],
+  );
 
   const [pendingOpenId, setPendingOpenId] = useState<string | null>(null);
 
@@ -100,16 +104,6 @@ export function ConversationTabContent({
     [messages, onTabChange],
   );
 
-  const navigation = useMemo<ChatMessageNavigation>(
-    () => ({
-      registerScrollToMessage: (handler) => {
-        scrollToMessageRef.current = handler;
-      },
-      openMessage: handleOpenInChat,
-    }),
-    [handleOpenInChat],
-  );
-
   useEffect(() => {
     if (activeTab !== 'chat' || !pendingOpenId) return;
     const scrollToMessage = scrollToMessageRef.current;
@@ -126,12 +120,7 @@ export function ConversationTabContent({
         scroll, rascunho de mensagem, gravação de áudio e assinaturas realtime.
         As demais abas montam sob demanda (lazy) e desmontam ao sair.
       */}
-      <div
-        role="tabpanel"
-        id="conversation-panel-chat"
-        aria-labelledby="conversation-tab-chat"
-        className={activeTab === 'chat' ? 'flex-1 flex flex-col min-h-0' : 'hidden'}
-      >
+      <div className={activeTab === 'chat' ? 'flex-1 flex flex-col min-h-0' : 'hidden'}>
         {activeTab === 'chat' && (
           <div className="px-4 pt-3 empty:hidden">
             <TabBanner
@@ -149,7 +138,7 @@ export function ConversationTabContent({
       </div>
 
       {activeTab === 'ia' && (
-        <Panel name="Assistente IA" tab="ia">
+        <Panel name="Assistente IA">
           <AiTab
             conversation={conversation}
             messages={messages}
@@ -159,33 +148,33 @@ export function ConversationTabContent({
       )}
 
       {activeTab === 'crm' && (
-        <Panel name="CRM 360°" tab="crm">
+        <Panel name="CRM 360°">
           <Crm360Tab conversation={conversation} messages={messages} onTabChange={onTabChange} />
         </Panel>
       )}
 
       {activeTab === 'orders' && (
-        <Panel name="SalesView" tab="orders">
+        <Panel name="SalesView">
           {/* `onTabChange` é obrigatório aqui: sem ele o "Ver no CRM" do Resumo comercial fica inerte. */}
-          <SalesViewTab contactId={contactId} onTabChange={onTabChange} />
+          <SalesViewTab contactId={contactId} profileId={profileId ?? null} onTabChange={onTabChange} />
         </Panel>
       )}
 
       {activeTab === 'tasks' && (
-        <Panel name="Tarefas" tab="tasks">
+        <Panel name="Tarefas">
           <TasksTab contactId={contactId} />
         </Panel>
       )}
 
       {activeTab === 'notes' && (
-        <Panel name="Notas" tab="notes">
+        <Panel name="Notas">
           {/* `onTabChange` é obrigatório aqui: sem ele o "Ver na aba Tarefas" fica inerte. */}
           <NotesTab contactId={contactId} onTabChange={onTabChange} />
         </Panel>
       )}
 
       {activeTab === 'files' && (
-        <Panel name="Arquivos" tab="files">
+        <Panel name="Arquivos">
           <FilesTab
             key={contactId}
             contactId={contactId}
@@ -196,7 +185,7 @@ export function ConversationTabContent({
       )}
 
       {activeTab === 'history' && (
-        <Panel name="Journey" tab="history">
+        <Panel name="Journey">
           <JourneyTab contactId={contactId} />
         </Panel>
       )}

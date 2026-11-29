@@ -36,8 +36,8 @@ test.use({ storageState: { cookies: [], origins: [] } });
 // por tempo de build, não pelo comportamento. `test.setTimeout` + o deadline de boot do
 // index.html (watchdog que apaga o `#root` depois de alguns segundos) são os MESMOS ajustes
 // de `onboarding-dispensar.spec.ts`/`talkx-visual.spec.ts`.
-test.setTimeout(240_000);
-const BOOT_DEADLINE_MS = 180_000;
+test.setTimeout(180_000);
+const BOOT_DEADLINE_MS = 120_000;
 
 const CONTACT_ID = '04dff4dc-c6b1-4283-ac22-bd8639804759';
 const NOW = '2026-10-02T12:00:00.000Z';
@@ -50,7 +50,7 @@ const CONTATO_E2E = {
   assigned_to: FAKE_USER_ID, queue_id: null, tags: [], notes: null, created_at: NOW,
   updated_at: NOW, deleted_at: null, is_lid_legacy: false, channel_type: 'whatsapp',
   channel_connection_id: null, whatsapp_connection_id: null, lead_origin: null, lead_score: null,
-  risk_score: null, ai_priority: null, ai_projection_analysis_id: null,
+  risk_score: null, ai_priority: null, ai_sentiment: null, ai_projection_analysis_id: null,
   ai_projection_updated_at: null, avatar_fetch_attempted_at: null, consent_status: null,
   group_category: null, address: null, address_number: null, city: null, state: null,
   neighborhood: null, postal_code: null, latitude: null, longitude: null, surname: null,
@@ -171,38 +171,8 @@ async function montarAmbiente(page: Page, historico: unknown[] = []): Promise<Am
 /** Abre a view de Telefonia (?view=voip) e espera o shell da tela. */
 async function abrirDiscador(page: Page) {
   await page.goto('/?view=voip');
-
-  const telView = page.getByTestId('tel-view');
-  try {
-    await expect(telView).toBeVisible({ timeout: 15_000 });
-  } catch (error) {
-    const bootFailure = page.getByRole('heading', { name: '⚠️ Falha ao inicializar o app' });
-    if (await bootFailure.isVisible().catch(() => false)) {
-      await page.getByRole('button', { name: 'Recarregar' }).click();
-    } else {
-      throw error;
-    }
-  }
-
-  await expect(telView).toBeVisible({ timeout: BOOT_DEADLINE_MS });
+  await expect(page.getByTestId('tel-view')).toBeVisible({ timeout: 90_000 });
   await expect(page.getByRole('heading', { name: 'Telefonia' })).toBeVisible();
-  // GR-012: aguarda teclado totalmente renderizado antes de retornar (Firefox)
-  await expect(teclado(page)).toBeVisible();
-  await expect(page.getByTestId('tel-dial-reason')).toHaveText(
-    'Telefone não configurado nesta conta',
-    { timeout: BOOT_DEADLINE_MS },
-  );
-  // O motivo acima já existe no 1º render (sipStatus 'idle'): não prova que a sondagem SIP
-  // terminou. Ela termina com o aviso 'Senha SIP não configurada' (503 da fixture,
-  // src/lib/calls/sipProvisioning.ts:114) no canto inferior direito, por cima das teclas
-  // 4-9/0; se ele entra durante um clique, o mouseup cai no aviso e o dígito some (Firefox,
-  // telefonia.spec.ts:283). Espera o aviso e espera ele SAIR sozinho (duration 4 s +
-  // saída, sonner.tsx) antes de digitar. Fechar pelo botão disputava com o próprio
-  // auto-fechamento: no WebKit o botão saiu do DOM no meio do clique ("element was
-  // detached") e o teste esperou o alvo sumido até estourar 240 s (run 43582923922).
-  const aviso = page.locator('[data-sonner-toast]').filter({ hasText: 'Senha SIP não configurada' });
-  await expect(aviso).toBeVisible({ timeout: BOOT_DEADLINE_MS });
-  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, { timeout: 15_000 });
   return page.getByTestId('tel-new-call-panel');
 }
 
@@ -248,17 +218,9 @@ test.describe('Y11 · Telefonia', () => {
     await expect(page.getByTestId('tel-dial-button')).toBeDisabled();
 
     // Apagar dígito volta o painel ao estado inicial (nem número, nem aviso).
-    // GR-012: aguarda estado intermediário entre cada clique — Firefox não processa
-    // três cliques consecutivos sem renderizar entre eles.
-    const btnApagar = page.getByRole('button', { name: 'Apagar dígito' });
-    await btnApagar.click();
-    await expect(page.getByTestId('tel-number-display')).toContainText('11');
-    // GR-012: hover antes do segundo clique — Firefox headless ignora clique
-    // consecutivo no mesmo elemento sem movimento de mouse entre eles.
-    await btnApagar.hover();
-    await btnApagar.click();
-    await expect(page.getByTestId('tel-number-display')).not.toContainText('11');
-    await btnApagar.click();
+    await page.getByRole('button', { name: 'Apagar dígito' }).click();
+    await page.getByRole('button', { name: 'Apagar dígito' }).click();
+    await page.getByRole('button', { name: 'Apagar dígito' }).click();
     await expect(page.getByTestId('tel-number-display')).toContainText('Digite o número');
     await expect(page.getByTestId('tel-number-incomplete')).toHaveCount(0);
   });
@@ -280,16 +242,7 @@ test.describe('Y11 · Telefonia', () => {
 
     // Mesmo número do teste anterior, agora com o código do país: o DDI 55 é absorvido e a
     // tela mostra a MESMA forma E.164 — e nunca "55" sobrando no DDD.
-    const digitos = '5511999999204';
-    const progresso = [
-      '5', '55', '551', '5511', '55119', '551199', '5511999', '55119999', '551199999',
-      '+55 (55) 1199-9999', '+55 (55) 11999-9992', '+55 (11) 99999-9920', '+55 (11) 99999-9204',
-    ];
-    const visor = page.getByTestId('tel-number-display').locator('[aria-live="polite"]');
-    for (let i = 0; i < digitos.length; i++) {
-      await teclado(page).getByRole('button', { name: digitos[i], exact: true }).click();
-      await expect(visor, `visor após o dígito ${i + 1}`).toHaveText(progresso[i]);
-    }
+    await digitarNaTela(page, '551199999204');
     await expect(page.getByTestId('tel-number-display')).toContainText('+55 (11) 99999-9204');
     await expect(page.getByTestId('tel-number-incomplete')).toHaveCount(0);
   });

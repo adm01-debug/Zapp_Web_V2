@@ -52,8 +52,6 @@ export interface Message extends Partial<Omit<MessageRow, 'id' | 'content' | 'se
   isEdited?: boolean;
   replyTo?: { messageId: string; content: string; sender: 'agent' | 'contact'; type?: string } | null;
   buttonResponse?: { buttonId: string; buttonTitle: string; title?: string } | null;
-  /** Resposta do cliente a um item de lista (título da seção + título da linha tocada). */
-  listResponse?: { sectionTitle: string; itemTitle: string } | null;
   interactive?: InteractiveMessage | null;
   location?: LocationMessage | null;
   transcriptionStatus?: string | null;
@@ -71,8 +69,6 @@ export interface ConversationContact {
   email?: string | null;
   avatar_url?: string | null;
   avatar?: string | null;
-  /** Marcador de VIP/bloqueio (contacts.tags) — o hook de ações rápidas lê daqui.
-   *  Transitório: os cartões de VIP e bloqueio migram para is_vip/blocked_at. */
   tags?: string[] | null;
   company?: string | null;
   job_title?: string | null;
@@ -108,6 +104,7 @@ export interface Conversation {
   unreadCount: number;
   status: 'open' | 'closed' | 'pending' | 'waiting' | 'resolved';
   priority: 'low' | 'medium' | 'high';
+  tags: string[];
   createdAt: Date;
   updatedAt: Date;
   firstResponseAt?: Date | null;

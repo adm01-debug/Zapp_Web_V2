@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import { Clock } from 'lucide-react';
 import {
   CommandDialog,
@@ -13,7 +13,6 @@ import {
  import { useUserRole } from '@/hooks/system/useUserRole';
  import { NavigationService } from '@/services/navigation.service';
 import type { NavItemConfig } from '@/components/layout/SidebarNavItem';
-import { safeGetJSON, safeSetJSON } from '@/lib/safeStorage';
 
 interface CommandPaletteProps {
   onNavigate: (view: string) => void;
@@ -23,14 +22,15 @@ const RECENT_KEY = 'zapp-recent-modules';
 const MAX_RECENT = 5;
 
 function getRecent(): string[] {
-  const parsed = safeGetJSON<string[]>(RECENT_KEY, []);
-  return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+  } catch { return []; }
 }
 
 function pushRecent(id: string) {
   const list = getRecent().filter(r => r !== id);
   list.unshift(id);
-  safeSetJSON(RECENT_KEY, list.slice(0, MAX_RECENT));
+  localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, MAX_RECENT)));
 }
 
  export function CommandPalette({ onNavigate }: CommandPaletteProps) {
@@ -53,15 +53,32 @@ function pushRecent(id: string) {
   const [open, setOpen] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
 
+  // Recarrega os recentes sempre que o palette abre — no handler de abertura,
+  // nunca num useEffect watch de `open` (setState síncrono em efeito dispara
+  // render em cascata).
+  const openPalette = () => { setRecent(getRecent()); setOpen(true); };
   const handleOpenChange = (next: boolean) => {
     if (next) setRecent(getRecent());
     setOpen(next);
   };
 
   useEffect(() => {
-    const openPalette = () => { setRecent(getRecent()); setOpen(true); };
+    const down = (e: KeyboardEvent) => {
+      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setOpen(o => {
+          const next = !o;
+          if (next) setRecent(getRecent());
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', down);
     document.addEventListener('open-global-search', openPalette);
-    return () => document.removeEventListener('open-global-search', openPalette);
+    return () => {
+      window.removeEventListener('keydown', down);
+      document.removeEventListener('open-global-search', openPalette);
+    };
   }, []);
 
    const recentItems = useMemo(

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
@@ -7,7 +7,6 @@ import { getLogger } from '@/lib/logger';
 import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import type { TeamMessage } from './teamChatTypes';
 import { queryKeys } from './queryKeys';
-import { deriveOwnMessageStatus, useTeamReadState } from './useTeamReadState';
 
 const log = getLogger('useTeamMessages');
 
@@ -44,22 +43,10 @@ function toTeamMessage(row: TeamMessagePageRow): TeamMessage {
   };
 }
 
-/**
- * Evento de edição/exclusão vindo do realtime. Quem guarda mensagens FORA da página
- * corrente (as "antigas" do painel) usa isto para reconciliar o que a invalidação da
- * página não alcança.
- */
-export type TeamMessageEvent =
-  | { type: 'update'; id: string; content: string; is_edited: boolean; updated_at: string }
-  | { type: 'delete'; id: string };
-
-export function useTeamMessages(conversationId: string | null, onEvent?: (event: TeamMessageEvent) => void) {
+export function useTeamMessages(conversationId: string | null) {
   const { profile } = useAuth();
   const queryClient = useQueryClient();
   const markedRef = useRef<string | null>(null);
-  // Ref para o canal realtime não reinscrever a cada render do chamador.
-  const onEventRef = useRef(onEvent);
-  useEffect(() => { onEventRef.current = onEvent; }, [onEvent]);
 
   const query = useQuery({
     queryKey: queryKeys.messages(conversationId),
@@ -81,29 +68,6 @@ export function useTeamMessages(conversationId: string | null, onEvent?: (event:
     enabled: !!conversationId && !!profile,
   });
 
-  const pagina = query.data;
-
-  // Só as mensagens PRÓPRIAS ganham tick. O estado de leitura vem da view para
-  // os ids delas na página aberta — nunca o histórico inteiro da conversa.
-  const ownMessageIds = useMemo(
-    () => (pagina ?? []).filter(m => m.sender_id === profile?.id).map(m => m.id),
-    [pagina, profile?.id],
-  );
-
-  const { readStates } = useTeamReadState(conversationId, ownMessageIds);
-
-  // Mensagem própria: status real (read/delivered/sent). Mensagem alheia: fica
-  // como veio da RPC — tick é só de quem enviou.
-  const messages = useMemo(
-    () =>
-      (pagina ?? []).map(m =>
-        m.sender_id === profile?.id
-          ? { ...m, status: deriveOwnMessageStatus(readStates[m.id]) }
-          : m,
-      ),
-    [pagina, profile?.id, readStates],
-  );
-
   useEffect(() => {
     if (!conversationId) return;
 
@@ -120,25 +84,10 @@ export function useTeamMessages(conversationId: string | null, onEvent?: (event:
     let jaInscrito = false;
     const channel = supabase
       .channel(`team-messages-${conversationId}` + uniqueRealtimeTopic(''))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'team_messages', filter: `conversation_id=eq.${conversationId}` }, (payload) => {
-        revalidar();
-        const aviso = onEventRef.current;
-        if (!aviso) return;
-        if (payload.eventType === 'UPDATE') {
-          const novo = payload.new as { id: string; content?: string | null; is_edited?: boolean | null; updated_at: string };
-          aviso({ type: 'update', id: novo.id, content: novo.content ?? '', is_edited: novo.is_edited ?? false, updated_at: novo.updated_at });
-        } else if (payload.eventType === 'DELETE') {
-          const antigo = payload.old as { id?: string };
-          if (antigo.id) aviso({ type: 'delete', id: antigo.id });
-        }
-      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'team_messages', filter: `conversation_id=eq.${conversationId}` }, revalidar)
       .subscribe((status) => {
         // A queda do canal não avisa: o que ficou em memória envelhece. Só na
         // RE-inscrição (depois da primeira) a página corrente é refeita.
-        // E91: a queda do canal era silenciosa; loga o estado de erro.
-        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          log.warn('team:messages CHANNEL_ERROR', { conversationId, status });
-        }
         if (status !== 'SUBSCRIBED') return;
         if (jaInscrito) revalidar();
         jaInscrito = true;
@@ -149,15 +98,15 @@ export function useTeamMessages(conversationId: string | null, onEvent?: (event:
   useEffect(() => {
     if (!conversationId || !profile) return;
 
-    const todas = pagina;
-    if (!todas?.length) return;
+    const messages = query.data;
+    if (!messages?.length) return;
 
     // Recibo só existe para mensagem alheia: mensagem própria não gera leitura.
     // A RPC aplica a mesma regra no servidor (`sender_id <> current_profile_id`),
     // mas a checagem aqui evita uma chamada por ciclo quando não há o que marcar.
-    if (!todas.some(m => m.sender_id !== profile.id)) return;
+    if (!messages.some(m => m.sender_id !== profile.id)) return;
 
-    const cacheKey = `${conversationId}:${todas[todas.length - 1]?.id}`;
+    const cacheKey = `${conversationId}:${messages[messages.length - 1]?.id}`;
     if (markedRef.current === cacheKey) return;
 
     // TC-010: a marcação só avança DEPOIS que a gravação confirma. Com a falha, a
@@ -191,7 +140,7 @@ export function useTeamMessages(conversationId: string | null, onEvent?: (event:
 
     void persistir();
     return () => { cancelado = true; };
-  }, [conversationId, profile, pagina]);
+  }, [conversationId, profile, query.data]);
 
-  return { messages, isLoading: query.isLoading, isError: query.isError, refetch: query.refetch };
+  return { messages: query.data ?? [], isLoading: query.isLoading };
 }

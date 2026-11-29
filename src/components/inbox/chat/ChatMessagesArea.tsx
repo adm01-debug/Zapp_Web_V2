@@ -44,7 +44,6 @@ interface ChatMessagesAreaProps {
   onCopy: (content: string) => void;
   onScrollToMessage: (messageId: string) => void;
   onInteractiveButtonClick: (button: InteractiveButton) => void;
-  onInteractiveListItemClick?: (sectionTitle: string, rowId: string, rowTitle: string) => void;
   onEditStart?: (message: Message) => void;
   highlightedMessageIds?: Set<string>;
   activeHighlightId?: string | null;
@@ -104,7 +103,7 @@ function isNearBottom(el: HTMLElement): boolean {
 export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessagesAreaProps>(({ 
   messages, isContactTyping, isColleagueTyping = false, typingUserName, ttsLoading, ttsPlaying, ttsMessageId,
   instanceName, conversationId, contactJid, contactAvatar, onSpeak, onStop, onReply, onForward, onCopy,
-  onScrollToMessage, onInteractiveButtonClick, onInteractiveListItemClick, onEditStart, highlightedMessageIds, activeHighlightId, searchQuery,
+  onScrollToMessage, onInteractiveButtonClick, onEditStart, highlightedMessageIds, activeHighlightId, searchQuery,
   hasOlderMessages, loadingOlderMessages, onLoadOlderMessages,
 }, ref) => {
   const queryClient = useQueryClient();
@@ -119,18 +118,10 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
   // empurrou o fim para longe — o usuario que estava no fim apareceria como
   // "lendo o historico" e a lista deixaria de acompanhar a conversa.
   const isNearBottomRef = useRef(true);
-  const virtualizerRef = useRef<{ cancelScroll: () => void } | null>(null);
-  // #1991: distingue rolagem do usuário de rolagem programática para não cancelar
-  // scrollToIndex/scrollToMessage disparados pelo próprio sistema.
-  const isProgrammaticScrollRef = useRef(false);
   const handleScroll = useCallback(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
-    const nearBottom = isNearBottom(el);
-    isNearBottomRef.current = nearBottom;
-    const wasProgrammatic = isProgrammaticScrollRef.current;
-    isProgrammaticScrollRef.current = false;
-    if (!nearBottom && !wasProgrammatic) virtualizerRef.current?.cancelScroll();
+    isNearBottomRef.current = isNearBottom(el);
   }, []);
 
   const handleMessageDeleted = useCallback(async (messageId: string) => {
@@ -157,7 +148,6 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
     overscan: 10,
     getItemKey,
   });
-  virtualizerRef.current = virtualizer;
 
   // --- Historico anterior (R2-INB-004) --------------------------------------
   // O fetch vive no hook; aqui so cuidamos do que e responsabilidade da
@@ -299,14 +289,12 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
       // historico fica onde esta.
       if (!isNearBottomRef.current) return;
       // behavior:'smooth' nao existe na API do @tanstack/react-virtual v3.x
-      isProgrammaticScrollRef.current = true;
       virtualizer.scrollToIndex(messages.length - 1, { align: 'end' });
     },
     scrollToBottomAfterSend: () => {
       if (!scrollContainerRef.current || messages.length === 0) return;
       // Envio proprio: vai ao fim SEM consultar isNearBottomRef — o usuario pode
       // estar lendo o historico e ainda assim tem de ver o que acabou de enviar.
-      isProgrammaticScrollRef.current = true;
       virtualizer.scrollToIndex(messages.length - 1, { align: 'end' });
       acenderSeloEnviada();
     },
@@ -316,7 +304,6 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
     scrollToMessage: (messageId: string) => {
       const index = messages.findIndex(m => m.id === messageId);
       if (index !== -1) {
-        isProgrammaticScrollRef.current = true;
         virtualizer.scrollToIndex(index, { align: 'center' });
       }
     },
@@ -383,7 +370,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
       )}
       {showHistoryStart && (
         <div className={cn(OLDER_ROW_CLASS, 'sticky top-0 z-10')}>
-          <p role="status" data-testid="history-start" className="text-2xs uppercase tracking-wider font-semibold text-muted-foreground/80 bg-muted/50 backdrop-blur-sm px-3 py-1 rounded-full border border-border/30 shadow-sm">
+          <p role="status" data-testid="history-start" className="text-2xs uppercase tracking-wider font-semibold text-muted-foreground/80 bg-muted/50 backdrop-blur-sm px-3 py-1 rounded-full border border-border/30">
             Início do histórico da conversa
           </p>
         </div>
@@ -425,7 +412,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
             >
               <motion.div
                 data-testid={entradaDeGrupo ? 'group-entry-fade' : undefined}
-                initial={entradaDeGrupo ? (reduzirMovimento ? false : { opacity: 0 }) : false}
+                initial={entradaDeGrupo ? { opacity: 0 } : false}
                 animate={{ opacity: 1 }}
                 transition={zappTransition.fast}
               >
@@ -457,7 +444,6 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 onCopy={onCopy}
                 onScrollToMessage={onScrollToMessage}
                 onInteractiveButtonClick={onInteractiveButtonClick}
-                onInteractiveListItemClick={onInteractiveListItemClick}
                 onEditStart={onEditStart}
                 onMessageDeleted={handleMessageDeleted}
                 registerRef={(el) => { messageRefs.current[message.id] = el; }}

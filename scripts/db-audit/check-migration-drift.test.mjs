@@ -62,40 +62,6 @@ function nameOnlyEvidence(content = SQL, overrides = {}) {
   };
 }
 
-function pinnedMarkerEvidence(content = SQL, statements = [`-- sql-sha256: ${fixtureSqlHash('legacy_demo')}`], overrides = {}) {
-  return {
-    version: VERSION,
-    filename: FILE,
-    file_sha256: sha256(content),
-    ledger_name: 'create_demo',
-    file_sql_sha256: fixtureSqlHash('demo'),
-    ledger_statements_sha256: statementsHash(statements),
-    ledger_sql_marker_sha256: fixtureSqlHash('legacy_demo'),
-    kind: 'ledger-divergence/pinned-sql-marker',
-    reason: 'safer-replay',
-    justification: 'O marker fixa o SQL anterior enquanto o arquivo local preserva um replay mais seguro e independente.',
-    ...overrides,
-  };
-}
-
-function registeredTombstoneEvidence(tombstone, archive, overrides = {}) {
-  const archiveSqlHash = fixtureSqlHash('demo');
-  return {
-    version: VERSION,
-    filename: FILE,
-    file_sha256: sha256(tombstone),
-    archive_path: `_superseded/${FILE}`,
-    archive_file_sha256: sha256(archive),
-    archive_sql_sha256: archiveSqlHash,
-    ledger_name: 'create_demo',
-    ledger_statements_sha256: statementsHash([SQL.trim()]),
-    ledger_sql_sha256: archiveSqlHash,
-    kind: 'ledger-archive/registered-tombstone',
-    justification: 'O SQL registrado permanece arquivado e pinado, enquanto o arquivo ativo não executável impede execução destrutiva.',
-    ...overrides,
-  };
-}
-
 function pinnedEvidence({
   content = SQL,
   statements = [OTHER_SQL.trim()],
@@ -166,12 +132,6 @@ function runGuard({
   psqlFailCount = 0,
   psqlFailMessage = 'connection refused (fake)',
   retryDelaysMs = null,
-  symlinks = {},
-  // scriptArgs: argumentos extras passados ao script (ex.: ['--classificar', '--json'])
-  scriptArgs = [],
-  // removerMigrationsDir simula falha de leitura do diretorio de migrations
-  // (permissao/quarentena) para exercitar o exit 3 de infraestrutura.
-  removerMigrationsDir = false,
 } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'migration-drift-test-'));
   const migrationsDir = path.join(tmp, 'migrations');
@@ -181,14 +141,7 @@ function runGuard({
   fs.mkdirSync(migrationsDir);
 
   for (const [name, content] of Object.entries(files)) {
-    const target = path.join(migrationsDir, name);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, content);
-  }
-  for (const [name, target] of Object.entries(symlinks)) {
-    const link = path.join(migrationsDir, name);
-    fs.mkdirSync(path.dirname(link), { recursive: true });
-    fs.symlinkSync(target, link);
+    fs.writeFileSync(path.join(migrationsDir, name), content);
   }
   fs.writeFileSync(
     fakePsql,
@@ -209,7 +162,6 @@ function runGuard({
     { mode: 0o700 },
   );
   fs.writeFileSync(evidencePath, JSON.stringify({ schema_version: schemaVersion, exceptions: evidence }));
-  if (removerMigrationsDir) fs.rmSync(migrationsDir, { recursive: true, force: true });
 
   const env = {
     ...process.env,
@@ -228,7 +180,7 @@ function runGuard({
   else delete env.DESTINO_URL;
 
   try {
-    return spawnSync(process.execPath, [SCRIPT, ...scriptArgs], {
+    return spawnSync(process.execPath, [SCRIPT], {
       cwd: ROOT,
       encoding: 'utf8',
       env,
@@ -308,109 +260,6 @@ test('name-and-file-pinned exige SQL local e rejeita campos desconhecidos', () =
   });
   assert.equal(unknownField.status, 1);
   assert.match(unknownField.stderr, /campos ausentes ou desconhecidos/);
-});
-
-test('pinned-sql-marker fixa arquivo, array e marker divergente sem promover comentario a SQL aplicado', () => {
-  const statements = [`-- sql-sha256: ${fixtureSqlHash('legacy_demo')}`];
-  const accepted = runGuard({
-    ledger: [ledgerRecord({ statements })],
-    evidence: [pinnedMarkerEvidence(SQL, statements)],
-  });
-  assert.equal(accepted.status, 0, accepted.stderr);
-
-  for (const changedStatements of [[], ['metadado alterado'], [SQL.trim()]]) {
-    const changed = runGuard({
-      ledger: [ledgerRecord({ statements: changedStatements })],
-      evidence: [pinnedMarkerEvidence(SQL, statements)],
-    });
-    assert.equal(changed.status, 1);
-    assert.match(changed.stderr, /ledger_statements_sha256 divergente|pinned-sql-marker exige um marker SQL exato/);
-  }
-
-  const obsolete = runGuard({
-    ledger: [ledgerRecord({ statements: [`-- sql-sha256: ${fixtureSqlHash('demo')}`] })],
-    evidence: [pinnedMarkerEvidence(SQL, [`-- sql-sha256: ${fixtureSqlHash('demo')}`], {
-      ledger_sql_marker_sha256: fixtureSqlHash('demo'),
-    })],
-  });
-  assert.equal(obsolete.status, 1);
-  assert.match(obsolete.stderr, /pinned-sql-marker obsoleta/);
-});
-
-test('registered-tombstone aceita arquivo ativo inerte e archive identico ao ledger', () => {
-  const tombstone = '-- tombstone aplicado; SQL preservado no archive\n';
-  const result = runGuard({
-    files: { [FILE]: tombstone, [`_superseded/${FILE}`]: SQL },
-    ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-    evidence: [registeredTombstoneEvidence(tombstone, SQL)],
-  });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /1 conteudo\(s\)\/hash\(es\) historico\(s\) verificado\(s\)/);
-});
-
-test('registered-tombstone falha fechado para ativo executavel, archive ausente ou adulterado', () => {
-  const tombstone = '-- tombstone aplicado; SQL preservado no archive\n';
-  const evidence = registeredTombstoneEvidence(tombstone, SQL);
-  const executable = runGuard({
-    files: { [FILE]: SQL, [`_superseded/${FILE}`]: SQL },
-    ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-    evidence: [evidence],
-  });
-  assert.equal(executable.status, 1);
-  assert.match(executable.stderr, /registered-tombstone exige arquivo ativo somente de comentarios|file_sha256 divergente/);
-
-  const missing = runGuard({
-    files: { [FILE]: tombstone },
-    ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-    evidence: [evidence],
-  });
-  assert.equal(missing.status, 1);
-  assert.match(missing.stderr, /archive ausente ou ilegivel/);
-
-  const changedArchive = runGuard({
-    files: { [FILE]: tombstone, [`_superseded/${FILE}`]: OTHER_SQL },
-    ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-    evidence: [evidence],
-  });
-  assert.equal(changedArchive.status, 1);
-  assert.match(changedArchive.stderr, /archive_(file|sql)_sha256 divergente/);
-
-  const symlink = runGuard({
-    files: { [FILE]: tombstone, 'archive-real.sql': SQL },
-    symlinks: { [`_superseded/${FILE}`]: '../archive-real.sql' },
-    ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-    evidence: [evidence],
-  });
-  assert.equal(symlink.status, 1);
-  assert.match(symlink.stderr, /archive nao regular ou symlink/);
-});
-
-test('registered-tombstone rejeita caminho não canônico, ledger vazio e hashes divergentes', () => {
-  const tombstone = '-- tombstone aplicado; SQL preservado no archive\n';
-  const files = { [FILE]: tombstone, [`_superseded/${FILE}`]: SQL };
-  const badPath = runGuard({
-    destino: false,
-    files,
-    evidence: [registeredTombstoneEvidence(tombstone, SQL, { archive_path: `../${FILE}` })],
-  });
-  assert.equal(badPath.status, 1);
-  assert.match(badPath.stderr, /archive_path fora do caminho canonico/);
-
-  const emptyLedger = runGuard({
-    files,
-    ledger: [ledgerRecord({ statements: [] })],
-    evidence: [registeredTombstoneEvidence(tombstone, SQL)],
-  });
-  assert.equal(emptyLedger.status, 1);
-  assert.match(emptyLedger.stderr, /ledger_(statements|sql)_sha256 divergente|ledgerSql canonico nao vazio/);
-
-  const changedName = runGuard({
-    files,
-    ledger: [ledgerRecord({ name: 'outro_nome', statements: [SQL.trim()] })],
-    evidence: [registeredTombstoneEvidence(tombstone, SQL)],
-  });
-  assert.equal(changedName.status, 1);
-  assert.match(changedName.stderr, /ledger_name divergente do manifesto/);
 });
 
 test('valida estrutura local mesmo sem DESTINO_URL', () => {
@@ -817,7 +666,6 @@ test('aceita pinned-replay somente quando todas as dimensoes estao fixadas', () 
   assert.match(result.stdout, /1 conteudo\(s\)\/hash\(es\) historico\(s\) verificado\(s\)/);
 });
 
-
 test('pinned-replay falha para adulteracao independente de arquivo e SQL local', () => {
   const statements = [OTHER_SQL.trim()];
   const changedBytes = runGuard({
@@ -1188,7 +1036,7 @@ test('queryLedger desiste apos esgotar tentativas de falha transitoria', () => {
     psqlFailMessage: 'timeout expired',
     retryDelaysMs: '10,10',
   });
-  assert.equal(result.status, 3);
+  assert.equal(result.status, 2);
   assert.match(result.stderr, /AVISO: falha transitoria de conexao.*tentativa 1\/3/);
   assert.match(result.stderr, /AVISO: falha transitoria de conexao.*tentativa 2\/3/);
   assert.match(result.stderr, /FALHA: falha ao consultar schema_migrations via psql: timeout expired/);
@@ -1200,7 +1048,7 @@ test('queryLedger nao tenta novamente para erro nao-transitorio', () => {
     psqlFailMessage: 'ERROR:  syntax error at or near "SELEC"',
     retryDelaysMs: '10,10',
   });
-  assert.equal(result.status, 3);
+  assert.equal(result.status, 2);
   assert.doesNotMatch(result.stderr, /AVISO: falha transitoria/);
   assert.match(result.stderr, /FALHA: falha ao consultar schema_migrations via psql: ERROR:  syntax error/);
 });
@@ -1214,105 +1062,9 @@ test('LEDGER_RETRY_DELAYS_MS vazio desliga o retry do ledger', () => {
     psqlFailMessage: 'connection to server ... port 5432 failed: timeout expired',
     retryDelaysMs: '',
   });
-  assert.equal(result.status, 3);
+  assert.equal(result.status, 2);
   assert.doesNotMatch(result.stderr, /AVISO: falha transitoria/);
   assert.match(result.stderr, /FALHA: falha ao consultar schema_migrations via psql: connection to server/);
-});
-
-// W21: --classificar / --json ------------------------------------------------
-
-const VERSION2 = '20260829060000';
-const FILE2 = `${VERSION2}_create_second.sql`;
-const SQL2 = 'CREATE TABLE public.second (id integer);\n';
-
-test('W21 (classificar): arquivo local sem ledger -> apply-pendente, exit 2', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 2, result.stderr);
-  assert.match(result.stdout, /apply-pendente/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): ledger sem arquivo -> ledger-sem-arquivo, exit 1', () => {
-  const result = runGuard({
-    files: { [FILE2]: SQL2 },
-    ledger: [
-      ledgerRecord(),
-      ledgerRecord({ version: VERSION2, name: 'create_second', statements: [SQL2.trim()] }),
-    ],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 1, result.stdout);
-  assert.match(result.stdout, /ledger-sem-arquivo/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): conteudo divergente -> conteudo-divergente, exit 1', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [ledgerRecord({ statements: ['CREATE TABLE public.different_table (id integer)'] })],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 1, result.stdout);
-  assert.match(result.stdout, /conteudo-divergente/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): version duplicada no ledger -> version-duplicada, exit 1', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [ledgerRecord(), ledgerRecord({ name: 'create_demo_dup' })],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 1, result.stdout + result.stderr);
-  assert.match(result.stdout, /version-duplicada/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): sem pendencias nem drift -> exit 0, mensagem indicativa', () => {
-  const result = runGuard({ scriptArgs: ['--classificar'] });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /classificar: sem pendencias ou drift/);
-  assert.doesNotMatch(result.stdout, /ledger-sem-arquivo/);
-  assert.doesNotMatch(result.stdout, /conteudo-divergente/);
-  assert.doesNotMatch(result.stdout, /version-duplicada/);
-});
-
-test('W21 (classificar --json): saida e JSON valido com campo classificacoes', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [],
-    scriptArgs: ['--classificar', '--json'],
-  });
-  assert.equal(result.status, 2, result.stderr);
-  let parsed;
-  assert.doesNotThrow(() => { parsed = JSON.parse(result.stdout); }, 'stdout deve ser JSON valido');
-  assert.ok(Array.isArray(parsed.classificacoes), 'classificacoes deve ser array');
-  assert.ok(parsed.totais && typeof parsed.totais['apply-pendente'] === 'number', 'totais deve ter apply-pendente');
-  assert.ok(parsed.classificacoes.some((item) => item.classe === 'apply-pendente'), 'deve ter item apply-pendente');
-});
-
-test('W21 (classificar): tabela tem formato version | disco | ledger | classe por linha', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 2, result.stderr);
-  const lines = result.stdout.trim().split('\n').filter((line) => line.includes('|'));
-  assert.ok(lines.length >= 1, 'deve ter pelo menos uma linha com |');
-  for (const line of lines) {
-    const parts = line.split('|');
-    assert.equal(parts.length, 4, `linha deve ter 4 campos separados por |: ${line}`);
-    assert.match(parts[0].trim(), /^\d{14}$/, `primeiro campo deve ser version: ${line}`);
-    assert.ok(
-      ['apply-pendente', 'ledger-sem-arquivo', 'conteudo-divergente', 'version-duplicada'].includes(parts[3].trim()),
-      `ultimo campo deve ser classe valida: ${line}`,
-    );
-  }
 });
 
 // Formato unico de divergencia: "versao | disco | ledger | motivo", para o
@@ -1422,120 +1174,3 @@ for (const [reason, name, statements, expectedLedger] of [
     assert.match(result.stderr, divergenceRegex(VERSION, FILE, expectedLedger, reason));
   });
 }
-
-// W21: --classificar nao pode engolir erro de ramo de excecao ----------------
-// Regressao: os cinco ramos de excecao (comment-only, name-and-file-pinned,
-// pinned-sql-marker, registered-tombstone, pinned-replay) dao `continue` antes
-// da classificacao, e o exit code de --classificar olha so a tabela. Sem
-// classifyIfDiverged() antes de cada continue, drift real nesses ramos (e em
-// "name malformado") sai com exit 0.
-const COMMENT_ONLY_FILE = '-- registro historico sem statements recuperados\n';
-const TOMBSTONE_FILE = '-- tombstone aplicado; SQL preservado no archive\n';
-const MARKER_STATEMENTS = [`-- sql-sha256: ${fixtureSqlHash('legacy_demo')}`];
-const PINNED_STATEMENTS = [OTHER_SQL.trim()];
-for (const [label, scenario, expectedError] of [
-  ['comment-only com ledger_name divergente', {
-    files: { [FILE]: COMMENT_ONLY_FILE },
-    ledger: [ledgerRecord({ name: 'outro_nome', statements: null })],
-    evidence: [commentOnlyEvidence(COMMENT_ONLY_FILE)],
-  }, /ledger_name divergente do manifesto/],
-  ['name-and-file-pinned com SQL recuperado no ledger', {
-    ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-    evidence: [nameOnlyEvidence()],
-  }, /exige ledger sem SQL\/hash historico/],
-  ['pinned-sql-marker com statements adulterados', {
-    ledger: [ledgerRecord({ statements: ['metadado alterado'] })],
-    evidence: [pinnedMarkerEvidence(SQL, MARKER_STATEMENTS)],
-  }, /ledger_statements_sha256 divergente/],
-  ['registered-tombstone com ledger_name divergente', {
-    files: { [FILE]: TOMBSTONE_FILE, [`_superseded/${FILE}`]: SQL },
-    ledger: [ledgerRecord({ name: 'outro_nome', statements: [SQL.trim()] })],
-    evidence: [registeredTombstoneEvidence(TOMBSTONE_FILE, SQL)],
-  }, /ledger_name divergente do manifesto/],
-  ['pinned-replay com statements adulterados', {
-    ledger: [ledgerRecord({ statements: [...PINNED_STATEMENTS, '-- comentario novo'] })],
-    evidence: [pinnedEvidence({ statements: PINNED_STATEMENTS })],
-  }, /ledger_statements_sha256 divergente/],
-  ['pinned-replay com ledger_name com whitespace (name malformado)', {
-    ledger: [ledgerRecord({ name: ' create_demo ', statements: PINNED_STATEMENTS })],
-    evidence: [pinnedEvidence({ statements: PINNED_STATEMENTS })],
-  }, /name malformado no ledger/],
-]) {
-  test(`W21 (classificar): ${label} -> conteudo-divergente, exit 1`, () => {
-    const plain = runGuard(scenario);
-    assert.equal(plain.status, 1, 'sem --classificar o cenario ja e drift');
-
-    const result = runGuard({ ...scenario, scriptArgs: ['--classificar'] });
-    assert.equal(result.status, 1, result.stdout + result.stderr);
-    assert.match(result.stdout, new RegExp(`^${VERSION} \\| ${FILE} \\| .+ \\| conteudo-divergente$`, 'm'));
-    assert.match(result.stderr, expectedError);
-
-    const json = runGuard({ ...scenario, scriptArgs: ['--classificar', '--json'] });
-    assert.equal(json.status, 1, json.stderr);
-    const parsed = JSON.parse(json.stdout);
-    assert.ok(parsed.totais['conteudo-divergente'] >= 1, json.stdout);
-    assert.ok(parsed.erros.some((error) => expectedError.test(error)), json.stdout);
-  });
-}
-
-test('W21 (classificar): excecoes validas continuam exit 0 (sem falso positivo)', () => {
-  for (const scenario of [
-    {
-      files: { [FILE]: COMMENT_ONLY_FILE },
-      ledger: [ledgerRecord({ statements: null })],
-      evidence: [commentOnlyEvidence(COMMENT_ONLY_FILE)],
-    },
-    { ledger: [ledgerRecord({ statements: null })], evidence: [nameOnlyEvidence()] },
-    {
-      ledger: [ledgerRecord({ statements: MARKER_STATEMENTS })],
-      evidence: [pinnedMarkerEvidence(SQL, MARKER_STATEMENTS)],
-    },
-    {
-      files: { [FILE]: TOMBSTONE_FILE, [`_superseded/${FILE}`]: SQL },
-      ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-      evidence: [registeredTombstoneEvidence(TOMBSTONE_FILE, SQL)],
-    },
-    {
-      ledger: [ledgerRecord({ statements: PINNED_STATEMENTS })],
-      evidence: [pinnedEvidence({ statements: PINNED_STATEMENTS })],
-    },
-  ]) {
-    const result = runGuard({ ...scenario, scriptArgs: ['--classificar'] });
-    assert.equal(result.status, 0, result.stdout + result.stderr);
-    assert.doesNotMatch(result.stdout, /conteudo-divergente/);
-  }
-});
-
-test('W21 (classificar): apply-pendente sozinho -> exit 2 (neutro, sem drift)', () => {
-  const result = runGuard({ files: { [FILE]: SQL, [FILE2]: SQL2 }, scriptArgs: ['--classificar', '--json'] });
-  assert.equal(result.status, 2, result.stderr);
-  const parsed = JSON.parse(result.stdout);
-  assert.equal(parsed.totais['apply-pendente'], 1);
-  assert.deepEqual(parsed.erros, []);
-});
-
-// Exit 3 e reservado para falha de infraestrutura: 2 significa "apply aguardado",
-// que db-live-guard trata como neutro em push e types-sync usa para pular gates.
-// Se falha de leitura/consulta tambem saisse 2, banco inacessivel passaria como
-// estado esperado e o CI ficaria verde sem verificar nada.
-test('W21 (classificar): migrations ilegiveis -> exit 3 (infra), nunca 2', () => {
-  const result = runGuard({ removerMigrationsDir: true, scriptArgs: ['--classificar'] });
-  assert.equal(result.status, 3, `esperado 3 (infra); stderr=${result.stderr}`);
-  assert.match(result.stderr, /FALHA: nao foi possivel ler migrations\/evidencias/);
-  assert.doesNotMatch(result.stdout, /apply-pendente/);
-});
-
-test('W21 (classificar): ledger inacessivel apos retry -> exit 3 (infra), nunca 2', () => {
-  const result = runGuard({
-    psqlFailCount: 99,
-    retryDelaysMs: '',
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 3, `esperado 3 (infra); stderr=${result.stderr}`);
-  assert.match(result.stderr, /FALHA:/);
-});
-
-test('W21 (sem classificar): ledger inacessivel tambem sai 3, nao 2', () => {
-  const result = runGuard({ psqlFailCount: 99, retryDelaysMs: '' });
-  assert.equal(result.status, 3, `esperado 3 (infra); stderr=${result.stderr}`);
-});

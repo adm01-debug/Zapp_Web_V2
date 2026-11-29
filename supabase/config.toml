@@ -68,13 +68,6 @@ verify_jwt = false
 [functions.searchbox-budget-alert]
 verify_jwt = false
 
-# DASH-083: quem chama e o pg_cron (net.http_post) com x-cron-secret, alem do
-# front por JWT de usuario (botao "Enviar agora"). A funcao confere o cron secret
-# e o papel admin/supervisor por conta propria, entao o gate do gateway fica
-# desligado de proposito.
-[functions.send-scheduled-report]
-verify_jwt = false
-
 # T72: quem chama e o N8N, com a service_role no Authorization. A funcao confere o token
 # por conta propria, entao o gate de JWT do gateway fica desligado aqui de proposito.
 [functions.sync-call-records]
@@ -89,16 +82,3 @@ verify_jwt = true
 # verify_jwt=true e o default do CLI; declarado aqui para documentacao explicita.
 [functions.talkx-ai]
 verify_jwt = true
-
-# Convite de usuario por e-mail (paridade V3). Admin convida qualquer papel;
-# supervisor so convida 'agent'. verify_jwt=true e o default do CLI; o front
-# chama via supabase.functions.invoke, que ja manda o JWT da sessao.
-[functions.invite-user]
-verify_jwt = true
-
-# IA-TIMEOUT-001: o pg_cron drena public.ai_usage_outbox sem JWT. A função só
-# aceita x-cron-secret igual ao segredo dedicado do Vault
-# (ai_usage_outbox_drain_cron_secret). Sem o header certo responde 401 e não
-# lê a fila. O smoke trata esta função como auth interna (espera 401 anônimo).
-[functions.ai-usage-outbox-drain]
-verify_jwt = false

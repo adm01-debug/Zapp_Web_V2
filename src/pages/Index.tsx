@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef, forwardRef, memo, useM
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigationHistory } from '@/hooks/system/useNavigationHistory';
 import { useNavigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
 import { SLANotificationProvider } from '@/components/notifications/SLANotificationProvider';
 import { GoalNotificationProvider } from '@/components/notifications/GoalNotificationProvider';
 import { TourProvider, DEFAULT_ONBOARDING_STEPS, useTour } from '@/components/onboarding/OnboardingTour';
@@ -13,12 +14,12 @@ import { useTranscriptionNotifications } from '@/hooks/communication/useTranscri
 import { logAudit } from '@/lib/audit';
 import { useKeyboardNavigation } from '@/hooks/ui/useKeyboardNavigation';
 import { useGmailOAuth } from '@/hooks/integrations/useGmailOAuth';
-import { useInboxUnreadTotal } from '@/hooks/inbox/useInboxUnreadTotal';
 import { Sparkles } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { toast } from 'sonner';
 
 // Lazy load non-critical secondary components
+const CommandPalette = lazy(() => import('@/components/CommandPalette').then(m => ({ default: m.CommandPalette })));
 const WelcomeModal = lazy(() => import('@/components/onboarding/WelcomeModal').then(m => ({ default: m.WelcomeModal })));
 const OfflineIndicator = lazy(() => import('@/components/ui/offline-indicator').then(m => ({ default: m.OfflineIndicator })));
 const ConnectionToast = lazy(() => import('@/components/ui/offline-indicator').then(m => ({ default: m.ConnectionToast })));
@@ -44,8 +45,10 @@ const IndexContent = forwardRef<HTMLDivElement>(function IndexContent(_props, _r
   });
 
   const setCurrentView = useCallback((viewId: string) => {
-    navDirectionRef.current = 'forward';
-    rawNavigateTo(viewId);
+    startTransition(() => {
+      navDirectionRef.current = 'forward';
+      rawNavigateTo(viewId);
+    });
   }, [rawNavigateTo]);
 
   const goBack = useCallback(() => {
@@ -62,7 +65,7 @@ const IndexContent = forwardRef<HTMLDivElement>(function IndexContent(_props, _r
     });
   }, [rawGoForward]);
 
-  const [welcomeDismissed, setWelcomeDismissed] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(false);
 
   const { registerNavigationHandler, unregisterNavigationHandler } = useGlobalKeyboard();
 
@@ -94,14 +97,11 @@ const IndexContent = forwardRef<HTMLDivElement>(function IndexContent(_props, _r
  
    useGmailOAuth(user, false, setCurrentView);
 
-  // PE-30/31 — o shell recebia `unreadNotifications={0}` fixo: nem o selo do Chat
-  // nem o do Teams existiam. Uma única instância do hook alimenta as duas barras
-  // (lateral e do celular) e o título da aba; sem sessão ele não consulta nem
-  // abre canal (`enabled`).
-  const unreadTotal = useInboxUnreadTotal(!!user);
-
-  const showWelcome = !welcomeDismissed && !loadingOnboarding
-    && hasCompletedOnboarding === false && !!user;
+  useEffect(() => {
+    if (!loadingOnboarding && hasCompletedOnboarding === false && user) {
+      setShowWelcome(true);
+    }
+  }, [loadingOnboarding, hasCompletedOnboarding, user]);
 
   if (!user) return <LoadingSplash />;
 
@@ -121,13 +121,13 @@ const IndexContent = forwardRef<HTMLDivElement>(function IndexContent(_props, _r
           profile={profile}
           userEmail={user.email || ''}
           signOut={signOut}
-          unreadNotifications={unreadTotal.count}
-          teamsUnread={unreadTotal.teams}
+          unreadNotifications={0}
           showChecklist={showChecklist}
           loading={false}
         />
 
         <Suspense fallback={null}>
+          <CommandPalette onNavigate={setCurrentView} />
           <OfflineIndicator />
           <SupabaseConnectivityBanner />
           <ConnectionToast />
@@ -136,9 +136,9 @@ const IndexContent = forwardRef<HTMLDivElement>(function IndexContent(_props, _r
           <HotRoutePrefetcher />
           <WelcomeModal
             isOpen={showWelcome}
-            onClose={() => { setWelcomeDismissed(true); completeOnboarding(); }}
+            onClose={() => { setShowWelcome(false); completeOnboarding(); }}
             onStartTour={() => {
-              setWelcomeDismissed(true);
+              setShowWelcome(false);
               setTimeout(() => startTour(DEFAULT_ONBOARDING_STEPS), 400);
             }}
             userName={profile?.name}

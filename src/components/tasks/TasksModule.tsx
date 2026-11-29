@@ -1,11 +1,11 @@
-import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Filter, AlertTriangle } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Switch } from '@/components/ui/switch';
 import { useMyWorkItems }   from '@/hooks/tasks/useMyWorkItems';
 import { openContactChat }  from '@/components/catalog/useSendProduct';
-import { memoizedApplyFilters, memoizedBucketByDue, memoizedBucketByStatus, memoizedKpis } from '@/hooks/tasks/workItemAggregates';
+import { applyFilters, bucketByDue, bucketByStatus, kpis } from '@/hooks/tasks/workItemAggregates';
 import { countDoing } from '@/hooks/tasks/workItemMachine';
 import { useTasksFilters }  from '@/hooks/tasks/useTasksFilters';
 import type { WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
@@ -23,33 +23,8 @@ import { TasksBoardMode }   from './board/TasksBoardMode';
 import { TasksAgendaMode }  from './agenda/TasksAgendaMode';
 import { WorkItemSheet }    from './shared/WorkItemSheet';
 import { TasksHeaderMenu }  from './shared/TasksHeaderMenu';
-import { useTasksUi }       from './shared/tasksUi';
 
 const STORAGE_KEY = 'tasks-mode';
-
-/**
- * Etapa 154 (plano, linha 434) — o modal "Nova tarefa" entra no bundle só
- * quando abre (`import()` dinâmico): a Lista/Quadro/Agenda não pagam por um
- * diálogo que quase nunca está na tela. Enquanto o pedaço chega, o fallback é
- * `null` — o clique já mudou o estado e a superfície de trás continua viva.
- */
-const NewTaskDialog = lazy(() =>
-  import('./shared/NewTaskDialog').then((m) => ({ default: m.NewTaskDialog })),
-);
-
-/**
- * O modal lê o `TasksUiContext` (mesma fonte do botão do cabeçalho e da tecla
- * `N`) e só existe montado com `modalOpen` — abrir de novo reabre limpo.
- */
-function NewTaskModal() {
-  const { modalOpen } = useTasksUi();
-  if (!modalOpen) return null;
-  return (
-    <Suspense fallback={null}>
-      <NewTaskDialog />
-    </Suspense>
-  );
-}
 
 export function TasksModule() {
   const savedMode = (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) as TaskMode) || 'list';
@@ -85,22 +60,18 @@ export function TasksModule() {
   // recorte aplicado UMA vez, sobre os itens que a query única já carregou —
   // nenhum modo nem filtro dispara request novo (B13 continua valendo).
   const filtros = useTasksFilters();
-  // Etapa 185: versões memorizadas — a MESMA lista e os MESMOS filtros devolvem
-  // a MESMA referência, então trocar de modo não refaz o recorte nem os baldes.
-  const items = memoizedApplyFilters(hook.items, filtros.filters);
-  const byDue = memoizedBucketByDue(items);
-  const byStatus = memoizedBucketByStatus(items);
-  const kpiData = memoizedKpis(items);
+  const items = applyFilters(hook.items, filtros.filters);
+  const byDue = bucketByDue(items);
+  const byStatus = bucketByStatus(items);
+  const kpiData = kpis(items);
 
   // Fase F (auditoria): o filtro é recorte de TELA. O que descreve o trabalho
   // real — contagem do cabeçalho, card "Fazendo" e a trava de WIP do Quadro —
   // olha a lista completa; senão a tela anuncia "1/3" com 3 reais e aceita um
   // drop que o próprio hook recusa (rollback com toast).
-  // Etapa 185: `hook.kpis`/`hook.byStatus` JÁ são o resultado sobre `hook.items`
-  // (memoizados no hook) — reusar evita o mesmo cálculo duas vezes por render.
-  const kpiReal      = hook.kpis;
+  const kpiReal      = kpis(hook.items);
   const doingReal    = countDoing(hook.items);
-  const byStatusReal = hook.byStatus;
+  const byStatusReal = bucketByStatus(hook.items);
 
   // Etapa 023 (cartão T13): o KPI "Atrasadas"/"Para hoje" é um BOTÃO de
   // recorte de prazo. Ele escreve no MESMO filtro da barra (`setDue`) — nada de
@@ -481,11 +452,6 @@ export function TasksModule() {
         doingCount={doingReal}
         focusField={focusField}
       />
-
-      {/* Etapa 154: modal "Nova tarefa" — montado sob demanda quando
-          `modalOpen`, aberto pelo botão do cabeçalho, pela tecla N e (adiante)
-          pelo menu das colunas. */}
-      <NewTaskModal />
     </div>
     </TasksUiProvider>
   );

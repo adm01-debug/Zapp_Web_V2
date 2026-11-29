@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 // F44: a criacao do disparo passa a viver na MESMA edge de dominio das leituras
 // (`multiplix-dispatch`/`draft.create`, a acao que absorve o F08) — antes ela ia
@@ -10,10 +11,6 @@ import { supabase } from '@/integrations/supabase/client';
 // `createMultiplixDraft` NAO entra: a criacao usa `invokeMultiplixDispatch`
 // (abaixo, F44) — o import morto do cartao original foi removido no rebase.
 import { MultiplixOverLimitError, type MultiplixResolvedRecipient, type MultiplixSearchFilters } from './useMultiplixAudience';
-import { EDGE_ERROR_NETWORK, EDGE_ERROR_UNKNOWN, parseEdgeError } from '@/lib/invokeEdge';
-import {
-  MULTIPLIX_OUTSIDE_WINDOW, MultiplixSendError, multiplixActionErrorText,
-} from './multiplixActionErrors';
 
 export interface MultiplixDispatch {
   id: string;
@@ -96,25 +93,27 @@ export class MultiplixDispatchEdgeError extends Error {
 }
 
 async function toMultiplixDispatchError(error: unknown): Promise<Error> {
-  // A leitura do corpo de `error.context` e a extracao de codigo/mensagem sao
-  // centralizadas em `parseEdgeError` (@/lib/invokeEdge) — era o mesmo parser
-  // copiado em 4 arquivos. Aqui fica so a traducao para os erros de dominio.
-  const parsed = await parseEdgeError(error, 'Falha ao chamar multiplix-dispatch');
-  const raw = (parsed.raw && typeof parsed.raw === 'object' ? parsed.raw : {}) as {
-    count?: number; limit?: number; message?: string;
-  };
-  // F17: `draft.create` responde o teto de destinatarios como erro NOMEADO com
-  // o numero real (`{error, count, limit}`). Traduzir para o erro que o
-  // composer ja captura mantem a confirmacao explicita funcionando — sem este
-  // ramo, o usuario veria so "Disparo acima do teto..." sem o valor real nem o
-  // botao de confirmar.
-  if (parsed.code === 'multiplix_over_recipient_limit') {
-    return new MultiplixOverLimitError(raw.count ?? 0, raw.limit ?? null, raw.message);
+  const fallback = (error as { message?: string })?.message ?? 'Falha ao chamar multiplix-dispatch';
+  const context = (error as { context?: Response })?.context;
+  if (!context || typeof context.clone !== 'function') return new Error(fallback);
+  try {
+    const body = await context.clone().json() as {
+      error?: string; message?: string; count?: number; limit?: number;
+    };
+    // F17: `draft.create` responde o teto de destinatarios como erro NOMEADO com
+    // o numero real (`{error, count, limit}`). Traduzir para o erro que o
+    // composer ja captura mantem a confirmacao explicita funcionando — sem este
+    // ramo, o usuario veria so "Disparo acima do teto..." sem o valor real nem o
+    // botao de confirmar.
+    if (body?.error === 'multiplix_over_recipient_limit') {
+      return new MultiplixOverLimitError(body.count ?? 0, body.limit ?? null, body.message);
+    }
+    const code = body?.error ?? body?.message;
+    if (code) return new MultiplixDispatchEdgeError(code, body?.message ?? code);
+  } catch {
+    // corpo sem JSON (timeout/proxy): fica a mensagem padrao
   }
-  if (parsed.code !== EDGE_ERROR_UNKNOWN && parsed.code !== EDGE_ERROR_NETWORK) {
-    return new MultiplixDispatchEdgeError(parsed.code, parsed.message);
-  }
-  return new Error(parsed.message);
+  return new Error(fallback);
 }
 
 /**
@@ -193,28 +192,16 @@ const RECIPIENT_COUNT_PAGE_LIMIT = 1000;
  */
 const RECIPIENT_MAX_PAGES = 20;
 
-/**
- * Uma pagina do historico de disparos (`dispatch.list`).
- *
- * O `offset` e o numero de linhas JA carregadas: a lista usa o MESMO limite em
- * toda pagina, entao a continuacao pede a fatia seguinte — o historico nao e
- * carregado inteiro para depois esconder o resto. Junto das linhas vem o
- * `total` EXATO do servidor (`meta.total`, `count: 'exact'` no handler), que e
- * o que permite rotular o caso parcial em vez de vender a pagina como lista
- * completa.
- */
-export async function fetchMultiplixDispatchesPage(offset = 0): Promise<MultiplixListPayload<MultiplixDispatch>> {
-  const data = await invokeMultiplixDispatch('dispatch.list', {
-    limit: DISPATCH_LIST_LIMIT,
-    offset,
-  });
-  return readMultiplixList<MultiplixDispatch>(data);
-}
-
 export function useMultiplixDispatchesList() {
   return useQuery({
     queryKey: ['multiplix-dispatches-list'],
-    queryFn: () => fetchMultiplixDispatchesPage(0),
+    queryFn: async () => {
+      const data = await invokeMultiplixDispatch('dispatch.list', {
+        limit: DISPATCH_LIST_LIMIT,
+        offset: 0,
+      });
+      return readMultiplixList<MultiplixDispatch>(data).rows;
+    },
     refetchInterval: 10_000,
   });
 }
@@ -404,33 +391,21 @@ export interface CreateMultiplixDispatchInput {
   confirmOverLimit?: boolean;
 }
 
-/**
- * Chama o worker `multiplix-send` (`start` = retomar pausado com fila; `pause`;
- * `cancel`). Falha sai como `MultiplixSendError` com o CODIGO do corpo
- * (`safeDbErrorCode` do banco ou texto fixo da edge) — a tela traduz por
- * `multiplixActionErrorText`, nunca mostra o codigo cru.
- *
- * ATENCAO (`start`): a resposta so chega depois de um LOTE inteiro (minutos).
- * Quem retoma nao espera esta promessa: ver `confirmResumeByStatus`.
- */
-export async function invokeMultiplixSend(dispatchId: string, action: 'start' | 'pause' | 'cancel') {
+async function invokeMultiplixSend(dispatchId: string, action: 'start' | 'pause' | 'cancel') {
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session) throw new MultiplixSendError('Not authenticated');
+  if (!session) throw new Error('Not authenticated');
   const response = await supabase.functions.invoke('multiplix-send', {
     body: { dispatchId, action },
     headers: { Authorization: `Bearer ${session.access_token}` },
   });
-  if (response.error) {
-    const parsed = await parseEdgeError(response.error, 'Falha ao chamar multiplix-send');
-    throw new MultiplixSendError(parsed.code, parsed.message, parsed.status);
-  }
+  if (response.error) throw new Error(response.error.message);
   // 'start' fora da janela de envio responde 200 com {ok:false, reason,
   // next_window} em vez de status de erro (nao ha transicao pra reverter),
   // entao invoke() nao rejeita sozinho -- sem isso, "Retomar" fecha o dialog
   // como sucesso mas o disparo continua pausado.
   const body = response.data as { ok?: boolean; reason?: string } | null;
   if (body?.ok === false) {
-    throw new MultiplixSendError(MULTIPLIX_OUTSIDE_WINDOW, body.reason ?? 'Disparo recusado pelo motor de envio');
+    throw new Error(body.reason ? `Fora da janela de envio: ${body.reason}` : 'Disparo recusado pelo motor de envio');
   }
   return response.data;
 }
@@ -439,12 +414,6 @@ export interface CreateMultiplixDispatchResult {
   id: string;
   recipientCount: number;
   created: boolean;
-  /**
-   * So quando `startNow`: o que aconteceu com o INICIO (o `confirm`). O disparo
-   * existe nos dois casos — falhar o inicio deixa o rascunho salvo, nao e erro
-   * da criacao.
-   */
-  start?: { confirmed: true; status: MultiplixDispatch['status'] | null } | { confirmed: false; message: string };
 }
 
 /**
@@ -470,33 +439,6 @@ function dispatchRequestIdentity(input: CreateMultiplixDispatchInput): string {
     input.companyIds,
     input.contactIds ?? [],
   ]);
-}
-
-/**
- * Confirma o rascunho recem-criado (versao lida do servidor: um reenvio
- * idempotente pode devolver um rascunho ja existente). Nunca lanca: o rascunho
- * ja esta salvo, entao a falha do inicio volta como texto para a tela.
- */
-async function confirmCreatedDraft(dispatchId: string): Promise<NonNullable<CreateMultiplixDispatchResult['start']>> {
-  try {
-    const got = (await invokeMultiplixDispatch('draft.get', { dispatch_id: dispatchId })) as
-      { data?: { dispatch_version?: unknown } | null } | null;
-    const version = Number(got?.data?.dispatch_version);
-    if (!Number.isInteger(version) || version < 1) {
-      throw new MultiplixDispatchEdgeError('multiplix_draft_shape', 'draft.get sem dispatch_version');
-    }
-    const confirmed = readMultiplixConfirm(await invokeMultiplixDispatch('confirm', {
-      dispatch_id: dispatchId,
-      dispatch_version: version,
-    }));
-    return { confirmed: true, status: confirmed.status };
-  } catch (startError) {
-    console.error('multiplix confirm (Iniciar agora) falhou:', startError);
-    return {
-      confirmed: false,
-      message: multiplixActionErrorText(startError, 'Não foi possível iniciar o disparo agora. Tente de novo pelo monitor.'),
-    };
-  }
 }
 
 export function useCreateMultiplixDispatch() {
@@ -547,19 +489,22 @@ export function useCreateMultiplixDispatch() {
       const dispatchId = draft.dispatch_id;
 
       if (input.startNow) {
-        // Regra do dono (regras.md §8): iniciar e irreversivel e passa pelo
-        // `confirm` (F51) — revalida (F49), congela publico/bloco e gera a fila
-        // numa transacao. O caminho antigo (`multiplix-send/start` no rascunho)
-        // materializava a fila no worker sem nada disso e o banco agora o recusa
-        // (`multiplix_dispatch_confirm_required`, migration 20261114130000). O
-        // confirm e UMA RPC (rapida): da para esperar; o envio em si e o cron
-        // que leva ao worker.
-        return {
-          id: dispatchId,
-          recipientCount: draft.recipient_count ?? 0,
-          created: draft.created !== false,
-          start: await confirmCreatedDraft(dispatchId),
-        };
+        // Nao aguarda: multiplix-send processa o loop de envio inteiro dentro
+        // da mesma invocacao (sleep real de digitacao/intervalo por
+        // destinatario), entao esperar aqui travaria o composer pelo tempo
+        // total do disparo, sem permitir pausar/cancelar/acompanhar. Dispara
+        // em background e deixa o monitor (que abre logo em seguida) refletir
+        // o progresso via realtime/polling; se a janela de envio recusar o
+        // start, o dispatch fica em 'draft' e o botao "Iniciar" do monitor
+        // permite tentar de novo (com o erro real, via toast do runAction).
+        invokeMultiplixSend(dispatchId, 'start').catch((startError) => {
+          // Nao e so o caso esperado (fora da janela): auth/409/500/rede
+          // tambem caem aqui, e sem avisar o usuario o disparo fica parado
+          // (draft) ou preso em 'sending' sem ninguem saber o motivo.
+          const message = startError instanceof Error ? startError.message : 'Erro ao iniciar disparo';
+          console.error('multiplix-send start (background) falhou:', startError);
+          toast.error(`Disparo salvo, mas o início falhou: ${message}`);
+        });
       }
 
       return {

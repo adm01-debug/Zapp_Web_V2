@@ -131,7 +131,7 @@ function tokensDoBloco(css: string, cabecalho: string): Record<string, RGB> {
         const out: Record<string, RGB> = {};
         for (const t of limpo
           .slice(abre + 1, j)
-          .matchAll(/--(\w[\w-]*):\s*(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%\s*(?:!important\s*)?;/g)) {
+          .matchAll(/--([\w-]+):\s*(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%\s*;/g)) {
           out[t[1]] = hslParaRgb(Number(t[2]), Number(t[3]), Number(t[4]));
         }
         return out;
@@ -261,7 +261,6 @@ const METRICAS_PROPS = {
   data: {
     overallRate: 80,
     totalConversations: 240,
-    hasSample: true,
     firstResponse: { rate: 50, onTime: 12, breached: 3 },
   },
   periodLabel: 'Últimos 30 dias',

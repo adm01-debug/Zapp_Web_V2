@@ -30,20 +30,6 @@ test("extrai somente script module, modulepreload e stylesheet", () => {
   });
 });
 
-test("reconhece atributos com aspas simples (HTML valido, minificador diferente)", () => {
-  const htmlSingleQuotes = [
-    "<!doctype html><html><head>",
-    "<link rel='modulepreload' crossorigin href='/assets/vendor-core-abc.js'>",
-    "<link rel='stylesheet' crossorigin href='/assets/index-abc.css'>",
-    "</head><body><script type='module' crossorigin src='/assets/index-abc.js'></script>",
-    "</body></html>",
-  ].join("\n");
-  assert.deepEqual(extractInitialAssets(htmlSingleQuotes), {
-    js: ["/assets/index-abc.js", "/assets/vendor-core-abc.js"],
-    css: ["/assets/index-abc.css"],
-  });
-});
-
 const fixtureDirs = [];
 after(() => { for (const dir of fixtureDirs) rmSync(dir, { recursive: true, force: true }); });
 
@@ -135,7 +121,7 @@ const gruposQueCapturam = (id) => gruposDeChunking.filter((grupo) => grupo.test.
 
 test("le as regras reais de chunking do vite.config.ts", () => {
   assert.ok(gruposDeChunking.length >= 8, `grupos lidos: ${gruposDeChunking.length}`);
-  for (const nome of ["vendor-core", "vendor-data", "vendor-ui", "vendor-radix", "vendor-motion", "vendor-utils"]) {
+  for (const nome of ["vendor-core", "vendor-data", "vendor-ui", "vendor-motion", "vendor-utils"]) {
     assert.ok(gruposDeChunking.some((grupo) => grupo.name === nome), `grupo ausente: ${nome}`);
   }
   const core = gruposDeChunking.find((grupo) => grupo.name === "vendor-core");
@@ -156,13 +142,10 @@ test("framer-motion fica em grupo proprio, fora do vendor-ui do Radix", () => {
   const nome = capturas[0].name;
   assert.notEqual(nome, "vendor-ui", "framer-motion voltou para o mesmo chunk do Radix (peso de first paint)");
 
-  // O vendor-ui (utilitarios de classe do shell) nao pode reivindicar o runtime de animacao.
+  // O vendor-ui continua dono do Radix e nao pode reivindicar o runtime de animacao.
   const vendorUi = gruposDeChunking.find((grupo) => grupo.name === "vendor-ui");
   assert.equal(vendorUi.test.test(framerMotion), false);
-  // Nem o grupo do Radix lazy.
-  const vendorRadix = gruposDeChunking.find((grupo) => grupo.name === "vendor-radix");
-  assert.equal(vendorRadix.test.test(framerMotion), false);
-  assert.equal(vendorRadix.test.test(idModulo("@radix-ui/react-dialog/dist/index.mjs")), true);
+  assert.equal(vendorUi.test.test(idModulo("@radix-ui/react-dialog/dist/index.mjs")), true);
 
   // As dependencias do runtime acompanham o mesmo grupo.
   for (const dependencia of ["motion-dom/dist/index.mjs", "motion-utils/dist/index.mjs"]) {
@@ -170,64 +153,6 @@ test("framer-motion fica em grupo proprio, fora do vendor-ui do Radix", () => {
     assert.equal(capturadas.length, 1, `${dependencia}: ${capturadas.length} grupo(s)`);
     assert.equal(capturadas[0].name, nome);
   }
-});
-
-// Radix em dois grupos (13/11/2026): com o Radix inteiro no vendor-ui (alcancado
-// pelo entry) o bundle inicial media 323,8 KB gzip (teto 325), porque Select,
-// Menu, Dialog, Slider... iam para o first paint. Sem grupo nenhum o inicial cai,
-// mas o Radix e o date-fns se fragmentam em dezenas de chunks e o total-assets
-// passa do teto de 4100 KB (+34 KB, PR #3034). Por isso: so os primitivos do
-// shell no vendor-ui; o resto no vendor-radix (lazy); date-fns segue no vendor-utils.
-const grupoVencedor = (modulo) => {
-  const capturas = gruposQueCapturam(idModulo(modulo));
-  return capturas.reduce((melhor, grupo) => (!melhor || grupo.priority > melhor.priority ? grupo : melhor), null)?.name;
-};
-
-test("so os primitivos Radix do shell ficam no vendor-ui; o resto vai para o vendor-radix", () => {
-  for (const modulo of [
-    "@radix-ui/react-tooltip/dist/index.mjs",
-    "@radix-ui/react-toast/dist/index.mjs",
-    "@radix-ui/react-popper/dist/index.mjs",
-    "@radix-ui/react-primitive/dist/index.mjs",
-    "@radix-ui/primitive/dist/index.mjs",
-    "@floating-ui/dom/dist/floating-ui.dom.mjs",
-  ]) {
-    assert.equal(grupoVencedor(modulo), "vendor-ui", modulo);
-  }
-  for (const modulo of [
-    "@radix-ui/react-dialog/dist/index.mjs",
-    "@radix-ui/react-select/dist/index.mjs",
-    "@radix-ui/react-slider/dist/index.mjs",
-    "@radix-ui/react-dropdown-menu/dist/index.mjs",
-    "react-remove-scroll/dist/es2015/index.js",
-    "aria-hidden/dist/es2015/index.js",
-  ]) {
-    assert.equal(grupoVencedor(modulo), "vendor-radix", modulo);
-  }
-  // Os primitivos do shell sao deps de select/menu: o dono deles precisa vencer
-  // a recursao do vendor-radix, senao o entry passa a importar o vendor-radix.
-  const ui = gruposDeChunking.find((grupo) => grupo.name === "vendor-ui");
-  const radix = gruposDeChunking.find((grupo) => grupo.name === "vendor-radix");
-  assert.ok(ui.priority > radix.priority, "vendor-ui precisa vencer a recursao do vendor-radix");
-});
-
-test("date-fns fica inteiro no vendor-utils (sem fragmentar em um chunk por funcao)", () => {
-  for (const modulo of ["date-fns/format.mjs", "date-fns/locale/pt-BR.mjs", "date-fns/addDays.mjs"]) {
-    assert.equal(grupoVencedor(modulo), "vendor-utils", modulo);
-  }
-});
-
-// Deps do recharts que o shell tambem usa precisam de dono com prioridade maior
-// que o vendor-charts; senao a recursao do grupo de graficos as reivindica e o
-// entry passa a importar o vendor-charts inteiro.
-test("deps compartilhadas com o recharts ficam no vendor-ui, nao no vendor-charts", () => {
-  for (const modulo of ["clsx/dist/clsx.mjs", "use-sync-external-store/shim/index.js", "tailwind-merge/dist/bundle-mjs.mjs"]) {
-    const capturas = gruposQueCapturam(idModulo(modulo));
-    assert.deepEqual(capturas.map((grupo) => grupo.name), ["vendor-ui"], modulo);
-  }
-  const ui = gruposDeChunking.find((grupo) => grupo.name === "vendor-ui");
-  const charts = gruposDeChunking.find((grupo) => grupo.name === "vendor-charts");
-  assert.ok(ui.priority > charts.priority, "vendor-ui precisa vencer a recursao do vendor-charts");
 });
 
 test("o grupo do runtime de animacao nao captura pacotes vizinhos por nome parecido", () => {
@@ -243,20 +168,20 @@ test("o grupo do runtime de animacao nao captura pacotes vizinhos por nome parec
   }
 });
 
-// ── Ratchet do teto do bundle inicial (SL-103 / SL-103D) ─────────────────────
+// ── Ratchet do teto do bundle inicial (SL-103) ────────────────────────────────
 // O teto de `initial-js` mora em performance-budget.json e o gate le o teto DO
 // PROPRIO JSON (bundle-budget.mjs -> evaluate compara o medido com o numero que
 // estiver la). Consequencia: subir de volta o teto antigo (341 KB) e um commit que
 // passa no CI, porque um teto 341 aceita um bundle de 341. Esta checagem trava o
-// teto no valor combinado em 2026-10-26 (340 -> 341 -> 300 -> 325), FORA do arquivo
-// que ele vigia — com o teto em 326 KB (ou qualquer valor acima de 325) ela fica
+// teto no valor combinado em 2026-10-12 (340 -> 341 -> 300), FORA do arquivo que
+// ele vigia — com o teto em 341 KB (ou qualquer valor acima de 300) ela fica
 // vermelha com a mensagem "teto frouxo/antigo".
-const TETO_INITIAL_JS_KB = 325;
+const TETO_INITIAL_JS_KB = 300;
 const ORCAMENTO_VERSIONADO = JSON.parse(
   readFileSync(new URL("../../performance-budget.json", import.meta.url), "utf8"),
 );
 
-test("o gate versionado corta o bundle inicial nos 325 KB (LazyMotion 26/10, nao no teto antigo de 341)", () => {
+test("o gate versionado corta o bundle inicial nos 300 KB combinados (nao no teto antigo de 341)", () => {
   // Chama o gate de verdade (evaluate) com o orcamento de verdade (o JSON que main
   // le). Tabela de limites: exato, exato+0,1 e o teto antigo. Se alguem devolver o
   // teto para 341 KB, os dois ultimos casos deixam de reprovar e o teste fica
@@ -265,14 +190,14 @@ test("o gate versionado corta o bundle inicial nos 325 KB (LazyMotion 26/10, nao
   const reprovaInitialJs = (jsKB) =>
     evaluate({ jsKB, cssKB: 0, largestChunkKB: 0, totalAssetsKB: 0 }, budgets)
       .some((falha) => falha.startsWith("initial-js:"));
-  assert.equal(reprovaInitialJs(325), false, "limite exato: 325 KB gzip deveria passar");
-  assert.equal(reprovaInitialJs(325.1), true, "limite+0,1 KB gzip deveria reprovar");
+  assert.equal(reprovaInitialJs(300), false, "limite exato: 300 KB gzip deveria passar");
+  assert.equal(reprovaInitialJs(300.1), true, "limite+0,1 KB gzip deveria reprovar");
   assert.equal(reprovaInitialJs(341), true, "teto frouxo/antigo: 341 KB gzip (o valor de antes) caberia");
 
   // A tabela acima sozinha cobre qualquer afrouxamento > 0,1 KB; este assert prende
   // o valor versionado no combinado para o relato e para o diff do teto.
   const teto = budgets["initial-js"]?.maxKB;
-  assert.equal(typeof teto, "number", 'performance-budget.json precisa de budgets["initial-js"].maxKB numerico');
+  assert.equal(typeof teto, "number", "performance-budget.json precisa de budgets[\"initial-js\"].maxKB numerico");
   assert.ok(
     teto <= TETO_INITIAL_JS_KB,
     `teto frouxo/antigo: initial-js.maxKB = ${teto} KB supera os ${TETO_INITIAL_JS_KB} KB combinados`

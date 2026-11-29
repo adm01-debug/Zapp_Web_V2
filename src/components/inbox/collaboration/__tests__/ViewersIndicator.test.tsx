@@ -6,7 +6,6 @@ const sb = vi.hoisted(() => ({
   syncHandlers: [] as Array<() => void>,
   track: vi.fn(),
   removed: vi.fn(),
-  unsubscribe: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -14,7 +13,6 @@ vi.mock('@/integrations/supabase/client', () => {
     const ch: Record<string, unknown> = {};
     ch.on = (_event: string, _filter: unknown, cb: () => void) => { sb.syncHandlers.push(cb); return ch; };
     ch.subscribe = () => ch;
-    ch.unsubscribe = sb.unsubscribe;
     ch.presenceState = () => sb.presenceState;
     ch.track = sb.track;
     return ch;
@@ -22,7 +20,7 @@ vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       channel,
-      removeChannel: (...args: unknown[]) => { sb.removed(...args); return Promise.resolve('ok' as const); },
+      removeChannel: sb.removed,
       from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
     },
   };
@@ -41,7 +39,6 @@ beforeEach(() => {
   sb.syncHandlers = [];
   sb.track.mockReset().mockResolvedValue(undefined);
   sb.removed.mockReset();
-  sb.unsubscribe.mockReset().mockResolvedValue('ok');
   cleanup();
 });
 
@@ -75,9 +72,6 @@ describe('useConversationViewers', () => {
   it('sai do canal ao desmontar', () => {
     const { unmount } = renderHook(() => useConversationViewers('c1'));
     unmount();
-    // Só o canal de presença da conversa: o is_typing real vem do
-    // typingPresenceStore (publicado pelo useTypingPresence), não de um
-    // segundo canal — ver ViewersIndicator.presenca.test.tsx.
     expect(sb.removed).toHaveBeenCalledTimes(1);
   });
 });

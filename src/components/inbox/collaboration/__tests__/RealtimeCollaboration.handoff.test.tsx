@@ -12,10 +12,9 @@
  * (`{ noteSaved: false }`), nunca "sucesso".
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, waitFor } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { HandoffResult } from '../HandoffDialog';
-import { conversationTabCountsKey } from '@/hooks/chat/useConversationTabCounts';
 import { RealtimeCollaboration } from '../../RealtimeCollaboration';
 
 const mocks = vi.hoisted(() => ({
@@ -39,10 +38,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('@/lib/logger', () => ({
   log: { warn: (...args: unknown[]) => mocks.warn(...args), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => {
-    return { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) };
-  }),
 }));
 
 vi.mock('../ViewersIndicator', () => ({ ViewersIndicator: () => null }));
@@ -50,11 +45,9 @@ vi.mock('../InternalNotesPanel', () => ({ InternalNotesPanel: () => null }));
 
 type OnHandoff = (agentId: string, comment: string) => Promise<HandoffResult>;
 let capturedOnHandoff: OnHandoff | null = null;
-let capturedQueueId: string | null | undefined;
 vi.mock('../HandoffDialog', () => ({
-  HandoffDialog: (props: { onHandoff: OnHandoff; queueId?: string | null }) => {
+  HandoffDialog: (props: { onHandoff: OnHandoff }) => {
     capturedOnHandoff = props.onHandoff;
-    capturedQueueId = props.queueId;
     return null;
   },
 }));
@@ -74,20 +67,10 @@ function renderComponent(contactId = CONTACT_ID) {
   );
 }
 
-/** Cadeia de `contacts` usada pela leitura da fila do contato (filtro do diálogo). */
-const CONTACTS_TABLE = () => ({
-  select: () => ({
-    eq: () => ({
-      maybeSingle: () => Promise.resolve({ data: { queue_id: 'queue-1' }, error: null }),
-    }),
-  }),
-});
-
-/** Cada tabela com a cadeia que o componente usa (a de `contacts` é padrão). */
+/** Cada tabela com a cadeia que o componente usa. */
 function mockTables(tables: Record<string, () => unknown>) {
-  const all: Record<string, () => unknown> = { contacts: CONTACTS_TABLE, ...tables };
   mocks.from.mockImplementation((table: string) => {
-    const handler = all[table];
+    const handler = tables[table];
     if (!handler) throw new Error(`tabela inesperada no teste: ${table}`);
     return handler();
   });
@@ -96,11 +79,9 @@ function mockTables(tables: Record<string, () => unknown>) {
 beforeEach(() => {
   vi.clearAllMocks();
   capturedOnHandoff = null;
-  capturedQueueId = undefined;
   mocks.rpcCalls.length = 0;
   mocks.getUser.mockResolvedValue({ data: { user: { id: AUTH_USER_ID } } });
   mocks.from.mockImplementation((table: string) => {
-    if (table === 'contacts') return CONTACTS_TABLE();
     throw new Error(`tabela inesperada no teste: ${table}`);
   });
 });
@@ -133,7 +114,7 @@ describe('RealtimeCollaboration — handleHandoff pelo painel do contato', () =>
     );
   });
 
-  it('sucesso sem comentário: RPCcom o agente de destino e noteSaved=true, sem tocar na nota', async () => {
+  it('sucesso sem comentário: RPC com o agente de destino e noteSaved=true, sem tocar na nota', async () => {
     renderComponent();
     mocks.rpc.mockResolvedValue({ data: 'evt-1', error: null });
 
@@ -145,15 +126,12 @@ describe('RealtimeCollaboration — handleHandoff pelo painel do contato', () =>
         args: {
           p_contact_id: CONTACT_ID,
           p_to_agent_id: 'agent-1',
-          p_to_queue_id: undefined,
-          p_note: undefined,
+          p_to_queue_id: null,
+          p_note: null,
         },
       },
     ]);
-    // Sem comentário, nenhuma tabela de nota é tocada — o único `from` é a
-    // leitura da fila do contato que alimenta o filtro do diálogo.
-    expect(mocks.from.mock.calls.map((c) => c[0])).toEqual(['contacts']);
-    await waitFor(() => expect(capturedQueueId).toBe('queue-1'));
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it('sucesso com nota salva: grava "Transferido: …" e invalida o painel de notas', async () => {
@@ -177,10 +155,6 @@ describe('RealtimeCollaboration — handleHandoff pelo painel do contato', () =>
     expect(noteInserts).toEqual([
       { contact_id: CONTACT_ID, author_id: 'me-profile', content: 'Transferido: cliente vip' },
     ]);
-    // A transferência mexeu em assigned_to/fila: contadores das abas e as duas
-    // famílias de notas precisam ser relidos.
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: conversationTabCountsKey(CONTACT_ID) });
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['contact-notes'] });
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['internal-notes', CONTACT_ID] });
     expect(mocks.warn).not.toHaveBeenCalled();
   });
@@ -198,12 +172,7 @@ describe('RealtimeCollaboration — handleHandoff pelo painel do contato', () =>
     });
 
     await expect(capturedOnHandoff!('agent-1', 'cliente vip')).resolves.toEqual({ noteSaved: false });
-    // A transferência FOI gravada (só a nota falhou): as caches derivadas do
-    // contato são invalidadas mesmo assim — antes só o caminho de nota salva
-    // invalidava, deixando os contadores das abas velhos.
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: conversationTabCountsKey(CONTACT_ID) });
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['contact-notes'] });
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['internal-notes', CONTACT_ID] });
+    expect(invalidateSpy).not.toHaveBeenCalled();
     expect(mocks.warn).toHaveBeenCalledTimes(1);
   });
 

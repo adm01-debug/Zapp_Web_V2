@@ -1,16 +1,16 @@
 /**
  * Canais realtime por instância — nome único (postgres_changes).
  *
- * Antes: `AudioMessagePlayer`, `useMessageReactions` e `WhisperMode` abriam o
- * canal com nome FIXO (`transcription-<id>`, `reactions:<id>`, `whisper-<id>`).
- * Desde a realtime-js
+ * Antes: `AudioMessagePlayer`, `useMessageReactions`, `WhisperMode` e
+ * `useMessageStatus` abriam o canal com nome FIXO (`transcription-<id>`,
+ * `reactions:<id>`, `whisper-<id>`, `message-status-<id>`). Desde a realtime-js
  * 2.101, `supabase.channel(nome)` devolve o canal JÁ existente quando o nome se
  * repete e `.on()` nesse canal inscrito lança — dois componentes/mensagens
  * vivos com o mesmo id (ex.: a lista e o painel montando o mesmo balão de
  * áudio) derrubavam a tela. Com canal compartilhado, o unmount de um consumidor
  * também fazia `removeChannel` e cortava o realtime do outro.
  *
- * Depois: os três canais de `postgres_changes` usam `uniqueRealtimeTopic`, que
+ * Depois: os quatro canais de `postgres_changes` usam `uniqueRealtimeTopic`, que
  * acrescenta um sufixo por instância. Este teste emula o comportamento da
  * realtime-js (canal repetido + `.on()` duplicado lança) e prova que, ao montar
  * dois consumidores do mesmo id, cada um recebe o SEU canal, nenhum `.on()`
@@ -91,8 +91,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('@/lib/logger', () => ({
   log: { error: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: vi.fn(), useToast: () => ({ toast: vi.fn() }) }));
@@ -106,11 +104,7 @@ vi.mock('@/hooks/crm/useAgents', () => ({
 }));
 
 vi.mock('@/hooks/reactions/useReactionMutations', () => ({
-  reactionMutationKey: (messageId: string) => ['message-reaction-mutation', messageId],
-  useReactionMutations: () => ({
-    addMutation: { mutateAsync: vi.fn(), isPending: false },
-    removeMutation: { mutateAsync: vi.fn(), isPending: false },
-  }),
+  useReactionMutations: () => ({ addMutation: { mutateAsync: vi.fn() }, removeMutation: { mutateAsync: vi.fn() } }),
 }));
 
 vi.mock('@/hooks/communication/useAudioPlayer', () => ({
@@ -139,7 +133,6 @@ vi.mock('@tanstack/react-query', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@tanstack/react-query')>()),
   useQuery: () => ({ data: undefined, isLoading: false, error: null, refetch: vi.fn() }),
   useQueryClient: () => ({ invalidateQueries: vi.fn(), getQueryState: vi.fn(), setQueryData: vi.fn() }),
-  useIsMutating: () => 0,
 }));
 
 type MotionDivProps = ComponentProps<'div'> & { initial?: unknown; animate?: unknown; exit?: unknown; transition?: unknown };
@@ -152,6 +145,7 @@ vi.mock('framer-motion', async (importOriginal) => ({
   },
 }));
 
+import { useMessageStatus } from '@/hooks/chat/useMessageStatus';
 import { useMessageReactions } from '@/hooks/chat/useMessageReactions';
 import { WhisperMode } from '@/components/inbox/WhisperMode';
 import { AudioMessagePlayer } from '@/components/inbox/AudioMessagePlayer';
@@ -176,7 +170,23 @@ describe('uniqueRealtimeTopic — sufixo por instância', () => {
 });
 
 describe('canais fixos virados canais por instância', () => {
-  it('(2) useMessageReactions: dois hooks da mesma mensagem pedem canais distintos', () => {
+  it('(2) useMessageStatus: dois hooks do mesmo contato pedem canais distintos e cada unmount remove o seu', () => {
+    const primeiro = renderHook(() => useMessageStatus('c1'));
+    const segundo = renderHook(() => useMessageStatus('c1'));
+
+    const nomes = h.nomesComPrefixo('message-status-c1');
+    expect(nomes).toHaveLength(2);
+    expect(new Set(nomes).size).toBe(2);
+
+    primeiro.unmount();
+    expect(h.removidos).toContain(nomes[0]);
+    expect(h.removidos).not.toContain(nomes[1]); // o canal do outro segue vivo
+
+    segundo.unmount();
+    expect(h.removidos).toEqual(expect.arrayContaining(nomes));
+  });
+
+  it('(3) useMessageReactions: dois hooks da mesma mensagem pedem canais distintos', () => {
     const primeiro = renderHook(() => useMessageReactions('m1'));
     const segundo = renderHook(() => useMessageReactions('m1'));
 
@@ -188,7 +198,7 @@ describe('canais fixos virados canais por instância', () => {
     segundo.unmount();
   });
 
-  it('(3) WhisperMode: duas montagens do mesmo contato pedem canais distintos', () => {
+  it('(4) WhisperMode: duas montagens do mesmo contato pedem canais distintos', () => {
     const primeiro = render(<WhisperMode contactId="c1" targetAgentId="a1" />);
     const segundo = render(<WhisperMode contactId="c1" targetAgentId="a1" />);
 
@@ -200,15 +210,16 @@ describe('canais fixos virados canais por instância', () => {
     segundo.unmount();
   });
 
-  it('(4) AudioMessagePlayer: nenhuma bolha abre canal próprio (P1-9 — transcrição vem pelo canal da conversa)', () => {
+  it('(5) AudioMessagePlayer: duas montagens da mesma mensagem pedem canais distintos', () => {
     const primeiro = render(<AudioMessagePlayer audioUrl="https://exemplo/a.ogg" messageId="m1" isSent={false} />);
     const segundo = render(<AudioMessagePlayer audioUrl="https://exemplo/a.ogg" messageId="m1" isSent={false} />);
 
-    // Sem canal por bolha não há colisão de tópico a evitar: a transcrição chega
-    // pela linha da mensagem que `useMessages` já entrega (props).
-    expect(h.nomesComPrefixo('transcription-m1')).toHaveLength(0);
+    const nomes = h.nomesComPrefixo('transcription-m1');
+    expect(nomes).toHaveLength(2);
+    expect(new Set(nomes).size).toBe(2);
 
     primeiro.unmount();
     segundo.unmount();
+    expect(h.removidos).toEqual(expect.arrayContaining(nomes));
   });
 });

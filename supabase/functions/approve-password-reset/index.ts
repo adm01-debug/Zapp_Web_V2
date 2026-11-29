@@ -1,15 +1,15 @@
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import {
   handleCors,
   errorResponse,
   internalErrorResponse,
   jsonResponse,
   requireEnv,
+  isAllowedOrigin,
   Logger,
-  enforceRateLimit,
+  checkRateLimit,
   getClientIP,
 } from "../_shared/validation.ts";
-import { isAllowedOrigin } from "../_shared/cors-origins.ts";
 import { ApprovePasswordResetSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 
 /** Endereço canônico do app — MESMA lista exata do CORS em `_shared/validation.ts`. */
@@ -43,8 +43,7 @@ export interface ApproveResetEmailClient {
 
 export interface ApproveResetDeps {
   env?: (name: string) => string;
-  // Rate limit persistente (edge_rate_limits) em vez do contador em memoria.
-  enforceRateLimit?: (key: string, maxRequests: number, windowMs: number) => PromiseLike<{ allowed: boolean }>;
+  checkRateLimit?: (key: string, maxRequests: number, windowMs: number) => { allowed: boolean };
   caller?: ApproveResetCallerClient;
   admin?: ApproveResetAdminClient;
   emailClient?: ApproveResetEmailClient;
@@ -85,11 +84,10 @@ export async function handleApprovePasswordResetRequest(
 
   const log = new Logger("approve-password-reset");
   const env = deps.env ?? requireEnv;
-  const rateLimit = deps.enforceRateLimit ?? enforceRateLimit;
+  const rateLimit = deps.checkRateLimit ?? checkRateLimit;
 
-  // Pre-auth: protege a funcao de quem ainda nao se autenticou (chave por IP).
   const ip = getClientIP(req);
-  const rl = await rateLimit(`approve-reset:${ip}`, 10, 60_000);
+  const rl = rateLimit(`approve-reset:${ip}`, 10, 60_000);
   if (!rl.allowed) return errorResponse("Rate limit exceeded", 429, req);
 
   try {
@@ -113,11 +111,6 @@ export async function handleApprovePasswordResetRequest(
       return errorResponse("Unauthorized", 401, req);
     }
 
-    // Pos-auth: chave por USUARIO. Sem isso, um admin comprometido que troca de IP
-    // passa so pelo contador por IP — e o contador em memoria zerava a cada isolate.
-    const userRl = await rateLimit(`approve-reset:user:${caller.id}`, 10, 60_000);
-    if (!userRl.allowed) return errorResponse("Rate limit exceeded", 429, req);
-
     // Só ADMIN aprova. O fluxo redefine a senha da conta alvo (eleva privilégio);
     // supervisor NÃO pode fazer isso por esta via — era `is_admin_or_supervisor`.
     const { data: isAdmin, error: roleError } = await supabaseUser.rpc("is_admin", { _user_id: caller.id });
@@ -130,27 +123,6 @@ export async function handleApprovePasswordResetRequest(
       return errorResponse("Only admins can approve password resets", 403, req);
     }
 
-    const supabaseAdmin: ApproveResetAdminClient =
-      deps.admin ?? createClient(supabaseUrl, env("SUPABASE_SERVICE_ROLE_KEY"));
-
-    // is_admin (acima) só confere o ROLE — um admin DESATIVADO (profiles.is_active
-    // = false) mantém role e JWT válidos até o token expirar e continuaria
-    // aprovando reset de terceiros. Reconsulta o estado ATUAL do perfil aqui,
-    // antes de qualquer efeito.
-    const { data: profileRow, error: profileError } = await supabaseAdmin
-      .from("profiles")
-      .select("is_active")
-      .eq("user_id", caller.id)
-      .maybeSingle();
-    if (profileError) {
-      log.error("Profile active check failed", { error: String(profileError) });
-      return internalErrorResponse(profileError, req);
-    }
-    if (!profileRow || (profileRow as { is_active: boolean | null }).is_active !== true) {
-      log.warn("Inactive admin attempted password-reset decision", { callerId: caller.id });
-      return errorResponse("Access denied", 403, req);
-    }
-
     const parsed = parseBody(ApprovePasswordResetSchema, await req.json());
     if (!parsed.success) {
       log.warn("Invalid body", { error: parsed.error });
@@ -158,6 +130,8 @@ export async function handleApprovePasswordResetRequest(
     }
 
     const { requestId, action, rejectionReason } = parsed.data;
+    const supabaseAdmin: ApproveResetAdminClient =
+      deps.admin ?? createClient(supabaseUrl, env("SUPABASE_SERVICE_ROLE_KEY"));
 
     log.info(`Processing ${action} for request ${requestId}`);
 
@@ -181,10 +155,7 @@ export async function handleApprovePasswordResetRequest(
     const now = new Date().toISOString();
 
     if (action === "reject") {
-      // CAS: so troca quem ainda esta 'pending'. Se outro pedido (aprovacao
-      // concorrente) ja decidiu, nenhuma linha e afetada e respondemos 409 —
-      // antes, o UPDATE cego sobrescrevia a decisao do outro admin.
-      const { data: rejectedRows, error: updateError } = await supabaseAdmin
+      const { error: updateError } = await supabaseAdmin
         .from("password_reset_requests")
         .update({
           status: "rejected",
@@ -193,17 +164,11 @@ export async function handleApprovePasswordResetRequest(
           rejection_reason: rejectionReason || "Solicitação rejeitada pelo administrador",
           updated_at: now,
         })
-        .eq("id", requestId)
-        .eq("status", "pending")
-        .select("id");
+        .eq("id", requestId);
 
       if (updateError) {
         log.error("Reject update failed", { error: updateError.message });
         return internalErrorResponse(updateError, req);
-      }
-      if (!Array.isArray(rejectedRows) || rejectedRows.length === 0) {
-        log.warn("Request changed state before reject", { requestId });
-        return errorResponse("Request already processed", 409, req);
       }
 
       const auditError = await recordAudit(supabaseAdmin, {
@@ -241,10 +206,7 @@ export async function handleApprovePasswordResetRequest(
       // diria "aprovado / e-mail enviado" sem nada ter sido entregue.
       log.error("Reset email send failed", { requestId, error: sendError?.message });
     } else {
-      // CAS: marca 'approved' so em quem ainda esta 'pending' e confere as linhas
-      // afetadas. Duas aprovacoes simultaneas: a que perde recebe 409 e nao
-      // reescreve reviewed_by de quem venceu.
-      const { data: approvedRows, error: updateError } = await supabaseAdmin
+      const { error: updateError } = await supabaseAdmin
         .from("password_reset_requests")
         .update({
           status: "approved",
@@ -252,17 +214,11 @@ export async function handleApprovePasswordResetRequest(
           reviewed_at: now,
           updated_at: now,
         })
-        .eq("id", requestId)
-        .eq("status", "pending")
-        .select("id");
+        .eq("id", requestId);
 
       if (updateError) {
         log.error("Approve update failed", { error: updateError.message });
         return internalErrorResponse(updateError, req);
-      }
-      if (!Array.isArray(approvedRows) || approvedRows.length === 0) {
-        log.warn("Request changed state before approve", { requestId });
-        return errorResponse("Request already processed", 409, req);
       }
     }
 

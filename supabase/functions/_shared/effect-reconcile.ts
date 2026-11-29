@@ -39,7 +39,7 @@
  * automação e fica para o humano — nunca se presume exactly-once.
  */
 
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { AiJobInfraError, type AiJob } from "./ai-jobs.ts";
 import { evoFetch, extractMessageId } from "./evolution-send.ts";
 
@@ -458,16 +458,12 @@ export function makeEffectReconcileDeps(opts: {
       : { status: "sent", external_id: externalId, sent_at: now, error_message: null, updated_at: now };
     // Guarda pelos estados INCERTOS: já confirmado por outro caminho não é
     // sobrescrito (idempotente). Linha fora desses estados → 0 linhas.
-    // C110: não sobrescreve resolução manual do operador (coluna só existe em messages)
-    let q = opts.supabase
+    const { data, error } = await opts.supabase
       .from(rule.sourceTable)
       .update(patch)
       .eq("id", ctx.sourceId)
-      .in("status", rule.uncertainStatuses);
-    if (rule.sourceTable === "messages") {
-      q = q.is("manually_resolved_at", null);
-    }
-    const { data, error } = await q.select("id");
+      .in("status", rule.uncertainStatuses)
+      .select("id");
     if (error) {
       throw new AiJobInfraError(
         `effect-reconcile: atualizacao de ${rule.sourceTable} falhou: ${error.message ?? "erro"}`,

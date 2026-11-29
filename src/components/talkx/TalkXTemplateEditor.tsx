@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useMemo, useRef, useSyncExternalStore } from 'react';
 import {
-  X, Check, Copy, ChevronLeft, ChevronRight, FileText, BarChart3, Image, Video, Music, Send, History, RotateCcw,
+  X, Check, Copy, ChevronLeft, ChevronRight, FileText, BarChart3, Image, Video, Music, Send, CheckCircle, XCircle, History, RotateCcw,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { TalkXTemplateTestDialog } from './TalkXTemplateTestDialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -26,6 +26,7 @@ import { useTalkX } from '@/hooks/integrations/useTalkX';
 import { KpiCard } from './kit/kpi';
 import { PRESETS_DO_PRODUTO } from './kit/dialogPresets';
 import { useTalkXConfirm } from './kit/useTalkXConfirm';
+import { parseTalkXTemplateRoute, type TalkXTemplateTab } from './talkxTemplateRoute';
 import {
   IconTile, RailCard, TalkXSkeletonRows, TEMPLATE_CATEGORIES, TEMPLATE_STATUS,
   VARIABLE_KEYS, personalizePreview, fmtInt,
@@ -56,31 +57,22 @@ function usePainelLargo() {
 interface Props {
   templates: TalkXTemplate[];
   isLoading: boolean;
-  /**
-   * X047 — estado da consulta de templates do PAI (a mesma que alimenta a biblioteca):
-   * com ela quebrada a biblioteca lateral mostra o erro com "Tentar novamente", nunca o vazio.
-   * O estado vem do pai de propósito: erro de uma chamada interna do hook não derruba uma
-   * biblioteca já carregada.
-   */
   isError?: boolean;
   error?: Error | null;
   onRetry?: () => void;
   editing: TalkXTemplate | null;
-  /** X094 — sub-aba aberta pelo endereço: Conteúdo (padrão), Variações A/B ou Histórico. */
-  initialTtab?: 'conteudo' | 'ab' | 'historico';
-  /** X094 — avisa o pai quando a biblioteca lateral troca o template ativo (o endereço acompanha). */
-  onActiveTemplateChange?: (templateId: string) => void;
   onClose: () => void;
   /** X091 — clique do widget "Em andamento" abre o monitor da campanha. */
   onOpenMonitor?: (campaignId: string) => void;
+  /** X094 — sub-aba pedida no endereço: `ttab=conteudo|ab|historico`. */
+  initialTtab?: TalkXTemplateTab;
+  /** X094 — troca de template feita na biblioteca lateral chega ao endereço. */
+  onActiveTemplateChange?: (templateId: string) => void;
 }
 
-export function TalkXTemplateEditor({
-  templates, isLoading, isError = false, error = null, onRetry, editing, initialTtab = 'conteudo',
-  onActiveTemplateChange, onClose, onOpenMonitor,
-}: Props) {
+export function TalkXTemplateEditor({ templates, isLoading, isError = false, error = null, onRetry, editing, onClose, onOpenMonitor, initialTtab = 'conteudo', onActiveTemplateChange }: Props) {
   const {
-    createTemplate, updateTemplate, duplicateTemplate, fetchVersionHistory, fetchVariants,
+    createTemplate, updateTemplate, duplicateTemplate, testTemplate, fetchVersionHistory, fetchVariants,
     saveVariant, deleteVariant, countVariantRecipients,
   } = useTalkXTemplates();
   const messageEditorRef = useRef<TalkXMessageEditorHandle>(null);
@@ -99,9 +91,11 @@ export function TalkXTemplateEditor({
   const [eTagInput, setETagInput] = useState('');
   const [eCustomVars, setECustomVars] = useState<string[]>(editing?.custom_variables ?? []);
   const [eCustomVarInput, setECustomVarInput] = useState('');
-  // E47: test sheet — a janela é a MESMA do cartão/lista (`TalkXTemplateTestDialog`),
-  // que escolhe a conexão (o `talkx-send` exige `connectionId`).
+  // E47: test sheet
   const [showTest, setShowTest] = useState(false);
+  const [testPhone, setTestPhone] = useState('');
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState<{ ok: boolean; msg: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [activeTemplateId, setActiveTemplateId] = useState<string | null>(editing?.id ?? null);
   const [expectedUpdatedAt, setExpectedUpdatedAt] = useState<string | null>(editing?.updated_at ?? null);
@@ -111,11 +105,9 @@ export function TalkXTemplateEditor({
     tags: string[]; custom_variables: string[]; created_at: string;
   }>>([]);
   const [loadingVersions, setLoadingVersions] = useState(false);
-  // Sub-aba que o ENDEREÇO pediu: ela segue aberta quando a biblioteca lateral troca de
-  // template (o endereço preserva o `ttab`). Abrir/fechar à mão fora dela é transitório.
-  const [ttabDoEndereco, setTtabDoEndereco] = useState(initialTtab);
   const [showVersions, setShowVersions] = useState(initialTtab === 'historico');
   const [variants, setVariants] = useState<TemplateVariant[]>([]);
+  // X094 — a sub-aba do endereço abre o painel correspondente já carregado.
   const [showVariants, setShowVariants] = useState(initialTtab === 'ab');
   const [savingVariant, setSavingVariant] = useState(false);
   // R2-MOD-024: respostas atrasadas não podem contaminar o template seguinte.
@@ -136,7 +128,6 @@ export function TalkXTemplateEditor({
   const activateTemplate = (templateId: string) => {
     activeTemplateIdRef.current = templateId;
     setActiveTemplateId(templateId);
-    onActiveTemplateChange?.(templateId);
   };
 
   // Template ativo derivado de activeTemplateId (pode diferir de editing apos carga da biblioteca)
@@ -227,25 +218,35 @@ export function TalkXTemplateEditor({
   const loadTemplate = async (t: TalkXTemplate) => {
     setVersions([]); setShowVersions(false);
     if (isDirty && !(await confirmar(PRESETS_DO_PRODUTO.descartarAlteracoes))) return;
-    // A sub-aba pedida pelo endereço segue aberta na troca (o endereço mantém o `ttab`):
-    // variantes/versões passam a ser as do novo template.
-    const manterVariacoes = ttabDoEndereco === 'ab' && showVariants;
-    const manterHistorico = ttabDoEndereco === 'historico' && showVersions;
     // A ref muda antes do estado para fechar a janela entre o clique e o efeito.
     activateTemplate(t.id);
+    // X094 — a ref sozinha não basta: o endereço da tela 05 é a fonte de verdade do
+    // template aberto e precisa acompanhar a troca feita aqui na biblioteca lateral.
+    onActiveTemplateChange?.(t.id);
     versionsTemplateIdRef.current = null;
     // R2-MOD-024: trocar de template zera o loading do historico. Sem isto, uma
     // resposta pendente de A descartada na troca para B prendia `loadingVersions`.
     setLoadingVersions(false);
     setSavingVariant(false);
-    setVariants([]); setShowVariants(manterVariacoes);
+    setVariants([]); setShowVariants(false);
     setExpectedUpdatedAt(t.updated_at);
-    setVersions([]); setShowVersions(manterHistorico);
+    setVersions([]); setShowVersions(false);
     setEName(t.name); setEDesc(t.description ?? ''); setECat(t.category);
     setEContent(t.content); setEMediaUrl(t.media_url ?? ''); setEMediaType(t.media_type ?? '');
     setEHasMedia(!!t.media_url); setEStatus(t.status); setETags(t.tags ?? []); setECustomVars(t.custom_variables ?? []);
-    if (manterVariacoes) void loadVariants(t.id);
-    if (manterHistorico) void fetchVersions(t.id);
+
+    // X094 — se a troca veio enquanto uma sub-aba estava no endereço, a tela não
+    // pode mostrar Conteúdo enquanto a URL ainda diz `ttab=ab|historico`: mantém
+    // a mesma sub-aba no novo template e carrega os dados dela.
+    const nextTab = parseTalkXTemplateRoute(window.location.search).route?.ttab ?? initialTtab;
+    if (nextTab === 'ab') {
+      setShowVariants(true);
+      void loadVariants(t.id);
+    }
+    else if (nextTab === 'historico') {
+      setShowVersions(true);
+      void fetchVersions(t.id);
+    }
   };
 
   // V26 — variáveis conhecidas do editor: as built-in + as personalizadas deste template.
@@ -258,7 +259,24 @@ export function TalkXTemplateEditor({
   const insertAtCursor = (text: string) => messageEditorRef.current?.insertAtCursor(text);
 
 
-  // V26 — variáveis conhecidas do editor: as built-in + as personalizadas deste template.
+  /** E47: envia mensagem de teste para o numero informado */
+  const handleTest = async () => {
+    const phone = testPhone.replace(/\D/g, '');
+    if (!phone || phone.length < 10) { setTestResult({ ok: false, msg: 'Número inválido' }); return; }
+    if (!eContent.trim()) { setTestResult({ ok: false, msg: 'Template vazio' }); return; }
+    setTesting(true); setTestResult(null);
+    try {
+      await testTemplate({ templateContent: eContent, mediaUrl: eHasMedia ? eMediaUrl : null, mediaType: eHasMedia ? eMediaType : null, phone, customVariables: eCustomVars });
+      setTestResult({ ok: true, msg: `Mensagem enviada para ${phone}` });
+    } catch (e) {
+      setTestResult({ ok: false, msg: e instanceof Error ? e.message : 'Erro desconhecido' });
+    } finally {
+      setTesting(false);
+    }
+  };
+
+
+  /** R2-MOD-024: a origem (template) da resposta ainda é o template ativo? */
   const isActiveOrigin = (templateId: string | null | undefined) =>
     !!templateId && templateId === activeTemplateIdRef.current;
 
@@ -284,21 +302,6 @@ export function TalkXTemplateEditor({
     if (!isActiveOrigin(templateId)) return;
     setVariants(vs);
   };
-
-  // X094 — editor aberto pelo endereço em `ttab=ab|historico`: busca o que a sub-aba mostra, uma
-  // única vez, para o template inicial. As funções de busca mudam de identidade a cada render;
-  // a ref guarda a versão atual sem reabrir o efeito.
-  const buscasRef = useRef({ variantes: loadVariants, versoes: fetchVersions });
-  useEffect(() => { buscasRef.current = { variantes: loadVariants, versoes: fetchVersions }; });
-  const ttabInicialRef = useRef<typeof initialTtab | null>(initialTtab);
-  const editingId = editing?.id ?? null;
-  useEffect(() => {
-    const ttab = ttabInicialRef.current;
-    ttabInicialRef.current = null;
-    if (!ttab || !editingId) return;
-    if (ttab === 'ab') void buscasRef.current.variantes(editingId);
-    if (ttab === 'historico') void buscasRef.current.versoes(editingId);
-  }, [editingId]);
 
   const removeVariant = async (variant: TemplateVariant) => {
     const templateId = variant.template_id;
@@ -379,6 +382,17 @@ export function TalkXTemplateEditor({
     }
   };
 
+  // X094 — a sub-aba pedida no endereço abre o painel correspondente já carregado:
+  // `ttab=ab` traz as variantes e `ttab=historico` traz as versões do template aberto.
+  // Só a sub-aba do endereço monta o painel; reabrir o mesmo template não recarrega.
+  useEffect(() => {
+    const templateId = activeTemplateIdRef.current;
+    if (!templateId) return;
+    if (initialTtab === 'ab') void loadVariants(templateId);
+    else if (initialTtab === 'historico') void fetchVersions(templateId);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialTtab]);
+
   /** E46: restaura campos de uma versao anterior */
   const restoreVersion = async (v: typeof versions[0]) => {
     // R2-MOD-024: recusa restaurar histórico que não pertence ao template ativo.
@@ -419,7 +433,7 @@ export function TalkXTemplateEditor({
             <History className="w-3.5 h-3.5 text-foreground-secondary" />
             <p className="text-xs font-semibold text-foreground">Variações A/B</p>
           </div>
-          <button type="button" onClick={async () => { if (showVariants && ttabDoEndereco === 'ab') setTtabDoEndereco('conteudo'); setShowVariants(!showVariants); if (!showVariants && activeTemplateId) { await loadVariants(activeTemplateId); } }} className="h-7 px-2 rounded-md text-2xs font-medium border border-border/60 bg-input/40 hover:bg-muted/50">{showVariants ? 'Ocultar' : (variants.length > 0 ? `${variants.length} variante(s)` : 'Adicionar variante')}</button>
+          <button type="button" onClick={async () => { setShowVariants(!showVariants); if (!showVariants && activeTemplateId) { await loadVariants(activeTemplateId); } }} className="h-7 px-2 rounded-md text-2xs font-medium border border-border/60 bg-input/40 hover:bg-muted/50">{showVariants ? 'Ocultar' : (variants.length > 0 ? `${variants.length} variante(s)` : 'Adicionar variante')}</button>
         </div>
         {showVariants && (
           <div className="space-y-2 mt-1 mb-3">
@@ -442,7 +456,7 @@ export function TalkXTemplateEditor({
         )}
         <div className="flex items-center justify-between mb-2 pt-3 border-t border-border/50">
           <p className="text-xs font-semibold text-foreground">Histórico</p>
-          <button type="button" onClick={() => { if (showVersions && ttabDoEndereco === 'historico') setTtabDoEndereco('conteudo'); setShowVersions(!showVersions); if (!showVersions && activeTemplateId) void fetchVersions(activeTemplateId); }} className="h-7 px-2 rounded-md text-2xs font-medium border border-border/60 bg-input/40 hover:bg-muted/50">{showVersions ? 'Ocultar' : 'Ver versões'}</button>
+          <button type="button" onClick={() => { setShowVersions(!showVersions); if (!showVersions && activeTemplateId) void fetchVersions(activeTemplateId); }} className="h-7 px-2 rounded-md text-2xs font-medium border border-border/60 bg-input/40 hover:bg-muted/50">{showVersions ? 'Ocultar' : 'Ver versões'}</button>
         </div>
         {showVersions && (
           <div className="space-y-1">
@@ -452,7 +466,7 @@ export function TalkXTemplateEditor({
                   <p className="text-2xs font-semibold text-foreground">v{v.version_number} · {v.name.slice(0, 20)}</p>
                   <p className="text-3xs text-muted-foreground">{new Date(v.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</p>
                 </div>
-                <button type="button" onClick={() => { void restoreVersion(v); }} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
+                <button type="button" onClick={() => restoreVersion(v)} className="h-6 w-6 rounded flex items-center justify-center hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0"><RotateCcw className="w-3 h-3" /></button>
               </div>
             ))}
           </div>
@@ -530,14 +544,6 @@ export function TalkXTemplateEditor({
 
       {/* === COLUNA CENTRO: editor === */}
       <div className="flex-1 min-w-0 space-y-3">
-        {/* X094 — trilha da tela 05, no mesmo desenho do wizard: o editor é uma tela interna do módulo. */}
-        <nav aria-label="Trilha de navegação" className="flex items-center gap-1.5 text-2xs text-muted-foreground px-0.5">
-          <span>Talk X</span>
-          <span className="text-border">›</span>
-          <span>Campanhas</span>
-          <span className="text-border">›</span>
-          <span className="text-foreground font-medium">Templates</span>
-        </nav>
         {/* X091 — faixa de KPIs da tela 05 (números da biblioteca, RPC X086) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <KpiCard icon={FileText} color="blue" index={0} label="Total de Templates" value={libStats?.total ?? null} bars={libStats?.created_series ?? null} comparison={{ current: libStats?.created_current_month ?? null, previous: libStats?.created_previous_month ?? null, kind: 'relative' }} hint="vs. mês anterior (templates criados)" />
@@ -545,6 +551,15 @@ export function TalkXTemplateEditor({
           <KpiCard icon={BarChart3} color="violet" index={2} label="Melhor taxa de resposta" value={libStats?.best_reply?.reply_rate_pct ?? null} suffix="%" hint={libStats?.best_reply?.name ? `Template: ${libStats.best_reply.name}${libStats.best_reply.version ? ` v${libStats.best_reply.version}` : ''}` : 'Ranking só com base mínima de enviados'} />
           <KpiCard icon={Image} color="amber" index={3} label="Templates com mídia" value={libStats?.with_media ?? null} bars={libStats?.with_media_series ?? null} hint={libStats?.with_media != null && libStats.total ? `${Math.round((libStats.with_media / libStats.total) * 100)}% do total` : 'Templates com mídia'} />
         </div>
+        {/* X094 — trilha da tela 05: o editor é uma tela interna do módulo, no mesmo
+            desenho do breadcrumb do wizard. */}
+        <nav aria-label="Trilha de navegação" className="flex items-center gap-1.5 text-2xs text-muted-foreground px-0.5">
+          <span>Talk X</span>
+          <span className="text-border">›</span>
+          <span>Campanhas</span>
+          <span className="text-border">›</span>
+          <span className="text-foreground font-medium">Templates</span>
+        </nav>
         {/* Header */}
         <div className="rounded-2xl bg-card border border-border/70 p-4 flex flex-wrap items-center gap-3">
           <button
@@ -592,7 +607,7 @@ export function TalkXTemplateEditor({
             {editing && (
               <GhostButton icon={Copy} onClick={() => { duplicateTemplate.mutate(activeTemplate ?? editing); onClose(); }}>Duplicar</GhostButton>
             )}
-            <GhostButton icon={Send} onClick={() => setShowTest(true)}>Testar</GhostButton>
+            <GhostButton icon={Send} onClick={() => { setShowTest(true); setTestResult(null); }}>Testar</GhostButton>
             <PrimaryButton
               icon={saving ? undefined : Check}
               onClick={save}
@@ -623,11 +638,16 @@ export function TalkXTemplateEditor({
             </div>
           </div>
 
+          {/* X094 — a descrição já existia no estado (e ia para o banco no save) mas
+              não tinha campo: não havia como escrevê-la em lugar nenhum. */}
           <div>
             <Label htmlFor="talkx-template-descricao" className="text-xs text-foreground-secondary">Descrição</Label>
             <Input
-              id="talkx-template-descricao" value={eDesc} onChange={(e) => setEDesc(e.target.value)}
-              placeholder="Breve descrição do template (opcional)" className="mt-1.5 h-10 bg-input/40 border-border/70"
+              id="talkx-template-descricao"
+              value={eDesc}
+              onChange={(e) => setEDesc(e.target.value)}
+              placeholder="Para que serve este template"
+              className="mt-1.5 h-10 bg-input/40 border-border/70"
             />
           </div>
 
@@ -809,24 +829,23 @@ export function TalkXTemplateEditor({
         {painelLateral}
       </aside>
 
-      {/* E47: Test Dialog — a mesma janela do cartão/lista (escolhe a conexão) */}
+      {/* E47: Test Dialog */}
       {dialogo}
-      {showTest && (
-        <TalkXTemplateTestDialog
-          template={editing ?? {
-            id: activeTemplateId ?? '', name: eName || 'Novo template', description: null,
-            category: eCat, content: eContent, media_url: eMediaUrl || null, media_type: eMediaType || null,
-            tags: eTags, status: eStatus, use_count: 0, custom_variables: eCustomVars,
-            created_by: null, created_at: '', updated_at: expectedUpdatedAt ?? '',
-          }}
-          open
-          onClose={() => setShowTest(false)}
-          contentOverride={eContent}
-          mediaUrlOverride={eHasMedia ? eMediaUrl : null}
-          mediaTypeOverride={eHasMedia ? eMediaType : null}
-          customVariables={eCustomVars}
-        />
-      )}
+      <Dialog open={showTest} onOpenChange={setShowTest}><DialogContent className="max-w-sm"><DialogHeader><DialogTitle>Testar template</DialogTitle><DialogDescription>Envia a mensagem personalizada para um número via WhatsApp.</DialogDescription></DialogHeader>
+            <div>
+              <Label className="text-xs text-foreground-secondary">Número de destino</Label>
+              <Input value={testPhone} onChange={(e) => setTestPhone(e.target.value)} placeholder="5541999001234" className="mt-1.5 h-10 bg-input/40 border-border/70 font-mono" />
+            </div>
+            {testResult && (
+              <div className={testResult.ok ? 'flex items-center gap-2 text-dash-green text-xs' : 'flex items-center gap-2 text-dash-red text-xs'}>
+                {testResult.ok ? <CheckCircle className="w-4 h-4 flex-shrink-0" /> : <XCircle className="w-4 h-4 flex-shrink-0" />}
+                {testResult.msg}
+              </div>
+            )}
+            <div className="flex gap-2 pt-1">
+              <button type="button" onClick={() => setShowTest(false)} className="flex-1 h-9 rounded-lg border border-border/70 bg-input/40 text-[13px] font-medium">Fechar</button>
+              <button type="button" onClick={handleTest} disabled={testing || !testPhone.trim()} className="flex-1 h-9 rounded-lg bg-primary text-white text-[13px] font-semibold disabled:opacity-50 flex items-center justify-center gap-1.5">{testing ? 'Enviando...' : (<><Send className="w-3.5 h-3.5" /> Enviar</>)}</button>
+            </div></DialogContent></Dialog>
     </div>
   );
 }

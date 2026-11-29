@@ -9,22 +9,6 @@ vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: h.insights, isLoading: false, isError: false, error: null }),
 }));
 
-// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
-vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
-  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
-}));
-
-// X051: a revisão do wizard passou a resolver o disparo pelo controlador único
-// (`useTalkXLifecycle` → `useTalkX`, que usa react-query). Sem a porta mockada
-// o render da revisão cai em "No QueryClient set"; nenhuma asserção deste
-// arquivo toca nas operações do ciclo de vida.
-vi.mock('@/hooks/integrations/useTalkX', () => ({
-  useTalkX: () => ({
-    startCampaign: vi.fn(), pauseCampaign: vi.fn(), cancelCampaign: vi.fn(),
-    updateCampaign: { mutateAsync: vi.fn() },
-  }),
-}));
-
 vi.mock('@/hooks/crm/useContactCustomFields', () => ({
   useContactCustomFields: () => ({ fields: [] }),
 }));

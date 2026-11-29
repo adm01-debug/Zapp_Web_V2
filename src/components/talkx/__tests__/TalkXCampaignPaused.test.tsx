@@ -1,8 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
 import React from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { createTestQueryClient } from '@/test/mocks/queryClient';
 
 /**
  * Tela 13 — "Campanha Pausada" (X156 · F11 Acompanhar campanha).
@@ -103,17 +101,13 @@ function setQueryState(over: Partial<QueryState>) {
   };
 }
 
-// Os painéis (X160) vêm de um `useQuery` próprio da tela: precisa de QueryClient na árvore.
-function view({ pausedByName }: { pausedByName?: string | null } = {}) {
+function view() {
   return (
-    <QueryClientProvider client={createTestQueryClient()}>
-      <TalkXCampaignPaused
-        campaignId="camp-pausada-1"
-        pausedByName={pausedByName}
-        onBack={h.onBack}
-        onStatusChange={h.onStatusChange}
-      />
-    </QueryClientProvider>
+    <TalkXCampaignPaused
+      campaignId="camp-pausada-1"
+      onBack={h.onBack}
+      onStatusChange={h.onStatusChange}
+    />
   );
 }
 
@@ -122,7 +116,6 @@ describe('TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)', () =>
     h.refetchCampaigns.mockClear();
     h.startCampaign.mockReset();
     h.cancelCampaign.mockReset();
-    vi.mocked(toast.error).mockClear();
     h.onBack.mockClear();
     h.onStatusChange.mockClear();
     vi.mocked(toast.error).mockClear();
@@ -140,14 +133,7 @@ describe('TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)', () =>
     expect(h.onStatusChange).not.toHaveBeenCalled();
   });
 
-  it('quem pausou é nomeado quando o contêiner resolve paused_by', () => {
-    setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
-    render(view({ pausedByName: 'Ana Souza' }));
-
-    expect(screen.getByText(/Pausada por Ana Souza em 06 set 2026/)).toBeTruthy();
-  });
-
-  it('retomar: UM clique, sem modal (decisão do dono, 2026-11-13); o botão espera o servidor', async () => {
+  it('retomar: o modal não fecha antes de o servidor confirmar', async () => {
     setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
     let resolveStart: (v: boolean) => void = () => undefined;
     h.startCampaign.mockImplementation(() => new Promise<boolean>((resolve) => { resolveStart = resolve; }));
@@ -155,44 +141,41 @@ describe('TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13)', () =>
     render(view());
 
     fireEvent.click(screen.getByRole('button', { name: 'Retomar campanha' }));
+    expect(screen.getByText('Retomar campanha?')).toBeTruthy();
+    // o modal nomeia a campanha (o cabeçalho também traz o nome: escopo no modal)
+    expect(within(screen.getByRole('alertdialog')).getByText(/Reativação de Leads/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Retomar' }));
     expect(h.startCampaign).toHaveBeenCalledWith('camp-pausada-1');
-    expect(screen.queryByRole('alertdialog')).toBeNull();
-    expect(screen.queryByText('Retomar campanha?')).toBeNull();
-    // resposta pendente: o botão fica ocupado e um segundo clique não dispara de novo
-    const ocupado = await screen.findByRole('button', { name: 'Retomando…' });
-    expect((ocupado as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(ocupado);
-    expect(h.startCampaign).toHaveBeenCalledTimes(1);
+    // resposta ainda pendente: o modal continua aberto (nada de sucesso antecipado)
+    expect(screen.getByText('Retomar campanha?')).toBeTruthy();
 
     await act(async () => { resolveStart(true); });
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Retomar campanha' })).toBeTruthy());
-    // um toast só: o de sucesso é do próprio startCampaign (mockado aqui)
-    expect(toast.error).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.queryByText('Retomar campanha?')).toBeNull());
   });
 
-  it('retomar recusado pelo servidor: sem modal e sem segundo toast (o startCampaign já avisou)', async () => {
+  it('retomar recusado pelo servidor: o modal continua aberto', async () => {
     setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
     h.startCampaign.mockResolvedValue(false);
 
     render(view());
     fireEvent.click(screen.getByRole('button', { name: 'Retomar campanha' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retomar' }));
 
     await waitFor(() => expect(h.startCampaign).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Retomar campanha' })).toBeTruthy());
-    expect(screen.queryByRole('alertdialog')).toBeNull();
-    expect(toast.error).not.toHaveBeenCalled();
+    expect(screen.getByText('Retomar campanha?')).toBeTruthy();
   });
 
-  it('retomar com a chamada estourando: avisa o operador uma vez', async () => {
+  it('retomar com a chamada estourando: avisa o operador e mantém o modal aberto', async () => {
     setQueryState({ campaigns: [PAUSED_CAMPAIGN] });
     h.startCampaign.mockRejectedValue(new Error('falha de rede T13'));
 
     render(view());
     fireEvent.click(screen.getByRole('button', { name: 'Retomar campanha' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retomar' }));
 
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao retomar a campanha.'));
-    expect(toast.error).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.getByText('Retomar campanha?')).toBeTruthy();
   });
 
   it('encerrar: chama o servidor e só volta para a lista depois do aceite', async () => {

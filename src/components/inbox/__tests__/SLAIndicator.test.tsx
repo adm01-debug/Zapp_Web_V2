@@ -3,17 +3,12 @@ import { render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 
 // Mock framer-motion
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: {
-        div: ({ children, ...props }: ComponentProps<'div'>) => <div {...props}>{children}</div>,
-        circle: (props: ComponentProps<'circle'>) => <circle {...props} />,
-      },
-      useReducedMotion: vi.fn(() => null),
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: ({ children, ...props }: ComponentProps<'div'>) => <div {...props}>{children}</div>,
+    circle: (props: ComponentProps<'circle'>) => <circle {...props} />,
+  },
+}));
 
 import { SLAIndicator } from '../SLAIndicator';
 

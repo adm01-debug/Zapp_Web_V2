@@ -291,30 +291,18 @@ export function existeView(nome) {
 }
 
 // Artefato de monitoramento = algo que checa a URL de fora: workflow agendado ou script.
-// "monitor" sozinho é amplo demais: scripts de auditoria internos (ex.: Talk X Monitor Panel)
-// não medem uptime do front e não podem transformar o SLO de front em REAL/PARCIAL.
-const ARTEFATO_MONITOR_EXTERNO =
-  /(uptime|health[-_.]?check|external[-_.]?monitor|monitor[-_.]?externo|front[-_.]?(monitor|uptime|release[-_.]?targets)|monitor[-_.]?front|version[-_.]?json)/i;
-
-export function nomesIndicamArtefatoMonitor(nomes) {
-  return nomes.some((n) => ARTEFATO_MONITOR_EXTERNO.test(n));
-}
-
 export function existeArtefatoMonitor() {
   const nomes = [];
   const dirWf = path.join(RAIZ, '.github/workflows');
   if (fs.existsSync(dirWf)) nomes.push(...fs.readdirSync(dirWf));
   const dirScripts = path.join(RAIZ, 'scripts');
-  // edge-deploy/ contém scripts de pós-deploy (taxa de erro), não monitores de uptime do front.
-  const EXCLUIR_SCRIPTS = new Set(['edge-deploy']);
   if (fs.existsSync(dirScripts)) {
     for (const sub of fs.readdirSync(dirScripts)) {
-      if (EXCLUIR_SCRIPTS.has(sub)) continue;
       const p = path.join(dirScripts, sub);
       if (fs.statSync(p).isDirectory()) nomes.push(...fs.readdirSync(p));
     }
   }
-  return nomesIndicamArtefatoMonitor(nomes);
+  return nomes.some((n) => /uptime|monitor|health-check/i.test(n));
 }
 
 const IGNORAR_SRC = /(__tests__|__fixtures__|__mocks__|node_modules|\.test\.|\.spec\.)/;
@@ -357,14 +345,14 @@ test('o runbook de SLOs fecha os invariantes de honestidade (I1–I6)', () => {
   assert.deepEqual(problemas, [], `docs/runbooks/slo.md:\n- ${problemas.join('\n- ')}`);
 });
 
-test('o runbook registra o monitor externo horário como cobertura PARCIAL', () => {
+test('o runbook continua dizendo que o monitor externo NÃO existe', () => {
   const doc = fs.readFileSync(path.join(RAIZ, DOC), 'utf8');
-  assert.match(doc, /front-release-targets\.yml[^]*a cada hora/i);
-  assert.equal(existeArtefatoMonitor(), true, 'o monitor documentado precisa existir no repositório');
+  assert.match(doc, /monitor externo de uptime continua n[ãa]o existindo/i);
+  assert.equal(existeArtefatoMonitor(), false, 'surgiu um artefato de monitoramento: atualize o runbook');
   const tabela = tabelaDoTitulo(doc, 'SLOs propostos');
   const front = tabela.find(({ celulas }) => /front dispon/i.test(celulas[0]));
   assert.ok(front, 'linha do SLO de front ausente');
-  assert.match(front.celulas[front.celulas.length - 1], /^PARCIAL/, 'monitor horário ainda não mede o SLO por minuto');
+  assert.match(front.celulas[front.celulas.length - 1], /^PENDENTE/, 'SLO de front sem fonte real tem de ser PENDENTE');
 });
 
 // ---------------------------------------------------------------------------
@@ -380,8 +368,8 @@ function mutar(troca, por) {
   return analisar(mutado, AMB_REPO);
 }
 
-test('mutação do ambiente real: remover o artefato do monitor acusa I3', () => {
-  const problemas = analisar(lerDoc(), { ...AMB_REPO, existeArtefatoMonitor: () => false });
+test('mutação no documento real: SLO de front de PENDENTE para REAL acusa I3', () => {
+  const problemas = mutar('(HTTP 200 + JSON) a cada 1 min | PENDENTE', '(HTTP 200 + JSON) a cada 1 min | REAL');
   assert.ok(problemas.some((p) => p.startsWith('I3')), problemas.join('; '));
 });
 
@@ -486,11 +474,6 @@ test('fixture I3: com o artefato de monitoramento presente, o REAL passa', () =>
   const fixt = tabela('| Front disponível | 99,9 % | monitor externo em /version.json | REAL |') + secaoXrid('não');
   const amb = { ...OK, existeArtefatoMonitor: () => true };
   assert.deepEqual(analisar(fixt, amb), []);
-});
-
-test('fixture I3: auditoria Talk X Monitor Panel não conta como monitor externo de uptime', () => {
-  assert.equal(nomesIndicamArtefatoMonitor(['talkx-monitor-panel.test.sh']), false);
-  assert.equal(nomesIndicamArtefatoMonitor(['uptime-check.mjs']), true);
 });
 
 test('fixture I2: caminho citado que não existe é acusado', () => {

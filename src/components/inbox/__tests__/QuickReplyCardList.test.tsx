@@ -3,20 +3,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import type { QuickReplyTemplate } from '@/hooks/chat/useQuickReplies';
 
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  return {
-    ...actual,
-    motion: new Proxy({}, {
-        get: (_t, tag: string) => (props: Record<string, unknown>) => {
-          const { children, initial, animate, exit, transition, layout, ...rest } = props;
-          return React.createElement(tag, rest as Record<string, unknown>, children as React.ReactNode);
-        },
-      }),
-      AnimatePresence: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
-      useReducedMotion: vi.fn(() => null),
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: new Proxy({}, {
+    get: (_t, tag: string) => (props: Record<string, unknown>) => {
+      const { children, initial, animate, exit, transition, layout, ...rest } = props;
+      return React.createElement(tag, rest as Record<string, unknown>, children as React.ReactNode);
+    },
+  }),
+  AnimatePresence: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
+}));
 
 import { QuickReplyCardList } from '../quick-replies/QuickReplyCardList';
 
@@ -149,6 +144,6 @@ describe('QuickReplyCardList — ações', () => {
   it('marca o cartão favorito com o realce visual', () => {
     setup({ isFavorite: vi.fn().mockReturnValue(true) });
     const card = screen.getByText('Boas-vindas').closest('div.p-3') as HTMLElement;
-    expect(card.className).toContain('border-warning/30');
+    expect(card.className).toContain('border-yellow-400/30');
   });
 });

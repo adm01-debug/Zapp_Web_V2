@@ -33,8 +33,6 @@ Storage.
 | `useTeamMessages`                  | `useTeamMessages.ts`         | rpc     | `get_team_messages_page`               |
 | `useTeamMessages`                  | `useTeamMessages.ts`         | rpc     | `mark_team_conversation_read`          |
 | `useTeamMessages`                  | `useTeamMessages.ts`         | canal   | `team-messages-<conversationId>`       |
-| `useTeamReadState`                 | `useTeamReadState.ts`        | tabela  | `team_message_read_state`              |
-| `useTeamReadState`                 | `useTeamReadState.ts`        | canal   | `team-read-state-<conversationId>`     |
 | `useTeamMessageReactions`          | `useTeamMessageReactions.ts` | tabela  | `team_message_reactions`               |
 | `useTeamMessageReactions`          | `useTeamMessageReactions.ts` | rpc     | `toggle_team_reaction`                 |
 | `useTeamMessageReactions`          | `useTeamMessageReactions.ts` | canal   | `team-reactions-<conversationId>`      |
@@ -50,10 +48,9 @@ Storage.
 | `useRemoveConversationMember`      | `useTeamChatMutations.ts`    | tabela  | `team_conversation_members`            |
 | `useLeaveConversation`             | `useTeamChatMutations.ts`    | tabela  | `team_conversation_members`            |
 | `useTransferConversation`          | `useTeamChatMutations.ts`    | rpc     | `transfer_team_conversation_ownership` |
-| `useTransferConversationDepartment` | `useTeamChatMutations.ts`   | rpc     | `transfer_team_conversation_department` |
 | `useDeleteConversation`            | `useTeamChatMutations.ts`    | tabela  | `team_conversations`                   |
 | `useAddConversationMembers`        | `useTeamChatMembers.ts`      | tabela  | `team_conversation_members`            |
-| `useTeamMemberDetails`             | `useTeamMemberDetails.ts`    | rpc     | `get_team_birthdays`                   |
+| `useTeamMemberDetails`             | `useTeamMemberDetails.ts`    | rpc     | `get_team_profiles`                    |
 | `useTeamPerformance`               | `useTeamPerformance.ts`      | tabela  | `team_messages`                        |
 | `useParticipantStats`              | `useParticipantStats.ts`     | tabela  | `team_messages`                        |
 | `useActiveDepartments`             | `useActiveDepartments.ts`    | tabela  | `departments`                          |
@@ -61,8 +58,7 @@ Storage.
 | `useTeamPresence`                  | `useTeamPresence.ts`         | canal   | `team-presence-<conversationId>`       |
 | `useDepartmentProfiles`            | `useDepartmentManagement.ts` | rpc     | `get_team_profiles`                    |
 | `useDepartmentAuditLogs`           | `useDepartmentManagement.ts` | tabela  | `department_audit_logs`                |
-| `useDepartmentInvites`             | `useDepartmentManagement.ts` | tabela  | `department_invitations`               |
-| `useCreateDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `create_department_invite`             |
+| `useDepartmentInvites`             | `useDepartmentManagement.ts` | tabela  | `department_invites`                   |
 | `useDepartmentWhatsAppCredentials` | `useDepartmentManagement.ts` | rpc     | `get_department_whatsapp_mode`         |
 | `uploadTeamMedia`                  | `uploadTeamMedia.ts`         | storage | `team-chat-files`                      |
 
@@ -70,10 +66,7 @@ Eventos assinados nos canais de dados: `useTeamConversations` escuta `*` em
 `team_messages` e em `team_conversation_members` e `UPDATE` em
 `team_message_receipts` — o desenho é "qualquer coisa muda o inbox";
 `useTeamMessages` escuta `*` em `team_messages` com
-`filter: conversation_id=eq.<conversationId>`; `useTeamReadState` escuta `*` em
-`team_message_receipts` (sem filtro, como `useTeamConversations`) e revalida só a
-chave da conversa aberta — é o que faz o tick de "entregue/lido" mudar ao vivo;
-`useTeamMessageReactions` escuta
+`filter: conversation_id=eq.<conversationId>`; `useTeamMessageReactions` escuta
 `*` em `team_message_reactions` com o mesmo filtro. O badge de não lidas do
 módulo (`useTeamUnreadTotal`) não abre canal nem dispara consulta: lê o
 `unread_count` do inbox que já está em cache na chave de `useTeamConversations`.
@@ -88,16 +81,10 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.inbox()` — raiz `['team-conversations']`, alcança o inbox de
   qualquer perfil; `queryKeys.inbox(profileId)` é a chave da query.
 - `queryKeys.messages(conversationId)`
-- `queryKeys.readState(conversationId, idsKey)` — estado de leitura das mensagens
-  próprias (view `team_message_read_state`); a raiz (sem `idsKey`) é o prefixo
-  que a revalidação do realtime usa.
 - `queryKeys.reactions(conversationId)`
 - `queryKeys.members(conversationId, memberIds)` — o último elemento é
   `memberIds.join(',')`, como na chave histórica.
 - `queryKeys.memberProfile(profileId)`
-- `queryKeys.teamBirthdays()` — aniversários da equipe (RPC `get_team_birthdays`): a
-  RPC devolve a lista inteira de perfis ativos com dia/mês (nunca o ano), então a
-  conversa — direta ou grupo — filtra o que já veio em cache.
 - `queryKeys.performance(conversationId)`
 - `queryKeys.participantStats(conversationId)`
 - `queryKeys.departments.list()`
@@ -132,9 +119,7 @@ Os tipos de linha saem de `types.ts` em vez de serem escritos à mão:
 `accept_invite`, `create_invite`, `join_department`, `leave_department`,
 `remove_member`, `update_settings`, `delete_department`, `create_department`,
 `update_role`, `kick_member`, `create_group`, `delete_group`,
-`whatsapp_updated`, `access_requested`, `invite_created`, `invite_revoked`,
-`invite_accepted`, `member_added`, `member_removed`, `department_transferred`,
-`add_member`, `delete_invite`.
+`whatsapp_updated`.
 
 ## Pendências conhecidas (não são convenção)
 
@@ -143,5 +128,6 @@ Os tipos de linha saem de `types.ts` em vez de serem escritos à mão:
   fora deste módulo.
 - `useDepartmentManagement` ainda grava em `department_audit_logs` pelo cliente
   (e o `INSERT` de `authenticated` foi revogado) e faz `upsert` em
-  `department_whatsapp_configs`, que não existe em `types.ts`. A troca pela
-  RPC `set_department_whatsapp_config` é do item F62 do plano de finalização.
+  `department_whatsapp_configs`, que não existe em `types.ts`. A troca pelas
+  RPCs (`create_department_invite`, `set_department_whatsapp_config`) é do item
+  F62 do plano de finalização.

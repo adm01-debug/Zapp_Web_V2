@@ -125,21 +125,6 @@ O total aparece separadamente no resultado do guard e **nao** incrementa a conta
 conteudo historico verificado. O estado atual continua sendo provado de forma
 independente pelo manifesto estrutural completo no DB Live Guard.
 
-O tipo `ledger-divergence/pinned-sql-marker` cobre um replay local endurecido cujo
-ledger preserva somente um marker `sql-sha256` do SQL anterior. Ele fixa bytes e
-SQL local, nome, array integral e marker; exige exatamente um marker valido, nenhum
-SQL canonico e falha quando marker e replay voltam a coincidir. O comentario nunca
-e promovido a prova de SQL aplicado.
-
-O tipo `ledger-archive/registered-tombstone` representa uma migration destrutiva
-registrada cujo efeito nao pode ser inferido apenas do ledger e cujo SQL nao pode
-permanecer executavel no glob ativo. A pasta ativa contem
-um tombstone somente de comentarios; o SQL original permanece em `_superseded/`
-com caminho canonico e hashes de bytes/SQL fixados. O manifesto tambem fixa nome,
-array integral e SQL canonico do ledger, exigindo que o SQL arquivado seja identico
-ao SQL registrado no ledger. Archive ausente, symlink, caminho alternativo, tombstone
-executavel ou qualquer hash divergente falha fechado.
-
 As seis entradas revisadas nessa categoria sao `20260827120000`, `20260827130000`,
 `20260827140000`, `20260827150000`, `20260827160000` e `20260828000000`. Qualquer
 mudanca de byte, nome, statements ou marker falha fechado; se SQL historico autentico
@@ -497,53 +482,6 @@ Se o `types.ts` estiver desatualizado, dispare manualmente:
 O `db-live-guard.yml` tambem verifica o frescor dos tres artefatos contra o banco
 e falha se houver divergencia. Ele nao executa codigo de pull request nem expoe
 `DESTINO_URL` a eventos nao confiaveis.
-
----
-
-## 8. Fluxo diário (lote) — como migrations chegam à produção
-
-O desenvolvimento acontece em banco **local** (ver seção 0 do `CLAUDE.md`). A produção recebe
-o lote uma vez por dia, na seguinte ordem:
-
-1. **Merge do PR na `main`** — o código e o arquivo `.sql` entram juntos na `main`.
-2. **dry-run**: disparar `db-migrate.yml` com `apply_all_missing=true` e `apply=false`.
-   O job exibe o SHA-256 estrutural do que seria aplicado e sai limpo sem escrever nada.
-3. **Aprovação humana no environment `producao-ddl`** — Joaquim aprova na aba Actions.
-4. **apply**: re-disparar com `apply=true` e o `confirm_runtime_sha256` do dry-run anterior.
-   O job verifica se o schema não mudou desde o dry-run antes de escrever.
-5. **types-sync** — após o apply, `types-sync.yml` regenera `types.ts`, `schema-catalog.json`
-   e `schema-manifest.json` contra o banco recém-atualizado.
-6. **PR de sync** — o `types-sync` abre ou atualiza `automation/types-sync`.
-7. **Merge do PR de sync** — depois de verde, o lote do dia está fechado.
-
-### Estados que o `db-live-guard` reporta
-
-| Estado | Significado |
-|---|---|
-| `PENDENTE DE APPLY` | Arquivo mergeado em `supabase/migrations/` ainda não aplicado em produção. Normal entre o passo 1 (merge) e o passo 4 (apply). Não é drift — é a janela esperada do lote diário. |
-| drift real | A version está no ledger mas o objeto no banco diverge do que a migration declara. Requer investigação; causa comum é DDL aplicado fora do fluxo (ver `CLAUDE.md`, seção 1, regra 6). |
-
-> **Atenção:** o estado `PENDENTE DE APPLY` só se distingue de drift quando o arquivo existe em
-> `supabase/migrations/` e a version correspondente ainda não está no ledger do banco. Se a
-> version já está no ledger mas o objeto diverge, é drift real.
-
-### Aplicada no lote de 21/11/2026 — `20261120080000_scheduled_report_cron`
-
-A `20261120080000_scheduled_report_cron.sql` (DASH-083) entrou na main em `01737c9ec`
-(20/11/2026) e **está no ledger do banco de produção** desde antes do guard das 14:54Z do dia
-21/11. Os três runs `db-live-guard.yml` de 21/11 (14:54, 15:11 e 15:45Z) classificaram o lote
-como **"sem pendencias ou drift"** no passo "Comparar migrations" — o que só ocorre quando a
-version existe em `supabase_migrations.schema_migrations`.
-
-Evidência detalhada (deploy, dry-run oficial e estado do cron): `docs/evidencias/plano-volume-50/e49-dash083-relatorios-agendados.md`.
-
-### Indice: migration -> PR de deploy
-
-Cada migration de producao deve poder ser rastreada ate a PR que a levou para a main e, quando houver, a evidencia de deploy. Atualize esta lista sempre que uma migration for aplicada em producao (formato: `arquivo` -> `PR na main` -> `PR de evidencia/deploy, se houver`):
-
-| Migration (arquivo) | PR na main | PR de evidencia/deploy |
-| --- | --- | --- |
-| `20261120080000_scheduled_report_cron` (DASH-083) | #3294 | #3303 |
 
 ---
 

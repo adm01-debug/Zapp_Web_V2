@@ -29,55 +29,6 @@ export type MediaTypeFilter = 'all' | 'text' | 'image' | 'video' | 'audio' | 'do
 
 export interface TagSuggestion { id: string; name: string; color: string; }
 
-/** Mínimo de caracteres para a busca virar evento (abaixo disso é navegação, não consulta). */
-export const MIN_SEARCH_EVENT_TERM_LENGTH = 3;
-
-/**
- * Filtro LEVE no cliente: termo que pareça e-mail, telefone/CPF/CNPJ ou token
- * não é enviado. A RPC `log_search_event` descarta os MESMOS casos no servidor —
- * esta é só a primeira barreira, para o dado nem sair do navegador.
- */
-export function isLoggableSearchTerm(term: string): boolean {
-  const t = term.trim();
-  if (t.length < MIN_SEARCH_EVENT_TERM_LENGTH) return false;
-  if (t.includes('@')) return false;
-  if (t.replace(/\D/g, '').length >= 7) return false;
-  if (/[A-Za-z0-9._~+/=-]{32,}/.test(t)) return false;
-  return true;
-}
-
-/** UUID aleatório estável também em browsers sem `crypto.randomUUID`. */
-function createSearchEventId(): string | null {
-  const cryptoApi = globalThis.crypto;
-  if (typeof cryptoApi?.randomUUID === 'function') return cryptoApi.randomUUID();
-  if (typeof cryptoApi?.getRandomValues !== 'function') return null;
-
-  const bytes = cryptoApi.getRandomValues(new Uint8Array(16));
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-}
-
-interface LogSearchEventArgs {
-  p_term: string;
-  p_result_count: number;
-  p_clicked: boolean;
-  p_event_id: string;
-  p_result_kind: SearchResult['type'] | null;
-}
-
-/**
- * A função está tipada em `src/integrations/supabase/types.ts` (gerado pelo
- * types-sync), mas com `p_result_kind?: string`. A RPC declara
- * `p_result_kind text DEFAULT NULL`, e aqui o tipo do resultado pode ser nulo —
- * o cliente tipado recusaria `null` nesse argumento. Daí este facade.
- */
-const searchEventsRpc = supabase as unknown as {
-  rpc(fn: 'log_search_event', args: LogSearchEventArgs):
-    PromiseLike<{ data: unknown; error: { message?: string } | null }>;
-};
-
 function getDateFilterStart(filter: DateFilter): Date | null {
   const now = new Date();
   switch (filter) {
@@ -105,52 +56,6 @@ export function useGlobalSearchData(open: boolean) {
   const [showFilters, setShowFilters] = useState(false);
 
   const { history, addToHistory, removeFromHistory, clearHistory } = useSearchHistory();
-
-  /**
-   * Termo da última busca CONCLUÍDA: o clique reusa o MESMO termo e a contagem
-   * de resultados daquela busca (o evento de clique não é uma busca nova).
-   */
-  const lastSearchEvent = useRef<{ term: string; resultCount: number; eventId: string; clicked: boolean } | null>(null);
-  /** Último termo já registrado: uma chamada por termo, não por tecla nem por filtro. */
-  const lastLoggedTerm = useRef<string | null>(null);
-
-  /**
-   * Envia UM evento de busca para a RPC `log_search_event`, em segundo plano.
-   * Telemetria NUNCA atrapalha a busca: erro é registrado no log e nada mais —
-   * sem toast, sem mexer no resultado na tela e sem o termo no console.
-   */
-  const logSearchEvent = useCallback(async (
-    term: string,
-    resultCount: number,
-    eventId: string,
-    clicked: boolean,
-    resultKind: SearchResult['type'] | null = null,
-  ) => {
-    if (!isLoggableSearchTerm(term)) return;
-    try {
-      const { error } = await searchEventsRpc.rpc('log_search_event', {
-        p_term: term,
-        p_result_count: resultCount,
-        p_clicked: clicked,
-        p_event_id: eventId,
-        p_result_kind: resultKind,
-      });
-      if (error) throw error;
-    } catch (error) {
-      log.error('Register search event error:', error);
-    }
-  }, []);
-
-  /**
-   * Clique num resultado: mouse e teclado passam pelo mesmo `handleSelect` do
-   * host (`GlobalSearch`), então o Enter conta igual ao clique.
-   */
-  const registerResultClick = useCallback((resultKind: SearchResult['type']) => {
-    const last = lastSearchEvent.current;
-    if (!last || last.clicked) return;
-    last.clicked = true;
-    void logSearchEvent(last.term, last.resultCount, last.eventId, true, resultKind);
-  }, [logSearchEvent]);
 
   useEffect(() => {
     if (open) {
@@ -338,33 +243,13 @@ export function useGlobalSearchData(open: boolean) {
       if (requestId !== searchRequestId.current) return;
       setResults(searchResults);
       if (cleanQuery.length >= 2) addToHistory(cleanQuery, searchResults.length);
-      // Telemetria da trilha de busca: o resultado já está na tela quando a RPC
-      // sai (`void`). Uma vez por termo — mudar um filtro reexecuta a busca, mas
-      // o mesmo termo não conta duas vezes.
-      if (cleanQuery.length < MIN_SEARCH_EVENT_TERM_LENGTH) {
-        // Uma busca curta pode mostrar resultados, mas não pertence à telemetria
-        // da busca anterior; evita atribuir a ela um clique antigo.
-        lastSearchEvent.current = null;
-        lastLoggedTerm.current = null;
-      } else if (cleanQuery !== lastLoggedTerm.current) {
-        // O mesmo UUID torna o clique um update idempotente do evento da busca,
-        // em vez de inflar a métrica como se fosse uma segunda busca.
-        const eventId = createSearchEventId();
-        if (eventId) {
-          lastLoggedTerm.current = cleanQuery;
-          lastSearchEvent.current = { term: cleanQuery, resultCount: searchResults.length, eventId, clicked: false };
-          void logSearchEvent(cleanQuery, searchResults.length, eventId, false);
-        } else {
-          lastSearchEvent.current = null;
-        }
-      }
     } catch (error) {
       log.error('Search error:', error);
       if (requestId === searchRequestId.current) setResults([]);
     } finally {
       if (requestId === searchRequestId.current) setIsLoading(false);
     }
-  }, [addToHistory, crmIntegrationEnabled, isSupervisor, logSearchEvent]);
+  }, [addToHistory, crmIntegrationEnabled, isSupervisor]);
 
   const handleSearch = useCallback((query: string) => {
     searchRequestId.current += 1;
@@ -381,8 +266,6 @@ export function useGlobalSearchData(open: boolean) {
       return () => window.clearTimeout(timer);
     } else {
       searchRequestId.current += 1;
-      lastSearchEvent.current = null;
-      lastLoggedTerm.current = null;
       const timer = window.setTimeout(() => {
         setResults([]);
         setIsLoading(false);
@@ -413,6 +296,5 @@ export function useGlobalSearchData(open: boolean) {
     mediaTypeFilter, setMediaTypeFilter, showFilters, setShowFilters,
     history, removeFromHistory, clearHistory,
     toggleType, handleSearch, handleTagSelect, removeTag, performSearch, resetFilters,
-    registerResultClick,
   };
 }

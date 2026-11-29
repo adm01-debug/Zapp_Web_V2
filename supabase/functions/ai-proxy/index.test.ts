@@ -47,15 +47,6 @@ function withFetch(routes: Route[]) {
     } catch {
       corpo = init?.body ?? null;
     }
-    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
-    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
-    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
-      chamadas.push({ metodo, url, corpo: null });
-      return Promise.resolve(new Response(JSON.stringify({ is_active: true }), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      }));
-    }
     if (!route) {
       chamadas.push({ metodo, url: `SEM_STUB ${url}`, corpo });
       return Promise.resolve(new Response("nao stubado", { status: 599 }));
@@ -75,7 +66,7 @@ const ENV_KEYS = [
   "SUPABASE_URL",
   "SUPABASE_ANON_KEY",
   "SUPABASE_SERVICE_ROLE_KEY",
-  "OPENAI_API_KEY",
+  "OPENAI_TEST_KEY",
 ] as const;
 
 function withEnv(values: Partial<Record<(typeof ENV_KEYS)[number], string>>, fn: () => Promise<void>) {
@@ -97,7 +88,7 @@ const ENV_OK = {
   SUPABASE_URL: "https://stub.supabase.co",
   SUPABASE_ANON_KEY: "anon-key-de-teste",
   SUPABASE_SERVICE_ROLE_KEY: "service-role-key-de-teste",
-  OPENAI_API_KEY: "sk-teste-do-provedor",
+  OPENAI_TEST_KEY: "sk-teste-do-provedor",
 };
 
 const USER = "20000000-0000-0000-0000-00000000000a";
@@ -112,7 +103,7 @@ const PROVIDER_ROW = {
   name: "OpenAI (diagnostico)",
   provider_type: "openai_compatible",
   api_endpoint: "https://api.openai.com/v1/chat/completions",
-  api_key_secret_name: "OPENAI_API_KEY",
+  api_key_secret_name: "OPENAI_TEST_KEY",
   model: MODELO_DO_SERVIDOR,
   system_prompt: null,
   // O modelo do cliente está LIBERADO no config: sem a correção o proxy usava
@@ -157,11 +148,7 @@ const ROTA_POLICY = {
   match: "/rest/v1/rpc/resolve_network_policy",
   body: [{ allowed: true, reason: null, rate_limit_max_requests: 30, rate_limit_window_seconds: 60 }],
 };
-// SL-010 / IA-009 2.2: o gate de provedor le `feature_flags` (service role) antes
-// de chamar o provedor. Ausencia de linha e o padrao "o operador nao desligou"
-// (`readCapabilityFlag` devolve true), entao `[]` preserva o fluxo normal.
-const ROTA_FEATURE_FLAGS = { match: "/rest/v1/feature_flags", body: [] };
-const ROTAS_BASE = [ROTA_AUTH, ROTA_POLICY, ROTA_RATE, ROTA_PROVIDERS, ROTA_PROFILES, ROTA_USAGE, ROTA_OPENAI, ROTA_FEATURE_FLAGS];
+const ROTAS_BASE = [ROTA_AUTH, ROTA_POLICY, ROTA_RATE, ROTA_PROVIDERS, ROTA_PROFILES, ROTA_USAGE, ROTA_OPENAI];
 
 function makeRequest(body: unknown): Request {
   return new Request("https://stub.supabase.co/functions/v1/ai-proxy", {
@@ -182,11 +169,10 @@ function corpoTeste(extra: Record<string, unknown> = {}): Record<string, unknown
 
 const paraOpenAI = (chamadas: Chamada[]) =>
   chamadas.filter((c) => new URL(c.url.replace(/^SEM_STUB /, "")).hostname === "api.openai.com");
-const semPrefixoStub = (c: Chamada) => new URL(c.url.replace(/^SEM_STUB /, ""));
 const insertsDeUso = (chamadas: Chamada[]) =>
-  chamadas.filter((c) => c.metodo === "POST" && semPrefixoStub(c).pathname === "/rest/v1/ai_usage_logs");
+  chamadas.filter((c) => c.metodo === "POST" && new URL(c.url).pathname === "/rest/v1/ai_usage_logs");
 const chamadasDePapel = (chamadas: Chamada[]) =>
-  chamadas.filter((c) => semPrefixoStub(c).pathname === "/rest/v1/rpc/is_admin_or_supervisor");
+  chamadas.filter((c) => new URL(c.url).pathname === "/rest/v1/rpc/is_admin_or_supervisor");
 
 /** A linha recebida pelo PostgREST (supabase-js manda objeto ou [objeto]). */
 function linhaDeUso(chamadas: Chamada[]): Record<string, unknown> {

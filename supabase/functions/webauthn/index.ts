@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { WebAuthnActionSchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import {
@@ -40,6 +40,36 @@ function getRpId(origin: string): string {
   try { return new URL(origin).hostname; } catch { return 'localhost'; }
 }
 
+/**
+ * Desafio que o autenticador assinou. O login sem e-mail depende disso: a
+ * cerimônia NÃO é buscada por usuário (não há usuário conhecido antes da
+ * asserção), mas pelo VALOR de `clientDataJSON.challenge`. Devolve null quando o
+ * campo falta ou é inválido (falha fechada, sem lançar).
+ */
+function extractClientChallenge(clientDataJSONB64: string | undefined): string | null {
+  if (!clientDataJSONB64) return null;
+  try {
+    const parsed = JSON.parse(new TextDecoder().decode(base64URLDecode(clientDataJSONB64)));
+    return typeof parsed?.challenge === 'string' && parsed.challenge.length > 0 ? parsed.challenge : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * UV obrigatório: a flag 0x04 (User Verified) precisa estar no byte 32 do
+ * `authenticatorData`. Presença (0x01) sozinha não basta para entrar por passkey.
+ */
+function hasUserVerification(authenticatorDataB64: string | undefined): boolean {
+  if (!authenticatorDataB64) return false;
+  try {
+    const flags = base64URLDecode(authenticatorDataB64);
+    return flags.length >= 37 && (flags[32] & 0x04) !== 0;
+  } catch {
+    return false;
+  }
+}
+
 // ── Seams de injeção (paridade com auth-login) ─────────────────────────────
 // `verify-authentication` é o caminho de ENTRADA (login) da passkey: o handler
 // recebe as dependências que fazem efeito (client service_role, rate limit e a
@@ -59,7 +89,6 @@ export interface WebAuthnAdminClient {
   from: (table: string) => any;
   auth: {
     admin: {
-      listUsers: () => PromiseLike<{ data: { users: Array<{ id: string; email?: string | null }> } | null }>;
       getUserById: (id: string) => PromiseLike<{ data: { user: WebAuthnAccount | null } | null; error: unknown }>;
       generateLink: (params: { type: string; email: string }) => PromiseLike<{
         data: { properties?: { hashed_token?: string } } | null;
@@ -133,28 +162,6 @@ function isBanned(account: WebAuthnAccount, nowMs: number): boolean {
 }
 
 /**
- * Claims a single challenge with a conditional DELETE. A prior SELECT is not a
- * claim: two edge isolates can both read it. Matching the selected row id,
- * challenge value and unexpired deadline makes exactly one DELETE return it.
- */
-async function consumeChallengeOnce(
-  admin: WebAuthnAdminClient,
-  challenge: { id: string; userId: string; type: 'registration' | 'authentication'; value: string },
-  nowMs: number,
-): Promise<{ consumed: boolean; error: unknown }> {
-  const { data, error } = await admin.from('webauthn_challenges')
-    .delete()
-    .eq('id', challenge.id)
-    .eq('user_id', challenge.userId)
-    .eq('type', challenge.type)
-    .eq('challenge', challenge.value)
-    .gt('expires_at', new Date(nowMs).toISOString())
-    .select('id')
-    .maybeSingle();
-  return { consumed: typeof data?.id === 'string', error };
-}
-
-/**
  * Mesma trava de lockout do auth-login: uma recusa de credencial registra a
  * tentativa no e-mail da conta e devolve o estado do bloqueio. Sem e-mail
  * conhecido, nada é registrado e o envelope sai zerado (não vaza existência).
@@ -217,7 +224,6 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
     const origin = req.headers.get('origin') || 'https://localhost';
     const rpId = getRpId(origin);
     const rpName = 'ZAPP Web';
-    const nowMs = deps.now ? deps.now() : Date.now();
 
     // Verify caller identity for actions that require authentication
     const authHeader = req.headers.get('Authorization');
@@ -273,13 +279,10 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
         }
 
         const { data: challengeData, error: challengeError } = await admin
-          .from('webauthn_challenges').select('id, challenge, expires_at').eq('user_id', userId).eq('type', 'registration')
+          .from('webauthn_challenges').select('challenge').eq('user_id', userId).eq('type', 'registration')
           .order('created_at', { ascending: false }).limit(1).single();
 
         if (challengeError || !challengeData) return errorResponse('Challenge not found or expired', 400, req);
-        if (new Date(challengeData.expires_at).getTime() <= nowMs) {
-          return errorResponse('Challenge not found or expired', 400, req);
-        }
 
         const { id, response: credResponse, type, authenticatorAttachment } = credential as Record<string, unknown>;
         if (type !== 'public-key') return errorResponse('Invalid credential type', 400, req);
@@ -299,56 +302,38 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
           return errorResponse('Invalid attestation object', 400, req);
         }
 
-        const challengeClaim = await consumeChallengeOnce(admin, {
-          id: challengeData.id,
-          userId,
-          type: 'registration',
-          value: challengeData.challenge,
-        }, nowMs);
-        if (challengeClaim.error) {
-          log.error('registration challenge consume failed', { code: rpcErrorCode(challengeClaim.error) });
-          return errorResponse('Internal error', 500, req);
-        }
-        if (!challengeClaim.consumed) return errorResponse('Challenge not found or expired', 400, req);
-
-        const algorithm = cr.publicKeyAlgorithm;
         const { error: insertError } = await admin.from('passkey_credentials').insert({
           user_id: userId, credential_id: id, public_key: publicKeyB64,
           counter: 0, device_type: authenticatorAttachment || 'platform',
-          backed_up: algorithm === '-7', transports: (credential as Record<string, unknown>).transports || ['internal'],
+          backed_up: cr.publicKeyAlgorithm === '-7', transports: (credential as Record<string, unknown>).transports || ['internal'],
           friendly_name: friendlyName || 'Passkey',
         });
 
         if (insertError) return errorResponse('Failed to store credential', 500, req);
+        await admin.from('webauthn_challenges').delete().eq('user_id', userId).eq('type', 'registration');
 
         log.done(200, { action });
         return jsonResponse({ success: true, credentialId: id }, 200, req);
       }
 
       case 'authentication-options': {
-        // Ação PÚBLICA (roda antes do login, sem sessão): rate limit por IP ANTES de
-        // qualquer consulta. O oráculo de enumeração de conta só é útil repetido e a
-        // anon key é pública — não pode virar oráculo de graça.
-        const rl = await rateLimit(`webauthn:auth-options:${getClientIP(req)}`, 10, 60_000);
-        if (!rl.allowed) return errorResponse('Rate limit exceeded', 429, req);
+        // Login por passkey SEM e-mail (R2-AUTH-024). A resposta é SEMPRE a mesma,
+        // exista ou não passkey/usuário para o e-mail informado: NÃO devolvemos
+        // `allowCredentials`, que revelava quem tem passkey (enumeração). Sem
+        // `allowCredentials` o navegador usa credenciais descobríveis (residentes),
+        // que é o que permite entrar sem digitar nada. O desafio é gravado sem
+        // usuário e resolvido na asserção pelo VALOR em `clientDataJSON.challenge`.
+        const ip = getClientIP(req);
+        const ipRl = await rateLimit(
+          `webauthn:${ip}`,
+          policy.rateLimitMaxRequests,
+          policy.rateLimitWindowSeconds * 1000,
+        );
+        if (!ipRl.allowed) return errorResponse('Rate limit exceeded', 429, req);
 
         const challenge = generateChallenge();
-        let allowCredentials: { id: string; type: 'public-key'; transports: string[] }[] = [];
-        let authUserId: string | null = null;
-
-        if (userEmail) {
-          const { data: userData } = await admin.auth.admin.listUsers();
-          const user = userData?.users?.find(u => u.email === userEmail);
-          if (user) {
-            authUserId = user.id;
-            const { data: credentials } = await admin.from('passkey_credentials').select('credential_id, transports').eq('user_id', user.id);
-            allowCredentials = (credentials || []).map((cred: { credential_id: string; transports: string[] | null }) => ({
-              id: cred.credential_id, type: 'public-key', transports: cred.transports || ['internal', 'hybrid'],
-            }));
-          }
-        }
-
-        await admin.from('webauthn_challenges').insert({ user_id: authUserId, challenge, type: 'authentication' });
+        await admin.from('webauthn_challenges').insert({ user_id: null, challenge, type: 'authentication' });
+        await admin.rpc('cleanup_expired_challenges', {});
 
         log.done(200, { action });
         return jsonResponse({
@@ -372,6 +357,8 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
         // AAL: a sessão emitida é `aal1`, EXATAMENTE como a do login por senha; quem
         // tem TOTP verificado continua devendo o segundo fator no gate de rota
         // (`ProtectedRoute`, R2-AUTH-003). A passkey não rebaixa nem fura esse gate.
+        const nowMs = deps.now ? deps.now() : Date.now();
+
         const ip = getClientIP(req);
         const ipRl = await rateLimit(
           `webauthn:${ip}`,
@@ -397,42 +384,84 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
           return credentialRefusalResponse(req, lockPayload(null));
         }
 
-        const { data: challengeData } = await admin.from('webauthn_challenges')
-          .select('id, challenge, expires_at').eq('user_id', storedCred.user_id).eq('type', 'authentication')
-          .order('created_at', { ascending: false }).limit(1).single();
-
         const cr = credResponse as Record<string, string>;
-        const challengeUsable = !!challengeData
-          && (!challengeData.expires_at || new Date(challengeData.expires_at).getTime() >= nowMs);
 
-        const assertion = challengeUsable
-          ? await verifyAssertion({
+        // Conta: consulta pontual por id (nunca listagem) — necessária para o
+        // limite por e-mail e para as travas de conta.
+        const account = await fetchAccount(admin, storedCred.user_id);
+
+        // Rate limit PERSISTENTE por e-mail: além do teto por IP, a mesma conta não
+        // pode ser bombardeada depois que a credencial é conhecida.
+        if (account?.email) {
+          const emailRl = await rateLimit(
+            `webauthn:email:${account.email.toLowerCase()}`,
+            policy.rateLimitMaxRequests,
+            policy.rateLimitWindowSeconds * 1000,
+          );
+          if (!emailRl.allowed) return errorResponse('Rate limit exceeded', 429, req);
+        }
+
+        // Desafio pelo VALOR assinado (`clientDataJSON.challenge`), não por usuário:
+        // é o que faz o login sem e-mail funcionar. TTL de 5 min via `expires_at`.
+        const challengeValue = extractClientChallenge(cr.clientDataJSON);
+        let challengeRow: { challenge?: string; expires_at?: string | null } | null = null;
+        if (challengeValue) {
+          const { data } = await admin.from('webauthn_challenges')
+            .select('challenge, expires_at').eq('challenge', challengeValue).eq('type', 'authentication')
+            .single();
+          challengeRow = data as { challenge?: string; expires_at?: string | null } | null;
+        }
+        const challengeUsable = !!challengeRow && !!challengeValue
+          && (!challengeRow.expires_at || new Date(challengeRow.expires_at).getTime() >= nowMs);
+
+        // UV obrigatório (flag 0x04): presença (0x01) sozinha não entra.
+        const uvOk = hasUserVerification(cr.authenticatorData);
+
+        let assertion: AssertionResult;
+        if (challengeUsable && uvOk && challengeValue) {
+          assertion = await verifyAssertion({
             clientDataJSON: cr.clientDataJSON,
             authenticatorData: cr.authenticatorData,
             signature: cr.signature,
             storedPublicKey: storedCred.public_key,
             storedCounter: Number(storedCred.counter ?? 0),
-            challenge: challengeData!.challenge,
+            challenge: challengeValue,
             rpId,
             expectedOrigin: origin,
-          })
-          : { ok: false as const, reason: 'challenge missing or expired' };
+          });
+        } else {
+          assertion = { ok: false, reason: !challengeUsable ? 'challenge missing or expired' : 'user verification flag not set' };
+        }
 
-        if (!assertion.ok) {
-          log.warn('WebAuthn authentication rejected', { reason: assertion.reason });
+        // Uso ÚNICO: o desafio é consumido aqui, dê certo ou não a asserção.
+        if (challengeValue) {
+          await admin.from('webauthn_challenges').delete().eq('challenge', challengeValue);
+        }
+
+        if (assertion.ok === false) {
+          const reason = assertion.reason;
+          log.warn('WebAuthn authentication rejected', { reason });
           const lock = await recordFailedAttempt(admin, storedCred.user_id, ip, req.headers.get('user-agent'), log);
-          log.done(401, { isLocked: lock.isLocked, attempts: lock.attempts, reason: assertion.reason });
+          log.done(401, { isLocked: lock.isLocked, attempts: lock.attempts, reason });
           return credentialRefusalResponse(req, lock);
         }
 
         // Conta ativa: usuário existe e não está banido/desativado no Auth.
-        const account = await fetchAccount(admin, storedCred.user_id);
         if (!account) {
           log.done(401, { reason: 'account_not_found' });
           return credentialRefusalResponse(req, lockPayload(null));
         }
         if (isBanned(account, nowMs)) {
           log.done(403, { reason: 'account_disabled' });
+          return errorResponse('Account disabled', 403, req);
+        }
+
+        // profiles.is_active (R2-AUTH-023): cobre a janela em que o PD-03 ainda não
+        // refletiu o banimento no Auth. MESMO 403 do banido, sem emitir sessão.
+        const { data: profileData } = await admin.from('profiles')
+          .select('is_active').eq('user_id', storedCred.user_id).single();
+        if ((profileData as { is_active?: boolean } | null)?.is_active === false) {
+          log.done(403, { reason: 'account_inactive' });
           return errorResponse('Account disabled', 403, req);
         }
 
@@ -448,26 +477,10 @@ export async function handleWebAuthn(req: Request, deps: WebAuthnDeps = {}): Pro
           return jsonResponse({ error: 'Account locked', ...lockPayload(lockRow) }, 423, req);
         }
 
-        // A valid signature alone does not claim the challenge. This exact-row
-        // conditional DELETE is the single-use boundary shared by all isolates.
-        const challengeClaim = await consumeChallengeOnce(admin, {
-          id: challengeData!.id,
-          userId: storedCred.user_id,
-          type: 'authentication',
-          value: challengeData!.challenge,
-        }, nowMs);
-        if (challengeClaim.error) {
-          log.error('authentication challenge consume failed', { code: rpcErrorCode(challengeClaim.error) });
-          return errorResponse('Internal error', 500, req);
-        }
-        if (!challengeClaim.consumed) {
-          log.warn('WebAuthn authentication rejected', { reason: 'challenge already consumed or expired' });
-          return credentialRefusalResponse(req, lockPayload(null));
-        }
-
         await admin.from('passkey_credentials')
           .update({ last_used_at: new Date(nowMs).toISOString(), counter: assertion.newCounter })
           .eq('id', storedCred.id);
+        await admin.from('webauthn_challenges').delete().eq('user_id', storedCred.user_id).eq('type', 'authentication');
 
         const { error: clearError } = await admin.rpc('clear_login_attempts', { p_email: account.email });
         if (clearError) log.error('clear_login_attempts failed', { code: rpcErrorCode(clearError) });

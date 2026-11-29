@@ -27,7 +27,7 @@
  * participam do fluxo em teste.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, screen, act, fireEvent } from '@testing-library/react';
+import { render, cleanup, screen, act } from '@testing-library/react';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 
@@ -53,16 +53,11 @@ vi.mock('@/hooks/auth/useAuth', () => ({
     signOut: vi.fn(),
   }),
 }));
-const onboarding = vi.hoisted(() => ({
-  complete: true,
-  loading: false,
-  completeOnboarding: vi.fn(),
-}));
 vi.mock('@/hooks/ui/useOnboarding', () => ({
   useOnboarding: () => ({
-    hasCompletedOnboarding: onboarding.complete,
-    loading: onboarding.loading,
-    completeOnboarding: onboarding.completeOnboarding,
+    hasCompletedOnboarding: true,
+    loading: false,
+    completeOnboarding: vi.fn(),
   }),
 }));
 vi.mock('@/hooks/ui/useOnboardingChecklist', () => ({
@@ -73,13 +68,6 @@ vi.mock('@/hooks/communication/useTranscriptionNotifications', () => ({
 }));
 vi.mock('@/hooks/integrations/useGmailOAuth', () => ({
   useGmailOAuth: () => undefined,
-}));
-// PE-30/31: o total de não lidas (Chat/Teams) é fonte de SELO, não participa do
-// fluxo do atalho. O dublê entrega número NÃO nulo para o caso que prova que a
-// página repassa o número do hook (e não um `0` cravado) ao shell.
-const naoLidas = vi.hoisted(() => ({ count: 0, teams: 0 }));
-vi.mock('@/hooks/inbox/useInboxUnreadTotal', () => ({
-  useInboxUnreadTotal: () => naoLidas,
 }));
 // Setas/voltar-avançar ficam fora do fluxo do Ctrl+2.
 vi.mock('@/hooks/ui/useKeyboardNavigation', () => ({
@@ -100,11 +88,8 @@ vi.mock('@/components/notifications/SLANotificationProvider', () => ({
 }));
 
 // Painéis secundários do shell (todos lazy no `Index`): fora do escopo.
-vi.mock('@/components/onboarding/WelcomeModal', () => ({
-  WelcomeModal: ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => isOpen
-    ? <div role="dialog" aria-label="Boas-vindas"><button onClick={onClose}>Fechar boas-vindas</button></div>
-    : null,
-}));
+vi.mock('@/components/CommandPalette', () => ({ CommandPalette: () => null }));
+vi.mock('@/components/onboarding/WelcomeModal', () => ({ WelcomeModal: () => null }));
 vi.mock('@/components/ui/offline-indicator', () => ({
   OfflineIndicator: () => null,
   ConnectionToast: () => null,
@@ -121,17 +106,8 @@ vi.mock('@/components/performance/HotRoutePrefetcher', () => ({
 // publica `currentView` no DOM para a asserção ler o que o shell de verdade
 // receberia.
 vi.mock('@/components/layout/AppShell', () => ({
-  AppShell: ({ currentView, unreadNotifications, teamsUnread }: {
-    currentView: string;
-    unreadNotifications?: number;
-    teamsUnread?: number;
-  }) => (
-    <div
-      data-testid="app-shell"
-      data-view={currentView}
-      data-nao-lidas={String(unreadNotifications)}
-      data-teams-nao-lidas={String(teamsUnread)}
-    />
+  AppShell: ({ currentView }: { currentView: string }) => (
+    <div data-testid="app-shell" data-view={currentView} />
   ),
 }));
 
@@ -174,8 +150,6 @@ describe('#447 — Ctrl+2 troca a view do shell para dashboard', () => {
     cleanup();
     localStorage.clear();
     vi.clearAllMocks();
-    naoLidas.count = 0;
-    naoLidas.teams = 0;
   });
 
   afterEach(() => {
@@ -217,61 +191,5 @@ describe('#447 — Ctrl+2 troca a view do shell para dashboard', () => {
 
     expect(viewNoShell()).toBe('inbox');
     expect(viewNaUrl()).toBe('inbox');
-  });
-});
-
-describe('boas-vindas do onboarding', () => {
-  beforeEach(() => {
-    cleanup();
-    vi.clearAllMocks();
-    onboarding.complete = false;
-    onboarding.loading = false;
-  });
-
-  afterEach(() => {
-    cleanup();
-    onboarding.complete = true;
-    window.history.replaceState(null, '', '/');
-  });
-
-  it('abre para usuário pendente e permanece fechada após dispensar', async () => {
-    window.history.replaceState(null, '', '/?view=inbox');
-    await montarShell('/?view=inbox');
-
-    expect(await screen.findByRole('dialog', { name: 'Boas-vindas' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Fechar boas-vindas' }));
-    expect(screen.queryByRole('dialog', { name: 'Boas-vindas' })).toBeNull();
-    expect(onboarding.completeOnboarding).toHaveBeenCalledTimes(1);
-  });
-});
-
-/**
- * PE-31 — a página deixa de mandar `unreadNotifications={0}` cravado: o número
- * que o shell recebe é o que o hook de totais entrega (Chat e Teams). O shell
- * aqui é dublê (o alvo é a PASSAGEM); o desenho dos selos é provado nas barras.
- */
-describe('PE-31 — a página repassa o total real de não lidas ao shell', () => {
-  beforeEach(() => {
-    cleanup();
-    localStorage.clear();
-    vi.clearAllMocks();
-    naoLidas.count = 7;
-    naoLidas.teams = 4;
-  });
-
-  afterEach(() => {
-    cleanup();
-    window.history.replaceState(null, '', '/');
-    naoLidas.count = 0;
-    naoLidas.teams = 0;
-  });
-
-  it('entrega o contador do Chat e o do Teams do hook, não um 0 cravado', async () => {
-    window.history.replaceState(null, '', '/?view=inbox');
-    await montarShell('/?view=inbox');
-
-    const shell = screen.getByTestId('app-shell');
-    expect(shell.getAttribute('data-nao-lidas')).toBe('7');
-    expect(shell.getAttribute('data-teams-nao-lidas')).toBe('4');
   });
 });

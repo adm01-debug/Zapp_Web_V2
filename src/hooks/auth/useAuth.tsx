@@ -8,8 +8,6 @@ import { clearOfflineCache } from '@/hooks/system/useOfflineCache';
 import { log } from '@/lib/logger';
 import { clearEmailDraftSessions } from '@/lib/emailDraftSession';
 import { clearInboxDraftSessions } from '@/lib/inboxDraftSession';
-import { clearTeamChatDraftSessions } from '@/lib/teamChatDraftSession';
-import { offlineSendQueue } from '@/lib/offlineQueue';
 
 interface AuthContextType {
   user: User | null;
@@ -20,15 +18,6 @@ interface AuthContextType {
   signUp: (email: string, password: string, name: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
-}
-
-/** Falha ao esvaziar a fila não pode quebrar o logout: só registra. */
-async function esvaziarFilaDeEnvioOffline(): Promise<void> {
-  try {
-    await offlineSendQueue.clear();
-  } catch (err) {
-    log.error('[AUTH] falha ao esvaziar a fila de envio offline no logout', err);
-  }
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -168,11 +157,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
         // SEC-FRONTEND-03: o rascunho de conversa do Inbox também é do usuário que
         // saiu — nenhum texto dele pode esperar o próximo login na mesma máquina.
         clearInboxDraftSessions();
-        // HZ2-016: idem para o rascunho do Chat de Equipe (`zapp.teamchat.draft:<uid>:*`).
-        clearTeamChatDraftSessions();
-        // SEC-FRONTEND-04: a fila de envio offline é do usuário que saiu — esvazia antes
-        // que o próximo atendente logue na mesma máquina e drene itens alheios.
-        void esvaziarFilaDeEnvioOffline();
       }
     });
 
@@ -243,10 +227,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
        // SEC-FRONTEND-03: idem para o rascunho de conversa do Inbox (o sign-out do
        // Supabase pode falhar e não emitir SIGNED_OUT — a limpeza não pode depender dele).
        clearInboxDraftSessions();
-       // HZ2-016: idem para o rascunho do Chat de Equipe.
-       clearTeamChatDraftSessions();
-       // SEC-FRONTEND-04: idem para a fila de envio offline.
-       void esvaziarFilaDeEnvioOffline();
      }
    };
 

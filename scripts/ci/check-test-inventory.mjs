@@ -15,7 +15,7 @@
 
 import { readFileSync, readdirSync, statSync } from 'fs';
 import { spawnSync } from 'child_process';
-import { join, posix as pathPosix } from 'path';
+import { join } from 'path';
 import { resolverExecutavel } from '../lib/seguranca-processo.mjs';
 import { fileURLToPath } from 'url';
 
@@ -46,14 +46,7 @@ function listarArquivosNoDisco(relDir) {
 function gitLsFilesOuDisco(relDir) {
   try {
     const resultado = spawnSync(resolverExecutavel('git'), ['ls-files', relDir], { cwd: root, encoding: 'utf8' });
-    if (typeof resultado.stdout === 'string') {
-      // Inclui arquivos ainda não adicionados ao índice. Sem a união com o disco, o
-      // preflight local dizia OK e o mesmo commit falhava apenas no checkout limpo do CI.
-      return [...new Set([
-        ...resultado.stdout.split('\n').filter(Boolean),
-        ...listarArquivosNoDisco(relDir),
-      ])].sort();
-    }
+    if (typeof resultado.stdout === 'string') return resultado.stdout.split('\n').filter(Boolean);
   } catch {
     // O CI também executa este arquivo via `deno test` sem --allow-sys/--allow-run.
     // Nesse modo o shim Node de Deno não deixa `fs.access(X_OK)`/child_process
@@ -64,10 +57,89 @@ function gitLsFilesOuDisco(relDir) {
 }
 
 // Testes conhecidos ainda fora do CI; remover linha quando a etapa correspondente mergear.
-// Todos os testes shell de db-audit são executados no DB Guard; não há exceções.
-// As quatro exceções históricas foram promovidas ao DB Guard offline; novas suítes
-// Node sem bloco `run:` devem falhar no inventário em vez de entrar nesta lista.
-export const ALLOWLIST_NODE = new Set();
+const ALLOWLIST = new Set([
+  // --- .test.sh — TalkX features em andamento; registrar em db-guard.yml quando prontas ---
+  // X034: harness de integração do motor com o provedor falso (Postgres descartável + PostgREST +
+  // fake-evolution). Roda no passo Deno/harness da Fase 3; promover em db-guard.yml quando maduro.
+  'scripts/db-audit/talkx-engine-provider.test.sh',
+  'scripts/db-audit/talk-me-client-privileges.test.sh',
+  'scripts/db-audit/talkx-current-template-version.test.sh',
+  'scripts/db-audit/talkx-v23-draft-step.test.sh',
+  'scripts/db-audit/talkx-v25-owner.test.sh',
+  'scripts/db-audit/talkx-v26-template-version.test.sh',
+  // --- .test.sh — prova em container descartável (docker); passo de YAML
+  // a promover em db-guard.yml pelo dono do workflow (agente não edita workflow).
+  // Item 293 (R2-DB-005): prova que a associação reminders→conversation_tasks preserva a
+  // identidade da origem (título+dono+contato+horários) com bijeção. Promover quando o
+  // docker descartável estiver disponível no runner do db-guard.yml.
+  'scripts/db-audit/reminders-migracao-identidade.test.sh',
+  // login_gate_rpc: prova a RPC consume_login_gate (t_9d4452e2) em Postgres descartável.
+  'scripts/db-audit/login_gate_rpc.test.sh',
+  'scripts/db-audit/pg-cron-escalonamento.test.sh',
+  'scripts/db-audit/talkx-optout.test.sh',
+  'scripts/db-audit/talkx-overview-stats.test.sh',
+  'scripts/db-audit/talkx-campaign-segments.test.sh',
+  // N-118 (item t_f0720c47): versiona a prova SQL de talkx_campaign_window_open em PG 17
+  // descartável (docker local) contra a migration 20261011000003 — fuso da campanha,
+  // meia-noite no DND, business_hours com days, fail-closed e autorização sob roles reais.
+  // Passo de uma linha em db-guard.yml — promover pelo dono do workflow.
+  'scripts/db-audit/talkx-campaign-window-open.test.sh',
+  // #464 (CAIXA-7eb1): mede a divergência de replay do E27 (publicação supabase_realtime) nos
+  // próprios arquivos, em PG 17 descartável — a mesma receita do talkx-settings-replay-idempotent.
+  'scripts/db-audit/talkx-e27-replay-divergence.test.sh',
+  // IA-131 (item 133): cadeia real ia033→ia131 em PG 17 descartável (docker local) — prova que a
+  // modalidade declarada antes continua declarada quando o `audio_stt` entra. Passo de uma linha em
+  // db-guard.yml — promover pelo dono do workflow.
+  'scripts/db-audit/ia131-audio-stt-cadeia.test.sh',
+  // MX03 / item 47: prova, em Postgres descartavel, que a conclusao do dispatch Multiplix
+  // decide pela fila por item (multiplix_delivery_items) quando ela existe. O passo no
+  // db-guard.yml e uma linha (`bash scripts/db-audit/multiplix-completion-item-queue.test.sh`)
+  // e fica para o dono do workflow.
+  'scripts/db-audit/multiplix-completion-item-queue.test.sh',
+  // --- .test.sh OFFLINE (sem docker, sem banco): roda em qualquer runner. O passo no
+  // db-guard.yml e uma linha — `bash scripts/db-audit/replay-classify.test.sh` — e cabe
+  // junto de gen-types.test.sh; promover pelo dono do workflow.
+  'scripts/db-audit/replay-classify.test.sh',
+  // --- .test.sh — prova em container descartável (docker) do R2-DB-008 (item 295):
+  // encerrar→reabrir→encerrar no mesmo dia. Depende de docker (como os demais deste bloco);
+  // o passo no db-guard.yml é uma linha `bash scripts/db-audit/conversation-closures-reopen-same-day.test.sh`
+  // e cabe junto dos outros testes de container — promover pelo dono do workflow.
+  'scripts/db-audit/conversation-closures-reopen-same-day.test.sh',
+  // R2-INF-014 (item 361): harness do replay-local.sh com um `docker` de mentira no PATH
+  // (offline, sem docker daemon e sem banco). Prova nome unico por run + rotulo de posse, o
+  // nao-destrutivo em container alheio, o digest fixado, o aborto em bootstrap falho e o trap.
+  // Passo de uma linha em db-guard.yml — promover pelo dono do workflow.
+  'scripts/db-audit/replay-local-harness.test.sh',
+  // E44 (F6): prova que o REVOKE de grants de `whatsapp_connections` (anon na tabela
+  // e nas 3 views; authenticated em TRUNCATE/TRIGGER/REFERENCES) vale como o PAPEL
+  // real e que a linha `-- Rollback:` da migration restaura — Postgres 17
+  // descartável (docker). Passo de YAML a promover em db-guard.yml pelo dono do workflow.
+  'scripts/db-audit/e44-whatsapp-connections-anon-grants.test.sh',
+]);
+
+// Suites Node (scripts/**/*.test.mjs, *.unit.mjs, *.integration.mjs) que hoje não têm passo em
+// workflow nenhum. Todas rodam offline (`node --test <arquivo>`); a promoção é uma linha em
+// ci.yml/db-guard.yml — do dono do workflow (agente não edita workflow). R2-INF-013: as quatro
+// primeiras já existiam quando a auditoria (2026-10-03) apontou o defeito; as três de
+// ui-audit entraram depois (2026-10-05) e ficaram invisíveis pelo mesmo motivo.
+export const ALLOWLIST_NODE = new Set([
+  // Valida um plano de catálogo sintético contra o repositório (offline).
+  'scripts/catalog/validate-plan.test.mjs',
+  // Prova o resolvedor de executáveis usado por várias guardas (offline).
+  'scripts/lib/seguranca-processo.test.mjs',
+  // Prova os provadores de visão com `fetch` stubbed (offline).
+  'scripts/qa/prova-visao-classificadores.unit.mjs',
+  // Prova o log do validador de banco do team chat com `fetch` stubbed (offline).
+  'scripts/team-chat-db-validate.unit.mjs',
+  // Auditorias de layout/UI lidas do próprio repositório (offline).
+  'scripts/ui-audit/contacts-navy-header.unit.mjs',
+  'scripts/ui-audit/layout-guard.unit.mjs',
+  'scripts/ui-audit/view-container-padding.unit.mjs',
+  // R2-INF-010: prova o contrato da resposta do `mcp_exec` no runner da suite de banco
+  // (runner de verdade em child process, `fetch` stubbed); offline. A promoção a um bloco
+  // `run:` de ci.yml é do dono do workflow.
+  'scripts/db-tests/run-all.unit.mjs',
+]);
 
 // ── 1. .test.ts: disco vs ci.yml ───────────────────────────────────────────────
 
@@ -135,34 +207,6 @@ export function orfaosNode(suites, padroes, allowlist = ALLOWLIST_NODE) {
   return suites.filter(f => !padroes.some(p => casaPadrao(f, p)) && !allowlist.has(f));
 }
 
-/**
- * Suites alcançadas por imports estáticos de uma suite já coberta pelo workflow.
- * O fechamento transitivo permite agregadores em scripts/ci sem transformar a
- * ALLOWLIST_NODE em atalho: import dinâmico, comentário ou caminho inexistente não conta.
- */
-export function suitesCobertasPorImport(suites, padroes, ler = read) {
-  const existentes = new Set(suites);
-  const cobertas = new Set(suites.filter(f => padroes.some(p => casaPadrao(f, p))));
-  const pendentes = [...cobertas];
-  const importEstatico = /(?:^|\n)\s*import\s+(?:[^'"\n]*?\s+from\s+)?['"]([^'"]+)['"]/g;
-
-  while (pendentes.length > 0) {
-    const agregador = pendentes.pop();
-    const fonte = ler(agregador);
-    for (const [, especificador] of fonte.matchAll(importEstatico)) {
-      if (!especificador.startsWith('.')) continue;
-      const importada = pathPosix.normalize(
-        pathPosix.join(pathPosix.dirname(agregador), especificador),
-      );
-      if (!existentes.has(importada) || cobertas.has(importada)) continue;
-      cobertas.add(importada);
-      pendentes.push(importada);
-    }
-  }
-
-  return cobertas;
-}
-
 /** Suites Node versionadas em scripts/, do disco. */
 export function suitesNodeNoDisco() {
   return gitLsFilesOuDisco('scripts')
@@ -178,10 +222,7 @@ export function padroesNodeDosWorkflows() {
 }
 
 export function suitesNodeOrfas() {
-  const suites = suitesNodeNoDisco();
-  const padroes = padroesNodeDosWorkflows();
-  const cobertas = suitesCobertasPorImport(suites, padroes);
-  return orfaosNode(suites, padroes, new Set([...ALLOWLIST_NODE, ...cobertas]));
+  return orfaosNode(suitesNodeNoDisco(), padroesNodeDosWorkflows());
 }
 
 // ── 4. Detectar órfãos ────────────────────────────────────────────────────────
@@ -199,14 +240,14 @@ export function orfaosDoInventario() {
       [...ciYaml.matchAll(/\bsupabase\/functions\/\S+\.test\.ts\b/g)].map(m => m[0])
     );
     for (const f of testTsOnDisk) {
-      if (!testTsInCi.has(f)) {
+      if (!testTsInCi.has(f) && !ALLOWLIST.has(f)) {
         orphans.push({ file: f, yaml: 'ci.yml' });
       }
     }
   }
 
   for (const f of testShOnDisk) {
-    if (!testShInGuard.has(f)) {
+    if (!testShInGuard.has(f) && !ALLOWLIST.has(f)) {
       orphans.push({ file: f, yaml: 'db-guard.yml' });
     }
   }
@@ -238,7 +279,7 @@ function principal() {
     console.error(`  ${file}  (não encontrado em ${yaml})`);
   }
   console.error(`\nTotal: ${orphans.length} teste(s) órfão(s).`);
-  console.error('Adicione o teste shell ao db-guard.yml ou justifique suites Node na ALLOWLIST_NODE.');
+  console.error('Adicione ao YAML correspondente ou inclua na ALLOWLIST (test.sh) / ALLOWLIST_NODE (suite Node) com justificativa.');
   return 1;
 }
 

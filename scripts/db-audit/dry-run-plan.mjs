@@ -19,11 +19,6 @@ import { readFileSync } from 'node:fs';
 export const CABECALHO_DRY_RUN = /^DRY RUN: migrations will \*not\* be pushed to the database\.\s*$/;
 const LINHA_UNITARIA = /^Would push migration (\S+)\.\.\.\s*$/;
 const LINHA_LISTA = /^Would push these migrations:\s*(.+)$/;
-// CLI 2.116 (medido no run 37353692019 do db-migrate.yml, 05/10/2026): o cabecalho vem SOZINHO e cada migration em uma
-// linha propria com marcador:  "Would push these migrations:" / " • 2026...sql". Mesmo contrato: so' entra o que estiver
-// sob o cabecalho e terminar em .sql; qualquer outra linha encerra a lista, e saida fora destes formatos continua recusada.
-const CABECALHO_LISTA = /^Would push these migrations:\s*$/;
-const LINHA_ITEM = /^[\u2022*-]\s+(\S+\.sql)\s*$/;
 
 /**
  * Le a saida do dry-run. Devolve as migrations anunciadas em ordem, com version
@@ -33,15 +28,8 @@ export function parseDryRunPlan(texto) {
   const linhas = String(texto ?? '').split(/\r?\n/);
   const cabecalhoReconhecido = linhas.some((l) => CABECALHO_DRY_RUN.test(l.trim()));
   const arquivos = [];
-  let emLista = false;
   for (const linha of linhas) {
     const l = linha.trim();
-    if (CABECALHO_LISTA.test(l)) { emLista = true; continue; }
-    if (emLista) {
-      const item = LINHA_ITEM.exec(l);
-      if (item) { arquivos.push(item[1]); continue; }
-      emLista = false;        // qualquer outra linha (inclusive vazia) encerra a lista
-    }
     const unitaria = LINHA_UNITARIA.exec(l);
     if (unitaria) {
       arquivos.push(unitaria[1]);
@@ -109,42 +97,6 @@ export function avaliarPlanoDoDryRun({ texto, esperado, permitirBundle = false }
 
 export function mensagemDoPlano({ migracoes }) {
   return migracoes.map((m) => `  - ${m.version} (${m.arquivo})`).join('\n');
-}
-
-/**
- * W58/W27: valida o dry-run do modo apply_all_missing.
- *
- * Diferente de avaliarPlanoDoDryRun (que verifica um alvo unico ou bundle
- * pre-autorizado), esta funcao recebe a lista completa de versions esperadas
- * e verifica que o dry-run anuncia exatamente essas, em ordem estrita.
- * "Exatamente" = mesmo conjunto e mesma ordem; um a mais ou um a menos recusa.
- *
- * @param {{ texto: string, esperados: string[] }} entrada
- * @returns {{ ok: true, migracoes: object[] } | { ok: false, motivo: string }}
- */
-export function avaliarPlanoDoDryRunApplyAll({ texto, esperados }) {
-  const { cabecalhoReconhecido, migracoes } = parseDryRunPlan(texto);
-  if (!cabecalhoReconhecido) {
-    return { ok: false, motivo: 'saida do dry-run nao reconhecida (falta o cabecalho "DRY RUN: migrations will *not* be pushed to the database.")' };
-  }
-  if (migracoes.length === 0) {
-    return { ok: false, motivo: 'o dry-run nao anunciou nenhuma migration' };
-  }
-  const versions = migracoes.map((m) => m.version);
-  for (let i = 1; i < versions.length; i += 1) {
-    if (versions[i] <= versions[i - 1]) {
-      return { ok: false, motivo: `bundle fora de ordem estrita: ${versions[i - 1]} antes de ${versions[i]}` };
-    }
-  }
-  const faltando = esperados.filter((v) => !versions.includes(v));
-  const extra = versions.filter((v) => !esperados.includes(v));
-  if (faltando.length > 0 || extra.length > 0) {
-    const partes = [];
-    if (faltando.length > 0) partes.push(`faltando: ${faltando.join(', ')}`);
-    if (extra.length > 0) partes.push(`extra: ${extra.join(', ')}`);
-    return { ok: false, motivo: `o dry-run nao corresponde ao conjunto esperado — ${partes.join('; ')}` };
-  }
-  return { ok: true, migracoes };
 }
 
 // --- CLI (usado pelo passo do workflow) -----------------------------------

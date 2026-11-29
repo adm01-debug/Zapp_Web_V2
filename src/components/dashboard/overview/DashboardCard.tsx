@@ -275,20 +275,17 @@ interface GhostButtonProps {
   className?: string;
   title?: string;
   size?: 'sm' | 'md';
-  /** Usa semântica nativa para impedir ações inválidas, inclusive por teclado. */
-  disabled?: boolean;
 }
 
 /** Botão bordado dos mockups ("Exportar", ícone download, chevron circular). */
-export function GhostButton({ children, onClick, icon: Icon, className, title, size = 'md', disabled = false }: GhostButtonProps) {
+export function GhostButton({ children, onClick, icon: Icon, className, title, size = 'md' }: GhostButtonProps) {
   const h = size === 'sm' ? 'h-8 text-xs' : 'h-9 text-[13px]';
   return (
     <button
       type="button"
       title={title}
       onClick={onClick}
-      disabled={disabled}
-      className={cn('inline-flex items-center gap-2 rounded-lg border border-border/70 bg-input/40 text-foreground font-medium hover:bg-muted/50 transition-colors shrink-0 disabled:pointer-events-none disabled:cursor-not-allowed', h, children ? 'px-3.5' : 'w-9 justify-center', className)}
+      className={cn('inline-flex items-center gap-2 rounded-lg border border-border/70 bg-input/40 text-foreground font-medium hover:bg-muted/50 transition-colors shrink-0', h, children ? 'px-3.5' : 'w-9 justify-center', className)}
     >
       {Icon && <Icon className="w-4 h-4" />}
       {children}
@@ -297,19 +294,11 @@ export function GhostButton({ children, onClick, icon: Icon, className, title, s
 }
 
 /** Barra de progresso fina dos mockups (h-1.5/h-2, fundo muted, fill colorido). */
-export function ProgressBar({ value, tone = 'info', className, height = 6, label }: { value: number; tone?: keyof typeof pillTone; className?: string; height?: 4 | 6 | 8; label?: string }) {
+export function ProgressBar({ value, tone = 'info', className, height = 6 }: { value: number; tone?: keyof typeof pillTone; className?: string; height?: 4 | 6 | 8 }) {
   const fill = { success: 'bg-dash-green', danger: 'bg-dash-red', warning: 'bg-dash-amber', info: 'bg-primary', violet: 'bg-violeta', muted: 'bg-muted-foreground' }[tone];
   const pct = Math.max(0, Math.min(100, value));
   return (
-    <div
-      className={cn('w-full rounded-full bg-muted/50 overflow-hidden', className)}
-      style={{ height }}
-      role="progressbar"
-      aria-label={label}
-      aria-valuenow={Math.round(pct)}
-      aria-valuemin={0}
-      aria-valuemax={100}
-    >
+    <div className={cn('w-full rounded-full bg-muted/50 overflow-hidden', className)} style={{ height }}>
       <div className={cn('h-full rounded-full transition-[width] duration-500', fill)} style={{ width: `${pct}%` }} />
     </div>
   );

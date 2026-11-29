@@ -4,7 +4,7 @@
 // rejeitado; admin/supervisor e cron válido admitidos; zero lookup de
 // relatório / Resend / efeito service-role após rejeição; usuário comum não
 // recebe reportData.
-import { handleScheduledReport, isTrustedRecipient, resolveTrustedDomains } from "./index.ts";
+import { handleScheduledReport } from "./index.ts";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -53,15 +53,12 @@ function authClientMock(opts: {
 function serviceMock(opts: {
   report?: unknown;
   reportError?: unknown;
-  config?: unknown;
-  configError?: unknown;
   updateError?: unknown;
   updateRows?: unknown[];
   slaRows?: unknown[];
 } = {}) {
   const fromCalls: string[] = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
-  const rpcCalls: string[] = [];
   let currentTable = "";
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const qb: any = {
@@ -71,22 +68,7 @@ function serviceMock(opts: {
     gte: () => (opts.slaRows === undefined ? qb : Promise.resolve({ data: opts.slaRows, error: null })),
     eq: () => qb,
     order: () => qb,
-    // Queries "livres" (messages/contacts/agent_stats/…) são awaited pelo
-    // handler; o supabase-js real devolve uma promessa encadeável. Mock
-    // thenable → lista vazia sem bloquear o encadeamento.
-    then: (resolve: (v: unknown) => void) => resolve({ data: [], error: null }),
-    // DASH-083: o lookup roteia pela tabela — scheduled_report_configs
-    // (dashboard) ou scheduled_reports (legado); qualquer outra tabela não
-    // resolve em `.single()`.
-    single: () => {
-      if (currentTable === "scheduled_report_configs") {
-        return Promise.resolve({ data: opts.config ?? null, error: opts.configError ?? null });
-      }
-      if (currentTable === "scheduled_reports") {
-        return Promise.resolve({ data: opts.report ?? null, error: opts.reportError ?? null });
-      }
-      return Promise.resolve({ data: null, error: { message: "unexpected single()" } });
-    },
+    single: () => Promise.resolve({ data: opts.report ?? null, error: opts.reportError ?? null }),
     update: (payload: Record<string, unknown>) => {
       updates.push({ table: currentTable, payload });
       // O PostgREST devolve `data` com as linhas afetadas (array vazio = nada foi
@@ -112,10 +94,8 @@ function serviceMock(opts: {
       fromCalls.push(table);
       return qb;
     },
-    // Vault do cron (DASH-083): devolve o segredo quando a Edge consulta a RPC.
-    rpc: (name: string) => { rpcCalls.push(name); return Promise.resolve({ data: "segredo", error: null }); },
   };
-  return { supabase, fromCalls, updates, rpcCalls };
+  return { supabase, fromCalls, updates };
 }
 
 Deno.test("auth: sem identidade → 401 e zero lookup/Resend/service-role", async () => {
@@ -285,13 +265,8 @@ function cronPost() {
   return makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } });
 }
 
-// DASH-083: o cron do dashboard dispara por `configId` (scheduled_report_configs).
-function cronConfigPost() {
-  return makePost({ headers: CRON_HEADERS, body: { configId: crypto.randomUUID() } });
-}
-
 Deno.test("envio: provedor recusa TODOS os destinatários → não marca enviado nem responde sucesso", async () => {
-  const mock = serviceMock({ report: reportWith(["a@promobrindes.com.br", "b@promobrindes.com.br"]) });
+  const mock = serviceMock({ report: reportWith(["a@exemplo.test", "b@exemplo.test"]) });
   const resend = withResendStub([422, 422]);
   try {
     await withResendKey("chave-de-teste", async () => {
@@ -311,7 +286,7 @@ Deno.test("envio: provedor recusa TODOS os destinatários → não marca enviado
 });
 
 Deno.test("envio: um destinatário recusado → parcial avança ciclo e registra só o recusado", async () => {
-  const mock = serviceMock({ report: reportWith(["aceito@promobrindes.com.br", "recusado@promobrindes.com.br"]) });
+  const mock = serviceMock({ report: reportWith(["aceito@exemplo.test", "recusado@exemplo.test"]) });
   const resend = withResendStub([200, 422]);
   try {
     await withResendKey("chave-de-teste", async () => {
@@ -322,9 +297,9 @@ Deno.test("envio: um destinatário recusado → parcial avança ciclo e registra
       assert(body.status === "partial", `status esperado "partial": ${JSON.stringify(body)}`);
       assert(body.delivered === 1 && body.failed === 1 && body.total === 2,
         `contagem inesperada: ${JSON.stringify(body)}`);
-      assert(JSON.stringify(resend.recipients) === JSON.stringify(["aceito@promobrindes.com.br", "recusado@promobrindes.com.br"]),
+      assert(JSON.stringify(resend.recipients) === JSON.stringify(["aceito@exemplo.test", "recusado@exemplo.test"]),
         `cada destinatário original deve ser tentado uma vez: ${JSON.stringify(resend.recipients)}`);
-      assert(JSON.stringify(body.failed_recipients) === JSON.stringify(["recusado@promobrindes.com.br"]),
+      assert(JSON.stringify(body.failed_recipients) === JSON.stringify(["recusado@exemplo.test"]),
         `a resposta deve registrar só o destinatário recusado: ${JSON.stringify(body)}`);
       assert(!("delivered_recipients" in body), `não deve registrar quem já recebeu para reenvio: ${JSON.stringify(body)}`);
       assert(body.last_sent_advanced === true, `partial deve avançar last_sent_at: ${JSON.stringify(body)}`);
@@ -343,7 +318,7 @@ Deno.test("envio: um destinatário recusado → parcial avança ciclo e registra
 });
 
 Deno.test("envio: RESEND_API_KEY ausente com destinatários → falha de configuração não marca enviado", async () => {
-  const mock = serviceMock({ report: reportWith(["a@promobrindes.com.br"]) });
+  const mock = serviceMock({ report: reportWith(["a@exemplo.test"]) });
   const resend = withResendStub([200]);
   try {
     await withResendKey(null, async () => {
@@ -363,7 +338,7 @@ Deno.test("envio: RESEND_API_KEY ausente com destinatários → falha de configu
 
 Deno.test("envio: falha do UPDATE do agendamento → não anuncia sucesso", async () => {
   const mock = serviceMock({
-    report: reportWith(["a@promobrindes.com.br"]),
+    report: reportWith(["a@exemplo.test"]),
     updateError: { message: "banco indisponível" },
   });
   const resend = withResendStub([200]);
@@ -382,7 +357,7 @@ Deno.test("envio: falha do UPDATE do agendamento → não anuncia sucesso", asyn
 });
 
 Deno.test("envio: UPDATE sem nenhuma linha afetada → não anuncia sucesso", async () => {
-  const mock = serviceMock({ report: reportWith(["a@promobrindes.com.br"]), updateRows: [] });
+  const mock = serviceMock({ report: reportWith(["a@exemplo.test"]), updateRows: [] });
   const resend = withResendStub([200]);
   try {
     await withResendKey("chave-de-teste", async () => {
@@ -464,7 +439,7 @@ Deno.test("sla: taxa = no prazo / avaliadas (2 no prazo + 1 violada → 67%)", a
 });
 
 Deno.test("envio: todos aceitos → avança last_sent_at/next_send_at e responde sucesso", async () => {
-  const mock = serviceMock({ report: reportWith(["a@promobrindes.com.br", "b@promobrindes.com.br"]) });
+  const mock = serviceMock({ report: reportWith(["a@exemplo.test", "b@exemplo.test"]) });
   const resend = withResendStub([200, 200]);
   try {
     await withResendKey("chave-de-teste", async () => {
@@ -483,320 +458,4 @@ Deno.test("envio: todos aceitos → avança last_sent_at/next_send_at e responde
   } finally {
     resend.restore();
   }
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
-// PD-23 / DD5 (docs 04–16) — o relatório agendado só envia para o domínio da
-// empresa. Antes, qualquer string em `recipients` era aceita e o sistema
-// mandava dado para fora. Aceite: e-mail inválido OU domínio fora da lista
-// confiável é recusado, a recusa é registrada só em CONTAGEM (nunca o en-
-// dereço), nada sai para o recusado e, se houver recusa, o ciclo segue a regra
-// (nada permitido = não avança; parcial permitido = avança só o permitido).
-// O default da lista é `promobrindes.com.br`, a mesma GUC de signup
-// (`app.settings.trusted_domains`), espelhada no env `TRUSTED_EMAIL_DOMAINS`.
-// ─────────────────────────────────────────────────────────────────────────────
-
-/** Define/limpa TRUSTED_EMAIL_DOMAINS durante o teste e restaura o valor anterior. */
-async function withTrustedDomainsEnv<T>(value: string | null, fn: () => Promise<T>): Promise<T> {
-  const previous = Deno.env.get("TRUSTED_EMAIL_DOMAINS");
-  if (value === null) Deno.env.delete("TRUSTED_EMAIL_DOMAINS");
-  else Deno.env.set("TRUSTED_EMAIL_DOMAINS", value);
-  try {
-    return await fn();
-  } finally {
-    if (previous === undefined) Deno.env.delete("TRUSTED_EMAIL_DOMAINS");
-    else Deno.env.set("TRUSTED_EMAIL_DOMAINS", previous);
-  }
-}
-
-/** Garante que CRON_SECRET fica ausente durante o teste (isola de testes de outras Edges que setam o env) e restaura o valor anterior. */
-async function withCronSecretEnv<T>(value: string | null, fn: () => Promise<T>): Promise<T> {
-  const previous = Deno.env.get("CRON_SECRET");
-  if (value === null) Deno.env.delete("CRON_SECRET");
-  else Deno.env.set("CRON_SECRET", value);
-  try {
-    return await fn();
-  } finally {
-    if (previous === undefined) Deno.env.delete("CRON_SECRET");
-    else Deno.env.set("CRON_SECRET", previous);
-  }
-}
-
-Deno.test("pd23: domínio externo → nada é enviado, ciclo não avança e a resposta não expõe o endereço", async () => {
-  const EXTERNO = "externo@gmail.com";
-  const mock = serviceMock({ report: reportWith([EXTERNO]) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      const body = await res.json();
-      assert(res.status === 422, `esperado 422, recebido ${res.status}`);
-      assert(body.success !== true, `não pode ser sucesso: ${JSON.stringify(body)}`);
-      assert(body.rejected === 1, `rejected deve ser 1: ${JSON.stringify(body)}`);
-      assert(resend.calls.length === 0, `não pode chamar o provedor para domínio externo: ${JSON.stringify(resend.calls)}`);
-      assert(mock.updates.length === 0, `ciclo não pode avançar: ${JSON.stringify(mock.updates)}`);
-      assert(!JSON.stringify(body).includes(EXTERNO),
-        `a resposta não pode conter o endereço recusado (dado pessoal): ${JSON.stringify(body)}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("pd23: misto → só o destinatário confiável é enviado; o externo vira contagem, sem endereço", async () => {
-  const EXTERNO = "externo@gmail.com";
-  const OK = "ok@promobrindes.com.br";
-  const mock = serviceMock({ report: reportWith([OK, EXTERNO]) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      const body = await res.json();
-      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
-      assert(body.success === true && body.status === "sent", `resposta inesperada: ${JSON.stringify(body)}`);
-      assert(body.delivered === 1 && body.total === 1 && body.rejected === 1,
-        `contagem inesperada: ${JSON.stringify(body)}`);
-      assert(JSON.stringify(resend.recipients) === JSON.stringify([OK]),
-        `só o confiável deve ser tentado: ${JSON.stringify(resend.recipients)}`);
-      assert(mock.updates.length === 1, `ciclo deve avançar uma vez: ${JSON.stringify(mock.updates)}`);
-      assert(!JSON.stringify(body).includes(EXTERNO),
-        `a resposta não pode conter o endereço recusado: ${JSON.stringify(body)}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("pd23: e-mail inválido (sem @) é recusado junto ao domínio", async () => {
-  const mock = serviceMock({ report: reportWith(["sem-arroba", "ok@promobrindes.com.br"]) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      const body = await res.json();
-      assert(body.rejected === 1 && body.delivered === 1 && body.total === 1,
-        `contagem inesperada: ${JSON.stringify(body)}`);
-      assert(JSON.stringify(resend.recipients) === JSON.stringify(["ok@promobrindes.com.br"]),
-        `só o válido deve ser tentado: ${JSON.stringify(resend.recipients)}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("pd23: acima do limite de destinatários → nada é enviado e o ciclo não avança", async () => {
-  const vinteUm = Array.from({ length: 21 }, (_, i) => `user${i}@promobrindes.com.br`);
-  const mock = serviceMock({ report: reportWith(vinteUm) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      const body = await res.json();
-      assert(res.status === 422, `esperado 422, recebido ${res.status}`);
-      assert(body.success !== true, `não pode ser sucesso: ${JSON.stringify(body)}`);
-      assert(resend.calls.length === 0, `não pode enviar acima do limite: ${resend.calls.length}`);
-      assert(mock.updates.length === 0, `ciclo não pode avançar: ${JSON.stringify(mock.updates)}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("pd23: env TRUSTED_EMAIL_DOMAINS troca a lista confiável", async () => {
-  await withTrustedDomainsEnv("parceiro.com.br", async () => {
-    const mock = serviceMock({ report: reportWith(["parceiro@parceiro.com.br", "empresa@promobrindes.com.br"]) });
-    const resend = withResendStub([200]);
-    try {
-      await withResendKey("chave-de-teste", async () => {
-        const res = await handleScheduledReport(cronPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-        const body = await res.json();
-        assert(body.delivered === 1 && body.rejected === 1, `contagem inesperada: ${JSON.stringify(body)}`);
-        assert(JSON.stringify(resend.recipients) === JSON.stringify(["parceiro@parceiro.com.br"]),
-          `só o domínio do env deve sair: ${JSON.stringify(resend.recipients)}`);
-      });
-    } finally {
-      resend.restore();
-    }
-  });
-});
-
-Deno.test("pd23: default é o domínio da empresa; vazio cai no default e a normalização trata vírgula/caixa", () => {
-  assert(JSON.stringify(resolveTrustedDomains(undefined)) === JSON.stringify(["promobrindes.com.br"]),
-    `default inesperado: ${JSON.stringify(resolveTrustedDomains(undefined))}`);
-  assert(JSON.stringify(resolveTrustedDomains("")) === JSON.stringify(["promobrindes.com.br"]),
-    "vazio deve cair no default (falha fechada)");
-  assert(JSON.stringify(resolveTrustedDomains(" @A.com , b.com,,C.com ")) === JSON.stringify(["a.com", "b.com", "c.com"]),
-    `normalização inesperada: ${JSON.stringify(resolveTrustedDomains(" @A.com , b.com,,C.com "))}`);
-});
-
-Deno.test("pd23: aceita caixa alta, recusa subdomínio, dois @ e sem parte local", () => {
-  const dominios = resolveTrustedDomains(undefined);
-  assert(isTrustedRecipient("User@PromoBrindes.com.BR", dominios), "deve aceitar domínio em caixa alta");
-  assert(isTrustedRecipient("@promobrindes.com.br", dominios) === false, "sem parte local deve recusar");
-  assert(isTrustedRecipient("a@b@promobrindes.com.br", dominios) === false, "dois @ deve recusar");
-  assert(isTrustedRecipient("a@sub.promobrindes.com.br", dominios) === false, "subdomínio não é o mesmo domínio");
-  assert(isTrustedRecipient("a@gmail.com", dominios) === false, "domínio externo deve recusar");
-  assert(isTrustedRecipient(42, dominios) === false, "valor não-string deve recusar");
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
-// DASH-083 (P0) — o dashboard grava em `scheduled_report_configs`, mas a Edge
-// só lia a tabela legada `scheduled_reports`, e nenhum cron agendava o envio.
-// Aceite: `configId` resolve na tabela nova e mapeia o tipo do widget para o
-// tipo da Edge (performance→agent_performance, full→dashboard_summary, …);
-// tipo desconhecido → falha fechada 404 (nunca e-mail vazio como sucesso);
-// `custom` não avança `next_send_at` (fica null p/ o cron re-elegê-lo);
-// `biweekly` avança +14 dias; sem id / com ambos 422 via schema; legado
-// `reportId` segue idêntico ao comportamento anterior (sem regressão).
-// ─────────────────────────────────────────────────────────────────────────────
-
-function configWith(overrides: Partial<Record<string, unknown>> = {}) {
-  return {
-    id: crypto.randomUUID(),
-    name: "Relatório de teste",
-    report_type: "performance",
-    frequency: "weekly",
-    recipients: ["a@promobrindes.com.br"],
-    is_active: true,
-    next_send_at: null,
-    ...overrides,
-  };
-}
-
-Deno.test("dash083: body sem configId nem reportId → 422 (exatamente um obrigatório)", async () => {
-  const mock = serviceMock();
-  const res = await handleScheduledReport(
-    makePost({ headers: CRON_HEADERS, body: {} }),
-    { supabase: mock.supabase, cronSecret: "segredo" },
-  );
-  assert(res.status === 422, `esperado 422, recebido ${res.status}`);
-  assert(mock.fromCalls.length === 0, "nenhum lookup deve acontecer com corpo inválido");
-});
-
-Deno.test("dash083: configId com reportId juntos → 422 (exatamente um)", async () => {
-  const mock = serviceMock();
-  const res = await handleScheduledReport(
-    makePost({ headers: CRON_HEADERS, body: { configId: crypto.randomUUID(), reportId: crypto.randomUUID() } }),
-    { supabase: mock.supabase, cronSecret: "segredo" },
-  );
-  assert(res.status === 422, `esperado 422, recebido ${res.status}`);
-});
-
-Deno.test("dash083: configId inexistente → 404 e nada é enviado nem agendado", async () => {
-  const mock = serviceMock({ configError: { message: "not found" } });
-  const resend = withResendStub([200]);
-  try {
-    const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-    assert(res.status === 404, `esperado 404, recebido ${res.status}`);
-    assert(resend.calls.length === 0, "nada deve ser enviado sem config");
-    assert(mock.updates.length === 0, "ciclo não pode avançar sem config");
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("dash083: config performance → lê na tabela nova e mapeia para agent_performance", async () => {
-  const mock = serviceMock({ config: configWith({ report_type: "performance", frequency: "daily" }) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      const body = await res.json();
-      assert(res.status === 200, `esperado 200, recebido ${res.status}: ${JSON.stringify(body)}`);
-      assert(mock.fromCalls[0] === "scheduled_report_configs", `lookup deve ser na tabela de configs: ${JSON.stringify(mock.fromCalls)}`);
-      assert(body.reportData && body.reportData.title === "Performance de Agentes",
-        `reportData deve vir do mapeamento: ${JSON.stringify(body.reportData)}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("dash083: config full → dashboard_summary e avança next_send_at (daily +1d)", async () => {
-  const mock = serviceMock({ config: configWith({ report_type: "full", frequency: "daily" }) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      const body = await res.json();
-      assert(res.status === 200, `esperado 200, recebido ${res.status}: ${JSON.stringify(body)}`);
-      assert(body.reportData && body.reportData.title === "Resumo do Dashboard",
-        `reportData inesperado: ${JSON.stringify(body.reportData)}`);
-      assert(mock.updates.length === 1, "ciclo deve avançar");
-      assert(mock.updates[0].table === "scheduled_report_configs", `UPDATE deve ser na tabela de configs: ${mock.updates[0].table}`);
-      assert(typeof mock.updates[0].payload.next_send_at === "string", `next_send_at deve avançar: ${JSON.stringify(mock.updates[0].payload)}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("dash083: config biweekly avança +14 dias (08:00)", async () => {
-  const mock = serviceMock({ config: configWith({ report_type: "full", frequency: "biweekly" }) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
-      assert(mock.updates.length === 1, "ciclo deve avançar em biweekly");
-      const next = mock.updates[0].payload.next_send_at as string;
-      const diffDays = (new Date(next).getTime() - Date.now()) / (24 * 60 * 60 * 1000);
-      // "agora + 14d" com hora fixada em 08:00 → envelope físico [13,333, 14,333]:
-      // o mínimo é às 23:59 UTC (14 + 8/24 − 23,983/24) e o máximo logo após
-      // 00:00 UTC (14 + 8/24 − 0/24). O limite antigo (>= 13.4) falhava
-      // deterministicamente para runs entre ~22h24 e 00h00 UTC.
-      assert(diffDays >= 13.3 && diffDays <= 14.6, `biweekly deve avançar ~14 dias, veio ${diffDays}`);
-      assert(new Date(next).getHours() === 8, `biweekly deve cair às 08:00, veio ${new Date(next).getHours()}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("dash083: config custom → envia e deixa next_send_at null (nunca avança)", async () => {
-  const mock = serviceMock({ config: configWith({ report_type: "full", frequency: "custom" }) });
-  const resend = withResendStub([200]);
-  try {
-    await withResendKey("chave-de-teste", async () => {
-      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
-      assert(mock.updates.length === 1, "transação deve gravar o last_sent_at de custom");
-      assert(mock.updates[0].payload.last_sent_at && typeof mock.updates[0].payload.last_sent_at === "string",
-        "custom deve registrar last_sent_at");
-      assert(mock.updates[0].payload.next_send_at === null,
-        `custom nunca avança next_send_at: ${JSON.stringify(mock.updates[0].payload.next_send_at)}`);
-    });
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("dash083: config com report_type desconhecido → 404 sem envio nem avanço", async () => {
-  const mock = serviceMock({ config: configWith({ report_type: "algum-tipo-novo" }) });
-  const resend = withResendStub([200]);
-  try {
-    const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
-    assert(res.status === 404, `esperado 404 (falha fechada), recebido ${res.status}`);
-    assert(resend.calls.length === 0, "nada deve ser enviado com tipo desconhecido");
-    assert(mock.updates.length === 0, "o ciclo não pode avançar com tipo desconhecido");
-  } finally {
-    resend.restore();
-  }
-});
-
-Deno.test("dash083: cron sem header faz 401 e nunca consulta o vault (sem regressão)", async () => {
-  const mock = serviceMock();
-  const res = await handleScheduledReport(makePost(), { supabase: mock.supabase, cronSecret: "segredo" });
-  assert(res.status === 401, `esperado 401, recebido ${res.status}`);
-  assert(mock.rpcCalls.length === 0, "sem x-cron-secret não há consulta ao vault");
-  assert(mock.fromCalls.length === 0, "sem autorização não há lookup");
-});
-
-Deno.test("dash083: vault consultado só com header de cron presente e sem CRON_SECRET no env", async () => {
-  const mock = serviceMock({ configError: { message: "not found" } });
-  await withCronSecretEnv(null, async () => {
-    const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
-    assert(res.status === 404, "auth ok (via vault) deve alcançar o lookup e achar a config ausente");
-    assert(mock.rpcCalls.includes("get_scheduled_report_cron_secret"), "com header e sem env o vault deve ser consultado");
-  });
 });

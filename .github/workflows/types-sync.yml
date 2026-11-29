@@ -3,8 +3,6 @@
 #   prova: os tipos gerados batem com o banco oficial (Gates 1 e 2)
 #   falha: PR em `automation/types-sync` ou issue `[types-sync]`; nunca passa com tipo divergente
 #   avisa: PR de types e issue de gate
-# nao-e-bug:
-#   - TYPES_SYNC_PR_TOKEN ausente: esperado -- o workflow usa GITHUB_TOKEN; o passo "Destravar os checks" aprova os runs com actions:write; um PAT funciona mas nao e necessario
 # ==================================================================
 # ZAPP-WEB · Sincronizacao assistida dos artefatos do banco
 # ==================================================================
@@ -89,50 +87,40 @@ jobs:
               core.setOutput('skip', 'false');
               return;
             }
-            // W25: usa a data do head commit do PR (nao updated_at, que muda com comentarios).
-            // Criterio: se o commit mais recente tem < 20 min, o sync esta em andamento -- pular.
-            const { data: commit } = await github.rest.git.getCommit({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              commit_sha: syncPr.head.sha,
-            });
-            const headDate = new Date(commit.committer.date);
-            const ageSec = Math.floor((Date.now() - headDate.getTime()) / 1000);
+            const updatedAt = new Date(syncPr.updated_at);
+            const ageSec = Math.floor((Date.now() - updatedAt.getTime()) / 1000);
             if (ageSec < 1200) {
-              core.info(`PR #${syncPr.number} head commit há ${ageSec}s (<20min) — debounce ativo.`);
+              core.info(`PR #${syncPr.number} atualizado há ${ageSec}s (<20min) — debounce ativo.`);
               core.setOutput('skip', 'true');
             } else {
-              core.info(`PR #${syncPr.number} head commit há ${ageSec}s — prosseguindo.`);
+              core.info(`PR #${syncPr.number} atualizado há ${ageSec}s — prosseguindo.`);
               core.setOutput('skip', 'false');
             }
 
-  ler-banco:
-    name: Ler banco oficial e gerar candidatos
+  sync:
+    name: Propor sync de types + catalogo + manifesto + grants
     needs: preflight
     if: >-
       github.ref == 'refs/heads/main' &&
       needs.preflight.outputs.skip != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    environment: banco-leitura
     permissions:
-      contents: read
-    outputs:
-      types_changed: ${{ steps.diff.outputs.types_changed }}
-      catalog_changed: ${{ steps.diff.outputs.catalog_changed }}
-      manifest_changed: ${{ steps.diff.outputs.manifest_changed }}
-      grants_changed: ${{ steps.diff.outputs.grants_changed }}
-      schema_changed: ${{ steps.diff.outputs.schema_changed }}
-      awaiting_apply: ${{ steps.apply-pending.outputs.awaiting_apply }}
+      contents: write
+      issues: write
+      pull-requests: write
+      # actions: write apenas para liberar os checks do PR que este job abre
+      # (ver o passo "Destravar os checks do PR de sincronizacao").
+      actions: write
     steps:
       - name: Checkout confiavel da main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # W48: sem git log nem merge-base; fetch-depth padrao (1) e suficiente.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Supabase CLI ${{ env.SUPABASE_CLI_VERSION }}
-        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
 
@@ -145,10 +133,8 @@ jobs:
       # E37 (auditoria de GitHub Actions, 2026-09-26): TLS verify-full + CA
       # Supabase pinada. Na epoca eram 3 workflows com DESTINO_URL (db-live-guard,
       # targeted-ledger-evidence, types-sync); este era o unico sem TLS verify-full.
-      # Hoje sao 4 workflows com DESTINO_URL (db-live-guard, db-migrate,
-      # targeted-ledger-evidence e este; o supabase-sync saiu em 15/10/2026);
-      # o contrato E98 em scripts/ci/workflow-contracts.unit.mjs exige o
-      # endurecimento de TLS em todos eles.
+      # Hoje sao 6 workflows com DESTINO_URL: db-guard, db-migrate e supabase-sync
+      # ainda nao tem este endurecimento (ver G-37 no plano de 2026-10-01).
       - name: Exigir credencial do banco oficial
         env:
           DESTINO_URL: ${{ secrets.DESTINO_URL }}
@@ -329,28 +315,14 @@ jobs:
             cp /tmp/grants.new.json scripts/db-audit/grants-baseline.json
           fi
 
-      # A classificacao usa o banco e fica neste job protegido. O job seguinte
-      # recebe somente o resultado booleano, nunca a credencial ou GITHUB_ENV.
-      - name: Classificar apply pendente
-        id: apply-pending
-        if: steps.diff.outputs.schema_changed == 'true'
-        run: |
-          set +e
-          node scripts/db-audit/lote-pendente.mjs > /tmp/drift.log 2>&1
-          drift_exit=$?
-          set -e
-          if [ "$drift_exit" -eq 2 ]; then
-            echo "awaiting_apply=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Apply pendente; o gate de TypeScript pode aguardar o ciclo de migrations."
-          else
-            echo "awaiting_apply=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      # Este artifact serve como evidencia e como transferencia dos candidatos
-      # ao job de gates; falha de upload deve interromper o fluxo.
+      # Se um gate bloquear a proposta (ex.: Gate 3, remocoes > 10 linhas),
+      # nenhum PR e aberto e os candidatos ficam presos no runner efemero.
+      # Publica os 4 candidatos como artifact para revisao/aplicacao manual,
+      # independente do resultado dos gates.
       - name: Publicar candidatos como artifact
         if: steps.diff.outputs.schema_changed == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: types-sync-candidates-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -360,92 +332,26 @@ jobs:
             scripts/db-audit/grants-baseline.json
           retention-days: 14
 
-
-  gates-e-pr:
-    name: Gates e PR de sincronizacao (sem credencial)
-    needs: [preflight, ler-banco]
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      needs.preflight.outputs.skip != 'true' &&
-      needs.ler-banco.outputs.schema_changed == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:  # zizmor: ignore[excessive-permissions]
-      contents: write
-      issues: write
-      pull-requests: write
-      # Necessaria para aprovar os checks da PR aberta por este job.
-      actions: write
-    steps:
-      - name: Checkout confiavel da main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Baixar candidatos do job protegido
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: types-sync-candidates-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /tmp/sync-in
-
-      - name: Normalizar candidatos baixados
-        run: |
-          for f in types.ts schema-catalog.json schema-manifest.json grants-baseline.json; do
-            found=$(find /tmp/sync-in -name "$f" -type f -print -quit)
-            test -n "$found"
-            case "$f" in
-              types.ts) dest=/tmp/types.new.ts ;;
-              schema-catalog.json) dest=/tmp/catalog.new.json ;;
-              schema-manifest.json) dest=/tmp/manifest.new.json ;;
-              grants-baseline.json) dest=/tmp/grants.new.json ;;
-            esac
-            cp "$found" "$dest"
-          done
-
-      - name: Aplicar candidatos no worktree
-        run: |
-          # O Gate 3 compara catalogo ANTIGO x NOVO. Este passo sobrescreve o
-          # catalogo do worktree com o candidato, entao a copia de antes do
-          # sobrescrito tem de ser guardada aqui — sem ela o gate comparava o
-          # candidato consigo mesmo e nunca bloqueava nada.
-          cp supabase/schema-catalog.json /tmp/catalog.old.json
-          if [ "${{ needs.ler-banco.outputs.types_changed }}" = true ]; then cp /tmp/types.new.ts src/integrations/supabase/types.ts; fi
-          if [ "${{ needs.ler-banco.outputs.catalog_changed }}" = true ]; then cp /tmp/catalog.new.json supabase/schema-catalog.json; fi
-          if [ "${{ needs.ler-banco.outputs.manifest_changed }}" = true ]; then cp /tmp/manifest.new.json supabase/schema-manifest.json; fi
-          if [ "${{ needs.ler-banco.outputs.grants_changed }}" = true ]; then cp /tmp/grants.new.json scripts/db-audit/grants-baseline.json; fi
-
-      - name: Regerar as contagens de docs/DB-INVENTORY.md a partir do catalogo
-        # A guarda scripts/ci/db-inventory-doc.unit.mjs compara o documento com o
-        # catalogo. Sem este passo, todo objeto novo no banco quebrava a guarda e
-        # CONGELAVA esta PR ate alguem editar o markdown a mao (#3256 e de novo em
-        # 18/11/2026, com as colunas e RPCs do X065). O gerador toca so a tabela de
-        # contagens; o inventario de tabelas, com status e consumidores, segue
-        # sendo curadoria humana.
-        if: needs.ler-banco.outputs.catalog_changed == 'true'
-        run: node scripts/db/gen-db-inventory.mjs
-
       - name: Setup Bun
-        if: needs.ler-banco.outputs.schema_changed == 'true'
+        if: steps.diff.outputs.schema_changed == 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: '1.4.0'
 
-      - name: 💾 Cache de dependências Bun
-        # W35: cache do bun reduz bun install de ~30s para <10s com cache quente.
-        if: needs.ler-banco.outputs.schema_changed == 'true'
+      - name: Cache do Bun (instalacao)
+        if: steps.diff.outputs.schema_changed == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
           key: bun-${{ hashFiles('bun.lock') }}
-          restore-keys: bun-
 
       - name: Instalar dependencias
-        if: needs.ler-banco.outputs.schema_changed == 'true'
+        if: steps.diff.outputs.schema_changed == 'true'
         run: bun install --frozen-lockfile --ignore-scripts
 
       - name: Gate 1 — TypeScript nao piora
         id: gate1
-        if: needs.ler-banco.outputs.schema_changed == 'true'
+        if: steps.diff.outputs.schema_changed == 'true'
         run: |
           # F-01 (auditoria 2026-09-27): sem pipefail, tee sempre exitava 0 e
           # gate1.outputs.passed ficava 'true' mesmo com node falhando.
@@ -457,22 +363,13 @@ jobs:
             echo "::warning::Gate 1 falhou: novos erros de TypeScript introduzidos pelo novo types.ts."
           fi
 
-      - name: Gate 1b — classificar apply pendente
-        id: gate1b
-        if: needs.ler-banco.outputs.awaiting_apply == 'true' && steps.gate1.outputs.passed == 'false'
-        run: |
-          echo "awaiting_apply=true" >> "$GITHUB_OUTPUT"
-          echo "::notice::Gate 1 aguardando apply de migrations pendentes, classificado no job de leitura."
-
       - name: Gate 2 — usage-guard
         id: gate2
-        if: needs.ler-banco.outputs.schema_changed == 'true' && steps.gate1.outputs.passed == 'true'
+        if: steps.diff.outputs.schema_changed == 'true' && steps.gate1.outputs.passed == 'true'
         run: |
           # F-01 (auditoria 2026-09-27): mesma correção de pipefail do Gate 1.
-          # W24: --prune-obsolete poda entradas obsoletas do baseline (aviso, nao bloqueia);
-          # o arquivo atualizado entra no PR de sync via add-paths.
           set -o pipefail
-          if node scripts/db-audit/supabase-usage-guard.mjs --prune-obsolete 2>&1 | tee /tmp/guard.log; then
+          if node scripts/db-audit/supabase-usage-guard.mjs 2>&1 | tee /tmp/guard.log; then
             echo "passed=true" >> "$GITHUB_OUTPUT"
           else
             echo "passed=false" >> "$GITHUB_OUTPUT"
@@ -492,12 +389,12 @@ jobs:
       # como artifact para aplicacao manual com revisao humana.
       - name: Gate 3 — remocoes destrutivas
         id: gate3
-        if: needs.ler-banco.outputs.schema_changed == 'true' && steps.gate2.outputs.passed == 'true'
+        if: steps.diff.outputs.schema_changed == 'true' && steps.gate2.outputs.passed == 'true'
         run: |
           # F-01 (auditoria 2026-09-27): mesmo pipefail dos Gates 1 e 2 — sem ele o
           # tee sempre saia 0 e o gate passava mesmo com o script bloqueando.
           set -o pipefail
-          if node scripts/db-audit/check-remocoes-destrutivas.mjs /tmp/catalog.old.json /tmp/catalog.new.json 2>&1 | tee /tmp/gate3.log; then
+          if node scripts/db-audit/check-remocoes-destrutivas.mjs supabase/schema-catalog.json /tmp/catalog.new.json 2>&1 | tee /tmp/gate3.log; then
             echo "passed=true" >> "$GITHUB_OUTPUT"
           else
             echo "passed=false" >> "$GITHUB_OUTPUT"
@@ -505,7 +402,7 @@ jobs:
           fi
 
       - name: Garantir label types-sync
-        if: needs.ler-banco.outputs.schema_changed == 'true'
+        if: steps.diff.outputs.schema_changed == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -523,8 +420,7 @@ jobs:
 
       - name: Registrar falha dos gates
         if: >-
-          needs.ler-banco.outputs.schema_changed == 'true' &&
-          steps.gate1b.outputs.awaiting_apply != 'true' &&
+          steps.diff.outputs.schema_changed == 'true' &&
           (steps.gate1.outputs.passed == 'false' ||
            steps.gate2.outputs.passed == 'false' ||
            steps.gate3.outputs.passed == 'false')
@@ -586,26 +482,6 @@ jobs:
               const ultimaPaginaMatch = (primeira.headers?.link || '')
                 .match(/[?&]page=(\d+)[^>]*>;\s*rel="last"/);
               const ultimaPagina = ultimaPaginaMatch ? Number(ultimaPaginaMatch[1]) : 1;
-              // W91/E51: rotacionar issue apos 20 comentarios para manter legibilidade.
-              if (ultimaPagina > 20) {
-                await github.rest.issues.createComment({
-                  owner: context.repo.owner, repo: context.repo.repo,
-                  issue_number: existing.number,
-                  body: `⚠️ Esta issue atingiu ${ultimaPagina} comentários e está sendo rotacionada para manter legibilidade (política E51/W91).\n\nÚltimo alerta antes do fechamento:\n\n---\n\n${body}`,
-                });
-                await github.rest.issues.update({
-                  owner: context.repo.owner, repo: context.repo.repo,
-                  issue_number: existing.number, state: 'closed', state_reason: 'completed',
-                });
-                try { await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name: 'types-sync', color: 'e11d48', description: 'Issue de alerta do types-sync' }); } catch {}
-                await github.rest.issues.create({
-                  owner: context.repo.owner, repo: context.repo.repo,
-                  title,
-                  body: `Continuação de #${existing.number} (fechada por atingir ${ultimaPagina} comentários — E51/W91).\n\n---\n\n${body}`,
-                  labels: ['types-sync'],
-                });
-                return;
-              }
               const { data: comentarios } = await github.rest.issues.listComments({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -638,7 +514,7 @@ jobs:
 
       - name: Falhar quando um gate rejeitar a proposta
         if: >-
-          needs.ler-banco.outputs.schema_changed == 'true' &&
+          steps.diff.outputs.schema_changed == 'true' &&
           (steps.gate1.outputs.passed == 'false' ||
            steps.gate2.outputs.passed == 'false' ||
            steps.gate3.outputs.passed == 'false')
@@ -649,11 +525,11 @@ jobs:
       - name: Abrir ou atualizar PR de sincronizacao
         id: pull-request
         if: >-
-          needs.ler-banco.outputs.schema_changed == 'true' &&
+          steps.diff.outputs.schema_changed == 'true' &&
           steps.gate1.outputs.passed == 'true' &&
           steps.gate2.outputs.passed == 'true' &&
           steps.gate3.outputs.passed == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         env:
           HUSKY: '0'  # Evita que o hook pre-push do Husky bloqueie o push interno da action
         with:
@@ -667,10 +543,10 @@ jobs:
             Sincronização automatizada a partir do banco oficial.
 
             - main de origem: `${{ github.sha }}`
-            - types.ts alterado: `${{ needs.ler-banco.outputs.types_changed }}`
-            - catálogo alterado: `${{ needs.ler-banco.outputs.catalog_changed }}`
-            - manifesto alterado: `${{ needs.ler-banco.outputs.manifest_changed }}`
-            - baseline de grants alterado: `${{ needs.ler-banco.outputs.grants_changed }}`
+            - types.ts alterado: `${{ steps.diff.outputs.types_changed }}`
+            - catálogo alterado: `${{ steps.diff.outputs.catalog_changed }}`
+            - manifesto alterado: `${{ steps.diff.outputs.manifest_changed }}`
+            - baseline de grants alterado: `${{ steps.diff.outputs.grants_changed }}`
             - gates TypeScript, usage-guard e remoções: aprovados
 
             Revisão humana e checks da PR continuam obrigatórios.
@@ -680,12 +556,10 @@ jobs:
             supabase/schema-catalog.json
             supabase/schema-manifest.json
             scripts/db-audit/grants-baseline.json
-            scripts/db-audit/known-violations.json
-            docs/DB-INVENTORY.md
 
       - name: Exigir PR criado ou atualizado
         if: >-
-          needs.ler-banco.outputs.schema_changed == 'true' &&
+          steps.diff.outputs.schema_changed == 'true' &&
           steps.gate1.outputs.passed == 'true' &&
           steps.gate2.outputs.passed == 'true' &&
           steps.gate3.outputs.passed == 'true'
@@ -771,46 +645,17 @@ jobs:
               core.warning(`Nao foi possivel liberar ${recusados.length} run(s) com o GITHUB_TOKEN.`);
             }
 
-      - name: Habilitar auto-merge no PR de sincronizacao
-        if: steps.pull-request.outputs.pull-request-number != ''
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ steps.pull-request.outputs.pull-request-number }}
-        run: gh pr merge --auto --squash "$PR_NUMBER" --repo "$GITHUB_REPOSITORY"
-
       - name: Job summary
         if: always()
         run: |
           {
-            echo "## types-sync / gates-e-pr — $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "## types-sync — $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo
             echo "| Item | Alterado |"
             echo "|---|---|"
-            echo "| types.ts | ${{ needs.ler-banco.outputs.types_changed || 'n/a' }} |"
-            echo "| schema-catalog.json | ${{ needs.ler-banco.outputs.catalog_changed || 'n/a' }} |"
-            echo "| schema-manifest.json | ${{ needs.ler-banco.outputs.manifest_changed || 'n/a' }} |"
-            echo "| grants-baseline.json | ${{ needs.ler-banco.outputs.grants_changed || 'n/a' }} |"
+            echo "| types.ts | ${{ steps.diff.outputs.types_changed || 'n/a' }} |"
+            echo "| schema-catalog.json | ${{ steps.diff.outputs.catalog_changed || 'n/a' }} |"
+            echo "| schema-manifest.json | ${{ steps.diff.outputs.manifest_changed || 'n/a' }} |"
+            echo "| grants-baseline.json | ${{ steps.diff.outputs.grants_changed || 'n/a' }} |"
             echo "| PR | ${{ steps.pull-request.outputs.pull-request-number || 'n/a' }} |"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      # Z029: quando o workflow falha, exibe o motivo no Job Summary para facilitar
-      # diagnóstico sem precisar abrir os logs de cada step individualmente.
-      - name: Resumo de falha
-        if: failure()
-        run: |
-          {
-            echo ""
-            echo "## ❌ types-sync falhou"
-            echo ""
-            # Decide pelo resultado de cada gate (steps.gateN.outputs.passed), não pela
-            # existência do log: os gates rodam em sequência e deixam log mesmo quando passam.
-            mostrou=0
-            mostra() {
-              echo "### $1"; echo '```'; head -100 "$2" 2>/dev/null || echo "(log $2 ausente)"; echo '```'; mostrou=1
-            }
-            [ "${{ steps.gate1.outputs.passed }}" = "false" ] && mostra "Gate 1 — TypeScript" /tmp/tsc.log
-            [ "${{ steps.gate2.outputs.passed }}" = "false" ] && mostra "Gate 2 — usage-guard" /tmp/guard.log
-            [ "${{ steps.gate3.outputs.passed }}" = "false" ] && mostra "Gate 3 — remoções destrutivas" /tmp/gate3.log
-            [ "$mostrou" = 1 ] || echo "Verifique os logs do step anterior para detalhes."
           } >> "$GITHUB_STEP_SUMMARY"

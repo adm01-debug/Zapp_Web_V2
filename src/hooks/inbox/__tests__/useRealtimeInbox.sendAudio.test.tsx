@@ -138,7 +138,7 @@ describe('useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#35
     await expect(sendAudio()).resolves.toBe(true);
 
     expect(uploadAudioMock).toHaveBeenCalledWith('c1', blob);
-    expect(sendMessageMock).toHaveBeenCalledWith('c1', '[Áudio]', 'audio', 'audio/arquivo.webm', undefined, null, expect.any(String));
+    expect(sendMessageMock).toHaveBeenCalledWith('c1', '[Áudio]', 'audio', 'audio/arquivo.webm');
   });
 
   it('não anuncia sucesso falso: falha do envio rejeita mesmo se o refresh cair', async () => {
@@ -155,34 +155,6 @@ describe('useRealtimeInbox.handleSendAudio — falha sinalizada ao chamador (#35
     await expect(sendAudio()).rejects.toThrow('upload falhou');
 
     expect(toastErrorMock).not.toHaveBeenCalled();
-  });
-});
-
-/**
- * PK-28 · paridade doc 06 — a citação junto do áudio.
- *
- * `handleSendMessage` já levava o id da resposta (R2-INB-001); a cadeia do áudio
- * parava antes do transporte e a gravação saía sem citação, mesmo com o gravador
- * aberto a partir da barra de resposta.
- */
-describe('useRealtimeInbox.handleSendAudio — PK-28: citação da resposta', () => {
-  it('o áudio citado viaja com o id da mensagem respondida até o transporte', async () => {
-    const { result } = renderHook(() => useRealtimeInbox());
-
-    await act(async () => {
-      await result.current.handleSendAudio(blob, 'reply-audio-1');
-    });
-
-    expect(uploadAudioMock).toHaveBeenCalledWith('c1', blob);
-    expect(sendMessageMock).toHaveBeenCalledWith(
-      'c1', '[Áudio]', 'audio', 'audio/arquivo.webm', undefined, 'reply-audio-1', expect.any(String),
-    );
-  });
-
-  it('sem resposta pendente o contrato antigo continua igual (nenhum argumento a mais)', async () => {
-    await expect(sendAudio()).resolves.toBe(true);
-
-    expect(sendMessageMock).toHaveBeenCalledWith('c1', '[Áudio]', 'audio', 'audio/arquivo.webm', undefined, null, expect.any(String));
   });
 });
 

@@ -45,8 +45,6 @@ const mocks = vi.hoisted(() => ({
   sessionUser: null as SessionUser | null,
   /** linha de `profiles` usada como rótulo do agente logado */
   profileName: null as string | null,
-  /** quando definido, a consulta a `profiles` só responde depois desta promessa */
-  profileGate: null as Promise<void> | null,
   /** props recebidas por `useChatPanelHandlers` — dá acesso ao `handleTypingStart` real */
   handlerArgs: { current: null as null | Record<string, unknown> },
 }));
@@ -88,10 +86,7 @@ vi.mock('@/integrations/supabase/client', () => {
       from: () => ({
         select: () => ({
           eq: () => ({
-            maybeSingle: async () => {
-              if (mocks.profileGate) await mocks.profileGate;
-              return { data: mocks.profileName ? { name: mocks.profileName } : null, error: null };
-            },
+            maybeSingle: async () => ({ data: mocks.profileName ? { name: mocks.profileName } : null, error: null }),
           }),
         }),
       }),
@@ -105,7 +100,6 @@ vi.mock('@/integrations/supabase/client', () => {
 vi.mock('@/lib/logger', () => ({
   log: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
   getLogger: () => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 // ---- dependências internas do ChatPanel (precedente: ChatPanel.scheduled-media) ----
@@ -124,7 +118,6 @@ vi.mock('../chat/ChatDragOverlay', () => ({ ChatDragOverlay: () => null }));
 vi.mock('../chat/ChatQuickRepliesPopover', () => ({ ChatQuickRepliesPopover: () => null }));
 vi.mock('../chat/ChatSearchBar', () => ({ ChatSearchBar: () => null }));
 vi.mock('../chat/ChatDialogs', () => ({ ChatDialogs: () => null }));
-vi.mock('../chat/UnconfirmedMessagesPanel', () => ({ UnconfirmedMessagesPanel: () => null }));
 vi.mock('../chat/useChatPanelHandlers', () => ({
   useChatPanelHandlers: (args: Record<string, unknown>) => {
     mocks.handlerArgs.current = args;
@@ -151,7 +144,6 @@ vi.mock('@/hooks/communication/useTextToSpeech', () => ({
     speak: vi.fn(), stop: vi.fn(), isLoading: false, isPlaying: false,
     currentMessageId: null, voiceId: '', setVoiceId: vi.fn(), speed: 1, setSpeed: vi.fn(),
   }),
-  LOCAL_VOICE_ID: 'local',
 }));
 vi.mock('@/hooks/system/useUserSettings', () => ({
   useUserSettings: () => ({ settings: {}, updateSettings: vi.fn(), saveSettings: vi.fn() }),
@@ -228,7 +220,6 @@ beforeEach(() => {
   mocks.handlerArgs.current = null;
   mocks.sessionUser = { id: AGENT_ANA.id, email: 'ana@promobrindes.com.br', user_metadata: { name: 'nome-dos-metadados' } };
   mocks.profileName = AGENT_ANA.name;
-  mocks.profileGate = null;
 });
 
 describe('ChatPanel — presença de digitação entre agentes (R2-INB-026)', () => {
@@ -254,24 +245,6 @@ describe('ChatPanel — presença de digitação entre agentes (R2-INB-026)', ()
       isTyping: true,
     });
     expect(mocks.tracked[0].payload.name).not.toBe(ASSIGNED.name);
-  });
-
-  it('consulta lenta a `profiles` não segura o canal: abre UM canal com o user.id e o nome chega depois sem reabrir', async () => {
-    let liberarPerfil!: () => void;
-    mocks.profileGate = new Promise<void>((resolve) => { liberarPerfil = resolve; });
-
-    await act(async () => { renderPanel(); });
-    // Perfil ainda não respondeu, mas o canal já está aberto com a identidade real.
-    const canal = await canalDoAgenteLogado();
-    expect(mocks.channels).toHaveLength(1);
-
-    await act(async () => { liberarPerfil(); });
-
-    // O nome do perfil atualizou o payload sem abrir outro canal.
-    expect(mocks.channels).toHaveLength(1);
-    const handleTypingStart = mocks.handlerArgs.current?.handleTypingStart as () => void;
-    await act(async () => { handleTypingStart(); });
-    expect(mocks.tracked[mocks.tracked.length - 1]).toMatchObject({ channel: canal.name, payload: { oderId: AGENT_ANA.id, name: AGENT_ANA.name } });
   });
 
   it('agente B digitando aparece para o agente A com o nome de B', async () => {

@@ -37,7 +37,6 @@ async function installSidebarMocks(page: import('@playwright/test').Page, sideba
   await page.route(FLAGS_ROUTE, async (route) => {
     const response = await route.fetch();
     const flags = await response.json() as Array<Record<string, unknown>>;
-    // eslint-disable-next-line local/no-secret-compare -- `key` é a chave pública da feature flag, não credencial.
     const next = flags.filter((flag) => flag.key !== 'crm.integration');
     next.push({ key: 'crm.integration', enabled: true, description: 'E2E', updated_at: '2026-10-03T12:00:00Z' });
     await route.fulfill({ response, json: next });
@@ -59,12 +58,8 @@ async function installSidebarMocks(page: import('@playwright/test').Page, sideba
 async function openContactPanel(page: import('@playwright/test').Page) {
   await page.getByTestId('status-chip-all').click();
   await page.getByTestId('conversation-item').filter({ hasText: E2E_FIXTURE_CONTACT_DISPLAY_NAME }).first().click();
-  const panel = page.getByTestId('contact-panel');
-  // No desktop o estado inicial intencional é aberto. ContactDetailsResponsive
-  // chega por lazy-load: consultar isVisible() imediatamente após selecionar a
-  // conversa observava o intervalo antes da montagem e o clique de fallback
-  // alternava showDetails de true para false. Espere a montagem real.
-  await expect(panel).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('button', { name: 'Detalhes do contato' }).first().click();
+  await expect(page.getByTestId('contact-panel')).toBeVisible();
 }
 
 // e2e/inbox-contact-sidebar.spec.ts — etapa 90 do plano
@@ -109,12 +104,9 @@ test.describe('Sidebar "Detalhes do Contato" — 3 seções', () => {
     await expect(panel.getByText('Dados Pessoais')).toBeVisible();
     await expect(panel.getByText('Perfil Singu')).toBeVisible();
     // Nenhuma seção do accordion antigo sobrou (rótulos de
-    // contactDetailSections.ts removidos na etapa 86). `exact: true` e
-    // obrigatorio: getByText casa por substring e sem diferenciar caixa, entao
-    // 'Linha do Tempo' pegaria a secao "Linha do tempo de SLA"
-    // (SlaTimelineSection), que e legitima e nao veio do accordion antigo.
+    // contactDetailSections.ts removidos na etapa 86).
     for (const velho of ['CRM 360°', 'Notas Privadas', 'Linha do Tempo', 'Scoring & LGPD']) {
-      await expect(panel.getByText(velho, { exact: true })).toHaveCount(0);
+      await expect(panel.getByText(velho)).toHaveCount(0);
     }
   });
 

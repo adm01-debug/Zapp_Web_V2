@@ -140,10 +140,7 @@ describe('TalkXAnalytics — filtros e KPIs da RPC (X185)', () => {
   });
 
   it('resolve período personalizado invertido como padrão de 30 dias', () => {
-    // `resolveAnalyticsRange` trabalha no dia LOCAL do navegador; o "agora" nasce em hora
-    // local (meio-dia) e a conferência é por campos locais — vale em qualquer fuso (a CI roda
-    // em UTC, o desenvolvimento em America/Sao_Paulo).
-    const now = new Date(2026, 9, 9, 12, 0, 0, 0);
+    const now = new Date('2026-10-09T12:00:00.000Z');
     const range = resolveAnalyticsRange({
       ...ANALYTICS_FILTER_DEFAULTS,
       period: 'custom',
@@ -151,11 +148,8 @@ describe('TalkXAnalytics — filtros e KPIs da RPC (X185)', () => {
       to: '2026-02-01',
     }, now);
 
-    // Invertido -> padrão de 30 dias: de 10/09 00:00:00.000 a 09/10 23:59:59.999 (local).
-    expect([range.from.getFullYear(), range.from.getMonth(), range.from.getDate()]).toEqual([2026, 8, 10]);
-    expect([range.from.getHours(), range.from.getMinutes(), range.from.getSeconds(), range.from.getMilliseconds()]).toEqual([0, 0, 0, 0]);
-    expect([range.to.getFullYear(), range.to.getMonth(), range.to.getDate()]).toEqual([2026, 9, 9]);
-    expect([range.to.getHours(), range.to.getMinutes(), range.to.getSeconds(), range.to.getMilliseconds()]).toEqual([23, 59, 59, 999]);
+    expect(range.from.toISOString()).toBe('2026-09-10T03:00:00.000Z');
+    expect(range.to.toISOString()).toBe('2026-10-10T02:59:59.999Z');
   });
 
   it('ignora txa_equipe da URL quando o usuário não pode filtrar equipe', async () => {
@@ -242,12 +236,7 @@ describe('TalkXAnalytics — filtros e KPIs da RPC (X185)', () => {
     // O rail também acusa o erro — nada de "sem comparação" fingindo ausência de dado.
     expect(screen.getAllByText('Não foi possível carregar as estatísticas do comparativo').length).toBeGreaterThan(0);
     expect(screen.queryAllByTestId('kpi-card')).toHaveLength(0);
-    // Período + comparativo, e as seções de ranking e top segmentos (RPCs próprias, que
-    // aqui também falham) mostram cada uma o seu erro em vez de sumir caladas.
-    expect(screen.getByText('Não foi possível carregar as campanhas do ranking')).toBeTruthy();
-    expect(screen.queryAllByText('Tentar novamente').length).toBe(
-      2 + 1 + (screen.queryByTestId('talkx-top-segmentos') ? 1 : 0),
-    );
+    expect(screen.queryAllByText('Tentar novamente').length).toBe(2);
   });
 
   it('o comparativo de períodos mostra a variação (+50%)', async () => {

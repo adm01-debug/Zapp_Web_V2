@@ -41,4 +41,3 @@ export function N8nIntegrationView() {
     </div>
   );
 }
-

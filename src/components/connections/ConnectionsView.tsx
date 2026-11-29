@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { motion, StaggeredList, StaggeredItem } from '@/components/ui/motion';
-import { useReducedMotion } from 'framer-motion';
 import { FloatingParticles } from '@/components/dashboard/FloatingParticles';
 import { AuroraBorealis } from '@/components/effects/AuroraBorealis';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { PhoneInput } from '@/components/ui/phone-input';
 import { Label } from '@/components/ui/label';
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription,
@@ -18,39 +16,31 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/ui/use-toast';
 import { BusinessHoursDialog } from './BusinessHoursDialog';
 import { ConnectionQueuesDialog } from './ConnectionQueuesDialog';
 import { InstanceSettingsDialog } from './InstanceSettingsDialog';
 import { NumberReputationMonitor } from './NumberReputationMonitor';
-import { InstancePausesPanel } from './InstancePausesPanel';
 import { ConnectionCard } from './ConnectionCard';
-import { INSTANCE_TOKEN_ERROR_CODES, useConnectionsManager } from '@/hooks/inbox/useConnectionsManager';
-import { SyncCredentialAction } from './SyncCredentialAction';
+import { useConnectionsManager } from '@/hooks/inbox/useConnectionsManager';
 
 /** E42 — texto único da trava de nova conexão (cabeçalho e estado vazio). */
 const MULTI_CONNECTION_LOCKED_MESSAGE = 'Múltiplas conexões ainda não estão habilitadas neste sistema';
 
 export function ConnectionsView() {
-  const reduzido = useReducedMotion() ?? false;
   const {
     connections, loading,
     isAddDialogOpen, setIsAddDialogOpen,
     qrCodeDialog, newConnection, setNewConnection, isCreating,
     syncingHistory, setSyncingHistory, evolutionLoading,
-    handleAddConnection, handleShowQrCode, handleRefreshQrCode, handleSyncCredential, syncingCredential,
+    handleAddConnection, handleShowQrCode, handleRefreshQrCode,
     handleCopyId, handleDisconnect, handleSetDefault, handleDelete, closeQrDialog,
-    addConnectionError, clearAddConnectionError,
   } = useConnectionsManager();
 
   // Trava a criação de conexão nova até o token por instância (Vault) estar
   // implementado — hoje ela nasceria sem credencial própria e usando o token
   // global da PRINCIPAL. Ver docs/audits/PLANO_MULTI_CONEXAO_EVOLUTION_GO_50_ETAPAS_2026-09-25.md.
   const [multiConnectionEnabled, setMultiConnectionEnabled] = useState(false);
-  // Credencial da instância recusada/ausente na Evolution GO: o diálogo de QR
-  // oferece "Sincronizar credencial" (SyncCredentialAction decide pelo papel).
-  const credencialDaInstanciaFalhou = qrCodeDialog.status === 'error'
-    && !!qrCodeDialog.errorCode && INSTANCE_TOKEN_ERROR_CODES.includes(qrCodeDialog.errorCode);
   useEffect(() => {
     let active = true;
     supabase.from('global_settings').select('value').eq('key', 'multi_connection_enabled').maybeSingle()
@@ -67,33 +57,6 @@ export function ConnectionsView() {
     if (multiConnectionEnabled) setIsAddDialogOpen(true);
   };
 
-  // Abrir (reabrir), Cancelar ou fechar o diálogo descarta os erros da tentativa
-  // anterior: sem isso a mensagem de uma criação que falhou acompanhava o diálogo
-  // seguinte, como se o novo formulário já tivesse errado.
-  const [phoneError, setPhoneError] = useState<string | null>(null);
-  const handleAddDialogOpenChange = (open: boolean) => {
-    clearAddConnectionError();
-    setPhoneError(null);
-    setIsAddDialogOpen(open);
-  };
-
-  // Validação do telefone antes de criar: número brasileiro (DDI 55) precisa ter
-  // DDD + assinante (12+ dígitos); E.164 explícito com outro DDI segue aceito.
-  const telefoneValido = (valor: string) => {
-    const texto = valor.trim();
-    if (!texto.startsWith('+')) return false;
-    const digitos = texto.replace(/\D/g, '');
-    return digitos.startsWith('55') ? digitos.length >= 12 : digitos.length >= 7;
-  };
-  const handleCreateConnection = () => {
-    if (!telefoneValido(newConnection.phone_number)) {
-      setPhoneError('Informe o número com DDI 55, ex.: +55 11 99999-0000 (ou E.164 com outro DDI).');
-      return;
-    }
-    setPhoneError(null);
-    handleAddConnection();
-  };
-
   const [businessHoursDialog, setBusinessHoursDialog] = useState({ open: false, connectionId: '', connectionName: '' });
   const [queuesDialog, setQueuesDialog] = useState({ open: false, connectionId: '', connectionName: '' });
   const [settingsDialog, setSettingsDialog] = useState({ open: false, instanceName: '', connectionName: '' });
@@ -106,7 +69,7 @@ export function ConnectionsView() {
   const handleSyncHistory = async (connection: { id: string; instance_id?: string | null }) => {
     if (!connection.instance_id) return;
     setSyncingHistory(connection.id);
-    toast('Sincronizando histórico...', { description: 'Isso pode levar alguns minutos.' });
+    toast({ title: 'Sincronizando histórico...', description: 'Isso pode levar alguns minutos.' });
     try {
       const { data, error } = await supabase.functions.invoke('evolution-sync', {
         body: { action: 'sync-all-messages', instanceName: connection.instance_id },
@@ -117,14 +80,15 @@ export function ConnectionsView() {
       // como se tivesse dado certo.
       if (data?.notSupported || data?.success === false) {
         setHistoryNotSupported(true);
-        toast.warning('Histórico não suportado', {
+        toast({
+          title: 'Histórico não suportado',
           description: data?.message || 'O provedor atual (Evolution GO) não suporta sincronização de histórico. Requer Evolution API v2.',
         });
         return;
       }
-      toast.success('Sincronização concluída!', { description: `${data?.totalSynced || 0} mensagens sincronizadas de ${data?.totalContacts || 0} contatos.` });
+      toast({ title: 'Sincronização concluída!', description: `${data?.totalSynced || 0} mensagens sincronizadas de ${data?.totalContacts || 0} contatos.` });
     } catch (e: unknown) {
-      toast.error('Erro na sincronização', { description: e instanceof Error ? e.message : 'Erro desconhecido' });
+      toast({ title: 'Erro na sincronização', description: e instanceof Error ? e.message : 'Erro desconhecido', variant: 'destructive' });
     } finally { setSyncingHistory(null); }
   };
 
@@ -135,20 +99,20 @@ export function ConnectionsView() {
     try {
       const { data, error } = await supabase.functions.invoke('connection-health-check', { method: 'POST', body: {} });
       if (error) throw error;
-      toast.success('Health check concluído', { description: `${data?.connections?.length || 0} conexão(ões) verificada(s).` });
+      toast({ title: 'Health check concluído', description: `${data?.connections?.length || 0} conexão(ões) verificada(s).` });
     } catch (e: unknown) {
-      toast.error('Erro no health check', { description: e instanceof Error ? e.message : 'Erro desconhecido' });
+      toast({ title: 'Erro no health check', description: e instanceof Error ? e.message : 'Erro desconhecido', variant: 'destructive' });
     } finally { setCheckingHealth(null); }
   };
 
   return (
     <div className="space-y-6 relative bg-background w-full min-w-0">
-      {!reduzido && <AuroraBorealis />} {!reduzido && <FloatingParticles />}
+      <AuroraBorealis /><FloatingParticles />
       
       <PageHeader title="Conexões WhatsApp" subtitle="Gerencie múltiplas conexões WhatsApp via Evolution API"
         breadcrumbs={[{ label: 'Configurações' }, { label: 'Conexões' }]}
         actions={
-          <Dialog open={isAddDialogOpen} onOpenChange={handleAddDialogOpenChange}>
+          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
               <Button
                 className="bg-whatsapp hover:bg-whatsapp-dark text-primary-foreground"
@@ -161,16 +125,11 @@ export function ConnectionsView() {
             <DialogContent aria-describedby={undefined} className="sm:max-w-md">
               <DialogHeader><DialogTitle>Adicionar Nova Conexão</DialogTitle><DialogDescription>Crie uma nova instância para conectar ao WhatsApp</DialogDescription></DialogHeader>
               <div className="grid gap-4 py-4">
-                <div className="space-y-2"><Label>Nome da Conexão</Label><Input placeholder="Ex: WhatsApp Vendas" value={newConnection.name} onChange={(e) => { clearAddConnectionError(); setNewConnection({ ...newConnection, name: e.target.value }); }} /></div>
-                <div className="space-y-2"><Label>Número do WhatsApp</Label><PhoneInput value={newConnection.phone_number} onChange={(formatted) => { clearAddConnectionError(); if (phoneError && telefoneValido(formatted)) setPhoneError(null); setNewConnection({ ...newConnection, phone_number: formatted }); }} disabled={isCreating} />{phoneError && <p role="alert" className="text-xs text-destructive">{phoneError}</p>}</div>
-                {addConnectionError && (
-                  <p role="alert" data-testid="add-connection-error" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                    {addConnectionError}
-                  </p>
-                )}
+                <div className="space-y-2"><Label>Nome da Conexão</Label><Input placeholder="Ex: WhatsApp Vendas" value={newConnection.name} onChange={(e) => setNewConnection({ ...newConnection, name: e.target.value })} /></div>
+                <div className="space-y-2"><Label>Número do WhatsApp</Label><Input placeholder="+55 11 99999-0000" value={newConnection.phone_number} onChange={(e) => setNewConnection({ ...newConnection, phone_number: e.target.value })} /></div>
                 <div className="flex justify-end gap-2 pt-4">
-                  <Button variant="outline" onClick={() => handleAddDialogOpenChange(false)} disabled={isCreating}>Cancelar</Button>
-                  <Button onClick={handleCreateConnection} className="bg-whatsapp hover:bg-whatsapp-dark" disabled={isCreating}>
+                  <Button variant="outline" onClick={() => setIsAddDialogOpen(false)} disabled={isCreating}>Cancelar</Button>
+                  <Button onClick={handleAddConnection} className="bg-whatsapp hover:bg-whatsapp-dark" disabled={isCreating}>
                     {isCreating ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Criando...</> : 'Adicionar'}
                   </Button>
                 </div>
@@ -216,9 +175,6 @@ export function ConnectionsView() {
                 <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground"><Loader2 className="w-3 h-3 animate-spin" />Aguardando conexão...</div>
               </>
             )}
-            {credencialDaInstanciaFalhou && (
-              <SyncCredentialAction syncing={syncingCredential} onSync={() => void handleSyncCredential()} />
-            )}
             {(qrCodeDialog.status === 'pending' || qrCodeDialog.status === 'error') && (
               <Button variant="outline" onClick={handleRefreshQrCode} disabled={evolutionLoading && qrCodeDialog.status !== 'error'}>
                 {evolutionLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}Gerar novo código
@@ -234,7 +190,7 @@ export function ConnectionsView() {
         {[
           { label: 'Total de Conexões', value: connections.length, color: 'text-primary' },
           { label: 'Conectadas', value: connections.filter(c => c.status === 'connected').length, color: 'text-status-online' },
-          { label: 'Desconectadas', value: connections.filter(c => c.status === 'disconnected').length, color: 'text-status-offline' },
+          { label: 'Desconectadas', value: connections.filter(c => c.status !== 'connected').length, color: 'text-status-offline' },
         ].map((stat, i) => (
           <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
             <Card className="border border-secondary/20 bg-card card-glow-purple"><CardContent className="p-4"><p className="text-sm text-muted-foreground">{stat.label}</p><p className={cn('text-3xl font-bold', stat.color)}>{stat.value}</p></CardContent></Card>
@@ -280,7 +236,6 @@ export function ConnectionsView() {
       <BusinessHoursDialog open={businessHoursDialog.open} onOpenChange={(open) => setBusinessHoursDialog(prev => ({ ...prev, open }))} connectionId={businessHoursDialog.connectionId} connectionName={businessHoursDialog.connectionName} />
       <ConnectionQueuesDialog open={queuesDialog.open} onOpenChange={(open) => setQueuesDialog(prev => ({ ...prev, open }))} connectionId={queuesDialog.connectionId} connectionName={queuesDialog.connectionName} />
       <InstanceSettingsDialog open={settingsDialog.open} onOpenChange={(open) => setSettingsDialog(prev => ({ ...prev, open }))} instanceName={settingsDialog.instanceName} connectionName={settingsDialog.connectionName} />
-      <InstancePausesPanel connections={connections} />
       <NumberReputationMonitor />
     </div>
   );

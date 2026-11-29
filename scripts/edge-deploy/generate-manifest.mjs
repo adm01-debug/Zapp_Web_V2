@@ -40,7 +40,7 @@ export async function runGenerateManifest({ repoRoot, output, check }) {
 
   if (check) {
     if (committed !== serialized) {
-      throw new Error(`Deployment manifest is stale: ${output}. Run: node scripts/edge-deploy/generate-manifest.mjs && git add ${output} && git commit -m 'chore: regenerate edge-deploy manifest'`);
+      throw new Error(`Deployment manifest is stale: ${output}. Run generate-manifest.mjs.`);
     }
     return manifest;
   }
@@ -50,13 +50,7 @@ export async function runGenerateManifest({ repoRoot, output, check }) {
 }
 
 async function main() {
-  let args;
-  try {
-    args = parseArgs(process.argv.slice(2));
-  } catch (error) {
-    process.stderr.write(error.message + '\n');
-    process.exit(2);
-  }
+  const args = parseArgs(process.argv.slice(2));
   const manifest = await runGenerateManifest({ repoRoot: process.cwd(), ...args });
   console.log(
     `Edge manifest OK: ${manifest.summary.function_count} functions, ` +
@@ -66,8 +60,7 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((error) => {
-    // W41: ::error:: torna a mensagem uma anotacao visivel no log do GitHub Actions.
-    console.error(`::error::${error.message}`);
+    console.error(error.message);
     process.exitCode = 1;
   });
 }

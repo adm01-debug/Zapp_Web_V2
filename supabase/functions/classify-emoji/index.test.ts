@@ -71,7 +71,7 @@ const USER_ID = "11111111-2222-4333-8444-555555555555";
 const ANON_KEY = "anon-key-sintetica";
 const SERVICE_KEY = "service-role-sintetica-1234567890";
 const PROVIDER_ENDPOINT = "https://provedor-visao.test/v1/chat/completions";
-const PROVIDER_SECRET_NAME = "OPENAI_API_KEY";
+const PROVIDER_SECRET_NAME = "CHAVE_VISAO_TESTE";
 const MODELO_VISAO = "modelo-visao-teste";
 
 /** PNG mínimo (conteúdo irrelevante: o base64 é o que importa). */
@@ -218,12 +218,6 @@ function withFetch(rotas: Rotas) {
     // Insert do registrador de consumo (`logAiUsage`).
     if (url.includes("/rest/v1/ai_usage_logs") && metodo === "POST") {
       return Promise.resolve(json({}, 201));
-    }
-
-    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
-    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
-    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
-      return Promise.resolve(json({ is_active: true }));
     }
 
     // `resolveProfileId` do registrador (maybeSingle: um objeto ou nada).

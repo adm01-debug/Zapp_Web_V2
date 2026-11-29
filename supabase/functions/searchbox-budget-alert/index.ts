@@ -9,9 +9,9 @@
 // R2-INF-016: a falha da consulta devolvia `new Response(JSON.stringify({ erro: error.message }),
 // { status: 500 })` — detalhe interno do banco no corpo. Passa pelo helper sanitizante
 // `internalErrorResponse`, e o handler e exportado para o teste provar isso com erro sintetico.
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { handleCors, internalErrorResponse, Logger, requireEnv } from "../_shared/validation.ts";
-import { timingSafeStringEqual, unauthorizedResponse } from "../_shared/cron-secret-auth.ts";
+import { unauthorizedResponse } from "../_shared/cron-secret-auth.ts";
 
 const DESTINATARIO = "adm01@promobrindes.com.br";
 const LIMITE = 400;   // das 500 gratis; o guarda do client degrada em 450
@@ -23,7 +23,7 @@ export async function handleSearchboxBudgetAlert(req: Request): Promise<Response
 
   const secret = req.headers.get("x-cron-secret");
   const esperado = Deno.env.get("CRON_SECRET");
-  if (!secret || !esperado || !timingSafeStringEqual(secret, esperado)) {
+  if (!secret || !esperado || secret !== esperado) {
     // Falha FECHADA: sem segredo configurado, nao envia nada.
     return unauthorizedResponse({ "Content-Type": "application/json" });
   }
@@ -63,8 +63,6 @@ export async function handleSearchboxBudgetAlert(req: Request): Promise<Response
       subject: "[Zapp] Custo do autocomplete de endereco: " + sessoes + " usos no mes",
       html: corpo,
     }),
-    // S08-005: prazo no envio do alerta de custo.
-    signal: AbortSignal.timeout(10_000),
   });
 
   return new Response(

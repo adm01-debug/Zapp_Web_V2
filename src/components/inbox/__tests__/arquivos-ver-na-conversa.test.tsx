@@ -11,7 +11,6 @@
  * que expõe `scrollToMessage` e imprime as props de destaque que o ChatPanel passa — nada além
  * disso é mockado no caminho sob teste.
  */
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -59,7 +58,6 @@ vi.mock('@/lib/logger', () => ({
   getSessionId: () => 'sessao-test',
   logPerformance: (_l: string, fn: () => void) => fn(),
   logAsyncPerformance: async (_l: string, fn: () => Promise<unknown>) => fn(),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 vi.mock('sonner', () => ({ toast: { error: mocks.toastError, success: vi.fn() } }));
@@ -108,14 +106,11 @@ vi.mock('@/hooks/chat/useTypingPresence', () => ({
 }));
 vi.mock('@/hooks/integrations/useEvolutionApi', () => ({ useEvolutionApi: () => ({ editMessage: vi.fn() }) }));
 vi.mock('@/hooks/chat/useQuickReplies', () => ({ useQuickReplies: () => ({ quickReplies: [], incrementUseCount: vi.fn() }) }));
-vi.mock('@/hooks/communication/useTextToSpeech', async (importOriginal) => ({
-  // Mantém as constantes reais (LOCAL_VOICE_ID é lida pelo VoiceSelector na importação).
-  ...(await importOriginal<typeof import('@/hooks/communication/useTextToSpeech')>()),
+vi.mock('@/hooks/communication/useTextToSpeech', () => ({
   useTextToSpeech: () => ({
     speak: vi.fn(), stop: vi.fn(), isLoading: false, isPlaying: false, currentMessageId: null,
     voiceId: '', setVoiceId: vi.fn(), speed: 1, setSpeed: vi.fn(),
   }),
-  LOCAL_VOICE_ID: 'local',
 }));
 vi.mock('@/hooks/system/useUserSettings', () => ({ useUserSettings: () => ({ settings: {}, updateSettings: vi.fn(), saveSettings: vi.fn() }) }));
 vi.mock('@/hooks/chat/useScheduledMessages', () => ({
@@ -144,7 +139,6 @@ vi.mock('../chat/ChatPanelHeader', () => ({ ChatPanelHeader: () => null }));
 vi.mock('../chat/ChatWatermark', () => ({ ChatWatermark: () => null }));
 vi.mock('../chat/ChatDragOverlay', () => ({ ChatDragOverlay: () => null }));
 vi.mock('../chat/ChatQuickRepliesPopover', () => ({ ChatQuickRepliesPopover: () => null }));
-vi.mock('../chat/UnconfirmedMessagesPanel', () => ({ UnconfirmedMessagesPanel: () => null }));
 vi.mock('../WhisperMode', () => ({ WhisperMode: () => null }));
 
 const conversation = {
@@ -182,10 +176,7 @@ const arquivo = {
 /** Aba controlada: troca de aba de verdade, como o RealtimeInboxView faz. */
 function Harness({ messages }: { messages: Message[] }) {
   const [aba, setAba] = useState<ConversationTab>('files');
-  // O ChatPanel monta a "Próxima melhor ação", que lê pelo React Query (P1-8).
-  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
   return (
-    <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <ConversationTabContent
         activeTab={aba}
@@ -196,7 +187,6 @@ function Harness({ messages }: { messages: Message[] }) {
         <ChatPanel conversation={conversation} messages={messages} onSendMessage={vi.fn()} />
       </ConversationTabContent>
     </TooltipProvider>
-    </QueryClientProvider>
   );
 }
 

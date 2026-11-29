@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolvePrivateBucketUrl } from '../../supabase/functions/_shared/evolution-api-proxy.ts';
 
 const ORIGIN = 'https://tnnnlkbymytvtqngbbqh.supabase.co';
-const POLICY = { trustedOrigins: [ORIGIN], hostSuffixes: [] };
 
 describe('Evolution private storage URL resolution', () => {
   const createSignedUrl = vi.fn();
@@ -31,8 +30,7 @@ describe('Evolution private storage URL resolution', () => {
         supabase,
         input,
         ['audio-messages'],
-        ORIGIN,
-        POLICY,
+        ORIGIN
       );
 
       expect(from).toHaveBeenCalledWith('audio-messages');
@@ -48,9 +46,8 @@ describe('Evolution private storage URL resolution', () => {
       supabase,
       input,
       ['audio-messages'],
-      ORIGIN,
-      POLICY,
-    )).rejects.toThrow('media_url de host não permitido');
+      ORIGIN
+    )).resolves.toBe(input);
     expect(createSignedUrl).not.toHaveBeenCalled();
   });
 
@@ -61,8 +58,7 @@ describe('Evolution private storage URL resolution', () => {
       supabase,
       input,
       ['audio-messages'],
-      ORIGIN,
-      POLICY,
+      ORIGIN
     )).resolves.toBe(input);
     expect(createSignedUrl).not.toHaveBeenCalled();
   });
@@ -74,8 +70,7 @@ describe('Evolution private storage URL resolution', () => {
       supabase,
       input,
       ['audio-messages'],
-      ORIGIN,
-      POLICY,
+      ORIGIN
     )).resolves.toBe(input);
     expect(createSignedUrl).not.toHaveBeenCalled();
   });
@@ -88,8 +83,7 @@ describe('Evolution private storage URL resolution', () => {
       supabase,
       input,
       ['audio-messages'],
-      ORIGIN,
-      POLICY,
+      ORIGIN
     )).rejects.toThrow('signing failed');
   });
 });

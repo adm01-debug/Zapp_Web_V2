@@ -6,7 +6,7 @@
 // separa o certo do errado: com o select sem as colunas, o dia proibido some e
 // a campanha ENVIA (vermelho); com as colunas, ela pausa (verde).
 import { assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { handleTalkxSend } from "./index.ts";
 import {
   processRecipient,
@@ -132,11 +132,8 @@ Deno.test("N-118: rechecagem antes do envio enxerga send_weekdays e pausa o dia 
     evolutionKey: Deno.env.get("EVOLUTION_API_KEY") ?? "",
     supabaseUrl: "https://supabase-test.example",
     workerId: "worker-n118",
-    // 15/10: só o TIPO mudou — trackingUrlFor/linksByLabelFor passaram a devolver Promise porque
-    // a URL rastreável agora carrega o token opaco (resolução assíncrona). Mesmos stubs, mesmas
-    // asserções deste teste; nada do comportamento do N118 foi tocado.
-    trackingUrlFor: () => Promise.resolve(undefined),
-    linksByLabelFor: () => Promise.resolve({}),
+    trackingUrlFor: () => undefined,
+    linksByLabelFor: () => ({}),
     customFieldsByContact: new Map(),
     log: new Logger("talkx-send"),
     correlationId: "corr-n118",
@@ -304,11 +301,8 @@ Deno.test("N-118: beforeSend com respect_dnd ausente e feriado hoje barra sem PO
     evolutionKey: Deno.env.get("EVOLUTION_API_KEY") ?? "",
     supabaseUrl: "https://supabase-test.example",
     workerId: "worker-n118-dnd",
-    // 15/10: só o TIPO mudou — trackingUrlFor/linksByLabelFor passaram a devolver Promise porque
-    // a URL rastreável agora carrega o token opaco (resolução assíncrona). Mesmos stubs, mesmas
-    // asserções deste teste; nada do comportamento do N118 foi tocado.
-    trackingUrlFor: () => Promise.resolve(undefined),
-    linksByLabelFor: () => Promise.resolve({}),
+    trackingUrlFor: () => undefined,
+    linksByLabelFor: () => ({}),
     customFieldsByContact: new Map(),
     log: new Logger("talkx-send"),
     correlationId: "corr-n118-dnd",

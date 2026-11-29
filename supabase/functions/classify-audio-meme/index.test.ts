@@ -47,7 +47,7 @@ const FUNCTION_NAME = "classify-audio-meme";
 const RUN_ID = "9f4c1e2a-1b3d-4c5e-8a7b-0d1e2f3a4b5c";
 const USER_ID = "11111111-2222-4333-8444-555555555555";
 const PROVIDER_ID = "926d3eec-3324-47a8-872f-fd369bd187ac";
-const SECRET_NAME = "OPENAI_API_KEY";
+const SECRET_NAME = "TEST_AI_PROVIDER_API_KEY";
 const PROVIDER_ENDPOINT = "https://provedor-falso.test/v1/chat/completions";
 
 /** Linha de `ai_providers` que resolve 'tagging' (texto) pelo caminho de finalidade. */
@@ -142,11 +142,6 @@ function stubFetch(): { capturas: Captura[]; restaurar: () => void } {
     }
     if (url.includes("/rest/v1/ai_providers")) {
       return Promise.resolve(json([PROVIDER_ROW]));
-    }
-    // R2-AUTH-004: `requireAuth` lê `profiles.is_active` por `user_id` (igualdade
-    // exata) antes de liberar o handler; o stub responde "ativo" no caminho feliz.
-    if (url.includes("/rest/v1/profiles") && url.includes("select=is_active")) {
-      return Promise.resolve(json({ is_active: true }));
     }
     if (url.includes("/rest/v1/profiles")) {
       return Promise.resolve(json({ id: "66666666-7777-4888-8999-000000000000" }));

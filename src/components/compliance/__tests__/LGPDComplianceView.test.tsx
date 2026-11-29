@@ -31,7 +31,6 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.f
 
 vi.mock('@/lib/logger', () => ({
   getLogger: () => ({ error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 import { LGPDComplianceView } from '../LGPDComplianceView';
@@ -91,9 +90,7 @@ describe('LGPDComplianceView — Portabilidade não dá sinal contraditório (t_
 
     const selo = screen.getByText('indisponível');
     // O selo está na MESMA linha de título da Portabilidade (e não de outro direito).
-    // O Badge renderiza <div> e o wrapper do título também é <div> (correção de
-    // aninhamento p > div): o ancestral imediato do selo é o wrapper do título.
-    expect(selo.parentElement).toHaveTextContent('Portabilidade');
+    expect(selo.closest('p')).toHaveTextContent('Portabilidade');
     // Só a Portabilidade recebe o selo; Acesso/Retificação/Eliminação seguem ativos.
     expect(screen.getAllByText('indisponível')).toHaveLength(1);
   });

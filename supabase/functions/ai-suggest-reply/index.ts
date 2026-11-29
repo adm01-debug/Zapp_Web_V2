@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, requireAuth, createAuthedClient } from "../_shared/validation.ts";
 import { AiSuggestReplySchema, parseBody, validationErrorResponse } from "../_shared/schemas.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
@@ -22,8 +22,6 @@ export interface AiSuggestReplyDeps {
   ) => Promise<Response | null>;
   /** Roteador de IA (default: `generateWithRouting`). */
   generate?: (params: GenerateParams) => Promise<GenerateResult>;
-  /** Busca artigos na KB para a última mensagem do cliente (default: RPC `search_knowledge_base` real). */
-  searchKnowledgeBase?: (query: string, maxResults: number) => Promise<{ data: Array<{ category?: string; title: string; content: string; rank: number }> | null } | null>;
 }
 
 export async function handleAiSuggestReply(
@@ -70,18 +68,12 @@ export async function handleAiSuggestReply(
         : null;
 
       if (lastClientMessage) {
-        // Seam `deps.searchKnowledgeBase` existe só para o teste rodar o
-        // handler real offline; o default é o RPC real. Erro no RPC: o
-        // contexto fica vazio de forma explícita — sem fallback para artigos
-        // publicados e sem resto parcial.
-        const searchKB = deps.searchKnowledgeBase ??
-          ((q: string, max: number) =>
-            supabase.rpc('search_knowledge_base', { search_query: q, max_results: max }));
-        const searchResult = await searchKB(lastClientMessage, 5) as
-          | { data?: Array<{ category?: string; title: string; content: string; rank: number }> | null; error?: unknown }
-          | null;
-        const relevantArticles = searchResult?.data;
-        if (searchResult && "error" in searchResult && (searchResult as { error?: unknown }).error) {
+        const { data: relevantArticles, error: kbError } = await supabase
+          .rpc('search_knowledge_base', { search_query: lastClientMessage, max_results: 5 });
+
+        // Erro no RPC: o contexto fica vazio de forma explícita — sem fallback
+        // para artigos publicados (removido neste cartão) e sem resto parcial.
+        if (kbError) {
           knowledgeContext = '';
         } else if (relevantArticles && relevantArticles.length > 0) {
           knowledgeContext = `\n\nBASE DE CONHECIMENTO DA EMPRESA (use como referência para suas respostas):\n${
@@ -134,10 +126,7 @@ export async function handleAiSuggestReply(
       log.warn("Error fetching knowledge base", { error: e instanceof Error ? e.message : String(e) });
     }
 
-    // LGPD (doc 07, mesmo achado do log de voz): o nome do contato é dado pessoal
-    // vindo do corpo do pedido e não pode ficar no log da Edge (retenção fora do
-    // nosso controle de purga). Registro só a PRESENÇA do nome, nunca o texto.
-    log.info("Generating reply suggestions", { hasContactName: !!contactName, kbContext: knowledgeContext.length > 0 });
+    log.info("Generating reply suggestions", { contactName, kbContext: knowledgeContext.length > 0 });
 
     const firstName = contactName ? contactName.split(' ')[0] : null;
 

@@ -4,16 +4,10 @@ import { contactCards, gotoContacts } from './fixtures/contacts-page';
 // Plano de Contatos, etapa 86.
 function trackPageErrors(page: Page) {
   const errors: string[] = [];
-  const expectedEnvironmentErrors =
-    /Error creating notification|Mapbox falhou \(picker\/server_error\)/;
   page.on('pageerror', (err) => errors.push(err.message));
   page.on('console', (msg) => {
-    // O backend isolado não injeta segredo da Mapbox e a conquista global pode tentar
-    // criar uma notificação fora do escopo desta spec. Ambos têm fallback visível e são
-    // ruído ambiental conhecido; qualquer outro erro continua derrubando o teste.
-    if (msg.type() === 'error' &&
-        !/Failed to load resource|net::ERR_/.test(msg.text()) &&
-        !expectedEnvironmentErrors.test(msg.text())) errors.push(msg.text());
+    // Falha de rede/recurso não é erro do código da vista.
+    if (msg.type() === 'error' && !/Failed to load resource|net::ERR_/.test(msg.text())) errors.push(msg.text());
   });
   return errors;
 }
@@ -41,9 +35,7 @@ test.describe('Contatos — vistas', () => {
     await expect(page.locator('[data-rfd-droppable-id]').first()).toBeVisible();
 
     await pickSecondaryView(page, 'Mapa');
-    const mapCount = page.getByTestId('map-count');
-    await expect(mapCount).toBeVisible();
-    await expect(mapCount).toContainText('contatos carregados');
+    await expect(page.getByText('contatos mapeados')).toBeVisible();
 
     await pickSecondaryView(page, 'Analytics');
     await expect(page.getByRole('heading', { name: 'Analytics de Contatos' })).toBeVisible();
@@ -70,8 +62,8 @@ test.describe('Contatos — vistas', () => {
     test.skip((await next.count()) === 0 || (await next.isDisabled()), 'menos de uma página de contatos');
 
     await next.click();
-    await expect(page.getByTestId('contacts-page-indicator')).toHaveText(/^2\s*\/\s*\d+$/);
+    await expect(page.getByText(/Página\s*2\s*de/)).toBeVisible();
     await page.getByRole('button', { name: 'Página anterior' }).click();
-    await expect(page.getByTestId('contacts-page-indicator')).toHaveText(/^1\s*\/\s*\d+$/);
+    await expect(page.getByText(/Página\s*1\s*de/)).toBeVisible();
   });
 });

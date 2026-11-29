@@ -51,8 +51,7 @@ export interface TalkXSegment {
   name: string;
   description: string | null;
   origin: 'zapp' | 'crm360' | 'custom';
-  /** X101: `draft` é o rascunho do ciclo de vida do segmento (coluna `status`). */
-  status: 'active' | 'inactive' | 'draft';
+  status: 'active' | 'inactive';
   is_favorite: boolean;
   rules: SegmentRules;
   estimated_count: number;
@@ -63,7 +62,7 @@ export interface TalkXSegment {
   creator?: { name: string | null } | null;
 }
 
-export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'array' | 'number' | 'date' | 'enum' | 'uuid'; category: 'basico' | 'comportamento' | 'comercial' | 'lgpd'; options?: string[]; comingSoon?: boolean; ponteOnly?: boolean }[] = [
+export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'array' | 'number' | 'date' | 'enum' | 'uuid'; category: 'basico' | 'comportamento' | 'comercial' | 'lgpd'; options?: string[]; comingSoon?: boolean }[] = [
   { value: 'tags', label: 'Tags', kind: 'array', category: 'basico' },
   { value: 'company', label: 'Empresa', kind: 'text', category: 'basico' },
   { value: 'city', label: 'Cidade', kind: 'text', category: 'basico' },
@@ -75,18 +74,17 @@ export const RULE_FIELDS: { value: RuleField; label: string; kind: 'text' | 'arr
   // ramos/UFs vem da RPC do Singu, e uma constante local ofereceria valor que a
   // ponte pode recusar. Sem `category` nova: entram no grupo básico junto de
   // Empresa/Cidade/UF. company/city/state seguem intactos (segmentos salvos).
-  // ponteOnly: requerem pré-resolução via p_contact_ids — falha fechada em
-  // countAudience/resolveAudience/rulesToPostgrest (assertNoPonteOnlyFields).
-  { value: 'real_sector', label: 'Setor de atividade (real)', kind: 'enum', category: 'basico', ponteOnly: true },
-  { value: 'real_uf', label: 'UF (real)', kind: 'enum', category: 'basico', ponteOnly: true },
+  { value: 'real_sector', label: 'Setor de atividade (real)', kind: 'enum', category: 'basico' },
+  { value: 'real_uf', label: 'UF (real)', kind: 'enum', category: 'basico' },
   // Valores canônicos dos grupos (mesma lista que classifica public.contacts.group_category),
   // para a regra nunca oferecer categoria que o banco não guarda.
   { value: 'group_category', label: 'Grupo', kind: 'enum', category: 'basico', options: GROUP_CATEGORIES.map((c) => c.value) },
   { value: 'email', label: 'E-mail', kind: 'text', category: 'basico' },
   { value: 'channel_type', label: 'Canal de origem', kind: 'text', category: 'basico' },
-  // Origem do lead: nada preenche contacts.lead_origin de forma padronizada no
-  // momento — filtrar por ela retornaria sempre vazio. Fica "em breve" até
-  // existir pipeline de atribuição de origem no banco.
+  // Nenhum fluxo de criação do Zapp grava public.contacts.lead_origin: o contato derivado do
+  // WhatsApp carrega a origem só na projeção em memória (evolutionAdapter), não na linha do banco,
+  // e o Zapp não edita contatos em massa. Enquanto houver contato sem valor, um filtro por origem
+  // devolveria sempre vazio — fica "em breve" (não selecionável) até existir gravação real.
   { value: 'lead_origin', label: 'Origem do lead', kind: 'text', category: 'basico', comingSoon: true },
   { value: 'assigned_to', label: 'Responsável', kind: 'uuid', category: 'comercial' },
   // Tipos de contato e status de conversa vem das fontes canonicas: uma regra de segmento
@@ -165,13 +163,8 @@ export function isRuleComplete(rule: SegmentRule): boolean {
  * estimativa. Grupos que ficam sem nenhuma condição completa são descartados,
  * como já faz o `rulesToPostgrest`.
  */
-export function splitRules(rules: SegmentRules | null | undefined): { complete: SegmentRules; incompleteCount: number; comingSoonCount: number } {
+export function splitRules(rules: SegmentRules | null | undefined): { complete: SegmentRules; incompleteCount: number } {
   let incompleteCount = 0;
-  // Quantas das descartadas saíram por "em breve". Uma condição em branco é o
-  // usuário no meio da digitação (a tela mantém a contagem anterior de propósito);
-  // uma condição "em breve" está pronta e vai continuar fora para sempre, então um
-  // segmento feito só delas não tem público conhecido — e não é "toda a base".
-  let comingSoonCount = 0;
   const groups = (rules?.groups ?? [])
     .map((group) => {
       const completeRules = group.rules.filter((rule) => {
@@ -181,7 +174,6 @@ export function splitRules(rules: SegmentRules | null | undefined): { complete: 
         // publicação via validateSegment, sem quebrar o catálogo v2.
         if (RULE_FIELDS.find((f) => f.value === rule.field)?.comingSoon) {
           incompleteCount += 1;
-          comingSoonCount += 1;
           return false;
         }
         if (isRuleComplete(rule)) return true;
@@ -191,7 +183,7 @@ export function splitRules(rules: SegmentRules | null | undefined): { complete: 
       return { ...group, rules: completeRules };
     })
     .filter((group) => group.rules.length > 0);
-  return { complete: { groups }, incompleteCount, comingSoonCount };
+  return { complete: { groups }, incompleteCount };
 }
 
 // Escapa \ ANTES de escapar " — em um unico passe, para nao deixar uma barra
@@ -210,9 +202,6 @@ function ruleToFilter(r: SegmentRule): string | null {
   // "Em breve" nunca gera filtro PostgREST: a coluna não é calculada e qualquer
   // filtro sobre ela seria morto (sempre 0/nulo). Falha fechada via rulesToPostgrest.
   if (def.comingSoon) return null;
-  // ponteOnly: requerem pré-resolução via p_contact_ids antes de chegar aqui.
-  // Retornar null faz rulesToPostgrest lançar 'Regra de segmento inválida'.
-  if (def.ponteOnly) return null;
   const v = r.value.trim();
   switch (r.op) {
     case 'is_set': return `${r.field}.not.is.null`;
@@ -277,23 +266,6 @@ export function rulesToPostgrest(rules: SegmentRules | null | undefined): string
   return parts.length === 1 ? parts[0] : parts.join(',');
 }
 
-/**
- * Campos ponteOnly (real_sector, real_uf) requerem pré-resolução via
- * p_contact_ids antes de qualquer chamada à RPC de audiência. Usar esses
- * campos sem resolver a ponte primeiro produziria contagem incorreta (sempre
- * zero, porque a coluna não existe em public.contacts). Falha fechada.
- */
-function assertNoPonteOnlyFields(rules: SegmentRules | null | undefined): void {
-  for (const group of (rules?.groups ?? [])) {
-    for (const rule of group.rules) {
-      const def = RULE_FIELDS.find((f) => f.value === rule.field);
-      if (def?.ponteOnly) {
-        throw new Error(`Campo ${rule.field} requer pré-resolução via p_contact_ids`);
-      }
-    }
-  }
-}
-
 /** Formato aceito pela RPC talkx_resolve_audience (X016): { groups: [...] }. */
 function audienceRulesPayload(rules: SegmentRules | null | undefined): { groups: SegmentRuleGroup[] } {
   return { groups: rules?.groups ?? [] };
@@ -308,39 +280,13 @@ type TalkXAudienceRpc = (name: string, args: Record<string, unknown>) => Promise
 const AUDIENCE_RPC_PAGE_LIMIT = 1000;
 
 /**
- * A contagem só vira número na tela depois de validada. Antes, `data` fora do
- * formato (null, array, `eligible` ausente ou não numérico) caía em
- * `Number(undefined ?? 0)` = 0: a tela mostrava "0 contatos" e esse zero era
- * salvo no segmento, sem distinguir público vazio de consulta que falhou.
- * Falha fechada, igual ao resto do motor.
- */
-function eligibleFromRpc(value: unknown): number {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    throw new Error('Resposta inválida da consulta de audiência.');
-  }
-  const raw = value as Record<string, unknown>;
-  if (raw.mode !== undefined && raw.mode !== 'count') {
-    throw new Error('Modo inválido na resposta da consulta de audiência.');
-  }
-  // `typeof === 'number'` antes do inteiro: sem isso, `Number(null)`,
-  // `Number('')`, `Number(false)` e `Number([])` são todos 0, e um `eligible`
-  // nulo — o caso provável num jsonb — voltaria a virar público zero em
-  // silêncio, que é o defeito que esta guarda existe para fechar.
-  if (typeof raw.eligible !== 'number' || !Number.isInteger(raw.eligible) || raw.eligible < 0) {
-    throw new Error('Contagem inválida (eligible) na resposta da audiência.');
-  }
-  return raw.eligible;
-}
-
-/**
  * X017 — a contagem do público é decidida no servidor pela RPC
  * talkx_resolve_audience (X016), com o MESMO critério de elegibilidade do
  * snapshot (deleted_at/LID/telefone/visibilidade). Antes o navegador contava via
  * PostgREST filtrando só `phone not null`, o que superestimava o público.
  */
 export async function countAudience(rules: SegmentRules | null | undefined, segmentIds?: string[]): Promise<number> {
-  assertNoPonteOnlyFields(rules);
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+  const rpc = supabase.rpc as unknown as TalkXAudienceRpc;
   const { data, error } = await rpc('talkx_resolve_audience', {
     p_rules: audienceRulesPayload(rules),
     p_segment_ids: segmentIds ?? null,
@@ -349,7 +295,8 @@ export async function countAudience(rules: SegmentRules | null | undefined, segm
     p_after: null,
   });
   if (error) throw new Error(error.message);
-  return eligibleFromRpc(data);
+  const result = data as { eligible?: number } | null;
+  return Number(result?.eligible ?? 0);
 }
 
 export interface AudienceContact { id: string; name: string; nickname: string | null; phone: string; company: string | null; avatar_url: string | null; tags: string[] | null }
@@ -360,8 +307,7 @@ export interface AudienceContact { id: string; name: string; nickname: string | 
  * mascarado pelo servidor e a paginação percorre até `limit` (ou o fim da lista).
  */
 export async function resolveAudience(rules: SegmentRules | null | undefined, limit = 5000, segmentIds?: string[]): Promise<AudienceContact[]> {
-  assertNoPonteOnlyFields(rules);
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+  const rpc = supabase.rpc as unknown as TalkXAudienceRpc;
   const target = Math.max(0, Math.floor(limit));
   const rows: AudienceContact[] = [];
   let after: string | null = null;
@@ -389,20 +335,12 @@ export async function resolveAudience(rules: SegmentRules | null | undefined, li
 
 export function useAudienceEstimate(rules: SegmentRules | null | undefined, enabled = true) {
   const key = JSON.stringify(rules ?? null);
-  const { complete, incompleteCount, comingSoonCount } = splitRules(rules);
+  const { complete, incompleteCount } = splitRules(rules);
   return useQuery({
     queryKey: ['talkx-audience-estimate', key],
     queryFn: async () => {
-      // Todas as condições do segmento são "em breve": `complete` virou
-      // {groups: []}, que para o countAudience significa "toda a base" — a tela
-      // mostrava a base inteira como se fosse o público do segmento. Sem condição
-      // nenhuma o segmento é mesmo toda a base e a contagem vale; condição em
-      // branco (digitação em curso) mantém o comportamento de antes.
-      if (complete.groups.length === 0 && comingSoonCount > 0) {
-        return { count: null as number | null, sample: [] as AudienceContact[], incompleteCount };
-      }
       const [count, sample] = await Promise.all([countAudience(complete), resolveAudience(complete, 5)]);
-      return { count: count as number | null, sample, incompleteCount };
+      return { count, sample, incompleteCount };
     },
     enabled,
     staleTime: 15_000,
@@ -470,176 +408,13 @@ export function useSegmentLibraryStats() {
   return useQuery({
     queryKey: LIBRARY_STATS_QUERY_KEY,
     queryFn: async () => {
-      const rpc = supabase.rpc.bind(supabase) as unknown as TalkXLibraryStatsRpc;
+      const rpc = supabase.rpc as unknown as TalkXLibraryStatsRpc;
       const { data, error } = await rpc('talkx_segment_library_stats', { p_timezone: SEGMENT_TIMEZONE });
       if (error) throw new Error(error.message);
       return data as TalkXSegmentLibraryStats;
     },
     staleTime: 60_000,
   });
-}
-
-/* ------------------------------------------------------------------ */
-/* X115 — filtros e paginação da biblioteca (tela 02)                  */
-/* ------------------------------------------------------------------ */
-
-/**
- * X115 — o recorte da biblioteca de segmentos vive na URL (para o endereço ser
- * compartilhável) e o tamanho de página é preferência do operador (localStorage,
- * por usuário). As funções desta seção são puras de propósito: a tela lê e
- * escreve o recorte por elas, e o teste prova a ida (URL -> tela) e a volta
- * (tela -> URL) sem depender de cliques.
- *
- * As chaves levam o prefixo `seg` porque a URL do Talk X já usa `tab`, `sub`,
- * `view`, `wizard` e `step` (`talkxTabRoute`/`talkxWizardRoute`): o mesmo
- * endereço carrega a aba e o recorte sem um sobrescrever o outro.
- */
-export const SEGMENT_LIBRARY_URL = {
-  search: 'segq',
-  origin: 'segorigem',
-  status: 'segstatus',
-  owner: 'segproprietario',
-  page: 'segpagina',
-  pageSize: 'segporpagina',
-} as const;
-
-/** Valor do filtro de proprietário para o segmento sem `created_by`. */
-export const SEGMENT_LIBRARY_OWNER_NONE = 'sem-proprietario';
-
-export interface SegmentLibraryFilters {
-  search: string;
-  origin: string;
-  status: string;
-  owner: string;
-  page: number;
-}
-
-export const DEFAULT_SEGMENT_LIBRARY_FILTERS: SegmentLibraryFilters = {
-  search: '', origin: 'all', status: 'all', owner: 'all', page: 1,
-};
-
-/** Padrão da biblioteca: 8 por página (o valor que a main já usa; o kit oferece 8/10/20/50). */
-export const SEGMENT_LIBRARY_PAGE_SIZE_DEFAULT = 8;
-
-/** As opções do seletor são as do kit (`TalkXPagination`). */
-export const SEGMENT_LIBRARY_PAGE_SIZES = [8, 10, 20, 50] as const;
-
-const SEGMENT_LIBRARY_ORIGINS = ['all', 'zapp', 'crm360', 'custom'] as const;
-const SEGMENT_LIBRARY_STATUSES = ['all', 'active', 'inactive', 'draft'] as const;
-
-function valorDoDominio(valor: string | null, dominio: readonly string[]): string {
-  return valor && dominio.includes(valor) ? valor : 'all';
-}
-
-/**
- * Lê o recorte da URL. Valor ausente, vazio ou fora do domínio cai no padrão —
- * um endereço colado com `segstatus=qualquercoisa` não deixa a lista vazia sem
- * que o usuário veja filtro nenhum ativo.
- */
-export function parseSegmentLibraryFilters(search: string): SegmentLibraryFilters {
-  const params = new URLSearchParams(search);
-  const pagina = Number(params.get(SEGMENT_LIBRARY_URL.page));
-  const owner = params.get(SEGMENT_LIBRARY_URL.owner) ?? '';
-  return {
-    search: params.get(SEGMENT_LIBRARY_URL.search) ?? '',
-    origin: valorDoDominio(params.get(SEGMENT_LIBRARY_URL.origin), SEGMENT_LIBRARY_ORIGINS),
-    status: valorDoDominio(params.get(SEGMENT_LIBRARY_URL.status), SEGMENT_LIBRARY_STATUSES),
-    owner: owner || 'all',
-    page: Number.isInteger(pagina) && pagina > 0 ? pagina : 1,
-  };
-}
-
-/** Tamanho de página pedido por um endereço compartilhado (fora do kit → null). */
-export function readSegmentLibraryPageSizeFromUrl(search: string): number | null {
-  const bruto = Number(new URLSearchParams(search).get(SEGMENT_LIBRARY_URL.pageSize));
-  return isSegmentLibraryPageSize(bruto) ? bruto : null;
-}
-
-/**
- * Monta a URL com o recorte. Valor no padrão SAI da URL: o endereço de "nenhum
- * filtro" volta a ser o endereço limpo, e os parâmetros do módulo (`tab`, `sub`,
- * `view`, `wizard`, `step`) seguem intactos.
- */
-export function formatSegmentLibraryUrl(current: URL, filters: SegmentLibraryFilters, pageSize: number | null): string {
-  const url = new URL(current.href);
-  escreverParam(url.searchParams, SEGMENT_LIBRARY_URL.search, filters.search, '');
-  escreverParam(url.searchParams, SEGMENT_LIBRARY_URL.origin, filters.origin, 'all');
-  escreverParam(url.searchParams, SEGMENT_LIBRARY_URL.status, filters.status, 'all');
-  escreverParam(url.searchParams, SEGMENT_LIBRARY_URL.owner, filters.owner, 'all');
-  escreverParam(url.searchParams, SEGMENT_LIBRARY_URL.page, String(filters.page), '1');
-  escreverParam(
-    url.searchParams,
-    SEGMENT_LIBRARY_URL.pageSize,
-    pageSize === null ? '' : String(pageSize),
-    String(SEGMENT_LIBRARY_PAGE_SIZE_DEFAULT),
-  );
-  return `${url.pathname}${url.search}${url.hash}`;
-}
-
-function escreverParam(params: URLSearchParams, chave: string, valor: string, padrao: string): void {
-  if (valor && valor !== padrao) params.set(chave, valor);
-  else params.delete(chave);
-}
-
-/**
- * Escreve o recorte na URL sem entrada de histórico: filtrar não é navegar.
- *
- * O estado é PRESERVADO e apenas marcado com `seglib`: passar `null` (ou um
- * objeto novo do zero) apagaria o `idx`/`key` que o roteador gravou em
- * `history.state` e quebraria o voltar/avançar do navegador.
- */
-export function syncSegmentLibraryUrl(filters: SegmentLibraryFilters, pageSize: number | null): void {
-  if (typeof window === 'undefined' || !window.history?.replaceState) return;
-  const atual = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-  const proxima = formatSegmentLibraryUrl(new URL(window.location.href), filters, pageSize);
-  // Endereço já certo: não mexe no histórico (nem no `history.state` do roteador).
-  if (proxima === atual) return;
-  const estado = { ...(window.history.state ?? {}), seglib: true };
-  window.history.replaceState(estado, '', proxima);
-}
-
-/**
- * Tira da URL os parâmetros `seg*` do recorte (sem entrada de histórico). A tela
- * chama ao sair, para o recorte não vazar para as outras abas do Talk X.
- */
-export function clearSegmentLibraryUrl(): void {
-  if (typeof window === 'undefined' || !window.history?.replaceState) return;
-  const url = new URL(window.location.href);
-  let mudou = false;
-  Object.values(SEGMENT_LIBRARY_URL).forEach((chave) => {
-    if (url.searchParams.has(chave)) { url.searchParams.delete(chave); mudou = true; }
-  });
-  if (mudou) window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
-}
-
-export function segmentLibraryPageSizeKey(userId: string | null | undefined): string {
-  return `zapp.talkx.segments.page-size:${userId ?? 'anonimo'}`;
-}
-
-export function isSegmentLibraryPageSize(value: unknown): value is number {
-  return typeof value === 'number' && (SEGMENT_LIBRARY_PAGE_SIZES as readonly number[]).includes(value);
-}
-
-/**
- * Preferência de tamanho de página do operador. Leitura defensiva: valor fora
- * das opções do kit, chave ausente ou storage indisponível caem no padrão (8).
- */
-export function readSegmentLibraryPageSize(userId: string | null | undefined): number {
-  try {
-    const bruto = Number(window.localStorage.getItem(segmentLibraryPageSizeKey(userId)));
-    return isSegmentLibraryPageSize(bruto) ? bruto : SEGMENT_LIBRARY_PAGE_SIZE_DEFAULT;
-  } catch {
-    return SEGMENT_LIBRARY_PAGE_SIZE_DEFAULT;
-  }
-}
-
-export function saveSegmentLibraryPageSize(userId: string | null | undefined, size: number): void {
-  if (!isSegmentLibraryPageSize(size)) return;
-  try {
-    window.localStorage.setItem(segmentLibraryPageSizeKey(userId), String(size));
-  } catch {
-    /* storage indisponível: a escolha vale para esta tela, sem persistir */
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -718,7 +493,7 @@ export async function applySegmentBulkAction(input: {
   // Falha fechada ANTES de chamar o servidor: entrada inválida não aplica nada.
   if (input.action === 'tag' && !tag) throw new Error('Informe a tag para aplicar em massa.');
 
-  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXBulkRpc;
+  const rpc = supabase.rpc as unknown as TalkXBulkRpc;
   const results: TalkXSegmentBulkResult[] = [];
 
   for (let start = 0; start < ids.length; start += BULK_ACTION_MAX_IDS) {
@@ -752,15 +527,9 @@ export async function applySegmentBulkAction(input: {
 /* CRUD                                                               */
 /* ------------------------------------------------------------------ */
 
-/** Modo de visualização da biblioteca de segmentos: lista (uma coluna) ou grade. */
-export type TalkXSegmentsViewMode = 'list' | 'grid';
-
 export function useTalkXSegments() {
   const qc = useQueryClient();
   const { profile } = useAuth();
-  // Alternância lista/grade da biblioteca. O projeto não persiste preferência de
-  // modo (Contatos também guarda `viewMode` em estado local): fica na sessão.
-  const [viewMode, setViewMode] = useState<TalkXSegmentsViewMode>('list');
 
   const segmentsQuery = useQuery({
     queryKey: ['talkx-segments'],
@@ -826,25 +595,12 @@ export function useTalkXSegments() {
 
   const refreshEstimates = useMutation({
     mutationFn: async (segments: TalkXSegment[]) => {
-      // O `map` dispara todos os recálculos de uma vez, então o Promise.all NÃO
-      // cancelava os outros — eles rodavam até o fim. O que se perdia era a
-      // APURAÇÃO: na primeira rejeição o `onSuccess` não rodava, logo não havia
-      // `invalidate()` e os números recalculados não chegavam à tela; sem
-      // `onError`, ninguém era avisado; e o erro do próprio UPDATE era ignorado,
-      // então uma falha de RLS passava como sucesso. `allSettled` conta quem
-      // falhou, o `onSettled` sempre atualiza a lista e o aviso chega ao usuário.
-      const results = await Promise.allSettled(segments.map(async (s) => {
+      await Promise.all(segments.map(async (s) => {
         const estimated_count = await countAudience(s.rules);
-        if (estimated_count === s.estimated_count) return;
-        const { error } = await fromTable('talkx_segments').update({ estimated_count }).eq('id', s.id);
-        if (error) throw error;
+        if (estimated_count !== s.estimated_count) await fromTable('talkx_segments').update({ estimated_count }).eq('id', s.id);
       }));
-      const falhas = results.filter((r) => r.status === 'rejected').length;
-      if (falhas > 0) throw new Error(`${falhas} de ${segments.length} segmento(s) não recalculado(s)`);
     },
-    // Mesmo com falha parcial a lista volta do servidor: o que deu certo já mudou no banco.
-    onSettled: () => invalidate(),
-    onError: (e: Error) => toast.error(`Recontagem incompleta: ${e.message}`),
+    onSuccess: () => invalidate(),
   });
 
   // X114 — seleção em massa da biblioteca. Guardamos só os ids: "selecionar
@@ -870,12 +626,9 @@ export function useTalkXSegments() {
     libraryStatsError: libraryStatsQuery.error as Error | null,
     refetchLibraryStats: libraryStatsQuery.refetch,
     createSegment, updateSegment, deleteSegment, refreshEstimates,
-    viewMode, setViewMode,
     // X114 — seleção e ações em massa (RPC guardada talkx_segment_bulk_action).
     // `runBulkAction` devolve o resultado POR SEGMENTO; a tela decide o que
     // mostrar, mas item barrado pela guarda chega aqui com `succeeded: false`.
-    // Preferência de tamanho de página é por usuário (localStorage); a tela lê o id daqui.
-    userId: profile?.id ?? null,
     selectedIds,
     isSelected: (id: string) => selectedIds.includes(id),
     toggleSelect: (id: string) => setSelectedIds((prev) =>

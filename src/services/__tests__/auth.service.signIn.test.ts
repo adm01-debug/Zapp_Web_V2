@@ -7,9 +7,7 @@ const { authMocks, serverLoginMock } = vi.hoisted(() => ({
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { auth: authMocks, from: vi.fn() },
 }));
-vi.mock('@/lib/logger', () => ({ log: { warn: vi.fn(), error: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),}));
+vi.mock('@/lib/logger', () => ({ log: { warn: vi.fn(), error: vi.fn() } }));
 vi.mock('@/lib/serverLogin', () => ({ serverLogin: (...a: unknown[]) => serverLoginMock(...a) }));
 
 import { AuthService, NETWORK_BLOCKED_MESSAGE, NETWORK_UNAVAILABLE_MESSAGE } from '@/services/auth.service';
@@ -57,19 +55,6 @@ describe('AuthService.signIn (edge auth-login fail-closed)', () => {
     expect(r.error?.message).toBe(NETWORK_BLOCKED_MESSAGE);
     expect(authMocks.setSession).not.toHaveBeenCalled();
     expect(authMocks.signInWithPassword).not.toHaveBeenCalled();
-  });
-
-  /**
-   * Decisao do dono (15/10): a mensagem de bloqueio NAO pode revelar SE o barrado
-   * foi o IP ou o pais — o texto anterior nomeava a categoria. Neutra e legivel:
-   * nem detalhe tecnico, nem a mensagem de indisponibilidade reutilizada aqui.
-   */
-  it('403 da politica de rede: mensagem neutra, sem revelar se foi IP ou pais', async () => {
-    serverLoginMock.mockResolvedValue({ ok: false, unavailable: false, networkBlocked: true, retryable: false, error: 'Access denied' });
-    const r = await AuthService.signIn('a@b.co', 'pw');
-    expect(r.error?.message).toBe('Não foi possível entrar a partir desta rede. Fale com o administrador.');
-    expect(r.error?.message).not.toMatch(/IP|pa[íi]s|endere[çc]o|regra|whitelist|blacklist/i);
-    expect(r.error?.message).not.toBe(NETWORK_UNAVAILABLE_MESSAGE);
   });
 
   it('503 da politica de rede: mensagem de rede temporaria (retentavel)', async () => {

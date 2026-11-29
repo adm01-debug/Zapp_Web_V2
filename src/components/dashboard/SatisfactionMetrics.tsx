@@ -3,7 +3,7 @@ import { MessageCircle, Users, Crown, TrendingUp, BarChart3, Star, Layers, X, Li
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { cn } from '@/lib/utils';
 import { useSatisfactionBreakdown } from '@/hooks/business/useCSAT';
-import { NPS_SURVEY_LIMIT, useNPSSurveys } from '@/hooks/business/useNPSSurveys';
+import { useNPSSurveys } from '@/hooks/business/useNPSSurveys';
 import { DashboardCard, SectionHeader, CardSelect, PrimaryButton, InitialsAvatar } from './overview/DashboardCard';
 import { DashboardKpiCard } from './overview/DashboardKpiCard';
 import { CHART_TICK_FONT_SIZE_SM, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
@@ -17,7 +17,7 @@ const PERIOD_OPTIONS = [
 function EmptyBlock({ icon: Icon, title, sub, action }: { icon: React.ElementType; title: string; sub: string; action?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center py-8 text-muted-foreground gap-2">
-      <Icon className="w-9 h-9 text-[hsl(var(--primary-text)/0.7)]" strokeWidth={1.6} />
+      <Icon className="w-9 h-9 text-primary-glow/70" strokeWidth={1.6} />
       <p className="text-sm font-semibold text-foreground text-center">{title}</p>
       <p className="text-xs text-center max-w-[360px] leading-snug">{sub}</p>
       {action && <div className="mt-2">{action}</div>}
@@ -45,7 +45,7 @@ export function SatisfactionMetrics() {
   const [queueMode, setQueueMode] = useState('csat');
   const [topN, setTopN] = useState('5');
   const { data: breakdown, isLoading, isError, refetch } = useSatisfactionBreakdown(periodDays as 7 | 30 | 90);
-  const { surveys: npsSurveys, isTruncated: npsTruncated } = useNPSSurveys();
+  const { surveys: npsSurveys } = useNPSSurveys();
 
   // react-hooks/purity acusa `Date.now()` (mesmo fora do useMemo) mas não `new Date()`
   // (mesmo padrão já usado em GreetingBanner.tsx) — daí getTime() em vez de Date.now().
@@ -107,9 +107,7 @@ export function SatisfactionMetrics() {
         />
         <DashboardKpiCard index={1} size="hero" label="NPS" value={npsScore != null ? String(npsScore) : '—'}
           valueClassName={npsScore != null ? getNPSColor(npsScore) : 'text-muted-foreground'}
-          delta={npsScore != null
-            ? (npsTruncated ? { text: `baseado nas últimas ${NPS_SURVEY_LIMIT} respostas`, tone: 'muted' } : null)
-            : { text: hasNpsSurveys ? 'sem respostas no período' : 'nenhuma pesquisa enviada ainda', tone: 'muted' }}
+          delta={npsScore != null ? null : { text: hasNpsSurveys ? 'sem respostas no período' : 'nenhuma pesquisa enviada ainda', tone: 'muted' }}
           tile="blue" icon={Users} bars={null} barsColor="blue" chart="bars"
           aside={npsScore == null ? <KpiEmptyAside icon={BarChart3} label={hasNpsSurveys ? 'Sem respostas no período' : 'Sem pesquisas enviadas'} /> : undefined}
         />
@@ -163,21 +161,15 @@ export function SatisfactionMetrics() {
                   </div>
                 </>
               ) : (
-                <div
-                  className="h-full w-full"
-                  role="img"
-                  aria-label={`Evolução da satisfação: ${timelineData.length} pontos de CSAT e NPS`}
-                >
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={timelineData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={timelineData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border)/0.4)" vertical={false} />
                     <XAxis dataKey="date" tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
                     <YAxis tick={{ fontSize: CHART_TICK_FONT_SIZE_SM, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} />
                     <Tooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: CHART_TOOLTIP_FONT_SIZE }} />
                     <Line type="monotone" dataKey="CSAT" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: 'hsl(var(--primary))' }} connectNulls />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
+                  </LineChart>
+                </ResponsiveContainer>
               )}
             </div>
             <div className="flex items-center justify-center gap-6 mt-8 text-[13px]">
@@ -192,11 +184,6 @@ export function SatisfactionMetrics() {
               {!hasCsat ? (
                 <EmptyBlock icon={Star} title="Sem avaliações no período" sub="As respostas dos clientes aparecerão aqui, distribuídas por nota de 1 a 5." />
               ) : (
-                <div
-                  className="h-full w-full"
-                  role="img"
-                  aria-label={`Distribuição das avaliações por nota: ${distributionData.length} notas de 1 a 5`}
-                >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={distributionData} margin={{ top: 12, right: 12, left: -12, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border)/0.4)" vertical={false} />
@@ -206,7 +193,6 @@ export function SatisfactionMetrics() {
                     <Bar dataKey="count" name="Respostas" fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
-                </div>
               )}
             </div>
           </DashboardCard>
@@ -268,7 +254,7 @@ export function SatisfactionMetrics() {
               <div className="flex items-start gap-3">
                 <div className="w-11 h-11 rounded-xl bg-dash-tile-blue flex items-center justify-center shrink-0"><Lightbulb className="w-5 h-5 text-white" /></div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-[hsl(var(--primary-text))]">Dica</p>
+                  <p className="text-sm font-bold text-primary-glow">Dica</p>
                   <p className="text-[13px] text-muted-foreground mt-0.5 leading-snug">Incentive seus clientes a avaliarem os atendimentos. A satisfação do cliente ajuda a identificar pontos de melhoria e reconhecer sua equipe.</p>
                 </div>
                 <button onClick={() => setTipDismissed(true)} className="shrink-0 w-7 h-7 rounded-md flex items-center justify-center hover:bg-muted/60"><X className="w-4 h-4 text-muted-foreground" /></button>

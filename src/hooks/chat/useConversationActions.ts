@@ -3,13 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { undoToast } from '@/lib/undoToast';
 import { snoozeDurationToDate } from '@/hooks/chat/snoozeDurations';
-import {
-  archiveConversations,
-  isWaitingArchiveError,
-  restoreConversationStatuses,
-  WAITING_CANNOT_ARCHIVE_MESSAGE,
-} from '@/hooks/inbox/conversationArchive';
-import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
 
 // Bus de sincronização de favoritos — múltiplas instâncias do hook ficam em sync
 const _favBus = new EventTarget();
@@ -132,75 +125,55 @@ export function useConversationActions() {
   }, [snoozes, agora]);
 
   const pinConversation = useCallback(async (contactId: string) => {
-    if (!profileId) {
-      toast.error('Não foi possível fixar a conversa: perfil não carregado');
-      return;
-    }
+    if (!profileId) return;
     const { error } = await supabase
       .from('pinned_conversations')
       .insert({ contact_id: contactId, pinned_by: profileId, position: 0 });
-    if (error) {
-      toast.error('Erro ao fixar conversa');
-      return;
+    if (!error) {
+      setPinnedIds(prev => new Set([...prev, contactId]));
+      toast.success('Conversa fixada');
     }
-    setPinnedIds(prev => new Set([...prev, contactId]));
-    toast.success('Conversa fixada');
   }, [profileId]);
 
   const unpinConversation = useCallback(async (contactId: string) => {
-    if (!profileId) {
-      toast.error('Não foi possível desafixar a conversa: perfil não carregado');
-      return;
-    }
+    if (!profileId) return;
     const { error } = await supabase
       .from('pinned_conversations')
       .delete()
       .eq('contact_id', contactId)
       .eq('pinned_by', profileId);
-    if (error) {
-      toast.error('Erro ao desafixar conversa');
-      return;
+    if (!error) {
+      setPinnedIds(prev => { const n = new Set(prev); n.delete(contactId); return n; });
+      toast.success('Conversa desafixada');
     }
-    setPinnedIds(prev => { const n = new Set(prev); n.delete(contactId); return n; });
-    toast.success('Conversa desafixada');
   }, [profileId]);
 
   const favoriteContact = useCallback(async (contactId: string) => {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      toast.error('Não foi possível favoritar: sessão não carregada');
-      return;
-    }
+    if (!user) return;
     const { error } = await supabase
       .from('favorite_contacts')
       .insert({ contact_id: contactId, user_id: user.id });
-    if (error) {
-      toast.error('Erro ao favoritar contato');
-      return;
+    if (!error) {
+      setFavoriteIds(prev => new Set([...prev, contactId]));
+      _favBus.dispatchEvent(new CustomEvent('change'));
+      toast.success('Contato favoritado');
     }
-    setFavoriteIds(prev => new Set([...prev, contactId]));
-    _favBus.dispatchEvent(new CustomEvent('change'));
-    toast.success('Contato favoritado');
   }, []);
 
   const unfavoriteContact = useCallback(async (contactId: string) => {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      toast.error('Não foi possível remover o favorito: sessão não carregada');
-      return;
-    }
+    if (!user) return;
     const { error } = await supabase
       .from('favorite_contacts')
       .delete()
       .eq('contact_id', contactId)
       .eq('user_id', user.id);
-    if (error) {
-      toast.error('Erro ao remover favorito');
-      return;
+    if (!error) {
+      setFavoriteIds(prev => { const n = new Set(prev); n.delete(contactId); return n; });
+      _favBus.dispatchEvent(new CustomEvent('change'));
+      toast.success('Favorito removido');
     }
-    setFavoriteIds(prev => { const n = new Set(prev); n.delete(contactId); return n; });
-    _favBus.dispatchEvent(new CustomEvent('change'));
-    toast.success('Favorito removido');
   }, []);
 
   const snoozeConversation = useCallback(async (contactId: string, duration: string) => {
@@ -272,53 +245,17 @@ export function useConversationActions() {
     toast.success('Conversa adiada');
   }, [profileId]);
 
-  // Arquivar é mudar o ESTADO da conversa, não tirar o responsável: grava
-  // conversation_status (lido pelo chip "Arquivadas") pela mesma semântica do
-  // /archive e do lote. O Desfazer devolve o status ANTERIOR: conversa
-  // encerrada volta a 'resolved' pelo modo restore da RPC (sem novo
-  // encerramento) em vez de ser reaberta como 'open'.
   const archiveContact = useCallback(async (contactId: string) => {
-    let anteriores: Awaited<ReturnType<typeof archiveConversations>>;
-    try {
-      anteriores = await archiveConversations([contactId]);
-    } catch (error) {
-      toast.error(isWaitingArchiveError(error) ? WAITING_CANNOT_ARCHIVE_MESSAGE : 'Erro ao arquivar conversa');
-      return;
-    }
+    const { data: original } = await supabase.from('contacts').select('assigned_to').eq('id', contactId).single();
+    const { error } = await supabase.from('contacts').update({ assigned_to: null }).eq('id', contactId);
+    if (error) { toast.error('Erro ao arquivar conversa'); return; }
     undoToast({
       message: 'Conversa arquivada',
       icon: '📦',
       onUndo: async () => {
-        // undoToast já avisa e reoferece em erro.
-        await restoreConversationStatuses(anteriores);
+        await supabase.from('contacts').update({ assigned_to: original?.assigned_to ?? null }).eq('id', contactId);
       },
     });
-  }, []);
-
-  /**
-   * Reabre conversa RESOLVIDA/ARQUIVADA pela RPC `reopen_conversation`
-   * (migration 20261013210003) — a MESMA que o gatilho usa quando o contato
-   * escreve, então o estado e o evento ficam iguais pelos dois caminhos.
-   * Devolve o estado novo para quem chamou levar a lista ao chip certo (a
-   * conversa sai de Resolvidas/Arquivadas) e `null` quando falhou.
-   */
-  const reopenConversation = useCallback(async (
-    contactId: string,
-  ): Promise<{ status: string | null; reopened: boolean } | null> => {
-    const { data, error } = await supabase.rpc('reopen_conversation', { p_contact_id: contactId });
-    const linha = Array.isArray(data) ? data[0] : data;
-    if (error || !linha) {
-      toast.error('Erro ao reabrir conversa. Tente novamente.');
-      return null;
-    }
-    // `reopened=false`: o contato já estava ativo (outra pessoa reabriu antes) e
-    // nenhum evento foi gravado — avisa em vez de dar sucesso por algo que não mudou.
-    if (linha.reopened === false) {
-      toast.info('A conversa já está ativa');
-    } else {
-      toast.success('Conversa reaberta');
-    }
-    return { status: linha.conversation_status ?? null, reopened: linha.reopened === true };
   }, []);
 
   const transferContact = useCallback(async (
@@ -326,7 +263,6 @@ export function useConversationActions() {
     type: 'agent' | 'queue' | 'connection',
     targetId: string,
     note?: string,
-    expectedAgentId?: string | null,
   ) => {
     if (type === 'connection') {
       toast.error('Transferência por conexão ainda não é suportada');
@@ -334,22 +270,17 @@ export function useConversationActions() {
     }
 
     const trimmedNote = note?.trim();
-    const { error } = await transferConversation({
-      contactId,
-      toAgentId: type === 'agent' ? targetId : undefined,
-      toQueueId: type === 'queue' ? targetId : undefined,
-      note: trimmedNote || undefined,
-      // Compare-and-set do dono visto na lista (null = sem dono; 40001 se mudou).
-      expectedAgentId,
+    const { error } = await supabase.rpc('transfer_conversation', {
+      p_contact_id: contactId,
+      p_to_agent_id: type === 'agent' ? targetId : null,
+      p_to_queue_id: type === 'queue' ? targetId : null,
+      p_note: trimmedNote || null,
     });
 
     // Rejeita (não só toast): quem chamou precisa saber que falhou — a sidebar
     // usa a rejeição pra manter o diálogo/alvo abertos. A RPC é transacional:
     // erro nela significa que nem UPDATE em contacts nem evento foram persistidos.
-    if (error) {
-      toast.error(transferErrorMessage(error, 'Erro ao transferir conversa'));
-      throw error;
-    }
+    if (error) { toast.error('Erro ao transferir conversa'); throw error; }
     toast.success(type === 'agent' ? 'Chat transferido para outro atendente' : 'Chat transferido para outra fila');
   }, []);
 
@@ -377,7 +308,6 @@ export function useConversationActions() {
     unfavoriteContact,
     snoozeConversation,
     archiveContact,
-    reopenConversation,
     transferContact,
     profileId,
   };

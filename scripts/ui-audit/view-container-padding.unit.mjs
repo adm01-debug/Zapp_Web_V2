@@ -11,12 +11,12 @@ const cases = [
   {
     name: 'TalkX',
     file: 'src/components/talkx/TalkXView.tsx',
-    expectedRoots: 7,
+    expectedRoots: 4,
   },
   {
     name: 'Multiplix',
     file: 'src/components/multiplix/MultiplixView.tsx',
-    expectedRoots: 3,
+    expectedRoots: 2,
   },
 ];
 

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -155,9 +155,7 @@ export const ContactForm = React.memo(function ContactForm({ values, onChange, o
   // #263/R2-AUTH-039: o endereço que está no formulário AGORA. Comparado com o endereço consultado
   // quando a resposta chega — o ref acompanha o estado mais recente, sem closure velha.
   const enderecoVigenteRef = useRef(assinaturaEndereco(values));
-  useLayoutEffect(() => {
-    enderecoVigenteRef.current = assinaturaEndereco(values);
-  });
+  useEffect(() => { enderecoVigenteRef.current = assinaturaEndereco(values); }, [values]);
   const recalcularCoordenada = async () => {
     const alvo = [
       values.address,
@@ -208,7 +206,7 @@ export const ContactForm = React.memo(function ContactForm({ values, onChange, o
 
   return (
     <TooltipProvider>
-      <div className="space-y-4" role="form" aria-label="Formulário de contato"
+      <div className="space-y-4 pt-4" role="form" aria-label="Formulário de contato"
         onKeyDown={(e) => { if (e.key === 'Enter' && e.ctrlKey) v.handleSubmit(); }}>
 
         {/* Name + Surname */}
@@ -258,7 +256,7 @@ export const ContactForm = React.memo(function ContactForm({ values, onChange, o
           <div className="space-y-1.5">
             <Label htmlFor="job_title" className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5 text-muted-foreground" /> Cargo</Label>
             <Select value={values.job_title || '__none__'} onValueChange={(val) => v.handleChange('job_title', val === '__none__' ? '' : val)}>
-              <SelectTrigger id="job_title" aria-label="Cargo"><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
+              <SelectTrigger id="job_title"><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
               <SelectContent><SelectItem value="__none__">Selecione o cargo</SelectItem>{externalCargos.map((cargo) => <SelectItem key={cargo} value={cargo}>{cargo}</SelectItem>)}</SelectContent>
             </Select>
           </div>
@@ -340,7 +338,7 @@ export const ContactForm = React.memo(function ContactForm({ values, onChange, o
         </div>
 
         {/* Endereço */}
-        <div className="space-y-3 border-t border-[hsl(var(--contacts-soft-line))] pt-4">
+        <div className="space-y-3 pt-2 border-t border-border/30">
           <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5" /> Endereço <span className="text-muted-foreground">(opcional)</span>
           </p>
@@ -460,11 +458,11 @@ export const ContactForm = React.memo(function ContactForm({ values, onChange, o
           )}
         </div>
 
-        <p className="flex items-center gap-1 text-xs text-[hsl(var(--contacts-quiet))]"><span className="text-destructive">*</span> Campos obrigatórios</p>
+        <p className="text-xs text-muted-foreground flex items-center gap-1"><span className="text-destructive">*</span> Campos obrigatórios</p>
 
         {/* Actions */}
-        <div className="flex items-center justify-between border-t border-[hsl(var(--contacts-soft-line))] pt-4">
-          <p className="hidden text-xs text-[hsl(var(--contacts-quiet))] sm:block">Ctrl+Enter para salvar</p>
+        <div className="flex items-center justify-between pt-4 border-t border-border/30">
+          <p className="text-xs text-muted-foreground hidden sm:block">Ctrl+Enter para salvar</p>
           <div className="flex gap-2 ml-auto">
             <Button variant="outline" onClick={onCancel} disabled={isSubmitting}>Cancelar</Button>
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>

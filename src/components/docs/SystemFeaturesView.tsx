@@ -42,7 +42,7 @@ export function SystemFeaturesView() {
               <h1 className="text-2xl font-display font-bold text-foreground">
                 Funcionalidades do Sistema
               </h1>
-              <div className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 <span className="font-semibold text-primary">{totalFeatures}+</span> funcionalidades em{' '}
                 <span className="font-semibold text-primary">34</span> seções •{' '}
                 {summary.disabled === 0 ? (
@@ -54,7 +54,7 @@ export function SystemFeaturesView() {
                     {summary.disabled} desativada{summary.disabled === 1 ? '' : 's'}
                   </Badge>
                 )}
-              </div>
+              </p>
               <p className="text-xs text-muted-foreground mt-1">
                 Catálogo histórico de produto — o estado de cada item vem da configuração ativa do sistema.
               </p>
@@ -83,19 +83,7 @@ export function SystemFeaturesView() {
 
             return (
               <motion.div key={section.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: section.id * 0.02 }}>
-                <Card
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isExpanded}
-                  className="cursor-pointer hover:shadow-md transition-shadow border-border/50"
-                  onClick={() => !searchTerm && toggleSection(section.id)}
-                  onKeyDown={(e) => {
-                    if (!searchTerm && (e.key === 'Enter' || e.key === ' ')) {
-                      e.preventDefault();
-                      toggleSection(section.id);
-                    }
-                  }}
-                >
+                <Card className="cursor-pointer hover:shadow-md transition-shadow border-border/50" onClick={() => !searchTerm && toggleSection(section.id)}>
                   <CardHeader className="py-3 px-4">
                     <CardTitle className="flex items-center justify-between text-sm">
                       <div className="flex items-center gap-3">

@@ -1,7 +1,6 @@
 import { Message, Conversation, ConversationContact, MessageRow } from '@/types/chat';
 import { RealtimeMessage, ConversationWithMessages, ConversationContact as RealtimeContact } from '@/hooks/chat/useRealtimeMessages';
 import { normalizeOperationalPriority } from '@/lib/ai-vocabulary';
-import { sentimentLevel } from '@/lib/sentiment-level';
 
 function parseLocation(content: string): Message['location'] | undefined {
   try {
@@ -21,13 +20,6 @@ function parseLocation(content: string): Message['location'] | undefined {
   }
 }
 
-/** O provedor persiste notas de voz recebidas como `ptt`; a UI trabalha com o
- * tipo canonico `audio`. Sem esta normalizacao o arquivo aparecia na galeria,
- * mas o balao da conversa nao montava o player. */
-function normalizeMessageType(value: string): Message['type'] {
-  return (value === 'ptt' ? 'audio' : value) as Message['type'];
-}
-
 export function mapMessageRowToMessage(row: MessageRow): Message {
   return {
     ...row,
@@ -35,15 +27,11 @@ export function mapMessageRowToMessage(row: MessageRow): Message {
     content: row.content,
     sender: (row.sender as 'agent' | 'contact'),
     timestamp: new Date(row.created_at),
-    type: normalizeMessageType(row.message_type),
+    type: row.message_type as Message['type'],
     mediaUrl: row.media_url || undefined,
     isEdited: !!(row as { is_edited?: boolean }).is_edited,
     is_deleted: row.is_deleted ?? false,
     external_id: row.external_id || undefined,
-    // P1-9: o player de áudio lê o status pela prop camelCase (`MessageBubble` →
-    // `AudioMessagePlayer`); sem este campo o UPDATE de `transcription_status`
-    // chega em `useMessages` e não muda o balão (processing/failed).
-    transcriptionStatus: ((row as { transcription_status?: string | null }).transcription_status as Message['transcriptionStatus']) || null,
     ...(row.message_type === 'location' ? { location: parseLocation(row.content) } : {}),
   };
 }
@@ -64,7 +52,7 @@ export function mapRealtimeMessageToMessage(rm: RealtimeMessage, conversationId?
     id: rm.id,
     conversationId: conversationId || rm.contact_id || '',
     content: rm.content,
-    type: normalizeMessageType(rm.message_type),
+    type: rm.message_type as Message['type'],
     sender: rm.sender as Message['sender'],
     timestamp: new Date(rm.created_at),
     status: (rm.status as Message['status'] | null) || (rm.is_read ? 'read' : 'delivered'),
@@ -117,6 +105,7 @@ export function mapRealtimeConversationToConversation(rc: ConversationWithMessag
     unreadCount: rc.unreadCount,
     status: 'open',
     priority,
+    tags: rc.contact.tags || [],
     createdAt: new Date(rc.contact.created_at),
     updatedAt: new Date(rc.contact.updated_at),
     firstResponseAt: slaOpen
@@ -125,6 +114,6 @@ export function mapRealtimeConversationToConversation(rc: ConversationWithMessag
         ? new Date(slaAnswered.first_response_at)
         : firstAgentMessage ? new Date(firstAgentMessage.created_at) : null,
     assignedTo: rc.contact.assigned_to ? { id: rc.contact.assigned_to, name: 'Atendente' } : null,
-    sentiment: sentimentLevel(rc.contact.ai_sentiment),
+    sentiment: rc.contact.ai_sentiment,
   };
 }

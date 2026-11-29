@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 
 const mockFrom = vi.fn();
@@ -37,8 +37,6 @@ vi.mock('@/utils/notificationSounds', () => ({
 
 vi.mock('@/lib/logger', () => ({
   log: { error: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 import { useGoalNotifications } from '@/hooks/analytics/useGoalNotifications';
@@ -48,20 +46,16 @@ describe('useGoalNotifications', () => {
     vi.clearAllMocks();
     vi.useFakeTimers();
     mockUseAuth.mockReturnValue({ user: { id: 'u1' } });
-    const baseResolver = (table: string): { data: unknown; count?: number; error: unknown } => {
-      if (table === 'profiles') return { data: { id: 'p1' }, error: null };
-      return { data: [], error: null };
-    };
-    const fazerBuilder = (table: string) => {
-      const fake: Record<string, unknown> = {};
-      for (const metodo of ['select', 'eq', 'or', 'gte', 'lte', 'neq']) {
-        fake[metodo] = vi.fn<(...args: unknown[]) => typeof fake>(() => fake);
-      }
-      fake.maybeSingle = vi.fn().mockResolvedValue(baseResolver(table));
-      fake.insert = vi.fn().mockResolvedValue({ error: null });
-      return fake;
-    };
-    mockFrom.mockImplementation((table: string) => fazerBuilder(table));
+    mockFrom.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'p1' }, error: null }),
+          or: vi.fn().mockResolvedValue({ data: [], error: null }),
+        }),
+        or: vi.fn().mockResolvedValue({ data: [], error: null }),
+      }),
+      insert: vi.fn().mockResolvedValue({ error: null }),
+    });
   });
 
   afterEach(() => {
@@ -87,7 +81,7 @@ describe('useGoalNotifications', () => {
   it('sets up interval for periodic checking', () => {
     const setIntervalSpy = vi.spyOn(global, 'setInterval');
     renderHook(() => useGoalNotifications());
-    expect(setIntervalSpy).toHaveBeenCalledWith(expect.any(Function), 600000);
+    expect(setIntervalSpy).toHaveBeenCalledWith(expect.any(Function), 300000);
     setIntervalSpy.mockRestore();
   });
 
@@ -100,16 +94,13 @@ describe('useGoalNotifications', () => {
   });
 
   it('handles missing profile gracefully', async () => {
-      const fazerBuilder = (table: string) => {
-        const fake: Record<string, unknown> = {};
-        for (const metodo of ['select', 'eq', 'or', 'gte', 'lte', 'neq']) {
-          fake[metodo] = vi.fn<(...args: unknown[]) => typeof fake>(() => fake);
-        }
-        fake.maybeSingle = vi.fn().mockResolvedValue({ data: null, error: null });
-        fake.insert = vi.fn().mockResolvedValue({ error: null });
-        return fake;
-      };
-      mockFrom.mockImplementation((table: string) => fazerBuilder(table));
+    mockFrom.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+        }),
+      }),
+    });
     const { result } = renderHook(() => useGoalNotifications());
     await expect(result.current.checkGoalProgress()).resolves.not.toThrow();
   });

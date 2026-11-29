@@ -123,15 +123,7 @@ vi.mock('@/integrations/supabase/client', () => {
   chain.select = () => chain;
   chain.is = () => chain;
   chain.not = () => chain;
-  chain.order = () => {
-    // HZ2-013: a lista encadeia `.order()` duas vezes (desempate por `id`) e fecha
-    // com `.range()`; a cadeia emulada segue thenable com as MESMAS linhas.
-    const done = Object.assign(Promise.resolve({ data: dados.blacklist, error: null }), {
-      order: () => done,
-      range: () => done,
-    });
-    return done;
-  };
+  chain.order = () => Promise.resolve({ data: dados.blacklist, error: null });
   return { supabase: { from: () => chain } };
 });
 

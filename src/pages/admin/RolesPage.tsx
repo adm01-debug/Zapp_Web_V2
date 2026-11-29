@@ -1,10 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Shield, Users, UserPlus, Trash2, Search, Loader2, Crown, Eye, Headphones, Star, AlertTriangle, RotateCw, Globe2 } from 'lucide-react';
+import { Shield, Users, UserPlus, Trash2, Search, Loader2, Crown, Eye, Headphones, Star, AlertTriangle, RotateCw } from 'lucide-react';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { useRolesPageState, type UserWithRole } from './useRolesPageState';
 import { PermissionMatrix } from '@/components/permissions/PermissionMatrix';
 import { VisibilityGrantsManager } from '@/components/admin/VisibilityGrantsManager';
-import { TrustedDomainsPanel } from './TrustedDomainsPanel';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +16,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 const ROLE_CONFIG = {
   admin: { label: 'Administrador', icon: Crown, color: 'bg-destructive/10 text-destructive dark:bg-destructive/20/30 dark:text-destructive', description: 'Acesso total ao sistema' },
   supervisor: { label: 'Supervisor', icon: Eye, color: 'bg-info/10 text-info dark:bg-info/20/30 dark:text-info', description: 'Gerencia equipes e relatórios' },
+  special_agent: { label: 'Agente Especial', icon: Star, color: 'bg-warning/10 text-warning dark:bg-warning/20/30 dark:text-warning', description: 'Vê seus contatos + contatos de agentes designados' },
   agent: { label: 'Agente', icon: Headphones, color: 'bg-success/10 text-success dark:bg-success/20/30 dark:text-success', description: 'Atendimento ao cliente' },
 };
 
@@ -61,7 +61,6 @@ export default function RolesPage() {
           <TabsTrigger value="users"><Users className="w-4 h-4 mr-2" />Usuários</TabsTrigger>
           <TabsTrigger value="permissions"><Shield className="w-4 h-4 mr-2" />Permissões</TabsTrigger>
           <TabsTrigger value="visibility"><Star className="w-4 h-4 mr-2" />Visibilidade</TabsTrigger>
-          <TabsTrigger value="trusted-domains"><Globe2 className="w-4 h-4 mr-2" />Cadastro automático</TabsTrigger>
         </TabsList>
 
         <TabsContent value="users" className="space-y-4 mt-4">
@@ -135,7 +134,6 @@ export default function RolesPage() {
 
         <TabsContent value="permissions" className="mt-4"><PermissionMatrix /></TabsContent>
         <TabsContent value="visibility" className="mt-4"><VisibilityGrantsManager /></TabsContent>
-        <TabsContent value="trusted-domains" className="mt-4"><TrustedDomainsPanel /></TabsContent>
       </Tabs>
 
       <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
@@ -158,7 +156,7 @@ export default function RolesPage() {
             </div>
             <div className="space-y-2">
               <label id="role-select-label" className="text-sm font-medium" htmlFor="role-select">Role</label>
-              <Select value={selectedRole} onValueChange={(v) => setSelectedRole(v as 'admin' | 'supervisor' | 'agent')}>
+              <Select value={selectedRole} onValueChange={(v) => setSelectedRole(v as 'admin' | 'supervisor' | 'agent' | 'special_agent')}>
                 <SelectTrigger id="role-select" aria-labelledby="role-select-label"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {Object.entries(ROLE_CONFIG).map(([role, config]) => (

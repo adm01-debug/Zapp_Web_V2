@@ -1,118 +1,178 @@
-# Guia de Contribuição — Zapp Web V2
+# 🤝 Guia de Contribuição — ZAPP-WEB
 
-## Início rápido
+Obrigado pelo interesse em contribuir! Este guia explica como participar do desenvolvimento.
+
+## 🚀 Quick Start
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/adm01-debug/Zapp_Web_V2.git
-cd Zapp_Web_V2
+git clone https://github.com/adm01-debug/zapp-web.git
+cd zapp-web
 
 # 2. Instale dependências
-bun install
+npm install
 
-# 3. Configure ambiente (desenvolvimento local — seção 0 do CLAUDE.md)
+# 3. Configure ambiente
 cp .env.example .env
-# Adicione VITE_ZAPP_LOCAL_SUPABASE_URL e VITE_ZAPP_LOCAL_SUPABASE_ANON_KEY
+# Edite .env com suas credenciais Supabase
 
 # 4. Rode em desenvolvimento
-bun run dev
+npm run dev
 ```
 
-## Stack
+## 📐 Stack Tecnológico
 
 | Camada | Tecnologia |
-|---|---|
+|--------|------------|
 | Frontend | React 18 + TypeScript + Vite |
 | Estilo | Tailwind CSS + shadcn/ui |
-| Backend | Supabase Cloud (`tnnnlkbymytvtqngbbqh`) |
+| Backend | Supabase (PostgreSQL + Auth + Realtime + Storage) |
 | Edge Functions | Deno (Supabase Functions) |
-| WhatsApp | Evolution GO |
-| Deploy | Vercel (front) + `deploy-functions.yml` (edges) |
+| WhatsApp | Evolution API |
+| Deploy | Vercel (front) + GitHub Actions (edge functions) |
 
-## Fluxo de desenvolvimento
-
-1. Trabalho acontece em banco **local** (`VITE_ZAPP_LOCAL_SUPABASE_URL`). Nunca desenvolver contra o banco de produção — ver seção 0 do CLAUDE.md.
-2. Commits entram numa branch `dia/AAAA-MM-DD` (branch do lote diário).
-3. Um PR por lote; o agente abre o PR mas **nunca** mergeia por conta própria.
-4. Migrations novas ficam em `supabase/migrations/` e são registradas no ledger local antes do push.
-
-### Branch `contexto` (snapshot automático)
-
-A branch `contexto` é gerada pelo workflow `contexto.yml` (a cada push na `main` e em cron de
-10 min): contém snapshots ao vivo de código, regras e banco em `docs/contexto/` para agentes de
-IA. Ela **nunca** deve ser alterada à mão, usada como base de PR, nem podada — a regra de poda
-(`scripts/ci/branch-podaveis.mjs`) a mantém de fora do comando de exclusão.
-
-## Comandos principais
-
-```bash
-bun run dev           # servidor de desenvolvimento
-bun run build         # build de produção
-bun run lint          # ESLint
-bun run typecheck     # TypeScript sem emitir
-bun run test          # testes unitários (node:test)
-bun run test:e2e      # testes Playwright (banco local)
-bun run test:e2e -- --project=chromium  # filtrado por projeto
-```
-
-## CI — 6 checks obrigatórios
-
-Todo PR deve passar estes checks antes do merge:
-
-| Check | Workflow |
-|---|---|
-| `🔍 Lint & TypeCheck` | `ci.yml` |
-| `🧪 Unit Tests` | `ci.yml` |
-| `🏗️ Build` | `ci.yml` |
-| `🔒 Security Audit` | `ci.yml` |
-| `Contrato DB offline` | `db-guard.yml` |
-| `🎭 E2E Tests (Playwright)` | `ci.yml` |
-
-`strict=true` está ligado: a branch do PR precisa estar atualizada com a `main` antes que os checks sejam aceitos.
-
-## Padrão de commits
+## 📁 Estrutura do Projeto
 
 ```
-<tipo>(<escopo>): <descrição concisa>
+zapp-web/
+├── src/
+│   ├── components/     # Componentes React
+│   ├── hooks/          # Custom hooks
+│   ├── lib/            # Utilitários
+│   ├── pages/          # Páginas/rotas
+│   ├── integrations/   # Clientes Supabase
+│   └── types/          # Tipos TypeScript
+├── supabase/
+│   ├── functions/      # Edge Functions (Deno)
+│   └── migrations/     # Migrations SQL
+├── docs/               # Documentação
+└── public/             # Assets estáticos
 ```
 
-Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`.
+## 🔀 Workflow de Desenvolvimento
 
-Exemplos:
+### Branches
+
+- `main` — Produção (protegida)
+- `develop` — Desenvolvimento
+- `feature/*` — Novas funcionalidades
+- `fix/*` — Correções
+- `hotfix/*` — Correções urgentes em produção
+
+### Fluxo
+
+1. Crie branch a partir de `develop`
+2. Desenvolva e teste localmente
+3. Commit com mensagem padronizada
+4. Abra PR para `develop`
+5. Aguarde review e CI passar
+6. Merge!
+
+## 📝 Padrão de Commits
+
+Usamos [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<tipo>(<escopo>): <descrição>
+
+[corpo opcional]
+
+[rodapé opcional]
+```
+
+### Tipos
+
+| Tipo | Descrição |
+|------|----------|
+| `feat` | Nova funcionalidade |
+| `fix` | Correção de bug |
+| `docs` | Documentação |
+| `style` | Formatação (sem mudança de código) |
+| `refactor` | Refatoração |
+| `perf` | Performance |
+| `test` | Testes |
+| `chore` | Manutenção |
+| `ci` | CI/CD |
+
+### Exemplos
+
 ```bash
 feat(chat): adicionar botão de anexar arquivo
 fix(auth): corrigir loop de redirect no login
-ci(db-guard): estender contrato para migration W21
+docs(readme): atualizar instruções de setup
+perf(messages): otimizar query de histórico
 ```
 
-## Migrations
+## ✅ Checklist de PR
 
-1. Criar arquivo em `supabase/migrations/YYYYMMDDHHMMSS_<slug>.sql`.
-2. Registrar no ledger local com `node scripts/db-audit/register-migration.mjs <arquivo.sql>`.
-3. Verificar: `node scripts/db-audit/supabase-usage-guard.mjs` deve sair com `novas: 0`.
-4. **Nunca aplicar DDL diretamente em produção** — o apply passa por `db-migrate.yml` com aprovação humana no environment `producao-ddl`.
+Antes de abrir um PR, verifique:
 
-## Checklist antes de abrir PR
-
-- [ ] `bun run lint` sem erros
-- [ ] `bun run typecheck` sem erros
-- [ ] `bun run build` sem erros
-- [ ] `bun run test` sem falhas
-- [ ] Sem `console.log` de debug
+- [ ] Código compila sem erros (`npm run build`)
+- [ ] Linter passa (`npm run lint`)
+- [ ] Tipos corretos (`npm run typecheck`)
+- [ ] Testes passam (`npm run test`)
+- [ ] Sem `console.log` ou debug code
 - [ ] Sem secrets hardcoded
-- [ ] Migrations com arquivo + registro no ledger local
-- [ ] `render-workflow-docs.mjs --check` sem erros (se tocou workflows)
+- [ ] Documentação atualizada (se necessário)
+- [ ] Screenshots para mudanças visuais
 
-## Segurança
+## 🧪 Testes
 
-- **Nunca** commitar tokens, chaves ou senhas.
-- Usar `.env` (não commitado) para variáveis sensíveis.
-- Edge functions recebem secrets via `deploy-functions.yml` + Supabase Vault.
-- Escrita no GitHub via MCP `GITHUB - MCP - FOREVER`; o token padrão retorna 403 em write.
+```bash
+# Rodar todos os testes
+npm run test
 
-## Recursos
+# Rodar com coverage
+npm run test:coverage
 
-- [CLAUDE.md](./CLAUDE.md) — regras do projeto (banco, migrations, fluxo)
-- [docs/ci/README.md](./docs/ci/README.md) — inventário gerado dos workflows
+# Rodar em watch mode
+npm run test:watch
+```
+
+## 🎨 Padrões de Código
+
+### TypeScript
+
+- Sempre tipar props e retornos
+- Evitar `any` — usar `unknown` se necessário
+- Preferência por interfaces sobre types
+
+### React
+
+- Componentes funcionais com hooks
+- Preferência por composição sobre herança
+- Usar shadcn/ui components quando possível
+
+### CSS/Tailwind
+
+- Usar classes Tailwind, evitar CSS custom
+- Seguir design tokens do projeto
+- Mobile-first responsive design
+
+### Supabase
+
+- Sempre testar RLS policies
+- Usar prepared statements
+- Documentar migrations
+
+## 🔐 Segurança
+
+- **NUNCA** commitar secrets ou tokens
+- Usar `.env` para variáveis sensíveis
+- Reportar vulnerabilidades conforme `SECURITY.md`
+
+## 📚 Recursos
+
+- [Documentação Técnica](./docs/)
 - [Supabase Docs](https://supabase.com/docs)
-- [Bun Docs](https://bun.sh/docs)
+- [Evolution API Docs](https://doc.evolution-api.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+
+## 📧 Contato
+
+- **Issues:** Abra uma issue no GitHub
+- **Email:** dev@promobrindes.com.br
+
+---
+
+🙏 Obrigado por contribuir!

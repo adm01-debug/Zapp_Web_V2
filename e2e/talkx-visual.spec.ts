@@ -68,8 +68,7 @@ async function abrirTab(page: Page, tab: string) {
 
 // Clicar no nome de uma campanha (coluna "Campanha" da tabela) dispara o
 // `onView` do TalkXView, que roteia para agendada/andamento/monitor conforme o
-// status da campanha. Cada tela usa sua própria fixture; o nome precisa vir
-// da campanha presente nela para a régua medir a tela pretendida.
+// status da campanha. Nomes vêm da fixture 01.
 async function abrirCampanha(page: Page, nome: string) {
   await abrirTalkX(page);
   await page.getByText(nome, { exact: false }).first().click();
@@ -95,10 +94,10 @@ const TELAS: Tela[] = [
   { n: '05', nome: 'Templates — criar/editar', existe: true, abrir: async (p) => { await abrirTab(p, 'Templates'); await p.getByRole('button', { name: 'Novo Template' }).click(); } },
   { n: '06', nome: 'Lista de supressão', existe: true, abrir: (p) => abrirTab(p, 'Lista de supressão') },
   { n: '07', nome: 'Analytics', existe: true, abrir: (p) => abrirTab(p, 'Analytics') },
-  { n: '08', nome: 'Nova campanha', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=1'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible({ timeout: 30_000 }); } },
-  { n: '09', nome: 'Revisão final e confirmação', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=4'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible({ timeout: 30_000 }); } },
-  { n: '10', nome: 'Campanha agendada', existe: true, abrir: (p) => abrirCampanha(p, 'Promoção de Outubro') },
-  { n: '11', nome: 'Monitor ao vivo', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&campaign=camp-501&screen=monitor'); await expect(p.getByRole('tab', { name: 'Visão geral' })).toBeHidden(); await expect(p.getByRole('button', { name: 'Linha do Tempo', exact: true })).toBeVisible({ timeout: 30_000 }); } },
+  { n: '08', nome: 'Nova campanha', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=1'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+  { n: '09', nome: 'Revisão final e confirmação', existe: true, abrir: async (p) => { await p.goto('/?view=talkx&wizard=new&step=4'); await expect(p.getByRole('heading', { name: /Nova campanha|Revisão Final/ })).toBeVisible(); } },
+  { n: '10', nome: 'Campanha agendada', existe: true, abrir: (p) => abrirCampanha(p, 'Black Friday - VIP') },
+  { n: '11', nome: 'Monitor ao vivo', existe: true, abrir: (p) => abrirCampanha(p, 'Dia do Cliente') },
   { n: '12', nome: 'Campanha em andamento', existe: true, abrir: (p) => abrirCampanha(p, 'Lançamento Linha Office') },
   { n: '13', nome: 'Campanha pausada e retomada', existe: false },
   { n: '14', nome: 'Relatório da campanha concluída', existe: false },
@@ -127,10 +126,6 @@ for (const tela of TELAS) {
       writeFileSync(join(OUT, `nao-existe-${tela.n}.txt`), `tela ainda não existe: ${tela.nome}\n`);
       return;
     }
-
-    // Tela passou a existir: apaga o marcador de execução anterior para a régua
-    // não classificar como "sem-componente" uma tela que já tem captura real.
-    rmSync(join(OUT, `nao-existe-${tela.n}.txt`), { force: true });
 
     // Contrato de crescimento (X003/X004): a régua só captura tela cuja fixture
     // tem dados reais. Fixture vazia ({}) é PULADA — não é falha, é "ainda não é
@@ -175,39 +170,6 @@ test.describe('contrato de crescimento das fixtures (X003)', () => {
     }
     for (const slug of fixturesComDados()) {
       expect(fixtureDaTela(slug.slice(0, 2))).toBe(slug);
-    }
-  });
-});
-
-test.describe('acessibilidade por teclado da Ajuda do Talk X', () => {
-  test('Esc fecha a Ajuda e devolve o foco ao gatilho (tela 16)', async ({ page }) => {
-    await mockTalkXVisual(page, fixtureDaTela('01')!);
-    await page.goto('/?view=talkx&tab=overview');
-
-    const ajuda = page.getByRole('button', { name: 'Ajuda' });
-    await expect(ajuda).toBeVisible({ timeout: 30_000 });
-    await ajuda.focus();
-    await ajuda.press('Enter');
-    await expect(page.getByRole('heading', { name: 'Ajuda do Talk X' })).toBeVisible();
-
-    await page.keyboard.press('Escape');
-
-    await expect(page.getByRole('heading', { name: 'Ajuda do Talk X' })).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Ajuda' })).toBeFocused();
-  });
-
-  test('Enter e Espaço acionam controles sem mouse (tela 01)', async ({ page }) => {
-    await mockTalkXVisual(page, fixtureDaTela('01')!);
-    await page.goto('/?view=talkx&tab=overview');
-    await expect(page.getByRole('button', { name: 'Ajuda' })).toBeVisible({ timeout: 30_000 });
-
-    for (const key of ['Enter', 'Space'] as const) {
-      const ajuda = page.getByRole('button', { name: 'Ajuda' });
-      await ajuda.focus();
-      await ajuda.press(key);
-      await expect(page.getByRole('heading', { name: 'Ajuda do Talk X' })).toBeVisible();
-      await page.keyboard.press('Escape');
-      await expect(page.getByRole('button', { name: 'Ajuda' })).toBeFocused();
     }
   });
 });

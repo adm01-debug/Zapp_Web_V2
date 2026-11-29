@@ -1,23 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { HardDrive, Play, RefreshCw, CheckCircle, XCircle, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { invokeEdge } from '@/lib/invokeEdge';
-import { countPendingMedia, fetchMigrationHistory } from '@/services/mediaMigration.service';
-import type { MigrationHistoryEntry } from '@/services/mediaMigration.service';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
 
 interface MigrationResult {
   success: boolean;
@@ -26,110 +14,48 @@ interface MigrationResult {
   failed: number;
   details?: string[];
   message?: string;
-  code?: string;
-}
-
-interface PendingCount {
-  status: 'loading' | 'ready' | 'error';
-  count: number;
-}
-
-interface HistoryState {
-  status: 'loading' | 'ready' | 'error';
-  entries: MigrationHistoryEntry[];
-}
-
-function formatDateTime(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 }
 
 export function MediaMigrationTool() {
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<MigrationResult | null>(null);
-  const [pending, setPending] = useState<PendingCount>({ status: 'loading', count: 0 });
-  const [history, setHistory] = useState<HistoryState>({ status: 'loading', entries: [] });
-  const [confirmOpen, setConfirmOpen] = useState(false);
-
-  const loadPending = useCallback(async () => {
-    try {
-      const count = await countPendingMedia();
-      setPending({ status: 'ready', count });
-    } catch {
-      setPending({ status: 'error', count: 0 });
-    }
-  }, []);
-
-  const loadHistory = useCallback(async () => {
-    try {
-      const entries = await fetchMigrationHistory();
-      setHistory({ status: 'ready', entries });
-    } catch {
-      setHistory({ status: 'error', entries: [] });
-    }
-  }, []);
-
-  useEffect(() => {
-    // Leitura inicial: o estado de partida já é `loading`; os dois estados só mudam
-    // quando a consulta responde (e nunca depois de a tela desmontar).
-    let ativo = true;
-    countPendingMedia().then(
-      (count) => { if (ativo) setPending({ status: 'ready', count }); },
-      () => { if (ativo) setPending({ status: 'error', count: 0 }); },
-    );
-    fetchMigrationHistory().then(
-      (entries) => { if (ativo) setHistory({ status: 'ready', entries }); },
-      () => { if (ativo) setHistory({ status: 'error', entries: [] }); },
-    );
-    return () => { ativo = false; };
-  }, []);
-
-  const refreshPending = () => {
-    setPending((prev) => ({ status: 'loading', count: prev.count }));
-    void loadPending();
-  };
+  const [history, setHistory] = useState<MigrationResult[]>([]);
 
   const runMigration = async () => {
     setRunning(true);
     setResult(null);
-
-    const { data: bruto, error } = await invokeEdge('migrate-media-storage', { method: 'POST' });
-    const data = bruto as MigrationResult | null;
-
-    if (error) {
-      setResult({
-        success: false,
-        processed: 0,
-        migrated: 0,
-        failed: 0,
-        message: error.message,
-        code: error.code,
+    try {
+      const { data, error } = await supabase.functions.invoke('migrate-media-storage', {
+        method: 'POST',
       });
-      toast.error(error.message);
-    } else {
-      const migrationResult: MigrationResult = data ?? { success: true, processed: 0, migrated: 0, failed: 0 };
+
+      if (error) throw error;
+
+      const migrationResult = data as MigrationResult;
       setResult(migrationResult);
+      setHistory(prev => [migrationResult, ...prev.slice(0, 9)]);
+
       if (migrationResult.migrated > 0) {
         toast.success(`${migrationResult.migrated} mídias migradas com sucesso!`);
       } else {
         toast.info(migrationResult.message || 'Nenhuma mídia para migrar');
       }
+    } catch (err) {
+      const errorResult: MigrationResult = {
+        success: false,
+        processed: 0,
+        migrated: 0,
+        failed: 0,
+        message: err instanceof Error ? err.message : 'Erro desconhecido',
+      };
+      setResult(errorResult);
+      toast.error('Erro ao executar migração');
+    } finally {
+      setRunning(false);
     }
-
-    setRunning(false);
-    await Promise.all([loadPending(), loadHistory()]);
   };
 
-  const progress =
-    result && result.processed > 0
-      ? Math.round(((result.migrated + result.failed) / result.processed) * 100)
-      : 0;
-
-  const pendingLabel =
-    pending.status === 'ready'
-      ? `${pending.count} ${pending.count === 1 ? 'mídia aguarda' : 'mídias aguardam'} migração`
-      : 'a contagem de mídias pendentes não está disponível agora';
+  const progress = result ? (result.processed > 0 ? Math.round(((result.migrated + result.failed) / result.processed) * 100) : 100) : 0;
 
   return (
     <div className="space-y-6 w-full min-w-0">
@@ -155,34 +81,10 @@ export function MediaMigrationTool() {
             e upload permanente para o Storage. URLs expiradas tentam recuperação via Evolution API.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge
-              role="status"
-              aria-live="polite"
-              variant={pending.status === 'error' ? 'destructive' : 'secondary'}
-            >
-              {pending.status === 'loading'
-                ? 'Contando mídias pendentes...'
-                : pending.status === 'error'
-                  ? 'Não foi possível contar as mídias pendentes'
-                  : `${pending.count} ${pending.count === 1 ? 'mídia pendente' : 'mídias pendentes'}`}
-            </Badge>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="gap-1"
-              onClick={refreshPending}
-              disabled={pending.status === 'loading'}
-            >
-              <RefreshCw className={pending.status === 'loading' ? 'w-3 h-3 motion-safe:animate-spin' : 'w-3 h-3'} />
-              Atualizar contagem
-            </Button>
-          </div>
-
           <div className="flex items-center gap-3">
-            <Button onClick={() => setConfirmOpen(true)} disabled={running} className="gap-2">
+            <Button onClick={runMigration} disabled={running} className="gap-2">
               {running ? (
-                <><Loader2 className="w-4 h-4 motion-safe:animate-spin" /> Migrando...</>
+                <><Loader2 className="w-4 h-4 animate-spin" /> Migrando...</>
               ) : (
                 <><Play className="w-4 h-4" /> Iniciar Migração</>
               )}
@@ -194,19 +96,8 @@ export function MediaMigrationTool() {
 
           {running && (
             <div className="space-y-2">
-              <div
-                role="progressbar"
-                aria-label="Progresso da migração de mídia"
-                aria-valuetext="Migrando mídias"
-                data-state="indeterminate"
-                className="h-2 w-full overflow-hidden rounded-full bg-secondary"
-              >
-                <div className="h-full w-full rounded-full bg-primary/60 motion-safe:animate-pulse" />
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Migrando mídias... o total só aparece quando a execução termina.
-              </p>
-
+              <Progress value={30} className="h-2" aria-label="Progresso da migração de mídia" />
+              <p className="text-xs text-muted-foreground animate-pulse">Processando mídias...</p>
             </div>
           )}
         </CardContent>
@@ -226,14 +117,6 @@ export function MediaMigrationTool() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {!result.success && result.message && (
-              <p className="text-sm text-destructive">{result.message}</p>
-            )}
-
-            {!result.success && result.code && (
-              <p className="text-xs font-mono text-muted-foreground">Código do erro: {result.code}</p>
-            )}
-
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center p-3 rounded-lg bg-muted/50">
                 <p className="text-2xl font-bold text-foreground">{result.processed}</p>
@@ -253,7 +136,7 @@ export function MediaMigrationTool() {
               <Progress value={progress} className="h-2" aria-label="Progresso da migração" />
             )}
 
-            {result.success && result.message && (
+            {result.message && (
               <p className="text-sm text-muted-foreground">{result.message}</p>
             )}
 
@@ -271,58 +154,27 @@ export function MediaMigrationTool() {
       )}
 
       {/* History */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <RefreshCw className="w-5 h-5" /> Histórico de migrações
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {history.status === 'loading' && (
-            <p className="text-sm text-muted-foreground">Carregando histórico...</p>
-          )}
-          {history.status === 'error' && (
-            <p className="text-sm text-muted-foreground">Não foi possível carregar o histórico.</p>
-          )}
-          {history.status === 'ready' && history.entries.length === 0 && (
-            <p className="text-sm text-muted-foreground">Nenhuma migração registrada.</p>
-          )}
-          {history.entries.length > 0 && (
+      {history.length > 1 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <RefreshCw className="w-5 h-5" /> Histórico da Sessão
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
             <div className="space-y-2">
-              {history.entries.map((entry) => (
-                <div key={entry.id} className="flex flex-wrap items-center gap-3 p-2 rounded border text-xs">
-                  {entry.failed > 0 ? (
-                    <XCircle className="w-3 h-3 text-destructive" />
-                  ) : (
-                    <CheckCircle className="w-3 h-3 text-success" />
-                  )}
-                  <span className="text-muted-foreground">{formatDateTime(entry.createdAt)}</span>
-                  <span>{entry.authorName ?? 'Sistema'}</span>
-                  <span>{entry.processed} processados</span>
-                  <span className="text-success">{entry.migrated} migrados</span>
-                  {entry.failed > 0 && <span className="text-destructive">{entry.failed} falhas</span>}
+              {history.slice(1).map((h, i) => (
+                <div key={i} className="flex items-center gap-3 p-2 rounded border text-xs">
+                  {h.success ? <CheckCircle className="w-3 h-3 text-success" /> : <XCircle className="w-3 h-3 text-destructive" />}
+                  <span>{h.processed} processados</span>
+                  <span className="text-success">{h.migrated} OK</span>
+                  {h.failed > 0 && <span className="text-destructive">{h.failed} falhas</span>}
                 </div>
               ))}
             </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Iniciar a migração de mídia?</AlertDialogTitle>
-            <AlertDialogDescription>
-              {pendingLabel}. A execução processa até 50 mídias, baixa cada uma da CDN do WhatsApp e grava
-              no Storage permanente. Pode levar alguns minutos e não é possível desfazer pela tela.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={() => { void runMigration(); }}>Iniciar migração</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

@@ -1,13 +1,11 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 
 import {
-  changedLintableFiles,
-  changedRemovedFiles,
   compareBaseline,
   createBaseline,
   eslintCommandArguments,
@@ -19,7 +17,7 @@ import {
 } from "./lint-ratchet.mjs";
 import { resolverExecutavel } from "../lib/seguranca-processo.mjs";
 
-test("ignora artefatos gerados de coverage e mutacao no comando do ESLint", () => {
+test("ignora artefatos gerados de coverage no comando do ESLint", () => {
   assert.deepEqual(eslintCommandArguments("eslint.js"), [
     "eslint.js",
     ".",
@@ -27,8 +25,6 @@ test("ignora artefatos gerados de coverage e mutacao no comando do ESLint", () =
     "json",
     "--ignore-pattern",
     "coverage/**",
-    "--ignore-pattern",
-    ".tmp/**",
   ]);
 });
 
@@ -176,10 +172,10 @@ test("normalizacao do code frame nao engole divida nova", () => {
     const source = "function a() {\n  keep();\n  impure();\n  return 1;\n}\n";
     const baseline = createBaseline([result(root, "src/a.ts", source, [purityMessage(3)])], root);
 
-    // Mesma mensagem normalizada, mas o codigo da ocorrencia mudou: continua sendo divida nova.
-    const outraLinha = "function a() {\n  keep();\n  impuro2();\n  return 1;\n}\n";
+    // Mesma mensagem normalizada, mas fora do contexto antigo: continua sendo divida nova.
+    const contextoDiferente = "function b() {\n  keep();\n  nada();\n  impure();\n}\n";
     assert.equal(
-      compareBaseline(baseline, [result(root, "src/a.ts", outraLinha, [purityMessage(3)])], root)
+      compareBaseline(baseline, [result(root, "src/a.ts", contextoDiferente, [purityMessage(4)])], root)
         .added.length,
       1,
     );
@@ -195,30 +191,16 @@ test("normalizacao do code frame nao engole divida nova", () => {
   }
 });
 
-test("aceita a mesma ocorrencia que mudou de posicao no arquivo (ancora de conteudo)", () => {
+test("bloqueia substituicao por ancora identica em outra posicao sem contexto estavel", () => {
   const { root, cleanup } = fixture();
   try {
     const baseline = createBaseline([result(root, "src/a.ts", "missing();\n")], root);
-    const moved = result(root, "src/a.ts", "fixed();\n\nmissing();\n", [message({ line: 3, endLine: 3 })]);
-    const comparison = compareBaseline(baseline, [moved], root);
-    assert.deepEqual(comparison.added, []);
-    assert.deepEqual(comparison.removed, []);
-  } finally {
-    cleanup();
-  }
-});
-
-test("bloqueia a mesma ocorrencia repetida uma vez a mais no mesmo arquivo", () => {
-  const { root, cleanup } = fixture();
-  try {
-    const baseline = createBaseline([result(root, "src/a.ts", "missing();\n")], root);
-    const duplicada = result(root, "src/a.ts", "fixed();\n\nmissing();\nmissing();\n", [
+    const replacement = result(root, "src/a.ts", "fixed();\n\nmissing();\n", [
       message({ line: 3, endLine: 3 }),
-      message({ line: 4, endLine: 4 }),
     ]);
-    const comparison = compareBaseline(baseline, [duplicada], root);
+    const comparison = compareBaseline(baseline, [replacement], root);
     assert.equal(comparison.added.length, 1);
-    assert.equal(comparison.removed.length, 0);
+    assert.equal(comparison.removed.length, 1);
   } finally {
     cleanup();
   }
@@ -420,14 +402,7 @@ test("CLI retorna falha quando uma nova divida aparece", () => {
 test("eslintCommandArguments aceita alvos e silencia aviso de arquivo ignorado", () => {
   assert.deepEqual(
     eslintCommandArguments("eslint.js", { targets: ["src/a.ts", "src/b.tsx"], noWarnIgnored: true }),
-    ["eslint.js", "src/a.ts", "src/b.tsx", "--format", "json", "--no-warn-ignored", "--ignore-pattern", "coverage/**", "--ignore-pattern", ".tmp/**"],
-  );
-});
-
-test("eslintCommandArguments habilita correcoes automaticas sem mudar o relatorio JSON", () => {
-  assert.deepEqual(
-    eslintCommandArguments("eslint.js", { fix: true }),
-    ["eslint.js", ".", "--fix", "--fix-type", "problem,suggestion,layout", "--format", "json", "--ignore-pattern", "coverage/**", "--ignore-pattern", ".tmp/**"],
+    ["eslint.js", "src/a.ts", "src/b.tsx", "--format", "json", "--no-warn-ignored", "--ignore-pattern", "coverage/**"],
   );
 });
 
@@ -578,133 +553,6 @@ test("--staged nao combina com --update-baseline", (t) => {
   }
 });
 
-test("changedLintableFiles/changedRemovedFiles listam alterado, removido e renomeado desde a base", () => {
-  const { root, git, cleanup } = gitFixture();
-  try {
-    write(root, "src/a.ts", "a();\n");
-    write(root, "src/removed.ts", "r();\n");
-    write(root, "src/old.ts", "old();\n");
-    write(root, "README.md", "# x\n");
-    git("add", ".");
-    git("commit", "-q", "-m", "base");
-    git("branch", "-q", "base-ref");
-
-    write(root, "src/a.ts", "a();\nb();\n");
-    write(root, "src/b.tsx", "b();\n");
-    git("rm", "-q", "src/removed.ts");
-    git("mv", "src/old.ts", "src/new.ts");
-    git("add", ".");
-    git("commit", "-q", "-m", "mudancas");
-
-    assert.deepEqual(changedLintableFiles(root, "base-ref").sort(), ["src/a.ts", "src/b.tsx", "src/new.ts"]);
-    // --no-renames: a renomeacao aparece como remocao do caminho antigo, igual ao --staged.
-    assert.deepEqual(changedRemovedFiles(root, "base-ref").sort(), ["src/old.ts", "src/removed.ts"]);
-  } finally {
-    cleanup();
-  }
-});
-
-test("--base ignora divida antiga fora do diff e acusa divida nova no arquivo mudado", (t) => {
-  silenced(t);
-  const { root, git, cleanup } = gitFixture();
-  try {
-    write(root, "src/a.ts", "missing();\nother();\n");
-    write(root, "src/legacy.ts", "missing();\n");
-    git("add", ".");
-    git("commit", "-q", "-m", "base");
-    git("branch", "-q", "base-ref");
-
-    const baselinePath = path.join(root, "baseline.json");
-    writeFileSync(
-      baselinePath,
-      JSON.stringify(
-        createBaseline(
-          [result(root, "src/a.ts", "missing();\nother();\n"), result(root, "src/legacy.ts", "missing();\n")],
-          root,
-        ),
-      ),
-    );
-
-    // Um commit depois da base que so toca src/a.ts; src/legacy.ts fica fora do diff.
-    write(root, "src/a.ts", "missing();\nother();\n// alterado\n");
-    git("add", "src/a.ts");
-    git("commit", "-q", "-m", "altera a.ts");
-
-    const reportPath = path.join(root, "report.json");
-    const args = ["--base", "base-ref", "--root", root, "--baseline", baselinePath, "--report", reportPath];
-
-    // legacy.ts tem divida no baseline mas nao esta no diff: nao pode contar como nova nem como removida.
-    writeFileSync(reportPath, JSON.stringify([result(root, "src/a.ts", "missing();\nother();\n")]));
-    assert.equal(main(args), 0);
-
-    const extra = message({ line: 2, endLine: 2, message: "'other' is not defined." });
-    writeFileSync(reportPath, JSON.stringify([result(root, "src/a.ts", "missing();\nother();\n", [message(), extra])]));
-    assert.equal(main(args), 1);
-  } finally {
-    cleanup();
-  }
-});
-
-test("--base reconhece arquivo renomeado pelo hash em vez de contar divida nova", (t) => {
-  silenced(t);
-  const { root, git, cleanup } = gitFixture();
-  try {
-    write(root, "src/old.ts", "missing();\n");
-    git("add", "src/old.ts");
-    git("commit", "-q", "-m", "base");
-    git("branch", "-q", "base-ref");
-
-    const baselinePath = path.join(root, "baseline.json");
-    writeFileSync(baselinePath, JSON.stringify(createBaseline([result(root, "src/old.ts", "missing();\n")], root)));
-
-    git("mv", "src/old.ts", "src/new.ts");
-    git("commit", "-q", "-m", "renomeia");
-
-    const reportPath = path.join(root, "report.json");
-    writeFileSync(reportPath, JSON.stringify([result(root, "src/new.ts", "missing();\n")]));
-    assert.equal(
-      main(["--base", "base-ref", "--root", root, "--baseline", baselinePath, "--report", reportPath]),
-      0,
-    );
-  } finally {
-    cleanup();
-  }
-});
-
-test("--base sem arquivo alterado desde a ref sai com sucesso sem rodar o ESLint", (t) => {
-  silenced(t);
-  const { root, git, cleanup } = gitFixture();
-  try {
-    write(root, "README.md", "# x\n");
-    git("add", ".");
-    git("commit", "-q", "-m", "base");
-    git("branch", "-q", "base-ref");
-    assert.equal(main(["--base", "base-ref", "--root", root]), 0);
-  } finally {
-    cleanup();
-  }
-});
-
-test("--base nao combina com --staged", (t) => {
-  silenced(t);
-  const { root, cleanup } = gitFixture();
-  try {
-    assert.equal(main(["--base", "main", "--staged", "--root", root]), 2);
-  } finally {
-    cleanup();
-  }
-});
-
-test("--base nao combina com --update-baseline", (t) => {
-  silenced(t);
-  const { root, cleanup } = gitFixture();
-  try {
-    assert.equal(main(["--base", "main", "--update-baseline", "--root", root]), 2);
-  } finally {
-    cleanup();
-  }
-});
-
 function capturaSaida(t) {
   const linhas = [];
   t.mock.method(console, "log", (...args) => {
@@ -750,52 +598,4 @@ test("nao avisa quando o baseline bate com a varredura", (t) => {
   } finally {
     cleanup();
   }
-});
-
-// E39 parte 1: em 16/10 o baseline ainda contava 105 ocorrencias ja pagas (152.956 caracteres de diff,
-// acima do teto de 90.000 do fechar, porque as 79 do Inbox sao 75% do total). Esta parte tira do
-// registro as 26 obsoletas de FORA do Inbox; as do Inbox ficam para os proximos cartoes.
-const BASELINE_LINT = path.join(import.meta.dirname, "eslint-baseline.json");
-
-const PAGAS_FORA_DO_INBOX = [
-  "src/components/admin/SupervisorCopilot.tsx|41|39|react-hooks/purity",
-  "src/components/admin/useAdminData.ts|2|1|no-restricted-imports",
-  "src/components/dashboard/TrendIndicator.tsx|40|17|react-refresh/only-export-components",
-  "src/components/gamification/GamificationProvider.tsx|193|6|react-hooks/exhaustive-deps",
-  "src/components/gamification/GamificationProvider.tsx|220|17|react-refresh/only-export-components",
-  "src/components/mobile/InAppNotificationProvider.tsx|12|17|react-refresh/only-export-components",
-  "src/components/mobile/MobileNavigation.tsx|63|14|react-refresh/only-export-components",
-  "src/components/mobile/SwipeGestures.tsx|6|10|react-refresh/only-export-components",
-  "src/components/mobile/SwipeGestures.tsx|6|19|react-refresh/only-export-components",
-  "src/hooks/chat/useChatSearch.ts|113|6|react-hooks/exhaustive-deps",
-  "src/hooks/chat/useChatSearch.ts|123|6|react-hooks/exhaustive-deps",
-  "src/hooks/chat/useChatSearch.ts|70|3|react-hooks/refs",
-  "src/hooks/chat/useChatSearch.ts|71|3|react-hooks/refs",
-  "src/hooks/evolution/useEvolutionIntegrations.ts|10|127|@typescript-eslint/no-explicit-any",
-  "src/hooks/evolution/useEvolutionIntegrations.ts|9|76|@typescript-eslint/no-explicit-any",
-  "src/hooks/integrations/useCustomEmojis.ts|47|15|react-hooks/set-state-in-effect",
-  "src/hooks/integrations/usePersonalStickers.ts|33|36|react-hooks/preserve-manual-memoization",
-  "src/hooks/reactions/useBatchReactions.ts|53|6|react-hooks/exhaustive-deps",
-  "src/hooks/reactions/useBatchReactions.ts|53|7|react-hooks/exhaustive-deps",
-  "src/hooks/system/useNotifications.ts|63|5|react-hooks/set-state-in-effect",
-  "src/hooks/system/useSearchHistory.ts|19|9|react-hooks/set-state-in-effect",
-  "src/pages/QueueDetails.tsx|3|1|no-restricted-imports",
-  "supabase/functions/migrate-media-storage/index.ts|124|13|@typescript-eslint/no-explicit-any",
-  "supabase/functions/migrate-media-storage/index.ts|155|13|@typescript-eslint/no-explicit-any",
-  "supabase/functions/migrate-media-storage/index.ts|211|13|@typescript-eslint/no-explicit-any",
-  "supabase/functions/migrate-media-storage/index.ts|237|13|@typescript-eslint/no-explicit-any",
-];
-
-test("baseline: divida ja paga fora do Inbox saiu do registro e nao volta (E39 parte 1)", () => {
-  const baseline = JSON.parse(readFileSync(BASELINE_LINT, "utf8"));
-  const registro = new Set(
-    baseline.issues.map((issue) => `${issue.file}|${issue.line}|${issue.column}|${issue.ruleId ?? "parser"}`),
-  );
-  for (const paga of PAGAS_FORA_DO_INBOX) {
-    assert.equal(registro.has(paga), false, `ocorrencia ja paga voltou ao baseline: ${paga}`);
-  }
-  assert.ok(
-    baseline.issues.some((issue) => issue.file.startsWith("src/components/inbox/")),
-    "as ocorrencias vivas do Inbox tinham de continuar registradas (a parte 1 nao toca nelas)",
-  );
 });

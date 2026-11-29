@@ -18,8 +18,7 @@ import { PrimaryButton, GhostButton, Pill } from '@/components/dashboard/overvie
 import { cn } from '@/lib/utils';
 import type { TalkXCampaign } from '@/hooks/integrations/useTalkX';
 import { useAudienceEstimate } from '@/hooks/integrations/useTalkXSegments';
-import { useTalkXCampaignSummary } from '@/hooks/integrations/useTalkXCampaignSummary';
-import { useCampaignEditor, completedRules, explainDraftSaveError, VARIABLES, MORE_VARIABLES, MESSAGE_LIMIT, MESSAGE_TEMPLATES, MEDIA_TYPES, CAMPAIGN_NAME_MIN_LENGTH, CAMPAIGN_NAME_MAX_LENGTH, type WizardStep } from './useCampaignEditor';
+import { useCampaignEditor, explainDraftSaveError, VARIABLES, MORE_VARIABLES, MESSAGE_LIMIT, MESSAGE_TEMPLATES, MEDIA_TYPES, CAMPAIGN_NAME_MIN_LENGTH, CAMPAIGN_NAME_MAX_LENGTH, type WizardStep } from './useCampaignEditor';
 import { TalkXContactSelector } from './TalkXContactSelector';
 import { TalkXAudienceFilters } from './TalkXAudienceFilters';
 import { TalkXWizardDelivery, TalkXWizardReview } from './TalkXWizardDelivery';
@@ -27,8 +26,7 @@ import { TalkXMessageEditor, type TalkXMessageEditorHandle } from './TalkXMessag
 import { TalkXLinksManager } from './links/TalkXLinksManager';
 import { buildTalkxLinkPlaceholder, useTalkXLinks } from '@/hooks/integrations/useTalkXLinks';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
-import { useTalkxAi } from '@/hooks/talkx/useTalkxAi';
-import { IconTile, ModuleBreadcrumb, WhatsAppBubble, OBJECTIVES, VARIABLE_KEYS, fmtInt, fmtPct, fmtAgo, personalizePreview, RailCard, MetaRow, fmtDateTime, TalkXWhatsAppDisconnectedState } from './talkxShared';
+import { IconTile, WhatsAppBubble, OBJECTIVES, VARIABLE_KEYS, fmtInt, fmtPct, fmtAgo, personalizePreview, RailCard, MetaRow, fmtDateTime, TalkXWhatsAppDisconnectedState } from './talkxShared';
 import { InitialsAvatar } from '@/components/dashboard/overview/DashboardCard';
 import { useContactCustomFields } from '@/hooks/crm/useContactCustomFields';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
@@ -50,18 +48,13 @@ interface Props {
   initial?: { segmentIds?: string[]; templateId?: string; step?: WizardStep };
   /** URL state is owned by TalkXView; this component only requests transitions. */
   routeStep?: WizardStep;
-  /**
-   * X134 — quando o passo atual foi aberto pelo "Editar" da revisão, a rota
-   * carrega `return=N`; é para esse passo que o botão principal volta.
-   */
-  routeReturnTo?: WizardStep;
-  onRouteStepChange?: (step: WizardStep, replace?: boolean, returnTo?: WizardStep) => void;
+  onRouteStepChange?: (step: WizardStep, replace?: boolean) => void;
   onDraftIdentity?: (campaignId: string) => void;
 }
 
 export type WizardState = ReturnType<typeof useCampaignEditor>;
 
-export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, routeStep, routeReturnTo, onRouteStepChange, onDraftIdentity }: Props) {
+export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, routeStep, onRouteStepChange, onDraftIdentity }: Props) {
   const ed = useCampaignEditor(campaign, onClose, initial);
   const { hasUnsavedChanges } = ed;
 
@@ -90,10 +83,10 @@ export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, ro
     return 4;
   })() as WizardStep;
 
-  const requestStep = (requestedStep: WizardStep, replace = false, returnTo?: WizardStep) => {
+  const requestStep = (requestedStep: WizardStep, replace = false) => {
     const safeStep = Math.min(requestedStep, maximumAllowedStep) as WizardStep;
     ed.setStep(safeStep);
-    onRouteStepChange?.(safeStep, replace || safeStep !== requestedStep, returnTo);
+    onRouteStepChange?.(safeStep, replace || safeStep !== requestedStep);
   };
 
   // TL-138 — o stepper passa a ser navegável por teclado: as setas andam entre os
@@ -112,13 +105,6 @@ export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, ro
     stepButtonRefs.current[targetIndex]?.focus();
     requestStep(STEPS[targetIndex].n);
   };
-
-  // X134 — "Editar" da revisão: abre o passo pedido deixando na rota o destino
-  // de volta (`step=N&return=4`), em vez de trocar só o estado local.
-  const openStepFromReview = (target: 1 | 2 | 3, returnTo: 4) => requestStep(target, false, returnTo);
-
-  /** O passo atual foi aberto pela revisão e o botão principal volta para lá. */
-  const returnTo = step < 4 ? routeReturnTo : undefined;
 
   // O estado da URL pode mudar por histórico do navegador ou por um link
   // copiado. Nunca aceita salto acima do último pré-requisito válido.
@@ -175,14 +161,16 @@ export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, ro
 
   return (
     <div className="w-full min-w-0 space-y-4">
-      {/* X053: a trilha saiu daqui para o componente do kit (nav com aria-label). */}
-      <ModuleBreadcrumb
-        items={(() => {
-          const nomeCampanha = campaign ? `Editar ${campaign.name}` : 'Nova campanha';
-          const stepLabel = STEPS.find((s) => s.n === step)?.label;
-          return stepLabel ? ['Talk X', 'Campanhas', nomeCampanha, stepLabel] : ['Talk X', 'Campanhas', nomeCampanha];
-        })()}
-      />
+      {/* E61: Breadcrumb */}
+      <nav className="flex items-center gap-1.5 text-2xs text-muted-foreground px-0.5">
+        <span>Talk X</span>
+        <span className="text-border">›</span>
+        <span>Campanhas</span>
+        <span className="text-border">›</span>
+        <span>{campaign ? `Editar ${campaign.name}` : 'Nova campanha'}</span>
+        <span className="text-border">›</span>
+        <span className="text-foreground font-medium">{STEPS.find(s => s.n === step)?.label}</span>
+      </nav>
 
             {/* Header + stepper */}
       <div className="rounded-2xl bg-card border border-border/70 p-4 flex flex-col xl:flex-row xl:items-center gap-4">
@@ -228,7 +216,7 @@ export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, ro
           {step === 1 && <StepAudience ed={ed} />}
           {step === 2 && <StepMessage ed={ed} />}
           {step === 3 && <TalkXWizardDelivery ed={ed} />}
-          {step === 4 && <TalkXWizardReview ed={ed} campaign={campaign} onLaunched={(id, status) => onLaunched?.(id, status)} onEditStep={openStepFromReview} />}
+          {step === 4 && <TalkXWizardReview ed={ed} campaign={campaign} onLaunched={(id, status) => onLaunched?.(id, status)} onEditStep={requestStep} />}
 
           {/* TL-138: rodapé fixo — Voltar / Salvar rascunho / Continuar sempre à vista */}
           <div className="sticky bottom-0 z-20 flex items-center justify-between gap-3 flex-wrap rounded-xl border border-border/70 bg-background/95 px-3 py-2.5 backdrop-blur">
@@ -252,15 +240,9 @@ export function TalkXCampaignWizard({ campaign, onClose, onLaunched, initial, ro
               )}
             </div>
             {step < 4 && (
-              returnTo ? (
-                <PrimaryButton size="lg" icon={ArrowLeft} onClick={() => requestStep(returnTo)} disabled={ed.saving}>
-                  Voltar à revisão
-                </PrimaryButton>
-              ) : (
-                <PrimaryButton size="lg" onClick={next} disabled={!ed.canProceed[step] || ed.saving}>
-                  Continuar <ArrowRight className="w-4 h-4" />
-                </PrimaryButton>
-              )
+              <PrimaryButton size="lg" onClick={next} disabled={!ed.canProceed[step] || ed.saving}>
+                Continuar <ArrowRight className="w-4 h-4" />
+              </PrimaryButton>
             )}
           </div>
         </div>
@@ -316,7 +298,7 @@ function SectionCard({ icon, title, subtitle, right, children }: { icon: React.E
 function SourceCard({ icon, title, desc, active, onClick, disabled, badge }: { icon: React.ElementType; title: string; desc: string; active: boolean; onClick: () => void; disabled?: boolean; badge?: string }) {
   const Icon = icon;
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-pressed={active} className={cn('relative text-left rounded-xl border p-3.5 transition-all flex items-start gap-3', active ? 'border-primary bg-primary/10 shadow-[0_0_0_1px_hsl(var(--primary)/.5)]' : 'border-border/70 bg-input/30 hover:border-primary/40', disabled && 'opacity-50 cursor-not-allowed')}>
+    <button type="button" onClick={onClick} disabled={disabled} className={cn('relative text-left rounded-xl border p-3.5 transition-all flex items-start gap-3', active ? 'border-primary bg-primary/10 shadow-[0_0_0_1px_hsl(var(--primary)/.5)]' : 'border-border/70 bg-input/30 hover:border-primary/40', disabled && 'opacity-50 cursor-not-allowed')}>
       <IconTile icon={Icon as never} size={40} color="blue" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-foreground">{title}</p>
@@ -350,8 +332,8 @@ function StepAudience({ ed }: { ed: WizardState }) {
       <SectionCard icon={FileText} title="Informações da campanha">
         <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-3">
           <div>
-            <Label htmlFor="talkx-campaign-name" className="text-xs text-foreground-secondary">Nome da campanha</Label>
-            <Input id="talkx-campaign-name" value={ed.name} onChange={(e) => ed.setName(e.target.value)} placeholder="Ex: Lançamento Linha Office" aria-invalid={nameTooShort || nameTooLong} className="mt-1.5 h-10 bg-input/40 border-border/70" />
+            <Label className="text-xs text-foreground-secondary">Nome da campanha</Label>
+            <Input value={ed.name} onChange={(e) => ed.setName(e.target.value)} placeholder="Ex: Lançamento Linha Office" aria-invalid={nameTooShort || nameTooLong} className="mt-1.5 h-10 bg-input/40 border-border/70" />
             {nameTooShort && (
               <p role="alert" className="mt-1.5 text-2xs text-dash-red">O nome precisa de pelo menos {CAMPAIGN_NAME_MIN_LENGTH} caracteres</p>
             )}
@@ -397,19 +379,10 @@ function StepAudience({ ed }: { ed: WizardState }) {
                 {(ed.connections ?? []).map((c) => <SelectItem key={c.id} value={c.id}>{c.name} ({c.phone_number || 'sem número'})</SelectItem>)}
               </SelectContent>
             </Select>
-            {ed.connectionQueryError && (
-              <div className="mt-1.5 flex items-center gap-2">
-                <p role="alert" className="text-2xs text-dash-red">Não foi possível validar as conexões ativas: {ed.connectionQueryError.message}</p>
-                <button type="button" className="shrink-0 text-2xs underline" onClick={() => void ed.refetchConnections()}>Tentar novamente</button>
-              </div>
-            )}
-            {!ed.connectionQueryError && ed.connectionQueryLoading && (
-              <p role="status" className="mt-1.5 text-2xs text-muted-foreground">Validando conexões ativas…</p>
-            )}
           </div>
         </div>
         <div className="mt-3 grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-3">
-          <div><Label htmlFor="talkx-campaign-description" className="text-xs text-foreground-secondary">Descrição (opcional)</Label><Input id="talkx-campaign-description" value={ed.description} onChange={(e) => ed.setDescription(e.target.value)} placeholder="Produtos em destaque para escritórios" className="mt-1.5 h-10 bg-input/40 border-border/70" /></div>
+          <div><Label className="text-xs text-foreground-secondary">Descrição (opcional)</Label><Input value={ed.description} onChange={(e) => ed.setDescription(e.target.value)} placeholder="Produtos em destaque para escritórios" className="mt-1.5 h-10 bg-input/40 border-border/70" /></div>
           <div>
             <Label className="text-xs text-foreground-secondary">Responsável</Label>
             <Select value={ed.owner ?? ''} onValueChange={ed.setOwner}>
@@ -429,7 +402,7 @@ function StepAudience({ ed }: { ed: WizardState }) {
             </Select>
           </div>
         </div>
-        {(ed.connections ?? []).length === 0 && !ed.connectionQueryLoading && !ed.connectionQueryError && (
+        {(ed.connections ?? []).length === 0 && (
           <div className="mt-3">
             <TalkXWhatsAppDisconnectedState onConnect={() => navigateToView('connections')} />
           </div>
@@ -437,15 +410,6 @@ function StepAudience({ ed }: { ed: WizardState }) {
       </SectionCard>
 
       <SectionCard icon={Users} title="Origem do público" subtitle="Escolha de onde virão os contatos para esta campanha.">
-        {ed.audienceQueryError && (
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <p role="alert" className="text-xs text-dash-red">Não foi possível validar a audiência: {ed.audienceQueryError.message}</p>
-            <button type="button" className="text-xs underline" onClick={() => void ed.refetchAudience()}>Tentar novamente</button>
-          </div>
-        )}
-        {!ed.audienceQueryError && ed.audienceQueryLoading && (
-          <p role="status" className="mb-3 text-xs text-muted-foreground">Validando filtros e tamanho do público…</p>
-        )}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <SourceCard icon={Users} title="Contatos ZAPP" desc="Use seus contatos da plataforma com filtros avançados." active={ed.audienceSource === 'contacts'} onClick={() => ed.setAudienceSource('contacts')} />
           <SourceCard icon={Bookmark} title="Segmento salvo" desc="Utilize um segmento de audiência já salvo." active={ed.audienceSource === 'segment'} onClick={() => ed.setAudienceSource('segment')} disabled={activeSegments.length === 0} badge={activeSegments.length === 0 ? 'Nenhum segmento salvo' : `${activeSegments.length} segmentos`} />
@@ -470,11 +434,8 @@ function StepAudience({ ed }: { ed: WizardState }) {
                 );
               })}
             </div>
-            {filteredSegments.length === 0 && !ed.audienceQueryLoading && !ed.audienceQueryError && (
+            {filteredSegments.length === 0 && (
               <p className="mt-3 text-xs text-muted-foreground">Nenhum segmento encontrado.</p>
-            )}
-            {filteredSegments.length === 0 && !ed.audienceQueryError && ed.audienceQueryLoading && (
-              <p role="status" className="mt-3 text-xs text-muted-foreground">Carregando segmentos e estimativa…</p>
             )}
             {ed.selectedSegments.length > 0 && (
               <div className="mt-3">
@@ -498,7 +459,7 @@ function StepAudience({ ed }: { ed: WizardState }) {
 
       {ed.audienceSource === 'contacts' && (
         <SectionCard icon={Filter} title="Filtros de audiência" subtitle="Refine seu público com regras (mesmas dos segmentos) e selecione os contatos."
-          right={<span className="text-3xs text-muted-foreground">{ed.audienceQueryError ? 'Contagem indisponível' : typeof ed.audienceCount === 'number' ? `${fmtInt(ed.audienceCount)} contatos atendem aos filtros` : 'Contando público…'}</span>}>
+          right={<span className="text-3xs text-muted-foreground">{typeof ed.audienceCount === 'number' ? `${fmtInt(ed.audienceCount)} contatos atendem aos filtros` : 'Contando público…'}</span>}>
           <TalkXAudienceFilters
             rules={ed.audienceRules}
             onChange={ed.setAudienceRules}
@@ -521,8 +482,6 @@ function StepAudience({ ed }: { ed: WizardState }) {
             toggleContact={ed.toggleContact}
             selectAll={ed.selectAll}
             clearFilters={ed.clearFilters}
-            isLoading={ed.audienceQueryLoading}
-            hasError={Boolean(ed.audienceQueryError)}
           />
           </div>
         </SectionCard>
@@ -552,49 +511,6 @@ function StepMessage({ ed }: { ed: WizardState }) {
     () => [...VARIABLE_KEYS, ...links.map((link) => buildTalkxLinkPlaceholder(link.label))],
     [links],
   );
-  // X076/IA-161 — variação por IA: reescreve a mensagem preservando as variáveis.
-  // A edge `talkx-ai` recusa ANTES da chamada paga quando a IA está desligada ou o
-  // teto estourou; a recusa vira aviso na tela, nunca uma mensagem vazia.
-  const iaVariacao = useTalkxAi();
-  const [avisoIa, setAvisoIa] = React.useState<string | null>(null);
-  const gerarVariacao = () => {
-    setAvisoIa(null);
-    const texto = ed.messageTemplate.trim();
-    if (texto === '') {
-      setAvisoIa('Escreva a mensagem antes de pedir uma variação para a IA.');
-      return;
-    }
-    const variaveisNaMensagem = texto.match(/\{\{[^{}]+\}\}/g) ?? [];
-    iaVariacao.mutate(
-      {
-        kind: 'message_variation',
-        input: { texto },
-        entity_type: 'talkx_campaign',
-        ...(ed.draftCampaignId ? { entity_id: ed.draftCampaignId } : {}),
-      },
-      {
-        onSuccess: (resposta) => {
-          const saida = resposta.output;
-          if (typeof saida !== 'string') {
-            setAvisoIa('A IA devolveu uma resposta inesperada. A mensagem não foi alterada.');
-            return;
-          }
-          const faltando = variaveisNaMensagem.filter((v) => !saida.includes(v));
-          if (faltando.length > 0) {
-            setAvisoIa(`A IA removeu ${faltando.join(', ')}. A mensagem não foi alterada.`);
-            return;
-          }
-          ed.setMessageTemplate(saida);
-          toast.success(resposta.cached ? 'Variação reaproveitada do cache de 24 h.' : 'Variação gerada pela IA.');
-        },
-        onError: (erro: unknown) => {
-          const mensagem = erro instanceof Error ? erro.message : 'A IA recusou o pedido.';
-          setAvisoIa(mensagem);
-          toast.error(mensagem);
-        },
-      },
-    );
-  };
   return (
     <>
       <SectionCard icon={MessageSquare} title="Mensagem" subtitle="Escreva sua mensagem e personalize com variáveis."
@@ -638,20 +554,8 @@ function StepMessage({ ed }: { ed: WizardState }) {
             limit={MESSAGE_LIMIT}
             knownVariables={knownVariables}
             footer={(
-              <div className="flex items-center justify-between gap-2 px-3 py-2 border-t border-border/50 text-2xs text-muted-foreground">
+              <div className="flex items-center px-3 py-2 border-t border-border/50 text-2xs text-muted-foreground">
                 <span className="flex items-center gap-2"><Wand2 className="w-3.5 h-3.5" /> Variáveis são substituídas por contato no envio</span>
-                {canEditLinks && (
-                  <button
-                    type="button"
-                    onClick={gerarVariacao}
-                    disabled={iaVariacao.isPending || ed.messageTemplate.trim() === ''}
-                    title="Reescreve a mensagem preservando as variáveis"
-                    className="h-7 px-2.5 rounded-md text-2xs font-medium border border-primary/30 bg-primary/10 text-[hsl(var(--primary-text))] hover:bg-primary/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 shrink-0"
-                  >
-                    {iaVariacao.isPending ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                    {iaVariacao.isPending ? 'Gerando…' : 'Variação por IA'}
-                  </button>
-                )}
               </div>
             )}
           />
@@ -698,14 +602,6 @@ function StepMessage({ ed }: { ed: WizardState }) {
           </div>
         )}
       </SectionCard>
-
-      {avisoIa && (
-        <div role="status" className="rounded-xl border border-dash-amber/30 bg-dash-amber/10 px-3 py-2 flex items-start gap-2">
-          <Sparkles className="w-4 h-4 text-dash-amber shrink-0 mt-0.5" />
-          <p className="text-xs text-foreground-secondary flex-1">{avisoIa}</p>
-          <button type="button" onClick={() => setAvisoIa(null)} aria-label="Fechar aviso da IA" className="text-muted-foreground hover:text-foreground"><X className="w-3.5 h-3.5" /></button>
-        </div>
-      )}
 
       {/* X118 — links rastreáveis: cria o link medido e insere {{link:rotulo}} no cursor */}
       <TalkXLinksManager
@@ -804,52 +700,13 @@ function WizardRail({ ed }: { ed: WizardState }) {
     return values;
   }, [sampleCustomFields]);
   const start = ed.isScheduled && ed.scheduledAt ? fmtDateTime(new Date(ed.scheduledAt).toISOString()) : 'Imediato';
-
-  // X131 — o público do resumo vem do SERVIDOR (a mesma RPC que decide o disparo), nunca de
-  // contagem local. Sem recorte consultável (origem sem filtro, segmento não escolhido, regras
-  // incompletas) o resumo é "indisponível" e mostra "—", nunca um "0" que pareça contagem real.
-  const completeRules = useMemo(() => completedRules(ed.audienceRules ?? { groups: [] }), [ed.audienceRules]);
-  const hasRules = completeRules.groups.some((group) => group.rules.length > 0);
-  const summarySegmentIds = ed.audienceSource === 'segment' ? ed.segmentIds : [];
-  const hasSegments = summarySegmentIds.length > 0;
-  const summaryEnabled = (ed.audienceSource === 'contacts' && hasRules) || hasSegments;
-  const summary = useTalkXCampaignSummary({
-    rules: ed.audienceSource === 'contacts' ? completeRules : null,
-    segmentIds: hasSegments ? summarySegmentIds : null,
-    enabled: summaryEnabled,
-  });
-  const manualCount = ed.audienceSource === 'contacts' ? ed.selectedContacts.length : 0;
-  // Seleção manual + regras: o disparo manda `contact_ids` e o servidor conta só as regras, então o
-  // número dele não é o público desta campanha. Sem regras, o público é a própria seleção.
-  const manualNarrows = manualCount > 0 && hasRules;
-  const NO_VALUE = '—';
-  let totalValue = NO_VALUE;
-  let eligibleValue = NO_VALUE;
-  let blockedValue = NO_VALUE;
-  let eligibleSub: string | undefined;
-  let blockedSub: string | undefined;
-  if (manualNarrows) {
-    // fica tudo "—": nenhum número do servidor vale aqui
-  } else if (summaryEnabled) {
-    if (summary.isLoading) {
-      totalValue = '…'; eligibleValue = '…'; blockedValue = '…';
-    } else if (!summary.isError) {
-      totalValue = fmtInt(summary.total);
-      eligibleValue = fmtInt(summary.eligible);
-      blockedValue = fmtInt(summary.suppressed);
-      eligibleSub = summary.total > 0 ? fmtPct(summary.eligible, summary.total) : undefined;
-      blockedSub = summary.total > 0 ? fmtPct(summary.suppressed, summary.total) : undefined;
-    }
-  } else if (manualCount > 0) {
-    totalValue = fmtInt(manualCount);
-  }
   return (
     <div className="space-y-4 min-w-0">
       <RailCard icon={Zap} title="Resumo da campanha" subtitle="Confira os detalhes da sua campanha antes de continuar.">
         <div className="grid grid-cols-2 gap-2.5">
-          <StatTile icon={Users} color="blue" label="Público total (estimado)" value={totalValue} />
-          <StatTile icon={Check} color="green" label="Elegíveis para envio" value={eligibleValue} sub={eligibleSub} subTone="text-dash-green" />
-          <StatTile icon={Ban} color="red" label="Bloqueados por supressão" value={blockedValue} sub={blockedSub} subTone="text-dash-red" />
+          <StatTile icon={Users} color="blue" label="Público total (estimado)" value={fmtInt(ed.audienceTotal)} />
+          <StatTile icon={Check} color="green" label="Elegíveis para envio" value={fmtInt(ed.eligibleCount)} sub={ed.audienceTotal > 0 ? fmtPct(ed.eligibleCount, ed.audienceTotal) : undefined} subTone="text-dash-green" />
+          <StatTile icon={Ban} color="red" label="Bloqueados por supressão" value={fmtInt(ed.suppressedCount)} sub={ed.audienceTotal > 0 ? fmtPct(ed.suppressedCount, ed.audienceTotal) : undefined} subTone="text-dash-red" />
           <StatTile icon={CalendarDays} color="violet" label="Início" value={start === 'Imediato' ? 'Imediato' : start.split(',')[0]} sub={start === 'Imediato' ? 'ao lançar' : start.split(',')[1]?.trim()} />
           <StatTile icon={Clock} color="amber" label="Duração estimada" value={ed.estimatedTime ?? '—'} sub={`~${ed.messagesPerMinute} msg/min`} />
           <StatTile icon={MessageSquare} color="green" label="Canal" value="WhatsApp" sub={ed.hasMedia ? `Texto + ${ed.mediaType}` : 'Mensagem única'} />

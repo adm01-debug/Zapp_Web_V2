@@ -1,11 +1,9 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { useConnectionsRealtime, type ConnectionsChange } from '@/hooks/inbox/useConnectionsRealtime';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { WifiOff, RefreshCw, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-import { useConnectionAlertPreferences } from '@/hooks/system/useConnectionAlertPreferences';
 
 interface DisconnectedInstance {
   id: string;
@@ -19,18 +17,12 @@ export function EvolutionDisconnectBanner() {
   const [dismissed, setDismissed] = useState(false);
   const [reconnecting, setReconnecting] = useState<string | null>(null);
   const reduceMotion = useReducedMotion() ?? false;
-  // PD-38: o aviso de conexao caida respeita a preferencia do usuario. O TIPO
-  // `alert_on_disconnected` e o interruptor mestre (os canais push/e-mail so escolhem
-  // por onde o aviso sai). Enquanto a leitura esta em voo o padrao e LIGADO, igual a
-  // coluna no banco — assim um aviso real nao e escondido por uma resposta pendente.
-  const { preferences } = useConnectionAlertPreferences();
 
   const fetchStatus = async () => {
-    const { data, error } = await supabase
+    const { data } = await supabase
       .from('whatsapp_connections')
       .select('id, instance_id, phone_number, status')
       .eq('status', 'disconnected');
-    if (error) return;
     if (data && data.length > 0) {
       setDisconnected(data as DisconnectedInstance[]);
       setDismissed(false); // Re-show if new disconnections
@@ -40,40 +32,20 @@ export function EvolutionDisconnectBanner() {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount padrão do banner, sem estado derivado de props para sincronizar.
     void fetchStatus();
-  }, []);
 
-  // Real-time das mudanças de status. Antes o canal tinha nome FIXO
-  // ('disconnect-banner') e, como o gerente de conexões abria o mesmo tipo de
-  // canal, as duas telas brigavam pela assinatura; agora o tópico é único por
-  // montagem e o cleanup fecha o canal.
-  //
-  // Filtro por conexão ANTES do refetch: a faixa só exibe `status =
-  // 'disconnected'`, então INSERT/UPDATE de outra situação (ex.: 'connected',
-  // 'connecting', QR renovado) não disparam `fetchStatus` — sem tempestade de
-  // refetch a cada evento da tabela. UPDATE que ENTRA ou SAI de 'disconnected'
-  // refaz a leitura; DELETE só refaz quando era uma das conexões exibidas.
-  const desconectadasRef = useRef<DisconnectedInstance[]>([]);
-  useEffect(() => { desconectadasRef.current = disconnected; }, [disconnected]);
-  useConnectionsRealtime({
-    // Sem o aviso "conectado": a faixa só precisa do refetch filtrado; o dono
-    // do aviso é o gerente de conexões (duas montagens anunciavam em dobro).
-    announce: false,
-    onChange: (payload: ConnectionsChange) => {
-      if (payload.eventType === 'INSERT') {
-        if ((payload.new as { status?: string } | null)?.status !== 'disconnected') return;
-      } else if (payload.eventType === 'UPDATE') {
-        const antes = (payload.old as { status?: string } | null)?.status;
-        const agora = (payload.new as { status?: string } | null)?.status;
-        if (agora !== 'disconnected' && antes !== 'disconnected') return;
-      } else {
-        const idRemovido = (payload.old as { id?: string } | null)?.id;
-        if (idRemovido && !desconectadasRef.current.some((d) => d.id === idRemovido)) return;
-      }
-      void fetchStatus();
-    },
-  });
+    // Real-time updates on connection status changes
+    const channel = supabase
+      .channel('disconnect-banner')
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'whatsapp_connections' },
+        () => { void fetchStatus(); }
+      )
+      .subscribe();
+
+    return () => { supabase.removeChannel(channel); };
+  }, []);
 
   const handleReconnect = async (conn: DisconnectedInstance) => {
     setReconnecting(conn.instance_id);
@@ -105,8 +77,7 @@ export function EvolutionDisconnectBanner() {
     }
   };
 
-  // PD-38: tipo desligado, a faixa nao aparece — independentemente do canal.
-  if (disconnected.length === 0 || dismissed || !preferences.alert_on_disconnected) return null;
+  if (disconnected.length === 0 || dismissed) return null;
 
   return (
     <AnimatePresence>

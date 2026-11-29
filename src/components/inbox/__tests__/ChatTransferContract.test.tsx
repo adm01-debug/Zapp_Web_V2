@@ -40,7 +40,7 @@ const mocks = vi.hoisted(() => ({
   rpcError: null as { message: string } | null,
 }));
 
-vi.mock('@/integrations/supabase/client', () =>({
+vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: mocks.rpc,
     from: mocks.from,
@@ -51,7 +51,6 @@ vi.mock('@/integrations/supabase/client', () =>({
 vi.mock('@/lib/logger', () => ({
   log: { debug: vi.fn(), warn: vi.fn(), error: vi.fn() },
   getLogger: () => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: mocks.toast }));
@@ -85,7 +84,6 @@ vi.mock('@/hooks/communication/useTextToSpeech', () => ({
     speed: 1,
     setSpeed: vi.fn(),
   }),
-  LOCAL_VOICE_ID: 'local',
 }));
 
 vi.mock('@/hooks/system/useUserSettings', () => ({
@@ -93,15 +91,13 @@ vi.mock('@/hooks/system/useUserSettings', () => ({
 }));
 
 vi.mock('@/hooks/chat/useScheduledMessages', () => ({
-  useScheduledMessages: () => {
-    return {
-      messages: [],
-      isLoading: false,
-      scheduleMessage: vi.fn(),
-      cancelMessage: vi.fn(),
-      isScheduling: false,
-    };
-  },
+  useScheduledMessages: () => ({
+    messages: [],
+    isLoading: false,
+    scheduleMessage: vi.fn(),
+    cancelMessage: vi.fn(),
+    isScheduling: false,
+  }),
 }));
 
 vi.mock('@/hooks/chat/useMessageSignature', () => ({
@@ -185,7 +181,6 @@ vi.mock('../chat/ChatInputArea', () => ({ ChatInputArea: () => null }));
 vi.mock('../chat/ChatDragOverlay', () => ({ ChatDragOverlay: () => null }));
 vi.mock('../chat/ChatQuickRepliesPopover', () => ({ ChatQuickRepliesPopover: () => null }));
 vi.mock('../chat/ChatSearchBar', () => ({ ChatSearchBar: () => null }));
-vi.mock('../chat/UnconfirmedMessagesPanel', () => ({ UnconfirmedMessagesPanel: () => null }));
 vi.mock('../WhisperMode', () => ({ WhisperMode: () => null }));
 vi.mock('../NextBestActionEngine', () => ({ NextBestActionEngine: () => null }));
 vi.mock('../AIConversationAssistant', () => ({ AIConversationAssistant: () => null }));
@@ -206,6 +201,7 @@ const conversation: Conversation = {
   unreadCount: 0,
   status: 'open',
   priority: 'medium',
+  tags: [],
   createdAt: new Date(),
   updatedAt: new Date(),
 };
@@ -263,10 +259,8 @@ describe('ChatPanel → TransferDialog — contrato de transferência (#88)', ()
     expect(call.args).toEqual({
       p_contact_id: CONTACT_ID,
       p_to_agent_id: 'colega-profile',
-      p_to_queue_id: undefined,
+      p_to_queue_id: null,
       p_note: 'Cliente pediu urgência',
-      // P0-3: compare-and-set do dono que a tela mostra (40001 se mudou de mão).
-      p_expected_agent_id: 'me-profile',
     });
     // Nenhuma escrita solta: update+evento vivem dentro da transação da função.
     expect(mocks.from).not.toHaveBeenCalled();
@@ -291,11 +285,9 @@ describe('ChatPanel → TransferDialog — contrato de transferência (#88)', ()
     expect(call.name).toBe('transfer_conversation');
     expect(call.args).toEqual({
       p_contact_id: CONTACT_ID,
-      p_to_agent_id: undefined,
+      p_to_agent_id: null,
       p_to_queue_id: 'queue-2',
       p_note: 'Fila com contexto',
-      // P0-3: compare-and-set do dono que a tela mostra (40001 se mudou de mão).
-      p_expected_agent_id: 'me-profile',
     });
     expect(mocks.from).not.toHaveBeenCalled();
 

@@ -1,16 +1,17 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { useTheme, type Theme } from '@/hooks/ui/useTheme';
-import { changeAppLanguage } from '@/i18n';
 import { toast } from '@/hooks/ui/use-toast';
 import { log } from '@/lib/logger';
 
+// Default ElevenLabs voice: Custom system voice
 const DEFAULT_TTS_VOICE_ID = 'TY3h8ANhQUsJaa0Bga5F';
 const DEFAULT_TTS_SPEED = 1.0;
 
-const normalizeTheme = (value: unknown): Theme =>
-  value === 'light' || value === 'dark' || value === 'system' ? value : 'system';
+// Uma leitura que falha não pode virar uma pilha de avisos idênticos: o hook é
+// montado em vários pontos (ChatPanel, SettingsView, Team Chat) e cada instância
+// tentaria avisar por conta própria.
+const INTERVALO_MINIMO_DE_AVISO_MS = 5000;
 
 export interface UserSettings {
   id?: string;
@@ -81,33 +82,34 @@ const DEFAULT_SETTINGS: UserSettings = {
 
 export function useUserSettings() {
   const { user } = useAuth();
-  const { setTheme } = useTheme();
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  // Leitura falhou: os valores na tela são os defaults, não o que está gravado.
   const [isError, setIsError] = useState(false);
+  const ultimoAvisoDeErroRef = useRef(0);
 
-  const escolhaLocalRef = useRef(false);
+  // Aviso de leitura falha, com o mesmo respiro do hook canônico de notificações:
+  // uma rajada de falhas é UM problema, não um toast por consulta.
+  const avisarFalhaDeLeitura = useCallback(() => {
+    if (Date.now() - ultimoAvisoDeErroRef.current < INTERVALO_MINIMO_DE_AVISO_MS) return;
+    ultimoAvisoDeErroRef.current = Date.now();
+    toast({
+      title: 'Não foi possível carregar as configurações',
+      description: 'Os valores exibidos são os padrões. Recarregue a página para tentar de novo.',
+      variant: 'destructive',
+    });
+  }, []);
 
-  const aplicarPreferencias = useCallback((theme: unknown, language: unknown) => {
-    if (escolhaLocalRef.current) return;
-
-    setTheme(normalizeTheme(theme));
-    changeAppLanguage(typeof language === 'string' ? language : DEFAULT_SETTINGS.language);
-  }, [setTheme]);
-
+  // Fetch settings from DB
   useEffect(() => {
     if (!user?.id) {
       setIsLoading(false);
       return;
     }
 
-    let ativo = true;
-    escolhaLocalRef.current = false;
-
     const fetchSettings = async () => {
       setIsLoading(true);
-      setIsError(false);
       try {
         const { data, error } = await supabase
           .from('user_settings')
@@ -115,19 +117,20 @@ export function useUserSettings() {
           .eq('user_id', user.id)
           .maybeSingle();
 
-        if (!ativo) return;
-
         if (error && error.code !== 'PGRST116') {
+          // PGRST116 = no rows returned
           log.error('Error fetching settings:', error);
-          if (ativo) {
-            setIsError(true);
-            toast({ title: 'Erro', description: 'Não foi possível carregar as configurações.', variant: 'destructive' });
-          }
+          setIsError(true);
+          // Sem aviso, a tela mostra os defaults com cara de dado real e o
+          // usuário pode salvar por cima do que tem gravado.
+          avisarFalhaDeLeitura();
           return;
         }
 
+        setIsError(false);
+
         if (data) {
-          const doBanco: UserSettings = {
+          setSettings({
             id: data.id,
             user_id: data.user_id,
             business_hours_enabled: data.business_hours_enabled ?? DEFAULT_SETTINGS.business_hours_enabled,
@@ -151,49 +154,28 @@ export function useUserSettings() {
             compact_mode: data.compact_mode ?? DEFAULT_SETTINGS.compact_mode,
             tts_voice_id: data.tts_voice_id ?? DEFAULT_SETTINGS.tts_voice_id,
             tts_speed: data.tts_speed ?? DEFAULT_SETTINGS.tts_speed,
-          };
-
-          setSettings((prev) =>
-            escolhaLocalRef.current
-              ? { ...doBanco, theme: prev.theme, language: prev.language }
-              : doBanco,
-          );
-
-          aplicarPreferencias(data.theme, data.language);
+          });
         }
       } catch (err) {
         log.error('Error in fetchSettings:', err);
-        if (ativo) setIsError(true);
+        setIsError(true);
+        avisarFalhaDeLeitura();
       } finally {
-        if (ativo) setIsLoading(false);
+        setIsLoading(false);
       }
     };
 
     void fetchSettings();
+  }, [user?.id, avisarFalhaDeLeitura]);
 
-    return () => {
-      ativo = false;
-    };
-  }, [user?.id, aplicarPreferencias]);
-
+  // Update settings locally
   const updateSettings = useCallback((updates: Partial<UserSettings>) => {
-    if ('theme' in updates) {
-      escolhaLocalRef.current = true;
-      setTheme(normalizeTheme(updates.theme));
-    }
-
-    if ('language' in updates) {
-      escolhaLocalRef.current = true;
-      changeAppLanguage(updates.language ?? DEFAULT_SETTINGS.language);
-    }
-
     setSettings((prev) => ({ ...prev, ...updates }));
-  }, [setTheme]);
+  }, []);
 
-  const userId = user?.id;
-
+  // Save settings to DB
   const saveSettings = useCallback(async () => {
-    if (!userId) {
+    if (!user?.id) {
       toast({
         title: 'Erro',
         description: 'Você precisa estar logado para salvar configurações.',
@@ -204,8 +186,18 @@ export function useUserSettings() {
 
     setIsSaving(true);
     try {
+      // Payload do upsert de `user_settings`: só os campos que continuam sendo POSSE deste hook.
+      // Horário e Mensagens são POR CONEXÃO (`business_hours`/`away_messages`);
+      // Automação é GLOBAL (`global_settings` / `auto_close_config`).
       const settingsData = {
-        user_id: userId,
+        user_id: user.id,
+        browser_notifications_enabled: settings.browser_notifications_enabled,
+        // As preferências de som (sound_enabled, quiet_hours_enabled,
+        // quiet_hours_start, quiet_hours_end) pertencem ao hook canônico
+        // useNotificationSettings — NÃO gravá-las aqui de novo. Como há várias
+        // instâncias deste hook na sessão, um upsert com o valor lido no mount
+        // sobrescreve o que o hook de notificações acabou de salvar e o botão
+        // "Salvar Alterações" passa a desfazer a configuração de alertas.
         theme: settings.theme,
         language: settings.language,
         compact_mode: settings.compact_mode,
@@ -243,73 +235,14 @@ export function useUserSettings() {
     } finally {
       setIsSaving(false);
     }
-  }, [userId, settings]);
+  }, [user?.id, settings]);
 
-  const saveAppearanceSettings = useCallback(async () => {
-    if (!userId) {
-      toast({
-        title: 'Erro',
-        description: 'Você precisa estar logado para salvar configurações.',
-        variant: 'destructive',
-      });
-      return false;
-    }
-
-    if (isLoading || isError) {
-      toast({
-        title: 'Erro',
-        description: 'Aguarde as configurações carregarem antes de salvar.',
-        variant: 'destructive',
-      });
-      return false;
-    }
-
-    setIsSaving(true);
-    try {
-      const { error } = await supabase
-        .from('user_settings')
-        .upsert(
-          {
-            user_id: userId,
-            theme: settings.theme,
-            language: settings.language,
-            compact_mode: settings.compact_mode,
-          },
-          { onConflict: 'user_id' },
-        );
-
-      if (error) {
-        log.error('Error saving appearance settings:', error);
-        toast({
-          title: 'Erro ao salvar',
-          description: 'Não foi possível salvar as configurações.',
-          variant: 'destructive',
-        });
-        return false;
-      }
-
-      toast({
-        title: 'Configurações salvas',
-        description: 'Suas configurações foram salvas com sucesso.',
-      });
-      return true;
-    } catch (err) {
-      log.error('Error in saveAppearanceSettings:', err);
-      toast({
-        title: 'Erro ao salvar',
-        description: 'Ocorreu um erro inesperado.',
-        variant: 'destructive',
-      });
-      return false;
-    } finally {
-      setIsSaving(false);
-    }
-  }, [userId, isLoading, isError, settings.theme, settings.language, settings.compact_mode]);
-
+  // Reset to defaults
   const resetSettings = useCallback(() => {
     setSettings(DEFAULT_SETTINGS);
   }, []);
 
+  // Toggle work day
   const toggleWorkDay = useCallback((day: number) => {
     setSettings((prev) => {
       const workDays = prev.work_days.includes(day)
@@ -326,7 +259,6 @@ export function useUserSettings() {
     isError,
     updateSettings,
     saveSettings,
-    saveAppearanceSettings,
     resetSettings,
     toggleWorkDay,
   };

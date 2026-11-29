@@ -1,5 +1,3 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { axe } from 'vitest-axe';
@@ -20,9 +18,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
-vi.mock('@/lib/logger', () => ({ log: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
-  getLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),}));
+vi.mock('@/lib/logger', () => ({ log: { error: vi.fn(), info: vi.fn(), warn: vi.fn() } }));
 
 vi.mock('@/components/settings/LanguageSelector', () => ({
   LanguageSelector: () => <div data-testid="language-selector" />,
@@ -30,20 +26,6 @@ vi.mock('@/components/settings/LanguageSelector', () => ({
 
 import { GlobalSettingsSection } from '@/components/settings/GlobalSettingsSection';
 import { toast } from 'sonner';
-
-/**
- * A tela lê as configurações globais pelo hook, que agora vive no cache do React
- * Query: ela precisa do mesmo provider que o AppProviders monta na aplicação.
- */
-function renderizar() {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false, gcTime: 0 }, mutations: { retry: false } },
-  });
-  const wrapper = ({ children }: { children: ReactNode }) => (
-    <QueryClientProvider client={client}>{children}</QueryClientProvider>
-  );
-  return render(<GlobalSettingsSection />, { wrapper });
-}
 
 const settingsIniciais = [
   { id: 's1', key: 'user_creation', value: 'enabled', description: null },
@@ -61,7 +43,7 @@ beforeEach(() => {
 
 describe('GlobalSettingsSection — configurações sem consumidor operacional', () => {
   it('se apresenta como configuração sem execução automática e sem descrições promissoras', async () => {
-    renderizar();
+    render(<GlobalSettingsSection />);
 
     expect(await screen.findByText(/sem execução automática/i)).toBeInTheDocument();
     expect(screen.queryByText('Permite novos cadastros no sistema')).not.toBeInTheDocument();
@@ -73,7 +55,7 @@ describe('GlobalSettingsSection — configurações sem consumidor operacional',
   it('não anuncia sucesso quando a escrita não atualiza nenhuma linha', async () => {
     mockSelectAposUpdate.mockResolvedValue({ data: [], error: null });
 
-    renderizar();
+    render(<GlobalSettingsSection />);
     const interruptor = await screen.findByRole('switch', { name: 'Criação de Usuários' });
     fireEvent.click(interruptor);
 
@@ -84,7 +66,7 @@ describe('GlobalSettingsSection — configurações sem consumidor operacional',
   });
 
   it('anuncia sucesso somente quando a escrita é aceita', async () => {
-    renderizar();
+    render(<GlobalSettingsSection />);
     const interruptor = await screen.findByRole('switch', { name: 'Criação de Usuários' });
     fireEvent.click(interruptor);
 
@@ -95,7 +77,7 @@ describe('GlobalSettingsSection — configurações sem consumidor operacional',
   });
 
   it('o axe não acusa violações de label na tela', async () => {
-    renderizar();
+    render(<GlobalSettingsSection />);
     await screen.findByRole('switch', { name: 'Criação de Usuários' });
     const results = await axe(document.body, { rules: { region: { enabled: false } } });
     expect(results.violations.filter((v) => v.id === 'label')).toEqual([]);

@@ -5,7 +5,6 @@ import { SUPABASE_URL } from '@/config/supabase';
 import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { toast } from 'sonner';
-import { fetchConversionRanking, type TalkXTemplateConversionState } from './useTalkXTemplatesConversion';
 
 export interface TalkXTemplate {
   id: string;
@@ -29,8 +28,6 @@ export interface TalkXTemplate {
    * não tem versão corrente (ex.: criado antes do backfill e nunca editado).
    */
   current_version_id?: string | null;
-  /** Arquivamento (N-127): sai da lista ativa sem apagar histórico/variantes. */
-  archived_at?: string | null;
   creator?: { name: string | null } | null;
 }
 
@@ -43,30 +40,12 @@ type SnapshotArgs = Omit<GeneratedSnapshotArgs, 'p_description' | 'p_media_url' 
   p_media_type: string | null;
 };
 
-/** Texto do erro sem assumir a forma (Error, PostgrestError ou desconhecido). */
-/**
- * RPC do Talk X que responde `{ ok, error? }` em jsonb (N-127): o erro de negócio
- * vem DENTRO do jsonb, não como `error` do PostgREST. Sem desembrulhar, a tela
- * diria "duplicado" mesmo quando o banco recusou.
- */
-function unwrapTalkXRpc(data: unknown): Record<string, unknown> {
-  const payload = (data ?? {}) as Record<string, unknown>;
-  if (payload.ok !== true) {
-    throw new Error(typeof payload.error === 'string' ? payload.error : 'talkx_rpc_failed');
-  }
-  return payload;
-}
-
-function errorText(error: unknown): string {
-  if (error instanceof Error) return error.message;
-  if (typeof error === 'object' && error !== null && 'message' in error) {
-    return String((error as { message: unknown }).message);
-  }
-  return '';
-}
-
 function templateUpdateErrorMessage(error: unknown): string {
-  const message = errorText(error);
+  const message = error instanceof Error
+    ? error.message
+    : (typeof error === 'object' && error !== null && 'message' in error)
+      ? String((error as { message: unknown }).message)
+      : '';
   if (message.includes('talkx_template_stale_version')) {
     return 'Este template foi alterado por outra pessoa. Recarregue a lista antes de salvar novamente.';
   }
@@ -77,16 +56,6 @@ function templateUpdateErrorMessage(error: unknown): string {
     return 'O template contém dados inválidos. Revise os campos e tente novamente.';
   }
   return 'Não foi possível atualizar o template. Tente novamente.';
-}
-
-function templateDeleteErrorMessage(error: unknown): string {
-  const message = errorText(error);
-  // N-127: o trigger BEFORE DELETE e a RPC recusam apagar template vinculado a
-  // campanha — sem traduzir, o usuario veria so o codigo cru do banco.
-  if (message.includes('talkx_template_in_use')) {
-    return 'Este template está em uso por uma campanha. Desvincule ou exclua a campanha antes de apagar o template.';
-  }
-  return `Erro ao excluir: ${message}`;
 }
 
 export type TemplateVariant = {
@@ -112,19 +81,6 @@ export function useTalkXTemplates() {
       return (data ?? []) as TalkXTemplate[];
     },
   });
-
-  // X092/T04-039 — "Mais convertidos": ranking por taxa de resposta (base mínima A9).
-  // Mesma chave de cache para todos os consumidores do hook: uma leitura por sessão.
-  const conversionQuery = useQuery({
-    queryKey: ['talkx-template-conversion-ranking'],
-    queryFn: fetchConversionRanking,
-  });
-  const conversion: TalkXTemplateConversionState = {
-    ranking: conversionQuery.data ?? null,
-    isLoading: conversionQuery.isLoading,
-    isError: conversionQuery.isError,
-    error: conversionQuery.error as Error | null,
-  };
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ['talkx-templates'] });
 
@@ -181,43 +137,23 @@ export function useTalkXTemplates() {
 
   const deleteTemplate = useMutation({
     mutationFn: async (id: string) => {
-      // N-127: a exclusão passa pela RPC (trava FOR UPDATE + guarda de campanha). O
-      // DELETE direto na tabela batia no trigger `talkx_template_in_use` sem tradução.
-      const { data, error } = await supabase.rpc('delete_talkx_template', { p_template_id: id });
+      const { error } = await fromTable('talkx_templates').delete().eq('id', id);
       if (error) throw error;
-      unwrapTalkXRpc(data);
     },
     onSuccess: () => { invalidate(); toast.success('Template excluído'); },
-    onError: (e: Error) => toast.error(templateDeleteErrorMessage(e)),
-  });
-
-  const archiveTemplate = useMutation({
-    mutationFn: async ({ id, archived }: { id: string; archived: boolean }) => {
-      const { data, error } = await supabase.rpc('archive_talkx_template', { p_template_id: id, p_archived: archived });
-      if (error) throw error;
-      unwrapTalkXRpc(data);
-    },
-    onSuccess: (_payload, { archived }) => {
-      invalidate();
-      toast.success(archived ? 'Template arquivado' : 'Template desarquivado');
-    },
-    onError: (e: Error) => toast.error(`Erro ao arquivar: ${errorText(e)}`),
+    onError: (e: Error) => toast.error(`Erro ao excluir: ${e.message}`),
   });
 
   const duplicateTemplate = useMutation({
     mutationFn: async (t: TalkXTemplate) => {
-      // N-127: a RPC copia content/variáveis E as variantes A/B na mesma transação.
-      // O INSERT daqui copiava só a linha e deixava as variantes para trás.
-      const { data, error } = await supabase.rpc('duplicate_talkx_template', { p_template_id: t.id });
+      const { error } = await fromTable('talkx_templates').insert({
+        name: `${t.name} (cópia)`, description: t.description, category: t.category, content: t.content,
+        media_url: t.media_url, media_type: t.media_type, tags: t.tags, status: 'draft', created_by: profile?.id ?? null, custom_variables: t.custom_variables ?? [],
+      });
       if (error) throw error;
-      const payload = unwrapTalkXRpc(data);
-      const copyId = typeof payload.template_id === 'string' ? payload.template_id : null;
-      if (!copyId) return null;
-      const { data: row } = await fromTable('talkx_templates').select('*, creator:created_by(name)').eq('id', copyId).maybeSingle();
-      return (row as TalkXTemplate | null) ?? null;
     },
     onSuccess: () => { invalidate(); toast.success('Template duplicado'); },
-    onError: (e: Error) => toast.error(`Erro ao duplicar: ${errorText(e)}`),
+    onError: (e: Error) => toast.error(`Erro ao duplicar: ${e.message}`),
   });
 
   /** Incrementa o contador de uso quando um template vira campanha (best-effort). */
@@ -236,8 +172,8 @@ export function useTalkXTemplates() {
     return data ?? [];
   };
 
-  const testTemplate = async ({ templateContent, mediaUrl, mediaType, phone, connectionId, customVariables }: {
-    templateContent: string; mediaUrl?: string | null; mediaType?: string | null; phone: string; connectionId: string; customVariables?: string[];
+  const testTemplate = async ({ templateContent, mediaUrl, mediaType, phone, customVariables }: {
+    templateContent: string; mediaUrl?: string | null; mediaType?: string | null; phone: string; customVariables?: string[];
   }) => {
     const { data: { session } } = await supabase.auth.getSession();
     // SEC-FE-01: a URL vem de @/config/supabase (a mesma fonte do client.ts). NÃO usar
@@ -246,7 +182,7 @@ export function useTalkXTemplates() {
     const res = await fetch(`${SUPABASE_URL}/functions/v1/talkx-send`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` },
-      body: JSON.stringify({ action: 'test', templateContent, mediaUrl, mediaType, phone, connectionId, customVariables }),
+      body: JSON.stringify({ action: 'test', templateContent, mediaUrl, mediaType, phone, customVariables }),
     });
     const json = await res.json().catch(() => ({}));
     if (!res.ok || !json.success) throw new Error(json.error || `Erro ${res.status}`);
@@ -296,9 +232,8 @@ export function useTalkXTemplates() {
     isError: query.isError,
     error: query.error as Error | null,
     refetch: query.refetch,
-    createTemplate, updateTemplate, deleteTemplate, duplicateTemplate, archiveTemplate,
+    createTemplate, updateTemplate, deleteTemplate, duplicateTemplate,
     testTemplate,
-    conversion,
     fetchVersionHistory,
     fetchVariants, saveVariant, deleteVariant, countVariantRecipients,
   };

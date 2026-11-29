@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ContactDetails } from '../ContactDetails';
 import type { Conversation } from '@/types/chat';
 
@@ -18,24 +17,9 @@ const h = vi.hoisted(() => {
   const terminal = (): Record<string, unknown> => ({
     maybeSingle: async () => ({ data: state.rows[currentTable] ?? null, error: null }),
     single: async () => ({ data: state.rows[currentTable] ?? null, error: null }),
-    order: () => terminal(),
-    // Fallback de conexão (P0-1): `.order().limit()` é aguardado como LISTA.
-    limit: () => ({
-      ...terminal(),
-      then: (resolve: (v: unknown) => unknown) => {
-        const row = state.rows[currentTable];
-        return Promise.resolve({ data: row ? [row] : [], error: null }).then(resolve);
-      },
-    }),
+    limit: () => terminal(),
   });
-  // `.in()`: archiveContact lê o status anterior (o Desfazer devolve esse valor).
-  const select = vi.fn(() => ({
-    eq: vi.fn(() => terminal()),
-    in: vi.fn(async (_col: string, ids: string[]) => ({
-      data: ids.map((id) => ({ id, conversation_status: 'open' })),
-      error: null,
-    })),
-  }));
+  const select = vi.fn(() => ({ eq: vi.fn(() => terminal()) }));
   const from = vi.fn((table: string) => {
     currentTable = table;
     return { update, select };
@@ -50,18 +34,7 @@ const h = vi.hoisted(() => {
     info: vi.fn(),
     warning: vi.fn(),
   });
-  const rpc = vi.fn(async (fn: string, args?: unknown) =>
-    fn === 'set_conversations_status'
-      ? {
-          data: (args as { p_contact_ids: string[] }).p_contact_ids.map((id) => ({
-            contact_id: id,
-            previous_status: 'open',
-            outcome: 'changed',
-          })),
-          error: null,
-        }
-      : { data: null, error: null });
-  return { state, eq, update, select, from, invoke, toast, rpc };
+  return { state, eq, update, select, from, invoke, toast };
 });
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -69,10 +42,6 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: h.from,
     functions: { invoke: h.invoke },
     auth: { getUser: vi.fn(async () => ({ data: { user: null }, error: null })) },
-    // A seção "Entrega de mensagens" (16/10/2026) consulta a RPC no mount;
-    // aqui ela responde vazio — este teste não mede entrega.
-    // Também atende `set_conversations_status` (Arquivar/Desfazer), medido abaixo.
-    rpc: h.rpc,
   },
 }));
 vi.mock('sonner', () => ({ toast: h.toast }));
@@ -107,6 +76,7 @@ const conversation: Conversation = {
   unreadCount: 0,
   status: 'open',
   priority: 'low',
+  tags: [],
   createdAt: new Date('2026-10-01'),
   updatedAt: new Date('2026-10-05'),
 };
@@ -132,21 +102,6 @@ async function clickUndo() {
 const invokeCalls = () =>
   h.invoke.mock.calls.map((c) => (c[1] as { body: Record<string, unknown> }).body);
 
-/**
- * O painel real vive dentro de um provider de query na aplicação; a seção
- * "Entrega de mensagens" (16/10/2026) consulta a RPC `delivery_stats` no mount,
- * então o teste monta o mesmo contexto (antes o painel passava sem provider
- * porque todas as seções que consultam estavam desligadas por flag/mock).
- */
-function renderPainel() {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
-    <QueryClientProvider client={qc}>
-      <ContactDetails conversation={conversation} onClose={() => {}} />
-    </QueryClientProvider>,
-  );
-}
-
 describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
   beforeAll(() => {
     // jsdom não implementa Element.scrollTo — ContactDetails rola o painel no mount.
@@ -159,35 +114,32 @@ describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
     h.state.invokeError = null;
     h.state.rows = {
       contacts: { assigned_to: 'agent-9', whatsapp_connection_id: 'conn-1' },
-      whatsapp_connections: { instance_id: 'inst-1', status: 'connected' },
+      whatsapp_connections: { instance_id: 'inst-1' },
     };
   });
 
-  it('"Arquivar" usa a semântica do archiveContact (RPC set_conversations_status); Desfazer devolve o status anterior pela mesma RPC', async () => {
-    renderPainel();
+  it('"Arquivar" usa a semântica do archiveContact (assigned_to: null); Desfazer restaura o valor anterior real', async () => {
+    render(<ContactDetails conversation={conversation} onClose={() => {}} />);
     openMais();
     fireEvent.click(screen.getByText('Arquivar'));
-    await waitFor(() =>
-      expect(h.rpc).toHaveBeenCalledWith('set_conversations_status', { p_contact_ids: ['c1'], p_next: 'archived' }),
+    await waitFor(() => expect(h.update).toHaveBeenCalledWith({ assigned_to: null }));
+    // A segunda implementação paralela está proibida: nunca escreve status.
+    expect(h.update).not.toHaveBeenCalledWith(
+      expect.objectContaining({ conversation_status: expect.anything() }),
     );
-    // A segunda implementação paralela está proibida: o painel nunca escreve em
-    // `contacts` (nem status, nem assigned_to) — só a RPC canônica grava o estado.
-    expect(h.update).not.toHaveBeenCalled();
 
     await clickUndo();
-    // Desfazer devolve o status anterior ('open') pela mesma RPC; nada é escrito direto na tabela.
+    // Restaura o assigned_to lido antes da escrita — não força 'open'.
     await waitFor(() =>
-      expect(h.rpc).toHaveBeenLastCalledWith('set_conversations_status', {
-        p_contact_ids: ['c1'],
-        p_next: 'open',
-        p_expected_current: 'archived',
-      }),
+      expect(h.update).toHaveBeenLastCalledWith({ assigned_to: 'agent-9' }),
     );
-    expect(h.update).not.toHaveBeenCalled();
+    expect(h.update).not.toHaveBeenCalledWith(
+      expect.objectContaining({ conversation_status: expect.anything() }),
+    );
   });
 
   it('"Bloquear" impede novas mensagens pelo fluxo real (update-block-status na edge) e grava a tag', async () => {
-    renderPainel();
+    render(<ContactDetails conversation={conversation} onClose={() => {}} />);
     openMais();
     fireEvent.click(screen.getByText('Bloquear'));
     await waitFor(() =>
@@ -208,7 +160,7 @@ describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
       contacts: { assigned_to: 'agent-9', whatsapp_connection_id: null },
       whatsapp_connections: null,
     };
-    renderPainel();
+    render(<ContactDetails conversation={conversation} onClose={() => {}} />);
     openMais();
     fireEvent.click(screen.getByText('Bloquear'));
     await waitFor(() => expect(h.toast.error).toHaveBeenCalled());
@@ -217,7 +169,7 @@ describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
   });
 
   it('a seção "Tags" e a ação "Marcar VIP" não existem mais no painel', () => {
-    renderPainel();
+    render(<ContactDetails conversation={conversation} onClose={() => {}} />);
     expect(screen.queryByTestId('sidebar-section-tags')).toBeNull();
     expect(screen.queryByText('Marcar VIP')).toBeNull();
   });

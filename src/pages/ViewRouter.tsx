@@ -8,10 +8,8 @@ import { ErrorBoundaryWithRetry } from '@/components/ui/error-boundary-retry';
 import { ViewLoadingFallback } from '@/components/layout/ViewLoadingFallback';
 import { ViewContainer } from '@/components/layout/ViewContainer';
 import { NavigationService } from '@/services/navigation.service';
-import { TALKX_KIT_VIEW_ID, isTalkXKitEnabled } from '@/components/talkx/kit/forcedState';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { ShieldAlert } from 'lucide-react';
-import { TalkXNoPermissionState } from '@/components/talkx/kit/states';
 
 import * as Views from './lazyViews';
 
@@ -55,12 +53,12 @@ const VIEW_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<Rec
   'catalog': Views.ProductManagement,
   'transcriptions': Views.TranscriptionsHistoryView,
   'admin': Views.AdminView,
-  'supervisao': Views.SupervisaoView,
 'sentiment': Views.SentimentAlertsDashboard,
   'reports': Views.AdvancedReportsView,
   'security': Views.SecurityView,
   'settings': Views.SettingsView,
   'docs': Views.SystemFeaturesView,
+  'campaigns': Views.CampaignsView,
   'chatbot': Views.ChatbotFlowsView,
   'automations': Views.AutomationsManager,
   'integrations': Views.IntegrationsHub,
@@ -92,12 +90,8 @@ const VIEW_MAP: Record<string, React.LazyExoticComponent<React.ComponentType<Rec
   'media-migration': Views.MediaMigrationTool,
   'crm360': Views.CRM360ExplorerView,
   'ai-usage': Views.AIUsageDashboard,
-  'copilot-retention': Views.CopilotRetentionPage,
-  'search-insights': Views.SearchInsightsView,
   'sla': Views.SLADashboardView,
   'talkx': Views.TalkXView,
-  // X055 — prancha de referência (sem entrada em menu; o gate abaixo decide).
-  'talkx-kit': Views.TalkXKitView,
   'multiplix': Views.MultiplixView,
   'evolution-monitor': Views.EvolutionMonitoringDashboard,
 };
@@ -127,28 +121,13 @@ export function ViewRouter({ currentView, userId, canGoBack, canGoForward, onGoB
   // Bloqueio real de rota: esconder do menu nao impede ?view= digitado a mao,
   // deep link ou favorito antigo. Nega por padrao ate os papeis E as permissoes
   // nomeadas carregarem — evita flash da tela restrita (mesmo padrao do ProtectedRoute).
-  // X055 — a prancha não está no menu e o NavigationService a negaria como
-  // view desconhecida. Com a trava aberta (DEV ou VITE_TALKX_KIT=1) ela rende a
-  // prancha; com a trava fechada cai no bloqueio padrão, como qualquer view
-  // desconhecida — nenhuma permissão é afrouxada.
-  const kitOpen = currentView === TALKX_KIT_VIEW_ID && isTalkXKitEnabled();
-  const authorized = kitOpen || (!accessLoading && NavigationService.canAccess(currentView, roles, permissions));
+  const authorized = !accessLoading && NavigationService.canAccess(currentView, roles, permissions);
 
   const content = useMemo(() => {
     if (accessLoading) {
       return <ViewLoadingFallback noPadding />;
     }
     if (!authorized) {
-      if (currentView === 'talkx') {
-        // X048 — o botao "Falar com o administrador" só é desenhado quando a acao
-        // existe (kit/states.tsx). Sem a prop, a tela de sem-permissao do Talk X
-        // ficava sem saida nenhuma para o atendente.
-        return (
-          <TalkXNoPermissionState
-            onContactAdmin={onNavigateTo ? () => onNavigateTo('team-chat') : undefined}
-          />
-        );
-      }
       return <RestrictedView onNavigateTo={onNavigateTo} />;
     }
     // Check special views first (those needing props)

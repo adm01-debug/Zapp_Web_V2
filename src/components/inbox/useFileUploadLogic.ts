@@ -2,7 +2,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { validateFile, validateFileContent, FileValidationResult } from '@/utils/whatsappFileTypes';
+import { validateFile, FileValidationResult } from '@/utils/whatsappFileTypes';
 import { compressImage, formatCompressionInfo } from '@/utils/imageCompression';
 import { sendOutboundMessage, type OutboundMessageType } from '@/services/outbound-message.service';
 import {
@@ -81,8 +81,6 @@ export function useFileUploadLogic(opts: {
   recipientNumber?: string;
   contactId?: string;
   connectionId?: string;
-  /** PK-28: citação pendente no compositor — acompanha a mídia no envio. */
-  replyToId?: string | null;
   onFileSelect?: (file: File, category: string) => void;
   onFileSent?: (messageData: FileMessageData) => void;
   /**
@@ -94,7 +92,7 @@ export function useFileUploadLogic(opts: {
    */
   fileInputRef: React.RefObject<HTMLInputElement | null>;
 }) {
-  const { contactId, connectionId, replyToId, onFileSelect, onFileSent, fileInputRef } = opts;
+  const { contactId, connectionId, onFileSelect, onFileSent, fileInputRef } = opts;
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [filePreview, setFilePreview] = useState<FilePreview | null>(null);
@@ -149,26 +147,20 @@ export function useFileUploadLogic(opts: {
   }, []);
 
   const processFilesToQueue = useCallback((files: File[]): QueuedFile[] => {
-    const processed = files.slice(0, MAX_FILES).map((file) => {
+    const processed = files.slice(0, MAX_FILES).map((file, index) => {
       const validation = validateFile(file);
       let preview: string | undefined;
       if (validation.valid && (validation.category === 'image' || file.type === 'application/pdf')) {
         preview = URL.createObjectURL(file);
         previewsRef.current.add(preview);
       }
-      return { id: createStorageObjectId(), file, validation, preview, status: 'pending' as const, progress: 0 };
+      return { id: `${Date.now()}-${index}`, file, validation, preview, status: 'pending' as const, progress: 0 };
     });
     return processed.sort((a, b) => (categoryOrder[a.validation.category || 'document'] ?? 99) - (categoryOrder[b.validation.category || 'document'] ?? 99));
   }, []);
 
   const uploadFileToStorage = useCallback(async (file: File): Promise<UploadedPrivateObject> => {
     if (!contactId) throw new Error('Selecione uma conversa antes de enviar um arquivo.');
-
-    // U8: o tipo declarado (MIME/extensão) é do cliente e pode ser forjado. Antes de gravar,
-    // confere os primeiros bytes do arquivo: `.exe` renomeado `.pdf` é recusado aqui e nada
-    // chega ao Storage (a checagem por MIME de `validateFile` continua valendo na seleção).
-    const content = await validateFileContent(file);
-    if (!content.valid) throw new Error(content.error || 'O conteúdo do arquivo não corresponde ao tipo informado.');
 
     let fileToUpload = file;
     if (file.type.startsWith('image/') && file.type !== 'image/gif') {
@@ -231,9 +223,6 @@ export function useFileUploadLogic(opts: {
         contactId, content: messageContent, messageType, mediaUrl: locatorUrl,
         caption: cap?.trim() || null, whatsappConnectionId: connectionId ?? null,
         clientMessageId,
-        // PK-28: a barra de resposta segue ativa com o diálogo de mídia aberto; sem
-        // isto a imagem/documento saía sem a citação que o texto já carregava.
-        ...(replyToId ? { replyToId } : {}),
       });
       pendingUploadsRef.current.delete(actionKey);
       return { result, mediaUrl: locatorUrl, category: messageType };
@@ -249,7 +238,7 @@ export function useFileUploadLogic(opts: {
       }
       throw error;
     }
-  }, [contactId, connectionId, replyToId, uploadFileToStorage]);
+  }, [contactId, connectionId, uploadFileToStorage]);
 
   const handleSendFile = useCallback(async () => {
     if (!filePreview || !filePreview.validation.valid) return;

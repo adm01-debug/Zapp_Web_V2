@@ -54,7 +54,6 @@ const scrollToOriginal = protoHtml.scrollTo;
 protoHtml.scrollTo = function (this: HTMLElement, opcoes?: ScrollToOptions | number) {
   scrollToSpy(opcoes);
   this.scrollTop = typeof opcoes === 'number' ? opcoes : opcoes?.top ?? 0;
-  this.dispatchEvent(new Event('scroll'));
 };
 
 afterAll(() => {
@@ -111,7 +110,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/lib/logger', () => ({
   log: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
   getLogger: () => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 // ---- dependencias internas do ChatPanel (precedente: ChatPopup.pagination) ----
@@ -160,7 +158,6 @@ vi.mock('@/hooks/communication/useTextToSpeech', () => ({
     speak: vi.fn(), stop: vi.fn(), isLoading: false, isPlaying: false,
     currentMessageId: null, voiceId: '', setVoiceId: vi.fn(), speed: 1, setSpeed: vi.fn(),
   }),
-  LOCAL_VOICE_ID: 'local',
 }));
 vi.mock('@/hooks/system/useUserSettings', () => ({
   useUserSettings: () => ({ settings: {}, updateSettings: vi.fn(), saveSettings: vi.fn() }),
@@ -194,9 +191,6 @@ vi.mock('@/services/chat.service', () => ({
 
 import ChatPopup from '../ChatPopup';
 
-// PD-79: painel de mensagens sem confirmação tem query própria; fora do escopo destes testes.
-vi.mock('@/components/inbox/chat/UnconfirmedMessagesPanel', () => ({ UnconfirmedMessagesPanel: () => null }));
-
 /** Linha no formato cru que o `useMessages` entrega ao popup. */
 function rawRow(n: number) {
   return {
@@ -226,20 +220,20 @@ function useMessagesState(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function renderPopup() {
-  // QueryClient fixo: reutilizar a mesma instância garante que o contexto do
-  // QueryClientProvider nao muda entre rerenders — evita que o React desmonte e
-  // remonte o ChatMessagesArea (e redefina isNearBottomRef para true).
-  // Um novo elemento JSX a cada rerender forca o React a re-renderizar os filhos
-  // (relendo os mocks), sem mudar o valor do contexto.
+function buildUi() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  const makeUi = () => (
+  return (
     <QueryClientProvider client={queryClient}>
       <ChatPopup />
     </QueryClientProvider>
   );
-  const { rerender } = render(makeUi());
-  return { rerender: () => rerender(makeUi()) };
+}
+
+function renderPopup() {
+  // Elemento novo a cada render: o React balança (bail out) com props idênticas
+  // por referência e o popup nao veria o novo estado da fachada.
+  const { rerender } = render(buildUi());
+  return { rerender: () => rerender(buildUi()) };
 }
 
 function superficie() {
