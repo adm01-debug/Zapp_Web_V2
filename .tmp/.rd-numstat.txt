@@ -1,0 +1,7 @@
+2	2	src/hooks/analytics/useAIUsageDashboard.ts
+1	1	src/hooks/dashboard/useTodayHourlyVolume.ts
+74	0	src/hooks/integrations/__tests__/useTalkXSegments.rpcDesacoplada.test.ts
+7	7	src/hooks/integrations/useTalkX.ts
+4	4	src/hooks/integrations/useTalkXSegments.ts
+1	1	src/hooks/integrations/useTalkXSuppression.ts
+2	2	src/hooks/integrations/useTalkXTemplateStats.ts

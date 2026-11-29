@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-rpc-bind-261016-261016083763e7
+
+···
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  08:53:10
+   Duration  8.09s (transform 1.20s, setup 1.19s, import 2.08s, tests 34ms, environment 4.36s)
+

@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=talkx-rpc-bind-261016
+ID=261016083763e7
+BRANCH=v2/talkx-rpc-bind-261016-261016083763e7
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-rpc-bind-261016-261016083763e7
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T08:37:57-03:00
+KANBAN=t_ebcad0ef
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-rpc-bind-261016-261016083763e7/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-261016083763e7
+PRONTO_SHA=d76c26a29b16e0f9702335dceb9b8953f0d9f9e1
