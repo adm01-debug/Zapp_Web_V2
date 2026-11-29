@@ -1,0 +1,255 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/.tmp/prova-base
+
+stderr | src/hooks/chat/__tests__/useRealtimeMessages.primeiraCarga.test.tsx > useRealtimeMessages — inicialização da lista sem piscar > só fica em "primeira carga" até a 1ª busca resolver; refetch em voo mantém a lista
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+xxxxxx·xx·····stderr | src/services/__tests__/realtime.service.inbox-janela-global.test.ts > RealtimeService.fetchInitialConversations — janela global (R2-INB-005) > degradação: erro no agregado não derruba a carga da inbox
+[2026-10-13T06:49:46.099Z] [ERROR] [RealtimeService] [sid:4418f25b] Error fetching inbox contact summaries: {
+  message: 'function public.get_inbox_contact_summaries(uuid[]) does not exist'
+}
+
+stderr | src/services/__tests__/realtime.service.inbox-janela-global.test.ts > RealtimeService.fetchInitialConversations — janela global (R2-INB-005) > degradação: exceção no agregado (RPC ausente no ambiente) também não derruba a inbox
+[2026-10-13T06:49:46.104Z] [ERROR] [RealtimeService] [sid:4418f25b] Error fetching inbox contact summaries: TypeError: supabase.rpc is not a function
+    at Object.<anonymous> (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/.tmp/prova-base/src/services/__tests__/realtime.service.inbox-janela-global.test.ts:122:35)
+    at Object.Mock [as rpc] (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/node_modules/@vitest/spy/dist/index.js:332:34)
+    at RealtimeService.fetchContactSummaries (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/.tmp/prova-base/src/services/realtime.service.ts:85:48)
+    at RealtimeService.fetchInitialConversations (/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/.tmp/prova-base/src/services/realtime.service.ts:189:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/.tmp/prova-base/src/services/__tests__/realtime.service.inbox-janela-global.test.ts:244:23
+    at file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+·xxx·x··x
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-janela-global.test.ts > RealtimeService.fetchInitialConversations — janela global (R2-INB-005) > consulta o agregado de TODOS os contatos exibidos e não regride quem está na amostra
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'get_inbox_contact_summaries', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "get_inbox_contact_summaries",
+    {
+      "p_contact_ids": [
+-       "aaaaaaaa-0000-0000-0000-000000000001",
+        "bbbbbbbb-0000-0000-0000-000000000002",
+      ],
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/services/__tests__/realtime.service.inbox-janela-global.test.ts:178:17
+    176|     // não só para quem ficou fora da amostra global
+    177|     expect(rpc).toHaveBeenCalledTimes(1);
+    178|     expect(rpc).toHaveBeenCalledWith('get_inbox_contact_summaries', {
+       |                 ^
+    179|       p_contact_ids: [CONTATO_A.id, CONTATO_B.id],
+    180|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-janela-global.test.ts > RealtimeService.fetchInitialConversations — janela global (R2-INB-005) > com amostra curta o agregado é consultado do mesmo jeito (a contagem não depende da janela)
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'get_inbox_contact_summaries', …(1) ]
+
+Number of calls: 0
+
+ ❯ src/services/__tests__/realtime.service.inbox-janela-global.test.ts:192:17
+    190|     const conversas = await RealtimeService.fetchInitialConversations(…
+    191|
+    192|     expect(rpc).toHaveBeenCalledWith('get_inbox_contact_summaries', {
+       |                 ^
+    193|       p_contact_ids: [CONTATO_A.id, CONTATO_B.id],
+    194|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-janela-global.test.ts > RealtimeService.fetchInitialConversations — janela global (R2-INB-005) > fronteira: o tamanho da amostra não muda quantas vezes o agregado é consultado
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/services/__tests__/realtime.service.inbox-janela-global.test.ts:205:17
+    203|     await RealtimeService.fetchInitialConversations();
+    204|
+    205|     expect(rpc).toHaveBeenCalledTimes(1);
+       |                 ^
+    206|   });
+    207|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-janela-global.test.ts > RealtimeService.fetchInitialConversations — janela global (R2-INB-005) > consulta o agregado em blocos de 200 contatos (uma página por vez)
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/services/__tests__/realtime.service.inbox-janela-global.test.ts:228:17
+    226|
+    227|     // a página tem 200 contatos → um único bloco de agregado
+    228|     expect(rpc).toHaveBeenCalledTimes(1);
+       |                 ^
+    229|     expect((rpc.mock.calls[0][1] as { p_contact_ids: string[] }).p_con…
+    230|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-paginacao.test.ts > RealtimeService.fetchConversationsPage — paginação da lista > percorre TODOS os contatos por cursor, sem repetir nem pular nenhum
+TypeError: RealtimeService.fetchConversationsPage is not a function
+ ❯ src/services/__tests__/realtime.service.inbox-paginacao.test.ts:134:42
+    132|
+    133|     do {
+    134|       const page = await RealtimeService.fetchConversationsPage(cursor…
+       |                                          ^
+    135|       paginas++;
+    136|       expect(page.conversations.length).toBeLessThanOrEqual(CONVERSATI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-paginacao.test.ts > RealtimeService.fetchConversationsPage — paginação da lista > primeira página com 200 contatos e hasMore/nextCursor coerentes
+TypeError: RealtimeService.fetchConversationsPage is not a function
+ ❯ src/services/__tests__/realtime.service.inbox-paginacao.test.ts:151:40
+    149|
+    150|   it('primeira página com 200 contatos e hasMore/nextCursor coerentes'…
+    151|     const page = await RealtimeService.fetchConversationsPage(null);
+       |                                        ^
+    152|
+    153|     expect(page.conversations).toHaveLength(CONVERSATIONS_PAGE_SIZE);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-paginacao.test.ts > RealtimeService.fetchConversationsPage — paginação da lista > não lidas exatas em todos os contatos exibidos, sem depender da amostra de mensagens
+TypeError: RealtimeService.fetchConversationsPage is not a function
+ ❯ src/services/__tests__/realtime.service.inbox-paginacao.test.ts:162:40
+    160|
+    161|   it('não lidas exatas em todos os contatos exibidos, sem depender da …
+    162|     const page = await RealtimeService.fetchConversationsPage(null);
+       |                                        ^
+    163|
+    164|     for (const conversa of page.conversations) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-paginacao.test.ts > RealtimeService.fetchConversationsPage — paginação da lista > ordem determinística: updated_at DESC com desempate por id DESC
+TypeError: RealtimeService.fetchConversationsPage is not a function
+ ❯ src/services/__tests__/realtime.service.inbox-paginacao.test.ts:177:40
+    175|
+    176|   it('ordem determinística: updated_at DESC com desempate por id DESC'…
+    177|     const page = await RealtimeService.fetchConversationsPage(null);
+       |                                        ^
+    178|
+    179|     const ordem = page.conversations.map((c) => ({ updatedAt: c.contac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  src/services/__tests__/realtime.service.inbox-paginacao.test.ts > RealtimeService.fetchConversationsPage — paginação da lista > última página fecha a paginação (hasMore false, sem cursor)
+TypeError: RealtimeService.fetchConversationsPage is not a function
+ ❯ src/services/__tests__/realtime.service.inbox-paginacao.test.ts:190:38
+    188|     // 650 = 3 páginas cheias: a quarta tem 50 e encerra.
+    189|     let cursor: ConversationsCursor | null = null;
+    190|     let page = await RealtimeService.fetchConversationsPage(cursor);
+       |                                      ^
+    191|     for (let i = 0; i < 3 && page.nextCursor; i++) {
+    192|       cursor = page.nextCursor;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx > useRealtimeMessages — paginação (carregar mais) > página cheia liga hasMore e loadMore busca a próxima pelo cursor
+RangeError: Invalid time value
+ ❯ conversa src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx:53:61
+     51|     contact_id: id,
+     52|     content: `msg ${i}`,
+     53|     created_at: new Date(Date.UTC(2026, 9, 1) - i * 60_000).toISOStrin…
+       |                                                             ^
+     54|     is_read: false,
+     55|     sender: 'contact',
+ ❯ src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx:87:58
+ ❯ src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx:87:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx > useRealtimeMessages — paginação (carregar mais) > não duplica contato repetido na borda entre páginas
+RangeError: Invalid time value
+ ❯ conversa src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx:53:61
+     51|     contact_id: id,
+     52|     content: `msg ${i}`,
+     53|     created_at: new Date(Date.UTC(2026, 9, 1) - i * 60_000).toISOStrin…
+       |                                                             ^
+     54|     is_read: false,
+     55|     sender: 'contact',
+ ❯ src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx:113:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx > useRealtimeMessages — paginação (carregar mais) > sem próxima página, loadMore não chama o serviço
+AssertionError: expected undefined to be false // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx:74:61
+     72|   paginas.slice(1).forEach((pagina) => h.fetchConversationsPage.mockRe…
+     73|   const { result } = renderHook(() => useRealtimeMessages());
+     74|   await waitFor(() => expect(result.current.initialLoading).toBe(false…
+       |                                                             ^
+     75|   return result;
+     76| }
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  src/hooks/chat/__tests__/useRealtimeMessages.primeiraCarga.test.tsx > useRealtimeMessages — inicialização da lista sem piscar > só fica em "primeira carga" até a 1ª busca resolver; refetch em voo mantém a lista
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/hooks/chat/__tests__/useRealtimeMessages.primeiraCarga.test.tsx:83:43
+     81|
+     82|     // Antes da primeira busca resolver: estado de esqueleto.
+     83|     expect(result.current.initialLoading).toBe(true);
+       |                                           ^
+     84|
+     85|     // Primeira busca conclui: a lista chega e `initialLoading` vira f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  13 failed | 10 passed (23)
+   Start at  03:49:40
+   Duration  9.33s (transform 6.03s, setup 2.74s, import 6.40s, tests 5.61s, environment 6.09s)
+

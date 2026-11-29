@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=inbox-paginacao-nao-lidas
+ID=2610130245ab6a
+BRANCH=v2/inbox-paginacao-nao-lidas-2610130245ab6a
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T02:45:12-03:00
+KANBAN=t_0a032dd9
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/inbox-paginacao-nao-lidas-2610130245ab6a/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130245ab6a
+PRONTO_SHA=29fc95650f9157a979d798e1e1c0cd9db99e8800

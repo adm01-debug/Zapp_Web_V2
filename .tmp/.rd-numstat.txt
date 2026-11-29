@@ -1,0 +1,10 @@
+1	1	src/components/inbox/ConversationListSidebar.tsx
+20	51	src/hooks/__tests__/useRealtimeMessages.test.tsx
+141	0	src/hooks/chat/__tests__/useRealtimeMessages.paginacao.test.tsx
+102	0	src/hooks/chat/__tests__/useRealtimeMessages.primeiraCarga.test.tsx
+84	4	src/hooks/chat/useRealtimeMessages.ts
+5	0	src/hooks/inbox/useRealtimeInbox.ts
+13	8	src/hooks/realtime/realtimeUtils.ts
+30	27	src/services/__tests__/realtime.service.inbox-janela-global.test.ts
+200	0	src/services/__tests__/realtime.service.inbox-paginacao.test.ts
+131	41	src/services/realtime.service.ts
