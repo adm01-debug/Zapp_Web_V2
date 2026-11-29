@@ -76,7 +76,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 70. [SEC-02](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · ✅ JÁ PRONTO (28/11/2026)
-73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · NAO_INICIADO
+73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · ✅ FEITO 29/11/2026
 74. [PAR-078](<rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md>) — Rebalanceamento de filas e escalonamento de SLA · **P1** · NAO_INICIADO
 75. [SLA-ESC](<escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md>) — Escalonamento automático de SLA (DOC-CRON-001) · **P1** · NAO_INICIADO
 76. [Y17-01](<bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md>) — Botões só de ícone sem nome (142 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
