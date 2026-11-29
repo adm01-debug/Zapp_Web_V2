@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=hooks-fecho-dependencia
+ID=2610171328abed
+BRANCH=v2/hooks-fecho-dependencia-2610171328abed
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/hooks-fecho-dependencia-2610171328abed
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T13:29:00-03:00
+KANBAN=t_ff59553a
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/hooks-fecho-dependencia-2610171328abed/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171328abed
