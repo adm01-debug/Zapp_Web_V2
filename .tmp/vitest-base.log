@@ -1,0 +1,2105 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-195e4bac-2610090422d998/.tmp/prova-base
+
+···················································x·xxxxxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXSuppression.list.test.tsx > TalkXSuppression · listagem no servidor (X178) > mostra no rodapé o total DO SERVIDOR, não o da página
+TestingLibraryElementError: Unable to find an element with the text: Mostrando 1 a 10 de 4.892 contatos suprimidos. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m10[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m10[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/talkx/__tests__/TalkXSuppression.list.test.tsx:120:25
+    118|   it('mostra no rodapé o total DO SERVIDOR, não o da página', async ()…
+    119|     wrap(<TalkXSuppression />);
+    120|     expect(await screen.findByText('Mostrando 1 a 10 de 4.892 contatos…
+       |                         ^
+    121|     // A primeira página pediu exatamente o primeiro lote.
+    122|     expect(h.ranges[0]).toEqual([0, 9]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXSuppression.list.test.tsx > TalkXSuppression · listagem no servidor (X178) > a segunda página pede range(10, 19) ao servidor
+TestingLibraryElementError: Unable to find an element with the text: Mostrando 1 a 10 de 4.892 contatos suprimidos. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m10[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m10[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/talkx/__tests__/TalkXSuppression.list.test.tsx:127:18
+    125|   it('a segunda página pede range(10, 19) ao servidor', async () => {
+    126|     wrap(<TalkXSuppression />);
+    127|     await screen.findByText('Mostrando 1 a 10 de 4.892 contatos suprim…
+       |                  ^
+    128|
+    129|     fireEvent.click(screen.getByRole('button', { name: '2' }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXSuppression.list.test.tsx > TalkXSuppression · listagem no servidor (X178) > trocar o tamanho da página manda o novo limite ao servidor e volta à página 1
+TestingLibraryElementError: Unable to find an element with the text: Mostrando 1 a 10 de 4.892 contatos suprimidos. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m10[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m10[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/talkx/__tests__/TalkXSuppression.list.test.tsx:137:18
+    135|   it('trocar o tamanho da página manda o novo limite ao servidor e vol…
+    136|     wrap(<TalkXSuppression />);
+    137|     await screen.findByText('Mostrando 1 a 10 de 4.892 contatos suprim…
+       |                  ^
+    138|
+    139|     fireEvent.click(screen.getByRole('button', { name: '2' }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXSuppression.list.test.tsx > TalkXSuppression · listagem no servidor (X178) > registro sem contato vinculado mostra o telefone gravado
+TestingLibraryElementError: Unable to find an element with the text: Sem contato vinculado. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m1[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m1[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 100%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/talkx/__tests__/TalkXSuppression.list.test.tsx:154:25
+    152|     h.total = 1;
+    153|     wrap(<TalkXSuppression />);
+    154|     expect(await screen.findByText('Sem contato vinculado')).toBeTruth…
+       |                         ^
+    155|     expect(screen.getAllByText('+55 11 98765-4321').length).toBeGreate…
+    156|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXSuppression.list.test.tsx > TalkXSuppression · listagem no servidor (X178) > erro 42501 mostra o estado "sem permissão", não o erro genérico
+TestingLibraryElementError: Unable to find an element with the text: /não tem permissão para ver a lista de supressão/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m0[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"[...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m0[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"[...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/talkx/__tests__/TalkXSuppression.list.test.tsx:161:25
+    159|     h.error = { code: '42501', message: 'permission denied for table t…
+    160|     wrap(<TalkXSuppression />);
+    161|     expect(await screen.findByText(/não tem permissão para ver a lista…
+       |                         ^
+    162|     expect(screen.queryByText(/Não foi possível carregar/)).toBeNull();
+    163|     expect(screen.queryByText('Nenhum contato na lista de supressão'))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXSuppression.states.test.tsx > matriz de estados — TalkXSuppression (X047b) > consulta com erro: mostra o erro e NÃO o vazio da consulta
+TestingLibraryElementError: Unable to find an element with the text: /Não foi possível carregar/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m0[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"[...
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+              [33mdata-testid[39m=[32m"kpi-card"[39m
+              [33mstyle[39m=[32m"opacity: 1;"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex gap-4 items-start"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                  [33mdata-testid[39m=[32m"kpi-tile"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"9"[39m
+                      [33mcy[39m=[32m"7"[39m
+                      [33mr[39m=[32m"4"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"17"[39m
+                      [33mx2[39m=[32m"22"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"13"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"22"[39m
+                      [33mx2[39m=[32m"17"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"13"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"truncate"[39m
+                    [36m>[39m
+                      [0mContatos suprimidos[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                    [33mdata-testid[39m=[32m"kpi-value"[39m
+                  [36m>[39m
+                    [36m<span>[39m
+                      [0m0[0m
+                    [36m</span>[39m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1.5"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"self-center"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                    [33mdata-testid[39m=[32m"kpi-bars"[39m
+                    [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+              [33mdata-testid[39m=[32m"kpi-card"[39m
+              [33mstyle[39m=[32m"opacity: 1;"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex gap-4 items-start"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justif...
+ ❯ Proxy.waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/components/talkx/__tests__/TalkXSuppression.states.test.tsx:57:11
+     55|   it('consulta com erro: mostra o erro e NÃO o vazio da consulta', asy…
+     56|     const { container } = wrap(<TalkXSuppression />);
+     57|     await waitFor(() => {
+       |           ^
+     58|       expect(screen.getByText(/Não foi possível carregar/)).toBeTruthy…
+     59|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXSuppression.states.test.tsx > matriz de estados — TalkXSuppression (X047b) > consulta com erro: não mostra nenhum dos vazios da tela
+TestingLibraryElementError: Unable to find an element with the text: /Não foi possível carregar/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"9"[39m
+                    [33mcy[39m=[32m"7"[39m
+                    [33mr[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"17"[39m
+                    [33mx2[39m=[32m"22"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"22"[39m
+                    [33mx2[39m=[32m"17"[39m
+                    [33my1[39m=[32m"8"[39m
+                    [33my2[39m=[32m"13"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"min-w-0 flex-1"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"truncate"[39m
+                  [36m>[39m
+                    [0mContatos suprimidos[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                  [33mdata-testid[39m=[32m"kpi-value"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0m0[0m
+                  [36m</span>[39m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"mt-1.5"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"self-center"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                  [33mdata-testid[39m=[32m"kpi-bars"[39m
+                  [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                    [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+            [33mdata-testid[39m=[32m"kpi-card"[39m
+            [33mstyle[39m=[32m"opacity: 1;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-4 items-start"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                [33mdata-testid[39m=[32m"kpi-tile"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-shield-ban w-[26px] h-[26px] text-white"[...
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-4 min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-2 lg:grid-cols-4 gap-3"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+              [33mdata-testid[39m=[32m"kpi-card"[39m
+              [33mstyle[39m=[32m"opacity: 1;"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex gap-4 items-start"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-dash-tile-red"[39m
+                  [33mdata-testid[39m=[32m"kpi-tile"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-user-x w-[26px] h-[26px] text-white"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"9"[39m
+                      [33mcy[39m=[32m"7"[39m
+                      [33mr[39m=[32m"4"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"17"[39m
+                      [33mx2[39m=[32m"22"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"13"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"22"[39m
+                      [33mx2[39m=[32m"17"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"13"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-center gap-1.5 text-sm font-medium text-foreground-secondary"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"truncate"[39m
+                    [36m>[39m
+                      [0mContatos suprimidos[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-4xl font-bold tabular-nums text-foreground leading-none mt-1 tracking-[-0.02em]"[39m
+                    [33mdata-testid[39m=[32m"kpi-value"[39m
+                  [36m>[39m
+                    [36m<span>[39m
+                      [0m0[0m
+                    [36m</span>[39m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1.5"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"self-center"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-end shrink-0"[39m
+                    [33mdata-testid[39m=[32m"kpi-bars"[39m
+                    [33mstyle[39m=[32m"height: 44px; gap: 5px;"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"origin-bottom rounded-[3px] bg-dash-red"[39m
+                      [33mstyle[39m=[32m"height: 15%; width: 10px; transform: none;"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative rounded-2xl bg-card border border-border/70 p-5 flex flex-col gap-3 min-h-[132px]"[39m
+              [33mdata-testid[39m=[32m"kpi-card"[39m
+              [33mstyle[39m=[32m"opacity: 1;"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex gap-4 items-start"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"w-14 h-14 rounded-2xl flex items-center justif...
+ ❯ Proxy.waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/components/talkx/__tests__/TalkXSuppression.states.test.tsx:65:11
+     63|   it('consulta com erro: não mostra nenhum dos vazios da tela', async …
+     64|     wrap(<TalkXSuppression />);
+     65|     await waitFor(() => {
+       |           ^
+     66|       expect(screen.getByText(/Não foi possível carregar/)).toBeTruthy…
+     67|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  7 failed | 52 passed (59)
+   Start at  04:41:59
+   Duration  28.71s (transform 4.77s, setup 1.39s, import 10.01s, tests 44.57s, environment 5.00s)
+
