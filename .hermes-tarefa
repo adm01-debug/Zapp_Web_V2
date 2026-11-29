@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=ci-db-guard-message-attempts
+ID=2610131909c7ad
+BRANCH=v2/ci-db-guard-message-attempts-2610131909c7ad
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ci-db-guard-message-attempts-2610131909c7ad
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T19:09:48-03:00
+KANBAN=t_fad10863
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ci-db-guard-message-attempts-2610131909c7ad/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610131909c7ad
+PRONTO_SHA=e0fd54511d4f98562a9b25b94a0b4f26a244f855
