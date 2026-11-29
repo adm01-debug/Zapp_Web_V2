@@ -29,6 +29,8 @@ import { buildTalkxLinkPlaceholder, useTalkXLinks } from '@/hooks/integrations/u
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { useTalkxAi } from '@/hooks/talkx/useTalkxAi';
 import { TalkXMediaDropzone } from './TalkXMediaDropzone';
+import { TalkXInteractiveEditor } from './TalkXInteractiveEditor';
+import { validateTalkxInteractive } from './talkxInteractive';
 import type { TalkxMediaValue } from './useTalkXMediaUpload';
 import { IconTile, ModuleBreadcrumb, WhatsAppBubble, OBJECTIVES, VARIABLE_KEYS, fmtInt, fmtPct, fmtAgo, personalizePreview, RailCard, MetaRow, fmtDateTime, TalkXWhatsAppDisconnectedState } from './talkxShared';
 import { InitialsAvatar } from '@/components/dashboard/overview/DashboardCard';
@@ -542,6 +544,8 @@ function StepMessage({ ed }: { ed: WizardState }) {
   // X128 — os chips de variável inserem NA POSIÇÃO DO CURSOR pelo handle do
   // editor único; antes o chip anexava no fim do texto.
   const editorRef = React.useRef<TalkXMessageEditorHandle>(null);
+  // X119: o mesmo validador do banco; a mensagem de erro aparece embaixo do editor.
+  const interactiveValidation = validateTalkxInteractive(ed.interactive);
   // Só admin/supervisor escreve link (mesmo predicado da RPC `talkx_upsert_link`).
   // `true` estrito: enquanto a RPC não respondeu o botão não aparece, em vez de
   // aparecer e falhar com 42501.
@@ -721,6 +725,18 @@ function StepMessage({ ed }: { ed: WizardState }) {
             </div>
           </div>
         )}
+        {/* X119/X130 — botoes ou enquete que o cliente recebe junto da mensagem.
+            Com midia o CTA vai como legenda; sem midia o envio e de botoes/enquete. */}
+        <div className="mt-3">
+          <TalkXInteractiveEditor
+            value={ed.interactive}
+            onChange={ed.setInteractive}
+            messageBody={ed.messageTemplate}
+          />
+          {!interactiveValidation.ok && (
+            <p role="alert" className="mt-2 text-2xs text-dash-amber">{interactiveValidation.errors[0]}</p>
+          )}
+        </div>
       </SectionCard>
 
       {avisoIa && (

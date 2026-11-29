@@ -128,9 +128,13 @@ export function talkxInteractiveReserveText(value: TalkxInteractive | null | und
   const mode = talkxInteractiveMode(value);
 
   if (mode === 'buttons') {
-    (value?.buttons ?? []).forEach((button, index) => {
+    let linkNumber = 0;
+    (value?.buttons ?? []).forEach((button) => {
       const url = button?.type === 'link' ? button.url?.trim() : '';
-      if (url) lines.push(`${index + 1}. ${button.label.trim()}: ${url}`);
+      if (!url) return;
+      // A numeracao so avanca nos botoes que entram na lista.
+      linkNumber += 1;
+      lines.push(`${linkNumber}. ${button.label.trim()}: ${url}`);
     });
   } else if (mode === 'poll' && value?.poll) {
     lines.push(`Enquete: ${value.poll.question.trim()}`);
