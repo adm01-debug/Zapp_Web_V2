@@ -1,0 +1,7 @@
+On branch v2/ai-sentiment-summary-agregado-2610131830b360
+nothing to commit, working tree clean
+ANTES DE ENTREGAR — há código alterado sem nenhum teste novo/alterado neste commit:
+   src/integrations/supabase/types.ts
+Teste que prova o defeito (vermelho sem a correção, verde com ela) é exigido; um roteiro em .tmp/ não conta, precisa estar no commit. Sem ele o revisor recusa. Adicione o teste e feche de novo.
+Se o cartão pede só uma mudança sem teste cabível (ex.: só texto/doc), rode este MESMO comando de novo sem mudar nada e explique no relato por quê.
+FECHAR_RC=3

@@ -1,0 +1,17 @@
+PROJETO=Zapp_Web_V2
+SLUG=ai-sentiment-summary-agregado
+ID=2610131830b360
+BRANCH=v2/ai-sentiment-summary-agregado-2610131830b360
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ai-sentiment-summary-agregado-2610131830b360
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T18:30:19-03:00
+KANBAN=t_e3c75d53
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ai-sentiment-summary-agregado-2610131830b360/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610131830b360
+APLICADA_LOCAL=20261013213816_ai_sentiment_summary.sql sha=5797048ab3942fbc
+APLICADA_LOCAL=20261013213816_ai_sentiment_summary.sql sha=5797048ab3942fbc
+PRONTO_SHA=5fa41cab401ada4084b27c59014774875c16416a
