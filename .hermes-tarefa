@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=lista-tabela-grupos-recolhiveis-concluid
+ID=26101219459b09
+BRANCH=v2/lista-tabela-grupos-recolhiveis-concluid-26101219459b09
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/lista-tabela-grupos-recolhiveis-concluid-26101219459b09
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T19:45:24-03:00
+KANBAN=t_822169e5
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/lista-tabela-grupos-recolhiveis-concluid-26101219459b09/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-26101219459b09
