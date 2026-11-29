@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b08-2610171448f9ec
+
+····
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:52:50
+   Duration  2.15s (transform 76ms, setup 114ms, import 59ms, tests 1.51s, environment 377ms)
+

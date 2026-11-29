@@ -1,0 +1,49 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b08-2610171448f9ec/.tmp/prova-base
+
+··x·
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hooks/realtime/__tests__/messageSender.reply.test.ts > messageSender — clientMessageId chega ao enqueue (B08) > repasse o clientMessageId da acao como p_client_message_id
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'enqueue_outbound_message', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "enqueue_outbound_message",
+-   ObjectContaining {
+-     "p_client_message_id": "cli-fixo-1",
++   {
++     "p_caption": undefined,
++     "p_client_message_id": "6b2388a7-550d-4138-b0c4-0a30193c6264",
++     "p_contact_id": "c2",
++     "p_content": "nota de voz",
++     "p_media_url": undefined,
++     "p_message_type": "audio",
++     "p_reply_to_id": undefined,
++     "p_whatsapp_connection_id": undefined,
+    },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/realtime/__tests__/messageSender.reply.test.ts:63:21
+     61|     await sendMessageToContact('c2', 'nota de voz', 'audio', undefined…
+     62|
+     63|     expect(rpcMock).toHaveBeenCalledWith(
+       |                     ^
+     64|       'enqueue_outbound_message',
+     65|       expect.objectContaining({ p_client_message_id: 'cli-fixo-1' }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  14:52:54
+   Duration  2.30s (transform 80ms, setup 114ms, import 66ms, tests 1.51s, environment 514ms)
+

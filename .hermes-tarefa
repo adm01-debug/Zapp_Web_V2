@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=merge-hooks-b08
+ID=2610171448f9ec
+BRANCH=v2/merge-hooks-b08-2610171448f9ec
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b08-2610171448f9ec
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:48:08-03:00
+KANBAN=t_80784e0c
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/merge-hooks-b08-2610171448f9ec/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171448f9ec
+PRONTO_SHA=735e204c52a2a2d1204dbb64cebfa71150a981f1
