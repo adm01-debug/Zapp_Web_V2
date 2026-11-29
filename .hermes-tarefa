@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=transfer-conversation-rpc
+ID=2610111055f10f
+BRANCH=v2/transfer-conversation-rpc-2610111055f10f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/transfer-conversation-rpc-2610111055f10f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T10:55:59-03:00
+KANBAN=t_ae4cb0eb
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/transfer-conversation-rpc-2610111055f10f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111055f10f
