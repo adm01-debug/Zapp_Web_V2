@@ -1,0 +1,26 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-12413a9a-2610101945c538
+
+ ❯ src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx (12 tests | 1 failed | 11 skipped) 180ms
+     × sonda/indisponíveis: o que renderiza 178ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx > TalkXCampaignPaused — cabeçalho, banner e ações (Tela 13) > sonda/indisponíveis: o que renderiza
+Error: SONDA {"Resumo de Enviados":true,"Nenhum envio registrado nesta campanha ainda.":false,"Enviados 0":true,"Principais Métricas":true,"93%":true}
+ ❯ src/components/talkx/__tests__/TalkXCampaignPaused.test.tsx:271:11
+    269|     const achados: Record<string, boolean> = {};
+    270|     for (const t of textos) achados[t] = screen.queryByText(t) !== nul…
+    271|     throw new Error(`SONDA ${JSON.stringify(achados)}`);
+       |           ^
+    272|   });
+    273|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  20:16:18
+   Duration  2.95s (transform 395ms, setup 267ms, import 1.31s, tests 180ms, environment 1.06s)
+

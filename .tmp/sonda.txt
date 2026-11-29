@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-12413a9a-2610101945c538
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 11 skipped (12)
+   Start at  20:08:46
+   Duration  2.67s (transform 823ms, setup 456ms, import 1.13s, tests 243ms, environment 686ms)
+
