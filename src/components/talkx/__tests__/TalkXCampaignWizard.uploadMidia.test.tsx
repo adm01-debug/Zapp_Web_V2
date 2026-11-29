@@ -159,13 +159,13 @@ describe('TalkXCampaignWizard — anexar mídia por upload (X129)', () => {
   });
 
   it('o passo de mensagem oferece envio de arquivo, não só URL', () => {
-    render(<TalkXCampaignWizard onClose={vi.fn()} />);
+    render(<TalkXCampaignWizard campaign={null} onClose={vi.fn()} />);
     expect(screen.getByTestId('talkx-media-input')).toBeInTheDocument();
     expect(screen.getByText(/Envie um arquivo/i)).toBeInTheDocument();
   });
 
   it('arquivo recusado pela regra do bucket não chama o Storage', () => {
-    render(<TalkXCampaignWizard onClose={vi.fn()} />);
+    render(<TalkXCampaignWizard campaign={null} onClose={vi.fn()} />);
     const file = new File([new Uint8Array(1)], 'malicioso.exe', { type: 'application/x-msdownload' });
     fireEvent.change(screen.getByTestId('talkx-media-input'), { target: { files: [file] } });
     expect(h.ed.setMediaUrl).not.toHaveBeenCalled();
@@ -173,12 +173,14 @@ describe('TalkXCampaignWizard — anexar mídia por upload (X129)', () => {
   });
 
   it('arquivo aceito sobe para talkx-media e vira a mídia do formulário', async () => {
-    render(<TalkXCampaignWizard onClose={vi.fn()} />);
+    render(<TalkXCampaignWizard campaign={null} onClose={vi.fn()} />);
     const file = new File([new Uint8Array(1)], 'contrato.pdf', { type: 'application/pdf' });
     fireEvent.change(screen.getByTestId('talkx-media-input'), { target: { files: [file] } });
     await waitFor(() => expect(h.ed.setMediaUrl).toHaveBeenCalled());
-    const url = vi.mocked(h.ed.setMediaUrl).mock.calls[0][0] as string;
-    expect(url.startsWith('talkx-media/')).toBe(true);
-    expect(mocks.upload.mock.calls[0][0]).toBe('talkx-media');
+    const chamadas = (h.ed.setMediaUrl as unknown as { mock: { calls: unknown[][] } }).mock.calls;
+    const url = String(chamadas[0][0]);
+    expect(String(url)).toMatch(/^talkx-media\/[^/]+\/.+-contrato\.pdf$/);
+    expect(mocks.upload.mock.calls[0]?.[0]).toBe('talkx-media');
+    expect(String(mocks.upload.mock.calls[0]?.[1])).toContain('contrato.pdf');
   });
 });
