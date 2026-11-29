@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=kpi-barra-tarefas-testes
+ID=26101117547d5f
+BRANCH=v2/kpi-barra-tarefas-testes-26101117547d5f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-barra-tarefas-testes-26101117547d5f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T17:54:44-03:00
+KANBAN=t_5c87e35b
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-barra-tarefas-testes-26101117547d5f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-26101117547d5f
