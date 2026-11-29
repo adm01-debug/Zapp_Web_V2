@@ -28,6 +28,14 @@ import {
 } from "../_shared/messaging/index.ts";
 import type { Logger } from "../_shared/validation.ts";
 import {
+  isTalkxInteractive,
+  isInteractiveRejection,
+  type TalkxInteractive,
+  talkxInteractiveEndpoint,
+  talkxInteractivePayload,
+  talkxInteractiveReserveText,
+} from "../_shared/talkx-interactive-send.ts";
+import {
   EFFECT_TALKX_RECIPIENT_SEND,
   enqueueEffectReconcile,
 } from "../_shared/effect-reconcile.ts";
@@ -276,6 +284,30 @@ async function enqueueRecipientReconciliation(
   }
 }
 
+/**
+ * X130: POST do interativo. Fica aqui (e nao num helper generico) porque usa o
+ * mesmo `evoFetch` de retry/timeout/conexao do resto do envio.
+ */
+async function postTalkxInteractive(
+  evolutionUrl: string,
+  evolutionKey: string,
+  instanceId: string,
+  params: { number: string; text: string; interactive: TalkxInteractive },
+  signal?: AbortSignal,
+  instanceToken?: string,
+): Promise<Response> {
+  return await evoFetch(
+    evolutionUrl,
+    evolutionKey,
+    `${talkxInteractiveEndpoint(params.interactive)}/${instanceId}`,
+    talkxInteractivePayload(params.interactive, { number: params.number, text: params.text }),
+    undefined,
+    undefined,
+    signal,
+    instanceToken,
+  );
+}
+
 export async function processRecipient(
   deps: ProcessRecipientDeps,
   recipient: ProcessRecipientRow,
@@ -478,7 +510,17 @@ export async function processRecipient(
   }
   const recipientHasMedia = effectiveMediaUrl !== null && effectiveMediaType !== null;
 
+  // X064/X130: botoes ou enquete da campanha + o texto que o cliente le quando
+  // o aparelho nao exibe o interativo. `interactive` e da CAMPANHA (nao do
+  // destinatario): o snapshot pessoal so guarda o texto.
+  const campaignInteractive = isTalkxInteractive(campaign.interactive) ? campaign.interactive : null;
+  const reserveText = campaignInteractive
+    ? talkxInteractiveReserveText(campaignInteractive, personalizedMsg)
+    : personalizedMsg;
+
   let providerPostAttempted = false;
+  // X064: true quando o interativo foi recusado e a mensagem saiu como texto.
+  let sendInteractiveFellBack = false;
   // IA-047: id do provedor quando ELE respondeu mas a CONFIRMAÇÃO no banco
   // falhou. Vive fora do try para que o catch (quarentena) possa enfileirar a
   // reconciliação com o id conhecido. Fica `null` quando nem chegamos a recebê-lo.
@@ -591,6 +633,12 @@ export async function processRecipient(
     const abortCtrl = new AbortController();
     sendTimeout = setTimeout(() => abortCtrl.abort(), 20_000);
 
+    // X130: quando a campanha tem CTA, o provedor recebe os botoes junto da
+    // mensagem. Sem midia e com interativo, o envio e o de botoes/enquete; com
+    // midia, o CTA vai como `caption` do proprio midia (o provedor nao aceita
+    // botoes junto de midia por esta rota).
+    const sendInteractive = campaignInteractive !== null && !recipientHasMedia;
+
     if (recipientHasMedia) {
       const mediaEndpoint = getMediaEndpoint(effectiveMediaType!);
       const mediaSource = (effectiveMediaUrl !== campaign.media_url)
@@ -616,6 +664,26 @@ export async function processRecipient(
           },
         undefined, undefined, abortCtrl.signal, instanceToken ?? undefined,
       );
+    } else if (sendInteractive) {
+      await markProviderDispatch();
+      providerPostAttempted = true;
+      sendResponse = await postTalkxInteractive(evolutionUrl, evolutionKey, beforeSendInstanceId, {
+        number: phone,
+        interactive: campaignInteractive!,
+        text: personalizedMsg,
+      }, abortCtrl.signal, instanceToken ?? undefined);
+      // Fallback (X064): o provedor recusou o interativo (aparelho/versao que
+      // nao aceita). O cliente recebe o texto reserva com os links e as opcoes
+      // escritas, em vez de ficar sem a mensagem.
+      if (isInteractiveRejection(sendResponse.status)) {
+        await sendResponse.body?.cancel().catch(() => {});
+        sendInteractiveFellBack = true;
+        sendResponse = await evoFetch(evolutionUrl, evolutionKey,
+          `/message/sendText/${beforeSendInstanceId}`,
+          { number: phone, text: reserveText || personalizedMsg, delay: 0 },
+          undefined, undefined, abortCtrl.signal, instanceToken ?? undefined,
+        );
+      }
     } else {
       await markProviderDispatch();
       providerPostAttempted = true;
