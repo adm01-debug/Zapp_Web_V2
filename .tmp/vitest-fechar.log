@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-talkx-editor-vazio-2610132020148a
+
+···········
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  21:42:03
+   Duration  8.97s (transform 1.46s, setup 359ms, import 2.58s, tests 4.89s, environment 934ms)
+

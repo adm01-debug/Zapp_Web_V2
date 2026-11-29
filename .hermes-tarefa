@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=tl-122-talkx-editor-vazio
+ID=2610132020148a
+BRANCH=v2/tl-122-talkx-editor-vazio-2610132020148a
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-talkx-editor-vazio-2610132020148a
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T20:20:58-03:00
+KANBAN=t_40530828
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-122-talkx-editor-vazio-2610132020148a/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610132020148a
+PRONTO_SHA=cf953c6660a4a4589d6667fcda90e819f7e67b95

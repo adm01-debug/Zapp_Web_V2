@@ -1,0 +1,23 @@
+OK      db_guard        0s
+OK      tipos          10s
+OK      lint          125s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+FALHOU  testes        829s  (ver /home/joaquim_ataides/.local/state/zapp-verify/454011ed8c74/testes.log)
+     94|
+ ❯ listOnTimeout node:internal/timers:635:17
+ ❯ processTimers node:internal/timers:571:7
+
+This error originated in "src/components/settings/__tests__/SoundCustomizationPanel.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1495 passed | 5 skipped (1500)
+      Tests  13203 passed | 24 expected fail | 48 todo (13275)
+     Errors  1 error
+   Start at  01:07:18
+   Duration  828.28s (transform 63.92s, setup 290.69s, import 541.62s, tests 956.82s, environment 1234.27s)
+
+error: script "test" exited with code 1
+VERIFY: VERMELHO em testes (965s)
+EXIT=1
