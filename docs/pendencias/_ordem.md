@@ -67,7 +67,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 61. [CT-021](<rls-vendedor-va-sa-os-pra-prios-contatos-ct021.md>) — RLS: vendedor vê só os próprios contatos · **P1** · NAO_INICIADO
 62. [CT-111](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
 63. [CT-112](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct112.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
-64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · NAO_INICIADO
+64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
 65. [U04](<selo-no-a-cone-de-e-mail-do-painel-u04.md>) — Selo no ícone de e-mail do painel · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
 66. [A11Y-CRM-02](<abas-da-conversa-sem-nome-1536-px-a11ycrm02.md>) — Abas da conversa sem nome < 1536 px · **P1** · ✅ JÁ PRONTO (28/11/2026)
 67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · IMPLEMENTADO (29/11/2026)
