@@ -1,7 +1,9 @@
 # DASH-054 — Contatos atendidos reais
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `useGoalsDashboard.ts:121-131` conta `resolvedContactsCount` por `contacts.conversation_status = 'resolved'` dentro da janela — nao mais por `contacts.created_at` atribuidos.
+
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
 ## Descrição e origem

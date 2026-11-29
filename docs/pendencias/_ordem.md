@@ -49,8 +49,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 43. [DASH-034](<nps-sem-teto-de-500-dash034.md>) — NPS sem teto de 500 · **P1** · NAO_INICIADO
 44. [DASH-035](<heatmaps-agregados-no-banco-dash035.md>) — Heatmaps agregados no banco · **P1** · NAO_INICIADO
 45. [DASH-053](<resolua-a-o-por-fatos-operacionais-dash053.md>) — Resolução por fatos operacionais · **P1** · NAO_INICIADO
-46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · NAO_INICIADO
-47. [DASH-068](<total-de-alertas-a-lista-recente-dash068.md>) — Total de alertas ≠ lista recente · **P1** · NAO_INICIADO
+46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · ✅ JÁ PRONTO (28/11/2026)
+47. [DASH-068](<total-de-alertas-a-lista-recente-dash068.md>) — Total de alertas ≠ lista recente · **P1** · ✅ JÁ PRONTO (28/11/2026)
 48. [DASH-075](<previsa-o-sem-95-de-confiana-a-dash075.md>) — Previsão sem "95% de confiança" · **P1** · NAO_INICIADO
 49. [DASH-084](<execua-a-o-idempotente-dash084.md>) — Execução idempotente · **P1** · NAO_INICIADO · depende: DASH-083
 50. [DASH-CONTROLS-001](<previsa-o-heura-stica-95-35-dashcontrols001.md>) — Previsão heurística (95%, 35) · **P1** · NAO_INICIADO
