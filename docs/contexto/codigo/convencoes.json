@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)",
    "docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)",
    "docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)",
    "chore(contexto): main recebe o snapshot gerado (automatico) (#3434)",
-   "chore(docs): F17, E09 e E83 verificados como prontos (#3444)",
-   "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)"
+   "chore(docs): F17, E09 e E83 verificados como prontos (#3444)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

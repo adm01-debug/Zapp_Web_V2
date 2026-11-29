@@ -726,7 +726,7 @@
     "ChurnPredictionDashboard"
    ],
    "export_default": null,
-   "linhas": 281,
+   "linhas": 282,
    "dominio": "components/ai",
    "hooks_locais": [
     "useReducedMotion"
@@ -3636,7 +3636,7 @@
     "VerTodasButton"
    ],
    "export_default": null,
-   "linhas": 309,
+   "linhas": 317,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useReducedMotion"
@@ -3837,7 +3837,7 @@
     "SystemHealthCardProps"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 89,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useSystemHealthSignals"

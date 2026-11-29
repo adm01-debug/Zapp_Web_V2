@@ -4263,6 +4263,7 @@
     "img",
     "menu",
     "menuitem",
+    "progressbar",
     "radio",
     "radiogroup",
     "status"
@@ -5077,6 +5078,7 @@
     "img",
     "listbox",
     "option",
+    "progressbar",
     "region",
     "status",
     "supervisor"
@@ -6623,6 +6625,7 @@
     "img",
     "menu",
     "menuitem",
+    "progressbar",
     "region",
     "status"
    ],
@@ -8511,6 +8514,7 @@
     "img",
     "menu",
     "menuitem",
+    "progressbar",
     "status"
    ],
    "arquivos_puxados": 85

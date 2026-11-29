@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0c906b14cee26665bd0445f8bdb7764846a9917",
+  "sha": "ec035a26642c69b3edfab0583ba1f37d286d90fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-29 01:14 UTC",
+  "generated_at": "2026-11-29 01:30 UTC",
   "files_total": 14781,
   "code_files": 8308,
-  "code_lines": 1252860
+  "code_lines": 1252870
  },
  "version": "1.3.2",
- "facts_hash": "46f0616cf7598fb5",
+ "facts_hash": "6201c724e0ccebb9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76942,7 +76942,7 @@
   {
    "module": "src/components",
    "files": 2361,
-   "lines": 401785,
+   "lines": 401795,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -308350,7 +308350,7 @@
    "params": [
     {
      "name": "TETO_BASELINE",
-     "value": "46"
+     "value": "45"
     }
    ],
    "tests": [
@@ -310665,7 +310665,7 @@
   },
   "src/components/ai/ChurnPredictionDashboard.tsx": {
    "path": "src/components/ai/ChurnPredictionDashboard.tsx",
-   "lines": 281,
+   "lines": 282,
    "exports": [
     "function ChurnPredictionDashboard"
    ],
@@ -320135,7 +320135,7 @@
   },
   "src/components/dashboard/overview/DashboardCard.tsx": {
    "path": "src/components/dashboard/overview/DashboardCard.tsx",
-   "lines": 309,
+   "lines": 317,
    "exports": [
     "function DashboardCard",
     "function SectionHeader",
@@ -320272,7 +320272,7 @@
   },
   "src/components/dashboard/overview/SystemHealthCard.tsx": {
    "path": "src/components/dashboard/overview/SystemHealthCard.tsx",
-   "lines": 88,
+   "lines": 89,
    "exports": [
     "interface SystemHealthCardProps",
     "function SystemHealthCard"
@@ -432337,10 +432337,49 @@
   }
  },
  "git": {
-  "sha": "c0c906b14cee26665bd0445f8bdb7764846a9917",
+  "sha": "ec035a26642c69b3edfab0583ba1f37d286d90fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ec035a2",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
+     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
+     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
+     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
+     "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
+     "docs/pendencias/bota-es-sa-a-cone-sem-nome-a11y04.md",
+     "docs/pendencias/bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md",
+     "docs/pendencias/combobox-de-filtros-sem-nome-acessa-vel-a11y02.md",
+     "docs/pendencias/mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md",
+     "docs/pendencias/segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md",
+     "src/__tests__/a11y/icon-button-names.test.ts",
+     "src/__tests__/a11y/icon-buttons-baseline.json",
+     "src/components/ai/ChurnPredictionDashboard.tsx",
+     "src/components/dashboard/AgentPerformancePanel.tsx",
+     "src/components/dashboard/DashboardWidgetRenderer.tsx",
+     "src/components/dashboard/GoalsDashboard.tsx",
+     "src/components/dashboard/SatisfactionAgentRanking.tsx",
+     "src/components/dashboard/SentimentAlertsDashboard.tsx",
+     "src/components/dashboard/SentimentTrendChart.tsx",
+     "src/components/dashboard/overview/DashboardCard.tsx",
+     "src/components/dashboard/overview/SystemHealthCard.tsx",
+     "src/components/gamification/AchievementDetailDialog.tsx",
+     "src/components/gamification/AchievementsStats.tsx",
+     "src/components/gamification/AchievementsSystem.tsx",
+     "src/components/gamification/MiniGameDialogs.tsx",
+     "src/components/inbox/ai-tools/SentimentTab.tsx",
+     "src/components/queues/SLAAgentTable.tsx",
+     "src/components/queues/SLAMetricCards.tsx",
+     "src/components/talkx/TalkXOverview.tsx",
+     "src/components/talkx/TalkXSegments.tsx"
+    ]
+   },
    {
     "sha": "c0c906b",
     "date": "2026-11-28",
@@ -432843,38 +432882,20 @@
      "src/pages/admin/LinkPreviewCachePage.tsx",
      "src/routes/AppRoutes.tsx"
     ]
-   },
-   {
-    "sha": "87ddee7",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): politica de protecao de contatos ganha tela de gestao (#3413)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "inventario/estado/rotas.json",
-     "src/components/security/ContactProtectionPolicyPanel.tsx",
-     "src/components/security/SecurityView.tsx",
-     "src/components/security/__tests__/ContactProtectionPolicyPanel.test.tsx",
-     "src/hooks/__tests__/useContactProtectionPolicy.test.tsx",
-     "src/hooks/security/useContactProtectionPolicy.ts",
-     "src/hooks/system/usePrefetch.ts",
-     "src/pages/admin/ContactProtectionPage.tsx",
-     "src/routes/AppRoutes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/DB-INVENTORY.md",
-    10
+    9
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    7
    ],
    [
     "docs/talkx/ESTADOS.md",
     7
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    6
    ],
    [
     "supabase/schema-catalog.json",
@@ -432882,10 +432903,6 @@
    ],
    [
     "supabase/schema-manifest.json",
-    3
-   ],
-   [
-    "inventario/estado/rotas.json",
     3
    ],
    [
@@ -432921,27 +432938,31 @@
     2
    ],
    [
+    "inventario/estado/rotas.json",
+    2
+   ],
+   [
     "scripts/db-audit/known-violations.json",
     2
    ],
    [
-    "src/components/security/SecurityView.tsx",
-    2
-   ],
-   [
-    "src/hooks/system/usePrefetch.ts",
-    2
-   ],
-   [
-    "src/routes/AppRoutes.tsx",
-    2
-   ],
-   [
-    "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md",
+    "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
     1
    ],
    [
-    "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
+    1
+   ],
+   [
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
+    1
+   ],
+   [
+    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
+    1
+   ],
+   [
+    "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
     1
    ]
   ]

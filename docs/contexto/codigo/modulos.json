@@ -599,7 +599,7 @@
    "modulo": "components/ai",
    "arquivos": 4,
    "testes": 2,
-   "linhas": 740,
+   "linhas": 741,
    "itens_menu": [
     "Classificador IA",
     "Previsão Churn"
@@ -1967,7 +1967,7 @@
    "modulo": "components/dashboard",
    "arquivos": 74,
    "testes": 51,
-   "linhas": 9939,
+   "linhas": 9948,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -2121,6 +2121,7 @@
     "listbox",
     "log",
     "option",
+    "progressbar",
     "region",
     "status",
     "supervisor"
@@ -3591,6 +3592,7 @@
     "menu",
     "menuitem",
     "option",
+    "progressbar",
     "status",
     "supervisor"
    ],
@@ -5115,6 +5117,7 @@
     "img",
     "menu",
     "menuitem",
+    "progressbar",
     "region",
     "status"
    ],
@@ -11823,6 +11826,7 @@
     "menu",
     "menuitem",
     "option",
+    "progressbar",
     "status",
     "supervisor"
    ],

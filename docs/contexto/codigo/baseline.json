@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0c906b14cee26665bd0445f8bdb7764846a9917",
+  "commit": "ec035a26642c69b3edfab0583ba1f37d286d90fd",
   "branch": "main",
-  "data_commit": "2026-11-29T00:59:21Z",
+  "data_commit": "2026-11-28T22:27:45-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec035a26",
+    "data": "2026-11-28",
+    "assunto": "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)"
+   },
    {
     "sha": "c0c906b1",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "d91ac94f",
     "data": "2026-11-26",
     "assunto": "fix(db): cron de retenção do copiloto nunca gravou (subquery + kind errado) (#3417)"
-   },
-   {
-    "sha": "4e81b2b1",
-    "data": "2026-11-26",
-    "assunto": "feat(admin): aba Orçamento no Consumo IA — reservado x consumido do ledger (#3420)"
    }
   ],
-  "arquivos_mudados_7d": 1832,
+  "arquivos_mudados_7d": 1860,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 714
+    "mudancas": 715
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 410
+    "mudancas": 412
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 249
+    "mudancas": 248
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,25 +181,25 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 162
+    "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 158
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 145
+    "pasta": "src/components/dashboard",
+    "mudancas": 153
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/components/contacts",
     "mudancas": 145
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -246,11 +246,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
+    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
     "mudancas": 8
    },
    {
@@ -258,11 +258,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14934,
   "arquivos_codigo": 5259,
-  "linhas_codigo": 974171,
+  "linhas_codigo": 974181,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2361,
-   "linhas": 401785
+   "linhas": 401795
   },
   "src/config": {
    "arquivos": 3,
