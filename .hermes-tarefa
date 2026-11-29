@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=talkx-ramo-uf-reais
+ID=2610101948100c
+BRANCH=v2/talkx-ramo-uf-reais-2610101948100c
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-ramo-uf-reais-2610101948100c
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-10T19:48:31-03:00
+KANBAN=t_ef4a4a7c
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/talkx-ramo-uf-reais-2610101948100c/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-10
+DB_LOCAL=v2-2610101948100c
