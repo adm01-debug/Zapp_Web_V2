@@ -1,0 +1,4 @@
+ANTES DE ENTREGAR (isto NÃO é falha de verificação; nada foi verificado nem entregue ainda) — o juiz automático apontou:
+  1. Você mexeu em arquivo que o cartão não lista em 'ARQUIVOS QUE PODE TOCAR': src/components/tasks/TasksModule.tsx, src/components/tasks/shared/NewTaskDialog.tsx, src/components/tasks/shared/PriorityChip.tsx, src/components/tasks/shared/PriorityPill.tsx, src/components/tasks/shared/QuickAdd.tsx, src/components/tasks/shared/TasksHeaderMenu.tsx …. Reverta (achado fora do escopo vira comentário no cartã
+Corrija (commit novo) e feche de novo. Se o aviso não procede, rode este MESMO comando de novo sem mudar nada: a entrega segue, e explique no relato por quê. Não bloqueie o cartão por causa disto.
+RC=3

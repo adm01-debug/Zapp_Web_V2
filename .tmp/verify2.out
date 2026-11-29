@@ -1,0 +1,19 @@
+OK      db_guard        0s
+FALHOU  tipos         465s  (ver /home/joaquim_ataides/.local/state/zapp-verify/7ccb1cb4e98a/tipos.log)
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 62s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 123s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 184s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 244s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 304s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 364s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 424s
+tc-rapido: erro sem diagnóstico reconhecível
+tipos.sh: typecheck rápido falhou na EXECUÇÃO; refazendo com o ratchet completo
+ERRO no typecheck ratchet: TypeScript local nao encontrado. Execute a instalacao das dependencias primeiro.
+ há 662s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 723s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 783s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 843s
+zapp-sem: esperando vaga no pool 'pesado' (3 em uso) há 903s
+VERIFY: VERMELHO em tipos (465s)
+RC=1

@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=painel-e-modal-testes
+ID=26101319183834
+BRANCH=v2/painel-e-modal-testes-26101319183834
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/painel-e-modal-testes-26101319183834
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T19:19:01-03:00
+KANBAN=t_1284a61d
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/painel-e-modal-testes-26101319183834/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-26101319183834
+PRONTO_SHA=a998137d88b65482f4b08448379d8c90970259bc

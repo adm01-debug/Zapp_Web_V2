@@ -1,0 +1,4 @@
+ANTES DE ENTREGAR — o relato não bate com o diff real deste commit (checagem mecânica):
+   * RD1 o diff altera 17 arquivo(s) que o relato nunca cita: src/components/tasks/TasksModule.tsx, src/components/tasks/__tests__/TasksModule.test.tsx, src/components/tasks/__tests__/cardAcoes.test.tsx, src/components/tasks/__tests__/movimentoEContraste.test.tsx, src/components/tasks/shared/PriorityChip.tsx, src/components/tasks/shared/TasksHeaderMenu.tsx ...
+Corrija o relato (.tmp/relato.md) para citar o que o diff realmente muda — ou o diff, se sobrou/faltou arquivo — e feche de novo. Se está certo assim, rode este MESMO comando de novo sem mudar nada.
+RC=3

@@ -1,0 +1,3 @@
+ANTES DE ENTREGAR — um juiz adversarial conferiu o CRITÉRIO DE PRONTO contra o DIFF e não achou prova para:
+   * Critério 2: O diff não traz evidência de que zapp-verify . --rapido rodou verde; o relato só cita vitest em src/components/tasks e src/hooks/tasks.
+Entregue o que falta (commit novo) ou, se o ponto não procede, rode este MESMO comando de novo sem mudar nada e explique no relato por quê.

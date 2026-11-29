@@ -1,0 +1,2738 @@
+diff --git a/src/components/tasks/TasksModule.tsx b/src/components/tasks/TasksModule.tsx
+index 74a92135ee..b2c973a282 100644
+--- a/src/components/tasks/TasksModule.tsx
++++ b/src/components/tasks/TasksModule.tsx
+@@ -1,4 +1,4 @@
+-import { useState, useRef, useCallback, useEffect } from 'react';
++import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
+ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+ import { Filter, AlertTriangle } from 'lucide-react';
+ import { PageHeader } from '@/components/layout/PageHeader';
+@@ -21,9 +21,35 @@ import { TasksListMode }    from './list/TasksListMode';
+ import { TasksBoardMode }   from './board/TasksBoardMode';
+ import { TasksAgendaMode }  from './agenda/TasksAgendaMode';
+ import { WorkItemSheet }    from './shared/WorkItemSheet';
++import { TasksHeaderMenu }  from './shared/TasksHeaderMenu';
++import { useTasksUi }       from './shared/tasksUi';
+ 
+ const STORAGE_KEY = 'tasks-mode';
+ 
++/**
++ * Etapa 154 (plano, linha 434) — o modal "Nova tarefa" entra no bundle só
++ * quando abre (`import()` dinâmico): a Lista/Quadro/Agenda não pagam por um
++ * diálogo que quase nunca está na tela. Enquanto o pedaço chega, o fallback é
++ * `null` — o clique já mudou o estado e a superfície de trás continua viva.
++ */
++const NewTaskDialog = lazy(() =>
++  import('./shared/NewTaskDialog').then((m) => ({ default: m.NewTaskDialog })),
++);
++
++/**
++ * O modal lê o `TasksUiContext` (mesma fonte do botão do cabeçalho e da tecla
++ * `N`) e só existe montado com `modalOpen` — abrir de novo reabre limpo.
++ */
++function NewTaskModal() {
++  const { modalOpen } = useTasksUi();
++  if (!modalOpen) return null;
++  return (
++    <Suspense fallback={null}>
++      <NewTaskDialog />
++    </Suspense>
++  );
++}
++
+ export function TasksModule() {
+   const savedMode = (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) as TaskMode) || 'list';
+   const [mode, setModeState] = useState<TaskMode>(savedMode);
+@@ -97,9 +123,12 @@ export function TasksModule() {
+   // Etapa 43: o subtítulo do cabeçalho mostra números reais em pt-BR (separador
+   // de milhar) e com singular correto — "1 aberta", não "1 abertas".
+   // Fase F (auditoria): "reais" é literal — o filtro não muda o cabeçalho.
++  // Etapa 013 (plano, linha 251; imagem 05, linha 133): o subtítulo ganha a
++  // chamada "Seu espaço de execução" na frente das duas contagens.
+   const openCount = byStatusReal.backlog.length + byStatusReal.todo.length + byStatusReal.doing.length + byStatusReal.waiting.length;
+   const subtitleAbertas = `${openCount.toLocaleString('pt-BR')} ${openCount === 1 ? 'aberta' : 'abertas'}`;
+   const subtitleHoje = `${kpiReal.dueToday.toLocaleString('pt-BR')} para hoje`;
++  const subtitulo = `Seu espaço de execução · ${subtitleAbertas} · ${subtitleHoje}`;
+ 
+   // Flag de animacao de entrada: saiu da API do hook na etapa 18 e vive aqui.
+   const hasMounted = useRef(false);
+@@ -199,7 +228,10 @@ export function TasksModule() {
+   // `view === 'tasks'` e guarda de input. Aqui só chega o comando,
+   // pelo evento `tasks-shortcut` — o módulo não instala listener de teclado.
+   const aplicarAtalho = useCallback((id: string, key?: string) => {
+-    if (id === 'tasks-focus-quickadd') { quickAddRef.current?.focus(); return; }
++    // `tasks-focus-quickadd` (tecla `N`) NÃO é tratado aqui: desde a etapa 014
++    // o comando abre o modal de criação pelo `TasksUiContext`, e quem está
++    // dentro do provedor é o `TasksHeaderMenu` (este módulo monta o provedor,
++    // então não lê o próprio contexto).
+     if (id === 'tasks-mode') {
+       setMode(key === '2' ? 'board' : key === '3' ? 'agenda' : 'list');
+       return;
+@@ -265,7 +297,8 @@ export function TasksModule() {
+       <PageHeader
+         variant="plain"
+         title="Tarefas"
+-        subtitle={`${subtitleAbertas} · ${subtitleHoje}`}
++        subtitle={subtitulo}
++        actions={<TasksHeaderMenu />}
+         breadcrumbs={[{ label: 'Início', href: '/' }, { label: 'Tarefas' }]}
+       />
+ 
+@@ -397,6 +430,11 @@ export function TasksModule() {
+         doingCount={doingReal}
+         focusField={focusField}
+       />
++
++      {/* Etapa 154: modal "Nova tarefa" — montado sob demanda quando
++          `modalOpen`, aberto pelo botão do cabeçalho, pela tecla N e (adiante)
++          pelo menu das colunas. */}
++      <NewTaskModal />
+     </div>
+     </TasksUiProvider>
+   );
+diff --git a/src/components/tasks/__tests__/NewTaskDialog.destino.test.tsx b/src/components/tasks/__tests__/NewTaskDialog.destino.test.tsx
+index d3fb091a65..f30bfb005c 100644
+--- a/src/components/tasks/__tests__/NewTaskDialog.destino.test.tsx
++++ b/src/components/tasks/__tests__/NewTaskDialog.destino.test.tsx
+@@ -9,15 +9,21 @@
+  * o aviso aparece dentro do diálogo, com o texto exato, sem nenhum controle de
+  * escolha de destino (D10) e com o ícone decorativo (fora do nome acessível).
+  */
++import { resetSupabaseMock } from '@/test/mocks/tarefas';
++
+ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+-import { render, screen, cleanup } from '@testing-library/react';
++import { render, screen, cleanup, fireEvent } from '@testing-library/react';
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { axe } from 'vitest-axe';
+ 
++import { TasksUiProvider } from '@/components/tasks/shared/TasksUiContext';
++import { useTasksUi } from '@/components/tasks/shared/tasksUi';
+ import { NewTaskDialog } from '@/components/tasks/shared/NewTaskDialog';
+ 
+ const TEXTO = 'A tarefa será criada na Caixa de entrada.';
+ 
+ beforeEach(() => {
++  resetSupabaseMock();
+   if (!Element.prototype.hasPointerCapture) {
+     Element.prototype.hasPointerCapture = () => false;
+     Element.prototype.setPointerCapture = () => {};
+@@ -30,8 +36,28 @@ beforeEach(() => {
+ 
+ afterEach(() => cleanup());
+ 
++/** Monta o modal pelo MESMO caminho do módulo: `modalOpen` no `TasksUiContext`. */
++function AbrirModal() {
++  const { modalOpen, openModal } = useTasksUi();
++  return (
++    <>
++      <button type="button" onClick={openModal}>abrir modal</button>
++      {modalOpen && <NewTaskDialog />}
++    </>
++  );
++}
++
+ function renderDialog() {
+-  return render(<NewTaskDialog open onOpenChange={vi.fn()} />);
++  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
++  const utils = render(
++    <QueryClientProvider client={qc}>
++      <TasksUiProvider>
++        <AbrirModal />
++      </TasksUiProvider>
++    </QueryClientProvider>,
++  );
++  fireEvent.click(screen.getByRole('button', { name: 'abrir modal' }));
++  return utils;
+ }
+ 
+ describe('NewTaskDialog — destino da tarefa (etapa 164)', () => {
+diff --git a/src/components/tasks/__tests__/NewTaskDialog.integracao.test.tsx b/src/components/tasks/__tests__/NewTaskDialog.integracao.test.tsx
+new file mode 100644
+index 0000000000..db711527d9
+--- /dev/null
++++ b/src/components/tasks/__tests__/NewTaskDialog.integracao.test.tsx
+@@ -0,0 +1,271 @@
++/**
++ * Etapas 172 e 173 (plano, linhas 452-453; T46, imagem 04, secao 3.4) do modal
++ * "Nova tarefa": 172 testes do modal, 173 acessibilidade.
++ * Prova a COERENCIA prazo x lembrete MONTADA no modal (verde, ambar, vermelho e
++ * "sem prazo" dirigidos nos campos reais + "Ajustar" corrigindo o campo), o
++ * fluxo INTEGRADO de criar (titulo/contato/prioridade/prazo/lembrete num INSERT
++ * conferido no cliente Supabase falso), o descarte do rascunho, o
++ * pre-preenchimento por contexto e o anuncio/foco/movimento do modal.
++ */
++import { resetSupabaseMock, setWriteResult, supabaseMock } from '@/test/mocks/tarefas';
++
++import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
++import { axe } from 'vitest-axe';
++import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
++
++// O serviço falso de contatos (uma linha): o ContactCombobox REAL o consome.
++const h = vi.hoisted(() => ({
++  contatos: [{ id: 'c1', name: 'Ana Souza', phone: '11999998888', avatar_url: null }],
++}));
++
++vi.mock('@/hooks/crm/useContactsSearch', () => ({
++  useContactsSearch: () => ({ contacts: h.contatos, loading: false, handleSearchChange: () => {} }),
++}));
++
++import { TasksUiProvider } from '@/components/tasks/shared/TasksUiContext';
++import { useTasksUi } from '@/components/tasks/shared/tasksUi';
++import { NewTaskDialog } from '@/components/tasks/shared/NewTaskDialog';
++import { diaLocal, horaLocal } from '@/components/tasks/shared/localDateTime';
++import { duePresetISO, remindPresetISO } from '@/hooks/tasks/workItemPresets';
++
++/**
++ * 01/01/2030, 12:00 locais. A âncora é FUTURA de propósito: `createAndGetId`
++ * valida o lembrete contra o relógio REAL (`assertRemindNotInPast`), então um
++ * "Em 1 h" no passado real faria o INSERT ser recusado antes de chegar ao banco.
++ */
++const NOW = new Date(2030, 0, 1, 12, 0, 0, 0);
++const HOJE = '2030-01-01';
++const AMANHA_2359 = duePresetISO('tomorrow', NOW);
++const EM_1H = remindPresetISO('in1h', NOW);
++
++beforeEach(() => {
++  resetSupabaseMock();
++  setWriteResult({ data: { id: 'nt-1' }, error: null });
++  if (!Element.prototype.hasPointerCapture) {
++    Element.prototype.hasPointerCapture = () => false;
++    Element.prototype.setPointerCapture = () => {};
++    Element.prototype.releasePointerCapture = () => {};
++  }
++  if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
++});
++
++afterEach(() => cleanup());
++
++/** Botão de abertura (dono do foco de retorno) + controle externo + sonda. */
++function AbrirEMontar(props: Parameters<typeof NewTaskDialog>[0] = {}) {
++  const { modalOpen, openModal } = useTasksUi();
++  return (
++    <>
++      <button type="button" onClick={openModal}>abrir modal</button>
++      <button type="button">Controle externo</button>
++      <span data-testid="sonda-modal">{modalOpen ? 'aberto' : 'fechado'}</span>
++      {modalOpen && <NewTaskDialog now={NOW} {...props} />}
++    </>
++  );
++}
++
++function renderizar(props: Parameters<typeof NewTaskDialog>[0] = {}) {
++  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
++  render(
++    <QueryClientProvider client={qc}>
++      <TasksUiProvider>
++        <AbrirEMontar {...props} />
++      </TasksUiProvider>
++    </QueryClientProvider>,
++  );
++}
++
++function montar(props: Parameters<typeof NewTaskDialog>[0] = {}) {
++  renderizar(props);
++  fireEvent.click(screen.getByRole('button', { name: 'abrir modal' }));
++}
++
++function titulo() {
++  return screen.getByTestId('new-task-title') as HTMLInputElement;
++}
++function campo(testid: string) {
++  return screen.getByTestId(testid) as HTMLInputElement;
++}
++function coerencia() {
++  return screen.getByTestId('nt-coerencia');
++}
++function sonda() {
++  return screen.getByTestId('sonda-modal');
++}
++
++describe('NewTaskDialog — etapas 172–173 (integração e acessibilidade do modal)', () => {
++  it('172: prazo Amanhã + lembrete Em 1h deixam a coerência VERDE (role de status)', () => {
++    montar();
++
++    // Sem nada escolhido não há o que conferir (a faixa não existe).
++    expect(screen.queryByTestId('nt-coerencia')).toBeNull();
++
++    fireEvent.click(campo('new-task-prazo-amanha'));
++    fireEvent.click(campo('nt-lembrete-em-1h'));
++
++    const faixa = coerencia();
++    expect(faixa.getAttribute('data-state')).toBe('ok');
++    expect(faixa).toHaveAttribute('role', 'status');
++    expect(faixa).toHaveTextContent('Lembrete programado para antes do prazo.');
++    // Coerente não tem o que ajustar.
++    expect(screen.queryByTestId('nt-coerencia-ajustar')).toBeNull();
++  });
++
++  it('172: lembrete depois do prazo vira âmbar e o "Ajustar" corrige o campo para 1h antes', () => {
++    montar();
++
++    fireEvent.click(campo('new-task-prazo-hoje')); // 01/01 23:59
++    fireEvent.change(campo('nt-lembrete-data'), { target: { value: HOJE } });
++    fireEvent.change(campo('nt-lembrete-hora'), { target: { value: '23:59' } }); // igual ao prazo
++
++    const faixa = coerencia();
++    expect(faixa.getAttribute('data-state')).toBe('after_due');
++    expect(faixa).toHaveAttribute('role', 'alert');
++    expect(faixa).toHaveTextContent('O lembrete precisa ser antes do prazo.');
++
++    // O atalho ajusta o próprio campo de lembrete para 22:59 (1 h antes).
++    fireEvent.click(screen.getByTestId('nt-coerencia-ajustar'));
++
++    expect(campo('nt-lembrete-hora').value).toBe('22:59');
++    expect(coerencia().getAttribute('data-state')).toBe('ok');
++  });
++
++  it('172: lembrete sem prazo avisa em âmbar e NÃO oferece um ajuste que não resolveria', () => {
++    montar();
++
++    fireEvent.click(campo('nt-lembrete-em-1h'));
++
++    expect(coerencia().getAttribute('data-state')).toBe('no_due');
++    expect(coerencia()).toHaveTextContent('Sem prazo definido');
++    expect(screen.queryByTestId('nt-coerencia-ajustar')).toBeNull();
++  });
++
++  it('172: lembrete no passado avisa em vermelho (role de alerta)', () => {
++    montar();
++
++    fireEvent.click(campo('new-task-prazo-amanha'));
++    fireEvent.change(campo('nt-lembrete-data'), { target: { value: '2029-12-31' } });
++    fireEvent.change(campo('nt-lembrete-hora'), { target: { value: '09:00' } });
++
++    expect(coerencia().getAttribute('data-state')).toBe('in_past');
++    expect(coerencia()).toHaveAttribute('role', 'alert');
++    expect(coerencia()).toHaveTextContent('O lembrete precisa estar no futuro.');
++  });
++
++  it('172: o fluxo inteiro (campos, presets e coerência) leva prazo, lembrete e contato ao INSERT', async () => {
++    montar();
++
++    fireEvent.change(titulo(), { target: { value: 'Ligar para Ana sobre o orçamento' } });
++    fireEvent.click(screen.getByRole('radio', { name: 'Alta' }));
++
++    // Contato pelo combobox REAL (o serviço falso de uma linha).
++    fireEvent.click(campo('new-task-contact'));
++    fireEvent.click(await screen.findByRole('option', { name: /Ana Souza/ }));
++
++    fireEvent.click(campo('new-task-prazo-amanha'));
++    fireEvent.click(campo('nt-lembrete-em-1h'));
++    expect(coerencia().getAttribute('data-state')).toBe('ok');
++
++    // Criar pelo rodapé (etapa 167); o Ctrl+Enter já tem prova no rodape.test.
++    fireEvent.click(screen.getByRole('button', { name: 'Criar tarefa' }));
++
++    await waitFor(() => expect(supabaseMock.insert).toHaveBeenCalledTimes(1));
++    expect(supabaseMock.insert.mock.calls[0][0]).toMatchObject({
++      title: 'Ligar para Ana sobre o orçamento',
++      status: 'backlog',
++      priority: 'high',
++      contact_id: 'c1',
++      due_date: AMANHA_2359,
++      remind_at: EM_1H,
++    });
++    await waitFor(() => expect(sonda()).toHaveTextContent('fechado'));
++  });
++
++  it('172: prazo e lembrete vindos do contexto pré-preenchem os campos e nascem coerentes', () => {
++    montar({ defaultDueDate: AMANHA_2359, defaultRemindAt: EM_1H });
++
++    expect(campo('new-task-prazo-data').value).toBe(diaLocal(AMANHA_2359));
++    expect(campo('new-task-prazo-hora').value).toBe(horaLocal(AMANHA_2359));
++    expect(campo('nt-lembrete-data').value).toBe(diaLocal(EM_1H));
++    expect(campo('nt-lembrete-hora').value).toBe(horaLocal(EM_1H));
++    expect(coerencia().getAttribute('data-state')).toBe('ok');
++  });
++
++  it('172: descartar o rascunho não cria nada e o "Continuar editando" preserva o que foi digitado', async () => {
++    montar();
++    fireEvent.change(titulo(), { target: { value: 'Ligar para Ana' } });
++
++    fireEvent.keyDown(document.body, { key: 'Escape' });
++    expect(await screen.findByTestId('nt-descarte')).toBeTruthy();
++    fireEvent.click(screen.getByTestId('nt-descarte-continuar'));
++
++    await waitFor(() => expect(screen.queryByTestId('nt-descarte')).toBeNull());
++    expect(titulo().value).toBe('Ligar para Ana');
++
++    // Agora descarta de fato: fecha e nada vai ao banco.
++    fireEvent.keyDown(document.body, { key: 'Escape' });
++    fireEvent.click(await screen.findByTestId('nt-descarte-confirmar'));
++
++    await waitFor(() => expect(sonda()).toHaveTextContent('fechado'));
++    expect(supabaseMock.insert).not.toHaveBeenCalled();
++  });
++
++  it('173: o anúncio vem do diálogo — nome e descrição ligados por aria-*', () => {
++    montar();
++
++    const dialogo = screen.getByRole('dialog', { name: 'Nova tarefa' });
++    const descrito = dialogo.getAttribute('aria-describedby');
++    expect(descrito).toBeTruthy();
++    expect(document.getElementById(descrito as string)).toHaveTextContent(
++      'Capture agora. Organize o próximo passo.',
++    );
++    // O título também é um cabeçalho de verdade (leitor de tela navega por ele).
++    expect(screen.getByRole('heading', { name: 'Nova tarefa' })).toBeTruthy();
++  });
++
++  it('173: sem violação de acessibilidade (axe) com a coerência e a prévia na tela', async () => {
++    montar();
++    fireEvent.change(titulo(), { target: { value: 'Ligar para Ana' } });
++    fireEvent.click(campo('new-task-prazo-amanha'));
++    fireEvent.click(campo('nt-lembrete-em-1h'));
++    fireEvent.click(campo('nt-previa-gatilho'));
++
++    expect(coerencia()).toBeTruthy();
++    expect(await axe(document.body)).toHaveNoViolations();
++  });
++
++  it('173: o foco entra no modal e a tela de trás sai da árvore de acessibilidade (foco preso)', async () => {
++    renderizar();
++    // Gatilho e externo são lidos ANTES de abrir: abertos, ficam aria-hidden.
++    const gatilho = screen.getByRole('button', { name: 'abrir modal' });
++    const externo = screen.getByRole('button', { name: 'Controle externo' });
++    fireEvent.click(gatilho);
++
++    const dialogo = screen.getByRole('dialog', { name: 'Nova tarefa' });
++
++    // O foco inicial entra no modal (o Título recebe o `autoFocus`).
++    await waitFor(() => expect(dialogo).toContainElement(document.activeElement as HTMLElement));
++
++    // O resto da tela fica fora da árvore de acessibilidade — o modal é a única
++    // região alcançável pelo foco/leitor enquanto está aberto.
++    expect(externo.closest('[aria-hidden="true"]')).not.toBeNull();
++    expect(gatilho.closest('[aria-hidden="true"]')).not.toBeNull();
++    expect(dialogo.closest('[aria-hidden="true"]')).toBeNull();
++
++    // Os dois guardas de foco das bordas estão montados (o ciclo do TAB é do
++    // navegador e não roda no jsdom — ver a nota no topo do arquivo).
++    expect(document.querySelectorAll('[data-radix-focus-guard]').length).toBe(2);
++  });
++
++  it('173: o único movimento do modal (rotação do chevron da prévia) está sob motion-safe', () => {
++    montar();
++
++    const chevron = screen.getByTestId('nt-previa-gatilho').querySelector('svg');
++    expect(chevron).toBeTruthy();
++    const classe = chevron!.getAttribute('class') ?? '';
++    // `motion-safe:` desliga a rotação com `prefers-reduced-motion`.
++    expect(classe).toContain('transition-transform');
++    expect(classe).toContain('motion-safe:data-[state=open]:rotate-180');
++  });
++});
+diff --git a/src/components/tasks/__tests__/TasksModule.test.tsx b/src/components/tasks/__tests__/TasksModule.test.tsx
+index 9d1f3cfee7..a06df29c00 100644
+--- a/src/components/tasks/__tests__/TasksModule.test.tsx
++++ b/src/components/tasks/__tests__/TasksModule.test.tsx
+@@ -282,7 +282,9 @@ describe('TasksModule — etapa 43 (subtítulo com contagens reais)', () => {
+     renderModule();
+ 
+     // 4 nao concluidas (a, b, c, d) e 1 delas vence hoje; a concluida nao conta
+-    await waitFor(() => expect(screen.getByText('4 abertas · 1 para hoje')).toBeTruthy());
++    await waitFor(() =>
++      expect(screen.getByText('Seu espaço de execução · 4 abertas · 1 para hoje')).toBeTruthy(),
++    );
+   });
+ 
+   it('usa singular com uma única tarefa aberta', async () => {
+@@ -293,7 +295,9 @@ describe('TasksModule — etapa 43 (subtítulo com contagens reais)', () => {
+ 
+     renderModule();
+ 
+-    await waitFor(() => expect(screen.getByText('1 aberta · 1 para hoje')).toBeTruthy());
++    await waitFor(() =>
++      expect(screen.getByText('Seu espaço de execução · 1 aberta · 1 para hoje')).toBeTruthy(),
++    );
+   });
+ 
+   it('formata milhar em pt-BR (1.234, não 1234)', async () => {
+@@ -304,7 +308,9 @@ describe('TasksModule — etapa 43 (subtítulo com contagens reais)', () => {
+ 
+     renderModule();
+ 
+-    await waitFor(() => expect(screen.getByText('1.234 abertas · 0 para hoje')).toBeTruthy());
++    await waitFor(() =>
++      expect(screen.getByText('Seu espaço de execução · 1.234 abertas · 0 para hoje')).toBeTruthy(),
++    );
+   });
+ });
+ 
+@@ -470,14 +476,36 @@ describe('TasksModule — etapas 77/78 (atalhos do registry + aria-live)', () =>
+     expect(regiao.textContent).toBe('');
+   });
+ 
+-  it('N foca o QuickAdd', async () => {
++  it('N abre o modal de criação pelo contexto (etapa 014)', async () => {
+     setSelectResult({ data: [makeTaskRow()], error: null });
+     renderModule();
+     await screen.findByTestId('work-item-card');
+ 
++    const botao = screen.getByRole('button', { name: /Nova tarefa/ });
++    expect(botao.getAttribute('aria-expanded')).toBe('false');
++
+     comandar('tasks-focus-quickadd');
+ 
+-    expect(document.activeElement).toBe(screen.getByTestId('quick-add-input'));
++    // O mesmo estado que o modal (T35) consumirá: o botão que o abre sabe que
++    // está aberto, e o foco não sobra no QuickAdd (que ficaria atrás do modal).
++    await waitFor(() => expect(botao.getAttribute('aria-expanded')).toBe('true'));
++    expect(document.activeElement).not.toBe(screen.getByTestId('quick-add-input'));
++  });
++
++  it('etapa 154: o modal "Nova tarefa" só é montado com o contexto aberto (sob demanda)', async () => {
++    setSelectResult({ data: [makeTaskRow()], error: null });
++    renderModule();
++    await screen.findByTestId('work-item-card');
++
++    // Fechado: o diálogo não está no DOM — nem o pedaço do import dinâmico.
++    expect(screen.queryByTestId('new-task-dialog')).toBeNull();
++
++    comandar('tasks-focus-quickadd');
++
++    // O mesmo comando do botão "+ Nova tarefa"/tecla N monta o modal de verdade.
++    const dialogo = await screen.findByTestId('new-task-dialog');
++    expect(within(dialogo).getByRole('heading', { name: 'Nova tarefa' })).toBeTruthy();
++    expect(within(dialogo).getByLabelText('Título da tarefa')).toBeTruthy();
+   });
+ 
+   it('o atalho único de modo responde a 1, 2 e 3', async () => {
+@@ -670,17 +698,20 @@ describe('TasksModule — etapa 86 (modo padrão, deep-link e atalho N)', () =>
+     expect(screen.queryByTestId('work-item-sheet')).toBeNull();
+   });
+ 
+-  it('o atalho N na Agenda leva o foco ao QuickAdd do dia (único da tela)', async () => {
++  it('o atalho N abre o modal também na Agenda (o cabeçalho não muda com a visão)', async () => {
+     localStorage.setItem(MODE_STORAGE_KEY, 'agenda');
+     renderModule();
+     await screen.findAllByTestId('agenda-day-dots');
+ 
++    const botao = screen.getByRole('button', { name: /Nova tarefa/ });
++
+     act(() => {
+       document.dispatchEvent(new CustomEvent('tasks-shortcut', { detail: { id: 'tasks-focus-quickadd' } }));
+     });
+ 
++    await waitFor(() => expect(botao.getAttribute('aria-expanded')).toBe('true'));
++    // o QuickAdd do dia continua sendo o único da tela (nada de campo paralelo)
+     expect(screen.getAllByTestId('quick-add')).toHaveLength(1);
+-    expect(document.activeElement).toBe(screen.getByTestId('quick-add-input'));
+   });
+ });
+ 
+diff --git a/src/components/tasks/__tests__/WorkItemSheet.integracao.test.tsx b/src/components/tasks/__tests__/WorkItemSheet.integracao.test.tsx
+new file mode 100644
+index 0000000000..81f677f576
+--- /dev/null
++++ b/src/components/tasks/__tests__/WorkItemSheet.integracao.test.tsx
+@@ -0,0 +1,199 @@
++/**
++ * Etapas 150 e 151 (plano, linhas 423-424; T46, imagem 03, secao 3.3) do painel
++ * "Detalhes da tarefa": 150 testes do painel, 151 acessibilidade.
++ * Prova o caminho BOM do motivo obrigatorio (Aguardando + motivo no MESMO
++ * Ctrl+Enter), que descartar nao salva nem move nada, e a regua do bottom sheet
++ * (axe aberto e com o dialogo de descarte, foco entrando e a tela de tras fora
++ * da arvore). O gesto e dirigido nos controles REAIS (Radix Select, input,
++ * Ctrl+Enter no item); o que se le e `onSave`/`onMove`.
++ */
++import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
++import { axe } from 'vitest-axe';
++import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
++
++vi.mock('@/components/catalog/useSendProduct', () => ({ openContactChat: vi.fn() }));
++
++import { WorkItemSheet } from '@/components/tasks/shared/WorkItemSheet';
++import type { WorkItem } from '@/hooks/tasks/workItem.types';
++
++beforeEach(() => {
++  if (!Element.prototype.hasPointerCapture) {
++    Element.prototype.hasPointerCapture = () => false;
++    Element.prototype.setPointerCapture = () => {};
++    Element.prototype.releasePointerCapture = () => {};
++  }
++  if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
++});
++
++const matchMediaOriginal = window.matchMedia;
++
++/** Etapa 145: abaixo de `md` o painel é o bottom sheet MODAL do celular. */
++function telaNarrow() {
++  window.matchMedia = ((query: string) => ({
++    matches: query.includes('max-width: 767px'),
++    media: query,
++    onchange: null,
++    addListener: () => {},
++    removeListener: () => {},
++    addEventListener: () => {},
++    removeEventListener: () => {},
++    dispatchEvent: () => false,
++  })) as unknown as typeof window.matchMedia;
++}
++
++const base: WorkItem = {
++  id: 't1',
++  title: 'Ligar para o cliente',
++  description: null,
++  status: 'todo',
++  priority: 'medium',
++  due_date: null,
++  remind_at: null,
++  notified_at: null,
++  waiting_reason: null,
++  position: 0,
++  started_at: null,
++  status_changed_at: '2026-10-01T10:00:00.000Z',
++  completed_at: null,
++  contact_id: null,
++  created_by: 'u1',
++  assigned_to: 'u1',
++  created_at: '2026-10-01T10:00:00.000Z',
++  updated_at: '2026-10-01T10:00:00.000Z',
++  contact: null,
++};
++
++function props(over: Record<string, unknown> = {}) {
++  return {
++    item: base,
++    open: true,
++    onOpenChange: vi.fn(),
++    onSave: vi.fn(),
++    onMove: vi.fn(),
++    onSnooze: vi.fn(),
++    onSetReminder: vi.fn(),
++    onCancel: vi.fn(),
++    contactOptions: [{ id: 'c1', name: 'Ana Souza' }],
++    doingCount: 0,
++    ...over,
++  };
++}
++
++/** Radix Select abre pelo teclado no jsdom (pointerdown não basta). */
++async function abrirSelect(testid: string) {
++  const trigger = screen.getByTestId(testid);
++  trigger.focus();
++  fireEvent.keyDown(trigger, { key: 'ArrowDown', code: 'ArrowDown' });
++  return screen.findByRole('listbox');
++}
++
++describe('WorkItemSheet — etapas 150–151 (integração e acessibilidade do painel)', () => {
++  beforeEach(() => cleanup());
++  afterEach(() => {
++    window.matchMedia = matchMediaOriginal;
++    cleanup();
++  });
++
++  it('150: com Aguardando e o motivo digitado, o Ctrl+Enter salva estado e motivo no mesmo patch', async () => {
++    const p = props();
++    render(<WorkItemSheet {...p} />);
++
++    // O estado vem do option REAL do select de Estado (etapa 134).
++    await abrirSelect('sheet-estado');
++    fireEvent.click(await screen.findByRole('option', { name: 'Aguardando' }));
++
++    // A caixa do motivo (etapa 135) aparece e o painel se marca como editando.
++    expect(await screen.findByTestId('sheet-motivo-caixa')).toBeTruthy();
++    expect(screen.getByTestId('sheet-estado-edicao')).toHaveTextContent('Alterações não salvas');
++
++    // Salvar com a caixa vazia trava: erro inline e NADA sai para o chamador.
++    fireEvent.click(screen.getByTestId('sheet-salvar'));
++    expect(await screen.findByTestId('sheet-motivo-erro')).toHaveTextContent('Diga por que parou');
++    expect(p.onSave).not.toHaveBeenCalled();
++
++    // Com o motivo, o atalho do rodapé (etapa 141) salva o par inteiro.
++    fireEvent.change(screen.getByTestId('sheet-motivo'), {
++      target: { value: 'Cliente não respondeu' },
++    });
++    fireEvent.keyDown(screen.getByTestId('sheet-motivo'), {
++      key: 'Enter',
++      code: 'Enter',
++      ctrlKey: true,
++    });
++
++    await waitFor(() => expect(p.onMove).toHaveBeenCalledTimes(1));
++    // O estado é da máquina de estados (`onMove`), com o motivo junto (etapa 28).
++    expect(p.onMove).toHaveBeenCalledWith(base, 'waiting', 'Cliente não respondeu');
++    // E o motivo também vai no patch dos campos (caminho do `onSave`).
++    expect(p.onSave).toHaveBeenCalledWith(base, { waitingReason: 'Cliente não respondeu' });
++  });
++
++  it('150: descartar com alterações fecha o painel sem salvar nem mover a tarefa', async () => {
++    const p = props();
++    render(<WorkItemSheet {...p} />);
++
++    fireEvent.change(screen.getByTestId('sheet-titulo'), { target: { value: 'Outro título' } });
++    fireEvent.keyDown(document.body, { key: 'Escape', code: 'Escape' });
++
++    // A proteção da etapa 143 aparece e o "Descartar" é quem fecha.
++    fireEvent.click(await screen.findByTestId('sheet-descartar-confirmar'));
++
++    expect(p.onOpenChange).toHaveBeenCalledWith(false);
++    expect(p.onSave).not.toHaveBeenCalled();
++    expect(p.onMove).not.toHaveBeenCalled();
++    expect(p.onCancel).not.toHaveBeenCalled();
++  });
++
++  it('151: o bottom sheet do celular é o mesmo painel, com o título como nome acessível', async () => {
++    telaNarrow();
++    render(<WorkItemSheet {...props()} />);
++
++    const painel = screen.getByTestId('work-item-sheet');
++    // O título do SheetContent dá o nome acessível do diálogo.
++    expect(screen.getByRole('dialog', { name: 'Detalhes da tarefa' })).toBe(painel);
++  });
++
++  it('151: o bottom sheet não tem violação de acessibilidade (axe)', async () => {
++    telaNarrow();
++    render(<WorkItemSheet {...props()} />);
++
++    expect(await axe(document.body)).toHaveNoViolations();
++  });
++
++  it('151: nem com o diálogo de descarte aberto sobre o painel', async () => {
++    render(<WorkItemSheet {...props()} />);
++
++    fireEvent.change(screen.getByTestId('sheet-titulo'), { target: { value: 'Outro título' } });
++    fireEvent.keyDown(document.body, { key: 'Escape', code: 'Escape' });
++    await screen.findByTestId('sheet-descartar');
++
++    expect(await axe(document.body)).toHaveNoViolations();
++  });
++
++  it('151: o foco entra no bottom sheet e a tela de trás sai da árvore de acessibilidade (foco preso)', async () => {
++    telaNarrow();
++    const tela = (open: boolean) => (
++      <>
++        <WorkItemSheet {...props({ open })} />
++        <button type="button">Controle externo</button>
++      </>
++    );
++    // O botão de fora é lido ANTES de o sheet abrir: aberto, ele fica aria-hidden.
++    const { rerender } = render(tela(false));
++    const externo = screen.getByRole('button', { name: 'Controle externo' });
++    rerender(tela(true));
++
++    const painel = screen.getByTestId('work-item-sheet');
++
++    // O foco entra no painel ao abrir (o título recebe o `autoFocus`).
++    await waitFor(() => expect(painel).toContainElement(document.activeElement as HTMLElement));
++
++    // O resto da tela fica fora da árvore de acessibilidade — o bottom sheet é a
++    // única região alcançável pelo foco/leitor enquanto está aberto (o ciclo do
++    // TAB nativo é do navegador e não roda no jsdom; ver a nota do
++    // NewTaskDialog.integracao.test.tsx).
++    expect(externo.closest('[aria-hidden="true"]')).not.toBeNull();
++    expect(painel.closest('[aria-hidden="true"]')).toBeNull();
++    expect(document.querySelectorAll('[data-radix-focus-guard]').length).toBe(2);
++  });
++});
+diff --git a/src/components/tasks/__tests__/WorkItemSheet.test.tsx b/src/components/tasks/__tests__/WorkItemSheet.test.tsx
+index 8d31d16d41..5279e091ba 100644
+--- a/src/components/tasks/__tests__/WorkItemSheet.test.tsx
++++ b/src/components/tasks/__tests__/WorkItemSheet.test.tsx
+@@ -91,6 +91,12 @@ async function abrirPrioridade() {
+   return screen.findByRole('listbox');
+ }
+ 
++/** Etapa 142: o ⋮ do rodapé abre no pointerdown (Radix). */
++async function abrirMenuRodape() {
++  fireEvent.pointerDown(screen.getByTestId('sheet-menu'), { button: 0 });
++  return screen.findByRole('menu');
++}
++
+ describe('WorkItemSheet — FASE C (etapas 23–25)', () => {
+   beforeEach(() => cleanup());
+   afterEach(() => cleanup());
+@@ -162,13 +168,15 @@ describe('WorkItemSheet — FASE C (etapas 23–25)', () => {
+     expect(fazendo.getAttribute('aria-disabled')).toBe('true');
+   });
+ 
+-  it('25: Concluir move para done e Cancelar tarefa chama onCancel', () => {
++  it('25: Concluir move para done e Cancelar tarefa (no menu ⋮) chama onCancel', async () => {
+     const p = props();
+     render(<WorkItemSheet {...p} />);
+ 
+     fireEvent.click(screen.getByTestId('sheet-concluir'));
+     expect(p.onMove).toHaveBeenCalledWith(base, 'done');
+ 
++    // Etapa 142: "Cancelar tarefa" saiu do rodapé e entrou no menu ⋮.
++    await abrirMenuRodape();
+     fireEvent.click(screen.getByTestId('sheet-cancelar'));
+     expect(p.onCancel).toHaveBeenCalledWith(base);
+   });
+diff --git a/src/components/tasks/__tests__/cardAcoes.test.tsx b/src/components/tasks/__tests__/cardAcoes.test.tsx
+index db29717a0d..215cbf98a9 100644
+--- a/src/components/tasks/__tests__/cardAcoes.test.tsx
++++ b/src/components/tasks/__tests__/cardAcoes.test.tsx
+@@ -11,7 +11,7 @@
+  *  - 33: MoveToMenu só existe em ponteiro grosso.
+  */
+ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+-import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
++import { render, screen, cleanup, fireEvent, waitFor, within } from '@testing-library/react';
+ import React from 'react';
+ import { MemoryRouter } from 'react-router-dom';
+ import {
+@@ -366,7 +366,9 @@ describe('FASE C2 — integração com o TasksModule (28/29/32)', () => {
+     void kebab;
+ 
+     // O caminho do kebab é o mesmo portão do DnD; aqui ele é acionado pelo menu do card.
+-    const botoes = await screen.findAllByRole('button', { name: /mais ações|opções|menu/i });
++    // (escopo no CARD: o cabeçalho do módulo também tem um botão "Mais opções…",
++    //  e uma busca global pegaria o menu errado antes deste.)
++    const botoes = within(card).getAllByRole('button', { name: /mais ações|opções|menu/i });
+     await abrirMenu(botoes[0]);
+     const mover = screen.getByRole('menuitem', { name: /Mover para/ });
+     mover.focus();
+diff --git a/src/components/tasks/__tests__/movimentoEContraste.test.tsx b/src/components/tasks/__tests__/movimentoEContraste.test.tsx
+index 0c62698db9..60938d1911 100644
+--- a/src/components/tasks/__tests__/movimentoEContraste.test.tsx
++++ b/src/components/tasks/__tests__/movimentoEContraste.test.tsx
+@@ -175,13 +175,19 @@ describe('Etapa 80 — contraste AA dos estados (E.3)', () => {
+   }
+ 
+   it('o texto dos chips de prioridade usa o par de TEXTO (não a cor de preenchimento)', () => {
++    // D12 / etapa 170: Alta é o vermelho (par de texto `--destructive-text`).
+     const { container: high } = render(<PriorityChip priority="high" />);
+-    expect(high.firstElementChild?.className).toContain('text-[hsl(var(--warning-text))]');
+-    expect(high.firstElementChild?.className).not.toMatch(/(^|\s)text-warning(\s|$)/);
++    expect(high.firstElementChild?.className).toContain('text-[hsl(var(--destructive-text))]');
++    expect(high.firstElementChild?.className).not.toMatch(/(^|\s)text-destructive(\s|$)/);
+ 
+     const { container: urgent } = render(<PriorityChip priority="urgent" />);
+     expect(urgent.firstElementChild?.className).toContain('text-[hsl(var(--destructive-text))]');
+     expect(urgent.firstElementChild?.className).not.toMatch(/(^|\s)text-destructive(\s|$)/);
++
++    // Média é o âmbar (Média âmbar, D12) — e não o `primary` do segmento.
++    const { container: medium } = render(<PriorityChip priority="medium" />);
++    expect(medium.firstElementChild?.className).toContain('text-[hsl(var(--warning-text))]');
++    expect(medium.firstElementChild?.className).not.toMatch(/(^|\s)text-primary(\s|$)/);
+   });
+ 
+   it('DueChip: atrasado e "Hoje" usam o par de TEXTO do estado', () => {
+diff --git a/src/components/tasks/__tests__/primitivosCompartilhados.test.tsx b/src/components/tasks/__tests__/primitivosCompartilhados.test.tsx
+index 4f68e81f05..00472b47b8 100644
+--- a/src/components/tasks/__tests__/primitivosCompartilhados.test.tsx
++++ b/src/components/tasks/__tests__/primitivosCompartilhados.test.tsx
+@@ -141,9 +141,12 @@ describe('PriorityPill — prioridade com o rótulo de workItemLabels e uma cor
+     const media = classes('medium');
+     const baixa = classes('low');
+ 
+-    expect(alta).toContain('--warning-text');
++    // D12 / etapa 170: a pílula tem SEMPRE a cor da prioridade — Média é ÂMBAR
++    // (`--warning-text`), não `primary` (o azul é do segmento do controle).
++    expect(media).toContain('--warning-text');
++    expect(media).not.toContain('text-primary');
++    expect(alta).toContain('--destructive-text');
+     expect(urgente).toContain('--destructive-text');
+-    expect(media).toContain('text-primary');
+     expect(baixa).toContain('text-muted-foreground');
+ 
+     // quatro prioridades, quatro classes distintas
+diff --git a/src/components/tasks/shared/NewTaskDialog.tsx b/src/components/tasks/shared/NewTaskDialog.tsx
+index f4793274f6..479ba619ab 100644
+--- a/src/components/tasks/shared/NewTaskDialog.tsx
++++ b/src/components/tasks/shared/NewTaskDialog.tsx
+@@ -1,38 +1,344 @@
+-/**
+- * Modal "Nova tarefa" (seção 3.4 do plano, imagem 04) — casco mínimo.
+- *
+- * A etapa 164 (bloco "Destino da tarefa") monta aqui o seu aviso fixo; o casco
+- * existe para o bloco ser montado no modal real. As demais seções (título,
+- * contato, prioridade, prazo, lembrete, coerência, prévia) entram por cima em
+- * seus próprios cartões, sem reescrever isto.
+- */
++import { useMemo, useState, type KeyboardEvent } from 'react';
++import { ChevronDown, Plus } from 'lucide-react';
++import { toast } from 'sonner';
+ import {
+   Dialog,
+   DialogContent,
+   DialogDescription,
+-  DialogHeader,
+   DialogTitle,
+ } from '@/components/ui/dialog';
++import {
++  AlertDialog,
++  AlertDialogAction,
++  AlertDialogCancel,
++  AlertDialogContent,
++  AlertDialogDescription,
++  AlertDialogFooter,
++  AlertDialogHeader,
++  AlertDialogTitle,
++} from '@/components/ui/alert-dialog';
++import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
++import { Label } from '@/components/ui/label';
++import type { Priority } from '@/hooks/tasks/workItem.types';
++import { useMyWorkItems } from '@/hooks/tasks/useMyWorkItems';
++import { useContactsSearch } from '@/hooks/crm/useContactsSearch';
++import { undoToast } from '@/lib/undoToast';
++import { useTasksUi } from './tasksUi';
++import { ContactCombobox, type ContactOption } from './ContactCombobox';
++import { TaskTitleField } from './new-task/TaskTitleField';
++import { PrioritySegment } from './new-task/PrioritySegment';
++import { PrazoField } from './new-task/PrazoField';
++import { RemindField } from './new-task/RemindField';
++import { CoerenciaLembrete } from './new-task/CoerenciaLembrete';
+ import { DestinationBlock } from './new-task/DestinationBlock';
++import { TaskPreview } from './new-task/TaskPreview';
++import { InfoBox } from './new-task/InfoBox';
++import { NewTaskFooter } from './new-task/NewTaskFooter';
++import {
++  esquecerRascunhoDaCaptura,
++  lerRascunhoDaCaptura,
++} from './new-task/rascunhoDaCaptura';
+ 
+-export interface NewTaskDialogProps {
+-  open: boolean;
+-  onOpenChange: (open: boolean) => void;
++interface Props {
++  /** Contato já escolhido quando o modal nasce a partir de um contato (etapa 157). */
++  defaultContactId?: string | null;
++  /** Dados do contato acima, para o chip mostrar avatar + nome sem ir ao banco. */
++  defaultContact?: ContactOption | null;
++  /** Prazo inicial (ISO), quando o modal abre a partir de um dia/contexto (etapa 159). */
++  defaultDueDate?: string | null;
++  /** Lembrete inicial (ISO), quando o modal abre a partir de um contexto (etapa 160). */
++  defaultRemindAt?: string | null;
++  /** Relógio dos atalhos de prazo/lembrete; injetável nos testes. Padrão: agora. */
++  now?: Date;
+ }
+ 
+-export function NewTaskDialog({ open, onOpenChange }: NewTaskDialogProps) {
++/**
++ * Etapas 154 a 168 (plano, linhas 434 a 448; imagem 04, seção 3.4) — o modal
++ * "Nova tarefa" do módulo de Tarefas.
++ *
++ * O modal obedece ao MESMO `TasksUiContext` das outras superfícies: aberto pelo
++ * botão "+ Nova tarefa", pela tecla `N` e (adiante) pelo menu das colunas — o
++ * que muda a fonte é só quem chama `openModal()`. Quem o carrega sob demanda é
++ * o `TasksModule` (import dinâmico). O destino da tarefa é fixo na Caixa de
++ * entrada (D10), por isso não há estado de destino aqui.
++ *
++ * Nesta fatia entram as etapas 165 (coluna de prévia com o `WorkItemCard` real
++ * em modo prévia), 166 (caixa informativa), 167 (rodapé com dica de teclado,
++ * "Cancelar" e "Criar tarefa") e 168 (criação otimista). Prazo, lembrete,
++ * coerência e destino vêm montados das etapas 159, 160, 163 e 164.
++ *
++ * Criação (etapa 168): o caminho é o do módulo — `createAndGetId` de
++ * `useMyWorkItems`, a mesma mutation que o QuickAdd usa, com o item nascendo na
++ * Caixa de entrada, e a chave idempotente por clique cuidando do duplo submit.
++ * O aviso é o MESMO "Tarefa criada" do hook, só que na versão com "Desfazer":
++ * o toast simples é dispensado (`toast.dismiss`) e o `undoToast` põe o mesmo
++ * texto com a ação. Desfazer = cancelamento (D8) do item recém-criado, pelo
++ * `cancel` do próprio hook (o item vem da releitura da lista, porque o
++ * cancelamento é por item e não há "cancelar por id"). A narração para leitor
++ * de tela sai do próprio toast: o viewport do sonner (`App.tsx`) é região viva,
++ * então "Tarefa criada" é anunciado sem roubar o foco.
++ */
++export function NewTaskDialog({
++  defaultContactId = null,
++  defaultContact = null,
++  defaultDueDate = null,
++  defaultRemindAt = null,
++  now,
++}: Props) {
++  const { closeModal } = useTasksUi();
++  const { createAndGetId, cancel, refetch } = useMyWorkItems();
++
++  // Etapa 171: o ⋯ do QuickAdd deixa o que já foi digitado aqui (a leitura não
++  // consome — ver `rascunhoDaCaptura`). Sem rascunho, o modal nasce vazio.
++  const rascunho = lerRascunhoDaCaptura();
++
++  const [title, setTitle] = useState(rascunho?.title ?? '');
++  const [touched, setTouched] = useState(false);
++  const [contactId, setContactId] = useState<string | null>(rascunho?.contactId ?? defaultContactId);
++  const [priority, setPriority] = useState<Priority>(rascunho?.priority ?? 'medium');
++  const [dueDate, setDueDate] = useState<string | null>(rascunho?.dueDate ?? defaultDueDate);
++  const [remindAt, setRemindAt] = useState<string | null>(rascunho?.remindAt ?? defaultRemindAt);
++  const [enviando, setEnviando] = useState(false);
++
++  /** Etapa 169: <900px a prévia vira acordeão (gatilho com `aria-expanded`). */
++  const [previaAberta, setPreviaAberta] = useState(false);
++
++  /** Etapa 170: `criando` evita o pedido no fechamento legítimo pós-INSERT. */
++  const [confirmandoDescarte, setConfirmandoDescarte] = useState(false);
++  const [criando, setCriando] = useState(false);
++
++  const titleError = touched && !title.trim() ? 'Informe o título da tarefa.' : null;
++  const podeCriar = title.trim().length > 0;
++
++  /** Fecha de fato: esvazia o rascunho do QuickAdd e manda o modal embora. */
++  const fechar = () => {
++    esquecerRascunhoDaCaptura();
++    closeModal();
++  };
++
++  /** Etapa 170: Esc, X e clique fora passam por aqui antes de fechar. */
++  const tentarFechar = () => {
++    if (!criando && title.trim().length > 0) {
++      setConfirmandoDescarte(true);
++      return;
++    }
++    fechar();
++  };
++
++  /**
++   * Etapa 165: o `ContactCombobox` só devolve o id, então a prévia lê a busca
++   * que ele já faz (react-query dedupa a consulta pela mesma chave) e cai no
++   * `defaultContact` quando o modal já nasce a partir de um contato.
++   */
++  const { contacts: contatosBuscados } = useContactsSearch();
++  const contatoDaPrevia: ContactOption | null = useMemo(() => {
++    if (!contactId) return null;
++    if (defaultContact?.id === contactId) return defaultContact;
++    const achado = contatosBuscados.find((c) => c.id === contactId);
++    return achado
++      ? { id: achado.id, name: achado.name, phone: achado.phone, avatarUrl: achado.avatar_url }
++      : null;
++  }, [contactId, defaultContact, contatosBuscados]);
++
++  /**
++   * Etapa 168: fecha o modal e avisa. O `closeModal()` sai ANTES do INSERT
++   * resolver de propósito — a captura é otimista, a Caixa de entrada recebe o
++   * item no `invalidate` do hook e, se o banco recusar, o próprio hook já
++   * mostra o erro.
++   */
++  const criar = async () => {
++    const texto = title.trim();
++    setTouched(true);
++    if (!texto || enviando) return;
++
++    setEnviando(true);
++    setCriando(true);
++    let id: string | null = null;
++    try {
++      id = await createAndGetId({
++        title: texto,
++        status: 'backlog',
++        priority,
++        contactId,
++        dueDate,
++        remindAt,
++      });
++    } catch {
++      // O hook já avisa ("Erro ao criar tarefa" / "O horario do aviso ja passou").
++      setEnviando(false);
++      setCriando(false);
++      return;
++    }
++
++    fechar();
++    if (!id) return; // 23505: o pedido repetido caiu no índice único (já existe).
++    // O hook já tocou "Tarefa criada" simples; aqui vai a versão com "Desfazer".
++    toast.dismiss();
++    undoToast({
++      message: 'Tarefa criada',
++      icon: '✅',
++      // Desfazer = cancelamento (D8). O cancelamento é por ITEM, então o
++      // desfazer relê a lista do módulo (o create já invalidou; a releitura
++      // acha o item recém-criado) em vez de inventar um WorkItem a partir do id.
++      onUndo: async () => {
++        const { data } = await refetch();
++        const criada = data?.find((i) => i.id === id);
++        if (criada) await cancel(criada);
++      },
++    });
++  };
++
++  /** Etapa 167: `Enter` no título cria (sem modificador). */
++  const enterNoTitulo = (e: KeyboardEvent<HTMLDivElement>) => {
++    if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
++    e.preventDefault();
++    void criar();
++  };
++
++  /** Etapa 167: `Ctrl+Enter` (ou `Cmd+Enter`) em qualquer campo cria. */
++  const ctrlEnter = (e: KeyboardEvent<HTMLDivElement>) => {
++    if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
++    e.preventDefault();
++    void criar();
++  };
++
+   return (
+-    <Dialog open={open} onOpenChange={onOpenChange}>
++    <Dialog open onOpenChange={(aberto) => { if (!aberto) tentarFechar(); }}>
+       <DialogContent
++        size="lg"
+         data-testid="new-task-dialog"
+-        className="max-w-[min(538px,calc(100vw_-_2rem))]"
++        className="gap-5"
++        // Etapa 170: com título digitado, Esc e o clique fora pedem confirmação
++        // em vez de descartar o rascunho.
++        onEscapeKeyDown={(e) => { e.preventDefault(); tentarFechar(); }}
++        onPointerDownOutside={(e) => { e.preventDefault(); tentarFechar(); }}
++        onInteractOutside={(e) => { e.preventDefault(); tentarFechar(); }}
+       >
+-        <DialogHeader>
+-          <DialogTitle>Nova tarefa</DialogTitle>
+-          <DialogDescription>Capture agora. Organize o próximo passo.</DialogDescription>
+-        </DialogHeader>
++        <div className="flex items-start gap-3">
++          <span
++            aria-hidden="true"
++            data-testid="new-task-icon"
++            className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
++          >
++            <Plus className="h-4 w-4" />
++          </span>
++          <div className="space-y-1">
++            <DialogTitle>Nova tarefa</DialogTitle>
++            <DialogDescription>Capture agora. Organize o próximo passo.</DialogDescription>
++          </div>
++        </div>
++
++        <div
++          className="flex flex-col gap-5 min-[900px]:flex-row min-[900px]:items-start"
++          onKeyDown={ctrlEnter}
++        >
++          <div className="min-w-0 flex-1 space-y-5">
++            <div onKeyDown={enterNoTitulo}>
++              <TaskTitleField
++                value={title}
++                onChange={setTitle}
++                onBlur={() => setTouched(true)}
++                error={titleError}
++              />
++            </div>
++
++            <div className="space-y-1.5">
++              <Label htmlFor="new-task-contact">Contato</Label>
++              <div>
++                <ContactCombobox
++                  id="new-task-contact"
++                  testId="new-task-contact"
++                  value={contactId}
++                  onChange={setContactId}
++                  selectedContact={defaultContact}
++                  placeholder="Sem contato"
++                />
++              </div>
++            </div>
++
++            <div className="space-y-1.5">
++              <span className="text-sm font-medium leading-none">Prioridade</span>
++              <PrioritySegment value={priority} onChange={setPriority} />
++            </div>
++
++            <PrazoField value={dueDate} onChange={setDueDate} now={now} />
++            <RemindField value={remindAt} onChange={setRemindAt} now={now} />
++            <CoerenciaLembrete
++              remindAt={remindAt}
++              dueDate={dueDate}
++              now={now}
++              onAjustar={setRemindAt}
++            />
++            <InfoBox />
++          </div>
++
++          <div className="min-w-0 space-y-3 min-[900px]:w-56 min-[900px]:shrink-0">
++            {/* Etapa 169: <900px o gatilho (`min-[900px]:hidden`) controla o
++                painel; ≥900px o gatilho some e a prévia ocupa a coluna. */}
++            <Collapsible
++              open={previaAberta}
++              onOpenChange={setPreviaAberta}
++              className="min-[900px]:contents"
++            >
++              <CollapsibleTrigger
++                data-testid="nt-previa-gatilho"
++                className="flex w-full items-center justify-between gap-2 rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-sm font-medium leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[900px]:hidden"
++              >
++                Prévia da tarefa
++                <ChevronDown
++                  aria-hidden="true"
++                  className="h-4 w-4 shrink-0 transition-transform motion-safe:data-[state=open]:rotate-180"
++                />
++              </CollapsibleTrigger>
++              <CollapsibleContent
++                forceMount
++                data-testid="nt-previa-painel"
++                className="pt-3 min-[900px]:block min-[900px]:pt-0"
++              >
++                <TaskPreview
++                  title={title}
++                  priority={priority}
++                  contactId={contactId}
++                  contact={contatoDaPrevia}
++                  dueDate={dueDate}
++                  remindAt={remindAt}
++                  now={now}
++                />
++              </CollapsibleContent>
++            </Collapsible>
++            <DestinationBlock />
++          </div>
++        </div>
++
++        <NewTaskFooter
++          enviando={enviando}
++          podeCriar={podeCriar}
++          onCancelar={tentarFechar}
++          onCriar={() => void criar()}
++        />
+ 
+-        <DestinationBlock />
++        {/* Etapa 170: o descarte do rascunho pede confirmação. */}
++        <AlertDialog open={confirmandoDescarte} onOpenChange={setConfirmandoDescarte}>
++          <AlertDialogContent data-testid="nt-descarte">
++            <AlertDialogHeader>
++              <AlertDialogTitle>Descartar o rascunho?</AlertDialogTitle>
++              <AlertDialogDescription>
++                O título digitado e os ajustes do formulário serão perdidos.
++              </AlertDialogDescription>
++            </AlertDialogHeader>
++            <AlertDialogFooter>
++              <AlertDialogCancel data-testid="nt-descarte-continuar">
++                Continuar editando
++              </AlertDialogCancel>
++              <AlertDialogAction
++                data-testid="nt-descarte-confirmar"
++                onClick={() => { setConfirmandoDescarte(false); fechar(); }}
++              >
++                Descartar
++              </AlertDialogAction>
++            </AlertDialogFooter>
++          </AlertDialogContent>
++        </AlertDialog>
+       </DialogContent>
+     </Dialog>
+   );
+diff --git a/src/components/tasks/shared/PriorityChip.tsx b/src/components/tasks/shared/PriorityChip.tsx
+index 8c16ada3ec..09a5a0b43d 100644
+--- a/src/components/tasks/shared/PriorityChip.tsx
++++ b/src/components/tasks/shared/PriorityChip.tsx
+@@ -1,15 +1,18 @@
+ import type { Priority } from '@/hooks/tasks/workItem.types';
+ import { PRIORITY_LABELS } from '@/hooks/tasks/workItemLabels';
+ 
++/**
++ * D12 (etapa 170): a pílula tem SEMPRE a cor da prioridade (Média é ÂMBAR; o
++ * azul é do segmento do controle), a mesma escada do `PriorityPill`.
++ *
++ * Etapa 80 (E.3): `--warning-text`/`--destructive-text` (tokens.css) em vez da cor
++ * de PREENCHIMENTO, que como texto dava ~2:1.
++ */
+ const PRIORITY_STYLES: Record<Priority, string> = {
+   low:    'bg-muted/60 text-muted-foreground border-border/40',
+-  medium: 'bg-primary/15 text-primary border-primary/30',
+-  // Etapa 80 (E.3): `text-warning`/`text-destructive` são cor de PREENCHIMENTO — como
+-  // texto davam 2,1:1 (âmbar no claro) e 2,6:1 (vermelho no escuro). O par de texto
+-  // (`--warning-text`/`--destructive-text`, em tokens.css) fecha ≥4,5:1 nos dois modos
+-  // sem mexer em preenchimento nem borda.
+-  high:   'bg-warning/15 text-[hsl(var(--warning-text))] border-warning/40',
+-  urgent: 'bg-destructive/15 text-[hsl(var(--destructive-text))] border-destructive/40',
++  medium: 'bg-warning/15 text-[hsl(var(--warning-text))] border-warning/40',
++  high:   'bg-destructive/15 text-[hsl(var(--destructive-text))] border-destructive/40',
++  urgent: 'bg-destructive/20 text-[hsl(var(--destructive-text))] border-destructive',
+ };
+ 
+ /** Fase F2 (auditoria): prioridade nula ou fora do mapa não pode derrubar o card
+diff --git a/src/components/tasks/shared/PriorityPill.tsx b/src/components/tasks/shared/PriorityPill.tsx
+index c8ef93938f..25014c7e07 100644
+--- a/src/components/tasks/shared/PriorityPill.tsx
++++ b/src/components/tasks/shared/PriorityPill.tsx
+@@ -4,16 +4,16 @@ import type { Priority } from '@/hooks/tasks/workItem.types';
+ import { PRIORITY_LABELS } from '@/hooks/tasks/workItemLabels';
+ 
+ /**
+- * Um par de cor por prioridade (D12). Os valores `high`/`urgent` usam os tokens
+- * de TEXTO (`--warning-text`/`--destructive-text`): a cor crua é de
+- * PREENCHIMENTO e como texto ficava em ~2:1. Mesma decisão do `PriorityChip`,
+- * agora num primitivo sem o `compact` obrigatório.
++ * D12: a pílula tem SEMPRE a cor da prioridade (`--primary` é do SEGMENTO do
++ * controle). `medium`/`high`/`urgent` usam os tokens de TEXTO
++ * (`--warning-text`/`--destructive-text`): a cor crua é de PREENCHIMENTO e como
++ * texto ficava em ~2:1 (etapa 80 / E.3).
+  */
+ const PRIORITY_STYLES: Record<Priority, string> = {
+   low:    'bg-muted/60 text-muted-foreground border-border/40',
+-  medium: 'bg-primary/15 text-primary border-primary/30',
+-  high:   'bg-warning/15 text-[hsl(var(--warning-text))] border-warning/40',
+-  urgent: 'bg-destructive/15 text-[hsl(var(--destructive-text))] border-destructive/40',
++  medium: 'bg-warning/15 text-[hsl(var(--warning-text))] border-warning/40',
++  high:   'bg-destructive/15 text-[hsl(var(--destructive-text))] border-destructive/40',
++  urgent: 'bg-destructive/20 text-[hsl(var(--destructive-text))] border-destructive',
+ };
+ 
+ interface Props {
+diff --git a/src/components/tasks/shared/QuickAdd.tsx b/src/components/tasks/shared/QuickAdd.tsx
+index 353ee9aeba..dd16fa1cb8 100644
+--- a/src/components/tasks/shared/QuickAdd.tsx
++++ b/src/components/tasks/shared/QuickAdd.tsx
+@@ -9,6 +9,8 @@ import type { WorkItemInput } from '@/hooks/tasks/useMyWorkItems';
+ import type { Priority, WorkItemStatus } from '@/hooks/tasks/workItem.types';
+ import { PRIORITY_LABELS } from '@/hooks/tasks/workItemLabels';
+ import { ContactCombobox } from './ContactCombobox';
++import { useTasksUiOptional } from './tasksUi';
++import { guardarRascunhoDaCaptura } from './new-task/rascunhoDaCaptura';
+ import { comporLocal, diaLocal, horaLocal } from './localDateTime';
+ 
+ interface Props {
+@@ -51,6 +53,16 @@ export const QuickAdd = forwardRef<HTMLInputElement, Props>(function QuickAdd(
+   // O contato do chat é fixo; fora do chat, o chip @ escolhe o contato.
+   const contactId = defaultContactId ?? escolhido;
+ 
++  // Etapa 171 — "Mais opções…" leva a captura para o modal "Nova tarefa". Fora do
++  // módulo (sem o contexto) o ⋯ segue abrindo os chips no popover.
++  const ui = useTasksUiOptional();
++  const abrirMaisOpcoes = () => {
++    if (!ui) return false;
++    guardarRascunhoDaCaptura({ title, priority, dueDate, remindAt, contactId });
++    ui.openModal();
++    return true;
++  };
++
+   // Fase F2 (auditoria): trocar de dia na Agenda reaplica o prazo SEM remontar o
+   // campo — o rascunho digitado sobrevive à troca (antes o `key` do pai descartava
+   // o texto). Ajuste durante o render, o padrão do React quando "o dado de fora
+@@ -324,7 +336,17 @@ export const QuickAdd = forwardRef<HTMLInputElement, Props>(function QuickAdd(
+         {compact ? (
+           <Popover open={abertoMais} onOpenChange={setAbertoMais}>
+             <PopoverTrigger asChild>
+-              <button type="button" data-testid="quick-add-more" aria-label="Mais opções" className="chip-btn shrink-0 self-start md:self-auto">
++              <button
++                type="button"
++                data-testid="quick-add-more"
++                aria-label="Mais opções"
++                className="chip-btn shrink-0 self-start md:self-auto"
++                onClick={(e) => {
++                  // Com o contexto do módulo o ⋯ vai para o modal (e não abre o
++                  // popover); sem ele, o Radix segue abrindo os chips.
++                  if (abrirMaisOpcoes()) e.preventDefault();
++                }}
++              >
+                 <MoreHorizontal className="h-4 w-4" />
+               </button>
+             </PopoverTrigger>
+diff --git a/src/components/tasks/shared/TasksHeaderMenu.tsx b/src/components/tasks/shared/TasksHeaderMenu.tsx
+new file mode 100644
+index 0000000000..46925e5cf4
+--- /dev/null
++++ b/src/components/tasks/shared/TasksHeaderMenu.tsx
+@@ -0,0 +1,98 @@
++import { useEffect } from 'react';
++import { Plus, MoreVertical, Keyboard } from 'lucide-react';
++import { Button } from '@/components/ui/button';
++import {
++  DropdownMenu,
++  DropdownMenuContent,
++  DropdownMenuItem,
++  DropdownMenuLabel,
++  DropdownMenuRadioGroup,
++  DropdownMenuRadioItem,
++  DropdownMenuSeparator,
++  DropdownMenuTrigger,
++} from '@/components/ui/dropdown-menu';
++import { useTasksUi, type TasksDensity } from './tasksUi';
++
++/**
++ * Etapas 014 e 015 do plano (linhas 252 e 253; imagem 05, linha 133): as duas
++ * ações do cabeçalho do módulo — o botão primário "+ Nova tarefa" e o menu ⋮
++ * ("Atalhos de teclado" e "Densidade da lista").
++ *
++ * Mora num componente FILHO de propósito: quem monta o `<TasksUiProvider>` é o
++ * `TasksModule`, então só a partir daqui existe `useTasksUi()`. É por isso que
++ * o botão e o atalho emitem a abertura pelo contexto em vez de mexerem em
++ * `useState` no pai.
++ *
++ * O menu não exporta, não baixa, não copia tudo e não imprime: as duas opções
++ * são de tela (regra permanente de 07–08/10/2026).
++ */
++export function TasksHeaderMenu() {
++  const { modalOpen, openModal, density, setDensity } = useTasksUi();
++
++  // Etapa 014 — a tecla `N` JÁ é registrada no registry global
++  // (`defaultShortcuts.ts`, escopo `tasks`, id `tasks-focus-quickadd`) e chega
++  // aqui pelo mesmo evento `tasks-shortcut` dos outros 6 atalhos. Antes desta
++  // etapa o comando levava o foco ao QuickAdd; agora ele abre o modal de
++  // criação (imagem 04, bloco H). O QuickAdd continua na tela com o próprio
++  // campo — a tecla é que passou a apontar para a criação completa.
++  useEffect(() => {
++    const aoAtalhar = (e: Event) => {
++      const detail = (e as CustomEvent<{ id?: string }>).detail;
++      if (detail?.id === 'tasks-focus-quickadd') openModal();
++    };
++    document.addEventListener('tasks-shortcut', aoAtalhar);
++    return () => document.removeEventListener('tasks-shortcut', aoAtalhar);
++  }, [openModal]);
++
++  return (
++    <>
++      <Button
++        type="button"
++        onClick={openModal}
++        aria-haspopup="dialog"
++        aria-expanded={modalOpen}
++        data-testid="tasks-nova-tarefa"
++      >
++        <Plus aria-hidden="true" />
++        Nova tarefa
++      </Button>
++
++      <DropdownMenu>
++        <DropdownMenuTrigger asChild>
++          <Button
++            type="button"
++            variant="outline"
++            size="icon"
++            aria-label="Mais opções do módulo"
++          >
++            <MoreVertical aria-hidden="true" />
++          </Button>
++        </DropdownMenuTrigger>
++        <DropdownMenuContent align="end" className="w-56">
++          {/* O painel de atalhos já existe no app e escuta este evento
++              (`useGlobalKeyboardShortcuts`, ação `show-shortcuts-help`). */}
++          <DropdownMenuItem
++            data-testid="menu-atalhos-de-teclado"
++            onSelect={() => document.dispatchEvent(new CustomEvent('show-shortcuts-help'))}
++          >
++            <Keyboard aria-hidden="true" />
++            Atalhos de teclado
++          </DropdownMenuItem>
++
++          <DropdownMenuSeparator />
++
++          {/* Densidade ÚNICA: a do contexto. O menu não guarda cópia própria —
++              só escreve pelas mesmas `density`/`setDensity` do `TasksUi`. */}
++          <DropdownMenuLabel>Densidade da lista</DropdownMenuLabel>
++          <DropdownMenuRadioGroup
++            value={density}
++            onValueChange={(valor) => setDensity(valor as TasksDensity)}
++          >
++            <DropdownMenuRadioItem value="comfortable">Confortável</DropdownMenuRadioItem>
++            <DropdownMenuRadioItem value="compact">Compacta</DropdownMenuRadioItem>
++          </DropdownMenuRadioGroup>
++        </DropdownMenuContent>
++      </DropdownMenu>
++    </>
++  );
++}
+diff --git a/src/components/tasks/shared/WorkItemSheet.tsx b/src/components/tasks/shared/WorkItemSheet.tsx
+index 8e74bd5372..2e064ca929 100644
+--- a/src/components/tasks/shared/WorkItemSheet.tsx
++++ b/src/components/tasks/shared/WorkItemSheet.tsx
+@@ -1,5 +1,5 @@
+-import { useMemo, useRef, useState } from 'react';
+-import { ArrowUpRight, CalendarIcon, CheckCircle2, Maximize2, Minimize2, PauseCircle, X } from 'lucide-react';
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
++import { ArrowUpRight, CalendarIcon, Maximize2, Minimize2, PauseCircle } from 'lucide-react';
+ import {
+   Sheet,
+   SheetContent,
+@@ -29,6 +29,13 @@ import { comporLocal, diaLocal, horaLocal, mesmoInstante } from './localDateTime
+ import { aceitaLembrete, MOTIVO_SEM_LEMBRETE } from './cardActions';
+ import { PlanejamentoSection } from './sheet/PlanejamentoSection';
+ import { formatCriadaEm } from './sheet/planejamento';
++import { PainelRodape } from './sheet/PainelRodape';
++import {
++  classeDeLargura,
++  gravarExpandidoArmazenado,
++  lerExpandidoArmazenado,
++  painelNaoModal,
++} from './sheet/painel';
+ import type { Priority, WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
+ import type { WorkItemInput } from '@/hooks/tasks/useMyWorkItems';
+ 
+@@ -91,28 +98,133 @@ interface SheetProps {
+   contactOptions: Array<{ id: string; name: string }>;
+   doingCount: number;
+   /** Etapa 28 (B2): o DnD/kebab abre o Sheet já pedindo o motivo.
+-   *  Etapa 31: "Lembrar-me → Escolher…" abre no campo alarme. */
++   *  Etapa 31: "Lembrar-me → Escolher…" abre no campo alarme.
++   *  Etapa 144 / D14: o `Esc` fecha e devolve o foco ao cartão da tarefa; o F6
++   *  alterna painel ↔ lista/quadro. Etapa 145: no desktop o painel é não modal,
++   *  então não há armadilha de foco — no bottom sheet do celular segue modal e
++   *  o Radix prende o foco dentro dele. */
+   focusField?: 'waiting_reason' | 'remind_at';
+ }
+ 
+ export function WorkItemSheet(props: SheetProps) {
+   const { item, open, onOpenChange, focusField } = props;
+   const narrow = useNarrowViewport();
+-  // Etapa 132: "expandir" do cabeçalho alarga o painel no desktop. Persistir a
+-  // escolha é da etapa 146 (outro cartão) — aqui é só o controle.
+-  const [expandido, setExpandido] = useState(false);
++  // Etapa 145 (D14): de `md` para cima o painel é NÃO modal — sem overlay, com
++  // o Quadro visível e clicável; abaixo disso segue o bottom sheet modal.
++  const naoModal = painelNaoModal(narrow);
++  // Etapa 146: o "expandir" do cabeçalho alarga o painel (≈70% da janela) e a
++  // escolha é lembrada pelo navegador (D11). Lida uma vez, na montagem.
++  const [expandido, setExpandido] = useState(lerExpandidoArmazenado);
++  const conteudoRef = useRef<HTMLDivElement>(null);
++  // Etapa 143: a mudança pendente vive no formulário; o guarda mora aqui para
++  // que Esc, o clique fora e o X do SheetContent caiam na MESMA proteção.
++  const alteradoRef = useRef(false);
++  // Guarda o id (e não só um booleano): trocar de tarefa no painel limpa a
++  // confirmação sozinho, sem setState dentro de efeito.
++  const [confirmandoId, setConfirmandoId] = useState<string | null>(null);
++  const confirmando = item !== null && confirmandoId === item.id;
++
++  const sincronizarMudanca = useCallback((mudou: boolean) => {
++    alteradoRef.current = mudou;
++  }, []);
++
++  const pedirConfirmacao = useCallback(() => {
++    setConfirmandoId(item?.id ?? null);
++  }, [item?.id]);
++
++  const descartar = useCallback(() => {
++    setConfirmandoId(null);
++    onOpenChange(false);
++  }, [onOpenChange]);
++
++  /** Etapa 144: fecha e devolve o foco ao card da tarefa na lista/quadro. */
++  const fecharDevolvendoFoco = useCallback(() => {
++    const id = item?.id;
++    onOpenChange(false);
++    if (!id) return;
++    // Depois do unmount do painel o Radix ainda repõe o foco no gatilho — este
++    // agendamento roda por último e devolve o foco ao item.
++    window.setTimeout(() => {
++      document.querySelector<HTMLElement>(`[data-item-id="${id}"]`)?.focus?.();
++    }, 0);
++  }, [item?.id, onOpenChange]);
++
++  /** Etapa 144: F6 alterna painel ↔ lista/quadro (vale nos dois modos da 145). */
++  useEffect(() => {
++    if (!open) return;
++    function aoTeclar(event: KeyboardEvent) {
++      if (event.key !== 'F6') return;
++      event.preventDefault();
++      const dentro = conteudoRef.current?.contains(document.activeElement) ?? false;
++      if (dentro) {
++        const id = item?.id;
++        const alvo =
++          (id ? document.querySelector<HTMLElement>(`[data-item-id="${id}"]`) : null) ??
++          document.querySelector<HTMLElement>('[data-item-id]');
++        alvo?.focus?.();
++        return;
++      }
++      conteudoRef.current?.focus?.();
++    }
++    document.addEventListener('keydown', aoTeclar);
++    return () => document.removeEventListener('keydown', aoTeclar);
++  }, [open, item?.id]);
+ 
+   return (
+-    <Sheet open={open} onOpenChange={onOpenChange}>
++    <Sheet
++      open={open}
++      // Etapa 145: não modal no desktop (sem overlay e sem armadilha de foco; o
++      // Quadro continua clicável atrás) e modal no bottom sheet do celular.
++      modal={!naoModal}
++      onOpenChange={(proximo) => {
++        // Etapa 143: o X do SheetContent (e qualquer fechamento do próprio
++        // Radix) passa por aqui — com edição pendente, pede confirmação em vez
++        // de fechar. Os fechamentos programáticos (Salvar/Concluir/Cancelar)
++        // usam o `onOpenChange` cru recebido pelo formulário.
++        if (!proximo && alteradoRef.current) {
++          pedirConfirmacao();
++          return;
++        }
++        onOpenChange(proximo);
++      }}
++    >
+       <SheetContent
++        ref={conteudoRef}
+         side={narrow ? 'bottom' : 'right'}
+         data-testid="work-item-sheet"
++        data-nao-modal={naoModal ? 'true' : 'false'}
+         className={
+           narrow
+             ? 'h-[90vh] overflow-y-auto'
+-            : `overflow-y-auto ${expandido ? 'w-[min(720px,90vw)] sm:max-w-[720px]' : 'w-[420px] sm:max-w-[420px]'}`
++            : `overflow-y-auto ${classeDeLargura(expandido)}`
+         }
+-        onEscapeKeyDown={() => onOpenChange(false)}
++        onEscapeKeyDown={(event) => {
++          if (alteradoRef.current) {
++            // Etapa 143: com edição pendente o Esc não fecha — pede confirmação.
++            event.preventDefault();
++            pedirConfirmacao();
++            return;
++          }
++          fecharDevolvendoFoco();
++        }}
++        onInteractOutside={(event) => {
++          // O menu ⋮ abre em portal: clicar nele não é "clicar fora".
++          const alvo = event.target as HTMLElement | null;
++          if (alvo?.closest?.('[data-radix-popper-content-wrapper]')) return;
++          // Etapa 145: no painel não modal o clique fora NÃO fecha o painel — é
++          // exatamente assim que se troca de tarefa: clicar em outro cartão do
++          // Quadro troca o item do painel (D14). Sem overlay, também não existe
++          // "clique fora" que jogue edição fora; a proteção da etapa 143 segue
++          // no Esc, no X e em qualquer fechamento pedido pelo próprio painel.
++          if (naoModal) {
++            event.preventDefault();
++            return;
++          }
++          if (alteradoRef.current) {
++            event.preventDefault();
++            pedirConfirmacao();
++          }
++        }}
+       >
+         {item && (
+           <Formulario
+@@ -120,10 +232,53 @@ export function WorkItemSheet(props: SheetProps) {
+             {...props}
+             item={item}
+             onOpenChange={onOpenChange}
++            onMudouChange={sincronizarMudanca}
+             expandido={expandido}
+-            onAlternarExpansao={() => setExpandido((v) => !v)}
++            onAlternarExpansao={() => {
++              // Etapa 146: alterna e grava a preferência (D11).
++              const proximo = !expandido;
++              setExpandido(proximo);
++              gravarExpandidoArmazenado(proximo);
++            }}
+           />
+         )}
++
++        {confirmando && (
++          <div
++            data-testid="sheet-descartar"
++            role="alertdialog"
++            aria-modal="true"
++            aria-labelledby="sheet-descartar-titulo"
++            className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-background/95 p-6 text-center"
++          >
++            <p id="sheet-descartar-titulo" className="text-sm font-semibold">
++              Descartar alterações?
++            </p>
++            <p className="text-2xs text-muted-foreground">
++              As alterações não salvas serão perdidas.
++            </p>
++            <div className="flex flex-wrap items-center justify-center gap-2">
++              <Button
++                type="button"
++                variant="outline"
++                data-testid="sheet-descartar-continuar"
++                onClick={() => setConfirmandoId(null)}
++                className="h-10"
++              >
++                Continuar editando
++              </Button>
++              <Button
++                type="button"
++                variant="destructive"
++                data-testid="sheet-descartar-confirmar"
++                onClick={descartar}
++                className="h-10"
++              >
++                Descartar
++              </Button>
++            </div>
++          </div>
++        )}
+       </SheetContent>
+     </Sheet>
+   );
+@@ -133,6 +288,8 @@ type FormProps = Omit<SheetProps, 'item' | 'open'> & {
+   item: WorkItem;
+   expandido: boolean;
+   onAlternarExpansao: () => void;
++  /** Etapa 143: avisa o painel se há edição pendente (guarda do fechamento). */
++  onMudouChange: (mudou: boolean) => void;
+ };
+ 
+ function Formulario({
+@@ -148,6 +305,7 @@ function Formulario({
+   focusField,
+   expandido,
+   onAlternarExpansao,
++  onMudouChange,
+ }: FormProps) {
+   const [title, setTitle] = useState(item.title);
+   const [description, setDescription] = useState(item.description ?? '');
+@@ -202,6 +360,11 @@ function Formulario({
+     dia, hora, alarmeDia, alarmeHora, item,
+   ]);
+ 
++  // Etapa 143: mantém o guarda do painel em sincronia com o rascunho.
++  useEffect(() => {
++    onMudouChange(mudou);
++  }, [mudou, onMudouChange]);
++
+   /** Etapa 65: adia e reflete o novo alarme no Sheet. */
+   function adiar(minutes: number | 'tomorrow9') {
+     onSnooze(item, minutes);
+@@ -266,7 +429,17 @@ function Formulario({
+   }
+ 
+   return (
+-    <div className="flex flex-col gap-4 h-full">
++    <div
++      className="flex flex-col gap-4 h-full"
++      // Etapa 141/142: o Ctrl+Enter salva de qualquer campo do painel (a dica
++      // do rodapé aponta para cá) — o botão só recebia a tecla em foco.
++      onKeyDown={(event) => {
++        if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
++          event.preventDefault();
++          if (mudou && !salvando) void salvar();
++        }
++      }}
++    >
+       {/* Etapa 132: cabeçalho — ícone calendário em quadrado primary, "Detalhes
+           da tarefa" e expandir. O fechar é o X que o próprio SheetContent já
+           posiciona no topo-direito (alvo de 40 px, rótulo acessível). */}
+@@ -503,37 +676,18 @@ function Formulario({
+         </p>
+       )}
+ 
+-      <SheetFooter className="mt-auto flex-col gap-2 sm:flex-row">
+-        <Button
+-          type="button"
+-          variant="ghost"
+-          data-testid="sheet-concluir"
+-          onClick={() => { onMove(item, 'done'); onOpenChange(false); }}
+-          className="bg-success/15 text-success hover:bg-success/25"
+-        >
+-          <CheckCircle2 className="mr-2 h-4 w-4" /> Concluir
+-        </Button>
+-        <Button
+-          type="button"
+-          variant="ghost"
+-          data-testid="sheet-cancelar"
+-          onClick={() => { onCancel(item); onOpenChange(false); }}
+-          className="text-destructive hover:bg-destructive/10"
+-        >
+-          <X className="mr-2 h-4 w-4" /> Cancelar tarefa
+-        </Button>
+-        <Button
+-          type="button"
+-          data-testid="sheet-salvar"
+-          disabled={!mudou || salvando}
+-          aria-busy={salvando}
+-          onClick={() => { void salvar(); }}
+-          className="sm:ml-auto bg-primary"
+-          title="Ctrl+Enter salva"
+-          onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') void salvar(); }}
+-        >
+-          Salvar
+-        </Button>
++      {/* Etapas 141–142: estado de edição e ações do rodapé moram em
++          `sheet/PainelRodape.tsx` para este arquivo não crescer mais. */}
++      <SheetFooter className="mt-auto flex-col gap-2">
++        <PainelRodape
++          item={item}
++          mudou={mudou}
++          salvando={salvando}
++          onConcluir={() => { onMove(item, 'done'); onOpenChange(false); }}
++          onSalvar={() => { void salvar(); }}
++          onCancelar={() => { onCancel(item); onOpenChange(false); }}
++          onReabrir={() => { onMove(item, 'todo'); onOpenChange(false); }}
++        />
+       </SheetFooter>
+ 
+       {motivoObrigatorio && (
+diff --git a/src/components/tasks/shared/new-task/CoerenciaLembrete.tsx b/src/components/tasks/shared/new-task/CoerenciaLembrete.tsx
+new file mode 100644
+index 0000000000..852c19a9b3
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/CoerenciaLembrete.tsx
+@@ -0,0 +1,141 @@
++/**
++ * Etapa 163 — mensagens de coerência prazo × lembrete do modal Nova tarefa.
++ *
++ * Plano, seção 3.4 (imagem 04), linha 443:
++ *   | 163 | iris | Mensagens de coerência. "Lembrete programado para antes do
++ *     prazo." em verde e avisos âmbar/vermelho nos outros casos, com "Ajustar
++ *     para 1 h antes do prazo". |
++ * (mesma linha da tabela 3.4, item "Confirmação verde \"Lembrete programado
++ *  para antes do prazo.\" | FALTA | 162–163")
++ *
++ * A CLASSIFICAÇÃO não nasce aqui: vem de `checkRemindCoherence` (etapa 162, em
++ * `workItemPresets.ts`), a mesma função pura que já traz mensagem e estado.
++ * Aqui só se decide a APRESENTAÇÃO de cada estado (par de texto AA, ícone,
++ * papel de leitura) e o atalho de ajuste — cujo alvo também passa por
++ * `checkRemindCoherence` antes de virar botão, para não oferecer um atalho que
++ * não resolve (prazo já vencido, por exemplo).
++ *
++ * Tokens (definidos em `src/styles/tokens.css`, mapeados em `tailwind.config.ts`):
++ * `text-success` (o verde JÁ é o próprio par de texto) e
++ * `text-[hsl(var(--warning-text))]` / `text-[hsl(var(--destructive-text))]`
++ * (`tokens.css` linhas 158/159 no claro e 476/477 no escuro) — o par de TEXTO da
++ * etapa 80. O modal nasce em PORTAL, fora do `[data-testid="tasks-module"]`,
++ * então o remap de `utilities.css` não o alcança.
++ */
++import { AlertCircle, AlertTriangle, CheckCircle2 } from 'lucide-react';
++import type { LucideIcon } from 'lucide-react';
++import {
++  checkRemindCoherence,
++  type RemindCoherenceState,
++} from '@/hooks/tasks/workItemPresets';
++
++export interface CoerenciaLembreteProps {
++  /** ISO de `remind_at`; `null` = sem lembrete (nada a conferir). */
++  remindAt: string | null;
++  /** ISO de `due_date`; `null` = sem prazo para comparar. */
++  dueDate: string | null;
++  /** Relógio da conferência; injetável nos testes. Padrão: agora. */
++  now?: Date;
++  /** Recebe o ISO do lembrete ajustado ("Ajustar para 1 h antes do prazo"). */
++  onAjustar: (iso: string) => void;
++}
++
++interface Visual {
++  /** Par de texto AA + tinta/borda de aviso de cada estado. */
++  classe: string;
++  icone: LucideIcon;
++  /** `role` do bloco: `alert` no que exige ação, `status` no informativo. */
++  papel: 'status' | 'alert';
++}
++
++/** Verde = coerente; âmbar = aviso; vermelho = erro. */
++const VISUAL: Record<RemindCoherenceState, Visual> = {
++  ok: {
++    classe: 'border-success/30 bg-success/10 text-success',
++    icone: CheckCircle2,
++    papel: 'status',
++  },
++  in_past: {
++    classe: 'border-destructive/30 bg-destructive/10 text-[hsl(var(--destructive-text))]',
++    icone: AlertCircle,
++    papel: 'alert',
++  },
++  after_due: {
++    classe: 'border-warning/30 bg-warning/10 text-[hsl(var(--warning-text))]',
++    icone: AlertTriangle,
++    papel: 'alert',
++  },
++  no_due: {
++    classe: 'border-warning/30 bg-warning/10 text-[hsl(var(--warning-text))]',
++    icone: AlertCircle,
++    papel: 'status',
++  },
++};
++
++/** O ajuste oferecido pelo atalho: uma hora antes do prazo. */
++const UMA_HORA_MS = 3_600_000;
++
++/** Instante válido a partir de ISO/data; `null` quando ausente ou inválido. */
++function comoData(value: string | Date | null): Date | null {
++  if (value === null) return null;
++  const d = typeof value === 'string' ? new Date(value) : value;
++  return Number.isNaN(d.getTime()) ? null : d;
++}
++
++/**
++ * ISO do lembrete 1 h antes do prazo — ou `null` quando esse alvo NÃO deixa a
++ * dupla coerente (sem prazo, prazo inválido ou prazo já vencido). A conferência
++ * reusa `checkRemindCoherence`, então o botão só aparece quando ele resolve.
++ * Interna de propósito: o arquivo exporta só o componente (fast refresh).
++ */
++function ajusteUmaHoraAntes(
++  dueDate: string | Date | null,
++  now: Date,
++): string | null {
++  const prazo = comoData(dueDate);
++  if (!prazo) return null;
++  const candidato = new Date(prazo.getTime() - UMA_HORA_MS).toISOString();
++  return checkRemindCoherence(candidato, dueDate, now).state === 'ok' ? candidato : null;
++}
++
++export function CoerenciaLembrete({
++  remindAt,
++  dueDate,
++  now = new Date(),
++  onAjustar,
++}: CoerenciaLembreteProps) {
++  const { state, message } = checkRemindCoherence(remindAt, dueDate, now);
++  // Sem lembrete não há o que conferir: a função devolve `ok` com mensagem vazia.
++  if (!message) return null;
++
++  const { classe, icone: Icone, papel } = VISUAL[state];
++  // Coerente não tem o que ajustar; nos demais estados só oferece o atalho se
++  // ele levar a `ok` (o próprio `ajusteUmaHoraAntes` confere).
++  const ajuste = state === 'ok' ? null : ajusteUmaHoraAntes(dueDate, now);
++
++  return (
++    <div
++      data-testid="nt-coerencia"
++      data-state={state}
++      role={papel}
++      className={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-2 ${classe}`}
++    >
++      <Icone aria-hidden className="h-4 w-4 shrink-0" />
++      <span className="text-xs font-medium">{message}</span>
++      {ajuste !== null && (
++        <button
++          type="button"
++          data-testid="nt-coerencia-ajustar"
++          onClick={() => onAjustar(ajuste)}
++          className={
++            'ml-auto h-10 shrink-0 rounded-lg px-3 text-xs font-semibold ' +
++            'underline-offset-2 hover:underline focus-visible:outline-none ' +
++            'focus-visible:ring-2 focus-visible:ring-ring'
++          }
++        >
++          Ajustar para 1 h antes do prazo
++        </button>
++      )}
++    </div>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/InfoBox.tsx b/src/components/tasks/shared/new-task/InfoBox.tsx
+new file mode 100644
+index 0000000000..bc2879bcba
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/InfoBox.tsx
+@@ -0,0 +1,26 @@
++import { Info } from 'lucide-react';
++
++/**
++ * Etapa 166 (plano, linha 123; imagem 04, seção 3.4) — caixa informativa que
++ * separa Prazo de Lembrete no vocabulário do módulo (etapa 175).
++ *
++ * O texto é FIXO e literal: é a frase aprovada no plano, então não há variação
++ * nem interpolação. A cor sai só de tokens (`primary` para a tinta e o ícone),
++ * pelo mesmo par de contraste do restante do modal.
++ */
++export function InfoBox() {
++  return (
++    <div
++      data-testid="nt-info"
++      className="flex items-start gap-2 rounded-md border border-border bg-muted/40 p-2.5 text-2xs text-muted-foreground"
++    >
++      <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
++      <p>
++        <strong className="font-medium text-foreground">
++          Prazo é a entrega. Lembrete é o aviso.
++        </strong>{' '}
++        O prazo define quando a tarefa deve ser concluída e o lembrete avisa antes.
++      </p>
++    </div>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/NewTaskFooter.tsx b/src/components/tasks/shared/new-task/NewTaskFooter.tsx
+new file mode 100644
+index 0000000000..6f6e0bf9ba
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/NewTaskFooter.tsx
+@@ -0,0 +1,46 @@
++import { Plus } from 'lucide-react';
++import { Button } from '@/components/ui/button';
++
++interface Props {
++  /** Desabilita o botão enquanto o INSERT está em voo (evita duplo toque). */
++  enviando: boolean;
++  /** `true` quando o título tem conteúdo — "+ Criar tarefa" fica desabilitado sem ele. */
++  podeCriar: boolean;
++  onCancelar: () => void;
++  onCriar: () => void;
++}
++
++/**
++ * Etapa 167 (plano, linha 124; imagem 04, seção 3.4) — rodapé do modal.
++ *
++ * A dica "Enter para criar" é a legenda do atalho: `Enter` no título e
++ * `Ctrl+Enter` (ou `Cmd+Enter`) em qualquer campo criam a tarefa (a tecla é
++ * tratada no modal, dono do rascunho). "Esc cancela" não tem legenda aqui
++ * porque é o `Esc` do próprio diálogo, que já volta pelo `closeModal`.
++ *
++ * Etapa 169: em telas estreitas (o caso de 360px) o rodapé fica FIXO no pé do
++ * modal enquanto o formulário rola, para "Criar tarefa" não sair da vista.
++ */
++export function NewTaskFooter({ enviando, podeCriar, onCancelar, onCriar }: Props) {
++  return (
++    <div
++      data-testid="nt-rodape"
++      className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:bg-background"
++    >
++      <p data-testid="nt-dica" className="text-2xs text-muted-foreground">
++        <kbd className="rounded border border-border bg-muted px-1 py-0.5 font-sans text-2xs">Enter</kbd>{' '}
++        para criar
++      </p>
++
++      <div className="flex items-center justify-end gap-2">
++        <Button type="button" variant="outline" onClick={onCancelar}>
++          Cancelar
++        </Button>
++        <Button type="button" onClick={onCriar} disabled={enviando || !podeCriar}>
++          <Plus aria-hidden="true" className="h-4 w-4" />
++          Criar tarefa
++        </Button>
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/PrazoField.tsx b/src/components/tasks/shared/new-task/PrazoField.tsx
+new file mode 100644
+index 0000000000..392b36bb6a
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/PrazoField.tsx
+@@ -0,0 +1,117 @@
++/**
++ * Etapa 159 — campo "Prazo — Até quando concluir" do modal Nova tarefa.
++ *
++ * Plano, seção 3.4 (imagem 04), linha 118:
++ *   | "Prazo — Até quando concluir": data, hora e Hoje / Amanhã / Próx. semana | FALTA | 159 |
++ *
++ * Apresentação pura: o pai guarda o `value` (ISO de `due_date`) e recebe
++ * `onChange(null)` quando o prazo é limpo. Nada de conta nova aqui — os atalhos
++ * usam `duePresetISO` (etapa 161) e a composição data+hora passa por
++ * `comporLocal`/`diaLocal`/`horaLocal`, o mesmo contrato de `QuickAdd` e do
++ * painel de detalhes (fuso local, sem deslocamento de UTC).
++ *
++ * Só tokens do sistema; alvos de 40 px (`h-10`); foco visível; sem rolagem.
++ */
++import { CalendarIcon, X } from 'lucide-react';
++import { Input } from '@/components/ui/input';
++import { Label } from '@/components/ui/label';
++import type { DuePreset } from '@/hooks/tasks/workItemPresets';
++import { duePresetISO } from '@/hooks/tasks/workItemPresets';
++import { comporLocal, diaLocal, horaLocal } from '../localDateTime';
++
++export interface PrazoFieldProps {
++  /** ISO de `due_date`; `null` = sem prazo. */
++  value: string | null;
++  onChange: (iso: string | null) => void;
++  /** Relógio dos atalhos; injetável nos testes. Padrão: agora. */
++  now?: Date;
++}
++
++const ATALHOS: ReadonlyArray<{ preset: DuePreset; label: string; testId: string }> = [
++  { preset: 'today', label: 'Hoje', testId: 'new-task-prazo-hoje' },
++  { preset: 'tomorrow', label: 'Amanhã', testId: 'new-task-prazo-amanha' },
++  { preset: 'nextWeek', label: 'Próx. semana', testId: 'new-task-prazo-prox-semana' },
++];
++
++const CLASSE_ATALHO =
++  'h-10 rounded-lg border border-border px-3 text-xs font-medium text-muted-foreground ' +
++  'transition-colors hover:bg-secondary hover:text-foreground ' +
++  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
++
++export function PrazoField({ value, onChange, now = new Date() }: PrazoFieldProps) {
++  return (
++    <div data-testid="new-task-prazo" className="flex flex-col gap-2">
++      <div className="flex items-baseline justify-between gap-2">
++        <Label htmlFor="new-task-prazo-data" className="text-xs font-medium text-foreground">
++          Prazo
++        </Label>
++        <span className="text-2xs text-muted-foreground">Até quando concluir</span>
++      </div>
++
++      <div className="flex items-center gap-2">
++        <div className="relative min-w-0 flex-1">
++          <CalendarIcon
++            aria-hidden
++            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
++          />
++          <Input
++            id="new-task-prazo-data"
++            type="date"
++            data-testid="new-task-prazo-data"
++            aria-label="Data do prazo"
++            value={value ? diaLocal(value) : ''}
++            onChange={(e) =>
++              onChange(
++                e.target.value
++                  ? comporLocal(e.target.value, value ? horaLocal(value) : '23:59')
++                  : null,
++              )
++            }
++            className="h-10 bg-input pl-9"
++          />
++        </div>
++
++        <Input
++          type="time"
++          data-testid="new-task-prazo-hora"
++          aria-label="Hora do prazo"
++          value={value ? horaLocal(value) : ''}
++          onChange={(e) =>
++            onChange(comporLocal(value ? diaLocal(value) : diaLocal(now.toISOString()), e.target.value))
++          }
++          className="h-10 w-28 shrink-0 bg-input"
++        />
++
++        <button
++          type="button"
++          data-testid="new-task-prazo-limpar"
++          aria-label="Limpar prazo"
++          disabled={!value}
++          onClick={() => onChange(null)}
++          className={
++            'h-10 w-10 shrink-0 rounded-md text-muted-foreground transition-colors ' +
++            'hover:bg-secondary hover:text-foreground focus-visible:outline-none ' +
++            'focus-visible:ring-2 focus-visible:ring-ring ' +
++            'disabled:pointer-events-none disabled:opacity-40'
++          }
++        >
++          <X aria-hidden className="mx-auto h-4 w-4" />
++        </button>
++      </div>
++
++      <div role="group" aria-label="Atalhos de prazo" className="flex flex-wrap items-center gap-1.5">
++        {ATALHOS.map(({ preset, label, testId }) => (
++          <button
++            key={preset}
++            type="button"
++            data-testid={testId}
++            onClick={() => onChange(duePresetISO(preset, now))}
++            className={CLASSE_ATALHO}
++          >
++            {label}
++          </button>
++        ))}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/PrioritySegment.tsx b/src/components/tasks/shared/new-task/PrioritySegment.tsx
+new file mode 100644
+index 0000000000..f48ed61460
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/PrioritySegment.tsx
+@@ -0,0 +1,74 @@
++import { useRef, type KeyboardEvent } from 'react';
++import type { Priority } from '@/hooks/tasks/workItem.types';
++import { PRIORITY_LABELS } from '@/hooks/tasks/workItemLabels';
++
++/** Ordem visual do controle (da menor para a maior prioridade). */
++const ORDEM: Priority[] = ['low', 'medium', 'high', 'urgent'];
++
++interface Props {
++  value: Priority;
++  onChange: (priority: Priority) => void;
++}
++
++/**
++ * Etapa 158 (plano, linha 438; imagem 04) — prioridade segmentada do modal
++ * "Nova tarefa": Baixa, Média (padrão), Alta e Urgente, com setas do teclado.
++ *
++ * Padrão ARIA de radiogroup com tabindex móvel: só o segmento escolhido entra
++ * na ordem de tabulação e as setas andam entre as opções (com volta no fim),
++ * como um radio group nativo. As cores saem só de tokens (`primary` na opção
++ * escolhida, `muted`/`border` nas demais) — a cor POR prioridade é da
++ * `PriorityPill` (D12, etapa 170).
++ */
++export function PrioritySegment({ value, onChange }: Props) {
++  const refs = useRef<Array<HTMLButtonElement | null>>([]);
++
++  const irPara = (indice: number) => {
++    const alvo = ORDEM[(indice + ORDEM.length) % ORDEM.length];
++    onChange(alvo);
++    refs.current[ORDEM.indexOf(alvo)]?.focus();
++  };
++
++  const aoTeclar = (e: KeyboardEvent, indice: number) => {
++    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
++      e.preventDefault();
++      irPara(indice + 1);
++    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
++      e.preventDefault();
++      irPara(indice - 1);
++    }
++  };
++
++  return (
++    <div
++      role="radiogroup"
++      aria-label="Prioridade"
++      data-testid="new-task-priority"
++      className="inline-flex flex-wrap gap-0.5 rounded-lg border border-border/60 bg-muted/30 p-0.5"
++    >
++      {ORDEM.map((prioridade, indice) => {
++        const escolhida = prioridade === value;
++        return (
++          <button
++            key={prioridade}
++            type="button"
++            ref={(el) => { refs.current[indice] = el; }}
++            role="radio"
++            aria-checked={escolhida}
++            tabIndex={escolhida ? 0 : -1}
++            data-priority={prioridade}
++            onClick={() => onChange(prioridade)}
++            onKeyDown={(e) => aoTeclar(e, indice)}
++            className={`h-10 min-w-[72px] rounded-md px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
++              escolhida
++                ? 'bg-primary text-primary-foreground'
++                : 'text-muted-foreground hover:bg-muted/60'
++            }`}
++          >
++            {PRIORITY_LABELS[prioridade]}
++          </button>
++        );
++      })}
++    </div>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/RemindField.tsx b/src/components/tasks/shared/new-task/RemindField.tsx
+new file mode 100644
+index 0000000000..f194f889bd
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/RemindField.tsx
+@@ -0,0 +1,123 @@
++/**
++ * Etapa 160 — campo "Lembrete — Quando você quer ser avisado" do modal Nova tarefa.
++ *
++ * Plano, seção 3.4 (imagem 04), linha 119:
++ *   | "Lembrete — Quando você quer ser avisado": data, hora e Em 1h / Amanhã, 9h /
++ *     Próx. seg., 9h | FALTA | 160–161 |
++ *
++ * Apresentação pura: o pai guarda o `value` (ISO de `remind_at`) e recebe
++ * `onChange(null)` quando o lembrete é limpo. Nada de conta nova aqui — os
++ * atalhos usam `remindPresetISO` (etapa 161) e a composição data+hora passa por
++ * `comporLocal`/`diaLocal`/`horaLocal`, o mesmo contrato do prazo e do painel
++ * de detalhes (fuso local, sem deslocamento de UTC).
++ *
++ * Só tokens do sistema; alvos de 40 px (`h-10`); foco visível; sem rolagem.
++ */
++import { Bell, X } from 'lucide-react';
++import { Input } from '@/components/ui/input';
++import { Label } from '@/components/ui/label';
++import type { RemindPreset } from '@/hooks/tasks/workItemPresets';
++import { remindPresetISO } from '@/hooks/tasks/workItemPresets';
++import { comporLocal, diaLocal, horaLocal } from '../localDateTime';
++
++export interface RemindFieldProps {
++  /** ISO de `remind_at`; `null` = sem lembrete. */
++  value: string | null;
++  onChange: (iso: string | null) => void;
++  /** Relógio dos atalhos; injetável nos testes. Padrão: agora. */
++  now?: Date;
++}
++
++/** Hora assumida quando só o dia é escolhido — a mesma do atalho "Amanhã, 9h". */
++const HORA_PADRAO = '09:00';
++
++const ATALHOS: ReadonlyArray<{ preset: RemindPreset; label: string; testId: string }> = [
++  { preset: 'in1h', label: 'Em 1h', testId: 'nt-lembrete-em-1h' },
++  { preset: 'tomorrow9', label: 'Amanhã, 9h', testId: 'nt-lembrete-amanha-9h' },
++  { preset: 'nextMonday9', label: 'Próx. seg., 9h', testId: 'nt-lembrete-prox-seg-9h' },
++];
++
++const CLASSE_ATALHO =
++  'h-10 rounded-lg border border-border px-3 text-xs font-medium text-muted-foreground ' +
++  'transition-colors hover:bg-secondary hover:text-foreground ' +
++  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
++
++export function RemindField({ value, onChange, now = new Date() }: RemindFieldProps) {
++  return (
++    <div data-testid="nt-lembrete" className="flex flex-col gap-2">
++      <div className="flex items-baseline justify-between gap-2">
++        <Label htmlFor="nt-lembrete-data" className="text-xs font-medium text-foreground">
++          Lembrete
++        </Label>
++        <span className="text-2xs text-muted-foreground">Quando você quer ser avisado</span>
++      </div>
++
++      <div className="flex items-center gap-2">
++        <div className="relative min-w-0 flex-1">
++          <Bell
++            aria-hidden
++            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
++          />
++          <Input
++            id="nt-lembrete-data"
++            type="date"
++            data-testid="nt-lembrete-data"
++            aria-label="Data do lembrete"
++            value={value ? diaLocal(value) : ''}
++            onChange={(e) =>
++              onChange(
++                e.target.value
++                  ? comporLocal(e.target.value, value ? horaLocal(value) : HORA_PADRAO)
++                  : null,
++              )
++            }
++            className="h-10 bg-input pl-9"
++          />
++        </div>
++
++        <Input
++          type="time"
++          data-testid="nt-lembrete-hora"
++          aria-label="Hora do lembrete"
++          value={value ? horaLocal(value) : ''}
++          onChange={(e) =>
++            onChange(
++              comporLocal(value ? diaLocal(value) : diaLocal(now.toISOString()), e.target.value),
++            )
++          }
++          className="h-10 w-28 shrink-0 bg-input"
++        />
++
++        <button
++          type="button"
++          data-testid="nt-lembrete-limpar"
++          aria-label="Limpar lembrete"
++          disabled={!value}
++          onClick={() => onChange(null)}
++          className={
++            'h-10 w-10 shrink-0 rounded-md text-muted-foreground transition-colors ' +
++            'hover:bg-secondary hover:text-foreground focus-visible:outline-none ' +
++            'focus-visible:ring-2 focus-visible:ring-ring ' +
++            'disabled:pointer-events-none disabled:opacity-40'
++          }
++        >
++          <X aria-hidden className="mx-auto h-4 w-4" />
++        </button>
++      </div>
++
++      <div role="group" aria-label="Atalhos de lembrete" className="flex flex-wrap items-center gap-1.5">
++        {ATALHOS.map(({ preset, label, testId }) => (
++          <button
++            key={preset}
++            type="button"
++            data-testid={testId}
++            onClick={() => onChange(remindPresetISO(preset, now))}
++            className={CLASSE_ATALHO}
++          >
++            {label}
++          </button>
++        ))}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/TaskPreview.tsx b/src/components/tasks/shared/new-task/TaskPreview.tsx
+new file mode 100644
+index 0000000000..c4d2dbe4cd
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/TaskPreview.tsx
+@@ -0,0 +1,76 @@
++import type { Priority, WorkItem } from '@/hooks/tasks/workItem.types';
++import { WorkItemCard } from '../WorkItemCard';
++import type { ContactOption } from '../ContactCombobox';
++
++interface Props {
++  /** Título digitado; vazio vira o rótulo provisório do cartão. */
++  title: string;
++  priority: Priority;
++  contactId: string | null;
++  contact?: ContactOption | null;
++  dueDate: string | null;
++  remindAt: string | null;
++  /** Relógio dos campos de data; injetável nos testes. Padrão: agora. */
++  now?: Date;
++}
++
++/**
++ * Etapa 165 (plano, linha 122; imagem 04, seção 3.4) — coluna "Prévia da tarefa
++ * — Confira antes de criar.".
++ *
++ * O cartão é VIVO: cada tecla do formulário o redesenha. Para não existirem duas
++ * verdades sobre o que é um cartão de tarefa, o desenho é o `WorkItemCard` REAL
++ * (modo lista) sobre um item montado a partir do rascunho — sem handlers, porque
++ * na prévia nada se conclui, move ou abre. O item nasce na Caixa de entrada
++ * (D10), o mesmo destino que o `DestinationBlock` anuncia logo abaixo.
++ */
++export function TaskPreview({
++  title,
++  priority,
++  contactId,
++  contact = null,
++  dueDate,
++  remindAt,
++  now,
++}: Props) {
++  const agora = (now ?? new Date()).toISOString();
++  const item: WorkItem = {
++    id: 'previa-nova-tarefa',
++    title: title.trim() || 'Sem título',
++    description: null,
++    status: 'backlog',
++    priority,
++    due_date: dueDate,
++    remind_at: remindAt,
++    notified_at: null,
++    waiting_reason: null,
++    position: 0,
++    started_at: null,
++    status_changed_at: agora,
++    completed_at: null,
++    contact_id: contactId,
++    created_by: '',
++    assigned_to: '',
++    created_at: agora,
++    updated_at: agora,
++    contact: contact
++      ? { id: contact.id, name: contact.name, phone: contact.phone ?? null, avatar_url: contact.avatarUrl ?? null }
++      : null,
++  };
++
++  return (
++    <aside
++      data-testid="nt-previa"
++      aria-labelledby="nt-previa-titulo"
++      className="space-y-2"
++    >
++      <h3 id="nt-previa-titulo" className="text-sm font-medium leading-none">
++        Prévia da tarefa
++      </h3>
++      <p className="text-2xs text-muted-foreground">Confira antes de criar.</p>
++      <div data-testid="nt-previa-cartao">
++        <WorkItemCard item={item} mode="list" contactName={contact?.name ?? null} />
++      </div>
++    </aside>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/TaskTitleField.tsx b/src/components/tasks/shared/new-task/TaskTitleField.tsx
+new file mode 100644
+index 0000000000..628a6497e7
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/TaskTitleField.tsx
+@@ -0,0 +1,60 @@
++import { Input } from '@/components/ui/input';
++import { Label } from '@/components/ui/label';
++
++/**
++ * Etapa 156 (plano, linha 436; imagem 04) — campo "Título da tarefa" do modal
++ * "Nova tarefa": obrigatório, 200 caracteres, contador discreto e erro inline.
++ *
++ * O limite mora aqui (e não num `.ts` de constantes) porque ninguém mais o lê:
++ * o `maxLength` do input e o contador saem do MESMO número, então um teto só.
++ */
++const TITLE_MAX = 200;
++
++interface Props {
++  value: string;
++  onChange: (value: string) => void;
++  onBlur: () => void;
++  /** Erro inline (título vazio depois de tocado). `null` = campo válido. */
++  error: string | null;
++  id?: string;
++}
++
++export function TaskTitleField({ value, onChange, onBlur, error, id = 'new-task-title' }: Props) {
++  const errorId = `${id}-error`;
++
++  return (
++    <div className="space-y-1.5">
++      <div className="flex items-baseline justify-between gap-3">
++        <Label htmlFor={id}>Título da tarefa</Label>
++        {/* Contador discreto: o leitor de tela já ouve o valor do campo. */}
++        <span
++          aria-hidden="true"
++          data-testid="new-task-title-counter"
++          className="text-2xs tabular-nums text-muted-foreground"
++        >
++          {value.length}/{TITLE_MAX}
++        </span>
++      </div>
++
++      <Input
++        id={id}
++        autoFocus
++        value={value}
++        maxLength={TITLE_MAX}
++        onChange={(e) => onChange(e.target.value)}
++        onBlur={onBlur}
++        aria-required="true"
++        aria-invalid={error ? true : false}
++        aria-describedby={error ? errorId : undefined}
++        placeholder="Ex: Ligar para o cliente sobre o orçamento"
++        data-testid="new-task-title"
++      />
++
++      {error && (
++        <p id={errorId} role="alert" className="text-2xs text-destructive">
++          {error}
++        </p>
++      )}
++    </div>
++  );
++}
+diff --git a/src/components/tasks/shared/new-task/rascunhoDaCaptura.ts b/src/components/tasks/shared/new-task/rascunhoDaCaptura.ts
+new file mode 100644
+index 0000000000..007103b1e7
+--- /dev/null
++++ b/src/components/tasks/shared/new-task/rascunhoDaCaptura.ts
+@@ -0,0 +1,32 @@
++import type { Priority } from '@/hooks/tasks/workItem.types';
++
++/**
++ * Etapa 171 — rascunho que o `QuickAdd` deixa para o modal "Nova tarefa"
++ * (o `openModal()` do contexto não aceita argumento). A leitura NÃO consome: sob
++ * `StrictMode` o render roda duas vezes e um inicializador que apagasse a caixa
++ * entregaria `null` na segunda passada. Quem esvazia é o fechamento do modal.
++ */
++export interface RascunhoDaCaptura {
++  title: string;
++  priority: Priority;
++  dueDate: string | null;
++  remindAt: string | null;
++  contactId: string | null;
++}
++
++let rascunho: RascunhoDaCaptura | null = null;
++
++/** Deixa o rascunho para a próxima montagem do modal. */
++export function guardarRascunhoDaCaptura(novo: RascunhoDaCaptura): void {
++  rascunho = novo;
++}
++
++/** O rascunho pendente (ou `null`). Não apaga nada. */
++export function lerRascunhoDaCaptura(): RascunhoDaCaptura | null {
++  return rascunho;
++}
++
++/** Esvazia a caixa (o modal fechou por qualquer caminho). */
++export function esquecerRascunhoDaCaptura(): void {
++  rascunho = null;
++}
+diff --git a/src/components/tasks/shared/sheet/PainelRodape.tsx b/src/components/tasks/shared/sheet/PainelRodape.tsx
+new file mode 100644
+index 0000000000..ea6a639431
+--- /dev/null
++++ b/src/components/tasks/shared/sheet/PainelRodape.tsx
+@@ -0,0 +1,137 @@
++/**
++ * Etapas 141–142 do painel "Detalhes da tarefa": o rodapé com o ESTADO DE
++ * EDIÇÃO (ponto âmbar + "Alterações não salvas" / "Tudo salvo" + a dica do
++ * Ctrl+Enter) e os BOTÕES ("Concluir" verde contorno, "Salvar alterações"
++ * primary e o menu ⋮ com reabrir / copiar link interno / cancelar).
++ *
++ * Mora em `sheet/` para o `WorkItemSheet.tsx` não crescer mais (mesmo motivo da
++ * `PlanejamentoSection`).
++ */
++import { useState } from 'react';
++import { CheckCircle2, Link2, MoreVertical, RotateCcw, X } from 'lucide-react';
++import { Button } from '@/components/ui/button';
++import {
++  DropdownMenu,
++  DropdownMenuContent,
++  DropdownMenuItem,
++  DropdownMenuTrigger,
++} from '@/components/ui/dropdown-menu';
++import type { WorkItem } from '@/hooks/tasks/workItem.types';
++import { linkInternoDaTarefa, podeReabrir } from './rodape';
++
++interface PainelRodapeProps {
++  item: WorkItem;
++  /** Há edição pendente (o mesmo `mudou` do formulário). */
++  mudou: boolean;
++  salvando: boolean;
++  onConcluir: () => void;
++  onSalvar: () => void;
++  onCancelar: () => void;
++  onReabrir: () => void;
++}
++
++export function PainelRodape({
++  item,
++  mudou,
++  salvando,
++  onConcluir,
++  onSalvar,
++  onCancelar,
++  onReabrir,
++}: PainelRodapeProps) {
++  const [copiado, setCopiado] = useState(false);
++
++  /** Etapa 142: copia o link interno da tarefa (navegação do próprio app). */
++  async function copiarLink() {
++    try {
++      await navigator.clipboard?.writeText(linkInternoDaTarefa(item.id, window.location));
++      setCopiado(true);
++    } catch {
++      /* Área de transferência bloqueada (ex.: contexto sem permissão): o menu
++         segue oferecendo a ação, sem quebrar o painel. */
++    }
++  }
++
++  return (
++    <>
++      {/* Etapa 141: estado de edição. */}
++      <div className="flex flex-wrap items-center justify-between gap-2">
++        <p data-testid="sheet-estado-edicao" className="flex items-center gap-1.5 text-2xs">
++          {mudou ? (
++            <>
++              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-warning" />
++              <span className="font-medium text-[hsl(var(--warning-text))]">Alterações não salvas</span>
++            </>
++          ) : (
++            <span className="text-muted-foreground">Tudo salvo</span>
++          )}
++        </p>
++        {mudou && (
++          <span data-testid="sheet-dica-ctrl-enter" className="text-2xs text-muted-foreground">
++            Ctrl+Enter para salvar
++          </span>
++        )}
++      </div>
++
++      {/* Etapa 142: ações do rodapé. */}
++      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
++        <Button
++          type="button"
++          variant="outline"
++          data-testid="sheet-concluir"
++          onClick={onConcluir}
++          className="gap-2 border-success/50 text-success hover:bg-success/10 hover:text-success"
++        >
++          <CheckCircle2 className="h-4 w-4" aria-hidden /> Concluir
++        </Button>
++        <Button
++          type="button"
++          data-testid="sheet-salvar"
++          disabled={!mudou || salvando}
++          aria-busy={salvando}
++          onClick={onSalvar}
++          className="bg-primary"
++          title="Ctrl+Enter salva"
++        >
++          Salvar alterações
++        </Button>
++        <DropdownMenu>
++          <DropdownMenuTrigger asChild>
++            <Button
++              type="button"
++              variant="ghost"
++              size="icon"
++              data-testid="sheet-menu"
++              aria-label="Mais ações da tarefa"
++              className="text-muted-foreground"
++            >
++              <MoreVertical className="h-4 w-4" aria-hidden />
++            </Button>
++          </DropdownMenuTrigger>
++          <DropdownMenuContent align="end" className="w-56">
++            {podeReabrir(item.status) && (
++              <DropdownMenuItem data-testid="sheet-reabrir" onSelect={onReabrir} className="gap-2">
++                <RotateCcw className="h-4 w-4" aria-hidden /> Reabrir tarefa
++              </DropdownMenuItem>
++            )}
++            <DropdownMenuItem
++              data-testid="sheet-copiar-link"
++              onSelect={() => { void copiarLink(); }}
++              className="gap-2"
++            >
++              <Link2 className="h-4 w-4" aria-hidden />
++              {copiado ? 'Link copiado' : 'Copiar link interno'}
++            </DropdownMenuItem>
++            <DropdownMenuItem
++              data-testid="sheet-cancelar"
++              onSelect={onCancelar}
++              className="gap-2 text-destructive focus:text-destructive"
++            >
++              <X className="h-4 w-4" aria-hidden /> Cancelar tarefa
++            </DropdownMenuItem>
++          </DropdownMenuContent>
++        </DropdownMenu>
++      </div>
++    </>
++  );
++}
+diff --git a/src/components/tasks/shared/sheet/painel.ts b/src/components/tasks/shared/sheet/painel.ts
+new file mode 100644
+index 0000000000..5966e3d2fe
+--- /dev/null
++++ b/src/components/tasks/shared/sheet/painel.ts
+@@ -0,0 +1,64 @@
++/**
++ * Etapas 145–146 do painel "Detalhes da tarefa": as duas decisões que valem
++ * função pura — quando o painel deixa de ser modal e qual é a largura dele.
++ *
++ * Mora em `sheet/` pelo mesmo motivo da `PainelRodape`/`PlanejamentoSection`:
++ * o `WorkItemSheet.tsx` está no teto de linhas do CI e não pode crescer.
++ *
++ * D14 (imagem 03): a partir de `md` (768px) o painel é um painel de DETALHES
++ * não modal — sem overlay, com o Quadro visível e clicável (é assim que se
++ * troca de tarefa: clicar em outro cartão troca o item do painel). Abaixo de
++ * `md` continua o bottom sheet modal, como o celular pede (etapa 23/81).
++ *
++ * D11: a preferência de exibição (expandido ou não) é do usuário e do
++ * NAVEGADOR, não do registro — vai para o `localStorage` do dispositivo, ao
++ * lado do `tasks-mode` do módulo.
++ */
++
++/** Mesma chave de forma do `tasks-mode` (TasksModule): minúsculas e hífen. */
++export const CHAVE_PAINEL_EXPANDIDO = 'tasks-painel-expandido';
++
++/** Valor gravado quando o painel está expandido. */
++const VALOR_EXPANDIDO = '1';
++
++/**
++ * Etapa 145: o painel NÃO é modal de `md` para cima. `narrow` é a MESMA
++ * resposta de `useNarrowViewport()` (max-width: 767px) que já decide o lado do
++ * Sheet — uma fonte só evita que a armadilha de foco e o corte divirjam.
++ */
++export function painelNaoModal(narrow: boolean): boolean {
++  return !narrow;
++}
++
++/**
++ * Etapa 146: expandido ≈ 70% da largura da janela (descrição ampla); recolhido
++ * mantém os 420px do painel. O `sm:max-w-*` repete o valor porque a variante do
++ * SheetContent traz `sm:max-w-sm` (384px) — sem o override o painel ficaria
++ * preso em 384px e a largura pedida nunca apareceria.
++ */
++export function classeDeLargura(expandido: boolean): string {
++  return expandido
++    ? 'w-[70vw] sm:max-w-[70vw]'
++    : 'w-[420px] sm:max-w-[420px]';
++}
++
++/** Lê a preferência gravada; qualquer erro (modo privado, storage cheio) = recolhido. */
++export function lerExpandidoArmazenado(): boolean {
++  try {
++    return typeof localStorage !== 'undefined'
++      && localStorage.getItem(CHAVE_PAINEL_EXPANDIDO) === VALOR_EXPANDIDO;
++  } catch {
++    return false;
++  }
++}
++
++/** Grava a preferência. Falha em silêncio: é conforto de exibição, não dado. */
++export function gravarExpandidoArmazenado(expandido: boolean): void {
++  try {
++    if (typeof localStorage === 'undefined') return;
++    if (expandido) localStorage.setItem(CHAVE_PAINEL_EXPANDIDO, VALOR_EXPANDIDO);
++    else localStorage.removeItem(CHAVE_PAINEL_EXPANDIDO);
++  } catch {
++    /* sem storage: a escolha vale só nesta sessão. */
++  }
++}
+diff --git a/src/components/tasks/shared/sheet/rodape.ts b/src/components/tasks/shared/sheet/rodape.ts
+new file mode 100644
+index 0000000000..bfc772969c
+--- /dev/null
++++ b/src/components/tasks/shared/sheet/rodape.ts
+@@ -0,0 +1,23 @@
++/**
++ * Etapa 142 (rodapé do painel): as duas decisões do menu ⋮ que valem função
++ * pura — quando "Reabrir" aparece e qual é o link INTERNO da tarefa.
++ *
++ * O link é uma URL da própria aplicação (`?view=tasks&task=<id>`), a mesma que
++ * o `useWorkItemNotifications.openTask` grava na barra de endereço: navegação
++ * interna, nenhum dado de cliente saiu do sistema (regra 08/10/2026).
++ */
++import type { WorkItemStatus } from '@/hooks/tasks/workItem.types';
++
++/** Só faz sentido reabrir o que já terminou (concluída ou cancelada). */
++export function podeReabrir(status: WorkItemStatus): boolean {
++  return status === 'done' || status === 'cancelled';
++}
++
++export interface LocalizadorURL {
++  origin: string;
++  pathname: string;
++}
++
++export function linkInternoDaTarefa(id: string, loc: LocalizadorURL): string {
++  return `${loc.origin}${loc.pathname}?view=tasks&task=${encodeURIComponent(id)}`;
++}
+diff --git a/src/test/mocks/tarefas.ts b/src/test/mocks/tarefas.ts
+index 19cd22e898..ac39511af7 100644
+--- a/src/test/mocks/tarefas.ts
++++ b/src/test/mocks/tarefas.ts
+@@ -23,7 +23,7 @@ import { createQueryBuilder } from './supabase';
+  *  import vem primeiro no arquivo de teste), então os `vi.mock` abaixo já
+  *  encontram os espiões prontos quando o Vitest chama os factories. */
+ export const supabaseMock = {
+-  toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
++  toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), dismiss: vi.fn() },
+   undoToast: vi.fn(),
+   auth: vi.fn(),
+   from: vi.fn(),
