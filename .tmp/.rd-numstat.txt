@@ -1,0 +1,2 @@
+60	0	supabase/migrations/20261013210001_storage_buckets_publicos_sem_listagem.sql
+294	0	supabase/tests/storage_buckets_publicos_sem_listagem.sql

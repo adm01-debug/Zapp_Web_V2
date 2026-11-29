@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=storage-buckets-publicos-sem-listagem-26
+ID=2610151832e83f
+BRANCH=v2/storage-buckets-publicos-sem-listagem-26-2610151832e83f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/storage-buckets-publicos-sem-listagem-26-2610151832e83f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T18:32:49-03:00
+KANBAN=t_153a0227
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/storage-buckets-publicos-sem-listagem-26-2610151832e83f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-2610151832e83f
+PRONTO_SHA=29b2745b96572a0aabec5c9c5332e5e4dd54e475
