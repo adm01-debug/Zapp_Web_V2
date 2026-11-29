@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=tl-165-talkx-supressao
+ID=2610091952cad0
+BRANCH=v2/tl-165-talkx-supressao-2610091952cad0
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-165-talkx-supressao-2610091952cad0
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-09T19:52:36-03:00
+KANBAN=t_d74c3c91
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tl-165-talkx-supressao-2610091952cad0/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-09
+DB_LOCAL=v2-2610091952cad0
+PRONTO_SHA=7dba0095fc8314a7223ff9edb1de1750f2c784f5
