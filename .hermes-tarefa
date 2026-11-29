@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=retomar-alerta-mensal-custo-email
+ID=2610111406328d
+BRANCH=v2/retomar-alerta-mensal-custo-email-2610111406328d
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-alerta-mensal-custo-email-2610111406328d
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T14:06:19-03:00
+KANBAN=t_817e052d
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/retomar-alerta-mensal-custo-email-2610111406328d/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111406328d
+APLICADA_LOCAL=20261006235031_searchbox_budget_alert_email_ledger.sql sha=442f4049eeae18ed
+PRONTO_SHA=140d7dcbd606d70e60f8561f1153975761e05dcc
