@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=request-password-reset-edge-t-fbc70223
+ID=26101306123fe4
+BRANCH=v2/request-password-reset-edge-t-fbc70223-26101306123fe4
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/request-password-reset-edge-t-fbc70223-26101306123fe4
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T06:12:40-03:00
+KANBAN=t_fbc70223
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/request-password-reset-edge-t-fbc70223-26101306123fe4/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-26101306123fe4

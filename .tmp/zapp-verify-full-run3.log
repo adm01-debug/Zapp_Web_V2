@@ -1,0 +1,23 @@
+OK      db_guard        0s
+OK      tipos         547s
+OK      lint          152s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+/home/joaquim_ataides/.local/bin/zapp-verify: line 20: 4113764 Killed                  ( cd "$W" && "$@" ) > "$LOG/$n.log" 2>&1
+FALHOU  testes        200s  (ver /home/joaquim_ataides/.local/state/zapp-verify/e9ed84f1c91d/testes.log)
+ ❯ src/components/catalog/__tests__/ExternalProductManagement.test.tsx (36 tests | 1 failed) 53267ms
+       × select de fornecedor não inventa contagem (não há fonte real) 31119ms
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+error: script "test" was terminated by signal SIGKILL (Forced quit)
+VERIFY: VERMELHO em testes (900s)

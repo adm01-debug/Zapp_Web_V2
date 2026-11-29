@@ -1,0 +1,23 @@
+OK      db_guard        1s
+OK      tipos          75s
+OK      lint          206s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+/home/joaquim_ataides/.local/bin/zapp-verify: line 20: 2905086 Killed                  ( cd "$W" && "$@" ) > "$LOG/$n.log" 2>&1
+FALHOU  testes        987s  (ver /home/joaquim_ataides/.local/state/zapp-verify/e9ed84f1c91d/testes.log)
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+ ❯ src/components/talkx/__tests__/talkxTimelineCopy.test.ts (14 tests | 1 failed) 33666ms
+     × investimento vem do servidor como número e aparece em reais 32509ms
+error: script "test" was terminated by signal SIGKILL (Forced quit)
+VERIFY: VERMELHO em testes (1270s)
