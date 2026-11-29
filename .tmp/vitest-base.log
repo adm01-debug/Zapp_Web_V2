@@ -1,0 +1,2996 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-103a-framer-motion-caminho-inicial-2610090230c8ec/.tmp/prova-base
+
+···xx·x·····x·xstderr | src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > anuncia o toast na região viva e entra com a animação do tema
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to AccessibleToastProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+xstderr | src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > a barra de progresso acompanha a duração do toast
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to AccessibleToastProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > fechar à mão anima a saída e só então desmonta o toast
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to AccessibleToastProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+xxstderr | src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > promover o toast de carregamento para sucesso mantém o mesmo nó
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > com movimento reduzido não fica esperando a animação de saída
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to AccessibleToastProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(ToastItem) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+x··xx·xxxxxxxxx····x
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition — entrada por rota (SL-103A) > 'fade entra com fade-in'
+AssertionError: expected [] to deeply equal [ 'animate-fade-in' ]
+
+- Expected
++ Received
+
+- [
+-   "animate-fade-in",
+- ]
++ []
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:74:31
+     72|
+     73|     // `motion-safe:` mantém a animação fora do alcance de quem pede m…
+     74|     expect(animacoesDaRota()).toEqual([classe]);
+       |                               ^
+     75|     expect(noDaRota().className).toContain(`motion-safe:${classe}`);
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition — entrada por rota (SL-103A) > 'zoom entra com scale-in'
+AssertionError: expected [] to deeply equal [ 'animate-scale-in' ]
+
+- Expected
++ Received
+
+- [
+-   "animate-scale-in",
+- ]
++ []
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:74:31
+     72|
+     73|     // `motion-safe:` mantém a animação fora do alcance de quem pede m…
+     74|     expect(animacoesDaRota()).toEqual([classe]);
+       |                               ^
+     75|     expect(noDaRota().className).toContain(`motion-safe:${classe}`);
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition — entrada por rota (SL-103A) > 'rota que vem da direita anda para a e…'
+AssertionError: expected [] to deeply equal [ 'animate-slide-left' ]
+
+- Expected
++ Received
+
+- [
+-   "animate-slide-left",
+- ]
++ []
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:74:31
+     72|
+     73|     // `motion-safe:` mantém a animação fora do alcance de quem pede m…
+     74|     expect(animacoesDaRota()).toEqual([classe]);
+       |                               ^
+     75|     expect(noDaRota().className).toContain(`motion-safe:${classe}`);
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition — entrada por rota (SL-103A) > 'rota que vem de cima desce (slide-dow…'
+AssertionError: expected [] to deeply equal [ 'animate-slide-down' ]
+
+- Expected
++ Received
+
+- [
+-   "animate-slide-down",
+- ]
++ []
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:74:31
+     72|
+     73|     // `motion-safe:` mantém a animação fora do alcance de quem pede m…
+     74|     expect(animacoesDaRota()).toEqual([classe]);
+       |                               ^
+     75|     expect(noDaRota().className).toContain(`motion-safe:${classe}`);
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition — entrada por rota (SL-103A) > declara o estado estável do transform só nas variantes que deslocam
+AssertionError: expected 'none' to be 'scale(1)' // Object.is equality
+
+Expected: "scale(1)"
+Received: "none"
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:80:40
+     78|   it('declara o estado estável do transform só nas variantes que deslo…
+     79|     const { unmount } = renderRota('/2fa');
+     80|     expect(noDaRota().style.transform).toBe('scale(1)');
+       |                                        ^
+     81|     expect(noDaRota().style.height).toBe('100%');
+     82|     unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition — entrada por rota (SL-103A) > troca a animação ao trocar de rota, sem tocar no resto do nó
+AssertionError: expected [] to deeply equal [ 'animate-fade-in' ]
+
+- Expected
++ Received
+
+- [
+-   "animate-fade-in",
+- ]
++ []
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:96:31
+     94|       </div>,
+     95|     );
+     96|     expect(animacoesDaRota()).toEqual(['animate-fade-in']);
+       |                               ^
+     97|
+     98|     fireEvent.click(screen.getByText('ir para o 2fa'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition — entrada por rota (SL-103A) > com movimento reduzido nenhuma animação de rota é aplicada
+AssertionError: expected 'none' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ none
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:118:40
+    116|
+    117|     await waitFor(() => expect(animacoesDaRota()).toEqual([]));
+    118|     expect(noDaRota().style.transform).toBe('');
+       |                                        ^
+    119|   });
+    120| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  src/components/transitions/__tests__/RouteTransition.test.tsx > RouteTransition.tsx — sem o runtime de animação no caminho inicial (SL-103A) > não importa nem usa o runtime de animação por JS
+AssertionError: expected 'import { ReactNode, useMemo } from \'…' not to match /from ['"]framer-motion['"]/
+
+- Expected:
+/from ['"]framer-motion['"]/
+
++ Received:
+"import { ReactNode, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
+import { buildVariants, type TransitionConfig } from './transitionVariants';
+import { resolveTransition } from './transitionConfig';
+import { useTransitionPreferences } from './useTransitionPreferences';
+
+interface RouteTransitionProps {
+  children: ReactNode;
+}
+
+export function RouteTransition({ children }: RouteTransitionProps) {
+  const location = useLocation();
+  const { reducedMotion } = useTransitionPreferences();
+
+  const config: TransitionConfig = useMemo(() => {
+    if (reducedMotion) return { variant: 'none' };
+    return resolveTransition(location.pathname);
+  }, [location.pathname, reducedMotion]);
+
+  const variants = useMemo(() => buildVariants(config), [config]);
+
+  return (
+    <AnimatePresence mode=\"wait\" initial={false}>
+      <motion.div
+        key={location.pathname}
+        variants={variants}
+        initial=\"initial\"
+        animate=\"animate\"
+        exit=\"exit\"
+        style={{ willChange: 'transform, opacity', height: '100%' }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
+  );
+}"
+
+ ❯ src/components/transitions/__tests__/RouteTransition.test.tsx:124:23
+    122| describe('RouteTransition.tsx — sem o runtime de animação no caminho i…
+    123|   it('não importa nem usa o runtime de animação por JS', () => {
+    124|     expect(FONTE).not.toMatch(/from ['"]framer-motion['"]/);
+       |                       ^
+    125|     expect(FONTE).not.toMatch(/\bmotion\.[a-z]/);
+    126|     expect(FONTE).not.toMatch(/\bAnimatePresence\b/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  src/components/transitions/__tests__/routeTransitionReducedMotion.test.tsx > RouteTransition — preferência de movimento reduzido (R2-INF-037) > 'opção desligada e sistema sem preferê…'
+AssertionError: expected [] to deeply equal [ 'animate-scale-in' ]
+
+Ignored nodes: comments, script, style
+[36m<html[39m
+  [33mclass[39m=[32m""[39m
+  [33mdata-preset-id[39m=[32m"corporate"[39m
+  [33mstyle[39m=[32m"--background: 221 20% 97%; --foreground: 221 20% 12%; --card: 0 0% 100%; --card-foreground: 221 20% 12%; --card-elevated: 0 0% 100%; --popover: 0 0% 100%; --popover-foreground: 221 20% 12%; --secondary: 215 70% 55%; --secondary-foreground: 210 40% 92%; --muted: 221 15% 92%; --muted-foreground: 221 10% 40%; --accent: 221 55% 95%; --accent-foreground: 221 83% 45%; --border: 221 15% 90%; --input: 221 15% 93%; --surface: 240 5% 9%; --surface-hover: 240 5% 12%; --divider: 240 4% 20%; --sidebar-background: 0 0% 100%; --sidebar-foreground: 221 20% 12%; --sidebar-accent: 221 50% 96%; --sidebar-accent-foreground: 221 83% 45%; --sidebar-border: 221 15% 92%; --chat-bubble-received: 221 15% 95%; --chat-bubble-received-foreground: 221 20% 15%; --chat-header: 0 0% 100%; --chat-input-bg: 0 0% 100%; --elevated: 0 0% 100%; --elevated-hover: 221 20% 97%; --glass-bg: 0 0% 100% / 1; --glass-border: 221 15% 88% / 1; --gradient-surface: linear-gradient(180deg, hsl(221 20% 97%), hsl(221 15% 95%)); --gradient-divider: linear-gradient(90deg, transparent, hsl(221 15% 88% / 0.5), transparent); --shadow-lg: 0 10px 15px -3px hsl(221 20% 12% / 0.08), 0 4px 6px -4px hsl(221 20% 12% / 0.05); --shadow-xl: 0 20px 25px -5px hsl(221 20% 12% / 0.1), 0 8px 10px -6px hsl(221 20% 12% / 0.06); --shadow-header: 0 1px 3px hsl(221 20% 12% / 0.06); --primary: 221 83% 53%; --primary-foreground: 0 0% 100%; --primary-glow: 230 83% 63%; --primary-hover: 221 83% 48%; --primary-active: 221 83% 43%; --ring: 221 83% 53%; --sidebar-primary: 221 83% 53%; --sidebar-primary-foreground: 0 0% 100%; --sidebar-ring: 221 83% 53%; --chat-bubble-sent: 221 83% 53%; --chat-bubble-sent-foreground: 0 0% 100%; --status-open: 221 83% 53%; --chart-status-open: 221 83% 53%; --xp: 221 83% 53%; --xp-foreground: 0 0% 100%; --chart-1: 221 83% 53%; --border-strong: 221 83% 53% / 0.55; --gradient-primary: linear-gradient(135deg, hsl(221 83% 53%), hsl(230 83% 63%)); --gradient-secondary: linear-gradient(135deg, hsl(215 70% 55%), hsl(215 70% 65%)); --gradient-xp: linear-gradient(90deg, hsl(221 83% 53%), hsl(230 83% 63%)); --gradient-vibrant: linear-gradient(135deg, hsl(221 83% 53%), hsl(230 95% 62%), hsl(230 83% 63%)); --gradient-purple-green: linear-gradient(135deg, hsl(221 83% 53%), hsl(160 70% 42%)); --shadow-glow-primary: 0 4px 14px hsl(221 83% 53% / 0.25); --shadow-glow-secondary: 0 4px 14px hsl(215 70% 55% / 0.2); --shadow-glow-accent: 0 4px 14px hsl(230 83% 63% / 0.25); --shadow-glow-purple: 0 4px 14px hsl(221 83% 53% / 0.3); --kpi-tile-blue: 221 83% 53% / 0.13; --kpi-tile-blue-fg: 221 83% 72%; --primary-50: 221 100% 97%; --primary-100: 221 95% 93%; --primary-200: 221 92% 86%; --primary-300: 221 90% 76%; --primary-400: 221 87% 64%; --primary-500: 221 83% 53%; --primary-600: 221 83% 46%; --primary-700: 221 80% 38%; --primary-800: 221 75% 30%; --primary-900: 221 70% 22%; --primary-950: 221 65% 14%; --contrast-multiplier: 1;"[39m
+[36m>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<button[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"dialog"[39m
+        [33maria-label[39m=[32m"Configurações de acessibilidade"[39m
+        [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative overflow-hidden hover:bg-accent hover:text-accent-foreground hover:shadow-glow-accent-sm h-10 w-10"[39m
+        [33mdata-state[39m=[32m"closed"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-contrast h-5 w-5"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 18a6 6 0 0 0 0-12v12z"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"will-change: transform, opacity; height: 100%; opacity: 1; transform: none;"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [0mconteúdo da rota[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+- [
+-   "animate-scale-in",
+- ]
++ []
+
+ ❯ src/components/transitions/__tests__/routeTransitionReducedMotion.test.tsx:103:35
+    101|     await waitFor(() => {
+    102|       if (deveAnimar) {
+    103|         expect(animacoesDaRota()).toEqual([CLASSE_DA_ROTA.replace('mot…
+       |                                   ^
+    104|       } else {
+    105|         expect(animacoesDaRota()).toEqual([]);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  src/components/transitions/__tests__/routeTransitionReducedMotion.test.tsx > RouteTransition — preferência de movimento reduzido (R2-INF-037) > ligar e desligar "Reduzir Movimento" troca a animação da rota sem recarregar a página
+AssertionError: expected [] to have a length of 1 but got +0
+
+Ignored nodes: comments, script, style
+[36m<html[39m
+  [33mclass[39m=[32m""[39m
+  [33mdata-preset-id[39m=[32m"corporate"[39m
+  [33mstyle[39m=[32m"--background: 221 20% 97%; --foreground: 221 20% 12%; --card: 0 0% 100%; --card-foreground: 221 20% 12%; --card-elevated: 0 0% 100%; --popover: 0 0% 100%; --popover-foreground: 221 20% 12%; --secondary: 215 70% 55%; --secondary-foreground: 210 40% 92%; --muted: 221 15% 92%; --muted-foreground: 221 10% 40%; --accent: 221 55% 95%; --accent-foreground: 221 83% 45%; --border: 221 15% 90%; --input: 221 15% 93%; --surface: 240 5% 9%; --surface-hover: 240 5% 12%; --divider: 240 4% 20%; --sidebar-background: 0 0% 100%; --sidebar-foreground: 221 20% 12%; --sidebar-accent: 221 50% 96%; --sidebar-accent-foreground: 221 83% 45%; --sidebar-border: 221 15% 92%; --chat-bubble-received: 221 15% 95%; --chat-bubble-received-foreground: 221 20% 15%; --chat-header: 0 0% 100%; --chat-input-bg: 0 0% 100%; --elevated: 0 0% 100%; --elevated-hover: 221 20% 97%; --glass-bg: 0 0% 100% / 1; --glass-border: 221 15% 88% / 1; --gradient-surface: linear-gradient(180deg, hsl(221 20% 97%), hsl(221 15% 95%)); --gradient-divider: linear-gradient(90deg, transparent, hsl(221 15% 88% / 0.5), transparent); --shadow-lg: 0 10px 15px -3px hsl(221 20% 12% / 0.08), 0 4px 6px -4px hsl(221 20% 12% / 0.05); --shadow-xl: 0 20px 25px -5px hsl(221 20% 12% / 0.1), 0 8px 10px -6px hsl(221 20% 12% / 0.06); --shadow-header: 0 1px 3px hsl(221 20% 12% / 0.06); --primary: 221 83% 53%; --primary-foreground: 0 0% 100%; --primary-glow: 230 83% 63%; --primary-hover: 221 83% 48%; --primary-active: 221 83% 43%; --ring: 221 83% 53%; --sidebar-primary: 221 83% 53%; --sidebar-primary-foreground: 0 0% 100%; --sidebar-ring: 221 83% 53%; --chat-bubble-sent: 221 83% 53%; --chat-bubble-sent-foreground: 0 0% 100%; --status-open: 221 83% 53%; --chart-status-open: 221 83% 53%; --xp: 221 83% 53%; --xp-foreground: 0 0% 100%; --chart-1: 221 83% 53%; --border-strong: 221 83% 53% / 0.55; --gradient-primary: linear-gradient(135deg, hsl(221 83% 53%), hsl(230 83% 63%)); --gradient-secondary: linear-gradient(135deg, hsl(215 70% 55%), hsl(215 70% 65%)); --gradient-xp: linear-gradient(90deg, hsl(221 83% 53%), hsl(230 83% 63%)); --gradient-vibrant: linear-gradient(135deg, hsl(221 83% 53%), hsl(230 95% 62%), hsl(230 83% 63%)); --gradient-purple-green: linear-gradient(135deg, hsl(221 83% 53%), hsl(160 70% 42%)); --shadow-glow-primary: 0 4px 14px hsl(221 83% 53% / 0.25); --shadow-glow-secondary: 0 4px 14px hsl(215 70% 55% / 0.2); --shadow-glow-accent: 0 4px 14px hsl(230 83% 63% / 0.25); --shadow-glow-purple: 0 4px 14px hsl(221 83% 53% / 0.3); --kpi-tile-blue: 221 83% 53% / 0.13; --kpi-tile-blue-fg: 221 83% 72%; --primary-50: 221 100% 97%; --primary-100: 221 95% 93%; --primary-200: 221 92% 86%; --primary-300: 221 90% 76%; --primary-400: 221 87% 64%; --primary-500: 221 83% 53%; --primary-600: 221 83% 46%; --primary-700: 221 80% 38%; --primary-800: 221 75% 30%; --primary-900: 221 70% 22%; --primary-950: 221 65% 14%; --contrast-multiplier: 1;"[39m
+[36m>[39m
+  [36m<head />[39m
+  [36m<body[39m
+    [33mstyle[39m=[32m""[39m
+  [36m>[39m
+    [36m<div>[39m
+      [36m<button[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"dialog"[39m
+        [33maria-label[39m=[32m"Configurações de acessibilidade"[39m
+        [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative overflow-hidden hover:bg-accent hover:text-accent-foreground hover:shadow-glow-accent-sm h-10 w-10"[39m
+        [33mdata-state[39m=[32m"closed"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-contrast h-5 w-5"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 18a6 6 0 0 0 0-12v12z"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"will-change: transform, opacity; height: 100%; opacity: 1; transform: none;"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [0mconteúdo da rota[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/transitions/__tests__/routeTransitionReducedMotion.test.tsx:122:51
+    120|     sistemaPedeMovimentoReduzido(false);
+    121|     renderRota('/2fa');
+    122|     await waitFor(() => expect(animacoesDaRota()).toHaveLength(1));
+       |                                                   ^
+    123|
+    124|     await abrirPainelELigarReduzirMovimento();
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > anuncia o toast na região viva e entra com a animação do tema
+AssertionError: expected 'relative overflow-hidden rounded-xl b…' to contain 'motion-safe:animate-slide-up'
+
+Expected: "motion-safe:animate-slide-up"
+Received: "relative overflow-hidden rounded-xl border p-4 shadow-lg pointer-events-auto bg-success/10 border-success/30"
+
+ ❯ src/components/ui/__tests__/accessible-toast.test.tsx:69:33
+     67|     expect(regiao.getAttribute('aria-label')).toBe('Notificações');
+     68|     expect(alerta()?.getAttribute('aria-atomic')).toBe('true');
+     69|     expect(alerta()?.className).toContain('motion-safe:animate-slide-u…
+       |                                 ^
+     70|     expect(alerta()?.className).toContain('bg-success/10');
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > a barra de progresso acompanha a duração do toast
+AssertionError: expected '100%' to be '80%' // Object.is equality
+
+Expected: "80%"
+Received: "100%"
+
+ ❯ src/components/ui/__tests__/accessible-toast.test.tsx:82:45
+     80|       vi.advanceTimersByTime(1000);
+     81|     });
+     82|     expect(barraDeProgresso()?.style.width).toBe('80%');
+       |                                             ^
+     83|     expect(barraDeProgresso()?.className).toContain('motion-safe:trans…
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > fechar à mão anima a saída e só então desmonta o toast
+AssertionError: expected 'relative overflow-hidden rounded-xl b…' to contain 'motion-safe:animate-exit'
+
+Expected: "motion-safe:animate-exit"
+Received: "relative overflow-hidden rounded-xl border p-4 shadow-lg pointer-events-auto bg-success/10 border-success/30"
+
+ ❯ src/components/ui/__tests__/accessible-toast.test.tsx:93:33
+     91|
+     92|     // Continua montado, com a animação de saída do tema.
+     93|     expect(alerta()?.className).toContain('motion-safe:animate-exit');
+       |                                 ^
+     94|
+     95|     act(() => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > sem interação o toast se fecha sozinho depois da duração e sai animado
+AssertionError: expected 'relative overflow-hidden rounded-xl b…' to contain 'motion-safe:animate-exit'
+
+Expected: "motion-safe:animate-exit"
+Received: "relative overflow-hidden rounded-xl border p-4 shadow-lg pointer-events-auto bg-success/10 border-success/30"
+
+ ❯ src/components/ui/__tests__/accessible-toast.test.tsx:108:33
+    106|       vi.advanceTimersByTime(5000);
+    107|     });
+    108|     expect(alerta()?.className).toContain('motion-safe:animate-exit');
+       |                                 ^
+    109|
+    110|     act(() => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  src/components/ui/__tests__/accessible-toast.test.tsx > AccessibleToastProvider — comportamento preservado sem o runtime de animação > com movimento reduzido não fica esperando a animação de saída
+AssertionError: expected <div role="alert" …(3)>…(2)</div> to be null
+
+- Expected:
+null
+
++ Received:
+<div
+  aria-atomic="true"
+  class="relative overflow-hidden rounded-xl border p-4 shadow-lg pointer-events-auto bg-success/10 border-success/30"
+  role="alert"
+  style="opacity: 0; transform: translateY(50px) scale(0.9);"
+>
+  <div
+    class="flex items-start gap-3"
+  >
+    <div
+      class="flex-shrink-0 mt-0.5"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-circle-check-big w-5 h-5 text-success"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M21.801 10A10 10 0 1 1 17 3.335"
+        />
+        <path
+          d="m9 11 3 3L22 4"
+        />
+      </svg>
+    </div>
+    <div
+      class="flex-1 min-w-0"
+    >
+      <p
+        class="font-medium text-foreground"
+      >
+        Salvo com sucesso
+      </p>
+    </div>
+    <button
+      aria-label="Fechar notificação"
+      class="flex-shrink-0 p-1 rounded-lg hover:bg-muted transition-colors"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-x w-4 h-4 text-muted-foreground"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+  </div>
+  <div
+    class="absolute bottom-0 left-0 h-1 bg-current opacity-20"
+    style="width: 100%;"
+  />
+</div>
+
+ ❯ src/components/ui/__tests__/accessible-toast.test.tsx:148:22
+    146|     });
+    147|
+    148|     expect(alerta()).toBeNull();
+       |                      ^
+    149|   });
+    150| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  src/components/ui/__tests__/accessible-toast.test.tsx > accessible-toast.tsx — sem o runtime de animação no caminho inicial (SL-103A) > não importa nem usa o runtime de animação por JS
+AssertionError: expected 'import * as React from \'react\';\nim…' not to match /from ['"]framer-motion['"]/
+
+- Expected:
+/from ['"]framer-motion['"]/
+
++ Received:
+"import * as React from 'react';
+import { createContext, useContext, useState, useCallback, useId } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '@/lib/utils';
+import { X, CheckCircle, AlertCircle, Info, AlertTriangle, Loader2 } from 'lucide-react';
+import { secureRandomChars } from '@/lib/secureRandom';
+
+type ToastType = 'success' | 'error' | 'warning' | 'info' | 'loading';
+
+interface Toast {
+  id: string;
+  message: string;
+  description?: string;
+  type: ToastType;
+  duration?: number;
+  action?: {
+    label: string;
+    onClick: () => void;
+  };
+}
+
+interface ToastContextValue {
+  toasts: Toast[];
+  addToast: (toast: Omit<Toast, 'id'>) => string;
+  removeToast: (id: string) => void;
+  updateToast: (id: string, toast: Partial<Omit<Toast, 'id'>>) => void;
+}
+
+const ToastContext = createContext<ToastContextValue | null>(null);
+
+export function useAccessibleToast() {
+  const context = useContext(ToastContext);
+  if (!context) {
+    throw new Error('useAccessibleToast must be used within AccessibleToastProvider');
+  }
+  return context;
+}
+
+const icons: Record<ToastType, React.ReactNode> = {
+  success: <CheckCircle className=\"w-5 h-5 text-success\" />,
+  error: <AlertCircle className=\"w-5 h-5 text-destructive\" />,
+  warning: <AlertTriangle className=\"w-5 h-5 text-warning\" />,
+  info: <Info className=\"w-5 h-5 text-info\" />,
+  loading: <Loader2 className=\"w-5 h-5 text-primary animate-spin\" />,
+};
+
+const backgrounds: Record<ToastType, string> = {
+  success: 'bg-success/10 border-success/30',
+  error: 'bg-destructive/10 border-destructive/30',
+  warning: 'bg-warning/10 border-warning/30',
+  info: 'bg-info/10 border-info/30',
+  loading: 'bg-primary/10 border-primary/30',
+};
+
+interface AccessibleToastProviderProps {
+  children: React.ReactNode;
+}
+
+export function AccessibleToastProvider({ children }: AccessibleToastProviderProps) {
+  const [toasts, setToasts] = useState<Toast[]>([]);
+
+  const addToast = useCallback((toast: Omit<Toast, 'id'>) => {
+    const id = secureRandomChars(9, '0123456789abcdefghijklmnopqrstuvwxyz');
+    setToasts((prev) => [...prev, { ...toast, id }]);
+    
+    // Auto remove after duration (except loading)
+    if (toast.type !== 'loading' && toast.duration !== 0) {
+      setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, toast.duration || 5000);
+    }
+    
+    return id;
+  }, []);
+
+  const removeToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const updateToast = useCallback((id: string, updates: Partial<Omit<Toast, 'id'>>) => {
+    setToasts((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, ...updates } : t))
+    );
+  }, []);
+
+  return (
+    <ToastContext.Provider value={{ toasts, addToast, removeToast, updateToast }}>
+      {children}
+      <ToastContainer toasts={toasts} onRemove={removeToast} />
+    </ToastContext.Provider>
+  );
+}
+
+interface ToastContainerProps {
+  toasts: Toast[];
+  onRemove: (id: string) => void;
+}
+
+function ToastContainer({ toasts, onRemove }: ToastContainerProps) {
+  return (
+    <div
+      role=\"region\"
+      aria-live=\"polite\"
+      aria-label=\"Notificações\"
+      className=\"fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 max-w-md w-full pointer-events-none\"
+    >
+      <AnimatePresence mode=\"popLayout\">
+        {toasts.map((toast) => (
+          <ToastItem key={toast.id} toast={toast} onRemove={onRemove} />
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+interface ToastItemProps {
+  toast: Toast;
+  onRemove: (id: string) => void;
+}
+
+const ToastItem = React.forwardRef<HTMLDivElement, ToastItemProps>(function ToastItem(
+  { toast, onRemove },
+  ref
+) {
+  const [progress, setProgress] = React.useState(100);
+  const duration = toast.type === 'loading' ? 0 : toast.duration || 5000;
+
+  React.useEffect(() => {
+    if (duration === 0) return;
+
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        const next = prev - (100 / (duration / 100));
+        if (next <= 0) {
+          clearInterval(interval);
+          return 0;
+        }
+        return next;
+      });
+    }, 100);
+
+    return () => clearInterval(interval);
+  }, [duration]);
+
+  return (
+    <motion.div
+      ref={ref}
+      layout
+      initial={{ opacity: 0, y: 50, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, x: 100, scale: 0.9 }}
+      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+      role=\"alert\"
+      aria-atomic=\"true\"
+      className={cn(
+        'relative overflow-hidden rounded-xl border p-4 shadow-lg pointer-events-auto',
+        'bg-card',
+        backgrounds[toast.type]
+      )}
+    >
+      <div className=\"flex items-start gap-3\">
+        <div className=\"flex-shrink-0 mt-0.5\">
+          {icons[toast.type]}
+        </div>
+        <div className=\"flex-1 min-w-0\">
+          <p className=\"font-medium text-foreground\">{toast.message}</p>
+          {toast.description && (
+            <p className=\"mt-1 text-sm text-muted-foreground\">{toast.description}</p>
+          )}
+          {toast.action && (
+            <button
+              onClick={toast.action.onClick}
+              className=\"mt-2 text-sm font-medium text-primary hover:underline\"
+            >
+              {toast.action.label}
+            </button>
+          )}
+        </div>
+        {toast.type !== 'loading' && (
+          <button
+            onClick={() => onRemove(toast.id)}
+            className=\"flex-shrink-0 p-1 rounded-lg hover:bg-muted transition-colors\"
+            aria-label=\"Fechar notificação\"
+          >
+            <X className=\"w-4 h-4 text-muted-foreground\" />
+          </button>
+        )}
+      </div>
+
+      {duration > 0 && (
+        <motion.div
+          className=\"absolute bottom-0 left-0 h-1 bg-current opacity-20\"
+          initial={{ width: '100%' }}
+          animate={{ width: `${progress}%` }}
+          transition={{ duration: 0.1 }}
+        />
+      )}
+    </motion.div>
+  );
+});
+"
+
+ ❯ src/components/ui/__tests__/accessible-toast.test.tsx:154:23
+    152| describe('accessible-toast.tsx — sem o runtime de animação no caminho …
+    153|   it('não importa nem usa o runtime de animação por JS', () => {
+    154|     expect(FONTE).not.toMatch(/from ['"]framer-motion['"]/);
+       |                       ^
+    155|     expect(FONTE).not.toMatch(/\bmotion\.[a-z]/);
+    156|     expect(FONTE).not.toMatch(/\bAnimatePresence\b/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  src/components/ui/__tests__/button.test.tsx > MotionButton — hover/tap em CSS > aplica o efeito de hover/tap só com movimento liberado (motion-safe)
+AssertionError: expected 'inline-flex items-center justify-cent…' to contain 'motion-safe:transition-transform'
+
+Expected: "motion-safe:transition-transform"
+Received: "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative overflow-hidden bg-primary text-primary-foreground shadow-sm hover:shadow-glow-primary-lg hover:bg-primary/90 before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700 h-10 px-4 py-2"
+
+ ❯ src/components/ui/__tests__/button.test.tsx:57:30
+     55|     const button = screen.getByRole('button', { name: /animar/i });
+     56|
+     57|     expect(button.className).toContain('motion-safe:transition-transfo…
+       |                              ^
+     58|     expect(button.className).toContain('motion-safe:duration-200');
+     59|     expect(button.className).toContain('motion-safe:hover:-translate-y…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  src/components/ui/__tests__/button.test.tsx > button.tsx — sem o runtime de animação no caminho inicial (SL-103A) > não importa nem usa o runtime de animação por JS
+AssertionError: expected 'import * as React from "react";\nimpo…' not to match /from ['"]framer-motion['"]/
+
+- Expected:
+/from ['"]framer-motion['"]/
+
++ Received:
+"import * as React from \"react\";
+import { Slot } from \"@radix-ui/react-slot\";
+import { cva, type VariantProps } from \"class-variance-authority\";
+import { motion, HTMLMotionProps } from \"framer-motion\";
+import { Loader2 } from \"lucide-react\";
+import { cn } from \"@/lib/utils\";
+
+const buttonVariants = cva(
+  \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 relative overflow-hidden\",
+  {
+    variants: {
+      variant: {
+        default: \"bg-primary text-primary-foreground shadow-sm hover:shadow-glow-primary-lg hover:bg-primary/90 before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700\",
+        destructive: \"bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:shadow-glow-destructive-md\",
+        outline: \"border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:border-secondary/50 hover:shadow-glow-secondary-sm\",
+        secondary: \"bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:shadow-glow-secondary-md\",
+        ghost: \"hover:bg-accent hover:text-accent-foreground hover:shadow-glow-accent-sm\",
+        link: \"text-primary underline-offset-4 hover:underline hover:text-primary/80\",
+        whatsapp: \"bg-whatsapp text-primary-foreground hover:bg-whatsapp-dark shadow-sm hover:shadow-glow-whatsapp-md before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700\",
+        glowPurple: \"bg-secondary text-secondary-foreground hover:bg-secondary/90 border border-secondary/50 hover:shadow-glow-aura-secondary before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-500\",
+        glowGradient: \"bg-gradient-to-r from-primary to-secondary text-primary-foreground border border-secondary/30 hover:shadow-glow-aura-gradient before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-500\",
+        neon: \"bg-transparent border-2 border-secondary text-secondary hover:bg-secondary/10 hover:shadow-glow-neon-inset hover:border-secondary\",
+        neonOutline: \"bg-transparent border border-secondary/50 text-secondary hover:border-secondary hover:shadow-glow-aura-neon hover:text-secondary-foreground hover:bg-secondary/20 before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-secondary/20 before:to-transparent before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700\",
+        success: \"bg-success text-success-foreground hover:bg-success/90 hover:shadow-glow-success-md\",
+      },
+      size: {
+        default: \"h-10 px-4 py-2\",
+        sm: \"h-9 rounded-md px-3\",
+        lg: \"h-11 rounded-md px-8\",
+        xl: \"h-12 rounded-lg px-10 text-base\",
+        icon: \"h-10 w-10\",
+        \"icon-sm\": \"h-8 w-8\",
+        \"icon-lg\": \"h-12 w-12\",
+      },
+    },
+    defaultVariants: {
+      variant: \"default\",
+      size: \"default\",
+    },
+  }
+);
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+  isLoading?: boolean;
+  loadingText?: string;
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, asChild = false, isLoading = false, loadingText, children, disabled, ...props }, ref) => {
+    const Comp = asChild ? Slot : \"button\";
+    
+    return (
+      <Comp 
+        className={cn(buttonVariants({ variant, size, className }))} 
+        ref={ref} 
+        disabled={disabled || isLoading}
+        {...props}
+      >
+        {isLoading ? (
+          <>
+            <Loader2 className=\"w-4 h-4 animate-spin\" />
+            {loadingText || children}
+          </>
+        ) : (
+          children
+        )}
+      </Comp>
+    );
+  }
+);
+Button.displayName = \"Button\";
+
+// Motion button with built-in hover/tap animations and neon glow
+interface MotionButtonProps
+  extends Omit<HTMLMotionProps<\"button\">, \"ref\">,
+    VariantProps<typeof buttonVariants> {
+  isLoading?: boolean;
+  loadingText?: string;
+}
+
+const MotionButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
+  ({ className, variant, size, isLoading, loadingText, children, disabled, ...props }, ref) => {
+    return (
+      <motion.button
+        ref={ref}
+        whileHover={{ 
+          scale: disabled || isLoading ? 1 : 1.02, 
+          y: disabled || isLoading ? 0 : -2,
+          transition: { duration: 0.2, ease: \"easeOut\" }
+        }}
+        whileTap={{ scale: disabled || isLoading ? 1 : 0.98 }}
+        className={cn(buttonVariants({ variant, size, className }))}
+        disabled={disabled || isLoading}
+        {...props}
+      >
+        {isLoading ? (
+          <>
+            <Loader2 className=\"w-4 h-4 animate-spin\" />
+            {loadingText || children}
+          </>
+        ) : (
+          children
+        )}
+      </motion.button>
+    );
+  }
+);
+MotionButton.displayName = \"MotionButton\";
+
+export { Button, MotionButton, buttonVariants };
+"
+
+ ❯ src/components/ui/__tests__/button.test.tsx:85:23
+     83| describe('button.tsx — sem o runtime de animação no caminho inicial (S…
+     84|   it('não importa nem usa o runtime de animação por JS', () => {
+     85|     expect(FONTE).not.toMatch(/from ['"]framer-motion['"]/);
+       |                       ^
+     86|     expect(FONTE).not.toMatch(/\bmotion\.[a-z]/);
+     87|     expect(FONTE).not.toMatch(/\bAnimatePresence\b/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  src/components/ui/__tests__/card.test.tsx > MotionCardComponent — hover/tap em CSS > aplica o hover só quando o movimento está liberado (motion-safe)
+AssertionError: expected 'rounded-2xl border text-card-foregrou…' to contain 'motion-safe:hover:scale-[var(--motion…'
+
+Expected: "motion-safe:hover:scale-[var(--motion-card-scale)]"
+Received: "rounded-2xl border text-card-foreground transition-all duration-300 border-border bg-card shadow-sm hover:shadow-md hover:border-primary/30 cursor-pointer"
+
+ ❯ src/components/ui/__tests__/card.test.tsx:49:28
+     47|
+     48|     const card = screen.getByTestId('motion-card');
+     49|     expect(card.className).toContain('motion-safe:hover:scale-[var(--m…
+       |                            ^
+     50|     expect(card.className).toContain('motion-safe:hover:translate-y-[v…
+     51|     expect(card.className).toContain('motion-safe:hover:shadow-glow-pr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+
+ FAIL  src/components/ui/__tests__/card.test.tsx > MotionCardComponent — hover/tap em CSS > publica hoverScale/hoverY como variáveis CSS lidas pelo hover
+AssertionError: expected '' to be '1.04' // Object.is equality
+
+- Expected
++ Received
+
+- 1.04
+
+ ❯ src/components/ui/__tests__/card.test.tsx:65:64
+     63|
+     64|     const card = screen.getByTestId('motion-card') as HTMLElement;
+     65|     expect(card.style.getPropertyValue('--motion-card-scale')).toBe('1…
+       |                                                                ^
+     66|     expect(card.style.getPropertyValue('--motion-card-y')).toBe('-8px'…
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/21]⎯
+
+ FAIL  src/components/ui/__tests__/card.test.tsx > card.tsx — sem o runtime de animação no caminho inicial (SL-103A) > não importa nem usa o runtime de animação por JS
+AssertionError: expected 'import * as React from "react";\nimpo…' not to match /from ['"]framer-motion['"]/
+
+- Expected:
+/from ['"]framer-motion['"]/
+
++ Received:
+"import * as React from \"react\";
+import { motion, HTMLMotionProps } from \"framer-motion\";
+import { cva, type VariantProps } from \"class-variance-authority\";
+import { cn } from \"@/lib/utils\";
+
+const cardVariants = cva(
+  \"rounded-2xl border text-card-foreground transition-all duration-300\",
+  {
+    variants: {
+      variant: {
+        default: \"border-border bg-card shadow-sm\",
+        elevated: \"border-border/50 bg-card-elevated shadow-lg shadow-foreground/5\",
+        interactive: \"border-border bg-card shadow-sm hover:shadow-md hover:border-primary/30 cursor-pointer\",
+        selected: \"border-primary bg-primary/5 shadow-md shadow-primary/10 ring-1 ring-primary/20\",
+        ghost: \"border-transparent bg-transparent\",
+        glass: \"border-border/30 bg-card/80 backdrop-blur-lg shadow-lg\",
+        neon: \"border-secondary/50 bg-card shadow-glow-secondary-sm hover:shadow-glow-secondary-md hover:border-secondary/70\",
+        gradient: \"border-0 bg-gradient-to-br from-card via-card to-muted/30 shadow-lg\",
+      },
+      padding: {
+        none: \"\",
+        sm: \"p-4\",
+        default: \"p-6\",
+        lg: \"p-8\",
+      },
+    },
+    defaultVariants: {
+      variant: \"default\",
+      padding: \"none\",
+    },
+  }
+);
+
+interface CardProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, variant, padding, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(cardVariants({ variant, padding }), className)}
+      {...props}
+    />
+  )
+);
+Card.displayName = \"Card\";
+
+interface MotionCardProps extends Omit<HTMLMotionProps<\"div\">, \"ref\">, VariantProps<typeof cardVariants> {
+  hover?: boolean;
+  hoverScale?: number;
+  hoverY?: number;
+}
+
+const MotionCardComponent = React.forwardRef<HTMLDivElement, MotionCardProps>(
+  ({ className, variant, padding, hover = true, hoverScale = 1.01, hoverY = -4, ...props }, ref) => (
+    <motion.div
+      ref={ref}
+      whileHover={hover ? { 
+        y: hoverY, 
+        scale: hoverScale,
+        boxShadow: \"0 12px 40px hsl(var(--primary) / 0.15)\",
+        transition: { duration: 0.2, ease: \"easeOut\" }
+      } : undefined}
+      whileTap={hover ? { scale: 0.99 } : undefined}
+      className={cn(cardVariants({ variant: variant || \"interactive\", padding }), \"cursor-pointer\", className)}
+      {...props}
+    />
+  )
+);
+MotionCardComponent.displayName = \"MotionCardComponent\";
+
+const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn(\"flex flex-col space-y-1.5 p-6\", className)} {...props} />
+  )
+);
+CardHeader.displayName = \"CardHeader\";
+
+const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
+  ({ className, ...props }, ref) => (
+    <h3 ref={ref} className={cn(\"text-2xl font-semibold leading-none tracking-tight\", className)} {...props} />
+  )
+);
+CardTitle.displayName = \"CardTitle\";
+
+const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
+  ({ className, ...props }, ref) => (
+    <p ref={ref} className={cn(\"text-sm text-muted-foreground\", className)} {...props} />
+  )
+);
+CardDescription.displayName = \"CardDescription\";
+
+const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => <div ref={ref} className={cn(\"p-6 pt-0\", className)} {...props} />
+);
+CardContent.displayName = \"CardContent\";
+
+const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn(\"flex items-center p-6 pt-0\", className)} {...props} />
+  )
+);
+CardFooter.displayName = \"CardFooter\";
+
+export { Card, MotionCardComponent, CardHeader, CardFooter, CardTitle, CardDescription, CardContent, cardVariants };
+"
+
+ ❯ src/components/ui/__tests__/card.test.tsx:84:23
+     82| describe('card.tsx — sem o runtime de animação no caminho inicial (SL-…
+     83|   it('não importa nem usa o runtime de animação por JS', () => {
+     84|     expect(FONTE).not.toMatch(/from ['"]framer-motion['"]/);
+       |                       ^
+     85|     expect(FONTE).not.toMatch(/\bmotion\.[a-z]/);
+     86|     expect(FONTE).not.toMatch(/whileHover=/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/21]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  21 failed | 17 passed (38)
+   Start at  02:59:41
+   Duration  13.38s (transform 776ms, setup 1.71s, import 2.89s, tests 12.84s, environment 5.79s)
+
