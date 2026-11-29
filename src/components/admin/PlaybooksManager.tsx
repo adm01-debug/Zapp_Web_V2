@@ -356,7 +356,7 @@ export function PlaybooksManager() {
             <Input value={name} onChange={e => setName(e.target.value)} placeholder="Nome do playbook" />
             <Textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Descrição" rows={2} />
             <Select value={category} onValueChange={setCategory}>
-              <SelectTrigger><SelectValue placeholder="Categoria" /></SelectTrigger>
+              <SelectTrigger aria-label="Categoria"><SelectValue placeholder="Categoria" /></SelectTrigger>
               <SelectContent>
                 {CATEGORIES.map(c => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
               </SelectContent>

@@ -1,6 +1,6 @@
 # Y16-01 — Botões Lista/Quadro/Agenda sem nome no celular
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.1 Tarefas — Plano de Finalização (100) e resíduos
 
@@ -9,6 +9,12 @@
 Botões Lista/Quadro/Agenda sem nome no celular.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/05-tarefas-catalogo-mapa-go.md` (3.1 Tarefas — Plano de Finalização (100) e resíduos).
+
+- **Estado**: ✅ JÁ PRONTO (29/11/2026)
+- **Evidência (29/11/2026)**: `src/components/tasks/shared/ModeSwitcher.tsx:34` — o `<button>` de cada modo
+  (Lista/Quadro/Agenda) tem `aria-label={label}` e `aria-pressed={active}`; o texto só aparece a partir de
+  `sm:` (`:47`, `hidden sm:inline`), mas o nome acessível existe sempre. É exatamente a correção que o item
+  pedia ("aria-label nos botões").
 
 ## Estado real conferido
 
