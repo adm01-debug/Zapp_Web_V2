@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/email-reconexao-busca-corpo-anexo-2610130517df8d
+
+····
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  06:01:32
+   Duration  5.65s (transform 1.74s, setup 695ms, import 2.36s, tests 1.40s, environment 964ms)
+

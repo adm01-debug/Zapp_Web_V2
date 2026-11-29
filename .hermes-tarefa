@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=email-reconexao-busca-corpo-anexo
+ID=2610130517df8d
+BRANCH=v2/email-reconexao-busca-corpo-anexo-2610130517df8d
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/email-reconexao-busca-corpo-anexo-2610130517df8d
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T05:17:21-03:00
+KANBAN=t_6938c8d5
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/email-reconexao-busca-corpo-anexo-2610130517df8d/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130517df8d
+PRONTO_SHA=18be33b6996dce9eb48787a6ed7a218a895193eb

@@ -1,0 +1,8 @@
+101	9	src/components/email/EmailChatInbox.tsx
+261	0	src/components/email/__tests__/EmailChatInbox.reconectarBusca.integracao.test.tsx
+51	0	src/components/gmail/GmailAccountSelector.tsx
+8	1	src/hooks/gmail/gmailTypes.ts
+45	9	src/hooks/integrations/useGmail.ts
+14	0	src/integrations/supabase/types.ts
+58	4	src/lib/emailThreadQuery.ts
+154	0	supabase/migrations/20261013230000_search_email_threads.sql
