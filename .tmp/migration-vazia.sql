@@ -1,0 +1,1 @@
+-- arquivo intencionalmente vazio: prova vermelha (sem a migration, nada existe)

@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=evolution-observability
+ID=261011154264ed
+BRANCH=v2/evolution-observability-261011154264ed
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/evolution-observability-261011154264ed
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T15:42:05-03:00
+KANBAN=t_069395b8
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/evolution-observability-261011154264ed/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-261011154264ed
+APLICADA_LOCAL=20261011184530_evolution_observability.sql sha=e62a2ec26b79c7bb
+PRONTO_SHA=2563608554fcc128e4e126c550da54c011ccb13a
