@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=assumir-devolver-fila-hook-2610111001cf9
+ID=26101113142f9b
+BRANCH=v2/assumir-devolver-fila-hook-2610111001cf9-26101113142f9b
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/assumir-devolver-fila-hook-2610111001cf9-26101113142f9b
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T13:14:36-03:00
+KANBAN=t_be8cf20a
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/assumir-devolver-fila-hook-2610111001cf9-26101113142f9b/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-26101113142f9b
+PRONTO_SHA=eb14795b0884625475a351b51c4457ea3c91e2a5

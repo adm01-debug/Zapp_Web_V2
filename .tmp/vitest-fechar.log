@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/assumir-devolver-fila-hook-2610111001cf9-26101113142f9b
+
+···············
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  13:31:20
+   Duration  959ms (transform 165ms, setup 112ms, import 160ms, tests 155ms, environment 434ms)
+
