@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=sync20-46-merge-b04-misc
+ID=2610171355940c
+BRANCH=v2/sync20-46-merge-b04-misc-2610171355940c
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-46-merge-b04-misc-2610171355940c
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T13:55:44-03:00
+KANBAN=t_b8a543bf
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-46-merge-b04-misc-2610171355940c/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-2610171355940c
+PRONTO_SHA=1a37b629c3d3d6f24cbb742b4aab51bfbc87846e

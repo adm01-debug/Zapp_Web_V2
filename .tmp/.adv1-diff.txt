@@ -1,0 +1,356 @@
+diff --git a/docs/COMPLETE_SYSTEM_FEATURES.md b/docs/COMPLETE_SYSTEM_FEATURES.md
+index a2c9978dc5..7d29dd2f63 100644
+--- a/docs/COMPLETE_SYSTEM_FEATURES.md
++++ b/docs/COMPLETE_SYSTEM_FEATURES.md
+@@ -806,12 +806,11 @@
+ 
+ | Item | Valor |
+ |------|-------|
+-| Rota | `?view=campaigns` → `CampaignsView` |
+-| Componentes | `src/components/campaigns/CampaignsView.tsx`, `CampaignCreateDialog.tsx`, `CampaignABTesting.tsx` |
+-| Hook | `src/hooks/communication/useCampaigns.ts` |
+-| Tabelas | `campaigns`, `campaign_contacts` |
++| Estado atual | Removido do produto em 2026-10-11 |
++| Sistema ativo | Talk X (`?view=talkx`) |
++| Tabelas históricas | `campaigns`, `campaign_contacts` |
+ 
+-**Funcionalidades:** CRUD de campanhas, criação com seleção de contatos, status (rascunho/agendada/enviando/concluída/cancelada/pausada), progresso do envio, intervalo entre envios, filtros por status e teste A/B.
++**Atualização (2026-10-11):** o módulo clássico de campanhas deixou de existir no front-end. O documento mantém apenas o registro histórico das tabelas; a rota, os componentes React e o hook do módulo clássico não são mais funcionalidades ativas.
+ 
+ ---
+ 
+diff --git a/docs/adr/README.md b/docs/adr/README.md
+index 77efed31be..204bd6c78e 100644
+--- a/docs/adr/README.md
++++ b/docs/adr/README.md
+@@ -25,6 +25,7 @@ An ADR is a short document (typically 1-3 pages) that records:
+ | 007 | [ADR-007-multiplix-ponte-singu-canal-e-aptidao.md](./ADR-007-multiplix-ponte-singu-canal-e-aptidao.md) | Multiplix: ponte Singu, canal não oficial, aptidão sem consentimento e destino de empresa | Accepted | 2026-09-26 |
+ | 007 | [ADR-007-multiplix-ponte-singu.md](./ADR-007-multiplix-ponte-singu.md) | Multiplix: ponte de acesso ao Singu e decisões de Fase 0 | Superseded | 2026-09-26 |
+ | 008 | [ADR-008-motor-de-chamadas-whatsapp.md](./ADR-008-motor-de-chamadas-whatsapp.md) | Motor de chamadas de voz pelo WhatsApp (API oficial × meowcaller × Wavoip × só eventos) | Proposed | 2026-10-10 |
++| 011 | [ADR-011-paridade-batch1-batch2.md](./ADR-011-paridade-batch1-batch2.md) | Paridade V3 → V2 dos documentos de features (batch 1 e batch 2) | Accepted | 2026-10-12 |
+ 
+ ## Guidelines
+ 
+@@ -54,4 +55,4 @@ Proposed → Accepted → (Deprecated | Superseded by ADR-NNN)
+ 
+ ---
+ 
+-*Last updated: 2026-10-10*
++*Last updated: 2026-10-16*
+diff --git a/docs/ia/IA-010-ambiente-de-ensaio.md b/docs/ia/IA-010-ambiente-de-ensaio.md
+index 16642a53b5..e73af683e0 100644
+--- a/docs/ia/IA-010-ambiente-de-ensaio.md
++++ b/docs/ia/IA-010-ambiente-de-ensaio.md
+@@ -120,7 +120,8 @@ real do sistema).
+ 
+ **Propriedades travadas pelo contrato:** todo nome/fila/contato nasce com o prefixo `ENSAIO-`; todo
+ e-mail é do domínio de teste; telefone fora de faixa real; nenhum CPF/CNPJ; cores de fila restritas à
+-paleta que o sistema já tem (`src/components/queues/CreateQueueDialog.tsx`); todo `insert` traz
++paleta que o sistema já tem (`src/components/queues/queueColors.ts` — a fonte única dos tokens do
++seletor de cor de fila, que o `CreateQueueDialog` apenas importa); todo `insert` traz
+ `on conflict`; toda remoção (`--remover`) filtra por prefixo; **a reversão apaga só tabelas que o
+ provisionamento escreve** (paridade, com lista de exceções deliberadas vazia); o DML não menciona
+ `conversation_analyses` nem `conversation_memory` (os casos "conversa sem análise" e "contato sem
+diff --git a/e2e/a11y-config-admin.spec.ts b/e2e/a11y-config-admin.spec.ts
+index f1f22ef23e..a4b70c7bec 100644
+--- a/e2e/a11y-config-admin.spec.ts
++++ b/e2e/a11y-config-admin.spec.ts
+@@ -178,3 +178,91 @@ test.describe('N-080 · a11y: button-name em Configuracoes, Administracao e Segu
+     });
+   });
+ });
++
++/** N-090 · painel de regressões de permissão (ACL/RLS) na aba Admin.
++ *
++ * Sessão falsa (`installFakeSession`) + `user_roles` = admin (`mockAppShell`): a aba
++ * Admin da Central de Segurança só existe para admin. A leitura de `security_acl_alerts`
++ * é respondida aqui com linhas SINTÉTICAS (nunca banco real, regra R1) e a captura sai
++ * em `e2e/__screenshots__/security-acl-alerts-light-<plataforma>.png`.
++ */
++const ACL_ALERTS_SINTETICOS = [
++  {
++    id: 41,
++    alert_type: 'SECDEF_ANON_EXECUTE',
++    object_name: 'public.sync_contacts()',
++    role_name: 'anon',
++    privilege: 'EXECUTE',
++    severity: 'CRITICAL',
++    detected_at: '2026-10-13T09:12:00.000Z',
++    resolved_at: null,
++  },
++  {
++    id: 40,
++    alert_type: 'TABELA_SEM_RLS',
++    object_name: 'public.legacy_import',
++    role_name: 'anon',
++    privilege: 'SELECT',
++    severity: 'HIGH',
++    detected_at: '2026-10-12T23:23:00.000Z',
++    resolved_at: '2026-10-13T03:23:00.000Z',
++  },
++];
++
++test.describe('N-090 · Seguranca/Admin: regressoes de permissao (ACL/RLS)', () => {
++  test.use({ viewport: { width: 1280, height: 900 } });
++
++  let registro: Registro;
++
++  // Mesmo aquecimento do N-080: o primeiro carregamento compila o bundle e pode
++  // estourar o guard de 8 s do app (\"React nao montou em 8s\") sem defeito nenhum.
++  test.beforeAll(async ({ browser }) => {
++    const page = await browser.newPage();
++    const descartado: Registro = { writesApp: [], mapbox: [], redeBarrada: [] };
++    try {
++      await bloquearRedeReal(page, descartado);
++      await mockAppShell(page, descartado);
++      await installFakeSession(page);
++      await page
++        .goto('/?view=security', { waitUntil: 'domcontentloaded', timeout: 60_000 })
++        .catch(() => undefined);
++      await page.waitForTimeout(1_500);
++    } finally {
++      await page.close();
++    }
++  });
++
++  test.beforeEach(async ({ page }) => {
++    registro = { writesApp: [], mapbox: [], redeBarrada: [] };
++    await bloquearRedeReal(page, registro);
++    await mockAppShell(page, registro);
++    await installFakeSession(page);
++  });
++
++  test.afterEach(() => {
++    expect(registro.redeBarrada).toEqual([]);
++  });
++
++  test('painel mostra a regressao aberta e a resolvida, e gera a captura', async ({ page }) => {
++    await mockSecurityVazio(page);
++    await page.route(/\/rest\/v1\/security_acl_alerts/, (route) =>
++      json(route, ACL_ALERTS_SINTETICOS),
++    );
++
++    await abrirView(page, '/?view=security', 'Central de Segurança');
++    await page.getByRole('tab', { name: 'Admin' }).click();
++
++    const painel = page.getByRole('region', { name: 'Regressões de permissão' });
++    await expect(painel).toBeVisible({ timeout: 20_000 });
++    await expect(painel.getByText('Função SECURITY DEFINER executável por anon')).toBeVisible();
++    await expect(painel.getByText('public.sync_contacts()')).toBeVisible();
++    await expect(painel.getByText('Crítico')).toBeVisible();
++    await expect(painel.getByText('Tabela sem RLS')).toBeVisible();
++    await expect(painel.getByText('Resolvida', { exact: true })).toBeVisible();
++    await expect(painel.getByText(/1 aberta\(s\) · 1 resolvida\(s\)/)).toBeVisible();
++
++    await painel.screenshot({
++      path: `e2e/__screenshots__/security-acl-alerts-light-${process.platform}.png`,
++    });
++  });
++});
+diff --git a/e2e/talkx-visual.spec.ts b/e2e/talkx-visual.spec.ts
+index 0ef3758517..600ee8027e 100644
+--- a/e2e/talkx-visual.spec.ts
++++ b/e2e/talkx-visual.spec.ts
+@@ -174,6 +174,39 @@ test.describe('contrato de crescimento das fixtures (X003)', () => {
+   });
+ });
+ 
++test.describe('acessibilidade por teclado da Ajuda do Talk X', () => {
++  test('Esc fecha a Ajuda e devolve o foco ao gatilho (tela 16)', async ({ page }) => {
++    await mockTalkXVisual(page, fixtureDaTela('01')!);
++    await page.goto('/?view=talkx&tab=overview');
++
++    const ajuda = page.getByRole('button', { name: 'Ajuda' });
++    await expect(ajuda).toBeVisible({ timeout: 30_000 });
++    await ajuda.focus();
++    await ajuda.press('Enter');
++    await expect(page.getByRole('heading', { name: 'Ajuda do Talk X' })).toBeVisible();
++
++    await page.keyboard.press('Escape');
++
++    await expect(page.getByRole('heading', { name: 'Ajuda do Talk X' })).toBeHidden();
++    await expect(page.getByRole('button', { name: 'Ajuda' })).toBeFocused();
++  });
++
++  test('Enter e Espaço acionam controles sem mouse (tela 01)', async ({ page }) => {
++    await mockTalkXVisual(page, fixtureDaTela('01')!);
++    await page.goto('/?view=talkx&tab=overview');
++    await expect(page.getByRole('button', { name: 'Ajuda' })).toBeVisible({ timeout: 30_000 });
++
++    for (const key of ['Enter', 'Space'] as const) {
++      const ajuda = page.getByRole('button', { name: 'Ajuda' });
++      await ajuda.focus();
++      await ajuda.press(key);
++      await expect(page.getByRole('heading', { name: 'Ajuda do Talk X' })).toBeVisible();
++      await page.keyboard.press('Escape');
++      await expect(page.getByRole('button', { name: 'Ajuda' })).toBeFocused();
++    }
++  });
++});
++
+ // ---------------------------------------------------------------------------
+ // Coerência das fixtures da régua, por REGRA — não por olho.
+ //
+diff --git a/scripts/db-audit/pg-cron-jobs-baseline.json b/scripts/db-audit/pg-cron-jobs-baseline.json
+index 46600dfa4c..43e31bd67f 100644
+--- a/scripts/db-audit/pg-cron-jobs-baseline.json
++++ b/scripts/db-audit/pg-cron-jobs-baseline.json
+@@ -42,6 +42,10 @@
+       "jobname": "cleanup-link-preview-cache",
+       "schedule": "12 3 * * *"
+     },
++    {
++      "jobname": "expire-orphan-user-sessions",
++      "schedule": "23 3 * * *"
++    },
+     {
+       "jobname": "vacuum-contacts-daily",
+       "schedule": "42 3 * * *"
+@@ -49,6 +53,10 @@
+     {
+       "jobname": "vacuum-messages-post-expurgo",
+       "schedule": "20 3 2 9 *"
++    },
++    {
++      "jobname": "security-acl-score",
++      "schedule": "23 * * * *"
+     }
+   ]
+ }
+diff --git a/src/lib/__tests__/emailThreadQuery.test.ts b/src/lib/__tests__/emailThreadQuery.test.ts
+index 9824c6e4df..c2b858b613 100644
+--- a/src/lib/__tests__/emailThreadQuery.test.ts
++++ b/src/lib/__tests__/emailThreadQuery.test.ts
+@@ -4,8 +4,10 @@
+  */
+ import { describe, expect, it } from 'vitest';
+ import {
++  collectEmailSearchThreadIds,
+   EMAIL_THREAD_DEFAULT_FILTERS,
+   EMAIL_THREAD_PAGE_SIZE,
++  EMAIL_THREAD_SEARCH_PAGE_SIZE,
+   emailThreadPageCount,
+   emailThreadPageRange,
+   emailThreadPeriodStart,
+@@ -86,6 +88,40 @@ describe('emailThreadQuery (OTH-005)', () => {
+     expect(clause).toContain('subject.ilike."%50\\\\%\\\\_x%"');
+   });
+ 
++  it('o OR da busca soma os thread_id da RPC (corpo/anexo) ao lado das colunas da thread', () => {
++    const clause = emailThreadSearchOr('maria', [], ['t1', 't2']);
++    expect(clause).toContain('subject.ilike."%maria%"');
++    expect(clause).toContain('id.in.(t1,t2)');
++    // Sem ids da RPC o OR sai como sempre saiu — nada de cláusula `id.in` vazia.
++    expect(emailThreadSearchOr('maria')).not.toContain('id.in.');
++    expect(emailThreadSearchOr('maria', ['c1'])).toBe('subject.ilike."%maria%",snippet.ilike."%maria%",last_from_name.ilike."%maria%",last_from_address.ilike."%maria%",contact_id.in.(c1)');
++  });
++
++  it('percorre a RPC de busca por cursor até o fim do resultado', async () => {
++    const calls: Array<string | null> = [];
++    const firstPage = Array.from({ length: EMAIL_THREAD_SEARCH_PAGE_SIZE }, (_, index) => (
++      { thread_id: `a${index}`, last_message_at: '2026-10-01T10:00:00Z' }
++    ));
++    const pages = [firstPage, [{ thread_id: 'b1', last_message_at: '2026-09-30T10:00:00Z' }]];
++    const matches = await collectEmailSearchThreadIds(async (after) => {
++      calls.push(after);
++      return pages[calls.length - 1] ?? [];
++    });
++    // O `p_after` da 2ª chamada é o last_message_at da última linha da 1ª página.
++    expect(calls).toEqual([null, firstPage[firstPage.length - 1].last_message_at]);
++    expect(matches).toHaveLength(EMAIL_THREAD_SEARCH_PAGE_SIZE + 1);
++  });
++
++  it('respeita o teto de páginas de uma busca muito ampla', async () => {
++    const calls: Array<string | null> = [];
++    const full = () => Array.from({ length: EMAIL_THREAD_SEARCH_PAGE_SIZE }, (_, index) => (
++      { thread_id: `x${index}`, last_message_at: '2026-10-01T10:00:00Z' }
++    ));
++    const matches = await collectEmailSearchThreadIds(async (after) => { calls.push(after); return full(); }, EMAIL_THREAD_SEARCH_PAGE_SIZE, 2);
++    expect(calls).toHaveLength(2);
++    expect(matches).toHaveLength(EMAIL_THREAD_SEARCH_PAGE_SIZE * 2);
++  });
++
+   it('o join de mensagens só entra no select quando o filtro de anexo está ligado', () => {
+     expect(emailThreadSelectColumns(EMAIL_THREAD_DEFAULT_FILTERS)).not.toContain('email_messages');
+     expect(emailThreadSelectColumns({ ...EMAIL_THREAD_DEFAULT_FILTERS, hasAttachments: true })).toContain('email_messages!inner(thread_id)');
+diff --git a/src/lib/emailThreadQuery.ts b/src/lib/emailThreadQuery.ts
+index c868f60bee..9b2952aebc 100644
+--- a/src/lib/emailThreadQuery.ts
++++ b/src/lib/emailThreadQuery.ts
+@@ -106,18 +106,72 @@ export function escapeLikeWildcards(term: string): string {
+ }
+ 
+ /**
+- * Cláusula `.or()` da busca: colunas da própria `email_threads` mais, quando houver,
+- * os contatos que casaram o termo (`contact_id` é coluna da thread — não vira join,
+- * então thread sem contato não é excluída).
++ * Cláusula `.or()` da busca: colunas da própria `email_threads`, mais, quando houver, os
++ * contatos que casaram o termo (`contact_id` é coluna da thread — não vira join, então
++ * thread sem contato não é excluída) e os `thread_id` que a RPC casou no corpo/anexo.
+  */
+-export function emailThreadSearchOr(term: string, contactIds: readonly string[] = []): string {
++export function emailThreadSearchOr(
++  term: string,
++  contactIds: readonly string[] = [],
++  threadIds: readonly string[] = [],
++): string {
+   const pattern = escapeOrFilterValue(`%${escapeLikeWildcards(term)}%`);
+   const clauses = ['subject', 'snippet', 'last_from_name', 'last_from_address']
+     .map(column => `${column}.ilike.${pattern}`);
+   if (contactIds.length > 0) clauses.push(`contact_id.in.(${contactIds.join(',')})`);
++  // PE-09: os `thread_id` que a RPC casou no corpo/anexo entram ADITIVOS ao OR —
++  // se a RPC estourar o teto de páginas ou o cursor empatar o `last_message_at`,
++  // assunto/remetente/trecho continuam sendo encontrados como antes.
++  if (threadIds.length > 0) clauses.push(`id.in.(${threadIds.join(',')})`);
+   return clauses.join(',');
+ }
+ 
++/**
++ * PE-09 — busca que alcança corpo e anexo.
++ *
++ * O termo digitado também mora em colunas que a consulta da lista NÃO vê:
++ * `email_messages.body_text` (corpo) e `email_attachments.filename` (nome do anexo).
++ * A RPC `public.search_email_threads(p_account, p_q, p_limit, p_after)` devolve os
++ * `thread_id` que casam em assunto/remetente/trecho/corpo/anexo, paginando por cursor
++ * (`p_after` = `last_message_at` da última linha). Estes são os parâmetros do contrato
++ * e o resultado é depois combinado com os filtros estruturais (pasta, estado, período,
++ * anexos) na consulta PostgREST da lista.
++ *
++ * O teto de páginas é o que impede uma busca muito ampla (ex.: termo de 1 letra) de
++ * virar varredura ilimitada — mesmo espírito do OTH-005, que tirou a caixa inteira da
++ * consulta. `p_limit` é limitado a 100 pela própria RPC.
++ */
++export const EMAIL_THREAD_SEARCH_PAGE_SIZE = 50;
++export const EMAIL_THREAD_SEARCH_MAX_PAGES = 2;
++
++/** Linha devolvida pela RPC `search_email_threads`. */
++export interface EmailThreadSearchMatch {
++  thread_id: string;
++  last_message_at: string;
++}
++
++/**
++ * Percorre a RPC `search_email_threads` por cursor. Para no fim do resultado (página
++ * incompleta) ou no teto de páginas. Não deduplica: o cursor por `last_message_at` já
++ * anda para trás e cada `thread_id` aparece uma vez por página.
++ */
++export async function collectEmailSearchThreadIds(
++  fetchPage: (after: string | null) => Promise<EmailThreadSearchMatch[]>,
++  pageSize = EMAIL_THREAD_SEARCH_PAGE_SIZE,
++  maxPages = EMAIL_THREAD_SEARCH_MAX_PAGES,
++): Promise<EmailThreadSearchMatch[]> {
++  const matches: EmailThreadSearchMatch[] = [];
++  let after: string | null = null;
++  for (let page = 0; page < maxPages; page += 1) {
++    const chunk = await fetchPage(after);
++    matches.push(...chunk);
++    if (chunk.length < pageSize) return matches;
++    after = chunk[chunk.length - 1]?.last_message_at ?? null;
++    if (!after) return matches;
++  }
++  return matches;
++}
++
+ export function emailThreadQueryDescriptor(filters: EmailThreadListFilters, now: Date = new Date()): EmailThreadQueryDescriptor {
+   const labelId = filters.labelId && filters.labelId !== 'all' ? filters.labelId : null;
+   const since = emailThreadPeriodStart(filters.period, now);

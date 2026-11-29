@@ -1,0 +1,8 @@
+4	5	docs/COMPLETE_SYSTEM_FEATURES.md
+2	1	docs/adr/README.md
+2	1	docs/ia/IA-010-ambiente-de-ensaio.md
+88	0	e2e/a11y-config-admin.spec.ts
+33	0	e2e/talkx-visual.spec.ts
+8	0	scripts/db-audit/pg-cron-jobs-baseline.json
+36	0	src/lib/__tests__/emailThreadQuery.test.ts
+58	4	src/lib/emailThreadQuery.ts

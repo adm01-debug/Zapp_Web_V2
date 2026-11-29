@@ -1,0 +1,53 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-46-merge-b04-misc-2610171355940c/.tmp/prova-base
+
+········xxx····
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/emailThreadQuery.test.ts > emailThreadQuery (OTH-005) > o OR da busca soma os thread_id da RPC (corpo/anexo) ao lado das colunas da thread
+AssertionError: expected 'subject.ilike."%maria%",snippet.ilike…' to contain 'id.in.(t1,t2)'
+
+Expected: "id.in.(t1,t2)"
+Received: "subject.ilike."%maria%",snippet.ilike."%maria%",last_from_name.ilike."%maria%",last_from_address.ilike."%maria%""
+
+ ❯ src/lib/__tests__/emailThreadQuery.test.ts:94:20
+     92|     const clause = emailThreadSearchOr('maria', [], ['t1', 't2']);
+     93|     expect(clause).toContain('subject.ilike."%maria%"');
+     94|     expect(clause).toContain('id.in.(t1,t2)');
+       |                    ^
+     95|     // Sem ids da RPC o OR sai como sempre saiu — nada de cláusula `id…
+     96|     expect(emailThreadSearchOr('maria')).not.toContain('id.in.');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/__tests__/emailThreadQuery.test.ts > emailThreadQuery (OTH-005) > percorre a RPC de busca por cursor até o fim do resultado
+TypeError: collectEmailSearchThreadIds is not a function
+ ❯ src/lib/__tests__/emailThreadQuery.test.ts:106:27
+    104|     ));
+    105|     const pages = [firstPage, [{ thread_id: 'b1', last_message_at: '20…
+    106|     const matches = await collectEmailSearchThreadIds(async (after) =>…
+       |                           ^
+    107|       calls.push(after);
+    108|       return pages[calls.length - 1] ?? [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/__tests__/emailThreadQuery.test.ts > emailThreadQuery (OTH-005) > respeita o teto de páginas de uma busca muito ampla
+TypeError: collectEmailSearchThreadIds is not a function
+ ❯ src/lib/__tests__/emailThreadQuery.test.ts:120:27
+    118|       { thread_id: `x${index}`, last_message_at: '2026-10-01T10:00:00Z…
+    119|     ));
+    120|     const matches = await collectEmailSearchThreadIds(async (after) =>…
+       |                           ^
+    121|     expect(calls).toHaveLength(2);
+    122|     expect(matches).toHaveLength(EMAIL_THREAD_SEARCH_PAGE_SIZE * 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  14:32:54
+   Duration  569ms (transform 40ms, setup 101ms, import 19ms, tests 11ms, environment 355ms)
+

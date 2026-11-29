@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sync20-46-merge-b04-misc-2610171355940c
+
+···············
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  14:32:52
+   Duration  865ms (transform 36ms, setup 169ms, import 17ms, tests 6ms, environment 582ms)
+
