@@ -1,0 +1,10 @@
+Maiores arquivos do diff (linhas somadas e removidas):
+608	0	supabase/migrations/20261010143817_talkx_n102_window_send_fixes.sql
+536	0	supabase/migrations/20261009203548_talkx_campaigns_send_weekdays_dnd.sql
+320	0	scripts/db-audit/talkx-n102-window-send.test.sh
+42	2	supabase/functions/talkx-scheduler/index.test.ts
+15	0	supabase/functions/talkx-scheduler/index.ts
+5	0	.github/workflows/db-guard.yml
+4	0	src/hooks/integrations/useTalkX.ts
+ERRO: o diff tem 108874 caracteres ADICIONADOS e o revisor recusa por regra acima de 90000 (não dá para revisar tudo). Tire do commit o que é gerado ou não é deste cartão (fixtures, snapshots, manifestos, documentação extensa) ou divida a entrega; se o cartão é um refazer, confira se o cherry-pick não trouxe commits de outro trabalho
+EXIT=1

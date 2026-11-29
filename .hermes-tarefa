@@ -1,0 +1,19 @@
+PROJETO=Zapp_Web_V2
+SLUG=t-0c04d5b6-n102-janela-envio
+ID=26101010515b65
+BRANCH=v2/t-0c04d5b6-n102-janela-envio-26101010515b65
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-0c04d5b6-n102-janela-envio-26101010515b65
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-10T10:51:05-03:00
+KANBAN=t_0c04d5b6
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-0c04d5b6-n102-janela-envio-26101010515b65/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-10
+DB_LOCAL=v2-26101010515b65
+APLICADA_LOCAL=20261009203548_talkx_campaigns_send_weekdays_dnd.sql sha=e594fddc32e20864
+APLICADA_LOCAL=20261010143817_talkx_n102_window_send_fixes.sql sha=9c423a7f30f1b795
+APLICADA_LOCAL=20261010143817_talkx_n102_window_send_fixes.sql sha=9c423a7f30f1b795
+APLICADA_LOCAL=20261010124150_talkx_n102_window_fixes.sql sha=7baa27280792e285
+PRONTO_SHA=2c186a4809b7dd02dbbd9cf5df4064203c1b9886
