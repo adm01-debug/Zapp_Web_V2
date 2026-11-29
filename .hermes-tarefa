@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=fundir-testes-b02-sl4
+ID=26101714340f2c
+BRANCH=v2/fundir-testes-b02-sl4-26101714340f2c
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-testes-b02-sl4-26101714340f2c
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:34:59-03:00
+KANBAN=t_ed87a0ff
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-testes-b02-sl4-26101714340f2c/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-26101714340f2c
+PRONTO_SHA=df42dbfebcd479e7e1e85c1081f06af1fffed013

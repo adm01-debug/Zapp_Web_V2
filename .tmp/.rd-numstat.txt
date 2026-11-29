@@ -1,0 +1,2 @@
+32	0	supabase/functions/detect-new-device/index.test.ts
+51	26	supabase/functions/detect-new-device/index.ts
