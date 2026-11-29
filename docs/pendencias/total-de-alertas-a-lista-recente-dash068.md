@@ -1,7 +1,9 @@
 # DASH-068 — Total de alertas ≠ lista recente
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `useRecentSentimentAlerts.ts:51-66` le a janela inteira com `fetchAllRows` (paginacao por `created_at,id`), sem o `.limit(400)`; `incomplete` vira erro em vez de total truncado. O "Ver todos (N)" usa essa contagem completa.
+
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
 ## Descrição e origem
