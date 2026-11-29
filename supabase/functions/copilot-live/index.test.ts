@@ -83,7 +83,7 @@ const PERFIL_ID = "22222222-3333-4444-8555-666666666666";
 const SESSAO_ID = "33333333-4444-4555-8666-777777777777";
 const CONTATO_ID = "44444444-5555-4666-8777-888888888888";
 const PROVEDOR = "https://provedor-ia.test/v1/chat/completions";
-const SEGREDO_PROVEDOR = "OPENAI_API_KEY";
+const SEGREDO_PROVEDOR = "CHAVE_PROVEDOR_COPILOTO_TESTE";
 
 const PROVEDOR_PADRAO = {
   id: "00000000-0000-4000-8000-0000000000cc",
@@ -115,14 +115,6 @@ interface Rotas {
   /** contacts.assigned_to do contato do tick (padrão: o perfil do chamador). */
   responsavelDoContato?: string;
   provedor?: () => Response;
-  /** ai.capability.copilot_live desligada explicitamente (kill switch do IA-009). */
-  capacidadeDesligada?: boolean;
-  /** Contagem de ai_usage_logs nas últimas 24h já no limite da cota diária (500). */
-  cotaDiariaExcedida?: boolean;
-  /** assistant_profiles do usuário (Fase 1). Ausente = sem perfil (usa defaults). */
-  assistant?: Record<string, unknown> | null;
-  /** Compromissos futuros do contato (Fase 2). Ausente = nenhum. */
-  agenda?: Array<{ title: string; remind_at: string | null }>;
 }
 
 function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
@@ -182,46 +174,8 @@ async function cenario<T>(rotas: Rotas, fn: (calls: Chamada[]) => Promise<T>): P
     }
     if (url.includes("/rest/v1/copilot_insights")) return Promise.resolve(new Response(null, { status: 201 }));
     if (url.includes("/rest/v1/rpc/")) return Promise.resolve(json({ code: "PGRST000", message: "rpc indisponivel no stub" }, 400));
-    if (url.includes("/rest/v1/feature_flags")) {
-      // enforceAiGuards (ai-feature-flags.ts): .maybeSingle() — ausência da
-      // linha (padrão, LIGADA) vira PGRST116/406; capacidadeDesligada devolve a
-      // linha com enabled=false explícito.
-      return Promise.resolve(
-        rotas.capacidadeDesligada
-          ? json({ enabled: false })
-          : json({
-            code: "PGRST116",
-            details: "Results contain 0 rows, application/vnd.pgrst.object+json requires 1 row",
-            hint: null,
-            message: "JSON object requested, multiple (or no) rows returned",
-          }, 406),
-      );
-    }
-    if (url.includes("/rest/v1/ai_usage_logs")) {
-      // enforceAiGuards (ai-guards.ts): select(..., { count: "exact", head: true })
-      // lê a contagem via header Content-Range, não do corpo (HEAD sem corpo).
-      return Promise.resolve(
-        rotas.cotaDiariaExcedida
-          ? new Response(null, { status: 200, headers: { "content-range": "0-0/500" } })
-          : json({}, 201),
-      );
-    }
+    if (url.includes("/rest/v1/ai_usage_logs")) return Promise.resolve(json({}, 201));
     if (url.includes("/rest/v1/ai_providers")) return Promise.resolve(json([PROVEDOR_PADRAO]));
-    if (url.includes("/rest/v1/assistant_profiles")) {
-      // Fase 1: sem linha (padrão) retorna PGRST116/406 — .maybeSingle() vira
-      // data=null e o motor usa os defaults; com linha, entrega o perfil.
-      return Promise.resolve(
-        rotas.assistant
-          ? json(rotas.assistant)
-          : json({
-            code: "PGRST116",
-            details: "Results contain 0 rows, application/vnd.pgrst.object+json requires 1 row",
-            hint: null,
-            message: "JSON object requested, multiple (or no) rows returned",
-          }, 406),
-      );
-    }
-    if (url.includes("/rest/v1/conversation_tasks")) return Promise.resolve(json(rotas.agenda ?? []));
     if (url.startsWith(PROVEDOR)) {
       return Promise.resolve((rotas.provedor ?? (() => new Response("sem stub de provedor", { status: 599 })))());
     }
@@ -261,8 +215,6 @@ const chamadasAoProvedor = (calls: Chamada[]) => calls.filter((c) => c.url.start
 const houveTransferencia = (calls: Chamada[]) =>
   calls.some((c) => c.metodo === "PATCH" && (c.corpo as Record<string, unknown> | null)?.profile_id === USER_ID);
 const consultouContato = (calls: Chamada[]) => calls.some((c) => c.url.includes("/rest/v1/contacts"));
-const corpoParaOProvedor = (calls: Chamada[]) =>
-  (chamadasAoProvedor(calls)[0]?.corpo as { messages?: Array<{ role: string; content: unknown }> } | undefined)?.messages;
 
 Deno.test("copilot-live: preflight OPTIONS responde CORS sem rede", async () => {
   await cenario({}, async (calls) => {
@@ -376,120 +328,4 @@ Deno.test("copilot-live: sessão de outro dono com o mesmo contato, mas contato 
     assertEquals(chamadasAoProvedor(calls).length, 0);
     assertEquals(escritas(calls, "copilot_insights").length, 0);
   });
-});
-
-// CV-141 (achado de QA): copilot-live chamava generateWithRouting sem passar
-// por enforceAiGuards (rate limit por usuário + cota diária de ai_usage_logs +
-// kill switch de capacidade) — a mesma guarda que ai-enhance-message, ai-suggest-reply
-// etc. já respeitam. Sem ela, nenhum desligamento de capacidade nem cota de uso
-// continham as chamadas ao provedor de IA deste tick em tempo real.
-
-Deno.test("copilot-live: cota diária de IA excedida devolve 429 sem chamar o provedor nem gravar sessão", async () => {
-  await cenario({ cotaDiariaExcedida: true }, async (calls) => {
-    const res = await chamar(pedido(TICK));
-    const corpo = await res.json();
-    assertEquals(res.status, 429);
-    assertEquals(typeof corpo.error, "string");
-    assertEquals(chamadasAoProvedor(calls).length, 0);
-    assertEquals(escritas(calls, "copilot_sessions").length, 0);
-    assertEquals(escritas(calls, "copilot_insights").length, 0);
-  });
-});
-
-Deno.test("copilot-live: capacidade ai.capability.copilot_live desligada devolve erro sem chamar o provedor", async () => {
-  await cenario({ capacidadeDesligada: true }, async (calls) => {
-    const res = await chamar(pedido(TICK));
-    await res.body?.cancel();
-    assertEquals(res.status >= 400, true);
-    assertEquals(chamadasAoProvedor(calls).length, 0);
-    assertEquals(escritas(calls, "copilot_sessions").length, 0);
-    assertEquals(escritas(calls, "copilot_insights").length, 0);
-  });
-});
-
-// Fase 1 — Identidade (entrega verificável): usuários com atuações e focos
-// diferentes recebem system prompts diferentes. Sem linha em assistant_profiles
-// o motor usa os defaults declarados na migration.
-
-Deno.test("copilot-live: Fase 1 — sem perfil usa os defaults de identidade no system prompt", async () => {
-  await cenario({
-    provedor: () =>
-      json({ model: "modelo-teste", choices: [{ message: { content: "Sugestão default." } }], usage: {} }),
-  }, async (calls) => {
-    const res = await chamar(pedido(TICK));
-    assertEquals(res.status, 200);
-    const system = corpoParaOProvedor(calls)?.find((m) => m.role === "system")?.content as string;
-    assertEquals(typeof system, "string");
-    assertEquals(system.includes("Atuação do vendedor que você assiste: atendimento."), true);
-    assertEquals(system.includes("Foco principal dele: avançar a conversa em direção ao pedido."), true);
-    assertEquals(system.includes("Tom preferido de comunicação: consultivo.\n"), true);
-  });
-});
-
-Deno.test("copilot-live: Fase 2 — compromisso já marcado com o contato entra no prompt", async () => {
-  await cenario({
-    agenda: [{ title: "Ligar para Ana", remind_at: "2030-01-03T12:00:00.000Z" }],
-    provedor: () =>
-      json({ model: "modelo-teste", choices: [{ message: { content: "Retome o combinado de quinta." } }], usage: {} }),
-  }, async (calls) => {
-    const res = await chamar(pedido(TICK));
-    await res.body?.cancel();
-    assertEquals(res.status, 200);
-    assertEquals(calls.some((c) => c.url.includes("/rest/v1/conversation_tasks")), true);
-    const system = corpoParaOProvedor(calls)?.find((m) => m.role === "system")?.content as string;
-    assertEquals(system.includes("Ligar para Ana"), true);
-    assertEquals(system.includes("Mencione o compromisso existente"), true);
-  });
-});
-
-Deno.test("copilot-live: Fase 1 — perfil de atuação/foco/tom próprios muda o system prompt", async () => {
-  await cenario({
-    assistant: { atividade: "venda", foco: "fechar pedidos de brindes até sexta", ajuda: "sempre", tom: "direto" },
-    provedor: () =>
-      json({ model: "modelo-teste", choices: [{ message: { content: "Sugestão para vendas." } }], usage: {} }),
-  }, async (calls) => {
-    const res = await chamar(pedido(TICK));
-    assertEquals(res.status, 200);
-    const system = corpoParaOProvedor(calls)?.find((m) => m.role === "system")?.content as string;
-    assertEquals(typeof system, "string");
-    assertEquals(system.includes("Atuação do vendedor que você assiste: venda."), true);
-    assertEquals(system.includes("Foco principal dele: fechar pedidos de brindes até sexta."), true);
-    assertEquals(system.includes("Tom preferido de comunicação: direto.\n"), true);
-  });
-});
-
-Deno.test("copilot-live: Fase 4 — treino do perfil entra no system prompt", async () => {
-  await cenario({
-    assistant: { atividade: "venda", foco: "fechar pedidos grandes", ajuda: "sempre", tom: "direto" },
-    provedor: () =>
-      json({ model: "modelo-teste", choices: [{ message: { content: "Sugestão de venda." } }], usage: {} }),
-  }, async (calls) => {
-    const res = await chamar(pedido(TICK));
-    assertEquals(res.status, 200);
-    const system = corpoParaOProvedor(calls)?.find((m) => m.role === "system")?.content as string;
-    assertEquals(system.includes("Treino do perfil (venda)"), true);
-    assertEquals(system.includes("Objeções conhecidas"), true);
-  });
-});
-
-Deno.test("copilot-live: Fase 4 — atuações diferentes recebem treinos diferentes", async () => {
-  const sistemPara = async (atividade: string) => {
-    let system = "";
-    await cenario({
-      assistant: { atividade, foco: "", ajuda: "relevante", tom: "consultivo" },
-      provedor: () =>
-        json({ model: "modelo-teste", choices: [{ message: { content: "ok" } }], usage: {} }),
-    }, async (calls) => {
-      const res = await chamar(pedido(TICK));
-      await res.body?.cancel();
-      system = corpoParaOProvedor(calls)?.find((m) => m.role === "system")?.content as string;
-    });
-    return system;
-  };
-
-  const venda = await sistemPara("venda");
-  const supervisao = await sistemPara("supervisao");
-  assertEquals(venda === supervisao, false);
-  assertEquals(venda.includes("Treino do perfil (venda)"), true);
-  assertEquals(supervisao.includes("Treino do perfil (supervisao)"), true);
 });

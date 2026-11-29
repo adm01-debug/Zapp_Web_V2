@@ -40,7 +40,7 @@ export const CATALOG_RAIL_SYNC_ALERT_DAYS = 3;
 export const CATALOG_RAIL_TIPS = [
   'Use "Enviar" no card para mandar o produto direto no WhatsApp do contato.',
   'Filtre por "Em destaque" para montar uma seleção pronta antes da reunião.',
-  'O filtro "Novidades" traz o que o fornecedor marcou como novidade e ainda está no prazo — bom para prospecção.',
+  'O filtro "Novidades" mostra o que entrou nos últimos 30 dias — bom para prospecção.',
   'Estoque baixo aparece no rail: priorize esses brindes antes que acabem.',
   'Abra o produto pelo card para ver cores, prazo e quantidade mínima antes de enviar.',
 ] as const;
@@ -152,7 +152,7 @@ function RailBanner({ products, onApplyFilter }: Pick<CatalogRailProps, 'product
       <button
         type="button"
         onClick={() => onApplyFilter?.('new_30d')}
-        className={`mt-3 text-[13px] font-semibold text-[hsl(var(--primary-text))] hover:underline ${CATALOG_FOCUS_VISIBLE}`}
+        className={`mt-3 text-[13px] font-semibold text-primary-glow hover:underline ${CATALOG_FOCUS_VISIBLE}`}
       >
         {CATALOG_RAIL_COPY.bannerCta} →
       </button>

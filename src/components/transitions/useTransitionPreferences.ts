@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useHighContrast } from '@/components/theme/highContrastContext';
+import { useHighContrast } from '@/components/theme/HighContrastToggle';
 
 export interface TransitionPreferences {
   enabled: boolean;

@@ -1,220 +1,208 @@
-/**
- * J12/S084 — a aba Journey montada: estatísticas do hook + barra de filtros + timeline.
- *
- * O hook (`useJourneyTimeline`) e a ponte com o Chat são mockados; os componentes de apresentação
- * (filtros, timeline, cartão do episódio, hero) são os REAIS. O que se prova aqui é a ligação:
- *   - os dias que o hook entrega aparecem, com o dia e o episódio;
- *   - trocar período/tipo/pessoa volta ao hook com o valor certo (`period`, `category`, `users`);
- *   - clicar num episódio de mensagem abre a mensagem na conversa (`openMessage`);
- *   - episódio que não abre na tela avisa em vez de fingir;
- *   - erro do carregamento mostra o aviso, e `hasMore` mostra "Carregar mais" que chama `loadMore`.
- */
-import { afterEach, beforeAll, describe, expect, it, vi, beforeEach } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { useState, type ReactNode } from 'react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { JourneyTab } from '../JourneyTab';
-import type { JourneyTimelineState } from '@/hooks/chat/journey/useJourneyTimeline';
-import type { JourneyDay } from '@/lib/journey/model';
-import type { StatsInput } from '@/lib/journey/stats';
+import type { TimelineDay, TimelineMetrics } from '@/hooks/chat/useConversationHistoryTimeline';
+import type { ContactStats } from '@/hooks/crm/useContactStats';
 
-const mockUseJourneyTimeline = vi.fn();
-const mockOpenMessage = vi.fn();
-const mockToast = vi.hoisted(() => ({ info: vi.fn(), error: vi.fn(), success: vi.fn() }));
+const mockUseConversationHistoryTimeline = vi.fn();
+const mockUseContactStats = vi.fn();
 
-vi.mock('@/hooks/chat/journey/useJourneyTimeline', () => ({
-  useJourneyTimeline: (...args: unknown[]) => mockUseJourneyTimeline(...args),
-}));
-
-vi.mock('@/components/inbox/chat/chatMessageNavigation', () => ({
-  useChatMessageNavigation: () => ({ registerScrollToMessage: () => {}, openMessage: mockOpenMessage }),
-}));
-
-vi.mock('@/hooks/auth/useAuth', () => ({
-  useAuth: () => ({ user: { id: 'maria', email: 'maria@exemplo.com' }, profile: { name: 'Maria Souza', avatar_url: null } }),
-}));
-
-vi.mock('sonner', () => ({ toast: mockToast }));
-
-// Radix: o Popover não abre sob jsdom e o Select precisa dos stubs de ponteiro.
-beforeAll(() => {
-  Element.prototype.hasPointerCapture = () => false;
-  Element.prototype.setPointerCapture = () => {};
-  Element.prototype.releasePointerCapture = () => {};
-  Element.prototype.scrollIntoView = () => {};
+vi.mock('@/hooks/chat/useConversationHistoryTimeline', async () => {
+  const actual = await vi.importActual<typeof import('@/hooks/chat/useConversationHistoryTimeline')>('@/hooks/chat/useConversationHistoryTimeline');
+  return { ...actual, useConversationHistoryTimeline: (...args: unknown[]) => mockUseConversationHistoryTimeline(...args) };
 });
 
-vi.mock('@/components/ui/popover', () => ({
-  Popover: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-  PopoverTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
-  PopoverContent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+vi.mock('@/hooks/crm/useContactStats', () => ({
+  useContactStats: (...args: unknown[]) => mockUseContactStats(...args),
 }));
 
-afterEach(cleanup);
-beforeEach(() => {
-  vi.clearAllMocks();
-});
-
-const ENTRADA_VAZIA: StatsInput = {
-  messages: [], calls: [], emails: [], notes: [], tasks: [], files: [], deals: [], transfers: [], cases: [],
-  csat: { average: null, count: 0 },
-};
-
-function entradaComMensagens(): StatsInput {
-  const agora = new Date();
-  return {
-    ...ENTRADA_VAZIA,
-    messages: [
-      { id: 'msg-1', sender: 'contact', agentId: null, at: new Date(agora.getTime() - 3_600_000).toISOString() },
-      { id: 'msg-2', sender: 'agent', agentId: 'maria', at: new Date(agora.getTime() - 1_800_000).toISOString() },
-    ],
-  };
-}
-
-/** Dia local de hoje, o mesmo formato `yyyy-MM-dd` do hook. */
-function hojeLocal(): string {
-  const agora = new Date();
-  const mes = String(agora.getMonth() + 1).padStart(2, '0');
-  const dia = String(agora.getDate()).padStart(2, '0');
-  return `${agora.getFullYear()}-${mes}-${dia}`;
-}
-
-const DIAS: JourneyDay[] = [
+const DAYS: TimelineDay[] = [
   {
-    date: '2026-11-26',
+    date: '2026-09-08',
     events: [
-      {
-        id: 'ev-msg', at: '2026-11-26T14:00:00.000Z', category: 'message', kind: 'message_in',
-        title: 'Primeiro contato pelo WhatsApp', summary: 'Olá, preciso de ajuda',
-        actor: { id: 'contact', kind: 'contact', name: 'Cliente', avatarUrl: null },
-        target: { type: 'message', id: 'msg-1' },
-      },
-      {
-        id: 'ev-task', at: '2026-11-26T15:00:00.000Z', category: 'task', kind: 'task_created',
-        title: 'Tarefa criada: Ligar', actor: { id: 'maria', kind: 'user', name: 'Maria Souza', avatarUrl: null },
-        target: { type: 'task', id: 'task-1' },
-      },
+      { id: 'msg-1', at: '2026-09-08T14:00:00.000Z', kind: 'message_in', title: 'Mensagem recebida', subtitle: 'Olá' },
+      { id: 'task-1', at: '2026-09-08T15:00:00.000Z', kind: 'task', title: 'Tarefa criada: Ligar', pill: { label: 'Pendente', tone: 'warning' } },
     ],
   },
 ];
 
-type EstadoProps = Partial<JourneyTimelineState>;
+const METRICS: TimelineMetrics = { total: 5, lastContactAt: '2026-09-08T15:00:00.000Z', avgResponseMin: 42, avgResponsePrevMin: null, resolutions: 1 };
 
-function estado(sobrescritas: Partial<JourneyTimelineState> = {}): JourneyTimelineState {
-  const atuais = entradaComMensagens();
-  return {
-    days: DIAS,
-    counts: { message: 1, task: 1 },
-    actorCounts: { contact: 1, maria: 1 },
-    actorIds: ['contact', 'maria'],
-    statsInput: atuais,
-    previousStatsInput: ENTRADA_VAZIA,
-    isLoading: false,
-    isError: false,
-    hasMore: false,
-    loadMore: vi.fn(),
-    ...sobrescritas,
-  } as JourneyTimelineState;
+// R2-INB-035: a pílula vem pronta do mapper e a tela não pode reescrevê-la.
+const DAYS_TAREFAS: TimelineDay[] = [
+  {
+    date: '2026-09-08',
+    events: [
+      { id: 'task-1', at: '2026-09-08T15:00:00.000Z', kind: 'task', title: 'Tarefa criada: Ligar', pill: { label: 'Pendente', tone: 'warning' } },
+      { id: 'task-2', at: '2026-09-08T16:00:00.000Z', kind: 'task', title: 'Tarefa concluída: Ligar', pill: { label: 'Concluída', tone: 'success' } },
+    ],
+  },
+];
+
+// Nota escrita na transferência (`conversation_events.metadata.note`): o cartão do evento mostra a
+// versão cortada em 120 na linha e o texto completo no `title`. Sem nota, nenhuma linha "Nota:".
+const DAYS_NOTA: TimelineDay[] = [
+  {
+    date: '2026-09-08',
+    events: [
+      { id: 'tr-1', at: '2026-09-08T12:00:00.000Z', kind: 'transfer', title: 'Transferido', subtitle: 'De: Ana · Para: Bruno', note: `${'a'.repeat(120)}…`, noteFull: 'a'.repeat(200) },
+      { id: 'tr-2', at: '2026-09-08T13:00:00.000Z', kind: 'transfer', title: 'Transferido', subtitle: 'De: Ana · Para: Carlos' },
+    ],
+  },
+];
+
+const STATS: ContactStats = {
+  totalMessages: 150,
+  avgResponseTimeMinutes: 90,
+  totalConversations: 12,
+  csatAverage: 4.5,
+  csatCount: 3,
+};
+
+function renderTab(overrides: Partial<{ days: TimelineDay[]; metrics: TimelineMetrics; hasMore: boolean; isLoading: boolean }> = {}) {
+  mockUseConversationHistoryTimeline.mockReturnValue({
+    data: overrides.isLoading ? undefined : { days: overrides.days ?? DAYS, metrics: overrides.metrics ?? METRICS, hasMore: overrides.hasMore ?? false },
+    isLoading: overrides.isLoading ?? false,
+  });
+  return render(<JourneyTab contactId="c1" />);
 }
 
-describe('JourneyTab (montagem J12)', () => {
-  it('mostra os dias e episódios que o hook entrega', () => {
-    mockUseJourneyTimeline.mockReturnValue(estado());
+describe('JourneyTab', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockUseContactStats.mockReturnValue({ data: STATS, isLoading: false });
+  });
 
-    render(<JourneyTab contactId="contato-1" />);
-
-    expect(mockUseJourneyTimeline).toHaveBeenCalledWith(
-      'contato-1',
-      expect.objectContaining({ period: { preset: '30d' }, category: 'all', users: [] }),
-    );
-    expect(screen.getByTestId('journey-day-2026-11-26')).toBeInTheDocument();
-    expect(screen.getByText('Primeiro contato pelo WhatsApp')).toBeInTheDocument();
+  it('renderiza os eventos agrupados por dia', () => {
+    renderTab();
+    expect(screen.getAllByTestId('timeline-event')).toHaveLength(2);
+    expect(screen.getByText('Mensagem recebida')).toBeInTheDocument();
     expect(screen.getByText('Tarefa criada: Ligar')).toBeInTheDocument();
-    // O hero é alimentado pelas estatísticas calculadas das linhas cruas do hook.
-    expect(screen.getByTestId('journey-stats-hero')).toBeInTheDocument();
-    expect(screen.getByTestId('journey-filters')).toBeInTheDocument();
   });
 
-  it('troca de período e de tipo refletem no hook', () => {
-    mockUseJourneyTimeline.mockReturnValue(estado());
+  it('preserva a pílula da tarefa recebida: concluída mostra Concluída e não Pendente', () => {
+    renderTab({ days: DAYS_TAREFAS });
 
-    render(<JourneyTab contactId="contato-1" />);
+    const concluida = screen.getByText('Tarefa concluída: Ligar').closest('[data-testid="timeline-event"]') as HTMLElement;
+    expect(concluida).not.toBeNull();
+    expect(within(concluida).getByText('Concluída')).toBeInTheDocument();
+    expect(within(concluida).queryByText('Pendente')).not.toBeInTheDocument();
+    // o ícone acompanha o tom da pílula: nada de tom de pendência numa tarefa concluída
+    const icone = concluida.querySelector('svg')?.parentElement as HTMLElement;
+    expect(icone.className).toContain('text-success');
+    expect(icone.className).not.toContain('text-warning');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Hoje' }));
-    expect(mockUseJourneyTimeline).toHaveBeenLastCalledWith(
-      'contato-1',
-      expect.objectContaining({ period: expect.objectContaining({ preset: 'today' }) }),
-    );
-
-    fireEvent.pointerDown(screen.getByRole('combobox', { name: 'Tipo de evento' }), {
-      button: 0, ctrlKey: false, pointerType: 'mouse',
-    });
-    fireEvent.click(screen.getByRole('option', { name: /Telefone/ }));
-    expect(mockUseJourneyTimeline).toHaveBeenLastCalledWith(
-      'contato-1',
-      expect.objectContaining({ category: 'call' }),
-    );
+    // tarefa ainda pendente continua com a pílula que o mapper enviou (a tela não normaliza por conta própria)
+    const pendente = screen.getByText('Tarefa criada: Ligar').closest('[data-testid="timeline-event"]') as HTMLElement;
+    expect(within(pendente).getByText('Pendente')).toBeInTheDocument();
+    expect(within(pendente).queryByText('Concluída')).not.toBeInTheDocument();
   });
 
-  it('escolher uma pessoa filtra por ela no hook', () => {
-    mockUseJourneyTimeline.mockReturnValue(estado());
+  it('mostra a nota da transferência: cortada em 120 na linha e completa no detalhe (title)', () => {
+    renderTab({ days: DAYS_NOTA });
 
-    render(<JourneyTab contactId="contato-1" />);
+    const comNota = screen.getByText(`Nota: ${'a'.repeat(120)}…`);
+    expect(comNota).toBeInTheDocument();
+    // o detalhe (hover) guarda a nota inteira, sem o corte da linha
+    expect(comNota).toHaveAttribute('title', 'a'.repeat(200));
 
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Cliente' }));
-    expect(mockUseJourneyTimeline).toHaveBeenLastCalledWith(
-      'contato-1',
-      expect.objectContaining({ users: ['contact'] }),
-    );
+    // evento sem nota continua exatamente como antes: nenhuma linha "Nota:"
+    const semNota = screen.getByText('De: Ana · Para: Carlos').closest('[data-testid="timeline-event"]') as HTMLElement;
+    expect(within(semNota).queryByText(/^Nota:/)).not.toBeInTheDocument();
   });
 
-  it('clicar num episódio de mensagem abre a mensagem na conversa', () => {
-    mockUseJourneyTimeline.mockReturnValue(estado());
-
-    render(<JourneyTab contactId="contato-1" />);
-
-    const evento = screen.getByText('Primeiro contato pelo WhatsApp').closest('[data-testid="journey-event"]') as HTMLElement;
-    fireEvent.click(within(evento).getByTestId('journey-event-card'));
-
-    expect(mockOpenMessage).toHaveBeenCalledWith('msg-1');
-    expect(mockToast.info).not.toHaveBeenCalled();
+  it('mostra os KPIs vindos do hook', () => {
+    renderTab();
+    const strip = screen.getByTestId('kpi-strip');
+    expect(strip).toHaveTextContent('5');
+    expect(strip).toHaveTextContent('1');
   });
 
-  it('episódio sem tela de destino avisa em vez de abrir nada', () => {
-    mockUseJourneyTimeline.mockReturnValue(estado());
-
-    render(<JourneyTab contactId="contato-1" />);
-
-    const evento = screen.getByText('Tarefa criada: Ligar').closest('[data-testid="journey-event"]') as HTMLElement;
-    fireEvent.click(within(evento).getByTestId('journey-event-card'));
-
-    expect(mockOpenMessage).not.toHaveBeenCalled();
-    expect(mockToast.info).toHaveBeenCalled();
+  it('trocar o período chama o hook com o novo valor', () => {
+    renderTab();
+    fireEvent.click(screen.getByText('Últimos 30 dias'));
+    fireEvent.click(screen.getByText('Últimos 7 dias'));
+    expect(mockUseConversationHistoryTimeline).toHaveBeenLastCalledWith('c1', 7, 'all', 200);
   });
 
-  it('erro do carregamento mostra o aviso no lugar da timeline', () => {
-    mockUseJourneyTimeline.mockReturnValue(estado({ isError: true, days: [] }));
-
-    render(<JourneyTab contactId="contato-1" />);
-
-    expect(screen.getByTestId('journey-timeline-error')).toBeInTheDocument();
-    expect(screen.queryByTestId('journey-timeline')).toBeNull();
+  it('sem eventos mostra o empty state honesto', () => {
+    renderTab({ days: [] });
+    expect(screen.getByText('Nenhum evento neste período.')).toBeInTheDocument();
   });
 
-  it('com mais páginas, "Carregar mais" chama o loadMore do hook', () => {
-    const loadMore = vi.fn();
-    mockUseJourneyTimeline.mockReturnValue(estado({ hasMore: true, loadMore }));
-
-    render(<JourneyTab contactId="contato-1" />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Carregar mais' }));
-    expect(loadMore).toHaveBeenCalledTimes(1);
+  it('"Carregar mais" aparece só quando hasMore é verdadeiro', () => {
+    renderTab({ hasMore: true });
+    expect(screen.getByText('Carregar mais')).toBeInTheDocument();
   });
 
-  it('sem mais páginas não oferece "Carregar mais"', () => {
-    mockUseJourneyTimeline.mockReturnValue(estado({ hasMore: false }));
+  it('mostra as estatísticas do contato na faixa do topo (contact-stats-strip)', () => {
+    renderTab();
+    const strip = screen.getByTestId('contact-stats-strip');
+    expect(strip).toHaveTextContent('150');
+    expect(strip).toHaveTextContent('1h30m');
+    expect(strip).toHaveTextContent('12');
+    expect(strip).toHaveTextContent('4.5⭐');
+    expect(strip).toHaveTextContent('Total trocado');
+    expect(strip).toHaveTextContent('Resposta ao cliente');
+    expect(strip).toHaveTextContent('Episódios respondidos');
+    expect(strip).toHaveTextContent('3 avaliações');
+    expect(mockUseContactStats).toHaveBeenCalledWith('c1');
+  });
 
-    render(<JourneyTab contactId="contato-1" />);
+  it('não rotula a faixa de estatísticas como histórico completo (SV-002/S24)', () => {
+    renderTab();
+    expect(screen.queryByText('Desde o início do relacionamento')).not.toBeInTheDocument();
+    expect(screen.getByText('Independe do período abaixo')).toBeInTheDocument();
+  });
 
-    expect(screen.queryByRole('button', { name: 'Carregar mais' })).toBeNull();
+  it('trocar o período não refaz a busca das estatísticas (faixa é do contato inteiro)', () => {
+    renderTab();
+    fireEvent.click(screen.getByText('Últimos 30 dias'));
+    fireEvent.click(screen.getByText('Últimos 7 dias'));
+    for (const call of mockUseContactStats.mock.calls) {
+      expect(call).toEqual(['c1']);
+    }
+    expect(mockUseConversationHistoryTimeline).toHaveBeenLastCalledWith('c1', 7, 'all', 200);
+    expect(screen.getByText('No período selecionado')).toBeInTheDocument();
+  });
+
+  it('estatísticas carregando não bloqueiam a timeline (cargas independentes)', () => {
+    mockUseContactStats.mockReturnValue({ data: undefined, isLoading: true });
+    renderTab();
+    expect(screen.getAllByTestId('timeline-event')).toHaveLength(2);
+    expect(screen.getByTestId('contact-stats-strip')).toBeInTheDocument();
+  });
+
+  // K05: o chip de saúde do relacionamento é o primeiro item do bloco de estatísticas do contato.
+  it('mostra o chip de saúde do relacionamento no topo do bloco de estatísticas', () => {
+    const doisDiasAtras = new Date(Date.now() - 2 * 86_400_000).toISOString();
+    const umDiaAtras = new Date(Date.now() - 1 * 86_400_000).toISOString();
+    const diasRecentes: TimelineDay[] = [
+      {
+        date: new Date(Date.now() - 1 * 86_400_000).toISOString().slice(0, 10),
+        events: [
+          { id: 'msg-r1', at: umDiaAtras, kind: 'message_in', title: 'Mensagem recente' },
+          { id: 'msg-r2', at: doisDiasAtras, kind: 'message_out', title: 'Resposta recente' },
+        ],
+      },
+    ];
+    renderTab({ days: diasRecentes, metrics: { ...METRICS, lastContactAt: doisDiasAtras } });
+
+    const chip = screen.getByTestId('journey-health-chip');
+    expect(chip).toHaveTextContent('Ativo: 2 dias sem contato');
+    // a frequência recente sai da timeline carregada, sem consulta nova
+    expect(chip.getAttribute('title') ?? '').toContain('2 interações nos últimos 30 dias');
+    expect(chip.getAttribute('title') ?? '').toContain('Regra:');
+
+    // dentro do MESMO card das estatísticas do contato (o chip vem antes da faixa dos números)
+    const card = screen.getByTestId('contact-stats-strip').closest('section') as HTMLElement;
+    expect(within(card).getByTestId('journey-health-chip')).toBeInTheDocument();
+  });
+
+  it('sem contato registrado o chip não inventa número', () => {
+    renderTab({ metrics: { ...METRICS, lastContactAt: null }, days: [] });
+    const chip = screen.getByTestId('journey-health-chip');
+    expect(chip).toHaveTextContent('Sem contato registrado');
+    expect(chip).toHaveAttribute('data-level', 'inactive');
   });
 });

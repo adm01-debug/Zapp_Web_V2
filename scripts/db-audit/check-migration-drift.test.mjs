@@ -167,11 +167,6 @@ function runGuard({
   psqlFailMessage = 'connection refused (fake)',
   retryDelaysMs = null,
   symlinks = {},
-  // scriptArgs: argumentos extras passados ao script (ex.: ['--classificar', '--json'])
-  scriptArgs = [],
-  // removerMigrationsDir simula falha de leitura do diretorio de migrations
-  // (permissao/quarentena) para exercitar o exit 3 de infraestrutura.
-  removerMigrationsDir = false,
 } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'migration-drift-test-'));
   const migrationsDir = path.join(tmp, 'migrations');
@@ -209,7 +204,6 @@ function runGuard({
     { mode: 0o700 },
   );
   fs.writeFileSync(evidencePath, JSON.stringify({ schema_version: schemaVersion, exceptions: evidence }));
-  if (removerMigrationsDir) fs.rmSync(migrationsDir, { recursive: true, force: true });
 
   const env = {
     ...process.env,
@@ -228,7 +222,7 @@ function runGuard({
   else delete env.DESTINO_URL;
 
   try {
-    return spawnSync(process.execPath, [SCRIPT, ...scriptArgs], {
+    return spawnSync(process.execPath, [SCRIPT], {
       cwd: ROOT,
       encoding: 'utf8',
       env,
@@ -1188,7 +1182,7 @@ test('queryLedger desiste apos esgotar tentativas de falha transitoria', () => {
     psqlFailMessage: 'timeout expired',
     retryDelaysMs: '10,10',
   });
-  assert.equal(result.status, 3);
+  assert.equal(result.status, 2);
   assert.match(result.stderr, /AVISO: falha transitoria de conexao.*tentativa 1\/3/);
   assert.match(result.stderr, /AVISO: falha transitoria de conexao.*tentativa 2\/3/);
   assert.match(result.stderr, /FALHA: falha ao consultar schema_migrations via psql: timeout expired/);
@@ -1200,7 +1194,7 @@ test('queryLedger nao tenta novamente para erro nao-transitorio', () => {
     psqlFailMessage: 'ERROR:  syntax error at or near "SELEC"',
     retryDelaysMs: '10,10',
   });
-  assert.equal(result.status, 3);
+  assert.equal(result.status, 2);
   assert.doesNotMatch(result.stderr, /AVISO: falha transitoria/);
   assert.match(result.stderr, /FALHA: falha ao consultar schema_migrations via psql: ERROR:  syntax error/);
 });
@@ -1214,105 +1208,9 @@ test('LEDGER_RETRY_DELAYS_MS vazio desliga o retry do ledger', () => {
     psqlFailMessage: 'connection to server ... port 5432 failed: timeout expired',
     retryDelaysMs: '',
   });
-  assert.equal(result.status, 3);
+  assert.equal(result.status, 2);
   assert.doesNotMatch(result.stderr, /AVISO: falha transitoria/);
   assert.match(result.stderr, /FALHA: falha ao consultar schema_migrations via psql: connection to server/);
-});
-
-// W21: --classificar / --json ------------------------------------------------
-
-const VERSION2 = '20260829060000';
-const FILE2 = `${VERSION2}_create_second.sql`;
-const SQL2 = 'CREATE TABLE public.second (id integer);\n';
-
-test('W21 (classificar): arquivo local sem ledger -> apply-pendente, exit 2', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 2, result.stderr);
-  assert.match(result.stdout, /apply-pendente/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): ledger sem arquivo -> ledger-sem-arquivo, exit 1', () => {
-  const result = runGuard({
-    files: { [FILE2]: SQL2 },
-    ledger: [
-      ledgerRecord(),
-      ledgerRecord({ version: VERSION2, name: 'create_second', statements: [SQL2.trim()] }),
-    ],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 1, result.stdout);
-  assert.match(result.stdout, /ledger-sem-arquivo/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): conteudo divergente -> conteudo-divergente, exit 1', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [ledgerRecord({ statements: ['CREATE TABLE public.different_table (id integer)'] })],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 1, result.stdout);
-  assert.match(result.stdout, /conteudo-divergente/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): version duplicada no ledger -> version-duplicada, exit 1', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [ledgerRecord(), ledgerRecord({ name: 'create_demo_dup' })],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 1, result.stdout + result.stderr);
-  assert.match(result.stdout, /version-duplicada/);
-  assert.match(result.stdout, new RegExp(VERSION));
-});
-
-test('W21 (classificar): sem pendencias nem drift -> exit 0, mensagem indicativa', () => {
-  const result = runGuard({ scriptArgs: ['--classificar'] });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /classificar: sem pendencias ou drift/);
-  assert.doesNotMatch(result.stdout, /ledger-sem-arquivo/);
-  assert.doesNotMatch(result.stdout, /conteudo-divergente/);
-  assert.doesNotMatch(result.stdout, /version-duplicada/);
-});
-
-test('W21 (classificar --json): saida e JSON valido com campo classificacoes', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [],
-    scriptArgs: ['--classificar', '--json'],
-  });
-  assert.equal(result.status, 2, result.stderr);
-  let parsed;
-  assert.doesNotThrow(() => { parsed = JSON.parse(result.stdout); }, 'stdout deve ser JSON valido');
-  assert.ok(Array.isArray(parsed.classificacoes), 'classificacoes deve ser array');
-  assert.ok(parsed.totais && typeof parsed.totais['apply-pendente'] === 'number', 'totais deve ter apply-pendente');
-  assert.ok(parsed.classificacoes.some((item) => item.classe === 'apply-pendente'), 'deve ter item apply-pendente');
-});
-
-test('W21 (classificar): tabela tem formato version | disco | ledger | classe por linha', () => {
-  const result = runGuard({
-    files: { [FILE]: SQL },
-    ledger: [],
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 2, result.stderr);
-  const lines = result.stdout.trim().split('\n').filter((line) => line.includes('|'));
-  assert.ok(lines.length >= 1, 'deve ter pelo menos uma linha com |');
-  for (const line of lines) {
-    const parts = line.split('|');
-    assert.equal(parts.length, 4, `linha deve ter 4 campos separados por |: ${line}`);
-    assert.match(parts[0].trim(), /^\d{14}$/, `primeiro campo deve ser version: ${line}`);
-    assert.ok(
-      ['apply-pendente', 'ledger-sem-arquivo', 'conteudo-divergente', 'version-duplicada'].includes(parts[3].trim()),
-      `ultimo campo deve ser classe valida: ${line}`,
-    );
-  }
 });
 
 // Formato unico de divergencia: "versao | disco | ledger | motivo", para o
@@ -1422,120 +1320,3 @@ for (const [reason, name, statements, expectedLedger] of [
     assert.match(result.stderr, divergenceRegex(VERSION, FILE, expectedLedger, reason));
   });
 }
-
-// W21: --classificar nao pode engolir erro de ramo de excecao ----------------
-// Regressao: os cinco ramos de excecao (comment-only, name-and-file-pinned,
-// pinned-sql-marker, registered-tombstone, pinned-replay) dao `continue` antes
-// da classificacao, e o exit code de --classificar olha so a tabela. Sem
-// classifyIfDiverged() antes de cada continue, drift real nesses ramos (e em
-// "name malformado") sai com exit 0.
-const COMMENT_ONLY_FILE = '-- registro historico sem statements recuperados\n';
-const TOMBSTONE_FILE = '-- tombstone aplicado; SQL preservado no archive\n';
-const MARKER_STATEMENTS = [`-- sql-sha256: ${fixtureSqlHash('legacy_demo')}`];
-const PINNED_STATEMENTS = [OTHER_SQL.trim()];
-for (const [label, scenario, expectedError] of [
-  ['comment-only com ledger_name divergente', {
-    files: { [FILE]: COMMENT_ONLY_FILE },
-    ledger: [ledgerRecord({ name: 'outro_nome', statements: null })],
-    evidence: [commentOnlyEvidence(COMMENT_ONLY_FILE)],
-  }, /ledger_name divergente do manifesto/],
-  ['name-and-file-pinned com SQL recuperado no ledger', {
-    ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-    evidence: [nameOnlyEvidence()],
-  }, /exige ledger sem SQL\/hash historico/],
-  ['pinned-sql-marker com statements adulterados', {
-    ledger: [ledgerRecord({ statements: ['metadado alterado'] })],
-    evidence: [pinnedMarkerEvidence(SQL, MARKER_STATEMENTS)],
-  }, /ledger_statements_sha256 divergente/],
-  ['registered-tombstone com ledger_name divergente', {
-    files: { [FILE]: TOMBSTONE_FILE, [`_superseded/${FILE}`]: SQL },
-    ledger: [ledgerRecord({ name: 'outro_nome', statements: [SQL.trim()] })],
-    evidence: [registeredTombstoneEvidence(TOMBSTONE_FILE, SQL)],
-  }, /ledger_name divergente do manifesto/],
-  ['pinned-replay com statements adulterados', {
-    ledger: [ledgerRecord({ statements: [...PINNED_STATEMENTS, '-- comentario novo'] })],
-    evidence: [pinnedEvidence({ statements: PINNED_STATEMENTS })],
-  }, /ledger_statements_sha256 divergente/],
-  ['pinned-replay com ledger_name com whitespace (name malformado)', {
-    ledger: [ledgerRecord({ name: ' create_demo ', statements: PINNED_STATEMENTS })],
-    evidence: [pinnedEvidence({ statements: PINNED_STATEMENTS })],
-  }, /name malformado no ledger/],
-]) {
-  test(`W21 (classificar): ${label} -> conteudo-divergente, exit 1`, () => {
-    const plain = runGuard(scenario);
-    assert.equal(plain.status, 1, 'sem --classificar o cenario ja e drift');
-
-    const result = runGuard({ ...scenario, scriptArgs: ['--classificar'] });
-    assert.equal(result.status, 1, result.stdout + result.stderr);
-    assert.match(result.stdout, new RegExp(`^${VERSION} \\| ${FILE} \\| .+ \\| conteudo-divergente$`, 'm'));
-    assert.match(result.stderr, expectedError);
-
-    const json = runGuard({ ...scenario, scriptArgs: ['--classificar', '--json'] });
-    assert.equal(json.status, 1, json.stderr);
-    const parsed = JSON.parse(json.stdout);
-    assert.ok(parsed.totais['conteudo-divergente'] >= 1, json.stdout);
-    assert.ok(parsed.erros.some((error) => expectedError.test(error)), json.stdout);
-  });
-}
-
-test('W21 (classificar): excecoes validas continuam exit 0 (sem falso positivo)', () => {
-  for (const scenario of [
-    {
-      files: { [FILE]: COMMENT_ONLY_FILE },
-      ledger: [ledgerRecord({ statements: null })],
-      evidence: [commentOnlyEvidence(COMMENT_ONLY_FILE)],
-    },
-    { ledger: [ledgerRecord({ statements: null })], evidence: [nameOnlyEvidence()] },
-    {
-      ledger: [ledgerRecord({ statements: MARKER_STATEMENTS })],
-      evidence: [pinnedMarkerEvidence(SQL, MARKER_STATEMENTS)],
-    },
-    {
-      files: { [FILE]: TOMBSTONE_FILE, [`_superseded/${FILE}`]: SQL },
-      ledger: [ledgerRecord({ statements: [SQL.trim()] })],
-      evidence: [registeredTombstoneEvidence(TOMBSTONE_FILE, SQL)],
-    },
-    {
-      ledger: [ledgerRecord({ statements: PINNED_STATEMENTS })],
-      evidence: [pinnedEvidence({ statements: PINNED_STATEMENTS })],
-    },
-  ]) {
-    const result = runGuard({ ...scenario, scriptArgs: ['--classificar'] });
-    assert.equal(result.status, 0, result.stdout + result.stderr);
-    assert.doesNotMatch(result.stdout, /conteudo-divergente/);
-  }
-});
-
-test('W21 (classificar): apply-pendente sozinho -> exit 2 (neutro, sem drift)', () => {
-  const result = runGuard({ files: { [FILE]: SQL, [FILE2]: SQL2 }, scriptArgs: ['--classificar', '--json'] });
-  assert.equal(result.status, 2, result.stderr);
-  const parsed = JSON.parse(result.stdout);
-  assert.equal(parsed.totais['apply-pendente'], 1);
-  assert.deepEqual(parsed.erros, []);
-});
-
-// Exit 3 e reservado para falha de infraestrutura: 2 significa "apply aguardado",
-// que db-live-guard trata como neutro em push e types-sync usa para pular gates.
-// Se falha de leitura/consulta tambem saisse 2, banco inacessivel passaria como
-// estado esperado e o CI ficaria verde sem verificar nada.
-test('W21 (classificar): migrations ilegiveis -> exit 3 (infra), nunca 2', () => {
-  const result = runGuard({ removerMigrationsDir: true, scriptArgs: ['--classificar'] });
-  assert.equal(result.status, 3, `esperado 3 (infra); stderr=${result.stderr}`);
-  assert.match(result.stderr, /FALHA: nao foi possivel ler migrations\/evidencias/);
-  assert.doesNotMatch(result.stdout, /apply-pendente/);
-});
-
-test('W21 (classificar): ledger inacessivel apos retry -> exit 3 (infra), nunca 2', () => {
-  const result = runGuard({
-    psqlFailCount: 99,
-    retryDelaysMs: '',
-    scriptArgs: ['--classificar'],
-  });
-  assert.equal(result.status, 3, `esperado 3 (infra); stderr=${result.stderr}`);
-  assert.match(result.stderr, /FALHA:/);
-});
-
-test('W21 (sem classificar): ledger inacessivel tambem sai 3, nao 2', () => {
-  const result = runGuard({ psqlFailCount: 99, retryDelaysMs: '' });
-  assert.equal(result.status, 3, `esperado 3 (infra); stderr=${result.stderr}`);
-});

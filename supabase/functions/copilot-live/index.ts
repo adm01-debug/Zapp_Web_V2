@@ -9,8 +9,6 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.87.1';
 import { allowedOriginFor } from '../_shared/cors-origins.ts';
 import { generateWithRouting } from '../_shared/ai-generate.ts';
-import { enforceAiGuards } from '../_shared/ai-guards.ts';
-import { playbookFor, playbookPromptBlock } from '../_shared/assistant-playbook.ts';
 
 function cors(req: Request) {
   return {
@@ -62,12 +60,6 @@ serve(async (req) => {
     // auth.users(id) — usar user.id para todas as escritas/filtros nessas tabelas.
     const userId = user.id;
 
-    // CV-141: mesma guarda de IA (kill switch de capacidade, rate limit por
-    // usuário e cota diária via ai_usage_logs) que as demais funções de IA do
-    // repo aplicam antes de chamar generateWithRouting (ex.: ai-enhance-message).
-    const guardResponse = await enforceAiGuards({ functionName: 'copilot-live', userId, req });
-    if (guardResponse) return guardResponse;
-
     // contacts.assigned_to armazena profiles.id (não auth.users.id).
     // Resolver o profiles.id do chamador apenas para comparar com assigned_to.
     const { data: profileRow } = await supabase
@@ -84,14 +76,6 @@ serve(async (req) => {
     // profileId é usado SOMENTE para comparar com contacts.assigned_to.
     const profileId = profileRow.id as string;
 
-    // Fase 1 do assistente: identidade. Leitura opcional — se não houver
-    // perfil, o motor usa os defaults.
-    const { data: assistantProfile } = await supabase
-      .from('assistant_profiles')
-      .select('atividade, foco, ajuda, tom')
-      .eq('user_id', userId)
-      .maybeSingle();
-
     const payload: TickPayload = await req.json();
 
     if (!payload.conversation_id) {
@@ -100,22 +84,6 @@ serve(async (req) => {
         headers: { ...cors(req), 'Content-Type': 'application/json' },
       });
     }
-
-    // Fase 2 do assistente pessoal — MEMÓRIA/AGENDA: lemos os compromissos
-    // futuros deste contato para o motor mencionar o que já está marcado
-    // ("você já tem um compromisso com ele amanhã"). Falha de leitura não
-    // derruba a sugestão: sem agenda o prompt apenas não traz esse bloco.
-    const { data: agendaRows } = await supabase
-      .from('conversation_tasks')
-      .select('title, remind_at')
-      .eq('contact_id', payload.contact_id ?? '')
-      .not('remind_at', 'is', null)
-      .gte('remind_at', new Date().toISOString())
-      .not('status', 'in', '(done,cancelled)')
-      .order('remind_at', { ascending: true })
-      .limit(5);
-
-    const agenda = (agendaRows ?? []) as Array<{ title: string; remind_at: string | null }>;
 
     // contact_id vem do payload (o front já conhece); fallback para userId
     // apenas como última instância — garante NOT NULL sem depender de tabela
@@ -231,8 +199,6 @@ serve(async (req) => {
       draftText: payload.draft_text,
       saleStage: payload.sale_stage,
       userId,
-      profile: assistantProfile,
-      agenda,
     });
 
     if (session?.id) {
@@ -274,36 +240,12 @@ async function generateLiveSuggestion(opts: {
   draftText?: string;
   saleStage?: string;
   userId: string;
-  profile?: { atividade?: string; foco?: string; ajuda?: string; tom?: string } | null;
-  agenda?: Array<{ title: string; remind_at: string | null }>;
 }): Promise<{ content: string; modelVersion: string }> {
   const stageLabel = opts.saleStage ? (STAGE_LABELS[opts.saleStage] ?? opts.saleStage) : 'indefinido';
 
-  // Fase 1: instruções da identidade, sempre com fallback aos defaults.
-  const atuacao = opts.profile?.atividade ?? 'atendimento';
-  const foco = opts.profile?.foco?.trim() || 'avançar a conversa em direção ao pedido';
-  const tom = opts.profile?.tom ?? 'consultivo';
-
-  // Fase 2: compromisso JÁ marcado com este contato entra no prompt para o
-  // motor mencioná-lo em vez de sugerir marcar de novo.
-  const agendaBlock = (opts.agenda ?? []).length > 0
-    ? `Já existe(m) ${opts.agenda!.length} compromisso(s) marcado(s) com este contato: ${opts.agenda!
-        .map((a) => `${a.title}${a.remind_at ? ` (${new Date(a.remind_at).toLocaleString('pt-BR')})` : ''}`)
-        .join('; ')}. Mencione o compromisso existente quando for relevante, em vez de sugerir marcar outro.`
-    : '';
-
-  // Fase 4: o treino da atuação (instruções e objeções do perfil) entra no
-  // prompt do mesmo jeito que entra na porta única — uma fonte só.
-  const treino = playbookPromptBlock(playbookFor(atuacao));
-
   const system = `Você é o Copiloto RADAR, assistente de vendas de brindes corporativos B2B.
-Atuação do vendedor que você assiste: ${atuacao}.
-Foco principal dele: ${foco}.
-Tom preferido de comunicação: ${tom}.
-${treino}
 Analise o contexto da conversa e dê UMA sugestão objetiva para o vendedor avançar no estágio de ${stageLabel}.
-A sugestão deve ser direta (máx. 120 caracteres), acionável, específica para o momento da conversa e ajustada ao foco e ao tom declarados.
-${agendaBlock}
+A sugestão deve ser direta (máx. 120 caracteres), acionável e específica para o momento da conversa.
 Responda APENAS com o texto da sugestão, sem prefixos, aspas ou explicação.`;
 
   const userContent = [

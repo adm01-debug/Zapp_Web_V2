@@ -27,7 +27,6 @@ import { TalkXMessageEditor, type TalkXMessageEditorHandle } from './TalkXMessag
 import { TalkXLinksManager } from './links/TalkXLinksManager';
 import { buildTalkxLinkPlaceholder, useTalkXLinks } from '@/hooks/integrations/useTalkXLinks';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
-import { useTalkxAi } from '@/hooks/talkx/useTalkxAi';
 import { IconTile, ModuleBreadcrumb, WhatsAppBubble, OBJECTIVES, VARIABLE_KEYS, fmtInt, fmtPct, fmtAgo, personalizePreview, RailCard, MetaRow, fmtDateTime, TalkXWhatsAppDisconnectedState } from './talkxShared';
 import { InitialsAvatar } from '@/components/dashboard/overview/DashboardCard';
 import { useContactCustomFields } from '@/hooks/crm/useContactCustomFields';
@@ -316,7 +315,7 @@ function SectionCard({ icon, title, subtitle, right, children }: { icon: React.E
 function SourceCard({ icon, title, desc, active, onClick, disabled, badge }: { icon: React.ElementType; title: string; desc: string; active: boolean; onClick: () => void; disabled?: boolean; badge?: string }) {
   const Icon = icon;
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-pressed={active} className={cn('relative text-left rounded-xl border p-3.5 transition-all flex items-start gap-3', active ? 'border-primary bg-primary/10 shadow-[0_0_0_1px_hsl(var(--primary)/.5)]' : 'border-border/70 bg-input/30 hover:border-primary/40', disabled && 'opacity-50 cursor-not-allowed')}>
+    <button type="button" onClick={onClick} disabled={disabled} className={cn('relative text-left rounded-xl border p-3.5 transition-all flex items-start gap-3', active ? 'border-primary bg-primary/10 shadow-[0_0_0_1px_hsl(var(--primary)/.5)]' : 'border-border/70 bg-input/30 hover:border-primary/40', disabled && 'opacity-50 cursor-not-allowed')}>
       <IconTile icon={Icon as never} size={40} color="blue" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-foreground">{title}</p>
@@ -350,8 +349,8 @@ function StepAudience({ ed }: { ed: WizardState }) {
       <SectionCard icon={FileText} title="Informações da campanha">
         <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-3">
           <div>
-            <Label htmlFor="talkx-campaign-name" className="text-xs text-foreground-secondary">Nome da campanha</Label>
-            <Input id="talkx-campaign-name" value={ed.name} onChange={(e) => ed.setName(e.target.value)} placeholder="Ex: Lançamento Linha Office" aria-invalid={nameTooShort || nameTooLong} className="mt-1.5 h-10 bg-input/40 border-border/70" />
+            <Label className="text-xs text-foreground-secondary">Nome da campanha</Label>
+            <Input value={ed.name} onChange={(e) => ed.setName(e.target.value)} placeholder="Ex: Lançamento Linha Office" aria-invalid={nameTooShort || nameTooLong} className="mt-1.5 h-10 bg-input/40 border-border/70" />
             {nameTooShort && (
               <p role="alert" className="mt-1.5 text-2xs text-dash-red">O nome precisa de pelo menos {CAMPAIGN_NAME_MIN_LENGTH} caracteres</p>
             )}
@@ -397,19 +396,10 @@ function StepAudience({ ed }: { ed: WizardState }) {
                 {(ed.connections ?? []).map((c) => <SelectItem key={c.id} value={c.id}>{c.name} ({c.phone_number || 'sem número'})</SelectItem>)}
               </SelectContent>
             </Select>
-            {ed.connectionQueryError && (
-              <div className="mt-1.5 flex items-center gap-2">
-                <p role="alert" className="text-2xs text-dash-red">Não foi possível validar as conexões ativas: {ed.connectionQueryError.message}</p>
-                <button type="button" className="shrink-0 text-2xs underline" onClick={() => void ed.refetchConnections()}>Tentar novamente</button>
-              </div>
-            )}
-            {!ed.connectionQueryError && ed.connectionQueryLoading && (
-              <p role="status" className="mt-1.5 text-2xs text-muted-foreground">Validando conexões ativas…</p>
-            )}
           </div>
         </div>
         <div className="mt-3 grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-3">
-          <div><Label htmlFor="talkx-campaign-description" className="text-xs text-foreground-secondary">Descrição (opcional)</Label><Input id="talkx-campaign-description" value={ed.description} onChange={(e) => ed.setDescription(e.target.value)} placeholder="Produtos em destaque para escritórios" className="mt-1.5 h-10 bg-input/40 border-border/70" /></div>
+          <div><Label className="text-xs text-foreground-secondary">Descrição (opcional)</Label><Input value={ed.description} onChange={(e) => ed.setDescription(e.target.value)} placeholder="Produtos em destaque para escritórios" className="mt-1.5 h-10 bg-input/40 border-border/70" /></div>
           <div>
             <Label className="text-xs text-foreground-secondary">Responsável</Label>
             <Select value={ed.owner ?? ''} onValueChange={ed.setOwner}>
@@ -429,7 +419,7 @@ function StepAudience({ ed }: { ed: WizardState }) {
             </Select>
           </div>
         </div>
-        {(ed.connections ?? []).length === 0 && !ed.connectionQueryLoading && !ed.connectionQueryError && (
+        {(ed.connections ?? []).length === 0 && (
           <div className="mt-3">
             <TalkXWhatsAppDisconnectedState onConnect={() => navigateToView('connections')} />
           </div>
@@ -437,15 +427,6 @@ function StepAudience({ ed }: { ed: WizardState }) {
       </SectionCard>
 
       <SectionCard icon={Users} title="Origem do público" subtitle="Escolha de onde virão os contatos para esta campanha.">
-        {ed.audienceQueryError && (
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <p role="alert" className="text-xs text-dash-red">Não foi possível validar a audiência: {ed.audienceQueryError.message}</p>
-            <button type="button" className="text-xs underline" onClick={() => void ed.refetchAudience()}>Tentar novamente</button>
-          </div>
-        )}
-        {!ed.audienceQueryError && ed.audienceQueryLoading && (
-          <p role="status" className="mb-3 text-xs text-muted-foreground">Validando filtros e tamanho do público…</p>
-        )}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <SourceCard icon={Users} title="Contatos ZAPP" desc="Use seus contatos da plataforma com filtros avançados." active={ed.audienceSource === 'contacts'} onClick={() => ed.setAudienceSource('contacts')} />
           <SourceCard icon={Bookmark} title="Segmento salvo" desc="Utilize um segmento de audiência já salvo." active={ed.audienceSource === 'segment'} onClick={() => ed.setAudienceSource('segment')} disabled={activeSegments.length === 0} badge={activeSegments.length === 0 ? 'Nenhum segmento salvo' : `${activeSegments.length} segmentos`} />
@@ -470,11 +451,8 @@ function StepAudience({ ed }: { ed: WizardState }) {
                 );
               })}
             </div>
-            {filteredSegments.length === 0 && !ed.audienceQueryLoading && !ed.audienceQueryError && (
+            {filteredSegments.length === 0 && (
               <p className="mt-3 text-xs text-muted-foreground">Nenhum segmento encontrado.</p>
-            )}
-            {filteredSegments.length === 0 && !ed.audienceQueryError && ed.audienceQueryLoading && (
-              <p role="status" className="mt-3 text-xs text-muted-foreground">Carregando segmentos e estimativa…</p>
             )}
             {ed.selectedSegments.length > 0 && (
               <div className="mt-3">
@@ -498,7 +476,7 @@ function StepAudience({ ed }: { ed: WizardState }) {
 
       {ed.audienceSource === 'contacts' && (
         <SectionCard icon={Filter} title="Filtros de audiência" subtitle="Refine seu público com regras (mesmas dos segmentos) e selecione os contatos."
-          right={<span className="text-3xs text-muted-foreground">{ed.audienceQueryError ? 'Contagem indisponível' : typeof ed.audienceCount === 'number' ? `${fmtInt(ed.audienceCount)} contatos atendem aos filtros` : 'Contando público…'}</span>}>
+          right={<span className="text-3xs text-muted-foreground">{typeof ed.audienceCount === 'number' ? `${fmtInt(ed.audienceCount)} contatos atendem aos filtros` : 'Contando público…'}</span>}>
           <TalkXAudienceFilters
             rules={ed.audienceRules}
             onChange={ed.setAudienceRules}
@@ -521,8 +499,6 @@ function StepAudience({ ed }: { ed: WizardState }) {
             toggleContact={ed.toggleContact}
             selectAll={ed.selectAll}
             clearFilters={ed.clearFilters}
-            isLoading={ed.audienceQueryLoading}
-            hasError={Boolean(ed.audienceQueryError)}
           />
           </div>
         </SectionCard>
@@ -552,49 +528,6 @@ function StepMessage({ ed }: { ed: WizardState }) {
     () => [...VARIABLE_KEYS, ...links.map((link) => buildTalkxLinkPlaceholder(link.label))],
     [links],
   );
-  // X076/IA-161 — variação por IA: reescreve a mensagem preservando as variáveis.
-  // A edge `talkx-ai` recusa ANTES da chamada paga quando a IA está desligada ou o
-  // teto estourou; a recusa vira aviso na tela, nunca uma mensagem vazia.
-  const iaVariacao = useTalkxAi();
-  const [avisoIa, setAvisoIa] = React.useState<string | null>(null);
-  const gerarVariacao = () => {
-    setAvisoIa(null);
-    const texto = ed.messageTemplate.trim();
-    if (texto === '') {
-      setAvisoIa('Escreva a mensagem antes de pedir uma variação para a IA.');
-      return;
-    }
-    const variaveisNaMensagem = texto.match(/\{\{[^{}]+\}\}/g) ?? [];
-    iaVariacao.mutate(
-      {
-        kind: 'message_variation',
-        input: { texto },
-        entity_type: 'talkx_campaign',
-        ...(ed.draftCampaignId ? { entity_id: ed.draftCampaignId } : {}),
-      },
-      {
-        onSuccess: (resposta) => {
-          const saida = resposta.output;
-          if (typeof saida !== 'string') {
-            setAvisoIa('A IA devolveu uma resposta inesperada. A mensagem não foi alterada.');
-            return;
-          }
-          const faltando = variaveisNaMensagem.filter((v) => !saida.includes(v));
-          if (faltando.length > 0) {
-            setAvisoIa(`A IA removeu ${faltando.join(', ')}. A mensagem não foi alterada.`);
-            return;
-          }
-          ed.setMessageTemplate(saida);
-          toast.success(resposta.cached ? 'Variação reaproveitada do cache de 24 h.' : 'Variação gerada pela IA.');
-        },
-        onError: (erro: unknown) => {
-          const mensagem = erro instanceof Error ? erro.message : 'A IA recusou o pedido.';
-          setAvisoIa(mensagem);
-          toast.error(mensagem);
-        },
-      },
-    );
-  };
   return (
     <>
       <SectionCard icon={MessageSquare} title="Mensagem" subtitle="Escreva sua mensagem e personalize com variáveis."
@@ -638,20 +571,8 @@ function StepMessage({ ed }: { ed: WizardState }) {
             limit={MESSAGE_LIMIT}
             knownVariables={knownVariables}
             footer={(
-              <div className="flex items-center justify-between gap-2 px-3 py-2 border-t border-border/50 text-2xs text-muted-foreground">
+              <div className="flex items-center px-3 py-2 border-t border-border/50 text-2xs text-muted-foreground">
                 <span className="flex items-center gap-2"><Wand2 className="w-3.5 h-3.5" /> Variáveis são substituídas por contato no envio</span>
-                {canEditLinks && (
-                  <button
-                    type="button"
-                    onClick={gerarVariacao}
-                    disabled={iaVariacao.isPending || ed.messageTemplate.trim() === ''}
-                    title="Reescreve a mensagem preservando as variáveis"
-                    className="h-7 px-2.5 rounded-md text-2xs font-medium border border-primary/30 bg-primary/10 text-[hsl(var(--primary-text))] hover:bg-primary/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 shrink-0"
-                  >
-                    {iaVariacao.isPending ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                    {iaVariacao.isPending ? 'Gerando…' : 'Variação por IA'}
-                  </button>
-                )}
               </div>
             )}
           />
@@ -698,14 +619,6 @@ function StepMessage({ ed }: { ed: WizardState }) {
           </div>
         )}
       </SectionCard>
-
-      {avisoIa && (
-        <div role="status" className="rounded-xl border border-dash-amber/30 bg-dash-amber/10 px-3 py-2 flex items-start gap-2">
-          <Sparkles className="w-4 h-4 text-dash-amber shrink-0 mt-0.5" />
-          <p className="text-xs text-foreground-secondary flex-1">{avisoIa}</p>
-          <button type="button" onClick={() => setAvisoIa(null)} aria-label="Fechar aviso da IA" className="text-muted-foreground hover:text-foreground"><X className="w-3.5 h-3.5" /></button>
-        </div>
-      )}
 
       {/* X118 — links rastreáveis: cria o link medido e insere {{link:rotulo}} no cursor */}
       <TalkXLinksManager

@@ -186,9 +186,7 @@ export function evaluateOpenConnectionHealth(input: {
   if (lastActivityAt) {
     const idleMs = now.getTime() - lastActivityAt.getTime();
     if (idleMs >= STALE_SESSION_MS) {
-      // Socket aberto e logado: falta de mensagem RECEBIDA não prova queda (linha que
-      // voltou de uma queda longa, noite, fim de semana). Avisa, mas não bloqueia envio.
-      return { healthStatus: 'degraded', dbStatus: 'connected', reason: 'stale_session' };
+      return { healthStatus: 'disconnected', dbStatus: 'disconnected', reason: 'stale_session' };
     }
     if (idleMs >= WEBHOOK_SILENT_MS) {
       return { healthStatus: 'degraded', dbStatus: 'connected', reason: 'webhook_silent' };
@@ -680,7 +678,7 @@ export async function handleConnectionHealthCheck(
 
     let connQuery = supabase
       .from('whatsapp_connections').select('id, instance_id, status, phone_number, retry_count, auto_reconnect_enabled, reconnect_max_attempts, reconnect_interval_seconds, health_reason')
-      .neq('instance_id', 'E2E_FIXTURE'); // Fixture E2E nao e sondada (nao existe no provedor; alertaria admin a toa). Ela fica 'disconnected' em producao e NENHUM caminho de envio a escolhe (resolve_outbound_whatsapp_connection, 20261113130000).
+      .neq('instance_id', 'E2E_FIXTURE'); // Pular fixture E2E — status seeded nao deve ser sobrescrito pelo health check
     if (requested) connQuery = connQuery.eq('instance_id', requested);
 
     const { data: connections, error: connError } = await connQuery;
@@ -1008,13 +1006,13 @@ export async function handleConnectionHealthCheck(
               // Degradação pelo socket (webhook parado): entra no funil de alerta
               // com o próprio tipo — o warroom registra 'warning' e o push/e-mail
               // respeitam o opt-in de 'degraded'.
-              if (healthStatus === 'degraded' && (openReason === 'webhook_silent' || openReason === 'stale_session')) {
+              if (healthStatus === 'degraded' && openReason === 'webhook_silent') {
                 alertsToCreate.push({ connection_id: conn.id, instance_id: conn.instance_id, phone: conn.phone_number, kind: 'degraded', reason: openReason });
               }
             }
             // Escalada: avaliada em TODA sonda enquanto a conexão segue caída ou
             // degradada (o nível depende do tempo do episódio, não da transição).
-            if (healthStatus === 'disconnected' || (healthStatus === 'degraded' && (openReason === 'webhook_silent' || openReason === 'stale_session'))) {
+            if (healthStatus === 'disconnected' || (healthStatus === 'degraded' && openReason === 'webhook_silent')) {
               escalations.push({
                 alert: { connection_id: conn.id, instance_id: conn.instance_id, phone: conn.phone_number, kind: healthStatus === 'disconnected' ? 'disconnected' : 'degraded', reason: openReason },
                 exhausted: reconnectExhausted,

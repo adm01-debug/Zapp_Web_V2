@@ -15,11 +15,6 @@ import { createContext, useContext } from 'react';
  */
 export interface ChatMessageNavigation {
   registerScrollToMessage: (handler: ((messageId: string) => void) | null) => void;
-  /**
-   * Abre uma mensagem na conversa (troca para a aba Chat e rola até ela). Vale para as abas
-   * que também listam mensagens — a aba Journey abre por aqui o episódio clicado.
-   */
-  openMessage?: (messageId: string) => void;
 }
 
 export const ChatMessageNavigationContext = createContext<ChatMessageNavigation | null>(null);

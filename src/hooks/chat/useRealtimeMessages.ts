@@ -6,7 +6,6 @@ import { MessageRow } from '@/types/chat';
 import { ContactRow } from '@/types/contact';
 import { RealtimeService } from '@/services/realtime.service';
 import { useSupabaseRealtime } from '../realtime/useSupabaseRealtime';
-import { GLOBAL_CONTACTS_CHANNEL, GLOBAL_MESSAGES_CHANNEL } from '../realtime/globalChannels';
 import { sendMessageToContact } from '../realtime/messageSender';
 import {
   normalizeMessage, buildConversation,
@@ -213,7 +212,7 @@ export function useRealtimeMessages() {
   // depois. Os dois canais compartilham o callback: o limite por identidade em
   // useSupabaseRealtime colapsa os dois gatilhos em uma unica busca.
   useSupabaseRealtime<RealtimeMessage>({
-    channelName: GLOBAL_MESSAGES_CHANNEL,
+    channelName: 'global-messages-realtime',
     table: 'messages',
     onInsert: handleNewMessage,
     onUpdate: handleMessageUpdate,
@@ -222,7 +221,7 @@ export function useRealtimeMessages() {
   });
 
   useSupabaseRealtime<ConversationContact>({
-    channelName: GLOBAL_CONTACTS_CHANNEL,
+    channelName: 'global-contacts-realtime',
     table: 'contacts',
     onUpdate: handleContactUpdate,
     enabled: true,

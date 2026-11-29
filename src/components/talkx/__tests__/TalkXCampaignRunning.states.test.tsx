@@ -66,33 +66,9 @@ const { state, refetchCampaigns, mockCampaign } = vi.hoisted(() => {
       campaignsIsError: false,
       // Resposta por `limit(n)`: 200 = destinatários, 100 = mensagens, 50 = logs, 2000 = histórico.
       rows: {} as Record<number, { data: unknown; error: { message: string } | null }>,
-      // X144: o histórico vem do painel do servidor; o teste liga/desliga a falha daqui.
-      panelError: null as { message: string } | null,
     },
   };
 });
-
-// X144 - o historico da Visao Geral sai do painel (series), nao de 2.000 linhas somadas no navegador.
-vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
-  useTalkXMonitorPanel: () => ({
-    panel: state.panelError
-      ? undefined
-      : {
-          kpis: { sent: 0, delivered: 0, replied: 0, failed: 0, optouts: 0, to_confirm: 0, skipped: 0, remaining: 0, total: 0, delivery_rate_pct: null, optout_rate_pct: null },
-          vs_yesterday: null,
-          forecast: null,
-          spark: null,
-          series: state.panelError ? [] : [{ t: new Date().toISOString(), sent: 1, delivered: 0, replied: 0, failed: 0 }],
-          reply_peak: { last_10_min: 0, previous_10_min: 0 },
-          health: { worker_state: 'running', pause_reason: null, last_activity_at: null, rate_per_minute: null, recommendation_code: 'ok' },
-        },
-    isLoading: false,
-    isFetching: false,
-    isError: state.panelError !== null,
-    error: state.panelError,
-    refetch: vi.fn(),
-  }),
-}));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
   useTalkX: () => ({
@@ -220,7 +196,6 @@ const LOG_ROW = {
 
 describe('matriz de estados — TalkXCampaignRunning / Em andamento (X047)', () => {
   beforeEach(() => {
-    state.panelError = null;
     state.campaignList = [mockCampaign];
     state.campaignsLoading = false;
     state.campaignsIsError = false;
@@ -307,14 +282,14 @@ describe('matriz de estados — TalkXCampaignRunning / Em andamento (X047)', () 
   });
 
   it('erro no histórico: retry recupera a Visão Geral sem perder campanha e aba', async () => {
-    state.panelError = { message: 'falha X047 — histórico' };
+    state.rows[2000] = { data: null, error: { message: 'falha X047 — histórico' } };
 
     renderView();
 
     expect(await screen.findByText(/Não foi possível carregar as estatísticas de envio/)).toBeTruthy();
     expect(screen.queryByText('Nenhum envio registrado nesta campanha ainda.')).toBeNull();
 
-    state.panelError = null;
+    state.rows[2000] = { data: [HISTORY_ROW], error: null };
     fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
 
     expect(await screen.findByText('Ritmo de Envio')).toBeTruthy();

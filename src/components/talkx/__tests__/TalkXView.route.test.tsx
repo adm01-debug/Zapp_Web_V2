@@ -5,7 +5,6 @@ const f = vi.hoisted(() => ({
   campaigns: [] as Array<Record<string, unknown>>,
   isLoading: false,
   isError: false,
-  wizardMounts: 0,
 }));
 
 vi.mock('@/hooks/integrations/useTalkX', () => ({
@@ -29,34 +28,13 @@ vi.mock('@/hooks/crm/useContactCustomFields', () => ({ useContactCustomFields: (
 vi.mock('@/hooks/integrations/useTalkXInsights', () => ({
   useTalkXInsights: () => ({ data: undefined, isLoading: false, isError: false, error: null }),
 }));
-
-// X120: a revisao consulta as checagens do servidor; aqui nao ha rascunho gravado.
-vi.mock('@/hooks/integrations/useTalkXLaunchChecks', () => ({
-  useTalkXLaunchChecks: () => ({ checks: null, blockers: [], isLoading: false }),
+vi.mock('@/components/talkx/TalkXCampaignWizard', () => ({
+  TalkXCampaignWizard: ({ campaign, initial, onClose }: { campaign: { id?: string } | null; initial?: { step?: number }; onClose: () => void }) => (
+    <section data-testid="wizard" data-campaign-id={campaign?.id ?? 'new'} data-step={initial?.step}>
+      <button type="button" onClick={onClose}>Fechar wizard</button>
+    </section>
+  ),
 }));
-vi.mock('@/components/talkx/TalkXCampaignWizard', async () => {
-  const { useEffect, useRef } = await import('react');
-  return {
-    TalkXCampaignWizard: ({ campaign, initial, onClose, onDraftIdentity, onLaunched }: {
-      campaign: { id?: string } | null; initial?: { step?: number }; onClose: () => void;
-      onDraftIdentity?: (id: string) => void;
-      onLaunched?: (id: string, status: string) => void;
-    }) => {
-      // Id que o wizard lançaria: o da campanha aberta ou o do rascunho criado pelo autosave.
-      const savedId = useRef<string | null>(campaign?.id ?? null);
-      useEffect(() => { f.wizardMounts += 1; }, []);
-      // Como o wizard real (useCampaignEditor): no mount, informa o id da campanha aberta.
-      useEffect(() => { if (campaign?.id) onDraftIdentity?.(campaign.id); }, [campaign?.id, onDraftIdentity]);
-      return (
-        <section data-testid="wizard" data-campaign-id={campaign?.id ?? 'new'} data-step={initial?.step}>
-          <button type="button" onClick={onClose}>Fechar wizard</button>
-          <button type="button" onClick={() => { savedId.current = 'draft_auto'; onDraftIdentity?.('draft_auto'); }}>Autosave cria rascunho</button>
-          <button type="button" onClick={() => onLaunched?.(savedId.current ?? 'new', 'sending')}>Lançar campanha</button>
-        </section>
-      );
-    },
-  };
-});
 vi.mock('@/components/talkx/TalkXOverview', () => ({
   TalkXOverview: ({ campaigns, onNew, onView }: {
     campaigns: Array<{ id: string }>; onNew: () => void; onView: (c: { id: string }) => void;
@@ -85,11 +63,9 @@ vi.mock('@/components/talkx/report/TalkXCampaignReport', () => ({
   ),
 }));
 
-import { toast } from 'sonner';
 import TalkXView from '@/components/talkx/TalkXView';
 import { TalkXWizardReview } from '@/components/talkx/TalkXWizardDelivery';
 import { replaceTalkXWizardRoute } from '@/components/talkx/talkxWizardRoute';
-import { parseTalkXRoute } from '@/components/talkx/talkxRoute';
 import type { WizardState } from '@/components/talkx/TalkXCampaignWizard';
 
 const draft = {
@@ -111,145 +87,6 @@ describe('TalkXView wizard route integration', () => {
     const wizard = await screen.findByTestId('wizard');
     expect(wizard).toHaveAttribute('data-campaign-id', 'draft_1');
     expect(wizard).toHaveAttribute('data-step', '3');
-  });
-
-  it('autosave do rascunho novo não remonta o wizard quando a lista de campanhas recarrega', async () => {
-    // Antes: onDraftIdentity grava ?wizard=<id>; quando a lista traz o rascunho, wizardCampaign
-    // virava o routedCampaign, a key ia de 'new' para o id e o wizard remontava, voltando o
-    // público ao snapshot salvo (flaky webkit-talkx talkx.spec.ts:213 e perda do que o usuário
-    // marcou depois do autosave).
-    window.history.replaceState(null, '', '/?view=talkx&wizard=new&step=1');
-    f.wizardMounts = 0;
-    const { rerender } = render(<TalkXView />);
-    await screen.findByTestId('wizard');
-    expect(f.wizardMounts).toBe(1);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Autosave cria rascunho' }));
-    await waitFor(() => expect(window.location.search).toContain('wizard=draft_auto'));
-
-    f.campaigns = [draft, { ...draft, id: 'draft_auto', name: 'Rascunho do autosave' }];
-    rerender(<TalkXView />);
-
-    await waitFor(() => expect(screen.getByTestId('wizard')).toBeInTheDocument());
-    expect(screen.getByTestId('wizard')).toHaveAttribute('data-campaign-id', 'new');
-    expect(f.wizardMounts).toBe(1);
-  });
-
-  // Voltar no navegador entre passos do rascunho que o autosave desta sessão criou: a entrada
-  // anterior do histórico já aponta para ?wizard=<id>; antes o popstate zerava o rascunho local
-  // e o wizard era expulso (lista sem o rascunho) ou remontado (lista com o rascunho).
-  async function voltarParaPassoDoRascunhoAutosalvo() {
-    window.history.replaceState(null, '', '/?view=talkx&wizard=new&step=1');
-    f.wizardMounts = 0;
-    const view = render(<TalkXView />);
-    await screen.findByTestId('wizard');
-    fireEvent.click(screen.getByRole('button', { name: 'Autosave cria rascunho' }));
-    await waitFor(() => expect(window.location.search).toContain('wizard=draft_auto'));
-    return view;
-  }
-
-  it('voltar entre passos do rascunho novo não expulsa o usuário enquanto a lista não traz o rascunho', async () => {
-    await voltarParaPassoDoRascunhoAutosalvo();
-
-    await act(async () => {
-      window.history.replaceState(null, '', '/?view=talkx&wizard=draft_auto&step=2');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    });
-
-    expect(screen.getByTestId('wizard')).toHaveAttribute('data-campaign-id', 'new');
-    expect(screen.getByTestId('wizard')).toHaveAttribute('data-step', '2');
-    expect(window.location.search).toContain('wizard=draft_auto');
-    expect(f.wizardMounts).toBe(1);
-  });
-
-  it('voltar entre passos do rascunho novo não remonta o wizard quando a lista já traz o rascunho', async () => {
-    const { rerender } = await voltarParaPassoDoRascunhoAutosalvo();
-    f.campaigns = [draft, { ...draft, id: 'draft_auto', name: 'Rascunho do autosave' }];
-    rerender(<TalkXView />);
-
-    await act(async () => {
-      window.history.replaceState(null, '', '/?view=talkx&wizard=draft_auto&step=2');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    });
-
-    expect(screen.getByTestId('wizard')).toHaveAttribute('data-campaign-id', 'new');
-    expect(screen.getByTestId('wizard')).toHaveAttribute('data-step', '2');
-    expect(f.wizardMounts).toBe(1);
-  });
-
-  it('voltar entre passos de uma campanha existente mantém a campanha aberta no wizard', async () => {
-    // O wizard informa o id da campanha aberta no mount (onDraftIdentity); voltar entre passos
-    // dela não pode reabrir o wizard como campanha nova em branco.
-    f.wizardMounts = 0;
-    render(<TalkXView />);
-    await waitFor(() => expect(screen.getByTestId('wizard')).toHaveAttribute('data-campaign-id', 'draft_1'));
-
-    await act(async () => {
-      window.history.replaceState(null, '', '/?view=talkx&wizard=draft_1&step=2');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    });
-
-    expect(screen.getByTestId('wizard')).toHaveAttribute('data-campaign-id', 'draft_1');
-    expect(f.wizardMounts).toBe(1);
-  });
-
-  it('campanha que deixa de ser editável durante a edição (disparo começou) + voltar: aviso e lista', async () => {
-    const toastError = vi.spyOn(toast, 'error');
-    const { rerender } = render(<TalkXView />);
-    await waitFor(() => expect(screen.getByTestId('wizard')).toHaveAttribute('data-campaign-id', 'draft_1'));
-
-    f.campaigns = [{ ...draft, status: 'sending' }];
-    rerender(<TalkXView />);
-    await act(async () => {
-      window.history.replaceState(null, '', '/?view=talkx&wizard=draft_1&step=2');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    });
-
-    await waitFor(() => expect(screen.queryByTestId('wizard')).not.toBeInTheDocument());
-    expect(toastError).toHaveBeenCalledWith(expect.stringContaining('Somente rascunhos'));
-    toastError.mockRestore();
-  });
-
-  // Lançar e voltar no navegador: o monitor substitui a entrada atual, a anterior ainda aponta
-  // para ?wizard=<id>&step=3, mas a campanha já está enviando. Como na main, o wizard não reabre:
-  // aparece o aviso de que só rascunhos/agendadas são editáveis e o usuário volta à lista.
-  async function lancarEVoltar(id: string) {
-    fireEvent.click(screen.getByRole('button', { name: 'Lançar campanha' }));
-    await waitFor(() => expect(screen.queryByTestId('wizard')).not.toBeInTheDocument());
-    expect(new URLSearchParams(window.location.search).get('screen')).toBe('monitor');
-    await act(async () => {
-      window.history.replaceState(null, '', `/?view=talkx&wizard=${id}&step=3`);
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    });
-  }
-
-  it('lançar campanha existente e voltar no navegador não reabre o wizard da campanha enviando', async () => {
-    const toastError = vi.spyOn(toast, 'error');
-    const { rerender } = render(<TalkXView />);
-    await waitFor(() => expect(screen.getByTestId('wizard')).toHaveAttribute('data-campaign-id', 'draft_1'));
-
-    f.campaigns = [{ ...draft, status: 'sending' }];
-    rerender(<TalkXView />);
-    await lancarEVoltar('draft_1');
-
-    await waitFor(() => expect(screen.queryByTestId('wizard')).not.toBeInTheDocument());
-    expect(toastError).toHaveBeenCalledWith(expect.stringContaining('Somente rascunhos'));
-    expect(new URLSearchParams(window.location.search).has('wizard')).toBe(false);
-    toastError.mockRestore();
-  });
-
-  it('lançar o rascunho novo e voltar no navegador não abre um wizard em branco', async () => {
-    const toastError = vi.spyOn(toast, 'error');
-    const { rerender } = await voltarParaPassoDoRascunhoAutosalvo();
-
-    f.campaigns = [draft, { ...draft, id: 'draft_auto', name: 'Rascunho do autosave', status: 'sending' }];
-    rerender(<TalkXView />);
-    await lancarEVoltar('draft_auto');
-
-    await waitFor(() => expect(screen.queryByTestId('wizard')).not.toBeInTheDocument());
-    expect(toastError).toHaveBeenCalledWith(expect.stringContaining('Somente rascunhos'));
-    expect(new URLSearchParams(window.location.search).has('wizard')).toBe(false);
-    toastError.mockRestore();
   });
 
   it('handles browser history changes without retaining the previous campaign', async () => {
@@ -320,10 +157,9 @@ describe('TalkXView tab deep links (X007)', () => {
     window.history.replaceState(null, '', '/?view=talkx&campaign=draft_1&screen=monitor');
     render(<TalkXView />);
 
-    // X145: o Monitor virou aba do módulo; a volta para a lista é a ativação da aba
-    // "Visão geral" (o cabeçalho do monitor perdeu o botão "Voltar" próprio).
-    const back = await screen.findByRole('tab', { name: /Visão geral/ });
-    expect(back.className).toContain('talkx-glow-ring');
+    const back = await screen.findByRole('button', { name: /Voltar à campanhas/ });
+    expect(back).toHaveClass('h-9');
+    expect(back).toHaveClass('hover:bg-muted/50');
   });
 
   // X053 — a trilha do cabeçalho é preenchida pela ROTA: mesma aba na URL, mesma
@@ -785,41 +621,5 @@ describe('TalkXView ?campaign= roteia pela situação (TL-152)', () => {
     const params = new URLSearchParams(window.location.search);
     expect(params.get('campaign')).toBe('cmp_paused');
     expect(params.get('screen')).toBe('paused');
-  });
-});
-
-describe('TalkXView — Monitor como aba (X145)', () => {
-  // ?campaign= só resolve a tela com a campanha na lista (primeira pintura).
-  const enviando = { ...draft, id: 'cmp_sending', name: 'Em andamento', status: 'sending', total_recipients: 10 };
-  beforeEach(() => {
-    f.campaigns = [enviando];
-    f.isLoading = false;
-    f.isError = false;
-  });
-
-  afterEach(() => vi.clearAllMocks());
-
-  it('abre o Monitor pela aba com a campanha do endereco', async () => {
-    // & na string quebra o seletor do findByText deste arquivo: a URL vai montada.
-    window.history.replaceState(null, '', ['/?view=talkx', 'tab=monitor', 'campaign=cmp_sending'].join('&'));
-    render(<TalkXView />);
-
-    expect(await screen.findByRole('region', { name: 'Cabeçalho do monitor' })).toBeInTheDocument();
-    expect(screen.queryByTestId('running')).toBeNull();
-  });
-
-  it('o link antigo ?campaign=&screen=monitor continua abrindo o Monitor', async () => {
-    window.history.replaceState(null, '', '/?view=talkx&campaign=cmp_sending&screen=monitor');
-    render(<TalkXView />);
-
-    expect(await screen.findByTestId('monitor')).toBeInTheDocument();
-  });
-
-  it('recarregar ?tab=monitor sem campanha mostra o vazio do Monitor dentro do módulo', async () => {
-    window.history.replaceState(null, '', '/?view=talkx&tab=monitor');
-    render(<TalkXView />);
-
-    expect(await screen.findByText('Nenhuma campanha em andamento')).toBeInTheDocument();
-    expect(screen.queryByTestId('monitor')).toBeNull();
   });
 });

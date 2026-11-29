@@ -483,8 +483,7 @@ export function useGmail(accountId?: string, requestedThreadId?: string | null, 
       if (!activeAccount) throw new Error('No active Gmail account');
       return callGmailFunction('gmail-sync', { action: 'sync-labels', account_id: activeAccount.id });
     },
-    // Mesma política do syncInbox: 4xx (409 reauth/em andamento, 403) não repete.
-    retry: shouldRetryGmailSync,
+    retry: 1,
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['gmail-labels'] }); },
     onError: (error: Error) => notifyGmailActionError('sincronizar os marcadores', error),
   });

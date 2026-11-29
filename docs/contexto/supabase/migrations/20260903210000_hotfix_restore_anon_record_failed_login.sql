@@ -1,1 +1,0 @@
-GRANT EXECUTE ON FUNCTION public.record_failed_login(text, text, text) TO anon;

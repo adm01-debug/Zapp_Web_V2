@@ -77,8 +77,16 @@ export function ConversationTabContent({
   const contactId = conversation.contact.id;
 
   // Ponte com o Chat: o painel registra o "rolar até a mensagem" (é ele quem conhece o
-  // virtualizador) e as abas Arquivos e Journey pedem a abertura por aqui.
+  // virtualizador) e a aba Arquivos pede a abertura por aqui.
   const scrollToMessageRef = useRef<((messageId: string) => void) | null>(null);
+  const navigation = useMemo<ChatMessageNavigation>(
+    () => ({
+      registerScrollToMessage: (handler) => {
+        scrollToMessageRef.current = handler;
+      },
+    }),
+    [],
+  );
 
   const [pendingOpenId, setPendingOpenId] = useState<string | null>(null);
 
@@ -98,16 +106,6 @@ export function ConversationTabContent({
       onTabChange('chat');
     },
     [messages, onTabChange],
-  );
-
-  const navigation = useMemo<ChatMessageNavigation>(
-    () => ({
-      registerScrollToMessage: (handler) => {
-        scrollToMessageRef.current = handler;
-      },
-      openMessage: handleOpenInChat,
-    }),
-    [handleOpenInChat],
   );
 
   useEffect(() => {

@@ -3,20 +3,11 @@ import { toast } from 'sonner';
 import { TalkXTemplateEditor } from './TalkXTemplateEditor';
 import {
   Plus, FileText, Star, Pencil, Trash2, Copy, Image, Video, Music, Check, ChevronRight, BarChart3,
-  Sparkles, TrendingUp, Lightbulb, Download, Upload, Send, Archive, ArchiveRestore,
+  Sparkles, TrendingUp, Lightbulb,
 } from 'lucide-react';
 import { PrimaryButton, Pill } from '@/components/dashboard/overview/DashboardCard';
 import { cn } from '@/lib/utils';
 import { useTalkXTemplates, type TalkXTemplate } from '@/hooks/integrations/useTalkXTemplates';
-import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
-import { TalkXTemplateImportDialog } from './TalkXTemplateImportDialog';
-import { TalkXTemplateTestDialog } from './TalkXTemplateTestDialog';
-import { useUserRole } from '@/hooks/system/useUserRole';
-import {
-  serializeTemplatesToCsv, serializeTemplatesToJson, downloadTemplateFile,
-  serializarTags, desserializarTags, nomeDeCopia,
-  type TemplateImportRow, type ConflictAction,
-} from './talkxTemplateFile';
 import { useTalkXTemplateLibraryStats, pointsDelta } from '@/hooks/integrations/useTalkXTemplateStats';
 import { RailCard, RailAction, HeroCard, TalkXEmptyState, TalkXFilteredEmptyState, TalkXSkeletonRows, FilterBarV2, TalkXPagination, TEMPLATE_CATEGORIES, TEMPLATE_STATUS, extractVariables, fmtInt, fmtDateTime, fmtTime, TalkXConfirmDialog } from './talkxShared';
 import { useTalkXFilterState } from './kit/useFilterState';
@@ -85,11 +76,7 @@ function resumoVariaveis(content: string): string | null {
 }
 
 export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onOpenMonitor }: Props) {
-  const { templates, isLoading, isError, error, refetch, createTemplate, updateTemplate, deleteTemplate, duplicateTemplate, archiveTemplate, conversion: conversionFromHook } = useTalkXTemplates();
-  // O teste de envio é do `talkx-send` (`action=test`), que só aceita admin/supervisor.
-  const { isAdmin, isSupervisor } = useUserRole();
-  const canTest = isAdmin || isSupervisor;
-  const [testTarget, setTestTarget] = useState<TalkXTemplate | null>(null);
+  const { templates, isLoading, isError, error, refetch, createTemplate, updateTemplate, deleteTemplate, duplicateTemplate, conversion: conversionFromHook } = useTalkXTemplates();
   // X091 — os 4 KPIs da tela 04 saem da RPC de métricas da biblioteca (X086),
   // não de contagem no navegador: total, aprovações do período (com variação),
   // mais usado por mensagens enviadas e taxa média de resposta. Sem resposta da
@@ -104,7 +91,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
   const avgReplyComparison = avgReplyDelta == null
     ? undefined
     : { previous: libStats?.avg_reply_rate_previous_pct ?? null, kind: 'points' as const };
-  const { values: filterValues, setValue: setFilterValue, query: search, setQuery: setSearch, hasActive, clear: clearFilters } = useTalkXFilterState('talkx.templates.filters', { cat: 'all', st: 'all', arq: 'all' });
+  const { values: filterValues, setValue: setFilterValue, query: search, setQuery: setSearch, hasActive, clear: clearFilters } = useTalkXFilterState('talkx.templates.filters', { cat: 'all', st: 'all' });
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
   const [mode, setMode] = useState<ViewMode>('list');
@@ -114,8 +101,6 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
   const [galleryMode, setGalleryMode] = useState<GalleryMode>(lerModoGaleria);
   /** T04-040: galeria ordenada por taxa de resposta (aberta pelo "Ver todos"). */
   const [orderByReply, setOrderByReply] = useState(false);
-  const [showImport, setShowImport] = useState(false);
-  const { canDownload } = useDownloadPermission();
 
   const trocarModo = (modo: GalleryMode) => { setGalleryMode(modo); salvarModoGaleria(modo); };
 
@@ -139,78 +124,6 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
     setRoute(nextRoute);
     pushTalkXTemplateRoute(nextRoute);
   }, []);
-
-  const handleExportCsv = useCallback(() => {
-    const rows: TemplateImportRow[] = templates.map((t) => ({
-      name: t.name, content: t.content, description: t.description ?? '',
-      category: t.category, tags: serializarTags(t.tags), status: t.status,
-    }));
-    downloadTemplateFile('talkx-templates.csv', serializeTemplatesToCsv(rows), 'text/csv');
-    toast.success('Templates exportados em CSV.');
-  }, [templates]);
-
-  const handleExportJson = useCallback(() => {
-    const rows: TemplateImportRow[] = templates.map((t) => ({
-      name: t.name, content: t.content, description: t.description ?? undefined,
-      category: t.category, tags: serializarTags(t.tags), status: t.status,
-    }));
-    downloadTemplateFile('talkx-templates.json', serializeTemplatesToJson(rows), 'application/json');
-    toast.success('Templates exportados em JSON.');
-  }, [templates]);
-
-  const handleImport = useCallback(async (
-    rows: Array<{ row: TemplateImportRow; action: ConflictAction }>,
-  ): Promise<{ imported: number; skipped: number; errors: number }> => {
-    let imported = 0; let skipped = 0; let errors = 0;
-    for (const { row, action } of rows) {
-      if (action === 'skip') { skipped++; continue; }
-      const campos = {
-        // `undefined` desaparece do corpo JSON e `p_description` e' argumento
-        // obrigatorio de update_talkx_template_with_snapshot
-        // (`useTalkXTemplates.ts:38-42` tipa o override como `string | null`):
-        // sobrescrever template sem descricao falhava. `null` mantem o argumento
-        // no corpo e e' o que o tipo pede.
-        content: row.content,
-        description: row.description || null,
-        category: row.category || 'geral',
-        tags: desserializarTags(row.tags),
-        status: (row.status as TalkXTemplate['status']) || 'draft',
-      };
-      try {
-        // O diálogo manda 'overwrite' tanto para o nome que já existe quanto
-        // para o nome novo (`TalkXTemplateImportDialog.tsx:92`), então o que
-        // decide é achar ou não o template: achou, atualiza; não achou, cria.
-        // O parser detecta conflito com `raw.name.trim()` (talkxTemplateFile.ts),
-        // entao a busca tem de usar a MESMA representacao: sem isso, um nome com
-        // espaco (` Oferta `) aparecia como conflito e a sobrescrita criava um
-        // segundo registro, deixando o original intacto.
-        const nome = row.name.trim();
-        const existente = action === 'overwrite' ? templates.find((t) => t.name.trim() === nome) : undefined;
-        if (existente) {
-          // Antes, 'overwrite' chamava createTemplate, que faz INSERT: o template
-          // original ficava com o conteúdo antigo (inclusive nas campanhas que o
-          // referenciam) e aparecia um segundo com o mesmo nome. Atualizar pelo id
-          // preserva a identidade e grava versão com controle de concorrência.
-          await updateTemplate.mutateAsync({
-            id: existente.id,
-            expectedUpdatedAt: existente.updated_at,
-            name: nome,
-            ...campos,
-          });
-        } else {
-          await createTemplate.mutateAsync({
-            name: action === 'copy' ? nomeDeCopia(nome) : nome,
-            ...campos,
-          });
-        }
-        imported++;
-      } catch {
-        errors++;
-      }
-    }
-    if (imported > 0) void refetch();
-    return { imported, skipped, errors };
-  }, [createTemplate, updateTemplate, templates, refetch]);
 
   // X094 — o endereço acompanha a troca feita DENTRO do editor (biblioteca lateral)
   // sem mexer no estado do React: remontar o editor aqui perderia a edição em curso
@@ -272,17 +185,13 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
 
   const filtered = useMemo(() => {
     let r = templates;
-    // N-127: template arquivado sai da lista ATIVA (default). O arquivamento não
-    // apaga nada — "Arquivados" e "Ativos + arquivados" continuam alcançáveis.
-    if (filterValues.arq !== 'both') r = r.filter((t) => (filterValues.arq === 'archived' ? !!t.archived_at : !t.archived_at));
     if (filterValues.cat !== 'all') r = r.filter((t) => t.category === filterValues.cat);
     if (filterValues.st !== 'all') r = r.filter((t) => t.status === filterValues.st);
     if (search.trim()) { const q = search.toLowerCase(); r = r.filter((t) => t.name.toLowerCase().includes(q) || t.content.toLowerCase().includes(q) || t.tags.some((x) => x.includes(q))); }
     return r;
-  }, [templates, filterValues.cat, filterValues.st, filterValues.arq, search]);
+  }, [templates, filterValues.cat, filterValues.st, search]);
 
   const filterDefs = useMemo(() => [
-    { key: 'arq', label: 'Ativos', allLabel: 'Ativos', options: [{ value: 'archived', label: 'Arquivados' }, { value: 'both', label: 'Ativos + arquivados' }] },
     { key: 'cat', label: 'Todas as categorias', allLabel: 'Todas as categorias', options: TEMPLATE_CATEGORIES.map((c) => ({ value: c, label: c })) },
     { key: 'st', label: 'Todos os status', allLabel: 'Todos os status', options: Object.entries(TEMPLATE_STATUS).map(([v, m]) => ({ value: v, label: m.label })) },
   ], []);
@@ -398,29 +307,10 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
 
         <FilterBarV2
           search={search} onSearch={(v) => { setSearch(v); setPage(1); }} placeholder="Buscar templates…"
-          filters={filterDefs} values={filterValues} onFilter={(k, v) => { setFilterValue(k as 'cat' | 'st' | 'arq', v); setPage(1); }}
+          filters={filterDefs} values={filterValues} onFilter={(k, v) => { setFilterValue(k as 'cat' | 'st', v); setPage(1); }}
           hasActive={hasActive} onClear={limparFiltros}
           view={galleryMode} onView={trocarModo}
-          rightSlot={
-            <div className="flex items-center gap-2">
-              {canDownload && templates.length > 0 && (
-                <>
-                  <button type="button" onClick={handleExportCsv} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50">
-                    <Download className="w-3.5 h-3.5" />CSV
-                  </button>
-                  <button type="button" onClick={handleExportJson} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50">
-                    <Download className="w-3.5 h-3.5" />JSON
-                  </button>
-                </>
-              )}
-              {canDownload && (
-                <button type="button" onClick={() => setShowImport(true)} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border/70 bg-input/40 text-xs font-medium text-foreground-secondary hover:bg-muted/50">
-                  <Upload className="w-3.5 h-3.5" />Importar
-                </button>
-              )}
-              <PrimaryButton icon={Plus} onClick={openNew}>Novo Template</PrimaryButton>
-            </div>
-          }
+          rightSlot={<PrimaryButton icon={Plus} onClick={openNew}>Novo Template</PrimaryButton>}
         />
 
         <TalkXQueryBoundary
@@ -435,14 +325,14 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
           <div data-talkx-view="grid" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
             {paged.length === 0 ? (<div className="col-span-full"><TalkXFilteredEmptyState onClearFilters={limparFiltros} /></div>)
              : paged.map((t) => (
-              <TemplateCard key={t.id} t={t} selected={selected?.id === t.id} onClick={() => setSelected(t === selected ? null : t)} onEdit={() => openEdit(t)} onDuplicate={() => duplicateTemplate.mutate(t)} onDelete={() => setDeleting(t)} onUse={() => onUseTemplate(t.id)} onArchive={() => archiveTemplate.mutate({ id: t.id, archived: !t.archived_at })} onTest={canTest ? () => setTestTarget(t) : undefined} />
+              <TemplateCard key={t.id} t={t} selected={selected?.id === t.id} onClick={() => setSelected(t === selected ? null : t)} onEdit={() => openEdit(t)} onDuplicate={() => duplicateTemplate.mutate(t)} onDelete={() => setDeleting(t)} onUse={() => onUseTemplate(t.id)} />
             ))}
           </div>
         ) : (
           <div data-talkx-view="list" className="border border-border/70 rounded-2xl overflow-hidden divide-y divide-border/50">
             {paged.length === 0 ? <TalkXFilteredEmptyState onClearFilters={limparFiltros} />
              : paged.map((t) => (
-              <TemplateListItem key={t.id} t={t} selected={selected?.id === t.id} onClick={() => setSelected(t === selected ? null : t)} onEdit={() => openEdit(t)} onDuplicate={() => duplicateTemplate.mutate(t)} onDelete={() => setDeleting(t)} onUse={() => onUseTemplate(t.id)} onArchive={() => archiveTemplate.mutate({ id: t.id, archived: !t.archived_at })} onTest={canTest ? () => setTestTarget(t) : undefined} />
+              <TemplateListItem key={t.id} t={t} selected={selected?.id === t.id} onClick={() => setSelected(t === selected ? null : t)} onEdit={() => openEdit(t)} onDuplicate={() => duplicateTemplate.mutate(t)} onDelete={() => setDeleting(t)} onUse={() => onUseTemplate(t.id)} />
             ))}
           </div>
         )}
@@ -524,9 +414,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
           <div className="space-y-2">
             <RailAction icon={Plus} title="Criar template" subtitle="Do zero" onClick={openNew} />
             <RailAction icon={Copy} color="violet" title="Duplicar template" subtitle="Baseado em um existente" onClick={() => selected ? duplicateTemplate.mutate(selected) : openNew()} />
-            {canDownload && (
-              <RailAction icon={Upload} color="blue" title="Importar templates" subtitle="CSV ou JSON" onClick={() => setShowImport(true)} />
-            )}
+
           </div>
         </RailCard>
       </div>
@@ -549,18 +437,6 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
         entityName={deleting?.name}
         loading={deleteTemplate.isPending}
       />
-
-      {testTarget && (
-        <TalkXTemplateTestDialog template={testTarget} open onClose={() => setTestTarget(null)} />
-      )}
-
-      {showImport && (
-        <TalkXTemplateImportDialog
-          existingTemplates={templates}
-          onImport={handleImport}
-          onClose={() => setShowImport(false)}
-        />
-      )}
     </div>
   );
 }
@@ -571,7 +447,7 @@ export function TalkXTemplates({ onUseTemplate, startNew, onStartNewHandled, onO
  * ficha do template embaixo (nome, categoria, tags, variáveis usadas, data,
  * usos e status). "Usar template" só habilita o que está aprovado (A8).
  */
-function TemplateCard({ t, selected, onClick, onEdit, onDuplicate, onDelete, onUse, onArchive, onTest }: { t: TalkXTemplate; selected: boolean; onClick: () => void; onEdit: () => void; onDuplicate: () => void; onDelete: () => void; onUse: () => void; onArchive: () => void; onTest?: () => void }) {
+function TemplateCard({ t, selected, onClick, onEdit, onDuplicate, onDelete, onUse }: { t: TalkXTemplate; selected: boolean; onClick: () => void; onEdit: () => void; onDuplicate: () => void; onDelete: () => void; onUse: () => void }) {
   const sm = TEMPLATE_STATUS[t.status] ?? TEMPLATE_STATUS.draft;
   const variaveis = resumoVariaveis(t.content);
   const tagsVisiveis = t.tags.slice(0, 2);
@@ -631,8 +507,6 @@ function TemplateCard({ t, selected, onClick, onEdit, onDuplicate, onDelete, onU
           <button type="button" disabled={!aprovado} title={motivoBloqueio} onClick={(e) => { e.stopPropagation(); onUse(); }} className="h-8 px-3 rounded-lg bg-primary text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed">Usar template</button>
           <button type="button" onClick={(e) => { e.stopPropagation(); onEdit(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label="Editar"><Pencil className="w-3.5 h-3.5" /></button>
           <button type="button" onClick={(e) => { e.stopPropagation(); onDuplicate(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label="Duplicar"><Copy className="w-3.5 h-3.5" /></button>
-          {onTest && <button type="button" onClick={(e) => { e.stopPropagation(); onTest(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label="Testar"><Send className="w-3.5 h-3.5" /></button>}
-          <button type="button" onClick={(e) => { e.stopPropagation(); onArchive(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-muted/50" aria-label={t.archived_at ? 'Desarquivar' : 'Arquivar'} title={t.archived_at ? 'Voltar para a lista ativa' : 'Tirar da lista ativa sem apagar'}>{t.archived_at ? <ArchiveRestore className="w-3.5 h-3.5" /> : <Archive className="w-3.5 h-3.5" />}</button>
           <button type="button" onClick={(e) => { e.stopPropagation(); onDelete(); }} className="h-8 w-8 rounded-lg border border-border/70 bg-input/40 flex items-center justify-center hover:bg-dash-red/10 hover:text-dash-red ml-auto" aria-label="Excluir"><Trash2 className="w-3.5 h-3.5" /></button>
           <span className="text-3xs text-muted-foreground" title={`${fmtInt(t.use_count)} campanhas lançadas com este template`}>{fmtInt(t.use_count)} usos</span>
         </div>
@@ -645,7 +519,7 @@ function TemplateCard({ t, selected, onClick, onEdit, onDuplicate, onDelete, onU
  * X089 — linha do modo lista: ícone, nome, descrição, selo e tags. Mesma fonte
  * de dados do cartão, para a tela não contar duas histórias diferentes.
  */
-export function TemplateListItem({ t, selected, onClick, onEdit, onDuplicate, onDelete, onUse, onArchive, onTest }: { t: TalkXTemplate; selected: boolean; onClick: () => void; onEdit: () => void; onDuplicate: () => void; onDelete: () => void; onUse: () => void; onArchive: () => void; onTest?: () => void }) {
+export function TemplateListItem({ t, selected, onClick, onEdit, onDuplicate, onDelete, onUse }: { t: TalkXTemplate; selected: boolean; onClick: () => void; onEdit: () => void; onDuplicate: () => void; onDelete: () => void; onUse: () => void }) {
   const sm = TEMPLATE_STATUS[t.status] ?? TEMPLATE_STATUS.draft;
   const aprovado = t.status === 'approved';
   const descricao = t.description?.trim() ? t.description : `${t.content.slice(0, 80)}${t.content.length > 80 ? '…' : ''}`;
@@ -684,8 +558,6 @@ export function TemplateListItem({ t, selected, onClick, onEdit, onDuplicate, on
         <button type="button" disabled={!aprovado} title={aprovado ? undefined : 'Só templates aprovados podem ser usados em campanhas'} onClick={(e) => { e.stopPropagation(); onUse(); }} className="h-7 px-2.5 rounded-lg bg-primary text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed">Usar</button>
         <button type="button" onClick={(e) => { e.stopPropagation(); onEdit(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label="Editar"><Pencil className="w-3 h-3" /></button>
         <button type="button" onClick={(e) => { e.stopPropagation(); onDuplicate(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label="Duplicar"><Copy className="w-3 h-3" /></button>
-        {onTest && <button type="button" onClick={(e) => { e.stopPropagation(); onTest(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label="Testar"><Send className="w-3 h-3" /></button>}
-        <button type="button" onClick={(e) => { e.stopPropagation(); onArchive(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-muted/50" aria-label={t.archived_at ? 'Desarquivar' : 'Arquivar'} title={t.archived_at ? 'Voltar para a lista ativa' : 'Tirar da lista ativa sem apagar'}>{t.archived_at ? <ArchiveRestore className="w-3 h-3" /> : <Archive className="w-3 h-3" />}</button>
         <button type="button" onClick={(e) => { e.stopPropagation(); onDelete(); }} className="hidden sm:flex h-7 w-7 rounded-lg border border-border/70 bg-input/40 items-center justify-center hover:bg-dash-red/10 hover:text-dash-red" aria-label="Excluir"><Trash2 className="w-3 h-3" /></button>
       </div>
     </div>
