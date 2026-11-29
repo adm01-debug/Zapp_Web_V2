@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=fundir-ai-transcribe-audio-ai-feature-fl
+ID=26101714341311
+BRANCH=v2/fundir-ai-transcribe-audio-ai-feature-fl-26101714341311
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-ai-transcribe-audio-ai-feature-fl-26101714341311
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-17T14:34:58-03:00
+KANBAN=t_cc9ece04
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fundir-ai-transcribe-audio-ai-feature-fl-26101714341311/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-17
+DB_LOCAL=v2-26101714341311
+PRONTO_SHA=42015e03f14301d71f168daf38180d56e1d964bf
