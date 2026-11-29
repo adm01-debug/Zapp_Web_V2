@@ -28,7 +28,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 22. [X061](<bucket-privado-talkx-media-x061.md>) — Bucket privado talkx-media · **P1** · ✅ IMPLEMENTADO (29/11)
 23. [X118](<gerenciador-de-links-rastrea-veis-no-editor-x118.md>) — Gerenciador de links rastreáveis no editor · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
 24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · NAO_INICIADO · depende: X119
-25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · NAO_INICIADO · depende: X061
+25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · ✅ IMPLEMENTADO (29/11) · depende: X061
 26. [X140](<rpc-talkx-monitor-panel-x140.md>) — RPC talkx_monitor_panel · **P1** · JÁ PRONTO
 27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · NAO_INICIADO
 28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
