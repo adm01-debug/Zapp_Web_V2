@@ -1,0 +1,5 @@
+Updating code graph in . (no LLM needed)...
+[graphify watch] 100 file(s) not classified (no supported extension or shebang), skipped: .ci-retrigger, .editorconfig, .env.example, .gitattributes, .gitignore, .gitleaks.toml (+94 more)
+[graphify watch] Incremental: none of the 14104 scanned files differ from the last build.
+Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
+Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.
