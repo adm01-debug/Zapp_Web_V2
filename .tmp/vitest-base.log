@@ -1,0 +1,1250 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/alternador-agrupar-quadro-prazo-102-2610161132f05f/.tmp/prova-base
+
+xxxxxxxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — alternador "Agrupar por: Estado | Prazo" > nasce no agrupamento por ESTADO: o botão certo marcado e as 5 colunas por estado
+TestingLibraryElementError: Unable to find an element with the text: Agrupar por:. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_0_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-col items-center gap-2 py-8 text-center"[39m
+                [33mdata-testid[39m=[32m"board-column-empty"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground italic"[39m
+                [36m>[39m
+                  [0mNada aqui. Arraste uma tarefa ou capture acima[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground/70"[39m
+                [36m>[39m
+                  [0mTudo que você capturou e ainda não decidiu.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m""[39m
+                [33mdata-testid[39m=[32m"board-drop-placeholder"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"border-t border-border/50 p-2"[39m
+              [33mdata-testid[39m=[32m"capture-card"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"rounded-xl border border-dashed border-border/70 bg-card/50 p-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex flex-col gap-1.5"[39m
+                  [33mdata-testid[39m=[32m"quick-add"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex flex-col gap-2 md:flex-row md:items-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex items-center gap-2 h-12 rounded-xl bg-input border px-4 flex-1 border-border"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-plus h-4 w-4 shrink-0 text-muted-foreground"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"24"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"24"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M5 12h14"[39m
+                        [36m/>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M12 5v14"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                      [36m<input[39m
+                   ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:69:19
+     67|     renderQuadro();
+     68|
+     69|     expect(screen.getByText('Agrupar por:')).toBeTruthy();
+       |                   ^
+     70|     expect(estado()).toBe('true');
+     71|     expect(prazo()).toBe('false');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — alternador "Agrupar por: Estado | Prazo" > "Prazo" troca o trilho pelas 4 colunas da imagem 03, na ordem, e "Estado" volta
+TestingLibraryElementError: Unable to find an element by: [data-testid="board-group-prazo"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_0_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_d_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-col items-center gap-2 py-8 text-center"[39m
+                [33mdata-testid[39m=[32m"board-column-empty"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground italic"[39m
+                [36m>[39m
+                  [0mNada aqui. Arraste uma tarefa ou capture acima[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground/70"[39m
+                [36m>[39m
+                  [0mTudo que você capturou e ainda não decidiu.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m""[39m
+                [33mdata-testid[39m=[32m"board-drop-placeholder"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"border-t border-border/50 p-2"[39m
+              [33mdata-testid[39m=[32m"capture-card"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"rounded-xl border border-dashed border-border/70 bg-card/50 p-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex flex-col gap-1.5"[39m
+                  [33mdata-testid[39m=[32m"quick-add"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex flex-col gap-2 md:flex-row md:items-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex items-center gap-2 h-12 rounded-xl bg-input border px-4 flex-1 border-border"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-plus h-4 w-4 shrink-0 text-muted-foreground"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"24"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"24"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                   ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ irParaPrazo src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:60:50
+     58| const estado = () => screen.getByTestId('board-group-estado').getAttri…
+     59| const prazo = () => screen.getByTestId('board-group-prazo').getAttribu…
+     60| const irParaPrazo = () => fireEvent.click(screen.getByTestId('board-gr…
+       |                                                  ^
+     61|
+     62| beforeEach(() => { cleanup(); localStorage.clear(); });
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:80:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — alternador "Agrupar por: Estado | Prazo" > no agrupamento por prazo o arrasto não existe e a dica explica por quê
+TestingLibraryElementError: Unable to find an element by: [data-testid="board-group-prazo"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_0_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_d_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_q_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-col items-center gap-2 py-8 text-center"[39m
+                [33mdata-testid[39m=[32m"board-column-empty"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground italic"[39m
+                [36m>[39m
+                  [0mNada aqui. Arraste uma tarefa ou capture acima[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground/70"[39m
+                [36m>[39m
+                  [0mTudo que você capturou e ainda não decidiu.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m""[39m
+                [33mdata-testid[39m=[32m"board-drop-placeholder"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"border-t border-border/50 p-2"[39m
+              [33mdata-testid[39m=[32m"capture-card"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"rounded-xl border border-dashed border-border/70 bg-card/50 p-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex flex-col gap-1.5"[39m
+                  [33mdata-testid[39m=[32m"quick-add"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex flex-col gap-2 md:flex-row md:items-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex items-center gap-2 h-12 rounded-xl bg-input border px-4 flex-1 border-border"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-plus h-4 w-4 shrink-0 text-muted-foreground"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"24"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33ms...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ irParaPrazo src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:60:50
+     58| const estado = () => screen.getByTestId('board-group-estado').getAttri…
+     59| const prazo = () => screen.getByTestId('board-group-prazo').getAttribu…
+     60| const irParaPrazo = () => fireEvent.click(screen.getByTestId('board-gr…
+       |                                                  ^
+     61|
+     62| beforeEach(() => { cleanup(); localStorage.clear(); });
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — alternador "Agrupar por: Estado | Prazo" > a escolha é persistida e um valor salvo que não é "prazo" cai em Estado
+TestingLibraryElementError: Unable to find an element by: [data-testid="board-group-prazo"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_0_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_d_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_q_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_1a_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-col items-center gap-2 py-8 text-center"[39m
+                [33mdata-testid[39m=[32m"board-column-empty"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground italic"[39m
+                [36m>[39m
+                  [0mNada aqui. Arraste uma tarefa ou capture acima[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground/70"[39m
+                [36m>[39m
+                  [0mTudo que você capturou e ainda não decidiu.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m""[39m
+                [33mdata-testid[39m=[32m"board-drop-placeholder"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"border-t border-border/50 p-2"[39m
+              [33mdata-testid[39m=[32m"capture-card"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"rounded-xl border border-dashed border-border/70 bg-card/50 p-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex flex-col gap-1.5"[39m
+                  [33mdata-testid[39m=[32m"quick-add"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex flex-col gap-2 md:flex-row md:items-center"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex items-center gap-2 h-12 rounded-xl bg-input border px-4 flex-1 border-border"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ irParaPrazo src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:60:50
+     58| const estado = () => screen.getByTestId('board-group-estado').getAttri…
+     59| const prazo = () => screen.getByTestId('board-group-prazo').getAttribu…
+     60| const irParaPrazo = () => fireEvent.click(screen.getByTestId('board-gr…
+       |                                                  ^
+     61|
+     62| beforeEach(() => { cleanup(); localStorage.clear(); });
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:111:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — alternador "Agrupar por: Estado | Prazo" > o "Concluídas" (coluna do agrupamento por estado) não fica como controle morto no prazo
+TestingLibraryElementError: Unable to find an element by: [data-testid="board-group-prazo"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_0_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_d_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_q_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_1a_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_1n_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-col items-center gap-2 py-8 text-center"[39m
+                [33mdata-testid[39m=[32m"board-column-empty"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground italic"[39m
+                [36m>[39m
+                  [0mNada aqui. Arraste uma tarefa ou capture acima[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground/70"[39m
+                [36m>[39m
+                  [0mTudo que você capturou e ainda não decidiu.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m""[39m
+                [33mdata-testid[39m=[32m"board-drop-placeholder"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"border-t border-border/50 p-2"[39m
+              [33mdata-testid[39m=[32m"capture-card"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"rounded-xl border border-dashed border-border/70 bg-card/50 p-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex flex-col gap-1.5"[39m
+                  [33mdata-testid[39m=[32m"quick-add"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex flex-col gap-2 md:flex-row md:items-center"[39m
+            ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ irParaPrazo src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:60:50
+     58| const estado = () => screen.getByTestId('board-group-estado').getAttri…
+     59| const prazo = () => screen.getByTestId('board-group-prazo').getAttribu…
+     60| const irParaPrazo = () => fireEvent.click(screen.getByTestId('board-gr…
+       |                                                  ^
+     61|
+     62| beforeEach(() => { cleanup(); localStorage.clear(); });
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:134:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — alternador "Agrupar por: Estado | Prazo" > "Estado" e "Prazo" saem com alvo de 40 px nas duas medidas
+TestingLibraryElementError: Unable to find an element by: [data-testid="board-group-estado"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_0_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_d_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_q_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_1a_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_1n_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_24_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-col items-center gap-2 py-8 text-center"[39m
+                [33mdata-testid[39m=[32m"board-column-empty"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground italic"[39m
+                [36m>[39m
+                  [0mNada aqui. Arraste uma tarefa ou capture acima[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground/70"[39m
+                [36m>[39m
+                  [0mTudo que você capturou e ainda não decidiu.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m""[39m
+                [33mdata-testid[39m=[32m"board-drop-placeholder"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"border-t border-border/50 p-2"[39m
+              [33mdata-testid[39m=[32m"capture-card"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"rounded-xl border border-dashed border-border/70 bg-card/50 p-2"[39m
+     ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:147:36
+    145|
+    146|     for (const id of ['board-group-estado', 'board-group-prazo']) {
+    147|       const { className } = screen.getByTestId(id);
+       |                                    ^
+    148|       expect(className, `${id} altura`).toContain('min-h-10');
+    149|       expect(className, `${id} largura`).toContain('min-w-10');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — cada tarefa cai em UMA coluna do agrupamento por prazo > Atrasadas / Para hoje / Fazendo / Concluídas recebem o que é delas — e só isso
+TestingLibraryElementError: Unable to find an element by: [data-testid="board-group-prazo"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_0_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_d_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_q_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_1a_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_1n_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_24_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_2h_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-col items-center gap-2 py-8 text-center"[39m
+                [33mdata-testid[39m=[32m"board-column-empty"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground italic"[39m
+                [36m>[39m
+                  [0mNada aqui. Arraste uma tarefa ou capture acima[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-xs text-muted-foreground/70"[39m
+                [36m>[39m
+                  [0mTudo que você capturou e ainda não decidiu.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m""[39m
+                [33mdata-testid[39m=[32m"board-drop-placeholder"[39m
+              [36m/>[39m
+    ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ irParaPrazo src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:60:50
+     58| const estado = () => screen.getByTestId('board-group-estado').getAttri…
+     59| const prazo = () => screen.getByTestId('board-group-prazo').getAttribu…
+     60| const irParaPrazo = () => fireEvent.click(screen.getByTestId('board-gr…
+       |                                                  ^
+     61|
+     62| beforeEach(() => { cleanup(); localStorage.clear(); });
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:172:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx > etapa 102 — cada tarefa cai em UMA coluna do agrupamento por prazo > carregando: as colunas por prazo mostram o esqueleto (etapa 53), não o vazio
+TestingLibraryElementError: Unable to find an element by: [data-testid="board-group-prazo"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_0_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_d_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_q_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_1a_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_1n_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_24_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div[39m
+    [33maria-atomic[39m=[32m"true"[39m
+    [33maria-live[39m=[32m"assertive"[39m
+    [33mid[39m=[32m"rfd-announcement-_r_2h_"[39m
+    [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px); clip-path: inset(100%);"[39m
+  [36m/>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex w-full min-w-0 flex-col h-full min-h-0 gap-2"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex w-full min-w-0 items-center justify-end gap-2"[39m
+        [33mdata-testid[39m=[32m"board-toolbar"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors border-primary/40 bg-primary/10 text-foreground"[39m
+          [33mdata-testid[39m=[32m"board-done-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mConcluídas[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"relative flex-1 min-h-0 flex w-full min-w-0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border bg-card overflow-hidden snap-start  border-border/70 "[39m
+            [33mdata-board-column[39m=[32m"backlog"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur text-foreground "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 shrink-0 truncate text-[13px] font-semibold"[39m
+              [36m>[39m
+                [0mCaixa de entrada[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 flex-1 truncate text-[11px] text-muted-foreground"[39m
+              [36m>[39m
+                [0mA organizar[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Política da coluna"[39m
+                [33mclass[39m=[32m"min-h-[24px] min-w-[24px] max-md:min-h-[44px] max-md:min-w-[44px] rounded flex items-center justify-center hover:bg-muted"[39m
+                [33mdata-state[39m=[32m"closed"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-info h-3.5 w-3.5 text-muted-foreground"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 16v-4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 8h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px] "[39m
+              [33mdata-rfd-droppable-context-id[39m=[32m"_r_3d_"[39m
+              [33mdata-rfd-droppable-id[39m=[32m"backlog"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1.5"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex flex-col gap-2 rounded-[14px] border border-border/40 bg-card p-3 h-[72px] animate-shimmer"[39m
+                [36m/>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex flex-col gap-2 rounded-[14px] border border-border/40 bg-card p-3 h-[72px] animate-shimmer"[39m
+                [36m/>[39m
+                [36m<div[39m
+           ...
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ irParaPrazo src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:60:50
+     58| const estado = () => screen.getByTestId('board-group-estado').getAttri…
+     59| const prazo = () => screen.getByTestId('board-group-prazo').getAttribu…
+     60| const irParaPrazo = () => fireEvent.click(screen.getByTestId('board-gr…
+       |                                                  ^
+     61|
+     62| beforeEach(() => { cleanup(); localStorage.clear(); });
+ ❯ src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx:192:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  12:33:45
+   Duration  8.23s (transform 2.65s, setup 612ms, import 3.91s, tests 1.30s, environment 2.07s)
+

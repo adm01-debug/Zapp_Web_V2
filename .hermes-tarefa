@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=alternador-agrupar-quadro-prazo-102
+ID=2610161132f05f
+BRANCH=v2/alternador-agrupar-quadro-prazo-102-2610161132f05f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/alternador-agrupar-quadro-prazo-102-2610161132f05f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T11:32:14-03:00
+KANBAN=t_0f94ac34
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/alternador-agrupar-quadro-prazo-102-2610161132f05f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610161132f05f
+PRONTO_SHA=4032cdf0db36e2bfa8fe60a889889cb6f1080c9f

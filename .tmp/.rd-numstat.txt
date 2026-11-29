@@ -1,0 +1,3 @@
+198	0	src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx
+76	0	src/components/tasks/board/BoardDueColumn.tsx
+130	37	src/components/tasks/board/TasksBoardMode.tsx

@@ -1,0 +1,529 @@
+diff --git a/src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx b/src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx
+new file mode 100644
+index 0000000000..0565c265aa
+--- /dev/null
++++ b/src/components/tasks/__tests__/quadroAgruparPorPrazo.test.tsx
+@@ -0,0 +1,198 @@
++/**
++ * Etapa 102 do Quadro (plano de design, 2026-10-11 — decisão D1). O Quadro nasce
++ * agrupado por ESTADO (imagem 05); "Agrupar por: Estado | Prazo" é a alternância
++ * OPCIONAL (imagem 03, etapa 101) e SOMENTE LEITURA — no prazo não há
++ * `Droppable`/`Draggable`, a dica diz por quê e a escolha é persistida.
++ * Componente REAL, nenhum mock devolve resposta.
++ */
++import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
++import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
++
++// Importa o harness ANTES dos módulos sob teste (registra os `vi.mock`).
++import { makeTaskRow } from '@/test/mocks/tarefas';
++import { TasksBoardMode } from '@/components/tasks/board/TasksBoardMode';
++import { TooltipProvider } from '@/components/ui/tooltip';
++import { BOARD_DUE_COLUMNS } from '@/hooks/tasks/workItemBoardGroups';
++import type { WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
++
++const item = (over: Partial<WorkItem> = {}): WorkItem =>
++  makeTaskRow(over as Record<string, unknown>) as unknown as WorkItem;
++
++const VAZIO: Record<WorkItemStatus, WorkItem[]> = {
++  backlog: [], todo: [], doing: [], waiting: [], done: [], cancelled: [],
++};
++
++const dias = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
++
++/** Fim do dia de hoje — cabe em "hoje" e só vira atraso nos últimos milissegundos. */
++const fimDeHoje = () => {
++  const d = new Date();
++  d.setHours(23, 59, 59, 0);
++  return d.toISOString();
++};
++
++function renderQuadro(over: Partial<Parameters<typeof TasksBoardMode>[0]> = {}) {
++  return render(
++    <TooltipProvider>
++      <TasksBoardMode
++        byStatus={VAZIO}
++        isLoading={false}
++        onMove={vi.fn()}
++        onReorder={vi.fn()}
++        onOpen={vi.fn()}
++        onDelete={vi.fn()}
++        onCreate={vi.fn().mockResolvedValue(undefined)}
++        {...over}
++      />
++    </TooltipProvider>,
++  );
++}
++
++const colunaPrazo = (key: string) =>
++  document.querySelector<HTMLElement>(`[data-board-due="${key}"]`);
++
++const chavesNoTrilho = () =>
++  Array.from(document.querySelectorAll<HTMLElement>('[data-board-due]'))
++    .map(el => el.getAttribute('data-board-due'));
++
++const estado = () => screen.getByTestId('board-group-estado').getAttribute('aria-pressed');
++const prazo = () => screen.getByTestId('board-group-prazo').getAttribute('aria-pressed');
++const irParaPrazo = () => fireEvent.click(screen.getByTestId('board-group-prazo'));
++
++beforeEach(() => { cleanup(); localStorage.clear(); });
++afterEach(() => { cleanup(); localStorage.clear(); });
++
++describe('etapa 102 — alternador "Agrupar por: Estado | Prazo"', () => {
++  it('nasce no agrupamento por ESTADO: o botão certo marcado e as 5 colunas por estado', () => {
++    renderQuadro();
++
++    expect(screen.getByText('Agrupar por:')).toBeTruthy();
++    expect(estado()).toBe('true');
++    expect(prazo()).toBe('false');
++    expect(document.querySelectorAll('[data-board-column]')).toHaveLength(5);
++    expect(chavesNoTrilho()).toHaveLength(0);
++    expect(screen.queryByTestId('board-due-hint')).toBeNull();
++  });
++
++  it('"Prazo" troca o trilho pelas 4 colunas da imagem 03, na ordem, e "Estado" volta', () => {
++    renderQuadro();
++
++    irParaPrazo();
++
++    expect(prazo()).toBe('true');
++    expect(estado()).toBe('false');
++    expect(document.querySelectorAll('[data-board-column]')).toHaveLength(0);
++    expect(chavesNoTrilho()).toEqual(BOARD_DUE_COLUMNS.map(c => c.key));
++
++    fireEvent.click(screen.getByTestId('board-group-estado'));
++
++    expect(estado()).toBe('true');
++    expect(chavesNoTrilho()).toHaveLength(0);
++    expect(document.querySelectorAll('[data-board-column]')).toHaveLength(5);
++  });
++
++  it('no agrupamento por prazo o arrasto não existe e a dica explica por quê', () => {
++    renderQuadro({ byStatus: { ...VAZIO, todo: [item({ id: 'a1', title: 'Vencida', due_date: dias(2) })] } });
++    expect(document.querySelectorAll('[data-rfd-droppable-id]')).toHaveLength(5);
++
++    irParaPrazo();
++
++    // Sem `Droppable`/`Draggable` não há onde soltar nem alça para pegar (D1).
++    expect(document.querySelectorAll('[data-rfd-droppable-id]')).toHaveLength(0);
++    expect(document.querySelectorAll('[data-rfd-drag-handle-draggable-id]')).toHaveLength(0);
++
++    const dica = screen.getByTestId('board-due-hint');
++    expect(dica.textContent).toContain('somente leitura');
++    expect(dica.textContent).toContain('arrastar fica desligado');
++  });
++
++  it('a escolha é persistida e um valor salvo que não é "prazo" cai em Estado', () => {
++    renderQuadro();
++    irParaPrazo();
++    expect(localStorage.getItem('tasks-board-group')).toBe('prazo');
++
++    cleanup();
++    renderQuadro();
++    expect(prazo()).toBe('true');
++    expect(chavesNoTrilho()).toEqual(BOARD_DUE_COLUMNS.map(c => c.key));
++
++    fireEvent.click(screen.getByTestId('board-group-estado'));
++    expect(localStorage.getItem('tasks-board-group')).toBe('estado');
++
++    // Valor estranho no storage (versão antiga, mão no localStorage) não quebra o Quadro.
++    localStorage.setItem('tasks-board-group', 'por-prioridade');
++    cleanup();
++    renderQuadro();
++    expect(estado()).toBe('true');
++    expect(document.querySelectorAll('[data-board-column]')).toHaveLength(5);
++  });
++
++  it('o "Concluídas" (coluna do agrupamento por estado) não fica como controle morto no prazo', () => {
++    renderQuadro();
++    expect(screen.getByTestId('board-done-toggle')).toBeTruthy();
++
++    irParaPrazo();
++    expect(screen.queryByTestId('board-done-toggle')).toBeNull();
++
++    fireEvent.click(screen.getByTestId('board-group-estado'));
++    expect(screen.getByTestId('board-done-toggle')).toBeTruthy();
++  });
++
++  // Regra de tela: todo controle novo tem alvo de >= 40 px nas duas medidas
++  // (`min-h-10`/`min-w-10` = 40 px) — a classe realmente aplicada no botão.
++  it('"Estado" e "Prazo" saem com alvo de 40 px nas duas medidas', () => {
++    renderQuadro();
++
++    for (const id of ['board-group-estado', 'board-group-prazo']) {
++      const { className } = screen.getByTestId(id);
++      expect(className, `${id} altura`).toContain('min-h-10');
++      expect(className, `${id} largura`).toContain('min-w-10');
++    }
++  });
++});
++
++describe('etapa 102 — cada tarefa cai em UMA coluna do agrupamento por prazo', () => {
++  const byStatus: Record<WorkItemStatus, WorkItem[]> = {
++    ...VAZIO,
++    todo: [
++      item({ id: 'a1', title: 'Vencida', status: 'todo', due_date: dias(2) }),
++      item({ id: 'h1', title: 'Vence hoje', status: 'todo', due_date: fimDeHoje() }),
++      item({ id: 'f1', title: 'Sem prazo', status: 'todo', due_date: null }),
++    ],
++    doing: [item({ id: 'f2', title: 'Prazo futuro', status: 'doing', due_date: dias(-5) })],
++    done: [
++      item({ id: 'c1', title: 'Feita hoje', status: 'done', completed_at: dias(0) }),
++      item({ id: 'c9', title: 'Feita ha 20 dias', status: 'done', completed_at: dias(20) }),
++    ],
++    cancelled: [item({ id: 'x1', title: 'Cancelada', status: 'cancelled', due_date: dias(3) })],
++  };
++
++  it('Atrasadas / Para hoje / Fazendo / Concluídas recebem o que é delas — e só isso', () => {
++    renderQuadro({ byStatus });
++    irParaPrazo();
++
++    expect(within(colunaPrazo('atrasadas')!).getByText('Vencida')).toBeTruthy();
++    expect(within(colunaPrazo('paraHoje')!).getByText('Vence hoje')).toBeTruthy();
++    expect(within(colunaPrazo('fazendo')!).getByText('Sem prazo')).toBeTruthy();
++    expect(within(colunaPrazo('fazendo')!).getByText('Prazo futuro')).toBeTruthy();
++    expect(within(colunaPrazo('concluidas')!).getByText('Feita hoje')).toBeTruthy();
++
++    // cada tarefa em UMA coluna só — nenhuma duplicada no trilho
++    for (const titulo of ['Vencida', 'Vence hoje', 'Sem prazo', 'Prazo futuro', 'Feita hoje']) {
++      expect(screen.getAllByText(titulo), titulo).toHaveLength(1);
++    }
++    // cancelada e concluída com mais de 7 dias não viram card em coluna nenhuma
++    expect(screen.queryByText('Cancelada')).toBeNull();
++    expect(screen.queryByText('Feita ha 20 dias')).toBeNull();
++    expect(document.querySelectorAll('[data-board-due]')).toHaveLength(4);
++  });
++
++  it('carregando: as colunas por prazo mostram o esqueleto (etapa 53), não o vazio', () => {
++    renderQuadro({ byStatus: VAZIO, isLoading: true });
++    irParaPrazo();
++
++    expect(screen.queryAllByTestId('board-due-empty')).toHaveLength(0);
++    // 3 cartões do `BoardColumnSkeleton` em cada uma das 4 colunas
++    expect(document.querySelectorAll('.animate-shimmer')).toHaveLength(12);
++  });
++});
+diff --git a/src/components/tasks/board/BoardDueColumn.tsx b/src/components/tasks/board/BoardDueColumn.tsx
+new file mode 100644
+index 0000000000..583b19ab60
+--- /dev/null
++++ b/src/components/tasks/board/BoardDueColumn.tsx
+@@ -0,0 +1,76 @@
++import { WorkItemCard } from '../shared/WorkItemCard';
++import { BoardColumnSkeleton } from '../shared/BoardColumnSkeleton';
++import { BOARD_DUE_COLUMNS, type BoardDueColumnKey } from '@/hooks/tasks/workItemBoardGroups';
++import type { WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
++import type { WorkItemCardActions } from '../shared/cardActions';
++
++interface Props extends WorkItemCardActions {
++  /** Chave do recorte por prazo (etapa 101: `atrasadas`…`concluidas`). */
++  columnKey: BoardDueColumnKey;
++  label: string;
++  items: WorkItem[];
++  /** Etapa 53: enquanto o hook responde, a coluna mostra o esqueleto (não o vazio). */
++  isLoading?: boolean;
++  onOpen: (item: WorkItem) => void;
++  onMoveTo: (item: WorkItem, to: WorkItemStatus) => void;
++  onDelete: (item: WorkItem) => void;
++}
++
++/**
++ * Etapa 102 (D1) — coluna do agrupamento **por prazo** (imagem 03), somente
++ * leitura: mesma moldura do `BoardColumn` (cabeçalho sticky, a política como
++ * subtítulo e contador), mas **sem** DnD — nada aqui é `Droppable`/`Draggable`,
++ * porque
++ * "arrastar por prazo não tem semântica". O cartão é o MESMO `WorkItemCard` e as
++ * ações do kebab (mover pelo menu, concluir, adiar…) continuam valendo.
++ */
++export function BoardDueColumn({
++  columnKey, label, items, isLoading = false, onOpen, onMoveTo, onDelete,
++  onOpenContact, onRequestWaitingReason, onComplete, onReopen, onSnooze, onClearReminder, onOpenReminder,
++}: Props) {
++  const policy = BOARD_DUE_COLUMNS.find(c => c.key === columnKey)?.policy ?? '';
++
++  return (
++    <div
++      data-board-due={columnKey}
++      data-testid={`board-due-column-${columnKey}`}
++      className="flex flex-col flex-1 min-w-[200px] h-full min-h-0 rounded-[14px] border border-border/70 bg-card overflow-hidden snap-start"
++    >
++      <div className="flex items-center gap-2 min-w-0 px-3 py-2 border-b border-border/50 bg-card/95 backdrop-blur">
++        <span className="min-w-0 shrink-0 truncate text-[13px] font-semibold">{label}</span>
++        <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">{policy}</span>
++        {items.length > 0 && (
++          <span className="shrink-0 text-xs font-bold tabular-nums">{items.length}</span>
++        )}
++      </div>
++
++      <div className="flex-1 min-w-0 overflow-y-auto p-2 space-y-1.5 min-h-[80px]">
++        {isLoading && <BoardColumnSkeleton />}
++        {!isLoading && items.length === 0 && (
++          <div data-testid="board-due-empty" className="flex flex-col items-center gap-2 py-8 text-center">
++            <p className="text-xs text-muted-foreground italic">Nada aqui</p>
++            <p className="text-xs text-muted-foreground/70">{policy}</p>
++          </div>
++        )}
++        {!isLoading && items.map(item => (
++          <WorkItemCard
++            key={item.id}
++            item={item}
++            mode="board"
++            onOpen={() => onOpen(item)}
++            onMoveTo={(to) => onMoveTo(item, to)}
++            onDelete={() => onDelete(item)}
++            contactName={item.contact?.name ?? undefined}
++            onOpenContact={onOpenContact ? () => onOpenContact(item) : undefined}
++            onRequestWaitingReason={onRequestWaitingReason ? () => onRequestWaitingReason(item) : undefined}
++            onComplete={onComplete ? () => onComplete(item) : undefined}
++            onReopen={onReopen ? () => onReopen(item) : undefined}
++            onSnooze={onSnooze ? (minutes) => onSnooze(item, minutes) : undefined}
++            onClearReminder={onClearReminder ? () => onClearReminder(item) : undefined}
++            onOpenReminder={onOpenReminder ? () => onOpenReminder(item) : undefined}
++          />
++        ))}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/tasks/board/TasksBoardMode.tsx b/src/components/tasks/board/TasksBoardMode.tsx
+index 696b5bebb5..bb8a32c787 100644
+--- a/src/components/tasks/board/TasksBoardMode.tsx
++++ b/src/components/tasks/board/TasksBoardMode.tsx
+@@ -1,11 +1,13 @@
+-import { useCallback, useEffect, useRef, useState } from 'react';
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+ import { DragDropContext, type DropResult } from '@hello-pangea/dnd';
+ import { toast } from 'sonner';
+ import { ChevronLeft, ChevronRight } from 'lucide-react';
+ import { BoardColumn }      from './BoardColumn';
++import { BoardDueColumn }   from './BoardDueColumn';
+ import type { WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
+ import type { WorkItemInput, MoveOpts } from '@/hooks/tasks/useMyWorkItems';
+ import { KANBAN_COLUMNS } from '@/hooks/tasks/workItem.types';
++import { boardDueColumns } from '@/hooks/tasks/workItemBoardGroups';
+ import { resolveDragEnd, type DragEndResolution } from './resolveDragEnd';
+ import { BOARD_ORDER, colunaVizinha, resolverMoverPorTeclado, bordasDeRolagem } from './boardInteracao';
+ import { useNarrowViewport, usePointerCoarse, usePressaoLonga } from '../shared/pointerMedia';
+@@ -35,6 +37,27 @@ interface Props extends WorkItemCardActions {
+ // Etapa 094: as colunas do trilho na ordem — a mesma fonte do `boardInteracao`.
+ const BOARD_COLUMNS: WorkItemStatus[] = BOARD_ORDER;
+ 
++/**
++ * Etapa 102 (D1): como o Quadro agrupa as colunas. `estado` é o padrão (imagem 05);
++ * `prazo` é a alternância opcional (imagem 03, etapa 101) e é **somente leitura**.
++ */
++type BoardGroupMode = 'estado' | 'prazo';
++
++/** Preferência do agrupamento do Quadro (mesmo padrão do `tasks-mode`). */
++const BOARD_GROUP_STORAGE_KEY = 'tasks-board-group';
++
++/** Botão-pílula da barra (alvo de 40 px); ativo com o mesmo realce da etapa 093. */
++const classeDoBotao = (ativo: boolean) =>
++  `min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors ${
++    ativo ? 'border-primary/40 bg-primary/10 text-foreground' : 'border-border/70 text-muted-foreground hover:bg-muted'
++  }`;
++
++/** Lê a preferência salva; qualquer valor que não seja `prazo` cai em `estado`. */
++function lerAgrupamentoSalvo(): BoardGroupMode {
++  if (typeof localStorage === 'undefined') return 'estado';
++  return localStorage.getItem(BOARD_GROUP_STORAGE_KEY) === 'prazo' ? 'prazo' : 'estado';
++}
++
+ /** Rótulo da coluna na faixa de navegação (mesma fonte das colunas). */
+ function rotuloDaColuna(status: WorkItemStatus): string {
+   return KANBAN_COLUMNS.find(c => c.status === status)?.label ?? status;
+@@ -76,6 +99,30 @@ export function TasksBoardMode({
+     : BOARD_COLUMNS.filter(s => s !== 'done');
+   const trilhoRef     = useRef<HTMLDivElement>(null);
+   const [colunaVisivel, setColunaVisivel] = useState(0);
++  // Etapa 102 (D1): o agrupamento do Quadro, persistido como o modo do módulo —
++  // a leitura acontece só na montagem (sem efeito).
++  const [agruparPor, setAgruparPor] = useState<BoardGroupMode>(lerAgrupamentoSalvo);
++  const porPrazo = agruparPor === 'prazo';
++
++  /** Troca o agrupamento, grava a preferência e devolve a faixa à 1ª coluna. */
++  const trocarAgrupamento = useCallback((modo: BoardGroupMode) => {
++    setAgruparPor(modo);
++    setColunaVisivel(0);
++    if (typeof localStorage !== 'undefined') localStorage.setItem(BOARD_GROUP_STORAGE_KEY, modo);
++  }, []);
++
++  // Etapa 102: o recorte por prazo sai da MESMA lista do Quadro (B13, sem
++  // consulta nova) e, com a lista completa em mãos, o agrupamento conta o mesmo
++  // conjunto que o arrasto das colunas por estado.
++  const itensDoQuadro = useMemo(
++    () => Object.values(byStatusFull ?? byStatus).flat(),
++    [byStatus, byStatusFull],
++  );
++  const colunasPrazo = useMemo(() => boardDueColumns(itensDoQuadro), [itensDoQuadro]);
++  /** Rótulos na ordem renderizada — a faixa estreita (81/99) serve aos dois agrupamentos. */
++  const rotulosDasColunas = porPrazo
++    ? colunasPrazo.map(c => c.label)
++    : colunasVisiveis.map(rotuloDaColuna);
+   // Etapa 098: sombras das bordas — só onde ainda há conteúdo escondido.
+   const [bordas, setBordas] = useState({ esq: false, dir: false });
+ 
+@@ -227,7 +274,7 @@ export function TasksBoardMode({
+     }
+   }, [aplicarDecisao, byStatus, byStatusFull, doingCount, dragSourceStatus]);
+ 
+-  const ultimaColuna = colunasVisiveis.length - 1;
++  const ultimaColuna = rotulosDasColunas.length - 1;
+ 
+   return (
+     <DragDropContext
+@@ -241,23 +288,49 @@ export function TasksBoardMode({
+             switch "Mostrar concluídas" da barra de filtros, que corta os ITENS da
+             consulta — aqui o que muda é a COLUNA. Sem "ordenar coluna": a posição
+             manual e a ordem por data de conclusão são as decisões de
+-            docs/design/TAREFAS_QUADRO_STATUS.md. */}
+-        <div className="flex w-full min-w-0 items-center justify-end gap-2" data-testid="board-toolbar">
++            docs/design/TAREFAS_QUADRO_STATUS.md.
++            Etapa 102 (D1): a barra ganha o "Agrupar por: Estado | Prazo" — o
++            "Concluídas" é do agrupamento por estado (a coluna por prazo já traz
++            as concluídas de 7 dias), por isso ele só aparece em Estado. */}
++        <div className="flex w-full min-w-0 flex-wrap items-center justify-end gap-2" data-testid="board-toolbar">
++          <div className="flex items-center gap-1.5" role="group" aria-label="Agrupar por" data-testid="board-group-toggle">
++            <span className="text-xs text-muted-foreground">Agrupar por:</span>
++            {(['estado', 'prazo'] as const).map(modo => (
++              <button
++                key={modo}
++                type="button"
++                data-testid={`board-group-${modo}`}
++                aria-pressed={agruparPor === modo}
++                onClick={() => trocarAgrupamento(modo)}
++                className={classeDoBotao(agruparPor === modo)}
++              >
++                {modo === 'estado' ? 'Estado' : 'Prazo'}
++              </button>
++            ))}
++          </div>
++          {/* Etapa 093: o "Concluídas" é do agrupamento por estado (o por prazo já
++              traz as concluídas de 7 dias) — no prazo ele sai de cena. */}
++          {!porPrazo && (
+           <button
+             type="button"
+             data-testid="board-done-toggle"
+             aria-pressed={mostrarConcluidas}
+             onClick={() => { setMostrarConcluidas(v => !v); setColunaVisivel(0); }}
+-            className={`min-h-10 min-w-10 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors ${
+-              mostrarConcluidas
+-                ? 'border-primary/40 bg-primary/10 text-foreground'
+-                : 'border-border/70 text-muted-foreground hover:bg-muted'
+-            }`}
++            className={classeDoBotao(mostrarConcluidas)}
+           >
+             Concluídas
+           </button>
++          )}
+         </div>
+ 
++        {/* Etapa 102: o agrupamento por prazo é SOMENTE LEITURA (D1) — a dica
++            diz, à vista, por que a alça de arrasto sumiu e o que usar no lugar. */}
++        {porPrazo && (
++          <p data-testid="board-due-hint" className="w-full min-w-0 text-[11px] text-muted-foreground">
++            Agrupamento por prazo é somente leitura: arrastar fica desligado — para mover uma tarefa, use o menu do cartão.
++          </p>
++        )}
++
+         {/* Etapa 81: setas ‹ › — só na tela estreita, onde as 5 colunas não cabem */}
+         {telaEstreita && (
+           <div className="flex w-full min-w-0 items-center gap-2" data-testid="board-nav">
+@@ -272,7 +345,7 @@ export function TasksBoardMode({
+               <ChevronLeft className="h-4 w-4" />
+             </button>
+             <span className="flex-1 min-w-0 truncate text-center text-[13px] font-semibold text-foreground">
+-              {rotuloDaColuna(colunasVisiveis[Math.min(colunaVisivel, ultimaColuna)])}
++              {rotulosDasColunas[Math.min(colunaVisivel, ultimaColuna)]}
+             </span>
+             <button
+               type="button"
+@@ -311,42 +384,62 @@ export function TasksBoardMode({
+             onKeyDown={handleTeclado}
+             className="flex w-full min-w-0 gap-3 h-full overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4"
+           >
+-          {colunasVisiveis.map(status => (
+-            <BoardColumn
+-              key={status}
+-              status={status}
+-              items={byStatus[status] ?? []}
+-              isLoading={isLoading}
+-              doingCount={doingTotal}
+-              dragSourceStatus={dragSourceStatus}
+-              dragDisabled={dragDesligado}
+-              pressaoArrasto={pressaoArrasto}
+-              shake={colunaTremendo === status}
+-              onOpen={onOpen}
+-              onMoveTo={(it, to) => (onMoveTo ?? onMove)(it, to)}
+-              onDelete={onDelete}
+-              onCreate={status === 'backlog' ? onCreate : undefined}
+-              onOpenContact={onOpenContact}
+-              onRequestWaitingReason={onRequestWaitingReason}
+-              onComplete={onComplete}
+-              onReopen={onReopen}
+-              onSnooze={onSnooze}
+-              onClearReminder={onClearReminder}
+-              onOpenReminder={onOpenReminder}
+-            />
+-          ))}
++          {porPrazo
++            ? colunasPrazo.map(col => (
++              <BoardDueColumn
++                key={col.key}
++                columnKey={col.key}
++                label={col.label}
++                items={col.items}
++                isLoading={isLoading}
++                onOpen={onOpen}
++                onMoveTo={(it, to) => (onMoveTo ?? onMove)(it, to)}
++                onDelete={onDelete}
++                onOpenContact={onOpenContact}
++                onRequestWaitingReason={onRequestWaitingReason}
++                onComplete={onComplete}
++                onReopen={onReopen}
++                onSnooze={onSnooze}
++                onClearReminder={onClearReminder}
++                onOpenReminder={onOpenReminder}
++              />
++            ))
++            : colunasVisiveis.map(status => (
++              <BoardColumn
++                key={status}
++                status={status}
++                items={byStatus[status] ?? []}
++                isLoading={isLoading}
++                doingCount={doingTotal}
++                dragSourceStatus={dragSourceStatus}
++                dragDisabled={dragDesligado}
++                pressaoArrasto={pressaoArrasto}
++                shake={colunaTremendo === status}
++                onOpen={onOpen}
++                onMoveTo={(it, to) => (onMoveTo ?? onMove)(it, to)}
++                onDelete={onDelete}
++                onCreate={status === 'backlog' ? onCreate : undefined}
++                onOpenContact={onOpenContact}
++                onRequestWaitingReason={onRequestWaitingReason}
++                onComplete={onComplete}
++                onReopen={onReopen}
++                onSnooze={onSnooze}
++                onClearReminder={onClearReminder}
++                onOpenReminder={onOpenReminder}
++              />
++            ))}
+           </div>
+         </div>
+ 
+         {/* Etapa 81: 5 dots — indicador de página (só na tela estreita) */}
+         {telaEstreita && (
+           <div className="flex w-full items-center justify-center gap-1.5" data-testid="board-dots">
+-            {colunasVisiveis.map((status, i) => (
++            {rotulosDasColunas.map((rotulo, i) => (
+               <button
+-                key={status}
++                key={rotulo}
+                 type="button"
+                 data-testid={`board-dot-${i}`}
+-                aria-label={`Ir para ${rotuloDaColuna(status)}`}
++                aria-label={`Ir para ${rotulo}`}
+                 aria-current={colunaVisivel === i ? 'true' : undefined}
+                 onClick={() => irParaColuna(i)}
+                 className={`h-1.5 rounded-full transition-all ${

@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/alternador-agrupar-quadro-prazo-102-2610161132f05f
+
+········
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:33:32
+   Duration  6.43s (transform 2.00s, setup 562ms, import 3.22s, tests 1.17s, environment 1.19s)
+
