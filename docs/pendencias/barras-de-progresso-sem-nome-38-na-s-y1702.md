@@ -1,7 +1,9 @@
 # Y17-02 — Barras de progresso sem nome (38 nós)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `ProgressBar` (DashboardCard.tsx:300) passou a aceitar `label` e emite `role="progressbar"` + `aria-valuenow/min/max`; os 8 `<Progress>` do shadcn sem nome tambem foram rotulados. 2577 testes verdes, tsc limpo, lint sem divida nova.
+
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
 ## Descrição e origem

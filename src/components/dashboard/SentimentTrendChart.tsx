@@ -114,7 +114,7 @@ export function SentimentTrendChart({ onNavigateTab }: { onNavigateTab?: (tab: s
           delta={null} tile="green" icon={Smile} bars={null} barsColor="green"
           footer={stats && (
             <div className="mt-1">
-              <ProgressBar value={stats.avgPositive} tone="success" height={6} />
+              <ProgressBar value={stats.avgPositive} tone="success" height={6} label="Sentimento positivo médio" />
               <p className="text-xs text-muted-foreground mt-2">{Math.round(totalAnalyses * stats.avgPositive / 100).toLocaleString('pt-BR')} de {totalAnalyses.toLocaleString('pt-BR')} conversas</p>
             </div>
           )}
@@ -123,7 +123,7 @@ export function SentimentTrendChart({ onNavigateTab }: { onNavigateTab?: (tab: s
           delta={null} tile="red" icon={Frown} bars={null} barsColor="red"
           footer={stats && (
             <div className="mt-1">
-              <ProgressBar value={stats.avgNegative} tone="danger" height={6} />
+              <ProgressBar value={stats.avgNegative} tone="danger" height={6} label="Sentimento negativo médio" />
               <p className="text-xs text-muted-foreground mt-2">{Math.round(totalAnalyses * stats.avgNegative / 100).toLocaleString('pt-BR')} de {totalAnalyses.toLocaleString('pt-BR')} conversas</p>
             </div>
           )}

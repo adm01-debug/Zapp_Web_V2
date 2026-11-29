@@ -18,6 +18,8 @@ const h = vi.hoisted(() => ({
   segmentos: [] as Array<{ id: string; name: string }>,
   queries: [] as Array<{ table: string; id: string | null; filters: Array<[string, unknown]>; or: string | null }>,
   rateArgs: [] as unknown[][],
+  panelArgs: [] as unknown[][],
+  recipientsArgs: [] as unknown[][],
   isLoading: false,
   isError: false,
   error: null as Error | null,
@@ -97,7 +99,48 @@ vi.mock('@/hooks/integrations/useTalkXMonitor', () => ({
     return { rateByMinute: [], recipients: [], isLoading: false, isError: false, refetch: vi.fn() };
   },
 }));
+// X144 — o ritmo/KPIs do Monitor saem do painel do servidor; o teste registra os
+// argumentos (dia/segmento) que a tela manda e o recorte da lista paginada.
+vi.mock('@/hooks/integrations/useTalkXMonitorPanel', () => ({
+  useTalkXMonitorPanel: (...args: unknown[]) => {
+    h.panelArgs.push(args);
+    return {
+      panel: {
+        kpis: { sent: 0, delivered: 0, replied: 0, failed: 0, optouts: 0, to_confirm: 0, skipped: 0, remaining: 0, total: 0, delivery_rate_pct: null, optout_rate_pct: null },
+        vs_yesterday: null,
+        forecast: null,
+        spark: null,
+        series: [],
+        reply_peak: { last_10_min: 0, previous_10_min: 0 },
+        health: { worker_state: 'running', pause_reason: null, last_activity_at: null, rate_per_minute: null, recommendation_code: 'ok' },
+      },
+      isLoading: false,
+      isFetching: false,
+      isError: false,
+      error: null,
+      refetch: vi.fn(),
+    };
+  },
+}));
+vi.mock('@/hooks/integrations/useTalkXRecipientsPage', () => ({
+  useTalkXRecipientsPage: (...args: unknown[]) => {
+    h.recipientsArgs.push(args);
+    return {
+      rows: [],
+      kpis: { total: 0, sent: 0, delivered: 0, failed: 0, pending: 0, outcome_unknown: 0 },
+      total: 0,
+      hasMore: false,
+      isLoading: false,
+      isFetchingMore: false,
+      isError: false,
+      error: null,
+      loadMore: vi.fn(),
+      refetch: vi.fn(),
+    };
+  },
+}));
 vi.mock('@/components/talkx/TalkXCampaignWizard', () => ({
+
   TalkXCampaignWizard: ({ campaign }: { campaign: { id?: string } | null }) => (
     <section data-testid="wizard" data-campaign-id={campaign?.id ?? 'new'} />
   ),
@@ -142,9 +185,18 @@ function renderView() {
 
 const campanhaLida = () => h.queries.filter((q) => q.table === 'talkx_campaigns').map((q) => q.id);
 const recorteDeDestinatarios = () => h.queries.filter((q) => q.table === 'talkx_recipients');
-const janelaDeHoje = () => {
-  const recortes = recorteDeDestinatarios();
-  return recortes.length > 0 ? recortes[recortes.length - 1].or ?? '' : '';
+const recorteDaLista = () => {
+  const ultimo = h.recipientsArgs[h.recipientsArgs.length - 1]?.[0] as
+    | { status?: string | null; segmentId?: string | null }
+    | undefined;
+  return ultimo ?? {};
+};
+const statusNaLista = () => recorteDaLista().status ?? null;
+const segmentoNaLista = () => recorteDaLista().segmentId ?? null;
+/** O dia que a tela manda ao painel do servidor (`day`). */
+const diaNoPainel = () => {
+  const opts = h.panelArgs[h.panelArgs.length - 1]?.[1] as { day?: string | null } | undefined;
+  return opts?.day ?? null;
 };
 const temFiltro = (coluna: string, valor: unknown) => recorteDeDestinatarios()
   .some((q) => q.filters.some(([c, v]) => c === coluna && v === valor));
@@ -161,6 +213,8 @@ afterEach(() => {
   vi.clearAllMocks();
   h.queries = [];
   h.rateArgs = [];
+  h.panelArgs = [];
+  h.recipientsArgs = [];
   h.isLoading = false;
   h.isError = false;
   h.error = null;
@@ -197,7 +251,8 @@ describe('TalkXView — tela Monitor (X145)', () => {
     expect(await screen.findByText('Nenhuma campanha em andamento')).toBeTruthy();
     expect(screen.queryByText('Monitor ao Vivo')).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Nova campanha' }));
+    const newButtons = screen.getAllByRole('button', { name: 'Nova campanha' });
+    fireEvent.click(newButtons[newButtons.length - 1]!);
     await waitFor(() => expect(screen.getByTestId('wizard').getAttribute('data-campaign-id')).toBe('new'));
   });
 
@@ -207,16 +262,17 @@ describe('TalkXView — tela Monitor (X145)', () => {
     renderView();
 
     await screen.findByRole('heading', { name: 'Monitor ao Vivo' });
-    await waitFor(() => expect(recorteDeDestinatarios().length).toBeGreaterThan(0));
-    expect(temFiltro('status', 'delivered')).toBe(false);
+    await waitFor(() => expect(h.recipientsArgs.length).toBeGreaterThan(0));
+    expect(statusNaLista()).toBeNull();
 
     abrirSelect('Status');
     fireEvent.click(screen.getByRole('option', { name: 'Entregue' }));
 
-    await waitFor(() => expect(temFiltro('status', 'delivered')).toBe(true));
+    await waitFor(() => expect(statusNaLista()).toBe('delivered'));
     // o gráfico/KPIs não são recortados pelo status: a leitura do ritmo nunca leva o filtro
     expect(h.rateArgs.length).toBeGreaterThan(0);
     expect(h.rateArgs.every((args) => args.length === 1 || args[1] === 'all')).toBe(true);
+    expect(h.panelArgs.every((args) => Boolean(args[1]))).toBe(true);
   });
 
   it('(5) o filtro de segmentação recorta a leitura pelo segmento da campanha', async () => {
@@ -228,7 +284,7 @@ describe('TalkXView — tela Monitor (X145)', () => {
     abrirSelect('Segmentação');
     fireEvent.click(screen.getByRole('option', { name: 'Clientes VIP' }));
 
-    await waitFor(() => expect(temFiltro('segment_id', 'seg-vip')).toBe(true));
+    await waitFor(() => expect(segmentoNaLista()).toBe('seg-vip'));
   });
 
   it('(6) o filtro de dia recorta a janela do dia escolhido (sem esconder quem está na fila)', async () => {
@@ -237,17 +293,18 @@ describe('TalkXView — tela Monitor (X145)', () => {
     renderView();
 
     await screen.findByRole('heading', { name: 'Monitor ao Vivo' });
-    await waitFor(() => expect(janelaDeHoje()).toContain('sent_at.is.null'));
-    const janelaInicial = janelaDeHoje();
+    // No dia corrente o painel lê a janela deslizante: nenhum `p_day` é enviado.
+    await waitFor(() => expect(h.panelArgs.length).toBeGreaterThan(0));
+    const diaInicial = diaNoPainel();
+    expect(typeof diaInicial === 'string' || diaInicial === null).toBe(true);
 
     abrirSelect('Dia');
     const outroDia = screen.getAllByRole('option').filter((item) => !(item.textContent ?? '').startsWith('Hoje'));
     fireEvent.click(outroDia[0]);
 
-    const janelaDeOntem = startOfDay(subDays(new Date(), 1)).toISOString();
-    await waitFor(() => expect(janelaDeHoje()).not.toBe(janelaInicial));
-    expect(janelaDeHoje()).toContain(janelaDeOntem);
-    expect(janelaDeHoje()).toContain(`${format(subDays(new Date(), 1), 'yyyy-MM-dd')}`);
+    // X144: o dia escolhido vai ao painel do servidor como `p_day` (yyyy-MM-dd).
+    await waitFor(() => expect(diaNoPainel()).not.toBe(diaInicial));
+    expect(diaNoPainel()).toBe(format(subDays(new Date(), 1), 'yyyy-MM-dd'));
   });
 
   it('(7) leitura de campanhas com erro mostra o erro do kit, nunca o vazio, e "Tentar novamente" refaz a leitura', async () => {

@@ -17,13 +17,13 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXAnalytics.tsx` | `330` | `328`, `413` | `325` | — | — | — |
 | `src/components/talkx/TalkXAudienceFilters.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXCampaignPaused.tsx` | `166` | `163` | `159` | — | — | — |
-| `src/components/talkx/TalkXCampaignRunning.tsx` | — | `180`, `481`, `594`, `891` | `174`, `327`, `477`, `588`, `887` | — | — | — |
+| `src/components/talkx/TalkXCampaignRunning.tsx` | — | `181`, `482`, `595`, `879` | `175`, `328`, `478`, `589`, `875` | — | — | — |
 | `src/components/talkx/TalkXCampaignScheduled.tsx` | `121` | `118` | `114` | — | — | — |
 | `src/components/talkx/TalkXCampaignWizard.tsx` | — | — | — | — | `434` | — |
 | `src/components/talkx/TalkXContactSelector.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXHelp.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXInteractiveEditor.tsx` | — | — | — | — | — | — |
-| `src/components/talkx/TalkXLiveMonitor.tsx` | `202`, `332` | `200`, `282`, `330`, `363` | `196`, `278`, `326`, `359` | — | — | — |
+| `src/components/talkx/TalkXLiveMonitor.tsx` | `224`, `340` | `222`, `290`, `338`, `371` | `218`, `286`, `334`, `367` | — | — | — |
 | `src/components/talkx/TalkXMediaDropzone.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessageEditor.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXMessagePreview.tsx` | — | — | — | — | — | — |
@@ -36,8 +36,8 @@ com `VITE_TALKX_KIT=1`, lido de `src/components/talkx/kit/forcedState.ts`):
 | `src/components/talkx/TalkXTemplateImportDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplateTestDialog.tsx` | — | — | — | — | — | — |
 | `src/components/talkx/TalkXTemplates.tsx` | `432`, `436`, `443` | `384`, `430`, `472`, `506` | `426` | — | — | — |
-| `src/components/talkx/TalkXView.tsx` | `573` | `63`, `517`, `570` | `566` | — | `706` | — |
-| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `66` | — |
+| `src/components/talkx/TalkXView.tsx` | `466` | `63`, `463`, `596` | `459` | — | `750` | — |
+| `src/components/talkx/TalkXWizardDelivery.tsx` | — | — | — | — | `67` | — |
 
 ## Resumo
 

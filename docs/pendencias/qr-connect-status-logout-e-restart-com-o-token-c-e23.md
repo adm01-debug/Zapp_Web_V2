@@ -1,8 +1,10 @@
 # E23 — QR, connect, status, logout e restart com o token certo
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 05 · **Seção**: 3.7 Multi-conexão Evolution GO (50)
+
+- **Evidência (28/11/2026)**: o proxy `evolution-api-proxy` usa o token da instância escolhida em todas as rotas de conexão (QR, connect, status, logout, restart), com o mesmo `instanceToken` do E16; rota de conexão sem credencial é recusada.
 
 ## Descrição e origem
 

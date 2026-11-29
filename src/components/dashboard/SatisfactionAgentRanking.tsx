@@ -52,7 +52,7 @@ export function SatisfactionAgentRanking({ open, onOpenChange, agents }: Satisfa
                 </div>
                 <div className="text-right">
                   <div className={`text-xl font-bold ${getCSATColor(agent.csat)}`}>{agent.csat}%</div>
-                  <Progress value={agent.csat} className="w-24 h-2" />
+                  <Progress value={agent.csat} aria-label={`CSAT de ${agent.agentName}`} className="w-24 h-2" />
                 </div>
               </motion.div>
             ))}

@@ -356,7 +356,7 @@ function QueuesWidget({ stats }: { stats: DashboardStats }) {
                       </div>
                     </div>
                     <div className="relative">
-                      <Progress value={progressPercent} className="h-2.5 bg-muted" />
+                      <Progress value={progressPercent} aria-label={`Atendentes online da fila ${queue.name}`} className="h-2.5 bg-muted" />
                       <motion.div className="absolute inset-0 rounded-full opacity-30" style={{ background: `linear-gradient(90deg, ${queue.color}, transparent)`, width: `${progressPercent}%` }} animate={{ opacity: [0.3, 0.5, 0.3] }} transition={{ duration: 2, repeat: Infinity }} />
                     </div>
                   </motion.div>

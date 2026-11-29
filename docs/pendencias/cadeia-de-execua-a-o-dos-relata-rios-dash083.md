@@ -1,8 +1,10 @@
 # DASH-083 — Cadeia de execução dos relatórios
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P0
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
+
+- **Evidência (28/11/2026)**: o commit `01737c9ec5` unifica o envio na edge `send-scheduled-report` por `configId`; a migration `20261120080000_scheduled_report_cron.sql` registra o vault e o job `cron.schedule('send-scheduled-report-trigger','*/2 * * * *')`. O commit `03350f4456` traz 3 execuções seguidas do `db-live-guard` sem drift, ou seja, o cron está de pé em produção.
 
 ## Descrição e origem
 
