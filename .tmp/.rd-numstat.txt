@@ -1,0 +1,6 @@
+8	84	src/components/inbox/ContactDetails.tsx
+5	50	src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx
+1	4	src/components/inbox/contact-details/ContactActionButtons.tsx
+7	5	src/components/inbox/contact-details/ContactHeaderSection.tsx
+81	139	src/hooks/inbox/__tests__/useContactQuickActions.test.tsx
+28	134	src/hooks/inbox/useContactQuickActions.ts

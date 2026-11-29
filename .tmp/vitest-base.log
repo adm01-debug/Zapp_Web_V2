@@ -1,0 +1,273 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/testes-quickactions-vip-bloqueio-26101319357711/.tmp/prova-base
+
+stderr | src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: etiquetas de contato não existem) > erro na chamada de bloqueio: avisa e não oferece Desfazer nem persiste
+[2026-10-13T23:58:41.996Z] [ERROR] [App] [sid:fb409006] Evolution API error (update-block-status): { message: 'edge 500' }
+
+xxx··x··x·x
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx > ContactDetails — ações rápidas persistem (cartão #241) > "Bloquear" impede novas mensagens pelo fluxo real (update-block-status na edge) e grava a tag
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [
+          "Bloqueado",
+        ],
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx:155:26
+    153|     );
+    154|     // A função de tags de contato não existe mais: nada é escrito em …
+    155|     expect(h.update).not.toHaveBeenCalled();
+       |                          ^
+    156|   });
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx > ContactDetails — ações rápidas persistem (cartão #241) > a seção "Tags" e a ação "Marcar VIP" não existem mais no painel
+AssertionError: expected <div data-state="closed" …(3)>…(2)</div> to be null
+
+- Expected:
+null
+
++ Received:
+<div
+  class="mx-4 mb-3 rounded-xl border border-border bg-muted/20 overflow-hidden"
+  data-orientation="vertical"
+  data-state="closed"
+  data-testid="sidebar-section-tags"
+>
+  <h3
+    class="flex"
+    data-orientation="vertical"
+    data-state="closed"
+  >
+    <button
+      aria-expanded="false"
+      class="flex flex-1 items-center justify-between font-medium transition-all [&[data-state=open]>svg]:rotate-180 px-3 py-3 hover:no-underline hover:bg-transparent [&>svg]:w-3.5 [&>svg]:h-3.5 [&>svg]:text-muted-foreground"
+      data-orientation="vertical"
+      data-radix-collection-item=""
+      data-state="closed"
+      id="radix-_r_2h_"
+      type="button"
+    >
+      <div
+        class="flex items-center gap-2.5 text-left min-w-0"
+      >
+        <div
+          class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-primary/15 text-primary [&>svg]:w-4 [&>svg]:h-4"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-tag"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+            />
+            <circle
+              cx="7.5"
+              cy="7.5"
+              fill="currentColor"
+              r=".5"
+            />
+          </svg>
+        </div>
+        <div
+          class="min-w-0"
+        >
+          <div
+            class="text-sm font-semibold text-foreground leading-tight"
+          >
+            Tags
+          </div>
+          <div
+            class="text-xs text-muted-foreground truncate"
+          >
+            Marcadores locais do contato
+          </div>
+        </div>
+      </div>
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-chevron-down h-4 w-4 shrink-0 transition-transform duration-200"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m6 9 6 6 6-6"
+        />
+      </svg>
+    </button>
+  </h3>
+  <div
+    aria-labelledby="radix-_r_2h_"
+    class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    data-orientation="vertical"
+    data-state="closed"
+    hidden=""
+    id="radix-_r_2i_"
+    role="region"
+    style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width);"
+  />
+</div>
+
+ ❯ src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx:173:58
+    171|   it('a seção "Tags" e a ação "Marcar VIP" não existem mais no painel'…
+    172|     render(<ContactDetails conversation={conversation} onClose={() => …
+    173|     expect(screen.queryByTestId('sidebar-section-tags')).toBeNull();
+       |                                                          ^
+    174|     expect(screen.queryByText('Marcar VIP')).toBeNull();
+    175|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: etiquetas de contato não existem) > expõe só a ação de bloqueio — sem VIP e sem as ações de etiqueta do painel
+AssertionError: expected [ 'tags', 'markVip', 'block', …(2) ] to deeply equal [ 'block' ]
+
+- Expected
++ Received
+
+  [
++   "tags",
++   "markVip",
+    "block",
++   "addTag",
++   "removeTag",
+  ]
+
+ ❯ src/hooks/inbox/__tests__/useContactQuickActions.test.tsx:104:41
+    102|     const c = makeContact();
+    103|     const { result } = renderHook(() => useContactQuickActions(c));
+    104|     expect(Object.keys(result.current)).toEqual(['block']);
+       |                                         ^
+    105|     expect(result.current.block).toBeTypeOf('function');
+    106|     expect(result.current).not.toHaveProperty('addTag');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: etiquetas de contato não existem) > block bloqueia de verdade na Evolution e NÃO persiste nada no contato
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [
+          "Bloqueado",
+        ],
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/inbox/__tests__/useContactQuickActions.test.tsx:129:26
+    127|     );
+    128|     // Nenhuma escrita em `contacts` em nenhum momento.
+    129|     expect(h.update).not.toHaveBeenCalled();
+       |                          ^
+    130|     expect(h.toast).toHaveBeenCalledWith(
+    131|       'Maria Silva bloqueado',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: etiquetas de contato não existem) > o Desfazer do bloqueio desbloqueia de verdade na Evolution e não persiste nada
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 2 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [
+          "Bloqueado",
+        ],
+      },
+    ]
+
+  2nd vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [],
+      },
+    ]
+
+
+Number of calls: 2
+
+ ❯ src/hooks/inbox/__tests__/useContactQuickActions.test.tsx:144:26
+    142|     await clickUndo();
+    143|     expect(invokeCalls().map((b) => b.status)).toEqual(['block', 'unbl…
+    144|     expect(h.update).not.toHaveBeenCalled();
+       |                          ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: etiquetas de contato não existem) > dois cliques de Bloquear concorrentes disparam uma única chamada de bloqueio
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [
+          "Bloqueado",
+        ],
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/inbox/__tests__/useContactQuickActions.test.tsx:181:26
+    179|     });
+    180|     expect(invokeCalls().filter((b) => b.status === 'block')).toHaveLe…
+    181|     expect(h.update).not.toHaveBeenCalled();
+       |                          ^
+    182|   });
+    183|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 5 passed (11)
+   Start at  20:58:39
+   Duration  4.88s (transform 1.70s, setup 618ms, import 2.64s, tests 1.34s, environment 2.04s)
+

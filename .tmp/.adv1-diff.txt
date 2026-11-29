@@ -1,0 +1,807 @@
+diff --git a/src/components/inbox/ContactDetails.tsx b/src/components/inbox/ContactDetails.tsx
+index 5122c5387d..84fba65d25 100644
+--- a/src/components/inbox/ContactDetails.tsx
++++ b/src/components/inbox/ContactDetails.tsx
+@@ -3,10 +3,8 @@ import { EditContactDialog } from './contact-details/EditContactDialog';
+ import { buildEditContactShape } from './contact-details/editContactShape';
+ import { Conversation } from '@/types/chat';
+ import { Button } from '@/components/ui/button';
+-import { Badge } from '@/components/ui/badge';
+-import { Input } from '@/components/ui/input';
+ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+-import { PanelRightClose, Plus, Tag, TagsIcon, X, Brain } from 'lucide-react';
++import { PanelRightClose, Brain } from 'lucide-react';
+ import { motion, AnimatePresence } from 'framer-motion';
+ import { ContactHeaderSection } from './contact-details/ContactHeaderSection';
+ import { ContactSidebarSections } from './contact-details/sidebar/ContactSidebarSections';
+@@ -15,7 +13,7 @@ import { ContactIntelligencePanel } from './contact-details/ContactIntelligenceP
+ import { useContactEnrichedData } from '@/hooks/crm/useContactEnrichedData';
+ import { useConversationActions } from '@/hooks/chat/useConversationActions';
+ import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
+-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
++import { Accordion } from '@/components/ui/accordion';
+ import { getStoredSidebarState, saveSidebarState } from './contact-details/sidebar/sidebarSections';
+ 
+ interface ContactDetailsProps {
+@@ -66,13 +64,14 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
+ 
+   const quickActions = useContactQuickActions(contact);
+ 
+-  // VIP/bloquear/tags gravam via useContactQuickActions; Arquivar delega ao
+-  // archiveContact (semântica única: zera assigned_to e o Desfazer restaura o
+-  // valor anterior real — decisão do dono em 06/10, cartão #241).
++  // Bloquear grava via useContactQuickActions (bloqueio real na Evolution);
++  // Arquivar delega ao archiveContact (semântica única: zera assigned_to e o
++  // Desfazer restaura o valor anterior real — decisão do dono em 06/10,
++  // cartão #241). VIP não existe mais: a função de tags de contato foi
++  // removida (ordem de 12/10) e a coluna dedicada ainda não está na base.
+   const handleQuickAction = (action: string) => {
+     switch (action) {
+       case 'edit': setEditDialogOpen(true); break;
+-      case 'vip': void quickActions.markVip(); break;
+       case 'archive': void archiveContact(contact.id); break;
+       case 'block': void quickActions.block(); break;
+     }
+@@ -105,7 +104,7 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
+       <div className="flex-1 min-h-0 flex flex-col">
+         <AnimatePresence>
+           {showCompactHeader && (
+-            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isCompact tags={quickActions.tags} />
++            <ContactHeaderSection contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation} onQuickAction={handleQuickAction} isCompact />
+           )}
+         </AnimatePresence>
+ 
+@@ -113,7 +112,6 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
+           contact={{ ...contact, avatar: contact.avatar ?? undefined, email: contact.email ?? undefined }} enrichedData={enrichedData} conversation={conversation}
+           onQuickAction={handleQuickAction} hasExpandedSections={accordionValue.length > 0}
+           onCollapseAll={() => { setAccordionValue([]); saveSidebarState([]); }}
+-          tags={quickActions.tags}
+         />
+ 
+         <div ref={scrollRef} onScroll={handleScroll} className="flex-1 min-h-0 overflow-y-auto scrollbar-thin">
+@@ -129,10 +127,6 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
+             >
+               <ContactIntelligencePanel contactId={contact.id} />
+             </SidebarSection>
+-            <ContactTagsSection
+-              tags={quickActions.tags}
+-              onAddTag={quickActions.addTag} onRemoveTag={quickActions.removeTag}
+-            />
+           </Accordion>
+         </div>
+       </div>
+@@ -144,73 +138,3 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
+     </motion.div>
+   );
+ }
+-
+-interface ContactTagsSectionProps {
+-  tags: string[];
+-  onAddTag: (tag: string) => void;
+-  onRemoveTag: (tag: string) => void;
+-}
+-
+-function ContactTagsSection({ tags, onAddTag, onRemoveTag }: ContactTagsSectionProps) {
+-  const [draft, setDraft] = useState('');
+-
+-  const submit = () => {
+-    const tag = draft.trim();
+-    if (!tag) return;
+-    setDraft('');
+-    onAddTag(tag);
+-  };
+-
+-  return (
+-    <AccordionItem value="tags" data-testid="sidebar-section-tags" className="mx-4 mb-3 rounded-xl border border-border bg-muted/20 overflow-hidden">
+-      <AccordionTrigger className="px-3 py-3 hover:no-underline hover:bg-transparent [&>svg]:w-3.5 [&>svg]:h-3.5 [&>svg]:text-muted-foreground">
+-        <div className="flex items-center gap-2.5 text-left min-w-0">
+-          <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-primary/15 text-primary [&>svg]:w-4 [&>svg]:h-4"><Tag /></div>
+-          <div className="min-w-0">
+-            <div className="text-sm font-semibold text-foreground leading-tight">Tags</div>
+-            <div className="text-xs text-muted-foreground truncate">Marcadores locais do contato</div>
+-          </div>
+-          {tags.length > 0 && (
+-            <span className="text-3xs bg-primary/10 text-primary rounded-full px-1.5 py-0.5 font-semibold shrink-0">{tags.length}</span>
+-          )}
+-        </div>
+-      </AccordionTrigger>
+-      <AccordionContent className="px-3 pb-3">
+-        <div className="flex flex-wrap gap-1.5">
+-          {tags.map((tag) => (
+-            <Badge key={tag} variant="secondary" className="flex items-center gap-1 bg-primary/10 border border-primary/20 text-foreground hover:bg-primary/20 transition-all cursor-default">
+-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />{tag}
+-              <button type="button" aria-label={`Remover tag ${tag}`} onClick={() => onRemoveTag(tag)} className="ml-0.5 rounded-full hover:text-destructive transition-colors">
+-                <X className="w-3 h-3" />
+-              </button>
+-            </Badge>
+-          ))}
+-          {tags.length === 0 && (
+-            <div className="flex flex-col items-center gap-1.5 w-full py-4 text-center">
+-              <div className="w-10 h-10 rounded-full bg-muted/20 flex items-center justify-center"><TagsIcon className="w-5 h-5 text-muted-foreground/30" /></div>
+-              <p className="text-xs text-muted-foreground">Nenhuma tag adicionada</p>
+-            </div>
+-          )}
+-        </div>
+-        <div className="flex items-center gap-1.5 mt-2">
+-          <Input
+-            value={draft}
+-            onChange={(e) => setDraft(e.target.value)}
+-            onKeyDown={(e) => {
+-              if (e.key === 'Enter') {
+-                e.preventDefault();
+-                submit();
+-              }
+-            }}
+-            placeholder="Nova tag"
+-            aria-label="Nova tag"
+-            className="h-7 text-xs"
+-          />
+-          <Button type="button" variant="ghost" size="sm" aria-label="Adicionar tag" onClick={submit} className="h-7 text-xs shrink-0 hover:bg-primary/10 hover:text-primary border border-dashed border-border/40 hover:border-primary/30">
+-            <Plus className="w-3 h-3 mr-1" />Adicionar
+-          </Button>
+-        </div>
+-      </AccordionContent>
+-    </AccordionItem>
+-  );
+-}
+diff --git a/src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx b/src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx
+index 704ad74b52..1b14f44010 100644
+--- a/src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx
++++ b/src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx
+@@ -102,11 +102,6 @@ async function clickUndo() {
+ const invokeCalls = () =>
+   h.invoke.mock.calls.map((c) => (c[1] as { body: Record<string, unknown> }).body);
+ 
+-/** O selo VIP do cabeçalho é o Badge com ícone Crown — o chip da seção Tags
+- *  também mostra o texto "VIP", então o selo se distingue pelo lucide-crown. */
+-const seloVip = () =>
+-  screen.queryAllByText('VIP').find((el) => el.parentElement?.querySelector('svg.lucide-crown'));
+-
+ describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
+   beforeAll(() => {
+     // jsdom não implementa Element.scrollTo — ContactDetails rola o painel no mount.
+@@ -123,37 +118,6 @@ describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
+     };
+   });
+ 
+-  it('"Marcar VIP" grava a tag VIP em contacts.tags; Desfazer remove de verdade', async () => {
+-    render(<ContactDetails conversation={conversation} onClose={() => {}} />);
+-    openMais();
+-    fireEvent.click(screen.getByText('Marcar VIP'));
+-    await waitFor(() => expect(h.update).toHaveBeenCalledWith({ tags: ['VIP'] }));
+-    expect(h.from).toHaveBeenCalledWith('contacts');
+-    expect(h.eq).toHaveBeenCalledWith('id', 'c1');
+-
+-    await clickUndo();
+-    await waitFor(() => expect(h.update).toHaveBeenLastCalledWith({ tags: [] }));
+-  });
+-
+-  it('o selo VIP do cabeçalho lê a mesma fonte que o botão grava (contacts.tags)', async () => {
+-    render(<ContactDetails conversation={conversation} onClose={() => {}} />);
+-    expect(seloVip()).toBeUndefined();
+-    openMais();
+-    fireEvent.click(screen.getByText('Marcar VIP'));
+-    await waitFor(() => expect(h.update).toHaveBeenCalledWith({ tags: ['VIP'] }));
+-    // O selo acompanha a escrita do botão sem recarregar a tela.
+-    await waitFor(() => expect(seloVip()).toBeTruthy());
+-  });
+-
+-  it('o selo VIP persiste após recarregar o detalhe (tag "vip" em outra caixa vem do banco)', async () => {
+-    const recarregada: Conversation = {
+-      ...conversation,
+-      contact: { ...conversation.contact, tags: ['vip'] },
+-    };
+-    render(<ContactDetails conversation={recarregada} onClose={() => {}} />);
+-    expect(seloVip()).toBeTruthy();
+-  });
+-
+   it('"Arquivar" usa a semântica do archiveContact (assigned_to: null); Desfazer restaura o valor anterior real', async () => {
+     render(<ContactDetails conversation={conversation} onClose={() => {}} />);
+     openMais();
+@@ -187,9 +151,8 @@ describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
+         }),
+       ),
+     );
+-    await waitFor(() =>
+-      expect(h.update).toHaveBeenCalledWith({ tags: ['Bloqueado'] }),
+-    );
++    // A função de tags de contato não existe mais: nada é escrito em contacts.
++    expect(h.update).not.toHaveBeenCalled();
+   });
+ 
+   it('"Bloquear" sem conexão resolvível não escreve tag nem chama a edge', async () => {
+@@ -205,17 +168,9 @@ describe('ContactDetails — ações rápidas persistem (cartão #241)', () => {
+     expect(h.update).not.toHaveBeenCalled();
+   });
+ 
+-  it('erro do banco vira toast.error e nenhum Desfazer é oferecido', async () => {
+-    h.state.error = { message: 'row-level security' };
+-    render(<ContactDetails conversation={conversation} onClose={() => {}} />);
+-    openMais();
+-    fireEvent.click(screen.getByText('Marcar VIP'));
+-    await waitFor(() => expect(h.toast.error).toHaveBeenCalled());
+-    expect(h.toast).not.toHaveBeenCalled();
+-  });
+-
+-  it('a seção "Tags" voltou ao painel de detalhes', () => {
++  it('a seção "Tags" e a ação "Marcar VIP" não existem mais no painel', () => {
+     render(<ContactDetails conversation={conversation} onClose={() => {}} />);
+-    expect(screen.getByText('Tags')).toBeInTheDocument();
++    expect(screen.queryByTestId('sidebar-section-tags')).toBeNull();
++    expect(screen.queryByText('Marcar VIP')).toBeNull();
+   });
+ });
+diff --git a/src/components/inbox/contact-details/ContactActionButtons.tsx b/src/components/inbox/contact-details/ContactActionButtons.tsx
+index b0fe72f4ab..1730b679df 100644
+--- a/src/components/inbox/contact-details/ContactActionButtons.tsx
++++ b/src/components/inbox/contact-details/ContactActionButtons.tsx
+@@ -1,6 +1,6 @@
+ import {
+   Phone, PhoneCall, Headphones, Mail, ArrowLeftRight, Video, UserPlus,
+-  Star, Archive, Ban, Briefcase, MoreHorizontal, ChevronsDownUp, RefreshCw,
++  Archive, Ban, Briefcase, MoreHorizontal, ChevronsDownUp, RefreshCw,
+ } from 'lucide-react';
+ import * as React from 'react';
+ import { toast } from 'sonner';
+@@ -216,9 +216,6 @@ export function ContactActionButtons({
+             <DropdownMenuItem onClick={() => onQuickAction?.('edit')} className="gap-2 text-xs">
+               <Briefcase className="w-3.5 h-3.5 text-primary" />Editar Contato
+             </DropdownMenuItem>
+-            <DropdownMenuItem onClick={() => onQuickAction?.('vip')} className="gap-2 text-xs">
+-              <Star className="w-3.5 h-3.5 text-warning" />Marcar VIP
+-            </DropdownMenuItem>
+             <DropdownMenuItem onClick={() => onQuickAction?.('archive')} className="gap-2 text-xs">
+               <Archive className="w-3.5 h-3.5 text-muted-foreground" />Arquivar
+             </DropdownMenuItem>
+diff --git a/src/components/inbox/contact-details/ContactHeaderSection.tsx b/src/components/inbox/contact-details/ContactHeaderSection.tsx
+index 02e2d563b7..78d92466dc 100644
+--- a/src/components/inbox/contact-details/ContactHeaderSection.tsx
++++ b/src/components/inbox/contact-details/ContactHeaderSection.tsx
+@@ -50,8 +50,9 @@ interface ContactHeaderSectionProps {
+   isCompact?: boolean;
+   hasExpandedSections?: boolean;
+   onCollapseAll?: () => void;
+-  /** Tags vivas do contato (contacts.tags) — mesma fonte que o botão "Marcar
+-   *  VIP" grava via useContactQuickActions. Quando ausente, cai em contact.tags. */
++  /** Tags vivas do contato. O painel de detalhes não passa mais esta prop (a
++   *  função de tags de contato saiu do app em 12/10); quando ausente, o selo
++   *  VIP cai em `contact.tags` (legado) — ponto do cartão TG-A. */
+   tags?: string[] | null;
+ }
+ 
+@@ -66,9 +67,10 @@ export function ContactHeaderSection({ contact, enrichedData, conversation, onQu
+   const { data: crmData } = useExternalContact360(crmIntegrationEnabled ? contact.id : undefined);
+   const crmContact = crmData?.found ? crmData.contact : null;
+   const crmCompany = crmData?.found ? crmData.company : null;
+-  // O selo VIP lê a MESMA fonte que o botão grava — a tag 'VIP' em
+-  // contacts.tags (case-insensitive, igual ao useContactQuickActions). Antes
+-  // era decidido pelo relationship_score do CRM, fonte divergente (#241).
++  // O selo VIP ainda deriva da tag 'VIP' da tabela de contatos (legado). A
++  // escrita dessa tag saiu do app em 12/10 (useContactQuickActions não grava
++  // mais etiquetas); o selo por etiqueta deve sumir quando a coluna dedicada
++  // `is_vip` entrar — ponto do cartão TG-A (decisão D-T2).
+   const isVip = (tags ?? contact.tags ?? []).some((t) => t.toLowerCase() === 'vip');
+   const firstName = contact.name.trim().split(/\s+/)[0] || 'Sem nome';
+   // Mesmo apelido (contacts.nickname) que a lista de conversas usa como nome
+diff --git a/src/hooks/inbox/__tests__/useContactQuickActions.test.tsx b/src/hooks/inbox/__tests__/useContactQuickActions.test.tsx
+index 14fa3b666d..41f1b194ae 100644
+--- a/src/hooks/inbox/__tests__/useContactQuickActions.test.tsx
++++ b/src/hooks/inbox/__tests__/useContactQuickActions.test.tsx
+@@ -1,24 +1,18 @@
+ import { describe, it, expect, beforeEach, vi } from 'vitest';
+-import { act, renderHook, waitFor } from '@testing-library/react';
++import { act, renderHook } from '@testing-library/react';
+ import { useContactQuickActions } from '../useContactQuickActions';
+ import type { ConversationContact } from '@/types/chat';
+ 
+ const h = vi.hoisted(() => {
+   const state = {
+-    error: null as { message: string } | null,
+-    failNextUpdate: false,
+     rows: {} as Record<string, unknown>,
+     invokeError: null as { message: string } | null,
+   };
+-  const eq = vi.fn(() => {
+-    if (state.failNextUpdate) {
+-      state.failNextUpdate = false;
+-      return Promise.resolve({ error: { message: 'check_violation' } });
+-    }
+-    return Promise.resolve({ error: state.error });
+-  });
+-  const update = vi.fn(() => ({ eq }));
+-  // Cadeia de select usada por useChatMediaSending/archiveContact:
++  // `update` é a ÚNICA porta de escrita em `contacts` (era por ela que a
++  // etiqueta de contato saía). Ele fica espionado para PROVAR que o hook não
++  // persiste nada no contato em nenhum caminho.
++  const update = vi.fn(() => ({ eq: vi.fn(() => Promise.resolve({ error: null })) }));
++  // Cadeia de select usada pelo resolvedor de instância do useChatMediaSending:
+   // select(...) → eq(...) → { maybeSingle | single | limit → maybeSingle }
+   let currentTable = '';
+   const terminal = (): Record<string, unknown> => ({
+@@ -42,7 +36,7 @@ const h = vi.hoisted(() => {
+     info: vi.fn(),
+     warning: vi.fn(),
+   });
+-  return { state, eq, update, select, from, invoke, toast };
++  return { state, update, from, invoke, toast };
+ });
+ 
+ vi.mock('@/integrations/supabase/client', () => ({
+@@ -50,12 +44,13 @@ vi.mock('@/integrations/supabase/client', () => ({
+ }));
+ vi.mock('sonner', () => ({ toast: h.toast }));
+ 
++// Fixture SEM o campo de marcador do contato: o hook do cartão pai (t_7aaefc5d)
++// não lê nem grava etiquetas de contato, então o contato não precisa delas.
+ function makeContact(over: Partial<ConversationContact> = {}): ConversationContact {
+   return {
+     id: 'c1',
+     name: 'Maria Silva',
+-    phone: '+5511999999999',
+-    tags: [],
++    phone: '+55 00 00000-0000', // sintético: dígitos → 5500000000000
+     conversation_status: 'open',
+     ...over,
+   };
+@@ -73,11 +68,29 @@ async function clickUndo() {
+ const invokeCalls = () =>
+   h.invoke.mock.calls.map((c) => (c[1] as { body: Record<string, unknown> }).body);
+ 
+-describe('useContactQuickActions', () => {
++/** Todos os textos já mostrados ao usuário (toast direto + métodos do sonner). */
++const toastTexts = () => {
++  const texts: string[] = [];
++  const push = (args: unknown[]) => {
++    for (const a of args) {
++      if (typeof a === 'string') texts.push(a);
++      else if (a && typeof a === 'object') {
++        for (const v of Object.values(a as Record<string, unknown>)) {
++          if (typeof v === 'string') texts.push(v);
++        }
++      }
++    }
++  };
++  push(h.toast.mock.calls.flat());
++  for (const m of [h.toast.error, h.toast.info, h.toast.success, h.toast.warning]) {
++    push(m.mock.calls.flat());
++  }
++  return texts.join(' | ');
++};
++
++describe('useContactQuickActions (ordem de 12/10: etiquetas de contato não existem)', () => {
+   beforeEach(() => {
+     vi.clearAllMocks();
+-    h.state.error = null;
+-    h.state.failNextUpdate = false;
+     h.state.invokeError = null;
+     h.state.rows = {
+       contacts: { assigned_to: 'agent-9', whatsapp_connection_id: 'conn-1' },
+@@ -85,171 +98,100 @@ describe('useContactQuickActions', () => {
+     };
+   });
+ 
+-  it('markVip grava a tag VIP em contacts.tags com UMA escrita', async () => {
+-    const c = makeContact({ tags: ['Cliente'] });
++  it('expõe só a ação de bloqueio — sem VIP e sem as ações de etiqueta do painel', () => {
++    const c = makeContact();
+     const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.markVip(); });
+-    expect(h.from).toHaveBeenCalledWith('contacts');
+-    expect(h.update).toHaveBeenCalledTimes(1);
+-    expect(h.update).toHaveBeenCalledWith({ tags: ['Cliente', 'VIP'] });
+-    expect(h.eq).toHaveBeenCalledWith('id', 'c1');
+-    expect(result.current.tags).toEqual(['Cliente', 'VIP']);
+-  });
+-
+-  it('markVip é idempotente: "vip" já presente em outra caixa não duplica nem escreve', async () => {
+-    const c = makeContact({ tags: ['vip'] });
+-    const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.markVip(); });
+-    expect(h.update).not.toHaveBeenCalled();
+-    expect(h.toast.info).toHaveBeenCalled();
+-    expect(result.current.tags).toEqual(['vip']);
++    expect(Object.keys(result.current)).toEqual(['block']);
++    expect(result.current.block).toBeTypeOf('function');
++    expect(result.current).not.toHaveProperty('addTag');
++    expect(result.current).not.toHaveProperty('removeTag');
++    expect(result.current).not.toHaveProperty('markVip');
++    expect(result.current).not.toHaveProperty('removeVip');
+   });
+ 
+-  it('o Desfazer do VIP executa a escrita reversa real (remove a tag)', async () => {
+-    const c = makeContact({ tags: [] });
++  it('block bloqueia de verdade na Evolution e NÃO persiste nada no contato', async () => {
++    const c = makeContact();
+     const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.markVip(); });
+-    expect(h.update).toHaveBeenCalledWith({ tags: ['VIP'] });
+-    await clickUndo();
+-    expect(h.update).toHaveBeenLastCalledWith({ tags: [] });
+-    await waitFor(() => expect(result.current.tags).toEqual([]));
+-  });
+-
+-  it('block bloqueia de verdade na Evolution (update-block-status) e grava a tag Bloqueado', async () => {
+-    const c = makeContact({ tags: [] });
+-    const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.block(); });
++    await act(async () => {
++      await result.current.block();
++    });
+     // A instância é resolvida pelo fluxo real (contacts.whatsapp_connection_id
+     // → whatsapp_connections.instance_id) e o bloqueio real vai para a edge.
+     expect(h.from).toHaveBeenCalledWith('whatsapp_connections');
+     expect(invokeCalls()).toContainEqual(
+       expect.objectContaining({
+         instanceName: 'inst-1',
+-        number: '5511999999999@s.whatsapp.net',
++        number: '5500000000000@s.whatsapp.net',
+         status: 'block',
+       }),
+     );
+-    expect(h.update).toHaveBeenCalledWith({ tags: ['Bloqueado'] });
+-    expect(result.current.tags).toEqual(['Bloqueado']);
++    // Nenhuma escrita em `contacts` em nenhum momento.
++    expect(h.update).not.toHaveBeenCalled();
++    expect(h.toast).toHaveBeenCalledWith(
++      'Maria Silva bloqueado',
++      expect.objectContaining({ action: expect.objectContaining({ label: 'Desfazer' }) }),
++    );
+   });
+ 
+-  it('o Desfazer do bloqueio chama unblock real na Evolution e remove a tag', async () => {
+-    const c = makeContact({ tags: [] });
++  it('o Desfazer do bloqueio desbloqueia de verdade na Evolution e não persiste nada', async () => {
++    const c = makeContact();
+     const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.block(); });
++    await act(async () => {
++      await result.current.block();
++    });
+     await clickUndo();
+-    await waitFor(() =>
+-      expect(invokeCalls().map((b) => b.status)).toEqual(['block', 'unblock']),
+-    );
+-    expect(h.update).toHaveBeenLastCalledWith({ tags: [] });
+-    await waitFor(() => expect(result.current.tags).toEqual([]));
++    expect(invokeCalls().map((b) => b.status)).toEqual(['block', 'unblock']);
++    expect(h.update).not.toHaveBeenCalled();
+   });
+ 
+-  it('block sem conexão resolvível: toast.error e nenhuma escrita nem chamada de bloqueio', async () => {
++  it('block sem conexão resolvível: avisa e não chama a Evolution nem persiste', async () => {
+     h.state.rows = {
+       contacts: { assigned_to: 'agent-9', whatsapp_connection_id: null },
+       whatsapp_connections: null, // nem a conexão do contato nem o fallback "connected"
+     };
+-    const c = makeContact({ tags: [] });
++    const c = makeContact();
+     const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.block(); });
++    await act(async () => {
++      await result.current.block();
++    });
+     expect(h.invoke).not.toHaveBeenCalled();
+     expect(h.update).not.toHaveBeenCalled();
+     expect(h.toast.error).toHaveBeenCalled();
+-    expect(result.current.tags).toEqual([]);
+   });
+ 
+-  it('erro na chamada de bloqueio: não grava a tag nem oferece Desfazer', async () => {
++  it('erro na chamada de bloqueio: avisa e não oferece Desfazer nem persiste', async () => {
+     h.state.invokeError = { message: 'edge 500' };
+-    const c = makeContact({ tags: [] });
++    const c = makeContact();
+     const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.block(); });
++    await act(async () => {
++      await result.current.block();
++    });
+     expect(h.toast.error).toHaveBeenCalled();
+-    expect(h.update).not.toHaveBeenCalled();
+     expect(h.toast).not.toHaveBeenCalled(); // nenhum undoToast
+-    expect(result.current.tags).toEqual([]);
+-  });
+-
+-  it('falha na escrita da tag após o bloqueio reverte o bloqueio real (não fica bloqueado invisível)', async () => {
+-    h.state.failNextUpdate = true; // a escrita da tag em contacts falha
+-    const c = makeContact({ tags: [] });
+-    const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.block(); });
+-    await waitFor(() =>
+-      expect(invokeCalls().map((b) => b.status)).toEqual(['block', 'unblock']),
+-    );
+-    expect(h.toast.error).toHaveBeenCalled();
+-    expect(h.toast).not.toHaveBeenCalled(); // nenhum undoToast de sucesso
+-    expect(result.current.tags).toEqual([]);
+-  });
+-
+-  it('block é idempotente: tag Bloqueado já presente não chama Evolution nem escreve', async () => {
+-    const c = makeContact({ tags: ['Bloqueado'] });
+-    const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.block(); });
+-    expect(h.invoke).not.toHaveBeenCalled();
+     expect(h.update).not.toHaveBeenCalled();
+-    expect(h.toast.info).toHaveBeenCalled();
+   });
+ 
+   it('dois cliques de Bloquear concorrentes disparam uma única chamada de bloqueio', async () => {
+-    const c = makeContact({ tags: [] });
++    const c = makeContact();
+     const { result } = renderHook(() => useContactQuickActions(c));
+     await act(async () => {
+       await Promise.all([result.current.block(), result.current.block()]);
+     });
+     expect(invokeCalls().filter((b) => b.status === 'block')).toHaveLength(1);
+-    expect(h.update).toHaveBeenCalledTimes(1);
+-  });
+-
+-  it('erro do banco vira toast.error, estado não muda e nenhum Desfazer é oferecido', async () => {
+-    h.state.error = { message: 'row-level security' };
+-    const c = makeContact({ tags: [] });
+-    const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.markVip(); });
+-    expect(h.toast.error).toHaveBeenCalled();
+-    expect(result.current.tags).toEqual([]);
+-    // undoToast é a função `toast` em si (chamada direta); toast.error é método.
+-    expect(h.toast).not.toHaveBeenCalled();
+-  });
+-
+-  it('removeTag("Bloqueado") chama unblock real antes de remover a tag visual', async () => {
+-    const c = makeContact({ tags: ['Cliente', 'Bloqueado', 'VIP'] });
+-    const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.removeTag('bloqueado'); });
+-    expect(invokeCalls()).toContainEqual(
+-      expect.objectContaining({
+-        instanceName: 'inst-1',
+-        number: '5511999999999@s.whatsapp.net',
+-        status: 'unblock',
+-      }),
+-    );
+-    expect(h.update).toHaveBeenCalledWith({ tags: ['Cliente', 'VIP'] });
+-    expect(result.current.tags).toEqual(['Cliente', 'VIP']);
+-  });
+-
+-  it('addTag("Bloqueado") redireciona para o bloqueio real; não grava como tag comum', async () => {
+-    const c = makeContact({ tags: ['Cliente'] });
+-    const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.addTag('  bloqueado  '); });
+-    expect(invokeCalls()).toContainEqual(
+-      expect.objectContaining({
+-        instanceName: 'inst-1',
+-        number: '5511999999999@s.whatsapp.net',
+-        status: 'block',
+-      }),
+-    );
+-    expect(h.update).toHaveBeenCalledWith({ tags: ['Cliente', 'Bloqueado'] });
+-    expect(h.update).not.toHaveBeenCalledWith({ tags: ['Cliente', 'bloqueado'] });
+-    expect(result.current.tags).toEqual(['Cliente', 'Bloqueado']);
++    expect(h.update).not.toHaveBeenCalled();
+   });
+ 
+-  it('addTag preserva as existentes e removeTag tira só a pedida', async () => {
+-    const c = makeContact({ tags: ['Cliente', 'Raro'] });
++  it('não expõe nenhum texto de etiqueta/marcador do contato nos avisos', async () => {
++    const c = makeContact();
+     const { result } = renderHook(() => useContactQuickActions(c));
+-    await act(async () => { await result.current.addTag('  Novo  '); });
+-    expect(h.update).toHaveBeenCalledWith({ tags: ['Cliente', 'Raro', 'Novo'] });
+-    await act(async () => { await result.current.removeTag('Raro'); });
+-    expect(h.update).toHaveBeenLastCalledWith({ tags: ['Cliente', 'Novo'] });
++    await act(async () => {
++      await result.current.block();
++    });
++    const texto = toastTexts();
++    expect(texto).not.toContain('VIP');
++    expect(texto).not.toContain('Bloqueado');
++    expect(texto.toLowerCase()).not.toContain('etiqueta');
++    // O aviso fala do contato e do bloqueio real, não de um marcador.
++    expect(texto).toContain('Maria Silva bloqueado');
+   });
+ });
+diff --git a/src/hooks/inbox/useContactQuickActions.ts b/src/hooks/inbox/useContactQuickActions.ts
+index 2a01afff26..6e43358aa0 100644
+--- a/src/hooks/inbox/useContactQuickActions.ts
++++ b/src/hooks/inbox/useContactQuickActions.ts
+@@ -1,60 +1,36 @@
+-import { useEffect, useRef, useState } from 'react';
+-import { supabase } from '@/integrations/supabase/client';
++import { useRef } from 'react';
+ import { toast } from 'sonner';
+ import { undoToast } from '@/lib/undoToast';
+ import { useChatMediaSending } from '@/components/inbox/useChatMediaSending';
+ import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
+ import type { ConversationContact } from '@/types/chat';
+ 
+-const VIP_TAG = 'VIP';
+-const BLOCKED_TAG = 'Bloqueado';
+-
+-// Caixa não diferencia: 'vip' e 'VIP' são a mesma tag (decisão do cartão #241;
+-// a leitura canônica em VirtualizedRealtimeList/ChatPanelHeader usa o mesmo
+-// case-insensitive).
+-const hasTag = (tags: string[], tag: string) =>
+-  tags.some((t) => t.toLowerCase() === tag.toLowerCase());
+-const withoutTag = (tags: string[], tag: string) =>
+-  tags.filter((t) => t.toLowerCase() !== tag.toLowerCase());
+-
+ /**
+- * Ações rápidas do painel "Detalhes do Contato" (#241, decisão do dono de
+- * 06/10): o estado local só muda depois do `error` nulo; erro vira
+- * `toast.error` sem Desfazer; o Desfazer executa a reversão real.
++ * Ações rápidas do painel "Detalhes do Contato".
++ *
++ * Ordem do Joaquim (12/10/2026): a função de tags de contato não existe mais.
++ * Este hook deixou de escrever etiquetas na tabela de contatos; ele NÃO era o
++ * único ponto — `src/services/contact-bulk.service.ts` continua gravando a
++ * coluna (fora do escopo deste cartão, registrado no cartão).
++ *
++ * - `block` → bloqueio REAL na Evolution (`update-block-status`, mesmo fluxo de
++ *   MessageContextActions), com Desfazer que desbloqueia de verdade. Sem
++ *   instância resolvível nenhuma chamada acontece.
++ * - VIP saiu das ações rápidas: o marcador era a tag 'VIP' na tabela de
++ *   contatos. A coluna dedicada (`is_vip`) ainda NÃO existe no schema
++ *   (reconhecimento de 13/10), então não há onde persistir. O selo do cabeçalho
++ *   NÃO saiu: `ContactHeaderSection` ainda o deriva de `contact.tags` (legado),
++ *   ponto tratado no cartão TG-A. Quando a coluna dedicada estiver na base, o
++ *   VIP volta por ela.
++ * - Tags do painel (add/remove) e o marcador local de bloqueio saíram: os dois
++ *   eram a mesma escrita na tabela de contatos.
++ * - Arquivar NÃO fica aqui: a semântica única é `archiveContact`, de
++ *   useConversationActions (o painel delega).
+  *
+- * - VIP → tag 'VIP' em `contacts.tags` (idempotente por caixa);
+- * - Bloquear → bloqueio REAL na Evolution (`update-block-status`, mesmo fluxo
+- *   de MessageContextActions) + tag 'Bloqueado' como marcador visual. Sem
+- *   instância resolvível não há escrita nenhuma; se a escrita da tag falhar
+- *   depois do bloqueio, o bloqueio é revertido para não ficar invisível;
+- * - Tags do painel → add/remove em `contacts.tags` preservando as existentes;
+- * - Arquivar NÃO fica aqui: a semântica única é `archiveContact` de
+- *   useConversationActions (zera `assigned_to`; o Desfazer restaura o valor
+- *   anterior real), delegada por ContactDetails.
++ * Sem coluna dedicada não há como saber que o contato já está bloqueado; o hook
++ * só impede dois cliques concorrentes (o bloqueio é idempotente na Evolution).
+  */
+ export function useContactQuickActions(contact: ConversationContact) {
+-  const [local, setLocal] = useState<{ id: string; tags: string[] }>({
+-    id: contact.id,
+-    tags: contact.tags ?? [],
+-  });
+-
+-  // Contato trocou: descarta o estado do anterior e adota os dados novos
+-  // (padrão "adjust state when props change" do React — roda no próprio
+-  // render, sem efeito e sem depender de identidade de array).
+-  const trocou = local.id !== contact.id;
+-  const tags = trocou ? (contact.tags ?? []) : local.tags;
+-  if (trocou) {
+-    setLocal({ id: contact.id, tags });
+-  }
+-
+-  // A ref espelha o estado para os callbacks assíncronos (o onUndo do toast
+-  // dispara segundos depois) lerem o valor atual, não o da closure.
+-  const tagsRef = useRef(tags);
+-  useEffect(() => {
+-    tagsRef.current = tags;
+-  });
+-  const contactId = contact.id;
+-
+   // Bloquear usa o mesmo resolvedor de instância do envio de mídia
+   // (contacts.whatsapp_connection_id → whatsapp_connections.instance_id, com
+   // fallback para a conexão 'connected') e a mesma action da Evolution que o
+@@ -73,74 +49,9 @@ export function useContactQuickActions(contact: ConversationContact) {
+     return { instance, jid: `${digits}@s.whatsapp.net` };
+   };
+ 
+-  const writeTags = async (next: string[], errorMsg: string): Promise<boolean> => {
+-    const { error } = await supabase.from('contacts').update({ tags: next }).eq('id', contactId);
+-    if (error) {
+-      toast.error(errorMsg);
+-      return false;
+-    }
+-    tagsRef.current = next;
+-    setLocal((prev) => ({ ...prev, tags: next }));
+-    return true;
+-  };
+-
+-  const addTag = async (raw: string) => {
+-    const tag = raw.trim();
+-    if (!tag) return;
+-    if (tag.toLowerCase() === BLOCKED_TAG.toLowerCase()) {
+-      await block();
+-      return;
+-    }
+-    if (hasTag(tagsRef.current, tag)) {
+-      toast.info(`Tag "${tag}" já está no contato`);
+-      return;
+-    }
+-    await writeTags([...tagsRef.current, tag], `Erro ao adicionar a tag "${tag}"`);
+-  };
+-
+-  const removeTag = async (tag: string) => {
+-    if (tag.toLowerCase() === BLOCKED_TAG.toLowerCase()) {
+-      if (blockBusyRef.current) return;
+-      blockBusyRef.current = true;
+-      try {
+-        const target = await resolveBlockTarget();
+-        if (!target) return;
+-        try {
+-          await updateBlockStatus(target.instance, target.jid, 'unblock');
+-        } catch {
+-          return; // o withToast já mostrou o erro; a tag fica marcando o bloqueio ativo
+-        }
+-        await writeTags(withoutTag(tagsRef.current, BLOCKED_TAG), `Erro ao remover a tag "${tag}"`);
+-      } finally {
+-        blockBusyRef.current = false;
+-      }
+-      return;
+-    }
+-    await writeTags(tagsRef.current.filter((t) => t !== tag), `Erro ao remover a tag "${tag}"`);
+-  };
+-
+-  const markVip = async () => {
+-    if (hasTag(tagsRef.current, VIP_TAG)) {
+-      toast.info(`${contact.name} já é VIP`);
+-      return;
+-    }
+-    if (!(await writeTags([...tagsRef.current, VIP_TAG], 'Erro ao marcar contato como VIP'))) return;
+-    undoToast({
+-      message: `${contact.name} marcado como VIP`,
+-      icon: '⭐',
+-      onUndo: async () => {
+-        await writeTags(withoutTag(tagsRef.current, VIP_TAG), 'Erro ao desfazer a ação');
+-      },
+-    });
+-  };
+-
+   const block = async () => {
+-    if (hasTag(tagsRef.current, BLOCKED_TAG)) {
+-      toast.info(`${contact.name} já está bloqueado`);
+-      return;
+-    }
+     // Dois cliques durante a resolução da instância não disparam bloqueio em
+-    // duplicidade (a tag só aparece depois da escrita final).
++    // duplicidade.
+     if (blockBusyRef.current) return;
+     blockBusyRef.current = true;
+     try {
+@@ -149,26 +60,15 @@ export function useContactQuickActions(contact: ConversationContact) {
+       try {
+         await updateBlockStatus(target.instance, target.jid, 'block');
+       } catch {
+-        return; // o withToast já mostrou o erro; nada foi escrito em contacts
+-      }
+-      if (!(await writeTags([...tagsRef.current, BLOCKED_TAG], 'Erro ao bloquear contato'))) {
+-        // O bloqueio real já foi aplicado na operadora; sem a tag ele ficaria
+-        // invisível na tela — reverte para não deixar contato bloqueado sem marca.
+-        try {
+-          await updateBlockStatus(target.instance, target.jid, 'unblock');
+-        } catch {
+-          toast.error('A marcação falhou e o contato pode continuar bloqueado no WhatsApp.');
+-        }
+-        return;
++        return; // o withToast já mostrou o erro; nada foi persistido
+       }
+       undoToast({
+         message: `${contact.name} bloqueado`,
+         icon: '🚫',
++        // O Desfazer desbloqueia de verdade; se a Evolution falhar, o erro sobe
++        // para o undoToast reoferecer o Desfazer.
+         onUndo: async () => {
+-          // Se o desbloqueio falhar, o erro sobe para o undoToast reoferecer o
+-          // Desfazer e a tag fica — ela continua marcando um bloqueio ativo.
+           await updateBlockStatus(target.instance, target.jid, 'unblock');
+-          await writeTags(withoutTag(tagsRef.current, BLOCKED_TAG), 'Erro ao desfazer a ação');
+         },
+       });
+     } finally {
+@@ -176,11 +76,5 @@ export function useContactQuickActions(contact: ConversationContact) {
+     }
+   };
+ 
+-  return {
+-    tags,
+-    markVip,
+-    block,
+-    addTag,
+-    removeTag,
+-  };
++  return { block };
+ }

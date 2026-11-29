@@ -1,0 +1,13 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/testes-quickactions-vip-bloqueio-26101319357711
+
+stderr | src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: etiquetas de contato não existem) > erro na chamada de bloqueio: avisa e não oferece Desfazer nem persiste
+[2026-10-13T23:58:32.829Z] [ERROR] [App] [sid:5f1fdce4] Evolution API error (update-block-status): { message: 'edge 500' }
+
+···········
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  20:58:30
+   Duration  5.91s (transform 2.54s, setup 677ms, import 4.09s, tests 1.23s, environment 1.81s)
+

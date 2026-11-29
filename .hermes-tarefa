@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=testes-quickactions-vip-bloqueio
+ID=26101319357711
+BRANCH=v2/testes-quickactions-vip-bloqueio-26101319357711
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/testes-quickactions-vip-bloqueio-26101319357711
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T19:35:31-03:00
+KANBAN=t_96f638ab
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/testes-quickactions-vip-bloqueio-26101319357711/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-26101319357711
