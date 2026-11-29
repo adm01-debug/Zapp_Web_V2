@@ -1,0 +1,1536 @@
+diff --git a/src/components/tasks/TasksModule.tsx b/src/components/tasks/TasksModule.tsx
+index 76aee632d..5d5835543 100644
+--- a/src/components/tasks/TasksModule.tsx
++++ b/src/components/tasks/TasksModule.tsx
+@@ -8,12 +8,16 @@ import { applyFilters, bucketByDue, bucketByStatus, kpis } from '@/hooks/tasks/w
+ import { countDoing } from '@/hooks/tasks/workItemMachine';
+ import { useTasksFilters }  from '@/hooks/tasks/useTasksFilters';
+ import type { WorkItem, WorkItemStatus } from '@/hooks/tasks/workItem.types';
++// Etapa 069: o estado de UI (seleção/painel/modal/densidade) passa a viver no
++// contexto — as superfícies leem por `useTasksUi` em vez de reabrir este arquivo.
++import { TasksUiProvider } from '@/components/tasks/shared/TasksUiContext';
+ import { WIP_LIMITS, KANBAN_COLUMNS } from '@/hooks/tasks/workItem.types';
+ import type { WorkItemInput, MoveOpts } from '@/hooks/tasks/useMyWorkItems';
+ import { ModeSwitcher, type TaskMode } from './shared/ModeSwitcher';
+ import { QuickAdd }         from './shared/QuickAdd';
+ import { TasksFilterBar }   from './shared/TasksFilterBar';
+-import { TasksKpiStrip }    from './shared/TasksKpiStrip';
++import { TasksKpiStrip, TasksKpiStripSkeleton, type KpiDueRecorte } from './shared/TasksKpiStrip';
++import type { TasksDensity } from './shared/tasksUi';
+ import { TasksListMode }    from './list/TasksListMode';
+ import { TasksBoardMode }   from './board/TasksBoardMode';
+ import { TasksAgendaMode }  from './agenda/TasksAgendaMode';
+@@ -68,6 +72,21 @@ export function TasksModule() {
+   const doingReal    = countDoing(hook.items);
+   const byStatusReal = bucketByStatus(hook.items);
+ 
++  // Etapa 023 (cartão T13): o KPI "Atrasadas"/"Para hoje" é um BOTÃO de
++  // recorte de prazo. Ele escreve no MESMO filtro da barra (`setDue`) — nada de
++  // estado paralelo na tela — e clicar de novo devolve o recorte para 'all'.
++  const recortePrazo: KpiDueRecorte | null =
++    filtros.filters.due === 'overdue' || filtros.filters.due === 'today'
++      ? filtros.filters.due
++      : null;
++  const alternarRecortePrazo = (due: KpiDueRecorte) =>
++    filtros.setDue(recortePrazo === due ? 'all' : due);
++
++  // Etapa 025 (D2): a densidade da FAIXA acompanha o modo — no Quadro ela é a
++  // faixa compacta da imagem 05 (ganha altura para as colunas). O contexto de
++  // UI (`useTasksUi`) segue com a densidade que as superfícies escolherem.
++  const densidadeKpis: TasksDensity = mode === 'board' ? 'compact' : 'comfortable';
++
+   // Contatos que aparecem nas tarefas carregadas: fonte local, sem query nova.
+   const contactOptions = Array.from(
+     new Map(
+@@ -232,6 +251,7 @@ export function TasksModule() {
+   }
+ 
+   return (
++    <TasksUiProvider>
+     <div data-testid="tasks-module" className="flex flex-col h-full gap-4">
+       {/* Etapa 78: região viva única do módulo — narra criar, concluir, mover e
+           desfazer sem roubar o foco de quem usa leitor de tela. */}
+@@ -251,8 +271,20 @@ export function TasksModule() {
+         breadcrumbs={[{ label: 'Início', href: '/' }, { label: 'Tarefas' }]}
+       />
+ 
+-      {/* KPIs (etapa 44: 5 cards de 88px no padrão ContactKpiCard) */}
+-      <TasksKpiStrip kpis={{ ...kpiData, doingCount: doingReal }} />
++      {/* KPIs (etapa 44: 5 cards de 88px no padrão ContactKpiCard; etapa 023:
++          clicáveis; etapa 025: faixa compacta no Quadro; etapa 027: esqueleto
++          com a mesma grade enquanto o dado não chega) */}
++      {isLoading ? (
++        <TasksKpiStripSkeleton density={densidadeKpis} />
++      ) : (
++        <TasksKpiStrip
++          kpis={{ ...kpiData, doingCount: doingReal }}
++          density={densidadeKpis}
++          activeDue={recortePrazo}
++          onToggleDue={alternarRecortePrazo}
++          onOpenBoard={() => setMode('board')}
++        />
++      )}
+ 
+       {/* QuickAdd (etapa 57: a Agenda tem o seu, com o dia selecionado) */}
+       {mode !== 'agenda' && <QuickAdd ref={quickAddRef} onAdd={criarComAviso} defaultStatus="backlog" />}
+@@ -368,5 +400,6 @@ export function TasksModule() {
+         focusField={focusField}
+       />
+     </div>
++    </TasksUiProvider>
+   );
+ }
+diff --git a/src/components/tasks/__tests__/TasksModule.test.tsx b/src/components/tasks/__tests__/TasksModule.test.tsx
+index 70f1966a3..cdb59943c 100644
+--- a/src/components/tasks/__tests__/TasksModule.test.tsx
++++ b/src/components/tasks/__tests__/TasksModule.test.tsx
+@@ -351,18 +351,34 @@ describe('TasksModule — etapa 44 (KPIs no padrão ContactKpiCard)', () => {
+     expect(tiles).toHaveLength(5);
+     for (const tile of tiles) expect(tile.className).toContain('h-11 w-11');
+ 
+-    // valor 700 + tabular (o tamanho fica no token da escala: text-2xl)
++    // valor 700 + tabular, no token da escala: 24px (text-2xl) nos quatro
++    // contadores e 20px (text-xl) no Tempo médio — o "1,4 dias" é o único com
++    // unidade e estoura a coluna em 360px (etapa 022).
++    const strip = within(screen.getByTestId('tasks-kpi-strip'));
++    const valorDe = (label: string) =>
++      strip.getByText(label).closest('[data-testid="kpi-card"]')
++        ?.querySelector('[data-testid="kpi-value"]')?.className ?? '';
++
+     for (const valor of screen.getAllByTestId('kpi-value')) {
+       expect(valor.className).toContain('font-bold');
+       expect(valor.className).toContain('tabular-nums');
+-      expect(valor.className).toContain('text-2xl');
++    }
++    for (const label of ['Atrasadas', 'Para hoje', 'Fazendo', 'Concluídas · 7 dias']) {
++      expect(valorDe(label)).toContain('text-2xl');
++    }
++    expect(valorDe('Tempo médio')).toContain('text-xl');
++
++    // todo card tem subtítulo (etapas 017–022)
++    for (const sub of screen.getAllByTestId('kpi-subtitle')) {
++      expect(sub.textContent?.length ?? 0).toBeGreaterThan(0);
+     }
+   });
+ 
+   it('pinta os tiles por tipo e mostra o WIP "n/3" no Fazendo', async () => {
+     renderComKpis();
+-    // os 5 cards existem desde o primeiro render (vazio): espera os numeros
+-    // reais chegarem antes de olhar as cores
++    // etapa 027: no primeiro render (carregando) o topo é o ESQUELETO — os 5
++    // cards entram quando o dado chega (antes eram 5 zeros já montados).
++    await waitFor(() => expect(screen.queryByTestId('tasks-kpi-strip-skeleton')).toBeNull());
+     const strip = within(screen.getByTestId('tasks-kpi-strip'));
+     await waitFor(() => expect(strip.getByText('Fazendo').closest('[data-testid="kpi-card"]')
+       ?.querySelector('[data-testid="kpi-value"]')?.textContent).toBe('2/3'));
+@@ -374,17 +390,32 @@ describe('TasksModule — etapa 44 (KPIs no padrão ContactKpiCard)', () => {
+       strip.getByText(label).closest('[data-testid="kpi-card"]')
+         ?.querySelector('[data-testid="kpi-value"]')?.textContent ?? '';
+ 
+-    // com 1 atrasada o tile vira o de alerta; sem atrasadas seria o amarelo
++    // etapa 017: com 1 atrasada o tile vira o de alerta; sem atrasadas seria o
++    // neutro ("Tudo em dia", §3.1 linha 41 + etapa 017).
+     expect(tileDe('Atrasadas')).toContain('bg-destructive/15');
+-    expect(tileDe('Para hoje')).toContain('bg-kpi-blue');
+-    expect(tileDe('Fazendo')).toContain('bg-kpi-purple');
+-    expect(tileDe('Concluídas (7d)')).toContain('bg-kpi-green');
++    // etapas 018/019/020: âmbar no dia, anel azul no limite, verde no concluído.
++    expect(tileDe('Para hoje')).toContain('bg-kpi-yellow');
++    expect(tileDe('Fazendo')).toContain('bg-kpi-blue');
++    expect(tileDe('Concluídas · 7 dias')).toContain('bg-kpi-green');
+     expect(tileDe('Tempo médio')).toContain('bg-muted');
+ 
+     expect(valorDe('Fazendo')).toBe('2/3');
+     expect(valorDe('Atrasadas')).toBe('1');
+     expect(valorDe('Para hoje')).toBe('1');
+-    expect(valorDe('Concluídas (7d)')).toBe('1');
++    expect(valorDe('Concluídas · 7 dias')).toBe('1');
++
++    // os subtítulos das etapas 017–020 vêm com o estado
++    const subtituloDe = (label: string) =>
++      strip.getByText(label).closest('[data-testid="kpi-card"]')
++        ?.querySelector('[data-testid="kpi-subtitle"]')?.textContent ?? '';
++    expect(subtituloDe('Atrasadas')).toBe('Requer atenção');
++    expect(subtituloDe('Para hoje')).toBe('Vencem hoje');
++    expect(subtituloDe('Fazendo')).toBe('Em andamento');
++    expect(subtituloDe('Concluídas · 7 dias')).toBe('Últimos 7 dias');
++
++    // etapa 019: o anel do limite é um SVG no tile do Fazendo
++    expect(strip.getByText('Fazendo').closest('[data-testid="kpi-card"]')
++      ?.querySelector('[data-testid="kpi-ring"]')).toBeTruthy();
+   });
+ 
+   it('o grid tem os 3 breakpoints (2 / 3 / 5 colunas)', async () => {
+@@ -652,3 +683,93 @@ describe('TasksModule — etapa 86 (modo padrão, deep-link e atalho N)', () =>
+     expect(document.activeElement).toBe(screen.getByTestId('quick-add-input'));
+   });
+ });
++
++/**
++ * Etapas 023 e 027 (cartão T13, 11/10/2026) — o KPI como ATALHO do recorte de
++ * prazo, fechado de ponta a ponta: o clique escreve no MESMO filtro da barra
++ * (nenhum estado paralelo na tela), a Lista recorta, a URL espelha e clicar de
++ * novo devolve o recorte pela ação de limpar. A etapa 027 entra por aqui
++ * também: enquanto o dado não chega o topo é o ESQUELETO, não 5 zeros.
++ */
++describe('TasksModule — etapas 023/027 (KPI aplica o recorte de prazo)', () => {
++  beforeEach(() => {
++    cleanup();
++    resetSupabaseMock();
++    localStorage.clear();
++    window.history.replaceState(null, '', '/');
++    const ontem = new Date(Date.now() - 86_400_000).toISOString();
++    setSelectResult({
++      data: [
++        makeTaskRow({ id: 'o1', status: 'todo', due_date: ontem }),
++        makeTaskRow({ id: 'h1', status: 'todo', due_date: hojeFimDoDia() }),
++        makeTaskRow({ id: 'f1', status: 'doing' }),
++      ],
++      error: null,
++    });
++  });
++  afterEach(() => {
++    window.history.replaceState(null, '', '/');
++    cleanup();
++  });
++
++  const kpi = (label: string): HTMLElement =>
++    within(screen.getByTestId('tasks-kpi-strip'))
++      .getByText(label)
++      .closest('[data-testid="kpi-card"]') as HTMLElement;
++
++  it('027: no primeiro render o topo é o esqueleto; os cards entram junto com o dado', async () => {
++    renderModule();
++
++    // antes do dado: esqueleto (mesma grade), NENHUM valor de mentira na tela
++    expect(screen.getByTestId('tasks-kpi-strip-skeleton')).toBeTruthy();
++    expect(screen.queryByTestId('tasks-kpi-strip')).toBeNull();
++    expect(screen.queryAllByTestId('kpi-value')).toHaveLength(0);
++
++    await waitFor(() => expect(screen.queryByTestId('tasks-kpi-strip-skeleton')).toBeNull());
++    expect(screen.getAllByTestId('kpi-card')).toHaveLength(5);
++  });
++
++  it('023: clicar em Atrasadas recorta a Lista, escreve due=overdue e o segundo clique desfaz', async () => {
++    renderModule();
++    await waitFor(() => expect(screen.getAllByTestId('work-item-card')).toHaveLength(3));
++
++    const acao = () => within(kpi('Atrasadas')).getByTestId('kpi-acao');
++    expect(acao().getAttribute('aria-pressed')).toBe('false');
++    expect(screen.queryByRole('button', { name: /Limpar/ })).toBeNull();
++
++    fireEvent.click(acao());
++
++    // 1) o recorte vale para a TELA: a Lista mostra só a atrasada
++    await waitFor(() => expect(screen.getAllByTestId('work-item-card')).toHaveLength(1));
++    // 2) o MESMO estado espelha na URL — é o filtro da barra, não um paralelo
++    await waitFor(() => expect(window.location.search).toContain('due=overdue'));
++    // 3) o card se diz pressionado, ganha o selo e a barra passa a oferecer o Limpar
++    await waitFor(() => expect(acao().getAttribute('aria-pressed')).toBe('true'));
++    expect(within(kpi('Atrasadas')).getByTestId('kpi-chip')).toBeTruthy();
++    expect(screen.getByRole('button', { name: /Limpar/ })).toBeTruthy();
++
++    fireEvent.click(acao());
++
++    // clicar DE NOVO devolve o recorte: Lista inteira de volta, URL sem `due=`
++    await waitFor(() => expect(screen.getAllByTestId('work-item-card')).toHaveLength(3));
++    expect(window.location.search).not.toContain('due=');
++    await waitFor(() => expect(acao().getAttribute('aria-pressed')).toBe('false'));
++    expect(within(kpi('Atrasadas')).queryByTestId('kpi-chip')).toBeNull();
++  });
++
++  it('023: "Para hoje" aplica o outro recorte e troca o card ativo (um recorte por vez)', async () => {
++    renderModule();
++    await waitFor(() => expect(screen.getAllByTestId('work-item-card')).toHaveLength(3));
++
++    fireEvent.click(within(kpi('Atrasadas')).getByTestId('kpi-acao'));
++    await waitFor(() => expect(window.location.search).toContain('due=overdue'));
++
++    fireEvent.click(within(kpi('Para hoje')).getByTestId('kpi-acao'));
++
++    await waitFor(() => expect(window.location.search).toContain('due=today'));
++    await waitFor(() => expect(within(kpi('Para hoje')).getByTestId('kpi-acao').getAttribute('aria-pressed')).toBe('true'));
++    // o recorte anterior saiu: só um selo na faixa
++    expect(within(kpi('Atrasadas')).queryByTestId('kpi-chip')).toBeNull();
++    expect(screen.getAllByTestId('kpi-chip')).toHaveLength(1);
++  });
++});
+diff --git a/src/components/tasks/__tests__/kpiStripTarefas.test.tsx b/src/components/tasks/__tests__/kpiStripTarefas.test.tsx
+new file mode 100644
+index 000000000..1e96a8187
+--- /dev/null
++++ b/src/components/tasks/__tests__/kpiStripTarefas.test.tsx
+@@ -0,0 +1,370 @@
++/**
++ * Etapas 017, 018, 019, 020 e 022 — faixa de KPIs de Tarefas no nível da
++ * imagem 01 (planilha §3.1, linhas 41–45 da tabela de elementos).
++ *
++ * O que este teste tranca (comportamento, não marcação solta):
++ *   · 017 Atrasadas — vermelho + "Requer atenção" quando > 0; neutro +
++ *     "Tudo em dia" quando 0.
++ *   · 018 Para hoje — âmbar + "Vencem hoje"; "Nada vence hoje" quando 0.
++ *   · 019 Fazendo — "n/3" com anel SVG de progresso; "Em andamento" abaixo do
++ *     limite e "Limite atingido" em tom destrutivo em 3/3 (D… §3.6 item 14).
++ *   · 020 Concluídas · 7 dias — rótulo novo + "Últimos 7 dias", em verde.
++ *   · 022 Tempo médio — usa `avgLeadTimeDays` (D13) com a formatação de
++ *     `formatLeadTime` ("1,4 dias" / "1 dia" / "—") e NÃO o tempo de ciclo.
++ */
++import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
++import { axe } from 'vitest-axe';
++import { render, screen, cleanup, fireEvent, within, waitFor } from '@testing-library/react';
++
++import { TasksKpiStrip, TasksKpiStripSkeleton } from '@/components/tasks/shared/TasksKpiStrip';
++import { WIP_LIMITS } from '@/hooks/tasks/workItem.types';
++import type { KpiSnapshot } from '@/hooks/tasks/workItemAggregates';
++
++afterEach(() => cleanup());
++
++/**
++ * `useReducedMotion` lê um singleton inicializado uma única vez; trocar o
++ * matchMedia no meio do arquivo não surte efeito. Aqui só o hook é substituído —
++ * o resto do framer-motion segue real, então a mola da etapa 028 é a de verdade.
++ */
++const reduceMotion = { value: false };
++
++vi.mock('framer-motion', async (importOriginal) => {
++  const actual = await importOriginal<typeof import('framer-motion')>();
++  return { ...actual, useReducedMotion: () => reduceMotion.value };
++});
++
++beforeEach(() => {
++  reduceMotion.value = false;
++});
++
++/** 2 atrasadas · 4 para hoje · 3 fazendo (no limite) · 5 concluídas · 1,4 dias. */
++const CHEIO: KpiSnapshot = {
++  overdue: 2,
++  dueToday: 4,
++  doingCount: 3,
++  done7d: 5,
++  avgCycleTimeDays: 9,
++  avgLeadTimeDays: 1.4,
++};
++
++const LIMITE = WIP_LIMITS.doing.hard ?? 0;
++
++function parteDoCard(label: string, testid: string): string {
++  const card = screen.getByText(label).closest('[data-testid="kpi-card"]') as HTMLElement;
++  const el = card.querySelector(`[data-testid="${testid}"]`) as HTMLElement | null;
++  return el ? (testid === 'kpi-value' || testid === 'kpi-subtitle' ? el.textContent ?? '' : el.className) : '<sem elemento>';
++}
++
++const subtitulo = (label: string) => parteDoCard(label, 'kpi-subtitle');
++const valor = (label: string) => parteDoCard(label, 'kpi-value');
++const tile = (label: string) => parteDoCard(label, 'kpi-tile');
++const subtituloClasse = (label: string) => {
++  const card = screen.getByText(label).closest('[data-testid="kpi-card"]') as HTMLElement;
++  return card.querySelector('[data-testid="kpi-subtitle"]')?.className ?? '';
++};
++
++describe('TasksKpiStrip — etapa 017 (Atrasadas)', () => {
++  it('com atrasadas: tile vermelho e subtítulo "Requer atenção" em tom destrutivo', () => {
++    render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(tile('Atrasadas')).toContain('bg-destructive/15');
++    expect(subtitulo('Atrasadas')).toBe('Requer atenção');
++    expect(subtituloClasse('Atrasadas')).toContain('text-destructive');
++  });
++
++  it('sem atrasadas: tile neutro e subtítulo "Tudo em dia", sem tom destrutivo', () => {
++    render(<TasksKpiStrip kpis={{ ...CHEIO, overdue: 0 }} />);
++    expect(valor('Atrasadas')).toBe('0');
++    expect(tile('Atrasadas')).toContain('bg-muted');
++    expect(tile('Atrasadas')).not.toContain('bg-destructive/15');
++    expect(subtitulo('Atrasadas')).toBe('Tudo em dia');
++    expect(subtituloClasse('Atrasadas')).not.toContain('text-destructive');
++  });
++});
++
++describe('TasksKpiStrip — etapa 018 (Para hoje)', () => {
++  it('tile âmbar e "Vencem hoje" quando há algo para hoje', () => {
++    render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(tile('Para hoje')).toContain('bg-kpi-yellow');
++    expect(subtitulo('Para hoje')).toBe('Vencem hoje');
++  });
++
++  it('com 0 diz "Nada vence hoje" e mantém o tile âmbar', () => {
++    render(<TasksKpiStrip kpis={{ ...CHEIO, dueToday: 0 }} />);
++    expect(valor('Para hoje')).toBe('0');
++    expect(tile('Para hoje')).toContain('bg-kpi-yellow');
++    expect(subtitulo('Para hoje')).toBe('Nada vence hoje');
++  });
++});
++
++describe('TasksKpiStrip — etapa 019 (Fazendo, anel do limite)', () => {
++  it('mostra "n/3", anel azul de progresso e "Limite atingido" no limite', () => {
++    render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(valor('Fazendo')).toBe(`3/${LIMITE}`);
++    expect(subtitulo('Fazendo')).toBe('Limite atingido');
++    expect(subtituloClasse('Fazendo')).toContain('text-destructive');
++
++    const card = screen.getByText('Fazendo').closest('[data-testid="kpi-card"]') as HTMLElement;
++    const anel = card.querySelector('[data-testid="kpi-ring"]') as SVGCircleElement | null;
++    expect(anel).toBeTruthy();
++    expect(tile('Fazendo')).toContain('bg-kpi-blue');
++
++    // 3/3 = anel cheio: o traço restante (dashoffset) é zero.
++    const progresso = anel!.querySelectorAll('circle')[1];
++    expect(Number(progresso.getAttribute('stroke-dashoffset'))).toBeCloseTo(0, 5);
++  });
++
++  it('abaixo do limite: "Em andamento" e anel proporcional (1/3)', () => {
++    render(<TasksKpiStrip kpis={{ ...CHEIO, doingCount: 1 }} />);
++    expect(valor('Fazendo')).toBe(`1/${LIMITE}`);
++    expect(subtitulo('Fazendo')).toBe('Em andamento');
++    expect(subtituloClasse('Fazendo')).not.toContain('text-destructive');
++
++    const card = screen.getByText('Fazendo').closest('[data-testid="kpi-card"]') as HTMLElement;
++    const circulos = card.querySelectorAll('[data-testid="kpi-ring"] circle');
++    const r = Number(circulos[0].getAttribute('r'));
++    const circunferencia = 2 * Math.PI * r;
++    const dashoffset = Number(circulos[1].getAttribute('stroke-dashoffset'));
++    expect(dashoffset).toBeCloseTo(circunferencia * (1 - 1 / LIMITE), 3);
++  });
++});
++
++describe('TasksKpiStrip — etapa 020 (Concluídas · 7 dias)', () => {
++  it('usa o rótulo novo, o subtítulo "Últimos 7 dias" e o tile verde', () => {
++    render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(valor('Concluídas · 7 dias')).toBe('5');
++    expect(subtitulo('Concluídas · 7 dias')).toBe('Últimos 7 dias');
++    expect(tile('Concluídas · 7 dias')).toContain('bg-kpi-green');
++  });
++});
++
++describe('TasksKpiStrip — etapa 022 (Tempo médio, D13)', () => {
++  it('usa avgLeadTimeDays com a formatação pt-BR do cartão T03, não o ciclo', () => {
++    render(<TasksKpiStrip kpis={CHEIO} />);
++    // ciclo = 9 dias: se o card lesse `avgCycleTimeDays` mostraria "9d"/"9 dias".
++    expect(valor('Tempo médio')).toBe('1,4 dias');
++    expect(subtitulo('Tempo médio')).toBe('Da criação à conclusão');
++    expect(tile('Tempo médio')).toContain('bg-muted');
++  });
++
++  it('sem dados mostra o travessão (—)', () => {
++    render(<TasksKpiStrip kpis={{ ...CHEIO, avgLeadTimeDays: null }} />);
++    expect(valor('Tempo médio')).toBe('—');
++  });
++
++  it('um dia exato escreve "1 dia" no singular', () => {
++    render(<TasksKpiStrip kpis={{ ...CHEIO, avgLeadTimeDays: 1 }} />);
++    expect(valor('Tempo médio')).toBe('1 dia');
++  });
++});
++
++describe('TasksKpiStrip — acessibilidade', () => {
++  it('não tem violação de axe e mantém os 5 cards', async () => {
++    const { container } = render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(screen.getAllByTestId('kpi-card')).toHaveLength(5);
++    for (const s of screen.getAllByTestId('kpi-subtitle')) expect(s.textContent).not.toBe('');
++    expect(await axe(container)).toHaveNoViolations();
++  });
++});
++
++/**
++ * Etapas 023 e 025–028 (cartão T13, 11/10/2026) — o que este teste tranca:
++ *   · 023 o recorte de PRAZO é do módulo; o card publica `onToggleDue('overdue'
++ *     |'today')`, marca `aria-pressed` e mostra o selo do recorte ativo. Sem
++ *     handler o card continua card (não inventa botão).
++ *   · 025 na densidade compacta a faixa é UMA linha com separadores e sem os
++ *     88px — é ela que o Quadro usa (D2).
++ *   · 027 o esqueleto repete a grade e a altura dos cards (sem salto).
++ *   · 028 a região viva narra o valor FINAL de cada leitura.
++ */
++describe('TasksKpiStrip — etapas 023/025/027/028 (interativo, densidade, esqueleto, narração)', () => {
++  const cardDe = (label: string): HTMLElement =>
++    screen.getByText(label).closest('[data-testid="kpi-card"]') as HTMLElement;
++  const anuncio = (label: string): string =>
++    cardDe(label).querySelector('[data-testid="kpi-live"]')?.textContent ?? '';
++
++  it('023: Atrasadas e Para hoje publicam o recorte; os outros três não viram botão', () => {
++    const recortes: string[] = [];
++    render(<TasksKpiStrip kpis={CHEIO} activeDue={null} onToggleDue={(d) => recortes.push(d)} />);
++
++    const atrasadas = within(cardDe('Atrasadas')).getByTestId('kpi-acao');
++    const hoje = within(cardDe('Para hoje')).getByTestId('kpi-acao');
++    // etapa 023 "Enter e Espaço funcionam": é `<button type=button>` de verdade —
++    // o acionamento por teclado é o comportamento nativo, sem handler próprio.
++    expect(atrasadas.tagName).toBe('BUTTON');
++    expect(atrasadas.getAttribute('type')).toBe('button');
++    expect(hoje.tagName).toBe('BUTTON');
++    expect(atrasadas.getAttribute('aria-pressed')).toBe('false');
++    expect(hoje.getAttribute('aria-pressed')).toBe('false');
++    expect(within(cardDe('Atrasadas')).queryByTestId('kpi-chip')).toBeNull();
++
++    fireEvent.click(atrasadas);
++    fireEvent.click(atrasadas);
++    fireEvent.click(hoje);
++    expect(recortes).toEqual(['overdue', 'overdue', 'today']);
++
++    for (const label of ['Fazendo', 'Concluídas · 7 dias', 'Tempo médio']) {
++      expect(within(cardDe(label)).queryByTestId('kpi-acao')).toBeNull();
++    }
++  });
++
++  it('023: sem handler de recorte nenhum card é botão (a faixa lê, não age)', async () => {
++    const { container } = render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(screen.queryAllByTestId('kpi-acao')).toHaveLength(0);
++    expect(await axe(container)).toHaveNoViolations();
++  });
++
++  it('023: o card do recorte ativo fica pressionado, com selo, e o rótulo diz o que o clique faz', () => {
++    render(<TasksKpiStrip kpis={CHEIO} activeDue="overdue" onToggleDue={() => {}} onOpenBoard={() => {}} />);
++
++    const acao = within(cardDe('Atrasadas')).getByTestId('kpi-acao');
++    expect(acao.getAttribute('aria-pressed')).toBe('true');
++    expect(within(cardDe('Atrasadas')).getByTestId('kpi-chip').textContent).toContain('Filtrando');
++    // o rótulo acessível anuncia o número e o desfecho do clique (remover)
++    expect(acao.getAttribute('aria-label')).toContain('Atrasadas: 2');
++    expect(acao.getAttribute('aria-label')).toMatch(/Remover/);
++    // o selo não vaza para o vizinho, que segue só com o convite de filtrar
++    expect(within(cardDe('Para hoje')).queryByTestId('kpi-chip')).toBeNull();
++    expect(within(cardDe('Para hoje')).getByTestId('kpi-acao').getAttribute('aria-label')).toMatch(/vencem hoje/);
++    // e o "Fazendo" leva ao Quadro (onde o limite de WIP se resolve) SEM
++    // anunciar alternância: só os cards de RECORTE emitem `aria-pressed`.
++    const fazendo = within(cardDe('Fazendo')).getByTestId('kpi-acao');
++    expect(fazendo.getAttribute('aria-label')).toMatch(/Abrir o Quadro/);
++    expect(fazendo.hasAttribute('aria-pressed')).toBe(false);
++  });
++
++  it('025: a densidade compacta vira uma faixa em linha, com separador e sem os 88px', () => {
++    render(<TasksKpiStrip kpis={CHEIO} density="compact" />);
++
++    const faixa = screen.getByTestId('tasks-kpi-strip');
++    expect(faixa.getAttribute('data-density')).toBe('compact');
++    expect(faixa.className).toContain('flex-wrap');
++    expect(faixa.className).not.toContain('xl:grid-cols-5');
++
++    const cards = screen.getAllByTestId('kpi-card');
++    expect(cards).toHaveLength(5);
++    for (const card of cards) {
++      expect(card.className).not.toContain('h-[88px]');
++      expect(card.className).toContain('min-h-[44px]');
++      expect(card.getAttribute('data-density')).toBe('compact');
++    }
++    // 4 separadores ENTRE os 5 itens — nunca antes do primeiro
++    const celulas = Array.from(faixa.children) as HTMLElement[];
++    expect(celulas).toHaveLength(5);
++    expect(celulas[0].className).not.toContain('border-l');
++    for (const celula of celulas.slice(1)) expect(celula.className).toContain('border-l');
++    // o dado continua o mesmo da faixa cheia
++    expect(within(cards[0]).getByTestId('kpi-value').textContent).toBe('2');
++    expect(within(cards[4]).getByTestId('kpi-value').textContent).toBe('1,4 dias');
++  });
++
++  it('025: compacta e confortável leem os MESMOS números (muda o desenho, não o dado)', () => {
++    const valoresDe = () =>
++      screen.getAllByTestId('kpi-value').map((v) => v.textContent);
++    const { unmount } = render(<TasksKpiStrip kpis={CHEIO} />);
++    const confortavel = valoresDe();
++    unmount();
++    render(<TasksKpiStrip kpis={CHEIO} density="compact" />);
++    expect(valoresDe()).toEqual(confortavel);
++  });
++
++  it('027: o esqueleto repete a grade da faixa e a altura do card (sem salto de layout)', () => {
++    const { unmount } = render(<TasksKpiStrip kpis={CHEIO} />);
++    const grade = screen.getByTestId('tasks-kpi-strip').className;
++    unmount();
++
++    render(<TasksKpiStripSkeleton />);
++    const esqueleto = screen.getByTestId('tasks-kpi-strip-skeleton');
++    expect(esqueleto.className).toBe(grade);
++    // etapa 026: a grade responsiva é a mesma antes e depois do dado — 2 colunas
++    // em 360px, 3 em 768px e 5 a partir de 1280px.
++    expect(grade).toContain('grid-cols-2');
++    expect(grade).toContain('md:grid-cols-3');
++    expect(grade).toContain('xl:grid-cols-5');
++    expect(esqueleto.getAttribute('aria-busy')).toBe('true');
++    expect(esqueleto.getAttribute('role')).toBe('status');
++
++    const caixas = screen.getAllByTestId('kpi-skeleton-card');
++    expect(caixas).toHaveLength(5);
++    for (const caixa of caixas) expect(caixa.className).toContain('h-[88px]');
++    // nenhum valor de mentira na tela: o esqueleto não tem número
++    expect(screen.queryAllByTestId('kpi-value')).toHaveLength(0);
++  });
++
++  it('027: o esqueleto também tem a variante compacta da faixa', () => {
++    render(<TasksKpiStripSkeleton density="compact" />);
++    const esqueleto = screen.getByTestId('tasks-kpi-strip-skeleton');
++    expect(esqueleto.getAttribute('data-density')).toBe('compact');
++    expect(esqueleto.className).toContain('flex-wrap');
++    expect(screen.queryAllByTestId('kpi-skeleton-card')).toHaveLength(0);
++  });
++
++  it('028: cada card narra o valor FINAL numa região viva própria', () => {
++    render(<TasksKpiStrip kpis={CHEIO} />);
++
++    const vivas = screen.getAllByTestId('kpi-live');
++    expect(vivas).toHaveLength(5);
++    for (const viva of vivas) {
++      expect(viva.getAttribute('role')).toBe('status');
++      expect(viva.getAttribute('aria-live')).toBe('polite');
++    }
++    const anuncio = (label: string) =>
++      cardDe(label).querySelector('[data-testid="kpi-live"]')?.textContent ?? '';
++    expect(anuncio('Atrasadas')).toBe('Atrasadas: 2');
++    expect(anuncio('Para hoje')).toBe('Para hoje: 4');
++    expect(anuncio('Fazendo')).toBe('Fazendo: 3/3');
++    expect(anuncio('Concluídas · 7 dias')).toBe('Concluídas · 7 dias: 5');
++    expect(anuncio('Tempo médio')).toBe('Tempo médio: 1,4 dias');
++  });
++
++  it('028: a região viva anuncia o texto do dado (não o quadro da mola) e o faz também no compacto', () => {
++    const { unmount } = render(<TasksKpiStrip kpis={CHEIO} />);
++    // o texto exibido é o valor exato já no primeiro render: o dado chegou
++    // pronto do esqueleto e a mola é para o que MUDA depois.
++    expect(valor('Atrasadas')).toBe('2');
++    expect(anuncio('Atrasadas')).toBe('Atrasadas: 2');
++    unmount();
++
++    render(<TasksKpiStrip kpis={CHEIO} density="compact" />);
++    expect(screen.getAllByTestId('kpi-live')).toHaveLength(5);
++  });
++
++  it('028: com o movimento permitido a mola CONTA do valor antigo ao novo e fecha no valor exato', async () => {
++    const { rerender } = render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(valor('Atrasadas')).toBe('2');
++
++    rerender(<TasksKpiStrip kpis={{ ...CHEIO, overdue: 7 }} />);
++    // a região viva narra o valor FINAL no mesmo render da mudança (o dado,
++    // não o quadro da mola)…
++    expect(anuncio('Atrasadas')).toBe('Atrasadas: 7');
++    // …e o número visível NÃO salta para o alvo: quem leva até ele é a mola.
++    expect(valor('Atrasadas')).not.toBe('7');
++
++    await waitFor(() => expect(valor('Atrasadas')).toBe('7'));
++    expect(anuncio('Atrasadas')).toBe('Atrasadas: 7');
++  });
++
++  it('028: com movimento reduzido o valor novo entra no MESMO render (sem mola)', () => {
++    reduceMotion.value = true;
++    const { rerender } = render(<TasksKpiStrip kpis={CHEIO} />);
++    expect(valor('Atrasadas')).toBe('2');
++
++    rerender(<TasksKpiStrip kpis={{ ...CHEIO, overdue: 7 }} />);
++    // nada de quadro intermediário: o valor final já está na tela neste render.
++    expect(valor('Atrasadas')).toBe('7');
++    expect(anuncio('Atrasadas')).toBe('Atrasadas: 7');
++  });
++
++  it('axe: passa com os cards clicáveis (faixa cheia) e na faixa compacta', async () => {
++    const { container, unmount } = render(
++      <TasksKpiStrip kpis={CHEIO} activeDue="overdue" onToggleDue={() => {}} onOpenBoard={() => {}} />,
++    );
++    expect(await axe(container)).toHaveNoViolations();
++    unmount();
++
++    const { container: compacta } = render(
++      <TasksKpiStrip kpis={CHEIO} density="compact" onToggleDue={() => {}} />,
++    );
++    expect(await axe(compacta)).toHaveNoViolations();
++  });
++});
+diff --git a/src/components/tasks/shared/TasksKpiStrip.tsx b/src/components/tasks/shared/TasksKpiStrip.tsx
+index bc9e46a14..eec881929 100644
+--- a/src/components/tasks/shared/TasksKpiStrip.tsx
++++ b/src/components/tasks/shared/TasksKpiStrip.tsx
+@@ -1,7 +1,11 @@
+-import { AlertTriangle, CalendarDays, CheckCircle2, Loader, Timer, type LucideIcon } from 'lucide-react';
++import { useEffect, useMemo, useRef, useState } from 'react';
++import { animate, useReducedMotion } from 'framer-motion';
++import { AlertTriangle, CalendarDays, CheckCircle2, Loader, Timer, X, type LucideIcon } from 'lucide-react';
+ import { cn } from '@/lib/utils';
++import { zappSpring } from '@/lib/motion';
+ import { WIP_LIMITS } from '@/hooks/tasks/workItem.types';
+-import type { KpiSnapshot } from '@/hooks/tasks/workItemAggregates';
++import { formatLeadTime, type KpiSnapshot } from '@/hooks/tasks/workItemAggregates';
++import type { TasksDensity } from './tasksUi';
+ 
+ /** Etapa 44: as 5 leituras do topo do módulo no padrão visual da casa
+  *  (`ContactKpiCard`): card de 88px, tile de 44px com `bg-kpi-*`, ícone de 20px,
+@@ -9,7 +13,43 @@ import type { KpiSnapshot } from '@/hooks/tasks/workItemAggregates';
+  *
+  *  O valor fica em `text-2xl` (24px) e não nos 26px do plano: o guard-rail de
+  *  tipografia do repo proíbe tamanho arbitrário acima de 16px (o teto é a
+- *  escala) e o token mais próximo é justamente 24px — 2px do pedido. */
++ *  escala) e o token mais próximo é justamente 24px — 2px do pedido.
++ *
++ *  Etapas 017–020 e 022 (plano §3.1 linhas 41–45): cada card ganhou o
++ *  SUBTÍTULO que a imagem 01 mostra e que muda com o estado (o desfecho é a
++ *  primeira regra do §3.6 item 4 — a de "Limite atingido"/"Em andamento"):
++ *    · 017 Atrasadas    — >0 vermelho + "Requer atenção"; 0 neutro + "Tudo em dia".
++ *    · 018 Para hoje    — âmbar + "Vencem hoje"; 0 + "Nada vence hoje".
++ *    · 019 Fazendo      — "n/3" com anel SVG do limite; "Em andamento" abaixo do
++ *                         limite e "Limite atingido" (destrutivo) em 3/3 (§3.6
++ *                         item 14: vale o vermelho das imagens 01/02, não o
++ *                         cinza da 05).
++ *    · 020 Concluídas   — "Concluídas · 7 dias" + "Últimos 7 dias", verde.
++ *    · 022 Tempo médio  — relógio neutro + "Da criação à conclusão", usando
++ *                         `avgLeadTimeDays` e `formatLeadTime` (D13, cartão T03).
++ *
++ *  Chegaram aqui as etapas 023 e 025–028 (cartão T13, 11/10/2026):
++ *    · 023 KPIs clicáveis — Atrasadas e Para hoje viram BOTÕES de recorte de
++ *          prazo (`aria-pressed` e chip visível, clicar de novo remove); Fazendo
++ *          leva ao Quadro, onde o limite de WIP se resolve, e por isso NÃO emite
++ *          `aria-pressed` — navegar não é alternar. Quem escreve no filtro é o
++ *          módulo (o card só publica `onToggleDue`/`onOpenBoard`).
++ *    · 025 Faixa compacta — a variante da imagem 05 (5 leituras em uma linha com
++ *          separadores, rótulo acima do valor) que o Quadro usa para ganhar
++ *          altura. A densidade vem do MODO (D2), por prop — não é estado novo.
++ *    · 026 Responsividade — 5 colunas a partir de 1280px, 3 em 768px e 2 em
++ *          360px; a faixa compacta QUEBRA em 2 linhas (flex-wrap) em vez de
++ *          estourar a página na horizontal.
++ *    · 027 Esqueleto — `TasksKpiStripSkeleton`, com a MESMA grade e a mesma
++ *          altura do card (sem salto de layout quando o dado chega) e brilho
++ *          sutil que respeita `prefers-reduced-motion` (`motion-safe:animate-pulse`).
++ *    · 028 Mola — o número conta até o valor com a mola do repo
++ *          (`zappSpring.soft`, o token de "número que conta") e a região viva
++ *          (`role="status"`) narra o valor FINAL a cada mudança. Com movimento
++ *          reduzido nada anda: o valor entra no mesmo render. A mola é de
++ *          NÚMERO em JS — nenhuma propriedade de layout anima (o valor já é
++ *          `tabular-nums`), então não há salto de página.
++ */
+ 
+ type Tile = 'blue' | 'green' | 'purple' | 'yellow' | 'destructive' | 'muted';
+ 
+@@ -22,53 +62,431 @@ const TILES: Record<Tile, { bg: string; fg: string }> = {
+   muted:       { bg: 'bg-muted',         fg: 'text-muted-foreground' },
+ };
+ 
++/** Etapa 023: os únicos recortes de prazo que um KPI aplica. */
++export type KpiDueRecorte = 'overdue' | 'today';
++
++/** Formata os contadores inteiros (pt-BR, milhar) — identidade ESTÁVEL: é a
++ *  dependência da mola e uma função nova por render reiniciaria a contagem. */
++function formatarInteiro(n: number): string {
++  return Math.round(n).toLocaleString('pt-BR');
++}
++
++/** Fallback da mola quando o card não tem número por trás (ex.: "—"). */
++function formatarTexto(n: number): string {
++  return formatarInteiro(n);
++}
++
++/**
++ * Etapa 028: conta de `valor` até o alvo com a mola do repo e devolve o texto
++ * do quadro atual. Regras que importam:
++ *  - a PRIMEIRA passagem mostra o valor direto (o dado chegou pronto, via
++ *    esqueleto) — a mola é para o que MUDA na tela, não para a carga;
++ *  - sai do caminho com movimento reduzido: o valor entra no mesmo render;
++ *  - o `onUpdate` escreve no estado (callback assíncrono da mola), nunca um
++ *    `setState` síncrono dentro do efeito.
++ */
++function useContagemComMola(
++  valor: number,
++  formatar: (n: number) => string,
++  animar: boolean
++): string {
++  const reduceMotion = useReducedMotion() ?? false;
++  const [texto, setTexto] = useState(() => formatar(valor));
++  const exibido = useRef(valor);
++  const montou = useRef(false);
++
++  useEffect(() => {
++    if (!montou.current || !animar || reduceMotion) {
++      montou.current = true;
++      exibido.current = valor;
++      return;
++    }
++    let vivo = true;
++    const controles = animate(exibido.current, valor, {
++      ...zappSpring.soft,
++      onUpdate: (v: number) => {
++        exibido.current = v;
++        setTexto(formatar(v));
++      },
++    });
++    // Fecha no valor EXATO: a mola pode parar no quadro anterior ao alvo e o
++    // número na tela tem de bater com o do dado (o leitor de tela e o teste
++    // leem o texto, não o quadro intermediário).
++    void controles.then(() => {
++      if (vivo) setTexto(formatar(valor));
++    });
++    return () => {
++      vivo = false;
++      controles.stop();
++    };
++  }, [valor, animar, reduceMotion, formatar]);
++
++  return animar && !reduceMotion ? texto : formatar(valor);
++}
++
+ interface KpiCardProps {
+   label: string;
+   value: string;
++  subtitle: string;
++  /** Tom do subtítulo. `destructive` só nos desfechos que pedem atenção. */
++  subtitleTone?: 'muted' | 'destructive';
+   tile: Tile;
+-  icon: LucideIcon;
++  icon?: LucideIcon;
++  /** No lugar do ícone: anel de progresso (etapa 019). */
++  ring?: { value: number; max: number };
++  /**
++   * Valor em `text-xl` (20px) em vez de `text-2xl` (24px): o "1,4 dias" do
++   * Tempo médio é o único texto com unidade e estoura os ~90px de coluna do
++   * grid em 2 colunas (360px). As leituras continuam na escala do design system.
++   */
++  compactValue?: boolean;
++  /** Etapa 025: densidade do MÓDULO (D2) — 'compact' é a faixa em linha. */
++  density?: TasksDensity;
++  /** Etapa 028: número por trás do texto; a mola conta até ele. */
++  contagem?: { valor: number; formatar: (n: number) => string };
++  /**
++   * Etapa 023: quando existe, o card vira botão.
++   * `pressed` só nos cards de RECORTE (Atrasadas e Para hoje): é ele que emite o
++   * `aria-pressed`. Quem só NAVEGA (Fazendo → Quadro) deixa o campo de fora, e
++   * aí o leitor de tela não anuncia uma alternância que não existe.
++   */
++  action?: { onClick: () => void; pressed?: boolean; label: string; chip: string };
+ }
+ 
+-function KpiCard({ label, value, tile, icon: Icon }: KpiCardProps) {
+-  const { bg, fg } = TILES[tile];
++/** Anel de progresso do limite de WIP — SVG estático (sem animação, portanto
++ *  sem violar a regra de movimento). O valor "n/3" ao lado é quem informa. */
++function ProgressRing({ value, max, small = false }: { value: number; max: number; small?: boolean }) {
++  const r = 18;
++  const circunferencia = 2 * Math.PI * r;
++  const fracao = max > 0 ? Math.min(Math.max(value, 0) / max, 1) : 0;
++
+   return (
+-    <div
+-      data-testid="kpi-card"
+-      className="h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"
++    <svg
++      data-testid="kpi-ring"
++      aria-hidden="true"
++      viewBox="0 0 44 44"
++      fill="none"
++      className={small ? 'h-5 w-5 -rotate-90' : 'h-8 w-8 -rotate-90'}
++    >
++      <circle cx="22" cy="22" r={r} className="stroke-current opacity-25" strokeWidth="4" />
++      <circle
++        cx="22"
++        cy="22"
++        r={r}
++        className="stroke-current"
++        strokeWidth="4"
++        strokeLinecap="round"
++        strokeDasharray={circunferencia}
++        strokeDashoffset={circunferencia * (1 - fracao)}
++      />
++    </svg>
++  );
++}
++
++function KpiCard({
++  label,
++  value,
++  subtitle,
++  subtitleTone = 'muted',
++  tile,
++  icon: Icon,
++  ring,
++  compactValue,
++  density = 'comfortable',
++  contagem,
++  action,
++}: KpiCardProps) {
++  const { bg, fg } = TILES[tile];
++  const compacta = density === 'compact';
++  const contado = useContagemComMola(
++    contagem?.valor ?? 0,
++    contagem?.formatar ?? formatarTexto,
++    contagem !== undefined
++  );
++  // O texto exibido só vem da mola quando há número por trás dele.
++  const valorExibido = contagem ? contado : value;
++
++  const chip = action?.pressed ? (
++    <span
++      aria-hidden="true"
++      data-testid="kpi-chip"
++      className="ml-1 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-primary/10 px-1.5 py-px text-2xs font-medium text-primary"
+     >
+-      <div data-testid="kpi-tile" className={cn('h-11 w-11 rounded-xl flex items-center justify-center shrink-0', bg)}>
+-        <Icon className={cn('h-5 w-5', fg)} />
++      {action.chip}
++      <X className="h-3 w-3" />
++    </span>
++  ) : null;
++
++  const conteudo = (
++    <>
++      <div
++        data-testid="kpi-tile"
++        className={cn(
++          'rounded-xl flex items-center justify-center shrink-0',
++          compacta ? 'h-7 w-7' : 'h-11 w-11',
++          bg,
++          fg
++        )}
++      >
++        {ring
++          ? <ProgressRing value={ring.value} max={ring.max} small={compacta} />
++          : Icon ? <Icon className={compacta ? 'h-4 w-4' : 'h-5 w-5'} /> : null}
+       </div>
+-      <div className="min-w-0">
+-        <p className="text-[13px] font-medium text-muted-foreground truncate leading-tight">{label}</p>
+-        <p data-testid="kpi-value" className="text-2xl font-bold tabular-nums leading-none text-foreground">
+-          {value}
++      <div className="min-w-0 flex-1">
++        <p
++          className={cn(
++            'font-medium text-muted-foreground truncate leading-tight',
++            compacta ? 'text-2xs' : 'text-[13px]'
++          )}
++        >
++          {label}
++          {chip}
++        </p>
++        <p
++          data-testid="kpi-value"
++          className={cn(
++            'font-bold tabular-nums leading-none text-foreground',
++            compacta ? 'text-lg' : compactValue ? 'text-xl' : 'text-2xl'
++          )}
++        >
++          {valorExibido}
++        </p>
++        <p
++          data-testid="kpi-subtitle"
++          className={cn(
++            'text-2xs leading-tight truncate',
++            compacta ? 'mt-0' : 'mt-0.5',
++            subtitleTone === 'destructive' ? 'text-destructive' : 'text-muted-foreground/80'
++          )}
++        >
++          {subtitle}
+         </p>
+       </div>
++    </>
++  );
++
++  return (
++    <div
++      data-testid="kpi-card"
++      data-density={density}
++      className={cn(
++        'rounded-[14px] border border-border/70 bg-card flex items-center gap-3',
++        compacta ? 'min-h-[44px] px-2' : 'h-[88px] px-3'
++      )}
++    >
++      {action ? (
++        <button
++          type="button"
++          data-testid="kpi-acao"
++          onClick={action.onClick}
++          aria-pressed={action.pressed}
++          aria-label={action.label}
++          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
++        >
++          {conteudo}
++        </button>
++      ) : (
++        conteudo
++      )}
++      {/* Etapa 028: a mudança do número é narrada — e quem narra é o valor
++          FINAL, não o quadro da mola. Fora do botão para não entrar no nome. */}
++      <span className="sr-only" role="status" aria-live="polite" data-testid="kpi-live">
++        {`${label}: ${value}`}
++      </span>
+     </div>
+   );
+ }
+ 
+-export function TasksKpiStrip({ kpis }: { kpis: KpiSnapshot }) {
++export interface TasksKpiStripProps {
++  kpis: KpiSnapshot;
++  /** Etapa 025: densidade da faixa (D2). No Quadro é 'compact'. */
++  density?: TasksDensity;
++  /** Etapa 023: recorte de prazo ativo — o KPI que o aplicou fica pressionado. */
++  activeDue?: KpiDueRecorte | null;
++  /** Etapa 023: aplica/remove o recorte de prazo. Sem ele o card não vira botão. */
++  onToggleDue?: (due: KpiDueRecorte) => void;
++  /** Etapa 023: 'Fazendo' leva ao Quadro. */
++  onOpenBoard?: () => void;
++}
++
++export function TasksKpiStrip({
++  kpis,
++  density = 'comfortable',
++  activeDue = null,
++  onToggleDue,
++  onOpenBoard,
++}: TasksKpiStripProps) {
+   const wipHard = WIP_LIMITS.doing.hard ?? 0;
++  const atrasadas = kpis.overdue > 0;
++  const noLimite = wipHard > 0 && kpis.doingCount >= wipHard;
++  const compacta = density === 'compact';
++
++  // Identidade estável (a mola reinicia quando a função de formatação muda).
++  const formatarFazendo = useMemo(() => (n: number) => `${Math.round(n)}/${wipHard}`, [wipHard]);
++
++  const cards = [
++    <KpiCard
++      key="atrasadas"
++      label="Atrasadas"
++      density={density}
++      value={formatarInteiro(kpis.overdue)}
++      contagem={{ valor: kpis.overdue, formatar: formatarInteiro }}
++      subtitle={atrasadas ? 'Requer atenção' : 'Tudo em dia'}
++      subtitleTone={atrasadas ? 'destructive' : 'muted'}
++      tile={atrasadas ? 'destructive' : 'muted'}
++      icon={AlertTriangle}
++      action={onToggleDue && {
++        onClick: () => onToggleDue('overdue'),
++        pressed: activeDue === 'overdue',
++        label: `Atrasadas: ${formatarInteiro(kpis.overdue)}. ${
++          activeDue === 'overdue' ? 'Remover o filtro' : 'Mostrar só as atrasadas'
++        }`,
++        chip: 'Filtrando',
++      }}
++    />,
++    <KpiCard
++      key="hoje"
++      label="Para hoje"
++      density={density}
++      value={formatarInteiro(kpis.dueToday)}
++      contagem={{ valor: kpis.dueToday, formatar: formatarInteiro }}
++      subtitle={kpis.dueToday > 0 ? 'Vencem hoje' : 'Nada vence hoje'}
++      tile="yellow"
++      icon={CalendarDays}
++      action={onToggleDue && {
++        onClick: () => onToggleDue('today'),
++        pressed: activeDue === 'today',
++        label: `Para hoje: ${formatarInteiro(kpis.dueToday)}. ${
++          activeDue === 'today' ? 'Remover o filtro' : 'Mostrar só as que vencem hoje'
++        }`,
++        chip: 'Filtrando',
++      }}
++    />,
++    <KpiCard
++      key="fazendo"
++      label="Fazendo"
++      density={density}
++      value={`${formatarInteiro(kpis.doingCount)}/${wipHard}`}
++      contagem={{ valor: kpis.doingCount, formatar: formatarFazendo }}
++      subtitle={noLimite ? 'Limite atingido' : 'Em andamento'}
++      subtitleTone={noLimite ? 'destructive' : 'muted'}
++      tile="blue"
++      icon={Loader}
++      ring={{ value: kpis.doingCount, max: wipHard }}
++      action={onOpenBoard && {
++        // Sem `pressed`: naviga para o Quadro, não alterna recorte nenhum.
++        onClick: onOpenBoard,
++        label: `Fazendo: ${formatarInteiro(kpis.doingCount)} de ${wipHard}. Abrir o Quadro`,
++        chip: '',
++      }}
++    />,
++    <KpiCard
++      key="concluidas"
++      label="Concluídas · 7 dias"
++      density={density}
++      value={formatarInteiro(kpis.done7d)}
++      contagem={{ valor: kpis.done7d, formatar: formatarInteiro }}
++      subtitle="Últimos 7 dias"
++      tile="green"
++      icon={CheckCircle2}
++    />,
++    <KpiCard
++      key="tempo-medio"
++      label="Tempo médio"
++      density={density}
++      // A mola fica de fora: o texto do Tempo médio é da `formatLeadTime`
++      // (D13) — singular/plural e o travessão do "sem dado" não cabem numa
++      // contagem de decimais.
++      value={formatLeadTime(kpis.avgLeadTimeDays)}
++      subtitle="Da criação à conclusão"
++      tile="muted"
++      icon={Timer}
++      compactValue
++    />,
++  ];
++
++  if (compacta) {
++    // Etapa 025/026: uma linha com separadores e QUEBRA em 2 linhas nas telas
++    // estreitas — sem rolagem horizontal em 360/768/1280px.
++    return (
++      <div
++        data-testid="tasks-kpi-strip"
++        data-density="compact"
++        className="flex flex-wrap items-stretch rounded-[14px] border border-border/70 bg-card px-1"
++      >
++        {cards.map((card, i) => (
++          <div
++            key={card.key}
++            className={cn('flex min-w-[104px] flex-1 px-2 py-1.5', i > 0 && 'border-l border-border/70')}
++          >
++            {card}
++          </div>
++        ))}
++      </div>
++    );
++  }
+ 
+   return (
+     <div data-testid="tasks-kpi-strip" className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+-      <KpiCard
+-        label="Atrasadas"
+-        value={kpis.overdue.toLocaleString('pt-BR')}
+-        tile={kpis.overdue > 0 ? 'destructive' : 'yellow'}
+-        icon={AlertTriangle}
+-      />
+-      <KpiCard label="Para hoje" value={kpis.dueToday.toLocaleString('pt-BR')} tile="blue" icon={CalendarDays} />
+-      <KpiCard label="Fazendo" value={`${kpis.doingCount}/${wipHard}`} tile="purple" icon={Loader} />
+-      <KpiCard label="Concluídas (7d)" value={kpis.done7d.toLocaleString('pt-BR')} tile="green" icon={CheckCircle2} />
+-      <KpiCard
+-        label="Tempo médio"
+-        value={kpis.avgCycleTimeDays != null ? `${Math.round(kpis.avgCycleTimeDays)}d` : '—'}
+-        tile="muted"
+-        icon={Timer}
+-      />
++      {cards}
++    </div>
++  );
++}
++
++/**
++ * Etapa 027: esqueleto dos KPIs enquanto o dado não chega. Ele repete a MESMA
++ * geometria da faixa real (grade, `gap` e altura dos cards), então nada pula
++ * quando o valor entra; o brilho é o pulso do Tailwind (`motion-safe:animate-pulse`), que já
++ * se desliga em `prefers-reduced-motion`.
++ */
++export function TasksKpiStripSkeleton({ density = 'comfortable' }: { density?: TasksDensity }) {
++  const caixas = [0, 1, 2, 3, 4];
++
++  if (density === 'compact') {
++    return (
++      <div
++        data-testid="tasks-kpi-strip-skeleton"
++        data-density="compact"
++        role="status"
++        aria-busy="true"
++        className="flex flex-wrap items-stretch rounded-[14px] border border-border/70 bg-card px-1"
++      >
++        {caixas.map(i => (
++          <div
++            key={i}
++            className={cn('flex min-w-[104px] flex-1 flex-col justify-center gap-1 px-2 py-2', i > 0 && 'border-l border-border/70')}
++          >
++            <div className="h-3 w-16 rounded bg-muted motion-safe:animate-pulse" />
++            <div className="h-4 w-10 rounded bg-muted motion-safe:animate-pulse" />
++          </div>
++        ))}
++        <span className="sr-only">Carregando os indicadores de Tarefas…</span>
++      </div>
++    );
++  }
++
++  return (
++    <div
++      data-testid="tasks-kpi-strip-skeleton"
++      role="status"
++      aria-busy="true"
++      className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3"
++    >
++      {caixas.map(i => (
++        <div
++          key={i}
++          data-testid="kpi-skeleton-card"
++          className="h-[88px] rounded-[14px] border border-border/70 bg-card px-3 flex items-center gap-3"
++        >
++          <div className="h-11 w-11 shrink-0 rounded-xl bg-muted motion-safe:animate-pulse" />
++          <div className="min-w-0 flex-1 space-y-1.5">
++            <div className="h-3 w-16 rounded bg-muted motion-safe:animate-pulse" />
++            <div className="h-6 w-10 rounded bg-muted motion-safe:animate-pulse" />
++            <div className="h-3 w-20 rounded bg-muted motion-safe:animate-pulse" />
++          </div>
++        </div>
++      ))}
++      <span className="sr-only">Carregando os indicadores de Tarefas…</span>
+     </div>
+   );
+ }
+diff --git a/src/components/tasks/shared/TasksUiContext.tsx b/src/components/tasks/shared/TasksUiContext.tsx
+new file mode 100644
+index 000000000..0cb7b61db
+--- /dev/null
++++ b/src/components/tasks/shared/TasksUiContext.tsx
+@@ -0,0 +1,42 @@
++import { useMemo, useState, type ReactNode } from 'react';
++import { TasksUiContext, type TasksDensity, type TasksUi } from './tasksUi';
++
++interface Props {
++  children: ReactNode;
++  /** Densidade inicial (testes e preferências passam "compact"). */
++  initialDensity?: TasksDensity;
++}
++
++/**
++ * Etapa 069 — provedor do estado de UI do módulo de Tarefas.
++ *
++ * Envolve a árvore do módulo (`TasksModule`) e é o único lugar que guarda
++ * seleção/painel/modal/densidade; as superfícies leem por `useTasksUi()`
++ * (`./tasksUi`). O contexto e os hooks ficam no `.ts` irmão de propósito:
++ * exportar contexto/hook de arquivo `.tsx` conta dívida NOVA no
++ * `react-refresh/only-export-components`, e o lint-ratchet recusa ocorrência
++ * nova (mesmo padrão de `workItemLabels.ts`, que saiu do `PriorityChip.tsx`
++ * pelo mesmo motivo).
++ */
++export function TasksUiProvider({ children, initialDensity = 'comfortable' }: Props) {
++  const [selectedId, setSelectedId] = useState<string | null>(null);
++  const [modalOpen, setModalOpen] = useState(false);
++  const [density, setDensity] = useState<TasksDensity>(initialDensity);
++
++  const value = useMemo<TasksUi>(
++    () => ({
++      selectedId,
++      openPanel: (id: string) => setSelectedId(id),
++      closePanel: () => setSelectedId(null),
++      panelOpen: selectedId !== null,
++      modalOpen,
++      openModal: () => setModalOpen(true),
++      closeModal: () => setModalOpen(false),
++      density,
++      setDensity,
++    }),
++    [selectedId, modalOpen, density],
++  );
++
++  return <TasksUiContext.Provider value={value}>{children}</TasksUiContext.Provider>;
++}
+diff --git a/src/components/tasks/shared/tasksUi.ts b/src/components/tasks/shared/tasksUi.ts
+new file mode 100644
+index 000000000..2180dd147
+--- /dev/null
++++ b/src/components/tasks/shared/tasksUi.ts
+@@ -0,0 +1,40 @@
++import { createContext, useContext } from 'react';
++
++/** Densidade de exibição das superfícies do módulo (D2: Confortável / Compacta). */
++export type TasksDensity = 'comfortable' | 'compact';
++
++/**
++ * O estado de UI do módulo de Tarefas num lugar só: qual item está
++ * selecionado, se o painel (Sheet) está aberto, se o modal de criação está
++ * aberto e a densidade.
++ *
++ * Existe para Lista, Quadro, Agenda, painel e modal lerem o MESMO estado, sem
++ * cada nova superfície reabrir `TasksModule.tsx` para acrescentar mais uma
++ * `useState`. O provider (componente) mora em `TasksUiContext.tsx`.
++ */
++export interface TasksUi {
++  selectedId: string | null;
++  openPanel: (id: string) => void;
++  closePanel: () => void;
++  /** Derivado de `selectedId !== null` — painel aberto é painel com item. */
++  panelOpen: boolean;
++  modalOpen: boolean;
++  openModal: () => void;
++  closeModal: () => void;
++  density: TasksDensity;
++  setDensity: (density: TasksDensity) => void;
++}
++
++export const TasksUiContext = createContext<TasksUi | null>(null);
++
++/** Lê o estado de UI. Fora do provider, falha alto em vez de entregar `null`. */
++export function useTasksUi(): TasksUi {
++  const ctx = useContext(TasksUiContext);
++  if (!ctx) throw new Error('useTasksUi precisa de <TasksUiProvider> acima.');
++  return ctx;
++}
++
++/** Como `useTasksUi`, mas devolve `null` fora do provider (uso opcional). */
++export function useTasksUiOptional(): TasksUi | null {
++  return useContext(TasksUiContext);
++}
+diff --git a/src/hooks/tasks/__tests__/useTasksFilters.test.tsx b/src/hooks/tasks/__tests__/useTasksFilters.test.tsx
+index 809e7a485..47cb074a3 100644
+--- a/src/hooks/tasks/__tests__/useTasksFilters.test.tsx
++++ b/src/hooks/tasks/__tests__/useTasksFilters.test.tsx
+@@ -29,7 +29,7 @@ describe('etapa 45 — useTasksFilters', () => {
+ 
+   it('nasce dos parâmetros da URL', () => {
+     const { result } = renderFiltros('?q=liga&prio=high&alarm=1&done=0');
+-    expect(result.current.filters).toEqual({ q: 'liga', prio: 'high', contact: null, alarm: true, done: false });
++    expect(result.current.filters).toEqual({ q: 'liga', prio: 'high', contact: null, alarm: true, done: false, due: 'all' });
+     expect(result.current.isActive).toBe(true);
+   });
+ 
+@@ -53,7 +53,7 @@ describe('etapa 45 — useTasksFilters', () => {
+     act(() => { result.current.toggleAlarm(); });
+     act(() => { result.current.toggleDone(); });
+ 
+-    expect(result.current.filters).toEqual({ q: '', prio: 'urgent', contact: 'c7', alarm: true, done: false });
++    expect(result.current.filters).toEqual({ q: '', prio: 'urgent', contact: 'c7', alarm: true, done: false, due: 'all' });
+ 
+     const url = new URLSearchParams(window.location.search);
+     expect(url.get('prio')).toBe('urgent');
+diff --git a/src/hooks/tasks/__tests__/workItemFilters.test.ts b/src/hooks/tasks/__tests__/workItemFilters.test.ts
+index d6071809d..b209fa378 100644
+--- a/src/hooks/tasks/__tests__/workItemFilters.test.ts
++++ b/src/hooks/tasks/__tests__/workItemFilters.test.ts
+@@ -6,7 +6,7 @@ import { DEFAULT_FILTERS, filtersFromSearch, isFilterActive, searchWithFilters }
+ describe('etapa 45 — filtros: URL e "tem filtro ativo"', () => {
+   it('lê os parâmetros do plano da query string', () => {
+     expect(filtersFromSearch('?q=liga&prio=urgent&contact=c1&alarm=1&done=0')).toEqual({
+-      q: 'liga', prio: 'urgent', contact: 'c1', alarm: true, done: false,
++      q: 'liga', prio: 'urgent', contact: 'c1', alarm: true, done: false, due: 'all',
+     });
+   });
+ 
+diff --git a/src/hooks/tasks/useTasksFilters.ts b/src/hooks/tasks/useTasksFilters.ts
+index 509e79cab..73edd5f33 100644
+--- a/src/hooks/tasks/useTasksFilters.ts
++++ b/src/hooks/tasks/useTasksFilters.ts
+@@ -6,6 +6,7 @@ import {
+   filtersFromSearch,
+   isFilterActive,
+   searchWithFilters,
++  type DueFilter,
+   type TasksFilters,
+ } from './workItemFilters';
+ 
+@@ -25,6 +26,14 @@ type Action =
+   | { type: 'contact'; value: string | null }
+   | { type: 'toggleAlarm' }
+   | { type: 'toggleDone' }
++  /**
++   * Etapa 023 (cartão T13): o recorte de PRAZO ganha escritor. A etapa 024
++   * entregou o estado, o parse/serialize da URL e o recorte (`applyFilters`),
++   * mas nenhum setter — e o clique do KPI "Atrasadas"/"Para hoje" não tem como
++   * escrever no reducer sem ele. Nada de novo aqui além de expor o que já
++   * existia: o estado continua sendo o da URL e o recorte, o do `applyFilters`.
++   */
++  | { type: 'due'; value: DueFilter }
+   | { type: 'hydrate'; value: TasksFilters }
+   | { type: 'clear' };
+ 
+@@ -37,6 +46,7 @@ function reducer(state: TasksFilters, action: Action): TasksFilters {
+     case 'contact':     return { ...state, contact: action.value };
+     case 'toggleAlarm': return { ...state, alarm: !state.alarm };
+     case 'toggleDone':  return { ...state, done: !state.done };
++    case 'due':         return { ...state, due: action.value };
+     case 'hydrate':     return action.value;
+     case 'clear':       return DEFAULT_FILTERS;
+   }
+@@ -107,6 +117,8 @@ export function useTasksFilters() {
+     setSearch,
+     setPrio:        (value: Priority | 'all') => dispatch({ type: 'prio', value }),
+     setContact:     (value: string | null) => dispatch({ type: 'contact', value }),
++    /** Etapa 023: recorte de prazo (Atrasadas / Para hoje) — `'all'` limpa. */
++    setDue:         (value: DueFilter) => dispatch({ type: 'due', value }),
+     toggleAlarm:    () => dispatch({ type: 'toggleAlarm' }),
+     toggleDone:     () => dispatch({ type: 'toggleDone' }),
+     // "Limpar" zera o texto JUNTO com o filtro — e CANCELA o debounce pendente,
+diff --git a/src/hooks/tasks/workItemAggregates.ts b/src/hooks/tasks/workItemAggregates.ts
+index 278adf263..c6f48a7b5 100644
+--- a/src/hooks/tasks/workItemAggregates.ts
++++ b/src/hooks/tasks/workItemAggregates.ts
+@@ -1,7 +1,7 @@
+ import { isBefore, startOfDay, addDays, formatDistanceToNowStrict } from 'date-fns';
+ import { ptBR } from 'date-fns/locale';
+ import type { WorkItem, WorkItemStatus } from './workItem.types';
+-import type { TasksFilters } from './workItemFilters';
++import type { TasksFilters, DueFilter } from './workItemFilters';
+ import { localDayKey } from '@/lib/localDay';
+ 
+ /** Peso de prioridade (menor = primeiro) — usado na ordenacao por prazo (etapa 49) e por coluna. */
+@@ -23,7 +23,14 @@ export interface KpiSnapshot {
+   dueToday: number;
+   doingCount: number;
+   done7d: number;
++  /** Tempo de ciclo (`started_at` → `completed_at`) — mantido para quem já lê hoje. */
+   avgCycleTimeDays: number | null;
++  /**
++   * Etapa 21 / D13: tempo médio **da criação à conclusão** (`created_at` →
++   * `completed_at`) das concluídas dos últimos 7 dias, em dias. É o número que
++   * o rótulo "Da criação à conclusão" promete (o de ciclo mede outra coisa).
++   */
++  avgLeadTimeDays: number | null;
+ }
+ 
+ /**
+@@ -95,20 +102,40 @@ function normalizarBusca(texto: string): string {
+   return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+ }
+ 
++/**
++ * Casa o prazo de um item com o recorte escolhido (etapa 024/037).
++ * `today` segue o veredito de `bucketByDue`: é o prazo de hoje SEM contar o que
++ * já venceu. `week` é a janela dos próximos 7 dias (do começo de hoje até +7);
++ * em nenhum dos dois o atrasado entra.
++ */
++function casaPrazo(item: WorkItem, filtro: DueFilter, now: Date): boolean {
++  if (filtro === 'none') return item.due_date == null;
++  if (item.due_date == null) return false;
++  if (filtro === 'overdue') return isOverdue(item.due_date, now);
++  if (isOverdue(item.due_date, now)) return false;
++  const due = new Date(item.due_date);
++  if (filtro === 'today') return due < startOfDay(addDays(now, 1));
++  return due < startOfDay(addDays(now, 7)); // filtro === 'week'
++}
++
+ /**
+  * Etapa 45/46: o recorte da barra de filtros, aplicado nos três modos (Lista,
+  * Quadro e Agenda). Função pura: recebe os itens que a query única já carregou e
+  * devolve o subconjunto — nenhum modo, e nenhum filtro, gera request novo.
+  *
+- * `done` é o único filtro que olha o estado terminal do item; `q` casa só o
+- * título (o mesmo recorte que a busca sempre fez, agora sem acento).
++ * `done` é o filtro que olha o estado terminal do item. `q` casa só o título
++ * (o mesmo recorte que a busca sempre fez, agora sem acento).
++ *
++ * @param now âncora do recorte de prazo (injetável para o teste).
+  */
+-export function applyFilters(items: WorkItem[], f: TasksFilters): WorkItem[] {
++export function applyFilters(items: WorkItem[], f: TasksFilters, now: Date = new Date()): WorkItem[] {
+   const termo = normalizarBusca(f.q).trim();
+   const base  = items ?? [];
++  const dueFiltro = f.due ?? 'all';
+ 
+   return base.filter(item => {
+     if (!f.done && item.status === 'done') return false;
++    if (dueFiltro !== 'all' && !casaPrazo(item, dueFiltro, now)) return false;
+     if (f.prio !== 'all' && item.priority !== f.prio) return false;
+     if (f.contact !== null && item.contact?.id !== f.contact) return false;
+     if (f.alarm && item.remind_at === null) return false;
+@@ -196,6 +223,12 @@ export function kpis(items: WorkItem[], now: Date = new Date()): KpiSnapshot {
+   const cycleTimes = done7d
+     .filter(i => i.started_at && i.completed_at)
+     .map(i => (new Date(i.completed_at!).getTime() - new Date(i.started_at!).getTime()) / 86_400_000);
++  // Etapa 21 (D13): toda concluída de 7 dias entra — inclusive a que nasceu já
++  // concluída e a que nunca passou por "Fazendo" (`started_at` nulo). Só fica de
++  // fora a concluída sem carimbo (sem `completed_at` não há intervalo a medir).
++  const leadTimes = done7d
++    .filter(i => i.completed_at)
++    .map(i => (new Date(i.completed_at!).getTime() - new Date(i.created_at).getTime()) / 86_400_000);
+   return {
+     overdue: overdue.length,
+     dueToday: today.length,
+@@ -204,9 +237,25 @@ export function kpis(items: WorkItem[], now: Date = new Date()): KpiSnapshot {
+     avgCycleTimeDays: cycleTimes.length > 0
+       ? cycleTimes.reduce((a, b) => a + b, 0) / cycleTimes.length
+       : null,
++    avgLeadTimeDays: leadTimes.length > 0
++      ? leadTimes.reduce((a, b) => a + b, 0) / leadTimes.length
++      : null,
+   };
+ }
+ 
++/**
++ * Etapa 21 (D13): formata o tempo médio da criação à conclusão em pt-BR, com
++ * uma casa decimal e vírgula: "1,4 dias", "1 dia", "2 dias" e "—" quando não há
++ * concluídas com os dois carimbos (null).
++ */
++export function formatLeadTime(days: number | null | undefined): string {
++  if (days == null || !Number.isFinite(days)) return '—';
++  const arredondado = Math.round(days * 10) / 10;
++  if (arredondado === 1) return '1 dia';
++  const texto = Number.isInteger(arredondado) ? String(arredondado) : arredondado.toFixed(1);
++  return texto.replace('.', ',') + ' dias';
++}
++
+ export function dueLabel(
+   dueDate: string,
+   now: Date = new Date()
+diff --git a/src/hooks/tasks/workItemFilters.ts b/src/hooks/tasks/workItemFilters.ts
+index d82f9504a..147050a0d 100644
+--- a/src/hooks/tasks/workItemFilters.ts
++++ b/src/hooks/tasks/workItemFilters.ts
+@@ -2,12 +2,17 @@ import type { Priority } from './workItem.types';
+ 
+ /**
+  * Etapa 45: estado da barra de filtros do módulo de Tarefas.
++ * Etapa 024: recorte por prazo, ao lado dos filtros que já existiam.
+  *
+  * Vive fora do componente de propósito: o parse/serialize da URL e as regras de
+  * "tem filtro ativo" são puros e testáveis sem React. O nome dos parâmetros é o
+- * do plano (`q`, `prio`, `contact`, `alarm`); só o `done` fica invertido — ver
+- * `searchWithFilters`.
++ * do plano (`q`, `prio`, `contact`, `alarm`, `due`); só o `done` fica
++ * invertido — ver `searchWithFilters`.
+  */
++
++/** Recorte por prazo (etapa 024/037). `all` = sem recorte. */
++export type DueFilter = 'all' | 'overdue' | 'today' | 'week' | 'none';
++
+ export interface TasksFilters {
+   q: string;
+   prio: Priority | 'all';
+@@ -17,6 +22,8 @@ export interface TasksFilters {
+   alarm: boolean;
+   /** mostrar as concluídas — o padrão do módulo é mostrar (etapas 48 e 51). */
+   done: boolean;
++  /** Etapa 024: recorte por prazo. Ausente é lido como `all`. */
++  due?: DueFilter;
+ }
+ 
+ export const DEFAULT_FILTERS: TasksFilters = {
+@@ -25,11 +32,19 @@ export const DEFAULT_FILTERS: TasksFilters = {
+   contact: null,
+   alarm: false,
+   done: true,
++  due: 'all',
+ };
+ 
+ /** Um filtro está ativo quando alguma coisa sai do padrão do módulo. */
+ export function isFilterActive(f: TasksFilters): boolean {
+-  return f.q.trim() !== '' || f.prio !== 'all' || f.contact !== null || f.alarm || !f.done;
++  return (
++    f.q.trim() !== '' ||
++    f.prio !== 'all' ||
++    f.contact !== null ||
++    f.alarm ||
++    !f.done ||
++    (f.due ?? 'all') !== 'all'
++  );
+ }
+ 
+ /** Lê os filtros da query string, ignorando qualquer parâmetro desconhecido. */
+@@ -37,6 +52,7 @@ export function filtersFromSearch(search: string): TasksFilters {
+   const params = new URLSearchParams(search);
+   const prio = params.get('prio');
+   const contact = params.get('contact');
++  const due = params.get('due');
+ 
+   return {
+     q: params.get('q') ?? '',
+@@ -45,11 +61,15 @@ export function filtersFromSearch(search: string): TasksFilters {
+     alarm: params.get('alarm') === '1',
+     // `done` é `true` por padrão: só a exceção (esconder) precisa viajar na URL.
+     done: params.get('done') !== '0',
++    // Um valor fora da lista cai no padrão (`all`), como a prioridade.
++    due: prazosValidos.includes(due as DueFilter) ? (due as DueFilter) : 'all',
+   };
+ }
+ 
+ const prioridadesValidas: Array<Priority | 'all'> = ['all', 'low', 'medium', 'high', 'urgent'];
+ 
++const prazosValidos: DueFilter[] = ['all', 'overdue', 'today', 'week', 'none'];
++
+ /**
+  * Devolve a query string com os filtros, preservando o resto (o `view` da rota,
+  * por exemplo). Só escreve o que difere do padrão, para o "Limpar" esvaziar de
+@@ -58,6 +78,8 @@ const prioridadesValidas: Array<Priority | 'all'> = ['all', 'low', 'medium', 'hi
+  * `done`: o plano lista `done=1`; como mostrar concluídas já é o padrão do
+  * módulo, o que vale escrever é a exceção (`done=0`) — senão a URL nasceria
+  * "suja" e o "Limpar" nunca apareceria.
++ *
++ * `due`: `all` é o padrão, então só o valor escolhido é escrito.
+  */
+ export function searchWithFilters(search: string, f: TasksFilters): string {
+   const params = new URLSearchParams(search);
+@@ -70,6 +92,8 @@ export function searchWithFilters(search: string, f: TasksFilters): string {
+   if (f.contact) params.set('contact', f.contact); else params.delete('contact');
+   if (f.alarm) params.set('alarm', '1'); else params.delete('alarm');
+   if (f.done) params.delete('done'); else params.set('done', '0');
++  const due = f.due ?? 'all';
++  if (due !== 'all') params.set('due', due); else params.delete('due');
+ 
+   const qs = params.toString();
+   return qs === '' ? '' : `?${qs}`;

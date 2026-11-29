@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=kpi-strip-interativo-refazer1
+ID=26101118538ed1
+BRANCH=v2/kpi-strip-interativo-refazer1-26101118538ed1
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-strip-interativo-refazer1-26101118538ed1
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T18:53:08-03:00
+KANBAN=t_a952dd9a
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/kpi-strip-interativo-refazer1-26101118538ed1/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-26101118538ed1
+PRONTO_SHA=ddba37f1ff25a97d939dfbc2defb1197d6ce5e9e
