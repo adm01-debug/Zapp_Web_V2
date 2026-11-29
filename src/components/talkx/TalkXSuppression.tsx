@@ -773,7 +773,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
             <div>
               <Label className="text-xs text-foreground-secondary">Motivo</Label>
               <Select value={addReason} onValueChange={setAddReason}>
-                <SelectTrigger className="mt-1.5 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Motivo" className="mt-1.5 bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
                 <SelectContent>{REASONS.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent>
               </Select>
               {addReason === 'Outro' && <Textarea value={addCustomReason} onChange={(e) => setAddCustomReason(e.target.value)} placeholder="Descreva o motivo…" className="mt-2 bg-input/40 border-border/70" rows={2} />}
@@ -841,7 +841,7 @@ export function TalkXSuppression({ onOpenContact, onOpenCampaign }: {
       <TalkXDialogShell open={showHistory} onClose={() => setShowHistory(false)} title="Atividade recente" className="max-w-xl">
         <div className="space-y-3 py-1">
           <Select value={historyType} onValueChange={(v) => { setHistoryType(v as SuppressionActivityEventType | 'all'); setHistoryPage(1); }}>
-            <SelectTrigger className="bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Tipo de atividade" className="bg-input/40 border-border/70"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
               {SUPPRESSION_ACTIVITY_EVENT_TYPES.map((t) => <SelectItem key={t} value={t}>{ACTIVITY_FILTER_LABELS[t]}</SelectItem>)}

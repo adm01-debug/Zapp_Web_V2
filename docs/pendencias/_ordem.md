@@ -70,8 +70,8 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · NAO_INICIADO
 65. [U04](<selo-no-a-cone-de-e-mail-do-painel-u04.md>) — Selo no ícone de e-mail do painel · **P1** · NAO_INICIADO
 66. [A11Y-CRM-02](<abas-da-conversa-sem-nome-1536-px-a11ycrm02.md>) — Abas da conversa sem nome < 1536 px · **P1** · ✅ JÁ PRONTO (28/11/2026)
-67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · NAO_INICIADO
-68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · NAO_INICIADO
+67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · ✅ FEITO 29/11/2026
+68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · ✅ FEITO 29/11/2026
 69. [SEC-01](<mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md>) — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 70. [SEC-02](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
 71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)

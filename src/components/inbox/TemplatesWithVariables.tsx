@@ -83,7 +83,7 @@ export function TemplatesWithVariables({ templates, onUseTemplate, contactData }
             <Input placeholder="Buscar templates..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" />
           </div>
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-            <SelectTrigger className="w-32"><Folder className="w-4 h-4 mr-2" /><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Filtrar por categoria" className="w-32"><Folder className="w-4 h-4 mr-2" /><SelectValue /></SelectTrigger>
             <SelectContent>{categories.map(cat => <SelectItem key={cat} value={cat}>{cat === 'all' ? 'Todas' : cat.charAt(0).toUpperCase() + cat.slice(1)}</SelectItem>)}</SelectContent>
           </Select>
         </div>
