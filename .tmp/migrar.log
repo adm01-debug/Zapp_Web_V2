@@ -1,0 +1,4 @@
+Subindo o banco local 'v2-26101408586d38' (~70 s, aplica todas as migrations desta cópia, inclusive esta)...
+aviso: a estrutura local agora difere do retrato da produção (esperado se a migration muda o schema)
+APLICADA no banco LOCAL 'v2-26101408586d38' (produção não foi tocada). Commite o arquivo e siga com os testes.
+MIGRAR_EXIT=0

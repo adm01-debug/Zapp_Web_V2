@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=query-telemetry-retencao
+ID=26101408586d38
+BRANCH=v2/query-telemetry-retencao-26101408586d38
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/query-telemetry-retencao-26101408586d38
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-14T08:58:28-03:00
+KANBAN=t_2f61bbd8
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/query-telemetry-retencao-26101408586d38/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-14
+DB_LOCAL=v2-26101408586d38
+APLICADA_LOCAL=20261014120646_query_telemetry_retencao.sql sha=63be51d839015023
+PRONTO_SHA=152b7078348185e15e57ceb7ef7b38fa34d23dcb

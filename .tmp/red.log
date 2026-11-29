@@ -1,0 +1,13 @@
+== container: zapp-v2-query-telemetry-retention-test-3793557 (imagem postgres:17-alpine) ==
+
+============ BLOCO A — estado ANTERIOR (defeito) ============
+[PASS] A.1 agente tenta DELETE direto (nenhuma linha apagada)
+[PASS] A.1b a linha continua la depois da tentativa do agente
+[PASS] A.2 (DEFEITO) supervisor apaga telemetria direto, sem auditoria
+[PASS] A.3 (DEFEITO) a linha antiga do supervisor sumiu
+[PASS] A.4 (DEFEITO) a limpeza nao deixou rastro em audit_logs
+[PASS] A.5 (DEFEITO) nao existe RPC de limpeza auditada
+
+============ BLOCO B — migration aplicada ============
+[PASS] B.1 supervisor tenta DELETE direto (RLS agora filtra)
+[FAIL] B.2 a linha antiga do supervisor CONTINUA (supervisor nao apaga mais): esperado '1', obtido '0'

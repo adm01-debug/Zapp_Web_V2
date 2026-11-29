@@ -1,0 +1,7 @@
+33	29	docs/LGPD-RETENTION-POLICY.md
+5	0	scripts/ci/check-test-inventory.mjs
+326	0	scripts/db-audit/query-telemetry-retention.test.sh
+1	0	src/integrations/supabase/types.ts
+279	0	supabase/migrations/20261013043542_lgpd_retention_jobs.sql
+121	0	supabase/migrations/20261014120646_query_telemetry_retencao.sql
+234	0	supabase/tests/lgpd_retention_jobs.sql

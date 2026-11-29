@@ -1,0 +1,4 @@
+ANTES DE ENTREGAR — um juiz adversarial conferiu o CRITÉRIO DE PRONTO contra o DIFF e não achou prova para:
+   * Critério 3: Sem evidência de zapp-verify --rapido; o diff não atualiza schema-catalog.json nem schema-manifest.json apesar do DDL novo, o que o portão t
+Entregue o que falta (commit novo) ou, se o ponto não procede, rode este MESMO comando de novo sem mudar nada e explique no relato por quê.
+FECHAR_EXIT=3
