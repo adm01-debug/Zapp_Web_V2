@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 542,
+ "total": 544,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -7280,6 +7280,28 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/crm/useQueueRebalanceAuto.ts",
+   "hooks_exportados": [
+    "useQueueRebalanceAuto"
+   ],
+   "linhas": 58,
+   "dominio": "hooks/crm",
+   "tabelas": [
+    "app_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/inbox/AgentReassignmentPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/crm/useSalvarConversationMemory.ts",
    "hooks_exportados": [
     "useSalvarConversationMemory"
@@ -10922,6 +10944,36 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/sla/useSlaViolations.ts",
+   "hooks_exportados": [
+    "useRunSlaViolationCheck",
+    "useSlaViolations"
+   ],
+   "linhas": 164,
+   "dominio": "hooks/sla",
+   "tabelas": [
+    "contacts",
+    "profiles",
+    "queues",
+    "sla_violations"
+   ],
+   "rpcs": [
+    "check_sla_violations"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/sla/SLAEscalationPanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/sticker-picker/useStickerPicker.ts",
    "hooks_exportados": [
     "useStickerPicker"
@@ -12081,7 +12133,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",

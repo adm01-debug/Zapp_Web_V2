@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `63f4140925` · branch `main` · 2026-11-29 03:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bda496cf8` · branch `main` · 2026-11-29 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -178,6 +178,7 @@
 | `sla_alert_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sla_configurations` | Configuracoes de SLA (minutos para primeira resposta e resolucao, prioridade, default). | 9 colunas | migration |
 | `sla_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `sla_violations` | SLA-ESC: violações de SLA com faixa de escalonamento (150/200/300%% do prazo). Uma ativa por contato+tipo. | 11 colunas | migration |
 | `stickers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `storage.buckets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
@@ -306,8 +307,7 @@
 | `TimePeriod` (TS) | 1h \| 6h \| 12h \| 24h \| 7d |  | `src/components/monitoring/hooks/types.ts` |
 | `AlertSeverity` (TS) | critical \| warning |  | `src/components/monitoring/hooks/useConnectionIncidents.ts` |
 | `INSTANCE_PAUSES_QUERY_KEY` (TS) | 'instance-pauses' |  | `src/components/monitoring/hooks/useInstancePauses.ts` |
-| `MetricStatus` (TS) | good \| warning \| critical |  | `src/components/performance/metricThresholds.ts` |
-| … +396 linhas — lista completa em `context.json` | | | |
+| … +398 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -455,6 +455,7 @@
 | rls | `messages`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/monitoring/hooks/useMonitoringActions.ts` |
 | rls | `query_telemetry`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/pages/AdminTelemetriaPage.tsx` |
 | rls | `sla_alert_preferences`: acessada do front (1 arquivo(s)) sem RLS (disabled) | `src/hooks/sla/useSlaAlertPreferences.ts` |
+| rls | `sla_violations`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/sla/useSlaViolations.ts` |
 | rls | `talkx_test_send_claims`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `whisper_messages`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/inbox/WhisperMode.tsx` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -598,7 +599,7 @@
 - `message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 166/229 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 166/230 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

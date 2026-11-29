@@ -2875,6 +2875,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/crm/useAgentReassignment.ts",
+   "src/hooks/crm/useQueueRebalanceAuto.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/AnalysisBadges.tsx": [
@@ -6553,6 +6554,14 @@
    "src/components/ui/card.tsx",
    "src/lib/chart-theme.ts"
   ],
+  "src/components/sla/SLAEscalationPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/sla/useSlaViolations.ts",
+   "src/hooks/system/useUserRole.ts"
+  ],
   "src/components/sla/SLAHistoryDashboard.tsx": [
    "src/components/sla/SLACharts.tsx",
    "src/components/ui/button.tsx",
@@ -9226,6 +9235,10 @@
    "src/hooks/system/useCRMIntegrationEnabled.ts",
    "src/services/crm/external-crm.service.ts"
   ],
+  "src/hooks/crm/useQueueRebalanceAuto.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/crm/useSalvarConversationMemory.ts": [
    "src/hooks/crm/useConversationMemory.ts",
    "src/integrations/supabase/client.ts",
@@ -10006,6 +10019,10 @@
   "src/hooks/sla/useSlaAlertPreferences.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/sla/slaAlertPreferences.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/sla/useSlaViolations.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -10936,6 +10953,7 @@
    "src/components/layout/Sidebar.tsx",
    "src/components/sla/SLAAlertHistoryPanel.tsx",
    "src/components/sla/SLAAlertPreferencesCard.tsx",
+   "src/components/sla/SLAEscalationPanel.tsx",
    "src/components/sla/SLAHistoryDashboard.tsx"
   ],
   "src/pages/SSOCallback.tsx": [

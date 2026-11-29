@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2474,
- "arestas": 8531,
+ "nos": 2477,
+ "arestas": 8543,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,27 +10,27 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 447
+   "importado_por": 449
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 424
+   "importado_por": 425
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 232
+   "importado_por": 234
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 230
+   "importado_por": 231
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 207
+   "importado_por": 208
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 199
+   "importado_por": 200
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 87
+   "importado_por": 88
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -97,15 +97,15 @@
    "importado_por": 56
   },
   {
+   "arquivo": "src/hooks/system/useUserRole.ts",
+   "importado_por": 51
+  },
+  {
    "arquivo": "src/hooks/integrations/useExternalCatalog.ts",
    "importado_por": 50
   },
   {
    "arquivo": "src/hooks/integrations/useTalkX.ts",
-   "importado_por": 50
-  },
-  {
-   "arquivo": "src/hooks/system/useUserRole.ts",
    "importado_por": 50
   },
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `63f4140925` · branch `main` · 2026-11-29 03:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bda496cf8` · branch `main` · 2026-11-29 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
 | `user_devices` | `id` | PK; default gen_random_uuid() |
-| … +1418 linhas — lista completa em `context.json` | | |
+| … +1428 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1896,6 +1896,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PeriodFilter | today \| week \| month \| all | `src/hooks/sla/useSLAMetrics.ts` |
 | SLARuleScope | contact \| company \| job_title \| contact_type \| queue \| agent | `src/hooks/sla/useSLARules.ts` |
 | SlaAlertStatusFilter | ativos \| resolvidos \| todos | `src/hooks/sla/useSlaAlertEvents.ts` |
+| SlaViolationType | first_response \| resolution | `src/hooks/sla/useSlaViolations.ts` |
 | ConnectionAlertKind | degraded \| disconnected | `src/hooks/system/useConnectionAlertPreferences.ts` |
 | HealthStatus | healthy \| degraded \| down \| unauthorized \| unknown | `src/hooks/system/useDiagnosticsData.ts` |
 | FEATURE_FLAGS_QUERY_KEY | 'feature-flags' | `src/hooks/system/useFeatureFlag.ts` |
@@ -1928,8 +1929,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | VoiceAgentPhase | idle \| booting \| listening \| processing \| speaking \| error | `src/hooks/voice/types.ts` |
 | VoiceActionLevel | success \| info \| warning | `src/hooks/voice/voiceActionPlan.ts` |
 | FILTER_PARAM_KEYS | 'q', 'status', 'tags', 'agent', 'from', 'to', 'type' | `src/hooks/voice/voiceActionPlan.ts` |
-| VoiceSessionEndReason | inactivity \| duration \| hidden | `src/hooks/voice/voiceSessionLimits.ts` |
-| … +167 linhas — lista completa em `context.json` | | |
+| … +168 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3043,6 +3043,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   number
   ```
+- **tipoValido(v: string)** — `src/hooks/sla/useSlaViolations.ts`
+  ```
+  return (TIPOS as readonly string[]).includes(v);
+  ```
+- **faixaValida(v: number)** — `src/hooks/sla/useSlaViolations.ts`
+  ```
+  return (FAIXAS as readonly number[]).includes(v);
+  ```
 - **shouldNotifyConnectionAlert(preferences: ConnectionAlertPreferences, kind: ConnectionAlertKind,)** — `src/hooks/system/useConnectionAlertPreferences.ts`
   ```
   return kind === 'degraded' ? preferences.alert_on_degraded : preferences.alert_on_disconnected;
@@ -3498,7 +3506,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `// Proporcional: 180s de meta com 360s medidos = 50% do caminho andado.` | `src/components/dashboard/DashboardWidgetRenderer.tsx` |
 | `transition={{ delay: 0.1 + i * 0.05 }}` | `src/components/dashboard/DashboardWidgetRenderer.tsx` |
 | `transition={{ duration: 1, delay: 0.2 + i * 0.1 }}` | `src/components/dashboard/DashboardWidgetRenderer.tsx` |
-| `A área sombreada indica o intervalo de confiança de 95%.` | `src/components/dashboard/DemandPrediction.tsx` |
+| `A área sombreada é uma margem de ±20% (mínimo 2 mensagens) que cresce` | `src/components/dashboard/DemandPrediction.tsx` |
 | `/** Teto das metas percentuais (taxa de resolução): 0% a 100%. */` | `src/components/dashboard/GoalsConfigDialog.tsx` |
 | `// Nunca 100% sem amostra: sem 1ª resposta avaliada a taxa não existe (o hook expõe `hasSample`).` | `src/components/dashboard/SLAMetricsDashboard.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/dashboard/SatisfactionAgentRanking.tsx` |
@@ -3572,6 +3580,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ delay: index * 0.05, duration: 0.2 }}` | `src/components/settings/sla/SLARuleRow.tsx` |
 | `transition={{ delay: i * 0.03 }}` | `src/components/settings/theme/PresetCard.tsx` |
 | `* fórmula do foreground — é imperceptível a 4-7% de opacidade e não` | `src/components/settings/theme/presets.ts` |
+| `* Escalonamento de SLA (SLA-ESC): o que já passou de 150/200/300% do prazo.` | `src/components/sla/SLAEscalationPanel.tsx` |
+| `Atendimentos que passaram de 150%, 200% ou 300% do prazo. A varredura roda sozinha a cada` | `src/components/sla/SLAEscalationPanel.tsx` |
 | `// Sem 1ª resposta avaliada a taxa não existe: nada de 0%/100% no resumo nem nos gráficos.` | `src/components/sla/SLAHistoryDashboard.tsx` |
 | `return <Cell key={entry.name} fill={`hsl(var(--primary) / ${0.3 + intensity * 0.7})`} />;` | `src/components/talkx/TalkXAnalytics.tsx` |
 | `* ele o ROI fica indefinido, então a tela explica em vez de mostrar 0%.` | `src/components/talkx/analytics/TalkXCampaignRevenueCard.tsx` |
@@ -3950,7 +3960,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SUPERVISOR_PAGE_SIZE` | `200` | `src/hooks/admin/useSupervisorQueue.ts` |
 | `DEFAULT_REFRESH_MS` | `60` | `src/hooks/admin/useSupervisorQueue.ts` |
 | `RECENT_SENDS_WINDOW_DAYS` | `30` | `src/hooks/agents/useAgentRecentSends.ts` |
-| … +732 linhas — lista completa em `context.json` | | |
+| … +735 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4702,7 +4712,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
-| … +1910 linhas — lista completa em `context.json` | |
+| … +1911 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4777,7 +4787,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23390 testes em 2482 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23418 testes em 2487 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5081,7 +5091,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/audio/__tests__/gravacaoFormato.test.ts` | 17 | escolherMimeGravacao · escolhe webm/opus quando o navegador suporta (Chrome/Edge/Firefox) · escolhe audio/mp4 no Safari, que recusa webm · devolve null quando nenhum formato da lista é suportado (navegador decide o padrão) … |
 | `supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts` | 17 | requestId válido é aceito nos quatro schemas · requestId malformado é rejeitado (não é ecoado como lixo) · cliente ANTIGO (sem requestId/contextVersion) continua aceito — compatibilidade · periodKey (nome canônico do frontend) é aceito como apelido da versão de contexto … |
 | `supabase/functions/ai-transcribe-audio/openrouter-stt.test.ts` | 17 | formato: containers que a edge reconhece viram a extensão do input_audio · formato: mime de outro tipo ou desconhecido não vira extensão inventada · formato: parâmetro do content-type (codecs) não atrapalha e o case não importa · base64: buffer maior que o bloco interno é convertido byte a byte … |
-| … +2182 linhas — lista completa em `context.json` | | |
+| … +2187 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5601,4 +5611,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Mostra no máximo 2 sugestões para não poluir o painel | `src/components/inbox/copilot/MissingQuestions.tsx` |
 | * CV-035/036 — Alerta de ocasião comercial detectada + prazo de entrega. | `src/components/inbox/copilot/OccasionAlert.tsx` |
 | Sobe/desce a linha uma posição por vez, trocando apenas de lugar os objetos | `src/components/inbox/interactive-builder/useInteractiveMessage.ts` |
-| … +1902 linhas — lista completa em `context.json` | |
+| … +1903 linhas — lista completa em `context.json` | |

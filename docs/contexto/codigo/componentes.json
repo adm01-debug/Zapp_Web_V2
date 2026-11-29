@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 959,
+ "total": 960,
  "orfaos": 43,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -3362,7 +3362,7 @@
     "DemandPrediction"
    ],
    "export_default": null,
-   "linhas": 162,
+   "linhas": 163,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDemandPrediction"
@@ -4759,10 +4759,11 @@
     "AgentReassignmentPanel"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 151,
    "dominio": "components/inbox",
    "hooks_locais": [
-    "useAgentReassignment"
+    "useAgentReassignment",
+    "useQueueRebalanceAuto"
    ],
    "tabelas": [],
    "edges": [],
@@ -11360,6 +11361,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/sla/SLAEscalationPanel.tsx",
+   "exports": [
+    "SLAEscalationPanel"
+   ],
+   "export_default": null,
+   "linhas": 147,
+   "dominio": "components/sla",
+   "hooks_locais": [
+    "useRunSlaViolationCheck",
+    "useSlaViolations",
+    "useUserRole"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/sla/SLAHistoryDashboard.tsx",
    "exports": [
     "SLAHistoryDashboard"
@@ -13926,7 +13945,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 228,
+   "usado_por": 229,
    "orfao": false
   },
   {
@@ -13963,7 +13982,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 420,
+   "usado_por": 421,
    "orfao": false
   },
   {
@@ -13998,7 +14017,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 205,
+   "usado_por": 206,
    "orfao": false
   },
   {
@@ -14814,7 +14833,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 86,
+   "usado_por": 87,
    "orfao": false
   },
   {
@@ -15825,7 +15844,7 @@
     "SLAHistory"
    ],
    "export_default": "SLAHistory",
-   "linhas": 43,
+   "linhas": 47,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

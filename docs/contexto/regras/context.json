@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "63f4140925df0df674b43851d50e6badb8786939",
+  "sha": "2bda496cf8e5209dc8d934ae1cc9d90f33985507",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-29 03:48 UTC",
-  "files_total": 14781,
-  "code_files": 8308,
-  "code_lines": 1252881
+  "generated_at": "2026-11-29 08:37 UTC",
+  "files_total": 14791,
+  "code_files": 8318,
+  "code_lines": 1254274
  },
  "version": "1.3.2",
- "facts_hash": "3371eda11bcdc32c",
+ "facts_hash": "b9288d7e6784afdf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,9 +367,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3076,
-   ".tsx": 2536,
-   ".ts": 2071,
+   ".sql": 3078,
+   ".tsx": 2541,
+   ".ts": 2074,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -18371,6 +18371,91 @@
     "comment": "",
     "origin": "migration"
    },
+   "sla_violations": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "contact_id",
+      "type": "uuid NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE",
+      "fk": "contacts.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "queue_id",
+      "type": "uuid REFERENCES public.queues(id) ON DELETE SET NULL",
+      "fk": "queues.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "assigned_to",
+      "type": "uuid REFERENCES public.profiles(id) ON DELETE SET NULL",
+      "fk": "profiles.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "violation_type",
+      "type": "text NOT NULL CHECK (violation_type IN ('first_response', 'resolution'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "escalation_pct",
+      "type": "integer NOT NULL CHECK (escalation_pct IN (150, 200, 300))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "target_minutes",
+      "type": "integer NOT NULL CHECK (target_minutes > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "elapsed_minutes",
+      "type": "integer NOT NULL CHECK (elapsed_minutes >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "detected_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "resolved_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     },
+     {
+      "name": "resolved_by",
+      "type": "uuid REFERENCES public.profiles(id) ON DELETE SET NULL",
+      "fk": "profiles.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "comment": "SLA-ESC: violações de SLA com faixa de escalonamento (150/200/300%% do prazo). Uma ativa por contato+tipo.",
+    "origin": "migration"
+   },
    "auth.users": {
     "columns": [
      {
@@ -35580,6 +35665,66 @@
      "webhook_failures"
     ]
    },
+   "resolve_applicable_resolution_minutes": {
+    "args": "p_contact_id uuid",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_company text; v_job_title text; v_contact_type text; v_queue_id uuid; v_assigned_to uuid; v_minutes integer; BEGIN SELECT c.company, c.job_title, c.contact_type, c.queue_id, c.assigned_to INTO v_company, v_job_title, v_contact_type, v_queue_id, v_assigned_to FROM public.contacts c WHERE c.id = p_contact_id; SELECT rule.resolution_minutes INTO v_minutes FROM public.sla_rules rule WHERE rule.is_active = true AND ( (rule.contact_id IS NOT NULL AND rule.contact_id = p_contact_id) OR (rule.contact_id IS NULL AND rule.company IS NOT NULL AND rule.company = v_company) OR (rule.contact_id IS NULL AND rule.company IS NULL AND rule.job_title IS NOT NULL AND rule.job_title = v_job_title) OR ( …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "sla_configurations",
+     "sla_rules",
+     "v_company",
+     "v_minutes"
+    ]
+   },
+   "check_sla_violations": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_agora timestamptz := now(); v_novas integer := 0; r record; v_target integer; v_inicio timestamptz; v_elapsed integer; v_pct integer; v_faixa integer; BEGIN FOR r IN SELECT cs.contact_id, cs.first_message_at, cs.first_response_at, c.queue_id, c.assigned_to FROM public.conversation_sla cs JOIN public.contacts c ON c.id = cs.contact_id WHERE cs.resolved_at IS NULL AND c.conversation_status IS DISTINCT FROM 'resolved' AND cs.first_message_at IS NOT NULL LOOP IF r.first_response_at IS NULL THEN v_target := public.resolve_applicable_first_response_minutes(r.contact_id); v_inicio := r.first_message_at; v_elapsed := GREATEST(0, floor(extract(epoch FROM (v_agora - v_inicio)) / 60)::integer …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "conversation_sla",
+     "sla_violations"
+    ]
+   },
+   "sla_violation_upsert": {
+    "args": "p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_faixa_atual integer; BEGIN SELECT v.id, v.escalation_pct INTO v_id, v_faixa_atual FROM public.sla_violations v WHERE v.contact_id = p_contact_id AND v.violation_type = p_tipo AND v.resolved_at IS NULL FOR UPDATE; IF v_id IS NULL THEN INSERT INTO public.sla_violations (contact_id, queue_id, assigned_to, violation_type, escalation_pct, target_minutes, elapsed_minutes) VALUES (p_contact_id, p_queue_id, p_assigned_to, p_tipo, p_faixa, p_target, p_elapsed); RETURN 1; END IF; IF v_faixa_atual = p_faixa THEN UPDATE public.sla_violations SET elapsed_minutes = p_elapsed WHERE id = v_id; RETURN 0; END IF; IF p_faixa > v_faixa_atual THEN UPDATE public.sla_violations SET resolved_at …",
+    "raises": [],
+    "tables": [
+     "sla_violations",
+     "v_id"
+    ]
+   },
+   "run_queue_rebalance": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auto boolean := true; v_inactive integer := 30; v_settings text; v_absent integer := 0; v_overloaded integer := 0; BEGIN SELECT value INTO v_settings FROM app_settings WHERE key = 'queue_rebalance_auto'; IF v_settings IS NOT NULL THEN v_auto := lower(trim(v_settings)) IN ('true', '1', 'on', 'yes', 'sim'); END IF; IF NOT v_auto THEN RETURN jsonb_build_object('enabled', false, 'absent', 0, 'overloaded', 0); END IF; SELECT value INTO v_settings FROM app_settings WHERE key = 'queue_rebalance_inactive_minutes'; IF v_settings IS NOT NULL THEN BEGIN IF trim(v_settings) ~ '^[0-9]+$' THEN v_inactive := GREATEST(trim(v_settings)::integer, 5); END IF; EXCEPTION WHEN OTHERS THEN v_inactive := …",
+    "raises": [],
+    "tables": [
+     "app_settings",
+     "v_settings"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -46025,6 +46170,22 @@
     "src": "supabase/migrations/20261126221500_remind_me_about_message.sql"
    },
    {
+    "name": "sla_violations_ativos_uidx",
+    "table": "sla_violations",
+    "columns": "contact_id, violation_type",
+    "unique": true,
+    "where": "WHERE resolved_at IS NULL",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "name": "sla_violations_fila_ativa_idx",
+    "table": "sla_violations",
+    "columns": "queue_id, escalation_pct, detected_at DESC",
+    "unique": false,
+    "where": "WHERE resolved_at IS NULL",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
     "name": "idx_ai_conversation_tags_contact_id",
     "table": "ai_conversation_tags",
     "columns": "contact_id",
@@ -48703,6 +48864,8 @@
    "supabase/migrations/20261127160000_talkx_test_sends_grant_read.sql",
    "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql",
    "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql",
+   "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+   "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -49021,6 +49184,7 @@
    "assistant_profiles": "enabled",
    "talkx_ai_requests": "enabled",
    "city_whitelist": "enabled",
+   "sla_violations": "enabled",
    "zz_prova_sem_rls": "enabled",
    "zz_prova_policy": "enabled"
   },
@@ -64042,6 +64206,54 @@
     "src": "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "sla_violations",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sla_violations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sla_violation_upsert",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_sla_violations",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_applicable_resolution_minutes",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_queue_rebalance",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -69872,7 +70084,8 @@
    "column:copilot_sessions.brinde_state": "CV-026 -- estado acumulado B.R.I.N.D.E da sessao; atualizado atomicamente por merge_brinde_state().",
    "column:webhook_failures.external_id": "Id do evento no provedor (key.id). Chave de idempotencia do replay contra ux_messages_dedup.",
    "column:webhook_failures.replay_payload": "Argumentos validados do ingest_inbound_message para reprocessar o evento. Contem telefone, TEXTO (p_content) e URL de midia (p_media_url) — acesso restrito a service_role; anon/authenticated sem privilegio. Ao resolver, a linha e mantida para auditoria (somente resolved/resolved_at mudam); sem purga automatica nesta change.",
-   "column:talkx_templates.archived_at": "N-127: quando nao nulo, o template esta arquivado e sai da lista ativa (archived_at IS NULL). Nao apaga conteudo, variantes nem historico."
+   "column:talkx_templates.archived_at": "N-127: quando nao nulo, o template esta arquivado e sai da lista ativa (archived_at IS NULL). Nao apaga conteudo, variantes nem historico.",
+   "table:sla_violations": "SLA-ESC: violações de SLA com faixa de escalonamento (150/200/300%% do prazo). Uma ativa por contato+tipo."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -70152,8 +70365,10 @@
      "email_threads",
      "notifications",
      "profiles",
+     "queues",
      "sla_alert_events",
      "sla_alert_preferences",
+     "sla_violations",
      "user_roles",
      "user_settings"
     ],
@@ -70162,10 +70377,11 @@
     ],
     "rpc_transitive": [
      "app_bootstrap",
+     "check_sla_violations",
      "resolve_sla_alert",
      "user_has_permission"
     ],
-    "deps_count": 91
+    "deps_count": 93
    },
    {
     "path": "/verify-email",
@@ -73453,7 +73669,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2363,
+  "components_count": 2366,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -74716,6 +74932,10 @@
     "file": "src/hooks/crm/useExternalContact360Batch.ts"
    },
    {
+    "name": "useQueueRebalanceAuto",
+    "file": "src/hooks/crm/useQueueRebalanceAuto.ts"
+   },
+   {
     "name": "useSalvarConversationMemory",
     "file": "src/hooks/crm/useSalvarConversationMemory.ts"
    },
@@ -75462,6 +75682,14 @@
    {
     "name": "useSlaAlertPreferences",
     "file": "src/hooks/sla/useSlaAlertPreferences.ts"
+   },
+   {
+    "name": "useSlaViolations",
+    "file": "src/hooks/sla/useSlaViolations.ts"
+   },
+   {
+    "name": "useRunSlaViolationCheck",
+    "file": "src/hooks/sla/useSlaViolations.ts"
    },
    {
     "name": "useStickerPicker",
@@ -76865,8 +77093,8 @@
   },
   {
    "module": "src/__tests__",
-   "files": 12,
-   "lines": 1728,
+   "files": 13,
+   "lines": 1815,
    "tables": [
     "ai_providers",
     "audit_logs",
@@ -76877,7 +77105,9 @@
    "exports": [
     "scan-icon-buttons.ts: IconTag, IconButtonFinding, scanSource, scanProject, findingKey, toKeyCounts"
    ],
-   "docs": [],
+   "docs": [
+    "select-names.test.ts: Ratchet (A11Y-CRM-03 / N-091): todo <SelectTrigger> precisa de nome acessível. O <SelectTrigger> do shadcn é um <button role=\"combobox\">. Um <Label> ao lado sem htmlFor/id não o nomeia — leitor de tela anuncia só \"combobox\". A regra aceita aria-label, aria-labelledby ou id (este último só vale quand …"
+   ],
    "deps": [
     "@testing-library/react",
     "node:fs",
@@ -76907,7 +77137,8 @@
     "src/__tests__/useConversationScore.test.ts",
     "src/__tests__/useDataMasking.test.ts",
     "src/__tests__/a11y/icon-button-names.test.ts",
-    "src/__tests__/a11y/scan-icon-buttons.ts"
+    "src/__tests__/a11y/scan-icon-buttons.ts",
+    "src/__tests__/a11y/select-names.test.ts"
    ]
   },
   {
@@ -76941,8 +77172,8 @@
   },
   {
    "module": "src/components",
-   "files": 2361,
-   "lines": 401806,
+   "files": 2364,
+   "lines": 402207,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -77289,14 +77520,15 @@
   },
   {
    "module": "src/hooks",
-   "files": 1082,
-   "lines": 176406,
+   "files": 1086,
+   "lines": 176800,
    "tables": [
     "agent_achievements",
     "agent_stats",
     "ai_providers",
     "ai_usage_logs",
     "allowed_countries",
+    "app_settings",
     "assistant_profiles",
     "audio_memes",
     "audit_logs",
@@ -77373,6 +77605,7 @@
     "sla_alert_preferences",
     "sla_configurations",
     "sla_rules",
+    "sla_violations",
     "stickers",
     "talkx_blacklist",
     "talkx_campaign_metrics",
@@ -77589,7 +77822,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 16126,
+   "lines": 16204,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -77798,7 +78031,7 @@
   {
    "module": "src/pages",
    "files": 84,
-   "lines": 12200,
+   "lines": 12204,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -78603,8 +78836,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1169,
-   "lines": 117527,
+   "files": 1171,
+   "lines": 117956,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -79029,6 +79262,7 @@
    },
    "app_settings": {
     "select": [
+     "src/hooks/crm/useQueueRebalanceAuto.ts",
      "src/pages/admin/useTrustedDomains.ts"
     ],
     "upsert": [
@@ -79463,6 +79697,7 @@
      "src/hooks/sla/useSLANotifications.ts",
      "src/hooks/sla/useSLAScopeNames.ts",
      "src/hooks/sla/useSlaAlertEvents.ts",
+     "src/hooks/sla/useSlaViolations.ts",
      "src/hooks/system/useDiagnosticsData.ts",
      "src/lib/retry.ts",
      "src/pages/ChatPopup.tsx",
@@ -80546,6 +80781,7 @@
      "src/hooks/security/useContactAuditTrail.ts",
      "src/hooks/sla/useSLAMetrics.ts",
      "src/hooks/sla/useSLAScopeNames.ts",
+     "src/hooks/sla/useSlaViolations.ts",
      "src/hooks/system/useDownloadPermission.ts",
      "src/hooks/ui/useOnboardingChecklist.ts",
      "src/pages/admin/loadRolesWithProfiles.ts",
@@ -80651,6 +80887,7 @@
      "src/hooks/dashboard/useRecentConversationEvents.ts",
      "src/hooks/queues/useQueueDetails.ts",
      "src/hooks/sla/useSLAScopeNames.ts",
+     "src/hooks/sla/useSlaViolations.ts",
      "src/services/queue.service.ts",
      "supabase/functions/ai-auto-tag/index.ts",
      "supabase/functions/voice-copilot-action/index.ts"
@@ -80863,6 +81100,11 @@
     ],
     "delete": [
      "src/hooks/sla/useSLARules.ts"
+    ]
+   },
+   "sla_violations": {
+    "select": [
+     "src/hooks/sla/useSlaViolations.ts"
     ]
    },
    "so_no_teste": {
@@ -82295,6 +82537,9 @@
     "name",
     "queue_id",
     "resolution_minutes"
+   ],
+   "sla_violations": [
+    "resolved_at"
    ],
    "stickers": [
     "id",
@@ -83914,6 +84159,9 @@
    "catalog_rate_limit_hit": [
     "supabase/functions/promogifts-catalog/index.ts"
    ],
+   "check_sla_violations": [
+    "src/hooks/sla/useSlaViolations.ts"
+   ],
    "claim_ai_jobs": [
     "supabase/functions/_shared/ai-jobs.ts"
    ],
@@ -85311,7 +85559,8 @@
     "catalog_send_events",
     "talkx_contact_attributes",
     "sla_alert_events",
-    "away_message_log"
+    "away_message_log",
+    "sla_violations"
    ],
    "users": [
     "copilot_retention_aggregates",
@@ -88114,6 +88363,11 @@
     "file": "src/hooks/sla/useSlaAlertEvents.ts",
     "name": "SlaAlertStatusFilter",
     "values": "ativos | resolvidos | todos"
+   },
+   {
+    "file": "src/hooks/sla/useSlaViolations.ts",
+    "name": "SlaViolationType",
+    "values": "first_response | resolution"
    },
    {
     "file": "src/hooks/system/useConnectionAlertPreferences.ts",
@@ -93896,6 +94150,10 @@
    {
     "file": "src/components/sla/SLAAlertHistoryPanel.tsx",
     "msg": "), então\n * esta lista é a trilha do que o sistema avisou — inclusive para quem desligou os avisos na própria\n * preferência. Resolver aqui fecha o ciclo ("
+   },
+   {
+    "file": "src/components/sla/SLAEscalationPanel.tsx",
+    "msg": "Não foi possível rodar a varredura de SLA agora."
    },
    {
     "file": "src/components/talkx/TalkXCampaignPaused.tsx",
@@ -99860,6 +100118,10 @@
    {
     "file": "src/components/settings/theme/useThemePreset.ts",
     "text": "* Regra de persistência (SK01): a mudança entra em memória/tela na hora, mas"
+   },
+   {
+    "file": "src/components/sla/SLAEscalationPanel.tsx",
+    "text": "* Escalonamento de SLA (SLA-ESC): o que já passou de 150/200/300% do prazo."
    },
    {
     "file": "src/components/talkx/TalkXAnalytics.tsx",
@@ -115369,6 +115631,56 @@
     "rule": "constraint city_whitelist_city_key_key unique (city_key)"
    },
    {
+    "table": "sla_violations",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sla_violations",
+    "column": "contact_id",
+    "rule": "obrigatório; FK → contacts.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sla_violations",
+    "column": "queue_id",
+    "rule": "FK → queues.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sla_violations",
+    "column": "assigned_to",
+    "rule": "FK → profiles.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sla_violations",
+    "column": "violation_type",
+    "rule": "obrigatório; CHECK violation_type IN ('first_response', 'resolution')"
+   },
+   {
+    "table": "sla_violations",
+    "column": "escalation_pct",
+    "rule": "obrigatório; CHECK escalation_pct IN (150, 200, 300)"
+   },
+   {
+    "table": "sla_violations",
+    "column": "target_minutes",
+    "rule": "obrigatório; CHECK target_minutes > 0"
+   },
+   {
+    "table": "sla_violations",
+    "column": "elapsed_minutes",
+    "rule": "obrigatório; CHECK elapsed_minutes >= 0"
+   },
+   {
+    "table": "sla_violations",
+    "column": "detected_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sla_violations",
+    "column": "resolved_by",
+    "rule": "FK → profiles.id ON DELETE SET NULL"
+   },
+   {
     "table": "auth.users",
     "column": "id",
     "rule": "PK"
@@ -117556,6 +117868,16 @@
     "value": "50"
    },
    {
+    "file": "src/hooks/crm/useQueueRebalanceAuto.ts",
+    "name": "QUEUE_REBALANCE_CRON_MINUTES",
+    "value": "5"
+   },
+   {
+    "file": "src/hooks/crm/useQueueRebalanceAuto.ts",
+    "name": "PADRAO_MINUTOS",
+    "value": "30"
+   },
+   {
     "file": "src/hooks/dashboard/useDailyMetricsKpis.ts",
     "name": "DAILY_KPIS_DEFAULT_DAYS",
     "value": "7"
@@ -118159,6 +118481,11 @@
     "file": "src/hooks/sla/useSlaAlertEvents.ts",
     "name": "SLA_ALERT_EVENTS_LIMIT",
     "value": "100"
+   },
+   {
+    "file": "src/hooks/sla/useSlaViolations.ts",
+    "name": "SLA_VIOLATIONS_LIMIT",
+    "value": "200"
    },
    {
     "file": "src/hooks/sticker-picker/useStickerPicker.ts",
@@ -137672,6 +137999,18 @@
     "body": "number"
    },
    {
+    "file": "src/hooks/sla/useSlaViolations.ts",
+    "name": "tipoValido",
+    "params": "v: string",
+    "body": "return (TIPOS as readonly string[]).includes(v);"
+   },
+   {
+    "file": "src/hooks/sla/useSlaViolations.ts",
+    "name": "faixaValida",
+    "params": "v: number",
+    "body": "return (FAIXAS as readonly number[]).includes(v);"
+   },
+   {
     "file": "src/hooks/system/useConnectionAlertPreferences.ts",
     "name": "shouldNotifyConnectionAlert",
     "params": "preferences: ConnectionAlertPreferences, kind: ConnectionAlertKind,",
@@ -140027,7 +140366,7 @@
    },
    {
     "file": "src/components/dashboard/DemandPrediction.tsx",
-    "line": "A área sombreada indica o intervalo de confiança de 95%."
+    "line": "A área sombreada é uma margem de ±20% (mínimo 2 mensagens) que cresce"
    },
    {
     "file": "src/components/dashboard/GoalsConfigDialog.tsx",
@@ -140320,6 +140659,14 @@
    {
     "file": "src/components/settings/theme/presets.ts",
     "line": "* fórmula do foreground — é imperceptível a 4-7% de opacidade e não"
+   },
+   {
+    "file": "src/components/sla/SLAEscalationPanel.tsx",
+    "line": "* Escalonamento de SLA (SLA-ESC): o que já passou de 150/200/300% do prazo."
+   },
+   {
+    "file": "src/components/sla/SLAEscalationPanel.tsx",
+    "line": "Atendimentos que passaram de 150%, 200% ou 300% do prazo. A varredura roda sozinha a cada"
    },
    {
     "file": "src/components/sla/SLAHistoryDashboard.tsx",
@@ -144222,6 +144569,22 @@
    {
     "file": "src/__tests__/a11y/icon-button-names.test.ts",
     "name": "a linha de base só encolhe (teto fixo)"
+   },
+   {
+    "file": "src/__tests__/a11y/select-names.test.ts",
+    "name": "A11Y-CRM-03 — nenhum <SelectTrigger> sem nome acessível"
+   },
+   {
+    "file": "src/__tests__/a11y/select-names.test.ts",
+    "name": "a varredura encontra os gatilhos (o teste não passa por não achar nada)"
+   },
+   {
+    "file": "src/__tests__/a11y/select-names.test.ts",
+    "name": "todo gatilho tem aria-label, aria-labelledby ou <Label>/<label> htmlFor correspondente"
+   },
+   {
+    "file": "src/__tests__/a11y/select-names.test.ts",
+    "name": "as exceções declaradas continuam existindo no código (evita exceção morta)"
    },
    {
     "file": "src/adapters/__tests__/evolutionAdapter.test.ts",
@@ -156870,6 +157233,22 @@
    {
     "file": "src/components/inbox/__tests__/AdvancedMessageMenu.menu-avancado.test.tsx",
     "name": "menu e diálogos não têm violações de axe"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx",
+    "name": "AgentReassignmentPanel — status da automação"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx",
+    "name": "mostra o intervalo e a regra quando a automação está ligada"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx",
+    "name": "avisa claramente quando está desligada"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx",
+    "name": "não afirma que está ligada enquanto ainda verifica"
    },
    {
     "file": "src/components/inbox/__tests__/AgentReassignmentPanel.confirmacao.test.tsx",
@@ -175670,6 +176049,42 @@
    {
     "file": "src/components/sla/__tests__/SLAAlertPreferencesCard.test.tsx",
     "name": "SALVANDO: interruptores travados durante a gravação"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "SLAEscalationPanel"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "mostra o estado vazio quando não há atendimento fora do prazo"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "mostra os esqueletos enquanto carrega"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "mostra erro com opção de tentar de novo"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "lista a violação com faixa em português, prazo e decorrido"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "conta quantas estão em situação grave no cabeçalho"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "só a supervisão vê o botão de varredura manual"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "a varredura manual chama check_sla_violations e relata o resultado"
+   },
+   {
+    "file": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+    "name": "erro na varredura vira aviso, não silêncio"
    },
    {
     "file": "src/components/sla/__tests__/SLAHistoryDashboard.sem-dados-erro.test.tsx",
@@ -199504,6 +199919,30 @@
     "name": "a chave da consulta independe da ordem: a mesma lista trocada de ordem não refaz a chamada"
    },
    {
+    "file": "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+    "name": "useQueueRebalanceAuto"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+    "name": "chave ausente = ligado, com 30 minutos"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+    "name": "lê os valores gravados"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+    "name": "desligado quando o valor é false"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+    "name": "minutos inválidos caem no padrão e abaixo de 5 sobe para 5"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+    "name": "erro de leitura vira estado de erro, não "
+   },
+   {
     "file": "src/hooks/crm/__tests__/useVisibleAgents.test.tsx",
     "name": "useVisibleAgents"
    },
@@ -205834,6 +206273,26 @@
    {
     "file": "src/hooks/sla/__tests__/useSlaAlertPreferences.test.tsx",
     "name": "sem sessão não consulta o banco"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
+    "name": "useSlaViolations"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
+    "name": "monta a lista com nomes de contato, fila e agente"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
+    "name": "descarta linha com faixa fora de 150/200/300 (nunca inventa selo)"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
+    "name": "erro do banco vira estado de erro (a tela não mostra lista vazia como se estivesse tudo bem)"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
+    "name": "rótulos das faixas e tipos existem para todo valor aceito"
    },
    {
     "file": "src/hooks/sticker-picker/__tests__/useStickerPicker.exclusao.test.tsx",
@@ -251543,6 +252002,66 @@
      "webhook_failures"
     ]
    },
+   "resolve_applicable_resolution_minutes": {
+    "args": "p_contact_id uuid",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_company text; v_job_title text; v_contact_type text; v_queue_id uuid; v_assigned_to uuid; v_minutes integer; BEGIN SELECT c.company, c.job_title, c.contact_type, c.queue_id, c.assigned_to INTO v_company, v_job_title, v_contact_type, v_queue_id, v_assigned_to FROM public.contacts c WHERE c.id = p_contact_id; SELECT rule.resolution_minutes INTO v_minutes FROM public.sla_rules rule WHERE rule.is_active = true AND ( (rule.contact_id IS NOT NULL AND rule.contact_id = p_contact_id) OR (rule.contact_id IS NULL AND rule.company IS NOT NULL AND rule.company = v_company) OR (rule.contact_id IS NULL AND rule.company IS NULL AND rule.job_title IS NOT NULL AND rule.job_title = v_job_title) OR ( …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "sla_configurations",
+     "sla_rules",
+     "v_company",
+     "v_minutes"
+    ]
+   },
+   "check_sla_violations": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_agora timestamptz := now(); v_novas integer := 0; r record; v_target integer; v_inicio timestamptz; v_elapsed integer; v_pct integer; v_faixa integer; BEGIN FOR r IN SELECT cs.contact_id, cs.first_message_at, cs.first_response_at, c.queue_id, c.assigned_to FROM public.conversation_sla cs JOIN public.contacts c ON c.id = cs.contact_id WHERE cs.resolved_at IS NULL AND c.conversation_status IS DISTINCT FROM 'resolved' AND cs.first_message_at IS NOT NULL LOOP IF r.first_response_at IS NULL THEN v_target := public.resolve_applicable_first_response_minutes(r.contact_id); v_inicio := r.first_message_at; v_elapsed := GREATEST(0, floor(extract(epoch FROM (v_agora - v_inicio)) / 60)::integer …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "conversation_sla",
+     "sla_violations"
+    ]
+   },
+   "sla_violation_upsert": {
+    "args": "p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_faixa_atual integer; BEGIN SELECT v.id, v.escalation_pct INTO v_id, v_faixa_atual FROM public.sla_violations v WHERE v.contact_id = p_contact_id AND v.violation_type = p_tipo AND v.resolved_at IS NULL FOR UPDATE; IF v_id IS NULL THEN INSERT INTO public.sla_violations (contact_id, queue_id, assigned_to, violation_type, escalation_pct, target_minutes, elapsed_minutes) VALUES (p_contact_id, p_queue_id, p_assigned_to, p_tipo, p_faixa, p_target, p_elapsed); RETURN 1; END IF; IF v_faixa_atual = p_faixa THEN UPDATE public.sla_violations SET elapsed_minutes = p_elapsed WHERE id = v_id; RETURN 0; END IF; IF p_faixa > v_faixa_atual THEN UPDATE public.sla_violations SET resolved_at …",
+    "raises": [],
+    "tables": [
+     "sla_violations",
+     "v_id"
+    ]
+   },
+   "run_queue_rebalance": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auto boolean := true; v_inactive integer := 30; v_settings text; v_absent integer := 0; v_overloaded integer := 0; BEGIN SELECT value INTO v_settings FROM app_settings WHERE key = 'queue_rebalance_auto'; IF v_settings IS NOT NULL THEN v_auto := lower(trim(v_settings)) IN ('true', '1', 'on', 'yes', 'sim'); END IF; IF NOT v_auto THEN RETURN jsonb_build_object('enabled', false, 'absent', 0, 'overloaded', 0); END IF; SELECT value INTO v_settings FROM app_settings WHERE key = 'queue_rebalance_inactive_minutes'; IF v_settings IS NOT NULL THEN BEGIN IF trim(v_settings) ~ '^[0-9]+$' THEN v_inactive := GREATEST(trim(v_settings)::integer, 5); END IF; EXCEPTION WHEN OTHERS THEN v_inactive := …",
+    "raises": [],
+    "tables": [
+     "app_settings",
+     "v_settings"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -264107,6 +264626,13 @@
      "authenticated: public.is_admin_or_supervisor(auth.uid())"
     ]
    },
+   "sla_violations": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "stickers": {
     "rls": "enabled",
     "SELECT": [
@@ -264921,6 +265447,13 @@
     "issue": "acessada do front (1 arquivo(s)) sem RLS (disabled)",
     "files": [
      "src/hooks/sla/useSlaAlertPreferences.ts"
+    ]
+   },
+   {
+    "table": "sla_violations",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": [
+     "src/hooks/sla/useSlaViolations.ts"
     ]
    },
    {
@@ -266194,6 +266727,7 @@
    "can_manage_contacts",
    "cancel_ai_job",
    "catalog_rate_limit_hit",
+   "check_sla_violations",
    "claim_ai_jobs",
    "claim_crm_sync_outbox",
    "claim_crm_sync_outbox_by_id",
@@ -266438,6 +266972,7 @@
    "reschedule_talkx_recipient",
    "reserve_migration_version",
    "resolve_applicable_first_response_minutes",
+   "resolve_applicable_resolution_minutes",
    "resolve_contact_guard_actor",
    "resolve_network_policy",
    "resolve_sla_alert",
@@ -266451,6 +266986,7 @@
    "rpc_queue_goal_metrics",
    "run_copilot_retention",
    "run_crm_sync_outbox_cleanup",
+   "run_queue_rebalance",
    "sanitize_reset_request",
    "save_talkx_campaign_draft",
    "save_talkx_template",
@@ -266473,6 +267009,7 @@
    "set_team_member_role",
    "should_send_away_message",
    "skill_based_assign",
+   "sla_violation_upsert",
    "snapshot_talkx_campaign_audience",
    "store_gmail_tokens",
    "sweep_multiplix_stuck_items",
@@ -281618,6 +282155,54 @@
     "src": "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "sla_violations",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sla_violations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sla_violation_upsert",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_sla_violations",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_applicable_resolution_minutes",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_queue_rebalance",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "profiles",
@@ -283091,6 +283676,7 @@
     "created_at",
     "created_by"
    ],
+   "sla_violations": [],
    "auth.users": [],
    "storage.buckets": [],
    "storage.objects": [],
@@ -284273,6 +284859,13 @@
    },
    {
     "kind": "rls",
+    "msg": "`sla_violations`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": [
+     "src/hooks/sla/useSlaViolations.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`talkx_test_send_claims`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": []
    },
@@ -284995,7 +285588,7 @@
    "`message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "166/229 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "166/230 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -308413,6 +309006,22 @@
     }
    ]
   },
+  "src/__tests__/a11y/select-names.test.ts": {
+   "path": "src/__tests__/a11y/select-names.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "rule_comments": [
+    "sem htmlFor/id não o nomeia — leitor de tela anuncia só \"combobox\". A regra",
+    "* Arquivo com gatilho sem nome deve falhar aqui. Se precisar de exceção, ela vai"
+   ],
+   "doc": "Ratchet (A11Y-CRM-03 / N-091): todo <SelectTrigger> precisa de nome acessível. O <SelectTrigger> do shadcn é um <button role=\"combobox\">. Um <Label> ao lado sem htmlFor/id não o nomeia — leitor de tela anuncia só \"combobox\". A regra aceita aria-label, aria-labelledby ou id (este último só vale quand …",
+   "tests": [
+    "A11Y-CRM-03 — nenhum <SelectTrigger> sem nome acessível",
+    "a varredura encontra os gatilhos (o teste não passa por não achar nada)",
+    "todo gatilho tem aria-label, aria-labelledby ou <Label>/<label> htmlFor correspondente",
+    "as exceções declaradas continuam existindo no código (evita exceção morta)"
+   ]
+  },
   "src/adapters/evolutionAdapter.ts": {
    "path": "src/adapters/evolutionAdapter.ts",
    "lines": 235,
@@ -318847,12 +319456,12 @@
   },
   "src/components/dashboard/DemandPrediction.tsx": {
    "path": "src/components/dashboard/DemandPrediction.tsx",
-   "lines": 162,
+   "lines": 163,
    "exports": [
     "function DemandPrediction"
    ],
    "percents": [
-    "A área sombreada indica o intervalo de confiança de 95%."
+    "A área sombreada é uma margem de ±20% (mínimo 2 mensagens) que cresce"
    ]
   },
   "src/components/dashboard/DraggableWidgetContainer.tsx": {
@@ -322297,7 +322906,7 @@
   },
   "src/components/inbox/AgentReassignmentPanel.tsx": {
    "path": "src/components/inbox/AgentReassignmentPanel.tsx",
-   "lines": 118,
+   "lines": 151,
    "exports": [
     "function AgentReassignmentPanel"
    ],
@@ -324410,6 +325019,18 @@
     "URL https mostra a prévia, habilita o envio e envia a URL",
     "AdvancedMessageMenu — acessibilidade",
     "menu e diálogos não têm violações de axe"
+   ]
+  },
+  "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx": {
+   "path": "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "doc": "O painel precisa dizer se o balanceamento roda sozinho (PAR-078). Sem isso, o operador ou não sabe que existe automação, ou acredita que existe quando ela foi desligada — e nos dois casos deixa de agir na mão.",
+   "tests": [
+    "AgentReassignmentPanel — status da automação",
+    "mostra o intervalo e a regra quando a automação está ligada",
+    "avisa claramente quando está desligada",
+    "não afirma que está ligada enquanto ainda verifica"
    ]
   },
   "src/components/inbox/__tests__/AgentReassignmentPanel.confirmacao.test.tsx": {
@@ -343627,6 +344248,23 @@
     "function SLABestWorstDays"
    ]
   },
+  "src/components/sla/SLAEscalationPanel.tsx": {
+   "path": "src/components/sla/SLAEscalationPanel.tsx",
+   "lines": 147,
+   "exports": [
+    "const SLAEscalationPanel"
+   ],
+   "errors": [
+    "Não foi possível rodar a varredura de SLA agora."
+   ],
+   "rule_comments": [
+    "* Escalonamento de SLA (SLA-ESC): o que já passou de 150/200/300% do prazo."
+   ],
+   "percents": [
+    "* Escalonamento de SLA (SLA-ESC): o que já passou de 150/200/300% do prazo.",
+    "Atendimentos que passaram de 150%, 200% ou 300% do prazo. A varredura roda sozinha a cada"
+   ]
+  },
   "src/components/sla/SLAHistoryDashboard.tsx": {
    "path": "src/components/sla/SLAHistoryDashboard.tsx",
    "lines": 131,
@@ -343682,6 +344320,26 @@
    ],
    "side_effects": [
     ".add('dark'"
+   ]
+  },
+  "src/components/sla/__tests__/SLAEscalationPanel.test.tsx": {
+   "path": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+   "lines": 152,
+   "is_test": true,
+   "rule_comments": [
+    "Enquanto há requisição em voo a lista não pode aparecer como se estivesse vazia."
+   ],
+   "doc": "Painel de escalonamento (SLA-ESC) — estados e ações. O hook é dublado; o que se prova aqui é a tela: carregando ≠ erro ≠ vazio, a faixa aparece com o rótulo em português, o botão de varredura só existe para supervisão e chama a mesma função do cron.",
+   "tests": [
+    "SLAEscalationPanel",
+    "mostra o estado vazio quando não há atendimento fora do prazo",
+    "mostra os esqueletos enquanto carrega",
+    "mostra erro com opção de tentar de novo",
+    "lista a violação com faixa em português, prazo e decorrido",
+    "conta quantas estão em situação grave no cabeçalho",
+    "só a supervisão vê o botão de varredura manual",
+    "a varredura manual chama check_sla_violations e relata o resultado",
+    "erro na varredura vira aviso, não silêncio"
    ]
   },
   "src/components/sla/__tests__/SLAHistoryDashboard.sem-dados-erro.test.tsx": {
@@ -370566,6 +371224,44 @@
     "gcTime: 1000 * 60 * 60,"
    ]
   },
+  "src/hooks/crm/useQueueRebalanceAuto.ts": {
+   "path": "src/hooks/crm/useQueueRebalanceAuto.ts",
+   "lines": 58,
+   "exports": [
+    "const QUEUE_REBALANCE_AUTO_KEY",
+    "const QUEUE_REBALANCE_MINUTES_KEY",
+    "const QUEUE_REBALANCE_QUERY_KEY",
+    "const QUEUE_REBALANCE_CRON_MINUTES",
+    "interface QueueRebalanceAutoState",
+    "function useQueueRebalanceAuto"
+   ],
+   "tables": [
+    {
+     "table": "app_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "app_settings": [
+     "key",
+     "value"
+    ]
+   },
+   "params": [
+    {
+     "name": "QUEUE_REBALANCE_CRON_MINUTES",
+     "value": "5"
+    },
+    {
+     "name": "PADRAO_MINUTOS",
+     "value": "30"
+    }
+   ],
+   "doc": "useQueueRebalanceAuto Estado da automação PAR-078: o cron roda `run_queue_rebalance()` de 5 em 5 minutos, ligado ou desligado por `app_settings.queue_rebalance_auto`. O painel do War Room só mostra a situação; ligar/desligar é feito no banco por quem é admin, não por um botão da tela — a automatizaç …",
+   "hooks": [
+    "useQueueRebalanceAuto"
+   ]
+  },
   "src/hooks/crm/useSalvarConversationMemory.ts": {
    "path": "src/hooks/crm/useSalvarConversationMemory.ts",
    "lines": 91,
@@ -370916,6 +371612,20 @@
     "CRM desligado não consulta e marca isConfigured=false",
     "falha do serviço não deixa a tela presa: a consulta termina com lote vazio",
     "a chave da consulta independe da ordem: a mesma lista trocada de ordem não refaz a chamada"
+   ]
+  },
+  "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx": {
+   "path": "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "doc": "Estado da automação de rebalanceamento (PAR-078). O que importa: chave ausente conta como LIGADO (mesma falha segura do banco), valor inválido de minutos cai no padrão e \"false\" desliga de verdade.",
+   "tests": [
+    "useQueueRebalanceAuto",
+    "chave ausente = ligado, com 30 minutos",
+    "lê os valores gravados",
+    "desligado quando o valor é false",
+    "minutos inválidos caem no padrão e abaixo de 5 sobe para 5",
+    "erro de leitura vira estado de erro, não "
    ]
   },
   "src/hooks/crm/__tests__/useVisibleAgents.test.tsx": {
@@ -381255,6 +381965,88 @@
     "useSlaAlertPreferences"
    ]
   },
+  "src/hooks/sla/useSlaViolations.ts": {
+   "path": "src/hooks/sla/useSlaViolations.ts",
+   "lines": 164,
+   "exports": [
+    "type SlaEscalationPct",
+    "type SlaViolationType",
+    "const SLA_VIOLATIONS_LIMIT",
+    "const SLA_VIOLATIONS_QUERY_KEY",
+    "interface SlaViolation",
+    "const SLA_VIOLATION_TYPE_LABELS",
+    "const SLA_ESCALATION_LABELS",
+    "function useSlaViolations",
+    "function useRunSlaViolationCheck"
+   ],
+   "tables": [
+    {
+     "table": "sla_violations",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "queues",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sla_violations": [
+     "resolved_at"
+    ],
+    "contacts": [
+     "id",
+     "name",
+     "phone"
+    ],
+    "queues": [
+     "id",
+     "name"
+    ],
+    "profiles": [
+     "id",
+     "name"
+    ]
+   },
+   "rpc": [
+    "check_sla_violations"
+   ],
+   "enums": [
+    {
+     "name": "SlaViolationType",
+     "values": "first_response | resolution"
+    }
+   ],
+   "params": [
+    {
+     "name": "SLA_VIOLATIONS_LIMIT",
+     "value": "200"
+    }
+   ],
+   "hooks": [
+    "useSlaViolations",
+    "useRunSlaViolationCheck"
+   ],
+   "calc_fns": [
+    {
+     "name": "tipoValido",
+     "params": "v: string",
+     "body": "return (TIPOS as readonly string[]).includes(v);"
+    },
+    {
+     "name": "faixaValida",
+     "params": "v: number",
+     "body": "return (FAIXAS as readonly number[]).includes(v);"
+    }
+   ]
+  },
   "src/hooks/sla/__tests__/slaAlertPreferences.test.ts": {
    "path": "src/hooks/sla/__tests__/slaAlertPreferences.test.ts",
    "lines": 86,
@@ -381449,6 +382241,18 @@
     "grava com upsert na própria linha e atualiza o cache",
     "recusa do banco aparece no toast e não inventa sucesso",
     "sem sessão não consulta o banco"
+   ]
+  },
+  "src/hooks/sla/__tests__/useSlaViolations.test.tsx": {
+   "path": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "tests": [
+    "useSlaViolations",
+    "monta a lista com nomes de contato, fila e agente",
+    "descarta linha com faixa fora de 150/200/300 (nunca inventa selo)",
+    "erro do banco vira estado de erro (a tela não mostra lista vazia como se estivesse tudo bem)",
+    "rótulos das faixas e tipos existem para todo valor aceito"
    ]
   },
   "src/hooks/sticker-picker/index.ts": {
@@ -387637,7 +388441,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 16053,
+   "lines": 16131,
    "exports": [
     "type Json",
     "type Database",
@@ -396066,7 +396870,7 @@
   },
   "src/pages/SLAHistory.tsx": {
    "path": "src/pages/SLAHistory.tsx",
-   "lines": 43,
+   "lines": 47,
    "exports": [
     "default SLAHistory"
    ],
@@ -428407,6 +429211,14 @@
    "lines": 54,
    "uses_service_role": true
   },
+  "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql": {
+   "path": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+   "lines": 333
+  },
+  "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql": {
+   "path": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
+   "lines": 96
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -432337,10 +433149,61 @@
   }
  },
  "git": {
-  "sha": "63f4140925df0df674b43851d50e6badb8786939",
+  "sha": "2bda496cf8e5209dc8d934ae1cc9d90f33985507",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2bda496",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(ui): previsao sem falso 95% e tabela/selos de comparacao de filas (DASH-075, DASH-CONTROLS-001, Y17-03, Y17-04) (#3448)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/bota-es-de-a-cone-do-crm-360a-a11ycrm04.md",
+     "docs/pendencias/bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md",
+     "docs/pendencias/contraste-de-selos-60-na-s-y1704.md",
+     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
+     "docs/pendencias/previsa-o-heura-stica-95-35-dashcontrols001.md",
+     "docs/pendencias/previsa-o-sem-95-de-confiana-a-dash075.md",
+     "docs/pendencias/rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md",
+     "docs/pendencias/rolagem-horizontal-no-celular-em-queues-comparis-y1703.md",
+     "docs/pendencias/selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md",
+     "src/__tests__/a11y/select-names.test.ts",
+     "src/components/admin/PlaybooksManager.tsx",
+     "src/components/automations/AutomationEditorDialog.tsx",
+     "src/components/automations/AutomationsManager.tsx",
+     "src/components/contacts/AdvancedCRMSearch.tsx",
+     "src/components/contacts/CRMFiltersPanel.tsx",
+     "src/components/contacts/ContactAdvancedFilters.tsx",
+     "src/components/contacts/ContactForm.tsx",
+     "src/components/dashboard/DemandPrediction.tsx",
+     "src/components/inbox/AgentReassignmentPanel.tsx",
+     "src/components/inbox/TemplatesWithVariables.tsx",
+     "src/components/inbox/__tests__/AgentReassignmentPanel.automatico.test.tsx",
+     "src/components/inbox/templates/TemplateEditorDialog.tsx",
+     "src/components/queues/QueuesComparisonDashboard.tsx",
+     "src/components/reports/ScheduledReportsManager.tsx",
+     "src/components/security/AuditLogDashboard.tsx",
+     "src/components/security/GeoBlockingPanel.tsx",
+     "src/components/settings/SkillBasedRoutingSettings.tsx",
+     "src/components/sla/SLAEscalationPanel.tsx",
+     "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
+     "src/components/talkx/TalkXContactSelector.tsx",
+     "src/components/talkx/TalkXSuppression.tsx",
+     "src/components/talkx/TalkXTemplateTestDialog.tsx",
+     "src/components/talkx/TalkXWizardDelivery.tsx",
+     "src/components/talkx/tracking/TalkXOperationalTimeline.tsx",
+     "src/hooks/crm/__tests__/useQueueRebalanceAuto.test.tsx",
+     "src/hooks/crm/useQueueRebalanceAuto.ts",
+     "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
+     "src/hooks/sla/useSlaViolations.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/SLAHistory.tsx",
+     "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
+     "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql"
+    ]
+   },
    {
     "sha": "63f4140",
     "date": "2026-11-29",
@@ -432856,37 +433719,24 @@
      "src/pages/SLAHistory.tsx",
      "src/pages/__tests__/SLADashboard.sidebar-navegacao.test.tsx"
     ]
-   },
-   {
-    "sha": "f5a9f52",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): painel dos jobs de dados nas configuracoes (#3415)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXSettings.tsx",
-     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-     "src/components/talkx/__tests__/TalkXDataJobsList.test.tsx",
-     "src/components/talkx/__tests__/talkxDataJobs.test.ts",
-     "src/components/talkx/tracking/TalkXDataJobsCard.tsx",
-     "src/components/talkx/tracking/talkxDataJobs.ts",
-     "src/hooks/integrations/useTalkXDataJobs.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/DB-INVENTORY.md",
+    "docs/pendencias/_ordem.md",
     8
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "docs/DB-INVENTORY.md",
     7
    ],
    [
     "docs/talkx/ESTADOS.md",
-    7
+    6
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "supabase/schema-catalog.json",
@@ -432895,6 +433745,18 @@
    [
     "supabase/schema-manifest.json",
     3
+   ],
+   [
+    "src/components/talkx/TalkXTemplateTestDialog.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/TalkXWizardDelivery.tsx",
+    2
+   ],
+   [
+    "src/pages/SLAHistory.tsx",
+    2
    ],
    [
     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
@@ -432917,15 +433779,7 @@
     2
    ],
    [
-    "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-    2
-   ],
-   [
     "scripts/db-audit/grants-baseline.json",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -432933,27 +433787,19 @@
     2
    ],
    [
-    "src/components/talkx/TalkXCampaignScheduled.tsx",
+    "docs/pendencias/bota-es-de-a-cone-do-crm-360a-a11ycrm04.md",
     1
    ],
    [
-    "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
+    "docs/pendencias/bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md",
     1
    ],
    [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
+    "docs/pendencias/contraste-de-selos-60-na-s-y1704.md",
     1
    ],
    [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
-    1
-   ],
-   [
-    "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
-    1
-   ],
-   [
-    "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
+    "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
     1
    ]
   ]

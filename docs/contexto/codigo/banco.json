@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1169,
+ "migrations": 1171,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -178,6 +178,7 @@
   "can_manage_contacts",
   "cancel_ai_job",
   "catalog_rate_limit_hit",
+  "check_sla_violations",
   "claim_ai_jobs",
   "claim_crm_sync_outbox",
   "claim_crm_sync_outbox_by_id",
@@ -474,6 +475,7 @@
   "reschedule_multiplix_recipient",
   "reschedule_talkx_recipient",
   "resolve_applicable_first_response_minutes",
+  "resolve_applicable_resolution_minutes",
   "resolve_contact_guard_actor",
   "resolve_network_policy",
   "resolve_outbound_whatsapp_connection",
@@ -489,6 +491,7 @@
   "rpc_queue_goal_metrics",
   "run_copilot_retention",
   "run_crm_sync_outbox_cleanup",
+  "run_queue_rebalance",
   "sanitize_reset_request",
   "save_talkx_campaign_draft",
   "save_talkx_template",
@@ -521,6 +524,7 @@
   "set_voip_profile_credentials",
   "should_send_away_message",
   "skill_based_assign",
+  "sla_violation_upsert",
   "snapshot_talkx_campaign_audience",
   "stamp_message_transcribed_at",
   "store_gmail_tokens",
@@ -1921,6 +1925,11 @@
    "migration": "20261012134000_auto_reconnect_logs.sql"
   },
   {
+   "nome": "run_queue_rebalance",
+   "agenda": "*/5 * * * *",
+   "migration": "20261129130000_par078_rebalanceamento_automatico.sql"
+  },
+  {
    "nome": "search-events-retention",
    "agenda": "10 4 * * *",
    "migration": "20261016013134_search_events.sql"
@@ -1940,6 +1949,11 @@
    "nome": "send-scheduled-report-trigger",
    "agenda": "*/2 * * * *",
    "migration": "20261120080000_scheduled_report_cron.sql"
+  },
+  {
+   "nome": "sla-escalation-5min",
+   "agenda": "*/5 * * * *",
+   "migration": "20261129120000_slaesc_escalonamento_automatico.sql"
   },
   {
    "nome": "talkx-scheduler-1min",
@@ -3901,7 +3915,7 @@
      "key"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -8526,7 +8540,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 61,
+   "usada_no_front": 62,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -20469,7 +20483,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 60,
+   "usada_no_front": 61,
    "usada_em_edges": [
     "_shared",
     "actions",
@@ -21314,7 +21328,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 14,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "ai-auto-tag",
     "voice-copilot-action"
@@ -23965,6 +23979,137 @@
    "triggers": [
     "update_sla_rules_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "sla_violations": {
+   "colunas": {
+    "assigned_to": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "detected_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "elapsed_minutes": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "escalation_pct": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "queue_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "queues"
+    },
+    "resolved_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolved_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "target_minutes": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "violation_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sla_violations_select_contato_visivel",
+     "comando": "select",
+     "para": "public",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "sla_violations_ativos_uidx",
+     "colunas": "contact_id, violation_type",
+     "unico": true
+    },
+    {
+     "nome": "sla_violations_fila_ativa_idx",
+     "colunas": "queue_id, escalation_pct, detected_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "assigned_to->profiles",
+    "contact_id->contacts",
+    "queue_id->queues",
+    "resolved_by->profiles"
+   ],
+   "criada_em": "20261129120000_slaesc_escalonamento_automatico.sql",
+   "colunas_types": {
+    "assigned_to": "string | null",
+    "contact_id": "string",
+    "detected_at": "string",
+    "elapsed_minutes": "number",
+    "escalation_pct": "number",
+    "id": "string",
+    "queue_id": "string | null",
+    "resolved_at": "string | null",
+    "resolved_by": "string | null",
+    "target_minutes": "number",
+    "violation_type": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -32459,6 +32604,11 @@
   },
   {
    "nome": "catalog_rate_limit_hit",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "check_sla_violations",
    "definida": true,
    "usada_em": 1
   },

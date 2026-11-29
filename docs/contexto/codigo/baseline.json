@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63f4140925df0df674b43851d50e6badb8786939",
+  "commit": "2bda496cf8e5209dc8d934ae1cc9d90f33985507",
   "branch": "main",
-  "data_commit": "2026-11-29T00:47:01-03:00",
+  "data_commit": "2026-11-29T05:36:36-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2bda496c",
+    "data": "2026-11-29",
+    "assunto": "fix(ui): previsao sem falso 95% e tabela/selos de comparacao de filas (DASH-075, DASH-CONTROLS-001, Y17-03, Y17-04) (#34"
+   },
    {
     "sha": "63f41409",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "12371410",
     "data": "2026-11-26",
     "assunto": "fix: restaura paridade de RLS entre producao e o replay das migrations (12 policies de admin) (#3401)"
-   },
-   {
-    "sha": "31dd9f0f",
-    "data": "2026-11-26",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3421)"
    }
   ],
-  "arquivos_mudados_7d": 1859,
+  "arquivos_mudados_7d": 1895,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 711
+    "mudancas": 715
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 413
+    "mudancas": 418
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 145
+    "mudancas": 149
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -218,12 +218,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 18
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14934,
-  "arquivos_codigo": 5259,
-  "linhas_codigo": 974192,
+  "arquivos_total": 14944,
+  "arquivos_codigo": 5267,
+  "linhas_codigo": 975156,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 959,
-  "hooks": 542,
+  "componentes": 960,
+  "hooks": 544,
   "edge_functions": 94,
-  "tabelas": 224,
-  "migrations": 1169,
-  "cron_jobs": 29,
-  "testes": 2877,
+  "tabelas": 225,
+  "migrations": 1171,
+  "cron_jobs": 31,
+  "testes": 2882,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 3991
@@ -731,16 +731,16 @@
    "linhas": 230
   },
   "src/__tests__": {
-   "arquivos": 12,
-   "linhas": 1728
+   "arquivos": 13,
+   "linhas": 1815
   },
   "src/adapters": {
    "arquivos": 5,
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2361,
-   "linhas": 401806
+   "arquivos": 2364,
+   "linhas": 402207
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1082,
-   "linhas": 176406
+   "arquivos": 1086,
+   "linhas": 176800
   },
   "src/i18n": {
    "arquivos": 2,
@@ -768,7 +768,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 16126
+   "linhas": 16204
   },
   "src/lib": {
    "arquivos": 302,
@@ -780,7 +780,7 @@
   },
   "src/pages": {
    "arquivos": 84,
-   "linhas": 12200
+   "linhas": 12204
   },
   "src/providers": {
    "arquivos": 10,
@@ -842,7 +842,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16053
+   "linhas": 16131
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
