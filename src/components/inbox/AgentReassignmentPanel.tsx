@@ -13,7 +13,11 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useAgentReassignment } from '@/hooks/crm/useAgentReassignment';
-import { UserMinus, Scale, Loader2 } from 'lucide-react';
+import {
+  QUEUE_REBALANCE_CRON_MINUTES,
+  useQueueRebalanceAuto,
+} from '@/hooks/crm/useQueueRebalanceAuto';
+import { UserMinus, Scale, Loader2, Bot, BotOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /** Minutos de inatividade usados pela reatribuição de ausentes (padrão da RPC). */
@@ -27,6 +31,7 @@ interface AgentReassignmentPanelProps {
 
 export function AgentReassignmentPanel({ className }: AgentReassignmentPanelProps) {
   const { reassignAbsent, reassignOverloaded, isLoading } = useAgentReassignment();
+  const { data: auto, isLoading: carregandoAuto } = useQueueRebalanceAuto();
   const [confirming, setConfirming] = useState<BulkAction | null>(null);
 
   const isAbsent = confirming === 'absent';
@@ -51,7 +56,34 @@ export function AgentReassignmentPanel({ className }: AgentReassignmentPanelProp
           Balanceamento de Carga
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex gap-2">
+      <CardContent className="space-y-2">
+        {/* PAR-078: o cron roda sozinho. A tela informa isso para o botão manual
+            não parecer a única forma de balancear — e avisa quando está desligado. */}
+        <p
+          className="flex items-start gap-1.5 text-[11px] leading-snug text-muted-foreground"
+          data-testid="rebalanceamento-automatico-status"
+        >
+          {carregandoAuto ? (
+            <>
+              <Loader2 className="mt-0.5 h-3 w-3 shrink-0 animate-spin" />
+              Verificando a automação…
+            </>
+          ) : auto?.enabled ? (
+            <>
+              <Bot className="mt-0.5 h-3 w-3 shrink-0 text-success" />
+              Automático: a cada {QUEUE_REBALANCE_CRON_MINUTES} minutos, conversas de
+              agentes inativos há mais de {auto.inactiveMinutes} minutos ou acima do
+              limite de chats são redistribuídas.
+            </>
+          ) : (
+            <>
+              <BotOff className="mt-0.5 h-3 w-3 shrink-0 text-warning-text" />
+              Automático desligado — só o botão abaixo redistribui as conversas.
+            </>
+          )}
+        </p>
+
+        <div className="flex gap-2">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -111,6 +143,7 @@ export function AgentReassignmentPanel({ className }: AgentReassignmentPanelProp
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+        </div>
       </CardContent>
     </Card>
   );

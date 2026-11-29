@@ -14996,6 +14996,16 @@ export type Database = {
         }
         Returns: number
       }
+      run_queue_rebalance: {
+        Args: never
+        Returns: {
+          enabled: boolean
+          absent: number
+          overloaded: number
+          inactive_minutes?: number
+        }
+      }
+
       save_talkx_campaign_draft: {
         Args: {
           p_campaign_id: string
