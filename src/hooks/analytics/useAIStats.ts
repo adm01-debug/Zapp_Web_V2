@@ -38,6 +38,14 @@ export interface AIStats {
   neutralSentiment: number;
   transcriptionsCount: number;
   activeAlerts: SentimentAlert[];
+  /**
+   * Quantos alertas de sentimento existem de fato nas últimas 24 h.
+   *
+   * `activeAlerts` é a lista TRUNCADA (5, para o widget); usar o tamanho dela
+   * como número no card fazia o painel mostrar no máximo "5" mesmo com 40
+   * alertas. `count: 'exact', head: true` traz o total sem baixar as linhas.
+   */
+  activeAlertsCount: number;
   sentimentTrend: { date: string; score: number | null; positive: number; negative: number; neutral: number }[];
   trends: {
     analyses: TrendData;
@@ -143,6 +151,12 @@ export function useAIStats(selectedPeriod: PeriodOption) {
         .from('audit_logs').select('id, entity_id, created_at, details').eq('action', 'sentiment_alert')
         .gte('created_at', last24h).order('created_at', { ascending: false }).limit(5);
 
+      // DASH-068: o total é contado no servidor. A lista acima para em 5 porque
+      // é o que o widget mostra; o card de alertas precisa do número inteiro.
+      const { count: alertsCount } = await supabase
+        .from('audit_logs').select('*', { count: 'exact', head: true }).eq('action', 'sentiment_alert')
+        .gte('created_at', last24h);
+
       const activeAlerts: SentimentAlert[] = (alertData || []).map(log => ({
         id: log.id, contactId: log.entity_id, createdAt: log.created_at,
         ...((log.details || {}) as Record<string, unknown>),
@@ -153,7 +167,7 @@ export function useAIStats(selectedPeriod: PeriodOption) {
         avgSentimentScore: avgSentimentScore === null ? null : Math.round(avgSentimentScore * 100) / 100,
         positiveSentiment, negativeSentiment, neutralSentiment,
         transcriptionsCount: currentTranscriptions || 0,
-        activeAlerts, sentimentTrend,
+        activeAlerts, activeAlertsCount: alertsCount ?? 0, sentimentTrend,
         trends: {
           analyses: calculateTrend(totalAnalyses, prevTotal),
           sentiment: calculateTrend(avgSentimentScore, prevAvgSentiment),
