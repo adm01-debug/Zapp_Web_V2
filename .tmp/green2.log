@@ -1,0 +1,13 @@
+✔ a RPC existe e e negada a quem nao tem sessao autenticada ou perfil (1458.438798ms)
+✔ grava a versao anterior com a nota e atualiza a linha viva (1390.512833ms)
+✔ expected_updated_at velho falha com optimistic_lock_failed e nao grava nada (1794.04204ms)
+✔ template inexistente falha com talkx_template_not_found (1500.412254ms)
+✔ o guard canonico recusa mudanca de conteudo fora da RPC autorizada (1417.167533ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7684.058149

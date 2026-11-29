@@ -1,0 +1,11 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc
+
+
+No test files found, exiting with code 1
+
+filter: tests/talkx/save_talkx_template.test.ts
+include: src/**/*.{test,spec}.{ts,tsx}
+exclude:  **/node_modules/**, **/.git/**
+
+(nenhum dos arquivos é coletado pelo vitest padrão: sem exame aqui)

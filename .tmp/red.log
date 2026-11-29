@@ -1,0 +1,129 @@
+✖ a RPC existe e e negada a quem nao tem sessao autenticada ou perfil (1368.24917ms)
+✖ grava a versao anterior com a nota e atualiza a linha viva (1632.217066ms)
+✖ expected_updated_at velho falha com optimistic_lock_failed e nao grava nada (1290.461968ms)
+✖ template inexistente falha com talkx_template_not_found (1296.136445ms)
+✖ o guard canonico recusa mudanca de conteudo fora da RPC autorizada (1390.875361ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7113.502664
+
+✖ failing tests:
+
+test at tests/talkx/save_talkx_template.test.ts:262:1
+✖ a RPC existe e e negada a quem nao tem sessao autenticada ou perfil (1368.24917ms)
+  AssertionError [ERR_ASSERTION]: a RPC save_talkx_template nao existe no banco
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc/tests/talkx/save_talkx_template.test.ts:321:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/talkx/save_talkx_template.test.ts:339:1
+✖ grava a versao anterior com a nota e atualiza a linha viva (1632.217066ms)
+  AssertionError [ERR_ASSERTION]: caso 2: o script do banco falhou
+  -- stderr
+  ERROR:  function public.save_talkx_template(uuid, timestamp with time zone, unknown, unknown, unknown, unknown, unknown, unknown, text[], text[], unknown) does not exist
+  LINE 1: select public.save_talkx_template('c0ffee00-0002-4000-8000-0...
+                 ^
+  HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+  QUERY:  select public.save_talkx_template('c0ffee00-0002-4000-8000-000000000002'::uuid, v_exp, 'Titulo novo', 'conteudo novo',
+      'campanha', 'review', 'https://exemplo.invalido/media.png', 'image',
+      array['tag-nova'], array['zap'], 'nota do usuario')
+  CONTEXT:  PL/pgSQL function inline_code_block line 8 at SQL statement
+  
+  
+  3 !== 0
+  
+      at rodar (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc/tests/talkx/save_talkx_template.test.ts:112:10)
+      at TestContext.<anonymous> (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc/tests/talkx/save_talkx_template.test.ts:341:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/talkx/save_talkx_template.test.ts:410:1
+✖ expected_updated_at velho falha com optimistic_lock_failed e nao grava nada (1290.461968ms)
+  AssertionError [ERR_ASSERTION]: esperava 40001, veio {"mensagem":"function public.save_talkx_template(uuid, timestamp with time zone, unknown, unknown, unknown, unknown, unknown, unknown, text[], text[], unknown) does not exist","sqlstate":"42883"}
+  
+  '42883' !== '40001'
+  
+      at TestContext.<anonymous> (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc/tests/talkx/save_talkx_template.test.ts:443:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '42883',
+    expected: '40001',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/talkx/save_talkx_template.test.ts:452:1
+✖ template inexistente falha com talkx_template_not_found (1296.136445ms)
+  AssertionError [ERR_ASSERTION]: esperava P0002, veio {"mensagem":"function public.save_talkx_template(uuid, timestamp with time zone, unknown, unknown, unknown, unknown, unknown, unknown, text[], text[], unknown) does not exist","sqlstate":"42883"}
+  
+  '42883' !== 'P0002'
+  
+      at TestContext.<anonymous> (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc/tests/talkx/save_talkx_template.test.ts:481:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '42883',
+    expected: 'P0002',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/talkx/save_talkx_template.test.ts:485:1
+✖ o guard canonico recusa mudanca de conteudo fora da RPC autorizada (1390.875361ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc/tests/talkx/save_talkx_template.test.ts:520:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

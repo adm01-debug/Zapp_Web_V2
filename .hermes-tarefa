@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=implementar-teste-integracao-real-role-r
+ID=26101322126fcc
+BRANCH=v2/implementar-teste-integracao-real-role-r-26101322126fcc
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T22:13:01-03:00
+KANBAN=t_1a215c77
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/implementar-teste-integracao-real-role-r-26101322126fcc/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-26101322126fcc
+APLICADA_LOCAL=20261011000012_talkx_template_save_rpc.sql sha=417de1c7753a4688
