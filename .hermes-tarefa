@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=reconcilia-main-dia
+ID=26101207452500
+BRANCH=v2/reconcilia-main-dia-26101207452500
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/reconcilia-main-dia-26101207452500
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T07:45:31-03:00
+KANBAN=t_1a728bc4
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/reconcilia-main-dia-26101207452500/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-26101207452500
