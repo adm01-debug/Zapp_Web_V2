@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=gate-higiene-branch-t-c305e5fa
+ID=26101222345a5f
+BRANCH=v2/gate-higiene-branch-t-c305e5fa-26101222345a5f
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/gate-higiene-branch-t-c305e5fa-26101222345a5f
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T22:34:05-03:00
+KANBAN=t_c305e5fa
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/gate-higiene-branch-t-c305e5fa-26101222345a5f/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-26101222345a5f
