@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=caption-unknown-message-delivery
+ID=26101300408923
+BRANCH=v2/caption-unknown-message-delivery-26101300408923
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/caption-unknown-message-delivery-26101300408923
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T00:40:26-03:00
+KANBAN=t_ca7fe1bc
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/caption-unknown-message-delivery-26101300408923/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-26101300408923
