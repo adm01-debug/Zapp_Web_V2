@@ -1030,6 +1030,22 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
   });
   const autosaveIsDirty = persistedAutosaveSnapshot !== null && persistedAutosaveSnapshot !== autosaveFields;
 
+  // X121 — as 3 confirmacoes e o autor do lancamento precisam ficar GRAVADOS.
+  // Hoje `confirm_content`/`confirm_suppression` vivem so no estado do React e o
+  // rascunho salvo nem os conhece: se a aba fecha, a trilha de quem confirmou o
+  // que se perde. A RPC `confirm_talkx_campaign_launch` grava as tres de uma vez
+  // com o perfil de quem clicou; ela exige a revisao atual, entao uma campanha
+  // que mudou entre o clique e a gravacao devolve 40001 em vez de registrar uma
+  // confirmacao sobre outro conteudo.
+  const confirmLaunch = useCallback(async (id: string): Promise<void> => {
+    const { error } = await supabase.rpc('confirm_talkx_campaign_launch', {
+      p_campaign_id: id,
+      p_expected_revision: draftRevisionRef.current,
+      p_confirmations: { consent: confirmConsent, content: confirmContent, suppression: confirmSuppression },
+    });
+    if (error) throw error;
+  }, [confirmConsent, confirmContent, confirmSuppression]);
+
   /**
    * Salva (rascunho/agendada) e, se `launch`, dispara imediatamente. Devolve o id
    * da campanha. X123 separa o salvamento explícito do autosave: a marca de uso
@@ -1133,6 +1149,9 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
       if (mode === 'schedule' && payload.scheduled_at) {
         await updateCampaign.mutateAsync({ id, status: 'scheduled' });
       }
+      // X121 — confirma ANTES de disparar: se a confirmacao falhar, a campanha
+      // nao sai, em vez de sair sem trilha de quem autorizou.
+      if (mode === 'schedule' || mode === 'launch') await confirmLaunch(id);
       if (mode === 'launch') {
         // V12: a trilha (started) é gravada pelo servidor na transição; o cliente
         // não insere o evento para não duplicar.
@@ -1143,7 +1162,7 @@ export function useCampaignEditor(campaign: TalkXCampaign | null, onClose: () =>
     } finally {
       setSaving(false);
     }
-  }, [abEnabled, abMetric, abMinSample, recipientSnapshotReady, canProceed, buildPayload, autosaveFields, campaign?.id, campaign?.status, draftCreationKey, saveDraftCampaign, updateCampaign, audienceSource, selectedSegments, snapshotDraftAudience, startCampaign]);
+  }, [abEnabled, abMetric, abMinSample, recipientSnapshotReady, canProceed, buildPayload, autosaveFields, campaign?.id, campaign?.status, draftCreationKey, saveDraftCampaign, updateCampaign, audienceSource, selectedSegments, snapshotDraftAudience, startCampaign, confirmLaunch]);
 
   // Serializa autosave, salvar manual e lançamento. Uma falha não bloqueia a
   // próxima operação, mas nenhuma mutação posterior começa antes do término da

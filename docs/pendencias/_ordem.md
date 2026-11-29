@@ -312,7 +312,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 306. [X101](<ciclo-de-vida-do-segmento-rascunho-versa-es-tags-x101.md>) — Ciclo de vida do segmento (rascunho, versões, tags) · **P2** · PARCIAL · depende: X100
 307. [X104](<modelo-v2-no-front-x104.md>) — Modelo v2 no front · **P2** · PARCIAL · depende: X100
 308. [X107](<cata-logo-filtros-dispona-veis-x107.md>) — Catálogo "Filtros disponíveis" · **P2** · PARCIAL · depende: X100
-309. [X121](<3-confirmaa-a-es-gravadas-quem-lana-ou-x121.md>) — 3 confirmações gravadas + quem lançou · **P2** · PARCIAL · depende: X120
+309. [X121](<3-confirmaa-a-es-gravadas-quem-lana-ou-x121.md>) — 3 confirmações gravadas + quem lançou · **P2** · IMPLEMENTADO · depende: X120
 310. [X123](<restaurar-rascunho-inteiro-x123.md>) — Restaurar rascunho inteiro · **P2** · IMPLEMENTADO · depende: X119
 311. [X131](<resumo-da-campanha-calculado-no-servidor-x131.md>) — Resumo da campanha calculado no servidor · **P2** · PARCIAL · depende: X068
 312. [X133](<passo-entrega-completo-x133.md>) — Passo Entrega completo · **P2** · PARCIAL · depende: X060
