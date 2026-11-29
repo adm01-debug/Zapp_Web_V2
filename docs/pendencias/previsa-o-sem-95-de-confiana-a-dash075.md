@@ -1,6 +1,6 @@
 # DASH-075 — Previsão sem "95% de confiança"
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -9,6 +9,14 @@
 Previsão sem "95% de confiança".
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/02-ia-dashboard.md` (3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes).
+
+- **Estado**: ✅ JÁ PRONTO (29/11/2026)
+- **Evidência (29/11/2026)**: `src/hooks/business/useDemandPrediction.ts:43-47` mostra que a faixa é
+  `variance = max(2, round(predicted*0.2)) + i` — margem heurística de ±20% que cresce por hora à frente,
+  **não** um intervalo de confiança estatístico. O texto da UI foi corrigido:
+  `src/components/dashboard/DemandPrediction.tsx:74-76` (tooltip explica o método real),
+  `:99` (`aria-label` diz "margem heurística de ±20%") e `:137` (legenda "Margem estimada (heurística)",
+  antes "Intervalo de Confiança").
 
 ## Estado real conferido
 

@@ -117,7 +117,7 @@ export function TemplateEditorDialog({ open, onOpenChange, template, onSave, age
             <div className="space-y-2">
               <Label>Categoria</Label>
               <Select value={category} onValueChange={setCategory}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Categoria"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="geral">Geral</SelectItem>
                   <SelectItem value="vendas">Vendas</SelectItem>
