@@ -1,7 +1,9 @@
 # F06 — Anexos: ler e apagar os próprios arquivos (storage)
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ JÁ PRONTO (28/11/2026)
 - **Prioridade**: P1
+- **Evidência (28/11/2026)**: `20261009172324_team_chat_media_acl_r2_db_020.sql` recriou a policy de SELECT do bucket team-chat-files com `(storage.foldername(name))[1] = current_profile_id()` (pasta real = profiles.id), qualificacao explicita em storage.objects.name e CHECK de media_path por sender/conversa.
+
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
 ## Descrição e origem

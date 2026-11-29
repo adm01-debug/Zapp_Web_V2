@@ -212,7 +212,7 @@ export function SkillBasedRoutingSettings() {
         </CardHeader>
         <CardContent className="space-y-4">
           <Select value={selectedProfile} onValueChange={setSelectedProfile}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Agente">
               <SelectValue placeholder="Selecione um agente" />
             </SelectTrigger>
             <SelectContent>
@@ -265,7 +265,7 @@ export function SkillBasedRoutingSettings() {
                   {SKILL_SUGGESTIONS.map(s => <option key={s} value={s} />)}
                 </datalist>
                 <Select value={String(newSkillLevel)} onValueChange={v => setNewSkillLevel(Number(v))}>
-                  <SelectTrigger className="w-24">
+                  <SelectTrigger aria-label="Nível da habilidade" className="w-24">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -302,7 +302,7 @@ export function SkillBasedRoutingSettings() {
         </CardHeader>
         <CardContent className="space-y-4">
           <Select value={selectedQueue} onValueChange={setSelectedQueue}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Fila">
               <SelectValue placeholder="Selecione uma fila" />
             </SelectTrigger>
             <SelectContent>
@@ -352,7 +352,7 @@ export function SkillBasedRoutingSettings() {
                   list="skill-suggestions"
                 />
                 <Select defaultValue="1" onValueChange={v => setNewQueueMinLevel(Number(v))}>
-                  <SelectTrigger className="w-28">
+                  <SelectTrigger aria-label="Nível mínimo exigido" className="w-28">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

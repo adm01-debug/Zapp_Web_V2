@@ -741,7 +741,18 @@ function TalkXCampaignScheduledEditor({ campaign, onBack, onEdit }: ScheduledEdi
                 const day = String(d.getDate()).padStart(2, '0');
                 setLocalDate(`${y}-${m}-${day}`);
               }}
-              classNames={{ day_outside: 'day-outside text-muted-foreground aria-selected:bg-accent/50 aria-selected:text-muted-foreground' }}
+              // O Calendar base pinta `day_today` com "bg-accent text-accent-foreground" e o
+              // tailwind-merge deixa essa classe por último: quando o dia de fora é o de hoje,
+              // ele herdava a cor de destaque e o par de contraste do dia de fora se perdia.
+              // Aqui o dia de fora mantém a cor secundária nos dois casos — é texto de apoio.
+              classNames={{
+                day_outside:
+                  'day-outside text-muted-foreground aria-selected:bg-accent/50 aria-selected:text-muted-foreground',
+                // Só o fundo: a cor do TEXTO é decidida por dia de fora / selecionado. Declarar
+                // `text-accent-foreground` aqui vencia o dia de fora (a categoria `today` do
+                // react-day-picker vem antes da `outside`) e quebrava o par de contraste.
+                day_today: 'bg-accent',
+              }}
               className="rounded-lg border border-border/60 bg-card/50 mx-auto"
             />
             {/* A11: a linha do tempo lê o ESTADO EM EDIÇÃO (data, hora, fuso e
