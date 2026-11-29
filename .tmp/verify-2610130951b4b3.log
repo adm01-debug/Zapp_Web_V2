@@ -1,0 +1,7 @@
+OK      dependencias    5s
+OK      db_guard        0s
+OK      tipos         449s
+OK      lint            0s
+OK      migrations      1s
+AVISO   banco_local  NÃO VERIFICADO: sem nome de conjunto (passe o nome como terceiro argumento)
+VERIFY: VERDE SEM BANCO (455s) — o banco NÃO foi verificado; registros em /home/joaquim_ataides/.local/state/zapp-verify/032e756d98ab

@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=tornar-rollback-executavel
+ID=2610130951b4b3
+BRANCH=v2/tornar-rollback-executavel-2610130951b4b3
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tornar-rollback-executavel-2610130951b4b3
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T09:51:23-03:00
+KANBAN=t_7fa3929d
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tornar-rollback-executavel-2610130951b4b3/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130951b4b3
+PRONTO_SHA=4c288a6e2615b1864226a2d95682b2bfff038625
+APLICADA_LOCAL=20261013235900_talkx_n102_window_fixes.sql sha=7332f3f3a9aa18fa

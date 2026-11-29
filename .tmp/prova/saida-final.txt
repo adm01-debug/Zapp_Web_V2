@@ -1,0 +1,32 @@
+=== (0) base versionada via git show (sem copia manual) ===
+base: a83eeb02af:supabase/migrations/20261009203548_talkx_campaigns_send_weekdays_dnd.sql (536 linhas)
+linhas '--   ' executaveis na base: 0
+[PASS] base versionada materializada do objeto git; nenhum rollback executavel nela
+estado inicial (alheio): {"end": "07:00", "start": "21:00", "sundays": false, "holidays": ["2026-12-25"]}
+
+=== (a) VERMELHO defeito (2): aplica a BASE VERSIONADA sobre o valor alheio ===
+valor depois da base: {"end": "08:00", "start": "22:00", "sundays": true, "holidays": []} -> SOBRESCRITO
+[PASS] defeito (2) reproduzido com o arquivo versionado: base mata o valor alheio
+
+=== (b) VERMELHO defeito (1): mutacao de delimitador no nosso bloco falha; o bloco integro passa ===
+rollback extraido: 6 statements; mutante com as $$ na abertura x2
+exit do mutante (as $$ / $function$): 3
+psql:/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/tornar-rollback-executavel-2610130951b4b3/.tmp/prova/rollback_mutante.sql:3: ERROR:  syntax error at or near "declare"
+[PASS] delimitador trocado nao executa; o bloco com $function$ nas duas pontas e o que roda (bloco d)
+
+=== (c) VERDE up: rearma o alheio, aplica NOSSA migration (arquivo real do diff) ===
+[PASS] up preservou o valor de outro dono: INTACTO
+
+=== (d) VERDE down: estado pos-serie + rollback do proprio arquivo, na ordem ===
+window_open da base extraida
+premissa pos-serie: window_open=1 (sera dropada de verdade, sem NOTICE)
+premissa pos-serie: draft tem send_weekdays=SIM, limits tem send_weekdays=SIM
+ordem no bloco: drop window_open na linha 1; restaura draft na linha 2
+exit do psql ao executar o rollback: 0
+down: alheio=INTACTO colunas=0 window_open=0 rpcs=2 draft_trocou=SIM limits_trocou=SIM wd_draft_depois=NAO wd_limits_depois=NAO acl_draft=t acl_limits=t
+[PASS] down: alheio INTACTO; colunas=0; window_open=0; 2 RPCs antigas de volta (md5 trocou, sem send_weekdays); ACLs iguais as pre-N-102
+
+=== (e) idempotencia: reaplica a migration ===
+[PASS] reaplicacao preservou o valor alheio: INTACTO
+
+TODOS OS BLOCOS PASSARAM: (a) defeito 2 na base versionada, (b) defeito 1 + mutante, (c) up preserva, (d) down restaura na ordem, (e) idempotente
