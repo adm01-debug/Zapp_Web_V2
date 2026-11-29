@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=fix-conexoes-realtime-canal-unico
+ID=261016130822c9
+BRANCH=v2/fix-conexoes-realtime-canal-unico-261016130822c9
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fix-conexoes-realtime-canal-unico-261016130822c9
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T13:08:49-03:00
+KANBAN=t_20c3fea3
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/fix-conexoes-realtime-canal-unico-261016130822c9/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-261016130822c9
