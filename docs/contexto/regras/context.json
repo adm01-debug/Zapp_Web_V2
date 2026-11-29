@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2bda496cf8e5209dc8d934ae1cc9d90f33985507",
+  "sha": "3a12cbbf60bf840a084d4b5db5bcb80afc0dcc59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-29 08:37 UTC",
+  "generated_at": "2026-11-29 11:12 UTC",
   "files_total": 14791,
   "code_files": 8318,
   "code_lines": 1254274
@@ -433149,10 +433149,17 @@
   }
  },
  "git": {
-  "sha": "2bda496cf8e5209dc8d934ae1cc9d90f33985507",
+  "sha": "3a12cbbf60bf840a084d4b5db5bcb80afc0dcc59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3a12cbb",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)",
+    "files": []
+   },
    {
     "sha": "2bda496",
     "date": "2026-11-29",
@@ -433691,34 +433698,6 @@
      "src/pages/admin/trustedDomains.ts",
      "src/pages/admin/useTrustedDomains.ts"
     ]
-   },
-   {
-    "sha": "9d6d73a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(sla): alertas de SLA ganham trilha auditavel, resolucao e preferencias por usuario (#3411)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/components/sla/SLAAlertHistoryPanel.tsx",
-     "src/components/sla/SLAAlertPreferencesCard.tsx",
-     "src/components/sla/__tests__/SLAAlertHistoryPanel.test.tsx",
-     "src/components/sla/__tests__/SLAAlertPreferencesCard.test.tsx",
-     "src/components/sla/slaAlertLabels.ts",
-     "src/hooks/__tests__/helpers/slaAlertPreferencesMock.ts",
-     "src/hooks/__tests__/useSLANotifications.behavior.test.ts",
-     "src/hooks/__tests__/useSLANotifications.contract.test.ts",
-     "src/hooks/__tests__/useSLANotifications.policy.test.ts",
-     "src/hooks/sla/__tests__/slaAlertPreferences.test.ts",
-     "src/hooks/sla/__tests__/useSlaAlertEvents.test.tsx",
-     "src/hooks/sla/__tests__/useSlaAlertPreferences.test.tsx",
-     "src/hooks/sla/index.ts",
-     "src/hooks/sla/slaAlertPreferences.ts",
-     "src/hooks/sla/useSLANotifications.ts",
-     "src/hooks/sla/useSlaAlertEvents.ts",
-     "src/hooks/sla/useSlaAlertPreferences.ts",
-     "src/pages/SLAHistory.tsx",
-     "src/pages/__tests__/SLADashboard.sidebar-navegacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -433727,11 +433706,11 @@
     8
    ],
    [
-    "docs/DB-INVENTORY.md",
-    7
+    "docs/talkx/ESTADOS.md",
+    6
    ],
    [
-    "docs/talkx/ESTADOS.md",
+    "docs/DB-INVENTORY.md",
     6
    ],
    [
@@ -433752,10 +433731,6 @@
    ],
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
-    2
-   ],
-   [
-    "src/pages/SLAHistory.tsx",
     2
    ],
    [
@@ -433800,6 +433775,10 @@
    ],
    [
     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
+    1
+   ],
+   [
+    "docs/pendencias/previsa-o-heura-stica-95-35-dashcontrols001.md",
     1
    ]
   ]

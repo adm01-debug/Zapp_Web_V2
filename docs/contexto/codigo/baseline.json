@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2bda496cf8e5209dc8d934ae1cc9d90f33985507",
+  "commit": "3a12cbbf60bf840a084d4b5db5bcb80afc0dcc59",
   "branch": "main",
-  "data_commit": "2026-11-29T05:36:36-03:00",
+  "data_commit": "2026-11-29T07:22:12-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a12cbbf",
+    "data": "2026-11-29",
+    "assunto": "fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)"
+   },
    {
     "sha": "2bda496c",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "4465e392",
     "data": "2026-11-26",
     "assunto": "feat(copiloto): tela de retenção do copiloto RADAR (agregado diário por atendente) (#3418)"
-   },
-   {
-    "sha": "12371410",
-    "data": "2026-11-26",
-    "assunto": "fix: restaura paridade de RLS entre producao e o replay das migrations (12 policies de admin) (#3401)"
    }
   ],
   "arquivos_mudados_7d": 1895,
