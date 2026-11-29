@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=barra-captura-disposicao-vazios-t-2a65fb
+ID=2610111718ff79
+BRANCH=v2/barra-captura-disposicao-vazios-t-2a65fb-2610111718ff79
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/barra-captura-disposicao-vazios-t-2a65fb-2610111718ff79
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T17:18:59-03:00
+KANBAN=t_2a65fbc1
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/barra-captura-disposicao-vazios-t-2a65fb-2610111718ff79/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111718ff79
+PRONTO_SHA=c572842a3b0d6cbb865e6d6ce1e766421beb64a2
