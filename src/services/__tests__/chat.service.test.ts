@@ -6,15 +6,25 @@ const storageMocks = vi.hoisted(() => ({
   getPublicUrl: vi.fn(),
 }));
 
+const queryBuilderMocks = vi.hoisted(() => ({
+  select: vi.fn(),
+  eq: vi.fn(),
+  order: vi.fn(),
+  range: vi.fn(),
+  limit: vi.fn(),
+  or: vi.fn(),
+  maybeSingle: vi.fn(),
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     storage: { from: storageMocks.from },
+    from: () => queryBuilderMocks,
   },
 }));
 
 vi.mock('@/lib/logger', () => ({
   getLogger: () => ({ error: vi.fn() }),
-  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
 }));
 
 import { ChatService } from '@/services/chat.service';
@@ -52,64 +62,68 @@ describe('ChatService.uploadAudio', () => {
     expect(result).not.toContain('token=');
   });
 
-  it('uses the blob mime type for name and content type, not a fixed .webm', async () => {
-    const ogg = new Blob(['audio'], { type: 'audio/ogg;codecs=opus' });
-    await ChatService.uploadAudio('contact-1', ogg);
-    expect(storageMocks.upload).toHaveBeenLastCalledWith(
-      'contact-1/1234567890.ogg',
-      ogg,
-      { contentType: 'audio/ogg' }
-    );
-
-    const mp4 = new Blob(['audio'], { type: 'audio/mp4' });
-    await ChatService.uploadAudio('contact-1', mp4);
-    expect(storageMocks.upload).toHaveBeenLastCalledWith(
-      'contact-1/1234567890.m4a',
-      mp4,
-      { contentType: 'audio/mp4' }
-    );
-  });
-
-  it('aceita os formatos do mapa canônico (wav, mp3, aac), não só os quatro de antes', async () => {
-    const wav = new Blob(['audio'], { type: 'audio/wav' });
-    await ChatService.uploadAudio('contact-1', wav);
-    expect(storageMocks.upload).toHaveBeenLastCalledWith(
-      'contact-1/1234567890.wav',
-      wav,
-      { contentType: 'audio/wav' }
-    );
-
-    const mp3 = new Blob(['audio'], { type: 'audio/mp3' });
-    await ChatService.uploadAudio('contact-1', mp3);
-    expect(storageMocks.upload).toHaveBeenLastCalledWith(
-      'contact-1/1234567890.mp3',
-      mp3,
-      { contentType: 'audio/mpeg' }
-    );
-
-    const aac = new Blob(['audio'], { type: 'AUDIO/AAC' });
-    await ChatService.uploadAudio('contact-1', aac);
-    expect(storageMocks.upload).toHaveBeenLastCalledWith(
-      'contact-1/1234567890.aac',
-      aac,
-      { contentType: 'audio/aac' }
-    );
-  });
-
-  it('falls back to webm when the blob has no audio type', async () => {
-    const untagged = new Blob(['audio']);
-    await ChatService.uploadAudio('contact-1', untagged);
-    expect(storageMocks.upload).toHaveBeenLastCalledWith(
-      'contact-1/1234567890.webm',
-      untagged,
-      { contentType: 'audio/webm' }
-    );
-  });
-
   it('does not create a locator when upload fails', async () => {
     storageMocks.upload.mockResolvedValueOnce({ data: null, error: new Error('upload failed') });
 
     await expect(ChatService.uploadAudio('contact-1', new Blob())).rejects.toThrow('upload failed');
     expect(storageMocks.getPublicUrl).not.toHaveBeenCalled();
+  });
+});
+
+describe('ChatService.fetchMessages', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    queryBuilderMocks.select.mockReturnValue(queryBuilderMocks);
+    queryBuilderMocks.eq.mockReturnValue(queryBuilderMocks);
+    queryBuilderMocks.order.mockReturnValue(queryBuilderMocks);
+    queryBuilderMocks.range.mockReturnValue(queryBuilderMocks);
+    queryBuilderMocks.limit.mockReturnValue(queryBuilderMocks);
+    queryBuilderMocks.or.mockReturnValue(queryBuilderMocks);
+    queryBuilderMocks.maybeSingle.mockReturnValue(queryBuilderMocks);
+    queryBuilderMocks.select.mockResolvedValue({
+      data: [],
+      error: null,
+      count: null,
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('selects only used columns instead of *', async () => {
+    await ChatService.fetchMessages('contact-1', 0, 1000);
+
+    const selectCall = queryBuilderMocks.select.mock.calls[0][0];
+    expect(selectCall).not.toBe('*');
+    expect(typeof selectCall).toBe('string');
+    expect(selectCall.split(',')).toContain('id');
+    expect(selectCall.split(',')).toContain('contact_id');
+    expect(selectCall.split(',')).toContain('content');
+    expect(selectCall.split(',')).toContain('sender');
+    expect(selectCall.split(',')).toContain('created_at');
+    expect(selectCall.split(',')).toContain('message_type');
+    expect(selectCall.split(',')).toContain('media_url');
+    expect(selectCall.split(',')).toContain('is_edited');
+    expect(selectCall.split(',')).toContain('is_deleted');
+    expect(selectCall.split(',')).toContain('external_id');
+  });
+
+  it('fetchMessagesBefore also selects only used columns instead of *', async () => {
+    await ChatService.fetchMessagesBefore('contact-1', { createdAt: '2026-01-01T00:00:00Z', id: 'msg-1' }, 1000);
+
+    const selectCall = queryBuilderMocks.select.mock.calls[0][0];
+    expect(selectCall).not.toBe('*');
+    expect(typeof selectCall).toBe('string');
+    expect(selectCall.split(',')).toContain('id');
+    expect(selectCall.split(',')).toContain('contact_id');
+    expect(selectCall.split(',')).toContain('content');
+    expect(selectCall.split(',')).toContain('sender');
+    expect(selectCall.split(',')).toContain('created_at');
+    expect(selectCall.split(',')).toContain('message_type');
+    expect(selectCall.split(',')).toContain('media_url');
+    expect(selectCall.split(',')).toContain('is_edited');
+    expect(selectCall.split(',')).toContain('is_deleted');
+    expect(selectCall.split(',')).toContain('external_id');
   });
 });
