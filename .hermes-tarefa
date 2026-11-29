@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=refazer-outbox-inbound-69-ci-espelho-t-d
+ID=2610111927608e
+BRANCH=v2/refazer-outbox-inbound-69-ci-espelho-t-d-2610111927608e
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/refazer-outbox-inbound-69-ci-espelho-t-d-2610111927608e
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T19:27:43-03:00
+KANBAN=t_dbe2acf3
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/refazer-outbox-inbound-69-ci-espelho-t-d-2610111927608e/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111927608e
+PRONTO_SHA=94d868343f0d4239e59fc9b7db5ad7db7d8f89ec
