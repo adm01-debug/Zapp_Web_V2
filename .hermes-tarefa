@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=test-sla-hooks-contratos
+ID=261013001154e3
+BRANCH=v2/test-sla-hooks-contratos-261013001154e3
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/test-sla-hooks-contratos-261013001154e3
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T00:11:17-03:00
+KANBAN=t_4918a2be
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/test-sla-hooks-contratos-261013001154e3/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-261013001154e3
