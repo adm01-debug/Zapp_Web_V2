@@ -1,0 +1,11 @@
+OK      db_guard        0s
+OK      tipos         325s
+FALHOU  lint            9s  (ver /home/joaquim_ataides/.local/state/zapp-verify/01b6a9099bd5/lint.log)
+Lint rápido (base dia/2026-10-15, 6 arquivo(s) alterado(s)): baseline=0, atual=4, mantidas=0, removidas=0, novas=4
+supabase/functions/csat-dispatch/index.ts:130:14 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+supabase/functions/csat-dispatch/index.ts:137:30 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+supabase/functions/csat-dispatch/index.ts:141:15 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+supabase/functions/csat-dispatch/index.ts:513:13 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+FALHOU: 4 ocorrência(s) nova(s) de lint. Corrija ou, se for dívida conhecida, o ratchet completo do CI decide.
+VERIFY: VERMELHO em lint (334s)
+EXIT=1

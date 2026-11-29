@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=csat-envio-automatico-atraso
+ID=2610151902d624
+BRANCH=v2/csat-envio-automatico-atraso-2610151902d624
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/csat-envio-automatico-atraso-2610151902d624
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-15T19:02:07-03:00
+KANBAN=t_a3d49435
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/csat-envio-automatico-atraso-2610151902d624/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-15
+DB_LOCAL=v2-2610151902d624
