@@ -1,0 +1,35 @@
+=== test-inventory ===
+talkx-update-limits-casts.test.sh
+talkx-update-limits-rpc.test.sh
+talkx-update-limits-send-window.test.sh
+talkx-v12-lifecycle-events.test.sh
+talkx-v15-replied-count-guard.test.sh
+talkx-v16-time-series.test.sh
+talkx-v17-read-at.test.sh
+talkx-v19-retry-recipient.test.sh
+talkx-v21-launch-flags.test.sh
+talkx-v23-draft-step.test.sh
+talkx-v25-owner.test.sh
+talkx-v26-template-version.test.sh
+team-chat-department-transfer-guards.test.sh
+team-chat-department-whatsapp-safe-config.test.sh
+team-chat-media-contract.test.sh
+team-chat-rpc-ambiguity.test.sh
+team-direct-conversation-race.test.sh
+team-membership-bootstrap-owner.test.sh
+team-reaction-membership.test.sh
+team-receipts-membership.test.sh
+team-receipts-reactions-conversation-id.test.sh
+telefonia-homologacao-runbook.test.mjs
+telefonia-snapshot.mjs
+telefonia-snapshot.sql
+types-sync-psql-buffer.test.mjs
+user-settings-sound-integrity-contract.test.sh
+validate-destino.test.mjs
+verify-ledger-statements.mjs
+wa-label-connection-scope.test.sh
+wa-tag-and-status-authorization.test.sh
+
+=== check-test-inventory ===
+scripts/ci/check-test-inventory.unit.mjs
+scripts/ci/check-test-inventory.mjs

@@ -1,0 +1,36 @@
+=== resolved_at writes ===
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:18:--      WHERE resolved_at IS NULL garante no maximo UM alerta ATIVO por combinacao —
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:19:--      e o que torna record_sla_alert idempotente. Resolver (resolved_at/resolved_by)
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:41:-- AUDITORIA SEM DADO PESSOAL: a "auditoria" de resolver sao as colunas resolved_at /
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:59:  resolved_at timestamptz,
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:62:    CHECK (resolved_at IS NOT NULL OR resolved_by IS NULL)
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:66:-- idempotencia de record_sla_alert via ON CONFLICT ... WHERE resolved_at IS NULL.
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:69:  WHERE resolved_at IS NULL;
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:188:  ON CONFLICT (contact_id, alert_type, severity) WHERE resolved_at IS NULL
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:198:       AND e.resolved_at IS NULL;
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:209:-- Resolver e' ato de STAFF (admin/supervisor). Marca resolved_at/resolved_by na linha
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:233:     SET resolved_at = now(),
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:236:     AND e.resolved_at IS NULL
+
+=== ia045 cron guard ===
+  to service_role;
+
+-- Agendamento idempotente: só cria o job se pg_cron existir E o job ainda não existir
+-- (o mesmo nome reexecutado no pg_cron é UPDATE — o guard evita depender disso).
+do $$
+begin
+  if to_regclass('cron.job') is not null then
+    if not exists (select 1 from cron.job where jobname = 'ai-jobs-tick-1min') then
+      perform cron.schedule('ai-jobs-tick-1min', '* * * * *', 'select public.trigger_ai_jobs_tick()');
+    end if;
+  end if;
+exception when others then
+  raise warning 'ai_jobs_tick_cron_schedule_skipped: %', sqlerrm;
+end;
+$$;
+
+-- Fail-closed: se qualquer RPC sumir (um CREATE OR REPLACE que não colou), aborta em vez de
+-- deixar o contrato pela metade. Checagem por NOME (sem repetir assinaturas de tipo).
+do $$
+declare
+  v_missing text;

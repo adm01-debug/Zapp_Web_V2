@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=sla-open-rows-sweep
+ID=261012230133f3
+BRANCH=v2/sla-open-rows-sweep-261012230133f3
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sla-open-rows-sweep-261012230133f3
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-12T23:01:34-03:00
+KANBAN=t_b7ea35bb
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sla-open-rows-sweep-261012230133f3/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-12
+DB_LOCAL=v2-261012230133f3
+PRONTO_SHA=2e68a1bf56cd9d6606793fc4cdb8324c98a8a48b

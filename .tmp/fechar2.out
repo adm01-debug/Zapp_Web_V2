@@ -1,0 +1,6 @@
+ANTES DE ENTREGAR (isto NÃO é falha de verificação; nada foi verificado nem entregue ainda) — o juiz automático apontou:
+  1. Números ou lista de arquivos/testes do relato não batem com o diff (7 arquivos, 3 de teste). Corrija o relato para os números reais.
+  *. CONFERÊNCIA: supabase/migrations/20261013012747_sla_resolve_applicable.sql: o UPDATE em `conversation_sla` dispara o gatilho BEFORE UPDATE que regrava updated_at em TODAS as linhas tocadas (recusa real de 06/10). Desligue só esse gatilho na transação ou preserve a coluna, e prove com uma linha antes/depois.
+  *. CONFERÊNCIA: supabase/migrations/20261013023000_sla_open_rows_sweep.sql: o UPDATE em `conversation_sla` dispara o gatilho BEFORE UPDATE que regrava updated_at em TODAS as linhas tocadas (recusa real de 06/10). Desligue só esse gatilho na transação ou preserve a coluna, e prove com uma linha antes/depois.
+Corrija (commit novo) e feche de novo. Se o aviso não procede, rode este MESMO comando de novo sem mudar nada: a entrega segue, e explique no relato por quê. Não bloqueie o cartão por causa disto.
+EXIT=3

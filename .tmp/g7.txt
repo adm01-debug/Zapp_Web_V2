@@ -1,0 +1,43 @@
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql:2:CREATE TABLE public.messages (
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-3-  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-4-  contact_id UUID REFERENCES public.contacts(id) ON DELETE CASCADE,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-5-  whatsapp_connection_id UUID REFERENCES public.whatsapp_connections(id) ON DELETE SET NULL,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-6-  sender TEXT NOT NULL CHECK (sender IN ('agent', 'contact')),
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-7-  content TEXT NOT NULL,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-8-  message_type TEXT NOT NULL DEFAULT 'text' CHECK (message_type IN ('text', 'image', 'audio', 'video', 'document', 'sticker')),
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-9-  media_url TEXT,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-10-  is_read BOOLEAN DEFAULT false,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-11-  agent_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-12-  external_id TEXT,
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-13-  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-14-  updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-15-);
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-16-
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-17--- Create indexes for better search performance
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-18-CREATE INDEX idx_messages_contact_id ON public.messages(contact_id);
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-19-CREATE INDEX idx_messages_content_search ON public.messages USING gin(to_tsvector('portuguese', content));
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-20-CREATE INDEX idx_messages_created_at ON public.messages(created_at DESC);
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-21-
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-22--- Enable RLS
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-23-ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-24-
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-25--- Policies for messages
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-26-CREATE POLICY "Users can view messages from their assigned contacts"
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-27-ON public.messages
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-28-FOR SELECT
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-29-USING (
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-30-  contact_id IN (
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-31-    SELECT c.id FROM public.contacts c
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-32-    WHERE c.assigned_to IN (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid())
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-33-  )
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-34-  OR EXISTS (
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-35-    SELECT 1 FROM public.profiles p 
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-36-    WHERE p.user_id = auth.uid() AND p.role IN ('admin', 'supervisor')
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-37-  )
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-38-);
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-39-
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-40-CREATE POLICY "Users can insert messages"
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-41-ON public.messages
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql-42-FOR INSERT
+=== contacts DDL ===
+supabase/migrations/20251215024517_1c312256-b6e4-4d34-8dc5-3b03301e369e.sql

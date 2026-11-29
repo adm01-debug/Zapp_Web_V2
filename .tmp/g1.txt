@@ -1,0 +1,49 @@
+=== cron.schedule em migrations ===
+supabase/migrations/20260826210100_cron_cleanup_link_preview_cache.sql:6:select cron.schedule(
+supabase/migrations/20260827130500_vacuum_autovacuum_threshold_reset_m05.sql:5:--   2. cron.schedule('one-time-vacuum-bloated-tables', '* * * * *', 'VACUUM ANALYZE ...')
+supabase/migrations/20260828200100_cron_avatars_refresh_hourly.sql:4:-- Criado via: SELECT cron.schedule('avatars-refresh','0 * * * *', <comando>)
+supabase/migrations/20260828200100_cron_avatars_refresh_hourly.sql:7:SELECT cron.schedule(
+supabase/migrations/20260829110000_gmail_incremental_sync_cron.sql:12:-- cron.schedule com mesmo nome = UPDATE (idempotente no pg_cron).
+supabase/migrations/20260829110000_gmail_incremental_sync_cron.sql:14:SELECT cron.schedule(
+supabase/migrations/20260905020000_edge_rate_limits.sql:50:SELECT cron.schedule('cleanup-edge-rate-limits', '15 4 * * *', $cron$DELETE FROM public.edge_rate_limits WHERE updated_at < now() - interval '1 day'$cron$);
+supabase/migrations/20260905070000_ingest_lock_feature_flags_audit_rate_limit_cleanup.sql:104:SELECT cron.schedule('cleanup-edge-rate-limits', '*/15 * * * *', $cron$DELETE FROM public.edge_rate_limits WHERE updated_at < now() - interval '1 hour'$cron$);
+supabase/migrations/20260909000000_talkx_scheduler_cron.sql:9:--   SELECT cron.schedule('talkx-scheduler-1min', '* * * * *', $$ ... $$);
+supabase/migrations/20260909000000_talkx_scheduler_cron.sql:13:SELECT cron.schedule(
+supabase/migrations/20260924100800_schedule_connection_health_check_cron.sql:11:SELECT cron.schedule(
+supabase/migrations/20260925100542_agent_presence_server_ttl.sql:20:SELECT cron.schedule(
+supabase/migrations/20260925170100_add_notify_due_reminders.sql:63:SELECT cron.schedule(
+supabase/migrations/20260927320000_multiplix_cron_scheduler.sql:1:-- 20260927320000_multiplix_cron_scheduler
+supabase/migrations/20260927320000_multiplix_cron_scheduler.sql:81:SELECT cron.schedule(
+supabase/migrations/20260928140100_tasks_notify_due_cron.sql:54:SELECT cron.schedule('tasks-notify-due', '* * * * *', 'SELECT public.notify_due_tasks()');
+supabase/migrations/20260928140100_tasks_notify_due_cron.sql:65:-- SELECT cron.schedule('notify-due-reminders','* * * * *','SELECT public.notify_due_reminders()');
+supabase/migrations/20260930240000_cron_secret_dedicado_l5.sql:10:-- Correcao (padrao ja aprovado no projeto, ver 20260927320000_multiplix_cron_scheduler):
+supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:51:  PERFORM cron.schedule(
+supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:69:  PERFORM cron.schedule(
+supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:82:    PERFORM cron.schedule(
+supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:125:    PERFORM cron.schedule(
+supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:111:    PERFORM cron.schedule(
+supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:156:    PERFORM cron.schedule(
+supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql:36:--       20260927320000_multiplix_cron_scheduler) e get_talkx_cron_secret() só para
+supabase/migrations/20261001311230_talkx_campaign_worker_lease.sql:451:-- Mesmo padrão de 20260927320000_multiplix_cron_scheduler: gera dentro do banco e
+supabase/migrations/20261002371230_ia045_ia046_ai_jobs_durabilidade_e_estados.sql:583:      perform cron.schedule('ai-jobs-tick-1min', '* * * * *', 'select public.trigger_ai_jobs_tick()');
+supabase/migrations/20261002371230_ia045_ia046_ai_jobs_durabilidade_e_estados.sql:587:  raise warning 'ai_jobs_tick_cron_schedule_skipped: %', sqlerrm;
+supabase/migrations/20261002511230_cron_ai_jobs_tick_fora_do_minuto_zero.sql:22:-- rollback: select cron.unschedule('ai-jobs-tick-1min'); select cron.schedule('ai-jobs-tick-1min', '* * * * *', 'select public.trigger_ai_jobs_tick()');
+supabase/migrations/20261002511230_cron_ai_jobs_tick_fora_do_minuto_zero.sql:34:  perform cron.schedule(
+supabase/migrations/20261002601230_searchbox_budget_alert_cron.sql:65:SELECT cron.schedule(
+supabase/migrations/_foreign/20260612141500_purge_processed_webhook_events_cron.sql:88:SELECT cron.schedule(
+
+=== resolved_at ===
+supabase/migrations/20251215173646_87479af1-3381-4264-af26-592da3439efd.sql
+supabase/migrations/20251231115910_4da9c2d9-f6a8-4dc8-90ad-6efa0e1c9de0.sql
+supabase/migrations/20260315131303_f53464df-3125-41f6-98fc-a65f7b11dd91.sql
+supabase/migrations/20260830153000_webhook_failures_dead_letter.sql
+supabase/migrations/20261003242707_talkx_log_saude_alertas.sql
+supabase/migrations/20261004173439_talkx_tick_nao_aborta_no_expurgo.sql
+supabase/migrations/20261005111026_talkx_storage_purge_drain.sql
+supabase/migrations/20261005134241_pg_cron_detector_timeouts_e_falhas_seguidas.sql
+supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql
+
+=== sla + cron ===
+supabase/migrations/20260903135434_create_ops_hermes_change_log.sql:13:  origem          text        not null,               -- slack | cli | api | cron | desktop
+supabase/migrations/20261006155408_warroom_alerts_dedupe_key_sla_monitor.sql:1:-- warroom_alerts_dedupe_key_sla_monitor
+supabase/migrations/20261006155408_warroom_alerts_dedupe_key_sla_monitor.sql:15:-- (`sla-monitor:v1:<hash do conjunto de conversas violadas>`) fica sob a constraint, então o

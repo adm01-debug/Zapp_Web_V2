@@ -1,0 +1,85 @@
+=== messages DDL ===
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql
+
+=== from harness ===
+  company text,
+  job_title text,
+  contact_type text,
+  queue_id uuid,
+  assigned_to uuid
+);
+CREATE TABLE public.messages (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  contact_id uuid,
+  sender text,
+  status text,
+  created_at timestamptz NOT NULL,
+  status_updated_at timestamptz
+);
+CREATE TABLE public.sla_rules (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  first_response_minutes integer NOT NULL DEFAULT 5,
+  resolution_minutes integer NOT NULL DEFAULT 60,
+  priority integer NOT NULL DEFAULT 0,
+  contact_id uuid,
+  company text,
+  job_title text,
+  contact_type text,
+  queue_id uuid,
+  agent_id uuid,
+  is_active boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE public.sla_configurations (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  first_response_minutes integer NOT NULL DEFAULT 5,
+  resolution_minutes integer NOT NULL DEFAULT 60,
+  is_default boolean DEFAULT false,
+  is_active boolean DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE public.conversation_sla (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  contact_id uuid,
+  sla_configuration_id uuid,
+  first_message_at timestamptz NOT NULL DEFAULT now(),
+  first_response_at timestamptz,
+  resolved_at timestamptz,
+  first_response_breached boolean DEFAULT false,
+  resolution_breached boolean DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX ux_conversation_sla_open_per_contact
+  ON public.conversation_sla (contact_id) WHERE first_response_at IS NULL;
+  `);
+
+  // Aplica as dependencias reais (extraidas das migrations) e a RPC nova.
+  const names = [RESOLVER_FN, REGISTER_FN, TRIGGER_FN, ...DEPS];
+  const defs = lastFunctionDefs(names);
+  for (const name of names) {
+    assert.ok(defs.has(name), `nenhuma migration define public.${name}`);
+  }
+  for (const name of [...DEPS, RESOLVER_FN, REGISTER_FN, TRIGGER_FN]) {
+    psql(defs.get(name).sql);
+  }
+  psql(resolverAcl());
+
+  psql(`
+DROP TRIGGER IF EXISTS trg_messages_sla_first_response ON public.messages;
+CREATE TRIGGER trg_messages_sla_first_response
+  AFTER INSERT OR UPDATE OF status ON public.messages
+  FOR EACH ROW
+  WHEN (NEW.contact_id IS NOT NULL
+        AND NEW.sender = 'agent'
+        AND NEW.status = 'sent')
+  EXECUTE FUNCTION public.messages_sla_first_response_trigger();
+  `);
+});
+
+after(() => {
+  try {
+    docker(['rm', '-f', CONTAINER]);

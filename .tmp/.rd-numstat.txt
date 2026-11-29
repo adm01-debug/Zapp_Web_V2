@@ -1,0 +1,6 @@
+248	0	supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql
+287	0	supabase/migrations/20261013012747_sla_resolve_applicable.sql
+356	0	supabase/migrations/20261013023000_sla_open_rows_sweep.sql
+424	0	supabase/tests/sla_alert_events_and_preferences.sql
+292	0	supabase/tests/sla_open_rows_sweep.sql
+140	0	supabase/tests/sla_resolve_applicable.sql

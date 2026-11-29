@@ -1,0 +1,12 @@
+=== messages table ===
+supabase/migrations/20251215163158_8fcb49be-34d2-4749-a644-f943eaf83c4a.sql:2:CREATE TABLE public.messages (
+
+=== conversation_sla resolved/setup ===
+supabase/migrations/20261007013217_conversation_closures_reopen_same_day.sql:89:--       FROM public.conversation_sla cs
+supabase/migrations/20261007013217_conversation_closures_reopen_same_day.sql:231:    FROM public.conversation_sla cs
+
+=== register_first_response_internal defs ===
+supabase/migrations/20260903225000_sla_first_response_v2.sql
+supabase/migrations/20260903233000_sla_base_only_valid_messages.sql
+supabase/migrations/20261006211248_sla_first_response_delivery_timestamp.sql
+supabase/migrations/20261013012747_sla_resolve_applicable.sql

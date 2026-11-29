@@ -1,0 +1,83 @@
+=== conversation_sla refs ===
+scripts/db-audit/conversation-closures-reopen-same-day.test.sh:167:CREATE TABLE public.conversation_sla (
+scripts/db-audit/conversation-closures-reopen-same-day.test.sh:231:  public.whatsapp_connections, public.conversation_sla TO authenticated;
+scripts/db-audit/conversation-closures-reopen-same-day.test.sh:240:DELETE FROM public.conversation_sla;
+scripts/db-audit/conversation-closures-reopen-same-day.test.sh:260:INSERT INTO public.conversation_sla(contact_id,first_message_at,first_response_at,first_response_breached) VALUES
+scripts/db-audit/dashboard-rls-authorization.test.sh:152:assert_last_definer 'policy conversation_sla_select_policy' \
+scripts/db-audit/dashboard-rls-authorization.test.sh:154:  '(CREATE POLICY "conversation_sla_select_policy"|ALTER POLICY "conversation_sla_select_policy"|DROP POLICY[^;]*"conversation_sla_select_policy")'
+scripts/db-audit/dashboard-rls-authorization.test.sh:252:CREATE TABLE public.conversation_sla (
+scripts/db-audit/dashboard-rls-authorization.test.sh:265:ALTER TABLE public.conversation_sla ENABLE ROW LEVEL SECURITY;
+scripts/db-audit/dashboard-rls-authorization.test.sh:273:GRANT SELECT ON public.contacts, public.messages, public.conversation_sla,
+scripts/db-audit/dashboard-rls-authorization.test.sh:348:{ echo 'DROP POLICY IF EXISTS "conversation_sla_select_policy" ON public.conversation_sla;'
+scripts/db-audit/dashboard-rls-authorization.test.sh:349:  extract_between 'CREATE POLICY "conversation_sla_select_policy"' ';' "$mig_sla" "$tmp_dir/p_body.sql"
+scripts/db-audit/dashboard-rls-authorization.test.sh:365:psql_file "$tmp_dir/pol_sla.sql"       || fail 'falha ao aplicar conversation_sla_select_policy'
+scripts/db-audit/dashboard-rls-authorization.test.sh:389:check_policy 'conversation_sla_select_policy'     conversation_sla      "$tmp_dir/pol_sla.sql"
+scripts/db-audit/dashboard-rls-authorization.test.sh:500:INSERT INTO public.conversation_sla (contact_id, first_message_at, first_response_at, first_response_breached)
+scripts/db-audit/dashboard-rls-authorization.test.sh:506:INSERT INTO public.conversation_sla (contact_id, first_message_at, first_response_at, first_response_breached)
+scripts/db-audit/dashboard-rls-authorization.test.sh:510:INSERT INTO public.conversation_sla (contact_id, first_message_at, first_response_at, first_response_breached)
+scripts/db-audit/dashboard-rls-authorization.test.sh:581:  "$(agent "SELECT count(*) FROM public.conversation_sla WHERE contact_id='$CONTATO_C_FORA';")"
+scripts/db-audit/grants-baseline.json:44:        "conversation_sla",
+scripts/db-audit/realtime-publication-baseline.json:10:    "public.conversation_sla",
+scripts/db-audit/runtime-config.test.sh:34:CREATE TABLE public.conversation_sla(id int);
+scripts/db-audit/runtime-config.test.sh:60:  public.agent_presence, public.agent_stats, public.calls, public.contacts, public.conversation_sla,
+scripts/db-audit/sla-first-response-delivery-contract.test.mjs:217:CREATE TABLE public.conversation_sla (
+scripts/db-audit/sla-first-response-delivery-contract.test.mjs:229:CREATE UNIQUE INDEX ux_conversation_sla_open_per_contact
+scripts/db-audit/sla-first-response-delivery-contract.test.mjs:230:  ON public.conversation_sla (contact_id) WHERE first_response_at IS NULL;
+scripts/db-audit/sla-first-response-delivery-contract.test.mjs:281:  FROM public.conversation_sla WHERE contact_id = '${contactId}';
+scripts/db-audit/sla-first-response-delivery-contract.test.mjs:283:  FROM public.conversation_sla WHERE contact_id = '${contactId}';
+scripts/db-audit/sla-resolve-applicable-contract.test.mjs:219:CREATE TABLE public.conversation_sla (
+scripts/db-audit/sla-resolve-applicable-contract.test.mjs:231:CREATE UNIQUE INDEX ux_conversation_sla_open_per_contact
+scripts/db-audit/sla-resolve-applicable-contract.test.mjs:232:  ON public.conversation_sla (contact_id) WHERE first_response_at IS NULL;
+scripts/db-audit/sla-resolve-applicable-contract.test.mjs:372:SELECT 'resp_at', to_char(first_response_at, 'YYYY-MM-DD HH24:MI:SS') FROM public.conversation_sla WHERE contact_id = '${C1}';
+scripts/db-audit/sla-resolve-applicable-contract.test.mjs:373:SELECT 'breached', first_response_breached::text FROM public.conversation_sla WHERE contact_id = '${C1}';
+scripts/db-audit/sla-resolve-applicable-contract.test.mjs:387:SELECT 'breached', first_response_breached::text FROM public.conversation_sla WHERE contact_id = '${C1}';
+src/adapters/inboxAdapter.ts:70:  // SLA de 1a resposta: prioridade para o canônico do banco (conversation_sla),
+src/adapters/inboxAdapter.ts:74:    conversation_sla?: Array<{ first_response_at: string | null }> | null;
+src/adapters/inboxAdapter.ts:75:  }).conversation_sla;
+src/components/admin/CrisisRoom.tsx:58:      supabase.from('conversation_sla').select('id', { count: 'exact', head: true })
+src/components/admin/__tests__/CrisisRoom.metricas.test.tsx:135:    if (table === 'conversation_sla') {
+src/components/docs/featuresSectionsData.ts:343:      "queue_goals", "sla_configurations", "conversation_sla", "conversation_analyses",
+src/components/inbox/VirtualizedRealtimeList.tsx:365:  // conversation_sla vem do embed do select (RealtimeService.fetchContacts:
+src/components/inbox/VirtualizedRealtimeList.tsx:366:  // '*, conversation_sla(...)'), presente em runtime mas ausente no tipo
+src/components/inbox/VirtualizedRealtimeList.tsx:370:  // NULL (indice parcial ux_conversation_sla_open_per_contact = a "aberta"
+src/components/inbox/VirtualizedRealtimeList.tsx:374:    conversation_sla?: Array<{ first_message_at: string | null; first_response_at: string | null }>;
+src/components/inbox/VirtualizedRealtimeList.tsx:375:  }).conversation_sla;
+src/components/inbox/__tests__/VirtualizedRealtimeList.identidade-profile.test.tsx:60:  // conversation_sla com uma única linha FECHADA: mantém o SLA fora da linha,
+src/components/inbox/__tests__/VirtualizedRealtimeList.identidade-profile.test.tsx:76:      conversation_sla: [{ first_message_at: '2026-09-24T10:00:00Z', first_response_at: '2026-09-24T10:05:00Z' }],
+src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx:122:  (conversation.contact as unknown as { conversation_sla: typeof rows }).conversation_sla = rows;
+src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx:237:  it('usa a linha de conversation_sla aberta (first_response_at null), não a primeira do array', () => {
+src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx:252:  it('sem nenhuma linha aberta em conversation_sla, não mostra SLA (não cai pra uma linha fechada)', () => {
+src/hooks/__tests__/helpers/slaDenominadorFixture.ts:2: * Fixture do achado R2-SLA-001 (#458) — a MESMA lista de `conversation_sla` entregue aos dois
+src/hooks/__tests__/helpers/slaDenominadorFixture.ts:12: * Linha crua de `conversation_sla` como o dublê do PostgREST a entrega (alias, e não interface, para
+src/hooks/__tests__/slaDenominadores.test.tsx:47:      // `conversation_sla` ao mesmo tempo e cada um pede o seu recorte.
+src/hooks/__tests__/slaDenominadores.test.tsx:70:        const base = table === 'conversation_sla' ? h.rows : h.profiles;
+src/hooks/__tests__/slaDenominadores.test.tsx:222:    const colunas = h.selects.filter((s) => s.table === 'conversation_sla').map((s) => s.columns);
+src/hooks/__tests__/useRealtimeMessages.test.tsx:371:  it('preserva conversation_sla (embed do join) ao aplicar um UPDATE realtime que so traz colunas de contacts', async () => {
+src/hooks/__tests__/useRealtimeMessages.test.tsx:373:    // contacts, nunca o embed conversation_sla (join feito em
+src/hooks/__tests__/useRealtimeMessages.test.tsx:378:    contact.conversation_sla = [slaEmbed];
+src/hooks/__tests__/useRealtimeMessages.test.tsx:383:    expect((result.current.conversations[0].contact as Record<string, unknown>).conversation_sla).toEqual([slaEmbed]);
+src/hooks/__tests__/useRealtimeMessages.test.tsx:393:    expect((result.current.conversations[0].contact as Record<string, unknown>).conversation_sla).toEqual([slaEmbed]);
+src/hooks/__tests__/useSLAHistory.test.tsx:80:const gteDeSla = () => h.gte.filter((f) => f.table === 'conversation_sla');
+src/hooks/__tests__/useSLAMetrics.test.tsx:53:        const base = table === 'conversation_sla' ? h.rows : h.profiles;
+
+=== warroom_alerts schema ===
+supabase/migrations/20260317212204_a83746c2-5108-4b79-b3b3-6b4d15df28e8.sql:62:CREATE TABLE public.warroom_alerts (
+supabase/migrations/20260317212204_a83746c2-5108-4b79-b3b3-6b4d15df28e8.sql:73:ALTER TABLE public.warroom_alerts ENABLE ROW LEVEL SECURITY;
+supabase/migrations/20260317212204_a83746c2-5108-4b79-b3b3-6b4d15df28e8.sql:76:  ON public.warroom_alerts FOR SELECT TO authenticated USING (true);
+supabase/migrations/20260317212204_a83746c2-5108-4b79-b3b3-6b4d15df28e8.sql:79:  ON public.warroom_alerts FOR UPDATE TO authenticated USING (true);
+supabase/migrations/20260317212204_a83746c2-5108-4b79-b3b3-6b4d15df28e8.sql:82:  ON public.warroom_alerts FOR INSERT TO authenticated
+supabase/migrations/20260317212204_a83746c2-5108-4b79-b3b3-6b4d15df28e8.sql:86:ALTER PUBLICATION supabase_realtime ADD TABLE public.warroom_alerts;
+supabase/migrations/20260317222442_f3acf46c-cd94-44ae-9757-1ac21e2aeefa.sql:136:-- 12. warroom_alerts - system table, restrict updates to admin
+supabase/migrations/20260317222442_f3acf46c-cd94-44ae-9757-1ac21e2aeefa.sql:137:DROP POLICY IF EXISTS "Authenticated can update alerts" ON public.warroom_alerts;
+supabase/migrations/20260317222442_f3acf46c-cd94-44ae-9757-1ac21e2aeefa.sql:138:CREATE POLICY "Admins can update alerts" ON public.warroom_alerts
+supabase/migrations/20260317222534_cc94813a-a022-44e5-846f-f4164d9a4308.sql:62:-- 8. warroom_alerts - restrict system insert to admin
+supabase/migrations/20260317222534_cc94813a-a022-44e5-846f-f4164d9a4308.sql:63:DROP POLICY IF EXISTS "System can insert alerts" ON public.warroom_alerts;
+supabase/migrations/20260317222534_cc94813a-a022-44e5-846f-f4164d9a4308.sql:64:CREATE POLICY "Admins can insert alerts" ON public.warroom_alerts
+supabase/migrations/20260318121647_fab9b2a8-44aa-441b-b05d-7b917e113eab.sql:32:-- Fix: warroom_alerts SELECT - admin only
+supabase/migrations/20260318121647_fab9b2a8-44aa-441b-b05d-7b917e113eab.sql:33:DROP POLICY IF EXISTS "Authenticated can view warroom alerts" ON public.warroom_alerts;
+supabase/migrations/20260318121647_fab9b2a8-44aa-441b-b05d-7b917e113eab.sql:34:DROP POLICY IF EXISTS "Users can view warroom alerts" ON public.warroom_alerts;
+supabase/migrations/20260318121647_fab9b2a8-44aa-441b-b05d-7b917e113eab.sql:35:CREATE POLICY "Admins can view warroom alerts" ON public.warroom_alerts
+supabase/migrations/20260318134704_67006def-6c6e-4c4c-b38d-1fb3260b98ed.sql:6:-- Fix warroom_alerts conflicting policies
+supabase/migrations/20260318134704_67006def-6c6e-4c4c-b38d-1fb3260b98ed.sql:7:DROP POLICY IF EXISTS "Authenticated can view alerts" ON public.warroom_alerts;
+supabase/migrations/20260401002035_f77017b8-d48b-41e1-8860-3c01dec7f5ff.sql:4:ALTER PUBLICATION supabase_realtime DROP TABLE public.warroom_alerts;
+supabase/migrations/20260404170009_553172d0-af87-4688-ad64-00f2800df4a6.sql:24:-- 3. Add DELETE policy for warroom_alerts

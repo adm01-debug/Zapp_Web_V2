@@ -1,0 +1,12 @@
+=== triggers em conversation_sla ===
+supabase/migrations/20251215173646_87479af1-3381-4264-af26-592da3439efd.sql:67:CREATE TRIGGER update_conversation_sla_updated_at
+supabase/migrations/20251215173646_87479af1-3381-4264-af26-592da3439efd.sql:68:BEFORE UPDATE ON public.conversation_sla
+supabase/migrations/20260315162950_3124bc4c-9a15-4508-ba62-b67577bcb887.sql:160:CREATE OR REPLACE TRIGGER update_conversation_sla_updated_at
+supabase/migrations/20260315162950_3124bc4c-9a15-4508-ba62-b67577bcb887.sql:161:  BEFORE UPDATE ON public.conversation_sla
+supabase/migrations/20260315172343_620fdf49-ed46-4dd2-a33e-d1cd4bd89870.sql:94:CREATE OR REPLACE TRIGGER update_conversation_sla_updated_at BEFORE UPDATE ON public.conversation_sla FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+supabase/migrations/20261013012747_sla_resolve_applicable.sql:7:--   create or replace function public.register_first_response_internal(p_contact_id uuid, p_responded_at timestamptz, p_before_created_at timestamptz default null) returns void language plpgsql security definer set search_path = public as $$ declare v_first_message_at timestamptz; begin perform pg_advisory_xact_lock(hashtextextended(p_contact_id::text, 42)); select min(m.created_at) into v_first_message_at from public.messages m where m.contact_id = p_contact_id and m.sender = 'contact' and m.created_at <= p_responded_at and m.created_at > coalesce((select max(r.created_at) from public.messages r where r.contact_id = p_contact_id and r.sender = 'agent' and r.status in ('sent','delivered','read') and r.created_at < coalesce(p_before_created_at, p_responded_at)), timestamptz '-infinity'); if v_first_message_at is null then return; end if; insert into public.conversation_sla (contact_id, first_message_at, first_response_at, first_response_breached) values (p_contact_id, v_first_message_at, p_responded_at, p_responded_at > v_first_message_at + interval '5 minutes') on conflict (contact_id) where first_response_at is null do update set first_response_at = excluded.first_response_at, first_response_breached = excluded.first_response_breached; end; $$;
+
+=== triggers em slog do sla_alert_events ===
+
+=== idx/unique on conversation_sla ===
+supabase/migrations/20260903225000_sla_first_response_v2.sql:13:CREATE UNIQUE INDEX IF NOT EXISTS ux_conversation_sla_open_per_contact
