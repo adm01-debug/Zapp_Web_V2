@@ -1,0 +1,16 @@
+PROJETO=Zapp_Web_V2
+SLUG=admin-inbox-silence
+ID=2610130603b9c4
+BRANCH=v2/admin-inbox-silence-2610130603b9c4
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/admin-inbox-silence-2610130603b9c4
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T06:03:35-03:00
+KANBAN=t_38ab6fff
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/admin-inbox-silence-2610130603b9c4/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130603b9c4
+APLICADA_LOCAL=20261013230009_admin_inbox_silence.sql sha=e1eb43277cbbe1ba
+PRONTO_SHA=f24f5c486b87c6760c47b88b0f605d404280f0e8
