@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n131-talkx-recipients-pagination-2610101505c844
+
+···············
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  15:30:34
+   Duration  5.69s (transform 3.02s, setup 653ms, import 4.77s, tests 3.00s, environment 2.06s)
+

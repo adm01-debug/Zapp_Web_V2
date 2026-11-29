@@ -1,0 +1,17 @@
+PROJETO=Zapp_Web_V2
+SLUG=n131-talkx-recipients-pagination
+ID=2610101505c844
+BRANCH=v2/n131-talkx-recipients-pagination-2610101505c844
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n131-talkx-recipients-pagination-2610101505c844
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-10T15:05:10-03:00
+KANBAN=t_a59f33cc
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n131-talkx-recipients-pagination-2610101505c844/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-10
+DB_LOCAL=v2-2610101505c844
+APLICADA_LOCAL=20261010062941_talkx_campaign_recipients_page.sql sha=0341084d1c85356a
+APLICADA_LOCAL=20261010062941_talkx_campaign_recipients_page.sql sha=0341084d1c85356a
+PRONTO_SHA=b954cd4227bb3bf9c24be7561fdd178b78ac84fe
