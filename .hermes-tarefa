@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=sl-010b-1-kill-switch-tokens-elevenlabs
+ID=2610101253f106
+BRANCH=v2/sl-010b-1-kill-switch-tokens-elevenlabs-2610101253f106
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010b-1-kill-switch-tokens-elevenlabs-2610101253f106
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-10T12:54:20-03:00
+KANBAN=t_80b50903
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/sl-010b-1-kill-switch-tokens-elevenlabs-2610101253f106/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-10
+DB_LOCAL=v2-2610101253f106
