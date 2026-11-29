@@ -1,0 +1,92 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/primitivos-compartilhados-tarefas-contex-2610111442cedd/.tmp/prova-base
+
+··············x········
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/tasks/__tests__/primitivosCompartilhados.test.tsx [ src/components/tasks/__tests__/primitivosCompartilhados.test.tsx ]
+Error: Failed to resolve import "@/components/tasks/shared/DateLabel" from "src/components/tasks/__tests__/primitivosCompartilhados.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/primitivos-compartilhados-tarefas-contex-2610111442cedd/.tmp/prova-base/src/components/tasks/__tests__/primitivosCompartilhados.test.tsx:25:26
+  22 |  import { PriorityPill } from "@/components/tasks/shared/PriorityPill";
+  23 |  import { StatusPill } from "@/components/tasks/shared/StatusPill";
+  24 |  import { DateLabel } from "@/components/tasks/shared/DateLabel";
+     |                             ^
+  25 |  import { ContactAvatar } from "@/components/tasks/shared/ContactAvatar";
+  26 |  import { TasksUiProvider } from "@/components/tasks/shared/TasksUiContext";
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/hooks/tasks/__tests__/workItemFormat.test.ts [ src/hooks/tasks/__tests__/workItemFormat.test.ts ]
+Error: Failed to resolve import "@/hooks/tasks/workItemFormat" from "src/hooks/tasks/__tests__/workItemFormat.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/primitivos-compartilhados-tarefas-contex-2610111442cedd/.tmp/prova-base/src/hooks/tasks/__tests__/workItemFormat.test.ts:22:7
+  13 |  */
+  14 |  import { describe, it, expect } from "vitest";
+  15 |  ...mDate, formatWorkItemFieldDate, formatWorkItemField } from "@/hooks/tasks/workItemFormat";
+     |                                                                 ^
+  16 |  /** Domingo, 11/10/2026, 14:00 no relógio local. */
+  17 |  const AGORA = new Date(2026, 9, 11, 14, 0);
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/hooks/tasks/__tests__/workItemPresets.test.ts [ src/hooks/tasks/__tests__/workItemPresets.test.ts ]
+Error: Failed to resolve import "@/hooks/tasks/workItemPresets" from "src/hooks/tasks/__tests__/workItemPresets.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/primitivos-compartilhados-tarefas-contex-2610111442cedd/.tmp/prova-base/src/hooks/tasks/__tests__/workItemPresets.test.ts:20:7
+  10 |  */
+  11 |  import { describe, it, expect } from "vitest";
+  12 |  ...ndPresetISO, nextMondayAtNine, checkRemindCoherence } from "@/hooks/tasks/workItemPresets";
+     |                                                                 ^
+  13 |  import { tomorrowAtNine } from "@/hooks/tasks/useMyWorkItems";
+  14 |  /** Domingo, 11/10/2026, 14:00 no relógio local. */
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hooks/tasks/__tests__/useMyWorkItems.test.tsx > useMyWorkItems — Fase B > mapeia o tipo do contato embutido no join (contact_type)
+AssertionError: expected '*, contact:contacts!conversation_task…' to contain 'contact_type'
+
+Expected: "contact_type"
+Received: "*, contact:contacts!conversation_tasks_contact_id_fkey(id,name,phone,avatar_url)"
+
+ ❯ src/hooks/tasks/__tests__/useMyWorkItems.test.tsx:329:47
+    327|     expect(result.current.items[0].contact?.contact_type).toBe('fornec…
+    328|     // a leitura pede a coluna dentro do embed do contato (nao so id/n…
+    329|     expect(String(h.select.mock.calls[0][0])).toContain('contact_type'…
+       |                                               ^
+    330|   });
+    331|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  1 failed | 22 passed (23)
+   Start at  14:57:41
+   Duration  3.05s (transform 266ms, setup 747ms, import 501ms, tests 1.42s, environment 2.71s)
+

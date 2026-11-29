@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=primitivos-compartilhados-tarefas-contex
+ID=2610111442cedd
+BRANCH=v2/primitivos-compartilhados-tarefas-contex-2610111442cedd
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/primitivos-compartilhados-tarefas-contex-2610111442cedd
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T14:42:31-03:00
+KANBAN=t_a332243d
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/primitivos-compartilhados-tarefas-contex-2610111442cedd/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-2610111442cedd
+PRONTO_SHA=8f96fa5c799f72e26d7c54b1e6c1276fa842139f
