@@ -16,6 +16,12 @@ import {
 const CONVERT_WINDOW_MS = 5 * 60 * 1000; // x-talkx-timestamp tolera ±5 min
 const MAX_BODY_BYTES = 4096;             // corpo do POST até 4 KB
 
+// Espelho da lista aceita por record_talkx_conversion e pelo CHECK
+// talkx_conversions_source_check. Sem `source`, o webhook é venda fechada
+// informada por sistema externo → 'deal'.
+const CONVERSION_SOURCES = ["whatsapp", "manual", "import", "api", "checkout", "deal"] as const;
+const DEFAULT_CONVERSION_SOURCE = "deal";
+
 // R2-API-035: versão do esquema de assinatura. O HMAC-SHA256 (hex minúsculo)
 // cobre "v1\n<timestamp_ms>\n<external_ref>\n<corpo_cru>" — o par corpo+
 // assinatura capturado não vale com timestamp nem external_ref trocados.
@@ -254,6 +260,13 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
     }
     const externalRefForRpc = typeof external_ref === "string" && external_ref.trim() !== "" ? external_ref : null;
 
+    if (source != null && !(CONVERSION_SOURCES as readonly unknown[]).includes(source)) {
+      return new Response(
+        JSON.stringify({ error: "invalid_source", accepted: CONVERSION_SOURCES }),
+        { status: 400, headers: { "Content-Type": "application/json" } },
+      );
+    }
+
     // X022: validação de valor antes do banco — texto/negativo/não-finito → 422.
     if (value !== undefined && value !== null) {
       if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
@@ -278,7 +291,7 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
       p_campaign_id:  rec.campaign_id,
       p_external_ref: externalRefForRpc,
       p_value:        (typeof value === "number" ? value : null),
-      p_source:       source ?? "api",
+      p_source:       source ?? DEFAULT_CONVERSION_SOURCE,
       p_currency:     currency ?? null,
       p_link_id:      link_id ?? null,
       p_recipient_id: recipient_id,
