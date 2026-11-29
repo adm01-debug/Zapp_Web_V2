@@ -71,8 +71,9 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
               <Info className="w-4 h-4 text-muted-foreground" />
             </TooltipTrigger>
             <TooltipContent className="max-w-xs">
-              Previsão baseada em padrões históricos e tendências sazonais. 
-              A área sombreada indica o intervalo de confiança de 95%.
+              Previsão heurística: repete a média da mesma hora nos últimos 7 dias.
+              A área sombreada é uma margem de ±20% (mínimo 2 mensagens) que cresce
+              a cada hora à frente — não é um intervalo de confiança estatístico.
             </TooltipContent>
           </Tooltip>
         </div>
@@ -95,7 +96,7 @@ export function DemandPrediction({ data: externalData, currentCapacity = 35, cla
         <div
           className="h-64"
           role="img"
-          aria-label={`Previsão de demanda: ${data.length} pontos, com dados reais, média e intervalo de confiança`}
+          aria-label={`Previsão de demanda: ${data.length} pontos, com dados reais, média e margem heurística de ±20%`}
         >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
