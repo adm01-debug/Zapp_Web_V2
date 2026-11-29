@@ -1,0 +1,250 @@
+diff --git a/src/hooks/contacts/__tests__/useContactsDataSource.test.ts b/src/hooks/contacts/__tests__/useContactsDataSource.test.ts
+new file mode 100644
+index 0000000000..0a1956c6d6
+--- /dev/null
++++ b/src/hooks/contacts/__tests__/useContactsDataSource.test.ts
+@@ -0,0 +1,146 @@
++import { createElement, type ReactNode } from 'react';
++import { renderHook, waitFor } from '@testing-library/react';
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
++import { beforeEach, describe, expect, it, vi } from 'vitest';
++
++/**
++ * RD-012 — estado da origem dos dados do módulo Contatos.
++ *
++ * O hook é exercitado de verdade: só o portão da integração (`crm.integration`)
++ * e o lote de CRM do Singu (a fonte do dado, o MESMO serviço que o
++ * `realAdapter` do CT-002 usa) são trocados. O hook não faz requisição: ele lê
++ * o estado da consulta que o módulo já dispara — por isso os casos montam o
++ * hook do módulo (`useExternalContact360Batch`) junto e contam as chamadas.
++ */
++
++const crmEnabled = vi.hoisted(() => vi.fn(() => true));
++const getContact360Batch = vi.hoisted(() => vi.fn());
++
++vi.mock('@/hooks/system/useCRMIntegrationEnabled', () => ({
++  useCRMIntegrationEnabled: crmEnabled,
++}));
++vi.mock('@/services/crm/external-crm.service', () => ({
++  ExternalCRMService: { getContact360Batch },
++}));
++
++import { useExternalContact360Batch } from '@/hooks/crm/useExternalContact360Batch';
++import { useContactsDataSource } from '../useContactsDataSource';
++
++const CONTATOS = [{ id: 'contato-1', phone: '+5511999999999' }];
++
++/** Duas listas distintas = duas chaves distintas do lote do Singu. */
++const LISTA_A = [{ id: 'contato-a', phone: '+5511999990001' }];
++const LISTA_B = [{ id: 'contato-b', phone: '+5511999990002' }];
++
++/** Cliente por teste (já com o cliente em mãos para provocar um refetch). */
++function criarAmbiente() {
++  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
++  const wrapper = ({ children }: { children: ReactNode }) =>
++    createElement(QueryClientProvider, { client }, children);
++  return { client, wrapper };
++}
++
++describe('useContactsDataSource', () => {
++  beforeEach(() => {
++    vi.clearAllMocks();
++    crmEnabled.mockReturnValue(true);
++    getContact360Batch.mockResolvedValue(new Map());
++  });
++
++  it("fonte 'zapp' com a ligação do Singu desligada", async () => {
++    crmEnabled.mockReturnValue(false);
++    const { wrapper } = criarAmbiente();
++    const { result } = renderHook(
++      () => ({ estado: useContactsDataSource(), lote: useExternalContact360Batch(CONTATOS) }),
++      { wrapper },
++    );
++
++    expect(result.current.estado).toEqual({ fonte: 'zapp', carregando: false });
++    await new Promise((r) => setTimeout(r, 20));
++    expect(getContact360Batch).not.toHaveBeenCalled();
++  });
++
++  it("fonte 'singu' quando a ligação está ativa e o Singu respondeu", async () => {
++    const { wrapper } = criarAmbiente();
++    const { result } = renderHook(
++      () => ({ estado: useContactsDataSource(), lote: useExternalContact360Batch(CONTATOS) }),
++      { wrapper },
++    );
++
++    await waitFor(() => expect(result.current.estado.carregando).toBe(false));
++    expect(result.current.estado).toEqual({ fonte: 'singu', carregando: false });
++    expect(getContact360Batch).toHaveBeenCalledTimes(1);
++  });
++
++  it("carregando enquanto o Singu ainda não respondeu", () => {
++    getContact360Batch.mockReturnValue(new Promise(() => {}));
++    const { wrapper } = criarAmbiente();
++    const { result } = renderHook(
++      () => ({ estado: useContactsDataSource(), lote: useExternalContact360Batch(CONTATOS) }),
++      { wrapper },
++    );
++
++    expect(result.current.estado).toEqual({ fonte: 'singu', carregando: true });
++  });
++
++  it("fonte 'indisponivel' quando a consulta ao Singu falha", async () => {
++    getContact360Batch.mockRejectedValue(new Error('Singu fora do ar'));
++    const { wrapper } = criarAmbiente();
++    const { result } = renderHook(
++      () => ({ estado: useContactsDataSource(), lote: useExternalContact360Batch(CONTATOS) }),
++      { wrapper },
++    );
++
++    await waitFor(() => expect(result.current.estado.fonte).toBe('indisponivel'));
++    expect(result.current.estado).toEqual({ fonte: 'indisponivel', carregando: false });
++  });
++
++  it("volta para 'singu' quando o Singu responde de novo (aviso não fica preso)", async () => {
++    getContact360Batch.mockRejectedValueOnce(new Error('Singu fora do ar'));
++    const { client, wrapper } = criarAmbiente();
++    const { result } = renderHook(
++      () => ({ estado: useContactsDataSource(), lote: useExternalContact360Batch(CONTATOS) }),
++      { wrapper },
++    );
++
++    await waitFor(() => expect(result.current.estado.fonte).toBe('indisponivel'));
++
++    getContact360Batch.mockResolvedValue(new Map());
++    await client.refetchQueries({ queryKey: ['external-contact-360-batch'] });
++
++    await waitFor(() => expect(result.current.estado.fonte).toBe('singu'));
++    expect(result.current.estado.carregando).toBe(false);
++  });
++
++  it('erro velho de outra lista não prende o aviso quando o lote atual responde', async () => {
++    getContact360Batch
++      .mockRejectedValueOnce(new Error('Singu fora do ar'))
++      .mockResolvedValue(new Map());
++    const { wrapper } = criarAmbiente();
++    const { result, rerender } = renderHook(
++      ({ contatos }: { contatos: Array<{ id: string; phone: string }> }) => ({
++        estado: useContactsDataSource(),
++        lote: useExternalContact360Batch(contatos),
++      }),
++      { wrapper, initialProps: { contatos: LISTA_A } },
++    );
++
++    await waitFor(() => expect(result.current.estado.fonte).toBe('indisponivel'));
++
++    rerender({ contatos: LISTA_B });
++
++    await waitFor(() =>
++      expect(result.current.estado).toEqual({ fonte: 'singu', carregando: false }),
++    );
++    expect(getContact360Batch).toHaveBeenCalledTimes(2);
++  });
++
++  it('não faz requisição nova: sozinho, não chama o lote de CRM', async () => {
++    const { wrapper } = criarAmbiente();
++    const { result } = renderHook(() => useContactsDataSource(), { wrapper });
++
++    await new Promise((r) => setTimeout(r, 20));
++    expect(getContact360Batch).not.toHaveBeenCalled();
++    expect(result.current).toEqual({ fonte: 'singu', carregando: false });
++  });
++});
+diff --git a/src/hooks/contacts/useContactsDataSource.ts b/src/hooks/contacts/useContactsDataSource.ts
+new file mode 100644
+index 0000000000..7f05a56bf7
+--- /dev/null
++++ b/src/hooks/contacts/useContactsDataSource.ts
+@@ -0,0 +1,92 @@
++/**
++ * RD-012 — de onde vêm os dados do módulo Contatos (lógica do selo 'Origem dos
++ * dados' do cabeçalho; o visual é o RD-013).
++ *
++ * O módulo já fala com o Singu pelo lote de CRM: `useExternalContact360Batch`
++ * (`src/hooks/crm/useExternalContact360Batch.ts`) → `ExternalCRMService.
++ * getContact360Batch` → edge `crm-integration`, ação `contactLookupBatch`. É
++ * exatamente o caminho do adaptador REAL do contrato do CT-002
++ * (`src/services/crm/singu-adapter.ts`), então a consulta compartilhada na
++ * família de chave `['external-contact-360-batch', …]` é o estado do Singu que
++ * o módulo já tem em mãos.
++ *
++ * Este hook NÃO faz requisição: não chama o serviço, não abre consulta nova nem
++ * saúde da Edge. Ele LÊ (a) o estado dessa consulta que o módulo já dispara,
++ * pelo cache do React Query, e (b) o portão da integração
++ * (`crm.integration`, o mesmo `useCRMIntegrationEnabled` que liga o CRM no
++ * front).
++ *
++ * `fonte`:
++ * - 'zapp' — ligação com o Singu desligada (flag `crm.integration` desligada ou
++ *   build sem CRM): os dados são só os do Zapp;
++ * - 'singu' — ligação ligada e a consulta ao Singu não falhou;
++ * - 'indisponivel' — ligação ligada, mas a consulta ao Singu falhou (Singu fora
++ *   do ar): a tela deve avisar, nunca mostrar resumo vazio com cara de dado
++ *   real.
++ *
++ * `carregando` — há consulta ao Singu em voo. Enquanto ela corre, `fonte` é a
++ * origem esperada (a ligação está ativa) e a tela mostra o esqueleto, em vez de
++ * afirmar uma origem que ainda não respondeu.
++ *
++ * Em dev/teste o módulo usa o adaptador de TESTE do CT-002; este hook não o
++ * importa — o mock só existe em dev/teste e não entra no bundle de produção.
++ */
++import { useCallback, useSyncExternalStore } from 'react';
++import { useQueryClient, type QueryCache } from '@tanstack/react-query';
++import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnabled';
++
++export type ContactsDataSource = 'singu' | 'zapp' | 'indisponivel';
++
++export interface ContactsDataSourceState {
++  fonte: ContactsDataSource;
++  carregando: boolean;
++}
++
++/**
++ * Primeiro elemento da chave da consulta do lote do Singu do módulo.
++ * `useExternalContact360Batch` (`src/hooks/crm/useExternalContact360Batch.ts`)
++ * não exporta essa chave — o literal é repetido aqui; as duas precisam andar
++ * juntas.
++ */
++export const CONTACTS_SINGU_BATCH_QUERY_KEY = 'external-contact-360-batch';
++
++type BatchState = 'ausente' | 'erro' | 'carregando' | 'ok';
++
++/**
++ * Estado do lote do Singu no cache, em um texto estável por valor (o
++ * `useSyncExternalStore` compara o retorno para decidir se re-renderiza).
++ * Nenhuma consulta em cache = nenhum Singu consultado ainda ('ausente').
++ */
++function readBatchState(cache: QueryCache): BatchState {
++  // Só as consultas ATIVAS importam: um lote antigo que falhou (outra lista ou
++  // página de contatos) fica no cache até o gcTime, mas não pode prender o
++  // selo em 'indisponivel' quando o lote atual já responde.
++  const queries = cache.findAll({
++    queryKey: [CONTACTS_SINGU_BATCH_QUERY_KEY],
++    type: 'active',
++  });
++  if (queries.length === 0) return 'ausente';
++  if (queries.some((query) => query.state.status === 'error')) return 'erro';
++  if (queries.some((query) => query.state.fetchStatus === 'fetching')) return 'carregando';
++  return 'ok';
++}
++
++/**
++ * Acompanha o cache das consultas do lote do Singu (resposta, falha, refetch e
++ * recuperação), inclusive de consultas que o módulo dispara depois desta.
++ */
++function useBatchState(): BatchState {
++  const cache = useQueryClient().getQueryCache();
++  const subscribe = useCallback((onChange: () => void) => cache.subscribe(onChange), [cache]);
++  const snapshot = useCallback(() => readBatchState(cache), [cache]);
++  return useSyncExternalStore(subscribe, snapshot, snapshot);
++}
++
++export function useContactsDataSource(): ContactsDataSourceState {
++  const crmEnabled = useCRMIntegrationEnabled();
++  const batchState = useBatchState();
++
++  if (!crmEnabled) return { fonte: 'zapp', carregando: false };
++  if (batchState === 'erro') return { fonte: 'indisponivel', carregando: false };
++  return { fonte: 'singu', carregando: batchState === 'carregando' };
++}

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-012-origem-dados-singu-261016003497dd/.tmp/prova-base
+
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hooks/contacts/__tests__/useContactsDataSource.test.ts [ src/hooks/contacts/__tests__/useContactsDataSource.test.ts ]
+Error: Failed to resolve import "../useContactsDataSource" from "src/hooks/contacts/__tests__/useContactsDataSource.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/rd-012-origem-dados-singu-261016003497dd/.tmp/prova-base/src/hooks/contacts/__tests__/useContactsDataSource.test.ts:27:0
+  7  |  const __vi_import_2__ = await import("@tanstack/react-query");
+  8  |  const __vi_import_3__ = await import("@/hooks/crm/useExternalContact360Batch");
+  9  |  const __vi_import_4__ = await import("../useContactsDataSource");
+     |                                       ^
+  10 |  
+  11 |  
+ ❯ TransformPluginContext._formatLog ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30602:39
+ ❯ TransformPluginContext.error ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30599:14
+ ❯ normalizeUrl ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27842:18
+ ❯ ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27905:30
+ ❯ TransformPluginContext.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:27873:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:30387:14
+ ❯ loadAndTransform ../../node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:42:14
+   Duration  984ms (transform 51ms, setup 207ms, import 0ms, tests 0ms, environment 580ms)
+
