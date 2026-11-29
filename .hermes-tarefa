@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=message-delivery-attempts
+ID=261011100456c9
+BRANCH=v2/message-delivery-attempts-261011100456c9
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/message-delivery-attempts-261011100456c9
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-11T10:04:48-03:00
+KANBAN=t_4ba1e853
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/message-delivery-attempts-261011100456c9/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-11
+DB_LOCAL=v2-261011100456c9
+PRONTO_SHA=26800fce4ce7a016af1127affeeaddf53034be40

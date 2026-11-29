@@ -1,0 +1,12 @@
+import re, pathlib
+p = pathlib.Path("supabase/functions/_shared/__tests__/message-attempts.test.ts")
+t = p.read_text()
+t = t.replace("const SECRETS = {", "const FAKE_TOKEN = 'chave-falsa-de-teste-0000';\n\nconst SECRETS = {", 1)
+t = re.sub(r"\['sk-live-[^']*'\]", "[FAKE_TOKEN]", t)
+t = re.sub(r"'apikey=sk-live-[^']*'", "`apikey=${FAKE_TOKEN}`", t)
+t = re.sub(r"apikey: 'sk-live-[^']*',", "apikey: FAKE_TOKEN,", t)
+t = t.replace("clean.includes('SUPERSEGREDO')", "clean.includes(FAKE_TOKEN)")
+p.write_text(t)
+print("sk-live occurrences left:", t.count("sk-live"))
+print("SUPERSEGREDO left:", t.count("SUPERSEGREDO"))
+print("FAKE_TOKEN uses:", t.count("FAKE_TOKEN"))
