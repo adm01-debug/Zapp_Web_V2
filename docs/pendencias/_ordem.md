@@ -39,7 +39,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 33. [IA-074](<conferir-promessas-antes-de-sugerir-ia074.md>) — Conferir promessas antes de sugerir · **P1** · NAO_INICIADO · depende: IA-081
 34. [IA-075](<conhecimento-relevante-nas-sugesta-es-ia075.md>) — Conhecimento relevante nas sugestões · **P1** · NAO_INICIADO
 35. [IA-100](<passagem-de-atendimento-com-evida-ncias-ia100.md>) — Passagem de atendimento com evidências · **P1** · NAO_INICIADO · depende: IA-093
-36. [IA-108](<disputa-bot-a-atendente-ia108.md>) — Disputa bot × atendente · **P1** · NAO_INICIADO
+36. [IA-108](<disputa-bot-a-atendente-ia108.md>) — Disputa bot × atendente · **P1** · ✅ IMPLEMENTADO (29/11/2026)
 37. [IA-184](<testes-de-injea-a-o-de-prompt-ia184.md>) — Testes de injeção de prompt · **P1** · ✅ IMPLEMENTADO (29/11/2026)
 38. [B4](<allowlist-de-vozes-modelos-tts-b4.md>) — Allowlist de vozes/modelos TTS · **P1** · NAO_INICIADO
 39. [DASH-006](<diciona-rio-de-indicadores-dash006.md>) — Dicionário de indicadores · **P1** · NAO_INICIADO
