@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=migrar-contact-quick-actions-tags
+ID=2610131403a663
+BRANCH=v2/migrar-contact-quick-actions-tags-2610131403a663
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/migrar-contact-quick-actions-tags-2610131403a663
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T14:03:46-03:00
+KANBAN=t_7aaefc5d
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/migrar-contact-quick-actions-tags-2610131403a663/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610131403a663
+PRONTO_SHA=23ca89399810cc3b95104e61dcd5650b52435e41

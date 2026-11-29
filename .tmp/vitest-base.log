@@ -1,0 +1,244 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/migrar-contact-quick-actions-tags-2610131403a663/.tmp/prova-base
+
+xxxstderr | src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: tags de contato não existem) > erro na chamada de bloqueio: toast.error e nenhum Desfazer oferecido
+[2026-10-13T19:22:22.892Z] [ERROR] [App] [sid:0fcbdc11] Evolution API error (update-block-status): { message: 'edge 500' }
+
+····x·x
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx > ContactDetails — ações rápidas persistem (cartão #241) > "Bloquear" impede novas mensagens pelo fluxo real (update-block-status na edge) e grava a tag
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [
+          "Bloqueado",
+        ],
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx:155:26
+    153|     );
+    154|     // A função de tags de contato não existe mais: nada é escrito em …
+    155|     expect(h.update).not.toHaveBeenCalled();
+       |                          ^
+    156|   });
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx > ContactDetails — ações rápidas persistem (cartão #241) > a seção "Tags" e a ação "Marcar VIP" não existem mais no painel
+AssertionError: expected <div data-state="closed" …(3)>…(2)</div> to be null
+
+- Expected:
+null
+
++ Received:
+<div
+  class="mx-4 mb-3 rounded-xl border border-border bg-muted/20 overflow-hidden"
+  data-orientation="vertical"
+  data-state="closed"
+  data-testid="sidebar-section-tags"
+>
+  <h3
+    class="flex"
+    data-orientation="vertical"
+    data-state="closed"
+  >
+    <button
+      aria-expanded="false"
+      class="flex flex-1 items-center justify-between font-medium transition-all [&[data-state=open]>svg]:rotate-180 px-3 py-3 hover:no-underline hover:bg-transparent [&>svg]:w-3.5 [&>svg]:h-3.5 [&>svg]:text-muted-foreground"
+      data-orientation="vertical"
+      data-radix-collection-item=""
+      data-state="closed"
+      id="radix-_r_2h_"
+      type="button"
+    >
+      <div
+        class="flex items-center gap-2.5 text-left min-w-0"
+      >
+        <div
+          class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-primary/15 text-primary [&>svg]:w-4 [&>svg]:h-4"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-tag"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+            />
+            <circle
+              cx="7.5"
+              cy="7.5"
+              fill="currentColor"
+              r=".5"
+            />
+          </svg>
+        </div>
+        <div
+          class="min-w-0"
+        >
+          <div
+            class="text-sm font-semibold text-foreground leading-tight"
+          >
+            Tags
+          </div>
+          <div
+            class="text-xs text-muted-foreground truncate"
+          >
+            Marcadores locais do contato
+          </div>
+        </div>
+      </div>
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-chevron-down h-4 w-4 shrink-0 transition-transform duration-200"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m6 9 6 6 6-6"
+        />
+      </svg>
+    </button>
+  </h3>
+  <div
+    aria-labelledby="radix-_r_2h_"
+    class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    data-orientation="vertical"
+    data-state="closed"
+    hidden=""
+    id="radix-_r_2i_"
+    role="region"
+    style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width);"
+  />
+</div>
+
+ ❯ src/components/inbox/__tests__/ContactDetails.quickActions.test.tsx:173:58
+    171|   it('a seção "Tags" e a ação "Marcar VIP" não existem mais no painel'…
+    172|     render(<ContactDetails conversation={conversation} onClose={() => …
+    173|     expect(screen.queryByTestId('sidebar-section-tags')).toBeNull();
+       |                                                          ^
+    174|     expect(screen.queryByText('Marcar VIP')).toBeNull();
+    175|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: tags de contato não existem) > o hook não expõe tags nem as ações de tag/VIP (a função de tags não existe)
+AssertionError: expected { …(5) } to not have property "tags"
+
+- Expected:
+undefined
+
++ Received:
+[
+  "Cliente",
+  "VIP",
+  "Bloqueado",
+]
+
+ ❯ src/hooks/inbox/__tests__/useContactQuickActions.test.tsx:83:32
+     81|     const c = makeContact({ tags: ['Cliente', 'VIP', 'Bloqueado'] });
+     82|     const { result } = renderHook(() => useContactQuickActions(c));
+     83|     expect(result.current).not.toHaveProperty('tags');
+       |                                ^
+     84|     expect(result.current).not.toHaveProperty('addTag');
+     85|     expect(result.current).not.toHaveProperty('removeTag');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: tags de contato não existem) > block bloqueia de verdade na Evolution (update-block-status) e NÃO escreve em contacts
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [
+          "Bloqueado",
+        ],
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/inbox/__tests__/useContactQuickActions.test.tsx:106:26
+    104|     // contacts (a leitura de whatsapp_connection_id é do resolvedor de
+    105|     // instância, não deste hook).
+    106|     expect(h.update).not.toHaveBeenCalled();
+       |                          ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: tags de contato não existem) > o Desfazer do bloqueio chama unblock real na Evolution
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 2 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [
+          "Bloqueado",
+        ],
+      },
+    ]
+
+  2nd vi.fn() call:
+
+    Array [
+      Object {
+        "tags": Array [],
+      },
+    ]
+
+
+Number of calls: 2
+
+ ❯ src/hooks/inbox/__tests__/useContactQuickActions.test.tsx:115:26
+    113|     await clickUndo();
+    114|     expect(invokeCalls().map((b) => b.status)).toEqual(['block', 'unbl…
+    115|     expect(h.update).not.toHaveBeenCalled();
+       |                          ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 5 passed (10)
+   Start at  16:22:05
+   Duration  25.45s (transform 5.24s, setup 1.87s, import 10.60s, tests 3.10s, environment 15.56s)
+

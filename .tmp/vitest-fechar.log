@@ -1,0 +1,13 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/migrar-contact-quick-actions-tags-2610131403a663
+
+stderr | src/hooks/inbox/__tests__/useContactQuickActions.test.tsx > useContactQuickActions (ordem de 12/10: tags de contato não existem) > erro na chamada de bloqueio: toast.error e nenhum Desfazer oferecido
+[2026-10-13T19:21:37.657Z] [ERROR] [App] [sid:0d433023] Evolution API error (update-block-status): { message: 'edge 500' }
+
+··········
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  16:21:34
+   Duration  8.09s (transform 3.00s, setup 1.61s, import 4.43s, tests 1.83s, environment 2.96s)
+

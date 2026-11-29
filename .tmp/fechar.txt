@@ -1,0 +1,5 @@
+AVISOS DO JUIZ MANTIDOS (seguem para o revisor):
+  1. Um teste que já existia foi removido, pulado ou afrouxado. Se o cartão mandou remover o código junto com o teste, diga isso no relato; senão, restaure o teste.
+  2. Critério de pronto ainda não demonstrado: "hook sem referência a tags de contato, compilando, com a lógica de VIP/bloqueio preservada via colunas dedicadas". Mostre no diff/teste ou diga no relato o que falta.
+FECHADO (modo V2, local): v2/migrar-contact-quick-actions-tags-2610131403a663 @ 23ca89399 — verificação: zapp-verify --rapido. Na fila do integrador: /home/joaquim_ataides/hermes-workspaces/.v2-fila/2610131403a663.json
+Nada foi enviado ao GitHub. Termine o cartão com kanban_complete.
