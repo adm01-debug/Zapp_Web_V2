@@ -34,6 +34,20 @@ export interface TalkxInteractive {
   poll?: TalkxInteractivePoll;
 }
 
+/**
+ * X123 — hidrata o CTA vindo do rascunho. `{}` e "sem CTA" (mesma forma que o
+ * banco aceita); valor gravado fora da forma conhecida vira `null` em vez de
+ * entrar na tela e ser enviado como se fosse CTA do operador.
+ */
+export function hydrateTalkxInteractive(value: unknown): TalkxInteractive | null {
+  if (!value || typeof value !== 'object') return null;
+  const candidate = value as TalkxInteractive;
+  const hasButtons = Array.isArray(candidate.buttons) && candidate.buttons.length > 0;
+  const hasPoll = !!candidate.poll && typeof candidate.poll === 'object';
+  if (hasButtons === hasPoll) return null;
+  return hasButtons ? { buttons: candidate.buttons } : { poll: candidate.poll };
+}
+
 /** Modo escolhido no editor: "Nenhum · Botões · Enquete". */
 export type TalkxInteractiveMode = 'none' | 'buttons' | 'poll';
 
