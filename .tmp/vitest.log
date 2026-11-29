@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n132-talkx-tabs-dados-reais-2610101540ef1c
+
+
+ Test Files  9 passed (9)
+      Tests  46 passed (46)
+   Start at  12:50:05
+   Duration  18.40s (transform 5.41s, setup 5.12s, import 23.30s, tests 15.34s, environment 14.37s)
+

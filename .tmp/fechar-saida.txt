@@ -1,0 +1,11 @@
+grep: (standard input): binary file matches
+Maiores arquivos do diff (linhas somadas e removidas):
+697	0	supabase/migrations/20261006210406_talkx_retry_reabertura_consentimento.sql
+648	0	docs/plans/PLANO_TAREFAS_NIVEL_DESIGN_200_ETAPAS_2026-10-11.md
+580	0	supabase/tests/indeterminate_optout_outbox.sql
+573	0	scripts/db-audit/talkx-engine-window-contract.test.mjs
+562	0	scripts/ci/slo-docs-honesty.unit.mjs
+513	0	docs/design/contatos-redesign-2026-10-12/design-medidas.json
+491	217	src/components/multiplix/MultiplixView.tsx
+462	0	scripts/ci/docs-estado-registry-convention.unit.mjs
+ERRO: o diff tem 3669933 caracteres ADICIONADOS e o revisor recusa por regra acima de 90000 (não dá para revisar tudo). Tire do commit o que é gerado ou não é deste cartão (fixtures, snapshots, manifestos, documentação extensa) ou divida a entrega; se o cartão é um refazer, confira se o cherry-pick não trouxe commits de outro trabalho
