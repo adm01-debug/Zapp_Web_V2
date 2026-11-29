@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=n117-stalled-test-t-6816724e
+ID=2610160121d6cd
+BRANCH=v2/n117-stalled-test-t-6816724e-2610160121d6cd
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n117-stalled-test-t-6816724e-2610160121d6cd
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-16T01:21:05-03:00
+KANBAN=t_6816724e
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/n117-stalled-test-t-6816724e-2610160121d6cd/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-16
+DB_LOCAL=v2-2610160121d6cd

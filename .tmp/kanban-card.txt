@@ -1,0 +1,103 @@
+Task t_6816724e: [refazer 1] Fix talkx_engine_health fixture view in talkx-monitor-panel.test.sh so all 5 assertions pass
+  status:    running
+  assignee:  semisenior
+  workspace: scratch @ C:\Users\Joaquim Ataides\AppData\Local\hermes\kanban\boards\zapp-web-v2\workspaces\t_6816724e
+  max-retries: 2 (default)
+  created:   2026-10-13 12:11 by user
+  started:   2026-10-14 23:08
+
+Body:
+REFAZER (rodada 1 de 2). A entrega anterior deste trabalho foi RECUSADA e nada entrou.
+
+MOTIVO DA RECUSA: retirado pelo limpador: quebra o ESPELHO DO CI no empilhamento (node: mutação no documento real: SLO de front de PENDENTE para REAL acusa I3)
+
+O QUE CORRIGIR: Reproduza a falha com `zapp-verify full .`, corrija e feche de novo.
+
+TRABALHO ANTERIOR (aproveite, não recomece): branch `v2/n117-stalled-test-t-000299ec-26101215452131` (commit 62c6afd18) no repositório; no workspace novo, traga os commits com `git cherry-pick` e corrija só o que foi apontado.
+
+PEDIDO ORIGINAL:
+GOAL
+Make scripts/db-audit/talkx-monitor-panel.test.sh pass end-to-end after the engine-health migration. The fixture view talkx_engine_health defined inside the test does not expose the exact columns/types the RPC reads, so the stalled_campaign assertion (and likely others) fail.
+
+HARD SCOPE CONSTRAINT
+The ONLY file you may modify is scripts/db-audit/talkx-monitor-panel.test.sh. Do NOT touch the RPC, the migration, or any other file. If you conclude a non-test file is wrong, STOP and report it with evidence (file path, line, expected vs actual) instead of editing it.
+
+APPROACH
+1. Read the test script and the RPC/migration it exercises. Confirm the exact column names, order, and types the RPC expects from talkx_engine_health: kind, observed_at, metric_count, metric_rate, status, return_message.
+2. Fix the CREATE VIEW / fixture definition in the test so the view exposes all six columns with matching types: observed_at as timestamptz, metric_count as integer, metric_rate as numeric, and kind/status/return_message as text.
+3. Ensure the fixture rows actually trigger each scenario: a stalled campaign, an expired lease, an unknown outcome older than 24h, a 15m failure rate of 0.12, and a healthy cron status.
+4. Run the script and iterate until all five assertions pass. Do NOT weaken, skip, or delete assertions to get green — fix the fixture, not the test expectations.
+
+ACCEPTANCE CRITERIA (all must hold)
+1. stalled_campaign returns true when a stalled campaign is present in the fixture.
+2. stale_lease returns true when a lease is expired.
+3. outcome_unknown_24h returns 3.
+4. failure_rate_15m returns 0.12.
+5. cron_status returns ok.
+
+EVIDENCE REQUIRED
+Paste the full test run output showing all five assertions passing, plus a diff of the test script changes (git diff of the single file). Do not declare done without the passing run.
+
+Feche com hermes-tarefa-fechar "<tipo>(<escopo>): <título>" .tmp/relato.md, dizendo no relato como resolveu cada ponto da recusa.
+
+Latest summary:
+Sem workspace gravável nesta sessão: hermes-tarefa-iniciar recusado (modo V1 CONGELADO), workspace do cartão-pai pertence a outra sessão (guarda nega), git clone/ worktree proibidos. Diagnóstico completo e patch exato de 4 linhas no comentário; falta: re-despachar com workspace provisionado e decisão do coordenador autorizando tocar scripts/ci/check-test-inventory.mjs (a recusa exige, o cartão proíbe).
+
+Comments (5):
+  [2026-10-13 12:14] default: [jev-entrada] rota=complexo (conf 0.76 → coordenador, p_humano=0.02), faixa=testes, injeção=0.21, ação externa=0.20 — REFAZER: complexo → senior
+  [2026-10-14 23:13] semisenior: Diagnóstico do refazer (sessão sem workspace — ver bloqueio):
+
+Ponto único da recusa. "Retirado pelo limpador" = commit c2feeaae04 (revert de escopo do cartão pai) removeu a entrada do teste na ALLOWLIST de scripts/ci/check-test-inventory.mjs. "Quebra o ESPELHO DO CI no empilhamento" = check-test-inventory acusa o teste como órfão e falha. Regra real do verificador (scripts/ci/check-test-inventory.mjs, orfaosDoInventario): `if (!testShInGuard.has(f) && !ALLOWLIST.has(f)) orphans.push({file: f, yaml: 'db-guard.yml'})` → saída `FALHOU — testes no disco sem correspondente no CI YAML`.
+
+Prova vermelha (estado da entrega recusada, ponta 62c6afd18):
+- `git ls-tree -r --name-only 62c6afd18 -- scripts/db-audit/ | grep talkx-monitor-panel` → `scripts/db-audit/talkx-monitor-panel.test.sh` (arquivo versionado na ponta).
+- `grep -c talkx-monitor-panel .github/workflows/db-guard.yml` → 0 (sem passo no workflow; o cartão não edita workflow).
+- `git show 62c6afd18:scripts/ci/check-test-inventory.mjs | grep -c talkx-monitor-panel` → 0 (entrada ausente).
+Logo: órfão → check-test-inventory FALHA. Verde com a entrada reposta: predicado falso → sem órfão.
+
+Correção (4 linhas, idênticas às do commit 7c6f52522e do cartão pai, cujo contexto na ALLOWLIST está inalterado no main atual — reaplicar o mesmo hunk após `'scripts/db-audit/replay-local-harness.test.sh',`):
+```
+  // N-117 (Fase 11 · monitor): painel do TalkX (kpis, comparativo, serie e bloco motor lido
+  // de talkx_engine_health). Prova em PostgreSQL 17 descartavel; o passo de uma linha em
+  // db-guard.yml fica para o dono do workflow.
+  'scripts/db-audit/talkx-monitor-panel.test.sh',
+```
+Mais o cherry-pick só do teste: `git checkout 38d5478fb5 -- scripts/db-audit/talkx-monitor-panel.test.sh` (na ponta 62c6afd18 o arquivo já é esse conteúdo; diff líquido do cartão = só o teste + relatos, sem diff alheio).
+
+Conflito de escopo a decidir: o cartão diz "SÓ esse arquivo pode ser tocado" (só o teste), mas a recusa exige a entrada no check-test-inventory.mjs — sem ela o cartão nunca passa. Recomendação: autorizar a edição de 4 linhas (mandada pela recusa; o que a recusa mandou não é motivo de nova recusa), ou o coordenador divide.
+
+Notas: (a) as migrations X140/N-117 exigidas pelo teste (20261010060000 e 20261010085230) NÃO estão no main — vêm dos cartões-pai no empilhamento; fora da pilha o teste falha em `migration ausente` por desenho (fail-closed), não é defeito do teste. (b) O parentético da recusa ("node: mutação no documento real… I3") é metadado do pipeline, sem segundo defeito acionável identificado.
+  [2026-10-14 23:21] coordenador: Sensor fail:t_6816724e triado (t_0eebb869): 2 crashes do senior pelo mesmo erro de infra/config (modelo gpt-5.5 recusado na conta Codex), sem diff, após unblock. Cartão mantido bloqueado, sem substituto nem reatribuição; repetição pós-desbloqueio indica config de modelo — decisão do Claude, não do coordenador. Decisão em 2026-10-15-t_0eebb869.md. Especialista: coordenador.
+  [2026-10-15 14:31] default: UNBLOCK: desbloqueio em lote: o modelo do perfil senior (openai-codex/gpt-5.5) voltou a responder (teste 15/10 13:55)
+  [2026-10-15 20:40] default: Claude (15/10): REATRIBUIDO ao semisenior por ordem do Joaquim ('passe 60% dos cartoes do senior mais adequados ao semisenior'). Jev (jev-1.13.0): complexidade alta=0.08, visual/tela=0.01 — refazer de rodada 1, dentro do escopo do SOUL dele. Leia o MOTIVO e o CORRIGIR deste cartao e resolva ponto a ponto, com relato por ponto.
+
+Events (36):
+  [2026-10-14 23:16] unblocked
+  [2026-10-14 23:16] [run 18122] claimed {'lock': 'Joaquim:30124', 'expires': 1792031474, 'run_id': 18122}
+  [2026-10-14 23:16] [run 18122] spawned {'pid': 45816, 'started_at': '|179203057422'}
+  [2026-10-14 23:16] [run 18122] heartbeat
+  [2026-10-14 23:16] [run 18122] crashed {'pid': 45816, 'claimer': 'Joaquim:30124', 'exit_kind': 'nonzero_exit', 'exit_code': 1, 'worker_output': 't-5.5\' model is not supported when \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m \x1b[0m\x1b[38;2;255;248;220musing Codex with a ChatGPT account."}\x1b[0m\x1b[38;2;255;248;220m                                         \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m \x1b[0m\x1b[38;2;255;248;220m                                                                              \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m  \x1b[0m', 'retry_status': 'ready'}
+  [2026-10-14 23:16] [run 18125] claimed {'lock': 'Joaquim:30124', 'expires': 1792031496, 'run_id': 18125}
+  [2026-10-14 23:16] [run 18125] spawned {'pid': 932, 'started_at': '|179203059622'}
+  [2026-10-14 23:16] [run 18125] heartbeat
+  [2026-10-14 23:17] [run 18125] crashed {'pid': 932, 'claimer': 'Joaquim:30124', 'exit_kind': 'nonzero_exit', 'exit_code': 1, 'worker_output': 't-5.5\' model is not supported when \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m \x1b[0m\x1b[38;2;255;248;220musing Codex with a ChatGPT account."}\x1b[0m\x1b[38;2;255;248;220m                                         \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m \x1b[0m\x1b[38;2;255;248;220m                                                                              \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m  \x1b[0m', 'retry_status': 'ready'}
+  [2026-10-14 23:17] gave_up {'failures': 2, 'effective_limit': 2, 'limit_source': 'dispatcher', 'error': 'pid 932 exited with code 1 Worker\'s last output: \'t-5.5\\\' model is not supported when \\x1b[0m\\x1b[38;2;255;215;0m \\x1b[0m \\x1b[38;2;255;215;0m \\x1b[0m\\x1b[38;2;255;248;220musing Codex with a ChatGPT account."}\\x1b[0m\\x1b[38;2;255;248;220m                                         \\x1b[0m\\x1b[38;2;255;215;0m \\x1b[0m \\x1b[38;2;255;215;0m \\x1b[0m\\x1b[38;2;255;248;220m                                                                              \\x1b[0m\\x1b[38;2;255;215;0m \\x1b[0m \\x1b[38;2;255;215;0m ', 'trigger_outcome': 'crashed', 'retry_status': 'ready', 'pid': 932, 'claimer': 'Joaquim:30124'}
+  [2026-10-14 23:21] commented {'author': 'coordenador', 'len': 375}
+  [2026-10-15 14:31] commented {'author': 'default', 'len': 117}
+  [2026-10-15 14:31] unblocked
+  [2026-10-15 20:40] commented {'author': 'default', 'len': 328}
+  [2026-10-15 20:40] assigned {'assignee': 'semisenior', 'from': 'senior'}
+  [2026-10-16 01:18] reprioritized {'priority': 9}
+  [2026-10-16 01:19] [run 19151] claimed {'lock': 'Joaquim:38172', 'expires': 1792125285, 'run_id': 19151}
+  [2026-10-16 01:19] [run 19151] spawned {'pid': 46288, 'started_at': '|179212438558'}
+  [2026-10-16 01:19] [run 19151] heartbeat
+  [2026-10-16 01:20] [run 19151] heartbeat
+
+Runs (4):
+  #18114 blocked      @semisenior  332s  2026-10-14 23:08
+        → Sem workspace gravável nesta sessão: hermes-tarefa-iniciar recusado (modo V1 CONGELADO), workspace do cartão-pai pertence a outra sessão (guarda nega), git clon
+  #18122 crashed      @senior  22s  2026-10-14 23:16
+        ! pid 45816 exited with code 1 Worker's last output: 't-5.5\' model is not supported when \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m \x1b[0m\x1b[38;
+  #18125 crashed      @senior  79s  2026-10-14 23:16
+        ! pid 932 exited with code 1 Worker's last output: 't-5.5\' model is not supported when \x1b[0m\x1b[38;2;255;215;0m \x1b[0m \x1b[38;2;255;215;0m \x1b[0m\x1b[38;2;
+  #19151 running      @semisenior  active  2026-10-16 01:19
