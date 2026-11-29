@@ -1,0 +1,15 @@
+PROJETO=Zapp_Web_V2
+SLUG=ga-plano-fase0
+ID=2610191950e6a2
+BRANCH=v2/ga-plano-fase0-2610191950e6a2
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ga-plano-fase0-2610191950e6a2
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-19T19:50:29-03:00
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ga-plano-fase0-2610191950e6a2/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-19
+DB_LOCAL=v2-2610191950e6a2
+MECANICA_ENTRADA=nenhuma
+MECANICA_ESCOPO=0
