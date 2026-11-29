@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=telemetria-codigo-fixo-message-attempts
+ID=2610130044e96e
+BRANCH=v2/telemetria-codigo-fixo-message-attempts-2610130044e96e
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/telemetria-codigo-fixo-message-attempts-2610130044e96e
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T00:44:31-03:00
+KANBAN=t_c7ad5b3f
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/telemetria-codigo-fixo-message-attempts-2610130044e96e/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-2610130044e96e
