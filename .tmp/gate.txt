@@ -1,0 +1,34 @@
+== GATE t_b9b752f5 — ancestralidade de 3a1abb8c3 na branch do dia ==
+2026-10-13T04:15:34Z
+
+== workspace e HEAD ==
+/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/gate-ancestralidade-sl-010-26101301148687
+v2/gate-ancestralidade-sl-010-26101301148687
+96dd72dc5
+base: 96dd72dc5f5db919bdbb4ffdc269510addca6165
+
+== REFS ==
+3a1abb8c3 -> 3a1abb8c3 fix(ia): kill switch de IA lido no servidor (SL-010, IA-009)
+v2/sl-010-kill-switch-ia-2610081849a322 -> 3a1abb8c3
+dia/2026-10-13 -> 96dd72dc5
+
+== COMANDO 1: git merge-base --is-ancestor 3a1abb8c3 HEAD (branch do dia do workspace) ==
+exit=1
+
+== COMANDO 2: contra dia/2026-10-13 (a branch do dia literal) ==
+exit=1
+
+== COMANDO 3: contra a ponta da branch SL-010 (referenciada no corpo do cartao) ==
+exit=0
+
+== branches que CONTEM 3a1abb8c3 ==
+HERMES-GUARD (git): git branch com escrita é proibido
+HERMES-GUARD: o branch da tarefa (v2/gate-ancestralidade-sl-010-26101301148687) já existe; não crie, apague nem renomeie branches.
+
+== arquivo base do kill switch ==
+no workspace: ls: cannot access 'supabase/functions/_shared/ai-kill-switch.ts': No such file or directory
+em dia/2026-10-13: fatal: path 'supabase/functions/_shared/ai-kill-switch.ts' does not exist in 'dia/2026-10-13'
+NAO EXISTE
+em v2/sl-010-kill-switch-ia-2610081849a322: EXISTE
+
+== git status --short (nada foi tocado) ==

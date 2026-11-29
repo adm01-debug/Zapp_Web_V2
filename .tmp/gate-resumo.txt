@@ -1,0 +1,6 @@
+GATE t_b9b752f5 (fatia SL-010b) — 3a1abb8c3/SL-010 nao esta na branch do dia
+HEAD(workspace)=v2/gate-ancestralidade-sl-010-26101301148687 @ 96dd72dc5 (base dia/2026-10-13)
+git merge-base --is-ancestor 3a1abb8c3 HEAD -> exit 1 (NAO ancestral)
+git merge-base --is-ancestor 3a1abb8c3 dia/2026-10-13 -> exit 1 (NAO ancestral)
+supabase/functions/_shared/ai-kill-switch.ts: ausente no workspace e em dia/2026-10-13
+DECISAO: BLOQUEIA (aguarda SL-010). Nada foi tocado (git status vazio).

@@ -1,0 +1,14 @@
+PROJETO=Zapp_Web_V2
+SLUG=gate-ancestralidade-sl-010
+ID=26101301148687
+BRANCH=v2/gate-ancestralidade-sl-010-26101301148687
+BASE=main
+ADOTADO=
+WORKSPACE=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/gate-ancestralidade-sl-010-26101301148687
+DB_REF=tnnnlkbymytvtqngbbqh
+INICIO=2026-10-13T01:14:23-03:00
+KANBAN=t_b9b752f5
+TMPDIR=/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/gate-ancestralidade-sl-010-26101301148687/.tmp
+MODO=V2
+BASE_DIA=dia/2026-10-13
+DB_LOCAL=v2-26101301148687
