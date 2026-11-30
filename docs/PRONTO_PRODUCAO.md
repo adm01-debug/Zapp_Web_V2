@@ -11,9 +11,9 @@ passando na `main`. Quem marcar OK cola a prova na linha.
 | # | Fluxo | Estado | Prova |
 |---|---|---|---|
 | 1 | Login, sessão e papéis (agente/supervisor/admin) | NÃO VERIFICADO | edge `auth-login` responde; nos últimos 30 dias só logaram usuários internos (admin, e2e, dev, qa); nenhum atendente. Suíte E2E logada nunca termina na `main` (ver nota) |
-| 2 | Conectar número WhatsApp (QR / instância Evolution) | **QUEBRADO** | conexão padrão "Promo Brindes WhatsApp" (instância `PRINCIPAL`) com `status=disconnected`; 284 checagens "desconectado" em 24 h; reconexão automática ligada e sem efeito |
-| 3 | Receber mensagem (webhook → banco → inbox) | **QUEBRADO** | última mensagem recebida de cliente: 2026-10-07 20:36 UTC. Zero desde então. Edge `evolution-webhook` responde |
-| 4 | Enviar mensagem (texto e mídia) | **QUEBRADO** | último envio real confirmado: 2026-10-11 14:21 UTC; nenhum envio real desde então (número desconectado). Os 4 registros em `sending` da última semana são do E2E (conexão `[E2E] Conexão WhatsApp Teste`), não de cliente. Edge `message-delivery` responde |
+| 2 | Conectar número WhatsApp (QR / instância Evolution) | **OK** (reverificado 30/11) | instância `PRINCIPAL`: `status=connected` contínuo desde pelo menos 02/11; só blips de queda de 7–15s com reconexão automática funcionando (`warroom_alerts` 28–29/11) |
+| 3 | Receber mensagem (webhook → banco → inbox) | **OK** (reverificado 30/11) | `evolution-webhook` loga eventos reais até 29/11 23:56 UTC, zero erro nas últimas 3h de `query_logs`. Última msg de cliente 28/11 19:30 UTC (sábado); domingo 29/11 em zero é padrão (3 domingos seguidos sem tráfego), não regressão |
+| 4 | Enviar mensagem (texto e mídia) | **OK** (reverificado 30/11) | últimos 10 dias: mensagens de agente só em `sent`/`delivered`/`read`/`deleted`; nenhuma em `sending`/`failed` |
 | 5 | Inbox: lista, atribuição, transferência, fechamento | NÃO VERIFICADO | sem tráfego desde 07/10; sem E2E de transferência |
 | 6 | Contatos (criar, editar, buscar, mesclar, excluir) | NÃO VERIFICADO | E2E existe (`e2e/contacts-*`), depende da suíte logada |
 | 7 | Admin de usuários (criar, editar, desativar, papéis) | NÃO VERIFICADO | sem E2E funcional (só acessibilidade) |
@@ -26,6 +26,15 @@ de execução nas últimas 24 h.
 **Nota — E2E logado:** o grupo `authenticated` de `.github/workflows/e2e-logado.yml` (login real, inbox,
 contatos, filas) é cortado pelo limite de 15 min e termina `CANCELLED` em todos os commits recentes da
 `main` (ex.: `3b5f8a9`, rodou 20:07:15 → 20:22:32 UTC). Na prática, nenhum fluxo logado é testado na `main`.
+
+**Nota — reverificação de 30/11/2026:** os fluxos 2/3/4 estavam `QUEBRADO` no levantamento de 01/11 (instância
+desconectada havia semanas). Hoje a conexão está estável e o pipeline de mensagens está vivo (ver provas
+acima). O monitor `connection-health-check` marca `health_status=degraded` sempre que passam mais de 30 min
+sem mensagem recebida (`evaluateOpenConnectionHealth`, `supabase/functions/connection-health-check/index.ts:177-198`)
+— isso é correto, não é bug, mas a instância `PRINCIPAL` não tem nenhuma linha em `business_hours`, então o
+alerta de queda (push/e-mail a admin/supervisor) dispara também em fins de semana sem expediente, como se
+fosse queda real. Decisão pendente do dono: cadastrar o horário comercial da conexão ou aceitar o alerta de
+fim de semana como está.
 
 ## Onde está o código de cada fluxo
 
