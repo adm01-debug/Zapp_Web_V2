@@ -57,8 +57,8 @@ produção consultado além do snapshot já versionado.
 - **Tarefas/Catálogo/GO/Filas:** a multi-conexão da Evolution GO corrigiu os botões que quebravam (token por
   instância, "definir padrão", "salvar WhatsApp do departamento"); a ordem de remover tags (12/10) **não foi
   executada** e o Talk X voltou a usar tags em 26/11 — decisão do dono em aberto.
-- **Inbox/Arquivos/Design:** encaminhar arquivo individual, mensagens interativas e remetente com foto/nome
-  fecharam. Encaminhar mensagem para grupo continua falhando sempre.
+- **Inbox/Arquivos/Design:** encaminhar arquivo individual, mensagens interativas, remetente com foto/nome e
+  encaminhar mensagem para grupo (ARQ-NP4, PR #3456) fecharam.
 - **Infra/CI/Banco/LGPD:** os 12 achados de segurança P0/P1 de 07/10 estão **todos corrigidos** hoje
   (confirmado por código, incluindo os 5 que o inventário de 11/10 ainda listava como abertos). Em
   contrapartida, 3 segredos de produção (service_role, JWT secret, senha do Postgres) ficaram expostos no
@@ -87,7 +87,7 @@ produção consultado além do snapshot já versionado.
 | 12 | ~~SLA sem escalonamento automático~~ — **CONCLUÍDO 29/11** (após este audit): `public.check_sla_violations()` + cron `sla-escalation-5min` a cada 5 min, confirmado ativo em produção | P1 | 07 | — |
 | 13 | Relatório agendado por e-mail sem prova de envio e com risco de 401 por segredo duplicado | P1 | 04 | Equipe |
 | 14 | CSAT, automações/follow-up e WhatsApp Flows continuam fachada (mostram sucesso sem executar) | P1 | 10 | Equipe/decisão de produto |
-| 15 | Encaminhar mensagem para grupo no chat falha sempre (correção é 1 linha: restringir a aba a contatos) | P1 | 08 | Equipe |
+| 15 | ~~Encaminhar mensagem para grupo no chat falha sempre~~ — **CONCLUÍDO** (PR #3456, confirmado ao vivo em `origin/main`): `ChatDialogs.tsx:71` passa `targets="contacts"` | P1 | 08 | — |
 
 ## Decisões que dependem do dono (consolidado)
 
