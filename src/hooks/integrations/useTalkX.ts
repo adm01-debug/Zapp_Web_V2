@@ -56,6 +56,9 @@ export interface TalkXCampaign {
   // V26 — versão do template (talkx_template_versions.id) que originou a
   // mensagem. Opcional até o types-sync canônico após a migration da coluna.
   template_version_id?: string | null;
+  // X119/X130 — botoes ou enquete da mensagem (migration 20261129190000).
+  // Opcional ate o types-sync canonico rodar sobre o banco com a migration.
+  interactive?: { buttons?: unknown[]; poll?: unknown } | null;
   // X065 — teste A/B da campanha (migration 20261118190000). Opcionais ate o
   // types-sync canonico rodar sobre o banco com a migration aplicada.
   ab_enabled?: boolean | null;

@@ -3,37 +3,27 @@ import { render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { TestQueryWrapper } from '@/test/mocks/queryClient';
 
-// R3-QA — o heatmap de atividade do Dashboard lia `messages` sem `range`/`order`:
-// o PostgREST devolve só a 1ª página (teto de 1 000 linhas) e o "Total" do card
-// subcontava em silêncio qualquer período com mais de 1 000 mensagens.
+// R3-QA + DASH-035 — o "Total" do heatmap já subcontava quando o período passava de
+// 1 000 mensagens (a leitura não paginava). A paginação resolveu o sintoma, mas
+// ainda trazia o período inteiro para o navegador; agora a contagem por dia vem
+// agregada do banco (`messages_daily_counts`), com uma linha por dia.
 const h = vi.hoisted(() => {
-  interface Linha { id: string; created_at: string }
-  const state = { rows: [] as Linha[], orderCalls: [] as unknown[][] };
+  const state = { porDia: [] as Array<{ dia: string; total: number }>, rpcCalls: [] as unknown[][] };
 
-  function makeQuery() {
-    let from: number | null = null;
-    let to: number | null = null;
-    const q: Record<string, unknown> = {
-      select: () => q,
-      gte: () => q,
-      order: (...a: unknown[]) => { state.orderCalls.push(a); return q; },
-      range: (f: number, t: number) => { from = f; to = t; return q; },
-      then: (resolve: (v: unknown) => unknown) => {
-        if (from === null) {
-          // Baseline sem `range`: só a primeira página do PostgREST volta.
-          return Promise.resolve(resolve({ data: state.rows.slice(0, 1000), error: null }));
-        }
-        return Promise.resolve(resolve({ data: state.rows.slice(from, to! + 1), error: null }));
-      },
-    };
-    return q;
-  }
+  const rpc = (fn: string, args: unknown) => {
+    state.rpcCalls.push([fn, args]);
+    return Promise.resolve({ data: state.porDia, error: null });
+  };
 
-  return { state, makeQuery };
+  return { state, rpc };
 });
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: () => h.makeQuery() },
+  supabase: {
+    rpc: (fn: string, args: unknown) => h.rpc(fn, args),
+    // Nenhuma leitura de linhas cruas pode acontecer no heatmap depois do DASH-035.
+    from: () => { throw new Error('heatmap não deve ler `messages` linha a linha'); },
+  },
 }));
 
 import { ActivityHeatmap } from '../ActivityHeatmap';
@@ -53,25 +43,53 @@ vi.mock('framer-motion', async (importOriginal) => {
   };
 });
 
-describe('ActivityHeatmap — leitura paginada de `messages` (R3-QA)', () => {
+function diaLocal(deslocamento: number) {
+  const d = new Date();
+  d.setDate(d.getDate() - deslocamento);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+describe('ActivityHeatmap — contagem agregada no banco (DASH-035)', () => {
   beforeEach(() => {
-    h.state.rows = [];
-    h.state.orderCalls = [];
+    h.state.porDia = [];
+    h.state.rpcCalls = [];
   });
 
-  it('período com mais de 1 000 mensagens conta todas, não só a 1ª página do PostgREST', async () => {
-    // 1 200 mensagens no mesmo dia, dentro da janela de 90 dias (período default '3m').
-    const hoje = new Date();
-    h.state.rows = Array.from({ length: 1200 }, (_, i) => ({
-      id: `m${i}`,
-      created_at: new Date(hoje.getTime() - i * 1000).toISOString(),
-    }));
+  it('período com mais de 1 000 mensagens conta todas: o total vem do banco, sem teto de página', async () => {
+    // 1 200 mensagens concentradas em dois dias — muito acima do que uma página do
+    // PostgREST devolveria, mas só duas linhas para a função.
+    h.state.porDia = [
+      { dia: diaLocal(0), total: 900 },
+      { dia: diaLocal(1), total: 300 },
+    ];
 
     render(<ActivityHeatmap />, { wrapper: TestQueryWrapper });
 
     await waitFor(() => {
       expect(screen.getByText((1200).toLocaleString())).toBeInTheDocument();
     });
-    expect(h.state.orderCalls).toContainEqual(['id']);
+    expect(h.state.rpcCalls[0][0]).toBe('messages_daily_counts');
+  });
+
+  it('um único dia acima de 1 000 mensagens não perde contagem nem satura o nível', async () => {
+    h.state.porDia = [{ dia: diaLocal(0), total: 5000 }];
+
+    render(<ActivityHeatmap />, { wrapper: TestQueryWrapper });
+
+    await waitFor(() => {
+      expect(screen.getByText((5000).toLocaleString())).toBeInTheDocument();
+    });
+  });
+
+  it('sem atividade no período, o total é zero sem erro', async () => {
+    h.state.porDia = [];
+
+    render(<ActivityHeatmap />, { wrapper: TestQueryWrapper });
+
+    await waitFor(() => {
+      // Dois contadores podem marcar 0 (Total e outro): escopo na linha "Total:".
+      const rotulo = screen.getByText('Total:');
+      expect(rotulo.parentElement).toHaveTextContent(/Total:\s*0$/);
+    });
   });
 });

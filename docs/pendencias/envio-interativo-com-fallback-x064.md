@@ -1,6 +1,6 @@
 # X064 — Envio interativo com fallback
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
@@ -17,6 +17,14 @@ Envio interativo com fallback.
 - **Existe hoje** (evidência da auditoria): Nada no talkx-send
 - **Falta**: Edge
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Implementado (verificado no código)
+
+- `supabase/functions/_shared/talkx-interactive-send.ts` — regra unica da Edge: `isTalkxInteractive`, `talkxInteractiveEndpoint` (`/message/sendButtons` ou `/message/sendPoll`), `talkxInteractivePayload`, `talkxInteractiveReserveText`, `isInteractiveRejection`, `talkxInteractiveOutcome`.
+- `supabase/functions/talkx-send/process-recipient.ts` — `postTalkxInteractive` e o ramo `else if (sendInteractive)`: CTA quando a campanha tem `interactive`, fallback para `/message/sendText` com o texto reserva quando o provedor recusa. Campanha com midia continua mandando CTA como legenda.
+- **4xx (menos 429) = recusa do interativo → fallback. 5xx = `outcome_unknown`**, para nao duplicar envio.
+
+**Verificacao real**: `deno check` de `talkx-send/index.ts` limpo; `deno test --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/talkx-send/` = 105 testes verdes, incluindo `x119-interactive-send.test.ts` (endpoint, payload, numeracao do texto reserva, recusa 4xx vs 5xx).
 
 ## Camadas afetadas
 

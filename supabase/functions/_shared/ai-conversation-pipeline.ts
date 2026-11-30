@@ -40,6 +40,8 @@ import { CONTEXT_CONTRACT_VERSION, type ConversationContextBudget } from "./sche
 export interface ConversationTurn {
   sender?: string;
   content?: string;
+  /** ISO 8601. Alimenta as métricas de tempo (IA-066). */
+  created_at?: string;
 }
 
 /**
@@ -68,6 +70,97 @@ export async function resolveVisibleContactId(
   return visibleContact ? candidate : null;
 }
 
+/** Métricas de tempo da conversa, medidas por timestamps (IA-066). */
+export interface ConversationTimingMetrics {
+  /** Primeira mensagem do recorte. */
+  startedAt: string;
+  /** Última mensagem do recorte. */
+  lastAt: string;
+  /** Duração total, da primeira à última mensagem. */
+  totalMinutes: number;
+  /** Média de espera do interlocutor: do envio dele até a 1ª resposta do nosso lado. */
+  avgCustomerWaitMinutes: number | null;
+  /** Maior espera do interlocutor. */
+  maxCustomerWaitMinutes: number | null;
+  /** Média da nossa resposta, do recebimento até o envio. */
+  avgAgentResponseMinutes: number | null;
+  /** Quantas esperas do interlocutor entraram na média. */
+  customerWaits: number;
+  /** Mensagens sem `created_at` — não entram no cálculo. */
+  turnsWithoutTimestamp: number;
+}
+
+const arredondar = (minutos: number): number => Math.round(minutos * 10) / 10;
+
+function minutosEntre(anterior: string, posterior: string): number | null {
+  const a = Date.parse(anterior);
+  const b = Date.parse(posterior);
+  if (Number.isNaN(a) || Number.isNaN(b) || b < a) return null;
+  return (b - a) / 60000;
+}
+
+/**
+ * IA-066 — métricas de tempo medidas pelos timestamps das mensagens.
+ *
+ * Antes o prompt pedia ao modelo que "considerasse o tempo de resposta" sem
+ * entregar nenhum número: o modelo então estimava (isto é, inventava) a espera.
+ * Aqui a conta é feita em código, sobre os horários reais, e o resultado vai no
+ * prompt como dado. Devolve `null` quando há menos de duas mensagens datadas.
+ */
+export function computeConversationTiming(turns: ConversationTurn[]): ConversationTimingMetrics | null {
+  const datadas = turns.filter((t) => {
+    if (!t.created_at) return false;
+    return !Number.isNaN(Date.parse(t.created_at));
+  });
+  const turnsWithoutTimestamp = turns.length - datadas.length;
+  if (datadas.length < 2) return null;
+
+  const ordenadas = [...datadas].sort((a, b) => Date.parse(a.created_at!) - Date.parse(b.created_at!));
+  const primeira = ordenadas[0].created_at!;
+  const ultima = ordenadas[ordenadas.length - 1].created_at!;
+  const duracao = minutosEntre(primeira, ultima) ?? 0;
+
+  const esperasCliente: number[] = [];
+  const respostasAgente: number[] = [];
+
+  // Espera do interlocutor: da PRIMEIRA mensagem dele ainda sem resposta até a
+  // nossa resposta. Contar par a par subestimaria a espera quando ele manda
+  // várias mensagens seguidas (ele esperou desde a primeira).
+  let primeiraSemResposta: string | null = null;
+  for (let i = 0; i < ordenadas.length; i += 1) {
+    const atual = ordenadas[i];
+    const anterior = i > 0 ? ordenadas[i - 1] : null;
+    if (atual.sender === 'agent') {
+      if (primeiraSemResposta) {
+        const delta = minutosEntre(primeiraSemResposta, atual.created_at!);
+        if (delta !== null) esperasCliente.push(delta);
+        primeiraSemResposta = null;
+      }
+      // Nós respondemos: o que veio do interlocutor depois conta como o nosso tempo de resposta.
+    } else if (primeiraSemResposta === null) {
+      primeiraSemResposta = atual.created_at!;
+    }
+    if (anterior && anterior.sender === 'agent' && atual.sender !== 'agent') {
+      const delta = minutosEntre(anterior.created_at!, atual.created_at!);
+      if (delta !== null) respostasAgente.push(delta);
+    }
+  }
+
+  const media = (v: number[]): number | null =>
+    v.length ? arredondar(v.reduce((s, x) => s + x, 0) / v.length) : null;
+
+  return {
+    startedAt: primeira,
+    lastAt: ultima,
+    totalMinutes: arredondar(duracao),
+    avgCustomerWaitMinutes: media(esperasCliente),
+    maxCustomerWaitMinutes: esperasCliente.length ? arredondar(Math.max(...esperasCliente)) : null,
+    avgAgentResponseMinutes: media(respostasAgente),
+    customerWaits: esperasCliente.length,
+    turnsWithoutTimestamp,
+  };
+}
+
 /**
  * Texto da conversa no formato que o prompt espera: `[quem falou]: conteúdo`.
  * `sender === 'agent'` é o nosso lado; qualquer outro valor é o interlocutor,
@@ -77,10 +170,43 @@ export function buildConversationText(
   turns: ConversationTurn[],
   contactName?: string | null,
 ): string {
-  const speaker = contactName || 'Cliente';
+  const speaker = nomeDoInterlocutor(contactName);
   return turns
-    .map((turn) => `[${turn.sender === 'agent' ? 'Atendente' : speaker}]: ${turn.content || ''}`)
+    .map((turn) => {
+      const quem = turn.sender === 'agent' ? 'Atendente' : speaker;
+      return `[${quem}]: ${neutralizarTurno(turn.content || '')}`;
+    })
     .join('\n');
+}
+
+/**
+ * IA-184 — injeção de prompt pelo texto do contato.
+ *
+ * O conteúdo de um turno é escrito pelo contato, de fora do sistema. Com uma
+ * quebra de linha ele abria turno novo dentro do próprio turno e forjava
+ * `[Atendente]:`, ou um nome de contato igual a "Atendente" trocava os papéis.
+ * A defesa é no formato (tirar a capacidade de abrir linha e de abrir marcador),
+ * não em lista de frases suspeitas — a lista erra nos dois sentidos: deixa passar
+ * o que não previu e barra conversa legítima sobre o assunto.
+ */
+export function neutralizarTurno(texto: string): string {
+  return texto
+    // Um turno ocupa uma linha: sem linha nova não há turno nem seção novos.
+    .replace(/\r\n|\r|\n/g, ' ⏎ ')
+    // O marcador de papel deixa de abrir turno e continua legível para o modelo.
+    .replace(/\[\s*([^\]\n]{1,40})\s*\]/g, '⟦$1⟧')
+    // `===` deixa de fechar seção.
+    .replace(/={3,}/g, '=');
+}
+
+/**
+ * Nome do interlocutor no prefixo do turno. Se o contato se chama "Atendente"
+ * (ou "Atendente:"...), o prefixo dele ficaria idêntico ao do nosso lado e o
+ * modelo não distinguiria os papéis — por isso o nome recebe uma marca.
+ */
+function nomeDoInterlocutor(contactName?: string | null): string {
+  const nome = (contactName || 'Cliente').replace(/[[\]\r\n]/g, ' ').trim() || 'Cliente';
+  return nome.toLowerCase() === 'atendente' ? `${nome} (contato)` : nome;
 }
 
 /** Esquema da ferramenta do modelo: nomes das propriedades + obrigatórias. */
