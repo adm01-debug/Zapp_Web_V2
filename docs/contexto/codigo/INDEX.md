@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6a0ee875b3badb026f4ac5e7124752d7b89e3cca` (2026-11-30T18:08:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2130a3dc17fda86e22dac12038cc47007faa8e32` (2026-11-30T18:32:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14982 |
 | arquivos_codigo | 5277 |
-| linhas_codigo | 977645 |
+| linhas_codigo | 977662 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,13 +406,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97762 nós · 164185 arestas · 9109 comunidades · grafo do commit `6a0ee875`
+- 97762 nós · 164185 arestas · 9109 comunidades · grafo do commit `2130a3dc`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1395), cn (1027), lucide-react (972), vitest (929), button.tsx (775), TalkXSuppression.tsx (629), validation.ts (578), ExternalProductManagement.tsx (513), DashboardView.tsx (498), ref_node_assert (481), ref_node_fs (476)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (32)
+- supabase/deployment-manifest.json (33)
 - docs/DB-INVENTORY.md (28)
 - docs/talkx/ESTADOS.md (25)
 - ESTADO.md (24)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `2130a3dc` fix(functions): send-scheduled-report não dá 401 permanente quando CRON_SECRET global diverge do segredo dedicado (DASH-
 - 2026-11-30 `6a0ee875` chore(docs): corrige audit de 28/11 — PAR-078 e SLA-ESC já concluídos em produção (#3469)
 - 2026-11-30 `ff1befa6` docs(agentes): worktree só em ~/projetos/_worktrees (regra de onde fica o código) (#3467)
 - 2026-11-29 `ee0e4ef4` fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `63f41409` fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)
 - 2026-11-28 `ec035a26` fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)
 - 2026-11-29 `c0c906b1` docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)
-- 2026-11-29 `992227ce` docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

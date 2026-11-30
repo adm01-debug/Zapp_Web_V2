@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a0ee875b3badb026f4ac5e7124752d7b89e3cca",
+  "sha": "2130a3dc17fda86e22dac12038cc47007faa8e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 21:13 UTC",
+  "generated_at": "2026-11-30 21:34 UTC",
   "files_total": 14829,
   "code_files": 8342,
-  "code_lines": 1259226
+  "code_lines": 1259243
  },
  "version": "1.3.2",
- "facts_hash": "226069c5d194b3c5",
+ "facts_hash": "2c8e1e66131e1867",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -79632,7 +79632,7 @@
   {
    "module": "supabase/functions",
    "files": 443,
-   "lines": 134423,
+   "lines": 134440,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -230298,6 +230298,10 @@
    {
     "file": "supabase/functions/send-scheduled-report/index.test.ts",
     "name": "dash083: vault consultado só com header de cron presente e sem CRON_SECRET no env"
+   },
+   {
+    "file": "supabase/functions/send-scheduled-report/index.test.ts",
+    "name": "dash083: CRON_SECRET do env não bate, mas segredo dedicado do Vault bate → autoriza (sem 401 permanente)"
    },
    {
     "file": "supabase/functions/send-scheduled-report/index.test.ts",
@@ -423260,7 +423264,7 @@
   },
   "supabase/functions/send-scheduled-report/index.test.ts": {
    "path": "supabase/functions/send-scheduled-report/index.test.ts",
-   "lines": 951,
+   "lines": 960,
    "is_test": true,
    "env": [
     "CRON_SECRET",
@@ -423327,6 +423331,7 @@
     "dash083: config com report_type desconhecido → 404 sem envio nem avanço",
     "dash083: cron sem header faz 401 e nunca consulta o vault (sem regressão)",
     "dash083: vault consultado só com header de cron presente e sem CRON_SECRET no env",
+    "dash083: CRON_SECRET do env não bate, mas segredo dedicado do Vault bate → autoriza (sem 401 permanente)",
     "dash084: config reivindicada → claim antes do envio e last_occurrence_key gravada",
     "dash084: ciclo já enviado → deduplicated, zero envio e zero avanço",
     "dash084: execução em curso (lease válido) → deduplicated e zero envio",
@@ -423338,7 +423343,7 @@
   },
   "supabase/functions/send-scheduled-report/index.ts": {
    "path": "supabase/functions/send-scheduled-report/index.ts",
-   "lines": 643,
+   "lines": 651,
    "exports": [
     "const CLAIM_LEASE_SECONDS",
     "interface ScheduledReportDeps",
@@ -436144,10 +436149,21 @@
   }
  },
  "git": {
-  "sha": "6a0ee875b3badb026f4ac5e7124752d7b89e3cca",
+  "sha": "2130a3dc17fda86e22dac12038cc47007faa8e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2130a3d",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix(functions): send-scheduled-report não dá 401 permanente quando CRON_SECRET global diverge do segredo dedicado (DASH-083) (#3468)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/send-scheduled-report/index.test.ts",
+     "supabase/functions/send-scheduled-report/index.ts"
+    ]
+   },
    {
     "sha": "6a0ee87",
     "date": "2026-11-30",
@@ -436761,21 +436777,6 @@
     "files": [
      "supabase/migrations/20261127160000_talkx_test_sends_grant_read.sql"
     ]
-   },
-   {
-    "sha": "c0a6620",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: tela da fila da dead-letter de webhooks com replay (#3424)",
-    "files": [
-     "ESTADO.md",
-     "src/components/monitoring/DeadLetterReplayPanel.tsx",
-     "src/components/monitoring/MonitoringWebhookPanel.tsx",
-     "src/components/monitoring/__tests__/DeadLetterReplayPanel.behavior.test.tsx",
-     "src/components/monitoring/hooks/useDeadLetterReplay.ts",
-     "src/services/deadLetter.service.ts",
-     "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -436788,12 +436789,20 @@
     6
    ],
    [
-    "ESTADO.md",
+    "src/components/talkx/TalkXWizardDelivery.tsx",
     3
    ],
    [
-    "src/components/talkx/TalkXWizardDelivery.tsx",
-    3
+    "supabase/deployment-manifest.json",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-scheduled-report/index.ts",
+    2
    ],
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/07-tarefas-catalogo-go-filas.md",
@@ -436805,6 +436814,10 @@
    ],
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/README.md",
+    2
+   ],
+   [
+    "ESTADO.md",
     2
    ],
    [
@@ -436846,18 +436859,6 @@
    [
     "src/components/talkx/TalkXLiveMonitor.tsx",
     2
-   ],
-   [
-    "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/integrations/useTalkXMonitorPanel.ts",
-    2
-   ],
-   [
-    "AGENTS.md",
-    1
    ]
   ]
  }

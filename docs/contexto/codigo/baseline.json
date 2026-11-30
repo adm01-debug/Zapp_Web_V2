@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a0ee875b3badb026f4ac5e7124752d7b89e3cca",
+  "commit": "2130a3dc17fda86e22dac12038cc47007faa8e32",
   "branch": "main",
-  "data_commit": "2026-11-30T18:08:07-03:00",
+  "data_commit": "2026-11-30T18:32:37-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "2130a3dc",
+    "data": "2026-11-30",
+    "assunto": "fix(functions): send-scheduled-report não dá 401 permanente quando CRON_SECRET global diverge do segredo dedicado (DASH-"
+   },
    {
     "sha": "6a0ee875",
     "data": "2026-11-30",
@@ -126,11 +131,6 @@
     "sha": "b40c422b",
     "data": "2026-11-26",
     "assunto": "fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)"
-   },
-   {
-    "sha": "b7a8641b",
-    "data": "2026-11-27",
-    "assunto": "feat(journey): recupera o hook da timeline do historico (J08) (#3429)"
    }
   ],
   "arquivos_mudados_7d": 1889,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 421
+    "mudancas": 420
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14982,
   "arquivos_codigo": 5277,
-  "linhas_codigo": 977645,
+  "linhas_codigo": 977662,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -816,7 +816,7 @@
   },
   "supabase/functions": {
    "arquivos": 443,
-   "linhas": 134423
+   "linhas": 134440
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -25126,11 +25126,11 @@
   {
    "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
    "tipo": "unit",
-   "linhas": 951,
+   "linhas": 960,
    "testa": [
     "supabase/functions/send-scheduled-report/index.ts"
    ],
-   "casos": 42
+   "casos": 43
   },
   {
    "arquivo": "supabase/functions/sentiment-alert/index.test.ts",
