@@ -78,7 +78,17 @@ export function useMediaUpload(type: MediaType, onComplete: () => void) {
             ? { audio_url: urlData.publicUrl, file_name: file.name }
             : { image_url: urlData.publicUrl };
           const { data: classifyData } = await supabase.functions.invoke(fnName, { body });
-          if (classifyData?.category) aiCategory = classifyData.category;
+          // IA-025/IA-132: toda falha de classificação volta com category:'outros'
+          // (ao lado de state/basis indicando o motivo) — sem checar o estado, uma
+          // falha técnica é gravada como se fosse uma classificação real de 'outros'.
+          const classificationOk = type === 'audio_memes'
+            ? Boolean(classifyData?.basis) && classifyData.basis !== 'none'
+            : classifyData?.state === 'ok';
+          if (classificationOk && classifyData?.category) {
+            aiCategory = classifyData.category;
+          } else if (classifyData?.error_code) {
+            log.error(`Classificação IA falhou para ${file.name} (${fnName}): ${classifyData.error_code}`);
+          }
         } catch (err) { log.error('Unexpected error in useMediaUpload:', err); }
         const insertData: Record<string, unknown> = {
           name, category: aiCategory, is_favorite: false, use_count: 0, uploaded_by: user?.id || null,

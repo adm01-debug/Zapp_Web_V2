@@ -107,3 +107,70 @@ describe('useMediaUpload — lote sempre na pasta do usuário (PK-17)', () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 });
+
+/**
+ * IA-025/IA-132 — classify-sticker/classify-emoji/classify-audio-meme sempre
+ * respondem `category:'outros'` quando a classificação falha, ao lado de um
+ * `state`/`basis` indicando o motivo. O consumidor não pode aceitar `category`
+ * sem checar esse estado: do contrário uma falha técnica é gravada como se
+ * fosse uma classificação real de 'outros'.
+ */
+describe('useMediaUpload — grava category só quando a classificação IA de fato ocorreu (IA-025/IA-132)', () => {
+  it('stickers: state diferente de "ok" não grava a category devolvida', async () => {
+    mocks.invoke.mockResolvedValue({
+      data: { category: 'outros', state: 'provider_error', error_code: 'PROVIDER_ERROR' },
+      error: null,
+    });
+    const onComplete = vi.fn();
+    const { result } = renderHook(() => useMediaUpload('stickers', onComplete));
+
+    await act(async () => {
+      await result.current.handleBulkUpload(fileEvent('figurinha.webp', 'image/webp'));
+    });
+
+    const [payload] = mocks.insert.mock.calls[0] as [Record<string, unknown>];
+    expect(payload.category).toBe('outros');
+  });
+
+  it('emojis: state "ok" grava a category devolvida pela IA', async () => {
+    mocks.invoke.mockResolvedValue({ data: { category: 'risada', state: 'ok' }, error: null });
+    const onComplete = vi.fn();
+    const { result } = renderHook(() => useMediaUpload('custom_emojis', onComplete));
+
+    await act(async () => {
+      await result.current.handleBulkUpload(fileEvent('risada.png', 'image/png'));
+    });
+
+    const [payload] = mocks.insert.mock.calls[0] as [Record<string, unknown>];
+    expect(payload.category).toBe('risada');
+  });
+
+  it('audio_memes: basis "none" (falha) não grava a category devolvida', async () => {
+    mocks.invoke.mockResolvedValue({
+      data: { category: 'outros', basis: 'none', degraded: true, error_code: 'PROVIDER_ERROR' },
+      error: null,
+    });
+    const onComplete = vi.fn();
+    const { result } = renderHook(() => useMediaUpload('audio_memes', onComplete));
+
+    await act(async () => {
+      await result.current.handleBulkUpload(fileEvent());
+    });
+
+    const [payload] = mocks.insert.mock.calls[0] as [Record<string, unknown>];
+    expect(payload.category).toBe('outros');
+  });
+
+  it('audio_memes: basis "audio_content" grava a category devolvida', async () => {
+    mocks.invoke.mockResolvedValue({ data: { category: 'risada', basis: 'audio_content' }, error: null });
+    const onComplete = vi.fn();
+    const { result } = renderHook(() => useMediaUpload('audio_memes', onComplete));
+
+    await act(async () => {
+      await result.current.handleBulkUpload(fileEvent());
+    });
+
+    const [payload] = mocks.insert.mock.calls[0] as [Record<string, unknown>];
+    expect(payload.category).toBe('risada');
+  });
+});
