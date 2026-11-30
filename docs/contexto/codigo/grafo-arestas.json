@@ -5636,15 +5636,6 @@
    "src/hooks/analytics/usePerformanceSnapshots.ts",
    "src/lib/formatters.ts"
   ],
-  "src/components/performance/Prefetcher.tsx": [
-   "src/components/agents/AgentsView.tsx",
-   "src/components/contacts/ContactsView.tsx",
-   "src/components/dashboard/DashboardView.tsx",
-   "src/components/queues/QueuesView.tsx",
-   "src/components/reports/AdvancedReportsView.tsx",
-   "src/components/settings/SettingsView.tsx",
-   "src/lib/logger.ts"
-  ],
   "src/components/performance/VirtualizedList.tsx": [
    "src/lib/utils.ts"
   ],
@@ -5658,7 +5649,6 @@
   "src/components/performance/index.ts": [
    "src/components/performance/LazyRoutes.tsx",
    "src/components/performance/OptimizedImage.tsx",
-   "src/components/performance/Prefetcher.tsx",
    "src/components/performance/VirtualizedList.tsx"
   ],
   "src/components/permissions/PermissionMatrix.tsx": [

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "23a171f8e87f7cdd76312bab27426d3bc1d64af8",
+  "sha": "0015c4db612ab7d0473974fd9118fe1b4ec36c53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 22:13 UTC",
-  "files_total": 14829,
-  "code_files": 8342,
-  "code_lines": 1259320
+  "generated_at": "2026-11-30 23:21 UTC",
+  "files_total": 14828,
+  "code_files": 8341,
+  "code_lines": 1259122
  },
  "version": "1.3.2",
- "facts_hash": "b0a2b6154fdaddc8",
+ "facts_hash": "7b35c32668a2ad17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2543,
+   ".tsx": 2542,
    ".ts": 2082,
    ".mjs": 498,
    ".py": 125,
@@ -74694,7 +74694,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2369,
+  "components_count": 2368,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -74903,26 +74903,6 @@
    {
     "name": "useTour",
     "file": "src/components/onboarding/OnboardingTour.tsx"
-   },
-   {
-    "name": "usePrefetchRoute",
-    "file": "src/components/performance/Prefetcher.tsx"
-   },
-   {
-    "name": "usePrefetchData",
-    "file": "src/components/performance/Prefetcher.tsx"
-   },
-   {
-    "name": "useIntersectionPrefetch",
-    "file": "src/components/performance/Prefetcher.tsx"
-   },
-   {
-    "name": "useNetworkAwarePrefetch",
-    "file": "src/components/performance/Prefetcher.tsx"
-   },
-   {
-    "name": "usePreloadImages",
-    "file": "src/components/performance/Prefetcher.tsx"
    },
    {
     "name": "useReportsData",
@@ -78206,8 +78186,8 @@
   },
   {
    "module": "src/components",
-   "files": 2367,
-   "lines": 402976,
+   "files": 2366,
+   "lines": 402778,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -140222,14 +140202,6 @@
    {
     "file": "src/components/onboarding/OnboardingChecklist.tsx",
     "line": "const timer = setTimeout(() => setIsExpanded(false), 8000);"
-   },
-   {
-    "file": "src/components/performance/Prefetcher.tsx",
-    "line": "await new Promise((resolve) => setTimeout(resolve, 2000));"
-   },
-   {
-    "file": "src/components/performance/Prefetcher.tsx",
-    "line": "staleTime: 5 * 60 * 1000, // 5 minutes"
    },
    {
     "file": "src/components/queues/QueueCharts.tsx",
@@ -342432,31 +342404,6 @@
     "fica no denominador do score e não pode virar 0 MB / 0 ms / '4g'."
    ]
   },
-  "src/components/performance/Prefetcher.tsx": {
-   "path": "src/components/performance/Prefetcher.tsx",
-   "lines": 188,
-   "exports": [
-    "function usePrefetchRoute",
-    "function usePrefetchData",
-    "function PrefetchLink",
-    "function useIntersectionPrefetch",
-    "function useNetworkAwarePrefetch",
-    "function CriticalRoutePrefetcher",
-    "function ResourceHints",
-    "function usePreloadImages"
-   ],
-   "hooks": [
-    "usePrefetchRoute",
-    "usePrefetchData",
-    "useIntersectionPrefetch",
-    "useNetworkAwarePrefetch",
-    "usePreloadImages"
-   ],
-   "temporal": [
-    "await new Promise((resolve) => setTimeout(resolve, 2000));",
-    "staleTime: 5 * 60 * 1000, // 5 minutes"
-   ]
-  },
   "src/components/performance/VirtualizedList.tsx": {
    "path": "src/components/performance/VirtualizedList.tsx",
    "lines": 265,
@@ -342495,7 +342442,7 @@
   },
   "src/components/performance/index.ts": {
    "path": "src/components/performance/index.ts",
-   "lines": 17,
+   "lines": 7,
    "doc": "Performance utilities barrel export"
   },
   "src/components/performance/metricThresholds.ts": {
@@ -436200,10 +436147,20 @@
   }
  },
  "git": {
-  "sha": "23a171f8e87f7cdd76312bab27426d3bc1d64af8",
+  "sha": "0015c4db612ab7d0473974fd9118fe1b4ec36c53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0015c4d",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "chore(performance): remove Prefetcher.tsx (código morto) (#3472)",
+    "files": [
+     "src/components/performance/Prefetcher.tsx",
+     "src/components/performance/index.ts"
+    ]
+   },
    {
     "sha": "23a171f",
     "date": "2026-11-30",
@@ -436814,20 +436771,6 @@
      "src/hooks/integrations/__tests__/useTalkXTemplates.test.ts",
      "src/hooks/integrations/__tests__/useTalkXTemplates.testTemplate.host.test.tsx",
      "src/hooks/integrations/useTalkXTemplates.ts"
-    ]
-   },
-   {
-    "sha": "c6865c7",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(admin): aba Tarefas agendadas passa a ver todos os 30 jobs do banco (#3422)",
-    "files": [
-     "src/components/admin/CronJobsTab.tsx",
-     "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
-     "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
-     "src/components/admin/useTarefasAgendadas.ts",
-     "supabase/migrations/20261127130000_painel_tarefas_visiveis.sql",
-     "tests/contracts/admin-cron-jobs-rpc.contract.test.ts"
     ]
    }
   ],

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4630)",
+   "TypeScript (4629)",
    "Markdown (4004)",
    "SQL (3092)",
    "JSON (1939)",
@@ -1977,10 +1977,6 @@
     "arquivos": 6
    },
    {
-    "host": "fonts.googleapis.com",
-    "arquivos": 6
-   },
-   {
     "host": "projeto.teste.supabase.co",
     "arquivos": 6
    },
@@ -2002,6 +1998,10 @@
    },
    {
     "host": "db.invalid",
+    "arquivos": 5
+   },
+   {
+    "host": "fonts.googleapis.com",
     "arquivos": 5
    },
    {
@@ -2478,10 +2478,6 @@
    },
    {
     "host": "exemplo.com.br",
-    "arquivos": 1
-   },
-   {
-    "host": "fonts.gstatic.com",
     "arquivos": 1
    },
    {

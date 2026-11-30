@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 545,
+ "total": 543,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -1204,52 +1204,6 @@
     "src/pages/Index.tsx"
    ],
    "coberto_por_testes": 3
-  },
-  {
-   "arquivo": "src/components/performance/index.ts",
-   "hooks_exportados": [
-    "useIntersectionPrefetch",
-    "useNetworkAwarePrefetch",
-    "usePrefetchData",
-    "usePrefetchRoute",
-    "usePreloadImages"
-   ],
-   "linhas": 17,
-   "dominio": "components/performance",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/performance/Prefetcher.tsx",
-   "hooks_exportados": [
-    "useIntersectionPrefetch",
-    "useNetworkAwarePrefetch",
-    "usePrefetchData",
-    "usePrefetchRoute",
-    "usePreloadImages"
-   ],
-   "linhas": 188,
-   "dominio": "components/performance",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/performance/index.ts"
-   ],
-   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/components/reports/useReportsData.ts",

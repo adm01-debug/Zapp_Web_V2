@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23a171f8e8` · branch `main` · 2026-11-30 22:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0015c4db61` · branch `main` · 2026-11-30 23:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4042,8 +4042,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `setTimeout(() => setIsTestingSound(false), 1000);` | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | `setTimeout(() => setIsTesting(false), 1000);` | `src/components/notifications/NotificationTypeCards.tsx` |
 | `const timer = setTimeout(() => setIsExpanded(false), 8000);` | `src/components/onboarding/OnboardingChecklist.tsx` |
-| `await new Promise((resolve) => setTimeout(resolve, 2000));` | `src/components/performance/Prefetcher.tsx` |
-| `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/components/performance/Prefetcher.tsx` |
 | `const [dateRange, setDateRange] = useState(() => ({ from: subDays(new Date(), 6), to: new Date() }));` | `src/components/queues/QueueCharts.tsx` |
 | `const from = subDays(now, 6);` | `src/components/queues/QueuesComparisonDashboard.tsx` |
 | `const since = subDays(new Date(), 28);` | `src/components/reports/DemandForecast.tsx` |
@@ -4277,7 +4275,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_window := interval '60 seconds';` | `supabase/migrations/20261007000311_catalogo_rate_limit_politica_confiavel.sql` |
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
-| … +101 linhas — lista completa em `context.json` | |
+| `-- create or replace function public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text default 'B …` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
+| `IF p_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261009031958_talkx_v4_x041_atribuicao_negocio_ganho_receita_roi.sql` |
+| … +99 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

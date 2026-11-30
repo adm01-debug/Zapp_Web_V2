@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 960,
+ "total": 959,
  "orfaos": 41,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -647,7 +647,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -2574,7 +2574,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3333,7 +3333,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -9808,28 +9808,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/performance/Prefetcher.tsx",
-   "exports": [
-    "CriticalRoutePrefetcher",
-    "PrefetchLink",
-    "ResourceHints"
-   ],
-   "export_default": null,
-   "linhas": 188,
-   "dominio": "components/performance",
-   "hooks_locais": [
-    "useIntersectionPrefetch",
-    "useNetworkAwarePrefetch",
-    "usePrefetchData",
-    "usePrefetchRoute",
-    "usePreloadImages"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/performance/VirtualizedList.tsx",
    "exports": [
     "VirtualizedGrid",
@@ -10028,7 +10006,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -10106,7 +10084,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -11097,7 +11075,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {

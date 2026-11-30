@@ -28119,8 +28119,6 @@
    "src/components/monitoring/hooks/useDeadLetterReplay.ts",
    "src/components/monitoring/hooks/useInstancePauses.ts",
    "src/components/monitoring/hooks/useMonitoringActions.ts",
-   "src/components/performance/index.ts",
-   "src/components/performance/Prefetcher.tsx",
    "src/components/settings/ai-providers/useAIProviders.ts",
    "src/components/talkx/kit/useTalkXConfirm.tsx",
    "src/components/tasks/shared/pointerMedia.ts",

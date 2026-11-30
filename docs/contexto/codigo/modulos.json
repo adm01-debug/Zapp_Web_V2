@@ -5884,9 +5884,9 @@
   },
   {
    "modulo": "components/performance",
-   "arquivos": 9,
+   "arquivos": 8,
    "testes": 3,
-   "linhas": 1377,
+   "linhas": 1179,
    "itens_menu": [
     "Performance"
    ],
@@ -5894,7 +5894,7 @@
     "performance"
    ],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 4,
    "hooks_locais": [
     "useAIFeatureNavigation",
     "useAIInsights",
@@ -6098,7 +6098,6 @@
     "useInstancePauseControls",
     "useInstancePauses",
     "useInteractiveMessage",
-    "useIntersectionPrefetch",
     "useIsMobile",
     "useJourneyCalls",
     "useJourneyEmails",
@@ -6153,7 +6152,6 @@
     "useNarrowViewport",
     "useNavigationHistory",
     "useNegotiationGuard",
-    "useNetworkAwarePrefetch",
     "useNetworkStatus",
     "useNewConversation",
     "useNextBestAction",
@@ -6175,9 +6173,6 @@
     "usePointerCoarse",
     "usePostRejection",
     "usePrefersReducedMotion",
-    "usePrefetchData",
-    "usePrefetchRoute",
-    "usePreloadImages",
     "usePressaoLonga",
     "usePriceAnchoring",
     "useProductRecommendation",
@@ -6301,18 +6296,7 @@
     "useWhisperCount",
     "useWhisperMessagesMutation"
    ],
-   "hooks_definidos": [
-    "useIntersectionPrefetch",
-    "useNetworkAwarePrefetch",
-    "usePrefetchData",
-    "usePrefetchRoute",
-    "usePreloadImages",
-    "useIntersectionPrefetch",
-    "useNetworkAwarePrefetch",
-    "usePrefetchData",
-    "usePrefetchRoute",
-    "usePreloadImages"
-   ],
+   "hooks_definidos": [],
    "edges": [
     "ai-conversation-analysis",
     "ai-conversation-summary",
@@ -6641,7 +6625,6 @@
     "lib"
    ],
    "pacotes_externos": [
-    "@tanstack/react-query",
     "@tanstack/react-virtual",
     "framer-motion",
     "lucide-react",
