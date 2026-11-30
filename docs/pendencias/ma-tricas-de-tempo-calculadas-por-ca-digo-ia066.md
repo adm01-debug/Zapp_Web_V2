@@ -1,6 +1,6 @@
 # IA-066 — Métricas de tempo calculadas por código
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -38,3 +38,39 @@ Nenhuma registrada.
 
 - Espera/resposta/duração por timestamps
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## O que foi feito (29/11/2026)
+
+Antes o prompt da análise só dizia ao modelo para "considerar o tempo de resposta"
+(`ai-conversation-analysis/index.ts`), sem entregar **nenhum número** — o modelo então
+estimava a espera. Agora a conta é feita em código, sobre os `created_at` reais.
+
+**`supabase/functions/_shared/ai-conversation-pipeline.ts`**
+- `ConversationTurn` ganhou `created_at?: string`.
+- `computeConversationTiming(turns)` devolve:
+  - `totalMinutes` — da primeira à última mensagem do recorte;
+  - `avgCustomerWaitMinutes` / `maxCustomerWaitMinutes` — da **primeira** mensagem do
+    interlocutor ainda sem resposta até a nossa resposta (contar par a par subestimava
+    quando ele manda várias mensagens seguidas);
+  - `avgAgentResponseMinutes` — da nossa mensagem até a resposta dele;
+  - `customerWaits` e `turnsWithoutTimestamp`.
+- Ordena por horário real, não pela ordem do array; horário inválido é descartado em
+  vez de produzir `NaN`; sem interlocutor identificado as médias ficam `null` (não
+  inventa zero).
+
+**`supabase/functions/ai-conversation-analysis/index.ts`** — o resultado entra no
+contexto do prompt com a instrução explícita **"NÃO estime"**, e diz quantas mensagens
+ficaram fora do cálculo por não ter horário.
+
+### Evidência
+
+| Verificação | Resultado |
+| --- | --- |
+| `tests/contracts/ia066-tempos-medidos.contract.test.ts` | **7/7 verdes** |
+| Contratos vizinhos (análise, mensagens, golden set) | **33/33 verdes** |
+| `deno check supabase/functions/ai-conversation-analysis/index.ts` | limpo |
+| `tsc --noEmit -p tsconfig.app.json` | limpo |
+
+Caso real do teste: interlocutor manda às 10:00 e 10:02, respondemos 10:12, ele
+responde 10:30, respondemos 10:33 → espera média **7,5 min** (12 e 3), maior espera
+**12 min**, nosso tempo de resposta **18 min**, conversa de **33 min**. O teste fixa
+os 12 min (e não 10) justamente para travar o erro de contar só do último par.

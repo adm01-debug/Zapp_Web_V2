@@ -34,6 +34,7 @@ import { useChatPanelHandlers } from './chat/useChatPanelHandlers';
 import type { TransferTargetType } from './TransferDialog';
 import { fillQuickReplyVariables } from './template-utils';
 import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
+import { useConversationActions } from '@/hooks/chat/useConversationActions';
 
 const WhisperMode = lazy(() => import('./WhisperMode').then(m => ({ default: m.WhisperMode })));
 const NextBestActionEngine = lazy(() => import('./NextBestActionEngine').then(m => ({ default: m.NextBestActionEngine })));
@@ -455,6 +456,10 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
     if (files.length > 0 && fileUploaderRef.current) fileUploaderRef.current.handleExternalFiles(files);
   };
 
+  // "Assumir"/"Devolver à fila" (RPCs assume_conversation /
+  // return_conversation_to_queue, existentes desde outubro e nunca ligadas na UI).
+  const { assumeConversation, returnToQueue, profileId } = useConversationActions();
+
   const ambient = useAmbientColor(conversation.sentiment);
 
   return (
@@ -475,6 +480,8 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
             onCloseConversation={() => openDialog('closeDialog')}
             onArchive={onArchiveConversation}
             onReopenConversation={onReopenConversation}
+            onAssumeConversation={assumeConversation} onReturnToQueue={returnToQueue}
+            currentProfileId={profileId}
             isFavorite={isFavorite} onToggleFavorite={onToggleFavorite}
             lastMessages={lastContactMessages}
             allMessages={allMessagesForHeader}

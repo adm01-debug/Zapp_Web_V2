@@ -38,3 +38,14 @@ Nenhuma registrada.
 
 - Contador × max_chars, validação ao digitar
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Conferência de implementação (29/11/2026)
+
+**JÁ ESTAVA IMPLEMENTADO — o registro estava defasado.**
+
+- `src/components/talkx/TalkXMessageEditor.tsx:52,121,205-217` — prop `limit` (limite do
+  provedor), `overLimit` e contador visível `usados/limite`, com aviso
+  "`N` acima do limite". Valida também variáveis desconhecidas ao digitar.
+- Integrado em `src/components/talkx/TalkXCampaignWizard.tsx:638` (`limit={MESSAGE_LIMIT}`).
+- Coberto por `src/components/talkx/__tests__/TalkXMessageEditor.test.tsx`.
+
+Nada a fazer neste item.

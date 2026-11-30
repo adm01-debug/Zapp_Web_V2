@@ -1,6 +1,6 @@
 # X120 — Checagens de lançamento no servidor
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -17,6 +17,12 @@ Checagens de lançamento no servidor.
 - **Existe hoje** (evidência da auditoria): Nada (0)
 - **Falta**: RPC
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Implementado (verificado no código — o doc estava defasado)
+
+- **Banco** — `supabase/migrations/20261010042500_talkx_campaign_launch_checks.sql`: RPC `talkx_campaign_launch_checks(p_campaign_id uuid)`, anon revogado, `authenticated` com grant.
+- **Hook** — `src/hooks/integrations/useTalkXLaunchChecks.ts` + teste `src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx`.
+- **Integrado na tela** — `src/components/talkx/TalkXWizardDelivery.tsx:22` (import), `:353` (chamada), `:474` (blockers do servidor exibidos e travando o lancamento). Regra: servidor e a fonte da verdade, o cliente nao decide sozinho.
 
 ## Camadas afetadas
 

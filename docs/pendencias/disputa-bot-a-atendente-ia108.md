@@ -38,3 +38,59 @@ Nenhuma registrada.
 
 - Pausa do bot após intervenção humana
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## O que foi feito (29/11/2026)
+
+**Causa raiz.** O `chatbot-l1` escolhia o flow pela conexão e respondia, sem
+nunca perguntar se um humano já estava atendendo. Nada registrava quem
+respondia: `contacts.assigned_to` mudava, mas o bot não lia isso.
+
+**Banco.** `conversation_ownership` (PK `contact_id + whatsapp_connection_id`,
+`owner_kind in ('agent','bot')`, `held_until`) e as RPCs `conversation_owner`,
+`register_conversation_ownership`, `hold_conversation`,
+`release_conversation_ownership`. Posse vencida = livre (sem rotina de faxina).
+Sem policy de INSERT/UPDATE/DELETE para `authenticated`: posse não se forja.
+
+**As três portas de assunção passaram a registrar posse** — nenhuma mudou de
+assinatura, retorno, permissão ou validação:
+
+| Porta | Onde | Efeito |
+|---|---|---|
+| `transfer_conversation` | chat, lista, lote, handoff | destino atendente → posse 30 min; destino fila → libera |
+| `assume_conversation` | "Assumir conversa" | posse 30 min |
+| `return_conversation_to_queue` | "Devolver à fila" | libera (o bot volta) |
+
+**Bot.** `chatbot-l1` consulta a posse antes de gerar resposta, **fail-closed**:
+sem saber quem responde, ele não fala. Dono `agent` → `human_took_over`.
+Erro na consulta → `ownership_unavailable`.
+
+**UI.** `assume_conversation` e `return_conversation_to_queue` existiam no banco
+desde 20261011094027 (autorização por fila, auditoria em `audit_logs`,
+compare-and-set) e **nenhuma tela as chamava** — o único jeito de pegar uma
+conversa era transferi-la para si. Agora o menu do cabeçalho do chat mostra
+"Assumir conversa" (quando não é minha) e "Devolver à fila" (quando é minha),
+com estado de espera e erro preso no menu.
+
+### Evidência
+
+| Verificação | Resultado |
+|---|---|
+| Cadeia de migrations em Postgres 16 (20261011094027 → 160000 → 161000 → 162000), aplicada e reaplicada | OK, idempotente |
+| Assinaturas após a cadeia | únicas — sem colisão de `assume_conversation` |
+| Assumir → posse | `agent` + `assigned_to` preenchido + evento `assumed` |
+| Devolver à fila → posse | `null` + `assigned_to` `null` + evento `conversation_returned_to_queue` |
+| Transferir para atendente / para fila | `agent` / `null` |
+| Compare-and-set da transferência | 40001 preservado |
+| Conversa arquivada ao assumir | recusada (`conversation_not_active`) |
+| Sem login / `p_minutes` fora de 1..720 | 42501 / 22023 |
+| `deno test` do `chatbot-l1` | **12/12** |
+| Testes de `ChatPanelHeader` (assumir/devolver) | **7/7** |
+| Suíte `src/components/inbox` + `src/hooks/chat` + `src/hooks/inbox` | **3434 passaram, 0 falhas** |
+| `tsc --noEmit -p tsconfig.app.json` | limpo |
+| `lint-ratchet` | 0 dívida nova |
+
+### Não verificado
+
+- Migrations **não aplicadas em produção** — aguarda o merge da PR.
+- `assume_conversation` exige que quem chama pertença à fila do contato
+  (`queue_members`). Num contato sem fila, "Assumir" fica indisponível na
+  prática — é o contrato original da RPC, preservado de propósito.

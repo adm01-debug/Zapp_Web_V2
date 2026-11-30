@@ -38,3 +38,32 @@ Nenhuma registrada.
 
 - Não usar assigned_to atual
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+---
+
+## Implementado (29/11/2026)
+
+Causa: `useSLAMetrics` agrupava a 1ª resposta por `contacts.assigned_to` — o dono
+**atual** do contato. Transferir a conversa zerava a métrica do atendente anterior
+e dava ao novo uma conversa que ele nunca atendeu.
+
+- `supabase/migrations/20261129170000_dash022_sla_autoria_do_fato.sql` — RPC
+  `sla_first_response_by_actor(p_since timestamptz)` devolve
+  `agent_id, queue_id, evaluated, on_time, breached, pending` resolvendo a autoria
+  pelo último evento de atribuição em `conversation_events`
+  (`agent|transfer|queue_transfer|transfer_to_human`) com
+  `created_at <= first_response_at`. Sem evento → dono atual (para o registro não
+  sumir); sem nenhum dos dois → sem agente. `SECURITY INVOKER` (as RLS de
+  `conversation_sla`/`conversation_events` já filtram), `anon` sem EXECUTE.
+- `useSLAMetrics.ts` passa a chamar a RPC; se ela não estiver no banco
+  (`PGRST202`) cai no agrupamento antigo, sem quebrar tela.
+- Tipo novo em `src/integrations/supabase/types.ts`.
+
+**Validado em Postgres 16** (`docker`): migration aplicada e reaplicada;
+contato com Ana atendendo e depois transferido para Bia → 1ª resposta creditada a
+**Ana** (`on_time=1`), Bia ausente; contato nunca atribuído caiu no dono atual;
+`anon` sem EXECUTE, `authenticated` com EXECUTE.
+
+**Testes**: `useSLAMetrics.test.tsx` 10/10 (novo caso prova que a 1ª resposta vai
+para o agente do fato, não para o dono atual); `dashboard`+`sla`+`business` →
+**401/401**; `tsc` limpo; `lint-ratchet` 0 dívida nova.

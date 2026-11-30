@@ -97,6 +97,20 @@ export async function handleChatbotL1Request(req: Request): Promise<Response> {
       return jsonResponse({ handled: false, reason: 'no_active_flow' }, 200, req);
     }
 
+    // IA-108 — disputa bot × atendente. Com o flow ativo o bot respondia mesmo
+    // depois de um humano assumir a conversa, às vezes contradizendo o que ele
+    // acabou de dizer. Quem tem a posse responde; se é o atendente, o bot cala.
+    const { data: dono, error: donoErro } = await supabase
+      .rpc('conversation_owner', { p_contact_id: contactId, p_connection_id: connectionId });
+    if (donoErro) {
+      // Fail-closed: sem saber quem responde, não fala por cima do atendente.
+      console.error('[chatbot-l1] falha ao ler posse da conversa', donoErro.message);
+      return jsonResponse({ handled: false, reason: 'ownership_unavailable' }, 200, req);
+    }
+    if (dono === 'agent') {
+      return jsonResponse({ handled: false, reason: 'human_took_over' }, 200, req);
+    }
+
     // RAG: Search Knowledge Base
     const { data: relevantArticles } = await supabase
       .rpc('search_knowledge_base', { search_query: message, max_results: 5 });

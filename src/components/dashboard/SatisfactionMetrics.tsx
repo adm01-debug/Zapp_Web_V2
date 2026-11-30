@@ -3,7 +3,7 @@ import { MessageCircle, Users, Crown, TrendingUp, BarChart3, Star, Layers, X, Li
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { cn } from '@/lib/utils';
 import { useSatisfactionBreakdown } from '@/hooks/business/useCSAT';
-import { NPS_SURVEY_LIMIT, useNPSSurveys } from '@/hooks/business/useNPSSurveys';
+import { useNPSMetrics, useNPSSurveys } from '@/hooks/business/useNPSSurveys';
 import { DashboardCard, SectionHeader, CardSelect, PrimaryButton, InitialsAvatar } from './overview/DashboardCard';
 import { DashboardKpiCard } from './overview/DashboardKpiCard';
 import { CHART_TICK_FONT_SIZE_SM, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
@@ -45,20 +45,12 @@ export function SatisfactionMetrics() {
   const [queueMode, setQueueMode] = useState('csat');
   const [topN, setTopN] = useState('5');
   const { data: breakdown, isLoading, isError, refetch } = useSatisfactionBreakdown(periodDays as 7 | 30 | 90);
-  const { surveys: npsSurveys, isTruncated: npsTruncated } = useNPSSurveys();
+  const { surveys: npsSurveys } = useNPSSurveys();
+  // NPS do período agregado no banco (DASH-034): a leitura local de até 500 linhas
+  // não dava conta de períodos com mais respostas que isso.
+  const { metrics: npsPeriodo } = useNPSMetrics(periodDays);
 
-  // react-hooks/purity acusa `Date.now()` (mesmo fora do useMemo) mas não `new Date()`
-  // (mesmo padrão já usado em GreetingBanner.tsx) — daí getTime() em vez de Date.now().
-  const now = new Date().getTime();
-  const npsScore = useMemo(() => {
-    if (!npsSurveys?.length) return null;
-    const cutoffMs = periodDays * 86400000;
-    const filtered = npsSurveys.filter(s => now - Date.parse(s.created_at) <= cutoffMs);
-    if (!filtered.length) return null;
-    const promoters = filtered.filter(s => s.score >= 9).length;
-    const detractors = filtered.filter(s => s.score <= 6).length;
-    return Math.round(((promoters - detractors) / filtered.length) * 100);
-  }, [npsSurveys, periodDays, now]);
+  const npsScore = npsPeriodo ? Math.round(npsPeriodo.npsScore) : null;
 
   const hasCsat = (breakdown?.totalResponses ?? 0) > 0;
   const hasQueue = (breakdown?.byQueue?.length ?? 0) > 0;
@@ -108,7 +100,7 @@ export function SatisfactionMetrics() {
         <DashboardKpiCard index={1} size="hero" label="NPS" value={npsScore != null ? String(npsScore) : '—'}
           valueClassName={npsScore != null ? getNPSColor(npsScore) : 'text-muted-foreground'}
           delta={npsScore != null
-            ? (npsTruncated ? { text: `baseado nas últimas ${NPS_SURVEY_LIMIT} respostas`, tone: 'muted' } : null)
+            ? { text: `${npsPeriodo!.totalResponses} respostas no período`, tone: 'muted' }
             : { text: hasNpsSurveys ? 'sem respostas no período' : 'nenhuma pesquisa enviada ainda', tone: 'muted' }}
           tile="blue" icon={Users} bars={null} barsColor="blue" chart="bars"
           aside={npsScore == null ? <KpiEmptyAside icon={BarChart3} label={hasNpsSurveys ? 'Sem respostas no período' : 'Sem pesquisas enviadas'} /> : undefined}
