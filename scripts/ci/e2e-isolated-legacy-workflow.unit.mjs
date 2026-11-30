@@ -156,8 +156,13 @@ test('legado prepara Bun e ferramentas TLS antes do backend; browsers vêm da im
   assert.equal(nestedValue(controller, 'env', 'E2E_OUTPUT'), '${{ runner.temp }}/e2e-isolated-suite-${{ matrix.name }}');
 });
 
-for (const failed of [false, true]) for (const checkout of ['success', 'failure', 'skipped', 'cancelled']) {
-  test(`alerta preservado exige checkout confiável: failure=${failed}, checkout=${checkout}`, () => {
-    assert.equal(conditionAllows(conditionOf(alert), { 'failure()': failed, 'steps.checkout.outcome': checkout }), failed && checkout === 'success');
+// E83: o alerta tambem dispara quando o job e cancelado por `timeout-minutes`
+// (conclusao `cancelled`), por isso `cancelled()` entra no guard.
+for (const failed of [false, true]) for (const cancelled of [false, true]) for (const checkout of ['success', 'failure', 'skipped', 'cancelled']) {
+  test(`alerta preservado exige checkout confiavel: failure=${failed}, cancelled=${cancelled}, checkout=${checkout}`, () => {
+    assert.equal(conditionAllows(conditionOf(alert), {
+      'failure()': failed, 'cancelled()': cancelled,
+      'steps.checkout.outcome': checkout, 'github.ref': 'refs/heads/main',
+    }), (failed || cancelled) && checkout === 'success');
   });
 }
