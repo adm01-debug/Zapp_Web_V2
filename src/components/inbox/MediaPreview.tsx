@@ -1,4 +1,4 @@
-import { useState, forwardRef, useRef } from 'react';
+import { useState, forwardRef, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { log } from '@/lib/logger';
 import {
@@ -13,6 +13,12 @@ import { VideoFullscreen } from './VideoFullscreen';
 import { useResolvedStorageUrl } from '@/hooks/storage/useResolvedStorageUrl';
 import { useMediaElementVolume } from '@/hooks/communication/useMediaElementVolume';
 import { useDownloadPermission } from '@/hooks/system/useDownloadPermission';
+import type { MediaItem } from './media-gallery/mediaUtils';
+
+// ARQ-NP3 (política D2 — arquivo só dentro do ZAPP): o documento abre no
+// visualizador interno, não numa aba nova do navegador.
+const MediaPreviewDialog = lazy(() =>
+  import('./media-gallery/MediaPreviewDialog').then((m) => ({ default: m.MediaPreviewDialog })));
 
 function getFileIcon(fileName: string, mimeType?: string) {
   const extension = getFileExtension(fileName).toLowerCase();
@@ -35,6 +41,7 @@ interface DocumentPreviewProps {
 
 export function DocumentPreview({ url, fileName, fileSize, isSent }: DocumentPreviewProps) {
   const [isDownloading, setIsDownloading] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const { canDownload } = useDownloadPermission();
   const extension = getFileExtension(fileName).toUpperCase();
   // Resolve signed URL so documents remain accessible when the bucket is private.
@@ -79,11 +86,23 @@ export function DocumentPreview({ url, fileName, fileSize, isSent }: DocumentPre
   // U2 — o cartão do documento abre no clique; sem papel e sem teclas, abrir era
   // privilégio do mouse (a V3 já faz este caminho). Enter e Espaço abrem; o
   // `preventDefault` do Espaço evita rolar a conversa.
+  // ARQ-NP3 — abre no visualizador interno (MediaPreviewDialog), nunca em nova
+  // aba do navegador (política D2: arquivo só dentro do ZAPP).
   const handleOpen = () => {
-    if (resolvedUrl) window.open(resolvedUrl, '_blank', 'noopener,noreferrer');
+    if (resolvedUrl) setPreviewOpen(true);
+  };
+
+  const previewItem: MediaItem = {
+    id: url,
+    url,
+    type: 'document',
+    filename: fileName,
+    created_at: new Date().toISOString(),
+    caption: null,
   };
 
   return (
+    <>
     <motion.div
       whileHover={{ scale: 1.02 }}
       className={cn(
@@ -129,6 +148,12 @@ export function DocumentPreview({ url, fileName, fileSize, isSent }: DocumentPre
         {isDownloading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
       </motion.button>
     </motion.div>
+    {previewOpen && (
+      <Suspense fallback={null}>
+        <MediaPreviewDialog item={previewItem} open={previewOpen} onOpenChange={setPreviewOpen} />
+      </Suspense>
+    )}
+    </>
   );
 }
 
