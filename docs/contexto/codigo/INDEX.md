@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9a1ee76e73027cf6454256560b34d0f5f2ce53e8` (2026-11-29T22:50:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a77d228e3af092cadb0b86386a3b88ec81ad84a9` (2026-11-29T23:06:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -406,21 +406,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97760 nós · 164177 arestas · 9027 comunidades · grafo do commit `9a1ee76e`
+- 97760 nós · 164179 arestas · 9026 comunidades · grafo do commit `a77d228e`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1230), lucide-react (1208), react (1150), utils.ts (995), input.tsx (950), vitest (756), cn (591), @tanstack/react-query (524), DashboardView.tsx (470), schemas.ts (448), ref_node_assert (441)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (32)
-- docs/DB-INVENTORY.md (29)
+- docs/DB-INVENTORY.md (28)
 - docs/talkx/ESTADOS.md (26)
 - ESTADO.md (24)
-- supabase/schema-manifest.json (19)
-- src/integrations/supabase/types.ts (18)
-- supabase/schema-catalog.json (17)
+- supabase/schema-manifest.json (18)
+- src/integrations/supabase/types.ts (17)
+- supabase/schema-catalog.json (16)
 - .github/workflows/db-guard.yml (13)
-- scripts/db-audit/grants-baseline.json (12)
+- scripts/db-audit/grants-baseline.json (11)
 - docs/agentes/github-ci.md (10)
 - docs/pendencias/_ordem.md (10)
 - .github/workflows/ci.yml (9)
@@ -533,7 +533,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PROJECT_TEMPLATE.md` — 🏗️ Template de Projeto Base - WhatsApp CRM (875 linhas)
 - `docs/PROMPT_LOVABLE_CRM360_INTEGRATION.md` — PROMPT PARA LOVABLE — Integração completa CRM 360° no zapp-web (222 linhas)
 - `docs/PROMPT_LOVABLE_INTELLIGENCE_PANEL.md` — PROMPT LOVABLE — Integração do Painel de Inteligência Comercial (96 linhas)
-- `docs/PRONTO_PRODUCAO.md` — Pronto para produção — fluxos críticos do Zapp Web V2 (73 linhas)
+- `docs/PRONTO_PRODUCAO.md` — Pronto para produção — fluxos críticos do Zapp Web V2 (82 linhas)
 - `docs/README.md` — 📚 ZAPP-WEB Documentation (98 linhas)
 - `docs/REALTIME-CHANNELS-INVENTORY.md` — Inventário dos canais Realtime — Zapp Web V2 (143 linhas)
 - `docs/SLA-ESCALATION-CRON.md` — SLA Escalation Cron — Documentação Técnica (273 linhas)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `a77d228e` chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)
 - 2026-11-29 `9a1ee76e` fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)
 - 2026-11-29 `2f85ea93` docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)
 - 2026-11-29 `df47c915` fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `7f0ca355` chore(contexto): main recebe o snapshot gerado (automatico) (#3434)
 - 2026-11-28 `e363c30b` chore(docs): F17, E09 e E83 verificados como prontos (#3444)
 - 2026-11-28 `f5373f7c` feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)
-- 2026-11-28 `de83dab8` feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

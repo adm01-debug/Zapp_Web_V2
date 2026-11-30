@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9a1ee76e73027cf6454256560b34d0f5f2ce53e8",
+  "commit": "a77d228e3af092cadb0b86386a3b88ec81ad84a9",
   "branch": "main",
-  "data_commit": "2026-11-29T22:50:53-03:00",
+  "data_commit": "2026-11-29T23:06:19-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a77d228e",
+    "data": "2026-11-29",
+    "assunto": "chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)"
+   },
    {
     "sha": "9a1ee76e",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "c6865c72",
     "data": "2026-11-27",
     "assunto": "feat(admin): aba Tarefas agendadas passa a ver todos os 30 jobs do banco (#3422)"
-   },
-   {
-    "sha": "1c90916b",
-    "data": "2026-11-26",
-    "assunto": "fix(talkx): trilha do envio de teste volta a ser legivel (grant select) (#3410)"
    }
   ],
-  "arquivos_mudados_7d": 1904,
+  "arquivos_mudados_7d": 1905,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -215,15 +215,15 @@
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 17
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
+    "arquivo": "scripts/e2e-isolated/images.lock.json",
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/e2e-isolated/images.lock.json",
+    "arquivo": "src/components/inbox/chat/ChatPanelHeader.tsx",
     "mudancas": 5
    }
   ],

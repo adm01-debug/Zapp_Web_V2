@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "9a1ee76e73027cf6454256560b34d0f5f2ce53e8",
+ "commit_do_grafo": "a77d228e3af092cadb0b86386a3b88ec81ad84a9",
  "grafo_atual": true,
  "nos": 97760,
- "arestas": 164177,
- "comunidades_total": 9027,
+ "arestas": 164179,
+ "comunidades_total": 9026,
  "relacoes": {
   "calls": 16629,
   "case_of": 12,
@@ -27,12 +27,12 @@
   "rationale_for": 48,
   "re_exports": 956,
   "reads_from": 2656,
-  "references": 13547,
+  "references": 13549,
   "triggers": 497
  },
  "origem": {
   "EXTRACTED": 152758,
-  "INFERRED": 11419
+  "INFERRED": 11421
  },
  "comunidades": [
   {
@@ -3590,7 +3590,7 @@
   "docs/PROJECT_TEMPLATE.md": "🏗️ Template de Projeto Base - WhatsApp CRM",
   "docs/PROMPT_LOVABLE_CRM360_INTEGRATION.md": "PROMPT PARA LOVABLE — Integração completa CRM 360° no zapp-web",
   "docs/PROMPT_LOVABLE_INTELLIGENCE_PANEL.md": "PROMPT LOVABLE — Integração do Painel de Inteligência Comercial",
-  "docs/PRONTO_PRODUCAO.md": "Pronto para produção — fluxos críticos do Zapp Web V2",
+  "docs/PRONTO_PRODUCAO.md": ".failed",
   "docs/README.md": "🗺️ Índice da Documentação",
   "docs/REALTIME-CHANNELS-INVENTORY.md": "Inventário dos canais Realtime — Zapp Web V2",
   "docs/SLA-ESCALATION-CRON.md": "SLA Escalation Cron — Documentação Técnica",

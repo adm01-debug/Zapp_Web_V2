@@ -1,17 +1,17 @@
 # Graph Report - Zapp_Web_V2  (2026-11-30)
 
 ## Corpus Check
-- 13866 files · ~16,558,290 words
+- 13866 files · ~16,558,401 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 101 file(s) not represented in the graph (top: .tsv 40, .csv 13, .css 12)
 
 ## Summary
-- 97760 nodes · 164177 edges · 9027 communities (5513 shown, 3514 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 11419 edges (avg confidence: 0.94)
+- 97760 nodes · 164179 edges · 9026 communities (5512 shown, 3514 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 11421 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9a1ee76e`
+- Built from commit: `a77d228e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -98,6 +98,7 @@
 - ai-proxy/index.ts
 - edge-deploy/manifest-lib.mjs
 - periodRange.ts
+- .failed
 - useInboxFilters
 - 00_PROMPT_MESTRE_DASHBOARD_WIDE_24_FULLHD_ZAPP_WEB_V2 (1).md
 - 8. Cartões executáveis 001–100
@@ -106,7 +107,6 @@
 - lamejs
 - apply
 - docs/ia/README.md
-- .failed
 - cenarios.mjs
 - useMyWorkItems.ts
 - CallEngine.test.ts
@@ -3939,7 +3939,6 @@
 - PLANO — CONSISTÊNCIA DE DESIGN NO SISTEMA INTEIRO (3 CARTÕES)
 - PLANO — JANELA DE VISUALIZAÇÃO DO ARQUIVO MENOR (ABA ARQUIVOS) — 5 ETAPAS
 - 11. Integrações externas — main @ a49ef4ad5
-- Pronto para produção — fluxos críticos do Zapp Web V2
 - Runbook — Bloqueio da Meta (WhatsApp)
 - Runbook: Rotação do CRON_SECRET (sincronização em 3 lugares)
 - Exceções conscientes — tipografia (Design System/UI)
@@ -7148,7 +7147,7 @@
 ## Import Cycles
 - 5-file cycle: `src/hooks/auth/useAuth.tsx -> src/hooks/system/useOfflineCache.ts -> src/hooks/chat/useRealtimeMessages.ts -> src/hooks/realtime/useRealtimeNotifications.ts -> src/hooks/system/useNotificationSettings.ts -> src/hooks/auth/useAuth.tsx`
 
-## Communities (9027 total, 3514 thin omitted)
+## Communities (9026 total, 3514 thin omitted)
 
 ### Community 0 - "Communities (9103 total, 3575 thin omitted)"
 Cohesion: 0.00
@@ -7485,41 +7484,41 @@ Nodes (80): Arquivo × achado × evidência, Dossiê — claude__fix-copilot-bri
 Cohesion: 0.04
 Nodes (74): 10. Testes, 11. Fora de escopo / limites, 1. O que é e para quem, 2. Atalhos e calendário (o mesmo seletor da IA), 3. A data usada: `created_at`, no fuso do navegador, 4. Como o filtro se combina com tipo, busca e ordem, 5. Carga de páginas antigas (varredura do período), 6. Contadores (cabeçalho e chips) (+66 more)
 
-### Community 82 - "useInboxFilters"
+### Community 82 - ".failed"
+Cohesion: 0.02
+Nodes (97): E.1 Colunas de status no banco, E.2 Mapas de transição declarados no código, E.4 Enums e listas de valores, E. Estados, máquinas de estado e transições, 1. Uso de IA registrado (`ai_usage_logs`, últimos 90 dias), 2. Custo, 3. Fila de IA (`ai_jobs`), 4. Volume de conversas (o que alimentaria o RADAR) (+89 more)
+
+### Community 83 - "useInboxFilters"
 Cohesion: 0.04
 Nodes (82): src/components/inbox/conversation-list/StatusChips.tsx, HZ3-012 useUrlFilters, Itens FORA DO ESCOPO ou excluídos (registrados), 3.3 NÃO tocar, 063 — Presets, persistência e sincronização de filtros da inbox, Adendo (11/10, validação do E2), Cartões, Fatos verificados (+74 more)
 
-### Community 83 - "00_PROMPT_MESTRE_DASHBOARD_WIDE_24_FULLHD_ZAPP_WEB_V2 (1).md"
+### Community 84 - "00_PROMPT_MESTRE_DASHBOARD_WIDE_24_FULLHD_ZAPP_WEB_V2 (1).md"
 Cohesion: 0.02
 Nodes (101): 0. FINALIDADE DESTE PROMPT, 100. EXECUÇÃO DESTE PROMPT MESTRE, 104. PRINCÍPIO FINAL, 10. SHELL GLOBAL DO DASHBOARD, 11. HEADER GLOBAL, 12. FILTROS GLOBAIS, 13. FILTROS CONTEXTUAIS, 14. NAVEGAÇÃO DO DASHBOARD (+93 more)
 
-### Community 84 - "8. Cartões executáveis 001–100"
+### Community 85 - "8. Cartões executáveis 001–100"
 Cohesion: 0.02
 Nodes (101): 001 — Ler as regras e declarar entendimento, 002 — Sincronizar a base de trabalho sem destruir alterações, 003 — Fixar e registrar o ambiente de ferramentas, 004 — Criar o diário de execução e a matriz de decisões, 005 — Verificar identidades de todos os alvos sem mutação, 006 — Tratar o URL autenticado do MCP como credencial exposta, 007 — Inventariar superfícies de segredo e dados sensíveis, 008 — Capturar o baseline completo da revisão atual (+93 more)
 
-### Community 85 - "snapshot.py"
+### Community 86 - "snapshot.py"
 Cohesion: 0.06
 Nodes (96): decimal, Exception, psycopg, psycopg_rows, api(), api_section(), approx(), banner() (+88 more)
 
-### Community 86 - "useRealtimeMessages.ts"
+### Community 87 - "useRealtimeMessages.ts"
 Cohesion: 0.04
 Nodes (56): Comportamentos protegidos na V3 que a V2 tem e NAO testa (LACUNAS reais de teste), MessageBubbleUnsupportedProps, ContactTypeFilterProps, filterByContactType(), FilterOption, conversas, grupo, pessoa (+48 more)
 
-### Community 87 - "lamejs"
+### Community 88 - "lamejs"
 Cohesion: 0.05
 Nodes (53): A11Y-CONFIG_ADMIN_SHELL-04 — Fechar do painel de notificações, fechar do tour e voltar dos temas sem nome acessível · **P1**, lamejs(), Ac(), Bc(), c(), ca(), Cc(), da() (+45 more)
 
-### Community 88 - "apply"
+### Community 89 - "apply"
 Cohesion: 0.02
 Nodes (87): Arquivo × achado × evidência, claude__feat-remove-special-agent-261113 — INCORPORADA, Lacunas a recuperar, Observação (fora do escopo da branch), Produção (leitura, MCP `SUPABASE - ZAPP WEB V2 - MCP`, 2026-11-15, projeto tnnnlkbymytvtqngbbqh), Propósito, Verificação adversarial, 1. As lacunas realmente não estão na main (verificado por mim) (+79 more)
 
-### Community 89 - "docs/ia/README.md"
+### Community 90 - "docs/ia/README.md"
 Cohesion: 0.02
 Nodes (79): 1. O que já existe (medido, para não projetar no vazio), 2. Os três escopos, 3. Os três sinais, 4. Deduplicação: a identidade do incidente, 5. Bloquear apenas a capacidade afetada, 6. Limiares, 7. Como o aceite se prova (planejado para a etapa de implementação), 8. Fora do escopo desta etapa (+71 more)
-
-### Community 90 - ".failed"
-Cohesion: 0.02
-Nodes (91): E.1 Colunas de status no banco, E.2 Mapas de transição declarados no código, E.4 Enums e listas de valores, E. Estados, máquinas de estado e transições, 1. Uso de IA registrado (`ai_usage_logs`, últimos 90 dias), 2. Custo, 3. Fila de IA (`ai_jobs`), 4. Volume de conversas (o que alimentaria o RADAR) (+83 more)
 
 ### Community 91 - "cenarios.mjs"
 Cohesion: 0.03
@@ -22777,5789 +22776,5789 @@ Nodes (6): 1. Estado verificado (dia/2026-10-07), 2. Decisões (o dono pode reve
 Cohesion: 0.29
 Nodes (7): 11. Integrações externas — main @ a49ef4ad5, Auditoria (reexecução 2026-11-13 22:59–23:12 UTC), Bloqueios que dependem do dono, Promovidos vs relatório anterior (81f67b0db), Regressões vs relatório anterior, Removidos, Secrets de edge — cruzamento código × produção (37 nomes em produção, lista de 22:59 UTC)
 
-### Community 3929 - "Pronto para produção — fluxos críticos do Zapp Web V2"
-Cohesion: 0.29
-Nodes (6): Estado em 2026-11-01 (levantamento de 01/11, ~23:30 UTC), Guardas de banco (db-live-guard), Ledger de migrations — situação normal, Onde está o código de cada fluxo, Ordem de ataque, Pronto para produção — fluxos críticos do Zapp Web V2
-
-### Community 3930 - "Runbook — Bloqueio da Meta (WhatsApp)"
+### Community 3929 - "Runbook — Bloqueio da Meta (WhatsApp)"
 Cohesion: 0.29
 Nodes (6): Checklist de resposta, Envio com a conexão fora (E02), O que NÃO fazer, Runbook — Bloqueio da Meta (WhatsApp), Sintomas, Verificar se a volta é real
 
-### Community 3931 - "Runbook: Rotação do CRON_SECRET (sincronização em 3 lugares)"
+### Community 3930 - "Runbook: Rotação do CRON_SECRET (sincronização em 3 lugares)"
 Cohesion: 0.29
 Nodes (6): O que é, Procedimento (ordem obrigatória), Quando rotar, Rollback, Runbook: Rotação do CRON_SECRET (sincronização em 3 lugares), Segredos autocontidos (padrão Multiplix) — rotação em UM lugar só
 
-### Community 3932 - "Exceções conscientes — tipografia (Design System/UI)"
+### Community 3931 - "Exceções conscientes — tipografia (Design System/UI)"
 Cohesion: 0.29
 Nodes (6): Como registrar uma exceção nova, E1 — `120px` do "404" em `src/pages/NotFound.tsx:27`, E2 — `system-ui` da tela de erro de boot em `index.html:78`, Exceção não é dívida, Exceções conscientes — tipografia (Design System/UI), Exceções registradas
 
-### Community 3934 - "supabase/migrations/20260929590000_multiplix_mutability_guard.sql"
+### Community 3933 - "supabase/migrations/20260929590000_multiplix_mutability_guard.sql"
 Cohesion: 0.29
 Nodes (4): public.enforce_multiplix_dispatch_mutability, enforce_multiplix_dispatch_mutability, enforce_multiplix_recipient_mutability, public.enforce_multiplix_recipient_mutability
 
-### Community 3935 - "supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql"
+### Community 3934 - "supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql"
 Cohesion: 0.29
 Nodes (5): public.set_talkx_recipient_status_changed_at, public.talkx_engine_health, public.talkx_campaigns, public.talkx_recipients, trg_talkx_recipients_status_changed_at
 
-### Community 3936 - "Dossiê C007"
+### Community 3935 - "Dossiê C007"
 Cohesion: 0.29
 Nodes (6): Dossiê C007, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3937 - "Dossiê C011"
+### Community 3936 - "Dossiê C011"
 Cohesion: 0.29
 Nodes (6): Dossiê C011, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3938 - "Dossiê C019"
+### Community 3937 - "Dossiê C019"
 Cohesion: 0.29
 Nodes (6): Dossiê C019, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3939 - "Dossiê C097"
+### Community 3938 - "Dossiê C097"
 Cohesion: 0.29
 Nodes (6): Dossiê C097, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3940 - "Dossiê C098"
+### Community 3939 - "Dossiê C098"
 Cohesion: 0.29
 Nodes (6): Dossiê C098, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3941 - "Dossiê C110"
+### Community 3940 - "Dossiê C110"
 Cohesion: 0.29
 Nodes (6): Dossiê C110, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3942 - "Dossiê C121"
+### Community 3941 - "Dossiê C121"
 Cohesion: 0.29
 Nodes (6): Dossiê C121, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3943 - "Dossiê C130"
+### Community 3942 - "Dossiê C130"
 Cohesion: 0.29
 Nodes (6): Dossiê C130, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3944 - "Dossiê C297"
+### Community 3943 - "Dossiê C297"
 Cohesion: 0.29
 Nodes (6): Dossiê C297, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3945 - "Dossiê C303"
+### Community 3944 - "Dossiê C303"
 Cohesion: 0.29
 Nodes (6): Dossiê C303, Evidências, O que falta, Peças, Peças descartadas e por quê, Regra de negócio
 
-### Community 3946 - "ci/deno.json"
+### Community 3945 - "ci/deno.json"
 Cohesion: 0.29
 Nodes (6): imports, https://esm.sh/tslib@2.8.1/denonext/tslib.mjs, lock, frozen, path, nodeModulesDir
 
-### Community 3947 - "types-sync-workflow.unit.mjs"
+### Community 3946 - "types-sync-workflow.unit.mjs"
 Cohesion: 0.33
 Nodes (4): blocosScript(), RUNS, script, scriptDeDestravar()
 
-### Community 3948 - "ai-usage-cost-window-open.test.sh"
+### Community 3947 - "ai-usage-cost-window-open.test.sh"
 Cohesion: 0.57
 Nodes (5): expect_true(), fail(), psql_file(), psql_sql(), ai-usage-cost-window-open.test.sh script
 
-### Community 3949 - "ai-usage-price-input-output.test.sh"
+### Community 3948 - "ai-usage-price-input-output.test.sh"
 Cohesion: 0.57
 Nodes (5): expect_true(), fail(), psql_file(), psql_sql(), ai-usage-price-input-output.test.sh script
 
-### Community 3950 - "anon-privileges-contact-messages.test.sh"
+### Community 3949 - "anon-privileges-contact-messages.test.sh"
 Cohesion: 0.57
 Nodes (5): expect_value(), fail(), psql_file(), psql_sql(), anon-privileges-contact-messages.test.sh script
 
-### Community 3951 - "contacts-legacy-visibility.test.sh"
+### Community 3950 - "contacts-legacy-visibility.test.sh"
 Cohesion: 0.57
 Nodes (5): expect_value(), fail(), psql_file(), psql_sql(), contacts-legacy-visibility.test.sh script
 
-### Community 3952 - "cron-remocao-vacuum-messages.test.sh"
+### Community 3951 - "cron-remocao-vacuum-messages.test.sh"
 Cohesion: 0.52
 Nodes (6): aplica(), aplica_stdin(), ok(), q(), ruim(), cron-remocao-vacuum-messages.test.sh script
 
-### Community 3953 - "generic-migration-runtime.test.sh"
+### Community 3952 - "generic-migration-runtime.test.sh"
 Cohesion: 0.52
 Nodes (5): db(), exige_diferente(), exige_igual(), generic-migration-runtime.test.sh script, snap()
 
-### Community 3954 - "multiplix-rls.test.sh"
+### Community 3953 - "multiplix-rls.test.sh"
 Cohesion: 0.57
 Nodes (5): fail(), migration(), psql_test(), multiplix-rls.test.sh script, start_postgres()
 
-### Community 3955 - "pg-cron-escalonamento.test.sh"
+### Community 3954 - "pg-cron-escalonamento.test.sh"
 Cohesion: 0.57
 Nodes (6): aplica(), medir(), ok(), q(), ruim(), pg-cron-escalonamento.test.sh script
 
-### Community 3956 - "secdef-guard-check.test.sh"
+### Community 3955 - "secdef-guard-check.test.sh"
 Cohesion: 0.57
 Nodes (5): expect_value(), fail(), psql_file(), psql_sql(), secdef-guard-check.test.sh script
 
-### Community 3957 - "storage-limits-stickers-audio-memes.test.sh"
+### Community 3956 - "storage-limits-stickers-audio-memes.test.sh"
 Cohesion: 0.52
 Nodes (5): AUTH_Q(), fail(), psql_test(), storage-limits-stickers-audio-memes.test.sh script, start_postgres()
 
-### Community 3958 - "talkx-campaign-launch-checks.test.sh"
+### Community 3957 - "talkx-campaign-launch-checks.test.sh"
 Cohesion: 0.48
 Nodes (5): cid(), fail(), psql_test(), sev(), talkx-campaign-launch-checks.test.sh script
 
-### Community 3959 - "talkx-help-top-topics.test.sh"
+### Community 3958 - "talkx-help-top-topics.test.sh"
 Cohesion: 0.52
 Nodes (5): as_user(), fail(), first_line(), psql_test(), talkx-help-top-topics.test.sh script
 
-### Community 3960 - "talkx-lifecycle-events.test.sh"
+### Community 3959 - "talkx-lifecycle-events.test.sh"
 Cohesion: 0.48
 Nodes (5): fail(), psql_q(), psql_test(), talkx-lifecycle-events.test.sh script, start_postgres()
 
-### Community 3961 - "talkx-n102b-cast.test.sh"
+### Community 3960 - "talkx-n102b-cast.test.sh"
 Cohesion: 0.52
 Nodes (5): call(), expect_code(), fresh_campaign(), instala_vigentes(), talkx-n102b-cast.test.sh script
 
-### Community 3962 - "talkx-send-budget.test.sh"
+### Community 3961 - "talkx-send-budget.test.sh"
 Cohesion: 0.43
 Nodes (4): fail(), psql_test(), talkx-send-budget.test.sh script, start_postgres()
 
-### Community 3963 - "talkx-settings-rls.test.sh"
+### Community 3962 - "talkx-settings-rls.test.sh"
 Cohesion: 0.52
 Nodes (5): fail(), psql_test(), talkx-settings-rls.test.sh script, update_como(), valor()
 
-### Community 3964 - "talkx-suppression-reasons.test.sh"
+### Community 3963 - "talkx-suppression-reasons.test.sh"
 Cohesion: 0.57
 Nodes (5): expect_failure(), fail(), psql_file(), psql_sql(), talkx-suppression-reasons.test.sh script
 
-### Community 3965 - "talkx-template-history-behavior.test.sh"
+### Community 3964 - "talkx-template-history-behavior.test.sh"
 Cohesion: 0.62
 Nodes (5): concurrent_call(), expect_failure(), fail(), psql_test(), talkx-template-history-behavior.test.sh script
 
-### Community 3967 - "useContactsCRUD.test.tsx"
+### Community 3966 - "useContactsCRUD.test.tsx"
 Cohesion: 0.38
 Nodes (6): FULL_ROW, last(), LIST_ROW, mocks, mountHook(), openAndEditName()
 
-### Community 3969 - "RealtimeCollaboration.handoff.test.tsx"
+### Community 3968 - "RealtimeCollaboration.handoff.test.tsx"
 Cohesion: 0.33
 Nodes (5): CONTACTS_TABLE(), invalidateSpy, mocks, mockTables(), OnHandoff
 
-### Community 3971 - "useCountUp.test.tsx"
+### Community 3970 - "useCountUp.test.tsx"
 Cohesion: 0.43
 Nodes (5): FAKE, reduce, COUNT_UP_DURATION_MS, easeOutCubic(), useCountUp()
 
-### Community 3972 - "ChatTransferContract.test.tsx"
+### Community 3971 - "ChatTransferContract.test.tsx"
 Cohesion: 0.29
 Nodes (4): AGENTS, conversation, mocks, QUEUES
 
-### Community 3974 - "QuickRepliesManager.r2-inb-063.test.tsx"
+### Community 3973 - "QuickRepliesManager.r2-inb-063.test.tsx"
 Cohesion: 0.29
 Nodes (4): incrementUseCount, TEMPLATE, toastError, toastSuccess
 
-### Community 3975 - "VoiceChangerPicker.test.tsx"
+### Community 3974 - "VoiceChangerPicker.test.tsx"
 Cohesion: 0.29
 Nodes (3): getUserMedia, MockMediaRecorder, popoverState
 
-### Community 3976 - "useMonitoringNotifications.behavior.test.ts"
+### Community 3975 - "useMonitoringNotifications.behavior.test.ts"
 Cohesion: 0.29
 Nodes (3): ganhos, settingsState, updateSettings
 
-### Community 3977 - "QueueGoalsDialog.salvarMetas.test.tsx"
+### Community 3976 - "QueueGoalsDialog.salvarMetas.test.tsx"
 Cohesion: 0.29
 Nodes (5): db, goalRow, toastSpy, write, WriteError
 
-### Community 3978 - "AutomationSettings.test.tsx"
+### Community 3977 - "AutomationSettings.test.tsx"
 Cohesion: 0.29
 Nodes (3): AUTO_CLOSE, Escrita, estado
 
-### Community 3981 - "TalkXOperationalTimeline.test.tsx"
+### Community 3980 - "TalkXOperationalTimeline.test.tsx"
 Cohesion: 0.29
 Nodes (3): BASE, h, PRIMEIRA
 
-### Community 3982 - "TalkXSegments.sideList.test.tsx"
+### Community 3981 - "TalkXSegments.sideList.test.tsx"
 Cohesion: 0.33
 Nodes (3): abrirConstrutor(), renderView(), SEGMENTS
 
-### Community 3983 - "useConversationActions.reopen.test.ts"
+### Community 3982 - "useConversationActions.reopen.test.ts"
 Cohesion: 0.29
 Nodes (5): LINHA_REABERTA, reopenResult, resultChain(), obj, rpcCalls
 
-### Community 3984 - "useContactEnrichedData.test.tsx"
+### Community 3983 - "useContactEnrichedData.test.tsx"
 Cohesion: 0.29
 Nodes (4): mockChannel, mockFrom, MockRealtimePayload, realtimeHandlersByTopic
 
-### Community 3985 - "useGmail.syncParcial.test.tsx"
+### Community 3984 - "useGmail.syncParcial.test.tsx"
 Cohesion: 0.33
 Nodes (4): actionOf(), { invokeMock, getSessionMock }, MOCK_ACCOUNT, respondWithSyncPayload()
 
-### Community 3986 - "useTeamMessageReactions.test.tsx"
+### Community 3985 - "useTeamMessageReactions.test.tsx"
 Cohesion: 0.29
 Nodes (3): estado, render(), RowReaction
 
-### Community 3987 - "useGlobalSettings.cache-compartilhado.test.tsx"
+### Community 3986 - "useGlobalSettings.cache-compartilhado.test.tsx"
 Cohesion: 0.29
 Nodes (5): linhas, mockEq, mockOrder, mockSelectAposUpdate, mockUpdate
 
-### Community 3988 - "useGlobalSettings.zero-linhas.test.tsx"
+### Community 3987 - "useGlobalSettings.zero-linhas.test.tsx"
 Cohesion: 0.29
 Nodes (6): linhas, mockEq, mockOrder, mockSelectAposUpdate, mockUpdate, renderGlobalSettings()
 
-### Community 3989 - "useNotifications.test.tsx"
+### Community 3988 - "useNotifications.test.tsx"
 Cohesion: 0.29
 Nodes (5): mockChannel, mockFrom, mockNotifications, mockRemoveChannel, mockUseAuth
 
-### Community 3990 - "useSwipeNavigation.test.tsx"
+### Community 3989 - "useSwipeNavigation.test.tsx"
 Cohesion: 0.33
 Nodes (4): arrastar(), disparar(), EventoToque, Ponto
 
-### Community 3991 - "public.sla_rules"
+### Community 3990 - "public.sla_rules"
 Cohesion: 0.29
 Nodes (7): idx_sla_rules_active, idx_sla_rules_active_priority, idx_sla_rules_agent_id, idx_sla_rules_company, idx_sla_rules_contact_id, idx_sla_rules_queue_id, public.sla_rules
 
-### Community 3992 - "public.reassign_overloaded_agents"
+### Community 3991 - "public.reassign_overloaded_agents"
 Cohesion: 0.33
 Nodes (7): public.get_profile_role_for_check(), public.reassign_absent_agents(), public.reassign_overloaded_agents(), public.update_own_profile(), contacts, profiles, queue_members
 
-### Community 3993 - "public.ai_usage_logs"
+### Community 3992 - "public.ai_usage_logs"
 Cohesion: 0.29
 Nodes (7): ai_usage_logs_pkey, idx_ai_usage_logs_created_at, idx_ai_usage_logs_function_name, idx_ai_usage_logs_profile_id, idx_ai_usage_logs_status, idx_ai_usage_logs_user_id, public.ai_usage_logs
 
-### Community 3994 - "public.messages"
+### Community 3993 - "public.messages"
 Cohesion: 0.29
 Nodes (7): idx_messages_contact_created, idx_messages_contact_id, idx_messages_content_search, idx_messages_created_at, idx_messages_external_id, messages_pkey, public.messages
 
-### Community 3995 - "functions/deno.json"
+### Community 3994 - "functions/deno.json"
 Cohesion: 0.29
 Nodes (6): compilerOptions, skipLibCheck, imports, @types/node, lock, nodeModulesDir
 
-### Community 3996 - "supabase/migrations/20251215173646_87479af1-3381-4264-af26-592da3439efd.sql"
+### Community 3995 - "supabase/migrations/20251215173646_87479af1-3381-4264-af26-592da3439efd.sql"
 Cohesion: 0.38
 Nodes (6): public.conversation_sla, public.sla_configurations, public.contacts, public.update_updated_at_column, update_conversation_sla_updated_at, update_sla_configurations_updated_at
 
-### Community 3997 - "supabase/migrations/20251220144517_7c4129f8-c8ba-4dff-bc87-c4c8164a29a8.sql"
+### Community 3996 - "supabase/migrations/20251220144517_7c4129f8-c8ba-4dff-bc87-c4c8164a29a8.sql"
 Cohesion: 0.38
 Nodes (6): idx_products_active, idx_products_category, public.products, public.update_updated_at_column, public.whatsapp_connections, update_products_updated_at
 
-### Community 3998 - "supabase/migrations/20251220182214_521955ac-e1ac-4e48-91e2-26a5494fa75f.sql"
+### Community 3997 - "supabase/migrations/20251220182214_521955ac-e1ac-4e48-91e2-26a5494fa75f.sql"
 Cohesion: 0.33
 Nodes (6): public.contact_tags, public.tags, public.contacts, public.profiles, public.update_updated_at_column, update_tags_updated_at
 
-### Community 3999 - "supabase/migrations/20251231131019_8cdee99f-d19b-4efc-bdd1-7bb592007792.sql"
+### Community 3998 - "supabase/migrations/20251231131019_8cdee99f-d19b-4efc-bdd1-7bb592007792.sql"
 Cohesion: 0.48
 Nodes (6): idx_allowed_countries_code, public.allowed_countries, public.geo_blocking_settings, public.is_country_allowed(), auth.users, public.blocked_countries
 
-### Community 4000 - "supabase/migrations/20251231132448_8f744f22-eacc-43e9-be5b-8b194737c75d.sql"
+### Community 3999 - "supabase/migrations/20251231132448_8f744f22-eacc-43e9-be5b-8b194737c75d.sql"
 Cohesion: 0.48
 Nodes (5): idx_login_attempts_email, idx_login_attempts_locked, public.is_account_locked(), public.login_attempts, public.record_failed_login()
 
-### Community 4001 - "supabase/migrations/20260315192101_31ac3dae-2e65-4368-9e79-6d9e0663872d.sql"
+### Community 4000 - "supabase/migrations/20260315192101_31ac3dae-2e65-4368-9e79-6d9e0663872d.sql"
 Cohesion: 0.38
 Nodes (6): idx_contact_custom_fields_contact, idx_contact_custom_fields_unique, public.contact_custom_fields, public.contacts, update_updated_at_column, update_contact_custom_fields_updated_at
 
-### Community 4002 - "supabase/migrations/20260319134046_ca0c2740-67fa-495d-be04-62114b42b479.sql"
+### Community 4001 - "supabase/migrations/20260319134046_ca0c2740-67fa-495d-be04-62114b42b479.sql"
 Cohesion: 0.43
 Nodes (6): idx_health_logs_checked_at, idx_health_logs_connection_checked, idx_rate_limits_instance_window, public.connection_health_logs, public.webhook_rate_limits, public.whatsapp_connections
 
-### Community 4003 - "supabase/migrations/20260410105209_872755b9-b0b5-4338-a541-688258a70ae9.sql"
+### Community 4002 - "supabase/migrations/20260410105209_872755b9-b0b5-4338-a541-688258a70ae9.sql"
 Cohesion: 0.29
 Nodes (6): public.rate_limit_reset_requests(), public.whatsapp_connections_safe, public.password_reset_requests, public.rate_limit_reset_requests, public.whatsapp_connections, trg_rate_limit_reset
 
-### Community 4004 - "public.get_identity_matrix"
+### Community 4003 - "public.get_identity_matrix"
 Cohesion: 0.29
 Nodes (6): public.get_identity_matrix(), auth.users, public.permissions, public.profiles, public.role_permissions, public.user_roles
 
-### Community 4006 - "supabase/migrations/20260911160000_harden_talkx_campaign_insert_and_draft_delete.sql"
+### Community 4005 - "supabase/migrations/20260911160000_harden_talkx_campaign_insert_and_draft_delete.sql"
 Cohesion: 0.29
 Nodes (4): enforce_talkx_campaign_mutability, enforce_talkx_recipient_snapshot_mutability, public.enforce_talkx_campaign_mutability, public.enforce_talkx_recipient_snapshot_mutability
 
-### Community 4007 - "public.catalog_send_events"
+### Community 4006 - "public.catalog_send_events"
 Cohesion: 0.43
 Nodes (6): idx_catalog_send_events_contact, idx_catalog_send_events_created, idx_catalog_send_events_product, public.catalog_send_events, public.contacts, public.profiles
 
-### Community 4008 - "supabase/migrations/20260925150000_dashboard_fase1_rls_indices.sql"
+### Community 4007 - "supabase/migrations/20260925150000_dashboard_fase1_rls_indices.sql"
 Cohesion: 0.29
 Nodes (6): idx_closures_created_at, idx_events_created_at, idx_sla_first_message_at, public.conversation_closures, public.conversation_events, public.conversation_sla
 
-### Community 4009 - "supabase/migrations/20260927130000_dashboard_rpc_composite_indices.sql"
+### Community 4008 - "supabase/migrations/20260927130000_dashboard_rpc_composite_indices.sql"
 Cohesion: 0.29
 Nodes (6): idx_closures_created_contact, idx_contacts_assigned_queue, idx_sla_first_msg_contact, public.contacts, public.conversation_closures, public.conversation_sla
 
-### Community 4010 - "public.team_message_receipts"
+### Community 4009 - "public.team_message_receipts"
 Cohesion: 0.38
 Nodes (6): idx_team_message_receipts_message_id, idx_team_message_receipts_unread, public.team_message_receipts, public, public.profiles, public.team_messages
 
-### Community 4011 - "public.multiplix_blocks"
+### Community 4010 - "public.multiplix_blocks"
 Cohesion: 0.33
 Nodes (6): idx_multiplix_blocks_dispatch_id, public.multiplix_blocks, public, public.multiplix_dispatches, public.update_updated_at_column, update_multiplix_blocks_updated_at
 
-### Community 4012 - "supabase/migrations/20260927620000_gamification_leaderboard_indexes_streak_fix.sql"
+### Community 4011 - "supabase/migrations/20260927620000_gamification_leaderboard_indexes_streak_fix.sql"
 Cohesion: 0.29
 Nodes (6): idx_agent_achievements_earned_at, idx_contacts_assigned_to_gamif, idx_csat_surveys_created_at_agent, public.agent_achievements, public.contacts, public.csat_surveys
 
-### Community 4013 - "supabase/migrations/20260929600000_multiplix_send_engine_fixes.sql"
+### Community 4012 - "supabase/migrations/20260929600000_multiplix_send_engine_fixes.sql"
 Cohesion: 0.29
 Nodes (3): public.claim_multiplix_recipient(), public.multiplix_dispatches, public.multiplix_recipients
+
+### Community 4013 - "public.save_talkx_campaign_draft"
+Cohesion: 0.29
+Nodes (6): public.save_talkx_campaign_draft(), public.transition_talkx_campaign(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.whatsapp_connections
 
 ### Community 4014 - "public.save_talkx_campaign_draft"
 Cohesion: 0.29
 Nodes (6): public.save_talkx_campaign_draft(), public.transition_talkx_campaign(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.whatsapp_connections
 
-### Community 4015 - "public.save_talkx_campaign_draft"
-Cohesion: 0.29
-Nodes (6): public.save_talkx_campaign_draft(), public.transition_talkx_campaign(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.whatsapp_connections
-
-### Community 4016 - "public.talkx_campaign_segments"
+### Community 4015 - "public.talkx_campaign_segments"
 Cohesion: 0.29
 Nodes (6): idx_talkx_recipients_campaign_segment_status, public.talkx_campaign_segments, public, public.talkx_campaigns, public.talkx_recipients, public.talkx_segments
 
-### Community 4017 - "public.create_team_group_conversation"
+### Community 4016 - "public.create_team_group_conversation"
 Cohesion: 0.29
 Nodes (5): public.create_team_group_conversation(), PUBLIC, public.profiles, public.team_conversation_members, public.team_conversations
 
-### Community 4018 - "public.talkx_campaign_launch_checks"
+### Community 4017 - "public.talkx_campaign_launch_checks"
 Cohesion: 0.29
 Nodes (6): public.talkx_campaign_launch_checks(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.talkx_templates, public.whatsapp_connections
 
-### Community 4019 - "public.update_talkx_campaign_limits"
+### Community 4018 - "public.update_talkx_campaign_limits"
 Cohesion: 0.33
 Nodes (6): public.save_talkx_campaign_draft(), public.update_talkx_campaign_limits(), public.profiles, public.talkx_campaigns, public.talkx_settings, public.whatsapp_connections
 
-### Community 4020 - "supabase/migrations/20261011003007_talkx_blacklist_audit_trilha_guarda.sql"
+### Community 4019 - "supabase/migrations/20261011003007_talkx_blacklist_audit_trilha_guarda.sql"
 Cohesion: 0.29
 Nodes (4): public.talkx_blacklist_audit_trigger, public.talkx_blacklist_no_delete, trg_talkx_blacklist_audit, trg_talkx_blacklist_no_delete
 
-### Community 4021 - "public.talkx_segment_health"
+### Community 4020 - "public.talkx_segment_health"
 Cohesion: 0.29
 Nodes (6): public.talkx_segment_health(), public.contacts, public.messages, public.talkx_blacklist, public.talkx_recipients, public.talkx_segments
 
-### Community 4022 - "public.talkx_insights"
+### Community 4021 - "public.talkx_insights"
 Cohesion: 0.29
 Nodes (6): public.talkx_insights(), public.profiles, public.talkx_campaigns, public.talkx_link_clicks, public.talkx_links, public.talkx_recipients
 
-### Community 4023 - "public.talk_me_list_pending_messages"
+### Community 4022 - "public.talk_me_list_pending_messages"
 Cohesion: 0.29
 Nodes (6): public.talk_me_list_pending_messages(), public.feature_flags, public.messages, public.profiles, public.queue_members, public.queues
 
-### Community 4024 - "public.search_email_threads"
+### Community 4023 - "public.search_email_threads"
 Cohesion: 0.38
 Nodes (6): email_attachments_filename_trgm_idx, email_messages_body_text_trgm_idx, public.search_email_threads(), public.email_attachments, public.email_messages, public.email_threads
 
-### Community 4025 - "public.delivery_stats"
+### Community 4024 - "public.delivery_stats"
 Cohesion: 0.29
 Nodes (6): public.delivery_stats(), contagem, horas, janela, public.messages, public.whatsapp_groups
 
-### Community 4026 - "public.get_visible_agent_ids"
+### Community 4025 - "public.get_visible_agent_ids"
 Cohesion: 0.38
 Nodes (6): public.effective_role(), public.get_visible_agent_ids(), public.sync_profile_role_from_user_roles(), public.agent_visibility_grants, public.profiles, public.user_roles
+
+### Community 4026 - "public.talkx_campaign_recipients_page"
+Cohesion: 0.29
+Nodes (6): public.talkx_campaign_recipients_page(), numbered, public.contacts, public.profiles, public.talkx_campaigns, public.talkx_recipients
 
 ### Community 4027 - "public.talkx_campaign_recipients_page"
 Cohesion: 0.29
 Nodes (6): public.talkx_campaign_recipients_page(), numbered, public.contacts, public.profiles, public.talkx_campaigns, public.talkx_recipients
 
-### Community 4028 - "public.talkx_campaign_recipients_page"
-Cohesion: 0.29
-Nodes (6): public.talkx_campaign_recipients_page(), numbered, public.contacts, public.profiles, public.talkx_campaigns, public.talkx_recipients
-
-### Community 4029 - "public.away_message_log"
+### Community 4028 - "public.away_message_log"
 Cohesion: 0.48
 Nodes (6): idx_away_message_log_contato_conexao_sent_at, public.away_message_log, public.record_away_message(), public.should_send_away_message(), public.contacts, public.whatsapp_connections
 
-### Community 4030 - "supabase/migrations/20261113172000_remove_enum_special_agent.sql"
+### Community 4029 - "supabase/migrations/20261113172000_remove_enum_special_agent.sql"
 Cohesion: 0.38
 Nodes (6): public.admin_set_role(), public.effective_role(), public.has_role(), public.whatsapp_connections_safe, public.user_roles, public.whatsapp_connections
 
-### Community 4031 - "public.merge_contacts_atomic"
+### Community 4030 - "public.merge_contacts_atomic"
 Cohesion: 0.29
 Nodes (6): public.merge_contacts_atomic(), pg_attribute, pg_class, pg_constraint, pg_namespace, public.crm_contact_links
 
-### Community 4032 - "public.talkx_engine_cron_runs"
+### Community 4031 - "public.talkx_engine_cron_runs"
 Cohesion: 0.29
 Nodes (5): public.talkx_engine_cron_runs(), public.talkx_campaigns, public.talkx_recipients, public.talkx_settings, vault.decrypted_secrets
 
-### Community 4033 - "20261129160000_ia108_lease_de_posse_bot_atendente.sql"
+### Community 4032 - "20261129160000_ia108_lease_de_posse_bot_atendente.sql"
 Cohesion: 0.43
 Nodes (6): public.conversation_owner(), public.conversation_ownership, public.register_conversation_ownership(), public.release_conversation(), public.contacts, public.profiles
 
-### Community 4034 - "20261129162000_ia108_assumir_e_devolver_registram_posse.sql"
+### Community 4033 - "20261129162000_ia108_assumir_e_devolver_registram_posse.sql"
 Cohesion: 0.48
 Nodes (6): public.assume_conversation(), public.hold_conversation(), public.release_conversation_ownership(), public.return_conversation_to_queue(), public.contacts, public.queue_members
 
-### Community 4035 - "`_foreign/` — migrations que NAO pertencem a este banco"
+### Community 4034 - "`_foreign/` — migrations que NAO pertencem a este banco"
 Cohesion: 0.29
 Nodes (6): Arquivos, `_foreign/` — migrations que NAO pertencem a este banco, O que e isto, O que fazer com eles, Por que isto era urgente, Prova de que sao estrangeiras
 
-### Community 4036 - "talkx-blacklist-reconcilia.test.sh"
+### Community 4035 - "talkx-blacklist-reconcilia.test.sh"
 Cohesion: 0.62
 Nodes (6): apply(), expect_error(), fail(), ok(), run(), talkx-blacklist-reconcilia.test.sh script
 
-### Community 4037 - "gamification_streak_dias_seguidos.sql"
+### Community 4036 - "gamification_streak_dias_seguidos.sql"
 Cohesion: 0.29
 Nodes (3): t_contact, t_ids, t_tu
 
-### Community 4039 - "multiplix-handoff-f100.contract.test.ts"
+### Community 4038 - "multiplix-handoff-f100.contract.test.ts"
 Cohesion: 0.33
 Nodes (4): arquivosDeCodigo(), ResumoBloco, resumoBlocoDaTabela(), somaNumeros()
 
-### Community 4040 - "Dossiê — `claude/fix-ci-reativar-suites-261016-1530`"
+### Community 4039 - "Dossiê — `claude/fix-ci-reativar-suites-261016-1530`"
 Cohesion: 0.33
 Nodes (5): check-test-inventory.mjs — não absorvido, ci.yml — não absorvido, Conclusão, Dossiê — `claude/fix-ci-reativar-suites-261016-1530`, Evidências
 
-### Community 4041 - "Dossiê — `claude/feat-copiloto-cv011-020-migrations-261016-1930`"
+### Community 4040 - "Dossiê — `claude/feat-copiloto-cv011-020-migrations-261016-1930`"
 Cohesion: 0.33
 Nodes (5): Conclusão, Dossiê — `claude/feat-copiloto-cv011-020-migrations-261016-1930`, Evidências, Migrations ausentes da main (6 arquivos), Risco
 
-### Community 4042 - "CI Baseline — main HEAD `17976eb8b877809ba089660f1fb5b86835573c2d`"
+### Community 4041 - "CI Baseline — main HEAD `17976eb8b877809ba089660f1fb5b86835573c2d`"
 Cohesion: 0.33
 Nodes (5): CI Baseline — main HEAD `17976eb8b877809ba089660f1fb5b86835573c2d`, Referência de regressão, Required checks na branch protection (via API GitHub), TypeCheck, Unit Tests — falhas pré-existentes no main (NÃO são regressões de PR)
 
-### Community 4043 - "Baseline do main — 2026-10-30"
+### Community 4042 - "Baseline do main — 2026-10-30"
 Cohesion: 0.33
 Nodes (5): Baseline do main — 2026-10-30, Bloqueio sistêmico (histórico — resolvido), Detalhe dos unit tests (exit 0), Observações, Resultados
 
-### Community 4044 - "Branches fechadas — 17/11/2026, com registro de restauração"
+### Community 4043 - "Branches fechadas — 17/11/2026, com registro de restauração"
 Cohesion: 0.33
 Nodes (5): As cinco apagadas, e a prova de cada uma, Branches fechadas — 17/11/2026, com registro de restauração, Como restaurar qualquer uma, Correção: "a grande maioria" era falso, Por que as outras 217 ficam
 
-### Community 4045 - "PR #1922 — fix(ci): mutação do mapa só roda em pull_request (W10)"
+### Community 4044 - "PR #1922 — fix(ci): mutação do mapa só roda em pull_request (W10)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #1922 — fix(ci): mutação do mapa só roda em pull_request (W10)
 
-### Community 4046 - "PR #1930 — feat(db-audit): W21 — check-migration-drift --classificar: 4 classes de drift"
+### Community 4045 - "PR #1930 — feat(db-audit): W21 — check-migration-drift --classificar: 4 classes de drift"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #1930 — feat(db-audit): W21 — check-migration-drift --classificar: 4 classes de drift
 
-### Community 4047 - "PR #1975 — ci: reativar 8 suites no job node-scripts (allowlist → runner)"
+### Community 4046 - "PR #1975 — ci: reativar 8 suites no job node-scripts (allowlist → runner)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #1975 — ci: reativar 8 suites no job node-scripts (allowlist → runner)
 
-### Community 4048 - "PR #1979 — docs: plano de correções dos workflows em FAILURE — 200 etapas (2026-10-16)"
+### Community 4047 - "PR #1979 — docs: plano de correções dos workflows em FAILURE — 200 etapas (2026-10-16)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #1979 — docs: plano de correções dos workflows em FAILURE — 200 etapas (2026-10-16)
 
-### Community 4049 - "PR #1991 — fix: corrige nomes de workflows no notificador e cancelamento de scroll programático"
+### Community 4048 - "PR #1991 — fix: corrige nomes de workflows no notificador e cancelamento de scroll programático"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #1991 — fix: corrige nomes de workflows no notificador e cancelamento de scroll programático
 
-### Community 4050 - "PR #1997 — feat: CV-010–020 — Fase 2 RADAR copilot (migrations + feature flag)"
+### Community 4049 - "PR #1997 — feat: CV-010–020 — Fase 2 RADAR copilot (migrations + feature flag)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #1997 — feat: CV-010–020 — Fase 2 RADAR copilot (migrations + feature flag)
 
-### Community 4051 - "PR #1998 — feat: CV-021–030 Motor copilot-live — worker incremental com roteamento dois andares"
+### Community 4050 - "PR #1998 — feat: CV-021–030 Motor copilot-live — worker incremental com roteamento dois andares"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #1998 — feat: CV-021–030 Motor copilot-live — worker incremental com roteamento dois andares
 
-### Community 4052 - "PR #2000 — feat: RADAR Fase 4 — Inteligência B·R·I·N·D·E (CV-031–040)"
+### Community 4051 - "PR #2000 — feat: RADAR Fase 4 — Inteligência B·R·I·N·D·E (CV-031–040)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2000 — feat: RADAR Fase 4 — Inteligência B·R·I·N·D·E (CV-031–040)
 
-### Community 4053 - "PR #2002 — feat: RADAR CV-041–050 — Sugestões ao vivo com caminhos, tone chips e split"
+### Community 4052 - "PR #2002 — feat: RADAR CV-041–050 — Sugestões ao vivo com caminhos, tone chips e split"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2002 — feat: RADAR CV-041–050 — Sugestões ao vivo com caminhos, tone chips e split
 
-### Community 4054 - "PR #2003 — feat: CV-051–060 — Fase 6 RADAR painel flutuante (popup, drag, DND, atalhos, a11y)"
+### Community 4053 - "PR #2003 — feat: CV-051–060 — Fase 6 RADAR painel flutuante (popup, drag, DND, atalhos, a11y)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2003 — feat: CV-051–060 — Fase 6 RADAR painel flutuante (popup, drag, DND, atalhos, a11y)
 
-### Community 4055 - "PR #2005 — feat: Fase 7 RADAR — ghost text, feedback, templates e voz (CV-061–070)"
+### Community 4054 - "PR #2005 — feat: Fase 7 RADAR — ghost text, feedback, templates e voz (CV-061–070)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2005 — feat: Fase 7 RADAR — ghost text, feedback, templates e voz (CV-061–070)
 
-### Community 4056 - "PR #2013 — feat: CV-071–080 — Fase 8 RADAR objeções, battlecard, guardrail de desconto e risco de perda"
+### Community 4055 - "PR #2013 — feat: CV-071–080 — Fase 8 RADAR objeções, battlecard, guardrail de desconto e risco de perda"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2013 — feat: CV-071–080 — Fase 8 RADAR objeções, battlecard, guardrail de desconto e risco de perda
 
-### Community 4057 - "PR #2022 — feat: RADAR copilot Phase 9 — Catalog, Budget, Timeline (CV-081–090)"
+### Community 4056 - "PR #2022 — feat: RADAR copilot Phase 9 — Catalog, Budget, Timeline (CV-081–090)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2022 — feat: RADAR copilot Phase 9 — Catalog, Budget, Timeline (CV-081–090)
 
-### Community 4058 - "PR #2024 — feat(copilot): Phase 10 — sinais, temperatura, timing, follow-up (CV-091–098)"
+### Community 4057 - "PR #2024 — feat(copilot): Phase 10 — sinais, temperatura, timing, follow-up (CV-091–098)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2024 — feat(copilot): Phase 10 — sinais, temperatura, timing, follow-up (CV-091–098)
 
-### Community 4059 - "PR #2025 — feat: RADAR Fase 11 — Multimodal CV-101–110 (áudio, imagem, documento)"
+### Community 4058 - "PR #2025 — feat: RADAR Fase 11 — Multimodal CV-101–110 (áudio, imagem, documento)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2025 — feat: RADAR Fase 11 — Multimodal CV-101–110 (áudio, imagem, documento)
 
-### Community 4060 - "PR #2026 — feat: CV-111–120 Guardrails, segurança e LGPD — Fase 12 do RADAR"
+### Community 4059 - "PR #2026 — feat: CV-111–120 Guardrails, segurança e LGPD — Fase 12 do RADAR"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2026 — feat: CV-111–120 Guardrails, segurança e LGPD — Fase 12 do RADAR
 
-### Community 4061 - "PR #2029 — feat: RADAR Phase 13 — Supervisor, coaching e treinamento (CV-121–130)"
+### Community 4060 - "PR #2029 — feat: RADAR Phase 13 — Supervisor, coaching e treinamento (CV-121–130)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2029 — feat: RADAR Phase 13 — Supervisor, coaching e treinamento (CV-121–130)
 
-### Community 4062 - "PR #2030 — feat: RADAR copiloto CV-131–140 — Aprendizado contínuo e avaliação (Fase 14)"
+### Community 4061 - "PR #2030 — feat: RADAR copiloto CV-131–140 — Aprendizado contínuo e avaliação (Fase 14)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2030 — feat: RADAR copiloto CV-131–140 — Aprendizado contínuo e avaliação (Fase 14)
 
-### Community 4063 - "PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)"
+### Community 4062 - "PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)
 
-### Community 4064 - "PR #2034 — fix(ci): GA02 + GA10 — guarda CLAUDE.md no CI e contrato de nomes do notificador"
+### Community 4063 - "PR #2034 — fix(ci): GA02 + GA10 — guarda CLAUDE.md no CI e contrato de nomes do notificador"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2034 — fix(ci): GA02 + GA10 — guarda CLAUDE.md no CI e contrato de nomes do notificador
 
-### Community 4065 - "PR #2035 — fix: mock global @/lib/logger no Vitest — desbloqueia CI de todos os PRs do Copiloto RADAR"
+### Community 4064 - "PR #2035 — fix: mock global @/lib/logger no Vitest — desbloqueia CI de todos os PRs do Copiloto RADAR"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2035 — fix: mock global @/lib/logger no Vitest — desbloqueia CI de todos os PRs do Copiloto RADAR
 
-### Community 4066 - "PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05"
+### Community 4065 - "PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05
 
-### Community 4067 - "PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV"
+### Community 4066 - "PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV
 
-### Community 4068 - "PR #2040 — fix(e2e-logado): restaura W71 — workflow_run em vez de push na main"
+### Community 4067 - "PR #2040 — fix(e2e-logado): restaura W71 — workflow_run em vez de push na main"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2040 — fix(e2e-logado): restaura W71 — workflow_run em vez de push na main
 
-### Community 4069 - "PR #2042 — ci(W94+W32): talkx-status-regen concurrency + MIGRATIONS daily lote section"
+### Community 4068 - "PR #2042 — ci(W94+W32): talkx-status-regen concurrency + MIGRATIONS daily lote section"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2042 — ci(W94+W32): talkx-status-regen concurrency + MIGRATIONS daily lote section
 
-### Community 4070 - "PR #2044 — ci(W39/W49/W50): playwright versao dinamica, VITE_* scoped, codeql dispatch"
+### Community 4069 - "PR #2044 — ci(W39/W49/W50): playwright versao dinamica, VITE_* scoped, codeql dispatch"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2044 — ci(W39/W49/W50): playwright versao dinamica, VITE_* scoped, codeql dispatch
 
-### Community 4071 - "PR #2046 — W45: pular test/build/security/e2e/db-guard em PR draft"
+### Community 4070 - "PR #2046 — W45: pular test/build/security/e2e/db-guard em PR draft"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2046 — W45: pular test/build/security/e2e/db-guard em PR draft
 
-### Community 4072 - "PR #2051 — ci(W85/W86/W87): OpenSSF Scorecard semanal + dependency-review no security job"
+### Community 4071 - "PR #2051 — ci(W85/W86/W87): OpenSSF Scorecard semanal + dependency-review no security job"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2051 — ci(W85/W86/W87): OpenSSF Scorecard semanal + dependency-review no security job
 
-### Community 4073 - "PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags"
+### Community 4072 - "PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags
 
-### Community 4074 - "PR #2056 — fix(ci): restaura auto-update-pr-branch e settings-guard, corrige docs de notifica-falha-main"
+### Community 4073 - "PR #2056 — fix(ci): restaura auto-update-pr-branch e settings-guard, corrige docs de notifica-falha-main"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2056 — fix(ci): restaura auto-update-pr-branch e settings-guard, corrige docs de notifica-falha-main
 
-### Community 4075 - "PR #2057 — chore: lint-ratchet.mjs aceita --base <ref> e usa changedPaths"
+### Community 4074 - "PR #2057 — chore: lint-ratchet.mjs aceita --base <ref> e usa changedPaths"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2057 — chore: lint-ratchet.mjs aceita --base <ref> e usa changedPaths
 
-### Community 4076 - "PR #2058 — fix(test): mock de @/lib/logger sem createLogger — 9 arquivos (lote F1a)"
+### Community 4075 - "PR #2058 — fix(test): mock de @/lib/logger sem createLogger — 9 arquivos (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2058 — fix(test): mock de @/lib/logger sem createLogger — 9 arquivos (lote F1a)
 
-### Community 4077 - "PR #2059 — fix(test): ConnectionCard — handleDisconnectDialogOpenChange indefinido — 6 arquivos (lote F1a)"
+### Community 4076 - "PR #2059 — fix(test): ConnectionCard — handleDisconnectDialogOpenChange indefinido — 6 arquivos (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2059 — fix(test): ConnectionCard — handleDisconnectDialogOpenChange indefinido — 6 arquivos (lote F1a)
 
-### Community 4078 - "PR #2060 — fix(test): mock da cadeia supabase sem o 2º .order() — 1 arquivo (lote F1a)"
+### Community 4077 - "PR #2060 — fix(test): mock da cadeia supabase sem o 2º .order() — 1 arquivo (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2060 — fix(test): mock da cadeia supabase sem o 2º .order() — 1 arquivo (lote F1a)
 
-### Community 4079 - "PR #2062 — fix: mock framer-motion useReducedMotion em testes"
+### Community 4078 - "PR #2062 — fix: mock framer-motion useReducedMotion em testes"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2062 — fix: mock framer-motion useReducedMotion em testes
 
-### Community 4080 - "PR #2063 — fix(test): useAuth sem AuthProvider no teste — 2 arquivos (lote F1a)"
+### Community 4079 - "PR #2063 — fix(test): useAuth sem AuthProvider no teste — 2 arquivos (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2063 — fix(test): useAuth sem AuthProvider no teste — 2 arquivos (lote F1a)
 
-### Community 4081 - "PR #2064 — fix: mock getPublicUrl e canal Supabase Realtime nos testes"
+### Community 4080 - "PR #2064 — fix: mock getPublicUrl e canal Supabase Realtime nos testes"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2064 — fix: mock getPublicUrl e canal Supabase Realtime nos testes
 
-### Community 4082 - "PR #2065 — fix: mock Supabase Realtime channel (subscribe/unsubscribe) nos testes"
+### Community 4081 - "PR #2065 — fix: mock Supabase Realtime channel (subscribe/unsubscribe) nos testes"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2065 — fix: mock Supabase Realtime channel (subscribe/unsubscribe) nos testes
 
-### Community 4083 - "PR #2066 — fix: useAudioMemes sobe chave solta no bucket com policy por pasta (PK-16/PK-17)"
+### Community 4082 - "PR #2066 — fix: useAudioMemes sobe chave solta no bucket com policy por pasta (PK-16/PK-17)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2066 — fix: useAudioMemes sobe chave solta no bucket com policy por pasta (PK-16/PK-17)
 
-### Community 4084 - "PR #2067 — fix: múltiplos mocks em testes (createLogger, useEvolutionApi, useQuickReplies)"
+### Community 4083 - "PR #2067 — fix: múltiplos mocks em testes (createLogger, useEvolutionApi, useQuickReplies)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2067 — fix: múltiplos mocks em testes (createLogger, useEvolutionApi, useQuickReplies)
 
-### Community 4085 - "PR #2068 — fix: mocks de AUDIT_PAGE_SIZE e MIN_PASSWORD_LENGTH nos testes"
+### Community 4084 - "PR #2068 — fix: mocks de AUDIT_PAGE_SIZE e MIN_PASSWORD_LENGTH nos testes"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2068 — fix: mocks de AUDIT_PAGE_SIZE e MIN_PASSWORD_LENGTH nos testes
 
-### Community 4086 - "PR #2069 — fix: mock de chain range/gte/lte no Supabase client para testes"
+### Community 4085 - "PR #2069 — fix: mock de chain range/gte/lte no Supabase client para testes"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2069 — fix: mock de chain range/gte/lte no Supabase client para testes
 
-### Community 4087 - "PR #2070 — fix: assinatura de avatar admin com createSignedUrl + path correto no mock"
+### Community 4086 - "PR #2070 — fix: assinatura de avatar admin com createSignedUrl + path correto no mock"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2070 — fix: assinatura de avatar admin com createSignedUrl + path correto no mock
 
-### Community 4088 - "PR #2071 — fix: remove hook morto useTalkXSuppression (TL-002) — 1 produto + 1 teste (lote F1a)"
+### Community 4087 - "PR #2071 — fix: remove hook morto useTalkXSuppression (TL-002) — 1 produto + 1 teste (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2071 — fix: remove hook morto useTalkXSuppression (TL-002) — 1 produto + 1 teste (lote F1a)
 
-### Community 4089 - "PR #2072 — fix: supabase.rpc perde o this + lead_origin sem comingSoon + real_sector/real_uf sem falha fechada — useTalkXSegments.ts (lote F1a)"
+### Community 4088 - "PR #2072 — fix: supabase.rpc perde o this + lead_origin sem comingSoon + real_sector/real_uf sem falha fechada — useTalkXSegments.ts (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2072 — fix: supabase.rpc perde o this + lead_origin sem comingSoon + real_sector/real_uf sem falha fechada — useTalkXSegments.ts (lote F1a)
 
-### Community 4090 - "PR #2073 — feat: KnowledgeBaseView refactor grande (E92 — 542 mudanças)"
+### Community 4089 - "PR #2073 — feat: KnowledgeBaseView refactor grande (E92 — 542 mudanças)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2073 — feat: KnowledgeBaseView refactor grande (E92 — 542 mudanças)
 
-### Community 4091 - "PR #2074 — fix: overlay de useScreenProtection sem role=alert/aria-live — 1 arquivo (lote F1a)"
+### Community 4090 - "PR #2074 — fix: overlay de useScreenProtection sem role=alert/aria-live — 1 arquivo (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2074 — fix: overlay de useScreenProtection sem role=alert/aria-live — 1 arquivo (lote F1a)
 
-### Community 4092 - "PR #2075 — fix: useWarRoomAlerts remove usePushNotifications, usa Notification API direta"
+### Community 4091 - "PR #2075 — fix: useWarRoomAlerts remove usePushNotifications, usa Notification API direta"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2075 — fix: useWarRoomAlerts remove usePushNotifications, usa Notification API direta
 
-### Community 4093 - "PR #2076 — fix: mock MotionConfig + useReducedMotion do framer-motion nos testes"
+### Community 4092 - "PR #2076 — fix: mock MotionConfig + useReducedMotion do framer-motion nos testes"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2076 — fix: mock MotionConfig + useReducedMotion do framer-motion nos testes
 
-### Community 4094 - "PR #2077 — chore: remove arquivo de testes mutations.test.tsx (283 linhas)"
+### Community 4093 - "PR #2077 — chore: remove arquivo de testes mutations.test.tsx (283 linhas)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2077 — chore: remove arquivo de testes mutations.test.tsx (283 linhas)
 
-### Community 4095 - "PR #2078 — ci(F3): baseline strict=false — opção A sem fila serial"
+### Community 4094 - "PR #2078 — ci(F3): baseline strict=false — opção A sem fila serial"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2078 — ci(F3): baseline strict=false — opção A sem fila serial
 
-### Community 4096 - "PR #2079 — feat: helper canaisDeMensagens() centraliza canais de mensagem disponíveis"
+### Community 4095 - "PR #2079 — feat: helper canaisDeMensagens() centraliza canais de mensagem disponíveis"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2079 — feat: helper canaisDeMensagens() centraliza canais de mensagem disponíveis
 
-### Community 4097 - "PR #2080 — fix: useTeamChatNotifications — canal recriado no volume + aviso sem Service Worker + cache do inbox (HZ5-09/PE-75) — 2 arquivos (lote F1a)"
+### Community 4096 - "PR #2080 — fix: useTeamChatNotifications — canal recriado no volume + aviso sem Service Worker + cache do inbox (HZ5-09/PE-75) — 2 arquivos (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2080 — fix: useTeamChatNotifications — canal recriado no volume + aviso sem Service Worker + cache do inbox (HZ5-09/PE-75) — 2 arquivos (lote F1a)
 
-### Community 4098 - "PR #2081 — fix: useDiagnosticsData adiciona try/catch para evitar crash silencioso"
+### Community 4097 - "PR #2081 — fix: useDiagnosticsData adiciona try/catch para evitar crash silencioso"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2081 — fix: useDiagnosticsData adiciona try/catch para evitar crash silencioso
 
-### Community 4099 - "PR #2082 — fix: useUserSettings adiciona estado de erro + toast de feedback"
+### Community 4098 - "PR #2082 — fix: useUserSettings adiciona estado de erro + toast de feedback"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2082 — fix: useUserSettings adiciona estado de erro + toast de feedback
 
-### Community 4100 - "PR #2083 — fix: NPSDashboard adiciona branch de erro + aviso isTruncated"
+### Community 4099 - "PR #2083 — fix: NPSDashboard adiciona branch de erro + aviso isTruncated"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2083 — fix: NPSDashboard adiciona branch de erro + aviso isTruncated
 
-### Community 4101 - "PR #2084 — fix: Leaderboard distingue estado de erro vs estado vazio"
+### Community 4100 - "PR #2084 — fix: Leaderboard distingue estado de erro vs estado vazio"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2084 — fix: Leaderboard distingue estado de erro vs estado vazio
 
-### Community 4102 - "PR #2085 — fix: WhatsAppTemplatesManager adiciona gate RBAC isAdmin"
+### Community 4101 - "PR #2085 — fix: WhatsAppTemplatesManager adiciona gate RBAC isAdmin"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2085 — fix: WhatsAppTemplatesManager adiciona gate RBAC isAdmin
 
-### Community 4103 - "PR #2086 — fix: QueueCard aumenta touch target mobile com @media(hover:none)"
+### Community 4102 - "PR #2086 — fix: QueueCard aumenta touch target mobile com @media(hover:none)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2086 — fix: QueueCard aumenta touch target mobile com @media(hover:none)
 
-### Community 4104 - "PR #2102 — chore: bump dependências (bun.lock) — @axe-core, @tiptap, react, jspdf-autotable"
+### Community 4103 - "PR #2102 — chore: bump dependências (bun.lock) — @axe-core, @tiptap, react, jspdf-autotable"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2102 — chore: bump dependências (bun.lock) — @axe-core, @tiptap, react, jspdf-autotable
 
-### Community 4105 - "PR #2119 — docs: plano de implementação PLANO_TALKX_V4_200_ETAPAS_2026-10-01.md"
+### Community 4104 - "PR #2119 — docs: plano de implementação PLANO_TALKX_V4_200_ETAPAS_2026-10-01.md"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2119 — docs: plano de implementação PLANO_TALKX_V4_200_ETAPAS_2026-10-01.md
 
-### Community 4106 - "PR #2121 — feat: Team Chat E91 — log de CHANNEL_ERROR/TIMED_OUT em 4 hooks"
+### Community 4105 - "PR #2121 — feat: Team Chat E91 — log de CHANNEL_ERROR/TIMED_OUT em 4 hooks"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2121 — feat: Team Chat E91 — log de CHANNEL_ERROR/TIMED_OUT em 4 hooks
 
-### Community 4107 - "PR #2127 — fix: ContactsView FAB touch area + bulk bar offset + MotionConfig mock"
+### Community 4106 - "PR #2127 — fix: ContactsView FAB touch area + bulk bar offset + MotionConfig mock"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2127 — fix: ContactsView FAB touch area + bulk bar offset + MotionConfig mock
 
-### Community 4108 - "PR #2191 — fix: remove clique em tab inexistente no auth setup"
+### Community 4107 - "PR #2191 — fix: remove clique em tab inexistente no auth setup"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (1 arquivo), Bloqueio, Metadados, PR #2191 — fix: remove clique em tab inexistente no auth setup
 
-### Community 4109 - "PR #2193 — fix: HTMLElement.prototype e clientHeight/Width para @tanstack/virtual-core"
+### Community 4108 - "PR #2193 — fix: HTMLElement.prototype e clientHeight/Width para @tanstack/virtual-core"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (2 arquivos), Bloqueio, Metadados, PR #2193 — fix: HTMLElement.prototype e clientHeight/Width para @tanstack/virtual-core
 
-### Community 4110 - "PR #2198 — feat: tabs admin (cron, training, migration, webhooks, analytics)"
+### Community 4109 - "PR #2198 — feat: tabs admin (cron, training, migration, webhooks, analytics)"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (26 arquivos, todos em `src/components/admin/`, sem workflows), Bloqueio, Metadados, PR #2198 — feat: tabs admin (cron, training, migration, webhooks, analytics)
 
-### Community 4111 - "PR #2205 — fix: guarda RLS dashboard + schema-manifest"
+### Community 4110 - "PR #2205 — fix: guarda RLS dashboard + schema-manifest"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (2 arquivos), Bloqueio, Metadados, PR #2205 — fix: guarda RLS dashboard + schema-manifest
 
-### Community 4112 - "PR #2210 — MERGEADA ✅"
+### Community 4111 - "PR #2210 — MERGEADA ✅"
 Cohesion: 0.33
 Nodes (5): Bug identificado pós-merge, Contexto, Metadados, Nota, PR #2210 — MERGEADA ✅
 
-### Community 4113 - "PR #2519 — fix: corrige 6 falhas de CI + documenta bloqueios pré-existentes"
+### Community 4112 - "PR #2519 — fix: corrige 6 falhas de CI + documenta bloqueios pré-existentes"
 Cohesion: 0.33
 Nodes (5): Classificação, Conteúdo (verificado via grep do diff completo — 2.237 linhas), Por que não mergear, PR #2519 — fix: corrige 6 falhas de CI + documenta bloqueios pré-existentes, Veredito
 
-### Community 4114 - "PR #2524 — fix: adiciona gte/lte ao mock chainable em useAdminData.select.test.ts"
+### Community 4113 - "PR #2524 — fix: adiciona gte/lte ao mock chainable em useAdminData.select.test.ts"
 Cohesion: 0.33
 Nodes (5): Arquivo, Ação necessária, Classificação, Diff semântico, PR #2524 — fix: adiciona gte/lte ao mock chainable em useAdminData.select.test.ts
 
-### Community 4115 - "PR #2548 — feat: X048 — estados WA/CRM/sem-permissão com botões ligados"
+### Community 4114 - "PR #2548 — feat: X048 — estados WA/CRM/sem-permissão com botões ligados"
 Cohesion: 0.33
 Nodes (5): Classificação, Por que não mergear agora, PR #2548 — feat: X048 — estados WA/CRM/sem-permissão com botões ligados, Veredito, Verificado pelo autor
 
-### Community 4116 - "PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)"
+### Community 4115 - "PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)"
 Cohesion: 0.33
 Nodes (5): Correção necessária, Evidências (resumo), Motivo, Negócio, PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)
 
-### Community 4117 - "PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos"
+### Community 4116 - "PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos"
 Cohesion: 0.33
 Nodes (5): Evidências (resumo), PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos, Motivo, Negócio, Regra 4
 
-### Community 4118 - "PR #2873 — fix(hooks): expõe isError em 9 hooks sem estado de erro"
+### Community 4117 - "PR #2873 — fix(hooks): expõe isError em 9 hooks sem estado de erro"
 Cohesion: 0.33
 Nodes (5): Ação, Classificação REGRA8, Critérios de merge, PR #2873 — fix(hooks): expõe isError em 9 hooks sem estado de erro, Resumo
 
-### Community 4119 - "PR #2875 — fix(banner): não apaga estado ao falhar query de conexões desconectadas"
+### Community 4118 - "PR #2875 — fix(banner): não apaga estado ao falhar query de conexões desconectadas"
 Cohesion: 0.33
 Nodes (5): Ação, Classificação REGRA8, Motivo para não mergear, PR #2875 — fix(banner): não apaga estado ao falhar query de conexões desconectadas, Resumo
 
-### Community 4120 - "PR #2877 — fix(external-db-bridge): valida coluna e operador antes de executar filtro"
+### Community 4119 - "PR #2877 — fix(external-db-bridge): valida coluna e operador antes de executar filtro"
 Cohesion: 0.33
 Nodes (5): Ação, Classificação REGRA8, Critérios de merge, PR #2877 — fix(external-db-bridge): valida coluna e operador antes de executar filtro, Resumo
 
-### Community 4121 - "PR #2881 — fix(e2e): aguarda requestAnimationFrame antes de medir contraste no webkit"
+### Community 4120 - "PR #2881 — fix(e2e): aguarda requestAnimationFrame antes de medir contraste no webkit"
 Cohesion: 0.33
 Nodes (5): Correção necessária, Evidências (resumo), PR #2881 — fix(e2e): aguarda requestAnimationFrame antes de medir contraste no webkit, Motivo, Negócio
 
-### Community 4122 - "PR #2919 — ci(talkx): ativa validação do corpo das PRs Talk X"
+### Community 4121 - "PR #2919 — ci(talkx): ativa validação do corpo das PRs Talk X"
 Cohesion: 0.33
 Nodes (5): Evidências (resumo), Motivo, Negócio, PR #2919 — ci(talkx): ativa validação do corpo das PRs Talk X, Regra 4
 
-### Community 4123 - "PR #2932 — fix(eslint): no-secret-compare ignora modificadores de teclado (key/ctrlKey/...)"
+### Community 4122 - "PR #2932 — fix(eslint): no-secret-compare ignora modificadores de teclado (key/ctrlKey/...)"
 Cohesion: 0.33
 Nodes (5): Evidências (resumo), Motivo, Negócio, PR #2932 — fix(eslint): no-secret-compare ignora modificadores de teclado (key/ctrlKey/...), Regra 4
 
-### Community 4124 - "PR #2943 — fix(inventario): edge chamada só por cron+Vault não é mais sem_chamador"
+### Community 4123 - "PR #2943 — fix(inventario): edge chamada só por cron+Vault não é mais sem_chamador"
 Cohesion: 0.33
 Nodes (5): Evidências (resumo), Motivo, Negócio, PR #2943 — fix(inventario): edge chamada só por cron+Vault não é mais sem_chamador, Regra 4
 
-### Community 4125 - "PR #2969 — fix(talkx): bloquear destinatário passa a funcionar e fica restrito ao gestor"
+### Community 4124 - "PR #2969 — fix(talkx): bloquear destinatário passa a funcionar e fica restrito ao gestor"
 Cohesion: 0.33
 Nodes (5): Evidências (resumo), Motivo, Negócio, PR #2969 — fix(talkx): bloquear destinatário passa a funcionar e fica restrito ao gestor, Regra 4
 
-### Community 4126 - "PR #2971 — chore(db): sincronizar artefatos derivados do banco"
+### Community 4125 - "PR #2971 — chore(db): sincronizar artefatos derivados do banco"
 Cohesion: 0.33
 Nodes (5): Evidências (resumo), Motivo, Negócio, PR #2971 — chore(db): sincronizar artefatos derivados do banco, Regra 4
 
-### Community 4127 - "Regras de negócio para merge de PRs"
+### Community 4126 - "Regras de negócio para merge de PRs"
 Cohesion: 0.33
 Nodes (5): Critérios de aprovação para merge automático, Método de merge, O que NÃO fazer, Regra 8 — deixar aberta e notificar humano, Regras de negócio para merge de PRs
 
-### Community 4128 - "Dossiê PR #2149"
+### Community 4127 - "Dossiê PR #2149"
 Cohesion: 0.33
 Nodes (5): Análise com evidência, Dossiê PR #2149, Perguntas de validação, Resultado, Veredito
 
-### Community 4129 - "Dossiê PR #2233"
+### Community 4128 - "Dossiê PR #2233"
 Cohesion: 0.33
 Nodes (5): Ação necessária, Bloqueio atual, Dossiê PR #2233, Perguntas de validação, Veredito
 
-### Community 4130 - "Dossiê PR #2149"
+### Community 4129 - "Dossiê PR #2149"
 Cohesion: 0.33
 Nodes (5): Análise com evidência, Dossiê PR #2149, Perguntas de validação, Resultado, Veredito
 
-### Community 4131 - "Dossiê PR #2233"
+### Community 4130 - "Dossiê PR #2233"
 Cohesion: 0.33
 Nodes (5): Ação necessária, Bloqueio atual, Dossiê PR #2233, Perguntas de validação, Veredito
 
-### Community 4132 - "Dossiê — claude_04__gifted-ride-xq3mj4 (PR #2525)"
+### Community 4131 - "Dossiê — claude_04__gifted-ride-xq3mj4 (PR #2525)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude_04__gifted-ride-xq3mj4 (PR #2525), Propósito, Veredito, Verificação adversarial
 
-### Community 4133 - "Dossiê — claude__chore-docs-relatorio-261112-0910"
+### Community 4132 - "Dossiê — claude__chore-docs-relatorio-261112-0910"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__chore-docs-relatorio-261112-0910, Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4134 - "Dossiê — claude__chore-relatorio-ci-261112-0940 (PR #2990)"
+### Community 4133 - "Dossiê — claude__chore-relatorio-ci-261112-0940 (PR #2990)"
 Cohesion: 0.33
 Nodes (5): Classificação, Dossiê — claude__chore-relatorio-ci-261112-0940 (PR #2990), Lacunas a recuperar, Veredito: INCORPORADA (confiança alta) — apagar branch: SEGURO, Verificação adversarial
 
-### Community 4135 - "Dossiê — claude__feat-copiloto-fases13-15-ddl-261024-1530 (PR #2214)"
+### Community 4134 - "Dossiê — claude__feat-copiloto-fases13-15-ddl-261024-1530 (PR #2214)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__feat-copiloto-fases13-15-ddl-261024-1530 (PR #2214), Lacunas a recuperar, Propósito, Verificação adversarial
 
-### Community 4136 - "Dossiê — claude__feat-talkx-x053-breadcrumb-261102-1130 (PR #2558)"
+### Community 4135 - "Dossiê — claude__feat-talkx-x053-breadcrumb-261102-1130 (PR #2558)"
 Cohesion: 0.33
 Nodes (5): Apagar branch: SEGURO, Dossiê — claude__feat-talkx-x053-breadcrumb-261102-1130 (PR #2558), Lacuna residual (valor baixo, tipo test), Veredito: INCORPORADA (confiança alta), Verificação adversarial
 
-### Community 4137 - "Dossiê — claude__fix-canonical-receipt-policies-261020-2005 (PR #2137)"
+### Community 4136 - "Dossiê — claude__fix-canonical-receipt-policies-261020-2005 (PR #2137)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__fix-canonical-receipt-policies-261020-2005 (PR #2137), Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4138 - "Dossiê — `claude/fix-db-guard-pguser-261019-1430` (PR #2104)"
+### Community 4137 - "Dossiê — `claude/fix-db-guard-pguser-261019-1430` (PR #2104)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — `claude/fix-db-guard-pguser-261019-1430` (PR #2104), Lacuna a recuperar — GA77 (portar sobre a main atual, não sobre a branch), Veredito, Verificação adversarial
 
-### Community 4139 - "Dossiê — claude__fix-esm-sh-regression-261108-2320 (PR #2862)"
+### Community 4138 - "Dossiê — claude__fix-esm-sh-regression-261108-2320 (PR #2862)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__fix-esm-sh-regression-261108-2320 (PR #2862), Propósito, Veredito, Verificação adversarial
 
-### Community 4140 - "Dossiê — claude__fix-esm-sh-regression-261108-2340 (PR #2868)"
+### Community 4139 - "Dossiê — claude__fix-esm-sh-regression-261108-2340 (PR #2868)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__fix-esm-sh-regression-261108-2340 (PR #2868), Lacunas a recuperar, Propósito, Verificação adversarial
 
-### Community 4141 - "Dossiê — claude__fix-fila-merge-retry-json-261101-1605 (PR #2492)"
+### Community 4140 - "Dossiê — claude__fix-fila-merge-retry-json-261101-1605 (PR #2492)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__fix-fila-merge-retry-json-261101-1605 (PR #2492), Propósito, Veredito, Verificação adversarial
 
-### Community 4142 - "Dossiê — claude__fix-gr011-311101 (branch `origin/claude/fix-gr011-311101`)"
+### Community 4141 - "Dossiê — claude__fix-gr011-311101 (branch `origin/claude/fix-gr011-311101`)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__fix-gr011-311101 (branch `origin/claude/fix-gr011-311101`), Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4143 - "Dossiê — claude__fix-inventario-vault-cron-edges-261111-0315 (PR #2943)"
+### Community 4142 - "Dossiê — claude__fix-inventario-vault-cron-edges-261111-0315 (PR #2943)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__fix-inventario-vault-cron-edges-261111-0315 (PR #2943), Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4144 - "Dossiê — claude/fix-merge-contato-telefone-secundario-261114-0000 (PR #3107)"
+### Community 4143 - "Dossiê — claude/fix-merge-contato-telefone-secundario-261114-0000 (PR #3107)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude/fix-merge-contato-telefone-secundario-261114-0000 (PR #3107), Produção (somente leitura, `tnnnlkbymytvtqngbbqh`), Veredito, Verificação adversarial
 
-### Community 4145 - "Dossiê — claude/fix-reconcilia-migrations-20261026-261101-2230 (PR #2539)"
+### Community 4144 - "Dossiê — claude/fix-reconcilia-migrations-20261026-261101-2230 (PR #2539)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Banco (produção, só leitura, `db_query`), Dossiê — claude/fix-reconcilia-migrations-20261026-261101-2230 (PR #2539), Veredito, Verificação adversarial
 
-### Community 4146 - "Dossiê — claude__fix-revogar-grants-escrita-anon-261025-2115 (PR #2265)"
+### Community 4145 - "Dossiê — claude__fix-revogar-grants-escrita-anon-261025-2115 (PR #2265)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude__fix-revogar-grants-escrita-anon-261025-2115 (PR #2265), Estado em produção (tnnnlkbymytvtqngbbqh, somente leitura, 2026-11-15), Veredito, Verificação adversarial
 
-### Community 4147 - "Dossiê — claude__focused-hopper-qhavw1 (PR #2586, fechada sem merge em 2026-11-02)"
+### Community 4146 - "Dossiê — claude__focused-hopper-qhavw1 (PR #2586, fechada sem merge em 2026-11-02)"
 Cohesion: 0.33
 Nodes (5): Dossiê — claude__focused-hopper-qhavw1 (PR #2586, fechada sem merge em 2026-11-02), Lacunas a recuperar, Tabela arquivo × achado × evidência, Veredito, Verificação adversarial
 
-### Community 4148 - "Dossiê — claude_pink__pensive-keller-kjgdal (PR #2900)"
+### Community 4147 - "Dossiê — claude_pink__pensive-keller-kjgdal (PR #2900)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — claude_pink__pensive-keller-kjgdal (PR #2900), Propósito, Veredito, Verificação adversarial
 
-### Community 4149 - "Dossiê — fix__ci-f1b-restaura-workflows-20261018 (PRs #2056, #2446)"
+### Community 4148 - "Dossiê — fix__ci-f1b-restaura-workflows-20261018 (PRs #2056, #2446)"
 Cohesion: 0.33
 Nodes (5): Contexto, Dossiê — fix__ci-f1b-restaura-workflows-20261018 (PRs #2056, #2446), Lacunas a recuperar, Veredito: OBSOLETA (confiança alta) · apagar branch: SIM, Verificação adversarial
 
-### Community 4150 - "Dossiê — fix__f1a-lote-b-batch6 (branch `origin/fix/f1a-lote-b-batch6`, PRs #2083 / #2437)"
+### Community 4149 - "Dossiê — fix__f1a-lote-b-batch6 (branch `origin/fix/f1a-lote-b-batch6`, PRs #2083 / #2437)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — fix__f1a-lote-b-batch6 (branch `origin/fix/f1a-lote-b-batch6`, PRs #2083 / #2437), Propósito, Veredito, Verificação adversarial
 
-### Community 4151 - "Dossiê — fix__f1a-lote-b-useadmindata-select (PR #2069)"
+### Community 4150 - "Dossiê — fix__f1a-lote-b-useadmindata-select (PR #2069)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê — fix__f1a-lote-b-useadmindata-select (PR #2069), Propósito, Veredito, Verificação adversarial
 
-### Community 4152 - "Dossiê — fix/sincronizar-migrations-sql-divergente-261101-0400"
+### Community 4151 - "Dossiê — fix/sincronizar-migrations-sql-divergente-261101-0400"
 Cohesion: 0.33
 Nodes (5): apagar_branch_seguro: true, Dossiê — fix/sincronizar-migrations-sql-divergente-261101-0400, Lacunas a recuperar, Veredito: OBSOLETA (abordagem superada; necessidade coberta na main), Verificação adversarial
 
-### Community 4153 - "Dossiê pr-2430 — feat(talkx): adiciona p_segment_id à talkx_campaign_recipients_page (N-131/N-095)"
+### Community 4152 - "Dossiê pr-2430 — feat(talkx): adiciona p_segment_id à talkx_campaign_recipients_page (N-131/N-095)"
 Cohesion: 0.33
 Nodes (5): Dossiê pr-2430 — feat(talkx): adiciona p_segment_id à talkx_campaign_recipients_page (N-131/N-095), Lacunas a recuperar, Observação sobre `triagem_2804 = DECISAO_DONO`, Veredito: INCORPORADA (confiança alta) — branch segura para apagar, Verificação adversarial
 
-### Community 4154 - "Dossiê pr-2589 — fix(db): alinhar 20261102012200 com ledger (gen_random_bytes sem prefixo)"
+### Community 4153 - "Dossiê pr-2589 — fix(db): alinhar 20261102012200 com ledger (gen_random_bytes sem prefixo)"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê pr-2589 — fix(db): alinhar 20261102012200 com ledger (gen_random_bytes sem prefixo), Propósito, Veredito, Verificação adversarial
 
-### Community 4155 - "Dossiê pr-3016 — "Create eslint.yml""
+### Community 4154 - "Dossiê pr-3016 — "Create eslint.yml""
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê pr-3016 — "Create eslint.yml", Observação fora do escopo desta PR (não é lacuna da branch), Veredito, Verificação adversarial
 
-### Community 4156 - "Dossiê pr-3017 — "Create deno.yml""
+### Community 4155 - "Dossiê pr-3017 — "Create deno.yml""
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê pr-3017 — "Create deno.yml", Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4157 - "Dossiê pr-3067 — `chore(db): sincronizar artefatos derivados do banco` (automation/types-sync)"
+### Community 4156 - "Dossiê pr-3067 — `chore(db): sincronizar artefatos derivados do banco` (automation/types-sync)"
 Cohesion: 0.33
 Nodes (5): Apagar branch: SEGURO (true), Dossiê pr-3067 — `chore(db): sincronizar artefatos derivados do banco` (automation/types-sync), Lacunas a recuperar, Veredito: INCORPORADA (superada por snapshots mais novos já na main), Verificação adversarial
 
-### Community 4158 - "Dossiê pr-3095 — fix(evolution): deduplicar alerta de reconexão no War Room"
+### Community 4157 - "Dossiê pr-3095 — fix(evolution): deduplicar alerta de reconexão no War Room"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê pr-3095 — fix(evolution): deduplicar alerta de reconexão no War Room, Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4159 - "pr-3114 — chore(db): sincronizar artefatos derivados do banco"
+### Community 4158 - "pr-3114 — chore(db): sincronizar artefatos derivados do banco"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Lacunas a recuperar, pr-3114 — chore(db): sincronizar artefatos derivados do banco, Veredito, Verificação adversarial
 
-### Community 4160 - "Dossiê pr-3117 — chore(db): sincroniza artefatos do banco e fecha o inventário com a tabela nova"
+### Community 4159 - "Dossiê pr-3117 — chore(db): sincroniza artefatos do banco e fecha o inventário com a tabela nova"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê pr-3117 — chore(db): sincroniza artefatos do banco e fecha o inventário com a tabela nova, Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4161 - "Dossiê pr-3130 — chore(db): sincronizar artefatos com o banco [auto]"
+### Community 4160 - "Dossiê pr-3130 — chore(db): sincronizar artefatos com o banco [auto]"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê pr-3130 — chore(db): sincronizar artefatos com o banco [auto], Lacunas a recuperar, Veredito, Verificação adversarial
 
-### Community 4162 - "Dossiê pr-3133 — chore(guardas): 5 scripts de governança"
+### Community 4161 - "Dossiê pr-3133 — chore(guardas): 5 scripts de governança"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, As 2 linhas em lacuna (list-destructive.mjs), Dossiê pr-3133 — chore(guardas): 5 scripts de governança, Veredito, Verificação adversarial
 
-### Community 4163 - "Dossiê pr-606 — `claude/fix-trilha-pageheader-260924-1427`"
+### Community 4162 - "Dossiê pr-606 — `claude/fix-trilha-pageheader-260924-1427`"
 Cohesion: 0.33
 Nodes (5): Arquivo × achado × evidência, Dossiê pr-606 — `claude/fix-trilha-pageheader-260924-1427`, Lacunas a recuperar, Propósito, Verificação adversarial
 
-### Community 4164 - "Dossiê pr-981 — `claude/fix-migration-version-collision-300000-270927-1400`"
+### Community 4163 - "Dossiê pr-981 — `claude/fix-migration-version-collision-300000-270927-1400`"
 Cohesion: 0.33
 Nodes (5): Como a main resolveu a mesma colisão (prova), Dossiê pr-981 — `claude/fix-migration-version-collision-300000-270927-1400`, Lacunas a recuperar, Propósito, Verificação adversarial
 
-### Community 4165 - "resgate-regra8-261118/scripts/db-audit/dry-run-plan.mjs"
+### Community 4164 - "resgate-regra8-261118/scripts/db-audit/dry-run-plan.mjs"
 Cohesion: 0.47
 Nodes (4): avaliarPlanoDoDryRun(), avaliarPlanoDoDryRunApplyAll(), CABECALHO_DRY_RUN, parseDryRunPlan()
 
-### Community 4166 - "resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts"
+### Community 4165 - "resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts"
 Cohesion: 0.33
 Nodes (5): SUPPORTED_MEDIA_TYPES, ref_shared_ai_generate_ts, ref_shared_ai_guards_ts, ref_shared_ai_image_input_ts, ref_shared_validation_ts
 
-### Community 4167 - "PR #2431 — fix(ci): docker-shim protege roles pg_*; setup.ts usa Element.prototype + clientHeight"
+### Community 4166 - "PR #2431 — fix(ci): docker-shim protege roles pg_*; setup.ts usa Element.prototype + clientHeight"
 Cohesion: 0.33
 Nodes (5): Arquivos, Ação necessária, Classificação, Conflito com #2417, PR #2431 — fix(ci): docker-shim protege roles pg_*; setup.ts usa Element.prototype + clientHeight
 
-### Community 4168 - "PR #2505 — perf(db): adicionar 57 índices FK em tabelas de referência"
+### Community 4167 - "PR #2505 — perf(db): adicionar 57 índices FK em tabelas de referência"
 Cohesion: 0.33
 Nodes (5): Ação necessária, Classificação, Observação técnica, Por que AGUARDANDO_APROVACAO, PR #2505 — perf(db): adicionar 57 índices FK em tabelas de referência
 
-### Community 4169 - "PR #2087 — fix: vi.mocked(supabase.rpc).mockResolvedValue nos testes"
+### Community 4168 - "PR #2087 — fix: vi.mocked(supabase.rpc).mockResolvedValue nos testes"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2087 — fix: vi.mocked(supabase.rpc).mockResolvedValue nos testes
 
-### Community 4170 - "PR #2088 — fix: área segura mobile (safe-area-*) e rolagem sem barra (scrollbar-none) sem regra CSS (t_edd11f2d) — 1 arquivo (lote F1a)"
+### Community 4169 - "PR #2088 — fix: área segura mobile (safe-area-*) e rolagem sem barra (scrollbar-none) sem regra CSS (t_edd11f2d) — 1 arquivo (lote F1a)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2088 — fix: área segura mobile (safe-area-*) e rolagem sem barra (scrollbar-none) sem regra CSS (t_edd11f2d) — 1 arquivo (lote F1a)
 
-### Community 4171 - "PR #2089 — fix: áudio com MIME-aware extensão e content-type correto"
+### Community 4170 - "PR #2089 — fix: áudio com MIME-aware extensão e content-type correto"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2089 — fix: áudio com MIME-aware extensão e content-type correto
 
-### Community 4172 - "PR #2090 — refactor: extrai authSession.ts + limpa offlineSendQueue no logout + guard userId"
+### Community 4171 - "PR #2090 — refactor: extrai authSession.ts + limpa offlineSendQueue no logout + guard userId"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2090 — refactor: extrai authSession.ts + limpa offlineSendQueue no logout + guard userId
 
-### Community 4173 - "PR #2091 — fix: timing-safe comparison em searchbox-budget-alert e whatsapp-webhook (Z011-B/C)"
+### Community 4172 - "PR #2091 — fix: timing-safe comparison em searchbox-budget-alert e whatsapp-webhook (Z011-B/C)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2091 — fix: timing-safe comparison em searchbox-budget-alert e whatsapp-webhook (Z011-B/C)
 
-### Community 4174 - "PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)"
+### Community 4173 - "PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)
 
-### Community 4175 - "PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)"
+### Community 4174 - "PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)
 
-### Community 4176 - "PR #2097 — fix: useKnowledgeBase estado de erro + useTalkXSegments guards comingSoon/real_field"
+### Community 4175 - "PR #2097 — fix: useKnowledgeBase estado de erro + useTalkXSegments guards comingSoon/real_field"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2097 — fix: useKnowledgeBase estado de erro + useTalkXSegments guards comingSoon/real_field
 
-### Community 4177 - "PR #2098 — fix: corrigir falhas de CI — testes, a11y, bundle e motion (261019)"
+### Community 4176 - "PR #2098 — fix: corrigir falhas de CI — testes, a11y, bundle e motion (261019)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2098 — fix: corrigir falhas de CI — testes, a11y, bundle e motion (261019)
 
-### Community 4178 - "PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs"
+### Community 4177 - "PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs
 
-### Community 4179 - "PR #2104 — fix(ci): PGUSER postgres + GA75 endpoint + GA77 sem auto-restore + TS2322 + security-unit"
+### Community 4178 - "PR #2104 — fix(ci): PGUSER postgres + GA75 endpoint + GA77 sem auto-restore + TS2322 + security-unit"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2104 — fix(ci): PGUSER postgres + GA75 endpoint + GA77 sem auto-restore + TS2322 + security-unit
 
-### Community 4180 - "PR #2105 — docs: plano de integração de branches em 300 etapas (153 branches → só main)"
+### Community 4179 - "PR #2105 — docs: plano de integração de branches em 300 etapas (153 branches → só main)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2105 — docs: plano de integração de branches em 300 etapas (153 branches → só main)
 
-### Community 4181 - "PR #2107 — docs: planos de Contatos cabeçalho botão verde + Correções 190 etapas + Ordem banner"
+### Community 4180 - "PR #2107 — docs: planos de Contatos cabeçalho botão verde + Correções 190 etapas + Ordem banner"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2107 — docs: planos de Contatos cabeçalho botão verde + Correções 190 etapas + Ordem banner
 
-### Community 4182 - "PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions"
+### Community 4181 - "PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions
 
-### Community 4183 - "PR #2109 — fix(test): mock useCustomEmojis.upload suporta duplo .order"
+### Community 4182 - "PR #2109 — fix(test): mock useCustomEmojis.upload suporta duplo .order"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2109 — fix(test): mock useCustomEmojis.upload suporta duplo .order()
 
-### Community 4184 - "PR #2110 — fix(tests): add createLogger to vi.mock('@/lib/logger') em 20 testes"
+### Community 4183 - "PR #2110 — fix(tests): add createLogger to vi.mock('@/lib/logger') em 20 testes"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2110 — fix(tests): add createLogger to vi.mock('@/lib/logger') em 20 testes
 
-### Community 4185 - "PR #2111 — fix(types): narrowar reason_code em useTalkXSuppression para union type"
+### Community 4184 - "PR #2111 — fix(types): narrowar reason_code em useTalkXSuppression para union type"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2111 — fix(types): narrowar reason_code em useTalkXSuppression para union type
 
-### Community 4186 - "PR #2112 — chore(inbox): remove órfão ConversationMemorySection + desbloqueia gates da main"
+### Community 4185 - "PR #2112 — chore(inbox): remove órfão ConversationMemorySection + desbloqueia gates da main"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2112 — chore(inbox): remove órfão ConversationMemorySection + desbloqueia gates da main
 
-### Community 4187 - "PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)"
+### Community 4186 - "PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)
 
-### Community 4188 - "PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)"
+### Community 4187 - "PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)
 
-### Community 4189 - "PR #2120 — feat: ConversationTabs roving tabindex com keyboard nav (ArrowLeft/Right/Home/End, aria-controls)"
+### Community 4188 - "PR #2120 — feat: ConversationTabs roving tabindex com keyboard nav (ArrowLeft/Right/Home/End, aria-controls)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2120 — feat: ConversationTabs roving tabindex com keyboard nav (ArrowLeft/Right/Home/End, aria-controls)
 
-### Community 4190 - "PR #2123 — fix(ci): restaura o parse dos contratos de workflow e corrige 8 violações (cache do Bun, TE05/exit-code, concurrency duplicada)"
+### Community 4189 - "PR #2123 — fix(ci): restaura o parse dos contratos de workflow e corrige 8 violações (cache do Bun, TE05/exit-code, concurrency duplicada)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2123 — fix(ci): restaura o parse dos contratos de workflow e corrige 8 violações (cache do Bun, TE05/exit-code, concurrency duplicada)
 
-### Community 4191 - "PR #2124 — fix(ci): Fase 0 do plano GA02-GA12"
+### Community 4190 - "PR #2124 — fix(ci): Fase 0 do plano GA02-GA12"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2124 — fix(ci): Fase 0 do plano GA02-GA12
 
-### Community 4192 - "PR #2125 — fix(ci): Fase 1 do plano GA18 GA19 + GA26 prepare"
+### Community 4191 - "PR #2125 — fix(ci): Fase 1 do plano GA18 GA19 + GA26 prepare"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2125 — fix(ci): Fase 1 do plano GA18 GA19 + GA26 prepare
 
-### Community 4193 - "PR #2126 — fix(ci): Fases 4+5+6 do plano GA49-GA74"
+### Community 4192 - "PR #2126 — fix(ci): Fases 4+5+6 do plano GA49-GA74"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2126 — fix(ci): Fases 4+5+6 do plano GA49-GA74
 
-### Community 4194 - "PR #2128 — fix(ci): Fases 2+3 do plano GA27-GA47"
+### Community 4193 - "PR #2128 — fix(ci): Fases 2+3 do plano GA27-GA47"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2128 — fix(ci): Fases 2+3 do plano GA27-GA47
 
-### Community 4195 - "PR #2129 — fix(ci): Fases 7+8 do plano GA75-GA95"
+### Community 4194 - "PR #2129 — fix(ci): Fases 7+8 do plano GA75-GA95"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2129 — fix(ci): Fases 7+8 do plano GA75-GA95
 
-### Community 4196 - "PR #2135 — fix: migration recria políticas RLS de team_message_receipts (canônica)"
+### Community 4195 - "PR #2135 — fix: migration recria políticas RLS de team_message_receipts (canônica)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2135 — fix: migration recria políticas RLS de team_message_receipts (canônica)
 
-### Community 4197 - "PR #2137 — fix: migration recria políticas RLS de team_message_receipts (canônica) — duplicata de #2135"
+### Community 4196 - "PR #2137 — fix: migration recria políticas RLS de team_message_receipts (canônica) — duplicata de #2135"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2137 — fix: migration recria políticas RLS de team_message_receipts (canônica) — duplicata de #2135
 
-### Community 4198 - "PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline"
+### Community 4197 - "PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline
 
-### Community 4199 - "PR #2139 — Codex/fix failed workflows 20261020"
+### Community 4198 - "PR #2139 — Codex/fix failed workflows 20261020"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2139 — Codex/fix failed workflows 20261020
 
-### Community 4200 - "PR #2141 — feat: E83 EnterDepartmentByCode — componente + hook para resgatar código de convite"
+### Community 4199 - "PR #2141 — feat: E83 EnterDepartmentByCode — componente + hook para resgatar código de convite"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2141 — feat: E83 EnterDepartmentByCode — componente + hook para resgatar código de convite
 
-### Community 4201 - "PR #2142 — fix(ci): Resto GA13-GA17 (db-migrate 2 jobs, apply_all_missing, portao destrutivo)"
+### Community 4200 - "PR #2142 — fix(ci): Resto GA13-GA17 (db-migrate 2 jobs, apply_all_missing, portao destrutivo)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2142 — fix(ci): Resto GA13-GA17 (db-migrate 2 jobs, apply_all_missing, portao destrutivo)
 
-### Community 4202 - "PR #2143 — fix(ci): Resto GA20-GA25 (Gate 3, DESTINO split, auto-merge grants)"
+### Community 4201 - "PR #2143 — fix(ci): Resto GA20-GA25 (Gate 3, DESTINO split, auto-merge grants)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2143 — fix(ci): Resto GA20-GA25 (Gate 3, DESTINO split, auto-merge grants)
 
-### Community 4203 - "PR #2144 — fix(ci): Resto GA37 GA96-GA98 (docs deploy, regen, CODEOWNERS)"
+### Community 4202 - "PR #2144 — fix(ci): Resto GA37 GA96-GA98 (docs deploy, regen, CODEOWNERS)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2144 — fix(ci): Resto GA37 GA96-GA98 (docs deploy, regen, CODEOWNERS)
 
-### Community 4204 - "PR #2145 — fix(ci): Resto GA86 GA99 GA100 (sonar, contracts, adocao)"
+### Community 4203 - "PR #2145 — fix(ci): Resto GA86 GA99 GA100 (sonar, contracts, adocao)"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2145 — fix(ci): Resto GA86 GA99 GA100 (sonar, contracts, adocao)
 
-### Community 4205 - "PR #2146 — feat: E90 TeamChatView receptor de URL ?cid= para deep-link em canal"
+### Community 4204 - "PR #2146 — feat: E90 TeamChatView receptor de URL ?cid= para deep-link em canal"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2146 — feat: E90 TeamChatView receptor de URL ?cid= para deep-link em canal
 
-### Community 4206 - "PR #2147 — fix(db-audit): guard n011 com teto dinamico por dominio e canonico atual"
+### Community 4205 - "PR #2147 — fix(db-audit): guard n011 com teto dinamico por dominio e canonico atual"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2147 — fix(db-audit): guard n011 com teto dinamico por dominio e canonico atual
 
-### Community 4207 - "PR #2148 — feat: E2E a11y-fab-cabecalho — geometria e hit-test de FAB em viewport mobile"
+### Community 4206 - "PR #2148 — feat: E2E a11y-fab-cabecalho — geometria e hit-test de FAB em viewport mobile"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2148 — feat: E2E a11y-fab-cabecalho — geometria e hit-test de FAB em viewport mobile
 
-### Community 4208 - "PR #2149 — docs: atualização de arquivos de reconciliação (docs/reconciliation/*.json)"
+### Community 4207 - "PR #2149 — docs: atualização de arquivos de reconciliação (docs/reconciliation/*.json)"
 Cohesion: 0.33
 Nodes (5): Análise (4 questões), Arquivos alterados (evidência código), Conclusão, Metadados, PR #2149 — docs: atualização de arquivos de reconciliação (docs/reconciliation/*.json)
 
-### Community 4209 - "PR #2151 — fix(ci): destravar workflows que falhavam antes de executar"
+### Community 4208 - "PR #2151 — fix(ci): destravar workflows que falhavam antes de executar"
 Cohesion: 0.33
 Nodes (5): Conclusão, Estado de merge, Metadados, Motivo, PR #2151 — fix(ci): destravar workflows que falhavam antes de executar
 
-### Community 4210 - "PR #2152 — fix: a11y toque 44px e mocks de boot no auth setup"
+### Community 4209 - "PR #2152 — fix: a11y toque 44px e mocks de boot no auth setup"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados, Bloqueio, Metadados, PR #2152 — fix: a11y toque 44px e mocks de boot no auth setup
 
-### Community 4211 - "PR #2186 — fix: admin, migrations LGPD e log_search_event"
+### Community 4210 - "PR #2186 — fix: admin, migrations LGPD e log_search_event"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (58 arquivos, sem workflows), Bloqueio, Metadados, PR #2186 — fix: admin, migrations LGPD e log_search_event
 
-### Community 4212 - "PR #2187 — feat: TalkX, AuditLog, hooks de inbox"
+### Community 4211 - "PR #2187 — feat: TalkX, AuditLog, hooks de inbox"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (68 arquivos, sem workflows), Bloqueio, Metadados, PR #2187 — feat: TalkX, AuditLog, hooks de inbox
 
-### Community 4213 - "PR #2197 — feat: X094 URL routing para sub-tabs de template TalkX"
+### Community 4212 - "PR #2197 — feat: X094 URL routing para sub-tabs de template TalkX"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (6 arquivos, sem workflows), Bloqueio, Metadados, PR #2197 — feat: X094 URL routing para sub-tabs de template TalkX
 
-### Community 4214 - "PR #2199 — fix: testes de auth, chat e diagnósticos"
+### Community 4213 - "PR #2199 — fix: testes de auth, chat e diagnósticos"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (14 arquivos, sem workflows), Bloqueio, Metadados, PR #2199 — fix: testes de auth, chat e diagnósticos
 
-### Community 4215 - "PR #2206 — fix: known-violations.json — remove 25 entradas resolvidas"
+### Community 4214 - "PR #2206 — fix: known-violations.json — remove 25 entradas resolvidas"
 Cohesion: 0.33
 Nodes (5): Análise, Arquivos alterados (1 arquivo), Bloqueio, Metadados, PR #2206 — fix: known-violations.json — remove 25 entradas resolvidas
 
-### Community 4216 - "PR #2208 — BEHIND_BLOQUEADA ⏳"
+### Community 4215 - "PR #2208 — BEHIND_BLOQUEADA ⏳"
 Cohesion: 0.33
 Nodes (5): Análise, Bloqueio, Diff resumido, Metadados, PR #2208 — BEHIND_BLOQUEADA ⏳
 
-### Community 4217 - "PR #2209 — BEHIND_BLOQUEADA ⏳"
+### Community 4216 - "PR #2209 — BEHIND_BLOQUEADA ⏳"
 Cohesion: 0.33
 Nodes (5): Análise, Bloqueio, Diff resumido, Metadados, PR #2209 — BEHIND_BLOQUEADA ⏳
 
-### Community 4218 - "ECC for Codex CLI"
+### Community 4217 - "ECC for Codex CLI"
 Cohesion: 0.33
 Nodes (5): ECC for Codex CLI, MCP Baseline, Multi-Agent Support, Repo Skill, Workflow Files
 
-### Community 4219 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
+### Community 4218 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
 Cohesion: 0.33
 Nodes (5): Contatos — critério de contato visível (decisão D4), Convites de departamento (Team Chat), Regras de domínio que o código não deixa óbvio — referência para agentes, Talk X / Campanhas, UI
 
-### Community 4220 - "Deploy, env vars e pendências"
+### Community 4219 - "Deploy, env vars e pendências"
 Cohesion: 0.33
 Nodes (5): Deploy e edge functions, Deploy, env vars e pendências, Pendências de Vercel (dependem de ação no dashboard), Regras de env vars no Vercel, Vercel e deploy — referência para agentes
 
-### Community 4221 - "Dossiê: claude/fix-deploy-functions-2408"
+### Community 4220 - "Dossiê: claude/fix-deploy-functions-2408"
 Cohesion: 0.33
 Nodes (5): Ação, Delta vs main (2 arquivos, 1 commit), Dossiê: claude/fix-deploy-functions-2408, Evidência, Por que foi descartada (não aberta como PR)
 
-### Community 4222 - "Dossiê — `claude/fix-ci-reativar-suites-261016-1530`"
+### Community 4221 - "Dossiê — `claude/fix-ci-reativar-suites-261016-1530`"
 Cohesion: 0.33
 Nodes (5): check-test-inventory.mjs — não absorvido, ci.yml — não absorvido, Conclusão, Dossiê — `claude/fix-ci-reativar-suites-261016-1530`, Evidências
 
-### Community 4223 - "Dossiê — `claude/feat-copiloto-cv011-020-migrations-261016-1930`"
+### Community 4222 - "Dossiê — `claude/feat-copiloto-cv011-020-migrations-261016-1930`"
 Cohesion: 0.33
 Nodes (5): Conclusão, Dossiê — `claude/feat-copiloto-cv011-020-migrations-261016-1930`, Evidências, Migrations ausentes da main (6 arquivos), Risco
 
-### Community 4224 - "Dossiê PR #2233"
+### Community 4223 - "Dossiê PR #2233"
 Cohesion: 0.33
 Nodes (5): Ação necessária, Bloqueio atual, Dossiê PR #2233, Perguntas de validação, Veredito
 
-### Community 4225 - "PR #2431 — fix(ci): docker-shim protege roles pg_*; setup.ts usa Element.prototype + clientHeight"
+### Community 4224 - "PR #2431 — fix(ci): docker-shim protege roles pg_*; setup.ts usa Element.prototype + clientHeight"
 Cohesion: 0.33
 Nodes (5): Arquivos, Ação necessária, Classificação, Conflito com #2417, PR #2431 — fix(ci): docker-shim protege roles pg_*; setup.ts usa Element.prototype + clientHeight
 
-### Community 4226 - "Dossiê PR #2494 — chore(db): sincronizar artefatos derivados do banco"
+### Community 4225 - "Dossiê PR #2494 — chore(db): sincronizar artefatos derivados do banco"
 Cohesion: 0.33
 Nodes (5): 1. Ainda é válida?, 2. Traz regressão?, 3. Já está implementada no main?, 4. Regra de negócio está correta?, Dossiê PR #2494 — chore(db): sincronizar artefatos derivados do banco
 
-### Community 4227 - "PR #2505 — perf(db): adicionar 57 índices FK em tabelas de referência"
+### Community 4226 - "PR #2505 — perf(db): adicionar 57 índices FK em tabelas de referência"
 Cohesion: 0.33
 Nodes (5): Ação necessária, Classificação, Observação técnica, Por que AGUARDANDO_APROVACAO, PR #2505 — perf(db): adicionar 57 índices FK em tabelas de referência
 
-### Community 4228 - "PR #2519 — fix: corrige 6 falhas de CI + documenta bloqueios pré-existentes"
+### Community 4227 - "PR #2519 — fix: corrige 6 falhas de CI + documenta bloqueios pré-existentes"
 Cohesion: 0.33
 Nodes (5): Classificação, Conteúdo (verificado via grep do diff completo — 2.237 linhas), Por que não mergear, PR #2519 — fix: corrige 6 falhas de CI + documenta bloqueios pré-existentes, Veredito
 
-### Community 4229 - "PR #2524 — fix: adiciona gte/lte ao mock chainable em useAdminData.select.test.ts"
+### Community 4228 - "PR #2524 — fix: adiciona gte/lte ao mock chainable em useAdminData.select.test.ts"
 Cohesion: 0.33
 Nodes (5): Arquivo, Ação necessária, Classificação, Diff semântico, PR #2524 — fix: adiciona gte/lte ao mock chainable em useAdminData.select.test.ts
 
-### Community 4230 - "Dossiê PR #2533 — chore: migration reconciliation 20261030145126"
+### Community 4229 - "Dossiê PR #2533 — chore: migration reconciliation 20261030145126"
 Cohesion: 0.33
 Nodes (5): 1. Ainda é válida?, 2. Traz regressão?, 3. Já está implementada no main?, 4. Regra de negócio está correta?, Dossiê PR #2533 — chore: migration reconciliation 20261030145126
 
-### Community 4231 - "Dossiê PR #2542 — fix: N-008 DB Guard"
+### Community 4230 - "Dossiê PR #2542 — fix: N-008 DB Guard"
 Cohesion: 0.33
 Nodes (5): 1. Ainda é válida?, 2. Traz regressão?, 3. Já está implementada no main?, 4. Regra de negócio está correta?, Dossiê PR #2542 — fix: N-008 DB Guard
 
-### Community 4232 - "PR #2548 — feat: X048 — estados WA/CRM/sem-permissão com botões ligados"
+### Community 4231 - "PR #2548 — feat: X048 — estados WA/CRM/sem-permissão com botões ligados"
 Cohesion: 0.33
 Nodes (5): Classificação, Por que não mergear agora, PR #2548 — feat: X048 — estados WA/CRM/sem-permissão com botões ligados, Veredito, Verificado pelo autor
 
-### Community 4233 - "Dossiê PR #2576 — fix(contacts): useEffect → useLayoutEffect (race condition)"
+### Community 4232 - "Dossiê PR #2576 — fix(contacts): useEffect → useLayoutEffect (race condition)"
 Cohesion: 0.33
 Nodes (5): 1. Ainda é válida?, 2. Traz regressão?, 3. Já está implementada no main?, 4. Regra de negócio está correta?, Dossiê PR #2576 — fix(contacts): useEffect → useLayoutEffect (race condition)
 
-### Community 4234 - "Dossiê PR #2603 — fix(db): migration 20261102012200 ausente da main (drift)"
+### Community 4233 - "Dossiê PR #2603 — fix(db): migration 20261102012200 ausente da main (drift)"
 Cohesion: 0.33
 Nodes (5): 1. Ainda é válida?, 2. Traz regressão?, 3. Já está implementada no main?, 4. Regra de negócio está correta?, Dossiê PR #2603 — fix(db): migration 20261102012200 ausente da main (drift)
 
-### Community 4235 - "Dossiê PR #2606 — chore(db): move 2 migrations não-aplicadas para _superseded/"
+### Community 4234 - "Dossiê PR #2606 — chore(db): move 2 migrations não-aplicadas para _superseded/"
 Cohesion: 0.33
 Nodes (5): 1. Ainda é válida?, 2. Traz regressão?, 3. Já está implementada no main?, 4. Regra de negócio está correta?, Dossiê PR #2606 — chore(db): move 2 migrations não-aplicadas para _superseded/
 
-### Community 4236 - "PR #2873 — fix(hooks): expõe isError em 9 hooks sem estado de erro"
+### Community 4235 - "PR #2873 — fix(hooks): expõe isError em 9 hooks sem estado de erro"
 Cohesion: 0.33
 Nodes (5): Ação, Classificação REGRA8, Critérios de merge, PR #2873 — fix(hooks): expõe isError em 9 hooks sem estado de erro, Resumo
 
-### Community 4237 - "PR #2875 — fix(banner): não apaga estado ao falhar query de conexões desconectadas"
+### Community 4236 - "PR #2875 — fix(banner): não apaga estado ao falhar query de conexões desconectadas"
 Cohesion: 0.33
 Nodes (5): Ação, Classificação REGRA8, Motivo para não mergear, PR #2875 — fix(banner): não apaga estado ao falhar query de conexões desconectadas, Resumo
 
-### Community 4238 - "PR #2877 — fix(external-db-bridge): valida coluna e operador antes de executar filtro"
+### Community 4237 - "PR #2877 — fix(external-db-bridge): valida coluna e operador antes de executar filtro"
 Cohesion: 0.33
 Nodes (5): Ação, Classificação REGRA8, Critérios de merge, PR #2877 — fix(external-db-bridge): valida coluna e operador antes de executar filtro, Resumo
 
-### Community 4239 - "Inventário de Migrations — Ledger (2026-10-22)"
+### Community 4238 - "Inventário de Migrations — Ledger (2026-10-22)"
 Cohesion: 0.33
 Nodes (5): Baseline antes/depois (INALTERADO), Estado do Ledger (READ-ONLY — nada foi modificado), Evidência de que NÃO foram aplicadas, Inventário de Migrations — Ledger (2026-10-22), Migrations do PR #2186 (NÃO APLICADAS)
 
-### Community 4240 - "S5 — Performance: Índices e Queries"
+### Community 4239 - "S5 — Performance: Índices e Queries"
 Cohesion: 0.33
 Nodes (5): Dead Tuples, pg_stat_statements, Queries Lentas (7 dias), S5 — Performance: Índices e Queries, Índices Sem Uso (idx_scan = 0)
 
-### Community 4241 - "Roteiro de Testes RLS — S11 Matriz Tenant A×B"
+### Community 4240 - "Roteiro de Testes RLS — S11 Matriz Tenant A×B"
 Cohesion: 0.33
 Nodes (5): Cenários e resultados esperados, Como reproduzir, Conclusão, Roteiro de Testes RLS — S11 Matriz Tenant A×B, Saída real do terminal
 
-### Community 4242 - "Baseline do main — SHA: ac97c0ea300877335a43600ed025c28b6dfa4579"
+### Community 4241 - "Baseline do main — SHA: ac97c0ea300877335a43600ed025c28b6dfa4579"
 Cohesion: 0.33
 Nodes (5): Baseline do main — SHA: ac97c0ea300877335a43600ed025c28b6dfa4579, Build, Lint (bun run lint — ESLint), Typecheck, Unit tests (bun test)
 
-### Community 4243 - "Auditoria de Liquidação de Branches — Zapp_Web_V2"
+### Community 4242 - "Auditoria de Liquidação de Branches — Zapp_Web_V2"
 Cohesion: 0.33
 Nodes (5): Auditoria de Liquidação de Branches — Zapp_Web_V2, Decisão de liquidação, Estado real do remoto (GitHub) — consolidado em 26/11, Método (teste byte a byte), Resultado — PEND = 0 em 100% das branches de trabalho
 
-### Community 4244 - "Paridade V3 → V2: segunda passada do documento 25 (hooks da raiz, parte 3), 13/10/2026"
+### Community 4243 - "Paridade V3 → V2: segunda passada do documento 25 (hooks da raiz, parte 3), 13/10/2026"
 Cohesion: 0.33
 Nodes (5): Achados mais relevantes, Cartões, Descartes e decisões, Paridade V3 → V2: segunda passada do documento 25 (hooks da raiz, parte 3), 13/10/2026, Resultado: 36 achados, 23 cartões (faixa R)
 
-### Community 4245 - "Dívida de lint — mapa e plano de fatias"
+### Community 4244 - "Dívida de lint — mapa e plano de fatias"
 Cohesion: 0.33
 Nodes (5): Como medir cada fatia, Duas decisões que são do Joaquim (não mexi), Dívida de lint — mapa e plano de fatias, Fatias propostas (uma PR cada, ordem por risco crescente), Onde está a dívida (por regra, medido)
 
-### Community 4246 - "F1"
+### Community 4245 - "F1"
 Cohesion: 0.33
 Nodes (6): E07/E08/E09 👤 Governança de merge (classificador nega TODAS as chamadas de settings), E10 🔧 Gate de paridade tripla (PR `chore/e50-f1-ci-gates`), E11 ✅ Já existia, E12 ✅ Comportamento por design, E13 ✅ Inventário de crons (todos verificados em 20/09), F1
 
-### Community 4247 - "F3"
+### Community 4246 - "F3"
 Cohesion: 0.33
 Nodes (6): E22 📋 38 trigger functions fora do catálogo, E23 ✅ Anti-prosa no ledger — 0 resumos reais, E24 📋 Replay integral, E25 ✅ Inventário pinned-replay (migration-evidence.json), E26 ✅ "Projeção forward-only" entendida — não é pendência, F3
 
-### Community 4248 - "F6"
+### Community 4247 - "F6"
 Cohesion: 0.33
 Nodes (6): E39 🔧/📋 Dívida de lint — fatos mudaram a meta, E40 ✅ implicit-any já era 0, E41 ✅/📋 Testes, E42 ✅ TODO/FIXME: 0 reais, E43 ✅ console.log: 0 reais, F6
 
-### Community 4249 - "E20 — Conexões e Pooling das Edge Functions"
+### Community 4248 - "E20 — Conexões e Pooling das Edge Functions"
 Cohesion: 0.33
 Nodes (5): Caminho de conexão, Como as edges conectam ao banco, E20 — Conexões e Pooling das Edge Functions, Estado atual, Timeouts configurados
 
-### Community 4250 - "HANDOFF — ZAPP WEB V2: correcoes pos-auditoria (27/08/2026) — **CONCLUIDO**"
+### Community 4249 - "HANDOFF — ZAPP WEB V2: correcoes pos-auditoria (27/08/2026) — **CONCLUIDO**"
 Cohesion: 0.33
 Nodes (5): Aberto (nao bloqueante), HANDOFF — ZAPP WEB V2: correcoes pos-auditoria (27/08/2026) — **CONCLUIDO**, Invariantes verificados (ultima medicao 27/08 ~20:40 UTC), Placar final: 15/15, Protocolos que continuam valendo
 
-### Community 4251 - "Baseline de queries lentas — E19 (PLANO_MELHORIAS_50)"
+### Community 4250 - "Baseline de queries lentas — E19 (PLANO_MELHORIAS_50)"
 Cohesion: 0.33
 Nodes (5): #3 — paginação sem filtro seletivo, Achado real — causa raiz da #2 (não é falta de índice), Baseline de queries lentas — E19 (PLANO_MELHORIAS_50), Decisão: NÃO mudar `REPLICA IDENTITY` — confirmado com evidência de código (26/09), Top consumidoras (22h de janela)
 
-### Community 4252 - "10. Sequência corretiva recomendada — não executada nesta revisão"
+### Community 4251 - "10. Sequência corretiva recomendada — não executada nesta revisão"
 Cohesion: 0.33
 Nodes (6): 10. Sequência corretiva recomendada — não executada nesta revisão, Lote 1 — Reconciliar a base sem perder trabalho, Lote 2 — Bloqueadores do banco e entrega, Lote 3 — Integridade do editor e audiência, Lote 4 — Fechar as funções prometidas, Lote 5 — Aceite e publicação
 
-### Community 4253 - "public.claim_outbound_message"
+### Community 4252 - "public.claim_outbound_message"
 Cohesion: 0.33
 Nodes (5): public.claim_outbound_message(), public.contacts, public.messages, public.whatsapp_connections, public.whatsapp_groups
 
-### Community 4254 - "public.claim_talkx_recipient"
+### Community 4253 - "public.claim_talkx_recipient"
 Cohesion: 0.33
 Nodes (5): public.claim_talkx_recipient(), public.contacts, public.talkx_blacklist, public.talkx_campaigns, public.talkx_recipients
 
-### Community 4255 - "public.delete_department"
+### Community 4254 - "public.delete_department"
 Cohesion: 0.33
 Nodes (5): public.delete_department(), public.departments, public.profiles, public.queue_members, public.team_conversations
 
-### Community 4256 - "public.get_team_conversation_previews"
+### Community 4255 - "public.get_team_conversation_previews"
 Cohesion: 0.33
 Nodes (5): public.get_team_conversation_previews(), public.profiles, public.team_conversation_members, public.team_conversations, public.team_messages
 
-### Community 4257 - "public.multiplix_confirm_dispatch"
+### Community 4256 - "public.multiplix_confirm_dispatch"
 Cohesion: 0.33
 Nodes (5): public.multiplix_confirm_dispatch(), public.multiplix_blocks, public.multiplix_delivery_items, public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 4258 - "public.multiplix_materialize_legacy_queue"
+### Community 4257 - "public.multiplix_materialize_legacy_queue"
 Cohesion: 0.33
 Nodes (5): public.multiplix_materialize_legacy_queue(), public.multiplix_blocks, public.multiplix_delivery_items, public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 4259 - "public.record_incoming_call_event"
+### Community 4258 - "public.record_incoming_call_event"
 Cohesion: 0.33
 Nodes (5): public.record_incoming_call_event(), public.calls, public.contacts, public.notifications, public.profiles
 
-### Community 4260 - "public.sweep_stuck_outbound_messages"
+### Community 4259 - "public.sweep_stuck_outbound_messages"
 Cohesion: 0.33
 Nodes (5): public.sweep_stuck_outbound_messages(), public.global_settings, public.messages, public.scheduled_messages, public.whatsapp_connections
 
-### Community 4261 - "public.talk_me_list_queues"
+### Community 4260 - "public.talk_me_list_queues"
 Cohesion: 0.33
 Nodes (5): public.talk_me_list_queues(), public.feature_flags, public.profiles, public.queue_members, public.queues
 
-### Community 4262 - "public.talkx_campaign_queue_by_segment"
+### Community 4261 - "public.talkx_campaign_queue_by_segment"
 Cohesion: 0.33
 Nodes (5): public.talkx_campaign_queue_by_segment(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.talkx_segments
 
-### Community 4263 - "public.talkx_campaign_variant_stats"
+### Community 4262 - "public.talkx_campaign_variant_stats"
 Cohesion: 0.33
 Nodes (5): public.talkx_campaign_variant_stats(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.talkx_template_variants
 
-### Community 4264 - "public.trigger_talkx_engine_tick"
+### Community 4263 - "public.trigger_talkx_engine_tick"
 Cohesion: 0.33
 Nodes (5): public.trigger_talkx_engine_tick(), public.talkx_campaigns, public.talkx_recipients, public.talkx_settings, vault.decrypted_secrets
 
-### Community 4265 - "public.warroom_queue_stats"
+### Community 4264 - "public.warroom_queue_stats"
 Cohesion: 0.33
 Nodes (5): public.warroom_queue_stats(), public.contacts, public.conversation_sla, public.queues, public.sla_configurations
 
-### Community 4266 - "Grants"
+### Community 4265 - "Grants"
 Cohesion: 0.33
 Nodes (5): Colunas (grants parciais), Default privileges (aplicam-se a objetos NOVOS), Grants, Sequences (roles da API), Tabelas e views
 
-### Community 4267 - "public.conversation_analyses"
+### Community 4266 - "public.conversation_analyses"
 Cohesion: 0.47
 Nodes (5): idx_conversation_analyses_contact_id, idx_conversation_analyses_created_at, public.conversation_analyses, public.contacts, public.profiles
 
-### Community 4268 - "public.goals_configurations"
+### Community 4267 - "public.goals_configurations"
 Cohesion: 0.33
 Nodes (5): public.goals_configurations, public.profiles, public.queues, public.update_updated_at_column, update_goals_configurations_updated_at
 
-### Community 4269 - "public.nps_surveys"
+### Community 4268 - "public.nps_surveys"
 Cohesion: 0.47
 Nodes (5): idx_nps_surveys_contact, idx_nps_surveys_created, public.nps_surveys, public.contacts, public.profiles
 
-### Community 4270 - "contexto/supabase/migrations/20260404173531_a535b696-2e46-42d5-84bb-9ee0ed43fa83.sql"
+### Community 4269 - "contexto/supabase/migrations/20260404173531_a535b696-2e46-42d5-84bb-9ee0ed43fa83.sql"
 Cohesion: 0.40
 Nodes (5): public.channel_connections_safe, public.get_channel_credentials_safe(), public.whatsapp_connections_agent, public.channel_connections, public.whatsapp_connections
 
-### Community 4271 - "contexto/supabase/migrations/20260405230135_2bb8cb81-ac0c-44ad-b81e-d1bd2d4001a0.sql"
+### Community 4270 - "contexto/supabase/migrations/20260405230135_2bb8cb81-ac0c-44ad-b81e-d1bd2d4001a0.sql"
 Cohesion: 0.33
 Nodes (4): public.gmail_accounts_safe, public.password_reset_requests_safe, public.gmail_accounts, public.password_reset_requests
 
-### Community 4272 - "contexto/supabase/migrations/20260408190209_ec746445-1e50-466f-96b8-74c16fdbb7e2.sql"
+### Community 4271 - "contexto/supabase/migrations/20260408190209_ec746445-1e50-466f-96b8-74c16fdbb7e2.sql"
 Cohesion: 0.53
 Nodes (5): idx_sla_rules_active_priority, idx_sla_rules_agent_id, idx_sla_rules_contact_id, idx_sla_rules_queue_id, public.sla_rules
 
-### Community 4273 - "public.ai_usage_logs"
+### Community 4272 - "public.ai_usage_logs"
 Cohesion: 0.33
 Nodes (6): idx_ai_usage_logs_created_at, idx_ai_usage_logs_function_name, idx_ai_usage_logs_profile_id, idx_ai_usage_logs_status, idx_ai_usage_logs_user_id, public.ai_usage_logs
 
-### Community 4274 - "public.messages"
+### Community 4273 - "public.messages"
 Cohesion: 0.33
 Nodes (6): idx_messages_contact_created, idx_messages_contact_id, idx_messages_content_search, idx_messages_created_at, idx_messages_external_id, public.messages
 
-### Community 4275 - "contexto/supabase/migrations/20260830070000_fn_effective_role_and_sync_trigger.sql"
+### Community 4274 - "contexto/supabase/migrations/20260830070000_fn_effective_role_and_sync_trigger.sql"
 Cohesion: 0.40
 Nodes (5): public.effective_role(), public.sync_profile_role_from_user_roles(), public.sync_profile_role_from_user_roles, public.user_roles, sync_profile_role
 
-### Community 4276 - "contexto/supabase/migrations/20260905090000_contacts_fsm_trigger.sql"
+### Community 4275 - "contexto/supabase/migrations/20260905090000_contacts_fsm_trigger.sql"
 Cohesion: 0.33
 Nodes (4): idx_contacts_conv_status_active, contacts, enforce_conversation_status_transition, trg_contacts_fsm_transition
 
-### Community 4277 - "public.enqueue_outbound_message"
+### Community 4276 - "public.enqueue_outbound_message"
 Cohesion: 0.33
 Nodes (5): public.enqueue_outbound_message(), public.contacts, public.messages, public.profiles, public.whatsapp_connections
 
-### Community 4278 - "contexto/supabase/migrations/20260911130000_add_talkx_recipient_delivery_leases.sql"
+### Community 4277 - "contexto/supabase/migrations/20260911130000_add_talkx_recipient_delivery_leases.sql"
 Cohesion: 0.40
 Nodes (4): idx_talkx_recipients_claimable, public.claim_talkx_recipient(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4279 - "contexto/supabase/migrations/20260916180000_talkx_rpc_null_guards_and_reply_index.sql"
+### Community 4278 - "contexto/supabase/migrations/20260916180000_talkx_rpc_null_guards_and_reply_index.sql"
 Cohesion: 0.40
 Nodes (4): idx_talkx_recipients_reply_message_id, public.talkx_overview_stats(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4280 - "contexto/supabase/migrations/20260916210000_talkx_e91_resilience.sql"
+### Community 4279 - "contexto/supabase/migrations/20260916210000_talkx_e91_resilience.sql"
 Cohesion: 0.40
 Nodes (4): idx_talkx_recipients_retry, public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4281 - "contexto/supabase/migrations/20260920120000_talkx_e90_fk_indexes.sql"
+### Community 4280 - "contexto/supabase/migrations/20260920120000_talkx_e90_fk_indexes.sql"
 Cohesion: 0.40
 Nodes (5): idx_talkx_conversions_link_id, idx_talkx_conversions_recipient_id, idx_talkx_link_clicks_recipient_id, public.talkx_conversions, public.talkx_link_clicks
 
-### Community 4282 - "public.get_conversation_tab_counts"
+### Community 4281 - "public.get_conversation_tab_counts"
 Cohesion: 0.33
 Nodes (5): public.get_conversation_tab_counts(), public.contact_notes, public.conversation_tasks, public.messages, public.reminders
 
-### Community 4285 - "public.get_team_conversation_previews"
+### Community 4284 - "public.get_team_conversation_previews"
 Cohesion: 0.33
 Nodes (5): public.get_team_conversation_previews(), public.profiles, public.team_conversation_members, public.team_conversations, public.team_messages
 
-### Community 4287 - "public.multiplix_create_draft"
+### Community 4286 - "public.multiplix_create_draft"
 Cohesion: 0.33
 Nodes (5): idx_multiplix_dispatches_client_request_id, public.multiplix_create_draft(), public.multiplix_dispatches, public.multiplix_recipients, public.profiles
 
-### Community 4288 - "public.prevent_contact_assignee_hijack"
+### Community 4287 - "public.prevent_contact_assignee_hijack"
 Cohesion: 0.33
 Nodes (5): public.prevent_contact_assignee_hijack(), public.prevent_contact_queue_hijack(), profiles, queue_members, user_roles
 
-### Community 4290 - "public.enqueue_outbound_message"
+### Community 4289 - "public.enqueue_outbound_message"
 Cohesion: 0.33
 Nodes (5): public.enqueue_outbound_message(), public.contacts, public.messages, public.profiles, public.whatsapp_connections
 
-### Community 4291 - "contexto/supabase/migrations/20261002381230_talkx_role_gates.sql"
+### Community 4290 - "contexto/supabase/migrations/20261002381230_talkx_role_gates.sql"
 Cohesion: 0.47
 Nodes (4): public.replace_talkx_draft_recipients(), public.save_talkx_campaign_draft(), public.update_talkx_campaign_limits(), public.profiles
 
-### Community 4292 - "contexto/supabase/migrations/20261002391230_talkx_audience_rpc.sql"
+### Community 4291 - "contexto/supabase/migrations/20261002391230_talkx_audience_rpc.sql"
 Cohesion: 0.33
 Nodes (4): idx_contacts_talkx_audience_eligible, public.talkx_audience_query(), public.contacts, RAISE
 
-### Community 4293 - "public.transition_talkx_campaign"
+### Community 4292 - "public.transition_talkx_campaign"
 Cohesion: 0.33
 Nodes (5): public.save_talkx_campaign_draft(), public.transition_talkx_campaign(), public.profiles, public.talkx_campaigns, public.talkx_recipients
 
-### Community 4294 - "public.record_incoming_call_event"
+### Community 4293 - "public.record_incoming_call_event"
 Cohesion: 0.33
 Nodes (5): public.record_incoming_call_event(), public.calls, public.contacts, public.notifications, public.profiles
 
-### Community 4295 - "public.talkx_analytics_scope"
+### Community 4294 - "public.talkx_analytics_scope"
 Cohesion: 0.40
 Nodes (5): public.talkx_analytics_scope(), public.talkx_overview_stats(), public.profiles, public.talkx_campaigns, public.talkx_recipients
 
-### Community 4296 - "contexto/supabase/migrations/20261003132707_f64_voz_assets_e_grants.sql"
+### Community 4295 - "contexto/supabase/migrations/20261003132707_f64_voz_assets_e_grants.sql"
 Cohesion: 0.53
 Nodes (5): idx_multiplix_voice_assets_validos, idx_multiplix_voice_assets_voice_id, idx_multiplix_voice_grants_voice_id, public.multiplix_voice_assets, public.multiplix_voice_grants
 
-### Community 4297 - "contexto/supabase/migrations/20261003172707_talkx_lifecycle_events_delta.sql"
+### Community 4296 - "contexto/supabase/migrations/20261003172707_talkx_lifecycle_events_delta.sql"
 Cohesion: 0.47
 Nodes (4): public.complete_talkx_campaign_if_drained(), public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4298 - "public.dashboard_kpi"
+### Community 4297 - "public.dashboard_kpi"
 Cohesion: 0.33
 Nodes (6): public.dashboard_kpi(), csat_period, messages_period, public.agent_stats, response_period, xp_period
 
-### Community 4299 - "public.skill_based_assign"
+### Community 4298 - "public.skill_based_assign"
 Cohesion: 0.33
 Nodes (6): public.handle_message_gamification(), public.skill_based_assign(), public.agent_skills, public.contacts, public.queue_members, public.queue_skill_requirements
 
-### Community 4300 - "public.trigger_talkx_engine_tick"
+### Community 4299 - "public.trigger_talkx_engine_tick"
 Cohesion: 0.33
 Nodes (5): public.trigger_talkx_engine_tick(), public.talkx_campaigns, public.talkx_recipients, public.talkx_settings, vault.decrypted_secrets
 
-### Community 4301 - "public.grant_agent_achievement_internal"
+### Community 4300 - "public.grant_agent_achievement_internal"
 Cohesion: 0.33
 Nodes (5): public.grant_agent_achievement_internal(), public.handle_message_gamification(), agent_achievements, agent_stats, public.contacts
 
-### Community 4302 - "public.complete_multiplix_dispatch_if_drained"
+### Community 4301 - "public.complete_multiplix_dispatch_if_drained"
 Cohesion: 0.40
 Nodes (5): public.complete_multiplix_dispatch_if_drained(), public.complete_multiplix_dispatch_if_items_drained(), public.multiplix_delivery_items, public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 4304 - "public.complete_multiplix_dispatch_if_drained"
+### Community 4303 - "public.complete_multiplix_dispatch_if_drained"
 Cohesion: 0.40
 Nodes (5): public.complete_multiplix_dispatch_if_drained(), public.complete_multiplix_dispatch_if_items_drained(), public.multiplix_delivery_items, public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 4305 - "public . trigger_talkx_engine_tick"
+### Community 4304 - "public . trigger_talkx_engine_tick"
 Cohesion: 0.33
 Nodes (5): public . trigger_talkx_engine_tick(), public.talkx_campaigns, public.talkx_recipients, public.talkx_settings, vault.decrypted_secrets
 
-### Community 4306 - "public.copilot_insights"
+### Community 4305 - "public.copilot_insights"
 Cohesion: 0.47
 Nodes (5): idx_copilot_insights_profile, idx_copilot_insights_session_time, public.copilot_insights, auth.users, public.copilot_sessions
 
-### Community 4307 - "public.talkx_campaign_queue_by_segment"
+### Community 4306 - "public.talkx_campaign_queue_by_segment"
 Cohesion: 0.33
 Nodes (5): public.talkx_campaign_queue_by_segment(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.talkx_segments
 
-### Community 4308 - "contexto/supabase/migrations/20261112172000_talkx_suppression_reasons_hardening.sql"
+### Community 4307 - "contexto/supabase/migrations/20261112172000_talkx_suppression_reasons_hardening.sql"
 Cohesion: 0.33
 Nodes (4): idx_talkx_blacklist_reason_code, public.talkx_blacklist, public.talkx_suppression_reasons, talkx_suppression_reasons_label_lower_key
 
-### Community 4309 - "contexto/supabase/migrations/20261113170200_away_message_rpcs.sql"
+### Community 4308 - "contexto/supabase/migrations/20261113170200_away_message_rpcs.sql"
 Cohesion: 0.33
 Nodes (3): public.away_message_log, public.contacts, public.whatsapp_connections
 
-### Community 4310 - "public.sweep_stuck_outbound_messages"
+### Community 4309 - "public.sweep_stuck_outbound_messages"
 Cohesion: 0.33
 Nodes (5): public.sweep_stuck_outbound_messages(), public.global_settings, public.messages, public.scheduled_messages, public.whatsapp_connections
 
-### Community 4311 - "CV-002 — Linha de base comercial (setembro 2026)"
+### Community 4310 - "CV-002 — Linha de base comercial (setembro 2026)"
 Cohesion: 0.33
 Nodes (5): 1. Velocidade de primeira resposta, 2. Dados de conversão (CRM/Bitrix), 3. O que isto muda no plano, CV-002 — Linha de base comercial (setembro 2026), Resultado em uma frase
 
-### Community 4312 - "13. SIDEBAR"
+### Community 4311 - "13. SIDEBAR"
 Cohesion: 0.33
 Nodes (6): 13. SIDEBAR, Active, Hover, Item default, Não fazer, Section label
 
-### Community 4313 - "17. BUTTON SYSTEM"
+### Community 4312 - "17. BUTTON SYSTEM"
 Cohesion: 0.33
 Nodes (6): 17.1 Primary, 17.2 Outline, 17.3 Ghost, 17.4 Danger, 17.5 Icon button, 17. BUTTON SYSTEM
 
-### Community 4314 - "20. MAGAZINE CARD — PADRÃO APROVADO"
+### Community 4313 - "20. MAGAZINE CARD — PADRÃO APROVADO"
 Cohesion: 0.33
 Nodes (6): 20. MAGAZINE CARD — PADRÃO APROVADO, Ações, Desktop Full HD, Metadata, Preview, Status
 
-### Community 4315 - "25. STEPPER"
+### Community 4314 - "25. STEPPER"
 Cohesion: 0.33
 Nodes (6): 25. STEPPER, Active, Complete, Desktop, Future, Interação
 
-### Community 4316 - "33. BADGES / STATUS"
+### Community 4315 - "33. BADGES / STATUS"
 Cohesion: 0.33
 Nodes (6): 33. BADGES / STATUS, Archived, Danger, Draft, Published, Warning
 
-### Community 4317 - "3. DNA VISUAL"
+### Community 4316 - "3. DNA VISUAL"
 Cohesion: 0.33
 Nodes (6): 3.1 Profundidade por superfícies, não por sombras exageradas, 3.2 Azul reservado para intenção e estado, 3.3 Conteúdo domina a interface, 3.4 Densidade operacional, 3.5 Progressive disclosure, 3. DNA VISUAL
 
-### Community 4318 - "49. REGRAS DE CÓDIGO PARA CLAUDE"
+### Community 4317 - "49. REGRAS DE CÓDIGO PARA CLAUDE"
 Cohesion: 0.33
 Nodes (6): 49.1 Reutilizar antes de criar, 49.2 Não duplicar design system, 49.3 Sem magic numbers espalhados, 49.4 Sem `!important`, 49.5 Sem CSS screenshot-hack, 49. REGRAS DE CÓDIGO PARA CLAUDE
 
-### Community 4319 - "51. SEMÂNTICA DE AÇÕES"
+### Community 4318 - "51. SEMÂNTICA DE AÇÕES"
 Cohesion: 0.33
 Nodes (6): 51. SEMÂNTICA DE AÇÕES, Danger, Ghost, Link, Primary, Secondary
 
-### Community 4320 - "5. HIERARQUIA DE SUPERFÍCIES"
+### Community 4319 - "5. HIERARQUIA DE SUPERFÍCIES"
 Cohesion: 0.33
 Nodes (6): 5. HIERARQUIA DE SUPERFÍCIES, Nível 0 — App background, Nível 1 — Card / panel, Nível 2 — Nested surface, Nível 3 — Elevated, Regra
 
-### Community 4321 - "61. EXEMPLOS TAILWIND DE REFERÊNCIA"
+### Community 4320 - "61. EXEMPLOS TAILWIND DE REFERÊNCIA"
 Cohesion: 0.33
 Nodes (6): 61. EXEMPLOS TAILWIND DE REFERÊNCIA, Input, Interactive card, Panel, Primary CTA, Selected panel
 
-### Community 4322 - "63. REFERÊNCIAS VISUAIS APROVADAS — O QUE COPIAR DE CADA UMA"
+### Community 4321 - "63. REFERÊNCIAS VISUAIS APROVADAS — O QUE COPIAR DE CADA UMA"
 Cohesion: 0.33
 Nodes (6): 63. REFERÊNCIAS VISUAIS APROVADAS — O QUE COPIAR DE CADA UMA, A. Magazine Library, B. Templates Gallery, C. Template Inspector, D. Editor Identity, E. Editor Products
 
-### Community 4323 - "6. BORDAS"
+### Community 4322 - "6. BORDAS"
 Cohesion: 0.33
 Nodes (6): 6. BORDAS, Danger, Default, Evitar, Hover, Selected
 
-### Community 4324 - "TALK ME — guia rápido de atendimento"
+### Community 4323 - "TALK ME — guia rápido de atendimento"
 Cohesion: 0.33
 Nodes (5): Como reportar um erro, Situações importantes, TALK ME — guia rápido de atendimento, Teclado, Usar a fila
 
-### Community 4325 - "ZAPP_DARKBLUE_PREMIUM_MOTION.ts"
+### Community 4324 - "ZAPP_DARKBLUE_PREMIUM_MOTION.ts"
 Cohesion: 0.33
 Nodes (5): zappDarkblueMotion, zappPanelVariants, zappPopoverVariants, zappSubviewVariants, zappTransition
 
-### Community 4326 - "12. LAYOUT GLOBAL — FULL HD FIRST"
+### Community 4325 - "12. LAYOUT GLOBAL — FULL HD FIRST"
 Cohesion: 0.33
 Nodes (6): 12.1 Shell operacional, 12.2 Sidebar, 12.3 Topbar, 12.4 Page gutter, 12.5 Regra, 12. LAYOUT GLOBAL — FULL HD FIRST
 
-### Community 4327 - "31. MESSAGE MEDIA"
+### Community 4326 - "31. MESSAGE MEDIA"
 Cohesion: 0.33
 Nodes (6): 31. MESSAGE MEDIA, Audio, Document, Image, Product, Video
 
-### Community 4328 - "49. REGRAS DE CÓDIGO PARA CLAUDE"
+### Community 4327 - "49. REGRAS DE CÓDIGO PARA CLAUDE"
 Cohesion: 0.33
 Nodes (6): 49. REGRAS DE CÓDIGO PARA CLAUDE, Não duplicar, Reutilizar antes de criar, Sem `!important`, Sem magic numbers, Sem screenshot hack
 
-### Community 4329 - "11.1 PRESENCE_UPDATE"
+### Community 4328 - "11.1 PRESENCE_UPDATE"
 Cohesion: 0.33
 Nodes (6): 11.1 PRESENCE_UPDATE, 11. EVENTOS DE PRESENÇA, Digitando, Em Grupo, Gravando Áudio, Parou de Digitar
 
-### Community 4330 - "PLANO — ÁREA DE TOQUE DOS BOTÕES DE AÇÃO DO CARTÃO DE ARQUIVO NO CELULAR (A07) — 2 ETAPAS"
+### Community 4329 - "PLANO — ÁREA DE TOQUE DOS BOTÕES DE AÇÃO DO CARTÃO DE ARQUIVO NO CELULAR (A07) — 2 ETAPAS"
 Cohesion: 0.33
 Nodes (5): Arquivos permitidos (A07a), Decisão de desenho (reversível), Etapas, Onde (5 usos do mesmo botão de 28 px), PLANO — ÁREA DE TOQUE DOS BOTÕES DE AÇÃO DO CARTÃO DE ARQUIVO NO CELULAR (A07) — 2 ETAPAS
 
-### Community 4331 - "PLANO — PLAY/PAUSE DIRETO NO CARTÃO DE ÁUDIO (ABA ARQUIVOS) — 6 ETAPAS"
+### Community 4330 - "PLANO — PLAY/PAUSE DIRETO NO CARTÃO DE ÁUDIO (ABA ARQUIVOS) — 6 ETAPAS"
 Cohesion: 0.33
 Nodes (5): 2. Decisões (o dono pode reverter), 3. Etapas, 4. Fora de escopo, 5. Estado de execução, PLANO — PLAY/PAUSE DIRETO NO CARTÃO DE ÁUDIO (ABA ARQUIVOS) — 6 ETAPAS
 
-### Community 4332 - "Plano: paridade V3 → V2 dos documentos 04 a 16 (auth, admin, inbox hooks/serviços, settings, contacts, connections/dashboard)"
+### Community 4331 - "Plano: paridade V3 → V2 dos documentos 04 a 16 (auth, admin, inbox hooks/serviços, settings, contacts, connections/dashboard)"
 Cohesion: 0.33
 Nodes (5): 1. Veredito, 2. Decisões adotadas (valem se o Joaquim não vetar), 3. Ordem, 4. Validação final (Claude), Plano: paridade V3 → V2 dos documentos 04 a 16 (auth, admin, inbox hooks/serviços, settings, contacts, connections/dashboard)
 
-### Community 4333 - "Runbook — Contatos: restaurar exclusão e reclassificar legado"
+### Community 4332 - "Runbook — Contatos: restaurar exclusão e reclassificar legado"
 Cohesion: 0.33
 Nodes (5): Contexto, Receita 1 — restaurar um contato excluído, Receita 2 — reclassificar `is_lid_legacy`, Runbook — Contatos: restaurar exclusão e reclassificar legado, Verificação em 2026-10-01 (read-only)
 
-### Community 4334 - "Recriar o banco local do zero"
+### Community 4333 - "Recriar o banco local do zero"
 Cohesion: 0.33
 Nodes (5): 1. Rodar o replay, 2. Ler o resultado, 3. Referências, Pré-requisitos, Recriar o banco local do zero
 
-### Community 4335 - "como-criar-sua-primeira-campanha.md"
+### Community 4334 - "como-criar-sua-primeira-campanha.md"
 Cohesion: 0.33
 Nodes (5): 1. Abra o assistente, 2. Escolha o público, 3. Escreva a mensagem, 4. Defina a entrega, 5. Revise e lance
 
-### Community 4337 - "public.prevent_contact_assignee_hijack"
+### Community 4336 - "public.prevent_contact_assignee_hijack"
 Cohesion: 0.33
 Nodes (5): public.prevent_contact_assignee_hijack, public.prevent_contact_assignee_hijack(), profiles, user_roles, trg_prevent_contact_assignee_hijack
 
-### Community 4338 - "supabase/migrations/20261007013217_conversation_closures_reopen_same_day.sql"
+### Community 4337 - "supabase/migrations/20261007013217_conversation_closures_reopen_same_day.sql"
 Cohesion: 0.33
 Nodes (4): public.reject_repeated_conversation_closure_without_reopen, public.reject_repeated_conversation_closure_without_reopen(), public.contacts, trg_reject_repeated_conversation_closure_without_reopen
 
-### Community 4339 - "supabase/migrations/20261011000021_talkx_ab_weights_constraint.sql"
+### Community 4338 - "supabase/migrations/20261011000021_talkx_ab_weights_constraint.sql"
 Cohesion: 0.33
 Nodes (4): public.talkx_validate_template_variant_weights, public.talkx_validate_template_variant_weights(), public.talkx_template_variants, talkx_template_variants_weight_sum
 
-### Community 4340 - "supabase/migrations/20260916140000_talkx_e88_replies.sql"
+### Community 4339 - "supabase/migrations/20260916140000_talkx_e88_replies.sql"
 Cohesion: 0.33
 Nodes (4): public.trg_talkx_increment_replied_count, idx_talkx_recipients_reply_lookup, public.talkx_recipients, trg_talkx_replied_count
 
-### Community 4341 - "tsconfig.strict.json"
+### Community 4340 - "tsconfig.strict.json"
 Cohesion: 0.33
 Nodes (5): ./tsconfig.app.json, compilerOptions, noImplicitAny, strict, extends
 
-### Community 4342 - "6. Baseline local — sessão de 2026-11-12 (fix-ci-workflows-261112-0400)"
+### Community 4341 - "6. Baseline local — sessão de 2026-11-12 (fix-ci-workflows-261112-0400)"
 Cohesion: 0.33
 Nodes (6): 6.0 Instalação de dependências, 6.1 Build de produção, 6.2 TypeCheck (ratchet), 6.3 Lint (ratchet), 6.4 Vitest (suíte completa), 6. Baseline local — sessão de 2026-11-12 (fix-ci-workflows-261112-0400)
 
-### Community 4343 - "buckets-stickers-team-chat-files.test.sh"
+### Community 4342 - "buckets-stickers-team-chat-files.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), buckets-stickers-team-chat-files.test.sh script, start_postgres()
 
-### Community 4344 - "f64-voz-assets-e-grants.test.sh"
+### Community 4343 - "f64-voz-assets-e-grants.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), f64-voz-assets-e-grants.test.sh script, start_postgres()
 
-### Community 4345 - "interactive-buttons-list-behavior.test.sh"
+### Community 4344 - "interactive-buttons-list-behavior.test.sh"
 Cohesion: 0.67
 Nodes (4): expect_failure(), fail(), psql_test(), interactive-buttons-list-behavior.test.sh script
 
-### Community 4346 - "mapa-f1-address-contract.test.sh"
+### Community 4345 - "mapa-f1-address-contract.test.sh"
 Cohesion: 0.53
 Nodes (4): apply(), db(), fail(), mapa-f1-address-contract.test.sh script
 
-### Community 4347 - "public-api-disable.test.sh"
+### Community 4346 - "public-api-disable.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_file(), psql_sql(), public-api-disable.test.sh script
 
-### Community 4348 - "Nota: reconciliação de `schema_migrations` para 20260924203300"
+### Community 4347 - "Nota: reconciliação de `schema_migrations` para 20260924203300"
 Cohesion: 0.33
 Nodes (5): Conclusão, Nota: reconciliação de `schema_migrations` para 20260924203300, O que foi investigado, Por que este script ainda existe, Revalidação (somente leitura, banco Supabase Cloud "ZAPP WEB V2")
 
-### Community 4349 - "replay-local-harness.test.sh"
+### Community 4348 - "replay-local-harness.test.sh"
 Cohesion: 0.60
 Nodes (5): caso(), checa(), contem(), nao_contem(), replay-local-harness.test.sh script
 
-### Community 4350 - "talkx-blacklist-audit-trigger.test.sh"
+### Community 4349 - "talkx-blacklist-audit-trigger.test.sh"
 Cohesion: 0.67
 Nodes (5): apply(), fail(), ok(), run(), talkx-blacklist-audit-trigger.test.sh script
 
-### Community 4351 - "talkx-campaign-state-transitions.test.sh"
+### Community 4350 - "talkx-campaign-state-transitions.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), talkx-campaign-state-transitions.test.sh script, start_postgres()
 
-### Community 4352 - "talkx-campaign-transitions.test.sh"
+### Community 4351 - "talkx-campaign-transitions.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), talkx-campaign-transitions.test.sh script, start_postgres()
 
-### Community 4353 - "talkx-delivery-leases.test.sh"
+### Community 4352 - "talkx-delivery-leases.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), talkx-delivery-leases.test.sh script, start_postgres()
 
-### Community 4354 - "talkx-draft-recipients.test.sh"
+### Community 4353 - "talkx-draft-recipients.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), talkx-draft-recipients.test.sh script, start_postgres()
 
-### Community 4355 - "talkx-draft-save.test.sh"
+### Community 4354 - "talkx-draft-save.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), talkx-draft-save.test.sh script, start_postgres()
 
-### Community 4356 - "talkx-message-snapshot.test.sh"
+### Community 4355 - "talkx-message-snapshot.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), talkx-message-snapshot.test.sh script, start_postgres()
 
-### Community 4357 - "talkx-n102c-window.test.sh"
+### Community 4356 - "talkx-n102c-window.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), talkx-n102c-window.test.sh script, window()
 
-### Community 4358 - "talkx-settings-replay-idempotent.test.sh"
+### Community 4357 - "talkx-settings-replay-idempotent.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_atomic_file(), psql_test(), talkx-settings-replay-idempotent.test.sh script
 
-### Community 4359 - "talkx-update-limits-22009.test.sh"
+### Community 4358 - "talkx-update-limits-22009.test.sh"
 Cohesion: 0.60
 Nodes (4): fail(), psql_test(), rpc(), talkx-update-limits-22009.test.sh script
 
-### Community 4360 - "talkx-update-limits-casts.test.sh"
+### Community 4359 - "talkx-update-limits-casts.test.sh"
 Cohesion: 0.60
 Nodes (4): fail(), psql_test(), rpc(), talkx-update-limits-casts.test.sh script
 
-### Community 4361 - "talkx-v12-lifecycle-events.test.sh"
+### Community 4360 - "talkx-v12-lifecycle-events.test.sh"
 Cohesion: 0.60
 Nodes (4): fail(), psql_test(), run_seq(), talkx-v12-lifecycle-events.test.sh script
 
-### Community 4362 - "whatsapp-media-policies-sem-curinga.test.sh"
+### Community 4361 - "whatsapp-media-policies-sem-curinga.test.sh"
 Cohesion: 0.53
 Nodes (4): fail(), psql_test(), read_obj(), whatsapp-media-policies-sem-curinga.test.sh script
 
-### Community 4363 - "Contatos de teste do redesign (RD-009)"
+### Community 4362 - "Contatos de teste do redesign (RD-009)"
 Cohesion: 0.33
 Nodes (5): Como usar, Contatos de teste do redesign (RD-009), O que ele cria, Rollback, Travas (por que nao vaza para producao)
 
-### Community 4364 - "seed-contatos-redesign-local.sh script"
+### Community 4363 - "seed-contatos-redesign-local.sh script"
 Cohesion: 0.60
 Nodes (5): aplicar(), contagem(), decode_b64(), seed-contatos-redesign-local.sh script, uso()
 
-### Community 4365 - "prova-orcamento-rate-limit.sh"
+### Community 4364 - "prova-orcamento-rate-limit.sh"
 Cohesion: 0.53
 Nodes (4): falha(), inconclusivo(), prova-orcamento-rate-limit.sh script, veredito()
 
-### Community 4366 - "scripts/recuperacao-branches"
+### Community 4365 - "scripts/recuperacao-branches"
 Cohesion: 0.33
 Nodes (5): Limites, para não ler mais do que está provado, O que cada etapa prova, Ordem, Recortes de cada bloco do inventário, scripts/recuperacao-branches
 
-### Community 4367 - "team-chat-db-validate.mjs"
+### Community 4366 - "team-chat-db-validate.mjs"
 Cohesion: 0.47
 Nodes (4): checkRpc(), checkTable(), headers, semQuebra()
 
-### Community 4370 - "GoalsConfigDialog.test.tsx"
+### Community 4369 - "GoalsConfigDialog.test.tsx"
 Cohesion: 0.40
 Nodes (5): Builder, createWrapper(), mocks, QueryResult, renderDialog()
 
-### Community 4371 - "ContactDetails.inteligencia.test.tsx"
+### Community 4370 - "ContactDetails.inteligencia.test.tsx"
 Cohesion: 0.33
 Nodes (3): conversation, h, Intel
 
-### Community 4373 - "ConversationListSidebar.empty-state.test.tsx"
+### Community 4372 - "ConversationListSidebar.empty-state.test.tsx"
 Cohesion: 0.33
 Nodes (4): Conv, Opts, three, ZERO_COUNTS
 
-### Community 4374 - "RealtimeInboxView.emailChip.test.tsx"
+### Community 4373 - "RealtimeInboxView.emailChip.test.tsx"
 Cohesion: 0.33
 Nodes (3): CONTATO, mocks, queryClient
 
-### Community 4377 - "MfaAdminNudge.test.tsx"
+### Community 4376 - "MfaAdminNudge.test.tsx"
 Cohesion: 0.33
 Nodes (5): authState, mfaState, roleState, storage, useHasVerifiedTotp
 
-### Community 4378 - "SkillBasedRoutingSettings.test.tsx"
+### Community 4377 - "SkillBasedRoutingSettings.test.tsx"
 Cohesion: 0.47
 Nodes (4): comboComOpcao(), h, prepararFormularioDeSkill(), wrapper()
 
-### Community 4379 - "SLAHistoryDashboard.sem-dados-erro.test.tsx"
+### Community 4378 - "SLAHistoryDashboard.sem-dados-erro.test.tsx"
 Cohesion: 0.33
 Nodes (4): dados, hist, semAmostra, trend
 
-### Community 4381 - "TalkXTemplates.gallery.test.tsx"
+### Community 4380 - "TalkXTemplates.gallery.test.tsx"
 Cohesion: 0.40
 Nodes (3): dados, muitos(), tpl()
 
-### Community 4383 - "rodape.ts"
+### Community 4382 - "rodape.ts"
 Cohesion: 0.47
 Nodes (5): PainelRodape(), copiarLink(), linkInternoDaTarefa(), LocalizadorURL, podeReabrir()
 
-### Community 4384 - "useContactIntelligence.test.tsx"
+### Community 4383 - "useContactIntelligence.test.tsx"
 Cohesion: 0.40
 Nodes (5): callCRMIntegration, crmEnabled, logError, makeWrapper(), render()
 
-### Community 4387 - "useCatalogFavorites.test.ts"
+### Community 4386 - "useCatalogFavorites.test.ts"
 Cohesion: 0.40
 Nodes (4): createWrapper(), fakeTable, mockUser, renderFavoritesHook()
 
-### Community 4388 - "useDownloadPermission.test.ts"
+### Community 4387 - "useDownloadPermission.test.ts"
 Cohesion: 0.33
 Nodes (4): mockEq, mockSelect, mockSingle, mockUser
 
-### Community 4389 - "useNotificationSettings.test.tsx"
+### Community 4388 - "useNotificationSettings.test.tsx"
 Cohesion: 0.33
 Nodes (3): mockFrom, mockUseAuth, toastMock
 
-### Community 4390 - "useQueueGoals.test.tsx"
+### Community 4389 - "useQueueGoals.test.tsx"
 Cohesion: 0.33
 Nodes (5): mockChannel, mockFrom, mockGoals, mockRemoveChannel, toastSpy
 
-### Community 4392 - "emailComposeFormat.ts"
+### Community 4391 - "emailComposeFormat.ts"
 Cohesion: 0.60
 Nodes (4): escapeHtml(), formatEmailComposerHtml(), formatEmailComposerText(), renderInlineFormatting()
 
-### Community 4393 - "mentionText.ts"
+### Community 4392 - "mentionText.ts"
 Cohesion: 0.60
 Nodes (4): ehCaractereDePalavra(), MentionTextSegment, normalizeMentionNames(), splitMentionText()
 
-### Community 4394 - "zappSchemas.ts"
+### Community 4393 - "zappSchemas.ts"
 Cohesion: 0.60
 Nodes (4): campanhaSchema, contatoSchema, zappFilterConfigs, zappImportTemplates
 
-### Community 4395 - "public.messages"
+### Community 4394 - "public.messages"
 Cohesion: 0.33
 Nodes (6): idx_messages_contact_created, idx_messages_contact_id, idx_messages_content_search, idx_messages_created_at, idx_messages_external_id, public.messages
 
-### Community 4396 - "public.user_has_permission"
+### Community 4395 - "public.user_has_permission"
 Cohesion: 0.33
 Nodes (6): public.has_role(), public.is_admin_or_supervisor(), public.user_has_permission(), public.permissions, public.role_permissions, public.user_roles
 
-### Community 4397 - "public.audit_logs"
+### Community 4396 - "public.audit_logs"
 Cohesion: 0.33
 Nodes (6): audit_logs_pkey, idx_audit_logs_action, idx_audit_logs_created_at, idx_audit_logs_user_created, idx_audit_logs_user_id, public.audit_logs
 
-### Community 4398 - "public.conversation_analyses"
+### Community 4397 - "public.conversation_analyses"
 Cohesion: 0.33
 Nodes (6): conversation_analyses_pkey, idx_conversation_analyses_contact_department, idx_conversation_analyses_contact_id, idx_conversation_analyses_created_at, idx_conversation_analyses_department, public.conversation_analyses
 
-### Community 4399 - "public.email_messages"
+### Community 4398 - "public.email_messages"
 Cohesion: 0.33
 Nodes (6): email_messages_gmail_account_id_gmail_message_id_key, email_messages_pkey, idx_email_messages_account, idx_email_messages_date, idx_email_messages_thread, public.email_messages
 
-### Community 4400 - "public.email_threads"
+### Community 4399 - "public.email_threads"
 Cohesion: 0.33
 Nodes (6): email_threads_gmail_account_id_gmail_thread_id_key, email_threads_pkey, idx_email_threads_account, idx_email_threads_contact, idx_email_threads_last_message, public.email_threads
 
-### Community 4403 - "public.conversation_analyses"
+### Community 4402 - "public.conversation_analyses"
 Cohesion: 0.47
 Nodes (5): idx_conversation_analyses_contact_id, idx_conversation_analyses_created_at, public.conversation_analyses, public.contacts, public.profiles
 
-### Community 4404 - "public.goals_configurations"
+### Community 4403 - "public.goals_configurations"
 Cohesion: 0.33
 Nodes (5): public.goals_configurations, public.profiles, public.queues, public.update_updated_at_column, update_goals_configurations_updated_at
 
-### Community 4405 - "public.nps_surveys"
+### Community 4404 - "public.nps_surveys"
 Cohesion: 0.47
 Nodes (5): idx_nps_surveys_contact, idx_nps_surveys_created, public.nps_surveys, public.contacts, public.profiles
 
-### Community 4406 - "supabase/migrations/20260404173531_a535b696-2e46-42d5-84bb-9ee0ed43fa83.sql"
+### Community 4405 - "supabase/migrations/20260404173531_a535b696-2e46-42d5-84bb-9ee0ed43fa83.sql"
 Cohesion: 0.40
 Nodes (5): public.channel_connections_safe, public.get_channel_credentials_safe(), public.whatsapp_connections_agent, public.channel_connections, public.whatsapp_connections
 
-### Community 4407 - "supabase/migrations/20260405230135_2bb8cb81-ac0c-44ad-b81e-d1bd2d4001a0.sql"
+### Community 4406 - "supabase/migrations/20260405230135_2bb8cb81-ac0c-44ad-b81e-d1bd2d4001a0.sql"
 Cohesion: 0.33
 Nodes (4): public.gmail_accounts_safe, public.password_reset_requests_safe, public.gmail_accounts, public.password_reset_requests
 
-### Community 4408 - "supabase/migrations/20260408190209_ec746445-1e50-466f-96b8-74c16fdbb7e2.sql"
+### Community 4407 - "supabase/migrations/20260408190209_ec746445-1e50-466f-96b8-74c16fdbb7e2.sql"
 Cohesion: 0.53
 Nodes (5): idx_sla_rules_active_priority, idx_sla_rules_agent_id, idx_sla_rules_contact_id, idx_sla_rules_queue_id, public.sla_rules
 
-### Community 4409 - "public.ai_usage_logs"
+### Community 4408 - "public.ai_usage_logs"
 Cohesion: 0.33
 Nodes (6): idx_ai_usage_logs_created_at, idx_ai_usage_logs_function_name, idx_ai_usage_logs_profile_id, idx_ai_usage_logs_status, idx_ai_usage_logs_user_id, public.ai_usage_logs
 
-### Community 4410 - "public.messages"
+### Community 4409 - "public.messages"
 Cohesion: 0.33
 Nodes (6): idx_messages_contact_created, idx_messages_contact_id, idx_messages_content_search, idx_messages_created_at, idx_messages_external_id, public.messages
 
-### Community 4411 - "supabase/migrations/20260830070000_fn_effective_role_and_sync_trigger.sql"
+### Community 4410 - "supabase/migrations/20260830070000_fn_effective_role_and_sync_trigger.sql"
 Cohesion: 0.40
 Nodes (5): public.effective_role(), public.sync_profile_role_from_user_roles(), public.sync_profile_role_from_user_roles, public.user_roles, sync_profile_role
 
-### Community 4412 - "supabase/migrations/20260905090000_contacts_fsm_trigger.sql"
+### Community 4411 - "supabase/migrations/20260905090000_contacts_fsm_trigger.sql"
 Cohesion: 0.33
 Nodes (4): idx_contacts_conv_status_active, contacts, enforce_conversation_status_transition, trg_contacts_fsm_transition
 
-### Community 4414 - "supabase/migrations/20260911130000_add_talkx_recipient_delivery_leases.sql"
+### Community 4413 - "supabase/migrations/20260911130000_add_talkx_recipient_delivery_leases.sql"
 Cohesion: 0.40
 Nodes (4): idx_talkx_recipients_claimable, public.claim_talkx_recipient(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4415 - "public.save_talkx_campaign_draft"
+### Community 4414 - "public.save_talkx_campaign_draft"
 Cohesion: 0.33
 Nodes (5): public.save_talkx_campaign_draft(), public.profiles, public.talkx_campaigns, public.whatsapp_connections, talkx_campaigns_creator_draft_creation_key_uidx
 
-### Community 4416 - "supabase/migrations/20260916180000_talkx_rpc_null_guards_and_reply_index.sql"
+### Community 4415 - "supabase/migrations/20260916180000_talkx_rpc_null_guards_and_reply_index.sql"
 Cohesion: 0.40
 Nodes (4): idx_talkx_recipients_reply_message_id, public.talkx_overview_stats(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4417 - "supabase/migrations/20260916210000_talkx_e91_resilience.sql"
+### Community 4416 - "supabase/migrations/20260916210000_talkx_e91_resilience.sql"
 Cohesion: 0.40
 Nodes (4): idx_talkx_recipients_retry, public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4418 - "supabase/migrations/20260920120000_talkx_e90_fk_indexes.sql"
+### Community 4417 - "supabase/migrations/20260920120000_talkx_e90_fk_indexes.sql"
 Cohesion: 0.40
 Nodes (5): idx_talkx_conversions_link_id, idx_talkx_conversions_recipient_id, idx_talkx_link_clicks_recipient_id, public.talkx_conversions, public.talkx_link_clicks
 
-### Community 4419 - "public.get_conversation_tab_counts"
+### Community 4418 - "public.get_conversation_tab_counts"
 Cohesion: 0.33
 Nodes (5): public.get_conversation_tab_counts(), public.contact_notes, public.conversation_tasks, public.messages, public.reminders
 
-### Community 4421 - "supabase/migrations/20260925190000_whatsapp_connections_instance_token_vault.sql"
+### Community 4420 - "supabase/migrations/20260925190000_whatsapp_connections_instance_token_vault.sql"
 Cohesion: 0.40
 Nodes (3): public.whatsapp_connections, whatsapp_connections_instance_id_key, whatsapp_connections_one_default
 
-### Community 4423 - "public.get_team_conversation_previews"
+### Community 4422 - "public.get_team_conversation_previews"
 Cohesion: 0.33
 Nodes (5): public.get_team_conversation_previews(), public.profiles, public.team_conversation_members, public.team_conversations, public.team_messages
 
-### Community 4426 - "public.multiplix_create_draft"
+### Community 4425 - "public.multiplix_create_draft"
 Cohesion: 0.33
 Nodes (5): idx_multiplix_dispatches_client_request_id, public.multiplix_create_draft(), public.multiplix_dispatches, public.multiplix_recipients, public.profiles
 
-### Community 4427 - "public.prevent_contact_assignee_hijack"
+### Community 4426 - "public.prevent_contact_assignee_hijack"
 Cohesion: 0.33
 Nodes (5): public.prevent_contact_assignee_hijack(), public.prevent_contact_queue_hijack(), profiles, queue_members, user_roles
 
-### Community 4429 - "supabase/migrations/20261001261230_f35_multiplix_audiences.sql"
+### Community 4428 - "supabase/migrations/20261001261230_f35_multiplix_audiences.sql"
 Cohesion: 0.53
 Nodes (4): idx_multiplix_audience_members_audience_id, idx_multiplix_audiences_owner_id, public.multiplix_audience_members, public.multiplix_audiences
 
-### Community 4430 - "supabase/migrations/20261002391230_talkx_audience_rpc.sql"
+### Community 4429 - "supabase/migrations/20261002391230_talkx_audience_rpc.sql"
 Cohesion: 0.33
 Nodes (4): idx_contacts_talkx_audience_eligible, public.talkx_audience_query(), public.contacts, RAISE
 
-### Community 4431 - "public.record_incoming_call_event"
+### Community 4430 - "public.record_incoming_call_event"
 Cohesion: 0.33
 Nodes (5): public.record_incoming_call_event(), public.calls, public.contacts, public.notifications, public.profiles
 
-### Community 4432 - "public.talkx_analytics_scope"
+### Community 4431 - "public.talkx_analytics_scope"
 Cohesion: 0.40
 Nodes (5): public.talkx_analytics_scope(), public.talkx_overview_stats(), public.profiles, public.talkx_campaigns, public.talkx_recipients
 
-### Community 4433 - "supabase/migrations/20261003132707_f64_voz_assets_e_grants.sql"
+### Community 4432 - "supabase/migrations/20261003132707_f64_voz_assets_e_grants.sql"
 Cohesion: 0.53
 Nodes (5): idx_multiplix_voice_assets_validos, idx_multiplix_voice_assets_voice_id, idx_multiplix_voice_grants_voice_id, public.multiplix_voice_assets, public.multiplix_voice_grants
 
-### Community 4434 - "public.dashboard_kpi"
+### Community 4433 - "public.dashboard_kpi"
 Cohesion: 0.33
 Nodes (6): public.dashboard_kpi(), csat_period, messages_period, public.agent_stats, response_period, xp_period
 
-### Community 4435 - "public.set_team_member_role"
+### Community 4434 - "public.set_team_member_role"
 Cohesion: 0.33
 Nodes (6): public.handle_message_gamification(), public.set_team_member_role(), public.agent_skills, public.contacts, public.queue_members, public.queue_skill_requirements
 
-### Community 4436 - "public.trigger_talkx_engine_tick"
+### Community 4435 - "public.trigger_talkx_engine_tick"
 Cohesion: 0.33
 Nodes (5): public.trigger_talkx_engine_tick(), public.talkx_campaigns, public.talkx_recipients, public.talkx_settings, vault.decrypted_secrets
 
-### Community 4437 - "public.resolve_applicable_first_response_minutes"
+### Community 4436 - "public.resolve_applicable_first_response_minutes"
 Cohesion: 0.33
 Nodes (5): public.register_first_response_internal(), public.resolve_applicable_first_response_minutes(), public.contacts, public.messages, public.sla_rules
 
-### Community 4438 - "supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql"
+### Community 4437 - "supabase/migrations/20261006235031_searchbox_budget_alert_email_ledger.sql"
 Cohesion: 0.33
 Nodes (5): public.searchbox_budget_alert_cron, public.searchbox_budget_alert_emails, public.searchbox_budget_alert_tick(), public.searchbox_usage_daily, vault.decrypted_secrets
 
-### Community 4441 - "public.trigger_talkx_engine_tick"
+### Community 4440 - "public.trigger_talkx_engine_tick"
 Cohesion: 0.33
 Nodes (5): public.trigger_talkx_engine_tick(), public.talkx_campaigns, public.talkx_recipients, public.talkx_settings, vault.decrypted_secrets
 
-### Community 4442 - "supabase/migrations/20261012115237_email_signatures.sql"
+### Community 4441 - "supabase/migrations/20261012115237_email_signatures.sql"
 Cohesion: 0.47
 Nodes (5): email_signatures_one_default_per_user, email_signatures_user_id_idx, public.email_signatures, set_email_signatures_updated_at, public.update_updated_at_column
 
-### Community 4443 - "supabase/migrations/20261012134000_auto_reconnect_logs.sql"
+### Community 4442 - "supabase/migrations/20261012134000_auto_reconnect_logs.sql"
 Cohesion: 0.53
 Nodes (5): public.reconnection_logs, public.whatsapp_connections_safe, reconnection_logs_connection_created_idx, reconnection_logs_created_at_idx, public.whatsapp_connections
 
-### Community 4444 - "supabase/migrations/20261012213900_contacts_blocked_at.sql"
+### Community 4443 - "supabase/migrations/20261012213900_contacts_blocked_at.sql"
 Cohesion: 0.33
 Nodes (3): idx_contacts_blocked_at, public.contact_block_audit, public.contacts
 
-### Community 4445 - "public.connection_alert_preferences"
+### Community 4444 - "public.connection_alert_preferences"
 Cohesion: 0.33
 Nodes (5): public.connection_alert_preferences, set_connection_alert_preferences_updated_at, auth, auth.users, public.update_updated_at_column
 
-### Community 4447 - "supabase/migrations/20261015215658_qr_attempts_history.sql"
+### Community 4446 - "supabase/migrations/20261015215658_qr_attempts_history.sql"
 Cohesion: 0.47
 Nodes (4): public.qr_attempts, qr_attempts_connection_id_created_at_idx, qr_attempts_created_at_idx, public.whatsapp_connections
 
-### Community 4448 - "supabase/migrations/20261016011302_crm_sync_outbox_cron.sql"
+### Community 4447 - "supabase/migrations/20261016011302_crm_sync_outbox_cron.sql"
 Cohesion: 0.33
 Nodes (3): public.crm_sync_outbox_cron_enabled(), public.feature_flags, vault.decrypted_secrets
 
-### Community 4449 - "supabase/migrations/20261016013134_search_events.sql"
+### Community 4448 - "supabase/migrations/20261016013134_search_events.sql"
 Cohesion: 0.40
 Nodes (3): public.search_events, search_events_created_at_idx, auth.users
 
-### Community 4450 - "public.copilot_insights"
+### Community 4449 - "public.copilot_insights"
 Cohesion: 0.47
 Nodes (5): idx_copilot_insights_profile, idx_copilot_insights_session_time, public.copilot_insights, auth.users, public.copilot_sessions
 
-### Community 4451 - "public.talkx_campaign_queue_by_segment"
+### Community 4450 - "public.talkx_campaign_queue_by_segment"
 Cohesion: 0.33
 Nodes (5): public.talkx_campaign_queue_by_segment(), public.profiles, public.talkx_campaigns, public.talkx_recipients, public.talkx_segments
 
-### Community 4452 - "supabase/migrations/20261112172000_talkx_suppression_reasons_hardening.sql"
+### Community 4451 - "supabase/migrations/20261112172000_talkx_suppression_reasons_hardening.sql"
 Cohesion: 0.33
 Nodes (4): idx_talkx_blacklist_reason_code, public.talkx_blacklist, public.talkx_suppression_reasons, talkx_suppression_reasons_label_lower_key
 
-### Community 4453 - "public.sweep_stuck_outbound_messages"
+### Community 4452 - "public.sweep_stuck_outbound_messages"
 Cohesion: 0.33
 Nodes (5): public.sweep_stuck_outbound_messages(), public.global_settings, public.messages, public.scheduled_messages, public.whatsapp_connections
 
-### Community 4454 - "public.talkx_ai_requests"
+### Community 4453 - "public.talkx_ai_requests"
 Cohesion: 0.53
 Nodes (5): public.talkx_ai_requests, auth.users, talkx_ai_requests_cache_idx, talkx_ai_requests_mes_idx, talkx_ai_requests_usuario_dia_idx
 
-### Community 4455 - "20261127001500_talkx_campaign_pace_orcamento_interno.sql"
+### Community 4454 - "20261127001500_talkx_campaign_pace_orcamento_interno.sql"
 Cohesion: 0.33
 Nodes (4): public.talkx_campaign_pace(), public.talkx_connection_send_budget_internal(), public.talkx_campaigns, public.talkx_settings
 
-### Community 4456 - "public.run_copilot_retention"
+### Community 4455 - "public.run_copilot_retention"
 Cohesion: 0.33
 Nodes (4): public.run_copilot_retention(), public.ai_jobs, public.copilot_insights, public.copilot_sessions
 
-### Community 4457 - "20261127150000_recover_talkx_send_budget_internal.sql"
+### Community 4456 - "20261127150000_recover_talkx_send_budget_internal.sql"
 Cohesion: 0.33
 Nodes (4): public.talkx_campaign_pace(), public.talkx_connection_send_budget_internal(), public.talkx_campaigns, public.talkx_settings
 
-### Community 4458 - "public.entity_versions"
+### Community 4457 - "public.entity_versions"
 Cohesion: 0.47
 Nodes (5): idx_versions_date, idx_versions_entity, public.entity_versions, auth, auth.users
 
-### Community 4459 - "ai_replace_tags_preserva_humana.sql"
+### Community 4458 - "ai_replace_tags_preserva_humana.sql"
 Cohesion: 0.47
 Nodes (4): idx_ai_conversation_tags_contact_id, prova_anterior, public.ai_conversation_tags, public.contacts
 
-### Community 4460 - "mini_game_xp_daily_limit_race.sh"
+### Community 4459 - "mini_game_xp_daily_limit_race.sh"
 Cohesion: 0.60
 Nodes (5): cleanup(), falhou(), scalar(), mini_game_xp_daily_limit_race.sh script, sql()
 
-### Community 4461 - "Dossiê — `claude/w21-classificar-migration-drift`"
+### Community 4460 - "Dossiê — `claude/w21-classificar-migration-drift`"
 Cohesion: 0.40
 Nodes (4): Conclusão, Conteúdo exclusivo da branch, Dossiê — `claude/w21-classificar-migration-drift`, Evidências
 
-### Community 4462 - "Baseline CI da main — 2026-10-23"
+### Community 4461 - "Baseline CI da main — 2026-10-23"
 Cohesion: 0.40
 Nodes (4): Baseline CI da main — 2026-10-23, Causa identificada das falhas, Implicação para análise de PRs, Required checks
 
-### Community 4463 - "PR #2061 — squash-merge PR #2061"
+### Community 4462 - "PR #2061 — squash-merge PR #2061"
 Cohesion: 0.40
 Nodes (4): Análise, Metadados, PR #2061 — squash-merge PR #2061, Resultado
 
-### Community 4464 - "PR #2192 — fix: guarda de vigência do teste RLS do Dashboard (destrava Contrato DB offline)"
+### Community 4463 - "PR #2192 — fix: guarda de vigência do teste RLS do Dashboard (destrava Contrato DB offline)"
 Cohesion: 0.40
 Nodes (4): Análise, Metadados, PR #2192 — fix: guarda de vigência do teste RLS do Dashboard (destrava Contrato DB offline), Resultado
 
-### Community 4465 - "PR #2207 — TOCA_WORKFLOWS ❌"
+### Community 4464 - "PR #2207 — TOCA_WORKFLOWS ❌"
 Cohesion: 0.40
 Nodes (4): Contexto adicional, Metadados, Motivo, PR #2207 — TOCA_WORKFLOWS ❌
 
-### Community 4466 - "PR #2464 — fix: resolve lint regressions and existing typecheck errors"
+### Community 4465 - "PR #2464 — fix: resolve lint regressions and existing typecheck errors"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (2), Classificação, Motivo MERGE_OK, PR #2464 — fix: resolve lint regressions and existing typecheck errors
 
-### Community 4467 - "PR #2467 — feat: undo do bulkArchive restaura waiting/resolved/closed em dois passos"
+### Community 4466 - "PR #2467 — feat: undo do bulkArchive restaura waiting/resolved/closed em dois passos"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (3), Classificação, Motivo MERGE_OK, PR #2467 — feat: undo do bulkArchive restaura waiting/resolved/closed em dois passos
 
-### Community 4468 - "PR #2488 — fix: clientHeight/clientWidth mock no setup de testes"
+### Community 4467 - "PR #2488 — fix: clientHeight/clientWidth mock no setup de testes"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que FECHADA_SEM_MERGE, PR #2488 — fix: clientHeight/clientWidth mock no setup de testes
 
-### Community 4469 - "PR #2490 — docs: GF-001..056 — PENDENCIAS.md e BACKLOG_TAREFAS.md atualizados"
+### Community 4468 - "PR #2490 — docs: GF-001..056 — PENDENCIAS.md e BACKLOG_TAREFAS.md atualizados"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que FECHADA_SEM_MERGE, PR #2490 — docs: GF-001..056 — PENDENCIAS.md e BACKLOG_TAREFAS.md atualizados
 
-### Community 4470 - "PR #2506 — docs: auditoria de 22 documentos"
+### Community 4469 - "PR #2506 — docs: auditoria de 22 documentos"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que CONFLITO, PR #2506 — docs: auditoria de 22 documentos
 
-### Community 4471 - "PR #2507 — docs: corrigir CLAUDE.md — 6 checks → 3 checks obrigatórios"
+### Community 4470 - "PR #2507 — docs: corrigir CLAUDE.md — 6 checks → 3 checks obrigatórios"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2507 — docs: corrigir CLAUDE.md — 6 checks → 3 checks obrigatórios
 
-### Community 4472 - "PR #2510 — ci: adicionar scorecard.yml + ajuste ci.yml + CLAUDE.md"
+### Community 4471 - "PR #2510 — ci: adicionar scorecard.yml + ajuste ci.yml + CLAUDE.md"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2510 — ci: adicionar scorecard.yml + ajuste ci.yml + CLAUDE.md
 
-### Community 4473 - "PR #2511 — refactor: 100 arquivos — reestruturação de componentes e workflows"
+### Community 4472 - "PR #2511 — refactor: 100 arquivos — reestruturação de componentes e workflows"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2511 — refactor: 100 arquivos — reestruturação de componentes e workflows
 
-### Community 4474 - "PR #2512 — feat: grande reestruturação (138 arquivos)"
+### Community 4473 - "PR #2512 — feat: grande reestruturação (138 arquivos)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que CONFLITO, PR #2512 — feat: grande reestruturação (138 arquivos)
 
-### Community 4475 - "PR #2513 — fix(ui): corrigir contraste WCAG em componentes CSS"
+### Community 4474 - "PR #2513 — fix(ui): corrigir contraste WCAG em componentes CSS"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2513 — fix(ui): corrigir contraste WCAG em componentes CSS
 
-### Community 4476 - "PR #2514 — fix: CRITICAL-3 — talkx-scheduler 9,3% de falha por timeout de arranque"
+### Community 4475 - "PR #2514 — fix: CRITICAL-3 — talkx-scheduler 9,3% de falha por timeout de arranque"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2514 — fix: CRITICAL-3 — talkx-scheduler 9,3% de falha por timeout de arranque
 
-### Community 4477 - "PR #2515 — feat: nova feature (DRAFT)"
+### Community 4476 - "PR #2515 — feat: nova feature (DRAFT)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2515 — feat: nova feature (DRAFT)
 
-### Community 4478 - "PR #2516 — test(talkx): testes X006 para campanhas TalkX"
+### Community 4477 - "PR #2516 — test(talkx): testes X006 para campanhas TalkX"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2516 — test(talkx): testes X006 para campanhas TalkX
 
-### Community 4479 - "PR #2517 — feat(db): migration com DROP TYPE + UPDATE em massa (DRAFT)"
+### Community 4478 - "PR #2517 — feat(db): migration com DROP TYPE + UPDATE em massa (DRAFT)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2517 — feat(db): migration com DROP TYPE + UPDATE em massa (DRAFT)
 
-### Community 4480 - "PR #2532 — docs(gf): BACKLOG_TAREFAS.md GF-001..056 [x] + PENDENCIAS.md — sessão S6"
+### Community 4479 - "PR #2532 — docs(gf): BACKLOG_TAREFAS.md GF-001..056 [x] + PENDENCIAS.md — sessão S6"
 Cohesion: 0.40
 Nodes (4): Arquivos, Ação necessária, Classificação, PR #2532 — docs(gf): BACKLOG_TAREFAS.md GF-001..056 [x] + PENDENCIAS.md — sessão S6
 
-### Community 4481 - "PR #2535 — fix(talkx): restaura X111/X112/X116 perdidos no squash do #2240 em TalkXSegments"
+### Community 4480 - "PR #2535 — fix(talkx): restaura X111/X112/X116 perdidos no squash do #2240 em TalkXSegments"
 Cohesion: 0.40
 Nodes (4): Classificação, Evidência de testes, PR #2535 — fix(talkx): restaura X111/X112/X116 perdidos no squash do #2240 em TalkXSegments, Veredito
 
-### Community 4482 - "PR #2553 — feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X050)"
+### Community 4481 - "PR #2553 — feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X050)"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2553 — feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X050)
 
-### Community 4483 - "PR #2556 — feat: E2E reload test para preservação de rota URL (X052)"
+### Community 4482 - "PR #2556 — feat: E2E reload test para preservação de rota URL (X052)"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2556 — feat: E2E reload test para preservação de rota URL (X052)
 
-### Community 4484 - "PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive"
+### Community 4483 - "PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive
 
-### Community 4485 - "PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação"
+### Community 4484 - "PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação, Motivo, Negócio
 
-### Community 4486 - "PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057)"
+### Community 4485 - "PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057)"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057)
 
-### Community 4487 - "PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning"
+### Community 4486 - "PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning
 
-### Community 4488 - "PR #2879 — fix(edge): valida coluna e operador em external-db-bridge para fechar SQL injection"
+### Community 4487 - "PR #2879 — fix(edge): valida coluna e operador em external-db-bridge para fechar SQL injection"
 Cohesion: 0.40
 Nodes (4): Classificação REGRA8, PR #2879 — fix(edge): valida coluna e operador em external-db-bridge para fechar SQL injection, Motivo SUPERSEDIDA, Resumo
 
-### Community 4489 - "PR #2882 — fix(talkx): restaura suites de teste TalkXCampaignReport removidas no PR #2830"
+### Community 4488 - "PR #2882 — fix(talkx): restaura suites de teste TalkXCampaignReport removidas no PR #2830"
 Cohesion: 0.40
 Nodes (4): Classificação REGRA8, Motivo SUPERSEDIDA, PR #2882 — fix(talkx): restaura suites de teste TalkXCampaignReport removidas no PR #2830, Resumo
 
-### Community 4490 - "PR #2883 — fix: habilitar geolocation no projeto chromium-mapa do Playwright"
+### Community 4489 - "PR #2883 — fix: habilitar geolocation no projeto chromium-mapa do Playwright"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), PR #2883 — fix: habilitar geolocation no projeto chromium-mapa do Playwright, Motivo, Negócio
 
-### Community 4491 - "PR #2944 — fix(regras_negocio): bloco de código sem fechar em manual/ engolia o doc todo"
+### Community 4490 - "PR #2944 — fix(regras_negocio): bloco de código sem fechar em manual/ engolia o doc todo"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2944 — fix(regras_negocio): bloco de código sem fechar em manual/ engolia o doc todo
 
-### Community 4492 - "PR #2946 — fix(edge-deploy): contagem de valor literal redigido mentia no log do CI"
+### Community 4491 - "PR #2946 — fix(edge-deploy): contagem de valor literal redigido mentia no log do CI"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2946 — fix(edge-deploy): contagem de valor literal redigido mentia no log do CI
 
-### Community 4493 - "PR #2968 — fix(auth): esqueci minha senha volta a entregar o pedido ao gestor"
+### Community 4492 - "PR #2968 — fix(auth): esqueci minha senha volta a entregar o pedido ao gestor"
 Cohesion: 0.40
 Nodes (4): Evidências (resumo), Motivo, Negócio, PR #2968 — fix(auth): esqueci minha senha volta a entregar o pedido ao gestor
 
-### Community 4494 - "Dossiê PR #2211 — fix(ci+tests): corrige auto-update-pr-branch e falhas nos testes unitários"
+### Community 4493 - "Dossiê PR #2211 — fix(ci+tests): corrige auto-update-pr-branch e falhas nos testes unitários"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2211 — fix(ci+tests): corrige auto-update-pr-branch e falhas nos testes unitários
 
-### Community 4495 - "Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)"
+### Community 4494 - "Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)
 
-### Community 4496 - "Dossiê PR #2214 — feat: DDL 7 tabelas copiloto RADAR fases 13-15 (CV-121–CV-150)"
+### Community 4495 - "Dossiê PR #2214 — feat: DDL 7 tabelas copiloto RADAR fases 13-15 (CV-121–CV-150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2214 — feat: DDL 7 tabelas copiloto RADAR fases 13-15 (CV-121–CV-150)
 
-### Community 4497 - "Dossiê PR #2215 — feat: 7 edge functions copilot fases 8-10 (CV-071–CV-100)"
+### Community 4496 - "Dossiê PR #2215 — feat: 7 edge functions copilot fases 8-10 (CV-071–CV-100)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2215 — feat: 7 edge functions copilot fases 8-10 (CV-071–CV-100)
 
-### Community 4498 - "Dossiê PR #2216 — feat: 7 edge functions copiloto RADAR fases 8-15 (CV-071–CV-150)"
+### Community 4497 - "Dossiê PR #2216 — feat: 7 edge functions copiloto RADAR fases 8-15 (CV-071–CV-150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2216 — feat: 7 edge functions copiloto RADAR fases 8-15 (CV-071–CV-150)
 
-### Community 4499 - "Dossiê PR #2217 — feat: edge functions AI copiloto fases 8-15 (CV-071–CV-150)"
+### Community 4498 - "Dossiê PR #2217 — feat: edge functions AI copiloto fases 8-15 (CV-071–CV-150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2217 — feat: edge functions AI copiloto fases 8-15 (CV-071–CV-150)
 
-### Community 4500 - "Dossiê PR #2219 — fix: corrige falhas de testes unitários pré-existentes em main"
+### Community 4499 - "Dossiê PR #2219 — fix: corrige falhas de testes unitários pré-existentes em main"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2219 — fix: corrige falhas de testes unitários pré-existentes em main
 
-### Community 4501 - "Dossiê PR #2221 — fix: corrige falhas pré-existentes nos Unit Tests de src/"
+### Community 4500 - "Dossiê PR #2221 — fix: corrige falhas pré-existentes nos Unit Tests de src/"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2221 — fix: corrige falhas pré-existentes nos Unit Tests de src/
 
-### Community 4502 - "Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste"
+### Community 4501 - "Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste
 
-### Community 4503 - "Dossiê PR #2241 — chore: auditoria exaustiva Supabase — 28 achados (CRITICAL×3 HIGH×7)"
+### Community 4502 - "Dossiê PR #2241 — chore: auditoria exaustiva Supabase — 28 achados (CRITICAL×3 HIGH×7)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2241 — chore: auditoria exaustiva Supabase — 28 achados (CRITICAL×3 HIGH×7)
 
-### Community 4504 - "Dossiê PR #2242 — chore: inventário de PRs abertas e regras de negócio para análise"
+### Community 4503 - "Dossiê PR #2242 — chore: inventário de PRs abertas e regras de negócio para análise"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2242 — chore: inventário de PRs abertas e regras de negócio para análise
 
-### Community 4505 - "Dossiê PR #2245 — fix(talkx): corrige 4.007 falhas/30d do cron talkx-scheduler-1min"
+### Community 4504 - "Dossiê PR #2245 — fix(talkx): corrige 4.007 falhas/30d do cron talkx-scheduler-1min"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2245 — fix(talkx): corrige 4.007 falhas/30d do cron talkx-scheduler-1min
 
-### Community 4506 - "Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)"
+### Community 4505 - "Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)
 
-### Community 4507 - "Dossiê PR #2250 — fix(types): adiciona 9 assinaturas de RPC ausentes em types.ts"
+### Community 4506 - "Dossiê PR #2250 — fix(types): adiciona 9 assinaturas de RPC ausentes em types.ts"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2250 — fix(types): adiciona 9 assinaturas de RPC ausentes em types.ts
 
-### Community 4508 - "Dossiê PR #2255 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
+### Community 4507 - "Dossiê PR #2255 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2255 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)
 
-### Community 4509 - "Dossiê PR #2261 — fix: corrigir falhas de CI em 4 suítes de teste e retry de rede no fila-merge"
+### Community 4508 - "Dossiê PR #2261 — fix: corrigir falhas de CI em 4 suítes de teste e retry de rede no fila-merge"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2261 — fix: corrigir falhas de CI em 4 suítes de teste e retry de rede no fila-merge
 
-### Community 4510 - "Dossiê PR #2265 — fix: revoga grants de escrita do anon em public (CRITICAL-1)"
+### Community 4509 - "Dossiê PR #2265 — fix: revoga grants de escrita do anon em public (CRITICAL-1)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2265 — fix: revoga grants de escrita do anon em public (CRITICAL-1)
 
-### Community 4511 - "Dossiê PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)"
+### Community 4510 - "Dossiê PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)
 
-### Community 4512 - "Dossiê PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05"
+### Community 4511 - "Dossiê PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05
 
-### Community 4513 - "Dossiê PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV"
+### Community 4512 - "Dossiê PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV
 
-### Community 4514 - "Dossiê PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags"
+### Community 4513 - "Dossiê PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags
 
-### Community 4515 - "Dossiê PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)"
+### Community 4514 - "Dossiê PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)
 
-### Community 4516 - "Dossiê PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)"
+### Community 4515 - "Dossiê PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)
 
-### Community 4517 - "Dossiê PR #2094 — fix(db): FASE 2 — REVOKE anon write grants todas as tabelas (Z054-Z055)"
+### Community 4516 - "Dossiê PR #2094 — fix(db): FASE 2 — REVOKE anon write grants todas as tabelas (Z054-Z055)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2094 — fix(db): FASE 2 — REVOKE anon write grants todas as tabelas (Z054-Z055)
 
-### Community 4518 - "Dossiê PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs"
+### Community 4517 - "Dossiê PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs
 
-### Community 4519 - "Dossiê PR #2103 — fix(ci): GA02/GA04/GA08/GA10/GA62/GA75/GA76/GA77 — guard GraphQL merge.*, CLAUDE.md, P0 stderr, fork-safe e2e, CodeQL diário, endpoint, remove restaurar morta"
+### Community 4518 - "Dossiê PR #2103 — fix(ci): GA02/GA04/GA08/GA10/GA62/GA75/GA76/GA77 — guard GraphQL merge.*, CLAUDE.md, P0 stderr, fork-safe e2e, CodeQL diário, endpoint, remove restaurar morta"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2103 — fix(ci): GA02/GA04/GA08/GA10/GA62/GA75/GA76/GA77 — guard GraphQL merge.*, CLAUDE.md, P0 stderr, fork-safe e2e, CodeQL diário, endpoint, remove restaurar morta
 
-### Community 4520 - "Dossiê PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions"
+### Community 4519 - "Dossiê PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions
 
-### Community 4521 - "Dossiê PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)"
+### Community 4520 - "Dossiê PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)
 
-### Community 4522 - "Dossiê PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)"
+### Community 4521 - "Dossiê PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)
 
-### Community 4523 - "Dossiê PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline"
+### Community 4522 - "Dossiê PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline
 
-### Community 4524 - "Dossiê PR #2199 — fix: corrige 3 falhas de CI — unit tests virtualizer + DB Guard PG17 roles"
+### Community 4523 - "Dossiê PR #2199 — fix: corrige 3 falhas de CI — unit tests virtualizer + DB Guard PG17 roles"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2199 — fix: corrige 3 falhas de CI — unit tests virtualizer + DB Guard PG17 roles
 
-### Community 4525 - "Dossiê PR #2200 — analise: dossiê branch hermes/telefonia-contrato-dados-26092615475e51"
+### Community 4524 - "Dossiê PR #2200 — analise: dossiê branch hermes/telefonia-contrato-dados-26092615475e51"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2200 — analise: dossiê branch hermes/telefonia-contrato-dados-26092615475e51
 
-### Community 4526 - "Dossiê PR #2206 — fix(ci): adiciona copilot_feedback a known-violations para desbloquear Contrato DB offline"
+### Community 4525 - "Dossiê PR #2206 — fix(ci): adiciona copilot_feedback a known-violations para desbloquear Contrato DB offline"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2206 — fix(ci): adiciona copilot_feedback a known-violations para desbloquear Contrato DB offline
 
-### Community 4527 - "Dossiê PR #2211 — fix(ci+tests): corrige auto-update-pr-branch e falhas nos testes unitários"
+### Community 4526 - "Dossiê PR #2211 — fix(ci+tests): corrige auto-update-pr-branch e falhas nos testes unitários"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2211 — fix(ci+tests): corrige auto-update-pr-branch e falhas nos testes unitários
 
-### Community 4528 - "Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)"
+### Community 4527 - "Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)
 
-### Community 4529 - "Dossiê PR #2214 — feat: DDL 7 tabelas copiloto RADAR fases 13-15 (CV-121–CV-150)"
+### Community 4528 - "Dossiê PR #2214 — feat: DDL 7 tabelas copiloto RADAR fases 13-15 (CV-121–CV-150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2214 — feat: DDL 7 tabelas copiloto RADAR fases 13-15 (CV-121–CV-150)
 
-### Community 4530 - "Dossiê PR #2215 — feat: 7 edge functions copilot fases 8-10 (CV-071–CV-100)"
+### Community 4529 - "Dossiê PR #2215 — feat: 7 edge functions copilot fases 8-10 (CV-071–CV-100)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2215 — feat: 7 edge functions copilot fases 8-10 (CV-071–CV-100)
 
-### Community 4531 - "Dossiê PR #2216 — feat: 7 edge functions copiloto RADAR fases 8-15 (CV-071–CV-150)"
+### Community 4530 - "Dossiê PR #2216 — feat: 7 edge functions copiloto RADAR fases 8-15 (CV-071–CV-150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2216 — feat: 7 edge functions copiloto RADAR fases 8-15 (CV-071–CV-150)
 
-### Community 4532 - "Dossiê PR #2217 — feat: edge functions AI copiloto fases 8-15 (CV-071–CV-150)"
+### Community 4531 - "Dossiê PR #2217 — feat: edge functions AI copiloto fases 8-15 (CV-071–CV-150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2217 — feat: edge functions AI copiloto fases 8-15 (CV-071–CV-150)
 
-### Community 4533 - "Dossiê PR #2219 — fix: corrige falhas de testes unitários pré-existentes em main"
+### Community 4532 - "Dossiê PR #2219 — fix: corrige falhas de testes unitários pré-existentes em main"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2219 — fix: corrige falhas de testes unitários pré-existentes em main
 
-### Community 4534 - "Dossiê PR #2221 — fix: corrige falhas pré-existentes nos Unit Tests de src/"
+### Community 4533 - "Dossiê PR #2221 — fix: corrige falhas pré-existentes nos Unit Tests de src/"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2221 — fix: corrige falhas pré-existentes nos Unit Tests de src/
 
-### Community 4535 - "Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste"
+### Community 4534 - "Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste
 
-### Community 4536 - "Dossiê PR #2241 — chore: auditoria exaustiva Supabase — 28 achados (CRITICAL×3 HIGH×7)"
+### Community 4535 - "Dossiê PR #2241 — chore: auditoria exaustiva Supabase — 28 achados (CRITICAL×3 HIGH×7)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2241 — chore: auditoria exaustiva Supabase — 28 achados (CRITICAL×3 HIGH×7)
 
-### Community 4537 - "Dossiê PR #2242 — chore: inventário de PRs abertas e regras de negócio para análise"
+### Community 4536 - "Dossiê PR #2242 — chore: inventário de PRs abertas e regras de negócio para análise"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2242 — chore: inventário de PRs abertas e regras de negócio para análise
 
-### Community 4538 - "Dossiê PR #2245 — fix(talkx): corrige 4.007 falhas/30d do cron talkx-scheduler-1min"
+### Community 4537 - "Dossiê PR #2245 — fix(talkx): corrige 4.007 falhas/30d do cron talkx-scheduler-1min"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2245 — fix(talkx): corrige 4.007 falhas/30d do cron talkx-scheduler-1min
 
-### Community 4539 - "Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)"
+### Community 4538 - "Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)
 
-### Community 4540 - "Dossiê PR #2250 — fix(types): adiciona 9 assinaturas de RPC ausentes em types.ts"
+### Community 4539 - "Dossiê PR #2250 — fix(types): adiciona 9 assinaturas de RPC ausentes em types.ts"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2250 — fix(types): adiciona 9 assinaturas de RPC ausentes em types.ts
 
-### Community 4541 - "Dossiê PR #2255 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
+### Community 4540 - "Dossiê PR #2255 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2255 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)
 
-### Community 4542 - "Dossiê PR #2261 — fix: corrigir falhas de CI em 4 suítes de teste e retry de rede no fila-merge"
+### Community 4541 - "Dossiê PR #2261 — fix: corrigir falhas de CI em 4 suítes de teste e retry de rede no fila-merge"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2261 — fix: corrigir falhas de CI em 4 suítes de teste e retry de rede no fila-merge
 
-### Community 4543 - "Dossiê PR #2263 — fix: salvar preferências na Aparência (SettingsView passa onSave/isSaving)"
+### Community 4542 - "Dossiê PR #2263 — fix: salvar preferências na Aparência (SettingsView passa onSave/isSaving)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2263 — fix: salvar preferências na Aparência (SettingsView passa onSave/isSaving)
 
-### Community 4544 - "Dossiê PR #2265 — fix: revoga grants de escrita do anon em public (CRITICAL-1)"
+### Community 4543 - "Dossiê PR #2265 — fix: revoga grants de escrita do anon em public (CRITICAL-1)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2265 — fix: revoga grants de escrita do anon em public (CRITICAL-1)
 
-### Community 4545 - "Dossiê PR #2274 — fix: corrige workflows com falha — types.ts +9 RPCs, retry HTTP 502"
+### Community 4544 - "Dossiê PR #2274 — fix: corrige workflows com falha — types.ts +9 RPCs, retry HTTP 502"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2274 — fix: corrige workflows com falha — types.ts +9 RPCs, retry HTTP 502
 
-### Community 4546 - "Dossiê PR #2275 — fix: corrige 5 falhas de testes unitários (CI verde)"
+### Community 4545 - "Dossiê PR #2275 — fix: corrige 5 falhas de testes unitários (CI verde)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2275 — fix: corrige 5 falhas de testes unitários (CI verde)
 
-### Community 4547 - "Dossiê PR #2276 — chore: auditoria completa de 164 PRs abertas — bloqueio sistêmico documentado"
+### Community 4546 - "Dossiê PR #2276 — chore: auditoria completa de 164 PRs abertas — bloqueio sistêmico documentado"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2276 — chore: auditoria completa de 164 PRs abertas — bloqueio sistêmico documentado
 
-### Community 4548 - "Reexame: trabalho que um commit POSTERIOR da própria branch removeu — Zapp Web V2"
+### Community 4547 - "Reexame: trabalho que um commit POSTERIOR da própria branch removeu — Zapp Web V2"
 Cohesion: 0.40
 Nodes (4): Entrada, O que fazer, Por que você existe, Reexame: trabalho que um commit POSTERIOR da própria branch removeu — Zapp Web V2
 
-### Community 4550 - "As ferramentas que produziram a auditoria"
+### Community 4549 - "As ferramentas que produziram a auditoria"
 Cohesion: 0.40
 Nodes (4): As ferramentas que produziram a auditoria, O método, Os shims de ambiente, Uma decisão registrada, não um arquivo perdido
 
-### Community 4551 - "Dossiê — claude/dia-2026-10-19-ct011-hmac-talkx-artefatos-231023 (PR #2196)"
+### Community 4550 - "Dossiê — claude/dia-2026-10-19-ct011-hmac-talkx-artefatos-231023 (PR #2196)"
 Cohesion: 0.40
 Nodes (4): Arquivo × achado × evidência, Dossiê — claude/dia-2026-10-19-ct011-hmac-talkx-artefatos-231023 (PR #2196), Veredito, Verificação adversarial
 
-### Community 4552 - "Dossiê — claude__fix-evolution-connect-500-261113-1721 (PR #3041)"
+### Community 4551 - "Dossiê — claude__fix-evolution-connect-500-261113-1721 (PR #3041)"
 Cohesion: 0.40
 Nodes (4): Arquivo × achado × evidência, Dossiê — claude__fix-evolution-connect-500-261113-1721 (PR #3041), Veredito: **OBSOLETA** — superada pela #3045 (`098a648f6`, na main), que cobre a mesma necessidade com mais escopo. `apagar_branch_seguro = true`., Verificação adversarial
 
-### Community 4553 - "Dossiê — `claude/wizardly-ride-dimxnt` (PR #3111)"
+### Community 4552 - "Dossiê — `claude/wizardly-ride-dimxnt` (PR #3111)"
 Cohesion: 0.40
 Nodes (4): Dossiê — `claude/wizardly-ride-dimxnt` (PR #3111), Lacunas a recuperar, Veredito: **INCORPORADA** (parte) + **OBSOLETA** (parte, revertida de propósito) → `apagar_branch_seguro = true`, Verificação adversarial
 
-### Community 4554 - "pr-2971 — chore(db): sincronizar artefatos derivados do banco"
+### Community 4553 - "pr-2971 — chore(db): sincronizar artefatos derivados do banco"
 Cohesion: 0.40
 Nodes (4): Arquivo × achado × evidência, pr-2971 — chore(db): sincronizar artefatos derivados do banco, Veredito: OBSOLETA (confiança alta), Verificação adversarial
 
-### Community 4555 - "Dossiê pr-3088 — `claude/fix-connect-orfa-prazo-261114`"
+### Community 4554 - "Dossiê pr-3088 — `claude/fix-connect-orfa-prazo-261114`"
 Cohesion: 0.40
 Nodes (4): Arquivo × achado × evidência, Dossiê pr-3088 — `claude/fix-connect-orfa-prazo-261114`, Veredito, Verificação adversarial
 
-### Community 4556 - "Dossiê pr-3101 — fix(edge): fecha o bypass de profiles.is_active em 3 edges"
+### Community 4555 - "Dossiê pr-3101 — fix(edge): fecha o bypass de profiles.is_active em 3 edges"
 Cohesion: 0.40
 Nodes (4): Arquivo × achado × evidência, Dossiê pr-3101 — fix(edge): fecha o bypass de profiles.is_active em 3 edges, Veredito, Verificação adversarial
 
-### Community 4557 - "Dossiê pr-3134 — chore(db): sincroniza catálogo, manifesto, grants e inventário do banco"
+### Community 4556 - "Dossiê pr-3134 — chore(db): sincroniza catálogo, manifesto, grants e inventário do banco"
 Cohesion: 0.40
 Nodes (4): Arquivo × achado × evidência, Dossiê pr-3134 — chore(db): sincroniza catálogo, manifesto, grants e inventário do banco, Veredito, Verificação adversarial
 
-### Community 4558 - "20261030200000_copilot_live_motor.sql"
+### Community 4557 - "20261030200000_copilot_live_motor.sql"
 Cohesion: 0.40
 Nodes (4): public.enqueue_copilot_tick_on_contact_message(), public.enqueue_copilot_tick_on_contact_message, public.feature_flags, trg_copilot_tick_on_contact_message
 
-### Community 4559 - "PR #2417 — fix(tests): mocks clientHeight/clientWidth e spy HTMLElement"
+### Community 4558 - "PR #2417 — fix(tests): mocks clientHeight/clientWidth e spy HTMLElement"
 Cohesion: 0.40
 Nodes (4): Arquivos, Classificação, Conflito com #2431, PR #2417 — fix(tests): mocks clientHeight/clientWidth e spy HTMLElement
 
-### Community 4560 - "PR #2418 — docs: plano de correções e melhorias — 190 etapas (2026-10-19)"
+### Community 4559 - "PR #2418 — docs: plano de correções e melhorias — 190 etapas (2026-10-19)"
 Cohesion: 0.40
 Nodes (4): Arquivos, Classificação, PR #2418 — docs: plano de correções e melhorias — 190 etapas (2026-10-19), Veredito
 
-### Community 4561 - "PR #2426 — fix(ci): corrigir timeout do branch-hygiene-audit e baseline do Realtime"
+### Community 4560 - "PR #2426 — fix(ci): corrigir timeout do branch-hygiene-audit e baseline do Realtime"
 Cohesion: 0.40
 Nodes (4): Arquivos, Classificação, Por que DECISAO_HUMANA, PR #2426 — fix(ci): corrigir timeout do branch-hygiene-audit e baseline do Realtime
 
-### Community 4562 - "PR #2457 — feat: investigação instance_pause + UI de diagnóstico"
+### Community 4561 - "PR #2457 — feat: investigação instance_pause + UI de diagnóstico"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2457 — feat: investigação instance_pause + UI de diagnóstico
 
-### Community 4563 - "PR #2460 — feat(copilot): edge functions AI fases 8–14 (7 funções) + CI fix"
+### Community 4562 - "PR #2460 — feat(copilot): edge functions AI fases 8–14 (7 funções) + CI fix"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2460 — feat(copilot): edge functions AI fases 8–14 (7 funções) + CI fix
 
-### Community 4564 - "PR #2461 — feat(copilot): fases 1–3 e 15 — tabelas base + RLS (7 tabelas)"
+### Community 4563 - "PR #2461 — feat(copilot): fases 1–3 e 15 — tabelas base + RLS (7 tabelas)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2461 — feat(copilot): fases 1–3 e 15 — tabelas base + RLS (7 tabelas)
 
-### Community 4565 - "PR #2462 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
+### Community 4564 - "PR #2462 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
 Cohesion: 0.40
 Nodes (4): Arquivos, Ação necessária, Classificação, PR #2462 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)
 
-### Community 4566 - "PR #2463 — fix: MediaMigrationTool acessa dados via service"
+### Community 4565 - "PR #2463 — fix: MediaMigrationTool acessa dados via service"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (5), Classificação, Motivo MERGE_OK, PR #2463 — fix: MediaMigrationTool acessa dados via service
 
-### Community 4567 - "PR #2465 — docs: baseline consolidação 01/11/2026"
+### Community 4566 - "PR #2465 — docs: baseline consolidação 01/11/2026"
 Cohesion: 0.40
 Nodes (4): Ação, Classificação, Conteúdo verificado, PR #2465 — docs: baseline consolidação 01/11/2026
 
-### Community 4568 - "PR #2466 — feat(copilot): edge functions CV-001..007 + migration"
+### Community 4567 - "PR #2466 — feat(copilot): edge functions CV-001..007 + migration"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2466 — feat(copilot): edge functions CV-001..007 + migration
 
-### Community 4569 - "PR #2469 — feat(instance-pause): detectar instância pausada em evolution-api e multiplix-send"
+### Community 4568 - "PR #2469 — feat(instance-pause): detectar instância pausada em evolution-api e multiplix-send"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2469 — feat(instance-pause): detectar instância pausada em evolution-api e multiplix-send
 
-### Community 4570 - "PR #2471 — fix(db): migration instance_pause_investigation + teste"
+### Community 4569 - "PR #2471 — fix(db): migration instance_pause_investigation + teste"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2471 — fix(db): migration instance_pause_investigation + teste
 
-### Community 4571 - "PR #2472 — feat(instance-pause): orquestrador + integração message-delivery/multiplix/talkx"
+### Community 4570 - "PR #2472 — feat(instance-pause): orquestrador + integração message-delivery/multiplix/talkx"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2472 — feat(instance-pause): orquestrador + integração message-delivery/multiplix/talkx
 
-### Community 4572 - "PR #2475 — fix(test): restaura 3 testes de ContactNotes afrouxados pela #2281"
+### Community 4571 - "PR #2475 — fix(test): restaura 3 testes de ContactNotes afrouxados pela #2281"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (3), Classificação, Motivo MERGE_OK, PR #2475 — fix(test): restaura 3 testes de ContactNotes afrouxados pela #2281
 
-### Community 4573 - "PR #2476 — feat(multiplix): cron retoma instância pausada (C121)"
+### Community 4572 - "PR #2476 — feat(multiplix): cron retoma instância pausada (C121)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2476 — feat(multiplix): cron retoma instância pausada (C121)
 
-### Community 4574 - "PR #2478 — feat(tarefas): cores de prioridade D12"
+### Community 4573 - "PR #2478 — feat(tarefas): cores de prioridade D12"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (4), Classificação, Motivo MERGE_OK, PR #2478 — feat(tarefas): cores de prioridade D12
 
-### Community 4575 - "PR #2479 — docs: MAPA_pos-24-10 e progresso_pos-24-10"
+### Community 4574 - "PR #2479 — docs: MAPA_pos-24-10 e progresso_pos-24-10"
 Cohesion: 0.40
 Nodes (4): Ação, Classificação, Conteúdo verificado, PR #2479 — docs: MAPA_pos-24-10 e progresso_pos-24-10
 
-### Community 4576 - "PR #2480 — feat: C297 — visual de texto longo em Badge, Card, Label, Tabs"
+### Community 4575 - "PR #2480 — feat: C297 — visual de texto longo em Badge, Card, Label, Tabs"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (18), Classificação, Motivo MERGE_OK, PR #2480 — feat: C297 — visual de texto longo em Badge, Card, Label, Tabs
 
-### Community 4577 - "PR #2481 — fix(rls): WITH CHECK explícito em policies de UPDATE"
+### Community 4576 - "PR #2481 — fix(rls): WITH CHECK explícito em policies de UPDATE"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2481 — fix(rls): WITH CHECK explícito em policies de UPDATE
 
-### Community 4578 - "PR #2483 — feat(copilot): coluna brinde_state em copilot_sessions (CV-026)"
+### Community 4577 - "PR #2483 — feat(copilot): coluna brinde_state em copilot_sessions (CV-026)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2483 — feat(copilot): coluna brinde_state em copilot_sessions (CV-026)
 
-### Community 4579 - "PR #2484 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130)"
+### Community 4578 - "PR #2484 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130)"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados, Classificação, PR #2484 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130), Veredito
 
-### Community 4580 - "PR #2485 — fix(rls): corrigir políticas RLS — DROP POLICY IF EXISTS"
+### Community 4579 - "PR #2485 — fix(rls): corrigir políticas RLS — DROP POLICY IF EXISTS"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2485 — fix(rls): corrigir políticas RLS — DROP POLICY IF EXISTS
 
-### Community 4581 - "PR #2486 — feat(copilot): RADAR — 34 arquivos + novas edge functions"
+### Community 4580 - "PR #2486 — feat(copilot): RADAR — 34 arquivos + novas edge functions"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2486 — feat(copilot): RADAR — 34 arquivos + novas edge functions
 
-### Community 4582 - "PR #2487 — fix(db): corrigir trigger de notificações — DROP TRIGGER IF EXISTS"
+### Community 4581 - "PR #2487 — fix(db): corrigir trigger de notificações — DROP TRIGGER IF EXISTS"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2487 — fix(db): corrigir trigger de notificações — DROP TRIGGER IF EXISTS
 
-### Community 4583 - "PR #2491 — feat(db): migration copilot_fases13_15 — 7 tabelas novas"
+### Community 4582 - "PR #2491 — feat(db): migration copilot_fases13_15 — 7 tabelas novas"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2491 — feat(db): migration copilot_fases13_15 — 7 tabelas novas
 
-### Community 4584 - "PR #2492 — docs: fila-merge + testes + documentação"
+### Community 4583 - "PR #2492 — docs: fila-merge + testes + documentação"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que CONFLITO, PR #2492 — docs: fila-merge + testes + documentação
 
-### Community 4585 - "PR #2495 — chore: adicionar comandos .claude/commands/"
+### Community 4584 - "PR #2495 — chore: adicionar comandos .claude/commands/"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2495 — chore: adicionar comandos .claude/commands/
 
-### Community 4586 - "PR #2496 — feat(edge): message-delivery — envio multimídia e fases 1-4"
+### Community 4585 - "PR #2496 — feat(edge): message-delivery — envio multimídia e fases 1-4"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que REGRA8_MIGRATION, PR #2496 — feat(edge): message-delivery — envio multimídia e fases 1-4
 
-### Community 4587 - "PR #2497 — ci: pular PRs draft no CI"
+### Community 4586 - "PR #2497 — ci: pular PRs draft no CI"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2497 — ci: pular PRs draft no CI
 
-### Community 4588 - "PR #2498 — feat(rpc): renomear search_insights → search_contacts_insights + testes"
+### Community 4587 - "PR #2498 — feat(rpc): renomear search_insights → search_contacts_insights + testes"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2498 — feat(rpc): renomear search_insights → search_contacts_insights + testes
 
-### Community 4589 - "PR #2499 — ci: adicionar workflow main-failure-notify.yml"
+### Community 4588 - "PR #2499 — ci: adicionar workflow main-failure-notify.yml"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2499 — ci: adicionar workflow main-failure-notify.yml
 
-### Community 4590 - "PR #2500 — feat(edge): copilot-tick + migration RPC copilot"
+### Community 4589 - "PR #2500 — feat(edge): copilot-tick + migration RPC copilot"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que AGUARDANDO_APROVACAO, PR #2500 — feat(edge): copilot-tick + migration RPC copilot
 
-### Community 4591 - "PR #2501 — docs: planos E19/E20/E21"
+### Community 4590 - "PR #2501 — docs: planos E19/E20/E21"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2501 — docs: planos E19/E20/E21
 
-### Community 4592 - "PR #2502 — ci(draft): filtrar PRs draft no CI (v2)"
+### Community 4591 - "PR #2502 — ci(draft): filtrar PRs draft no CI (v2)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2502 — ci(draft): filtrar PRs draft no CI (v2)
 
-### Community 4593 - "PR #2503 — ci: ajustes em ci.yml"
+### Community 4592 - "PR #2503 — ci: ajustes em ci.yml"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2503 — ci: ajustes em ci.yml
 
-### Community 4594 - "PR #2522 — fix(e2e): aguarda teclado visível antes do primeiro clique — Firefox GR-012"
+### Community 4593 - "PR #2522 — fix(e2e): aguarda teclado visível antes do primeiro clique — Firefox GR-012"
 Cohesion: 0.40
 Nodes (4): Ação, Classificação, Diff verificado (get_pr_diff), PR #2522 — fix(e2e): aguarda teclado visível antes do primeiro clique — Firefox GR-012
 
-### Community 4595 - "PR #2461 — feat(db): 7 tabelas copiloto fases 13-15 (CV-121–CV-150)"
+### Community 4594 - "PR #2461 — feat(db): 7 tabelas copiloto fases 13-15 (CV-121–CV-150)"
 Cohesion: 0.40
 Nodes (4): Análise, Evidência, PR #2461 — feat(db): 7 tabelas copiloto fases 13-15 (CV-121–CV-150), Status CI
 
-### Community 4596 - "PR #2463 — fix: MediaMigrationTool acessa dados via service (no-restricted-imports)"
+### Community 4595 - "PR #2463 — fix: MediaMigrationTool acessa dados via service (no-restricted-imports)"
 Cohesion: 0.40
 Nodes (4): Análise, Evidência, PR #2463 — fix: MediaMigrationTool acessa dados via service (no-restricted-imports), Status CI
 
-### Community 4597 - "PR #2196 — FECHAR (toca workflows)"
+### Community 4596 - "PR #2196 — FECHAR (toca workflows)"
 Cohesion: 0.40
 Nodes (4): Metadados, Motivo, Outros arquivos, PR #2196 — FECHAR (toca workflows)
 
-### Community 4598 - "Dossiê: automation/types-sync"
+### Community 4597 - "Dossiê: automation/types-sync"
 Cohesion: 0.40
 Nodes (4): Ação, Conteúdo da branch, Dossiê: automation/types-sync, Evidência
 
-### Community 4599 - "Dossiê: claude/fervent-noether-vvq63j"
+### Community 4598 - "Dossiê: claude/fervent-noether-vvq63j"
 Cohesion: 0.40
 Nodes (4): Ação, Conteúdo da branch, Dossiê: claude/fervent-noether-vvq63j, Evidência
 
-### Community 4600 - "Dossiê — `claude/w21-classificar-migration-drift`"
+### Community 4599 - "Dossiê — `claude/w21-classificar-migration-drift`"
 Cohesion: 0.40
 Nodes (4): Conclusão, Conteúdo exclusivo da branch, Dossiê — `claude/w21-classificar-migration-drift`, Evidências
 
-### Community 4601 - "Triagem mecânica de branches remotas — 2026-10-31"
+### Community 4600 - "Triagem mecânica de branches remotas — 2026-10-31"
 Cohesion: 0.40
 Nodes (4): Contagens, Do inventário já apagadas do remoto, Tabela, Triagem mecânica de branches remotas — 2026-10-31
 
-### Community 4602 - "Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)"
+### Community 4601 - "Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2213 — feat: RADAR Copilot Fases 8–15 — CV-071 a CV-150 (objection, deadline, temperature, safety, supervisor, learning, metrics)
 
-### Community 4603 - "Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste"
+### Community 4602 - "Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2222 — fix(db): corrige TC-009 — aplica predecessora 20261006222024 antes da 20261009193246 no teste
 
-### Community 4604 - "Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)"
+### Community 4603 - "Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2249 — fix: 3 falhas de testes unitários (HighContrastToggle, mock de canal Talk X, nome dos selects do editor)
 
-### Community 4605 - "Dossiê PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)"
+### Community 4604 - "Dossiê PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2032 — feat: RADAR Copiloto — Fase 15: Custos, Piloto e Rollout (CV-141–150)
 
-### Community 4606 - "Dossiê PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05"
+### Community 4605 - "Dossiê PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2036 — fix(ci): GA04/GA05 — console.error no heredoc db-migrate + fixtures GA05
 
-### Community 4607 - "Dossiê PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV"
+### Community 4606 - "Dossiê PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2037 — fix(ci): GA20+GA21 — Gate 3 recupera catálogo antigo via git show; DESTINO_URL sai do GITHUB_ENV
 
-### Community 4608 - "Dossiê PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags"
+### Community 4607 - "Dossiê PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2054 — fix(ci+security): Z011–Z032 — requireAuth, timingSafeEqual, node-scripts split, test.skip removidos, pg_isready flags
 
-### Community 4609 - "Dossiê PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)"
+### Community 4608 - "Dossiê PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2092 — fix(ci): types-sync job summary + gmail-cron-sync raw-500 (Z029+Z015p)
 
-### Community 4610 - "Dossiê PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)"
+### Community 4609 - "Dossiê PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2093 — fix: migration-evidence expectedKeys, version collision, playwright unpin (Z022+Z023+Z024)
 
-### Community 4611 - "Dossiê PR #2094 — fix(db): FASE 2 — REVOKE anon write grants todas as tabelas (Z054-Z055)"
+### Community 4610 - "Dossiê PR #2094 — fix(db): FASE 2 — REVOKE anon write grants todas as tabelas (Z054-Z055)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2094 — fix(db): FASE 2 — REVOKE anon write grants todas as tabelas (Z054-Z055)
 
-### Community 4612 - "Dossiê PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs"
+### Community 4611 - "Dossiê PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2100 — fix: GA09/GA62/GA75/GA92/GA98/GA100 — concurrency, codeql diário, endpoint, rate-limit, docs
 
-### Community 4613 - "Dossiê PR #2103 — fix(ci): GA02/GA04/GA08/GA10/GA62/GA75/GA76/GA77 — guard GraphQL merge.*, CLAUDE.md, P0 stderr, fork-safe e2e, CodeQL diário, endpoint, remove restaurar morta"
+### Community 4612 - "Dossiê PR #2103 — fix(ci): GA02/GA04/GA08/GA10/GA62/GA75/GA76/GA77 — guard GraphQL merge.*, CLAUDE.md, P0 stderr, fork-safe e2e, CodeQL diário, endpoint, remove restaurar morta"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2103 — fix(ci): GA02/GA04/GA08/GA10/GA62/GA75/GA76/GA77 — guard GraphQL merge.*, CLAUDE.md, P0 stderr, fork-safe e2e, CodeQL diário, endpoint, remove restaurar morta
 
-### Community 4614 - "Dossiê PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions"
+### Community 4613 - "Dossiê PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2108 — fix(ci): GA20/GA21/GA22/GA23/GA27/GA38/GA39/GA55/GA72 + GA75–GA78/GA92 — auditoria GitHub Actions
 
-### Community 4615 - "Dossiê PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)"
+### Community 4614 - "Dossiê PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2113 — fix(evolution-api): remover set-presence, find-chats e find-status-messages (GO_GAPS D6)
 
-### Community 4616 - "Dossiê PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)"
+### Community 4615 - "Dossiê PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2116 — feat: security headers V130-V133 — COOP, Reporting-Endpoints, report-to (plano Vercel V130-V150)
 
-### Community 4617 - "Dossiê PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline"
+### Community 4616 - "Dossiê PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2138 — fix(ci): desbloqueia a main - contratos de CI, Pin do Playwright/E2E, E88 e DB Guard offline
 
-### Community 4618 - "Dossiê PR #2199 — fix: corrige 3 falhas de CI — unit tests virtualizer + DB Guard PG17 roles"
+### Community 4617 - "Dossiê PR #2199 — fix: corrige 3 falhas de CI — unit tests virtualizer + DB Guard PG17 roles"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2199 — fix: corrige 3 falhas de CI — unit tests virtualizer + DB Guard PG17 roles
 
-### Community 4619 - "Dossiê PR #2200 — analise: dossiê branch hermes/telefonia-contrato-dados-26092615475e51"
+### Community 4618 - "Dossiê PR #2200 — analise: dossiê branch hermes/telefonia-contrato-dados-26092615475e51"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2200 — analise: dossiê branch hermes/telefonia-contrato-dados-26092615475e51
 
-### Community 4620 - "Dossiê PR #2206 — fix(ci): adiciona copilot_feedback a known-violations para desbloquear Contrato DB offline"
+### Community 4619 - "Dossiê PR #2206 — fix(ci): adiciona copilot_feedback a known-violations para desbloquear Contrato DB offline"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2206 — fix(ci): adiciona copilot_feedback a known-violations para desbloquear Contrato DB offline
 
-### Community 4621 - "Dossiê PR #2263 — fix: salvar preferências na Aparência (SettingsView passa onSave/isSaving)"
+### Community 4620 - "Dossiê PR #2263 — fix: salvar preferências na Aparência (SettingsView passa onSave/isSaving)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2263 — fix: salvar preferências na Aparência (SettingsView passa onSave/isSaving)
 
-### Community 4622 - "Dossiê PR #2274 — fix: corrige workflows com falha — types.ts +9 RPCs, retry HTTP 502"
+### Community 4621 - "Dossiê PR #2274 — fix: corrige workflows com falha — types.ts +9 RPCs, retry HTTP 502"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2274 — fix: corrige workflows com falha — types.ts +9 RPCs, retry HTTP 502
 
-### Community 4623 - "Dossiê PR #2275 — fix: corrige 5 falhas de testes unitários (CI verde)"
+### Community 4622 - "Dossiê PR #2275 — fix: corrige 5 falhas de testes unitários (CI verde)"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2275 — fix: corrige 5 falhas de testes unitários (CI verde)
 
-### Community 4624 - "Dossiê PR #2276 — chore: auditoria completa de 164 PRs abertas — bloqueio sistêmico documentado"
+### Community 4623 - "Dossiê PR #2276 — chore: auditoria completa de 164 PRs abertas — bloqueio sistêmico documentado"
 Cohesion: 0.40
 Nodes (4): 1. Intenção, 2. Situação, 3. Ação necessária, Dossiê PR #2276 — chore: auditoria completa de 164 PRs abertas — bloqueio sistêmico documentado
 
-### Community 4625 - "Dossie PR #2284 — analise-prs: entregáveis de sessão anterior"
+### Community 4624 - "Dossie PR #2284 — analise-prs: entregáveis de sessão anterior"
 Cohesion: 0.40
 Nodes (4): 1. Estado, 2. Por que superseded, 3. Veredito final, Dossie PR #2284 — analise-prs: entregáveis de sessão anterior
 
-### Community 4626 - "PR #2417 — fix(tests): mocks clientHeight/clientWidth e spy HTMLElement"
+### Community 4625 - "PR #2417 — fix(tests): mocks clientHeight/clientWidth e spy HTMLElement"
 Cohesion: 0.40
 Nodes (4): Arquivos, Classificação, Conflito com #2431, PR #2417 — fix(tests): mocks clientHeight/clientWidth e spy HTMLElement
 
-### Community 4627 - "PR #2418 — docs: plano de correções e melhorias — 190 etapas (2026-10-19)"
+### Community 4626 - "PR #2418 — docs: plano de correções e melhorias — 190 etapas (2026-10-19)"
 Cohesion: 0.40
 Nodes (4): Arquivos, Classificação, PR #2418 — docs: plano de correções e melhorias — 190 etapas (2026-10-19), Veredito
 
-### Community 4628 - "PR #2426 — fix(ci): corrigir timeout do branch-hygiene-audit e baseline do Realtime"
+### Community 4627 - "PR #2426 — fix(ci): corrigir timeout do branch-hygiene-audit e baseline do Realtime"
 Cohesion: 0.40
 Nodes (4): Arquivos, Classificação, Por que DECISAO_HUMANA, PR #2426 — fix(ci): corrigir timeout do branch-hygiene-audit e baseline do Realtime
 
-### Community 4629 - "PR #2457 — feat: investigação instance_pause + UI de diagnóstico"
+### Community 4628 - "PR #2457 — feat: investigação instance_pause + UI de diagnóstico"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2457 — feat: investigação instance_pause + UI de diagnóstico
 
-### Community 4630 - "PR #2460 — feat(copilot): edge functions AI fases 8–14 (7 funções) + CI fix"
+### Community 4629 - "PR #2460 — feat(copilot): edge functions AI fases 8–14 (7 funções) + CI fix"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2460 — feat(copilot): edge functions AI fases 8–14 (7 funções) + CI fix
 
-### Community 4631 - "PR #2461 — feat(copilot): fases 1–3 e 15 — tabelas base + RLS (7 tabelas)"
+### Community 4630 - "PR #2461 — feat(copilot): fases 1–3 e 15 — tabelas base + RLS (7 tabelas)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2461 — feat(copilot): fases 1–3 e 15 — tabelas base + RLS (7 tabelas)
 
-### Community 4632 - "PR #2462 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
+### Community 4631 - "PR #2462 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)"
 Cohesion: 0.40
 Nodes (4): Arquivos, Ação necessária, Classificação, PR #2462 — chore: auditoria Supabase — relatório e progresso finais (2026-10-25)
 
-### Community 4633 - "PR #2463 — fix: MediaMigrationTool acessa dados via service"
+### Community 4632 - "PR #2463 — fix: MediaMigrationTool acessa dados via service"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (5), Classificação, Motivo MERGE_OK, PR #2463 — fix: MediaMigrationTool acessa dados via service
 
-### Community 4634 - "PR #2464 — fix: resolve lint regressions and existing typecheck errors"
+### Community 4633 - "PR #2464 — fix: resolve lint regressions and existing typecheck errors"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (2), Classificação, Motivo MERGE_OK, PR #2464 — fix: resolve lint regressions and existing typecheck errors
 
-### Community 4635 - "PR #2465 — docs: baseline consolidação 01/11/2026"
+### Community 4634 - "PR #2465 — docs: baseline consolidação 01/11/2026"
 Cohesion: 0.40
 Nodes (4): Ação, Classificação, Conteúdo verificado, PR #2465 — docs: baseline consolidação 01/11/2026
 
-### Community 4636 - "PR #2466 — feat(copilot): edge functions CV-001..007 + migration"
+### Community 4635 - "PR #2466 — feat(copilot): edge functions CV-001..007 + migration"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2466 — feat(copilot): edge functions CV-001..007 + migration
 
-### Community 4637 - "PR #2467 — feat: undo do bulkArchive restaura waiting/resolved/closed em dois passos"
+### Community 4636 - "PR #2467 — feat: undo do bulkArchive restaura waiting/resolved/closed em dois passos"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (3), Classificação, Motivo MERGE_OK, PR #2467 — feat: undo do bulkArchive restaura waiting/resolved/closed em dois passos
 
-### Community 4638 - "PR #2469 — feat(instance-pause): detectar instância pausada em evolution-api e multiplix-send"
+### Community 4637 - "PR #2469 — feat(instance-pause): detectar instância pausada em evolution-api e multiplix-send"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2469 — feat(instance-pause): detectar instância pausada em evolution-api e multiplix-send
 
-### Community 4639 - "PR #2471 — fix(db): migration instance_pause_investigation + teste"
+### Community 4638 - "PR #2471 — fix(db): migration instance_pause_investigation + teste"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2471 — fix(db): migration instance_pause_investigation + teste
 
-### Community 4640 - "PR #2472 — feat(instance-pause): orquestrador + integração message-delivery/multiplix/talkx"
+### Community 4639 - "PR #2472 — feat(instance-pause): orquestrador + integração message-delivery/multiplix/talkx"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2472 — feat(instance-pause): orquestrador + integração message-delivery/multiplix/talkx
 
-### Community 4641 - "PR #2475 — fix(test): restaura 3 testes de ContactNotes afrouxados pela #2281"
+### Community 4640 - "PR #2475 — fix(test): restaura 3 testes de ContactNotes afrouxados pela #2281"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (3), Classificação, Motivo MERGE_OK, PR #2475 — fix(test): restaura 3 testes de ContactNotes afrouxados pela #2281
 
-### Community 4642 - "PR #2476 — feat(multiplix): cron retoma instância pausada (C121)"
+### Community 4641 - "PR #2476 — feat(multiplix): cron retoma instância pausada (C121)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2476 — feat(multiplix): cron retoma instância pausada (C121)
 
-### Community 4643 - "PR #2478 — feat(tarefas): cores de prioridade D12"
+### Community 4642 - "PR #2478 — feat(tarefas): cores de prioridade D12"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (4), Classificação, Motivo MERGE_OK, PR #2478 — feat(tarefas): cores de prioridade D12
 
-### Community 4644 - "PR #2479 — docs: MAPA_pos-24-10 e progresso_pos-24-10"
+### Community 4643 - "PR #2479 — docs: MAPA_pos-24-10 e progresso_pos-24-10"
 Cohesion: 0.40
 Nodes (4): Ação, Classificação, Conteúdo verificado, PR #2479 — docs: MAPA_pos-24-10 e progresso_pos-24-10
 
-### Community 4645 - "PR #2480 — feat: C297 — visual de texto longo em Badge, Card, Label, Tabs"
+### Community 4644 - "PR #2480 — feat: C297 — visual de texto longo em Badge, Card, Label, Tabs"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados (18), Classificação, Motivo MERGE_OK, PR #2480 — feat: C297 — visual de texto longo em Badge, Card, Label, Tabs
 
-### Community 4646 - "PR #2481 — fix(rls): WITH CHECK explícito em policies de UPDATE"
+### Community 4645 - "PR #2481 — fix(rls): WITH CHECK explícito em policies de UPDATE"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2481 — fix(rls): WITH CHECK explícito em policies de UPDATE
 
-### Community 4647 - "PR #2483 — feat(copilot): coluna brinde_state em copilot_sessions (CV-026)"
+### Community 4646 - "PR #2483 — feat(copilot): coluna brinde_state em copilot_sessions (CV-026)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2483 — feat(copilot): coluna brinde_state em copilot_sessions (CV-026)
 
-### Community 4648 - "PR #2484 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130)"
+### Community 4647 - "PR #2484 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130)"
 Cohesion: 0.40
 Nodes (4): Arquivos alterados, Classificação, PR #2484 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130), Veredito
 
-### Community 4649 - "PR #2485 — fix(rls): corrigir políticas RLS — DROP POLICY IF EXISTS"
+### Community 4648 - "PR #2485 — fix(rls): corrigir políticas RLS — DROP POLICY IF EXISTS"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2485 — fix(rls): corrigir políticas RLS — DROP POLICY IF EXISTS
 
-### Community 4650 - "PR #2486 — feat(copilot): RADAR — 34 arquivos + novas edge functions"
+### Community 4649 - "PR #2486 — feat(copilot): RADAR — 34 arquivos + novas edge functions"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2486 — feat(copilot): RADAR — 34 arquivos + novas edge functions
 
-### Community 4651 - "PR #2487 — fix(db): corrigir trigger de notificações — DROP TRIGGER IF EXISTS"
+### Community 4650 - "PR #2487 — fix(db): corrigir trigger de notificações — DROP TRIGGER IF EXISTS"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2487 — fix(db): corrigir trigger de notificações — DROP TRIGGER IF EXISTS
 
-### Community 4652 - "PR #2488 — fix: clientHeight/clientWidth mock no setup de testes"
+### Community 4651 - "PR #2488 — fix: clientHeight/clientWidth mock no setup de testes"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que FECHADA_SEM_MERGE, PR #2488 — fix: clientHeight/clientWidth mock no setup de testes
 
-### Community 4653 - "PR #2490 — docs: GF-001..056 — PENDENCIAS.md e BACKLOG_TAREFAS.md atualizados"
+### Community 4652 - "PR #2490 — docs: GF-001..056 — PENDENCIAS.md e BACKLOG_TAREFAS.md atualizados"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que FECHADA_SEM_MERGE, PR #2490 — docs: GF-001..056 — PENDENCIAS.md e BACKLOG_TAREFAS.md atualizados
 
-### Community 4654 - "PR #2491 — feat(db): migration copilot_fases13_15 — 7 tabelas novas"
+### Community 4653 - "PR #2491 — feat(db): migration copilot_fases13_15 — 7 tabelas novas"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2491 — feat(db): migration copilot_fases13_15 — 7 tabelas novas
 
-### Community 4655 - "PR #2492 — docs: fila-merge + testes + documentação"
+### Community 4654 - "PR #2492 — docs: fila-merge + testes + documentação"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que CONFLITO, PR #2492 — docs: fila-merge + testes + documentação
 
-### Community 4656 - "PR #2495 — chore: adicionar comandos .claude/commands/"
+### Community 4655 - "PR #2495 — chore: adicionar comandos .claude/commands/"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2495 — chore: adicionar comandos .claude/commands/
 
-### Community 4657 - "PR #2496 — feat(edge): message-delivery — envio multimídia e fases 1-4"
+### Community 4656 - "PR #2496 — feat(edge): message-delivery — envio multimídia e fases 1-4"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que REGRA8_MIGRATION, PR #2496 — feat(edge): message-delivery — envio multimídia e fases 1-4
 
-### Community 4658 - "PR #2497 — ci: pular PRs draft no CI"
+### Community 4657 - "PR #2497 — ci: pular PRs draft no CI"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2497 — ci: pular PRs draft no CI
 
-### Community 4659 - "PR #2498 — feat(rpc): renomear search_insights → search_contacts_insights + testes"
+### Community 4658 - "PR #2498 — feat(rpc): renomear search_insights → search_contacts_insights + testes"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2498 — feat(rpc): renomear search_insights → search_contacts_insights + testes
 
-### Community 4660 - "PR #2499 — ci: adicionar workflow main-failure-notify.yml"
+### Community 4659 - "PR #2499 — ci: adicionar workflow main-failure-notify.yml"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2499 — ci: adicionar workflow main-failure-notify.yml
 
-### Community 4661 - "PR #2500 — feat(edge): copilot-tick + migration RPC copilot"
+### Community 4660 - "PR #2500 — feat(edge): copilot-tick + migration RPC copilot"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que AGUARDANDO_APROVACAO, PR #2500 — feat(edge): copilot-tick + migration RPC copilot
 
-### Community 4662 - "PR #2501 — docs: planos E19/E20/E21"
+### Community 4661 - "PR #2501 — docs: planos E19/E20/E21"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2501 — docs: planos E19/E20/E21
 
-### Community 4663 - "PR #2502 — ci(draft): filtrar PRs draft no CI (v2)"
+### Community 4662 - "PR #2502 — ci(draft): filtrar PRs draft no CI (v2)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2502 — ci(draft): filtrar PRs draft no CI (v2)
 
-### Community 4664 - "PR #2503 — ci: ajustes em ci.yml"
+### Community 4663 - "PR #2503 — ci: ajustes em ci.yml"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2503 — ci: ajustes em ci.yml
 
-### Community 4665 - "PR #2506 — docs: auditoria de 22 documentos"
+### Community 4664 - "PR #2506 — docs: auditoria de 22 documentos"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que CONFLITO, PR #2506 — docs: auditoria de 22 documentos
 
-### Community 4666 - "PR #2507 — docs: corrigir CLAUDE.md — 6 checks → 3 checks obrigatórios"
+### Community 4665 - "PR #2507 — docs: corrigir CLAUDE.md — 6 checks → 3 checks obrigatórios"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2507 — docs: corrigir CLAUDE.md — 6 checks → 3 checks obrigatórios
 
-### Community 4667 - "PR #2510 — ci: adicionar scorecard.yml + ajuste ci.yml + CLAUDE.md"
+### Community 4666 - "PR #2510 — ci: adicionar scorecard.yml + ajuste ci.yml + CLAUDE.md"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2510 — ci: adicionar scorecard.yml + ajuste ci.yml + CLAUDE.md
 
-### Community 4668 - "PR #2511 — refactor: 100 arquivos — reestruturação de componentes e workflows"
+### Community 4667 - "PR #2511 — refactor: 100 arquivos — reestruturação de componentes e workflows"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2511 — refactor: 100 arquivos — reestruturação de componentes e workflows
 
-### Community 4669 - "PR #2512 — feat: grande reestruturação (138 arquivos)"
+### Community 4668 - "PR #2512 — feat: grande reestruturação (138 arquivos)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que CONFLITO, PR #2512 — feat: grande reestruturação (138 arquivos)
 
-### Community 4670 - "PR #2513 — fix(ui): corrigir contraste WCAG em componentes CSS"
+### Community 4669 - "PR #2513 — fix(ui): corrigir contraste WCAG em componentes CSS"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2513 — fix(ui): corrigir contraste WCAG em componentes CSS
 
-### Community 4671 - "PR #2514 — fix: CRITICAL-3 — talkx-scheduler 9,3% de falha por timeout de arranque"
+### Community 4670 - "PR #2514 — fix: CRITICAL-3 — talkx-scheduler 9,3% de falha por timeout de arranque"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2514 — fix: CRITICAL-3 — talkx-scheduler 9,3% de falha por timeout de arranque
 
-### Community 4672 - "PR #2515 — feat: nova feature (DRAFT)"
+### Community 4671 - "PR #2515 — feat: nova feature (DRAFT)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2515 — feat: nova feature (DRAFT)
 
-### Community 4673 - "PR #2516 — test(talkx): testes X006 para campanhas TalkX"
+### Community 4672 - "PR #2516 — test(talkx): testes X006 para campanhas TalkX"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que MERGE_OK, PR #2516 — test(talkx): testes X006 para campanhas TalkX
 
-### Community 4674 - "PR #2517 — feat(db): migration com DROP TYPE + UPDATE em massa (DRAFT)"
+### Community 4673 - "PR #2517 — feat(db): migration com DROP TYPE + UPDATE em massa (DRAFT)"
 Cohesion: 0.40
 Nodes (4): Ação necessária, Classificação, Por que DECISAO_HUMANA, PR #2517 — feat(db): migration com DROP TYPE + UPDATE em massa (DRAFT)
 
-### Community 4675 - "PR #2522 — fix(e2e): aguarda teclado visível antes do primeiro clique — Firefox GR-012"
+### Community 4674 - "PR #2522 — fix(e2e): aguarda teclado visível antes do primeiro clique — Firefox GR-012"
 Cohesion: 0.40
 Nodes (4): Ação, Classificação, Diff verificado (get_pr_diff), PR #2522 — fix(e2e): aguarda teclado visível antes do primeiro clique — Firefox GR-012
 
-### Community 4676 - "PR #2532 — docs(gf): BACKLOG_TAREFAS.md GF-001..056 [x] + PENDENCIAS.md — sessão S6"
+### Community 4675 - "PR #2532 — docs(gf): BACKLOG_TAREFAS.md GF-001..056 [x] + PENDENCIAS.md — sessão S6"
 Cohesion: 0.40
 Nodes (4): Arquivos, Ação necessária, Classificação, PR #2532 — docs(gf): BACKLOG_TAREFAS.md GF-001..056 [x] + PENDENCIAS.md — sessão S6
 
-### Community 4677 - "PR #2535 — fix(talkx): restaura X111/X112/X116 perdidos no squash do #2240 em TalkXSegments"
+### Community 4676 - "PR #2535 — fix(talkx): restaura X111/X112/X116 perdidos no squash do #2240 em TalkXSegments"
 Cohesion: 0.40
 Nodes (4): Classificação, Evidência de testes, PR #2535 — fix(talkx): restaura X111/X112/X116 perdidos no squash do #2240 em TalkXSegments, Veredito
 
-### Community 4678 - "PR #2879 — fix(edge): valida coluna e operador em external-db-bridge para fechar SQL injection"
+### Community 4677 - "PR #2879 — fix(edge): valida coluna e operador em external-db-bridge para fechar SQL injection"
 Cohesion: 0.40
 Nodes (4): Classificação REGRA8, Motivo SUPERSEDIDA, PR #2879 — fix(edge): valida coluna e operador em external-db-bridge para fechar SQL injection, Resumo
 
-### Community 4679 - "PR #2882 — fix(talkx): restaura suites de teste TalkXCampaignReport removidas no PR #2830"
+### Community 4678 - "PR #2882 — fix(talkx): restaura suites de teste TalkXCampaignReport removidas no PR #2830"
 Cohesion: 0.40
 Nodes (4): Classificação REGRA8, Motivo SUPERSEDIDA, PR #2882 — fix(talkx): restaura suites de teste TalkXCampaignReport removidas no PR #2830, Resumo
 
-### Community 4680 - "S6 — pg_cron: Jobs e Falhas"
+### Community 4679 - "S6 — pg_cron: Jobs e Falhas"
 Cohesion: 0.40
 Nodes (4): Causa Raiz das Falhas, Jobs por Taxa de Falha, Resumo, S6 — pg_cron: Jobs e Falhas
 
-### Community 4681 - "Paridade V3 → V2: documento 02-features-batch1 (12/10/2026)"
+### Community 4680 - "Paridade V3 → V2: documento 02-features-batch1 (12/10/2026)"
 Cohesion: 0.40
 Nodes (4): Lacunas, com cartão criado e delegado (faixa N), Método, Paridade V3 → V2: documento 02-features-batch1 (12/10/2026), Totais da frente
 
-### Community 4682 - "F5"
+### Community 4681 - "F5"
 Cohesion: 0.40
 Nodes (5): E33 🔧 Budgets apertados (PR `chore/e50-f5-quality`), E34 📋 vendor-ui eager (137,5KB gzip), E35/E36/E37 📋 Prefetch, web-vitals, srcSet, E38 ✅/📋 React 19.3, F5
 
-### Community 4683 - "F7"
+### Community 4682 - "F7"
 Cohesion: 0.40
 Nodes (5): E44 👤 MCPs quebrados (config do claude.ai, fora do repo), E45 👤 Dispatcher N8N, E46 🔧 Blindagem de banco no register-migration (PR `chore/e50-f1-ci-gates`), E47 🔧 Nome do repo (este PR), F7
 
-### Community 4684 - "Integridade referencial — E17 (PLANO_MELHORIAS_50)"
+### Community 4683 - "Integridade referencial — E17 (PLANO_MELHORIAS_50)"
 Cohesion: 0.40
 Nodes (4): Fechamento, FK criada (13 colunas — 0 órfãos verificados ao vivo), Integridade referencial — E17 (PLANO_MELHORIAS_50), Justificado, sem FK (38 colunas — referência externa ou polimórfica)
 
-### Community 4685 - "Estado inicial — módulo Catálogo (E01, 2026-09-11)"
+### Community 4684 - "Estado inicial — módulo Catálogo (E01, 2026-09-11)"
 Cohesion: 0.40
 Nodes (4): Achado fora do plano original, ESLint no módulo (17 ocorrências), Estado inicial — módulo Catálogo (E01, 2026-09-11), Gates
 
-### Community 4686 - "Catálogo F3 — QA E40"
+### Community 4685 - "Catálogo F3 — QA E40"
 Cohesion: 0.40
 Nodes (4): Catálogo F3 — QA E40, Checklist de integração, Métricas (main @ dd210916), Notas
 
-### Community 4687 - "CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO"
+### Community 4686 - "CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO"
 Cohesion: 0.40
 Nodes (4): CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO, Onde está cada coisa, Ordem de leitura antes de qualquer tarefa ou planejamento, Regras do protocolo
 
-### Community 4688 - "public.apply_client_wallet"
+### Community 4687 - "public.apply_client_wallet"
 Cohesion: 0.40
 Nodes (4): public.apply_client_wallet(), public.client_wallet_rules, public.contacts, public.profiles
 
-### Community 4689 - "public.attribute_multiplix_item_reply"
+### Community 4688 - "public.attribute_multiplix_item_reply"
 Cohesion: 0.40
 Nodes (4): public.attribute_multiplix_item_reply(), public.multiplix_delivery_items, public.multiplix_recipients, public.talkx_settings
 
-### Community 4690 - "public.attribute_talkx_reply"
+### Community 4689 - "public.attribute_talkx_reply"
 Cohesion: 0.40
 Nodes (4): public.attribute_talkx_reply(), public.contacts, public.talkx_recipients, public.talkx_settings
 
-### Community 4691 - "public.claim_multiplix_item"
+### Community 4690 - "public.claim_multiplix_item"
 Cohesion: 0.40
 Nodes (4): public.claim_multiplix_item(), public.multiplix_delivery_items, public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 4692 - "public.dispatch_scheduled_messages"
+### Community 4691 - "public.dispatch_scheduled_messages"
 Cohesion: 0.40
 Nodes (4): public.dispatch_scheduled_messages(), public.contacts, public.scheduled_messages, public.whatsapp_connections
 
-### Community 4693 - "public.get_team_inbox"
+### Community 4692 - "public.get_team_inbox"
 Cohesion: 0.40
 Nodes (4): public.get_team_inbox(), public.team_conversation_members, public.team_message_receipts, public.team_messages
 
-### Community 4694 - "public.get_team_messages_page"
+### Community 4693 - "public.get_team_messages_page"
 Cohesion: 0.40
 Nodes (4): public.get_team_messages_page(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4695 - "public.get_team_unread_counts"
+### Community 4694 - "public.get_team_unread_counts"
 Cohesion: 0.40
 Nodes (4): public.get_team_unread_counts(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4696 - "public.get_visible_agent_ids"
+### Community 4695 - "public.get_visible_agent_ids"
 Cohesion: 0.40
 Nodes (4): public.get_visible_agent_ids(), public.agent_visibility_grants, public.profiles, public.user_roles
 
-### Community 4697 - "public.guard_talkx_template_version_immutable"
+### Community 4696 - "public.guard_talkx_template_version_immutable"
 Cohesion: 0.40
 Nodes (4): public.guard_talkx_template_version_immutable(), pg_proc, pg_roles, public.talkx_templates
 
-### Community 4698 - "public.is_country_allowed"
+### Community 4697 - "public.is_country_allowed"
 Cohesion: 0.40
 Nodes (4): public.is_country_allowed(), public.allowed_countries, public.blocked_countries, public.geo_blocking_settings
 
-### Community 4699 - "public.message_sender_atual"
+### Community 4698 - "public.message_sender_atual"
 Cohesion: 0.40
 Nodes (4): public.message_sender_atual(), contacts, public.messages, queue_members
 
-### Community 4700 - "public.reassign_absent_agents"
+### Community 4699 - "public.reassign_absent_agents"
 Cohesion: 0.40
 Nodes (4): public.reassign_absent_agents(), contacts, profiles, user_sessions
 
-### Community 4701 - "public.retry_talkx_recipients"
+### Community 4700 - "public.retry_talkx_recipients"
 Cohesion: 0.40
 Nodes (4): public.retry_talkx_recipients(), public.contacts, public.profiles, public.talkx_blacklist
 
-### Community 4702 - "public.search_email_threads"
+### Community 4701 - "public.search_email_threads"
 Cohesion: 0.40
 Nodes (4): public.search_email_threads(), public.email_attachments, public.email_messages, public.email_threads
 
-### Community 4703 - "public.search_my_calls"
+### Community 4702 - "public.search_my_calls"
 Cohesion: 0.40
 Nodes (4): public.search_my_calls(), public.calls, public.contacts, public.profiles
 
-### Community 4704 - "public.search_team_messages"
+### Community 4703 - "public.search_team_messages"
 Cohesion: 0.40
 Nodes (4): public.search_team_messages(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4705 - "public.snapshot_talkx_campaign_audience"
+### Community 4704 - "public.snapshot_talkx_campaign_audience"
 Cohesion: 0.40
 Nodes (4): public.snapshot_talkx_campaign_audience(), public.profiles, public.talkx_campaign_segments, public.talkx_segments
 
-### Community 4706 - "public.talk_me_eligible_waiting_contacts"
+### Community 4705 - "public.talk_me_eligible_waiting_contacts"
 Cohesion: 0.40
 Nodes (4): public.talk_me_eligible_waiting_contacts(), public.contacts, public.messages, public.whatsapp_groups
 
-### Community 4707 - "public.talkx_benchmarks"
+### Community 4706 - "public.talkx_benchmarks"
 Cohesion: 0.40
 Nodes (4): public.talkx_benchmarks(), public.talkx_campaign_metrics, public.talkx_segments, public.talkx_templates
 
-### Community 4708 - "public.talkx_campaign_heatmap"
+### Community 4707 - "public.talkx_campaign_heatmap"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_heatmap(), public.profiles, public.talkx_campaigns, public.talkx_recipients
 
-### Community 4709 - "public.talkx_campaign_ranking"
+### Community 4708 - "public.talkx_campaign_ranking"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_ranking(), public.profiles, public.talkx_campaign_metrics, public.talkx_campaigns
 
-### Community 4710 - "public.talkx_campaign_resume_precheck"
+### Community 4709 - "public.talkx_campaign_resume_precheck"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_resume_precheck(), public.talkx_campaigns, public.talkx_settings, public.whatsapp_connections
 
-### Community 4711 - "public.talkx_engine_alerts"
+### Community 4710 - "public.talkx_engine_alerts"
 Cohesion: 0.40
 Nodes (4): public.talkx_engine_alerts(), public.talkx_alerts, public.talkx_engine_health, last10
 
-### Community 4712 - "public.talkx_overview_stats"
+### Community 4711 - "public.talkx_overview_stats"
 Cohesion: 0.40
 Nodes (4): public.talkx_overview_stats(), public.talkx_campaigns, public.talkx_conversions, public.talkx_recipients
 
-### Community 4713 - "public.talkx_segment_bulk_action"
+### Community 4712 - "public.talkx_segment_bulk_action"
 Cohesion: 0.40
 Nodes (4): public.talkx_segment_bulk_action(), public.profiles, public.talkx_campaign_segments, public.talkx_campaigns
 
-### Community 4714 - "public.talkx_segment_library_stats"
+### Community 4713 - "public.talkx_segment_library_stats"
 Cohesion: 0.40
 Nodes (4): public.talkx_segment_library_stats(), pontos, months, public.talkx_segment_library_history
 
-### Community 4715 - "public.talkx_segment_tags"
+### Community 4714 - "public.talkx_segment_tags"
 Cohesion: 0.40
 Nodes (4): public.talkx_segment_tags(), public.contacts, public.talkx_campaigns, public.talkx_recipients
 
-### Community 4716 - "public.toggle_team_reaction"
+### Community 4715 - "public.toggle_team_reaction"
 Cohesion: 0.40
 Nodes (4): public.toggle_team_reaction(), public.team_conversation_members, public.team_message_reactions, public.team_messages
 
-### Community 4717 - "public.user_has_permission"
+### Community 4716 - "public.user_has_permission"
 Cohesion: 0.40
 Nodes (4): public.user_has_permission(), public.permissions, public.role_permissions, public.user_roles
 
-### Community 4718 - "contexto/supabase/migrations/20251215025658_88fbe1c6-7b7d-408e-a96c-398d0b66c996.sql"
+### Community 4717 - "contexto/supabase/migrations/20251215025658_88fbe1c6-7b7d-408e-a96c-398d0b66c996.sql"
 Cohesion: 0.40
 Nodes (4): public.whatsapp_groups, public.update_updated_at_column, public.whatsapp_connections, update_whatsapp_groups_updated_at
 
-### Community 4719 - "contexto/supabase/migrations/20251220130243_14f0f8fe-6186-499e-8eee-e7d0f8e9cfd8.sql"
+### Community 4718 - "contexto/supabase/migrations/20251220130243_14f0f8fe-6186-499e-8eee-e7d0f8e9cfd8.sql"
 Cohesion: 0.50
 Nodes (3): public.queue_members, public.queues, public.profiles
 
-### Community 4720 - "contexto/supabase/migrations/20251220131939_c2c82afa-4522-45e0-9f6c-3cefb9d67025.sql"
+### Community 4719 - "contexto/supabase/migrations/20251220131939_c2c82afa-4522-45e0-9f6c-3cefb9d67025.sql"
 Cohesion: 0.40
 Nodes (4): public.queue_goals, public.queues, public.update_updated_at_column, update_queue_goals_updated_at
 
-### Community 4721 - "contexto/supabase/migrations/20251220180609_e4bf347a-2e55-4fb6-895b-2164062cccfb.sql"
+### Community 4720 - "contexto/supabase/migrations/20251220180609_e4bf347a-2e55-4fb6-895b-2164062cccfb.sql"
 Cohesion: 0.40
 Nodes (4): public.user_settings, auth.users, public.update_updated_at_column, update_user_settings_updated_at
 
-### Community 4722 - "contexto/supabase/migrations/20251228173815_bb7c29fb-508e-4da9-ba9c-4113d60706b5.sql"
+### Community 4721 - "contexto/supabase/migrations/20251228173815_bb7c29fb-508e-4da9-ba9c-4113d60706b5.sql"
 Cohesion: 0.70
 Nodes (4): idx_notifications_created_at, idx_notifications_is_read, idx_notifications_user_id, public.notifications
 
-### Community 4723 - "public.blocked_countries"
+### Community 4722 - "public.blocked_countries"
 Cohesion: 0.60
 Nodes (4): idx_blocked_countries_code, public.blocked_countries, public.is_country_blocked(), auth.users
 
-### Community 4724 - "public.password_reset_requests"
+### Community 4723 - "public.password_reset_requests"
 Cohesion: 0.60
 Nodes (4): idx_password_reset_requests_status, idx_password_reset_requests_user, public.password_reset_requests, auth.users
 
-### Community 4725 - "public.csat_surveys"
+### Community 4724 - "public.csat_surveys"
 Cohesion: 0.50
 Nodes (4): public.auto_close_config, public.csat_surveys, public.contacts, public.profiles
 
-### Community 4726 - "public.get_visible_agent_ids"
+### Community 4725 - "public.get_visible_agent_ids"
 Cohesion: 0.60
 Nodes (4): public.agent_visibility_grants, public.get_visible_agent_ids(), public.profiles, public.user_roles
 
-### Community 4727 - "contexto/supabase/migrations/20260401000858_6225188d-2861-4f8e-b84b-fa68b542cbb5.sql"
+### Community 4726 - "contexto/supabase/migrations/20260401000858_6225188d-2861-4f8e-b84b-fa68b542cbb5.sql"
 Cohesion: 0.40
 Nodes (4): public.get_profile_id_for_user(), public.whatsapp_connections_public, public.profiles, public.whatsapp_connections
 
-### Community 4728 - "contexto/supabase/migrations/20260401002430_4c828f05-f7b6-4c2f-afd1-a341ea825f4b.sql"
+### Community 4727 - "contexto/supabase/migrations/20260401002430_4c828f05-f7b6-4c2f-afd1-a341ea825f4b.sql"
 Cohesion: 0.40
 Nodes (4): public.profiles_public, public.whatsapp_connections_public, public.profiles, public.whatsapp_connections
 
-### Community 4729 - "public.talkx_blacklist"
+### Community 4728 - "public.talkx_blacklist"
 Cohesion: 0.50
 Nodes (4): idx_talkx_blacklist_contact, public.talkx_blacklist, public.contacts, public.profiles
 
-### Community 4730 - "public.audit_logs"
+### Community 4729 - "public.audit_logs"
 Cohesion: 0.40
 Nodes (5): idx_audit_logs_action, idx_audit_logs_created_at, idx_audit_logs_user_created, idx_audit_logs_user_id, public.audit_logs
 
-### Community 4731 - "public.conversation_analyses"
+### Community 4730 - "public.conversation_analyses"
 Cohesion: 0.40
 Nodes (5): idx_conversation_analyses_contact_department, idx_conversation_analyses_contact_id, idx_conversation_analyses_created_at, idx_conversation_analyses_department, public.conversation_analyses
 
-### Community 4732 - "contexto/supabase/migrations/20260619193444_c559e17f-eaa3-4649-acef-12f9bc473cf5.sql"
+### Community 4731 - "contexto/supabase/migrations/20260619193444_c559e17f-eaa3-4649-acef-12f9bc473cf5.sql"
 Cohesion: 0.50
 Nodes (4): idx_link_preview_cache_expires_at, public.link_preview_cache, public.update_updated_at_column, update_link_preview_cache_updated_at
 
-### Community 4733 - "contexto/supabase/migrations/20260619194729_ecd46f46-c852-405a-9f18-cd9c95a65025.sql"
+### Community 4732 - "contexto/supabase/migrations/20260619194729_ecd46f46-c852-405a-9f18-cd9c95a65025.sql"
 Cohesion: 0.50
 Nodes (4): idx_lpc_metrics_ran_at, public.cleanup_link_preview_cache(), public.link_preview_cache_metrics, public.link_preview_cache
 
-### Community 4734 - "public.reassign_absent_agents"
+### Community 4733 - "public.reassign_absent_agents"
 Cohesion: 0.40
 Nodes (4): public.reassign_absent_agents(), contacts, profiles, user_sessions
 
-### Community 4735 - "contexto/supabase/migrations/20260830030000_audit_role_permissions_trigger.sql"
+### Community 4734 - "contexto/supabase/migrations/20260830030000_audit_role_permissions_trigger.sql"
 Cohesion: 0.40
 Nodes (4): audit_role_permissions_changes, public.audit_role_permissions_changes(), public.audit_role_permissions_changes, public.permissions
 
-### Community 4736 - "contexto/supabase/migrations/20260901100001_add_last_sender_to_email_threads.sql"
+### Community 4735 - "contexto/supabase/migrations/20260901100001_add_last_sender_to_email_threads.sql"
 Cohesion: 0.40
 Nodes (4): public.sync_thread_last_sender(), public.email_messages, sync_thread_last_sender, trg_sync_thread_last_sender
 
-### Community 4737 - "contexto/supabase/migrations/20260902100004_e54_drop_dead_indexes_fix_search_contacts.sql"
+### Community 4736 - "contexto/supabase/migrations/20260902100004_e54_drop_dead_indexes_fix_search_contacts.sql"
 Cohesion: 0.40
 Nodes (4): idx_contacts_channel_connection_id, public.search_contacts(), public.contacts, public.queue_members
 
-### Community 4738 - "contexto/supabase/migrations/20260902150000_audit_fix_secdef_search_path_realtime_indexes.sql"
+### Community 4737 - "contexto/supabase/migrations/20260902150000_audit_fix_secdef_search_path_realtime_indexes.sql"
 Cohesion: 0.40
 Nodes (4): idx_contacts_updated_at, idx_messages_unread_contact, public.contacts, public.messages
 
-### Community 4739 - "contexto/supabase/migrations/20260903135434_create_ops_hermes_change_log.sql"
+### Community 4738 - "contexto/supabase/migrations/20260903135434_create_ops_hermes_change_log.sql"
 Cohesion: 0.70
 Nodes (4): idx_hermes_change_log_created, idx_hermes_change_log_run, idx_hermes_change_log_status, ops.hermes_change_log
 
-### Community 4740 - "public.get_conversation_tab_counts"
+### Community 4739 - "public.get_conversation_tab_counts"
 Cohesion: 0.40
 Nodes (4): public.get_conversation_tab_counts(), public.contact_notes, public.conversation_tasks, public.messages
 
-### Community 4741 - "public.claim_outbound_message"
+### Community 4740 - "public.claim_outbound_message"
 Cohesion: 0.40
 Nodes (4): public.claim_outbound_message(), public.contacts, public.messages, public.whatsapp_connections
 
-### Community 4742 - "public.talkx_campaign_report"
+### Community 4741 - "public.talkx_campaign_report"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_report(), public.talkx_campaigns, public.talkx_recipients, public.talkx_template_variants
 
-### Community 4743 - "public.record_talkx_link_click"
+### Community 4742 - "public.record_talkx_link_click"
 Cohesion: 0.50
 Nodes (4): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients, talkx_links_slug_lower_key
 
-### Community 4744 - "public.dashboard_kpi"
+### Community 4743 - "public.dashboard_kpi"
 Cohesion: 0.40
 Nodes (4): public.dashboard_kpi(), public.contacts, public.conversation_closures, public.conversation_sla
 
-### Community 4745 - "public.team_message_receipts"
+### Community 4744 - "public.team_message_receipts"
 Cohesion: 0.40
 Nodes (4): public.team_message_receipts, public, public.profiles, public.team_messages
 
-### Community 4746 - "public.get_team_unread_counts"
+### Community 4745 - "public.get_team_unread_counts"
 Cohesion: 0.40
 Nodes (4): public.get_team_unread_counts(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4747 - "public.trigger_pending_multiplix_dispatches"
+### Community 4746 - "public.trigger_pending_multiplix_dispatches"
 Cohesion: 0.50
 Nodes (4): public.get_multiplix_cron_secret(), public.trigger_pending_multiplix_dispatches(), public.multiplix_dispatches, vault.decrypted_secrets
 
-### Community 4750 - "contexto/supabase/migrations/20260928530000_team_chat_e17_department_audit_logs_hardening.sql"
+### Community 4749 - "contexto/supabase/migrations/20260928530000_team_chat_e17_department_audit_logs_hardening.sql"
 Cohesion: 0.40
 Nodes (4): department_audit_logs_fill_profile_name_trig, public.department_audit_logs_fill_profile_name(), public.department_audit_logs_fill_profile_name, public.profiles
 
-### Community 4751 - "contexto/supabase/migrations/20260929170000_team_chat_e27_reply_to_self_ref_check.sql"
+### Community 4750 - "contexto/supabase/migrations/20260929170000_team_chat_e27_reply_to_self_ref_check.sql"
 Cohesion: 0.40
 Nodes (4): public.team_messages_validate_reply_to(), public.team_messages, public.team_messages_validate_reply_to, team_messages_validate_reply_to_trig
 
-### Community 4752 - "contexto/supabase/migrations/20260929220000_team_chat_e32_reactions_hardening.sql"
+### Community 4751 - "contexto/supabase/migrations/20260929220000_team_chat_e32_reactions_hardening.sql"
 Cohesion: 0.40
 Nodes (4): public.team_reactions_dedup_guard(), public.team_message_reactions, public.team_reactions_dedup_guard, team_reactions_dedup_trig
 
-### Community 4753 - "contexto/supabase/migrations/20260929230000_team_chat_e33_receipts_consistency_check.sql"
+### Community 4752 - "contexto/supabase/migrations/20260929230000_team_chat_e33_receipts_consistency_check.sql"
 Cohesion: 0.40
 Nodes (4): public.team_receipts_no_own_sender(), public.team_messages, public.team_receipts_no_own_sender, team_receipts_no_own_sender_trig
 
-### Community 4755 - "contexto/supabase/migrations/20260929770000_contacts_can_edit_contact_helper.sql"
+### Community 4754 - "contexto/supabase/migrations/20260929770000_contacts_can_edit_contact_helper.sql"
 Cohesion: 0.40
 Nodes (4): public.can_delete_contacts(), public.can_edit_contact(), public.contacts, public.queue_members
 
-### Community 4756 - "public.enqueue_outbound_message"
+### Community 4755 - "public.enqueue_outbound_message"
 Cohesion: 0.40
 Nodes (4): public.enqueue_outbound_message(), public.contacts, public.messages, public.whatsapp_connections
 
-### Community 4757 - "public.toggle_team_reaction"
+### Community 4756 - "public.toggle_team_reaction"
 Cohesion: 0.40
 Nodes (4): public.toggle_team_reaction(), public.team_conversation_members, public.team_message_reactions, public.team_messages
 
-### Community 4758 - "public.get_team_messages_page"
+### Community 4757 - "public.get_team_messages_page"
 Cohesion: 0.40
 Nodes (4): public.get_team_messages_page(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4759 - "contexto/supabase/migrations/20260930420000_talkx_guards_fail_closed.sql"
+### Community 4758 - "contexto/supabase/migrations/20260930420000_talkx_guards_fail_closed.sql"
 Cohesion: 0.40
 Nodes (4): public.enforce_talkx_campaign_mutability(), public.enforce_talkx_recipient_snapshot_mutability(), public.profiles, public.talkx_campaigns
 
-### Community 4760 - "public.complete_talkx_campaign_if_drained"
+### Community 4759 - "public.complete_talkx_campaign_if_drained"
 Cohesion: 0.60
 Nodes (4): public.complete_talkx_campaign_if_drained(), public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4761 - "public.talkx_campaign_report"
+### Community 4760 - "public.talkx_campaign_report"
 Cohesion: 0.40
 Nodes (3): public.talkx_campaign_report(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4762 - "public.save_talkx_campaign_draft"
+### Community 4761 - "public.save_talkx_campaign_draft"
 Cohesion: 0.40
 Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
-### Community 4763 - "public.backfill_talkx_template_current_version"
+### Community 4762 - "public.backfill_talkx_template_current_version"
 Cohesion: 0.50
 Nodes (4): public.backfill_talkx_template_current_version(), public.update_talkx_template_with_snapshot(), public.talkx_template_versions, public.talkx_templates
 
-### Community 4764 - "public.list_multiplix_claimable_items"
+### Community 4763 - "public.list_multiplix_claimable_items"
 Cohesion: 0.40
 Nodes (3): public.list_multiplix_claimable_items(), public.multiplix_blocks, public.multiplix_delivery_items
 
-### Community 4765 - "public.talkx_campaign_segments"
+### Community 4764 - "public.talkx_campaign_segments"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_segments, public, public.talkx_campaigns, public.talkx_segments
 
-### Community 4766 - "public.ai_model_prices"
+### Community 4765 - "public.ai_model_prices"
 Cohesion: 0.60
 Nodes (4): idx_ai_model_prices_vigencia, public.ai_model_prices, public.ai_providers, uq_ai_model_prices_vigencia
 
-### Community 4767 - "public.attribute_multiplix_item_reply"
+### Community 4766 - "public.attribute_multiplix_item_reply"
 Cohesion: 0.40
 Nodes (4): public.attribute_multiplix_item_reply(), public.multiplix_delivery_items, public.multiplix_recipients, public.talkx_settings
 
-### Community 4768 - "public.create_team_group_conversation"
+### Community 4767 - "public.create_team_group_conversation"
 Cohesion: 0.40
 Nodes (3): public.create_team_group_conversation(), public.profiles, public.team_conversations
 
-### Community 4769 - "public.backfill_reminders_to_conversation_tasks"
+### Community 4768 - "public.backfill_reminders_to_conversation_tasks"
 Cohesion: 0.50
 Nodes (4): public.backfill_reminders_to_conversation_tasks(), public.conversation_tasks, public.reminders, uq_conversation_tasks_migrated_from_reminder
 
-### Community 4770 - "public.retry_talkx_recipients"
+### Community 4769 - "public.retry_talkx_recipients"
 Cohesion: 0.40
 Nodes (4): public.retry_talkx_recipients(), public.contacts, public.profiles, public.talkx_blacklist
 
-### Community 4771 - "public.team_message_read_state"
+### Community 4770 - "public.team_message_read_state"
 Cohesion: 0.40
 Nodes (4): public.team_message_read_state, public.team_conversation_members, public.team_message_receipts, public.team_messages
 
-### Community 4772 - "public.talkx_campaign_resume_precheck"
+### Community 4771 - "public.talkx_campaign_resume_precheck"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_resume_precheck(), public.talkx_campaigns, public.talkx_settings, public.whatsapp_connections
 
-### Community 4773 - "public.dispatch_scheduled_messages"
+### Community 4772 - "public.dispatch_scheduled_messages"
 Cohesion: 0.40
 Nodes (4): public.dispatch_scheduled_messages(), public.contacts, public.scheduled_messages, public.whatsapp_connections
 
-### Community 4774 - "contexto/supabase/migrations/20261115010000_copilot_live_motor.sql"
+### Community 4773 - "contexto/supabase/migrations/20261115010000_copilot_live_motor.sql"
 Cohesion: 0.40
 Nodes (4): public.enqueue_copilot_tick_on_contact_message(), public.enqueue_copilot_tick_on_contact_message, public.feature_flags, trg_copilot_tick_on_contact_message
 
-### Community 4775 - "public.trigger_due_scheduled_report_configs"
+### Community 4774 - "public.trigger_due_scheduled_report_configs"
 Cohesion: 0.50
 Nodes (4): public.get_scheduled_report_cron_secret(), public.trigger_due_scheduled_report_configs(), public.scheduled_report_configs, vault.decrypted_secrets
 
-### Community 4776 - "Realtime"
+### Community 4775 - "Realtime"
 Cohesion: 0.40
 Nodes (4): Broadcast / Presence (policies em realtime.messages), Publications, Realtime, Tabelas publicadas (Postgres Changes)
 
-### Community 4777 - "O que muda ao ligar a chave `crm.integration`"
+### Community 4776 - "O que muda ao ligar a chave `crm.integration`"
 Cohesion: 0.40
 Nodes (4): Componentes (telas), Hooks (camada de dados), O que muda ao ligar a chave `crm.integration`, Uso do hook central
 
-### Community 4778 - "Inventário — violetas soltos fora do Talk X"
+### Community 4777 - "Inventário — violetas soltos fora do Talk X"
 Cohesion: 0.40
 Nodes (4): 1. Token oficial do t_f3f17002 — INTEGRADO, 2. As 3 variáveis antigas (definições), 3. Lista completa (80 ocorrências), Inventário — violetas soltos fora do Talk X
 
-### Community 4779 - "19. CARDS"
+### Community 4778 - "19. CARDS"
 Cohesion: 0.40
 Nodes (5): 19. CARDS, Card de entidade com imagem, Card operacional, Hover, Selected
 
-### Community 4780 - "1. REGRA DE FONTE DA VERDADE"
+### Community 4779 - "1. REGRA DE FONTE DA VERDADE"
 Cohesion: 0.40
 Nodes (5): 1. REGRA DE FONTE DA VERDADE, Fonte funcional, Fonte sistêmica, Fonte visual, Ordem de prioridade
 
-### Community 4781 - "21. PRODUCT CARD"
+### Community 4780 - "21. PRODUCT CARD"
 Cohesion: 0.40
 Nodes (5): 21. PRODUCT CARD, Favorito, Imagem, Preço, Seleção
 
-### Community 4782 - "27. EDITOR — ETAPA PRODUTOS"
+### Community 4781 - "27. EDITOR — ETAPA PRODUTOS"
 Cohesion: 0.40
 Nodes (5): 27. EDITOR — ETAPA PRODUTOS, Catálogo, Desktop, “Na revista”, Preview
 
-### Community 4783 - "31. PAGE RAIL"
+### Community 4782 - "31. PAGE RAIL"
 Cohesion: 0.40
 Nodes (5): 31. PAGE RAIL, Active, Item, Scroll, Width
 
-### Community 4784 - "37. FEEDBACK"
+### Community 4783 - "37. FEEDBACK"
 Cohesion: 0.40
 Nodes (5): 37. FEEDBACK, Error, Saved, Saving, Toast
 
-### Community 4785 - "9. BACKDROP / BLUR"
+### Community 4784 - "9. BACKDROP / BLUR"
 Cohesion: 0.40
 Nodes (5): 9. BACKDROP / BLUR, Dialog overlay, Drawers, Header sticky, Regra
 
-### Community 4786 - "10. TIPOGRAFIA"
+### Community 4785 - "10. TIPOGRAFIA"
 Cohesion: 0.40
 Nodes (5): 10.1 Fonte principal, 10.2 Display, 10.3 Escala desktop, 10. TIPOGRAFIA, Regras
 
-### Community 4787 - "13. SIDEBAR GLOBAL"
+### Community 4786 - "13. SIDEBAR GLOBAL"
 Cohesion: 0.40
 Nodes (5): 13. SIDEBAR GLOBAL, Active, Hover, Item, Section label
 
-### Community 4788 - "61. TAILWIND — REFERÊNCIA"
+### Community 4787 - "61. TAILWIND — REFERÊNCIA"
 Cohesion: 0.40
 Nodes (5): 61. TAILWIND — REFERÊNCIA, Input, Panel, Primary, Selected
 
-### Community 4789 - "12.1 CALL"
+### Community 4788 - "12.1 CALL"
 Cohesion: 0.40
 Nodes (5): 12.1 CALL, 12. EVENTOS DE CHAMADAS, Chamada de Voz Recebida, Chamada de Vídeo Recebida, Chamada Rejeitada (automática)
 
-### Community 4790 - "14. EXEMPLOS DE CÓDIGO FRONTEND"
+### Community 4789 - "14. EXEMPLOS DE CÓDIGO FRONTEND"
 Cohesion: 0.40
 Nodes (5): 14.1 React Hook para Eventos em Tempo Real, 14.2 Componente de Chat com Tempo Real, 14.3 Hook para Pipeline de Vendas, 14.4 Componente de Alertas, 14. EXEMPLOS DE CÓDIGO FRONTEND
 
-### Community 4791 - "15. TABELA DE REFERÊNCIA RÁPIDA"
+### Community 4790 - "15. TABELA DE REFERÊNCIA RÁPIDA"
 Cohesion: 0.40
 Nodes (5): 15.1 Eventos por Categoria, 15.2 Mapa de Tipos de Mensagem, 15.3 Códigos de Cor das Labels, 15.4 Labels do Pipeline (Promo Brindes), 15. TABELA DE REFERÊNCIA RÁPIDA
 
-### Community 4792 - "Prints da FASE 6 (Acessibilidade e mobile) — E65"
+### Community 4791 - "Prints da FASE 6 (Acessibilidade e mobile) — E65"
 Cohesion: 0.40
 Nodes (4): Limitação declarada (importante), Observação sobre outros arquivos desta pasta, Pendente, Prints da FASE 6 (Acessibilidade e mobile) — E65
 
-### Community 4794 - "AUTOMAÇÃO DAS ONDAS DOS PLANOS DE 07/10/2026 — VISÃO GERAL"
+### Community 4793 - "AUTOMAÇÃO DAS ONDAS DOS PLANOS DE 07/10/2026 — VISÃO GERAL"
 Cohesion: 0.40
 Nodes (4): AUTOMAÇÃO DAS ONDAS DOS PLANOS DE 07/10/2026 — VISÃO GERAL, Como funciona, Os 55 cartões, Regras permanentes que todo cartão carrega
 
-### Community 4795 - "Plano: paridade V3 → V2 dos documentos 10 a 12 e 17 a 40"
+### Community 4794 - "Plano: paridade V3 → V2 dos documentos 10 a 12 e 17 a 40"
 Cohesion: 0.40
 Nodes (4): 1. Veredito, 2. Decisões adotadas (valem se o Joaquim não vetar), 3. Validação final (Claude), Plano: paridade V3 → V2 dos documentos 10 a 12 e 17 a 40
 
-### Community 4796 - "Plano da 2ª leva de melhorias — um cartão por item seguro do inventário (08/10/2026)"
+### Community 4795 - "Plano da 2ª leva de melhorias — um cartão por item seguro do inventário (08/10/2026)"
 Cohesion: 0.40
 Nodes (4): Decisões assumidas (recomendações do Claude; o Joaquim pediu proatividade), Plano da 2ª leva de melhorias — um cartão por item seguro do inventário (08/10/2026), Regras de todo cartão, Resumo
 
-### Community 4797 - "Plano da 3ª leva de melhorias — um cartão por item seguro do inventário (08/10/2026)"
+### Community 4796 - "Plano da 3ª leva de melhorias — um cartão por item seguro do inventário (08/10/2026)"
 Cohesion: 0.40
 Nodes (4): Decisões assumidas (recomendações do Claude; o Joaquim pediu proatividade), Plano da 3ª leva de melhorias — um cartão por item seguro do inventário (08/10/2026), Regras de todo cartão, Resumo
 
-### Community 4798 - "FEATURE_REGISTRY.md — registro das views do V2"
+### Community 4797 - "FEATURE_REGISTRY.md — registro das views do V2"
 Cohesion: 0.40
 Nodes (4): Classificação, FEATURE_REGISTRY.md — registro das views do V2, Redesign de Contatos (2026-10-12) — o que mudou na view `contacts`, Totais
 
-### Community 4799 - "public.fn_purge_processed_webhook_events"
+### Community 4798 - "public.fn_purge_processed_webhook_events"
 Cohesion: 0.40
 Nodes (4): pg_tables, public.fn_purge_processed_webhook_events(), pg_class, pg_namespace
 
-### Community 4800 - "20260612140000_add_missing_performance_indexes.sql"
+### Community 4799 - "20260612140000_add_missing_performance_indexes.sql"
 Cohesion: 0.40
 Nodes (4): public.empresas, public.evolution_messages_wpp2, idx_empresas_created_at, idx_evo_msgs_wpp2_updated_at
 
-### Community 4801 - "20260612110000_index_cleanup_and_autovacuum.sql"
+### Community 4800 - "20260612110000_index_cleanup_and_autovacuum.sql"
 Cohesion: 0.40
 Nodes (4): public.evolution_contacts, public.instance_processing_pauses, idx_evo_contacts_instance_active, idx_inst_pause_active
 
-### Community 4802 - "supabase/migrations/20261015190000_contact_purchases_rls_author.sql"
+### Community 4801 - "supabase/migrations/20261015190000_contact_purchases_rls_author.sql"
 Cohesion: 0.50
 Nodes (3): public.guard_contact_purchase_identity, guard_contact_purchase_identity_insert, guard_contact_purchase_identity_update
 
-### Community 4804 - "supabase/migrations/20261007001008_message_reactions_agente_sem_chave_de_contato.sql"
+### Community 4803 - "supabase/migrations/20261007001008_message_reactions_agente_sem_chave_de_contato.sql"
 Cohesion: 0.40
 Nodes (3): public.message_reactions_normalize_author, message_reactions_normalize_author, public._rb_message_reactions_contato_20261007001008
 
-### Community 4805 - "docker-shim"
+### Community 4804 - "docker-shim"
 Cohesion: 0.70
 Nodes (4): docker-shim script, _has_state(), _sanitize(), _svc()
 
-### Community 4806 - "notification-delivery-atomicity.test.sh"
+### Community 4805 - "notification-delivery-atomicity.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), notification-delivery-atomicity.test.sh script
 
-### Community 4807 - "recriar-banco-local.test.sh"
+### Community 4806 - "recriar-banco-local.test.sh"
 Cohesion: 0.70
 Nodes (4): checa(), contem(), nao_contem(), recriar-banco-local.test.sh script
 
-### Community 4808 - "retry-disposable-postgres-test.sh"
+### Community 4807 - "retry-disposable-postgres-test.sh"
 Cohesion: 0.70
 Nodes (4): ecr_fallback_do_ghcr(), espelho_do_ecr(), pre_pull_images(), retry-disposable-postgres-test.sh script
 
-### Community 4809 - "talkx-blacklist-policy-forward-only.test.sh"
+### Community 4808 - "talkx-blacklist-policy-forward-only.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-blacklist-policy-forward-only.test.sh script
 
-### Community 4810 - "talkx-escape-hatch-auth.test.sh"
+### Community 4809 - "talkx-escape-hatch-auth.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-escape-hatch-auth.test.sh script
 
-### Community 4811 - "talkx-guards-fail-closed.test.sh"
+### Community 4810 - "talkx-guards-fail-closed.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-guards-fail-closed.test.sh script
 
-### Community 4812 - "talkx-history-saved-by-fk.test.sh"
+### Community 4811 - "talkx-history-saved-by-fk.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-history-saved-by-fk.test.sh script
 
-### Community 4813 - "talkx-send-interval-teto-24h.test.sh"
+### Community 4812 - "talkx-send-interval-teto-24h.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-send-interval-teto-24h.test.sh script
 
-### Community 4814 - "talkx-suppress-phone-axis.test.sh"
+### Community 4813 - "talkx-suppress-phone-axis.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-suppress-phone-axis.test.sh script
 
-### Community 4815 - "talkx-update-limits-rpc.test.sh"
+### Community 4814 - "talkx-update-limits-rpc.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-update-limits-rpc.test.sh script
 
-### Community 4816 - "talkx-update-limits-send-window.test.sh"
+### Community 4815 - "talkx-update-limits-send-window.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-update-limits-send-window.test.sh script
 
-### Community 4817 - "talkx-v15-replied-count-guard.test.sh"
+### Community 4816 - "talkx-v15-replied-count-guard.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-v15-replied-count-guard.test.sh script
 
-### Community 4818 - "talkx-v16-time-series.test.sh"
+### Community 4817 - "talkx-v16-time-series.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-v16-time-series.test.sh script
 
-### Community 4819 - "talkx-v17-read-at.test.sh"
+### Community 4818 - "talkx-v17-read-at.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-v17-read-at.test.sh script
 
-### Community 4820 - "talkx-v23-draft-step.test.sh"
+### Community 4819 - "talkx-v23-draft-step.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-v23-draft-step.test.sh script
 
-### Community 4821 - "talkx-v25-owner.test.sh"
+### Community 4820 - "talkx-v25-owner.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-v25-owner.test.sh script
 
-### Community 4822 - "talkx-v26-template-version.test.sh"
+### Community 4821 - "talkx-v26-template-version.test.sh"
 Cohesion: 0.60
 Nodes (3): fail(), psql_test(), talkx-v26-template-version.test.sh script
 
-### Community 4823 - "contraste-contatos.d.mts"
+### Community 4822 - "contraste-contatos.d.mts"
 Cohesion: 0.40
 Nodes (4): Cor, Par, Tema, Temas
 
-### Community 4824 - "ContactNotes.ordemFoco.test.tsx"
+### Community 4823 - "ContactNotes.ordemFoco.test.tsx"
 Cohesion: 0.50
 Nodes (3): botaoEditarDoCartao(), cartao(), h
 
-### Community 4828 - "ContactDetails.entrega.test.tsx"
+### Community 4827 - "ContactDetails.entrega.test.tsx"
 Cohesion: 0.40
 Nodes (3): conversation, fixture, h
 
-### Community 4829 - "EditContactDialog.test.tsx"
+### Community 4828 - "EditContactDialog.test.tsx"
 Cohesion: 0.40
 Nodes (3): baseContact, mockEq, mockUpdate
 
-### Community 4830 - "OnboardingChecklist.test.tsx"
+### Community 4829 - "OnboardingChecklist.test.tsx"
 Cohesion: 0.50
 Nodes (4): chain(), mockFrom, mockSupabaseComUserSettings(), mockUseAuth
 
-### Community 4831 - "MessagesSettings.test.tsx"
+### Community 4830 - "MessagesSettings.test.tsx"
 Cohesion: 0.50
 Nodes (3): abrirComAusenciaCarregada(), h, renderMessages()
 
-### Community 4832 - "useChatKeyboardNavigation.ts"
+### Community 4831 - "useChatKeyboardNavigation.ts"
 Cohesion: 0.60
 Nodes (3): chatKeyboardShortcuts, useChatKeyboardNavigation(), UseChatKeyboardNavigationProps
 
-### Community 4835 - "useQueues.test.tsx"
+### Community 4834 - "useQueues.test.tsx"
 Cohesion: 0.40
 Nodes (4): contactsCountBuilder(), mockMembers, mockQueues, mockWaitingCounts
 
-### Community 4836 - "public.conversation_analyses"
+### Community 4835 - "public.conversation_analyses"
 Cohesion: 0.40
 Nodes (5): idx_conversation_analyses_contact_department, idx_conversation_analyses_contact_id, idx_conversation_analyses_created_at, idx_conversation_analyses_department, public.conversation_analyses
 
-### Community 4837 - "public.login_attempts"
+### Community 4836 - "public.login_attempts"
 Cohesion: 0.40
 Nodes (5): idx_login_attempts_email, idx_login_attempts_locked, public.is_account_locked(), public.record_failed_login(), public.login_attempts
 
-### Community 4838 - "public.is_country_allowed"
+### Community 4837 - "public.is_country_allowed"
 Cohesion: 0.40
 Nodes (5): public.is_country_allowed(), public.is_country_blocked(), public.allowed_countries, public.blocked_countries, public.geo_blocking_settings
 
-### Community 4839 - "public.password_reset_requests"
+### Community 4838 - "public.password_reset_requests"
 Cohesion: 0.40
 Nodes (5): public.get_own_reset_requests(), public.get_reset_requests_safe(), public.rate_limit_reset_requests(), public.validate_reset_token(), public.password_reset_requests
 
-### Community 4840 - "public.is_country_allowed"
+### Community 4839 - "public.is_country_allowed"
 Cohesion: 0.40
 Nodes (5): public.is_country_allowed(), public.is_country_blocked(), public.allowed_countries, public.blocked_countries, public.geo_blocking_settings
 
-### Community 4841 - "public.agent_stats"
+### Community 4840 - "public.agent_stats"
 Cohesion: 0.40
 Nodes (5): agent_stats_pkey, agent_stats_profile_id_key, idx_agent_stats_level, idx_agent_stats_xp, public.agent_stats
 
-### Community 4842 - "public.blocked_ips"
+### Community 4841 - "public.blocked_ips"
 Cohesion: 0.40
 Nodes (5): blocked_ips_ip_address_key, blocked_ips_pkey, idx_blocked_ips_expires, idx_blocked_ips_ip, public.blocked_ips
 
-### Community 4843 - "public.campaign_contacts"
+### Community 4842 - "public.campaign_contacts"
 Cohesion: 0.40
 Nodes (5): campaign_contacts_pkey, idx_campaign_contacts_campaign, idx_campaign_contacts_campaign_id, idx_campaign_contacts_status, public.campaign_contacts
 
-### Community 4844 - "public.chatbot_executions"
+### Community 4843 - "public.chatbot_executions"
 Cohesion: 0.40
 Nodes (5): chatbot_executions_pkey, idx_chatbot_executions_contact_id, idx_chatbot_executions_flow_id, idx_chatbot_executions_status, public.chatbot_executions
 
-### Community 4845 - "public.conversation_tasks"
+### Community 4844 - "public.conversation_tasks"
 Cohesion: 0.40
 Nodes (5): conversation_tasks_pkey, idx_tasks_assigned, idx_tasks_contact, idx_tasks_status, public.conversation_tasks
 
-### Community 4846 - "public.entity_versions"
+### Community 4845 - "public.entity_versions"
 Cohesion: 0.40
 Nodes (5): entity_versions_entity_type_entity_id_version_number_key, entity_versions_pkey, idx_versions_date, idx_versions_entity, public.entity_versions
 
-### Community 4847 - "public.login_attempts"
+### Community 4846 - "public.login_attempts"
 Cohesion: 0.40
 Nodes (5): idx_login_attempts_email, idx_login_attempts_locked, login_attempts_email_key, login_attempts_pkey, public.login_attempts
 
-### Community 4848 - "public.message_reactions"
+### Community 4847 - "public.message_reactions"
 Cohesion: 0.40
 Nodes (5): idx_message_reactions_message, message_reactions_message_id_contact_id_emoji_key, message_reactions_message_id_user_id_emoji_key, message_reactions_pkey, public.message_reactions
 
-### Community 4849 - "public.notifications"
+### Community 4848 - "public.notifications"
 Cohesion: 0.40
 Nodes (5): idx_notifications_created_at, idx_notifications_is_read, idx_notifications_user_id, notifications_pkey, public.notifications
 
-### Community 4850 - "public.passkey_credentials"
+### Community 4849 - "public.passkey_credentials"
 Cohesion: 0.40
 Nodes (5): idx_passkey_credentials_credential_id, idx_passkey_credentials_user_id, passkey_credentials_credential_id_key, passkey_credentials_pkey, public.passkey_credentials
 
-### Community 4851 - "public.products"
+### Community 4850 - "public.products"
 Cohesion: 0.40
 Nodes (5): idx_products_active, idx_products_category, products_pkey, products_sku_key, public.products
 
-### Community 4852 - "public.rate_limit_logs"
+### Community 4851 - "public.rate_limit_logs"
 Cohesion: 0.40
 Nodes (5): idx_rate_limit_logs_created, idx_rate_limit_logs_ip, idx_rate_limit_logs_user, rate_limit_logs_pkey, public.rate_limit_logs
 
-### Community 4853 - "public.team_conversation_members"
+### Community 4852 - "public.team_conversation_members"
 Cohesion: 0.40
 Nodes (5): idx_team_members_conversation, idx_team_members_profile, public.team_conversation_members, team_conversation_members_conversation_id_profile_id_key, team_conversation_members_pkey
 
-### Community 4854 - "public.user_devices"
+### Community 4853 - "public.user_devices"
 Cohesion: 0.40
 Nodes (5): idx_user_devices_fingerprint, idx_user_devices_user_id, public.user_devices, user_devices_pkey, user_devices_user_id_device_fingerprint_key
 
-### Community 4855 - "supabase/migrations/20251215025658_88fbe1c6-7b7d-408e-a96c-398d0b66c996.sql"
+### Community 4854 - "supabase/migrations/20251215025658_88fbe1c6-7b7d-408e-a96c-398d0b66c996.sql"
 Cohesion: 0.40
 Nodes (4): public.whatsapp_groups, public.update_updated_at_column, public.whatsapp_connections, update_whatsapp_groups_updated_at
 
-### Community 4856 - "supabase/migrations/20251220130243_14f0f8fe-6186-499e-8eee-e7d0f8e9cfd8.sql"
+### Community 4855 - "supabase/migrations/20251220130243_14f0f8fe-6186-499e-8eee-e7d0f8e9cfd8.sql"
 Cohesion: 0.50
 Nodes (3): public.queue_members, public.queues, public.profiles
 
-### Community 4857 - "supabase/migrations/20251220131939_c2c82afa-4522-45e0-9f6c-3cefb9d67025.sql"
+### Community 4856 - "supabase/migrations/20251220131939_c2c82afa-4522-45e0-9f6c-3cefb9d67025.sql"
 Cohesion: 0.40
 Nodes (4): public.queue_goals, public.queues, public.update_updated_at_column, update_queue_goals_updated_at
 
-### Community 4858 - "supabase/migrations/20251220180609_e4bf347a-2e55-4fb6-895b-2164062cccfb.sql"
+### Community 4857 - "supabase/migrations/20251220180609_e4bf347a-2e55-4fb6-895b-2164062cccfb.sql"
 Cohesion: 0.40
 Nodes (4): public.user_settings, auth.users, public.update_updated_at_column, update_user_settings_updated_at
 
-### Community 4859 - "supabase/migrations/20251228173815_bb7c29fb-508e-4da9-ba9c-4113d60706b5.sql"
+### Community 4858 - "supabase/migrations/20251228173815_bb7c29fb-508e-4da9-ba9c-4113d60706b5.sql"
 Cohesion: 0.70
 Nodes (4): idx_notifications_created_at, idx_notifications_is_read, idx_notifications_user_id, public.notifications
 
-### Community 4860 - "public.blocked_countries"
+### Community 4859 - "public.blocked_countries"
 Cohesion: 0.60
 Nodes (4): idx_blocked_countries_code, public.blocked_countries, public.is_country_blocked(), auth.users
 
-### Community 4861 - "public.password_reset_requests"
+### Community 4860 - "public.password_reset_requests"
 Cohesion: 0.60
 Nodes (4): idx_password_reset_requests_status, idx_password_reset_requests_user, public.password_reset_requests, auth.users
 
-### Community 4862 - "public.csat_surveys"
+### Community 4861 - "public.csat_surveys"
 Cohesion: 0.50
 Nodes (4): public.auto_close_config, public.csat_surveys, public.contacts, public.profiles
 
-### Community 4863 - "public.get_visible_agent_ids"
+### Community 4862 - "public.get_visible_agent_ids"
 Cohesion: 0.60
 Nodes (4): public.agent_visibility_grants, public.get_visible_agent_ids(), public.profiles, public.user_roles
 
-### Community 4864 - "supabase/migrations/20260401000858_6225188d-2861-4f8e-b84b-fa68b542cbb5.sql"
+### Community 4863 - "supabase/migrations/20260401000858_6225188d-2861-4f8e-b84b-fa68b542cbb5.sql"
 Cohesion: 0.40
 Nodes (4): public.get_profile_id_for_user(), public.whatsapp_connections_public, public.profiles, public.whatsapp_connections
 
-### Community 4865 - "supabase/migrations/20260401002430_4c828f05-f7b6-4c2f-afd1-a341ea825f4b.sql"
+### Community 4864 - "supabase/migrations/20260401002430_4c828f05-f7b6-4c2f-afd1-a341ea825f4b.sql"
 Cohesion: 0.40
 Nodes (4): public.profiles_public, public.whatsapp_connections_public, public.profiles, public.whatsapp_connections
 
-### Community 4866 - "public.sla_rules"
+### Community 4865 - "public.sla_rules"
 Cohesion: 0.40
 Nodes (4): public.sla_rules, public.contacts, public.profiles, public.queues
 
-### Community 4867 - "public.ai_providers"
+### Community 4866 - "public.ai_providers"
 Cohesion: 0.40
 Nodes (3): public.ai_providers, public, public.profiles
 
-### Community 4868 - "public.talkx_blacklist"
+### Community 4867 - "public.talkx_blacklist"
 Cohesion: 0.50
 Nodes (4): idx_talkx_blacklist_contact, public.talkx_blacklist, public.contacts, public.profiles
 
-### Community 4869 - "public.audit_logs"
+### Community 4868 - "public.audit_logs"
 Cohesion: 0.40
 Nodes (5): idx_audit_logs_action, idx_audit_logs_created_at, idx_audit_logs_user_created, idx_audit_logs_user_id, public.audit_logs
 
-### Community 4870 - "public.conversation_analyses"
+### Community 4869 - "public.conversation_analyses"
 Cohesion: 0.40
 Nodes (5): idx_conversation_analyses_contact_department, idx_conversation_analyses_contact_id, idx_conversation_analyses_created_at, idx_conversation_analyses_department, public.conversation_analyses
 
-### Community 4871 - "supabase/migrations/20260619193444_c559e17f-eaa3-4649-acef-12f9bc473cf5.sql"
+### Community 4870 - "supabase/migrations/20260619193444_c559e17f-eaa3-4649-acef-12f9bc473cf5.sql"
 Cohesion: 0.50
 Nodes (4): idx_link_preview_cache_expires_at, public.link_preview_cache, public.update_updated_at_column, update_link_preview_cache_updated_at
 
-### Community 4872 - "supabase/migrations/20260619194729_ecd46f46-c852-405a-9f18-cd9c95a65025.sql"
+### Community 4871 - "supabase/migrations/20260619194729_ecd46f46-c852-405a-9f18-cd9c95a65025.sql"
 Cohesion: 0.50
 Nodes (4): idx_lpc_metrics_ran_at, public.cleanup_link_preview_cache(), public.link_preview_cache_metrics, public.link_preview_cache
 
-### Community 4873 - "public.reassign_absent_agents"
+### Community 4872 - "public.reassign_absent_agents"
 Cohesion: 0.40
 Nodes (4): public.reassign_absent_agents(), contacts, profiles, user_sessions
 
-### Community 4874 - "supabase/migrations/20260830030000_audit_role_permissions_trigger.sql"
+### Community 4873 - "supabase/migrations/20260830030000_audit_role_permissions_trigger.sql"
 Cohesion: 0.40
 Nodes (4): audit_role_permissions_changes, public.audit_role_permissions_changes(), public.audit_role_permissions_changes, public.permissions
 
-### Community 4875 - "supabase/migrations/20260901100001_add_last_sender_to_email_threads.sql"
+### Community 4874 - "supabase/migrations/20260901100001_add_last_sender_to_email_threads.sql"
 Cohesion: 0.40
 Nodes (4): public.sync_thread_last_sender(), public.email_messages, sync_thread_last_sender, trg_sync_thread_last_sender
 
-### Community 4876 - "supabase/migrations/20260902100004_e54_drop_dead_indexes_fix_search_contacts.sql"
+### Community 4875 - "supabase/migrations/20260902100004_e54_drop_dead_indexes_fix_search_contacts.sql"
 Cohesion: 0.40
 Nodes (4): idx_contacts_channel_connection_id, public.search_contacts(), public.contacts, public.queue_members
 
-### Community 4877 - "supabase/migrations/20260902150000_audit_fix_secdef_search_path_realtime_indexes.sql"
+### Community 4876 - "supabase/migrations/20260902150000_audit_fix_secdef_search_path_realtime_indexes.sql"
 Cohesion: 0.40
 Nodes (4): idx_contacts_updated_at, idx_messages_unread_contact, public.contacts, public.messages
 
-### Community 4878 - "supabase/migrations/20260903135434_create_ops_hermes_change_log.sql"
+### Community 4877 - "supabase/migrations/20260903135434_create_ops_hermes_change_log.sql"
 Cohesion: 0.70
 Nodes (4): idx_hermes_change_log_created, idx_hermes_change_log_run, idx_hermes_change_log_status, ops.hermes_change_log
 
-### Community 4879 - "public.get_conversation_tab_counts"
+### Community 4878 - "public.get_conversation_tab_counts"
 Cohesion: 0.40
 Nodes (4): public.get_conversation_tab_counts(), public.contact_notes, public.conversation_tasks, public.messages
 
-### Community 4880 - "public.talkx_template_versions"
+### Community 4879 - "public.talkx_template_versions"
 Cohesion: 0.50
 Nodes (4): idx_talkx_template_versions_template_version, public.talkx_template_versions, public.profiles, public.talkx_templates
 
-### Community 4881 - "public.claim_outbound_message"
+### Community 4880 - "public.claim_outbound_message"
 Cohesion: 0.40
 Nodes (4): public.claim_outbound_message(), public.contacts, public.messages, public.whatsapp_connections
 
-### Community 4882 - "public.talkx_campaign_report"
+### Community 4881 - "public.talkx_campaign_report"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_report(), public.talkx_campaigns, public.talkx_recipients, public.talkx_template_variants
 
-### Community 4883 - "public.record_talkx_link_click"
+### Community 4882 - "public.record_talkx_link_click"
 Cohesion: 0.50
 Nodes (4): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients, talkx_links_slug_lower_key
 
-### Community 4884 - "supabase/migrations/20260924133700_prevent_contact_queue_hijack.sql"
+### Community 4883 - "supabase/migrations/20260924133700_prevent_contact_queue_hijack.sql"
 Cohesion: 0.40
 Nodes (4): public.prevent_contact_queue_hijack(), public.prevent_contact_queue_hijack, queue_members, trg_prevent_contact_queue_hijack
 
-### Community 4885 - "public.dashboard_kpi"
+### Community 4884 - "public.dashboard_kpi"
 Cohesion: 0.40
 Nodes (4): public.dashboard_kpi(), public.contacts, public.conversation_closures, public.conversation_sla
 
-### Community 4886 - "supabase/migrations/20260927270007_team_chat_e16_find_or_create_direct_conversation.sql"
+### Community 4885 - "supabase/migrations/20260927270007_team_chat_e16_find_or_create_direct_conversation.sql"
 Cohesion: 0.40
 Nodes (4): idx_team_conversations_direct_pair, public.find_or_create_direct_conversation(), public.profiles, public.team_conversations
 
-### Community 4887 - "public.get_team_unread_counts"
+### Community 4886 - "public.get_team_unread_counts"
 Cohesion: 0.40
 Nodes (4): public.get_team_unread_counts(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4888 - "public.trigger_pending_multiplix_dispatches"
+### Community 4887 - "public.trigger_pending_multiplix_dispatches"
 Cohesion: 0.50
 Nodes (4): public.get_multiplix_cron_secret(), public.trigger_pending_multiplix_dispatches(), public.multiplix_dispatches, vault.decrypted_secrets
 
-### Community 4891 - "supabase/migrations/20260929220000_team_chat_e32_reactions_hardening.sql"
+### Community 4890 - "supabase/migrations/20260929220000_team_chat_e32_reactions_hardening.sql"
 Cohesion: 0.40
 Nodes (4): public.team_reactions_dedup_guard(), public.team_message_reactions, public.team_reactions_dedup_guard, team_reactions_dedup_trig
 
-### Community 4892 - "supabase/migrations/20260929230000_team_chat_e33_receipts_consistency_check.sql"
+### Community 4891 - "supabase/migrations/20260929230000_team_chat_e33_receipts_consistency_check.sql"
 Cohesion: 0.40
 Nodes (4): public.team_receipts_no_own_sender(), public.team_messages, public.team_receipts_no_own_sender, team_receipts_no_own_sender_trig
 
-### Community 4893 - "supabase/migrations/20260929440000_team_chat_e51_receipts_conversation_id_not_null_trigger.sql"
+### Community 4892 - "supabase/migrations/20260929440000_team_chat_e51_receipts_conversation_id_not_null_trigger.sql"
 Cohesion: 0.40
 Nodes (4): public.team_receipts_fill_conversation_id(), public.team_messages, public.team_receipts_fill_conversation_id, team_receipts_fill_conversation_id_trig
 
-### Community 4894 - "supabase/migrations/20260929770000_contacts_can_edit_contact_helper.sql"
+### Community 4893 - "supabase/migrations/20260929770000_contacts_can_edit_contact_helper.sql"
 Cohesion: 0.40
 Nodes (4): public.can_delete_contacts(), public.can_edit_contact(), public.contacts, public.queue_members
 
-### Community 4895 - "public.toggle_team_reaction"
+### Community 4894 - "public.toggle_team_reaction"
 Cohesion: 0.40
 Nodes (4): public.toggle_team_reaction(), public.team_conversation_members, public.team_message_reactions, public.team_messages
 
-### Community 4896 - "public.get_team_messages_page"
+### Community 4895 - "public.get_team_messages_page"
 Cohesion: 0.40
 Nodes (4): public.get_team_messages_page(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4897 - "supabase/migrations/20260930420000_talkx_guards_fail_closed.sql"
+### Community 4896 - "supabase/migrations/20260930420000_talkx_guards_fail_closed.sql"
 Cohesion: 0.40
 Nodes (4): public.enforce_talkx_campaign_mutability(), public.enforce_talkx_recipient_snapshot_mutability(), public.profiles, public.talkx_campaigns
 
-### Community 4898 - "public.transition_talkx_campaign"
+### Community 4897 - "public.transition_talkx_campaign"
 Cohesion: 0.40
 Nodes (3): public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4899 - "public.talkx_campaign_report"
+### Community 4898 - "public.talkx_campaign_report"
 Cohesion: 0.40
 Nodes (3): public.talkx_campaign_report(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 4901 - "public.save_talkx_campaign_draft"
+### Community 4900 - "public.save_talkx_campaign_draft"
 Cohesion: 0.40
 Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
-### Community 4902 - "public.backfill_talkx_template_current_version"
+### Community 4901 - "public.backfill_talkx_template_current_version"
 Cohesion: 0.50
 Nodes (4): public.backfill_talkx_template_current_version(), public.update_talkx_template_with_snapshot(), public.talkx_template_versions, public.talkx_templates
 
-### Community 4903 - "public.list_multiplix_claimable_items"
+### Community 4902 - "public.list_multiplix_claimable_items"
 Cohesion: 0.40
 Nodes (3): public.list_multiplix_claimable_items(), public.multiplix_blocks, public.multiplix_delivery_items
 
-### Community 4904 - "public.ai_model_prices"
+### Community 4903 - "public.ai_model_prices"
 Cohesion: 0.60
 Nodes (4): idx_ai_model_prices_vigencia, public.ai_model_prices, public.ai_providers, uq_ai_model_prices_vigencia
 
-### Community 4905 - "supabase/migrations/20261004195051_gmail_oauth_state_attempts.sql"
+### Community 4904 - "supabase/migrations/20261004195051_gmail_oauth_state_attempts.sql"
 Cohesion: 0.50
 Nodes (3): gmail_oauth_states_open_user_state_idx, public.gmail_oauth_states, auth.users
 
-### Community 4906 - "public.leave_team_group"
+### Community 4905 - "public.leave_team_group"
 Cohesion: 0.40
 Nodes (3): public.leave_team_group(), public.team_conversation_members, public.team_conversations
 
-### Community 4907 - "public.backfill_reminders_to_conversation_tasks"
+### Community 4906 - "public.backfill_reminders_to_conversation_tasks"
 Cohesion: 0.50
 Nodes (4): public.backfill_reminders_to_conversation_tasks(), public.conversation_tasks, public.reminders, uq_conversation_tasks_migrated_from_reminder
 
-### Community 4908 - "public.retry_talkx_recipients"
+### Community 4907 - "public.retry_talkx_recipients"
 Cohesion: 0.40
 Nodes (4): public.retry_talkx_recipients(), public.contacts, public.profiles, public.talkx_blacklist
 
-### Community 4909 - "supabase/migrations/20261006221628_gamification_marco_nao_bloqueia_envio.sql"
+### Community 4908 - "supabase/migrations/20261006221628_gamification_marco_nao_bloqueia_envio.sql"
 Cohesion: 0.40
 Nodes (4): public.grant_agent_achievement_internal(), public.handle_message_gamification(), agent_stats, public.contacts
 
-### Community 4910 - "public.talkx_engine_window_open"
+### Community 4909 - "public.talkx_engine_window_open"
 Cohesion: 0.40
 Nodes (4): public.talkx_engine_window_open(), pg_timezone_names, public.talkx_campaigns, public.talkx_settings
 
-### Community 4911 - "public.agent_mini_game_xp_daily"
+### Community 4910 - "public.agent_mini_game_xp_daily"
 Cohesion: 0.40
 Nodes (3): public.agent_mini_game_xp_daily, public, public.profiles
 
-### Community 4913 - "public.message_sender_atual"
+### Community 4912 - "public.message_sender_atual"
 Cohesion: 0.40
 Nodes (4): public.message_sender_atual(), contacts, public.messages, queue_members
 
-### Community 4914 - "public.talkx_test_sends"
+### Community 4913 - "public.talkx_test_sends"
 Cohesion: 0.40
 Nodes (4): public.talkx_test_sends, public.talkx_campaigns, public.talkx_templates, public.whatsapp_connections
 
-### Community 4915 - "public.team_message_read_state"
+### Community 4914 - "public.team_message_read_state"
 Cohesion: 0.40
 Nodes (4): public.team_message_read_state, public.team_conversation_members, public.team_message_receipts, public.team_messages
 
-### Community 4916 - "public.get_team_messages_page"
+### Community 4915 - "public.get_team_messages_page"
 Cohesion: 0.40
 Nodes (4): public.get_team_messages_page(), public.profiles, public.team_conversation_members, public.team_messages
 
-### Community 4917 - "public.talkx_benchmarks"
+### Community 4916 - "public.talkx_benchmarks"
 Cohesion: 0.40
 Nodes (4): public.talkx_benchmarks(), public.talkx_campaign_metrics, public.talkx_segments, v_by_tpl
 
-### Community 4918 - "public.talkx_overview_stats"
+### Community 4917 - "public.talkx_overview_stats"
 Cohesion: 0.40
 Nodes (4): public.talkx_overview_stats(), public.talkx_campaigns, public.talkx_conversions, public.talkx_recipients
 
-### Community 4920 - "public.dispatch_scheduled_messages"
+### Community 4919 - "public.dispatch_scheduled_messages"
 Cohesion: 0.40
 Nodes (4): public.dispatch_scheduled_messages(), public.contacts, public.scheduled_messages, public.whatsapp_connections
 
-### Community 4921 - "public.delete_department"
+### Community 4920 - "public.delete_department"
 Cohesion: 0.50
 Nodes (4): public.delete_department(), public.departments_overview(), public.departments, public.team_conversations
 
-### Community 4922 - "public.my_active_sessions"
+### Community 4921 - "public.my_active_sessions"
 Cohesion: 0.50
 Nodes (4): public.expire_orphan_user_sessions(), public.my_active_sessions(), auth.sessions, public.user_sessions
 
-### Community 4923 - "public.apply_client_wallet"
+### Community 4922 - "public.apply_client_wallet"
 Cohesion: 0.40
 Nodes (4): public.apply_client_wallet(), public.client_wallet_rules, public.contacts, public.profiles
 
-### Community 4924 - "supabase/migrations/20261026210300_reconcile_team_reactions_force_conversation_id_trig.sql"
+### Community 4923 - "supabase/migrations/20261026210300_reconcile_team_reactions_force_conversation_id_trig.sql"
 Cohesion: 0.40
 Nodes (4): public.team_reactions_force_conversation_id(), public.team_messages, team_reactions_force_conversation_id_trig, team_reactions_force_conversation_id
 
-### Community 4925 - "public.talkx_campaign_resume_precheck"
+### Community 4924 - "public.talkx_campaign_resume_precheck"
 Cohesion: 0.40
 Nodes (4): public.talkx_campaign_resume_precheck(), public.talkx_campaigns, public.talkx_settings, public.whatsapp_connections
 
-### Community 4927 - "public.dispatch_scheduled_messages"
+### Community 4926 - "public.dispatch_scheduled_messages"
 Cohesion: 0.40
 Nodes (4): public.dispatch_scheduled_messages(), public.contacts, public.scheduled_messages, public.whatsapp_connections
 
-### Community 4928 - "supabase/migrations/20261115010000_copilot_live_motor.sql"
+### Community 4927 - "supabase/migrations/20261115010000_copilot_live_motor.sql"
 Cohesion: 0.40
 Nodes (4): public.enqueue_copilot_tick_on_contact_message(), public.enqueue_copilot_tick_on_contact_message, public.feature_flags, trg_copilot_tick_on_contact_message
 
-### Community 4929 - "public.trigger_due_scheduled_report_configs"
+### Community 4928 - "public.trigger_due_scheduled_report_configs"
 Cohesion: 0.50
 Nodes (4): public.get_scheduled_report_cron_secret(), public.trigger_due_scheduled_report_configs(), public.scheduled_report_configs, vault.decrypted_secrets
 
-### Community 4930 - "20261126221500_remind_me_about_message.sql"
+### Community 4929 - "20261126221500_remind_me_about_message.sql"
 Cohesion: 0.40
 Nodes (4): idx_tasks_owner_message, public.remind_me_about_message(), public.conversation_tasks, public.messages
 
-### Community 4931 - "public.sla_first_response_by_actor"
+### Community 4930 - "public.sla_first_response_by_actor"
 Cohesion: 0.40
 Nodes (4): public.sla_first_response_by_actor(), public.contacts, public.conversation_events, public.conversation_sla
 
-### Community 4933 - "20261129190100_x119_rpc_rascunho_interativo.sql"
+### Community 4932 - "20261129190100_x119_rpc_rascunho_interativo.sql"
 Cohesion: 0.40
 Nodes (4): public.save_talkx_campaign_draft(), public.talkx_campaign_send_payload(), public.profiles, public.talkx_campaigns
 
-### Community 4934 - "20260612160000_fk_indexes_and_cleanup.sql"
+### Community 4933 - "20260612160000_fk_indexes_and_cleanup.sql"
 Cohesion: 0.40
 Nodes (4): idx_ai_providers_created_by, idx_outbound_queue_audio_meme_id, public.ai_providers, public.outbound_message_queue
 
-### Community 4935 - "messages_transcribed_at.sql"
+### Community 4934 - "messages_transcribed_at.sql"
 Cohesion: 0.40
 Nodes (3): public.messages, public.update_updated_at_column, update_messages_updated_at
 
-### Community 4937 - "relato.md"
+### Community 4936 - "relato.md"
 Cohesion: 0.40
 Nodes (4): Falso positivo do aviso de DDL (registrado para o portão), O que mudou e por quê, O que NÃO fiz e por quê, Prova
 
-### Community 4938 - "Zapp Web V2 — convenções"
+### Community 4937 - "Zapp Web V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Zapp Web V2 — convenções
 
-### Community 4939 - "Dossiê — `dia/2026-10-08`"
+### Community 4938 - "Dossiê — `dia/2026-10-08`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `dia/2026-10-08`, Evidências
 
-### Community 4940 - "Dossiê — `backup/dia-2026-10-13`"
+### Community 4939 - "Dossiê — `backup/dia-2026-10-13`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `backup/dia-2026-10-13`, Evidências
 
-### Community 4941 - "Dossiê — `backup/dia-2026-10-14`"
+### Community 4940 - "Dossiê — `backup/dia-2026-10-14`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `backup/dia-2026-10-14`, Evidências
 
-### Community 4942 - "Dossiê — `claude/w10-mutacao-mapa-so-pr`"
+### Community 4941 - "Dossiê — `claude/w10-mutacao-mapa-so-pr`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `claude/w10-mutacao-mapa-so-pr`, Evidências
 
-### Community 4943 - "Dossiê — `ci/cors-zappweb-app-br`"
+### Community 4942 - "Dossiê — `ci/cors-zappweb-app-br`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `ci/cors-zappweb-app-br`, Evidências
 
-### Community 4944 - "Dossiê — `lote/2026-10-16-880-cards`"
+### Community 4943 - "Dossiê — `lote/2026-10-16-880-cards`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `lote/2026-10-16-880-cards`, Evidências
 
-### Community 4945 - "Dossiê — `codex/sincronizacao-ledger-20261016`"
+### Community 4944 - "Dossiê — `codex/sincronizacao-ledger-20261016`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `codex/sincronizacao-ledger-20261016`, Evidências
 
-### Community 4946 - "Dossiers das 66 PRs Fechadas sem Merge"
+### Community 4945 - "Dossiers das 66 PRs Fechadas sem Merge"
 Cohesion: 0.50
 Nodes (3): Critérios comuns de fechamento (aplicados por sessões anteriores), Dossiers das 66 PRs Fechadas sem Merge, Lista completa (66 PRs)
 
-### Community 4947 - "PR #2204 — FECHAR (docs apenas)"
+### Community 4946 - "PR #2204 — FECHAR (docs apenas)"
 Cohesion: 0.50
 Nodes (3): Metadados, Motivo, PR #2204 — FECHAR (docs apenas)
 
-### Community 4948 - "PR #2283 — MERGEADA"
+### Community 4947 - "PR #2283 — MERGEADA"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2283 — MERGEADA, Resultado
 
-### Community 4949 - "PR #2428 — AGUARDANDO_CI"
+### Community 4948 - "PR #2428 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2428 — AGUARDANDO_CI, Status
 
-### Community 4950 - "PR #2445 — DRAFT_SKIP"
+### Community 4949 - "PR #2445 — DRAFT_SKIP"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2445 — DRAFT_SKIP, Status
 
-### Community 4951 - "PR #2447 — MERGEADA"
+### Community 4950 - "PR #2447 — MERGEADA"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2447 — MERGEADA, Resultado
 
-### Community 4952 - "PR #2482 — MERGEADA"
+### Community 4951 - "PR #2482 — MERGEADA"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2482 — MERGEADA, Resultado
 
-### Community 4953 - "PR #2508 — fix(deploy-functions): GR-001 timeout curl + @types/node npm install"
+### Community 4952 - "PR #2508 — fix(deploy-functions): GR-001 timeout curl + @types/node npm install"
 Cohesion: 0.50
 Nodes (3): Classificação, Por que REGRA8, PR #2508 — fix(deploy-functions): GR-001 timeout curl + @types/node npm install
 
-### Community 4954 - "PR #2523 — chore(analise-prs): relatório completo de 30 PRs abertas (análise de sessão)"
+### Community 4953 - "PR #2523 — chore(analise-prs): relatório completo de 30 PRs abertas (análise de sessão)"
 Cohesion: 0.50
 Nodes (3): Classificação, Por que DRAFT, PR #2523 — chore(analise-prs): relatório completo de 30 PRs abertas (análise de sessão)
 
-### Community 4955 - "Dossier PR #2565 — CLAUDE.md (versão alternativa)"
+### Community 4954 - "Dossier PR #2565 — CLAUDE.md (versão alternativa)"
 Cohesion: 0.50
 Nodes (3): Aguardando, Dossier PR #2565 — CLAUDE.md (versão alternativa), Situação
 
-### Community 4956 - "PR #2788 — feat: ⌘K palette owner único — useQuery com enabled, botão Buscar e listener duplicado removido (X054) [DRAFT]"
+### Community 4955 - "PR #2788 — feat: ⌘K palette owner único — useQuery com enabled, botão Buscar e listener duplicado removido (X054) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2788 — feat: ⌘K palette owner único — useQuery com enabled, botão Buscar e listener duplicado removido (X054) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4957 - "PR #2805 — fix(ui): Badge não trunca texto longo — overflow quebrava layout"
+### Community 4956 - "PR #2805 — fix(ui): Badge não trunca texto longo — overflow quebrava layout"
 Cohesion: 0.50
 Nodes (3): PR #2805 — fix(ui): Badge não trunca texto longo — overflow quebrava layout, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4958 - "PR #2806 — feat(talkx): X048 — tela de sem permissão específica do TalkX no ViewRouter"
+### Community 4957 - "PR #2806 — feat(talkx): X048 — tela de sem permissão específica do TalkX no ViewRouter"
 Cohesion: 0.50
 Nodes (3): PR #2806 — feat(talkx): X048 — tela de sem permissão específica do TalkX no ViewRouter, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4959 - "PR #2808 — fix(chat): guard de scroll programático evita cancelamento do scrollToIndex"
+### Community 4958 - "PR #2808 — fix(chat): guard de scroll programático evita cancelamento do scrollToIndex"
 Cohesion: 0.50
 Nodes (3): PR #2808 — fix(chat): guard de scroll programático evita cancelamento do scrollToIndex, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4960 - "PR #2809 — feat(copiloto): painel RADAR fases 8–15 visível no chat (CV-071..150)"
+### Community 4959 - "PR #2809 — feat(copiloto): painel RADAR fases 8–15 visível no chat (CV-071..150)"
 Cohesion: 0.50
 Nodes (3): PR #2809 — feat(copiloto): painel RADAR fases 8–15 visível no chat (CV-071..150), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4961 - "PR #2810 — feat(talkx): migrar TalkXSuppression para TalkXDialogShell (X050)"
+### Community 4960 - "PR #2810 — feat(talkx): migrar TalkXSuppression para TalkXDialogShell (X050)"
 Cohesion: 0.50
 Nodes (3): PR #2810 — feat(talkx): migrar TalkXSuppression para TalkXDialogShell (X050), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4962 - "PR #2811 — fix(gmail-oauth): remove exposição de access_token no refresh [DRAFT]"
+### Community 4961 - "PR #2811 — fix(gmail-oauth): remove exposição de access_token no refresh [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2811 — fix(gmail-oauth): remove exposição de access_token no refresh [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4963 - "PR #2812 — feat(talkx): integrar useTalkXLifecycle em TalkXCampaignRunning (X051)"
+### Community 4962 - "PR #2812 — feat(talkx): integrar useTalkXLifecycle em TalkXCampaignRunning (X051)"
 Cohesion: 0.50
 Nodes (3): PR #2812 — feat(talkx): integrar useTalkXLifecycle em TalkXCampaignRunning (X051), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4964 - "PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive [DRAFT]"
+### Community 4963 - "PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4965 - "PR #2815 — feat(copilot): adiciona brinde_state em copilot_sessions (CV-026)"
+### Community 4964 - "PR #2815 — feat(copilot): adiciona brinde_state em copilot_sessions (CV-026)"
 Cohesion: 0.50
 Nodes (3): PR #2815 — feat(copilot): adiciona brinde_state em copilot_sessions (CV-026), Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 4966 - "PR #2816 — feat(admin): extrai lógica de banco do MediaMigrationTool para serviço"
+### Community 4965 - "PR #2816 — feat(admin): extrai lógica de banco do MediaMigrationTool para serviço"
 Cohesion: 0.50
 Nodes (3): PR #2816 — feat(admin): extrai lógica de banco do MediaMigrationTool para serviço, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4967 - "PR #2817 — feat(talkx): catálogo talkx_suppression_reasons + migra reason_code enum→text [DRAFT]"
+### Community 4966 - "PR #2817 — feat(talkx): catálogo talkx_suppression_reasons + migra reason_code enum→text [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2817 — feat(talkx): catálogo talkx_suppression_reasons + migra reason_code enum→text [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4968 - "PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação"
+### Community 4967 - "PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação"
 Cohesion: 0.50
 Nodes (3): PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4969 - "PR #2820 — feat(copilot): renderiza painéis RADAR fases 8-15 no ChatInputArea"
+### Community 4968 - "PR #2820 — feat(copilot): renderiza painéis RADAR fases 8-15 no ChatInputArea"
 Cohesion: 0.50
 Nodes (3): PR #2820 — feat(copilot): renderiza painéis RADAR fases 8-15 no ChatInputArea, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4970 - "PR #2821 — fix: tolerância de relógio nas celebrações e filtro de tipo seguindo back/forward"
+### Community 4969 - "PR #2821 — fix: tolerância de relógio nas celebrações e filtro de tipo seguindo back/forward"
 Cohesion: 0.50
 Nodes (3): PR #2821 — fix: tolerância de relógio nas celebrações e filtro de tipo seguindo back/forward, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4971 - "PR #2822 — feat(monitoring): painel investigação de pausas de instância (IP2) [DRAFT]"
+### Community 4970 - "PR #2822 — feat(monitoring): painel investigação de pausas de instância (IP2) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2822 — feat(monitoring): painel investigação de pausas de instância (IP2) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4972 - "PR #2823 — feat(talkx): filtro por segmento na tabela de destinatários (#2190)"
+### Community 4971 - "PR #2823 — feat(talkx): filtro por segmento na tabela de destinatários (#2190)"
 Cohesion: 0.50
 Nodes (3): PR #2823 — feat(talkx): filtro por segmento na tabela de destinatários (#2190), Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 4973 - "PR #2825 — feat(copilot): painel flutuante RADAR Fase 6 (CV-051–060)"
+### Community 4972 - "PR #2825 — feat(copilot): painel flutuante RADAR Fase 6 (CV-051–060)"
 Cohesion: 0.50
 Nodes (3): PR #2825 — feat(copilot): painel flutuante RADAR Fase 6 (CV-051–060), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4974 - "PR #2826 — fix(talkx): estimativa nula exibe '—' e limpa seleção fantasma pós-delete"
+### Community 4973 - "PR #2826 — fix(talkx): estimativa nula exibe '—' e limpa seleção fantasma pós-delete"
 Cohesion: 0.50
 Nodes (3): PR #2826 — fix(talkx): estimativa nula exibe '—' e limpa seleção fantasma pós-delete, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4975 - "PR #2827 — fix(db): corrige search_path de create_department_invite (S3-01-FIX)"
+### Community 4974 - "PR #2827 — fix(db): corrige search_path de create_department_invite (S3-01-FIX)"
 Cohesion: 0.50
 Nodes (3): PR #2827 — fix(db): corrige search_path de create_department_invite (S3-01-FIX), Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 4976 - "PR #2828 — feat(copilot): motor e telas RADAR Copiloto CV-021–060"
+### Community 4975 - "PR #2828 — feat(copilot): motor e telas RADAR Copiloto CV-021–060"
 Cohesion: 0.50
 Nodes (3): PR #2828 — feat(copilot): motor e telas RADAR Copiloto CV-021–060, Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 4977 - "PR #2829 — fix(db-audit): adiciona exceções 20260901100001 e 20260901200001 ao migration-evidence.json"
+### Community 4976 - "PR #2829 — fix(db-audit): adiciona exceções 20260901100001 e 20260901200001 ao migration-evidence.json"
 Cohesion: 0.50
 Nodes (3): PR #2829 — fix(db-audit): adiciona exceções 20260901100001 e 20260901200001 ao migration-evidence.json, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4978 - "PR #2831 — feat(copilot): motor RADAR ao vivo B·R·I·N·D·E"
+### Community 4977 - "PR #2831 — feat(copilot): motor RADAR ao vivo B·R·I·N·D·E"
 Cohesion: 0.50
 Nodes (3): PR #2831 — feat(copilot): motor RADAR ao vivo B·R·I·N·D·E, Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 4979 - "PR #2832 — fix(email): corrige contraste do separador no cabeçalho do EmailChatInbox"
+### Community 4978 - "PR #2832 — fix(email): corrige contraste do separador no cabeçalho do EmailChatInbox"
 Cohesion: 0.50
 Nodes (3): PR #2832 — fix(email): corrige contraste do separador no cabeçalho do EmailChatInbox, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4980 - "PR #2834 — feat(copilot): 7 edge functions AI + camada AI nos hooks RADAR + LiveSuggestions #2460 #2473 #2002 [DRAFT]"
+### Community 4979 - "PR #2834 — feat(copilot): 7 edge functions AI + camada AI nos hooks RADAR + LiveSuggestions #2460 #2473 #2002 [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2834 — feat(copilot): 7 edge functions AI + camada AI nos hooks RADAR + LiveSuggestions #2460 #2473 #2002 [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4981 - "PR #2835 — chore(scripts): READMEs, renomear .test→.unit, testes ausentes"
+### Community 4980 - "PR #2835 — chore(scripts): READMEs, renomear .test→.unit, testes ausentes"
 Cohesion: 0.50
 Nodes (3): PR #2835 — chore(scripts): READMEs, renomear .test→.unit, testes ausentes, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 4982 - "PR #2836 — fix(test): corrige títulos lowercase em TalkXCampaignRunning.remote-completion (R2-MOD-032)"
+### Community 4981 - "PR #2836 — fix(test): corrige títulos lowercase em TalkXCampaignRunning.remote-completion (R2-MOD-032)"
 Cohesion: 0.50
 Nodes (3): PR #2836 — fix(test): corrige títulos lowercase em TalkXCampaignRunning.remote-completion (R2-MOD-032), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4983 - "PR #2837 — fix(shortcuts): corrige defaultKey do radar-toggle para 'a' (CV-056)"
+### Community 4982 - "PR #2837 — fix(shortcuts): corrige defaultKey do radar-toggle para 'a' (CV-056)"
 Cohesion: 0.50
 Nodes (3): PR #2837 — fix(shortcuts): corrige defaultKey do radar-toggle para 'a' (CV-056), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4984 - "PR #2838 — chore(inventario): atualiza edges.json e rotas.json via auditoria de scripts"
+### Community 4983 - "PR #2838 — chore(inventario): atualiza edges.json e rotas.json via auditoria de scripts"
 Cohesion: 0.50
 Nodes (3): PR #2838 — chore(inventario): atualiza edges.json e rotas.json via auditoria de scripts, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 4985 - "PR #2839 — chore(ci): atualiza baseline do lint-ratchet"
+### Community 4984 - "PR #2839 — chore(ci): atualiza baseline do lint-ratchet"
 Cohesion: 0.50
 Nodes (3): PR #2839 — chore(ci): atualiza baseline do lint-ratchet, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 4986 - "PR #2840 — chore(docs): documenta geração de contexto no AGENTS.md"
+### Community 4985 - "PR #2840 — chore(docs): documenta geração de contexto no AGENTS.md"
 Cohesion: 0.50
 Nodes (3): PR #2840 — chore(docs): documenta geração de contexto no AGENTS.md, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4987 - "PR #2841 — security(ci): fecha injeção de comando e fail-open no guard GA02"
+### Community 4986 - "PR #2841 — security(ci): fecha injeção de comando e fail-open no guard GA02"
 Cohesion: 0.50
 Nodes (3): PR #2841 — security(ci): fecha injeção de comando e fail-open no guard GA02, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 4988 - "PR #2842 — chore(scripts): remove verify-production.mjs, substituído por verify-release-targets.mjs"
+### Community 4987 - "PR #2842 — chore(scripts): remove verify-production.mjs, substituído por verify-release-targets.mjs"
 Cohesion: 0.50
 Nodes (3): PR #2842 — chore(scripts): remove verify-production.mjs, substituído por verify-release-targets.mjs, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4989 - "PR #2844 — chore(auditoria): consolida achados.json/RELATORIO/progresso — FASES 0 e A auditoria-supabase"
+### Community 4988 - "PR #2844 — chore(auditoria): consolida achados.json/RELATORIO/progresso — FASES 0 e A auditoria-supabase"
 Cohesion: 0.50
 Nodes (3): PR #2844 — chore(auditoria): consolida achados.json/RELATORIO/progresso — FASES 0 e A auditoria-supabase, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4990 - "PR #2845 — fix(talkx): placeholder test suite em TalkXCampaignReport.test.tsx"
+### Community 4989 - "PR #2845 — fix(talkx): placeholder test suite em TalkXCampaignReport.test.tsx"
 Cohesion: 0.50
 Nodes (3): PR #2845 — fix(talkx): placeholder test suite em TalkXCampaignReport.test.tsx, Resumo, Veredicto: OBSOLETO_DUPLICATA
 
-### Community 4991 - "PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos"
+### Community 4990 - "PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos"
 Cohesion: 0.50
 Nodes (3): PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 4992 - "PR #2847 — feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos e segmentos do relatório"
+### Community 4991 - "PR #2847 — feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos e segmentos do relatório"
 Cohesion: 0.50
 Nodes (3): PR #2847 — feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos e segmentos do relatório, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4993 - "PR #2848 — chore: inventário do estado real (semanal)"
+### Community 4992 - "PR #2848 — chore: inventário do estado real (semanal)"
 Cohesion: 0.50
 Nodes (3): PR #2848 — chore: inventário do estado real (semanal), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4994 - "PR #2850 — ci: registra 4 guards de segurança existentes como steps do CI"
+### Community 4993 - "PR #2850 — ci: registra 4 guards de segurança existentes como steps do CI"
 Cohesion: 0.50
 Nodes (3): PR #2850 — ci: registra 4 guards de segurança existentes como steps do CI, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 4995 - "PR #2851 — fix(talkx): restaura testes do relatório de campanha apagados no #2550"
+### Community 4994 - "PR #2851 — fix(talkx): restaura testes do relatório de campanha apagados no #2550"
 Cohesion: 0.50
 Nodes (3): PR #2851 — fix(talkx): restaura testes do relatório de campanha apagados no #2550, Resumo, Veredicto: OBSOLETO_DUPLICATA
 
-### Community 4996 - "PR #2852 — docs(migration): regenera matriz edge × tabela (estava desatualizada)"
+### Community 4995 - "PR #2852 — docs(migration): regenera matriz edge × tabela (estava desatualizada)"
 Cohesion: 0.50
 Nodes (3): PR #2852 — docs(migration): regenera matriz edge × tabela (estava desatualizada), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 4997 - "PR #2853 — chore(resgate): validação exaustiva dos 8 clusters integrados + revert C121 [DRAFT]"
+### Community 4996 - "PR #2853 — chore(resgate): validação exaustiva dos 8 clusters integrados + revert C121 [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2853 — chore(resgate): validação exaustiva dos 8 clusters integrados + revert C121 [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4998 - "PR #2854 — fix(contexto): tipo de coluna truncado e tabelas de outros schemas no gerador de regras [DRAFT]"
+### Community 4997 - "PR #2854 — fix(contexto): tipo de coluna truncado e tabelas de outros schemas no gerador de regras [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2854 — fix(contexto): tipo de coluna truncado e tabelas de outros schemas no gerador de regras [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 4999 - "PR #2855 — fix: instalar @types/node via npm no deploy-functions.yml para resolver deno check"
+### Community 4998 - "PR #2855 — fix: instalar @types/node via npm no deploy-functions.yml para resolver deno check"
 Cohesion: 0.50
 Nodes (3): PR #2855 — fix: instalar @types/node via npm no deploy-functions.yml para resolver deno check, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5000 - "PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057) [DRAFT]"
+### Community 4999 - "PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5001 - "PR #2857 — chore(db): sincronizar artefatos derivados do banco"
+### Community 5000 - "PR #2857 — chore(db): sincronizar artefatos derivados do banco"
 Cohesion: 0.50
 Nodes (3): PR #2857 — chore(db): sincronizar artefatos derivados do banco, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5002 - "PR #2858 — ci: pull_request do ci.yml também dispara em ready_for_review"
+### Community 5001 - "PR #2858 — ci: pull_request do ci.yml também dispara em ready_for_review"
 Cohesion: 0.50
 Nodes (3): PR #2858 — ci: pull_request do ci.yml também dispara em ready_for_review, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5003 - "PR #2859 — fix(security): revoga 99 grants SELECT de anon em todas as tabelas públicas [DRAFT]"
+### Community 5002 - "PR #2859 — fix(security): revoga 99 grants SELECT de anon em todas as tabelas públicas [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2859 — fix(security): revoga 99 grants SELECT de anon em todas as tabelas públicas [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5004 - "PR #2860 — fix: inventário de edges não confunde prefixo de nome, vê invoke com template e segredos de helpers"
+### Community 5003 - "PR #2860 — fix: inventário de edges não confunde prefixo de nome, vê invoke com template e segredos de helpers"
 Cohesion: 0.50
 Nodes (3): PR #2860 — fix: inventário de edges não confunde prefixo de nome, vê invoke com template e segredos de helpers, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5005 - "PR #2861 — test(webhook): contrato F3 — caminho de entrada (ingest_inbound_message) [DRAFT]"
+### Community 5004 - "PR #2861 — test(webhook): contrato F3 — caminho de entrada (ingest_inbound_message) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2861 — test(webhook): contrato F3 — caminho de entrada (ingest_inbound_message) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5006 - "PR #2862 — fix(edges): corrige regressão esm.sh → npm: em external-db-proxy e cleanup-rate-limit-logs"
+### Community 5005 - "PR #2862 — fix(edges): corrige regressão esm.sh → npm: em external-db-proxy e cleanup-rate-limit-logs"
 Cohesion: 0.50
 Nodes (3): PR #2862 — fix(edges): corrige regressão esm.sh → npm: em external-db-proxy e cleanup-rate-limit-logs, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5007 - "PR #2863 — docs: banco.md volta a avisar que o db-migrate.yml não tem execução verde ponta a ponta"
+### Community 5006 - "PR #2863 — docs: banco.md volta a avisar que o db-migrate.yml não tem execução verde ponta a ponta"
 Cohesion: 0.50
 Nodes (3): PR #2863 — docs: banco.md volta a avisar que o db-migrate.yml não tem execução verde ponta a ponta, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5008 - "PR #2864 — fix: restaurar test suite TalkXCampaignReport apagado no PR #2550"
+### Community 5007 - "PR #2864 — fix: restaurar test suite TalkXCampaignReport apagado no PR #2550"
 Cohesion: 0.50
 Nodes (3): PR #2864 — fix: restaurar test suite TalkXCampaignReport apagado no PR #2550, Resumo, Veredicto: MERGE_OK_CI_PENDING
 
-### Community 5009 - "PR #2865 — fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes"
+### Community 5008 - "PR #2865 — fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes"
 Cohesion: 0.50
 Nodes (3): PR #2865 — fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5010 - "PR #2866 — fix(talkx): isola queryKeys da palette do Ctrl+K das telas completas"
+### Community 5009 - "PR #2866 — fix(talkx): isola queryKeys da palette do Ctrl+K das telas completas"
 Cohesion: 0.50
 Nodes (3): PR #2866 — fix(talkx): isola queryKeys da palette do Ctrl+K das telas completas, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5011 - "PR #2867 — ci(db-audit): corrige DB Guard offline e DB Live Guard [DRAFT]"
+### Community 5010 - "PR #2867 — ci(db-audit): corrige DB Guard offline e DB Live Guard [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2867 — ci(db-audit): corrige DB Guard offline e DB Live Guard [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5012 - "PR #2868 — fix(edges): substitui esm.sh por npm: em external-db-proxy e cleanup-rate-limit-logs"
+### Community 5011 - "PR #2868 — fix(edges): substitui esm.sh por npm: em external-db-proxy e cleanup-rate-limit-logs"
 Cohesion: 0.50
 Nodes (3): PR #2868 — fix(edges): substitui esm.sh por npm: em external-db-proxy e cleanup-rate-limit-logs, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5013 - "PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning [DRAFT]"
+### Community 5012 - "PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5014 - "PR #2870 — fix: restaura TalkXCampaignReport.test.tsx — No test suite found quebra CI [DRAFT]"
+### Community 5013 - "PR #2870 — fix: restaura TalkXCampaignReport.test.tsx — No test suite found quebra CI [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2870 — fix: restaura TalkXCampaignReport.test.tsx — No test suite found quebra CI [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5015 - "PR #2871 — docs: atualizar RELATORIO_CI.md e PENDENCIAS.md com estado real pós-PR #2543 [DRAFT]"
+### Community 5014 - "PR #2871 — docs: atualizar RELATORIO_CI.md e PENDENCIAS.md com estado real pós-PR #2543 [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2871 — docs: atualizar RELATORIO_CI.md e PENDENCIAS.md com estado real pós-PR #2543 [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5016 - "PR #2872 — fix(radar): CV-056 atalho Ctrl+Shift+A e 5 erros de lint da Fase 6"
+### Community 5015 - "PR #2872 — fix(radar): CV-056 atalho Ctrl+Shift+A e 5 erros de lint da Fase 6"
 Cohesion: 0.50
 Nodes (3): PR #2872 — fix(radar): CV-056 atalho Ctrl+Shift+A e 5 erros de lint da Fase 6, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5017 - "PR #2880 — fix(security): sanitiza error.message vazado em gmail-webhook, multiplix-send e talkx-send"
+### Community 5016 - "PR #2880 — fix(security): sanitiza error.message vazado em gmail-webhook, multiplix-send e talkx-send"
 Cohesion: 0.50
 Nodes (3): PR #2880 — fix(security): sanitiza error.message vazado em gmail-webhook, multiplix-send e talkx-send, Motivo DRAFT, Resumo
 
-### Community 5018 - "Dossiê PR #2096 — feat(vercel): plano de correções Vercel 190 etapas — execução V001-V180"
+### Community 5017 - "Dossiê PR #2096 — feat(vercel): plano de correções Vercel 190 etapas — execução V001-V180"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2096 — feat(vercel): plano de correções Vercel 190 etapas — execução V001-V180
 
-### Community 5019 - "Dossiê PR #2099 — chore(deps): Bump github/codeql-action from 4.38.3 to 4.39.0"
+### Community 5018 - "Dossiê PR #2099 — chore(deps): Bump github/codeql-action from 4.38.3 to 4.39.0"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2099 — chore(deps): Bump github/codeql-action from 4.38.3 to 4.39.0
 
-### Community 5020 - "Dossiê PR #2101 — chore(deps): Bump actions-misc group (setup-node, upload-artifact, github-script)"
+### Community 5019 - "Dossiê PR #2101 — chore(deps): Bump actions-misc group (setup-node, upload-artifact, github-script)"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2101 — chore(deps): Bump actions-misc group (setup-node, upload-artifact, github-script)
 
-### Community 5021 - "Dossiê PR #2102 — deps: Bump the deps-semanal group with 11 updates"
+### Community 5020 - "Dossiê PR #2102 — deps: Bump the deps-semanal group with 11 updates"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2102 — deps: Bump the deps-semanal group with 11 updates
 
-### Community 5022 - "Branches apagadas em 2026-11-15, com prova"
+### Community 5021 - "Branches apagadas em 2026-11-15, com prova"
 Cohesion: 0.50
 Nodes (3): Branches apagadas em 2026-11-15, com prova, Decisão sobre as demais, Reconferência final (feita após a exclusão)
 
-### Community 5023 - "Resgate 2026-11-18 — lote 2 (adjudicação exaustiva de 89 branches)"
+### Community 5022 - "Resgate 2026-11-18 — lote 2 (adjudicação exaustiva de 89 branches)"
 Cohesion: 0.50
 Nodes (3): Onde cada coisa ficou, Resgate 2026-11-18 — lote 2 (adjudicação exaustiva de 89 branches), Verificação
 
-### Community 5025 - "public.copilot_insights"
+### Community 5024 - "public.copilot_insights"
 Cohesion: 0.67
 Nodes (3): copilot_insights_session_created, public.copilot_insights, public.copilot_sessions
 
-### Community 5026 - "PR #2468 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130 — recuperação)"
+### Community 5025 - "PR #2468 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130 — recuperação)"
 Cohesion: 0.50
 Nodes (3): Classificação, Por que FECHADA_SEM_MERGE, PR #2468 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130 — recuperação)
 
-### Community 5027 - "PR #2489 — fix(e2e): corrigir seletor de telefonia no spec E2E"
+### Community 5026 - "PR #2489 — fix(e2e): corrigir seletor de telefonia no spec E2E"
 Cohesion: 0.50
 Nodes (3): Classificação, PR #2489 — fix(e2e): corrigir seletor de telefonia no spec E2E, Veredito
 
-### Community 5028 - "PR #2493 — chore: atualizar CLAUDE.md e plano de tarefas"
+### Community 5027 - "PR #2493 — chore: atualizar CLAUDE.md e plano de tarefas"
 Cohesion: 0.50
 Nodes (3): Classificação, PR #2493 — chore: atualizar CLAUDE.md e plano de tarefas, Veredito
 
-### Community 5029 - "PR #2533 — feat(copilot): tabelas fases 1-3 e 5 do Copilot (migration 116 linhas)"
+### Community 5028 - "PR #2533 — feat(copilot): tabelas fases 1-3 e 5 do Copilot (migration 116 linhas)"
 Cohesion: 0.50
 Nodes (3): Classificação, Por que REGRA8, PR #2533 — feat(copilot): tabelas fases 1-3 e 5 do Copilot (migration 116 linhas)
 
-### Community 5030 - "PR #2536 — fix(e2e): workers sempre 2 — elimina timeout do Email fixture no CI (GR-016)"
+### Community 5029 - "PR #2536 — fix(e2e): workers sempre 2 — elimina timeout do Email fixture no CI (GR-016)"
 Cohesion: 0.50
 Nodes (3): Classificação, PR #2536 — fix(e2e): workers sempre 2 — elimina timeout do Email fixture no CI (GR-016), Veredito
 
-### Community 5031 - "PR #2553 — feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X050)"
+### Community 5030 - "PR #2553 — feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X050)"
 Cohesion: 0.50
 Nodes (3): PR #2553 — feat: migrar Dialog→TalkXDialogShell em Supressão e TemplateEditor (X050), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5032 - "PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)"
+### Community 5031 - "PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)"
 Cohesion: 0.50
 Nodes (3): PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5033 - "PR #2556 — feat: E2E reload test para preservação de rota URL (X052)"
+### Community 5032 - "PR #2556 — feat: E2E reload test para preservação de rota URL (X052)"
 Cohesion: 0.50
 Nodes (3): PR #2556 — feat: E2E reload test para preservação de rota URL (X052), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5034 - "PR #2558 — feat(talkx): trilha de navegação clicável no monitor (X053) [DRAFT]"
+### Community 5033 - "PR #2558 — feat(talkx): trilha de navegação clicável no monitor (X053) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2558 — feat(talkx): trilha de navegação clicável no monitor (X053) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5035 - "PR #2417 — BLOQUEADO_CI"
+### Community 5034 - "PR #2417 — BLOQUEADO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2417 — BLOQUEADO_CI, Status
 
-### Community 5036 - "PR #2418 — AGUARDANDO_CI"
+### Community 5035 - "PR #2418 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2418 — AGUARDANDO_CI, Status
 
-### Community 5037 - "PR #2426 — BLOQUEADO_CONFLITO"
+### Community 5036 - "PR #2426 — BLOQUEADO_CONFLITO"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2426 — BLOQUEADO_CONFLITO, Status
 
-### Community 5038 - "PR #2431 — AGUARDANDO_CI"
+### Community 5037 - "PR #2431 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2431 — AGUARDANDO_CI, Status
 
-### Community 5039 - "PR #2457 — INCOMPLETO"
+### Community 5038 - "PR #2457 — INCOMPLETO"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2457 — INCOMPLETO, Status
 
-### Community 5040 - "PR #2460 — BLOQUEADO_DDL_FALTANDO"
+### Community 5039 - "PR #2460 — BLOQUEADO_DDL_FALTANDO"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2460 — BLOQUEADO_DDL_FALTANDO, Status
 
-### Community 5041 - "PR #2462 — AGUARDANDO_CI"
+### Community 5040 - "PR #2462 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2462 — AGUARDANDO_CI, Status
 
-### Community 5042 - "PR #2465 — AGUARDANDO_CI"
+### Community 5041 - "PR #2465 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2465 — AGUARDANDO_CI, Status
 
-### Community 5043 - "PR #2466 — BLOQUEADO_AGUARDANDO_APROVACAO"
+### Community 5042 - "PR #2466 — BLOQUEADO_AGUARDANDO_APROVACAO"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2466 — BLOQUEADO_AGUARDANDO_APROVACAO, Status
 
-### Community 5044 - "PR #2468 — SUPERSEDIDA"
+### Community 5043 - "PR #2468 — SUPERSEDIDA"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2468 — SUPERSEDIDA, Status
 
-### Community 5045 - "PR #2469 — AGUARDANDO_CI"
+### Community 5044 - "PR #2469 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2469 — AGUARDANDO_CI, Status
 
-### Community 5046 - "PR #2471 — AGUARDANDO_CI"
+### Community 5045 - "PR #2471 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2471 — AGUARDANDO_CI, Status
 
-### Community 5047 - "PR #2472 — AGUARDANDO_CI"
+### Community 5046 - "PR #2472 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2472 — AGUARDANDO_CI, Status
 
-### Community 5048 - "PR #2473 — AGUARDANDO_CI"
+### Community 5047 - "PR #2473 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2473 — AGUARDANDO_CI, Status
 
-### Community 5049 - "PR #2475 — AGUARDANDO_CI"
+### Community 5048 - "PR #2475 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2475 — AGUARDANDO_CI, Status
 
-### Community 5050 - "PR #2476 — BLOQUEADO_AGUARDANDO_APROVACAO"
+### Community 5049 - "PR #2476 — BLOQUEADO_AGUARDANDO_APROVACAO"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2476 — BLOQUEADO_AGUARDANDO_APROVACAO, Status
 
-### Community 5051 - "PR #2478 — AGUARDANDO_CI"
+### Community 5050 - "PR #2478 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2478 — AGUARDANDO_CI, Status
 
-### Community 5052 - "PR #2479 — AGUARDANDO_CI"
+### Community 5051 - "PR #2479 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2479 — AGUARDANDO_CI, Status
 
-### Community 5053 - "PR #2480 — AGUARDANDO_CI"
+### Community 5052 - "PR #2480 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2480 — AGUARDANDO_CI, Status
 
-### Community 5054 - "PR #2483 — AGUARDANDO_CI"
+### Community 5053 - "PR #2483 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2483 — AGUARDANDO_CI, Status
 
-### Community 5055 - "PR #2484 — AGUARDANDO_CI"
+### Community 5054 - "PR #2484 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2484 — AGUARDANDO_CI, Status
 
-### Community 5056 - "PR #2485 — AGUARDANDO_CI"
+### Community 5055 - "PR #2485 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2485 — AGUARDANDO_CI, Status
 
-### Community 5057 - "PR #2486 — AGUARDANDO_CI"
+### Community 5056 - "PR #2486 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2486 — AGUARDANDO_CI, Status
 
-### Community 5058 - "PR #2487 — BLOQUEADO_AGUARDANDO_APROVACAO"
+### Community 5057 - "PR #2487 — BLOQUEADO_AGUARDANDO_APROVACAO"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2487 — BLOQUEADO_AGUARDANDO_APROVACAO, Status
 
-### Community 5059 - "PR #2489 — AGUARDANDO_CI"
+### Community 5058 - "PR #2489 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2489 — AGUARDANDO_CI, Status
 
-### Community 5060 - "PR #2491 — AGUARDANDO_CI"
+### Community 5059 - "PR #2491 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2491 — AGUARDANDO_CI, Status
 
-### Community 5061 - "PR #2492 — BLOQUEADO_CONFLITO"
+### Community 5060 - "PR #2492 — BLOQUEADO_CONFLITO"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2492 — BLOQUEADO_CONFLITO, Status
 
-### Community 5062 - "PR #2493 — BLOQUEADO_FALSO_CLAUDE_MD"
+### Community 5061 - "PR #2493 — BLOQUEADO_FALSO_CLAUDE_MD"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2493 — BLOQUEADO_FALSO_CLAUDE_MD, Status
 
-### Community 5063 - "PR #2495 — AGUARDANDO_CI"
+### Community 5062 - "PR #2495 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2495 — AGUARDANDO_CI, Status
 
-### Community 5064 - "PR #2497 — SKIP_WORKFLOWS"
+### Community 5063 - "PR #2497 — SKIP_WORKFLOWS"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2497 — SKIP_WORKFLOWS, Status
 
-### Community 5065 - "PR #2499 — SKIP_WORKFLOWS"
+### Community 5064 - "PR #2499 — SKIP_WORKFLOWS"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2499 — SKIP_WORKFLOWS, Status
 
-### Community 5066 - "PR #2500 — DRAFT_SKIP"
+### Community 5065 - "PR #2500 — DRAFT_SKIP"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2500 — DRAFT_SKIP, Status
 
-### Community 5067 - "PR #2501 — AGUARDANDO_CI"
+### Community 5066 - "PR #2501 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2501 — AGUARDANDO_CI, Status
 
-### Community 5068 - "PR #2502 — DRAFT_SKIP"
+### Community 5067 - "PR #2502 — DRAFT_SKIP"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2502 — DRAFT_SKIP, Status
 
-### Community 5069 - "PR #2503 — SKIP_WORKFLOWS"
+### Community 5068 - "PR #2503 — SKIP_WORKFLOWS"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2503 — SKIP_WORKFLOWS, Status
 
-### Community 5070 - "PR #2504 — AGUARDANDO_CI"
+### Community 5069 - "PR #2504 — AGUARDANDO_CI"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2504 — AGUARDANDO_CI, Status
 
-### Community 5071 - "PR #2505 — DRAFT_SKIP"
+### Community 5070 - "PR #2505 — DRAFT_SKIP"
 Cohesion: 0.50
 Nodes (3): Análise, PR #2505 — DRAFT_SKIP, Status
 
-### Community 5072 - "PR #2095 — SKIP_SELF (branch desta sessão)"
+### Community 5071 - "PR #2095 — SKIP_SELF (branch desta sessão)"
 Cohesion: 0.50
 Nodes (3): Metadados, Motivo, PR #2095 — SKIP_SELF (branch desta sessão)
 
-### Community 5073 - "PR #2155 — FECHAR (toca workflows)"
+### Community 5072 - "PR #2155 — FECHAR (toca workflows)"
 Cohesion: 0.50
 Nodes (3): Metadados, Motivo, PR #2155 — FECHAR (toca workflows)
 
-### Community 5074 - "PR #2185 — FECHAR (toca workflows)"
+### Community 5073 - "PR #2185 — FECHAR (toca workflows)"
 Cohesion: 0.50
 Nodes (3): Metadados, Motivo, PR #2185 — FECHAR (toca workflows)
 
-### Community 5075 - "PR #2190 — FECHAR (toca workflows)"
+### Community 5074 - "PR #2190 — FECHAR (toca workflows)"
 Cohesion: 0.50
 Nodes (3): Metadados, Motivo, PR #2190 — FECHAR (toca workflows)
 
-### Community 5076 - "PR #2195 — FECHAR (toca workflows)"
+### Community 5075 - "PR #2195 — FECHAR (toca workflows)"
 Cohesion: 0.50
 Nodes (3): Metadados, Motivo, PR #2195 — FECHAR (toca workflows)
 
-### Community 5077 - "PR #2200 — FECHAR (docs apenas)"
+### Community 5076 - "PR #2200 — FECHAR (docs apenas)"
 Cohesion: 0.50
 Nodes (3): Metadados, Motivo, PR #2200 — FECHAR (docs apenas)
 
-### Community 5078 - "messages"
+### Community 5077 - "messages"
 Cohesion: 0.50
 Nodes (4): channel_routing_rules, message_reactions, messages, channel_connections
 
-### Community 5079 - "Zapp Web V2 — convenções"
+### Community 5078 - "Zapp Web V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Zapp Web V2 — convenções
 
-### Community 5080 - "Dossiê — `dia/2026-10-08`"
+### Community 5079 - "Dossiê — `dia/2026-10-08`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `dia/2026-10-08`, Evidências
 
-### Community 5081 - "Dossiê — `backup/dia-2026-10-13`"
+### Community 5080 - "Dossiê — `backup/dia-2026-10-13`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `backup/dia-2026-10-13`, Evidências
 
-### Community 5082 - "Dossiê — `backup/dia-2026-10-14`"
+### Community 5081 - "Dossiê — `backup/dia-2026-10-14`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `backup/dia-2026-10-14`, Evidências
 
-### Community 5083 - "Dossiê — `claude/w10-mutacao-mapa-so-pr`"
+### Community 5082 - "Dossiê — `claude/w10-mutacao-mapa-so-pr`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `claude/w10-mutacao-mapa-so-pr`, Evidências
 
-### Community 5084 - "Dossiê — `ci/cors-zappweb-app-br`"
+### Community 5083 - "Dossiê — `ci/cors-zappweb-app-br`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `ci/cors-zappweb-app-br`, Evidências
 
-### Community 5085 - "Dossiê — `lote/2026-10-16-880-cards`"
+### Community 5084 - "Dossiê — `lote/2026-10-16-880-cards`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `lote/2026-10-16-880-cards`, Evidências
 
-### Community 5086 - "Dossiê — `codex/sincronizacao-ledger-20261016`"
+### Community 5085 - "Dossiê — `codex/sincronizacao-ledger-20261016`"
 Cohesion: 0.50
 Nodes (3): Conclusão, Dossiê — `codex/sincronizacao-ledger-20261016`, Evidências
 
-### Community 5087 - "Dossiers das 66 PRs Fechadas sem Merge"
+### Community 5086 - "Dossiers das 66 PRs Fechadas sem Merge"
 Cohesion: 0.50
 Nodes (3): Critérios comuns de fechamento, Dossiers das 66 PRs Fechadas sem Merge, Lista completa (66 PRs)
 
-### Community 5088 - "Dossiê PR #2096 — feat(vercel): plano de correções Vercel 190 etapas — execução V001-V180"
+### Community 5087 - "Dossiê PR #2096 — feat(vercel): plano de correções Vercel 190 etapas — execução V001-V180"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2096 — feat(vercel): plano de correções Vercel 190 etapas — execução V001-V180
 
-### Community 5089 - "Dossiê PR #2099 — chore(deps): Bump github/codeql-action from 4.38.3 to 4.39.0"
+### Community 5088 - "Dossiê PR #2099 — chore(deps): Bump github/codeql-action from 4.38.3 to 4.39.0"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2099 — chore(deps): Bump github/codeql-action from 4.38.3 to 4.39.0
 
-### Community 5090 - "Dossiê PR #2101 — chore(deps): Bump actions-misc group (setup-node, upload-artifact, github-script)"
+### Community 5089 - "Dossiê PR #2101 — chore(deps): Bump actions-misc group (setup-node, upload-artifact, github-script)"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2101 — chore(deps): Bump actions-misc group (setup-node, upload-artifact, github-script)
 
-### Community 5091 - "Dossiê PR #2102 — deps: Bump the deps-semanal group with 11 updates"
+### Community 5090 - "Dossiê PR #2102 — deps: Bump the deps-semanal group with 11 updates"
 Cohesion: 0.50
 Nodes (3): 1. Intenção, 2. Situação, Dossiê PR #2102 — deps: Bump the deps-semanal group with 11 updates
 
-### Community 5092 - "Dossiê PR #2211"
+### Community 5091 - "Dossiê PR #2211"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2211
 
-### Community 5093 - "Dossiê PR #2213"
+### Community 5092 - "Dossiê PR #2213"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2213
 
-### Community 5094 - "Dossiê PR #2214"
+### Community 5093 - "Dossiê PR #2214"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2214
 
-### Community 5095 - "Dossiê PR #2215"
+### Community 5094 - "Dossiê PR #2215"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2215
 
-### Community 5096 - "Dossiê PR #2216"
+### Community 5095 - "Dossiê PR #2216"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2216
 
-### Community 5097 - "Dossiê PR #2217"
+### Community 5096 - "Dossiê PR #2217"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2217
 
-### Community 5098 - "Dossiê PR #2219"
+### Community 5097 - "Dossiê PR #2219"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2219
 
-### Community 5099 - "Dossiê PR #2221"
+### Community 5098 - "Dossiê PR #2221"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2221
 
-### Community 5100 - "Dossiê PR #2222"
+### Community 5099 - "Dossiê PR #2222"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2222
 
-### Community 5101 - "Dossiê PR #2241"
+### Community 5100 - "Dossiê PR #2241"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2241
 
-### Community 5102 - "Dossiê PR #2242"
+### Community 5101 - "Dossiê PR #2242"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2242
 
-### Community 5103 - "Dossiê PR #2245"
+### Community 5102 - "Dossiê PR #2245"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2245
 
-### Community 5104 - "Dossiê PR #2249"
+### Community 5103 - "Dossiê PR #2249"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2249
 
-### Community 5105 - "Dossiê PR #2250"
+### Community 5104 - "Dossiê PR #2250"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2250
 
-### Community 5106 - "Dossiê PR #2255"
+### Community 5105 - "Dossiê PR #2255"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2255
 
-### Community 5107 - "Dossiê PR #2261"
+### Community 5106 - "Dossiê PR #2261"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2261
 
-### Community 5108 - "Dossiê PR #2265"
+### Community 5107 - "Dossiê PR #2265"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2265
 
-### Community 5109 - "Dossiê PR #2279"
+### Community 5108 - "Dossiê PR #2279"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2279
 
-### Community 5110 - "Dossie PR #2295 — feat(ci): skip heavy jobs em draft PRs (E71)"
+### Community 5109 - "Dossie PR #2295 — feat(ci): skip heavy jobs em draft PRs (E71)"
 Cohesion: 0.50
 Nodes (3): 1. Regra violada, 2. Veredito final, Dossie PR #2295 — feat(ci): skip heavy jobs em draft PRs (E71)
 
-### Community 5111 - "Dossiê PR #2297"
+### Community 5110 - "Dossiê PR #2297"
 Cohesion: 0.50
 Nodes (3): Análise, Ação, Dossiê PR #2297
 
-### Community 5112 - "Dossie PR #2298 — feat(e75): centraliza versões de toolchain em toolchain.json"
+### Community 5111 - "Dossie PR #2298 — feat(e75): centraliza versões de toolchain em toolchain.json"
 Cohesion: 0.50
 Nodes (3): 1. Regra violada, 2. Veredito final, Dossie PR #2298 — feat(e75): centraliza versões de toolchain em toolchain.json
 
-### Community 5113 - "PR #2468 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130 — recuperação)"
+### Community 5112 - "PR #2468 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130 — recuperação)"
 Cohesion: 0.50
 Nodes (3): Classificação, Por que FECHADA_SEM_MERGE, PR #2468 — feat(metas): seletor Hoje/Semana/Mês na aba Metas (C130 — recuperação)
 
-### Community 5114 - "PR #2489 — fix(e2e): corrigir seletor de telefonia no spec E2E"
+### Community 5113 - "PR #2489 — fix(e2e): corrigir seletor de telefonia no spec E2E"
 Cohesion: 0.50
 Nodes (3): Classificação, PR #2489 — fix(e2e): corrigir seletor de telefonia no spec E2E, Veredito
 
-### Community 5115 - "PR #2493 — chore: atualizar CLAUDE.md e plano de tarefas"
+### Community 5114 - "PR #2493 — chore: atualizar CLAUDE.md e plano de tarefas"
 Cohesion: 0.50
 Nodes (3): Classificação, PR #2493 — chore: atualizar CLAUDE.md e plano de tarefas, Veredito
 
-### Community 5116 - "PR #2508 — fix(deploy-functions): GR-001 timeout curl + @types/node npm install"
+### Community 5115 - "PR #2508 — fix(deploy-functions): GR-001 timeout curl + @types/node npm install"
 Cohesion: 0.50
 Nodes (3): Classificação, Por que REGRA8, PR #2508 — fix(deploy-functions): GR-001 timeout curl + @types/node npm install
 
-### Community 5117 - "PR #2523 — chore(analise-prs): relatório completo de 30 PRs abertas (análise de sessão)"
+### Community 5116 - "PR #2523 — chore(analise-prs): relatório completo de 30 PRs abertas (análise de sessão)"
 Cohesion: 0.50
 Nodes (3): Classificação, Por que DRAFT, PR #2523 — chore(analise-prs): relatório completo de 30 PRs abertas (análise de sessão)
 
-### Community 5118 - "PR #2536 — fix(e2e): workers sempre 2 — elimina timeout do Email fixture no CI (GR-016)"
+### Community 5117 - "PR #2536 — fix(e2e): workers sempre 2 — elimina timeout do Email fixture no CI (GR-016)"
 Cohesion: 0.50
 Nodes (3): Classificação, PR #2536 — fix(e2e): workers sempre 2 — elimina timeout do Email fixture no CI (GR-016), Veredito
 
-### Community 5119 - "PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)"
+### Community 5118 - "PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051)"
 Cohesion: 0.50
 Nodes (3): PR #2555 — feat: unificar ciclo de vida de campanha em useTalkXLifecycle nas 5 telas (X051), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5120 - "PR #2556 — feat: E2E reload test para preservação de rota URL (X052)"
+### Community 5119 - "PR #2556 — feat: E2E reload test para preservação de rota URL (X052)"
 Cohesion: 0.50
 Nodes (3): PR #2556 — feat: E2E reload test para preservação de rota URL (X052), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5121 - "PR #2558 — feat(talkx): trilha de navegação clicável no monitor (X053) [DRAFT]"
+### Community 5120 - "PR #2558 — feat(talkx): trilha de navegação clicável no monitor (X053) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2558 — feat(talkx): trilha de navegação clicável no monitor (X053) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5122 - "PR #2788 — feat: ⌘K palette owner único — useQuery com enabled, botão Buscar e listener duplicado removido (X054) [DRAFT]"
+### Community 5121 - "PR #2788 — feat: ⌘K palette owner único — useQuery com enabled, botão Buscar e listener duplicado removido (X054) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2788 — feat: ⌘K palette owner único — useQuery com enabled, botão Buscar e listener duplicado removido (X054) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5123 - "PR #2805 — fix(ui): Badge não trunca texto longo — overflow quebrava layout"
+### Community 5122 - "PR #2805 — fix(ui): Badge não trunca texto longo — overflow quebrava layout"
 Cohesion: 0.50
 Nodes (3): PR #2805 — fix(ui): Badge não trunca texto longo — overflow quebrava layout, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5124 - "PR #2806 — feat(talkx): X048 — tela de sem permissão específica do TalkX no ViewRouter"
+### Community 5123 - "PR #2806 — feat(talkx): X048 — tela de sem permissão específica do TalkX no ViewRouter"
 Cohesion: 0.50
 Nodes (3): PR #2806 — feat(talkx): X048 — tela de sem permissão específica do TalkX no ViewRouter, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5125 - "PR #2808 — fix(chat): guard de scroll programático evita cancelamento do scrollToIndex"
+### Community 5124 - "PR #2808 — fix(chat): guard de scroll programático evita cancelamento do scrollToIndex"
 Cohesion: 0.50
 Nodes (3): PR #2808 — fix(chat): guard de scroll programático evita cancelamento do scrollToIndex, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5126 - "PR #2809 — feat(copiloto): painel RADAR fases 8–15 visível no chat (CV-071..150)"
+### Community 5125 - "PR #2809 — feat(copiloto): painel RADAR fases 8–15 visível no chat (CV-071..150)"
 Cohesion: 0.50
 Nodes (3): PR #2809 — feat(copiloto): painel RADAR fases 8–15 visível no chat (CV-071..150), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5127 - "PR #2810 — feat(talkx): migrar TalkXSuppression para TalkXDialogShell (X050)"
+### Community 5126 - "PR #2810 — feat(talkx): migrar TalkXSuppression para TalkXDialogShell (X050)"
 Cohesion: 0.50
 Nodes (3): PR #2810 — feat(talkx): migrar TalkXSuppression para TalkXDialogShell (X050), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5128 - "PR #2811 — fix(gmail-oauth): remove exposição de access_token no refresh [DRAFT]"
+### Community 5127 - "PR #2811 — fix(gmail-oauth): remove exposição de access_token no refresh [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2811 — fix(gmail-oauth): remove exposição de access_token no refresh [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5129 - "PR #2812 — feat(talkx): integrar useTalkXLifecycle em TalkXCampaignRunning (X051)"
+### Community 5128 - "PR #2812 — feat(talkx): integrar useTalkXLifecycle em TalkXCampaignRunning (X051)"
 Cohesion: 0.50
 Nodes (3): PR #2812 — feat(talkx): integrar useTalkXLifecycle em TalkXCampaignRunning (X051), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5130 - "PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive [DRAFT]"
+### Community 5129 - "PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2813 — fix(inbox): toast neutro em RLS e undo dois passos no bulk archive [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5131 - "PR #2815 — feat(copilot): adiciona brinde_state em copilot_sessions (CV-026)"
+### Community 5130 - "PR #2815 — feat(copilot): adiciona brinde_state em copilot_sessions (CV-026)"
 Cohesion: 0.50
 Nodes (3): PR #2815 — feat(copilot): adiciona brinde_state em copilot_sessions (CV-026), Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 5132 - "PR #2816 — feat(admin): extrai lógica de banco do MediaMigrationTool para serviço"
+### Community 5131 - "PR #2816 — feat(admin): extrai lógica de banco do MediaMigrationTool para serviço"
 Cohesion: 0.50
 Nodes (3): PR #2816 — feat(admin): extrai lógica de banco do MediaMigrationTool para serviço, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5133 - "PR #2817 — feat(talkx): catálogo talkx_suppression_reasons + migra reason_code enum→text [DRAFT]"
+### Community 5132 - "PR #2817 — feat(talkx): catálogo talkx_suppression_reasons + migra reason_code enum→text [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2817 — feat(talkx): catálogo talkx_suppression_reasons + migra reason_code enum→text [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5134 - "PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação"
+### Community 5133 - "PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação"
 Cohesion: 0.50
 Nodes (3): PR #2818 — fix(team-chat): deep-link ?cid= abre conversa correta ao clicar na notificação, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5135 - "PR #2820 — feat(copilot): renderiza painéis RADAR fases 8-15 no ChatInputArea"
+### Community 5134 - "PR #2820 — feat(copilot): renderiza painéis RADAR fases 8-15 no ChatInputArea"
 Cohesion: 0.50
 Nodes (3): PR #2820 — feat(copilot): renderiza painéis RADAR fases 8-15 no ChatInputArea, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5136 - "PR #2821 — fix: tolerância de relógio nas celebrações e filtro de tipo seguindo back/forward"
+### Community 5135 - "PR #2821 — fix: tolerância de relógio nas celebrações e filtro de tipo seguindo back/forward"
 Cohesion: 0.50
 Nodes (3): PR #2821 — fix: tolerância de relógio nas celebrações e filtro de tipo seguindo back/forward, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5137 - "PR #2822 — feat(monitoring): painel investigação de pausas de instância (IP2) [DRAFT]"
+### Community 5136 - "PR #2822 — feat(monitoring): painel investigação de pausas de instância (IP2) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2822 — feat(monitoring): painel investigação de pausas de instância (IP2) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5138 - "PR #2823 — feat(talkx): filtro por segmento na tabela de destinatários (#2190)"
+### Community 5137 - "PR #2823 — feat(talkx): filtro por segmento na tabela de destinatários (#2190)"
 Cohesion: 0.50
 Nodes (3): PR #2823 — feat(talkx): filtro por segmento na tabela de destinatários (#2190), Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 5139 - "PR #2825 — feat(copilot): painel flutuante RADAR Fase 6 (CV-051–060)"
+### Community 5138 - "PR #2825 — feat(copilot): painel flutuante RADAR Fase 6 (CV-051–060)"
 Cohesion: 0.50
 Nodes (3): PR #2825 — feat(copilot): painel flutuante RADAR Fase 6 (CV-051–060), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5140 - "PR #2826 — fix(talkx): estimativa nula exibe '—' e limpa seleção fantasma pós-delete"
+### Community 5139 - "PR #2826 — fix(talkx): estimativa nula exibe '—' e limpa seleção fantasma pós-delete"
 Cohesion: 0.50
 Nodes (3): PR #2826 — fix(talkx): estimativa nula exibe '—' e limpa seleção fantasma pós-delete, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5141 - "PR #2827 — fix(db): corrige search_path de create_department_invite (S3-01-FIX)"
+### Community 5140 - "PR #2827 — fix(db): corrige search_path de create_department_invite (S3-01-FIX)"
 Cohesion: 0.50
 Nodes (3): PR #2827 — fix(db): corrige search_path de create_department_invite (S3-01-FIX), Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 5142 - "PR #2828 — feat(copilot): motor e telas RADAR Copiloto CV-021–060"
+### Community 5141 - "PR #2828 — feat(copilot): motor e telas RADAR Copiloto CV-021–060"
 Cohesion: 0.50
 Nodes (3): PR #2828 — feat(copilot): motor e telas RADAR Copiloto CV-021–060, Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 5143 - "PR #2829 — fix(db-audit): adiciona exceções 20260901100001 e 20260901200001 ao migration-evidence.json"
+### Community 5142 - "PR #2829 — fix(db-audit): adiciona exceções 20260901100001 e 20260901200001 ao migration-evidence.json"
 Cohesion: 0.50
 Nodes (3): PR #2829 — fix(db-audit): adiciona exceções 20260901100001 e 20260901200001 ao migration-evidence.json, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5144 - "PR #2831 — feat(copilot): motor RADAR ao vivo B·R·I·N·D·E"
+### Community 5143 - "PR #2831 — feat(copilot): motor RADAR ao vivo B·R·I·N·D·E"
 Cohesion: 0.50
 Nodes (3): PR #2831 — feat(copilot): motor RADAR ao vivo B·R·I·N·D·E, Resumo, Veredicto: REGRA8_MIGRATION
 
-### Community 5145 - "PR #2832 — fix(email): corrige contraste do separador no cabeçalho do EmailChatInbox"
+### Community 5144 - "PR #2832 — fix(email): corrige contraste do separador no cabeçalho do EmailChatInbox"
 Cohesion: 0.50
 Nodes (3): PR #2832 — fix(email): corrige contraste do separador no cabeçalho do EmailChatInbox, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5146 - "PR #2834 — feat(copilot): 7 edge functions AI + camada AI nos hooks RADAR + LiveSuggestions #2460 #2473 #2002 [DRAFT]"
+### Community 5145 - "PR #2834 — feat(copilot): 7 edge functions AI + camada AI nos hooks RADAR + LiveSuggestions #2460 #2473 #2002 [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2834 — feat(copilot): 7 edge functions AI + camada AI nos hooks RADAR + LiveSuggestions #2460 #2473 #2002 [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5147 - "PR #2835 — chore(scripts): READMEs, renomear .test→.unit, testes ausentes"
+### Community 5146 - "PR #2835 — chore(scripts): READMEs, renomear .test→.unit, testes ausentes"
 Cohesion: 0.50
 Nodes (3): PR #2835 — chore(scripts): READMEs, renomear .test→.unit, testes ausentes, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5148 - "PR #2836 — fix(test): corrige títulos lowercase em TalkXCampaignRunning.remote-completion (R2-MOD-032)"
+### Community 5147 - "PR #2836 — fix(test): corrige títulos lowercase em TalkXCampaignRunning.remote-completion (R2-MOD-032)"
 Cohesion: 0.50
 Nodes (3): PR #2836 — fix(test): corrige títulos lowercase em TalkXCampaignRunning.remote-completion (R2-MOD-032), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5149 - "PR #2837 — fix(shortcuts): corrige defaultKey do radar-toggle para 'a' (CV-056)"
+### Community 5148 - "PR #2837 — fix(shortcuts): corrige defaultKey do radar-toggle para 'a' (CV-056)"
 Cohesion: 0.50
 Nodes (3): PR #2837 — fix(shortcuts): corrige defaultKey do radar-toggle para 'a' (CV-056), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5150 - "PR #2838 — chore(inventario): atualiza edges.json e rotas.json via auditoria de scripts"
+### Community 5149 - "PR #2838 — chore(inventario): atualiza edges.json e rotas.json via auditoria de scripts"
 Cohesion: 0.50
 Nodes (3): PR #2838 — chore(inventario): atualiza edges.json e rotas.json via auditoria de scripts, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5151 - "PR #2839 — chore(ci): atualiza baseline do lint-ratchet"
+### Community 5150 - "PR #2839 — chore(ci): atualiza baseline do lint-ratchet"
 Cohesion: 0.50
 Nodes (3): PR #2839 — chore(ci): atualiza baseline do lint-ratchet, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5152 - "PR #2840 — chore(docs): documenta geração de contexto no AGENTS.md"
+### Community 5151 - "PR #2840 — chore(docs): documenta geração de contexto no AGENTS.md"
 Cohesion: 0.50
 Nodes (3): PR #2840 — chore(docs): documenta geração de contexto no AGENTS.md, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5153 - "PR #2841 — security(ci): fecha injeção de comando e fail-open no guard GA02"
+### Community 5152 - "PR #2841 — security(ci): fecha injeção de comando e fail-open no guard GA02"
 Cohesion: 0.50
 Nodes (3): PR #2841 — security(ci): fecha injeção de comando e fail-open no guard GA02, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5154 - "PR #2842 — chore(scripts): remove verify-production.mjs, substituído por verify-release-targets.mjs"
+### Community 5153 - "PR #2842 — chore(scripts): remove verify-production.mjs, substituído por verify-release-targets.mjs"
 Cohesion: 0.50
 Nodes (3): PR #2842 — chore(scripts): remove verify-production.mjs, substituído por verify-release-targets.mjs, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5155 - "PR #2844 — chore(auditoria): consolida achados.json/RELATORIO/progresso — FASES 0 e A auditoria-supabase"
+### Community 5154 - "PR #2844 — chore(auditoria): consolida achados.json/RELATORIO/progresso — FASES 0 e A auditoria-supabase"
 Cohesion: 0.50
 Nodes (3): PR #2844 — chore(auditoria): consolida achados.json/RELATORIO/progresso — FASES 0 e A auditoria-supabase, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5156 - "PR #2845 — fix(talkx): placeholder test suite em TalkXCampaignReport.test.tsx"
+### Community 5155 - "PR #2845 — fix(talkx): placeholder test suite em TalkXCampaignReport.test.tsx"
 Cohesion: 0.50
 Nodes (3): PR #2845 — fix(talkx): placeholder test suite em TalkXCampaignReport.test.tsx, Resumo, Veredicto: OBSOLETO_DUPLICATA
 
-### Community 5157 - "PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos"
+### Community 5156 - "PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos"
 Cohesion: 0.50
 Nodes (3): PR #2846 — chore(ci): guard GA02 passa a checar referência órfã e skills idênticos, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5158 - "PR #2847 — feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos e segmentos do relatório"
+### Community 5157 - "PR #2847 — feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos e segmentos do relatório"
 Cohesion: 0.50
 Nodes (3): PR #2847 — feat(talkx): conectar RPCs analytics ao front — ranking, top segmentos e segmentos do relatório, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5159 - "PR #2848 — chore: inventário do estado real (semanal)"
+### Community 5158 - "PR #2848 — chore: inventário do estado real (semanal)"
 Cohesion: 0.50
 Nodes (3): PR #2848 — chore: inventário do estado real (semanal), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5160 - "PR #2850 — ci: registra 4 guards de segurança existentes como steps do CI"
+### Community 5159 - "PR #2850 — ci: registra 4 guards de segurança existentes como steps do CI"
 Cohesion: 0.50
 Nodes (3): PR #2850 — ci: registra 4 guards de segurança existentes como steps do CI, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5161 - "PR #2851 — fix(talkx): restaura testes do relatório de campanha apagados no #2550"
+### Community 5160 - "PR #2851 — fix(talkx): restaura testes do relatório de campanha apagados no #2550"
 Cohesion: 0.50
 Nodes (3): PR #2851 — fix(talkx): restaura testes do relatório de campanha apagados no #2550, Resumo, Veredicto: OBSOLETO_DUPLICATA
 
-### Community 5162 - "PR #2852 — docs(migration): regenera matriz edge × tabela (estava desatualizada)"
+### Community 5161 - "PR #2852 — docs(migration): regenera matriz edge × tabela (estava desatualizada)"
 Cohesion: 0.50
 Nodes (3): PR #2852 — docs(migration): regenera matriz edge × tabela (estava desatualizada), Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5163 - "PR #2853 — chore(resgate): validação exaustiva dos 8 clusters integrados + revert C121 [DRAFT]"
+### Community 5162 - "PR #2853 — chore(resgate): validação exaustiva dos 8 clusters integrados + revert C121 [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2853 — chore(resgate): validação exaustiva dos 8 clusters integrados + revert C121 [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5164 - "PR #2854 — fix(contexto): tipo de coluna truncado e tabelas de outros schemas no gerador de regras [DRAFT]"
+### Community 5163 - "PR #2854 — fix(contexto): tipo de coluna truncado e tabelas de outros schemas no gerador de regras [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2854 — fix(contexto): tipo de coluna truncado e tabelas de outros schemas no gerador de regras [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5165 - "PR #2855 — fix: instalar @types/node via npm no deploy-functions.yml para resolver deno check"
+### Community 5164 - "PR #2855 — fix: instalar @types/node via npm no deploy-functions.yml para resolver deno check"
 Cohesion: 0.50
 Nodes (3): PR #2855 — fix: instalar @types/node via npm no deploy-functions.yml para resolver deno check, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5166 - "PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057) [DRAFT]"
+### Community 5165 - "PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2856 — feat(talkx): prancha TalkXKit — filtros dinâmicos e KPIs reais (X056/X057) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5167 - "PR #2857 — chore(db): sincronizar artefatos derivados do banco"
+### Community 5166 - "PR #2857 — chore(db): sincronizar artefatos derivados do banco"
 Cohesion: 0.50
 Nodes (3): PR #2857 — chore(db): sincronizar artefatos derivados do banco, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5168 - "PR #2858 — ci: pull_request do ci.yml também dispara em ready_for_review"
+### Community 5167 - "PR #2858 — ci: pull_request do ci.yml também dispara em ready_for_review"
 Cohesion: 0.50
 Nodes (3): PR #2858 — ci: pull_request do ci.yml também dispara em ready_for_review, Resumo, Veredicto: REGRA8_WORKFLOW
 
-### Community 5169 - "PR #2859 — fix(security): revoga 99 grants SELECT de anon em todas as tabelas públicas [DRAFT]"
+### Community 5168 - "PR #2859 — fix(security): revoga 99 grants SELECT de anon em todas as tabelas públicas [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2859 — fix(security): revoga 99 grants SELECT de anon em todas as tabelas públicas [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5170 - "PR #2860 — fix: inventário de edges não confunde prefixo de nome, vê invoke com template e segredos de helpers"
+### Community 5169 - "PR #2860 — fix: inventário de edges não confunde prefixo de nome, vê invoke com template e segredos de helpers"
 Cohesion: 0.50
 Nodes (3): PR #2860 — fix: inventário de edges não confunde prefixo de nome, vê invoke com template e segredos de helpers, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5171 - "PR #2861 — test(webhook): contrato F3 — caminho de entrada (ingest_inbound_message) [DRAFT]"
+### Community 5170 - "PR #2861 — test(webhook): contrato F3 — caminho de entrada (ingest_inbound_message) [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2861 — test(webhook): contrato F3 — caminho de entrada (ingest_inbound_message) [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5172 - "PR #2862 — fix(edges): corrige regressão esm.sh → npm: em external-db-proxy e cleanup-rate-limit-logs"
+### Community 5171 - "PR #2862 — fix(edges): corrige regressão esm.sh → npm: em external-db-proxy e cleanup-rate-limit-logs"
 Cohesion: 0.50
 Nodes (3): PR #2862 — fix(edges): corrige regressão esm.sh → npm: em external-db-proxy e cleanup-rate-limit-logs, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5173 - "PR #2863 — docs: banco.md volta a avisar que o db-migrate.yml não tem execução verde ponta a ponta"
+### Community 5172 - "PR #2863 — docs: banco.md volta a avisar que o db-migrate.yml não tem execução verde ponta a ponta"
 Cohesion: 0.50
 Nodes (3): PR #2863 — docs: banco.md volta a avisar que o db-migrate.yml não tem execução verde ponta a ponta, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5174 - "PR #2864 — fix: restaurar test suite TalkXCampaignReport apagado no PR #2550"
+### Community 5173 - "PR #2864 — fix: restaurar test suite TalkXCampaignReport apagado no PR #2550"
 Cohesion: 0.50
 Nodes (3): PR #2864 — fix: restaurar test suite TalkXCampaignReport apagado no PR #2550, Resumo, Veredicto: MERGE_OK_CI_PENDING
 
-### Community 5175 - "PR #2865 — fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes"
+### Community 5174 - "PR #2865 — fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes"
 Cohesion: 0.50
 Nodes (3): PR #2865 — fix(edges): substitui esm.sh por npm: nas 2 edge functions restantes, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5176 - "PR #2866 — fix(talkx): isola queryKeys da palette do Ctrl+K das telas completas"
+### Community 5175 - "PR #2866 — fix(talkx): isola queryKeys da palette do Ctrl+K das telas completas"
 Cohesion: 0.50
 Nodes (3): PR #2866 — fix(talkx): isola queryKeys da palette do Ctrl+K das telas completas, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5177 - "PR #2867 — ci(db-audit): corrige DB Guard offline e DB Live Guard [DRAFT]"
+### Community 5176 - "PR #2867 — ci(db-audit): corrige DB Guard offline e DB Live Guard [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2867 — ci(db-audit): corrige DB Guard offline e DB Live Guard [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5178 - "PR #2868 — fix(edges): substitui esm.sh por npm: em external-db-proxy e cleanup-rate-limit-logs"
+### Community 5177 - "PR #2868 — fix(edges): substitui esm.sh por npm: em external-db-proxy e cleanup-rate-limit-logs"
 Cohesion: 0.50
 Nodes (3): PR #2868 — fix(edges): substitui esm.sh por npm: em external-db-proxy e cleanup-rate-limit-logs, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5179 - "PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning [DRAFT]"
+### Community 5178 - "PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2869 — fix(talkx): isola queryKeys do cmd-palette para evitar cache poisoning [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5180 - "PR #2870 — fix: restaura TalkXCampaignReport.test.tsx — No test suite found quebra CI [DRAFT]"
+### Community 5179 - "PR #2870 — fix: restaura TalkXCampaignReport.test.tsx — No test suite found quebra CI [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2870 — fix: restaura TalkXCampaignReport.test.tsx — No test suite found quebra CI [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5181 - "PR #2871 — docs: atualizar RELATORIO_CI.md e PENDENCIAS.md com estado real pós-PR #2543 [DRAFT]"
+### Community 5180 - "PR #2871 — docs: atualizar RELATORIO_CI.md e PENDENCIAS.md com estado real pós-PR #2543 [DRAFT]"
 Cohesion: 0.50
 Nodes (3): PR #2871 — docs: atualizar RELATORIO_CI.md e PENDENCIAS.md com estado real pós-PR #2543 [DRAFT], Resumo, Veredicto: DRAFT
 
-### Community 5182 - "PR #2872 — fix(radar): CV-056 atalho Ctrl+Shift+A e 5 erros de lint da Fase 6"
+### Community 5181 - "PR #2872 — fix(radar): CV-056 atalho Ctrl+Shift+A e 5 erros de lint da Fase 6"
 Cohesion: 0.50
 Nodes (3): PR #2872 — fix(radar): CV-056 atalho Ctrl+Shift+A e 5 erros de lint da Fase 6, Resumo, Veredicto: AGUARDANDO_CI
 
-### Community 5183 - "PR #2880 — fix(security): sanitiza error.message vazado em gmail-webhook, multiplix-send e talkx-send"
+### Community 5182 - "PR #2880 — fix(security): sanitiza error.message vazado em gmail-webhook, multiplix-send e talkx-send"
 Cohesion: 0.50
 Nodes (3): Motivo DRAFT, PR #2880 — fix(security): sanitiza error.message vazado em gmail-webhook, multiplix-send e talkx-send, Resumo
 
-### Community 5184 - "public.ai_usage_cost_summary"
+### Community 5183 - "public.ai_usage_cost_summary"
 Cohesion: 0.50
 Nodes (3): public.ai_usage_cost_summary(), public.ai_model_prices, public.ai_usage_logs
 
-### Community 5185 - "public.apply_zapp_cron_secrets_l5"
+### Community 5184 - "public.apply_zapp_cron_secrets_l5"
 Cohesion: 0.50
 Nodes (3): public.apply_zapp_cron_secrets_l5(), cron.job, vault.decrypted_secrets
 
-### Community 5186 - "public.assume_conversation"
+### Community 5185 - "public.assume_conversation"
 Cohesion: 0.50
 Nodes (3): public.assume_conversation(), public.contacts, public.queue_members
 
-### Community 5187 - "public.backfill_reminders_to_conversation_tasks"
+### Community 5186 - "public.backfill_reminders_to_conversation_tasks"
 Cohesion: 0.50
 Nodes (3): public.backfill_reminders_to_conversation_tasks(), public.conversation_tasks, public.reminders
 
-### Community 5188 - "public.can_insert_team_conversation_member"
+### Community 5187 - "public.can_insert_team_conversation_member"
 Cohesion: 0.50
 Nodes (3): public.can_insert_team_conversation_member(), public.profiles, public.team_conversation_members
 
-### Community 5189 - "public.claim_due_csat_surveys"
+### Community 5188 - "public.claim_due_csat_surveys"
 Cohesion: 0.50
 Nodes (3): public.claim_due_csat_surveys(), public.contacts, public.csat_surveys
 
-### Community 5190 - "public.claim_multiplix_recipient"
+### Community 5189 - "public.claim_multiplix_recipient"
 Cohesion: 0.50
 Nodes (3): public.claim_multiplix_recipient(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5191 - "public.close_conversation_atomic"
+### Community 5190 - "public.close_conversation_atomic"
 Cohesion: 0.50
 Nodes (3): public.close_conversation_atomic(), public.contacts, public.profiles
 
-### Community 5192 - "public.complete_multiplix_dispatch_if_drained"
+### Community 5191 - "public.complete_multiplix_dispatch_if_drained"
 Cohesion: 0.50
 Nodes (3): public.complete_multiplix_dispatch_if_drained(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5193 - "public.complete_multiplix_dispatch_if_items_drained"
+### Community 5192 - "public.complete_multiplix_dispatch_if_items_drained"
 Cohesion: 0.50
 Nodes (3): public.complete_multiplix_dispatch_if_items_drained(), public.multiplix_delivery_items, public.multiplix_dispatches
 
-### Community 5194 - "public.complete_talkx_campaign_if_drained"
+### Community 5193 - "public.complete_talkx_campaign_if_drained"
 Cohesion: 0.50
 Nodes (3): public.complete_talkx_campaign_if_drained(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 5195 - "public.create_team_group_conversation"
+### Community 5194 - "public.create_team_group_conversation"
 Cohesion: 0.50
 Nodes (3): public.create_team_group_conversation(), public.profiles, public.team_conversations
 
-### Community 5196 - "public.crm_sync_outbox_cron_enabled"
+### Community 5195 - "public.crm_sync_outbox_cron_enabled"
 Cohesion: 0.50
 Nodes (3): public.crm_sync_outbox_cron_enabled(), public.feature_flags, vault.decrypted_secrets
 
-### Community 5197 - "public.dashboard_contact_counts"
+### Community 5196 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5198 - "public.dashboard_hourly_volume"
+### Community 5197 - "public.dashboard_hourly_volume"
 Cohesion: 0.50
 Nodes (3): public.dashboard_hourly_volume(), public.contacts, public.messages
 
-### Community 5199 - "public.evaluate_feature_flags"
+### Community 5198 - "public.evaluate_feature_flags"
 Cohesion: 0.50
 Nodes (3): public.evaluate_feature_flags(), public.feature_flags, public.user_roles
 
-### Community 5200 - "public.find_or_create_direct_conversation"
+### Community 5199 - "public.find_or_create_direct_conversation"
 Cohesion: 0.50
 Nodes (3): public.find_or_create_direct_conversation(), public.team_conversation_members, public.team_conversations
 
-### Community 5201 - "public.fn_capture_csat_replies"
+### Community 5200 - "public.fn_capture_csat_replies"
 Cohesion: 0.50
 Nodes (3): public.fn_capture_csat_replies(), public.csat_surveys, public.messages
 
-### Community 5202 - "public.fn_list_audio_memes_for_user"
+### Community 5201 - "public.fn_list_audio_memes_for_user"
 Cohesion: 0.50
 Nodes (3): public.fn_list_audio_memes_for_user(), public.audio_meme_favorites, public.audio_memes
 
-### Community 5203 - "public.get_crm_sync_health"
+### Community 5202 - "public.get_crm_sync_health"
 Cohesion: 0.50
 Nodes (3): public.get_crm_sync_health(), public.crm_contact_links, public.crm_sync_outbox
 
-### Community 5204 - "public.get_department_whatsapp_mode"
+### Community 5203 - "public.get_department_whatsapp_mode"
 Cohesion: 0.50
 Nodes (3): public.get_department_whatsapp_mode(), public.departments, public.profiles
 
-### Community 5205 - "public.get_instance_token"
+### Community 5204 - "public.get_instance_token"
 Cohesion: 0.50
 Nodes (3): public.get_instance_token(), public.whatsapp_connections, vault.decrypted_secrets
 
-### Community 5206 - "public.grant_agent_achievement_internal"
+### Community 5205 - "public.grant_agent_achievement_internal"
 Cohesion: 0.50
 Nodes (3): public.grant_agent_achievement_internal(), agent_achievements, agent_stats
 
-### Community 5207 - "public.inbox_wait_summary"
+### Community 5206 - "public.inbox_wait_summary"
 Cohesion: 0.50
 Nodes (3): public.inbox_wait_summary(), public.contacts, public.messages
 
-### Community 5208 - "public.is_contact_visible_to_user"
+### Community 5207 - "public.is_contact_visible_to_user"
 Cohesion: 0.50
 Nodes (3): public.is_contact_visible_to_user(), public.contacts, public.queue_members
 
-### Community 5209 - "public.is_last_team_conversation_owner"
+### Community 5208 - "public.is_last_team_conversation_owner"
 Cohesion: 0.50
 Nodes (3): public.is_last_team_conversation_owner(), public.team_conversation_members, public.team_conversations
 
-### Community 5210 - "public.is_team_conversation_creator"
+### Community 5209 - "public.is_team_conversation_creator"
 Cohesion: 0.50
 Nodes (3): public.is_team_conversation_creator(), public.profiles, public.team_conversations
 
-### Community 5211 - "public.is_team_conversation_member"
+### Community 5210 - "public.is_team_conversation_member"
 Cohesion: 0.50
 Nodes (3): public.is_team_conversation_member(), public.profiles, public.team_conversation_members
 
-### Community 5212 - "public.kick_talkx_campaign"
+### Community 5211 - "public.kick_talkx_campaign"
 Cohesion: 0.50
 Nodes (3): public.kick_talkx_campaign(), public.talkx_campaigns, vault.decrypted_secrets
 
-### Community 5213 - "public.leave_team_group"
+### Community 5212 - "public.leave_team_group"
 Cohesion: 0.50
 Nodes (3): public.leave_team_group(), public.team_conversation_members, public.team_conversations
 
-### Community 5214 - "public.list_message_attempts"
+### Community 5213 - "public.list_message_attempts"
 Cohesion: 0.50
 Nodes (3): public.list_message_attempts(), public.messages, public.message_attempts
 
-### Community 5215 - "public.list_multiplix_claimable_items"
+### Community 5214 - "public.list_multiplix_claimable_items"
 Cohesion: 0.50
 Nodes (3): public.list_multiplix_claimable_items(), public.multiplix_blocks, public.multiplix_delivery_items
 
-### Community 5216 - "public.mark_first_response"
+### Community 5215 - "public.mark_first_response"
 Cohesion: 0.50
 Nodes (3): public.mark_first_response(), public.contacts, public.queue_members
 
-### Community 5217 - "public.mark_team_conversation_read"
+### Community 5216 - "public.mark_team_conversation_read"
 Cohesion: 0.50
 Nodes (3): public.mark_team_conversation_read(), public.team_message_receipts, public.team_messages
 
-### Community 5218 - "public.multiplix_create_draft"
+### Community 5217 - "public.multiplix_create_draft"
 Cohesion: 0.50
 Nodes (3): public.multiplix_create_draft(), public.multiplix_recipients, public.profiles
 
-### Community 5219 - "public.multiplix_dispatch_window_is_open"
+### Community 5218 - "public.multiplix_dispatch_window_is_open"
 Cohesion: 0.50
 Nodes (3): public.multiplix_dispatch_window_is_open(), pg_timezone_names, public.multiplix_dispatches
 
-### Community 5220 - "public.my_active_sessions"
+### Community 5219 - "public.my_active_sessions"
 Cohesion: 0.50
 Nodes (3): public.my_active_sessions(), auth.sessions, public.user_sessions
 
-### Community 5221 - "public.my_calls_kpi"
+### Community 5220 - "public.my_calls_kpi"
 Cohesion: 0.50
 Nodes (3): public.my_calls_kpi(), public.calls, public.profiles
 
-### Community 5222 - "public.notify_due_reminders"
+### Community 5221 - "public.notify_due_reminders"
 Cohesion: 0.50
 Nodes (3): public.notify_due_reminders(), public.profiles, public.reminders
 
-### Community 5223 - "public.notify_searchbox_budget"
+### Community 5222 - "public.notify_searchbox_budget"
 Cohesion: 0.50
 Nodes (3): public.notify_searchbox_budget(), public.notifications, public.searchbox_usage_daily
 
-### Community 5224 - "public.persist_sentiment_alert"
+### Community 5223 - "public.persist_sentiment_alert"
 Cohesion: 0.50
 Nodes (3): public.persist_sentiment_alert(), public.audit_logs, public.notifications
 
-### Community 5225 - "public.prevent_contact_assignee_hijack"
+### Community 5224 - "public.prevent_contact_assignee_hijack"
 Cohesion: 0.50
 Nodes (3): public.prevent_contact_assignee_hijack(), public.profiles, public.user_roles
 
-### Community 5226 - "public.reassign_overloaded_agents"
+### Community 5225 - "public.reassign_overloaded_agents"
 Cohesion: 0.50
 Nodes (3): public.reassign_overloaded_agents(), contacts, profiles
 
-### Community 5227 - "public.record_multiplix_item_delivered"
+### Community 5226 - "public.record_multiplix_item_delivered"
 Cohesion: 0.50
 Nodes (3): public.record_multiplix_item_delivered(), public.multiplix_delivery_items, public.multiplix_dispatches
 
-### Community 5228 - "public.record_multiplix_recipient_delivered"
+### Community 5227 - "public.record_multiplix_recipient_delivered"
 Cohesion: 0.50
 Nodes (3): public.record_multiplix_recipient_delivered(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5229 - "public.record_talkx_link_click"
+### Community 5228 - "public.record_talkx_link_click"
 Cohesion: 0.50
 Nodes (3): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients
 
-### Community 5230 - "public.record_talkx_recipient_receipt"
+### Community 5229 - "public.record_talkx_recipient_receipt"
 Cohesion: 0.50
 Nodes (3): public.record_talkx_recipient_receipt(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 5231 - "public.report_message"
+### Community 5230 - "public.report_message"
 Cohesion: 0.50
 Nodes (3): public.report_message(), public.message_reports, public.messages
 
-### Community 5232 - "public.resolve_applicable_first_response_minutes"
+### Community 5231 - "public.resolve_applicable_first_response_minutes"
 Cohesion: 0.50
 Nodes (3): public.resolve_applicable_first_response_minutes(), public.contacts, public.sla_rules
 
-### Community 5233 - "public.return_conversation_to_queue"
+### Community 5232 - "public.return_conversation_to_queue"
 Cohesion: 0.50
 Nodes (3): public.return_conversation_to_queue(), public.contacts, public.queue_members
 
-### Community 5234 - "public.save_talkx_template"
+### Community 5233 - "public.save_talkx_template"
 Cohesion: 0.50
 Nodes (3): public.save_talkx_template(), public.talkx_template_versions, public.talkx_templates
 
-### Community 5235 - "public.searchbox_budget_alert_tick"
+### Community 5234 - "public.searchbox_budget_alert_tick"
 Cohesion: 0.50
 Nodes (3): public.searchbox_budget_alert_tick(), public.searchbox_usage_daily, vault.decrypted_secrets
 
-### Community 5236 - "public.secd_caller_ok"
+### Community 5235 - "public.secd_caller_ok"
 Cohesion: 0.50
 Nodes (3): public.secd_caller_ok(), public.profiles, public.user_roles
 
-### Community 5237 - "public.set_team_member_role"
+### Community 5236 - "public.set_team_member_role"
 Cohesion: 0.50
 Nodes (3): public.set_team_member_role(), public.profiles, public.team_conversation_members
 
-### Community 5238 - "public.should_send_away_message"
+### Community 5237 - "public.should_send_away_message"
 Cohesion: 0.50
 Nodes (3): public.should_send_away_message(), public.away_message_log, public.contacts
 
-### Community 5239 - "public.talkx_analytics_scope"
+### Community 5238 - "public.talkx_analytics_scope"
 Cohesion: 0.50
 Nodes (3): public.talkx_analytics_scope(), public.profiles, public.talkx_campaigns
 
-### Community 5240 - "public.talkx_blacklist_audit_trigger"
+### Community 5239 - "public.talkx_blacklist_audit_trigger"
 Cohesion: 0.50
 Nodes (3): public.talkx_blacklist_audit_trigger(), public.profiles, public.talkx_suppression_reasons
 
-### Community 5241 - "public.talkx_campaign_launch_checks"
+### Community 5240 - "public.talkx_campaign_launch_checks"
 Cohesion: 0.50
 Nodes (3): public.talkx_campaign_launch_checks(), public.profiles, public.talkx_campaigns
 
-### Community 5242 - "public.talkx_campaign_revenue"
+### Community 5241 - "public.talkx_campaign_revenue"
 Cohesion: 0.50
 Nodes (3): public.talkx_campaign_revenue(), public.talkx_campaigns, public.talkx_conversions
 
-### Community 5243 - "public.talkx_campaign_segment_progress"
+### Community 5242 - "public.talkx_campaign_segment_progress"
 Cohesion: 0.50
 Nodes (3): public.talkx_campaign_segment_progress(), public.talkx_campaign_segments, public.talkx_recipients
 
-### Community 5244 - "public.talkx_campaign_window_open"
+### Community 5243 - "public.talkx_campaign_window_open"
 Cohesion: 0.50
 Nodes (3): public.talkx_campaign_window_open(), public.talkx_campaigns, public.talkx_settings
 
-### Community 5245 - "public.talkx_resolve_audience"
+### Community 5244 - "public.talkx_resolve_audience"
 Cohesion: 0.50
 Nodes (3): public.talkx_resolve_audience(), public.contacts, public.talkx_segments
 
-### Community 5246 - "public.talkx_suppression_stats"
+### Community 5245 - "public.talkx_suppression_stats"
 Cohesion: 0.50
 Nodes (3): public.talkx_suppression_stats(), public.talkx_blacklist, public.talkx_campaigns
 
-### Community 5247 - "public.talkx_upsert_link"
+### Community 5246 - "public.talkx_upsert_link"
 Cohesion: 0.50
 Nodes (3): public.talkx_upsert_link(), public.profiles, public.talkx_links
 
-### Community 5248 - "public.transfer_team_conversation_ownership"
+### Community 5247 - "public.transfer_team_conversation_ownership"
 Cohesion: 0.50
 Nodes (3): public.transfer_team_conversation_ownership(), public.team_conversation_members, public.team_conversations
 
-### Community 5249 - "public.transition_multiplix_dispatch"
+### Community 5248 - "public.transition_multiplix_dispatch"
 Cohesion: 0.50
 Nodes (3): public.transition_multiplix_dispatch(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5250 - "public.transition_talkx_campaign"
+### Community 5249 - "public.transition_talkx_campaign"
 Cohesion: 0.50
 Nodes (3): public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 5251 - "public.trigger_due_scheduled_report_configs"
+### Community 5250 - "public.trigger_due_scheduled_report_configs"
 Cohesion: 0.50
 Nodes (3): public.trigger_due_scheduled_report_configs(), public.scheduled_report_configs, vault.decrypted_secrets
 
-### Community 5252 - "contexto/supabase/migrations/20251215160224_cda6461f-44b1-40b5-8fa2-302ba8d7e28d.sql"
+### Community 5251 - "contexto/supabase/migrations/20251215160224_cda6461f-44b1-40b5-8fa2-302ba8d7e28d.sql"
 Cohesion: 0.50
 Nodes (3): public.message_templates, public.update_updated_at_column, update_message_templates_updated_at
 
-### Community 5255 - "contexto/supabase/migrations/20260318134952_fa1e464a-2f91-42df-a9cd-3a5ead79c2ba.sql"
+### Community 5254 - "contexto/supabase/migrations/20260318134952_fa1e464a-2f91-42df-a9cd-3a5ead79c2ba.sql"
 Cohesion: 0.67
 Nodes (3): idx_kb_articles_search, public.search_knowledge_base(), public.knowledge_base_articles
 
-### Community 5256 - "public.sicoob_contact_mapping"
+### Community 5255 - "public.sicoob_contact_mapping"
 Cohesion: 0.50
 Nodes (3): public.sicoob_contact_mapping, public.contacts, public.profiles
 
-### Community 5257 - "contexto/supabase/migrations/20260323120607_76fb16b0-c83c-4e29-9152-fdf9568e159b.sql"
+### Community 5256 - "contexto/supabase/migrations/20260323120607_76fb16b0-c83c-4e29-9152-fdf9568e159b.sql"
 Cohesion: 0.83
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 5258 - "contexto/supabase/migrations/20260401000928_28b1bb54-455f-4df9-849c-18808d0c6069.sql"
+### Community 5257 - "contexto/supabase/migrations/20260401000928_28b1bb54-455f-4df9-849c-18808d0c6069.sql"
 Cohesion: 0.67
 Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5259 - "contexto/supabase/migrations/20260403143300_701ef65b-b23c-4a62-9d26-ab2ce3c41081.sql"
+### Community 5258 - "contexto/supabase/migrations/20260403143300_701ef65b-b23c-4a62-9d26-ab2ce3c41081.sql"
 Cohesion: 0.83
 Nodes (3): idx_performance_snapshots_created_at, idx_performance_snapshots_profile, public.performance_snapshots
 
-### Community 5260 - "contexto/supabase/migrations/20260404122616_0a241f28-00e1-4aa8-a6a5-f6b94b842c7d.sql"
+### Community 5259 - "contexto/supabase/migrations/20260404122616_0a241f28-00e1-4aa8-a6a5-f6b94b842c7d.sql"
 Cohesion: 0.50
 Nodes (3): public.user_service_accounts, public.update_updated_at_column, update_user_service_accounts_updated_at
 
-### Community 5263 - "contexto/supabase/migrations/20260407153654_eb8255fa-eae3-48e4-a9ff-1927a09e7305.sql"
+### Community 5262 - "contexto/supabase/migrations/20260407153654_eb8255fa-eae3-48e4-a9ff-1927a09e7305.sql"
 Cohesion: 0.83
 Nodes (3): idx_voice_command_logs_created_at, idx_voice_command_logs_user_id, public.voice_command_logs
 
-### Community 5264 - "public.is_contact_visible_to_user"
+### Community 5263 - "public.is_contact_visible_to_user"
 Cohesion: 0.50
 Nodes (3): public.is_contact_visible_to_user(), public.contacts, public.profiles
 
-### Community 5267 - "contexto/supabase/migrations/20260410103425_460031ce-8b18-4663-9243-a592dccbb788.sql"
+### Community 5266 - "contexto/supabase/migrations/20260410103425_460031ce-8b18-4663-9243-a592dccbb788.sql"
 Cohesion: 0.67
 Nodes (3): public.get_own_gmail_accounts(), public.gmail_accounts_safe, public.gmail_accounts
 
-### Community 5268 - "contexto/supabase/migrations/20260410172709_22aace64-58a3-48e1-9d57-0a80bba34a13.sql"
+### Community 5267 - "contexto/supabase/migrations/20260410172709_22aace64-58a3-48e1-9d57-0a80bba34a13.sql"
 Cohesion: 0.67
 Nodes (3): idx_conversation_analyses_contact_department, idx_conversation_analyses_department, public.conversation_analyses
 
-### Community 5271 - "public.campaign_contacts"
+### Community 5270 - "public.campaign_contacts"
 Cohesion: 0.50
 Nodes (4): idx_campaign_contacts_campaign, idx_campaign_contacts_campaign_id, idx_campaign_contacts_status, public.campaign_contacts
 
-### Community 5272 - "public.chatbot_executions"
+### Community 5271 - "public.chatbot_executions"
 Cohesion: 0.50
 Nodes (4): idx_chatbot_executions_contact_id, idx_chatbot_executions_flow_id, idx_chatbot_executions_status, public.chatbot_executions
 
-### Community 5273 - "public.email_messages"
+### Community 5272 - "public.email_messages"
 Cohesion: 0.50
 Nodes (4): idx_email_messages_account, idx_email_messages_date, idx_email_messages_thread, public.email_messages
 
-### Community 5274 - "public.email_threads"
+### Community 5273 - "public.email_threads"
 Cohesion: 0.50
 Nodes (4): idx_email_threads_account, idx_email_threads_contact, idx_email_threads_last_message, public.email_threads
 
-### Community 5275 - "public.notifications"
+### Community 5274 - "public.notifications"
 Cohesion: 0.50
 Nodes (4): idx_notifications_created_at, idx_notifications_is_read, idx_notifications_user_id, public.notifications
 
-### Community 5276 - "public.rate_limit_logs"
+### Community 5275 - "public.rate_limit_logs"
 Cohesion: 0.50
 Nodes (4): idx_rate_limit_logs_created, idx_rate_limit_logs_ip, idx_rate_limit_logs_user, public.rate_limit_logs
 
-### Community 5277 - "public.conversation_tasks"
+### Community 5276 - "public.conversation_tasks"
 Cohesion: 0.50
 Nodes (4): idx_tasks_assigned, idx_tasks_contact, idx_tasks_status, public.conversation_tasks
 
-### Community 5279 - "contexto/supabase/migrations/20260830153000_webhook_failures_dead_letter.sql"
+### Community 5278 - "contexto/supabase/migrations/20260830153000_webhook_failures_dead_letter.sql"
 Cohesion: 0.83
 Nodes (3): public.webhook_failures, webhook_failures_endpoint_idx, webhook_failures_resolved_idx
 
-### Community 5281 - "contexto/supabase/migrations/20260901210000_fix_connection_idor_and_drop_dead_secdef.sql"
+### Community 5280 - "contexto/supabase/migrations/20260901210000_fix_connection_idor_and_drop_dead_secdef.sql"
 Cohesion: 0.67
 Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5282 - "contexto/supabase/migrations/20260902000500_fix_idor_get_connection_functions.sql"
+### Community 5281 - "contexto/supabase/migrations/20260902000500_fix_idor_get_connection_functions.sql"
 Cohesion: 0.67
 Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5286 - "contexto/supabase/migrations/20260910090000_talkx_blacklist_v2.sql"
+### Community 5285 - "contexto/supabase/migrations/20260910090000_talkx_blacklist_v2.sql"
 Cohesion: 0.67
 Nodes (3): idx_talkx_blacklist_expires_at, idx_talkx_blacklist_phone, public.talkx_blacklist
 
-### Community 5288 - "public.transition_talkx_campaign"
+### Community 5287 - "public.transition_talkx_campaign"
 Cohesion: 0.50
 Nodes (3): public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 5289 - "public.complete_talkx_campaign_if_drained"
+### Community 5288 - "public.complete_talkx_campaign_if_drained"
 Cohesion: 0.50
 Nodes (3): public.complete_talkx_campaign_if_drained(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 5291 - "public.save_talkx_campaign_draft"
+### Community 5290 - "public.save_talkx_campaign_draft"
 Cohesion: 0.50
 Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
-### Community 5292 - "public.catalog_favorites"
+### Community 5291 - "public.catalog_favorites"
 Cohesion: 0.67
 Nodes (3): idx_catalog_favorites_user_created, public.catalog_favorites, auth.users
 
-### Community 5293 - "public.talkx_campaign_metrics"
+### Community 5292 - "public.talkx_campaign_metrics"
 Cohesion: 0.67
 Nodes (3): public.talkx_benchmarks(), public.talkx_campaign_metrics, public.talkx_campaigns
+
+### Community 5293 - "public.record_talkx_link_click"
+Cohesion: 0.50
+Nodes (3): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients
 
 ### Community 5294 - "public.record_talkx_link_click"
 Cohesion: 0.50
 Nodes (3): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients
 
-### Community 5295 - "public.record_talkx_link_click"
-Cohesion: 0.50
-Nodes (3): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients
-
-### Community 5298 - "public.prevent_contact_assignee_hijack"
+### Community 5297 - "public.prevent_contact_assignee_hijack"
 Cohesion: 0.50
 Nodes (3): public.prevent_contact_assignee_hijack(), profiles, user_roles
 
-### Community 5299 - "contexto/supabase/migrations/20260924225551_add_messages_perf_indexes.sql"
+### Community 5298 - "contexto/supabase/migrations/20260924225551_add_messages_perf_indexes.sql"
 Cohesion: 0.67
 Nodes (3): idx_messages_contact_read_sender, idx_messages_read_sender, public.messages
 
-### Community 5300 - "public.dashboard_contact_counts"
+### Community 5299 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5301 - "public.notify_due_reminders"
+### Community 5300 - "public.notify_due_reminders"
 Cohesion: 0.50
 Nodes (3): public.notify_due_reminders(), public.profiles, public.reminders
 
-### Community 5305 - "public.record_multiplix_recipient_delivered"
+### Community 5304 - "public.record_multiplix_recipient_delivered"
 Cohesion: 0.50
 Nodes (3): public.record_multiplix_recipient_delivered(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5306 - "public.set_team_member_role"
+### Community 5305 - "public.set_team_member_role"
 Cohesion: 0.50
 Nodes (3): public.set_team_member_role(), public.profiles, public.team_conversation_members
 
-### Community 5307 - "public.find_or_create_direct_conversation"
+### Community 5306 - "public.find_or_create_direct_conversation"
 Cohesion: 0.50
 Nodes (3): public.find_or_create_direct_conversation(), public.profiles, public.team_conversations
 
-### Community 5308 - "public.multiplix_blocks"
+### Community 5307 - "public.multiplix_blocks"
 Cohesion: 0.50
 Nodes (3): public.multiplix_blocks, public, public.multiplix_dispatches
 
-### Community 5314 - "public.transition_multiplix_dispatch"
+### Community 5313 - "public.transition_multiplix_dispatch"
 Cohesion: 0.50
 Nodes (3): public.transition_multiplix_dispatch(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5316 - "public.notify_due_tasks"
+### Community 5315 - "public.notify_due_tasks"
 Cohesion: 0.50
 Nodes (3): public.notify_due_tasks(), public.conversation_tasks, public.profiles
 
-### Community 5318 - "contexto/supabase/migrations/20260928550000_team_chat_e19_department_whatsapp_cred_rpc.sql"
+### Community 5317 - "contexto/supabase/migrations/20260928550000_team_chat_e19_department_whatsapp_cred_rpc.sql"
 Cohesion: 0.67
 Nodes (3): public.get_department_whatsapp_api_key(), public.get_department_whatsapp_credentials(), public.departments
 
-### Community 5319 - "contexto/supabase/migrations/20260928600000_team_chat_e25_team_messages_integrity.sql"
+### Community 5318 - "contexto/supabase/migrations/20260928600000_team_chat_e25_team_messages_integrity.sql"
 Cohesion: 0.67
 Nodes (3): idx_team_messages_conv_created, idx_team_messages_reply_to, public.team_messages
 
-### Community 5321 - "public.find_or_create_direct_conversation"
+### Community 5320 - "public.find_or_create_direct_conversation"
 Cohesion: 0.50
 Nodes (3): public.find_or_create_direct_conversation(), public.team_conversation_members, public.team_conversations
 
-### Community 5322 - "idx_team_conversations_dept_unique"
+### Community 5321 - "idx_team_conversations_dept_unique"
 Cohesion: 0.50
 Nodes (3): idx_team_conversations_dept_unique, public.departments, public.team_conversations
 
-### Community 5323 - "contexto/supabase/migrations/20260929210000_team_chat_e31_conversation_members_constraints.sql"
+### Community 5322 - "contexto/supabase/migrations/20260929210000_team_chat_e31_conversation_members_constraints.sql"
 Cohesion: 0.67
 Nodes (3): idx_team_conv_members_conv_muted, idx_team_conv_members_profile_id, public.team_conversation_members
 
-### Community 5328 - "contexto/supabase/migrations/20260930240000_cron_secret_dedicado_l5.sql"
+### Community 5327 - "contexto/supabase/migrations/20260930240000_cron_secret_dedicado_l5.sql"
 Cohesion: 0.67
 Nodes (3): public.get_avatars_refresh_cron_secret(), public.get_connection_health_check_cron_secret(), vault.decrypted_secrets
 
-### Community 5330 - "public.apply_zapp_cron_secrets_l5"
+### Community 5329 - "public.apply_zapp_cron_secrets_l5"
 Cohesion: 0.50
 Nodes (3): public.apply_zapp_cron_secrets_l5(), cron.job, vault.decrypted_secrets
 
-### Community 5331 - "public.dashboard_contact_counts"
+### Community 5330 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5332 - "public.apply_zapp_cron_secrets_l5"
+### Community 5331 - "public.apply_zapp_cron_secrets_l5"
 Cohesion: 0.50
 Nodes (3): public.apply_zapp_cron_secrets_l5(), cron.job, vault.decrypted_secrets
 
-### Community 5334 - "public.mark_team_conversation_read"
+### Community 5333 - "public.mark_team_conversation_read"
 Cohesion: 0.50
 Nodes (3): public.mark_team_conversation_read(), public.team_message_receipts, public.team_messages
 
-### Community 5335 - "public.save_talkx_campaign_draft"
+### Community 5334 - "public.save_talkx_campaign_draft"
 Cohesion: 0.50
 Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
-### Community 5336 - "public.multiplix_create_draft"
+### Community 5335 - "public.multiplix_create_draft"
 Cohesion: 0.50
 Nodes (3): public.multiplix_create_draft(), public.multiplix_recipients, public.profiles
+
+### Community 5336 - "public.save_talkx_campaign_draft"
+Cohesion: 0.50
+Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
 ### Community 5337 - "public.save_talkx_campaign_draft"
 Cohesion: 0.50
 Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
-### Community 5338 - "public.save_talkx_campaign_draft"
-Cohesion: 0.50
-Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
-
-### Community 5339 - "public.transition_multiplix_dispatch"
+### Community 5338 - "public.transition_multiplix_dispatch"
 Cohesion: 0.50
 Nodes (3): public.transition_multiplix_dispatch(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5340 - "public.record_multiplix_item_delivered"
+### Community 5339 - "public.record_multiplix_item_delivered"
 Cohesion: 0.50
 Nodes (3): public.record_multiplix_item_delivered(), public.multiplix_delivery_items, public.multiplix_dispatches
 
-### Community 5341 - "contexto/supabase/migrations/20261002611230_ia051_correlacao_de_execucao.sql"
+### Community 5340 - "contexto/supabase/migrations/20261002611230_ia051_correlacao_de_execucao.sql"
 Cohesion: 0.67
 Nodes (3): idx_ai_usage_logs_job_id, idx_ai_usage_logs_request_id, public.ai_usage_logs
 
-### Community 5343 - "public.ai_usage_cost_summary"
+### Community 5342 - "public.ai_usage_cost_summary"
 Cohesion: 0.50
 Nodes (3): public.ai_usage_cost_summary(), public.ai_model_prices, public.ai_usage_logs
 
-### Community 5345 - "public.whatsapp_connections"
+### Community 5344 - "public.whatsapp_connections"
 Cohesion: 0.50
 Nodes (4): idx_wc_is_default, public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5347 - "public.get_department_whatsapp_mode"
+### Community 5346 - "public.get_department_whatsapp_mode"
 Cohesion: 0.50
 Nodes (3): public.get_department_whatsapp_mode(), public.departments, public.profiles
 
-### Community 5348 - "public.dashboard_contact_counts"
+### Community 5347 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5351 - "public.ai_usage_cost_summary"
+### Community 5350 - "public.ai_usage_cost_summary"
 Cohesion: 0.50
 Nodes (3): public.ai_usage_cost_summary(), public.ai_model_prices, public.ai_usage_logs
 
-### Community 5352 - "public . get_department_whatsapp_mode"
+### Community 5351 - "public . get_department_whatsapp_mode"
 Cohesion: 0.50
 Nodes (3): public . get_department_whatsapp_mode(), public.departments, public.profiles
 
-### Community 5353 - "public . talkx_engine_alerts"
+### Community 5352 - "public . talkx_engine_alerts"
 Cohesion: 0.50
 Nodes (3): public . talkx_engine_alerts(), public.talkx_alerts, public.talkx_engine_health
 
-### Community 5355 - "public.can_insert_team_conversation_member"
+### Community 5354 - "public.can_insert_team_conversation_member"
 Cohesion: 0.50
 Nodes (3): public.can_insert_team_conversation_member(), public.profiles, public.team_conversation_members
 
-### Community 5356 - "public.multiplix_delivery_items"
+### Community 5355 - "public.multiplix_delivery_items"
 Cohesion: 0.50
 Nodes (4): idx_multiplix_delivery_items_block_id, idx_multiplix_delivery_items_recipient_id, idx_multiplix_delivery_items_voice_asset_id, public.multiplix_delivery_items
 
-### Community 5357 - "public.sla_rules"
+### Community 5356 - "public.sla_rules"
 Cohesion: 0.50
 Nodes (4): idx_sla_rules_agent_id, idx_sla_rules_contact_id, idx_sla_rules_queue_id, public.sla_rules
 
-### Community 5358 - "public.talkx_test_sends"
+### Community 5357 - "public.talkx_test_sends"
 Cohesion: 0.50
 Nodes (4): idx_talkx_test_sends_campaign_id, idx_talkx_test_sends_connection_id, idx_talkx_test_sends_template_id, public.talkx_test_sends
 
-### Community 5359 - "public.talkx_campaign_window_open"
+### Community 5358 - "public.talkx_campaign_window_open"
 Cohesion: 0.50
 Nodes (3): public.talkx_campaign_window_open(), public.talkx_campaigns, public.talkx_settings
 
-### Community 5360 - "contexto/supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql"
+### Community 5359 - "contexto/supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql"
 Cohesion: 0.67
 Nodes (3): public.set_conversation_status(), public.set_conversations_status(), public.contacts
 
-### Community 5361 - "public.ai_usage_cost_summary"
+### Community 5360 - "public.ai_usage_cost_summary"
 Cohesion: 0.50
 Nodes (3): public.ai_usage_cost_summary(), public.ai_model_prices, public.ai_usage_logs
 
-### Community 5362 - "CV-016 — Coalescência e cancelamento (delegada a IA-048)"
+### Community 5361 - "CV-016 — Coalescência e cancelamento (delegada a IA-048)"
 Cohesion: 0.50
 Nodes (3): Contrato esperado de IA-048, CV-016 — Coalescência e cancelamento (delegada a IA-048), Ligação com o painel (CV-018)
 
-### Community 5363 - "12. LAYOUT GLOBAL DESKTOP"
+### Community 5362 - "12. LAYOUT GLOBAL DESKTOP"
 Cohesion: 0.50
 Nodes (4): 12. LAYOUT GLOBAL DESKTOP, Header global, Page content, Sidebar
 
-### Community 5364 - "14. PAGE HEADER"
+### Community 5363 - "14. PAGE HEADER"
 Cohesion: 0.50
 Nodes (4): 14. PAGE HEADER, Ações, Não fazer, Ícone contextual
 
-### Community 5365 - "16. TOOLBAR DE FILTROS"
+### Community 5364 - "16. TOOLBAR DE FILTROS"
 Cohesion: 0.50
 Nodes (4): 16. TOOLBAR DE FILTROS, Density, Search, Segmented filters
 
-### Community 5366 - "24. EDITOR / STUDIO SHELL"
+### Community 5365 - "24. EDITOR / STUDIO SHELL"
 Cohesion: 0.50
 Nodes (4): 24. EDITOR / STUDIO SHELL, Header do editor, Stepper, Workspace
 
-### Community 5367 - "38. MICROINTERAÇÕES"
+### Community 5366 - "38. MICROINTERAÇÕES"
 Cohesion: 0.50
 Nodes (4): 38. MICROINTERAÇÕES, Durações, Easing, Regras
 
-### Community 5368 - "40. IMAGENS"
+### Community 5367 - "40. IMAGENS"
 Cohesion: 0.50
 Nodes (4): 40. IMAGENS, Card images, Magazine cover / hero, Product imagery
 
-### Community 5369 - "4. PALETA CANÔNICA BLUE PREMIUM"
+### Community 5368 - "4. PALETA CANÔNICA BLUE PREMIUM"
 Cohesion: 0.50
 Nodes (4): 4.1 Core, 4.2 Regra de tradução para o repositório, 4.3 Alpha recomendada para azul, 4. PALETA CANÔNICA BLUE PREMIUM
 
-### Community 5370 - "2. CONTEXTO TÉCNICO DO ZAPP WEB V2"
+### Community 5369 - "2. CONTEXTO TÉCNICO DO ZAPP WEB V2"
 Cohesion: 0.50
 Nodes (4): 2.1 Fontes existentes, 2.2 Motion existente, 2.3 Tokens existentes, 2. CONTEXTO TÉCNICO DO ZAPP WEB V2
 
-### Community 5371 - "38. MICROINTERAÇÕES / MOTION"
+### Community 5370 - "38. MICROINTERAÇÕES / MOTION"
 Cohesion: 0.50
 Nodes (4): 38. MICROINTERAÇÕES / MOTION, Durações, Easing, Regras
 
-### Community 5372 - "9. BACKDROP E BLUR"
+### Community 5371 - "9. BACKDROP E BLUR"
 Cohesion: 0.50
 Nodes (4): 9. BACKDROP E BLUR, Dialog overlay, Drawer, Header sticky
 
-### Community 5373 - "Manual de Design, UX/UI, Interação e Implementação para Claude"
+### Community 5372 - "Manual de Design, UX/UI, Interação e Implementação para Claude"
 Cohesion: 0.50
 Nodes (4): Linguagem oficial: **ZAPP DARKBLUE PREMIUM / CONVERSATION OPS**, Manual de Design, UX/UI, Interação e Implementação para Claude, Versão 1.0 — 07/09/2026, ZAPP WEB V2 — DARKBLUE PREMIUM DESIGN SYSTEM
 
-### Community 5374 - "8. EVENTOS DE CHATS"
+### Community 5373 - "8. EVENTOS DE CHATS"
 Cohesion: 0.50
 Nodes (4): 8.1 CHATS_UPSERT, 8.2 CHATS_UPDATE, 8.3 CHATS_DELETE, 8. EVENTOS DE CHATS
 
-### Community 5375 - "Parte 3 — Natureza da inteligência por indicador/recurso (IA-006)"
+### Community 5374 - "Parte 3 — Natureza da inteligência por indicador/recurso (IA-006)"
 Cohesion: 0.50
 Nodes (4): Equivalências indevidas a eliminar (síntese para IA-006), Onde a UI apresenta estimativa/índice como se fosse medida, Parte 3 — Natureza da inteligência por indicador/recurso (IA-006), G()
 
-### Community 5376 - "Matriz edge function x tabela"
+### Community 5375 - "Matriz edge function x tabela"
 Cohesion: 0.50
 Nodes (3): Matriz edge function x tabela, Por função, Por tabela
 
-### Community 5377 - "public.email_labels"
+### Community 5376 - "public.email_labels"
 Cohesion: 0.67
 Nodes (3): idx_email_labels_account, public.email_labels, public.gmail_accounts
 
-### Community 5378 - "table_entity_versions.sql"
+### Community 5377 - "table_entity_versions.sql"
 Cohesion: 0.83
 Nodes (3): idx_versions_date, idx_versions_entity, public.entity_versions
 
-### Community 5379 - "table_gmail_accounts.sql"
+### Community 5378 - "table_gmail_accounts.sql"
 Cohesion: 0.50
 Nodes (3): public.gmail_accounts, public.update_updated_at_column, update_gmail_accounts_updated_at
 
-### Community 5380 - "PLANO — NOME ACESSÍVEL DO BOTÃO DE PLAY NA ABA ARQUIVOS (A06b) — 1 ETAPA"
+### Community 5379 - "PLANO — NOME ACESSÍVEL DO BOTÃO DE PLAY NA ABA ARQUIVOS (A06b) — 1 ETAPA"
 Cohesion: 0.50
 Nodes (3): Decisão, Etapa única, PLANO — NOME ACESSÍVEL DO BOTÃO DE PLAY NA ABA ARQUIVOS (A06b) — 1 ETAPA
 
-### Community 5381 - "PLANO — RESTAURAR AS OPÇÕES DE 6 E 8 COLUNAS DO GRID DE ARQUIVOS (reverte a D01 do plano de 07/10)"
+### Community 5380 - "PLANO — RESTAURAR AS OPÇÕES DE 6 E 8 COLUNAS DO GRID DE ARQUIVOS (reverte a D01 do plano de 07/10)"
 Cohesion: 0.50
 Nodes (3): O que foi feito, PLANO — RESTAURAR AS OPÇÕES DE 6 E 8 COLUNAS DO GRID DE ARQUIVOS (reverte a D01 do plano de 07/10), Prova
 
-### Community 5382 - "Prova — régua axe de Tarefas / Quadro / Dashboard (N-079)"
+### Community 5381 - "Prova — régua axe de Tarefas / Quadro / Dashboard (N-079)"
 Cohesion: 0.50
 Nodes (3): Prova — régua axe de Tarefas / Quadro / Dashboard (N-079), Verde depois (com as correções), Vermelho antes (sem os `aria-label` de ModeSwitcher e OnboardingChecklist; resto igual)
 
-### Community 5383 - "email_threads"
+### Community 5382 - "email_threads"
 Cohesion: 0.67
 Nodes (4): email_labels, email_messages, email_threads, gmail_accounts
 
-### Community 5400 - "multiplix-scope.test.sh"
+### Community 5399 - "multiplix-scope.test.sh"
 Cohesion: 0.83
 Nodes (3): fail(), pass(), multiplix-scope.test.sh script
 
-### Community 5403 - "F2 · Mutações executadas (E21)"
+### Community 5402 - "F2 · Mutações executadas (E21)"
 Cohesion: 0.50
 Nodes (3): F2 · Mutações executadas (E21), Leitura do resultado, Observação honesta sobre a primeira M5
 
-### Community 5404 - "dialogKeys.ts"
+### Community 5403 - "dialogKeys.ts"
 Cohesion: 0.50
 Nodes (3): ActiveTool, DialogKey, DialogState
 
-### Community 5406 - ".then"
+### Community 5405 - ".then"
 Cohesion: 0.50
 Nodes (3): makeRecordingChain(), chain, setup()
 
-### Community 5407 - "useSLAScopeNames.test.tsx"
+### Community 5406 - "useSLAScopeNames.test.tsx"
 Cohesion: 0.67
 Nodes (3): h, render(), wrapper()
 
-### Community 5408 - "public.email_messages"
+### Community 5407 - "public.email_messages"
 Cohesion: 0.50
 Nodes (4): idx_email_messages_account, idx_email_messages_date, idx_email_messages_thread, public.email_messages
 
-### Community 5409 - "public.email_threads"
+### Community 5408 - "public.email_threads"
 Cohesion: 0.50
 Nodes (4): idx_email_threads_account, idx_email_threads_contact, idx_email_threads_last_message, public.email_threads
 
-### Community 5410 - "public.notifications"
+### Community 5409 - "public.notifications"
 Cohesion: 0.50
 Nodes (4): idx_notifications_created_at, idx_notifications_is_read, idx_notifications_user_id, public.notifications
 
-### Community 5411 - "public.rate_limit_logs"
+### Community 5410 - "public.rate_limit_logs"
 Cohesion: 0.50
 Nodes (4): idx_rate_limit_logs_created, idx_rate_limit_logs_ip, idx_rate_limit_logs_user, public.rate_limit_logs
 
-### Community 5412 - "public.conversation_tasks"
+### Community 5411 - "public.conversation_tasks"
 Cohesion: 0.50
 Nodes (4): idx_tasks_assigned, idx_tasks_contact, idx_tasks_status, public.conversation_tasks
 
-### Community 5413 - "whatsapp_connections"
+### Community 5412 - "whatsapp_connections"
 Cohesion: 0.50
 Nodes (4): public.whatsapp_connections_agent, public.whatsapp_connections_public, public.whatsapp_connections_safe, whatsapp_connections
 
-### Community 5414 - "public.allowed_countries"
+### Community 5413 - "public.allowed_countries"
 Cohesion: 0.50
 Nodes (4): allowed_countries_country_code_key, allowed_countries_pkey, idx_allowed_countries_code, public.allowed_countries
 
-### Community 5415 - "public.blocked_countries"
+### Community 5414 - "public.blocked_countries"
 Cohesion: 0.50
 Nodes (4): blocked_countries_country_code_key, blocked_countries_pkey, idx_blocked_countries_code, public.blocked_countries
 
-### Community 5416 - "public.business_hours"
+### Community 5415 - "public.business_hours"
 Cohesion: 0.50
 Nodes (4): business_hours_pkey, business_hours_whatsapp_connection_id_day_of_week_key, idx_business_hours_connection, public.business_hours
 
-### Community 5417 - "public.campaigns"
+### Community 5416 - "public.campaigns"
 Cohesion: 0.50
 Nodes (4): campaigns_pkey, idx_campaigns_created_by, idx_campaigns_status, public.campaigns
 
-### Community 5418 - "public.contact_custom_fields"
+### Community 5417 - "public.contact_custom_fields"
 Cohesion: 0.50
 Nodes (4): contact_custom_fields_pkey, idx_contact_custom_fields_contact, idx_contact_custom_fields_unique, public.contact_custom_fields
 
-### Community 5419 - "public.contact_notes"
+### Community 5418 - "public.contact_notes"
 Cohesion: 0.50
 Nodes (4): contact_notes_pkey, idx_contact_notes_author_id, idx_contact_notes_contact_id, public.contact_notes
 
-### Community 5420 - "public.conversation_closures"
+### Community 5419 - "public.conversation_closures"
 Cohesion: 0.50
 Nodes (4): conversation_closures_pkey, idx_closures_contact, idx_closures_reason, public.conversation_closures
 
-### Community 5421 - "public.conversation_events"
+### Community 5420 - "public.conversation_events"
 Cohesion: 0.50
 Nodes (4): conversation_events_pkey, idx_conversation_events_contact, idx_conversation_events_type, public.conversation_events
 
-### Community 5422 - "public.conversation_snoozes"
+### Community 5421 - "public.conversation_snoozes"
 Cohesion: 0.50
 Nodes (4): conversation_snoozes_pkey, idx_snoozes_contact, idx_snoozes_until, public.conversation_snoozes
 
-### Community 5423 - "public.email_labels"
+### Community 5422 - "public.email_labels"
 Cohesion: 0.50
 Nodes (4): email_labels_gmail_account_id_gmail_label_id_key, email_labels_pkey, idx_email_labels_account, public.email_labels
 
-### Community 5424 - "public.goals_configurations"
+### Community 5423 - "public.goals_configurations"
 Cohesion: 0.50
 Nodes (4): goals_configurations_pkey, goals_configurations_profile_id_goal_type_key, goals_configurations_queue_id_goal_type_key, public.goals_configurations
 
-### Community 5425 - "public.nps_surveys"
+### Community 5424 - "public.nps_surveys"
 Cohesion: 0.50
 Nodes (4): idx_nps_surveys_contact, idx_nps_surveys_created, nps_surveys_pkey, public.nps_surveys
 
-### Community 5426 - "public.password_reset_requests"
+### Community 5425 - "public.password_reset_requests"
 Cohesion: 0.50
 Nodes (4): idx_password_reset_requests_status, idx_password_reset_requests_user, password_reset_requests_pkey, public.password_reset_requests
 
-### Community 5427 - "public.performance_snapshots"
+### Community 5426 - "public.performance_snapshots"
 Cohesion: 0.50
 Nodes (4): idx_performance_snapshots_created_at, idx_performance_snapshots_profile, performance_snapshots_pkey, public.performance_snapshots
 
-### Community 5428 - "public.query_telemetry"
+### Community 5427 - "public.query_telemetry"
 Cohesion: 0.50
 Nodes (4): idx_query_telemetry_created_at, idx_query_telemetry_severity, query_telemetry_pkey, public.query_telemetry
 
-### Community 5429 - "public.reminders"
+### Community 5428 - "public.reminders"
 Cohesion: 0.50
 Nodes (4): idx_reminders_profile, idx_reminders_remind_at, reminders_pkey, public.reminders
 
-### Community 5430 - "public.number_reputation"
+### Community 5429 - "public.number_reputation"
 Cohesion: 0.50
 Nodes (4): idx_reputation_connection, number_reputation_pkey, number_reputation_whatsapp_connection_id_key, public.number_reputation
 
-### Community 5431 - "public.security_alerts"
+### Community 5430 - "public.security_alerts"
 Cohesion: 0.50
 Nodes (4): idx_security_alerts_created, idx_security_alerts_type, security_alerts_pkey, public.security_alerts
 
-### Community 5432 - "public.talkx_blacklist"
+### Community 5431 - "public.talkx_blacklist"
 Cohesion: 0.50
 Nodes (4): idx_talkx_blacklist_contact, public.talkx_blacklist, talkx_blacklist_contact_id_key, talkx_blacklist_pkey
 
-### Community 5433 - "public.talkx_campaigns"
+### Community 5432 - "public.talkx_campaigns"
 Cohesion: 0.50
 Nodes (4): idx_talkx_campaigns_created_by, idx_talkx_campaigns_status, public.talkx_campaigns, talkx_campaigns_pkey
 
-### Community 5434 - "public.user_sessions"
+### Community 5433 - "public.user_sessions"
 Cohesion: 0.50
 Nodes (4): idx_user_sessions_active, idx_user_sessions_user_id, public.user_sessions, user_sessions_pkey
 
-### Community 5435 - "public.voice_command_logs"
+### Community 5434 - "public.voice_command_logs"
 Cohesion: 0.50
 Nodes (4): idx_voice_command_logs_created_at, idx_voice_command_logs_user_id, public.voice_command_logs, voice_command_logs_pkey
 
-### Community 5438 - "supabase/migrations/20251215160224_cda6461f-44b1-40b5-8fa2-302ba8d7e28d.sql"
+### Community 5437 - "supabase/migrations/20251215160224_cda6461f-44b1-40b5-8fa2-302ba8d7e28d.sql"
 Cohesion: 0.50
 Nodes (3): public.message_templates, public.update_updated_at_column, update_message_templates_updated_at
 
-### Community 5441 - "supabase/migrations/20260318134952_fa1e464a-2f91-42df-a9cd-3a5ead79c2ba.sql"
+### Community 5440 - "supabase/migrations/20260318134952_fa1e464a-2f91-42df-a9cd-3a5ead79c2ba.sql"
 Cohesion: 0.67
 Nodes (3): idx_kb_articles_search, public.search_knowledge_base(), public.knowledge_base_articles
 
-### Community 5442 - "public.sicoob_contact_mapping"
+### Community 5441 - "public.sicoob_contact_mapping"
 Cohesion: 0.50
 Nodes (3): public.sicoob_contact_mapping, public.contacts, public.profiles
 
-### Community 5443 - "supabase/migrations/20260323120607_76fb16b0-c83c-4e29-9152-fdf9568e159b.sql"
+### Community 5442 - "supabase/migrations/20260323120607_76fb16b0-c83c-4e29-9152-fdf9568e159b.sql"
 Cohesion: 0.83
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 5444 - "supabase/migrations/20260401000928_28b1bb54-455f-4df9-849c-18808d0c6069.sql"
+### Community 5443 - "supabase/migrations/20260401000928_28b1bb54-455f-4df9-849c-18808d0c6069.sql"
 Cohesion: 0.67
 Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5445 - "supabase/migrations/20260403143300_701ef65b-b23c-4a62-9d26-ab2ce3c41081.sql"
+### Community 5444 - "supabase/migrations/20260403143300_701ef65b-b23c-4a62-9d26-ab2ce3c41081.sql"
 Cohesion: 0.83
 Nodes (3): idx_performance_snapshots_created_at, idx_performance_snapshots_profile, public.performance_snapshots
 
-### Community 5446 - "supabase/migrations/20260404122616_0a241f28-00e1-4aa8-a6a5-f6b94b842c7d.sql"
+### Community 5445 - "supabase/migrations/20260404122616_0a241f28-00e1-4aa8-a6a5-f6b94b842c7d.sql"
 Cohesion: 0.50
 Nodes (3): public.user_service_accounts, public.update_updated_at_column, update_user_service_accounts_updated_at
 
-### Community 5449 - "supabase/migrations/20260407153654_eb8255fa-eae3-48e4-a9ff-1927a09e7305.sql"
+### Community 5448 - "supabase/migrations/20260407153654_eb8255fa-eae3-48e4-a9ff-1927a09e7305.sql"
 Cohesion: 0.83
 Nodes (3): idx_voice_command_logs_created_at, idx_voice_command_logs_user_id, public.voice_command_logs
 
-### Community 5450 - "public.is_contact_visible_to_user"
+### Community 5449 - "public.is_contact_visible_to_user"
 Cohesion: 0.50
 Nodes (3): public.is_contact_visible_to_user(), public.contacts, public.profiles
 
-### Community 5453 - "supabase/migrations/20260410103425_460031ce-8b18-4663-9243-a592dccbb788.sql"
+### Community 5452 - "supabase/migrations/20260410103425_460031ce-8b18-4663-9243-a592dccbb788.sql"
 Cohesion: 0.67
 Nodes (3): public.get_own_gmail_accounts(), public.gmail_accounts_safe, public.gmail_accounts
 
-### Community 5454 - "supabase/migrations/20260410172709_22aace64-58a3-48e1-9d57-0a80bba34a13.sql"
+### Community 5453 - "supabase/migrations/20260410172709_22aace64-58a3-48e1-9d57-0a80bba34a13.sql"
 Cohesion: 0.67
 Nodes (3): idx_conversation_analyses_contact_department, idx_conversation_analyses_department, public.conversation_analyses
 
-### Community 5457 - "public.campaign_contacts"
+### Community 5456 - "public.campaign_contacts"
 Cohesion: 0.50
 Nodes (4): idx_campaign_contacts_campaign, idx_campaign_contacts_campaign_id, idx_campaign_contacts_status, public.campaign_contacts
 
-### Community 5458 - "public.chatbot_executions"
+### Community 5457 - "public.chatbot_executions"
 Cohesion: 0.50
 Nodes (4): idx_chatbot_executions_contact_id, idx_chatbot_executions_flow_id, idx_chatbot_executions_status, public.chatbot_executions
 
-### Community 5459 - "public.email_messages"
+### Community 5458 - "public.email_messages"
 Cohesion: 0.50
 Nodes (4): idx_email_messages_account, idx_email_messages_date, idx_email_messages_thread, public.email_messages
 
-### Community 5460 - "public.email_threads"
+### Community 5459 - "public.email_threads"
 Cohesion: 0.50
 Nodes (4): idx_email_threads_account, idx_email_threads_contact, idx_email_threads_last_message, public.email_threads
 
-### Community 5461 - "public.notifications"
+### Community 5460 - "public.notifications"
 Cohesion: 0.50
 Nodes (4): idx_notifications_created_at, idx_notifications_is_read, idx_notifications_user_id, public.notifications
 
-### Community 5462 - "public.rate_limit_logs"
+### Community 5461 - "public.rate_limit_logs"
 Cohesion: 0.50
 Nodes (4): idx_rate_limit_logs_created, idx_rate_limit_logs_ip, idx_rate_limit_logs_user, public.rate_limit_logs
 
-### Community 5463 - "public.conversation_tasks"
+### Community 5462 - "public.conversation_tasks"
 Cohesion: 0.50
 Nodes (4): idx_tasks_assigned, idx_tasks_contact, idx_tasks_status, public.conversation_tasks
 
-### Community 5464 - "public.calls"
+### Community 5463 - "public.calls"
 Cohesion: 0.50
 Nodes (4): idx_calls_agent_id, idx_calls_contact_id, idx_calls_whatsapp_connection_id, public.calls
 
-### Community 5465 - "public.contact_purchases"
+### Community 5464 - "public.contact_purchases"
 Cohesion: 0.50
 Nodes (4): idx_contact_purchases_contact_id, idx_contact_purchases_created_by, idx_contact_purchases_deal_id, public.contact_purchases
 
-### Community 5466 - "public.messages"
+### Community 5465 - "public.messages"
 Cohesion: 0.50
 Nodes (4): idx_messages_agent_id, idx_messages_channel_connection_id, idx_messages_whatsapp_connection_id, public.messages
 
-### Community 5467 - "public.payment_links"
+### Community 5466 - "public.payment_links"
 Cohesion: 0.50
 Nodes (4): idx_payment_links_contact_id, idx_payment_links_created_by, idx_payment_links_deal_id, public.payment_links
 
-### Community 5468 - "public.sales_deals"
+### Community 5467 - "public.sales_deals"
 Cohesion: 0.50
 Nodes (4): idx_sales_deals_assigned_to, idx_sales_deals_contact_id, idx_sales_deals_stage_id, public.sales_deals
 
-### Community 5469 - "public.scheduled_messages"
+### Community 5468 - "public.scheduled_messages"
 Cohesion: 0.50
 Nodes (4): idx_scheduled_messages_contact_id, idx_scheduled_messages_created_by, idx_scheduled_messages_whatsapp_connection_id, public.scheduled_messages
 
-### Community 5470 - "public.whisper_messages"
+### Community 5469 - "public.whisper_messages"
 Cohesion: 0.50
 Nodes (4): idx_whisper_messages_contact_id, idx_whisper_messages_sender_id, idx_whisper_messages_target_agent_id, public.whisper_messages
 
-### Community 5473 - "supabase/migrations/20260830153000_webhook_failures_dead_letter.sql"
+### Community 5472 - "supabase/migrations/20260830153000_webhook_failures_dead_letter.sql"
 Cohesion: 0.83
 Nodes (3): public.webhook_failures, webhook_failures_endpoint_idx, webhook_failures_resolved_idx
 
-### Community 5475 - "supabase/migrations/20260901210000_fix_connection_idor_and_drop_dead_secdef.sql"
+### Community 5474 - "supabase/migrations/20260901210000_fix_connection_idor_and_drop_dead_secdef.sql"
 Cohesion: 0.67
 Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5476 - "supabase/migrations/20260902000500_fix_idor_get_connection_functions.sql"
+### Community 5475 - "supabase/migrations/20260902000500_fix_idor_get_connection_functions.sql"
 Cohesion: 0.67
 Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5477 - "supabase/migrations/20260902100003_lid_audit_snapshot.sql"
+### Community 5476 - "supabase/migrations/20260902100003_lid_audit_snapshot.sql"
 Cohesion: 0.83
 Nodes (3): idx_lid_snapshot_contact, idx_lid_snapshot_phone, public.lid_audit_snapshot_20260902
 
-### Community 5481 - "public.talkx_template_variants"
+### Community 5480 - "public.talkx_template_variants"
 Cohesion: 0.67
 Nodes (3): idx_talkx_template_variants_template, public.talkx_template_variants, public.talkx_templates
 
-### Community 5482 - "supabase/migrations/20260910090000_talkx_blacklist_v2.sql"
+### Community 5481 - "supabase/migrations/20260910090000_talkx_blacklist_v2.sql"
 Cohesion: 0.67
 Nodes (3): idx_talkx_blacklist_expires_at, idx_talkx_blacklist_phone, public.talkx_blacklist
 
-### Community 5485 - "public.catalog_favorites"
+### Community 5484 - "public.catalog_favorites"
 Cohesion: 0.67
 Nodes (3): idx_catalog_favorites_user_created, public.catalog_favorites, auth.users
 
-### Community 5486 - "public.talkx_campaign_metrics"
+### Community 5485 - "public.talkx_campaign_metrics"
 Cohesion: 0.67
 Nodes (3): public.talkx_benchmarks(), public.talkx_campaign_metrics, public.talkx_campaigns
+
+### Community 5486 - "public.record_talkx_link_click"
+Cohesion: 0.50
+Nodes (3): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients
 
 ### Community 5487 - "public.record_talkx_link_click"
 Cohesion: 0.50
 Nodes (3): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients
 
-### Community 5488 - "public.record_talkx_link_click"
-Cohesion: 0.50
-Nodes (3): public.record_talkx_link_click(), public.talkx_links, public.talkx_recipients
-
-### Community 5490 - "supabase/migrations/20260924225551_add_messages_perf_indexes.sql"
+### Community 5489 - "supabase/migrations/20260924225551_add_messages_perf_indexes.sql"
 Cohesion: 0.67
 Nodes (3): idx_messages_contact_read_sender, idx_messages_read_sender, public.messages
 
-### Community 5491 - "public.dashboard_contact_counts"
+### Community 5490 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5492 - "public.notify_due_reminders"
+### Community 5491 - "public.notify_due_reminders"
 Cohesion: 0.50
 Nodes (3): public.notify_due_reminders(), public.profiles, public.reminders
 
-### Community 5496 - "auth.users"
+### Community 5495 - "auth.users"
 Cohesion: 0.50
 Nodes (4): auth.users, public.ai_usage_logs, public.profiles, public.query_telemetry
 
-### Community 5497 - "public.find_or_create_direct_conversation"
+### Community 5496 - "public.find_or_create_direct_conversation"
 Cohesion: 0.50
 Nodes (3): public.find_or_create_direct_conversation(), public.profiles, public.team_conversations
 
-### Community 5507 - "supabase_migrations.reserve_migration_version"
+### Community 5506 - "supabase_migrations.reserve_migration_version"
 Cohesion: 0.67
 Nodes (3): supabase_migrations.reserve_migration_version(), supabase_migrations.version_reservations, supabase_migrations.schema_migrations
 
-### Community 5509 - "public.notify_due_tasks"
+### Community 5508 - "public.notify_due_tasks"
 Cohesion: 0.50
 Nodes (3): public.notify_due_tasks(), public.conversation_tasks, public.profiles
 
-### Community 5512 - "supabase/migrations/20260928550000_team_chat_e19_department_whatsapp_cred_rpc.sql"
+### Community 5511 - "supabase/migrations/20260928550000_team_chat_e19_department_whatsapp_cred_rpc.sql"
 Cohesion: 0.67
 Nodes (3): public.get_department_whatsapp_api_key(), public.get_department_whatsapp_credentials(), public.departments
 
-### Community 5513 - "supabase/migrations/20260928600000_team_chat_e25_team_messages_integrity.sql"
+### Community 5512 - "supabase/migrations/20260928600000_team_chat_e25_team_messages_integrity.sql"
 Cohesion: 0.67
 Nodes (3): idx_team_messages_conv_created, idx_team_messages_reply_to, public.team_messages
 
-### Community 5516 - "public.find_or_create_direct_conversation"
+### Community 5515 - "public.find_or_create_direct_conversation"
 Cohesion: 0.50
 Nodes (3): public.find_or_create_direct_conversation(), public.team_conversation_members, public.team_conversations
 
-### Community 5517 - "idx_team_conversations_dept_unique"
+### Community 5516 - "idx_team_conversations_dept_unique"
 Cohesion: 0.50
 Nodes (3): idx_team_conversations_dept_unique, public.departments, public.team_conversations
 
-### Community 5518 - "supabase/migrations/20260929210000_team_chat_e31_conversation_members_constraints.sql"
+### Community 5517 - "supabase/migrations/20260929210000_team_chat_e31_conversation_members_constraints.sql"
 Cohesion: 0.67
 Nodes (3): idx_team_conv_members_conv_muted, idx_team_conv_members_profile_id, public.team_conversation_members
 
-### Community 5522 - "supabase/migrations/20260930240000_cron_secret_dedicado_l5.sql"
+### Community 5521 - "supabase/migrations/20260930240000_cron_secret_dedicado_l5.sql"
 Cohesion: 0.67
 Nodes (3): public.get_avatars_refresh_cron_secret(), public.get_connection_health_check_cron_secret(), vault.decrypted_secrets
 
-### Community 5523 - "public.apply_zapp_cron_secrets_l5"
+### Community 5522 - "public.apply_zapp_cron_secrets_l5"
 Cohesion: 0.50
 Nodes (3): public.apply_zapp_cron_secrets_l5(), cron.job, vault.decrypted_secrets
 
-### Community 5524 - "public.dashboard_contact_counts"
+### Community 5523 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5525 - "public.apply_zapp_cron_secrets_l5"
+### Community 5524 - "public.apply_zapp_cron_secrets_l5"
 Cohesion: 0.50
 Nodes (3): public.apply_zapp_cron_secrets_l5(), cron.job, vault.decrypted_secrets
 
-### Community 5527 - "public.mark_team_conversation_read"
+### Community 5526 - "public.mark_team_conversation_read"
 Cohesion: 0.50
 Nodes (3): public.mark_team_conversation_read(), public.team_message_receipts, public.team_messages
 
-### Community 5528 - "public.save_talkx_campaign_draft"
+### Community 5527 - "public.save_talkx_campaign_draft"
 Cohesion: 0.50
 Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
-### Community 5529 - "public.multiplix_create_draft"
+### Community 5528 - "public.multiplix_create_draft"
 Cohesion: 0.50
 Nodes (3): public.multiplix_create_draft(), public.multiplix_recipients, public.profiles
+
+### Community 5529 - "public.save_talkx_campaign_draft"
+Cohesion: 0.50
+Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
 ### Community 5530 - "public.save_talkx_campaign_draft"
 Cohesion: 0.50
@@ -28569,671 +28568,667 @@ Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_
 Cohesion: 0.50
 Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
 
-### Community 5532 - "public.save_talkx_campaign_draft"
-Cohesion: 0.50
-Nodes (3): public.save_talkx_campaign_draft(), public.profiles, public.whatsapp_connections
-
-### Community 5533 - "supabase/migrations/20261002611230_ia051_correlacao_de_execucao.sql"
+### Community 5532 - "supabase/migrations/20261002611230_ia051_correlacao_de_execucao.sql"
 Cohesion: 0.67
 Nodes (3): idx_ai_usage_logs_job_id, idx_ai_usage_logs_request_id, public.ai_usage_logs
 
-### Community 5535 - "public.ai_usage_cost_summary"
+### Community 5534 - "public.ai_usage_cost_summary"
 Cohesion: 0.50
 Nodes (3): public.ai_usage_cost_summary(), public.ai_model_prices, public.ai_usage_logs
 
-### Community 5537 - "public.whatsapp_connections"
+### Community 5536 - "public.whatsapp_connections"
 Cohesion: 0.50
 Nodes (4): idx_wc_is_default, public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 5538 - "public.reassign_overloaded_agents"
+### Community 5537 - "public.reassign_overloaded_agents"
 Cohesion: 0.50
 Nodes (4): public.reassign_overloaded_agents(), contacts, profiles, queue_members
 
-### Community 5539 - "public.multiplix_materialize_legacy_queue"
+### Community 5538 - "public.multiplix_materialize_legacy_queue"
 Cohesion: 0.50
 Nodes (3): public.multiplix_materialize_legacy_queue(), public.multiplix_dispatches, public.multiplix_recipients
 
-### Community 5540 - "public.dashboard_contact_counts"
+### Community 5539 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5543 - "public.find_or_create_direct_conversation"
+### Community 5542 - "public.find_or_create_direct_conversation"
 Cohesion: 0.50
 Nodes (3): public.find_or_create_direct_conversation(), public.team_conversation_members, public.team_conversations
 
-### Community 5544 - "public.ai_usage_cost_summary"
+### Community 5543 - "public.ai_usage_cost_summary"
 Cohesion: 0.50
 Nodes (3): public.ai_usage_cost_summary(), public.ai_model_prices, public.ai_usage_logs
 
-### Community 5545 - "public.find_or_create_direct_conversation"
+### Community 5544 - "public.find_or_create_direct_conversation"
 Cohesion: 0.50
 Nodes (3): public.find_or_create_direct_conversation(), public.team_conversation_members, public.team_conversations
 
-### Community 5546 - "public.transition_talkx_campaign"
+### Community 5545 - "public.transition_talkx_campaign"
 Cohesion: 0.50
 Nodes (3): public.transition_talkx_campaign(), public.talkx_campaigns, public.talkx_recipients
 
-### Community 5549 - "public.talkx_resolve_audience"
+### Community 5548 - "public.talkx_resolve_audience"
 Cohesion: 0.50
 Nodes (3): public.talkx_resolve_audience(), public.contacts, public.talkx_segments
 
-### Community 5550 - "public.report_message"
+### Community 5549 - "public.report_message"
 Cohesion: 0.50
 Nodes (3): public.report_message(), public.message_reports, public.messages
 
-### Community 5552 - "supabase/migrations/20261013230004_inbox_unread_total.sql"
+### Community 5551 - "supabase/migrations/20261013230004_inbox_unread_total.sql"
 Cohesion: 0.67
 Nodes (3): idx_messages_unread_conversas, public.inbox_unread_total(), public.messages
 
-### Community 5553 - "public.agent_workload"
+### Community 5552 - "public.agent_workload"
 Cohesion: 0.50
 Nodes (3): public.agent_workload(), public.contacts, public.messages
 
-### Community 5555 - "public.inbox_wait_summary"
+### Community 5554 - "public.inbox_wait_summary"
 Cohesion: 0.50
 Nodes (3): public.inbox_wait_summary(), public.contacts, public.messages
 
-### Community 5556 - "supabase/migrations/20261016050617_messages_trgm_busca.sql"
+### Community 5555 - "supabase/migrations/20261016050617_messages_trgm_busca.sql"
 Cohesion: 0.67
 Nodes (3): idx_messages_content_trgm, idx_messages_transcription_trgm, public.messages
 
-### Community 5558 - "public.can_insert_team_conversation_member"
+### Community 5557 - "public.can_insert_team_conversation_member"
 Cohesion: 0.50
 Nodes (3): public.can_insert_team_conversation_member(), public.profiles, public.team_conversation_members
 
-### Community 5560 - "public.multiplix_delivery_items"
+### Community 5559 - "public.multiplix_delivery_items"
 Cohesion: 0.50
 Nodes (4): idx_multiplix_delivery_items_block_id, idx_multiplix_delivery_items_recipient_id, idx_multiplix_delivery_items_voice_asset_id, public.multiplix_delivery_items
 
-### Community 5561 - "public.sla_rules"
+### Community 5560 - "public.sla_rules"
 Cohesion: 0.50
 Nodes (4): idx_sla_rules_agent_id, idx_sla_rules_contact_id, idx_sla_rules_queue_id, public.sla_rules
 
-### Community 5562 - "public.talkx_test_sends"
+### Community 5561 - "public.talkx_test_sends"
 Cohesion: 0.50
 Nodes (4): idx_talkx_test_sends_campaign_id, idx_talkx_test_sends_connection_id, idx_talkx_test_sends_template_id, public.talkx_test_sends
 
-### Community 5563 - "public.talkx_campaign_window_open"
+### Community 5562 - "public.talkx_campaign_window_open"
 Cohesion: 0.50
 Nodes (3): public.talkx_campaign_window_open(), public.talkx_campaigns, public.talkx_settings
 
-### Community 5564 - "supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql"
+### Community 5563 - "supabase/migrations/20261114120000_set_conversations_status_encerramento_repetido.sql"
 Cohesion: 0.67
 Nodes (3): public.set_conversation_status(), public.set_conversations_status(), public.contacts
 
-### Community 5565 - "public.ai_usage_cost_summary"
+### Community 5564 - "public.ai_usage_cost_summary"
 Cohesion: 0.50
 Nodes (3): public.ai_usage_cost_summary(), public.ai_model_prices, public.ai_usage_logs
 
-### Community 5566 - "public.dashboard_contact_counts"
+### Community 5565 - "public.dashboard_contact_counts"
 Cohesion: 0.50
 Nodes (3): public.dashboard_contact_counts(), contacts, conversation_sla
 
-### Community 5567 - "20261129172000_dash084_execucao_idempotente.sql"
+### Community 5566 - "20261129172000_dash084_execucao_idempotente.sql"
 Cohesion: 0.67
 Nodes (3): idx_scheduled_report_configs_next_send, public.claim_scheduled_report(), public.scheduled_report_configs
 
-### Community 5568 - "public.multiplix_list_ufs"
+### Community 5567 - "public.multiplix_list_ufs"
 Cohesion: 0.50
 Nodes (3): public.multiplix_list_ufs(), public.companies, public.company_addresses
 
-### Community 5676 - "campaigns"
+### Community 5675 - "campaigns"
 Cohesion: 0.67
 Nodes (3): campaign_ab_variants, campaign_contacts, campaigns
 
-### Community 5687 - "Legado de funcionalidades + varredura do código (fachadas) — revalidação 28/11/2026"
+### Community 5686 - "Legado de funcionalidades + varredura do código (fachadas) — revalidação 28/11/2026"
 Cohesion: 0.67
 Nodes (3): Fachadas e promessas visíveis que não funcionam, Legado de funcionalidades + varredura do código (fachadas) — revalidação 28/11/2026, Placar
 
-### Community 5870 - "idx_agent_stats_level"
+### Community 5869 - "idx_agent_stats_level"
 Cohesion: 0.67
 Nodes (3): idx_agent_stats_level, idx_agent_stats_xp, public.agent_stats
 
-### Community 5871 - "idx_blocked_ips_expires"
+### Community 5870 - "idx_blocked_ips_expires"
 Cohesion: 0.67
 Nodes (3): idx_blocked_ips_expires, idx_blocked_ips_ip, public.blocked_ips
 
-### Community 5872 - "idx_campaigns_created_by"
+### Community 5871 - "idx_campaigns_created_by"
 Cohesion: 0.67
 Nodes (3): idx_campaigns_created_by, idx_campaigns_status, public.campaigns
 
-### Community 5873 - "idx_closures_contact"
+### Community 5872 - "idx_closures_contact"
 Cohesion: 0.67
 Nodes (3): idx_closures_contact, idx_closures_reason, public.conversation_closures
 
-### Community 5874 - "idx_contact_custom_fields_contact"
+### Community 5873 - "idx_contact_custom_fields_contact"
 Cohesion: 0.67
 Nodes (3): idx_contact_custom_fields_contact, idx_contact_custom_fields_unique, public.contact_custom_fields
 
-### Community 5875 - "idx_contact_notes_author_id"
+### Community 5874 - "idx_contact_notes_author_id"
 Cohesion: 0.67
 Nodes (3): idx_contact_notes_author_id, idx_contact_notes_contact_id, public.contact_notes
 
-### Community 5876 - "idx_conversation_events_contact"
+### Community 5875 - "idx_conversation_events_contact"
 Cohesion: 0.67
 Nodes (3): idx_conversation_events_contact, idx_conversation_events_type, public.conversation_events
 
-### Community 5877 - "idx_health_logs_checked_at"
+### Community 5876 - "idx_health_logs_checked_at"
 Cohesion: 0.67
 Nodes (3): idx_health_logs_checked_at, idx_health_logs_connection_checked, public.connection_health_logs
 
-### Community 5878 - "idx_login_attempts_email"
+### Community 5877 - "idx_login_attempts_email"
 Cohesion: 0.67
 Nodes (3): idx_login_attempts_email, idx_login_attempts_locked, public.login_attempts
 
-### Community 5879 - "idx_nps_surveys_contact"
+### Community 5878 - "idx_nps_surveys_contact"
 Cohesion: 0.67
 Nodes (3): idx_nps_surveys_contact, idx_nps_surveys_created, public.nps_surveys
 
-### Community 5880 - "idx_passkey_credentials_credential_id"
+### Community 5879 - "idx_passkey_credentials_credential_id"
 Cohesion: 0.67
 Nodes (3): idx_passkey_credentials_credential_id, idx_passkey_credentials_user_id, public.passkey_credentials
 
-### Community 5881 - "idx_password_reset_requests_status"
+### Community 5880 - "idx_password_reset_requests_status"
 Cohesion: 0.67
 Nodes (3): idx_password_reset_requests_status, idx_password_reset_requests_user, public.password_reset_requests
 
-### Community 5882 - "idx_performance_snapshots_created_at"
+### Community 5881 - "idx_performance_snapshots_created_at"
 Cohesion: 0.67
 Nodes (3): idx_performance_snapshots_created_at, idx_performance_snapshots_profile, public.performance_snapshots
 
-### Community 5883 - "idx_products_active"
+### Community 5882 - "idx_products_active"
 Cohesion: 0.67
 Nodes (3): idx_products_active, idx_products_category, public.products
 
-### Community 5884 - "idx_query_telemetry_created_at"
+### Community 5883 - "idx_query_telemetry_created_at"
 Cohesion: 0.67
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 5885 - "idx_reminders_profile"
+### Community 5884 - "idx_reminders_profile"
 Cohesion: 0.67
 Nodes (3): idx_reminders_profile, idx_reminders_remind_at, public.reminders
 
-### Community 5886 - "idx_security_alerts_created"
+### Community 5885 - "idx_security_alerts_created"
 Cohesion: 0.67
 Nodes (3): idx_security_alerts_created, idx_security_alerts_type, public.security_alerts
 
-### Community 5887 - "idx_snoozes_contact"
+### Community 5886 - "idx_snoozes_contact"
 Cohesion: 0.67
 Nodes (3): idx_snoozes_contact, idx_snoozes_until, public.conversation_snoozes
 
-### Community 5888 - "idx_talkx_campaigns_created_by"
+### Community 5887 - "idx_talkx_campaigns_created_by"
 Cohesion: 0.67
 Nodes (3): idx_talkx_campaigns_created_by, idx_talkx_campaigns_status, public.talkx_campaigns
 
-### Community 5889 - "idx_talkx_recipients_campaign"
+### Community 5888 - "idx_talkx_recipients_campaign"
 Cohesion: 0.67
 Nodes (3): idx_talkx_recipients_campaign, idx_talkx_recipients_status, public.talkx_recipients
 
-### Community 5890 - "idx_team_members_conversation"
+### Community 5889 - "idx_team_members_conversation"
 Cohesion: 0.67
 Nodes (3): idx_team_members_conversation, idx_team_members_profile, public.team_conversation_members
 
-### Community 5891 - "idx_user_devices_fingerprint"
+### Community 5890 - "idx_user_devices_fingerprint"
 Cohesion: 0.67
 Nodes (3): idx_user_devices_fingerprint, idx_user_devices_user_id, public.user_devices
 
-### Community 5892 - "idx_user_sessions_active"
+### Community 5891 - "idx_user_sessions_active"
 Cohesion: 0.67
 Nodes (3): idx_user_sessions_active, idx_user_sessions_user_id, public.user_sessions
 
-### Community 5893 - "idx_versions_date"
+### Community 5892 - "idx_versions_date"
 Cohesion: 0.67
 Nodes (3): idx_versions_date, idx_versions_entity, public.entity_versions
 
-### Community 5894 - "idx_voice_command_logs_created_at"
+### Community 5893 - "idx_voice_command_logs_created_at"
 Cohesion: 0.67
 Nodes (3): idx_voice_command_logs_created_at, idx_voice_command_logs_user_id, public.voice_command_logs
 
-### Community 5912 - "idx_goals_configurations_profile_id"
+### Community 5911 - "idx_goals_configurations_profile_id"
 Cohesion: 0.67
 Nodes (3): idx_goals_configurations_profile_id, idx_goals_configurations_queue_id, public.goals_configurations
 
-### Community 5913 - "idx_messages_contact_id"
+### Community 5912 - "idx_messages_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_messages_contact_id, idx_messages_whatsapp_connection_id, public.messages
 
-### Community 5964 - "public.get_department_whatsapp_api_key"
+### Community 5963 - "public.get_department_whatsapp_api_key"
 Cohesion: 0.67
 Nodes (3): public.get_department_whatsapp_api_key(), public.get_department_whatsapp_credentials(), public.departments
 
-### Community 5965 - "public.reassign_overloaded_agents"
+### Community 5964 - "public.reassign_overloaded_agents"
 Cohesion: 0.67
 Nodes (3): public.reassign_overloaded_agents(), contacts, profiles
 
-### Community 5980 - "idx_conversation_events_from_queue_id"
+### Community 5979 - "idx_conversation_events_from_queue_id"
 Cohesion: 0.67
 Nodes (3): idx_conversation_events_from_queue_id, idx_conversation_events_to_queue_id, public.conversation_events
 
-### Community 5981 - "idx_instance_pauses_paused_by"
+### Community 5980 - "idx_instance_pauses_paused_by"
 Cohesion: 0.67
 Nodes (3): idx_instance_pauses_paused_by, idx_instance_pauses_resumed_by, public.instance_pauses
 
-### Community 5982 - "idx_messages_audio_meme_id"
+### Community 5981 - "idx_messages_audio_meme_id"
 Cohesion: 0.67
 Nodes (3): idx_messages_audio_meme_id, idx_messages_channel_connection_id, public.messages
 
-### Community 5983 - "idx_sla_alert_events_queue_id"
+### Community 5982 - "idx_sla_alert_events_queue_id"
 Cohesion: 0.67
 Nodes (3): idx_sla_alert_events_queue_id, idx_sla_alert_events_resolved_by, public.sla_alert_events
 
-### Community 5984 - "idx_team_conversations_direct_member_a"
+### Community 5983 - "idx_team_conversations_direct_member_a"
 Cohesion: 0.67
 Nodes (3): idx_team_conversations_direct_member_a, idx_team_conversations_direct_member_b, public.team_conversations
 
-### Community 5998 - "1. VISÃO GERAL"
+### Community 5997 - "1. VISÃO GERAL"
 Cohesion: 0.67
 Nodes (3): 1.1 Fluxo de Dados, 1.2 Eventos Ativos (26), 1. VISÃO GERAL
 
-### Community 5999 - "3. ESTRUTURA BASE DOS EVENTOS"
+### Community 5998 - "3. ESTRUTURA BASE DOS EVENTOS"
 Cohesion: 0.67
 Nodes (3): 3.1 Payload Genérico, 3.2 Exemplo Real, 3. ESTRUTURA BASE DOS EVENTOS
 
-### Community 6000 - "followup_sequences"
+### Community 5999 - "followup_sequences"
 Cohesion: 0.67
 Nodes (3): followup_executions, followup_sequences, followup_steps
 
-### Community 6016 - "idx_conversation_events_contact"
+### Community 6015 - "idx_conversation_events_contact"
 Cohesion: 0.67
 Nodes (3): idx_conversation_events_contact, idx_conversation_events_type, public.conversation_events
 
-### Community 6017 - "idx_health_logs_checked_at"
+### Community 6016 - "idx_health_logs_checked_at"
 Cohesion: 0.67
 Nodes (3): idx_health_logs_checked_at, idx_health_logs_connection_checked, public.connection_health_logs
 
-### Community 6018 - "idx_kb_articles_search"
+### Community 6017 - "idx_kb_articles_search"
 Cohesion: 0.67
 Nodes (3): idx_kb_articles_search, public.search_knowledge_base(), public.knowledge_base_articles
 
-### Community 6019 - "idx_nps_surveys_contact"
+### Community 6018 - "idx_nps_surveys_contact"
 Cohesion: 0.67
 Nodes (3): idx_nps_surveys_contact, idx_nps_surveys_created, public.nps_surveys
 
-### Community 6020 - "idx_passkey_credentials_credential_id"
+### Community 6019 - "idx_passkey_credentials_credential_id"
 Cohesion: 0.67
 Nodes (3): idx_passkey_credentials_credential_id, idx_passkey_credentials_user_id, public.passkey_credentials
 
-### Community 6021 - "idx_performance_snapshots_created_at"
+### Community 6020 - "idx_performance_snapshots_created_at"
 Cohesion: 0.67
 Nodes (3): idx_performance_snapshots_created_at, idx_performance_snapshots_profile, public.performance_snapshots
 
-### Community 6022 - "idx_products_active"
+### Community 6021 - "idx_products_active"
 Cohesion: 0.67
 Nodes (3): idx_products_active, idx_products_category, public.products
 
-### Community 6023 - "idx_query_telemetry_created_at"
+### Community 6022 - "idx_query_telemetry_created_at"
 Cohesion: 0.67
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 6024 - "idx_reminders_profile"
+### Community 6023 - "idx_reminders_profile"
 Cohesion: 0.67
 Nodes (3): idx_reminders_profile, idx_reminders_remind_at, public.reminders
 
-### Community 6025 - "idx_security_alerts_created"
+### Community 6024 - "idx_security_alerts_created"
 Cohesion: 0.67
 Nodes (3): idx_security_alerts_created, idx_security_alerts_type, public.security_alerts
 
-### Community 6026 - "idx_snoozes_contact"
+### Community 6025 - "idx_snoozes_contact"
 Cohesion: 0.67
 Nodes (3): idx_snoozes_contact, idx_snoozes_until, public.conversation_snoozes
 
-### Community 6027 - "idx_talkx_recipients_campaign"
+### Community 6026 - "idx_talkx_recipients_campaign"
 Cohesion: 0.67
 Nodes (3): idx_talkx_recipients_campaign, idx_talkx_recipients_status, public.talkx_recipients
 
-### Community 6028 - "idx_user_devices_fingerprint"
+### Community 6027 - "idx_user_devices_fingerprint"
 Cohesion: 0.67
 Nodes (3): idx_user_devices_fingerprint, idx_user_devices_user_id, public.user_devices
 
-### Community 6029 - "idx_user_sessions_active"
+### Community 6028 - "idx_user_sessions_active"
 Cohesion: 0.67
 Nodes (3): idx_user_sessions_active, idx_user_sessions_user_id, public.user_sessions
 
-### Community 6030 - "idx_versions_date"
+### Community 6029 - "idx_versions_date"
 Cohesion: 0.67
 Nodes (3): idx_versions_date, idx_versions_entity, public.entity_versions
 
-### Community 6031 - "idx_voice_command_logs_created_at"
+### Community 6030 - "idx_voice_command_logs_created_at"
 Cohesion: 0.67
 Nodes (3): idx_voice_command_logs_created_at, idx_voice_command_logs_user_id, public.voice_command_logs
+
+### Community 6031 - "public.get_connection_instance"
+Cohesion: 0.67
+Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
 ### Community 6032 - "public.get_connection_instance"
 Cohesion: 0.67
 Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
 
-### Community 6033 - "public.get_connection_instance"
-Cohesion: 0.67
-Nodes (3): public.get_connection_instance(), public.get_connection_qr_code(), public.whatsapp_connections
-
-### Community 6034 - "public.is_account_locked"
+### Community 6033 - "public.is_account_locked"
 Cohesion: 0.67
 Nodes (3): public.is_account_locked(), public.record_failed_login(), public.login_attempts
 
-### Community 6035 - "on_agent_stats_update_level"
+### Community 6034 - "on_agent_stats_update_level"
 Cohesion: 0.67
 Nodes (3): on_agent_stats_update_level, update_agent_level, update_level_on_xp_change
 
-### Community 6036 - "on_device_update_last_seen"
+### Community 6035 - "on_device_update_last_seen"
 Cohesion: 0.67
 Nodes (3): on_device_update_last_seen, update_user_devices_last_seen, update_device_last_seen
 
-### Community 6037 - "agent_skills_pkey"
+### Community 6036 - "agent_skills_pkey"
 Cohesion: 0.67
 Nodes (3): agent_skills_pkey, agent_skills_profile_id_skill_name_key, public.agent_skills
 
-### Community 6038 - "agent_visibility_grants_agent_id_can_see_agent_id_key"
+### Community 6037 - "agent_visibility_grants_agent_id_can_see_agent_id_key"
 Cohesion: 0.67
 Nodes (3): agent_visibility_grants_agent_id_can_see_agent_id_key, agent_visibility_grants_pkey, public.agent_visibility_grants
 
-### Community 6039 - "away_messages_pkey"
+### Community 6038 - "away_messages_pkey"
 Cohesion: 0.67
 Nodes (3): away_messages_pkey, away_messages_whatsapp_connection_id_key, public.away_messages
 
-### Community 6040 - "chatbot_flows_pkey"
+### Community 6039 - "chatbot_flows_pkey"
 Cohesion: 0.67
 Nodes (3): chatbot_flows_pkey, idx_chatbot_flows_active, public.chatbot_flows
 
-### Community 6041 - "contact_tags_contact_id_tag_id_key"
+### Community 6040 - "contact_tags_contact_id_tag_id_key"
 Cohesion: 0.67
 Nodes (3): contact_tags_contact_id_tag_id_key, contact_tags_pkey, public.contact_tags
 
-### Community 6042 - "conversation_memory_contact_id_key"
+### Community 6041 - "conversation_memory_contact_id_key"
 Cohesion: 0.67
 Nodes (3): conversation_memory_contact_id_key, conversation_memory_pkey, public.conversation_memory
 
-### Community 6043 - "favorite_contacts_contact_id_user_id_key"
+### Community 6042 - "favorite_contacts_contact_id_user_id_key"
 Cohesion: 0.67
 Nodes (3): favorite_contacts_contact_id_user_id_key, favorite_contacts_pkey, public.favorite_contacts
 
-### Community 6044 - "global_settings_key_key"
+### Community 6043 - "global_settings_key_key"
 Cohesion: 0.67
 Nodes (3): global_settings_key_key, global_settings_pkey, public.global_settings
 
-### Community 6045 - "gmail_accounts_email_address_key"
+### Community 6044 - "gmail_accounts_email_address_key"
 Cohesion: 0.67
 Nodes (3): gmail_accounts_email_address_key, gmail_accounts_pkey, public.gmail_accounts
 
-### Community 6046 - "idx_kb_articles_search"
+### Community 6045 - "idx_kb_articles_search"
 Cohesion: 0.67
 Nodes (3): idx_kb_articles_search, knowledge_base_articles_pkey, public.knowledge_base_articles
 
-### Community 6047 - "idx_mfa_sessions_user"
+### Community 6046 - "idx_mfa_sessions_user"
 Cohesion: 0.67
 Nodes (3): idx_mfa_sessions_user, mfa_sessions_pkey, public.mfa_sessions
 
-### Community 6048 - "idx_rate_limits_instance_window"
+### Community 6047 - "idx_rate_limits_instance_window"
 Cohesion: 0.67
 Nodes (3): idx_rate_limits_instance_window, public.webhook_rate_limits, webhook_rate_limits_pkey
 
-### Community 6049 - "idx_saved_filters_user_entity"
+### Community 6048 - "idx_saved_filters_user_entity"
 Cohesion: 0.67
 Nodes (3): idx_saved_filters_user_entity, saved_filters_pkey, public.saved_filters
 
-### Community 6050 - "idx_scheduled_messages_pending"
+### Community 6049 - "idx_scheduled_messages_pending"
 Cohesion: 0.67
 Nodes (3): idx_scheduled_messages_pending, scheduled_messages_pkey, public.scheduled_messages
 
-### Community 6051 - "idx_stickers_owner_id"
+### Community 6050 - "idx_stickers_owner_id"
 Cohesion: 0.67
 Nodes (3): idx_stickers_owner_id, public.stickers, stickers_pkey
 
-### Community 6052 - "idx_team_messages_conversation"
+### Community 6051 - "idx_team_messages_conversation"
 Cohesion: 0.67
 Nodes (3): idx_team_messages_conversation, public.team_messages, team_messages_pkey
 
-### Community 6053 - "idx_webauthn_challenges_expires"
+### Community 6052 - "idx_webauthn_challenges_expires"
 Cohesion: 0.67
 Nodes (3): idx_webauthn_challenges_expires, public.webauthn_challenges, webauthn_challenges_pkey
 
-### Community 6054 - "ip_whitelist_ip_address_key"
+### Community 6053 - "ip_whitelist_ip_address_key"
 Cohesion: 0.67
 Nodes (3): ip_whitelist_ip_address_key, ip_whitelist_pkey, public.ip_whitelist
 
-### Community 6055 - "permissions_name_key"
+### Community 6054 - "permissions_name_key"
 Cohesion: 0.67
 Nodes (3): permissions_name_key, permissions_pkey, public.permissions
 
-### Community 6056 - "pinned_conversations_contact_id_pinned_by_key"
+### Community 6055 - "pinned_conversations_contact_id_pinned_by_key"
 Cohesion: 0.67
 Nodes (3): pinned_conversations_contact_id_pinned_by_key, pinned_conversations_pkey, public.pinned_conversations
 
-### Community 6057 - "queue_goals_pkey"
+### Community 6056 - "queue_goals_pkey"
 Cohesion: 0.67
 Nodes (3): queue_goals_pkey, queue_goals_queue_id_key, public.queue_goals
 
-### Community 6058 - "queue_members_pkey"
+### Community 6057 - "queue_members_pkey"
 Cohesion: 0.67
 Nodes (3): queue_members_pkey, queue_members_queue_id_profile_id_key, public.queue_members
 
-### Community 6059 - "queue_skill_requirements_pkey"
+### Community 6058 - "queue_skill_requirements_pkey"
 Cohesion: 0.67
 Nodes (3): queue_skill_requirements_pkey, queue_skill_requirements_queue_id_skill_name_key, public.queue_skill_requirements
 
-### Community 6060 - "role_permissions_pkey"
+### Community 6059 - "role_permissions_pkey"
 Cohesion: 0.67
 Nodes (3): role_permissions_pkey, role_permissions_role_permission_id_key, public.role_permissions
 
-### Community 6061 - "sicoob_contact_mapping_pkey"
+### Community 6060 - "sicoob_contact_mapping_pkey"
 Cohesion: 0.67
 Nodes (3): sicoob_contact_mapping_pkey, sicoob_contact_mapping_sicoob_user_id_sicoob_singular_id_key, public.sicoob_contact_mapping
 
-### Community 6062 - "public.tags"
+### Community 6061 - "public.tags"
 Cohesion: 0.67
 Nodes (3): public.tags, tags_name_key, tags_pkey
 
-### Community 6063 - "public.user_roles"
+### Community 6062 - "public.user_roles"
 Cohesion: 0.67
 Nodes (3): public.user_roles, user_roles_pkey, user_roles_user_id_role_key
 
-### Community 6064 - "public.user_service_accounts"
+### Community 6063 - "public.user_service_accounts"
 Cohesion: 0.67
 Nodes (3): public.user_service_accounts, user_service_accounts_pkey, user_service_accounts_user_id_service_type_key
 
-### Community 6065 - "public.user_settings"
+### Community 6064 - "public.user_settings"
 Cohesion: 0.67
 Nodes (3): public.user_settings, user_settings_pkey, user_settings_user_id_key
 
-### Community 6066 - "public.whatsapp_connection_queues"
+### Community 6065 - "public.whatsapp_connection_queues"
 Cohesion: 0.67
 Nodes (3): public.whatsapp_connection_queues, whatsapp_connection_queues_pkey, whatsapp_connection_queues_whatsapp_connection_id_queue_id_key
 
-### Community 6102 - "idx_agent_stats_level"
+### Community 6101 - "idx_agent_stats_level"
 Cohesion: 0.67
 Nodes (3): idx_agent_stats_level, idx_agent_stats_xp, public.agent_stats
 
-### Community 6103 - "idx_blocked_ips_expires"
+### Community 6102 - "idx_blocked_ips_expires"
 Cohesion: 0.67
 Nodes (3): idx_blocked_ips_expires, idx_blocked_ips_ip, public.blocked_ips
 
-### Community 6104 - "idx_campaigns_created_by"
+### Community 6103 - "idx_campaigns_created_by"
 Cohesion: 0.67
 Nodes (3): idx_campaigns_created_by, idx_campaigns_status, public.campaigns
 
-### Community 6105 - "idx_closures_contact"
+### Community 6104 - "idx_closures_contact"
 Cohesion: 0.67
 Nodes (3): idx_closures_contact, idx_closures_reason, public.conversation_closures
 
-### Community 6106 - "idx_contact_custom_fields_contact"
+### Community 6105 - "idx_contact_custom_fields_contact"
 Cohesion: 0.67
 Nodes (3): idx_contact_custom_fields_contact, idx_contact_custom_fields_unique, public.contact_custom_fields
 
-### Community 6107 - "idx_contact_notes_author_id"
+### Community 6106 - "idx_contact_notes_author_id"
 Cohesion: 0.67
 Nodes (3): idx_contact_notes_author_id, idx_contact_notes_contact_id, public.contact_notes
 
-### Community 6108 - "idx_conversation_events_contact"
+### Community 6107 - "idx_conversation_events_contact"
 Cohesion: 0.67
 Nodes (3): idx_conversation_events_contact, idx_conversation_events_type, public.conversation_events
 
-### Community 6109 - "idx_health_logs_checked_at"
+### Community 6108 - "idx_health_logs_checked_at"
 Cohesion: 0.67
 Nodes (3): idx_health_logs_checked_at, idx_health_logs_connection_checked, public.connection_health_logs
 
-### Community 6110 - "idx_login_attempts_email"
+### Community 6109 - "idx_login_attempts_email"
 Cohesion: 0.67
 Nodes (3): idx_login_attempts_email, idx_login_attempts_locked, public.login_attempts
 
-### Community 6111 - "idx_nps_surveys_contact"
+### Community 6110 - "idx_nps_surveys_contact"
 Cohesion: 0.67
 Nodes (3): idx_nps_surveys_contact, idx_nps_surveys_created, public.nps_surveys
 
-### Community 6112 - "idx_passkey_credentials_credential_id"
+### Community 6111 - "idx_passkey_credentials_credential_id"
 Cohesion: 0.67
 Nodes (3): idx_passkey_credentials_credential_id, idx_passkey_credentials_user_id, public.passkey_credentials
 
-### Community 6113 - "idx_password_reset_requests_status"
+### Community 6112 - "idx_password_reset_requests_status"
 Cohesion: 0.67
 Nodes (3): idx_password_reset_requests_status, idx_password_reset_requests_user, public.password_reset_requests
 
-### Community 6114 - "idx_performance_snapshots_created_at"
+### Community 6113 - "idx_performance_snapshots_created_at"
 Cohesion: 0.67
 Nodes (3): idx_performance_snapshots_created_at, idx_performance_snapshots_profile, public.performance_snapshots
 
-### Community 6115 - "idx_products_active"
+### Community 6114 - "idx_products_active"
 Cohesion: 0.67
 Nodes (3): idx_products_active, idx_products_category, public.products
 
-### Community 6116 - "idx_query_telemetry_created_at"
+### Community 6115 - "idx_query_telemetry_created_at"
 Cohesion: 0.67
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 6117 - "idx_reminders_profile"
+### Community 6116 - "idx_reminders_profile"
 Cohesion: 0.67
 Nodes (3): idx_reminders_profile, idx_reminders_remind_at, public.reminders
 
-### Community 6118 - "idx_security_alerts_created"
+### Community 6117 - "idx_security_alerts_created"
 Cohesion: 0.67
 Nodes (3): idx_security_alerts_created, idx_security_alerts_type, public.security_alerts
 
-### Community 6119 - "idx_snoozes_contact"
+### Community 6118 - "idx_snoozes_contact"
 Cohesion: 0.67
 Nodes (3): idx_snoozes_contact, idx_snoozes_until, public.conversation_snoozes
 
-### Community 6120 - "idx_talkx_campaigns_created_by"
+### Community 6119 - "idx_talkx_campaigns_created_by"
 Cohesion: 0.67
 Nodes (3): idx_talkx_campaigns_created_by, idx_talkx_campaigns_status, public.talkx_campaigns
 
-### Community 6121 - "idx_talkx_recipients_campaign"
+### Community 6120 - "idx_talkx_recipients_campaign"
 Cohesion: 0.67
 Nodes (3): idx_talkx_recipients_campaign, idx_talkx_recipients_status, public.talkx_recipients
 
-### Community 6122 - "idx_team_members_conversation"
+### Community 6121 - "idx_team_members_conversation"
 Cohesion: 0.67
 Nodes (3): idx_team_members_conversation, idx_team_members_profile, public.team_conversation_members
 
-### Community 6123 - "idx_user_devices_fingerprint"
+### Community 6122 - "idx_user_devices_fingerprint"
 Cohesion: 0.67
 Nodes (3): idx_user_devices_fingerprint, idx_user_devices_user_id, public.user_devices
 
-### Community 6124 - "idx_user_sessions_active"
+### Community 6123 - "idx_user_sessions_active"
 Cohesion: 0.67
 Nodes (3): idx_user_sessions_active, idx_user_sessions_user_id, public.user_sessions
 
-### Community 6125 - "idx_versions_date"
+### Community 6124 - "idx_versions_date"
 Cohesion: 0.67
 Nodes (3): idx_versions_date, idx_versions_entity, public.entity_versions
 
-### Community 6126 - "idx_voice_command_logs_created_at"
+### Community 6125 - "idx_voice_command_logs_created_at"
 Cohesion: 0.67
 Nodes (3): idx_voice_command_logs_created_at, idx_voice_command_logs_user_id, public.voice_command_logs
 
-### Community 6127 - "idx_agent_visibility_grants_can_see_agent_id"
+### Community 6126 - "idx_agent_visibility_grants_can_see_agent_id"
 Cohesion: 0.67
 Nodes (3): idx_agent_visibility_grants_can_see_agent_id, idx_agent_visibility_grants_granted_by, public.agent_visibility_grants
 
-### Community 6128 - "idx_channel_connections_created_by"
+### Community 6127 - "idx_channel_connections_created_by"
 Cohesion: 0.67
 Nodes (3): idx_channel_connections_created_by, idx_channel_connections_whatsapp_connection_id, public.channel_connections
 
-### Community 6129 - "idx_channel_routing_rules_channel_connection_id"
+### Community 6128 - "idx_channel_routing_rules_channel_connection_id"
 Cohesion: 0.67
 Nodes (3): idx_channel_routing_rules_channel_connection_id, idx_channel_routing_rules_queue_id, public.channel_routing_rules
 
-### Community 6130 - "idx_chatbot_flows_created_by"
+### Community 6129 - "idx_chatbot_flows_created_by"
 Cohesion: 0.67
 Nodes (3): idx_chatbot_flows_created_by, idx_chatbot_flows_whatsapp_connection_id, public.chatbot_flows
 
-### Community 6131 - "idx_client_wallet_rules_agent_id"
+### Community 6130 - "idx_client_wallet_rules_agent_id"
 Cohesion: 0.67
 Nodes (3): idx_client_wallet_rules_agent_id, idx_client_wallet_rules_whatsapp_connection_id, public.client_wallet_rules
 
-### Community 6132 - "idx_contacts_channel_connection_id"
+### Community 6131 - "idx_contacts_channel_connection_id"
 Cohesion: 0.67
 Nodes (3): idx_contacts_channel_connection_id, idx_contacts_whatsapp_connection_id, public.contacts
 
-### Community 6133 - "idx_conversation_sla_contact_id"
+### Community 6132 - "idx_conversation_sla_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_conversation_sla_contact_id, idx_conversation_sla_sla_configuration_id, public.conversation_sla
 
-### Community 6134 - "idx_csat_auto_config_updated_by"
+### Community 6133 - "idx_csat_auto_config_updated_by"
 Cohesion: 0.67
 Nodes (3): idx_csat_auto_config_updated_by, idx_csat_auto_config_whatsapp_connection_id, public.csat_auto_config
 
-### Community 6135 - "idx_csat_surveys_agent_id"
+### Community 6134 - "idx_csat_surveys_agent_id"
 Cohesion: 0.67
 Nodes (3): idx_csat_surveys_agent_id, idx_csat_surveys_contact_id, public.csat_surveys
 
-### Community 6136 - "idx_deal_activities_deal_id"
+### Community 6135 - "idx_deal_activities_deal_id"
 Cohesion: 0.67
 Nodes (3): idx_deal_activities_deal_id, idx_deal_activities_performed_by, public.deal_activities
 
-### Community 6137 - "idx_followup_executions_contact_id"
+### Community 6136 - "idx_followup_executions_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_followup_executions_contact_id, idx_followup_executions_sequence_id, public.followup_executions
 
-### Community 6138 - "idx_followup_sequences_created_by"
+### Community 6137 - "idx_followup_sequences_created_by"
 Cohesion: 0.67
 Nodes (3): idx_followup_sequences_created_by, idx_followup_sequences_whatsapp_connection_id, public.followup_sequences
 
-### Community 6139 - "idx_message_reactions_contact_id"
+### Community 6138 - "idx_message_reactions_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_message_reactions_contact_id, idx_message_reactions_user_id, public.message_reactions
 
-### Community 6140 - "idx_queue_positions_contact_id"
+### Community 6139 - "idx_queue_positions_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_queue_positions_contact_id, idx_queue_positions_queue_id, public.queue_positions
 
-### Community 6141 - "idx_sicoob_contact_mapping_contact_id"
+### Community 6140 - "idx_sicoob_contact_mapping_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_sicoob_contact_mapping_contact_id, idx_sicoob_contact_mapping_zappweb_agent_id, public.sicoob_contact_mapping
 
-### Community 6142 - "idx_team_messages_reply_to_id"
+### Community 6141 - "idx_team_messages_reply_to_id"
 Cohesion: 0.67
 Nodes (3): idx_team_messages_reply_to_id, idx_team_messages_sender_id, public.team_messages
 
-### Community 6143 - "idx_whatsapp_flows_created_by"
+### Community 6142 - "idx_whatsapp_flows_created_by"
 Cohesion: 0.67
 Nodes (3): idx_whatsapp_flows_created_by, idx_whatsapp_flows_whatsapp_connection_id, public.whatsapp_flows
 
-### Community 6166 - "idx_goals_configurations_profile_id"
+### Community 6165 - "idx_goals_configurations_profile_id"
 Cohesion: 0.67
 Nodes (3): idx_goals_configurations_profile_id, idx_goals_configurations_queue_id, public.goals_configurations
 
-### Community 6167 - "idx_messages_contact_id"
+### Community 6166 - "idx_messages_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_messages_contact_id, idx_messages_whatsapp_connection_id, public.messages
 
-### Community 6216 - "public.get_department_whatsapp_api_key"
+### Community 6215 - "public.get_department_whatsapp_api_key"
 Cohesion: 0.67
 Nodes (3): public.get_department_whatsapp_api_key(), public.get_department_whatsapp_credentials(), public.departments
 
-### Community 6253 - "idx_conversation_events_from_queue_id"
+### Community 6252 - "idx_conversation_events_from_queue_id"
 Cohesion: 0.67
 Nodes (3): idx_conversation_events_from_queue_id, idx_conversation_events_to_queue_id, public.conversation_events
 
-### Community 6254 - "idx_instance_pauses_paused_by"
+### Community 6253 - "idx_instance_pauses_paused_by"
 Cohesion: 0.67
 Nodes (3): idx_instance_pauses_paused_by, idx_instance_pauses_resumed_by, public.instance_pauses
 
-### Community 6255 - "idx_messages_audio_meme_id"
+### Community 6254 - "idx_messages_audio_meme_id"
 Cohesion: 0.67
 Nodes (3): idx_messages_audio_meme_id, idx_messages_channel_connection_id, public.messages
 
-### Community 6256 - "idx_sla_alert_events_queue_id"
+### Community 6255 - "idx_sla_alert_events_queue_id"
 Cohesion: 0.67
 Nodes (3): idx_sla_alert_events_queue_id, idx_sla_alert_events_resolved_by, public.sla_alert_events
 
-### Community 6257 - "idx_team_conversations_direct_member_a"
+### Community 6256 - "idx_team_conversations_direct_member_a"
 Cohesion: 0.67
 Nodes (3): idx_team_conversations_direct_member_a, idx_team_conversations_direct_member_b, public.team_conversations
 
@@ -29245,11 +29240,11 @@ Nodes (3): idx_team_conversations_direct_member_a, idx_team_conversations_direct
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `TalkXSuppression.tsx`, `lucide-react`, `react`, `utils.ts`, `input.tsx`, `cn`, `@tanstack/react-query`, `DashboardView.tsx`, `schemas.ts`, `ref_node_fs`, `FilesTab.tsx`, `react-router-dom`, `framer-motion`, `tarefas.ts`, `vitest-axe`, `EmailContactPanel.tsx`, `audience.ts`, `ai-conversation-pipeline.ts`, `localDay.ts`, `evolution-webhook-messages.ts`, `hooks/copilot/index.ts`, `RealtimeInboxView.tsx`, `Tabela`, `ref_node_child_process`, `json`, `it`, `motion.tsx`, `readAuthenticatedUserId`, `workItem.types.ts`, `useContactMedia.ts`, `TestQueryWrapper`, `HighlightPulse.tsx`, `RadarLive`, `TalkXSuppression`, `Suggested Questions`, `useTalkXSegments.ts`, `RadarCards.tsx`, `TalkXCampaignRunning`, `CallHistoryTable.tsx`, `invokeEdge.ts`, `ChatPopup.rolagem-mensagem-nova.test.tsx`, `migrate-media-storage/index.ts`, `TalkXSegmentBuilder`, `components/copilot/index.ts`, `Contact`, `useFilesViewState.ts`, `message-delivery/index.ts`, `periodRange.ts`, `useInboxFilters`, `useRealtimeMessages.ts`, `apply`, `cenarios.mjs`, `useMyWorkItems.ts`, `CallEngine.test.ts`, `useTalkXSuppression.ts`, `AuthProvider`, `theme/presets.ts`, `useEvolutionApi`, `outbound-message.service.ts`, `Arquivo × achado × evidência (amostra que cobre todos os grupos)`, `useAdminData.ts`, `callStatus.ts`, `talkxHelpIndex.ts`, `ViewContainer`, `useCallChannels.ts`, `alertBehaviorTestKit.ts`, `CT70_reducedMotion.test.tsx`, `useJourneyTimeline.ts`, `AdminTelemetriaPage.tsx`, `CallSessionProvider.tsx`, `ia131-audio-meme-conteudo.contract.test.ts`, `useSipClient.test.ts`, `catalog.spec.ts`, `medir-tipografia.cjs`, `stats.ts`, `mappers.ts`, `publication.test.mjs`, `ActiveCallBar`, `pdfThumbnail.ts`, `package.json`, `useTeamChatPanel.ts`, `useDiagnosticsData.ts`, `TasksBoardMode.tsx`, `mapboxToken.ts`, `useTalkXInsights.ts`, `workItemAggregates.ts`, `e2e-isolated-pull-image.unit.mjs`, `useGmail.ts`, `useContactsSearch`, `e2e-isolated-tls.unit.mjs`, `ViewRouter`, `chat/motion/index.ts`, `useAddressAutocomplete.ts`, `SlaTimelineSection.tsx`, `useDepartmentManagement.ts`, `useWebAuthn.ts`, `fileSenderIdentity.ts`, `PLANO EM 100 ETAPAS`, `ErrorBoundary`, `useSupabaseRealtime.ts`, `EmailComposer`, `useCustomShortcuts.ts`, `useConversationActions`, `talkxKeyMetrics.ts`, `TalkXInteractiveEditor.tsx`, `LocationPicker.integration.test.tsx`, `Priority`, `mapboxGeocode.ts`, `useContactProtectionPolicy.ts`, `callGmailFunction`, `useTypingPresence.ts`, `useRealtimeInbox.ts`, `useConversationHistoryTimeline.ts`, `inboxAdapter.ts`, `useTalkMeQueue.ts`, `instance-pauses.service.ts`, `MediaVolumeControl.tsx`, `useKnowledgeBase`, `LiveSuggestions`, `bucket`, `main.tsx`, `useTalkXMonitor`, `tabLeaderStore.ts`, `useConnectionsManager.b2.test.ts`, `BulkActionsBar`, `ensaio-provisionamento.mjs`, `useSlaAlertEvents.ts`, `useAppBootstrap.test.tsx`, `EmailChatInbox`, `talkxRoute.ts`, `normalizeE164BR`, `useConversationPanelInvalidation.test.tsx`, `crossTabSendDedupe.ts`, `timers-unmount.test.tsx`, `FilesTab.cabecalho-funil.test.tsx`, `useSlaViolations.ts`, `fromTable`, `SinguProfileSection.tsx`, `useContactAuditTrail.ts`, `useGlobalIncomingMessageAlerts.behavior.test.tsx`, `useForwardMessage.ts`, `useTeamMessages.ts`, `ConnectionAuditDialog.test.tsx`, `InstanceSettingsDialog.privacidade.test.tsx`, `GoalsConfigDialog.test.tsx`, `ConversationDeliverySummary.tsx`, `ContactDetails.inteligencia.test.tsx`, `RadarBoundary`, `useChatPanelHandlers`, `ConversationListSidebar.empty-state.test.tsx`, `RealtimeInboxView.emailChip.test.tsx`, `useFileUploadLogic.u7.test.tsx`, `useGlobalKeyboardShortcuts.audioMute.test.tsx`, `ConnectionAlertPreferencesCard.test.tsx`, `MfaAdminNudge.test.tsx`, `SkillBasedRoutingSettings.test.tsx`, `SLAHistoryDashboard.sem-dados-erro.test.tsx`, `TalkXLiveMonitor`, `TalkXTemplates.gallery.test.tsx`, `ContactService`, `TalkXTemplates.route.test.tsx`, `useTheme.ts`, `JourneyStatsHero.tsx`, `useContactIntelligence.test.tsx`, `useAuthForm`, `useTalkX.recurrence.test.tsx`, `useMultiplixDispatches.ts`, `teamChatTypes.ts`, `useTeamMessageReactions.canal-e-reconexao.test.tsx`, `useCatalogFavorites.test.ts`, `RadarPhase9Panel.tsx`, `TalkXAudienceFilters.tsx`, `taskRowCells.tsx`, `useQueueGoals.test.tsx`, `useReauthentication.test.tsx`, `emailComposeFormat.ts`, `inbox.service.ts`, `useAdminData`, `AUDITORIA A5 — Paridade CI × Produção × Ledger`, `web-vitals.ts`, `FASE 3 — Componentes base do módulo (etapas 41–56) → CP3`, `conversationArchive.ts`, `MultiplixMonitor`, `systemHealth.ts`, `Contact360Helpers.tsx`, `useTalkXResumeChecklist.ts`, `CrisisRoom.tsx`, `AutomationEditorDialog.tsx`, `useSupervisorQueue.ts`, `rlsSchema.ts`, `TeamChatPanel`, `TeamMemberDetails.tsx`, `communication/useVoiceAgent.ts`, `RouteTransition.tsx`, `useOfflineCache.ts`, `useInboxBulkActions.test.ts`, `LinkPreview.tsx`, `ChatPanel`, `CallSessionProvider.test.tsx`, `useGoalsDashboard.test.tsx`, `MediaVolume.test.tsx`, `useTextToSpeech.ts`, `scan-icon-buttons.ts`, `ai-image-input.ts`, `talkxCsv.ts`, `empty-states.tsx`, `useWhatsAppStatus.ts`, `useRateLimitLogs.ts`, `FASE 5 — Cache, cabeçalhos e performance de entrega (V101–V125)`, `secureRandomFloat`, `inbox/__tests__/ConversationTabs.test.tsx`, `useTalkXCampaignLogs.ts`, `AchievementToast.tsx`, `WelcomeModal.tsx`, `DailyMetricsKpis.tsx`, `sendConnection.ts`, `TeamConversation`, `queueMetrics.ts`, `useSearchInsights.ts`, `front: hooks e lib (7)`, `scenario-simulation.test.ts`, `talkxTimelineCopy.ts`, `WorkItemSheet`, `@supabase/supabase-js`, `SLAIndicator.contrasteSelos.test.tsx`, `useTalkXCampaignList.ts`, `useConnectionsHealth.ts`, `evolutionAdapter.ts`, `SlaTimelineSection.test.tsx`, `TasksKpiStrip.tsx`, `IncomingCallAlert.volume.test.tsx`, `useMessageReactions.ts`, `usePerformance.ts`, `useContactUnreadEmails.realtime.test.tsx`, `ScheduleCalendarView.agenda.test.tsx`, `useContactSearchV2.ts`, `useNavigationHistory`, `TalkXTemplateEditor.race.test.tsx`, `mobileAreaSeguraRolagem.test.ts`, `Vereditos dos 96 caminhos — lote 3 (16 caminhos)`, `useMultiplixReplies.ts`, `gerar-banco.mjs`, `telefoniaContraste.test.tsx`, `VoiceSearchOverlay.tsx`, `evolution.service.ts`, `useGmail.syncEmAndamento.test.tsx`, `useAuth.aviso-dispositivo.test.tsx`, `useTeamChatDraft`, `e2e-isolated-seed.unit.mjs`, `TalkXLinksManager.tsx`, `cp1FidelidadeCarvao.test.ts`, `UX Audit Report — Zapp Web V2`, `useTeamUnreadTotal`, `ai-capabilities.contract.test.ts`, `notification-events.ts`, `CatalogBulkSendDialog.readiness.test.tsx`, `singu-adapter.ts`, `contactSidebar.ts`, `FileThumb.pdf.integration.test.tsx`, `quadroLarguraFocoContraste.test.tsx`, `coresCruasInboxCrm.test.tsx`, `y17Selos.contraste.test.tsx`, `useMultiplixAudience.ts`, `useGeoBlocking.ts`, `useSupabaseConnectivity.ts`, `crossTabDrainLock.ts`, `TrainingMiniGames.creditoXp.test.tsx`, `useContainerColumns.test.ts`, `useCatalogContactSearch.ts`, `useAutomationSuggestions.ts`, `useEvolutionApiCore.ts`, `mediaVolumeElement.ts`, `ai-resilience-prazos-retry.contract.test.ts`, `CT55_57_management.test.tsx`, `Crm360Tab.test.tsx`, `TalkXCampaignPaceCard.tsx`, `useTalkXTemplates.test.ts`, `ai-jobs-estados-e-durabilidade.contract.test.ts`, `dashboard/useSentimentTrend.ts`, `VoiceActionBridge.test.tsx`, `ViewRouter.tsx`, `useTeamFiles.ts`, `useTalkXAbStats.ts`, `talkxTemplateFile.ts`, `playTtsAudio.ts`, `GmailInboxView.test.tsx`, `useCopilotRetention.ts`, `useLinkPreviewCacheMetrics.ts`, `rls-contract.test.ts`, `useConversationActions.test.ts`, `actions.ts`, `useInboxUnreadTotal.ts`, `useMultiplixDispatches.edge.test.tsx`, `TalkXTemplateImportDialog.tsx`, `accessible-toast.tsx`, `emailHtml.ts`, `useReportMessage.ts`, `VolumeDial.tsx`, `EmailVolumeMedicao.test.tsx`, `JourneyHealthChip.tsx`, `contrastePlayerSlider.test.tsx`, `AuditLogDashboard.test.tsx`, `useMessageReactions.transport-rejection.test.tsx`, `audioExclusivo.players.test.tsx`, `ai-generate.contract.test.ts`, `preservar-numeros.ts`, `WhatsAppStatusSection.tsx`, `journey/motion/index.ts`, `ContactDetails.mobile-iniciais-sentimento.test.tsx`, `ChatPopup.titulo.test.tsx`, `mapboxCostGuard.ts`, `uploadTeamMedia.test.tsx`, `rotas-chamadas-existem.test.ts`, `ContactRegionMap.test.tsx`, `ai-routing.contract.test.ts`, `segmentRules.ts`, `useLocationPicker.test.tsx`, `contrasteAA.test.tsx`, `planejamento.ts`, `useTrustedDomains.ts`, `groupWindow.ts`, `1. Inbox — cabeçalho do chat e painéis de ferramentas`, `StickerManager.envio.test.tsx`, `useContactsV2Flags.test.tsx`, `useTeamChatRealtimeChannelErrors.test.tsx`, `ContactNotes.ordemFoco.test.tsx`, `ContactDetails.entrega.test.tsx`, `EditContactDialog.test.tsx`, `OnboardingChecklist.test.tsx`, `MessagesSettings.test.tsx`, `useChatKeyboardNavigation.ts`, `useQueues.test.tsx`, `useSpeechToText.ts`, `errorReporter.ts`, `isSafeHttpUrl`, `useAIBudgetSummary.ts`, `FilesTab.fase6.test.tsx`, `RealtimeContactUpdateE2E.test.tsx`, `MobileDrawerMenu.a11y.test.tsx`, `RuleValueInput.test.tsx`, `ai-central-routing-ratchet.contract.test.ts`, `ai-rate-limit-e-orcamento.contract.test.ts`, `contraste-aa-componentes.contract.test.ts`, `emailContactContext.ts`, `TrainingMode.avaliacao.test.tsx`, `SL038_badgesTokensTema.test.tsx`, `useChatSearch.ts`, `MessageBubble.contrasteStatus.test.tsx`, `LocationPicker.gpsAtrasado.test.tsx`, `KpiStrip.contraste.test.tsx`, `StatusChips.contrasteChipAtendendo.test.tsx`, `fundacaoVisual.test.tsx`, `TalkXSegments.detailFresh.test.tsx`, `TalkXTemplatesRail.test.tsx`, `useTalkXEngineAlerts.ts`, `movimentoEContraste.test.tsx`, `useMessagePins.ts`, `useResourcePrefetch.ts`, `sendThrottle.ts`, `QuarantineMonitorProvider.r2-api-066.test.tsx`, `contraste-balao-midia.contract.test.ts`, `evolution-presence-status.contract.test.ts`, `useTalkXSegmentProgress.ts`, `CT57_historicoAlem500.test.tsx`, `CT69_contrasteBadges.test.tsx`, `useMessageFavorites.ts`, `askGateway.ts`, `IPListasErro.contrasteTema.test.tsx`, `ThemeCustomizer.a11y.test.tsx`, `TalkXSegments.gradeEPainel.test.tsx`, `TalkXSegments.groups.test.tsx`, `usePersonalStickers.webp.test.tsx`, `useTeamChatNotifications.behavior.test.ts`, `useTeamChatNotifications.global.test.tsx`, `useAudioRecorder.formato.test.ts`, `TalkXLiveKpiRow.tsx`, `DashboardCard.test.tsx`, `useReminderOffer.ts`, `connection-health.service.ts`, `TalkXTemplates`, `TalkXContactSelector.a11y.test.tsx`, `TalkXSegments.filtrosPaginacao.test.tsx`, `TalkXView.monitor.test.tsx`, `useScheduledReports.test.tsx`, `useTalkXLiveChannel.ts`, `chartColors.ts`, `execucaoDeCanais.ts`, `rls-boundary.test.ts`, `PLANO — Team Chat V2: finalização da implantação (100 etapas, prefixo `TC-`)`, `LocationMessage.test.tsx`, `VoiceChangerPicker.falhas.test.tsx`, `VoiceChangerPicker.reduced-motion.test.tsx`, `useConnectionIncidents.test.ts`, `useRealtimeDashboard.reconciliacao.test.tsx`, `useAgentGamification.test.tsx`, `useCustomEmojis.ordenacaoUploadErro.test.tsx`, `useTeamConversations.test.tsx`, `useChatMediaSending.audio-meme-falha.test.ts`, `RecordingPlayer.test.tsx`, `ChatMessagesArea.agrupar-envio.test.tsx`, `useAddressAutocomplete.test.tsx`, `AiTab.erroAnalise.test.tsx`, `AiTab.test.tsx`, `TalkXRecipientsTable.test.tsx`, `useRealtimeDashboard.escopo.test.tsx`, `useRealtimeDashboard.visibilidade.test.tsx`, `useCallRecording.test.tsx`, `useTeamChatNotifications.nome-e-clique.test.tsx`, `useEvolutionMessaging.test.ts`, `usePersonalStickers.uso.test.tsx`, `useSecurityPushNotifications.test.ts`, `useClientErrors.ts`, `useUndoableAction.ts`, `useDeviceDetection.test.tsx`, `useRealtimeMessages.test.tsx`, `multiplix-docs.contract.test.ts`, `useContactMedia.sticker.test.tsx`, `CatalogBulkSendDialog.bulkOutcome.test.tsx`, `ContactNotes.semColuna.test.tsx`, `CT51_52_sendProduct.test.tsx`, `HandoffDialog.test.tsx`, `LocationPicker.test.tsx`, `VoiceChanger.falhas.test.tsx`, `VoiceChanger.reduced-motion.test.tsx`, `Sidebar.test.tsx`, `MultiplixView.lista-virtualizada.test.tsx`, `SegmentSideList.test.tsx`, `TalkXMonitorHeader.test.tsx`, `TalkXOverview.comparativo.test.tsx`, `TasksAgendaMode.test.tsx`, `useAIUsageDashboard.janela.test.tsx`, `useClientWallet.test.tsx`, `useFilesInfiniteScroll.test.tsx`, `useSmartTemplates.ts`, `useMentionableProfiles.test.tsx`, `useObjectionDetector.n169.test.tsx`, `useTalkXSegments.viewMode.test.tsx`, `useTalkXSuppression.hook-morto.test.ts`, `useCRUD.ts`, `useIncomingCallListener.test.tsx`, `useLoadingState.ts`, `useUniversityHelp.test.tsx`, `ExternalProductCatalog.virtualizacao.test.tsx`, `useContactFormValidation.ts`, `QuoteDraftCard.copia.test.tsx`, `ChatMessagesArea.pagination.test.tsx`, `FadeSlideIn.test.tsx`, `FileThumb.test.tsx`, `ChatPanel.typing-presence.test.tsx`, `VoiceChangerPicker.cancelamento-teto.test.tsx`, `Y29_gateDownloadOutros.test.tsx`, `SoundVolumeControl.test.tsx`, `MediaLibraryAdmin.test.tsx`, `TalkXOverview.states.test.tsx`, `quadroArrastarTecladoRolagem.test.tsx`, `quadroResponsivoAbas.test.tsx`, `useSearchHistory.ts`, `useQueuesComparison.race.test.tsx`, `useTeamChatNotifications.aviso-navegador.test.tsx`, `contactHealth.ts`, `_adv_edge_legacy_producers.test.ts`, `contraste-cores-categoria.contract.test.ts`, `useSLAScopeNames.test.tsx`, `ContactNotes.editarFixar.test.tsx`, `AchievementsSystem.test.tsx`, `useConnectionHealthBanner.ts`, `StickerManager.recentes.r2-inb-062.test.tsx`, `VoiceChangerPicker.preview-send.test.tsx`, `GmailIntegrationCard.apagar-dados.test.tsx`, `MediaLibraryAdmin.a11y.test.tsx`, `useTalkXCampaignRevenue.ts`, `kit/__tests__/ActiveCampaignIndicator.test.tsx`, `TalkXOverview.bulk.test.tsx`, `TalkXSegments.builder.test.tsx`, `useTeamChatNotifications.canal-estavel.test.tsx`, `ContactsView.v2Flags.test.tsx`, `useQueueRebalanceAuto.ts`, `useLeaderboard.test.tsx`, `usePersonalStickers.identidade.test.tsx`, `useReactionMutations.transport-rejection.test.tsx`, `slaDenominadores.test.tsx`, `useQueueAnalytics.test.tsx`, `sl218-bloco18-estado.contract.test.ts`, `useTalkXMediaUpload.ts`, `InviteAgentDialog.test.tsx`, `safeStorage.ts`, `audioToMp3.ts`, `InstanceSettingsDialog.config-perfil.test.tsx`, `GoalsConfigDialog.metas.test.tsx`, `AIEnhanceButton.rascunho-atrasado.test.tsx`, `AISuggestions.tom.test.tsx`, `GlobalSearch.r2-inb-020.test.tsx`, `RealtimeInboxView.aria-novas-mensagens.test.tsx`, `useFileUploadLogic.test.tsx`, `MobileShell.notificacoes.test.tsx`, `MonitoringInboxSilence.behavior.test.tsx`, `OmnichannelInbox.test.tsx`, `SecurityOverview.medicao.test.tsx`, `AIGenerateDialog.test.tsx`, `tokens-sync.test.ts`, `useInboxFilters.snooze-consumo.test.tsx`, `useEvolutionApi.payloads.test.ts`, `TalkXView.whatsapp-band.test.tsx`, `sentiment-vocabulario.test.tsx`, `useAIUsageDashboard.agregacao.test.tsx`, `sendQueue.ts`, `useRecommendedProducts.test.tsx`, `useInboxFilterPresets.test.tsx`, `useObjectionDetector.ia048.test.tsx`, `useCatalogRecentSends.test.tsx`, `useCatalogSendHistory.historicoCompleto.test.tsx`, `useGmail.syncStatus.test.tsx`, `useStickerPicker.recentes.test.tsx`, `useApplicableSLA.test.ts`, `useTalkXLaunchChecks.ts`, `useParallax.ts`, `audioMemeCategories.ts`, `violetaContraste.test.ts`, `notificationSounds.test.ts`, `useTalkXSegmentTags.test.ts`, `useSLAConfigurations.test.tsx`, `status.test.ts`, `TalkXTestSendCard.test.tsx`, `GmailWebhookMonitor.falha-consulta.test.tsx`, `PasswordStrengthMeter.corrida.test.tsx`, `NewCallPanel.test.tsx`, `TelefoniaView.a11y.test.tsx`, `R2_MOD_010_selecaoPersistente.test.tsx`, `SendProductDialog.test.tsx`, `useDailyBrief.ts`, `GmailInboxView.paginacao.test.tsx`, `useChatPanelHandlers.sem-falso-sucesso.test.tsx`, `NotesTab.test.tsx`, `InboxSavedFiltersMenu.test.tsx`, `ObjectionDetector.severidade.test.tsx`, `VirtualizedRealtimeList.test.tsx`, `MultiplixView.selecao-composicao.test.tsx`, `SoundCustomizationPanel.test.tsx`, `useTalkXServerResumePrecheck.ts`, `TalkXTemplateEditor.painelMenor.test.tsx`, `useRemindMessage.ts`, `useAudioMemes.mediaVolumeBindings.test.tsx`, `useMultiplixDispatches.criacao.test.tsx`, `useSLARulesCounts.ts`, `useNotifications.contagem-reconciliada.test.tsx`, `useWarRoomAlerts.aviso-desktop.test.tsx`, `useWarRoomAlerts.silencio-desktop.test.tsx`, `gravacaoFormato.ts`, `runGuard-simulation.test.ts`, `useDownloadPermission.test.ts`, `useNotificationSettings.test.tsx`, `ai-fallback-and-test.contract.test.ts`, `ia047-idempotencia-de-efeitos.contract.test.ts`, `mentionText.ts`, `zappSchemas.ts`, `MediaMigrationTool.test.tsx`, `instancePauseSeries.ts`, `InstancePausesPanel.test.tsx`, `FilesTab.encaminhar-fora-do-filtro.test.tsx`, `useMonitoringData.buckets.test.ts`, `useMonitoringData.errors.test.ts`, `MultiplixMonitor.confirm.test.tsx`, `TalkXOverview.filters.test.tsx`, `interactiveResponses.test.ts`, `useAudioMemes.mutacoes.test.tsx`, `CT28_bulkBar.test.tsx`, `useContactsCRUD.test.tsx`, `AIRewriteButton.rascunho-atrasado.test.tsx`, `RealtimeCollaboration.handoff.test.tsx`, `MediaPreviewDialog.test.tsx`, `useCountUp.test.tsx`, `ChatTransferContract.test.tsx`, `ContactDetails.quickActions.test.tsx`, `QuickRepliesManager.r2-inb-063.test.tsx`, `VoiceChangerPicker.test.tsx`, `useMonitoringNotifications.behavior.test.ts`, `QueueGoalsDialog.salvarMetas.test.tsx`, `AutomationSettings.test.tsx`, `MediaLibraryAdmin.resolucao.test.tsx`, `ThemeCustomizer.test.tsx`, `TalkXOperationalTimeline.test.tsx`, `TalkXSegments.sideList.test.tsx`, `useConversationActions.reopen.test.ts`, `useContactEnrichedData.test.tsx`, `useGmail.syncParcial.test.tsx`, `useTeamMessageReactions.test.tsx`, `useGlobalSettings.cache-compartilhado.test.tsx`, `useGlobalSettings.zero-linhas.test.tsx`, `useNotifications.test.tsx`, `useSwipeNavigation.test.tsx`, `telefonia-contrato-docs.contract.test.ts`, `multiplix-handoff-f100.contract.test.ts`?**
+- **Why does `vitest` connect `vitest` to `TalkXSuppression.tsx`, `lucide-react`, `react`, `utils.ts`, `input.tsx`, `cn`, `@tanstack/react-query`, `DashboardView.tsx`, `schemas.ts`, `ref_node_fs`, `FilesTab.tsx`, `react-router-dom`, `framer-motion`, `tarefas.ts`, `vitest-axe`, `EmailContactPanel.tsx`, `audience.ts`, `ai-conversation-pipeline.ts`, `localDay.ts`, `evolution-webhook-messages.ts`, `hooks/copilot/index.ts`, `RealtimeInboxView.tsx`, `Tabela`, `ref_node_child_process`, `json`, `it`, `motion.tsx`, `readAuthenticatedUserId`, `workItem.types.ts`, `useContactMedia.ts`, `TestQueryWrapper`, `HighlightPulse.tsx`, `RadarLive`, `TalkXSuppression`, `Suggested Questions`, `useTalkXSegments.ts`, `RadarCards.tsx`, `TalkXCampaignRunning`, `CallHistoryTable.tsx`, `invokeEdge.ts`, `ChatPopup.rolagem-mensagem-nova.test.tsx`, `migrate-media-storage/index.ts`, `TalkXSegmentBuilder`, `components/copilot/index.ts`, `Contact`, `useFilesViewState.ts`, `message-delivery/index.ts`, `periodRange.ts`, `useInboxFilters`, `useRealtimeMessages.ts`, `apply`, `cenarios.mjs`, `useMyWorkItems.ts`, `CallEngine.test.ts`, `useTalkXSuppression.ts`, `AuthProvider`, `theme/presets.ts`, `useEvolutionApi`, `outbound-message.service.ts`, `Arquivo × achado × evidência (amostra que cobre todos os grupos)`, `useAdminData.ts`, `callStatus.ts`, `talkxHelpIndex.ts`, `ViewContainer`, `useCallChannels.ts`, `alertBehaviorTestKit.ts`, `CT70_reducedMotion.test.tsx`, `useJourneyTimeline.ts`, `AdminTelemetriaPage.tsx`, `CallSessionProvider.tsx`, `ia131-audio-meme-conteudo.contract.test.ts`, `useSipClient.test.ts`, `catalog.spec.ts`, `medir-tipografia.cjs`, `stats.ts`, `mappers.ts`, `publication.test.mjs`, `ActiveCallBar`, `pdfThumbnail.ts`, `package.json`, `useTeamChatPanel.ts`, `useDiagnosticsData.ts`, `TasksBoardMode.tsx`, `mapboxToken.ts`, `useTalkXInsights.ts`, `workItemAggregates.ts`, `e2e-isolated-pull-image.unit.mjs`, `useGmail.ts`, `useContactsSearch`, `e2e-isolated-tls.unit.mjs`, `ViewRouter`, `chat/motion/index.ts`, `useAddressAutocomplete.ts`, `SlaTimelineSection.tsx`, `useDepartmentManagement.ts`, `useWebAuthn.ts`, `fileSenderIdentity.ts`, `PLANO EM 100 ETAPAS`, `ErrorBoundary`, `useSupabaseRealtime.ts`, `EmailComposer`, `useCustomShortcuts.ts`, `useConversationActions`, `talkxKeyMetrics.ts`, `TalkXInteractiveEditor.tsx`, `LocationPicker.integration.test.tsx`, `Priority`, `mapboxGeocode.ts`, `useContactProtectionPolicy.ts`, `callGmailFunction`, `useTypingPresence.ts`, `useRealtimeInbox.ts`, `useConversationHistoryTimeline.ts`, `inboxAdapter.ts`, `useTalkMeQueue.ts`, `instance-pauses.service.ts`, `MediaVolumeControl.tsx`, `useKnowledgeBase`, `LiveSuggestions`, `bucket`, `main.tsx`, `useTalkXMonitor`, `tabLeaderStore.ts`, `useConnectionsManager.b2.test.ts`, `BulkActionsBar`, `ensaio-provisionamento.mjs`, `useSlaAlertEvents.ts`, `useAppBootstrap.test.tsx`, `EmailChatInbox`, `talkxRoute.ts`, `normalizeE164BR`, `useConversationPanelInvalidation.test.tsx`, `crossTabSendDedupe.ts`, `timers-unmount.test.tsx`, `FilesTab.cabecalho-funil.test.tsx`, `useSlaViolations.ts`, `fromTable`, `SinguProfileSection.tsx`, `useContactAuditTrail.ts`, `useGlobalIncomingMessageAlerts.behavior.test.tsx`, `useForwardMessage.ts`, `ConnectionAuditDialog.test.tsx`, `InstanceSettingsDialog.privacidade.test.tsx`, `GoalsConfigDialog.test.tsx`, `ConversationDeliverySummary.tsx`, `ContactDetails.inteligencia.test.tsx`, `RadarBoundary`, `ConversationListSidebar.empty-state.test.tsx`, `useChatPanelHandlers`, `RealtimeInboxView.emailChip.test.tsx`, `useFileUploadLogic.u7.test.tsx`, `useGlobalKeyboardShortcuts.audioMute.test.tsx`, `ConnectionAlertPreferencesCard.test.tsx`, `MfaAdminNudge.test.tsx`, `SkillBasedRoutingSettings.test.tsx`, `SLAHistoryDashboard.sem-dados-erro.test.tsx`, `TalkXLiveMonitor`, `TalkXTemplates.gallery.test.tsx`, `TalkXTemplates.route.test.tsx`, `ContactService`, `useTheme.ts`, `useContactIntelligence.test.tsx`, `JourneyStatsHero.tsx`, `useTalkX.recurrence.test.tsx`, `useAuthForm`, `useTeamMessageReactions.canal-e-reconexao.test.tsx`, `useMultiplixDispatches.ts`, `teamChatTypes.ts`, `useCatalogFavorites.test.ts`, `useDownloadPermission.test.ts`, `RadarPhase9Panel.tsx`, `TalkXAudienceFilters.tsx`, `taskRowCells.tsx`, `useReauthentication.test.tsx`, `emailComposeFormat.ts`, `mentionText.ts`, `inbox.service.ts`, `useAdminData`, `AUDITORIA A5 — Paridade CI × Produção × Ledger`, `web-vitals.ts`, `FASE 3 — Componentes base do módulo (etapas 41–56) → CP3`, `conversationArchive.ts`, `MultiplixMonitor`, `systemHealth.ts`, `Contact360Helpers.tsx`, `useTalkXResumeChecklist.ts`, `CrisisRoom.tsx`, `AutomationEditorDialog.tsx`, `useSupervisorQueue.ts`, `rlsSchema.ts`, `TeamChatPanel`, `TeamMemberDetails.tsx`, `communication/useVoiceAgent.ts`, `RouteTransition.tsx`, `useOfflineCache.ts`, `useInboxBulkActions.test.ts`, `LinkPreview.tsx`, `ChatPanel`, `CallSessionProvider.test.tsx`, `useGoalsDashboard.test.tsx`, `MediaVolume.test.tsx`, `useTextToSpeech.ts`, `scan-icon-buttons.ts`, `ai-image-input.ts`, `talkxCsv.ts`, `empty-states.tsx`, `useWhatsAppStatus.ts`, `useRateLimitLogs.ts`, `FASE 5 — Cache, cabeçalhos e performance de entrega (V101–V125)`, `secureRandomFloat`, `inbox/__tests__/ConversationTabs.test.tsx`, `useTalkXCampaignLogs.ts`, `AchievementToast.tsx`, `WelcomeModal.tsx`, `DailyMetricsKpis.tsx`, `sendConnection.ts`, `TeamConversation`, `queueMetrics.ts`, `useSearchInsights.ts`, `front: hooks e lib (7)`, `scenario-simulation.test.ts`, `talkxTimelineCopy.ts`, `WorkItemSheet`, `@supabase/supabase-js`, `SLAIndicator.contrasteSelos.test.tsx`, `useTalkXCampaignList.ts`, `useConnectionsHealth.ts`, `evolutionAdapter.ts`, `SlaTimelineSection.test.tsx`, `TasksKpiStrip.tsx`, `IncomingCallAlert.volume.test.tsx`, `useMessageReactions.ts`, `usePerformance.ts`, `useContactUnreadEmails.realtime.test.tsx`, `ScheduleCalendarView.agenda.test.tsx`, `useContactSearchV2.ts`, `useNavigationHistory`, `TalkXTemplateEditor.race.test.tsx`, `mobileAreaSeguraRolagem.test.ts`, `Vereditos dos 96 caminhos — lote 3 (16 caminhos)`, `useMultiplixReplies.ts`, `gerar-banco.mjs`, `telefoniaContraste.test.tsx`, `VoiceSearchOverlay.tsx`, `evolution.service.ts`, `useGmail.syncEmAndamento.test.tsx`, `useAuth.aviso-dispositivo.test.tsx`, `useTeamChatDraft`, `e2e-isolated-seed.unit.mjs`, `TalkXLinksManager.tsx`, `cp1FidelidadeCarvao.test.ts`, `UX Audit Report — Zapp Web V2`, `useTeamUnreadTotal`, `ai-capabilities.contract.test.ts`, `notification-events.ts`, `CatalogBulkSendDialog.readiness.test.tsx`, `singu-adapter.ts`, `contactSidebar.ts`, `FileThumb.pdf.integration.test.tsx`, `quadroLarguraFocoContraste.test.tsx`, `coresCruasInboxCrm.test.tsx`, `y17Selos.contraste.test.tsx`, `useMultiplixAudience.ts`, `useGeoBlocking.ts`, `useSupabaseConnectivity.ts`, `crossTabDrainLock.ts`, `TrainingMiniGames.creditoXp.test.tsx`, `useContainerColumns.test.ts`, `useCatalogContactSearch.ts`, `useAutomationSuggestions.ts`, `useEvolutionApiCore.ts`, `mediaVolumeElement.ts`, `ai-resilience-prazos-retry.contract.test.ts`, `CT55_57_management.test.tsx`, `Crm360Tab.test.tsx`, `TalkXCampaignPaceCard.tsx`, `useTalkXTemplates.test.ts`, `ai-jobs-estados-e-durabilidade.contract.test.ts`, `dashboard/useSentimentTrend.ts`, `VoiceActionBridge.test.tsx`, `ViewRouter.tsx`, `useTeamFiles.ts`, `useTalkXAbStats.ts`, `talkxTemplateFile.ts`, `playTtsAudio.ts`, `GmailInboxView.test.tsx`, `useCopilotRetention.ts`, `useLinkPreviewCacheMetrics.ts`, `rls-contract.test.ts`, `useConversationActions.test.ts`, `actions.ts`, `useInboxUnreadTotal.ts`, `useMultiplixDispatches.edge.test.tsx`, `TalkXTemplateImportDialog.tsx`, `accessible-toast.tsx`, `emailHtml.ts`, `useReportMessage.ts`, `VolumeDial.tsx`, `EmailVolumeMedicao.test.tsx`, `JourneyHealthChip.tsx`, `contrastePlayerSlider.test.tsx`, `AuditLogDashboard.test.tsx`, `useMessageReactions.transport-rejection.test.tsx`, `audioExclusivo.players.test.tsx`, `ai-generate.contract.test.ts`, `preservar-numeros.ts`, `WhatsAppStatusSection.tsx`, `journey/motion/index.ts`, `ContactDetails.mobile-iniciais-sentimento.test.tsx`, `ChatPopup.titulo.test.tsx`, `mapboxCostGuard.ts`, `uploadTeamMedia.test.tsx`, `rotas-chamadas-existem.test.ts`, `ContactRegionMap.test.tsx`, `ai-routing.contract.test.ts`, `segmentRules.ts`, `useLocationPicker.test.tsx`, `contrasteAA.test.tsx`, `planejamento.ts`, `useTrustedDomains.ts`, `groupWindow.ts`, `1. Inbox — cabeçalho do chat e painéis de ferramentas`, `StickerManager.envio.test.tsx`, `useContactsV2Flags.test.tsx`, `useTeamChatRealtimeChannelErrors.test.tsx`, `ContactNotes.ordemFoco.test.tsx`, `ContactDetails.entrega.test.tsx`, `EditContactDialog.test.tsx`, `OnboardingChecklist.test.tsx`, `MessagesSettings.test.tsx`, `useChatKeyboardNavigation.ts`, `useQueues.test.tsx`, `useSpeechToText.ts`, `errorReporter.ts`, `isSafeHttpUrl`, `useAIBudgetSummary.ts`, `FilesTab.fase6.test.tsx`, `RealtimeContactUpdateE2E.test.tsx`, `MobileDrawerMenu.a11y.test.tsx`, `RuleValueInput.test.tsx`, `ai-central-routing-ratchet.contract.test.ts`, `ai-rate-limit-e-orcamento.contract.test.ts`, `contraste-aa-componentes.contract.test.ts`, `emailContactContext.ts`, `TrainingMode.avaliacao.test.tsx`, `SL038_badgesTokensTema.test.tsx`, `useChatSearch.ts`, `MessageBubble.contrasteStatus.test.tsx`, `LocationPicker.gpsAtrasado.test.tsx`, `KpiStrip.contraste.test.tsx`, `StatusChips.contrasteChipAtendendo.test.tsx`, `fundacaoVisual.test.tsx`, `TalkXSegments.detailFresh.test.tsx`, `TalkXTemplatesRail.test.tsx`, `useTalkXEngineAlerts.ts`, `movimentoEContraste.test.tsx`, `useMessagePins.ts`, `useResourcePrefetch.ts`, `sendThrottle.ts`, `QuarantineMonitorProvider.r2-api-066.test.tsx`, `contraste-balao-midia.contract.test.ts`, `evolution-presence-status.contract.test.ts`, `useTalkXSegmentProgress.ts`, `CT57_historicoAlem500.test.tsx`, `CT69_contrasteBadges.test.tsx`, `useMessageFavorites.ts`, `askGateway.ts`, `IPListasErro.contrasteTema.test.tsx`, `ThemeCustomizer.a11y.test.tsx`, `TalkXSegments.gradeEPainel.test.tsx`, `TalkXSegments.groups.test.tsx`, `usePersonalStickers.webp.test.tsx`, `useTeamChatNotifications.behavior.test.ts`, `useTeamChatNotifications.global.test.tsx`, `useAudioRecorder.formato.test.ts`, `TalkXLiveKpiRow.tsx`, `DashboardCard.test.tsx`, `useReminderOffer.ts`, `connection-health.service.ts`, `TalkXTemplates`, `TalkXContactSelector.a11y.test.tsx`, `TalkXSegments.filtrosPaginacao.test.tsx`, `TalkXView.monitor.test.tsx`, `useScheduledReports.test.tsx`, `useTalkXLiveChannel.ts`, `chartColors.ts`, `execucaoDeCanais.ts`, `rls-boundary.test.ts`, `PLANO — Team Chat V2: finalização da implantação (100 etapas, prefixo `TC-`)`, `LocationMessage.test.tsx`, `VoiceChangerPicker.falhas.test.tsx`, `VoiceChangerPicker.reduced-motion.test.tsx`, `useConnectionIncidents.test.ts`, `useRealtimeDashboard.reconciliacao.test.tsx`, `useAgentGamification.test.tsx`, `useCustomEmojis.ordenacaoUploadErro.test.tsx`, `useTeamConversations.test.tsx`, `useChatMediaSending.audio-meme-falha.test.ts`, `RecordingPlayer.test.tsx`, `ChatMessagesArea.agrupar-envio.test.tsx`, `useAddressAutocomplete.test.tsx`, `AiTab.erroAnalise.test.tsx`, `AiTab.test.tsx`, `TalkXRecipientsTable.test.tsx`, `useRealtimeDashboard.escopo.test.tsx`, `useRealtimeDashboard.visibilidade.test.tsx`, `useCallRecording.test.tsx`, `useTeamChatNotifications.nome-e-clique.test.tsx`, `useEvolutionMessaging.test.ts`, `usePersonalStickers.uso.test.tsx`, `useSecurityPushNotifications.test.ts`, `useClientErrors.ts`, `useUndoableAction.ts`, `useDeviceDetection.test.tsx`, `useRealtimeMessages.test.tsx`, `multiplix-docs.contract.test.ts`, `useContactMedia.sticker.test.tsx`, `useAudioMemes.mutacoes.test.tsx`, `CatalogBulkSendDialog.bulkOutcome.test.tsx`, `ContactNotes.semColuna.test.tsx`, `CT51_52_sendProduct.test.tsx`, `HandoffDialog.test.tsx`, `LocationPicker.test.tsx`, `VoiceChanger.falhas.test.tsx`, `VoiceChanger.reduced-motion.test.tsx`, `Sidebar.test.tsx`, `MultiplixView.lista-virtualizada.test.tsx`, `SegmentSideList.test.tsx`, `TalkXMonitorHeader.test.tsx`, `TalkXOverview.comparativo.test.tsx`, `TasksAgendaMode.test.tsx`, `useAIUsageDashboard.janela.test.tsx`, `useClientWallet.test.tsx`, `useFilesInfiniteScroll.test.tsx`, `useSmartTemplates.ts`, `useMentionableProfiles.test.tsx`, `useObjectionDetector.n169.test.tsx`, `useTalkXSegments.viewMode.test.tsx`, `useTalkXSuppression.hook-morto.test.ts`, `useCRUD.ts`, `useIncomingCallListener.test.tsx`, `useLoadingState.ts`, `useUniversityHelp.test.tsx`, `ExternalProductCatalog.virtualizacao.test.tsx`, `useContactFormValidation.ts`, `QuoteDraftCard.copia.test.tsx`, `ChatMessagesArea.pagination.test.tsx`, `FadeSlideIn.test.tsx`, `FileThumb.test.tsx`, `ChatPanel.typing-presence.test.tsx`, `VoiceChangerPicker.cancelamento-teto.test.tsx`, `Y29_gateDownloadOutros.test.tsx`, `SoundVolumeControl.test.tsx`, `MediaLibraryAdmin.test.tsx`, `TalkXOverview.states.test.tsx`, `quadroArrastarTecladoRolagem.test.tsx`, `quadroResponsivoAbas.test.tsx`, `useSearchHistory.ts`, `useQueuesComparison.race.test.tsx`, `useTeamChatNotifications.aviso-navegador.test.tsx`, `contactHealth.ts`, `_adv_edge_legacy_producers.test.ts`, `contraste-cores-categoria.contract.test.ts`, `useSLAScopeNames.test.tsx`, `ContactNotes.editarFixar.test.tsx`, `AchievementsSystem.test.tsx`, `useConnectionHealthBanner.ts`, `StickerManager.recentes.r2-inb-062.test.tsx`, `VoiceChangerPicker.preview-send.test.tsx`, `GmailIntegrationCard.apagar-dados.test.tsx`, `MediaLibraryAdmin.a11y.test.tsx`, `useTalkXCampaignRevenue.ts`, `kit/__tests__/ActiveCampaignIndicator.test.tsx`, `TalkXOverview.bulk.test.tsx`, `TalkXSegments.builder.test.tsx`, `useTeamChatNotifications.canal-estavel.test.tsx`, `ContactsView.v2Flags.test.tsx`, `useQueueRebalanceAuto.ts`, `useLeaderboard.test.tsx`, `usePersonalStickers.identidade.test.tsx`, `useReactionMutations.transport-rejection.test.tsx`, `slaDenominadores.test.tsx`, `useQueueAnalytics.test.tsx`, `useTeamMessages.ts`, `sl218-bloco18-estado.contract.test.ts`, `useTalkXMediaUpload.ts`, `InviteAgentDialog.test.tsx`, `safeStorage.ts`, `audioToMp3.ts`, `InstanceSettingsDialog.config-perfil.test.tsx`, `GoalsConfigDialog.metas.test.tsx`, `AIEnhanceButton.rascunho-atrasado.test.tsx`, `AISuggestions.tom.test.tsx`, `GlobalSearch.r2-inb-020.test.tsx`, `RealtimeInboxView.aria-novas-mensagens.test.tsx`, `useFileUploadLogic.test.tsx`, `MobileShell.notificacoes.test.tsx`, `MonitoringInboxSilence.behavior.test.tsx`, `OmnichannelInbox.test.tsx`, `SecurityOverview.medicao.test.tsx`, `AIGenerateDialog.test.tsx`, `tokens-sync.test.ts`, `useInboxFilters.snooze-consumo.test.tsx`, `useEvolutionApi.payloads.test.ts`, `TalkXView.whatsapp-band.test.tsx`, `sentiment-vocabulario.test.tsx`, `useAIUsageDashboard.agregacao.test.tsx`, `sendQueue.ts`, `useRecommendedProducts.test.tsx`, `useInboxFilterPresets.test.tsx`, `useObjectionDetector.ia048.test.tsx`, `useCatalogRecentSends.test.tsx`, `useCatalogSendHistory.historicoCompleto.test.tsx`, `useGmail.syncStatus.test.tsx`, `useStickerPicker.recentes.test.tsx`, `useApplicableSLA.test.ts`, `useTalkXLaunchChecks.ts`, `useParallax.ts`, `audioMemeCategories.ts`, `violetaContraste.test.ts`, `notificationSounds.test.ts`, `useTalkXSegmentTags.test.ts`, `useSLAConfigurations.test.tsx`, `status.test.ts`, `TalkXTestSendCard.test.tsx`, `GmailWebhookMonitor.falha-consulta.test.tsx`, `PasswordStrengthMeter.corrida.test.tsx`, `NewCallPanel.test.tsx`, `TelefoniaView.a11y.test.tsx`, `R2_MOD_010_selecaoPersistente.test.tsx`, `SendProductDialog.test.tsx`, `useDailyBrief.ts`, `GmailInboxView.paginacao.test.tsx`, `useChatPanelHandlers.sem-falso-sucesso.test.tsx`, `NotesTab.test.tsx`, `InboxSavedFiltersMenu.test.tsx`, `ObjectionDetector.severidade.test.tsx`, `VirtualizedRealtimeList.test.tsx`, `MultiplixView.selecao-composicao.test.tsx`, `SoundCustomizationPanel.test.tsx`, `useTalkXServerResumePrecheck.ts`, `TalkXTemplateEditor.painelMenor.test.tsx`, `useRemindMessage.ts`, `useAudioMemes.mediaVolumeBindings.test.tsx`, `useMultiplixDispatches.criacao.test.tsx`, `useSLARulesCounts.ts`, `useNotifications.contagem-reconciliada.test.tsx`, `useWarRoomAlerts.aviso-desktop.test.tsx`, `useWarRoomAlerts.silencio-desktop.test.tsx`, `gravacaoFormato.ts`, `runGuard-simulation.test.ts`, `useNotificationSettings.test.tsx`, `useQueueGoals.test.tsx`, `ai-fallback-and-test.contract.test.ts`, `ia047-idempotencia-de-efeitos.contract.test.ts`, `zappSchemas.ts`, `MediaMigrationTool.test.tsx`, `instancePauseSeries.ts`, `InstancePausesPanel.test.tsx`, `FilesTab.encaminhar-fora-do-filtro.test.tsx`, `useMonitoringData.buckets.test.ts`, `useMonitoringData.errors.test.ts`, `MultiplixMonitor.confirm.test.tsx`, `TalkXOverview.filters.test.tsx`, `interactiveResponses.test.ts`, `CT28_bulkBar.test.tsx`, `useContactsCRUD.test.tsx`, `AIRewriteButton.rascunho-atrasado.test.tsx`, `RealtimeCollaboration.handoff.test.tsx`, `MediaPreviewDialog.test.tsx`, `useCountUp.test.tsx`, `ChatTransferContract.test.tsx`, `ContactDetails.quickActions.test.tsx`, `QuickRepliesManager.r2-inb-063.test.tsx`, `VoiceChangerPicker.test.tsx`, `useMonitoringNotifications.behavior.test.ts`, `QueueGoalsDialog.salvarMetas.test.tsx`, `AutomationSettings.test.tsx`, `MediaLibraryAdmin.resolucao.test.tsx`, `ThemeCustomizer.test.tsx`, `TalkXOperationalTimeline.test.tsx`, `TalkXSegments.sideList.test.tsx`, `useConversationActions.reopen.test.ts`, `useContactEnrichedData.test.tsx`, `useGmail.syncParcial.test.tsx`, `useTeamMessageReactions.test.tsx`, `useGlobalSettings.cache-compartilhado.test.tsx`, `useGlobalSettings.zero-linhas.test.tsx`, `useNotifications.test.tsx`, `useSwipeNavigation.test.tsx`, `telefonia-contrato-docs.contract.test.ts`, `multiplix-handoff-f100.contract.test.ts`?**
   _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Why does `Communities (9103 total, 3575 thin omitted)` connect `Communities (9103 total, 3575 thin omitted)` to `PROMPT DE EXECUÇÃO — SISTEMA DE SKINS "OPERA GX" (paridade Promo Gifts V4) | ZAPP WEB V2`, `mapboxGeocode.ts`, `migrate-media-storage/index.ts`, `Graph Report - Zapp_Web_V2  (2026-11-28)`, `schemas.ts`, `extrairNaoEBug`, `connection-health-check/index.ts`, `useReducedMotion`, `preview`, `authenticated`, `check-migration-drift.mjs`, `localDay.ts`, `useConversationActions`, `lib.mjs`, `ViewRouter`, `timers-unmount.test.tsx`?**
   _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `react` connect `react` to `TalkXSuppression.tsx`, `lucide-react`, `utils.ts`, `input.tsx`, `vitest`, `cn`, `@tanstack/react-query`, `DashboardView.tsx`, `ref_node_fs`, `FilesTab.tsx`, `react-router-dom`, `framer-motion`, `tarefas.ts`, `vitest-axe`, `EmailContactPanel.tsx`, `localDay.ts`, `hooks/copilot/index.ts`, `RealtimeInboxView.tsx`, `Tabela`, `it`, `motion.tsx`, `workItem.types.ts`, `HighlightPulse.tsx`, `TestQueryWrapper`, `TalkXSuppression`, `RadarLive`, `useContactMedia.ts`, `useTalkXSegments.ts`, `RadarCards.tsx`, `TalkXCampaignRunning`, `CallHistoryTable.tsx`, `invokeEdge.ts`, `ChatPopup.rolagem-mensagem-nova.test.tsx`, `TalkXSegmentBuilder`, `components/copilot/index.ts`, `Contact`, `useFilesViewState.ts`, `periodRange.ts`, `useInboxFilters`, `useRealtimeMessages.ts`, `useMyWorkItems.ts`, `CallEngine.test.ts`, `useTalkXSuppression.ts`, `AuthProvider`, `theme/presets.ts`, `useEvolutionApi`, `outbound-message.service.ts`, `Arquivo × achado × evidência (amostra que cobre todos os grupos)`, `useAdminData.ts`, `callStatus.ts`, `talkxHelpIndex.ts`, `ViewContainer`, `useCallChannels.ts`, `alertBehaviorTestKit.ts`, `CT70_reducedMotion.test.tsx`, `useJourneyTimeline.ts`, `AdminTelemetriaPage.tsx`, `CallSessionProvider.tsx`, `useSipClient.test.ts`, `pdfThumbnail.ts`, `package.json`, `useTeamChatPanel.ts`, `useDiagnosticsData.ts`, `TasksBoardMode.tsx`, `mapboxToken.ts`, `useTalkXInsights.ts`, `.getPublicUrl`, `useGmail.ts`, `useContactsSearch`, `chat/motion/index.ts`, `useAddressAutocomplete.ts`, `SlaTimelineSection.tsx`, `useWebAuthn.ts`, `fileSenderIdentity.ts`, `FileCard`, `ErrorBoundary`, `useSupabaseRealtime.ts`, `EmailComposer`, `useCustomShortcuts.ts`, `useConversationActions`, `talkxKeyMetrics.ts`, `TalkXInteractiveEditor.tsx`, `LocationPicker.integration.test.tsx`, `Priority`, `callGmailFunction`, `useTypingPresence.ts`, `useRealtimeInbox.ts`, `useConversationHistoryTimeline.ts`, `inboxAdapter.ts`, `useTalkMeQueue.ts`, `instance-pauses.service.ts`, `Prontidão de produção — Zapp Web V2 (main @ `ab657aa34`)`, `MediaVolumeControl.tsx`, `bucket`, `main.tsx`, `tabLeaderStore.ts`, `BulkActionsBar`, `useSlaAlertEvents.ts`, `useAppBootstrap.test.tsx`, `EmailChatInbox`, `talkxRoute.ts`, `useConversationPanelInvalidation.test.tsx`, `timers-unmount.test.tsx`, `useSlaViolations.ts`, `fromTable`, `SinguProfileSection.tsx`, `useContactAuditTrail.ts`, `useGlobalIncomingMessageAlerts.behavior.test.tsx`, `useForwardMessage.ts`, `useTeamMessages.ts`, `ConversationDeliverySummary.tsx`, `useGlobalKeyboardShortcuts.audioMute.test.tsx`, `ConversationListSidebar.empty-state.test.tsx`, `useTalkXMediaUpload.ts`, `useFileUploadLogic.u7.test.tsx`, `TalkXLiveMonitor`, `safeStorage.ts`, `SkillBasedRoutingSettings.test.tsx`, `useTheme.ts`, `audioToMp3.ts`, `TalkXTemplates.route.test.tsx`, `useContactIntelligence.test.tsx`, `ContactService`, `useTalkX.recurrence.test.tsx`, `useTeamMessageReactions.canal-e-reconexao.test.tsx`, `JourneyStatsHero.tsx`, `useCatalogFavorites.test.ts`, `useDownloadPermission.test.ts`, `useNotificationSettings.test.tsx`, `useMultiplixDispatches.ts`, `teamChatTypes.ts`, `RadarPhase9Panel.tsx`, `TalkXAudienceFilters.tsx`, `taskRowCells.tsx`, `inbox.service.ts`, `Contact360Helpers.tsx`, `useTalkXResumeChecklist.ts`, `CrisisRoom.tsx`, `AutomationEditorDialog.tsx`, `useSupervisorQueue.ts`, `TeamMemberDetails.tsx`, `communication/useVoiceAgent.ts`, `RouteTransition.tsx`, `useOfflineCache.ts`, `LinkPreview.tsx`, `ChatPanel`, `useGoalsDashboard.test.tsx`, `MediaVolume.test.tsx`, `useTextToSpeech.ts`, `empty-states.tsx`, `useWhatsAppStatus.ts`, `useRateLimitLogs.ts`, `secureRandomFloat`, `inbox/__tests__/ConversationTabs.test.tsx`, `useTalkXCampaignLogs.ts`, `useAuditLogDashboard.ts`, `AchievementToast.tsx`, `WelcomeModal.tsx`, `DailyMetricsKpis.tsx`, `TeamConversation`, `queueMetrics.ts`, `talkxTimelineCopy.ts`, `WorkItemSheet`, `@supabase/supabase-js`, `SLAIndicator.contrasteSelos.test.tsx`, `useTalkXCampaignList.ts`, `useConnectionsHealth.ts`, `evolutionAdapter.ts`, `SlaTimelineSection.test.tsx`, `TasksKpiStrip.tsx`, `useMessageReactions.ts`, `usePerformance.ts`, `ScheduleCalendarView.agenda.test.tsx`, `useContactSearchV2.ts`, `useNavigationHistory`, `useTalkXCommandItems.ts`, `TalkXTemplateEditor.race.test.tsx`, `Vereditos dos 96 caminhos — lote 3 (16 caminhos)`, `Prefetcher.tsx`, `useMultiplixReplies.ts`, `VoiceSearchOverlay.tsx`, `useGmail.syncEmAndamento.test.tsx`, `dashboard/metrics/index.ts`, `useAuth.aviso-dispositivo.test.tsx`, `TalkXLinksManager.tsx`, `UX Audit Report — Zapp Web V2`, `useTeamUnreadTotal`, `CatalogBulkSendDialog.readiness.test.tsx`, `quadroLarguraFocoContraste.test.tsx`, `useMultiplixAudience.ts`, `useGeoBlocking.ts`, `useSupabaseConnectivity.ts`, `useContainerColumns.test.ts`, `useAutomationSuggestions.ts`, `useEvolutionApiCore.ts`, `TalkXCampaignPaceCard.tsx`, `useTalkXTemplates.test.ts`, `useAgentPresence.ts`, `dashboard/useSentimentTrend.ts`, `VoiceActionBridge.test.tsx`, `ViewRouter.tsx`, `useTeamFiles.ts`, `playTtsAudio.ts`, `GmailInboxView.test.tsx`, `useCopilotRetention.ts`, `useLinkPreviewCacheMetrics.ts`, `actions.ts`, `useInboxUnreadTotal.ts`, `useMultiplixDispatches.edge.test.tsx`, `TalkXTemplateImportDialog.tsx`, `accessible-toast.tsx`, `useReportMessage.ts`, `VolumeDial.tsx`, `EmailVolumeMedicao.test.tsx`, `AuditLogDashboard.test.tsx`, `useMessageReactions.transport-rejection.test.tsx`, `audioExclusivo.players.test.tsx`, `a11yComponents.tsx`, `WhatsAppStatusSection.tsx`, `journey/motion/index.ts`, `useConnectionIncidents.ts`, `ChatPopup.titulo.test.tsx`, `uploadTeamMedia.test.tsx`, `contrasteAA.test.tsx`, `planejamento.ts`, `useTrustedDomains.ts`, `StickerManager.envio.test.tsx`, `useContactsV2Flags.test.tsx`, `useTeamChatRealtimeChannelErrors.test.tsx`, `ContactNotes.ordemFoco.test.tsx`, `OnboardingChecklist.test.tsx`, `MessagesSettings.test.tsx`, `useChatKeyboardNavigation.ts`, `useSpeechToText.ts`, `RealtimeContactUpdateE2E.test.tsx`, `RuleValueInput.test.tsx`, `useChatSearch.ts`, `fundacaoVisual.test.tsx`, `TalkXSegments.detailFresh.test.tsx`, `TalkXTemplatesRail.test.tsx`, `useTalkXEngineAlerts.ts`, `useMessagePins.ts`, `useResourcePrefetch.ts`, `useUserSettings`, `useTalkXSegmentProgress.ts`, `useMessageFavorites.ts`, `ContactDeliveryPanel.tsx`, `TalkXSegments.groups.test.tsx`, `usePersonalStickers.webp.test.tsx`, `TalkXLiveKpiRow.tsx`, `useReminderOffer.ts`, `useMonitoringData.ts`, `TalkXSegments.filtrosPaginacao.test.tsx`, `useEvolutionApi.ts`, `useTalkXLiveChannel.ts`, `useInboxFilterPresets.ts`, `VoiceChangerPicker.falhas.test.tsx`, `VoiceChangerPicker.reduced-motion.test.tsx`, `useAgentGamification.test.tsx`, `useCustomEmojis.ordenacaoUploadErro.test.tsx`, `useTeamConversations.test.tsx`, `useChatMediaSending.audio-meme-falha.test.ts`, `RecordingPlayer.test.tsx`, `contactsMotion.ts`, `ChatMessagesArea.agrupar-envio.test.tsx`, `CloseConversationDialog.tsx`, `TalkXRecipientsTable.test.tsx`, `useCallRecording.test.tsx`, `usePersonalStickers.uso.test.tsx`, `useClientErrors.ts`, `useUndoableAction.ts`, `useDeviceDetection.test.tsx`, `useContactMedia.sticker.test.tsx`, `ContactNotes.semColuna.test.tsx`, `VoiceChanger.falhas.test.tsx`, `VoiceChanger.reduced-motion.test.tsx`, `Sidebar.test.tsx`, `SegmentSideList.test.tsx`, `TalkXOverview.comparativo.test.tsx`, `useAIUsageDashboard.janela.test.tsx`, `useFilesInfiniteScroll.test.tsx`, `useSmartTemplates.ts`, `useActionFeedback.ts`, `useMentionableProfiles.test.tsx`, `useTalkXSegments.viewMode.test.tsx`, `useCRUD.ts`, `useLoadingState.ts`, `useContactFormValidation.ts`, `QuoteDraftCard.copia.test.tsx`, `ChatMessagesArea.pagination.test.tsx`, `FadeSlideIn.test.tsx`, `VoiceChangerPicker.cancelamento-teto.test.tsx`, `Y29_gateDownloadOutros.test.tsx`, `SoundVolumeControl.test.tsx`, `quadroArrastarTecladoRolagem.test.tsx`, `quadroResponsivoAbas.test.tsx`, `useSearchHistory.ts`, `useSLAScopeNames.test.tsx`, `ContactNotes.editarFixar.test.tsx`, `AchievementsSystem.test.tsx`, `useConnectionHealthBanner.ts`, `useMentionableProfiles.ts`, `StickerManager.recentes.r2-inb-062.test.tsx`, `VoiceChangerPicker.preview-send.test.tsx`, `GmailIntegrationCard.apagar-dados.test.tsx`, `TalkXSegments.builder.test.tsx`, `useTeamChatNotifications.canal-estavel.test.tsx`, `ContactsView.v2Flags.test.tsx`, `useQueueRebalanceAuto.ts`, `usePersonalStickers.identidade.test.tsx`, `useReactionMutations.transport-rejection.test.tsx`, `slaDenominadores.test.tsx`, `InviteAgentDialog.test.tsx`, `InstanceSettingsDialog.config-perfil.test.tsx`, `AIEnhanceButton.rascunho-atrasado.test.tsx`, `AISuggestions.tom.test.tsx`, `useFileUploadLogic.test.tsx`, `AIGenerateDialog.test.tsx`, `sentiment-vocabulario.test.tsx`, `useAIUsageDashboard.agregacao.test.tsx`, `useRecommendedProducts.test.tsx`, `useInboxFilterPresets.test.tsx`, `useGmail.syncStatus.test.tsx`, `useParallax.ts`, `TalkXTestSendCard.test.tsx`, `PasswordStrengthMeter.corrida.test.tsx`, `SendProductDialog.test.tsx`, `GmailInboxView.paginacao.test.tsx`, `ObjectionDetector.severidade.test.tsx`, `VirtualizedRealtimeList.test.tsx`, `MultiplixView.selecao-composicao.test.tsx`, `SoundCustomizationPanel.test.tsx`, `TalkXTemplateEditor.painelMenor.test.tsx`, `useRemindMessage.ts`, `useMultiplixDispatches.criacao.test.tsx`, `useSLARulesCounts.ts`, `useNotifications.contagem-reconciliada.test.tsx`, `useWarRoomAlerts.aviso-desktop.test.tsx`, `useWarRoomAlerts.silencio-desktop.test.tsx`, `useDeadLetterReplay.ts`, `MultiplixMonitor.confirm.test.tsx`, `useAudioMemes.mutacoes.test.tsx`, `useInboxFilters.snooze-consumo.test.tsx`, `AIRewriteButton.rascunho-atrasado.test.tsx`, `useCatalogRecentSends.test.tsx`, `MediaPreviewDialog.test.tsx`, `useCountUp.test.tsx`, `useCatalogSendHistory.historicoCompleto.test.tsx`, `useTalkXLaunchChecks.ts`, `useTalkXSegmentTags.test.ts`, `VoiceChangerPicker.test.tsx`, `useSLAConfigurations.test.tsx`, `TalkXSegments.sideList.test.tsx`, `useContactEnrichedData.test.tsx`, `useGmail.syncParcial.test.tsx`, `useTeamMessageReactions.test.tsx`, `useGlobalSettings.cache-compartilhado.test.tsx`, `useGlobalSettings.zero-linhas.test.tsx`, `useNotifications.test.tsx`?**
+- **Why does `react` connect `react` to `TalkXSuppression.tsx`, `lucide-react`, `utils.ts`, `input.tsx`, `vitest`, `cn`, `@tanstack/react-query`, `DashboardView.tsx`, `ref_node_fs`, `FilesTab.tsx`, `react-router-dom`, `framer-motion`, `tarefas.ts`, `vitest-axe`, `EmailContactPanel.tsx`, `localDay.ts`, `hooks/copilot/index.ts`, `RealtimeInboxView.tsx`, `Tabela`, `it`, `motion.tsx`, `workItem.types.ts`, `HighlightPulse.tsx`, `TestQueryWrapper`, `TalkXSuppression`, `RadarLive`, `useContactMedia.ts`, `useTalkXSegments.ts`, `RadarCards.tsx`, `TalkXCampaignRunning`, `CallHistoryTable.tsx`, `invokeEdge.ts`, `ChatPopup.rolagem-mensagem-nova.test.tsx`, `TalkXSegmentBuilder`, `components/copilot/index.ts`, `Contact`, `useFilesViewState.ts`, `periodRange.ts`, `useInboxFilters`, `useRealtimeMessages.ts`, `useMyWorkItems.ts`, `CallEngine.test.ts`, `useTalkXSuppression.ts`, `AuthProvider`, `theme/presets.ts`, `useEvolutionApi`, `outbound-message.service.ts`, `Arquivo × achado × evidência (amostra que cobre todos os grupos)`, `useAdminData.ts`, `callStatus.ts`, `talkxHelpIndex.ts`, `ViewContainer`, `useCallChannels.ts`, `alertBehaviorTestKit.ts`, `CT70_reducedMotion.test.tsx`, `useJourneyTimeline.ts`, `AdminTelemetriaPage.tsx`, `CallSessionProvider.tsx`, `useSipClient.test.ts`, `pdfThumbnail.ts`, `package.json`, `useTeamChatPanel.ts`, `useDiagnosticsData.ts`, `TasksBoardMode.tsx`, `mapboxToken.ts`, `useTalkXInsights.ts`, `.getPublicUrl`, `useGmail.ts`, `useContactsSearch`, `chat/motion/index.ts`, `useAddressAutocomplete.ts`, `SlaTimelineSection.tsx`, `useWebAuthn.ts`, `fileSenderIdentity.ts`, `FileCard`, `ErrorBoundary`, `useSupabaseRealtime.ts`, `EmailComposer`, `useCustomShortcuts.ts`, `useConversationActions`, `talkxKeyMetrics.ts`, `TalkXInteractiveEditor.tsx`, `LocationPicker.integration.test.tsx`, `Priority`, `callGmailFunction`, `useTypingPresence.ts`, `useRealtimeInbox.ts`, `useConversationHistoryTimeline.ts`, `inboxAdapter.ts`, `useTalkMeQueue.ts`, `instance-pauses.service.ts`, `Prontidão de produção — Zapp Web V2 (main @ `ab657aa34`)`, `MediaVolumeControl.tsx`, `bucket`, `main.tsx`, `tabLeaderStore.ts`, `BulkActionsBar`, `useSlaAlertEvents.ts`, `useAppBootstrap.test.tsx`, `EmailChatInbox`, `talkxRoute.ts`, `useConversationPanelInvalidation.test.tsx`, `timers-unmount.test.tsx`, `useSlaViolations.ts`, `fromTable`, `SinguProfileSection.tsx`, `useContactAuditTrail.ts`, `useGlobalIncomingMessageAlerts.behavior.test.tsx`, `useForwardMessage.ts`, `useTeamMessages.ts`, `ConversationDeliverySummary.tsx`, `ConversationListSidebar.empty-state.test.tsx`, `useGlobalKeyboardShortcuts.audioMute.test.tsx`, `useFileUploadLogic.u7.test.tsx`, `TalkXLiveMonitor`, `useTalkXMediaUpload.ts`, `SkillBasedRoutingSettings.test.tsx`, `safeStorage.ts`, `useTheme.ts`, `TalkXTemplates.route.test.tsx`, `audioToMp3.ts`, `useContactIntelligence.test.tsx`, `useTalkX.recurrence.test.tsx`, `ContactService`, `useTeamMessageReactions.canal-e-reconexao.test.tsx`, `useCatalogFavorites.test.ts`, `JourneyStatsHero.tsx`, `useDownloadPermission.test.ts`, `useNotificationSettings.test.tsx`, `useMultiplixDispatches.ts`, `teamChatTypes.ts`, `RadarPhase9Panel.tsx`, `TalkXAudienceFilters.tsx`, `taskRowCells.tsx`, `inbox.service.ts`, `Contact360Helpers.tsx`, `useTalkXResumeChecklist.ts`, `CrisisRoom.tsx`, `AutomationEditorDialog.tsx`, `useSupervisorQueue.ts`, `TeamMemberDetails.tsx`, `communication/useVoiceAgent.ts`, `RouteTransition.tsx`, `useOfflineCache.ts`, `LinkPreview.tsx`, `ChatPanel`, `useGoalsDashboard.test.tsx`, `MediaVolume.test.tsx`, `useTextToSpeech.ts`, `empty-states.tsx`, `useWhatsAppStatus.ts`, `useRateLimitLogs.ts`, `secureRandomFloat`, `inbox/__tests__/ConversationTabs.test.tsx`, `useTalkXCampaignLogs.ts`, `useAuditLogDashboard.ts`, `AchievementToast.tsx`, `WelcomeModal.tsx`, `DailyMetricsKpis.tsx`, `TeamConversation`, `queueMetrics.ts`, `talkxTimelineCopy.ts`, `WorkItemSheet`, `@supabase/supabase-js`, `SLAIndicator.contrasteSelos.test.tsx`, `useTalkXCampaignList.ts`, `useConnectionsHealth.ts`, `evolutionAdapter.ts`, `SlaTimelineSection.test.tsx`, `TasksKpiStrip.tsx`, `useMessageReactions.ts`, `usePerformance.ts`, `ScheduleCalendarView.agenda.test.tsx`, `useContactSearchV2.ts`, `useNavigationHistory`, `useTalkXCommandItems.ts`, `TalkXTemplateEditor.race.test.tsx`, `Vereditos dos 96 caminhos — lote 3 (16 caminhos)`, `Prefetcher.tsx`, `useMultiplixReplies.ts`, `VoiceSearchOverlay.tsx`, `useGmail.syncEmAndamento.test.tsx`, `dashboard/metrics/index.ts`, `useAuth.aviso-dispositivo.test.tsx`, `TalkXLinksManager.tsx`, `UX Audit Report — Zapp Web V2`, `useTeamUnreadTotal`, `CatalogBulkSendDialog.readiness.test.tsx`, `quadroLarguraFocoContraste.test.tsx`, `useMultiplixAudience.ts`, `useGeoBlocking.ts`, `useSupabaseConnectivity.ts`, `useContainerColumns.test.ts`, `useAutomationSuggestions.ts`, `useEvolutionApiCore.ts`, `TalkXCampaignPaceCard.tsx`, `useTalkXTemplates.test.ts`, `useAgentPresence.ts`, `dashboard/useSentimentTrend.ts`, `VoiceActionBridge.test.tsx`, `ViewRouter.tsx`, `useTeamFiles.ts`, `playTtsAudio.ts`, `GmailInboxView.test.tsx`, `useCopilotRetention.ts`, `useLinkPreviewCacheMetrics.ts`, `actions.ts`, `useInboxUnreadTotal.ts`, `useMultiplixDispatches.edge.test.tsx`, `TalkXTemplateImportDialog.tsx`, `accessible-toast.tsx`, `useReportMessage.ts`, `VolumeDial.tsx`, `EmailVolumeMedicao.test.tsx`, `AuditLogDashboard.test.tsx`, `useMessageReactions.transport-rejection.test.tsx`, `audioExclusivo.players.test.tsx`, `a11yComponents.tsx`, `WhatsAppStatusSection.tsx`, `journey/motion/index.ts`, `useConnectionIncidents.ts`, `ChatPopup.titulo.test.tsx`, `uploadTeamMedia.test.tsx`, `contrasteAA.test.tsx`, `planejamento.ts`, `useTrustedDomains.ts`, `StickerManager.envio.test.tsx`, `useContactsV2Flags.test.tsx`, `useTeamChatRealtimeChannelErrors.test.tsx`, `ContactNotes.ordemFoco.test.tsx`, `OnboardingChecklist.test.tsx`, `MessagesSettings.test.tsx`, `useChatKeyboardNavigation.ts`, `useSpeechToText.ts`, `RealtimeContactUpdateE2E.test.tsx`, `RuleValueInput.test.tsx`, `useChatSearch.ts`, `fundacaoVisual.test.tsx`, `TalkXSegments.detailFresh.test.tsx`, `TalkXTemplatesRail.test.tsx`, `useTalkXEngineAlerts.ts`, `useMessagePins.ts`, `useResourcePrefetch.ts`, `useUserSettings`, `useTalkXSegmentProgress.ts`, `useMessageFavorites.ts`, `ContactDeliveryPanel.tsx`, `TalkXSegments.groups.test.tsx`, `usePersonalStickers.webp.test.tsx`, `TalkXLiveKpiRow.tsx`, `useReminderOffer.ts`, `useMonitoringData.ts`, `TalkXSegments.filtrosPaginacao.test.tsx`, `useEvolutionApi.ts`, `useTalkXLiveChannel.ts`, `useInboxFilterPresets.ts`, `VoiceChangerPicker.falhas.test.tsx`, `VoiceChangerPicker.reduced-motion.test.tsx`, `useAgentGamification.test.tsx`, `useCustomEmojis.ordenacaoUploadErro.test.tsx`, `useTeamConversations.test.tsx`, `useChatMediaSending.audio-meme-falha.test.ts`, `RecordingPlayer.test.tsx`, `contactsMotion.ts`, `ChatMessagesArea.agrupar-envio.test.tsx`, `CloseConversationDialog.tsx`, `TalkXRecipientsTable.test.tsx`, `useCallRecording.test.tsx`, `usePersonalStickers.uso.test.tsx`, `useClientErrors.ts`, `useUndoableAction.ts`, `useDeviceDetection.test.tsx`, `useContactMedia.sticker.test.tsx`, `ContactNotes.semColuna.test.tsx`, `VoiceChanger.falhas.test.tsx`, `VoiceChanger.reduced-motion.test.tsx`, `Sidebar.test.tsx`, `SegmentSideList.test.tsx`, `TalkXOverview.comparativo.test.tsx`, `useAIUsageDashboard.janela.test.tsx`, `useFilesInfiniteScroll.test.tsx`, `useSmartTemplates.ts`, `useActionFeedback.ts`, `useMentionableProfiles.test.tsx`, `useTalkXSegments.viewMode.test.tsx`, `useCRUD.ts`, `useLoadingState.ts`, `useContactFormValidation.ts`, `QuoteDraftCard.copia.test.tsx`, `ChatMessagesArea.pagination.test.tsx`, `FadeSlideIn.test.tsx`, `VoiceChangerPicker.cancelamento-teto.test.tsx`, `Y29_gateDownloadOutros.test.tsx`, `SoundVolumeControl.test.tsx`, `quadroArrastarTecladoRolagem.test.tsx`, `quadroResponsivoAbas.test.tsx`, `useSearchHistory.ts`, `useSLAScopeNames.test.tsx`, `ContactNotes.editarFixar.test.tsx`, `AchievementsSystem.test.tsx`, `useConnectionHealthBanner.ts`, `useMentionableProfiles.ts`, `StickerManager.recentes.r2-inb-062.test.tsx`, `VoiceChangerPicker.preview-send.test.tsx`, `GmailIntegrationCard.apagar-dados.test.tsx`, `TalkXSegments.builder.test.tsx`, `useTeamChatNotifications.canal-estavel.test.tsx`, `ContactsView.v2Flags.test.tsx`, `useQueueRebalanceAuto.ts`, `usePersonalStickers.identidade.test.tsx`, `useReactionMutations.transport-rejection.test.tsx`, `slaDenominadores.test.tsx`, `InviteAgentDialog.test.tsx`, `InstanceSettingsDialog.config-perfil.test.tsx`, `AIEnhanceButton.rascunho-atrasado.test.tsx`, `AISuggestions.tom.test.tsx`, `useFileUploadLogic.test.tsx`, `AIGenerateDialog.test.tsx`, `sentiment-vocabulario.test.tsx`, `useAIUsageDashboard.agregacao.test.tsx`, `useRecommendedProducts.test.tsx`, `useInboxFilterPresets.test.tsx`, `useGmail.syncStatus.test.tsx`, `useParallax.ts`, `TalkXTestSendCard.test.tsx`, `PasswordStrengthMeter.corrida.test.tsx`, `SendProductDialog.test.tsx`, `GmailInboxView.paginacao.test.tsx`, `ObjectionDetector.severidade.test.tsx`, `VirtualizedRealtimeList.test.tsx`, `MultiplixView.selecao-composicao.test.tsx`, `SoundCustomizationPanel.test.tsx`, `TalkXTemplateEditor.painelMenor.test.tsx`, `useRemindMessage.ts`, `useMultiplixDispatches.criacao.test.tsx`, `useSLARulesCounts.ts`, `useNotifications.contagem-reconciliada.test.tsx`, `useWarRoomAlerts.aviso-desktop.test.tsx`, `useWarRoomAlerts.silencio-desktop.test.tsx`, `useDeadLetterReplay.ts`, `MultiplixMonitor.confirm.test.tsx`, `useAudioMemes.mutacoes.test.tsx`, `useInboxFilters.snooze-consumo.test.tsx`, `AIRewriteButton.rascunho-atrasado.test.tsx`, `useCatalogRecentSends.test.tsx`, `MediaPreviewDialog.test.tsx`, `useCountUp.test.tsx`, `useCatalogSendHistory.historicoCompleto.test.tsx`, `useTalkXLaunchChecks.ts`, `useTalkXSegmentTags.test.ts`, `VoiceChangerPicker.test.tsx`, `useSLAConfigurations.test.tsx`, `TalkXSegments.sideList.test.tsx`, `useContactEnrichedData.test.tsx`, `useGmail.syncParcial.test.tsx`, `useTeamMessageReactions.test.tsx`, `useGlobalSettings.cache-compartilhado.test.tsx`, `useGlobalSettings.zero-linhas.test.tsx`, `useNotifications.test.tsx`?**
   _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `cn()` (e.g. with `2.2 Traz regressão?` and `3. `src/components/talkx/kit/ServiceStatusSheet.tsx` — novo (médio)`) actually correct?**
   _`cn()` has 7 INFERRED edges - model-reasoned connections that need verification._
