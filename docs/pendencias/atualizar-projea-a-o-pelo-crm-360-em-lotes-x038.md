@@ -1,6 +1,6 @@
 # X038 — Atualizar projeção pelo CRM 360 em lotes
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.5 Talk X — Fase 4 · Dados comerciais e vínculo CRM (X036–X041: 0 concluídos)
 
@@ -33,6 +33,24 @@ Idem
 ## Dependências
 
 X037
+
+## Implementado (29/11/2026)
+
+Migration `supabase/migrations/20261129181000_x038_atributos_em_lotes.sql`:
+
+- RPC `talkx_apply_contact_attributes_batch(jsonb)` (`SECURITY DEFINER`, só `service_role`):
+  merge campo a campo, ignora linha com id inválido ou contato inexistente em vez de abortar o
+  lote, cria a linha se ainda não existir, marca `crm_synced_at` e devolve quantas linhas mudaram.
+- Job `sync_contact_attributes` em `talkx_data_jobs` (a cada 360 min).
+- Action `attributesBatch` na Edge `crm-integration`: até 100 contatos por chamada, exige
+  `view_contacts`, junta `crm_contact_links` com o cadastro do CRM e só grava quem o CRM
+  devolveu — contato sem resposta não entra como linha vazia.
+
+**Verificado**: 6 cenários da RPC no Postgres (lote válido, merge por campo, reexecução = 0,
+lote misto, criação de linha, payload inválido); permissões (`anon`/`authenticated` sem EXECUTE,
+`service_role` com); migration reaplicada. `deno test crm-integration/index.test.ts` → **46/46**,
+com 4 testes novos que **falham (3 de 4) quando a action é removida** e passam com ela.
+`REPLAY=verde`.
 
 ## Critério de aceite
 

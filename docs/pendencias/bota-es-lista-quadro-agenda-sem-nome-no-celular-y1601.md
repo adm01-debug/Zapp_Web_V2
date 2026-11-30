@@ -1,6 +1,6 @@
 # Y16-01 — Botões Lista/Quadro/Agenda sem nome no celular
 
-- **Estado**: ✅ JÁ PRONTO (29/11/2026)
+- **Estado**: IMPLEMENTADO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 05 · **Seção**: 3.1 Tarefas — Plano de Finalização (100) e resíduos
 
@@ -39,6 +39,12 @@ Leitor de tela anuncia "botão" sem nome
 ## Dependências
 
 Nenhuma registrada.
+
+## Implementado (29/11/2026) — conferido no código
+
+`src/components/tasks/shared/ModeSwitcher.tsx:35` já declara `aria-label={label}` e `aria-pressed={active}` em cada botão.
+O texto do rótulo continua escondido no celular (`hidden sm:inline`, linha 48), mas o leitor de tela recebe o nome pelo
+`aria-label`, que é justamente o critério de aceite deste item.
 
 ## Critério de aceite
 

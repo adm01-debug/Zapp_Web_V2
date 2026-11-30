@@ -1,6 +1,6 @@
 # X130 — Botões na campanha
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -17,6 +17,15 @@ Botões na campanha.
 - **Existe hoje** (evidência da auditoria): Nada
 - **Falta**: Tudo
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Implementado (verificado no código)
+
+- **Banco** — `talkx_campaigns.interactive` (jsonb) com CHECK unico `talkx_interactive_is_valid` em `supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql`; mesma regra do front e da Edge (ate 3 botoes reply|link https, rotulo <= 20; enquete pergunta <= 255, 2–12 opcoes; nunca os dois).
+- **Editor** — `TalkXInteractiveEditor` montado no passo 2 do wizard (`src/components/talkx/TalkXCampaignWizard.tsx`, `StepMessage`), com a mensagem de erro do validador visivel ao operador.
+- **Trava** — `useCampaignEditor.ts` (`canProceed[2]`) recusa avancar com CTA invalido, porque o CHECK do banco recusaria o rascunho inteiro.
+- **Previa** — `TalkXWizardDelivery.tsx` mostra o CTA da campanha (tem precedencia sobre o do template, que e o que realmente vai ser enviado).
+
+**Verificacao real**: `tsc --noEmit -p tsconfig.app.json` limpo; `vitest run src/components/talkx` = 181 arquivos / 1563 testes verdes.
 
 ## Camadas afetadas
 

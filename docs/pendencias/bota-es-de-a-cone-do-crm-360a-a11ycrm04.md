@@ -1,6 +1,6 @@
 # A11Y-CRM-04 — Botões de ícone do CRM 360°
 
-- **Estado**: ✅ JÁ PRONTO (29/11/2026)
+- **Estado**: IMPLEMENTADO (29/11/2026)
 - **Prioridade**: P1
 - **Anexo**: 04 · **Seção**: 3.11 Auditorias Y14 (a11y), Y24 (RLS) e W4 (performance) — sem correção versionada
 
@@ -48,6 +48,20 @@ Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no
 ## Dependências
 
 Nenhuma registrada.
+
+## Implementado (29/11/2026) — conferido no código
+
+Todos os controles de ícone do explorador do CRM 360° já tinham nome acessível:
+
+- `src/components/crm360/DataExplorerTable.tsx:87` — `aria-label="Limpar busca"`.
+- `src/components/crm360/DataExplorerTable.tsx:96` — `aria-label="Itens por página"`.
+- `src/components/crm360/DataExplorerTable.tsx:104` — `aria-label="Atualizar"`.
+- `src/components/crm360/DataExplorerTable.tsx:173` — `aria-label="Página anterior"`.
+- `src/components/crm360/DataExplorerTable.tsx:174` — `aria-label="Próxima página"`.
+
+`src/components/contacts/ContactAdvancedFilters.tsx` recebeu o que faltava nesta rodada (item A11Y-CRM-03): os 5 selects
+(Empresa, Cargo, Etiqueta, Período, Sentimento) ganharam `aria-label` porque o `Label` visual não está associado por
+`htmlFor`. Verificado: `tsc --noEmit -p tsconfig.app.json` limpo e `vitest run src/components/contacts` → 440/440.
 
 ## Critério de aceite
 

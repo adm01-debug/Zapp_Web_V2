@@ -28,6 +28,10 @@ import { TalkXLinksManager } from './links/TalkXLinksManager';
 import { buildTalkxLinkPlaceholder, useTalkXLinks } from '@/hooks/integrations/useTalkXLinks';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
 import { useTalkxAi } from '@/hooks/talkx/useTalkxAi';
+import { TalkXMediaDropzone } from './TalkXMediaDropzone';
+import { TalkXInteractiveEditor } from './TalkXInteractiveEditor';
+import { validateTalkxInteractive } from './talkxInteractive';
+import type { TalkxMediaValue } from './useTalkXMediaUpload';
 import { IconTile, ModuleBreadcrumb, WhatsAppBubble, OBJECTIVES, VARIABLE_KEYS, fmtInt, fmtPct, fmtAgo, personalizePreview, RailCard, MetaRow, fmtDateTime, TalkXWhatsAppDisconnectedState } from './talkxShared';
 import { InitialsAvatar } from '@/components/dashboard/overview/DashboardCard';
 import { useContactCustomFields } from '@/hooks/crm/useContactCustomFields';
@@ -540,6 +544,8 @@ function StepMessage({ ed }: { ed: WizardState }) {
   // X128 — os chips de variável inserem NA POSIÇÃO DO CURSOR pelo handle do
   // editor único; antes o chip anexava no fim do texto.
   const editorRef = React.useRef<TalkXMessageEditorHandle>(null);
+  // X119: o mesmo validador do banco; a mensagem de erro aparece embaixo do editor.
+  const interactiveValidation = validateTalkxInteractive(ed.interactive);
   // Só admin/supervisor escreve link (mesmo predicado da RPC `talkx_upsert_link`).
   // `true` estrito: enquanto a RPC não respondeu o botão não aparece, em vez de
   // aparecer e falhar com 42501.
@@ -557,6 +563,29 @@ function StepMessage({ ed }: { ed: WizardState }) {
   // teto estourou; a recusa vira aviso na tela, nunca uma mensagem vazia.
   const iaVariacao = useTalkxAi();
   const [avisoIa, setAvisoIa] = React.useState<string | null>(null);
+
+  // X129 — anexar mídia por upload. O wizard passa a usar o MESMO componente
+  // que o editor de template (X095/TalkXMediaDropzone): validação da regra do
+  // bucket (X061), upload para `talkx-media` e o caminho secundário "Usar link"
+  // para templates antigos. O formulário continua gravando `media_url` (agora
+  // também no formato `talkx-media/<profile_id>/<uuid>-<arquivo>`, que o envio
+  // assina em X062); `media_type` acompanha o que o componente devolve.
+  const mediaValue = React.useMemo<TalkxMediaValue | null>(() => {
+    if (!ed.hasMedia || !ed.mediaUrl) return null;
+    return {
+      media_url: ed.mediaUrl,
+      media_type: ed.mediaType ? (ed.mediaType as TalkxMediaValue['media_type']) : null,
+      media_file_name: null,
+      media_size_bytes: null,
+      media_width: null,
+      media_height: null,
+    };
+  }, [ed.hasMedia, ed.mediaUrl, ed.mediaType]);
+
+  const handleMediaChange = React.useCallback((next: TalkxMediaValue | null) => {
+    ed.setMediaUrl(next?.media_url ?? '');
+    ed.setMediaType(next?.media_type ?? '');
+  }, [ed]);
   const gerarVariacao = () => {
     setAvisoIa(null);
     const texto = ed.messageTemplate.trim();
@@ -689,14 +718,25 @@ function StepMessage({ ed }: { ed: WizardState }) {
             <Paperclip className="w-4 h-4 text-muted-foreground shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-foreground">Adicionar mídia ({ed.mediaType || 'imagem'})</p>
-              <p className="text-2xs text-muted-foreground">Imagens, vídeos, documentos ou áudios via URL pública. Máx. 16 MB.</p>
+              <p className="text-2xs text-muted-foreground">Envie um arquivo (imagem, vídeo MP4, PDF, DOCX, XLSX ou áudio) ou informe uma URL pública. Máx. 16 MB.</p>
             </div>
-            <div className="relative w-full max-w-sm">
-              <Input value={ed.mediaUrl} onChange={(e) => ed.setMediaUrl(e.target.value)} placeholder="https://exemplo.com/arquivo.jpg" className="h-9 pr-8 bg-input/40 border-border/70 text-xs" />
-              {ed.mediaUrl && <button type="button" onClick={() => ed.setMediaUrl('')} aria-label="Limpar URL da mídia" className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"><X className="w-4 h-4" /></button>}
+            <div className="w-full max-w-sm">
+              <TalkXMediaDropzone value={mediaValue} onChange={handleMediaChange} />
             </div>
           </div>
         )}
+        {/* X119/X130 — botoes ou enquete que o cliente recebe junto da mensagem.
+            Com midia o CTA vai como legenda; sem midia o envio e de botoes/enquete. */}
+        <div className="mt-3">
+          <TalkXInteractiveEditor
+            value={ed.interactive}
+            onChange={ed.setInteractive}
+            messageBody={ed.messageTemplate}
+          />
+          {!interactiveValidation.ok && (
+            <p role="alert" className="mt-2 text-2xs text-dash-amber">{interactiveValidation.errors[0]}</p>
+          )}
+        </div>
       </SectionCard>
 
       {avisoIa && (

@@ -83,6 +83,14 @@ vi.mock('@/integrations/supabase/client', () => ({
       };
       return builder;
     },
+    // DASH-022: a autoria por agente vem da RPC. Aqui ela responde ERRO (ainda n?o publicada no
+    // banco), que ? justamente o cen?rio do plano B: agrupar pelo `assigned_to` como antes.
+    rpc: vi.fn(() => {
+      const r: Record<string, unknown> = {};
+      r.then = (ok?: (v: unknown) => unknown, err?: (e: unknown) => unknown) =>
+        Promise.resolve({ data: null, error: { message: 'rpc ausente' } }).then(ok, err);
+      return r;
+    }),
   },
 }));
 

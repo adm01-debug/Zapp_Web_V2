@@ -38,3 +38,27 @@ Nenhuma registrada.
 
 - Abertas não filtradas por updated_at
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+---
+
+## Implementado (29/11/2026)
+
+Causa: `dashboard_contact_counts` aplicava `p_since`/`p_until` sobre
+`contacts.updated_at` no MESMO conjunto que produzia `pending`, `open`,
+`waiting`, `inService` e `myActive`. Conversa aberta ontem e parada hoje
+desaparecia do card de pendentes — mas continuava na fila.
+
+- `supabase/migrations/20261129171000_dash024_estoque_x_fluxo.sql` reemite a RPC
+  com dois conjuntos: **ESTOQUE** (estado agora: `open`, `pending`, `myActive`,
+  `waiting`, `inService`) sem nenhum recorte de data; **FLUXO** (`avgResponse`,
+  `slaRate`) recortado por `first_message_at` do SLA — o fato é a entrada da
+  conversa, não o último toque. `total` mantém a semântica de funil (contatos
+  criados/movidos no período). `waiting`/`inService` deixam de contar
+  `resolved`/`archived`. Assinatura, retorno, `STABLE`, `search_path` e ACLs
+  idênticos — nenhum GRANT/REVOKE.
+
+**Validado em Postgres 16**: migration aplicada e reaplicada; base com conversa
+aberta há 2 dias → `pending=1` mesmo com `p_since` de 1 dia (antes: 0);
+conversa arquivada não entra em `inService`; `total` continua respeitando a data
+(4 sem recorte, 1 com recorte de 1 dia); `slaRate`/`avgResponse` só aparecem
+quando o SLA cai dentro do período.

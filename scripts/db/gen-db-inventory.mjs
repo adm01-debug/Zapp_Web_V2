@@ -13,6 +13,12 @@
 // consumidores, que é curadoria humana e a guarda confere contra o repositório —
 // fica intocado.
 //
+// LIMITE CONHECIDO: as migrações de uma PR ainda NÃO estão no banco (e portanto não
+// estão no catálogo) quando a CI roda. A guarda `db-inventory-doc.unit.mjs`, por outro
+// lado, varre o repositório — e o repositório da PR já cita a tabela nova. Isso é
+// lacuna da guarda, não do documento: quem cria a tabela é a migration, e o catálogo
+// volta a mandar sozinho quando o types-sync o regenera.
+//
 // Uso:
 //   node scripts/db/gen-db-inventory.mjs           # reescreve o documento
 //   node scripts/db/gen-db-inventory.mjs --check   # falha se estiver desatualizado

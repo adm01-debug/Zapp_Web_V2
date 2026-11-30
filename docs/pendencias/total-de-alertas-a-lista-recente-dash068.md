@@ -38,3 +38,14 @@ Nenhuma registrada.
 
 - Total exato
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+---
+
+## Implementado (2026-11-29)
+
+- `useAIStats.ts` passou a fazer duas consultas em `audit_logs`/`sentiment_alert` com o
+  mesmo filtro de 24 h: a lista `.limit(5)` que o widget mostra e uma contagem
+  (`count: 'exact', head: true`) para o total. Novo campo `AIStats.activeAlertsCount`.
+- `AIQuickAccess.tsx` exibe `activeAlertsCount` no card "Alertas de Sentimento",
+  caindo para `activeAlerts.length` se o campo faltar (compatibilidade de tipos/mocks).
+- Validado: `tsc --noEmit` limpo; `vitest run src/components/dashboard` → **254/254**.

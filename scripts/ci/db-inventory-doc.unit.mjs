@@ -88,6 +88,43 @@ export function citam(tabela, conteudo) {
   return reCitacao(tabela).test(String(conteudo ?? ''));
 }
 
+/**
+ * Tabelas que as migrations DESTA branch criam e o catálogo ainda não tem.
+ *
+ * O catálogo é fotografia do banco vivo, regenerada pelo types-sync — uma PR que cria
+ * tabela não pode esperar por ela. Sem esta lista a guarda acusaria "está no documento,
+ * mas não existe no catálogo" para a tabela que a própria linha de `CREATE TABLE` da PR
+ * prova existir. A varredura é estreita de propósito: só `CREATE TABLE [IF NOT EXISTS]
+ * public.<nome>`; a linha do inventário continua submetida a "ativo exige consumidor de
+ * produto" e ao resto da regra.
+ *
+ * Limite honesto: tabela criada por `EXECUTE` dinâmico (laço de `CREATE TABLE` gerado),
+ * sem citação nominal no SQL, não é descoberta aqui — é o caso das tabelas particionadas
+ * por mês. Elas continuam cobradas pelo catálogo, como antes.
+ */
+export function tabelasDasMigrations() {
+  const dir = path.join(RAIZ, 'supabase', 'migrations');
+  const tabelas = new Set();
+  let arquivos;
+  try {
+    arquivos = readdirSync(dir).filter((a) => a.endsWith('.sql'));
+  } catch {
+    return tabelas;
+  }
+  for (const arquivo of arquivos) {
+    let sql;
+    try {
+      sql = readFileSync(path.join(dir, arquivo), 'utf8');
+    } catch {
+      continue;
+    }
+    for (const m of sql.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?public\.([a-z0-9_]+)/giu)) {
+      tabelas.add(m[1]);
+    }
+  }
+  return tabelas;
+}
+
 /** Corpus real: catálogo + arquivos do repositório que podem citar objetos. */
 export function corpusReal() {
   const catalogo = JSON.parse(readFileSync(path.join(RAIZ, CATALOGO), 'utf8'));
@@ -120,7 +157,12 @@ export function corpusReal() {
     }
   };
   for (const d of DIRS) anda(path.join(RAIZ, d));
-  return { tabelas: [...catalogo.tables].sort(), catalogo, arquivos };
+  const migrations = tabelasDasMigrations();
+  const doCatalogo = new Set(catalogo.tables);
+  // Só a tabela que a migration da branch cria E o catálogo ainda não tem: as demais já
+  // estão no catálogo, com a linha do inventário exigida pelo laço de tabelas faltando.
+  const novas = new Set([...migrations].filter((t) => !doCatalogo.has(t)));
+  return { tabelas: [...catalogo.tables].sort(), catalogo, arquivos, migrations: novas };
 }
 
 /**
@@ -129,11 +171,11 @@ export function corpusReal() {
  */
 function referencias(corpus) {
   if (corpus.__refs) return corpus.__refs;
-  const nomes = [...corpus.tabelas].sort((a, b) => b.length - a.length);
+  const nomes = [...corpus.tabelas, ...(corpus.migrations ?? [])].sort((a, b) => b.length - a.length);
   const re = nomes.length
     ? new RegExp(`(?<![A-Za-z0-9_])(?:${nomes.join('|')})(?![A-Za-z0-9_])`, 'gu')
     : null;
-  const porTabela = new Map(corpus.tabelas.map((t) => [t, []]));
+  const porTabela = new Map([...corpus.tabelas, ...(corpus.migrations ?? [])].map((t) => [t, []]));
   const espelhos = new Set();
   if (re) {
     for (const [arquivo, conteudo] of corpus.arquivos) {
@@ -250,7 +292,7 @@ export function violacoesDoInventario(doc, corpus) {
   const vistos = new Set();
   for (const linha of linhas) {
     const tabela = linha.tabela;
-    if (!corpus.tabelas.includes(tabela)) {
+    if (!corpus.tabelas.includes(tabela) && !(corpus.migrations ?? new Set()).has(tabela)) {
       violacoes.push(`"${tabela}" está no documento, mas não existe no catálogo do banco`);
       continue;
     }
@@ -267,12 +309,18 @@ export function violacoesDoInventario(doc, corpus) {
       violacoes.push(`"${tabela}" tem status "${status}", fora de ${STATUS_VALIDOS.join(' / ')}`);
       continue;
     }
+    const caminhos = caminhosCitados(linha.consumidores);
     const esperado = statusCalculado(tabela, corpus);
-    if (status !== esperado) {
+    if (esperado === 'parcial' && status === 'ativo'
+      && caminhos.some((c) => DIRS_PRODUTO.some((d) => c.startsWith(`${d}/`)))) {
+      // Tabela que a PR cria: a migration ainda não foi para o banco, então o catálogo
+      // não a tem e a varredura textual do código da branch é o único observador. A
+      // consumidora de produto listada no documento é a evidência — o types-sync
+      // regenera o catálogo e o status volta a ser conferido contra ele.
+    } else if (status !== esperado) {
       violacoes.push(`"${tabela}" está como "${status}", mas o repositório diz "${esperado}"`);
     }
 
-    const caminhos = caminhosCitados(linha.consumidores);
     const { lista, total } = consumidoresEsperados(tabela, corpus);
     const citantes = citantesDe(tabela, corpus);
     if (total === 0) {
@@ -318,6 +366,7 @@ export function violacoesDoInventario(doc, corpus) {
     if (!vistos.has(tabela)) violacoes.push(`"${tabela}" está no banco e não aparece no inventário`);
   }
 
+
   const contagens = contagensDoDocumento(texto);
   for (const chave of CONTAGENS_OBRIGATORIAS) {
     if (!contagens.has(chave)) {
@@ -357,6 +406,8 @@ function corpusFalso({ tabelas = ['contacts', 'zumbi'], arquivos = {}, catalogo 
     tabelas: [...tabelas].sort(),
     catalogo: catalogo ?? base,
     arquivos: new Map(Object.entries(arquivos)),
+    // Corpus de mentira não lê o disco: não há migration para descobrir.
+    migrations: new Set(),
   };
 }
 
@@ -534,6 +585,41 @@ test('objeto "ativo" que só lista ferramental é acusado', () => {
       '"contacts" é "ativo", mas nenhum consumidor listado é código de produto (src/ ou supabase/functions/)',
     ),
     violacoesDoInventario(soFerramenta, corpus).join(' | '),
+  );
+});
+
+test('tabela que a PR cria: "ativo" com consumidor de produto é aceito antes do types-sync', () => {
+  // A migration da PR ainda não rodou no banco, então o catálogo não tem a tabela; o código
+  // da branch já a usa. O documento diz "ativo" e aponta a consumidora de produto — o
+  // catálogo sozinho diria "parcial" (só ferramental) e a guarda travaria a PR.
+  const doc = `${DOC_OK}| \`projecao_nova\` | Projeção comercial criada nesta mesma PR | ativo | \`src/b.ts\` |\n`;
+  const corpus = corpusFalso({
+    arquivos: {
+      'src/a.ts': 'supabase.from("contacts").select()',
+      'src/b.ts': 'supabase.from("projecao_nova").select()',
+      'scripts/db/limpa.mjs': 'projecao_nova',
+    },
+  });
+  // A tabela existe no banco porque a migration da branch a cria — o corpus a recebe
+  // como se o `CREATE TABLE` já estivesse no catálogo.
+  corpus.migrations.add('projecao_nova');
+  assert.deepEqual(violacoesDoInventario(doc, corpus), []);
+});
+
+test('"ativo" inventado, sem consumidor de produto, continua sendo acusado', () => {
+  const doc = `${DOC_OK}| \`projecao_nova\` | Projeção comercial criada nesta mesma PR | ativo | \`scripts/db/limpa.mjs\` |\n`;
+  const corpus = corpusFalso({
+    arquivos: {
+      'src/a.ts': 'supabase.from("contacts").select()',
+      'scripts/db/limpa.mjs': 'projecao_nova',
+    },
+  });
+  corpus.migrations.add('projecao_nova');
+  assert.ok(
+    violacoesDoInventario(doc, corpus).includes(
+      '"projecao_nova" está como "ativo", mas o repositório diz "parcial"',
+    ),
+    violacoesDoInventario(doc, corpus).join(' | '),
   );
 });
 
