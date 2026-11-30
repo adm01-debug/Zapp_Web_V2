@@ -1,6 +1,6 @@
 # X121 — 3 confirmações gravadas + quem lançou
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -17,6 +17,14 @@
 - **Existe hoje** (evidência da auditoria): launched_by gravado no start (20261003172707…:124); só consentimento persiste
 - **Falta**: Migration
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Implementado (verificado no codigo e no banco local)
+
+- **Banco (ja existia)** — `supabase/migrations/20261009230001_n099_talkx_confirm_launch.sql`: colunas `launch_confirmations`, `launch_confirmed_by`, `launch_confirmed_at` e RPC `confirm_talkx_campaign_launch(uuid, bigint, jsonb)`, que exige admin/supervisor + as tres confirmacoes + revisao atual.
+- **O que faltava** — ninguem chamava a RPC. `confirm_content`/`confirm_suppression` viviam so no estado do React e nunca chegavam ao banco.
+- **UI** — `src/components/talkx/useCampaignEditor.ts` (`confirmLaunch`): ao agendar ou lancar, grava as tres confirmacoes com o perfil do usuario ANTES de disparar. Se a gravacao falhar (campanha mudou = 40001), a campanha nao sai.
+
+**Verificacao real (Postgres 16 local, N099 aplicada + stub de `auth.uid()`)**: confirmacao incompleta → `22023`; revisao velha → `40001`; caminho feliz grava `{"consent":true,"content":true,"suppression":true}` com `launch_confirmed_by` preenchido, `launch_confirmed_at` e `revision` 7→8. `useCampaignEditor.test.tsx`: 88 testes verdes, incluindo os 2 novos (grava as tres / nao inicia se a gravacao falhar).
 
 ## Camadas afetadas
 

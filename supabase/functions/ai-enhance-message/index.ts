@@ -6,6 +6,7 @@ import { AiEnhanceMessageSchema, parseBody, validationErrorResponse } from "../_
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { generateWithRouting } from "../_shared/ai-generate.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
+import { avisoDeNumeros, conferirNumeros } from "../_shared/preservar-numeros.ts";
 
 const tonePrompts: Record<string, string> = {
   professional: "Reescreva a mensagem abaixo de forma mais profissional, clara e educada. Mantenha o mesmo significado mas use linguagem corporativa e polida.",
@@ -62,6 +63,7 @@ Regras importantes:
 - Não adicione saudações ou despedidas que não existiam na mensagem original.
 - Mantenha o mesmo idioma da mensagem original.
 - Mantenha emojis se houverem na mensagem original.
+- NUNCA altere preços, quantidades, prazos, percentuais, datas, telefones ou códigos de pedido: copie cada número EXATAMENTE como está na mensagem original (IA-073).
 - A mensagem é para ser enviada via WhatsApp.${humanizationRule}`,
       messages: [
         { role: "user", content: message },
@@ -74,10 +76,54 @@ Regras importantes:
       throw new Error("Erro ao processar com IA");
     }
 
-    const enhancedMessage = (data.choices as Array<{message: {content: string}}>)?.[0]?.message?.content?.trim();
+    let enhancedMessage = (data.choices as Array<{message: {content: string}}>)?.[0]?.message?.content?.trim();
     if (!enhancedMessage) throw new Error("Resposta vazia da IA");
 
+    // IA-073 — a reescrita não pode mudar preço, prazo, percentual ou data: uma
+    // troca de valor aqui vai direto para o cliente no WhatsApp. Confere e, se
+    // houve perda, tenta UMA vez de novo com o erro explícito; persistindo, a
+    // reescrita é descartada e o atendente recebe o texto original.
+    let numeros = conferirNumeros(message, enhancedMessage);
+    if (!numeros.ok) {
+      log.info("Reescrita alterou numeros, tentando de novo", { perdidos: numeros.perdidos.map((n) => n.bruto) });
+      const retry = await generateWithRouting({
+        purpose: 'copilot',
+        functionName: 'ai-enhance-message',
+        userId,
+        system: `Você trabalha em uma empresa distribuidora/comercial. Reescreva a mensagem mantendo TODOS os números idênticos.
+${systemPrompt}
+
+Regras importantes:
+- Retorne APENAS a mensagem reescrita, sem explicações, aspas ou prefixos.
+- Mantenha o mesmo idioma da mensagem original.
+- NUNCA altere preços, quantidades, prazos, percentuais, datas, telefones ou códigos de pedido.
+- A tentativa anterior mudou estes valores, o que é proibido: ${numeros.perdidos.map((n) => n.bruto).join(', ')}.`,
+        messages: [{ role: "user", content: message }],
+      });
+      const retryText = retry.response.ok
+        ? (retry.data?.choices as Array<{message: {content: string}}> | undefined)?.[0]?.message?.content?.trim()
+        : undefined;
+      if (retryText) {
+        const numerosRetry = conferirNumeros(message, retryText);
+        if (numerosRetry.ok) {
+          enhancedMessage = retryText;
+          numeros = numerosRetry;
+        }
+      }
+    }
+
     log.done(200);
+    if (!numeros.ok) {
+      // Não entrega texto com valor trocado: o original é seguro por definição.
+      return jsonResponse({
+        enhanced: message,
+        reverteuPorNumeros: true,
+        numerosPerdidos: numeros.perdidos.map((n) => n.bruto),
+        aviso: avisoDeNumeros(numeros),
+        ...(requestId ? { requestId } : {}),
+      }, 200, req);
+    }
+
     return jsonResponse({ enhanced: enhancedMessage, ...(requestId ? { requestId } : {}) }, 200, req);
   } catch (error: unknown) {
     log.error("Unhandled error", { error: error instanceof Error ? error.message : String(error) });

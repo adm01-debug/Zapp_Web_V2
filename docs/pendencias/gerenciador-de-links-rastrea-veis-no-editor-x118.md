@@ -38,3 +38,17 @@ X021
 
 - Lista/cria links com UTM
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+## Conferência de implementação (29/11/2026)
+
+**JÁ ESTAVA IMPLEMENTADO — o registro estava defasado.**
+
+- `src/components/talkx/links/TalkXLinksManager.tsx` — lista, cria e apaga links medidos,
+  com os cinco campos UTM, mostrando a URL final e inserindo `{{link:rotulo}}` na posição
+  do cursor.
+- `src/hooks/integrations/useTalkXLinks.ts` — chama `talkx_upsert_link` / `talkx_delete_link`
+  (X021, `SECURITY DEFINER` com gate admin/supervisor) e alimenta o editor com os rótulos
+  conhecidos, para `{{link:rotulo}}` não ser acusado como variável desconhecida.
+- Integrado em `src/components/talkx/TalkXCampaignWizard.tsx:710-716`, com `canEdit` vindo
+  de `useCRMAdminAccess()` — o mesmo predicado da RPC.
+
+Nada a fazer neste item.

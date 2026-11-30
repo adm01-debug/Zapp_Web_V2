@@ -106,7 +106,8 @@ vi.mock('@/hooks/integrations/useTalkXAbStats', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   gravarTalkXCampaignAb: f.gravarAb,
 }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: f.supabaseFrom } }));
+// X121: o lancamento confirma no servidor antes de disparar (RPC propria).
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: f.supabaseFrom, rpc: vi.fn(async () => ({ data: null, error: null })) } }));
 vi.mock('@/lib/supabaseHelpers', () => ({ fromTable: vi.fn() }));
 vi.mock('@/hooks/system/useCRMIntegrationEnabled', () => ({ useCRMIntegrationEnabled: () => false }));
 vi.mock('@/hooks/crm/useExternalContact360Batch', () => ({ useExternalContact360Batch: () => ({ batchData: new Map(), lookup: () => undefined, isLoading: false, isConfigured: false }) }));
@@ -884,6 +885,52 @@ describe('useCampaignEditor — draft integrity', () => {
     });
     expect(launchedId).toBe('draft-1');
     expect(f.start).toHaveBeenCalledWith('draft-1');
+  });
+
+  it('registers the three confirmations and the author before starting (X121)', async () => {
+    f.start.mockResolvedValue(true);
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha de teste');
+      result.current.toggleContact('contact-1');
+      result.current.setMessageTemplate('Olá {{nome}}');
+      result.current.setConfirmConsent(true);
+      result.current.setConfirmContent(true);
+      result.current.setConfirmSuppression(true);
+    });
+
+    await act(async () => {
+      await result.current.handleSave('launch');
+    });
+
+    const rpc = supabase.rpc as unknown as ReturnType<typeof vi.fn>;
+    if (!rpc.mock.calls.some(([name]) => name === 'confirm_talkx_campaign_launch')) {
+      throw new Error('o lancamento nao registrou as confirmacoes no servidor');
+    }
+    const args = rpc.mock.calls.find(([name]) => name === 'confirm_talkx_campaign_launch')![1];
+    if (args.p_confirmations.consent !== true || args.p_confirmations.content !== true || args.p_confirmations.suppression !== true) {
+      throw new Error('as tres confirmacoes precisam ir gravadas');
+    }
+  });
+
+  it('does not start the campaign when the launch confirmation fails (X121)', async () => {
+    f.start.mockResolvedValue(true);
+    const rpc = supabase.rpc as unknown as ReturnType<typeof vi.fn>;
+    rpc.mockResolvedValueOnce({ data: null, error: { code: '40001', message: 'revisão velha' } });
+    const { result } = renderHook(() => useCampaignEditor(null, vi.fn()));
+    act(() => {
+      result.current.setName('Campanha de teste');
+      result.current.toggleContact('contact-1');
+      result.current.setMessageTemplate('Olá {{nome}}');
+      result.current.setConfirmConsent(true);
+      result.current.setConfirmContent(true);
+      result.current.setConfirmSuppression(true);
+    });
+
+    await act(async () => {
+      await expect(result.current.handleSave('launch')).rejects.toBeTruthy();
+    });
+    expect(f.start).not.toHaveBeenCalled();
   });
 
   it('rejects direct launch when required review confirmations or content are missing', async () => {

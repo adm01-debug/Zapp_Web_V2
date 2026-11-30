@@ -21,7 +21,6 @@ import { format, subDays, startOfWeek, eachDayOfInterval, isSameDay, getDay } fr
 import { ptBR } from 'date-fns/locale';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery } from '@tanstack/react-query';
-import { fetchAllRows } from '@/lib/fetchAllRows';
 
 interface ActivityData {
   date: Date;
@@ -64,25 +63,22 @@ export const ActivityHeatmap = ({
       const days = selectedPeriod === '3m' ? 90 : selectedPeriod === '6m' ? 180 : 365;
       const startDate = subDays(new Date(), days);
       
-      const result = await fetchAllRows<{ created_at: string }>((from, to) =>
-        supabase
-          .from('messages')
-          .select('created_at')
-          .gte('created_at', startDate.toISOString())
-          .order('id')
-          .range(from, to),
+      // DASH-035: a contagem por dia vem pronta do banco (uma linha por dia). Antes o
+      // período inteiro de mensagens era carregado no navegador para ser contado aqui,
+      // e acima do teto de páginas do `fetchAllRows` o heatmap subcontava sem avisar.
+      const endDate = new Date();
+      const { data: porDia, error } = await supabase.rpc('messages_daily_counts', {
+        p_from: startDate.toISOString(),
+        p_to: new Date(endDate.getTime() + 86400000).toISOString(),
+      });
+
+      if (error) throw error;
+
+      const dayCounts = new Map<string, number>(
+        (porDia ?? []).map((d: { dia: string; total: number }) => [d.dia, Number(d.total)]),
       );
 
-      if (result.error) throw result.error;
 
-      // Group by day
-      const dayCounts = new Map<string, number>();
-      result.rows.forEach(m => {
-        const dateKey = format(new Date(m.created_at), 'yyyy-MM-dd');
-        dayCounts.set(dateKey, (dayCounts.get(dateKey) || 0) + 1);
-      });
-      
-      const endDate = new Date();
       return eachDayOfInterval({ start: startDate, end: endDate }).map(date => {
         const dateKey = format(date, 'yyyy-MM-dd');
         const count = dayCounts.get(dateKey) || 0;
