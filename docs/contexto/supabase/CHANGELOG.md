@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 04:17 UTC
+
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_26`
+
 ## 2026-11-30 01:15 UTC
 
 - **colunas** adicionado (21): `public.conversation_ownership.contact_id`, `public.conversation_ownership.held_until`, `public.conversation_ownership.owner_kind`, `public.conversation_ownership.owner_user_id`, `public.conversation_ownership.updated_at`, `public.conversation_ownership.whatsapp_connection_id`, `public.scheduled_report_configs.claimed_at`, `public.scheduled_report_configs.claimed_until`, `public.scheduled_report_configs.last_occurrence_key`, `public.scheduled_report_configs.occurrence_key`, `public.talkx_campaigns.interactive`, `public.talkx_contact_attributes.city`, `public.talkx_contact_attributes.company`, `public.talkx_contact_attributes.crm_sentiment`, `public.talkx_contact_attributes.crm_synced_at`, `public.talkx_contact_attributes.lead_source`, `public.talkx_contact_attributes.owner_id`, `public.talkx_contact_attributes.relationship_score`, `public.talkx_contact_attributes.relationship_stage`, `public.talkx_contact_attributes.seller_name`, `public.talkx_contact_attributes.state`
