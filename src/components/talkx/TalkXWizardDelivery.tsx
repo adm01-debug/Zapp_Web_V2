@@ -21,6 +21,7 @@ import { TalkXTestSendCard } from './tracking/TalkXTestSendCard';
 import { useTalkXInsights } from '@/hooks/integrations/useTalkXInsights';
 import { useTalkXLaunchChecks, type TalkXLaunchCheck } from '@/hooks/integrations/useTalkXLaunchChecks';
 import { formatScheduleRelative, type WizardStep } from './useCampaignEditor';
+import { validateTalkxInteractive } from './talkxInteractive';
 import { useContactCustomFields } from '@/hooks/crm/useContactCustomFields';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
 
@@ -345,7 +346,8 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
       ].filter(Boolean).join(' · ');
   const waOk = !!connection;
   const audienceOk = ed.eligibleCount > 0 || !!campaign;
-  const allGood = waOk && audienceOk && (ed.messageTemplate.trim().length > 0 || (ed.hasMedia && ed.mediaUrl.trim().length > 0));
+  const allGood = waOk && audienceOk && (ed.messageTemplate.trim().length > 0 || (ed.hasMedia && ed.mediaUrl.trim().length > 0))
+    && validateTalkxInteractive(ed.interactive).ok;
   // X120 — a mesma conferência feita no navegador acima também roda no SERVIDOR
   // (`talkx_campaign_launch_checks`, sobre o rascunho gravado). O que o servidor
   // marca como `block` desabilita o botão, mesmo que a tela diga que está tudo ok;
@@ -357,7 +359,10 @@ export function TalkXWizardReview({ ed, campaign, onLaunched, onEditStep }: { ed
   );
   const launchAllowed = allGood && ed.canProceed[4] && !ed.saving && serverBlockers.length === 0;
   // T09 — CTA do template na prévia: só o que o template carrega (nunca inventado).
-  const templateInteractive = templatePreviewInteractive(ed.selectedTemplate);
+  // X119 — quando a campanha tem CTA próprio (campanha personalizada) ele é o
+  // que vai ser enviado, então tem precedência sobre o do template na prévia.
+  const templateInteractive = (ed.interactive as ReturnType<typeof templatePreviewInteractive>)
+    ?? templatePreviewInteractive(ed.selectedTemplate);
   // T09 — 2 recomendações REAIS do motor (horário ideal + template campeão).
   // O motor se abstém sem dados (buildInsights devolve []); sem dado não há card.
   const { data: insights } = useTalkXInsights();
