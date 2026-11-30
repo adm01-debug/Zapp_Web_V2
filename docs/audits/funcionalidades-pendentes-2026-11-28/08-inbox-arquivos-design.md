@@ -48,7 +48,7 @@ Notas sobre a contagem: nas linhas grandes (Talk Me, Skins, Fontes, Inbox 360/Fi
 ### Arquivos: redesign 50 etapas e "Próximos passos"
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência (arquivo:linha) | O que falta (concreto) | Prio |
 |---|---|---|---|---|---|---|
-| ARQ-NP4 | Encaminhar para **grupos** a partir do chat | NÃO IMPLEMENTADO (fachada) | NÃO IMPL. | `src/components/inbox/chat/useChatPanelHandlers.ts:429-430` responde a todo destino "Encaminhamento para grupos ainda não é suportado."; `src/components/inbox/chat/ChatDialogs.tsx:71` monta `ForwardMessageDialog` sem `targets`, e o padrão `targets='all'` (`ForwardMessageDialog.tsx:47-50`) mostra a aba Grupos | Opção 1: criar o transporte para `whatsapp_groups` (a RPC `enqueue_outbound_message` só aceita contato). Opção 2: passar `targets="contacts"` no ChatDialogs.tsx:71, como a aba Arquivos já faz (`FilesTab.tsx:659`) | P1 |
+| ARQ-NP4 | Encaminhar para **grupos** a partir do chat | CONCLUÍDO (PR #3456, mergeada em main) | NÃO IMPL. | `ChatDialogs.tsx:71` agora passa `targets="contacts"` ao `ForwardMessageDialog` (confirmado ao vivo em `origin/main`), removendo a aba Grupos do diálogo — opção 2 do que faltava | — | — |
 | ARQ-NP3 | Política D2 ("arquivo só dentro do ZAPP") nas bolhas do chat | NÃO IMPLEMENTADO | NÃO IMPL. | `src/components/inbox/MediaPreview.tsx:82-83`: `window.open(resolvedUrl,'_blank')` abre a URL assinada fora do sistema | Abrir o documento no visualizador interno (MediaPreviewDialog) em vez de nova aba | P2 |
 | ARQ-39 | Prova autenticada da cópia na Storage e da leitura de mídia recebida | PARCIAL | PARCIAL | A policy `20261003142707_whatsapp_media_recebida_select_via_messages` consta no ledger ao vivo (`docs/contexto/supabase/migrations.md`, 1 ocorrência). Ausente: nenhum teste com `storage.copy` em `e2e/` nem em `tests/` | Teste autenticado (banco local) de copy permitido e negado e dos 4 prefixos de mídia recebida | P2 |
 | ARQ-49 | E2E logado da aba Arquivos no CI | PARCIAL | PARCIAL | `e2e/files-tab.spec.ts:117,137,258`: `test.skip(!CONJUNTO_LOCAL)`, só roda com banco local | Job no CI com o conjunto local, ou inclusão no portão `zapp-verify` | P2 |
@@ -117,7 +117,7 @@ Notas sobre a contagem: nas linhas grandes (Talk Me, Skins, Fontes, Inbox 360/Fi
 ### Correção de layout (30) e tipografia (100)
 | ID | Funcionalidade | Estado hoje | Estado 11/10 | Evidência | O que falta | Prio |
 |---|---|---|---|---|---|---|
-| SL-174 / L-CI | layout-guard rodando no CI sobre o repositório | NÃO IMPLEMENTADO | NÃO IMPL. | `.github/workflows/ci.yml:184` roda só `layout-guard.unit.mjs` (fixtures sintéticas, `layout-guard.unit.mjs:43-67`). O `layout-guard.mjs` sobre `src/` não está em workflow nenhum | Passo `node scripts/ui-audit/layout-guard.mjs` no ci.yml | P3 |
+| SL-174 / L-CI | layout-guard rodando no CI sobre o reppositório | NÃO IMPLEMENTADO | NÃO IMPL. | `.github/workflows/ci.yml:184` roda só `layout-guard.unit.mjs` (fixtures sintéticas, `layout-guard.unit.mjs:43-67`). O `layout-guard.mjs` sobre `src/` não está em workflow nenhum | Passo `node scripts/ui-audit/layout-guard.mjs` no ci.yml | P3 |
 | L17 | Sidebar `h-full` | NÃO IMPLEMENTADO | NÃO IMPL. | `src/components/layout/Sidebar.tsx:102`: `h-screen supports-[height:100dvh]:h-[100dvh]` | Trocar por `h-full` | P3 |
 | L6/L7/L9/L11/L20/L25/L30 | Padding e scroll duplos, header sticky, fechamento visual | PARCIAL | PARCIAL | Sem mudança | Medir e ajustar | P3 |
 | T48–T51 | Literais de `components.css` → tokens | NÃO IMPLEMENTADO | NÃO IMPL. | `src/styles/components.css:270,274,357,377,393,407` (12/11/11/9/12/16 px) | Trocar por tokens | P3 |
@@ -185,7 +185,6 @@ Notas sobre a contagem: nas linhas grandes (Talk Me, Skins, Fontes, Inbox 360/Fi
 | Banner 20 (19 etapas) | Ordem das 8 abas + semântica de tablist | Registro em `PLANO_ORDEM_BANNER_SUPERIOR_20_ETAPAS_2026-09-30.md:88-96` | #1257, #2120 (27/10) |
 
 ## Fachadas e promessas visíveis que não funcionam
-- **Encaminhar para grupo pelo chat**: o diálogo mostra a aba Grupos (`ForwardMessageDialog.tsx:47-50`, chamado sem `targets` em `ChatDialogs.tsx:71`). Ao escolher um grupo, todo envio falha com "Encaminhamento para grupos ainda não é suportado." (`useChatPanelHandlers.ts:430`).
 - **"Baixar" no menu ⋮ do arquivo**: aparece sempre como "Bloqueado pela política de segurança" (`FileActionsMenu.tsx:36-38`), inclusive para quem tem permissão e consegue baixar pelo botão do mesmo cartão (`FileCard.tsx:173-180`). A mensagem é falsa para esse perfil.
 - **"Responder depois"**: o menu existe (`MessageActionMenuItems.tsx:137-144`) e chama a RPC `remind_me_about_message` (`useRemindMessage.ts:46`), cuja migration de 26/11 não aparece no ledger do snapshot de 25/11. Se não foi aplicada, o clique dá erro. NÃO VERIFICADO.
 - **Videochamada**: atrás da flag `video_call` (desligada por padrão). Quando ligada, o botão só mostra o toast "Videochamada estará disponível em breve." (`ContactActionButtons.tsx:138,181`).
