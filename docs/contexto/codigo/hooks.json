@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 544,
+ "total": 545,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -1462,14 +1462,16 @@
    "hooks_exportados": [
     "useCampaignEditor"
    ],
-   "linhas": 1289,
+   "linhas": 1333,
    "dominio": "components/talkx",
    "tabelas": [
     "profiles",
     "talkx_recipients",
     "whatsapp_connections"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "confirm_talkx_campaign_launch"
+   ],
    "edges": [],
    "hooks_internos": [
     "useAuth",
@@ -1563,8 +1565,9 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXMediaDropzone.tsx"
    ],
    "coberto_por_testes": 1
@@ -2145,7 +2148,7 @@
    "hooks_exportados": [
     "useAIStats"
    ],
-   "linhas": 168,
+   "linhas": 182,
    "dominio": "hooks/analytics",
    "tabelas": [
     "audit_logs",
@@ -3002,15 +3005,18 @@
   {
    "arquivo": "src/hooks/business/useNPSSurveys.ts",
    "hooks_exportados": [
+    "useNPSMetrics",
     "useNPSSurveys"
    ],
-   "linhas": 151,
+   "linhas": 212,
    "dominio": "hooks/business",
    "tabelas": [
     "nps_surveys",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "nps_metrics"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",
@@ -3027,6 +3033,29 @@
     "src/hooks/business/index.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/business/useOnlineCapacity.ts",
+   "hooks_exportados": [
+    "useOnlineCapacity"
+   ],
+   "linhas": 32,
+   "dominio": "hooks/business",
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAgentPresenceMap",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/dashboard/DemandPrediction.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/business/useQueueAnalytics.ts",
@@ -3641,7 +3670,7 @@
    "hooks_exportados": [
     "useConversationActions"
    ],
-   "linhas": 385,
+   "linhas": 440,
    "dominio": "hooks/chat",
    "tabelas": [
     "conversation_snoozes",
@@ -3650,7 +3679,9 @@
     "profiles"
    ],
    "rpcs": [
-    "reopen_conversation"
+    "assume_conversation",
+    "reopen_conversation",
+    "return_conversation_to_queue"
    ],
    "edges": [],
    "hooks_internos": [
@@ -3661,8 +3692,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
+    "src/components/inbox/ChatPanel.tsx",
     "src/components/inbox/ContactDetails.tsx",
     "src/components/inbox/ConversationListSidebar.tsx",
     "src/components/inbox/RealtimeInboxView.tsx",
@@ -6734,11 +6766,12 @@
    "canais_realtime": [
     "agent-presence-changes"
    ],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/layout/AppShell.tsx",
     "src/components/layout/SidebarUserPill.tsx",
     "src/hooks/analytics/useDashboardData.ts",
+    "src/hooks/business/useOnlineCapacity.ts",
     "src/hooks/business/useWarRoomData.ts",
     "src/hooks/crm/useAgents.ts",
     "src/hooks/dashboard/useDashboardStats.ts"
@@ -9173,7 +9206,7 @@
    "hooks_exportados": [
     "useTalkX"
    ],
-   "linhas": 587,
+   "linhas": 590,
    "dominio": "hooks/integrations",
    "tabelas": [
     "talkx_campaigns",
@@ -9588,7 +9621,7 @@
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/links/TalkXLinksManager.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXLiveChannel.ts",
@@ -10811,13 +10844,15 @@
    "hooks_exportados": [
     "useSLAMetrics"
    ],
-   "linhas": 163,
+   "linhas": 203,
    "dominio": "hooks/sla",
    "tabelas": [
     "conversation_sla",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "sla_first_response_by_actor"
+   ],
    "edges": [],
    "hooks_internos": [
     "useQuery"

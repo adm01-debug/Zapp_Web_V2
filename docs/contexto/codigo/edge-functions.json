@@ -197,6 +197,7 @@
   "supabase/functions/_shared/observability.test.ts",
   "supabase/functions/_shared/observability.ts",
   "supabase/functions/_shared/postgrest-filters.ts",
+  "supabase/functions/_shared/preservar-numeros.ts",
   "supabase/functions/_shared/providers/__tests__/registry.test.ts",
   "supabase/functions/_shared/providers/env.ts",
   "supabase/functions/_shared/providers/evolution/index.ts",
@@ -212,6 +213,7 @@
   "supabase/functions/_shared/ssrf.ts",
   "supabase/functions/_shared/sts-upload.ts",
   "supabase/functions/_shared/talkx-delivery-connection.ts",
+  "supabase/functions/_shared/talkx-interactive-send.ts",
   "supabase/functions/_shared/talkx-reply.ts",
   "supabase/functions/_shared/talkx-resume-policy.ts",
   "supabase/functions/_shared/talkx-tracking-token.ts",
@@ -331,7 +333,7 @@
    "nome": "ai-conversation-analysis",
    "entrada": "supabase/functions/ai-conversation-analysis/index.ts",
    "arquivos": 1,
-   "linhas": 342,
+   "linhas": 358,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -427,7 +429,7 @@
    "nome": "ai-enhance-message",
    "entrada": "supabase/functions/ai-enhance-message/index.ts",
    "arquivos": 1,
-   "linhas": 87,
+   "linhas": 133,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -440,6 +442,7 @@
     "ai-generate.ts",
     "ai-guards.ts",
     "ai-usage.ts",
+    "preservar-numeros.ts",
     "schemas.ts",
     "validation.ts"
    ],
@@ -1079,7 +1082,7 @@
    "nome": "chatbot-l1",
    "entrada": "supabase/functions/chatbot-l1/index.ts",
    "arquivos": 1,
-   "linhas": 306,
+   "linhas": 320,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1089,6 +1092,7 @@
     "messages"
    ],
    "rpcs": [
+    "conversation_owner",
     "search_knowledge_base"
    ],
    "env": [
@@ -1364,7 +1368,7 @@
    "nome": "crm-integration",
    "entrada": "supabase/functions/crm-integration/index.ts",
    "arquivos": 1,
-   "linhas": 998,
+   "linhas": 1040,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -1398,6 +1402,7 @@
     "is_admin_or_supervisor",
     "link_email_crm_contact_guarded",
     "sync_interaction_from_zapp",
+    "talkx_apply_contact_attributes_batch",
     "upsert_crm_contact_link_guarded",
     "user_has_permission"
    ],
@@ -2821,7 +2826,7 @@
    "nome": "send-scheduled-report",
    "entrada": "supabase/functions/send-scheduled-report/index.ts",
    "arquivos": 1,
-   "linhas": 546,
+   "linhas": 643,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -2832,6 +2837,7 @@
     "messages"
    ],
    "rpcs": [
+    "claim_scheduled_report",
     "get_scheduled_report_cron_secret",
     "is_admin_or_supervisor"
    ],
@@ -3095,7 +3101,7 @@
    "nome": "talkx-send",
    "entrada": "supabase/functions/talkx-send/index.ts",
    "arquivos": 3,
-   "linhas": 2745,
+   "linhas": 2813,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3166,6 +3172,7 @@
     "instance-pause-actions.ts",
     "instance_pause.ts",
     "talkx-delivery-connection.ts",
+    "talkx-interactive-send.ts",
     "talkx-resume-policy.ts",
     "talkx-tracking-token.ts",
     "talkx-window.ts",
@@ -3180,7 +3187,7 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 14
+   "testes": 15
   },
   {
    "nome": "talkx-storage-purge",

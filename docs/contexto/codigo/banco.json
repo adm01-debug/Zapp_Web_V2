@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1172,
+ "migrations": 1185,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -186,6 +186,7 @@
   "claim_multiplix_item",
   "claim_multiplix_recipient",
   "claim_outbound_message",
+  "claim_scheduled_report",
   "claim_talkx_campaign_worker",
   "claim_talkx_recipient",
   "cleanup_crm_sync_outbox",
@@ -212,6 +213,7 @@
   "conversation_closure_day",
   "conversation_event_assign_performed_by",
   "conversation_events_default_performed_by",
+  "conversation_owner",
   "conversation_task_rearm_on_remind_change",
   "conversation_task_set_assignee",
   "conversation_task_state_trigger",
@@ -335,6 +337,7 @@
   "handle_new_user_role",
   "heartbeat_ai_job",
   "heartbeat_multiplix_item",
+  "hold_conversation",
   "inbox_unread_total",
   "inbox_wait_summary",
   "increment_agent_messages",
@@ -387,6 +390,7 @@
   "message_pins_force_contact_id",
   "message_reactions_normalize_author",
   "message_sender_atual",
+  "messages_daily_counts",
   "messages_sla_first_response_trigger",
   "multiplix_audiences_validate_shared_roles",
   "multiplix_bump_version_on_block_change",
@@ -404,6 +408,7 @@
   "notify_due_reminders",
   "notify_due_tasks",
   "notify_searchbox_budget",
+  "nps_metrics",
   "ops_metrics",
   "pause_dispatches_for_connection",
   "pause_instance",
@@ -449,9 +454,12 @@
   "record_talkx_recipient_sent",
   "redact_crm_sync_on_contact_delete",
   "register_agent_active_day",
+  "register_conversation_ownership",
   "register_first_response_internal",
   "register_multiplix_connection_failure",
   "reject_repeated_conversation_closure_without_reopen",
+  "release_conversation",
+  "release_conversation_ownership",
   "release_multiplix_item_claim",
   "release_multiplix_recipient_claim",
   "release_talkx_campaign_worker",
@@ -524,6 +532,7 @@
   "set_voip_profile_credentials",
   "should_send_away_message",
   "skill_based_assign",
+  "sla_first_response_by_actor",
   "sla_violation_upsert",
   "snapshot_talkx_campaign_audience",
   "stamp_message_transcribed_at",
@@ -542,6 +551,7 @@
   "talk_me_list_queues",
   "talk_me_list_waiting",
   "talkx_analytics_scope",
+  "talkx_apply_contact_attributes_batch",
   "talkx_assign_variant",
   "talkx_audience_query",
   "talkx_benchmarks",
@@ -561,12 +571,14 @@
   "talkx_campaign_resume_precheck",
   "talkx_campaign_revenue",
   "talkx_campaign_segment_progress",
+  "talkx_campaign_send_payload",
   "talkx_campaign_timeline_page",
   "talkx_campaign_variant_stats",
   "talkx_campaign_window_open",
   "talkx_compile_segment_rules",
   "talkx_connection_send_budget",
   "talkx_connection_send_budget_internal",
+  "talkx_contact_attributes_batch",
   "talkx_delete_link",
   "talkx_engine_alerts",
   "talkx_engine_cron_runs",
@@ -574,6 +586,8 @@
   "talkx_help_top_topics",
   "talkx_increment_delivered",
   "talkx_insights",
+  "talkx_interactive_is_valid",
+  "talkx_interactive_reserve_text",
   "talkx_match_optout",
   "talkx_monitor_panel",
   "talkx_multiplix_connection_sent_count",
@@ -599,12 +613,15 @@
   "talkx_suppression_reasons_guard",
   "talkx_suppression_stats",
   "talkx_sync_campaign_segments",
+  "talkx_sync_contact_attribute_mirror",
+  "talkx_sync_seller_name_on_profile",
   "talkx_template_library_kpis",
   "talkx_template_library_stats",
   "talkx_template_metrics",
   "talkx_template_stats",
   "talkx_top_segments",
   "talkx_upsert_link",
+  "talkx_validate_interactive",
   "talkx_validate_template_variant_weights",
   "team_message_receipts_update_guard",
   "team_messages_edit_guard",
@@ -811,6 +828,13 @@
    "evento": "insert or update of queue_id",
    "tabela": "contacts",
    "funcao": "queue_overflow_rewrite"
+  },
+  {
+   "nome": "talkx_contact_attr_mirror_ins",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "contacts",
+   "funcao": "talkx_sync_contact_attribute_mirror"
   },
   {
    "nome": "trg_audit_contact_block_change",
@@ -1315,6 +1339,13 @@
    "evento": "update",
    "tabela": "profiles",
    "funcao": "prevent_profile_privilege_escalation"
+  },
+  {
+   "nome": "talkx_seller_name_on_profile_upd",
+   "quando": "after",
+   "evento": "update of name",
+   "tabela": "profiles",
+   "funcao": "talkx_sync_seller_name_on_profile"
   },
   {
    "nome": "trg_revoke_sessions_on_profile_deactivate",
@@ -2021,6 +2052,11 @@
    "nome": "storage_bucket",
    "criado_em_sql": false,
    "usado_em": 1
+  },
+  {
+   "nome": "talkx-media",
+   "criado_em_sql": true,
+   "usado_em": 0
   },
   {
    "nome": "team-chat-files",
@@ -8564,6 +8600,7 @@
     "on_contact_created_auto_assign",
     "on_contact_queue_auto_assign",
     "queue_overflow_rewrite",
+    "talkx_contact_attr_mirror_ins",
     "trg_audit_contact_block_change",
     "trg_audit_contact_deletion_change",
     "trg_audit_contact_purge",
@@ -9324,6 +9361,72 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "conversation_ownership": {
+   "colunas": {
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "held_until": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_kind": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "whatsapp_connection_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "conversation_ownership_select_staff",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "contact_id->contacts",
+    "owner_user_id->profiles"
+   ],
+   "criada_em": "20261129160000_ia108_lease_de_posse_bot_atendente.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "conversation_sla": {
    "colunas": {
@@ -16643,7 +16746,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 47,
+   "usada_no_front": 46,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -20483,7 +20586,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 61,
+   "usada_no_front": 62,
    "usada_em_edges": [
     "_shared",
     "actions",
@@ -20513,6 +20616,7 @@
     "on_profile_created_seed_goals",
     "prevent_can_download_escalation",
     "prevent_privilege_escalation",
+    "talkx_seller_name_on_profile_upd",
     "trg_revoke_sessions_on_profile_deactivate",
     "update_profiles_updated_at"
    ],
@@ -22534,6 +22638,20 @@
   },
   "scheduled_report_configs": {
    "colunas": {
+    "claimed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "claimed_until": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "config": {
      "tipo": "jsonb",
      "nn": true,
@@ -22576,6 +22694,13 @@
      "default": "true",
      "ref": null
     },
+    "last_occurrence_key": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "last_sent_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -22592,6 +22717,13 @@
     },
     "next_send_at": {
      "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "occurrence_key": {
+     "tipo": "text",
      "nn": false,
      "pk": false,
      "default": null,
@@ -22651,6 +22783,11 @@
      "nome": "idx_scheduled_report_configs_created_by",
      "colunas": "created_by",
      "unico": false
+    },
+    {
+     "nome": "idx_scheduled_report_configs_next_send",
+     "colunas": "next_send_at",
+     "unico": false
     }
    ],
    "fks": [
@@ -22672,7 +22809,12 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "occurrence_key",
+     "last_occurrence_key",
+     "claimed_at",
+     "claimed_until"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -24325,6 +24467,30 @@
      "tipo": "permissive"
     },
     {
+     "nome": "talkx_media_delete_proprio_ou_admin",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "talkx_media_insert_proprio_prefixo",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "talkx_media_select_proprio_ou_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "talkx_media_update_proprio_prefixo",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Team chat files readable by owner admin or conversation member",
      "comando": "select",
      "para": "authenticated",
@@ -25375,6 +25541,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "interactive": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "investment": {
      "tipo": "numeric(12,2)",
      "nn": false,
@@ -25983,7 +26156,9 @@
     "worker_lease_expires_at": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "interactive"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 5,
@@ -26013,6 +26188,20 @@
      "default": "0",
      "ref": null
     },
+    "city": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "company_name": {
      "tipo": "text",
      "nn": false,
@@ -26026,6 +26215,13 @@
      "pk": true,
      "default": null,
      "ref": "contacts"
+    },
+    "crm_sentiment": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "crm_synced_at": {
      "tipo": "timestamptz",
@@ -26055,11 +26251,25 @@
      "default": null,
      "ref": null
     },
+    "lead_source": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "orders_count": {
      "tipo": "integer",
      "nn": true,
      "pk": false,
      "default": "0",
+     "ref": null
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "purchases_count": {
@@ -26084,6 +26294,20 @@
      "ref": null
     },
     "region": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "relationship_score": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "relationship_stage": {
      "tipo": "text",
      "nn": false,
      "pk": false,
@@ -26139,6 +26363,13 @@
      "default": null,
      "ref": null
     },
+    "seller_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "sources": {
      "tipo": "jsonb",
      "nn": true,
@@ -26179,8 +26410,18 @@
    ],
    "indices": [
     {
+     "nome": "talkx_contact_attributes_company_idx",
+     "colunas": "company",
+     "unico": false
+    },
+    {
      "nome": "talkx_contact_attributes_last_purchase_idx",
      "colunas": "last_purchase_at",
+     "unico": false
+    },
+    {
+     "nome": "talkx_contact_attributes_owner_idx",
+     "colunas": "owner_id",
      "unico": false
     },
     {
@@ -26191,6 +26432,16 @@
     {
      "nome": "talkx_contact_attributes_rfm_segment_idx",
      "colunas": "rfm_segment",
+     "unico": false
+    },
+    {
+     "nome": "talkx_contact_attributes_stage_idx",
+     "colunas": "relationship_stage",
+     "unico": false
+    },
+    {
+     "nome": "talkx_contact_attributes_state_city_idx",
+     "colunas": "state, city",
      "unico": false
     }
    ],
@@ -26225,7 +26476,15 @@
      "purchases_total",
      "purchases_count",
      "sources",
-     "crm_synced_at"
+     "crm_synced_at",
+     "company",
+     "city",
+     "owner_id",
+     "seller_name",
+     "relationship_stage",
+     "relationship_score",
+     "crm_sentiment",
+     "lead_source"
     ],
     "so_no_types": []
    },
@@ -32578,6 +32837,11 @@
    "usada_em": 1
   },
   {
+   "nome": "assume_conversation",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "attribute_multiplix_item_reply",
    "definida": true,
    "usada_em": 1
@@ -32636,6 +32900,11 @@
    "nome": "claim_outbound_message",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "claim_scheduled_report",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "claim_talkx_campaign_worker",
@@ -32698,6 +32967,11 @@
    "usada_em": 1
   },
   {
+   "nome": "confirm_talkx_campaign_launch",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "consume_gmail_oauth_state",
    "definida": true,
    "usada_em": 1
@@ -32714,6 +32988,11 @@
   },
   {
    "nome": "contacts_count_by_type",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "conversation_owner",
    "definida": true,
    "usada_em": 1
   },
@@ -33093,6 +33372,11 @@
    "usada_em": 1
   },
   {
+   "nome": "messages_daily_counts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "multiplix_confirm_dispatch",
    "definida": true,
    "usada_em": 1
@@ -33144,6 +33428,11 @@
   },
   {
    "nome": "my_network_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "nps_metrics",
    "definida": true,
    "usada_em": 1
   },
@@ -33348,6 +33637,11 @@
    "usada_em": 1
   },
   {
+   "nome": "return_conversation_to_queue",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "revoke_auth_sessions",
    "definida": true,
    "usada_em": 2
@@ -33428,6 +33722,11 @@
    "usada_em": 2
   },
   {
+   "nome": "sla_first_response_by_actor",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "store_gmail_tokens",
    "definida": true,
    "usada_em": 2
@@ -33454,6 +33753,11 @@
   },
   {
    "nome": "talk_me_list_waiting",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "talkx_apply_contact_attributes_batch",
    "definida": true,
    "usada_em": 1
   },

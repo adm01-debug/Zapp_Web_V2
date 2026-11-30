@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (457)",
+   "src/hooks (458)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,9 +22,9 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2152)",
+   "co-localizado (__tests__) (2155)",
    "outro (261)",
-   "co-localizado (*.test) (204)"
+   "co-localizado (*.test) (205)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)",
    "fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)",
    "fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)",
    "fix(ui): previsao sem falso 95% e tabela/selos de comparacao de filas (DASH-075, DASH-CONTROLS-001, Y17-03, Y17-04) (#3448)",
-   "fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)",
-   "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)"
+   "fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b34b5ae77ecd1c2e212ca82279b1c6024794144",
+  "commit": "317f98f2ef97161d121e180b79e26768307b1c93",
   "branch": "main",
-  "data_commit": "2026-11-29T21:54:55-03:00",
+  "data_commit": "2026-11-29T22:05:54-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "317f98f2",
+    "data": "2026-11-29",
+    "assunto": "feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)"
+   },
    {
     "sha": "7b34b5ae",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "809dc4b6",
     "data": "2026-11-26",
     "assunto": "chore(db): sincronizar artefatos derivados do banco (#3425)"
-   },
-   {
-    "sha": "f3061b66",
-    "data": "2026-11-26",
-    "assunto": "fix: painel mostra o orçamento de envio da campanha (talkx_campaign_pace destravado para admin) (#3406)"
    }
   ],
-  "arquivos_mudados_7d": 1797,
+  "arquivos_mudados_7d": 1887,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 710
+    "mudancas": 718
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 416
+    "mudancas": 423
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,45 +173,45 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 244
+    "mudancas": 247
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
     "mudancas": 232
    },
    {
+    "pasta": "src/components/dashboard",
+    "mudancas": 160
+   },
+   {
     "pasta": "src/hooks/integrations",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 154
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 152
+    "mudancas": 156
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 149
+    "mudancas": 150
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/schema-catalog.json",
@@ -242,11 +242,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 9
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 9
    },
    {
@@ -274,7 +274,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/inbox/chat/ChatPanelHeader.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/talkx/TalkXView.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 6
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": ".github/workflows/types-sync.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14945,
-  "arquivos_codigo": 5267,
-  "linhas_codigo": 975156,
+  "arquivos_total": 14969,
+  "arquivos_codigo": 5277,
+  "linhas_codigo": 977608,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
   "componentes": 960,
-  "hooks": 544,
+  "hooks": 545,
   "edge_functions": 94,
-  "tabelas": 225,
-  "migrations": 1172,
+  "tabelas": 226,
+  "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2882,
+  "testes": 2889,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 3991
@@ -632,11 +632,11 @@
   },
   "scripts/ci": {
    "arquivos": 231,
-   "linhas": 50524
+   "linhas": 50610
   },
   "scripts/db": {
    "arquivos": 2,
-   "linhas": 142
+   "linhas": 148
   },
   "scripts/db-audit": {
    "arquivos": 96,
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2364,
-   "linhas": 402207
+   "arquivos": 2367,
+   "linhas": 402869
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1086,
-   "linhas": 176800
+   "arquivos": 1087,
+   "linhas": 177114
   },
   "src/i18n": {
    "arquivos": 2,
@@ -768,7 +768,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 16204
+   "linhas": 16234
   },
   "src/lib": {
    "arquivos": 302,
@@ -780,7 +780,7 @@
   },
   "src/pages": {
    "arquivos": 84,
-   "linhas": 12204
+   "linhas": 12210
   },
   "src/providers": {
    "arquivos": 10,
@@ -815,16 +815,16 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 440,
-   "linhas": 133311
+   "arquivos": 443,
+   "linhas": 134423
   },
   "tailwind.config.ts": {
    "arquivos": 1,
    "linhas": 441
   },
   "tests/contracts": {
-   "arquivos": 97,
-   "linhas": 21285
+   "arquivos": 100,
+   "linhas": 21521
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -842,7 +842,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 16131
+   "linhas": 16161
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -873,12 +873,12 @@
    "linhas": 1420
   },
   {
-   "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
-   "linhas": 1298
+   "arquivo": "src/components/talkx/useCampaignEditor.ts",
+   "linhas": 1333
   },
   {
-   "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1289
+   "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
+   "linhas": 1298
   },
   {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
@@ -921,16 +921,16 @@
    "linhas": 1046
   },
   {
+   "arquivo": "supabase/functions/crm-integration/index.ts",
+   "linhas": 1040
+  },
+  {
    "arquivo": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
    "linhas": 1040
   },
   {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/providers/build_report.py",
    "linhas": 1024
-  },
-  {
-   "arquivo": "supabase/functions/crm-integration/index.ts",
-   "linhas": 998
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -1341,6 +1341,8 @@
    "edge_rate_limits",
    "feature_flags",
    "global_settings",
+   "scheduled_report_configs",
+   "talkx_campaigns",
    "talkx_contact_attributes",
    "talkx_settings"
   ],
@@ -1391,8 +1393,6 @@
    "src/components/SearchInput.tsx",
    "src/components/settings/ConnectionAlertPreferences.tsx",
    "src/components/talkx/TalkXHelp.tsx",
-   "src/components/talkx/TalkXInteractiveEditor.tsx",
-   "src/components/talkx/TalkXMediaDropzone.tsx",
    "src/components/tasks/list/taskRowCells.tsx",
    "src/components/tasks/shared/TaskCheckbox.tsx",
    "src/components/team-chat/EnterDepartmentByCode.tsx",

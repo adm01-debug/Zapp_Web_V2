@@ -870,7 +870,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 408,
+   "usado_por": 409,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -982,7 +982,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 16131,
+   "linhas": 16161,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3078,9 +3078,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 28,
+   "usado_por": 27,
    "usado_por_modulos": [
-    "components/dashboard",
     "components/reports",
     "components/settings",
     "components/talkx",

@@ -370,6 +370,7 @@
     "useMyWorkItems",
     "useMyWorkItemsBadge",
     "useMyWorkItemsBadgeInfo",
+    "useNPSMetrics",
     "useNPSSurveys",
     "useNarrowViewport",
     "useNavShortcuts",
@@ -390,6 +391,7 @@
     "useOfflineStatus",
     "useOnboarding",
     "useOnboardingChecklist",
+    "useOnlineCapacity",
     "useOptionalCallSession",
     "useOwnerId",
     "usePIIDetector",
@@ -529,6 +531,7 @@
     "useTalkXLifecycleWith",
     "useTalkXLinks",
     "useTalkXLiveChannel",
+    "useTalkXMediaUpload",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
@@ -930,6 +933,7 @@
     "useMyWorkItems",
     "useMyWorkItemsBadge",
     "useMyWorkItemsBadgeInfo",
+    "useNPSMetrics",
     "useNPSSurveys",
     "useNarrowViewport",
     "useNavShortcuts",
@@ -948,6 +952,7 @@
     "useOfflineStatus",
     "useOnboarding",
     "useOnboardingChecklist",
+    "useOnlineCapacity",
     "useOptionalCallSession",
     "usePIIDetector",
     "usePasswordResetRequests",
@@ -1072,6 +1077,7 @@
     "useTalkXLifecycleWith",
     "useTalkXLinks",
     "useTalkXLiveChannel",
+    "useTalkXMediaUpload",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
@@ -1286,8 +1292,10 @@
     "admin_set_role",
     "app_bootstrap",
     "archive_talkx_template",
+    "assume_conversation",
     "can_delete_contacts",
     "close_conversation_atomic",
+    "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
     "count_multiplix_dead_letters",
     "count_searchbox_sessions_this_month",
@@ -1328,8 +1336,10 @@
     "mark_pause_investigated",
     "mark_team_conversation_read",
     "merge_contacts_atomic",
+    "messages_daily_counts",
     "my_calls_kpi",
     "my_network_status",
+    "nps_metrics",
     "pause_instance",
     "pin_message",
     "purge_gmail_account_data",
@@ -1341,6 +1351,7 @@
     "report_message",
     "resume_instance",
     "retry_talkx_recipients",
+    "return_conversation_to_queue",
     "search_contacts",
     "search_email_threads",
     "search_insights",
@@ -1354,6 +1365,7 @@
     "set_department_whatsapp_config",
     "set_team_member_pref",
     "skill_based_assign",
+    "sla_first_response_by_actor",
     "talk_me_claim",
     "talk_me_list_pending_messages",
     "talk_me_list_queues",
@@ -1519,7 +1531,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1639
+   "arquivos_puxados": 1644
   },
   {
    "protegida": false,
@@ -2680,6 +2692,7 @@
    ],
    "rpcs": [
     "app_bootstrap",
+    "assume_conversation",
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
@@ -2700,6 +2713,7 @@
     "remind_me_about_message",
     "reopen_conversation",
     "report_message",
+    "return_conversation_to_queue",
     "search_contacts",
     "set_conversation_status",
     "set_conversations_status",
@@ -3244,6 +3258,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "sla_first_response_by_actor",
     "user_has_permission"
    ],
    "edges": [
@@ -4927,11 +4942,13 @@
     "useMotionValue",
     "useMutation",
     "useMyPresenceStatus",
+    "useNPSMetrics",
     "useNPSSurveys",
     "useNavigationHistory",
     "useNotificationLeader",
     "useNotificationSettings",
     "useOfflineCache",
+    "useOnlineCapacity",
     "usePublishIncomingAlertIdentity",
     "useQuery",
     "useQueryClient",
@@ -4997,10 +5014,12 @@
     "useLeaderboard",
     "useMessageUpdateBatcher",
     "useMyPresenceStatus",
+    "useNPSMetrics",
     "useNPSSurveys",
     "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
+    "useOnlineCapacity",
     "usePublishIncomingAlertIdentity",
     "useQueueHealth",
     "useQueues",
@@ -5066,7 +5085,10 @@
     "get_inbox_contact_summaries",
     "is_admin_or_supervisor",
     "log_audit_event",
+    "messages_daily_counts",
+    "nps_metrics",
     "sentiment_trend",
+    "sla_first_response_by_actor",
     "user_has_permission"
    ],
    "edges": [
@@ -5093,7 +5115,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 204
+   "arquivos_puxados": 205
   },
   {
    "id": "diagnostics",
@@ -6185,6 +6207,7 @@
    ],
    "rpcs": [
     "app_bootstrap",
+    "assume_conversation",
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
@@ -6207,6 +6230,7 @@
     "remind_me_about_message",
     "reopen_conversation",
     "report_message",
+    "return_conversation_to_queue",
     "search_contacts",
     "search_knowledge_base",
     "set_conversation_status",
@@ -6650,12 +6674,14 @@
     "useCallback",
     "useEffect",
     "useMemo",
+    "useNPSMetrics",
     "useNPSSurveys",
     "useReducedMotion",
     "useRef",
     "useState"
    ],
    "hooks_locais": [
+    "useNPSMetrics",
     "useNPSSurveys",
     "useReducedMotion"
    ],
@@ -6663,7 +6689,9 @@
     "nps_surveys",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "nps_metrics"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -7141,6 +7169,7 @@
    ],
    "rpcs": [
     "app_bootstrap",
+    "assume_conversation",
     "can_delete_contacts",
     "close_conversation_atomic",
     "contacts_count_by_type",
@@ -7162,6 +7191,7 @@
     "remind_me_about_message",
     "reopen_conversation",
     "report_message",
+    "return_conversation_to_queue",
     "search_contacts",
     "search_email_threads",
     "set_conversation_status",
@@ -7825,6 +7855,7 @@
     "useMemo",
     "useMessageUpdateBatcher",
     "useMutation",
+    "useNPSMetrics",
     "useNPSSurveys",
     "useNotificationLeader",
     "useNotificationSettings",
@@ -7877,6 +7908,7 @@
     "useMediaLibrary",
     "useMediaUpload",
     "useMessageUpdateBatcher",
+    "useNPSMetrics",
     "useNPSSurveys",
     "useNotificationSettings",
     "useOfflineCache",
@@ -7932,6 +7964,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "nps_metrics",
     "set_default_whatsapp_connection",
     "skill_based_assign",
     "user_has_permission"
@@ -8007,7 +8040,9 @@
     "sla_configurations",
     "sla_rules"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "sla_first_response_by_actor"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -8219,6 +8254,7 @@
     "useTalkXLifecycleWith",
     "useTalkXLinks",
     "useTalkXLiveChannel",
+    "useTalkXMediaUpload",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
@@ -8309,6 +8345,7 @@
     "useTalkXLifecycleWith",
     "useTalkXLinks",
     "useTalkXLiveChannel",
+    "useTalkXMediaUpload",
     "useTalkXMediaUrl",
     "useTalkXMonitor",
     "useTalkXMonitorPanel",
@@ -8365,6 +8402,7 @@
     "app_bootstrap",
     "archive_talkx_template",
     "can_delete_contacts",
+    "confirm_talkx_campaign_launch",
     "contacts_count_by_type",
     "delete_talkx_template",
     "duplicate_talkx_template",
@@ -8435,7 +8473,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 284
+   "arquivos_puxados": 288
   },
   {
    "id": "talkx-kit",

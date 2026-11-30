@@ -2053,8 +2053,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/fetchAllRows.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/dashboard/AgentPerformancePanel.tsx": [
    "src/components/dashboard/overview/DashboardCard.tsx",
@@ -2165,6 +2164,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/business/useDemandPrediction.ts",
+   "src/hooks/business/useOnlineCapacity.ts",
    "src/lib/chart-theme.ts",
    "src/lib/utils.ts"
   ],
@@ -2955,6 +2955,7 @@
    "src/components/inbox/chat/useChatPanelHandlers.ts",
    "src/components/inbox/template-utils.ts",
    "src/components/inbox/useChatMediaSending.ts",
+   "src/hooks/chat/useConversationActions.ts",
    "src/hooks/chat/useMessageSignature.ts",
    "src/hooks/chat/useQuickReplies.ts",
    "src/hooks/chat/useScheduledMessages.ts",
@@ -6654,11 +6655,15 @@
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/TalkXAudienceFilters.tsx",
    "src/components/talkx/TalkXContactSelector.tsx",
+   "src/components/talkx/TalkXInteractiveEditor.tsx",
+   "src/components/talkx/TalkXMediaDropzone.tsx",
    "src/components/talkx/TalkXMessageEditor.tsx",
    "src/components/talkx/TalkXWizardDelivery.tsx",
    "src/components/talkx/links/TalkXLinksManager.tsx",
+   "src/components/talkx/talkxInteractive.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/useCampaignEditor.ts",
+   "src/components/talkx/useTalkXMediaUpload.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/dropdown-menu.tsx",
@@ -6900,6 +6905,7 @@
    "src/components/talkx/TalkXCampaignWizard.tsx",
    "src/components/talkx/TalkXMessagePreview.tsx",
    "src/components/talkx/kit/states.tsx",
+   "src/components/talkx/talkxInteractive.ts",
    "src/components/talkx/talkxShared.ts",
    "src/components/talkx/tracking/TalkXTestSendCard.tsx",
    "src/components/talkx/useCampaignEditor.ts",
@@ -7297,6 +7303,7 @@
    "src/lib/formatters.ts"
   ],
   "src/components/talkx/useCampaignEditor.ts": [
+   "src/components/talkx/talkxInteractive.ts",
    "src/components/talkx/talkxShared.ts",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/integrations/useTalkX.ts",
@@ -8527,6 +8534,10 @@
   "src/hooks/business/useNPSSurveys.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/business/useOnlineCapacity.ts": [
+   "src/hooks/crm/useAgentPresence.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/business/useQueueAnalytics.ts": [
    "src/integrations/supabase/client.ts",
@@ -11640,6 +11651,7 @@
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/preservar-numeros.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -12162,6 +12174,7 @@
    "supabase/functions/_shared/instance_pause.ts",
    "supabase/functions/_shared/messaging/index.ts",
    "supabase/functions/_shared/talkx-delivery-connection.ts",
+   "supabase/functions/_shared/talkx-interactive-send.ts",
    "supabase/functions/_shared/talkx-resume-policy.ts",
    "supabase/functions/_shared/talkx-window.ts",
    "supabase/functions/_shared/validation.ts"

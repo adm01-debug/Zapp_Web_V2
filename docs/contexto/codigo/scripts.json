@@ -1331,7 +1331,7 @@
   {
    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
    "descricao": "Fronteira real de autorização das RPCs do Dashboard (DASH-ACCEPTANCE-001, aceites DASH-091/DASH-092: testes executáveis no código produtivo, com JWT",
-   "linhas": 670,
+   "linhas": 675,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -3978,7 +3978,7 @@
   {
    "arquivo": "scripts/db/gen-db-inventory.mjs",
    "descricao": "Gerador do bloco \"Objetos por tipo\" de docs/DB-INVENTORY.md. POR QUE ELE EXISTE: a guarda `scripts/ci/db-inventory-doc.unit.mjs` compara as",
-   "linhas": 100,
+   "linhas": 106,
    "env": [],
    "npm_scripts": [],
    "workflows": [

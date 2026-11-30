@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b34b5ae77` · branch `main` · 2026-11-30 00:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `317f98f2ef` · branch `main` · 2026-11-30 01:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -65,6 +65,7 @@
 | `conversation_closures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conversation_events` | Linha do tempo de uma conversa: transferencias de agente/fila, abertura/fechamento e demais transicoes, com quem executou (performed_by) e metadata. | 11 colunas | migration |
 | `conversation_memory` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `conversation_ownership` | IA-108: quem responde a conversa (atendente ou bot) e até quando. Posse vencida = livre. | 6 colunas | migration |
 | `conversation_sla` | Instancia de SLA por contato: primeiro contato, primeira resposta (mark_first_response), resolucao e flags de violacao, ligada a sla_configurations. | 10 colunas | migration |
 | `conversation_snoozes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `conversation_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
@@ -166,7 +167,7 @@
 | `sales_pipeline_stages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `saved_filters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `scheduled_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `scheduled_report_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `scheduled_report_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `scheduled_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `search_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `searchbox_budget_alert_cron` | [RLS-sem-policy: intencional] Controle de execução do cron searchbox-budget-alert. Só service_role via pg_cron. | 4 colunas | migration |
@@ -190,7 +191,7 @@
 | `talkx_campaign_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `talkx_campaign_segments` | Talk X (X057): segmentos de uma campanha, em ordem (position 1..10). A ordem define qual segmento "ganha" quando o mesmo contato aparece em mais de um. | 7 colunas | migration |
 | `talkx_campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 78 colunas | migration |
-| `talkx_contact_attributes` | Talk X · projeção de atributos comerciais por contato (X037). Nesta leva só as colunas de compra/RFM (X040); as colunas de CRM entram por ALTER nas ondas de banco. | 23 colunas | migration |
+| `talkx_contact_attributes` | Talk X · projeção de atributos comerciais por contato (X037). Nesta leva só as colunas de compra/RFM (X040); as colunas de CRM entram por ALTER nas ondas de banco. | 31 colunas | migration |
 | `talkx_conversions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `talkx_data_jobs` | Talk X · trilha de dados: catálogo dos jobs (X036). Leitura só admin/supervisor; escrita só service_role. | 7 colunas | migration |
 | `talkx_ddd_regions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -306,8 +307,7 @@
 | `GlowToken` (TS) | primary \| success \| warning \| info \| muted |  | `src/components/inbox/tabs/journey/motion/presets.ts` |
 | `TimePeriod` (TS) | 1h \| 6h \| 12h \| 24h \| 7d |  | `src/components/monitoring/hooks/types.ts` |
 | `AlertSeverity` (TS) | critical \| warning |  | `src/components/monitoring/hooks/useConnectionIncidents.ts` |
-| `INSTANCE_PAUSES_QUERY_KEY` (TS) | 'instance-pauses' |  | `src/components/monitoring/hooks/useInstancePauses.ts` |
-| … +398 linhas — lista completa em `context.json` | | | |
+| … +401 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -396,6 +396,10 @@
 | status | valor `string` para `transcription_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/ai-transcribe-audio/index.ts` |
 | status | valor `string` para `connection_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/integrations/useTalkXServerResumePrecheck.ts` |
 | coluna | coluna `company_id` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `relationship_score` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `relationship_stage` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `sentiment` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `source` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `company` usada no código não existe no schema de `talkx_blacklist` |  |
 | coluna | coluna `is_new` usada no código não existe no schema de `products` |  |
 | coluna | coluna `novelty_expires_at` usada no código não existe no schema de `products` |  |
@@ -431,6 +435,7 @@
 | tabela | tabela `outra` usada no código não existe nas migrations/types do repo | `scripts/ci/inventario-banco.unit.mjs` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `product_variants` usada no código não existe nas migrations/types do repo | `supabase/functions/promogifts-catalog/index.ts` |
+| tabela | tabela `projecao_nova` usada no código não existe nas migrations/types do repo | `scripts/ci/db-inventory-doc.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `shared_nao_conta` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `so_no_teste` usada no código não existe nas migrations/types do repo | `scripts/ci/inventario-rotas.unit.mjs` |
@@ -594,12 +599,13 @@
 - `searchbox_budget_alert_emails.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `talkx_contact_attributes.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `talkx_contact_attributes.funnel_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `talkx_contact_attributes.relationship_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `talkx_test_sends.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `talkx_ddd_regions.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `message_attempts.provider_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `copilot_objection_catalog.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 166/230 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 166/231 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

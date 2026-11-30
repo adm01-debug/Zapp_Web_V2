@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 960,
- "orfaos": 43,
+ "orfaos": 41,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -3170,12 +3170,10 @@
     "ActivityHeatmap"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 297,
    "dominio": "components/dashboard",
    "hooks_locais": [],
-   "tabelas": [
-    "messages"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -3203,7 +3201,7 @@
     "AIQuickAccess"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 239,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAIFeatureNavigation",
@@ -3362,10 +3360,11 @@
     "DemandPrediction"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 168,
    "dominio": "components/dashboard",
    "hooks_locais": [
-    "useDemandPrediction"
+    "useDemandPrediction",
+    "useOnlineCapacity"
    ],
    "tabelas": [],
    "edges": [],
@@ -3915,9 +3914,10 @@
     "SatisfactionMetrics"
    ],
    "export_default": null,
-   "linhas": 283,
+   "linhas": 275,
    "dominio": "components/dashboard",
    "hooks_locais": [
+    "useNPSMetrics",
     "useNPSSurveys",
     "useSatisfactionBreakdown"
    ],
@@ -5248,7 +5248,7 @@
     "ChatPanelHeader"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 349,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useApplicableSLA",
@@ -5873,13 +5873,14 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 561,
+   "linhas": 568,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
+    "useConversationActions",
     "useEvolutionApi",
     "useMessageSignature",
     "useQuickReplies",
@@ -9587,7 +9588,7 @@
     "NPSDashboard"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 257,
    "dominio": "components/nps",
    "hooks_locais": [
     "useNPSSurveys"
@@ -12050,7 +12051,7 @@
     "WizardState"
    ],
    "export_default": null,
-   "linhas": 871,
+   "linhas": 911,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",
@@ -12111,8 +12112,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/talkx/TalkXLiveMonitor.tsx",
@@ -12153,8 +12154,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/talkx/TalkXMessageEditor.tsx",
@@ -12385,7 +12386,7 @@
     "TalkXWizardReview"
    ],
    "export_default": null,
-   "linhas": 488,
+   "linhas": 493,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useContactCustomFields",

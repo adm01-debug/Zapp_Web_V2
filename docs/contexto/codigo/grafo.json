@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2477,
- "arestas": 8543,
+ "nos": 2480,
+ "arestas": 8554,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 449
+   "importado_por": 450
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -30,19 +30,19 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 200
+   "importado_por": 201
   },
   {
    "arquivo": "src/components/ui/input.tsx",
    "importado_por": 179
   },
   {
-   "arquivo": "supabase/functions/_shared/validation.ts",
+   "arquivo": "src/types/chat.ts",
    "importado_por": 131
   },
   {
-   "arquivo": "src/types/chat.ts",
-   "importado_por": 130
+   "arquivo": "supabase/functions/_shared/validation.ts",
+   "importado_por": 131
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
@@ -485,8 +485,6 @@
   "src/components/reports/ScheduledReportsManager.tsx",
   "src/components/settings/ConnectionAlertPreferences.tsx",
   "src/components/talkx/TalkXHelp.tsx",
-  "src/components/talkx/TalkXInteractiveEditor.tsx",
-  "src/components/talkx/TalkXMediaDropzone.tsx",
   "src/components/talkx/talkxCampaignDraft.ts",
   "src/components/tasks/list/taskRowCells.tsx",
   "src/components/tasks/shared/TaskCheckbox.tsx",

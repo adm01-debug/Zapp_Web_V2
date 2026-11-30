@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4620)",
+   "TypeScript (4630)",
    "Markdown (3991)",
-   "SQL (3079)",
+   "SQL (3092)",
    "JSON (1939)",
    "JavaScript (526)",
    "Shell (256)",
@@ -1901,15 +1901,15 @@
     "arquivos": 12
    },
    {
-    "host": "exemplo.com",
-    "arquivos": 12
-   },
-   {
     "host": "signed.test",
     "arquivos": 12
    },
    {
     "host": "api.resend.com",
+    "arquivos": 11
+   },
+   {
+    "host": "exemplo.com",
     "arquivos": 11
    },
    {
@@ -1997,6 +1997,10 @@
     "arquivos": 6
    },
    {
+    "host": "x.com",
+    "arquivos": 6
+   },
+   {
     "host": "db.invalid",
     "arquivos": 5
    },
@@ -2014,10 +2018,6 @@
    },
    {
     "host": "proxy.invalid",
-    "arquivos": 5
-   },
-   {
-    "host": "x.com",
     "arquivos": 5
    },
    {
@@ -3072,12 +3072,12 @@
     "ocorrencias": 9
    },
    {
-    "papel": "note",
+    "papel": "alertdialog",
     "ocorrencias": 8
    },
    {
-    "papel": "alertdialog",
-    "ocorrencias": 7
+    "papel": "note",
+    "ocorrencias": 8
    },
    {
     "papel": "toolbar",
