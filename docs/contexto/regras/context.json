@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3a12cbbf60bf840a084d4b5db5bcb80afc0dcc59",
+  "sha": "7b34b5ae77ecd1c2e212ca82279b1c6024794144",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-29 11:12 UTC",
-  "files_total": 14791,
-  "code_files": 8318,
-  "code_lines": 1254274
+  "generated_at": "2026-11-30 00:56 UTC",
+  "files_total": 14792,
+  "code_files": 8319,
+  "code_lines": 1254603
  },
  "version": "1.3.2",
- "facts_hash": "b9288d7e6784afdf",
+ "facts_hash": "7a9cab3b69aa6cd9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3078,
+   ".sql": 3079,
    ".tsx": 2541,
    ".ts": 2074,
    ".mjs": 498,
@@ -26554,10 +26554,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF current_user IN ('postgres', 'service_role') THEN RETURN NEW; END IF; IF (TG_OP = 'INSERT' AND ( NEW.client_message_id IS NOT NULL OR NEW.delivery_claim_token IS NOT NULL OR NEW.delivery_claimed_at IS NOT NULL OR NEW.delivery_claim_expires_at IS NOT NULL OR NEW.delivery_claimed_by IS NOT NULL OR NEW.delivery_last_claim_token IS NOT NULL OR NEW.delivery_attempt_count <> 0 OR NEW.delivery_post_started_at IS NOT NULL OR NEW.manually_resolved_at IS NOT NULL )) OR (TG_OP = 'UPDATE' AND ( NEW.client_message_id IS DISTINCT FROM OLD.client_message_id OR NEW.delivery_claim_token IS DISTINCT FROM OLD.delivery_claim_token OR NEW.delivery_claimed_at IS DISTINCT FROM OLD.delivery_claimed_at OR N …",
+    "body": "BEGIN IF current_user IN ('postgres', 'service_role') THEN RETURN NEW; END IF; IF (TG_OP = 'INSERT' AND ( NEW.client_message_id IS NOT NULL OR NEW.delivery_claim_token IS NOT NULL OR NEW.delivery_claimed_at IS NOT NULL OR NEW.delivery_claim_expires_at IS NOT NULL OR NEW.delivery_claimed_by IS NOT NULL OR NEW.delivery_last_claim_token IS NOT NULL OR NEW.delivery_attempt_count <> 0 OR NEW.delivery_post_started_at IS NOT NULL )) OR (TG_OP = 'UPDATE' AND ( NEW.client_message_id IS DISTINCT FROM OLD.client_message_id OR NEW.delivery_claim_token IS DISTINCT FROM OLD.delivery_claim_token OR NEW.delivery_claimed_at IS DISTINCT FROM OLD.delivery_claimed_at OR NEW.delivery_claim_expires_at IS DISTINCT …",
     "raises": [
      "message_delivery_internal_fields_forbidden",
      "message_delivery_payload_immutable"
@@ -26570,7 +26570,7 @@
     "args": "p_message_id uuid, p_claim_token uuid",
     "returns": "public.messages",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_message public.messages%ROWTYPE; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_message_id IS NULL OR p_claim_token IS NULL THEN RAISE EXCEPTION 'invalid_delivery_post_mark' USING ERRCODE = '22023'; END IF; SELECT * INTO v_message FROM public.messages AS message WHERE message.id = p_message_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'outbound_message_not_found' USING ERRCODE = 'P0002'; END IF; IF v_message.delivery_claim_token IS DISTINCT FROM p_claim_token OR v_message.sender IS DISTINCT FROM 'agent' OR v_message.status IS DISTINCT FROM 'sending' OR v_message.external_id IS NOT NULL THEN …",
@@ -26579,8 +26579,7 @@
      "invalid_delivery_post_mark",
      "outbound_message_not_found",
      "outbound_delivery_claim_conflict",
-     "delivery_claim_expired",
-     "outbound_post_already_started"
+     "delivery_claim_expired"
     ],
     "tables": [
      "messages",
@@ -26592,7 +26591,7 @@
     "args": "p_message_id uuid, p_agent_id uuid, p_worker text, p_lease_seconds integer DEFAULT 90",
     "returns": "TABLE(\n  message_id uuid,\n  client_message_id uuid,\n  contact_id uuid,\n  agent_id uuid,\n  content text,\n  message_type text,\n  media_url text,\n  caption text,\n  media_filename text,\n  media_mimetype text,\n  reply_to_id uuid,\n  reply_external_id text,\n  whatsapp_connection_id uuid,\n  whatsapp_instance_name text,\n  contact_phone text,\n  claim_token uuid,\n  claim_expires_at timestamptz,\n  delivery_attempt_count integer\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_message_id IS NULL OR p_agent_id IS NULL OR p_worker IS NULL OR p_worker !~ '^[A-Za-z0-9._:@/-]{1,100}$' OR p_lease_seconds IS NULL OR p_lease_seconds NOT BETWEEN 30 AND 300 THEN RAISE EXCEPTION 'invalid_delivery_claim' USING ERRCODE = '22023'; END IF; RETURN QUERY WITH candidate AS ( SELECT message.id, connection.id AS resolved_connection_id FROM public.messages AS message LEFT JOIN public.contacts AS contact ON contact.id = message.contact_id LEFT JOIN public.whatsapp_groups AS grp ON grp.id = message.whatsapp_group_id JOIN public.whatsapp_connections AS c …",
@@ -48864,6 +48863,7 @@
    "supabase/migrations/20261127160000_talkx_test_sends_grant_read.sql",
    "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql",
    "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql",
+   "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
    "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
    "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
    "supabase/tests/admin_inbox_silence.sql",
@@ -64207,6 +64207,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "mark_outbound_post_started",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_outbound_post_started",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_outbound_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_outbound_message",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "insert, update, delete",
     "object": "sla_violations",
     "objkind": "table",
@@ -68732,56 +68764,6 @@
     "src": "supabase/migrations/20261108211000_talkx_campaign_resume_precheck.sql"
    },
    {
-    "function": "mark_outbound_post_started",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "invalid_delivery_post_mark",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "outbound_message_not_found",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "outbound_delivery_claim_conflict",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "delivery_claim_expired",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "outbound_post_already_started",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "claim_outbound_message",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "claim_outbound_message",
-    "msg": "invalid_delivery_claim",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "guard_message_delivery_internal_fields",
-    "msg": "message_delivery_internal_fields_forbidden",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "guard_message_delivery_internal_fields",
-    "msg": "message_delivery_payload_immutable",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
     "function": "talkx_block_recipient",
     "msg": "authentication_required",
     "src": "supabase/migrations/20261111170000_talkx_block_recipient.sql"
@@ -69680,6 +69662,51 @@
     "function": "resumo_orcamento_ia",
     "msg": "ai_budget_role_required",
     "src": "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql"
+   },
+   {
+    "function": "guard_message_delivery_internal_fields",
+    "msg": "message_delivery_internal_fields_forbidden",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "guard_message_delivery_internal_fields",
+    "msg": "message_delivery_payload_immutable",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "invalid_delivery_post_mark",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "outbound_message_not_found",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "outbound_delivery_claim_conflict",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "delivery_claim_expired",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "claim_outbound_message",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "claim_outbound_message",
+    "msg": "invalid_delivery_claim",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
    },
    {
     "function": "espera_contem",
@@ -78836,8 +78863,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1171,
-   "lines": 117956,
+   "files": 1172,
+   "lines": 118285,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -242891,10 +242918,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF current_user IN ('postgres', 'service_role') THEN RETURN NEW; END IF; IF (TG_OP = 'INSERT' AND ( NEW.client_message_id IS NOT NULL OR NEW.delivery_claim_token IS NOT NULL OR NEW.delivery_claimed_at IS NOT NULL OR NEW.delivery_claim_expires_at IS NOT NULL OR NEW.delivery_claimed_by IS NOT NULL OR NEW.delivery_last_claim_token IS NOT NULL OR NEW.delivery_attempt_count <> 0 OR NEW.delivery_post_started_at IS NOT NULL OR NEW.manually_resolved_at IS NOT NULL )) OR (TG_OP = 'UPDATE' AND ( NEW.client_message_id IS DISTINCT FROM OLD.client_message_id OR NEW.delivery_claim_token IS DISTINCT FROM OLD.delivery_claim_token OR NEW.delivery_claimed_at IS DISTINCT FROM OLD.delivery_claimed_at OR N …",
+    "body": "BEGIN IF current_user IN ('postgres', 'service_role') THEN RETURN NEW; END IF; IF (TG_OP = 'INSERT' AND ( NEW.client_message_id IS NOT NULL OR NEW.delivery_claim_token IS NOT NULL OR NEW.delivery_claimed_at IS NOT NULL OR NEW.delivery_claim_expires_at IS NOT NULL OR NEW.delivery_claimed_by IS NOT NULL OR NEW.delivery_last_claim_token IS NOT NULL OR NEW.delivery_attempt_count <> 0 OR NEW.delivery_post_started_at IS NOT NULL )) OR (TG_OP = 'UPDATE' AND ( NEW.client_message_id IS DISTINCT FROM OLD.client_message_id OR NEW.delivery_claim_token IS DISTINCT FROM OLD.delivery_claim_token OR NEW.delivery_claimed_at IS DISTINCT FROM OLD.delivery_claimed_at OR NEW.delivery_claim_expires_at IS DISTINCT …",
     "raises": [
      "message_delivery_internal_fields_forbidden",
      "message_delivery_payload_immutable"
@@ -242907,7 +242934,7 @@
     "args": "p_message_id uuid, p_claim_token uuid",
     "returns": "public.messages",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_message public.messages%ROWTYPE; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_message_id IS NULL OR p_claim_token IS NULL THEN RAISE EXCEPTION 'invalid_delivery_post_mark' USING ERRCODE = '22023'; END IF; SELECT * INTO v_message FROM public.messages AS message WHERE message.id = p_message_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'outbound_message_not_found' USING ERRCODE = 'P0002'; END IF; IF v_message.delivery_claim_token IS DISTINCT FROM p_claim_token OR v_message.sender IS DISTINCT FROM 'agent' OR v_message.status IS DISTINCT FROM 'sending' OR v_message.external_id IS NOT NULL THEN …",
@@ -242916,8 +242943,7 @@
      "invalid_delivery_post_mark",
      "outbound_message_not_found",
      "outbound_delivery_claim_conflict",
-     "delivery_claim_expired",
-     "outbound_post_already_started"
+     "delivery_claim_expired"
     ],
     "tables": [
      "messages",
@@ -242929,7 +242955,7 @@
     "args": "p_message_id uuid, p_agent_id uuid, p_worker text, p_lease_seconds integer DEFAULT 90",
     "returns": "TABLE(\n  message_id uuid,\n  client_message_id uuid,\n  contact_id uuid,\n  agent_id uuid,\n  content text,\n  message_type text,\n  media_url text,\n  caption text,\n  media_filename text,\n  media_mimetype text,\n  reply_to_id uuid,\n  reply_external_id text,\n  whatsapp_connection_id uuid,\n  whatsapp_instance_name text,\n  contact_phone text,\n  claim_token uuid,\n  claim_expires_at timestamptz,\n  delivery_attempt_count integer\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_message_id IS NULL OR p_agent_id IS NULL OR p_worker IS NULL OR p_worker !~ '^[A-Za-z0-9._:@/-]{1,100}$' OR p_lease_seconds IS NULL OR p_lease_seconds NOT BETWEEN 30 AND 300 THEN RAISE EXCEPTION 'invalid_delivery_claim' USING ERRCODE = '22023'; END IF; RETURN QUERY WITH candidate AS ( SELECT message.id, connection.id AS resolved_connection_id FROM public.messages AS message LEFT JOIN public.contacts AS contact ON contact.id = message.contact_id LEFT JOIN public.whatsapp_groups AS grp ON grp.id = message.whatsapp_group_id JOIN public.whatsapp_connections AS c …",
@@ -256879,56 +256905,6 @@
     "src": "supabase/migrations/20261108211000_talkx_campaign_resume_precheck.sql"
    },
    {
-    "function": "mark_outbound_post_started",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "invalid_delivery_post_mark",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "outbound_message_not_found",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "outbound_delivery_claim_conflict",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "delivery_claim_expired",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "mark_outbound_post_started",
-    "msg": "outbound_post_already_started",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "claim_outbound_message",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "claim_outbound_message",
-    "msg": "invalid_delivery_claim",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "guard_message_delivery_internal_fields",
-    "msg": "message_delivery_internal_fields_forbidden",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
-    "function": "guard_message_delivery_internal_fields",
-    "msg": "message_delivery_payload_immutable",
-    "src": "supabase/migrations/20261111160000_outbound_post_started.sql"
-   },
-   {
     "function": "talkx_block_recipient",
     "msg": "authentication_required",
     "src": "supabase/migrations/20261111170000_talkx_block_recipient.sql"
@@ -257827,6 +257803,51 @@
     "function": "resumo_orcamento_ia",
     "msg": "ai_budget_role_required",
     "src": "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql"
+   },
+   {
+    "function": "guard_message_delivery_internal_fields",
+    "msg": "message_delivery_internal_fields_forbidden",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "guard_message_delivery_internal_fields",
+    "msg": "message_delivery_payload_immutable",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "invalid_delivery_post_mark",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "outbound_message_not_found",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "outbound_delivery_claim_conflict",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "mark_outbound_post_started",
+    "msg": "delivery_claim_expired",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "claim_outbound_message",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "function": "claim_outbound_message",
+    "msg": "invalid_delivery_claim",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
    },
    {
     "function": "espera_contem",
@@ -266592,6 +266613,7 @@
    "supabase/migrations/20261127160000_talkx_test_sends_grant_read.sql",
    "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql",
    "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql",
+   "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -282153,6 +282175,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261127180000_dead_letter_fila_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_outbound_post_started",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_outbound_post_started",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_outbound_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_outbound_message",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
    },
    {
     "kind": "revoke",
@@ -429211,6 +429265,11 @@
    "lines": 54,
    "uses_service_role": true
   },
+  "supabase/migrations/20261127200000_pd79_outbound_post_started.sql": {
+   "path": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
+   "lines": 329,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql": {
    "path": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
    "lines": 333
@@ -433149,10 +433208,19 @@
   }
  },
  "git": {
-  "sha": "3a12cbbf60bf840a084d4b5db5bcb80afc0dcc59",
+  "sha": "7b34b5ae77ecd1c2e212ca82279b1c6024794144",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7b34b5a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)",
+    "files": [
+     "supabase/migrations/20261127200000_pd79_outbound_post_started.sql"
+    ]
+   },
    {
     "sha": "3a12cbb",
     "date": "2026-11-29",
@@ -433683,21 +433751,6 @@
      "src/hooks/analytics/__tests__/useAIBudgetSummary.test.ts",
      "src/hooks/analytics/useAIBudgetSummary.ts"
     ]
-   },
-   {
-    "sha": "96edd3a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(admin): dominios confiaveis do cadastro automatico ganham tela (#3416)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/pages/admin/RolesPage.tsx",
-     "src/pages/admin/TrustedDomainsPanel.tsx",
-     "src/pages/admin/__tests__/TrustedDomainsPanel.test.tsx",
-     "src/pages/admin/__tests__/trustedDomains.test.ts",
-     "src/pages/admin/trustedDomains.ts",
-     "src/pages/admin/useTrustedDomains.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -433711,7 +433764,7 @@
    ],
    [
     "docs/DB-INVENTORY.md",
-    6
+    5
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -433762,6 +433815,10 @@
     2
    ],
    [
+    "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
+    1
+   ],
+   [
     "docs/pendencias/bota-es-de-a-cone-do-crm-360a-a11ycrm04.md",
     1
    ],
@@ -433775,10 +433832,6 @@
    ],
    [
     "docs/pendencias/escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md",
-    1
-   ],
-   [
-    "docs/pendencias/previsa-o-heura-stica-95-35-dashcontrols001.md",
     1
    ]
   ]

@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)",
    "fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)",
    "fix(ui): previsao sem falso 95% e tabela/selos de comparacao de filas (DASH-075, DASH-CONTROLS-001, Y17-03, Y17-04) (#3448)",
    "fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)",
-   "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)",
-   "docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)"
+   "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

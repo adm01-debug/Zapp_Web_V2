@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a12cbbf60bf840a084d4b5db5bcb80afc0dcc59",
+  "commit": "7b34b5ae77ecd1c2e212ca82279b1c6024794144",
   "branch": "main",
-  "data_commit": "2026-11-29T07:22:12-03:00",
+  "data_commit": "2026-11-29T21:54:55-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7b34b5ae",
+    "data": "2026-11-29",
+    "assunto": "fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)"
+   },
    {
     "sha": "3a12cbbf",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "f3061b66",
     "data": "2026-11-26",
     "assunto": "fix: painel mostra o orçamento de envio da campanha (talkx_campaign_pace destravado para admin) (#3406)"
-   },
-   {
-    "sha": "4465e392",
-    "data": "2026-11-26",
-    "assunto": "feat(copiloto): tela de retenção do copiloto RADAR (agregado diário por atendente) (#3418)"
    }
   ],
-  "arquivos_mudados_7d": 1895,
+  "arquivos_mudados_7d": 1797,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 715
+    "mudancas": 710
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 418
+    "mudancas": 416
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 246
+    "mudancas": 244
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,15 +181,15 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 159
-   },
-   {
-    "pasta": "src/hooks/__tests__",
     "mudancas": 157
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 154
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 152
    },
    {
     "pasta": "src/components/contacts",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 29
    },
    {
-    "arquivo": "ESTADO.md",
+    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 25
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 25
+    "arquivo": "ESTADO.md",
+    "mudancas": 24
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -262,10 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "supabase/functions/copilot-live/index.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/evolution-api/index.ts",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14944,
+  "arquivos_total": 14945,
   "arquivos_codigo": 5267,
   "linhas_codigo": 975156,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 544,
   "edge_functions": 94,
   "tabelas": 225,
-  "migrations": 1171,
+  "migrations": 1172,
   "cron_jobs": 31,
   "testes": 2882,
   "workflows": 26,
