@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0015c4db612ab7d0473974fd9118fe1b4ec36c53",
+  "sha": "1f84dd03f18478ca101d03de2437c21664e59cfa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 23:21 UTC",
+  "generated_at": "2026-11-30 23:49 UTC",
   "files_total": 14828,
   "code_files": 8341,
   "code_lines": 1259122
@@ -436147,10 +436147,19 @@
   }
  },
  "git": {
-  "sha": "0015c4db612ab7d0473974fd9118fe1b4ec36c53",
+  "sha": "1f84dd03f18478ca101d03de2437c21664e59cfa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "1f84dd0",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "chore(catalogo): usa tokens de fonte em vez de px literais (#3473)",
+    "files": [
+     "src/styles/components.css"
+    ]
+   },
    {
     "sha": "0015c4d",
     "date": "2026-11-30",
@@ -436745,33 +436754,6 @@
     "files": [
      "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-11-26.md"
     ]
-   },
-   {
-    "sha": "196b1ba",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): tela para arquivar, duplicar, excluir e testar template (#3426)",
-    "files": [
-     "ESTADO.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXTemplateEditor.tsx",
-     "src/components/talkx/TalkXTemplateTestDialog.tsx",
-     "src/components/talkx/TalkXTemplates.tsx",
-     "src/components/talkx/__tests__/TalkXA11yControlesECartoes.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplateEditor.campos.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplateKpis.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.acoesTemplate.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.duplicarAtalho.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.gallery.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.importSobrescreve.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.route.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplates.states.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplatesRail.test.tsx",
-     "src/components/talkx/__tests__/TalkXView.templates.test.tsx",
-     "src/hooks/integrations/__tests__/useTalkXTemplates.test.ts",
-     "src/hooks/integrations/__tests__/useTalkXTemplates.testTemplate.host.test.tsx",
-     "src/hooks/integrations/useTalkXTemplates.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -436781,7 +436763,7 @@
    ],
    [
     "docs/talkx/ESTADOS.md",
-    6
+    5
    ],
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
@@ -436809,10 +436791,6 @@
    ],
    [
     "docs/audits/funcionalidades-pendentes-2026-11-28/README.md",
-    2
-   ],
-   [
-    "ESTADO.md",
     2
    ],
    [
@@ -436844,15 +436822,19 @@
     2
    ],
    [
-    "src/components/talkx/TalkXTemplateTestDialog.tsx",
-    2
-   ],
-   [
     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
     2
    ],
    [
     "src/components/talkx/TalkXLiveMonitor.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXView.monitor.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/integrations/useTalkXMonitorPanel.ts",
     2
    ]
   ]
