@@ -229,7 +229,7 @@ Deno.test("admin autorizado processa o relatório e recebe reportData", async ()
     `reportData inesperado: ${JSON.stringify(body.reportData)}`);
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // R2-API-023 (P2) — falha de envio NÃO pode marcar o relatório como enviado.
 //
 // Antes da correção o handler registrava `last_sent_at`/`next_send_at` e
@@ -237,7 +237,7 @@ Deno.test("admin autorizado processa o relatório e recebe reportData", async ()
 // HTTP de um destinatário ou com o UPDATE do agendamento falhando. Aceite:
 // nenhuma dessas falhas avança o agendamento nem responde sucesso, e a resposta
 // distingue enviado de parcial e de falha.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 const CRON_HEADERS = { "x-cron-secret": "segredo" };
 
@@ -297,7 +297,6 @@ function cronPost() {
   return makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } });
 }
 
-// DASH-083: o cron do dashboard dispara por `configId` (scheduled_report_configs).
 function cronConfigPost() {
   return makePost({ headers: CRON_HEADERS, body: { configId: crypto.randomUUID() } });
 }
@@ -409,12 +408,12 @@ Deno.test("envio: UPDATE sem nenhuma linha afetada → não anuncia sucesso", as
   }
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // R2-SLA-001 / #458 — o relatório agendado de SLA usa a MESMA regra de
 // elegibilidade do painel/histórico (src/hooks/sla/slaFirstResponse.ts):
 // pendentes ficam fora do numerador E do denominador; sem avaliadas não há taxa
 // (nunca 100%). A taxa de resolução sai do relatório.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 function slaReport() {
   return { id: crypto.randomUUID(), report_type: "sla_compliance", recipients: [], frequency: "daily" };
@@ -497,7 +496,7 @@ Deno.test("envio: todos aceitos → avança last_sent_at/next_send_at e responde
   }
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // PD-23 / DD5 (docs 04–16) — o relatório agendado só envia para o domínio da
 // empresa. Antes, qualquer string em `recipients` era aceita e o sistema
 // mandava dado para fora. Aceite: e-mail inválido OU domínio fora da lista
@@ -506,7 +505,7 @@ Deno.test("envio: todos aceitos → avança last_sent_at/next_send_at e responde
 // (nada permitido = não avança; parcial permitido = avança só o permitido).
 // O default da lista é `promobrindes.com.br`, a mesma GUC de signup
 // (`app.settings.trusted_domains`), espelhada no env `TRUSTED_EMAIL_DOMAINS`.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 /** Define/limpa TRUSTED_EMAIL_DOMAINS durante o teste e restaura o valor anterior. */
 async function withTrustedDomainsEnv<T>(value: string | null, fn: () => Promise<T>): Promise<T> {
@@ -651,7 +650,7 @@ Deno.test("pd23: aceita caixa alta, recusa subdomínio, dois @ e sem parte local
   assert(isTrustedRecipient(42, dominios) === false, "valor não-string deve recusar");
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 // DASH-083 (P0) — o dashboard grava em `scheduled_report_configs`, mas a Edge
 // só lia a tabela legada `scheduled_reports`, e nenhum cron agendava o envio.
 // Aceite: `configId` resolve na tabela nova e mapeia o tipo do widget para o
@@ -660,7 +659,7 @@ Deno.test("pd23: aceita caixa alta, recusa subdomínio, dois @ e sem parte local
 // `custom` não avança `next_send_at` (fica null p/ o cron re-elegê-lo);
 // `biweekly` avança +14 dias; sem id / com ambos 422 via schema; legado
 // `reportId` segue idêntico ao comportamento anterior (sem regressão).
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 function configWith(overrides: Partial<Record<string, unknown>> = {}) {
   return {
@@ -813,7 +812,17 @@ Deno.test("dash083: vault consultado só com header de cron presente e sem CRON_
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+Deno.test("dash083: CRON_SECRET do env não bate, mas segredo dedicado do Vault bate → autoriza (sem 401 permanente)", async () => {
+  const mock = serviceMock({ configError: { message: "not found" } });
+  await withCronSecretEnv("valor-de-outra-edge", async () => {
+    const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase });
+    assert(res.status === 404, `esperado 404 (auth ok via vault), recebido ${res.status}`);
+    assert(mock.rpcCalls.includes("get_scheduled_report_cron_secret"),
+      "CRON_SECRET do env não bateu com o header, então o vault precisa ser consultado");
+  });
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
 // DASH-084 — execução idempotente por ocorrência.
 //
 // Antes da correção o handler só avançava `last_sent_at`/`next_send_at` DEPOIS
@@ -822,7 +831,7 @@ Deno.test("dash083: vault consultado só com header de cron presente e sem CRON_
 // configuração do dashboard é reivindicada ANTES do envio; quando o claim diz
 // que o ciclo já foi enviado/está em curso, nada é enviado e a resposta marca
 // `deduplicated`. A tabela legada `scheduled_reports` não muda de comportamento.
-// ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────────
 
 const fullConfig = (frequency: string) => ({
   id: "cfg-1",
