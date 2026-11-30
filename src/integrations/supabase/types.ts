@@ -8609,6 +8609,70 @@ export type Database = {
           },
         ]
       }
+      sla_violations: {
+        Row: {
+          assigned_to: string | null
+          contact_id: string
+          detected_at: string
+          elapsed_minutes: number
+          escalation_pct: number
+          id: string
+          queue_id: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          target_minutes: number
+          violation_type: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          contact_id: string
+          detected_at?: string
+          elapsed_minutes: number
+          escalation_pct: number
+          id?: string
+          queue_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          target_minutes: number
+          violation_type: string
+        }
+        Update: {
+          assigned_to?: string | null
+          contact_id?: string
+          detected_at?: string
+          elapsed_minutes?: number
+          escalation_pct?: number
+          id?: string
+          queue_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          target_minutes?: number
+          violation_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_violations_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sla_violations_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sla_violations_queue_id_fkey"
+            columns: ["queue_id"]
+            isOneToOne: false
+            referencedRelation: "queues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       stickers: {
         Row: {
           category: string | null
@@ -12731,6 +12795,10 @@ export type Database = {
         Returns: Json
       }
       assume_conversation: { Args: { p_contact_id: string }; Returns: Json }
+      hold_conversation: { Args: { p_contact_id: string; p_minutes?: number }; Returns: string | null }
+      release_conversation_ownership: { Args: { p_contact_id: string }; Returns: boolean }
+      register_conversation_ownership: { Args: { p_contact_id: string; p_connection_id: string; p_minutes?: number }; Returns: string }
+      conversation_owner: { Args: { p_contact_id: string; p_connection_id: string }; Returns: string | null }
       attribute_multiplix_item_reply: {
         Args: {
           p_message_id: string
@@ -13277,6 +13345,17 @@ export type Database = {
           details: Json
           entity_id: string
           id: string
+        }[]
+      }
+      sla_first_response_by_actor: {
+        Args: { p_since?: string | null }
+        Returns: {
+          agent_id: string | null
+          queue_id: string | null
+          evaluated: number
+          on_time: number
+          breached: number
+          pending: number
         }[]
       }
       decide_talkx_ab_winner: {
@@ -14579,6 +14658,21 @@ export type Database = {
         Returns: number
       }
       reassign_overloaded_agents: { Args: never; Returns: number }
+      messages_daily_counts: {
+        Args: { p_from: string; p_to: string }
+        Returns: { dia: string; total: number }[]
+      }
+      nps_metrics: {
+        Args: { p_from?: string; p_to?: string }
+        Returns: {
+          total_responses: number
+          promoters: number
+          passives: number
+          detractors: number
+          nps_score: number
+          avg_score: number
+        }[]
+      }
       recalcular_retencao_copiloto: {
         Args: { p_dias?: number }
         Returns: number
@@ -14639,6 +14733,10 @@ export type Database = {
           p_recipient_id: string
         }
         Returns: undefined
+      }
+      check_sla_violations: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       record_sla_alert: {
         Args: { p_alert_type: string; p_contact_id: string; p_severity: string }
@@ -14928,6 +15026,16 @@ export type Database = {
         }
         Returns: number
       }
+      run_queue_rebalance: {
+        Args: never
+        Returns: {
+          enabled: boolean
+          absent: number
+          overloaded: number
+          inactive_minutes?: number
+        }
+      }
+
       save_talkx_campaign_draft: {
         Args: {
           p_campaign_id: string

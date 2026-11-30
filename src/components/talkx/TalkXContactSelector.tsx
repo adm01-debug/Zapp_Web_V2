@@ -143,7 +143,7 @@ export const TalkXContactSelector: React.FC<Props> = ({
             <div className="flex gap-1.5 flex-wrap">
               {companies.length > 0 && (
                 <Select value={companyFilter} onValueChange={setCompanyFilter}>
-                  <SelectTrigger className="h-7 text-2xs w-auto min-w-[100px] max-w-[160px]">
+                  <SelectTrigger aria-label="Filtrar por empresa" className="h-7 text-2xs w-auto min-w-[100px] max-w-[160px]">
                     <Building2 className="w-3 h-3 mr-1 shrink-0" /><SelectValue placeholder="Empresa" />
                   </SelectTrigger>
                   <SelectContent>

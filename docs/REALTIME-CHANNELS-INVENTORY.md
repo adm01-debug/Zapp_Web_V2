@@ -75,7 +75,6 @@ canal (o corte por linha é a RLS da tabela); `usuário`/`contato`/`conversa`/`m
 | `disconnect-banner` | `whatsapp_connections` | — | global | `src/components/alerts/EvolutionDisconnectBanner.tsx:39` |
 | `whatsapp-connections-changes` | `whatsapp_connections` | — | global | `src/hooks/inbox/useConnectionsManager.ts:105` |
 | `connections-health` | `whatsapp_connections` | — | global | `src/hooks/connections/useConnectionsHealth.ts:216` |
-| `talkx-mon-{campaignId}` | `talkx_campaigns`, `talkx_recipients` | `id=eq.{campaignId}` / `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXLiveMonitor.tsx:89` |
 | `talkx-logs-{campaignId}` | `talkx_recipients` | `campaign_id=eq.{campaignId}` | campanha | `src/components/talkx/TalkXCampaignRunning.tsx:523` |
 | `talkx:campaigns` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkX.ts:177` |
 | `talkx:campaigns:list` (tópico único) | `talkx_campaigns` | — | global | `src/hooks/integrations/useTalkXCampaignList.ts:407` |

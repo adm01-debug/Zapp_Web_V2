@@ -2,6 +2,120 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-28 23:18 UTC
+
+- **functions** alterado (1): `public.talkx_campaign_launch_checks(p_campaign_id uuid)`
+
+## 2026-11-28 21:18 UTC
+
+- **functions** alterado (1): `public.talkx_campaign_recipients_page(p_campaign_id uuid, p_page_size integer, p_cursor text, p_status text, p_search text, p_segment_id uuid)`
+
+## 2026-11-28 20:18 UTC
+
+- **functions** alterado (1): `public.talkx_monitor_panel(p_campaign_id uuid, p_window_minutes integer, p_bucket text, p_day date, p_segment_id uuid)`
+
+## 2026-11-28 03:15 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_01`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_24`
+
+## 2026-11-27 03:16 UTC
+
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_23`
+
+## 2026-11-27 02:19 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_30`
+
+## 2026-11-27 01:14 UTC
+
+- **functions** alterado (3): `public.archive_talkx_template(p_template_id uuid, p_archived boolean)`, `public.delete_talkx_template(p_template_id uuid)`, `public.duplicate_talkx_template(p_template_id uuid)`
+
+## 2026-11-27 00:44 UTC
+
+- **functions** alterado (4): `public.admin_cron_jobs_permitidos()`, `public.admin_list_cron_jobs()`, `public.admin_toggle_cron_job(p_jobname text, p_ativo boolean)`, `public.is_admin(_user_id uuid)`
+
+## 2026-11-26 23:42 UTC
+
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+
+## 2026-11-26 22:22 UTC
+
+- **functions** alterado (4): `public.is_admin_or_supervisor(_user_id uuid)`, `public.talkx_connection_send_budget(p_connection_id uuid)`, `public.talkx_connection_send_budget_internal(p_connection_id uuid)`, `public.talkx_multiplix_connection_sent_count(p_connection_id uuid, p_since timestamp with time zone)`
+
+## 2026-11-26 20:49 UTC
+
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+
+## 2026-11-26 19:17 UTC
+
+- **functions** adicionado (1): `public.webhook_dead_letter_fila(p_limit integer)`
+- **functions** alterado (8): `public.admin_list_cron_jobs()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.recalcular_retencao_copiloto(p_dias integer)`, `public.run_copilot_retention(p_target_date date)`, `public.talkx_campaign_pace(p_campaign_id uuid)`, `public.talkx_connection_send_budget(p_connection_id uuid)`, `public.talkx_connection_send_budget_internal(p_connection_id uuid)`, `public.talkx_multiplix_connection_sent_count(p_connection_id uuid, p_since timestamp with time zone)`
+- **migrations** adicionado (6): `20261127130000_painel_tarefas_visiveis`, `20261127140000_fix_retencao_copiloto`, `20261127150000_recover_talkx_send_budget_internal`, `20261127160000_talkx_test_sends_grant_read`, `20261127170000_rpc_resumo_orcamento_ia`, `20261127180000_dead_letter_fila_rpc`
+
+## 2026-11-26 17:15 UTC
+
+- **functions** adicionado (3): `public.recalcular_retencao_copiloto(p_dias integer)`, `public.resumo_orcamento_ia(p_dias integer)`, `public.run_copilot_retention(p_target_date date)`
+- **functions** removido (1): `public.run_copilot_retention()`
+- **functions** alterado (5): `public.handle_new_user_role()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.record_sla_alert(p_contact_id uuid, p_alert_type text, p_severity text)`, `public.resolve_sla_alert(p_event_id uuid)`, `public.talkx_connection_send_budget_internal(p_connection_id uuid)`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.copilot_retention_aggregates.admin_supervisor_retention`
+- **policies (RLS)** adicionado (1): `public.copilot_retention_aggregates.admin_supervisor_retention`
+
+## 2026-11-26 15:17 UTC
+
+- **functions** alterado (1): `public.get_my_protection_policy()`
+
+## 2026-11-26 13:25 UTC
+
+- **functions** alterado (1): `public.talkx_segment_tags(p_segment uuid)`
+
+## 2026-11-26 12:19 UTC
+
+- **functions** adicionado (1): `public.talkx_connection_send_budget_internal(p_connection_id uuid)`
+- **functions** alterado (3): `public.talkx_campaign_pace(p_campaign_id uuid)`, `public.talkx_connection_send_budget(p_connection_id uuid)`, `public.talkx_multiplix_connection_sent_count(p_connection_id uuid, p_since timestamp with time zone)`
+- **migrations** adicionado (1): `20261127001500_talkx_campaign_pace_orcamento_interno`
+- **migrations** alterado (1): `20261126234500_paridade_policies_admin_prod`
+
+## 2026-11-26 04:15 UTC
+
+- **functions** alterado (8): `public.archive_talkx_template(p_template_id uuid, p_archived boolean)`, `public.delete_talkx_template(p_template_id uuid)`, `public.duplicate_talkx_template(p_template_id uuid)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.guard_talkx_template_delete()`, `public.ingest_inbound_message(p_connection_id uuid, p_phone text, p_push_name text, p_content text, p_message_type text, p_media_url text, p_external_id text, p_created_at timestamp with time zone)`, `public.is_admin(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`
+- **lints** adicionado (12): `policy_auth_fn_not_wrapped:public.campaign_contacts.Admins can insert campaign contacts`, `policy_auth_fn_not_wrapped:public.campaign_contacts.Admins can view campaign contacts`, `policy_auth_fn_not_wrapped:public.campaigns.Admins can insert campaigns`, `policy_auth_fn_not_wrapped:public.chatbot_flows.Admins can insert chatbot flows`, `policy_auth_fn_not_wrapped:public.followup_sequences.Admins can view followup sequences`, `policy_auth_fn_not_wrapped:public.followup_steps.Admins can view followup steps`, `policy_auth_fn_not_wrapped:public.meta_capi_events.Admins can view capi events`, `policy_auth_fn_not_wrapped:public.products.Admins can insert products`, `policy_auth_fn_not_wrapped:public.scheduled_reports.Admins can insert scheduled reports`, `policy_auth_fn_not_wrapped:public.scheduled_reports.Admins can view scheduled reports`, `policy_auth_fn_not_wrapped:public.security_alerts.Admins can insert security alerts`, `policy_auth_fn_not_wrapped:public.whatsapp_templates.Admins can insert templates`
+- **migrations** adicionado (1): `20261126234500_paridade_policies_admin_prod`
+- **policies (RLS)** adicionado (12): `public.campaign_contacts.Admins can insert campaign contacts`, `public.campaign_contacts.Admins can view campaign contacts`, `public.campaigns.Admins can insert campaigns`, `public.chatbot_flows.Admins can insert chatbot flows`, `public.followup_sequences.Admins can view followup sequences`, `public.followup_steps.Admins can view followup steps`, `public.meta_capi_events.Admins can view capi events`, `public.products.Admins can insert products`, `public.scheduled_reports.Admins can insert scheduled reports`, `public.scheduled_reports.Admins can view scheduled reports`, `public.security_alerts.Admins can insert security alerts`, `public.whatsapp_templates.Admins can insert templates`
+
+## 2026-11-26 03:24 UTC
+
+- **colunas** adicionado (10): `public.city_whitelist.city_key`, `public.city_whitelist.city_name`, `public.city_whitelist.created_at`, `public.city_whitelist.created_by`, `public.city_whitelist.id`, `public.city_whitelist.is_active`, `public.conversation_tasks.message_id`, `public.geo_blocking_settings.city_whitelist_enabled`, `public.webhook_failures.external_id`, `public.webhook_failures.replay_payload`
+- **colunas** alterado (1): `public.talkx_templates.archived_at`
+- **constraints** adicionado (6): `public.city_whitelist.city_whitelist_city_key_key`, `public.city_whitelist.city_whitelist_city_key_not_empty`, `public.city_whitelist.city_whitelist_city_name_check`, `public.city_whitelist.city_whitelist_created_by_fkey`, `public.city_whitelist.city_whitelist_pkey`, `public.conversation_tasks.conversation_tasks_message_id_fkey`
+- **functions** adicionado (7): `public.archive_talkx_template(p_template_id uuid, p_archived boolean)`, `public.delete_talkx_template(p_template_id uuid)`, `public.duplicate_talkx_template(p_template_id uuid)`, `public.guard_talkx_template_delete()`, `public.normalize_city_name(p_city text)`, `public.remind_me_about_message(p_message_id uuid, p_remind_at timestamp with time zone, p_note text)`, `public.resolve_network_policy(p_ip text, p_country_code text, p_city text, p_endpoint text, p_default_max_requests integer, p_default_window_seconds integer)`
+- **functions** removido (1): `public.resolve_network_policy(p_ip text, p_country_code text, p_endpoint text, p_default_max_requests integer, p_default_window_seconds integer)`
+- **functions** alterado (11): `public.current_profile_id()`, `public.get_profile_id_for_user(_user_id uuid)`, `public.guard_talkx_template_update()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.notify_due_tasks()`, `public.pin_message(p_message_id uuid)`, `public.report_message(p_message_id uuid, p_reason text, p_note text)`, `public.set_talkx_template_updated_at()`, `public.toggle_message_favorite(p_message_id uuid)`, `public.unpin_message(p_message_id uuid)`
+- **indexes** adicionado (4): `public.city_whitelist_city_key_key`, `public.city_whitelist_pkey`, `public.idx_tasks_owner_message`, `public.webhook_failures_replay_pendente_idx`
+- **lints** adicionado (4): `fk_without_index:public.city_whitelist.city_whitelist_created_by_fkey`, `fk_without_index:public.conversation_tasks.conversation_tasks_message_id_fkey`, `policy_auth_fn_not_wrapped:public.city_whitelist.Admins can manage city whitelist`, `policy_auth_fn_not_wrapped:public.whatsapp_connections.Admins can delete connections`
+- **migrations** adicionado (6): `20261126010000_webhook_failures_replay`, `20261126010508_city_whitelist_network_policy`, `20261126011000_connections_delete_admin_only`, `20261126213000_talkx_template_duplicate_archive_delete`, `20261126213001_talkx_template_delete_atomic`, `20261126221500_remind_me_about_message`
+- **policies (RLS)** adicionado (1): `public.city_whitelist.Admins can manage city whitelist`
+- **policies (RLS)** alterado (1): `public.whatsapp_connections.Admins can delete connections`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_29`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_22`
+- **tabelas** adicionado (1): `public.city_whitelist`
+- **triggers** adicionado (1): `public.talkx_templates.trg_guard_talkx_template_delete`
+
+## 2026-11-26 02:29 UTC
+
+- **constraints** adicionado (2): `public.ai_providers.ai_providers_api_endpoint_safe`, `public.ai_providers.ai_providers_api_key_secret_name_safe`
+- **functions** adicionado (2): `public.ai_provider_endpoint_is_safe(endpoint text)`, `public.ai_provider_secret_name_is_safe(secret_name text)`
+- **functions** alterado (1): `public.crisis_room_snapshot()`
+- **migrations** adicionado (1): `20261125120000_ai_providers_endpoint_secret_binding`
+
+## 2026-11-26 01:20 UTC
+
+- **migrations** adicionado (1): `20261125130000_ia009_kill_switch_chaves`
+
+## 2026-11-26 00:33 UTC
+
+- **functions** alterado (2): `public.count_multiplix_dead_letters(p_dispatch_id uuid)`, `public.list_multiplix_dead_letters(p_limit integer, p_dispatch_id uuid)`
+
 ## 2026-11-25 03:16 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_28`

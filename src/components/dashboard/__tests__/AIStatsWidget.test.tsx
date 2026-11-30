@@ -19,6 +19,7 @@ const baseStats = {
   neutralSentiment: 1,
   transcriptionsCount: 2,
   activeAlerts: [],
+  activeAlertsCount: 0,
   sentimentTrend: [],
   trends: {
     analyses: { direction: 'up' as const, change: 5, percentage: 5 },

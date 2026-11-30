@@ -43,6 +43,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/integrations/supabase/client', () =>({
   supabase: {
     rpc: mocks.rpc,
+    // useConversationActions (favoritos/adiamento) lê o usuário ao montar.
+    auth: { getUser: async () => ({ data: { user: null }, error: null }) },
     from: mocks.from,
     storage: { from: vi.fn() },
   },

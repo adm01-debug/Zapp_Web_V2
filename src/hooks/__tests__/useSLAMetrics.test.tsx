@@ -15,6 +15,8 @@ const h = vi.hoisted(() => ({
   rows: [] as Array<Record<string, unknown>>,
   profiles: [] as Array<Record<string, unknown>>,
   error: null as { message: string } | null,
+  /** DASH-022: quando definido, a RPC de autoria responde com estes totais. */
+  actorRows: null as Array<Record<string, unknown>> | null,
   pending: false,
   gte: [] as Array<{ table: string; column: string; value: string }>,
   orders: [] as Array<{ table: string; column: string }>,
@@ -66,6 +68,12 @@ vi.mock('@/integrations/supabase/client', () => ({
       };
       return builder;
     },
+    // DASH-022: sem RPC no dublê = banco ainda sem a migration. O hook precisa
+    // cair no agrupamento por dono atual (o comportamento anterior).
+    rpc: () =>
+      h.actorRows
+        ? Promise.resolve({ data: h.actorRows, error: null })
+        : Promise.resolve({ data: null, error: { message: 'function does not exist', code: 'PGRST202' } }),
   },
 }));
 
@@ -103,6 +111,7 @@ describe('useSLAMetrics', () => {
     h.rows = [];
     h.profiles = [];
     h.error = null;
+    h.actorRows = null;
     h.pending = false;
     h.gte = [];
     h.orders = [];
@@ -223,5 +232,32 @@ describe('useSLAMetrics', () => {
     expect(filtros).toHaveLength(1);
     expect(filtros[0].column).toBe('created_at');
     expect(filtros[0].value).toBe(esperado().toISOString());
+  });
+
+  it('DASH-022: credita a 1ª resposta ao agente do instante do fato, não ao dono atual', async () => {
+    // Ana (a1) atendeu; a conversa hoje está com Bia (a2). Sem a RPC, a taxa de
+    // Ana era zerada e Bia herdava uma conversa que nunca atendeu.
+    h.profiles = [
+      { id: 'a1', name: 'Ana', avatar_url: null },
+      { id: 'a2', name: 'Bia', avatar_url: null },
+    ];
+    h.rows = [slaRow({ contacts: { assigned_to: 'a2' } })];
+    h.actorRows = [
+      { agent_id: 'a1', queue_id: 'q1', evaluated: 1, on_time: 1, breached: 0, pending: 0 },
+      { queue_id: 'q1', agent_id: null, evaluated: 0, on_time: 0, breached: 0, pending: 2 },
+    ];
+
+    const { result } = renderHook(() => useSLAMetrics('all'), { wrapper: createWrapper() });
+
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.data?.byAgent).toHaveLength(1);
+    const ana = result.current.data?.byAgent[0];
+    expect(ana?.agentId).toBe('a1');
+    expect(ana?.agentName).toBe('Ana');
+    expect(ana?.firstResponse.onTime).toBe(1);
+    expect(ana?.firstResponse.rate).toBe(100);
+    // Bia não aparece: nenhuma linha dela no fato.
+    expect(result.current.data?.byAgent.some((a) => a.agentId === 'a2')).toBe(false);
   });
 });

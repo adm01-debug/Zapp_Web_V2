@@ -29,6 +29,9 @@ const h = vi.hoisted(() => ({
   calls: {} as Record<string, number>,
   queries: [] as Array<{ table: string; filters: Array<{ op: string; col: string; val: unknown }> }>,
   selectCols: {} as Record<string, unknown>,
+  // Uma tabela pode ser lida com mais de um SELECT (a lista truncada do widget e
+  // o count:head do card). Guardar so a ultima coluna apagava a lista completa.
+  selectColsTodas: [] as Array<{ table: string; cols: unknown }>,
 }));
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -74,7 +77,8 @@ vi.mock('@/integrations/supabase/client', () => {
 
     const b: Construtor = {
       select: (cols: unknown, opts?: { count?: string; head?: boolean }) => {
-        h.selectCols[table] = cols;
+        if (!opts?.head) h.selectCols[table] = cols;
+        h.selectColsTodas.push({ table, cols });
         if (opts?.count) modoContagem = true;
         return b;
       },
@@ -495,6 +499,15 @@ describe('useAIStats — transcrições e alertas', () => {
     });
 
     await esperarStats(7);
+    // Toda leitura de audit_logs — a lista do widget e o count:head do card —
+    // precisa de colunas nomeadas; nenhuma pode cair no `*`.
+    const leituras = h.selectColsTodas.filter((s) => s.table === 'audit_logs').map((s) => s.cols);
+    expect(leituras.length).toBeGreaterThanOrEqual(2);
+    for (const cols of leituras) {
+      expect(cols).not.toBe('*');
+      expect(typeof cols).toBe('string');
+      expect(cols).toContain('id');
+    }
     const cols = h.selectCols['audit_logs'];
     expect(cols).not.toBe('*');
     expect(typeof cols).toBe('string');

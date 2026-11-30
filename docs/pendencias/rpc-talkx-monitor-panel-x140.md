@@ -15,7 +15,7 @@ RPC talkx_monitor_panel.
 - **Estado reportado pela auditoria** (12/10/2026): NÃO IMPLEMENTADO.
 - **Planejado**: KPIs, séries, saúde do worker
 - **Existe hoje** (evidência da auditoria): Nada
-- **Falta**: RPC
+- **Falta**: ?
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas

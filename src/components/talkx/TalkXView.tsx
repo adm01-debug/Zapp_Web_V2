@@ -3,7 +3,7 @@ import React, { useEffect, useState, useMemo, useCallback, useRef, Suspense } fr
 import { format } from 'date-fns';
 import {
   Zap, Plus, FileText, ShieldBan, BarChart3,
-  LayoutDashboard, HelpCircle, Search, Activity,
+  LayoutDashboard, HelpCircle, Search, Activity, Radio,
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -74,6 +74,7 @@ const TAB_LABELS: Record<string, string> = {
   segments: 'Segmentos',
   templates: 'Biblioteca',
   suppression: 'Lista de supressão',
+  monitor: 'Monitor',
   analytics: 'Comparativo',
 };
 
@@ -146,6 +147,18 @@ export default function TalkXView() {
   const syncFromBrowserHistory = useCallback(() => {
     const parsedWizard = parseTalkXRoute(window.location.search).wizard;
     const parsedScreen = parseTalkXScreenRoute(window.location.search);
+    // X145 — a aba Monitor é dona do endereço: `?tab=monitor` (ou o link antigo
+    // `?screen=monitor`) abre a aba com a campanha do `?campaign=`. Sem isto o
+    // endereço antigo cairia na tela por situação (em andamento → "running").
+    const parsedTab = parseTalkXRoute(window.location.search);
+    if (parsedTab.tab === 'monitor') {
+      setLocalDraftRouteId(null);
+      setEditingCampaign(null); setWizardInitial(undefined);
+      setScheduledCampaignId(null); setRunningCampaignId(null); setPausedCampaignId(null); setReportCampaignId(null);
+      setMonitorId(parsedTab.campaign ?? null);
+      setTopView('tabs');
+      return;
+    }
 
     if (parsedWizard.needsNormalization) replaceTalkXWizardRoute(parsedWizard.route);
     // TL-152: ?screen= inválido (fora de SCREENS em talkxRoute.ts) é normalizado
@@ -304,17 +317,23 @@ export default function TalkXView() {
     const url = new URL(window.location.href);
     url.searchParams.set('campaign', campaignId);
     url.searchParams.set('screen', screen);
+    // X145: o Monitor é aba do módulo. A rota dele passa a ser `?tab=monitor` com a
+    // campanha em `?campaign=`, para o link abrir e o recarregar segurar a tela.
+    if (screen === 'monitor') url.searchParams.set('tab', 'monitor');
+    else url.searchParams.delete('tab');
     url.searchParams.delete('wizard');
     url.searchParams.delete('step');
     const href = `${url.pathname}${url.search}${url.hash}`;
     if (replace) window.history.replaceState(null, '', href);
     else window.history.pushState(null, '', href);
     setWizardRoute(null);
+    setActiveTab(screen === 'monitor' ? 'monitor' : 'overview');
+    if (screen === 'monitor') setActiveSub(undefined);
   }, []);
 
   const openMonitor = useCallback((c: TalkXCampaign) => { setMonitorId(c.id); setTopView('monitor'); writeScreenRoute(c.id, 'monitor'); }, [writeScreenRoute]);
   // X145/TL-154: trocar a campanha no seletor do Monitor reescreve a rota (mesmo
-  // requisito do routing por status: ?campaign=&screen=monitor aponta para UMA campanha).
+  // requisito do routing por status: ?campaign=&tab=monitor aponta para UMA campanha).
   const selectMonitorCampaign = useCallback((id: string) => { setMonitorId(id); writeScreenRoute(id, 'monitor'); }, [writeScreenRoute]);
   const openScheduled = useCallback((c: TalkXCampaign) => { setScheduledCampaignId(c.id); setTopView('scheduled'); writeScreenRoute(c.id, 'scheduled'); }, [writeScreenRoute]);
   const openRunning = useCallback((c: TalkXCampaign) => { setRunningCampaignId(c.id); setTopView('running'); writeScreenRoute(c.id, 'running'); }, [writeScreenRoute]);
@@ -326,6 +345,15 @@ export default function TalkXView() {
     writeWizardRoute(null, true);
     replaceTalkXRoute(null);
   }, [writeWizardRoute]);
+
+  // X145: o seletor de campanha do Monitor abre a aba (antes abria a tela cheia).
+  // Um clique no seletor é um pedido explícito: mesmo uma campanha em andamento
+  // continua no Monitor, em vez de saltar para a tela de acompanhamento dela.
+  const openMonitorTab = useCallback((id: string) => {
+    setLocalDraftRouteId(null); setEditingCampaign(null); setScheduledCampaignId(null); setRunningCampaignId(null); setPausedCampaignId(null); setReportCampaignId(null);
+    setMonitorId(id); setTopView('tabs'); goTab('monitor');
+    writeScreenRoute(id, 'monitor');
+  }, [writeScreenRoute]);
 
   // X189: a Ajuda é uma tela do módulo com rota própria; o endereço vive na URL
   // para o botão voltar do navegador andar um passo por vez (lista → artigo).
@@ -421,6 +449,57 @@ export default function TalkXView() {
     if (c.status === 'paused') { openPaused(c); return; }
     openRunning(c);
   }, [openPaused, openRunning]);
+
+  // X145 — a tela Monitor (cabeçalho + acompanhamento ao vivo) vivia num retorno
+  // antecipado; agora é a aba `monitor`, e o mesmo conteúdo serve ao endereço
+  // `?tab=monitor` e ao link antigo `?screen=monitor`.
+  const monitorContent = (
+    <Suspense fallback={<TalkXScreenFallback />}>
+      <SectionErrorBoundary sectionName="Monitor ao vivo">
+        <TalkXQueryBoundary
+          query={{ isLoading, isError, error: campaignsError }}
+          entity="campanhas"
+          onRetry={() => { void refetchCampaigns(); }}
+          skeleton={<TalkXSkeletonRows rows={4} />}
+          isEmpty={!monitorCampaign}
+          empty={(
+            <TalkXEmptyState
+              title="Nenhuma campanha em andamento"
+              description="Assim que uma campanha começar a enviar, o acompanhamento em tempo real aparece aqui."
+              actionLabel="Nova campanha"
+              onAction={() => openNew()}
+            />
+          )}
+        >
+          {monitorCampaign && (
+            <div className="space-y-4 min-w-0">
+              <TalkXMonitorHeader
+                campaign={monitorCampaign}
+                activeCampaigns={monitorActiveCampaigns}
+                onSelectCampaign={openMonitorTab}
+                segments={monitorSegments}
+                segment={monitorSegment}
+                onSegmentChange={setMonitorSegment}
+                status={monitorStatus}
+                onStatusChange={setMonitorStatus}
+                day={monitorDay}
+                onDayChange={setMonitorDay}
+                onRefresh={() => setMonitorRefreshToken((token) => token + 1)}
+              />
+              <TalkXLiveMonitor
+                campaignId={monitorCampaign.id}
+                statusFilter={monitorStatus}
+                onStatusFilterChange={setMonitorStatus}
+                segmentId={monitorSegment}
+                day={monitorDay}
+                refreshToken={monitorRefreshToken}
+              />
+            </div>
+          )}
+        </TalkXQueryBoundary>
+      </SectionErrorBoundary>
+    </Suspense>
+  );
 
   if (topView === 'scheduled' && scheduledCampaignId) {
     return (
@@ -553,59 +632,16 @@ export default function TalkXView() {
   }
 
   if (topView === 'monitor' && monitorId) {
-    // X145/TL-154: carregando -> erro -> vazio -> conteúdo. Sem o boundary, uma leitura
-    // de campanhas que falhou aparecia como "nenhuma campanha em andamento".
+    // X145/TL-154: carregando -> erro -> vazio -> conteúdo (monitorContent). Sem o
+    // boundary, uma leitura de campanhas que falhou aparecia como "nenhuma campanha
+    // em andamento". O endereço é `?campaign=&tab=monitor`.
     return (
       <div className="min-h-full w-full min-w-0 bg-background">
         {/* X053: trilha clicável — o item "Campanhas" (índice 1) navega de volta à lista. */}
         <div className="flex items-center gap-3 mb-4 flex-wrap">
           <ModuleBreadcrumb items={['Talk X', 'Campanhas', monitorCampaign?.name ?? 'Monitor']} onItemClick={(i) => { if (i === 1) backToList(); }} />
         </div>
-        <Suspense fallback={<TalkXScreenFallback />}>
-          <SectionErrorBoundary sectionName="Monitor ao vivo">
-            <TalkXQueryBoundary
-              query={{ isLoading, isError, error: campaignsError }}
-              entity="campanhas"
-              onRetry={() => { void refetchCampaigns(); }}
-              skeleton={<TalkXSkeletonRows rows={4} />}
-              isEmpty={!monitorCampaign}
-              empty={(
-                <TalkXEmptyState
-                  title="Nenhuma campanha em andamento"
-                  description="Assim que uma campanha começar a enviar, o acompanhamento em tempo real aparece aqui."
-                  actionLabel="Nova campanha"
-                  onAction={() => openNew()}
-                />
-              )}
-            >
-              {monitorCampaign && (
-                <div className="space-y-4 min-w-0">
-                  <TalkXMonitorHeader
-                    campaign={monitorCampaign}
-                    activeCampaigns={monitorActiveCampaigns}
-                    onSelectCampaign={selectMonitorCampaign}
-                    segments={monitorSegments}
-                    segment={monitorSegment}
-                    onSegmentChange={setMonitorSegment}
-                    status={monitorStatus}
-                    onStatusChange={setMonitorStatus}
-                    day={monitorDay}
-                    onDayChange={setMonitorDay}
-                    onRefresh={() => setMonitorRefreshToken((token) => token + 1)}
-                  />
-                  <TalkXLiveMonitor
-                    campaignId={monitorId}
-                    statusFilter={monitorStatus}
-                    onStatusFilterChange={setMonitorStatus}
-                    segmentId={monitorSegment}
-                    day={monitorDay}
-                    refreshToken={monitorRefreshToken}
-                  />
-                </div>
-              )}
-            </TalkXQueryBoundary>
-          </SectionErrorBoundary>
-        </Suspense>
+        {monitorContent}
       </div>
     );
   }
@@ -672,6 +708,14 @@ export default function TalkXView() {
                 hover:data-[state=inactive]:text-foreground hover:data-[state=inactive]:border-border"
             >
               <ShieldBan className="w-4 h-4 shrink-0" />Lista de supressão
+            </TabsTrigger>
+            <TabsTrigger value="monitor"
+              className="talkx-glow-ring h-10 px-4 rounded-lg border text-xs font-medium transition-all flex items-center gap-1.5
+                data-[state=active]:bg-primary/12 data-[state=active]:border-primary/40 data-[state=active]:text-foreground
+                data-[state=inactive]:bg-input/40 data-[state=inactive]:border-border/60 data-[state=inactive]:text-muted-foreground
+                hover:data-[state=inactive]:text-foreground hover:data-[state=inactive]:border-border"
+            >
+              <Radio className="w-4 h-4 shrink-0" />Monitor
             </TabsTrigger>
           </TabsList>
             <DropdownMenu>
@@ -740,6 +784,9 @@ export default function TalkXView() {
           <Suspense fallback={<TalkXScreenFallback />}>
             <TalkXSuppression />
           </Suspense>
+        </TabsContent>
+        <TabsContent value="monitor" className="mt-4">
+          {monitorContent}
         </TabsContent>
         <TabsContent value="analytics" className="mt-4">
           <Suspense fallback={<TalkXScreenFallback />}>

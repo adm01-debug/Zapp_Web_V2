@@ -76,7 +76,9 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
 
   const totalAnalyses = aiStats?.totalAnalyses ?? 0;
   const analysesTrend = aiStats?.trends.analyses;
-  const activeAlerts = aiStats?.activeAlerts?.length ?? 0;
+  // DASH-068: `activeAlerts` é a lista truncada em 5 — o card mostra o total
+  // real contado no servidor, com a lista servindo só de prévia no widget.
+  const activeAlerts = aiStats?.activeAlertsCount ?? aiStats?.activeAlerts?.length ?? 0;
   const alertsTrend = aiStats?.trends.negative;
 
   return (

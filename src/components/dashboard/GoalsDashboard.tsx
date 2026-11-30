@@ -125,7 +125,7 @@ export function GoalsDashboard({ onNavigateTab }: GoalsDashboardProps) {
               tile="blue" icon={Trophy} bars={null} barsColor="blue"
               footer={(
                 <div className="mt-1">
-                  <ProgressBar value={overallProgress} tone="info" height={6} />
+                  <ProgressBar value={overallProgress} tone="info" height={6} label="Progresso geral das metas" />
                   <p className="text-xs text-muted-foreground mt-2">{activeGoalsCount} de {goals.length} metas em andamento</p>
                 </div>
               )}

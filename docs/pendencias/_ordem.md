@@ -4,85 +4,85 @@ Gerado a partir de `docs/audits/funcionalidades-pendentes-2026-10-11` (Fase 1 ·
 
 Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado). Dependências explícitas constam no rodapé de cada item.
 
-1. [DASH-083](<cadeia-de-execua-a-o-dos-relata-rios-dash083.md>) — Cadeia de execução dos relatórios · **P0** · NAO_INICIADO
+1. [DASH-083](<cadeia-de-execua-a-o-dos-relata-rios-dash083.md>) — Cadeia de execução dos relatórios · **P0** · ✅ JÁ PRONTO
 2. [WA-00](<fazer-atender-ligaa-a-o-whatsapp-com-a-udio-no-s-wa00.md>) — Fazer/atender ligação WhatsApp com áudio no sistema · **P0** · NAO_INICIADO
 3. [WA-A](<caminho-a-a-meta-calling-api-recomendado-waa.md>) — Caminho A — Meta Calling API (recomendado) · **P0** · NAO_INICIADO
-4. [E16](<proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md>) — Proxy evolution-api resolve o token pela instância · **P0** · NAO_INICIADO
-5. [E23](<qr-connect-status-logout-e-restart-com-o-token-c-e23.md>) — QR, connect, status, logout e restart com o token certo · **P0** · NAO_INICIADO · depende: E16
-6. [SL-006](<e2e-logado-na-main-sl006.md>) — E2E logado na main · **P0** · NAO_INICIADO
+4. [E16](<proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md>) — Proxy evolution-api resolve o token pela instância · **P0** · ✅ JÁ PRONTO
+5. [E23](<qr-connect-status-logout-e-restart-com-o-token-c-e23.md>) — QR, connect, status, logout e restart com o token certo · **P0** · ✅ JÁ PRONTO
+6. [SL-006](<e2e-logado-na-main-sl006.md>) — E2E logado na main · **P0** · ✅ JÁ PRONTO
 7. [LGPD-1](<purge-anonimizaa-a-o-por-prazo-lgpd1.md>) — Purge/anonimização por prazo · **P0** · NAO_INICIADO
-8. [X018](<limites-por-minuto-dia-conexa-o-x018.md>) — Limites por minuto/dia/conexão · **P0** · PARCIAL
-9. [X019](<envio-pela-conexa-o-escolhida-com-ritmo-x019.md>) — Envio pela conexão escolhida com ritmo · **P0** · PARCIAL · depende: X018
-10. [L-01](<envio-de-mensagem-agendada-l01.md>) — Envio de mensagem agendada · **P0** · PARCIAL
-11. [F17](<ritmo-e-teto-por-conexa-o-f17.md>) — Ritmo e teto por conexão · **P0** · DIVERGENTE
-12. [E09](<e2e-logado-verde-e09.md>) — E2E logado verde · **P0** · DIVERGENTE
-13. [E83](<alerta-da-sua-te-logada-e83.md>) — Alerta da suíte logada · **P0** · DIVERGENTE · depende: E09
+8. [X018](<limites-por-minuto-dia-conexa-o-x018.md>) — Limites por minuto/dia/conexão · **P0** · ✅ JÁ PRONTO
+9. [X019](<envio-pela-conexa-o-escolhida-com-ritmo-x019.md>) — Envio pela conexão escolhida com ritmo · **P0** · ✅ JÁ PRONTO
+10. [L-01](<envio-de-mensagem-agendada-l01.md>) — Envio de mensagem agendada · **P0** · ✅ JÁ PRONTO
+11. [F17](<ritmo-e-teto-por-conexa-o-f17.md>) — Ritmo e teto por conexão · **P0** · ✅ JÁ PRONTO
+12. [E09](<e2e-logado-verde-e09.md>) — E2E logado verde · **P0** · ✅ JÁ PRONTO
+13. [E83](<alerta-da-sua-te-logada-e83.md>) — Alerta da suíte logada · **P0** · ✅ JÁ PRONTO
 14. [X035](<ensaio-real-com-a-50-na-meros-da-equipe-e-queda--x035.md>) — Ensaio real com ≥ 50 números da equipe e queda proposital · **P0** · BLOQUEADO
 15. [T96](<homologaa-a-o-de-a-udio-9-cena-rios-0-presas-em--t96.md>) — Homologação de áudio (9 cenários) + 0 presas em ringing · **P0** · BLOQUEADO
 16. [T97](<homologaa-a-o-de-a-udio-9-cena-rios-0-presas-em--t97.md>) — Homologação de áudio (9 cenários) + 0 presas em ringing · **P0** · BLOQUEADO
 17. [CRM-R4](<revogar-anon-das-5-rpcs-antigas-no-banco-do-crm--crmr4.md>) — Revogar anon das 5 RPCs antigas no banco do CRM, rotacionar anon key, remover VITE_CLIENTES_ · **P0** · BLOQUEADO
 18. [CT-10](<primeiro-envio-real-de-produto-2-fotos-legenda-ct10.md>) — Primeiro envio real de produto (2 fotos + legenda) · **P0** · BLOQUEADO
 19. [TL-099](<revogar-token-github-vazado-tl099.md>) — Revogar token GitHub vazado · **P0** · BLOQUEADO
-20. [X037](<projea-a-o-talkx-contact-attributes-x037.md>) — Projeção talkx_contact_attributes · **P1** · NAO_INICIADO · depende: X036
-21. [X038](<atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md>) — Atualizar projeção pelo CRM 360 em lotes · **P1** · NAO_INICIADO · depende: X037
-22. [X061](<bucket-privado-talkx-media-x061.md>) — Bucket privado talkx-media · **P1** · NAO_INICIADO
-23. [X118](<gerenciador-de-links-rastrea-veis-no-editor-x118.md>) — Gerenciador de links rastreáveis no editor · **P1** · NAO_INICIADO
-24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · NAO_INICIADO · depende: X119
-25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · NAO_INICIADO · depende: X061
-26. [X140](<rpc-talkx-monitor-panel-x140.md>) — RPC talkx_monitor_panel · **P1** · NAO_INICIADO
+20. [X037](<projea-a-o-talkx-contact-attributes-x037.md>) — Projeção talkx_contact_attributes · **P1** · IMPLEMENTADO (29/11/2026) · depende: X036
+21. [X038](<atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md>) — Atualizar projeção pelo CRM 360 em lotes · **P1** · IMPLEMENTADO (29/11/2026) · depende: X037
+22. [X061](<bucket-privado-talkx-media-x061.md>) — Bucket privado talkx-media · **P1** · ✅ IMPLEMENTADO (29/11)
+23. [X118](<gerenciador-de-links-rastrea-veis-no-editor-x118.md>) — Gerenciador de links rastreáveis no editor · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
+24. [X120](<checagens-de-lana-amento-no-servidor-x120.md>) — Checagens de lançamento no servidor · **P1** · IMPLEMENTADO · depende: X119
+25. [X129](<anexar-ma-dia-por-upload-x129.md>) — Anexar mídia por upload · **P1** · ✅ IMPLEMENTADO (29/11) · depende: X061
+26. [X140](<rpc-talkx-monitor-panel-x140.md>) — RPC talkx_monitor_panel · **P1** · JÁ PRONTO
 27. [F72](<tela-de-3-regia-es-pa-blico-composia-a-o-pra-via-f72.md>) — Tela de 3 regiões (Público / Composição / Prévia) · **P1** · NAO_INICIADO
-28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · NAO_INICIADO
+28. [F76](<bloco-de-texto-com-contador-validaa-a-o-f76.md>) — Bloco de texto com contador/validação · **P1** · ✅ JÁ IMPLEMENTADO (conferido 29/11/2026)
 29. [F79](<painel-03-pra-via-aptida-o-revisa-o-f79.md>) — Painel 03: prévia, aptidão, revisão · **P1** · NAO_INICIADO · depende: F72
 30. [IA-062](<buscar-hista-rico-do-pera-odo-no-servidor-ia062.md>) — Buscar histórico do período no servidor · **P1** · NAO_INICIADO
-31. [IA-066](<ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md>) — Métricas de tempo calculadas por código · **P1** · NAO_INICIADO
-32. [IA-073](<proteger-na-meros-condia-a-es-ia073.md>) — Proteger números/condições · **P1** · NAO_INICIADO
+31. [IA-066](<ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md>) — Métricas de tempo calculadas por código · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
+32. [IA-073](<proteger-na-meros-condia-a-es-ia073.md>) — Proteger números/condições · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda deploy da edge function
 33. [IA-074](<conferir-promessas-antes-de-sugerir-ia074.md>) — Conferir promessas antes de sugerir · **P1** · NAO_INICIADO · depende: IA-081
 34. [IA-075](<conhecimento-relevante-nas-sugesta-es-ia075.md>) — Conhecimento relevante nas sugestões · **P1** · NAO_INICIADO
 35. [IA-100](<passagem-de-atendimento-com-evida-ncias-ia100.md>) — Passagem de atendimento com evidências · **P1** · NAO_INICIADO · depende: IA-093
-36. [IA-108](<disputa-bot-a-atendente-ia108.md>) — Disputa bot × atendente · **P1** · NAO_INICIADO
-37. [IA-184](<testes-de-injea-a-o-de-prompt-ia184.md>) — Testes de injeção de prompt · **P1** · NAO_INICIADO
+36. [IA-108](<disputa-bot-a-atendente-ia108.md>) — Disputa bot × atendente · **P1** · ✅ IMPLEMENTADO (29/11/2026)
+37. [IA-184](<testes-de-injea-a-o-de-prompt-ia184.md>) — Testes de injeção de prompt · **P1** · ✅ IMPLEMENTADO (29/11/2026)
 38. [B4](<allowlist-de-vozes-modelos-tts-b4.md>) — Allowlist de vozes/modelos TTS · **P1** · NAO_INICIADO
 39. [DASH-006](<diciona-rio-de-indicadores-dash006.md>) — Dicionário de indicadores · **P1** · NAO_INICIADO
-40. [DASH-022](<autoria-e-fila-do-momento-do-fato-dash022.md>) — Autoria e fila do momento do fato · **P1** · NAO_INICIADO
-41. [DASH-024](<estoque-a-fluxo-dash024.md>) — Estoque × fluxo · **P1** · NAO_INICIADO
-42. [DASH-032](<metas-agregadas-no-servidor-dash032.md>) — Metas agregadas no servidor · **P1** · NAO_INICIADO
-43. [DASH-034](<nps-sem-teto-de-500-dash034.md>) — NPS sem teto de 500 · **P1** · NAO_INICIADO
-44. [DASH-035](<heatmaps-agregados-no-banco-dash035.md>) — Heatmaps agregados no banco · **P1** · NAO_INICIADO
-45. [DASH-053](<resolua-a-o-por-fatos-operacionais-dash053.md>) — Resolução por fatos operacionais · **P1** · NAO_INICIADO
-46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · NAO_INICIADO
-47. [DASH-068](<total-de-alertas-a-lista-recente-dash068.md>) — Total de alertas ≠ lista recente · **P1** · NAO_INICIADO
-48. [DASH-075](<previsa-o-sem-95-de-confiana-a-dash075.md>) — Previsão sem "95% de confiança" · **P1** · NAO_INICIADO
-49. [DASH-084](<execua-a-o-idempotente-dash084.md>) — Execução idempotente · **P1** · NAO_INICIADO · depende: DASH-083
-50. [DASH-CONTROLS-001](<previsa-o-heura-stica-95-35-dashcontrols001.md>) — Previsão heurística (95%, 35) · **P1** · NAO_INICIADO
-51. [A11Y-02](<combobox-de-filtros-sem-nome-acessa-vel-a11y02.md>) — Combobox de filtros sem nome acessível · **P1** · NAO_INICIADO
-52. [A11Y-04](<bota-es-sa-a-cone-sem-nome-a11y04.md>) — Botões só ícone sem nome · **P1** · NAO_INICIADO
+40. [DASH-022](<autoria-e-fila-do-momento-do-fato-dash022.md>) — Autoria e fila do momento do fato · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
+41. [DASH-024](<estoque-a-fluxo-dash024.md>) — Estoque × fluxo · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
+42. [DASH-032](<metas-agregadas-no-servidor-dash032.md>) — Metas agregadas no servidor · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
+43. [DASH-034](<nps-sem-teto-de-500-dash034.md>) — NPS sem teto de 500 · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
+44. [DASH-035](<heatmaps-agregados-no-banco-dash035.md>) — Heatmaps agregados no banco · **P1** · ✅ IMPLEMENTADO (29/11/2026) — aguarda db push
+45. [DASH-053](<resolua-a-o-por-fatos-operacionais-dash053.md>) — Resolução por fatos operacionais · **P1** · ✅ JÁ PRONTO (28/11/2026)
+46. [DASH-054](<contatos-atendidos-reais-dash054.md>) — Contatos atendidos reais · **P1** · ✅ JÁ PRONTO (28/11/2026)
+47. [DASH-068](<total-de-alertas-a-lista-recente-dash068.md>) — Total de alertas ≠ lista recente · **P1** · ✅ IMPLEMENTADO
+48. [DASH-075](<previsa-o-sem-95-de-confiana-a-dash075.md>) — Previsão sem "95% de confiança" · **P1** · ✅ IMPLEMENTADO (29/11/2026)
+49. [DASH-084](<execua-a-o-idempotente-dash084.md>) — Execução idempotente · **P1** · ✅ IMPLEMENTADO (29/11) · depende: DASH-083
+50. [DASH-CONTROLS-001](<previsa-o-heura-stica-95-35-dashcontrols001.md>) — Previsão heurística (95%, 35) · **P1** · ✅ IMPLEMENTADO (29/11/2026)
+51. [A11Y-02](<combobox-de-filtros-sem-nome-acessa-vel-a11y02.md>) — Combobox de filtros sem nome acessível · **P1** · ✅ JÁ PRONTO (28/11/2026)
+52. [A11Y-04](<bota-es-sa-a-cone-sem-nome-a11y04.md>) — Botões só ícone sem nome · **P1** · ✅ JÁ PRONTO (28/11/2026)
 53. [IA-127](<lista-fechada-de-vozes-modelos-tts-ia127.md>) — Lista fechada de vozes/modelos TTS · **P1** · NAO_INICIADO
-54. [F06](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
-55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
-56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · NAO_INICIADO
+54. [F06](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
+55. [TC-12](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
+56. [R1](<anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md>) — Anexos: ler e apagar os próprios arquivos (storage) · **P1** · ✅ JÁ PRONTO (28/11/2026)
 57. [SL-016](<camada-de-dados-sobre-as-rpcs-novas-sl016.md>) — Camada de dados sobre as RPCs novas · **P1** · NAO_INICIADO
 58. [TC-005](<gesta-o-de-departamento-membros-convites-whatsap-tc005.md>) — Gestão de departamento (membros, convites, WhatsApp, auditoria, "Entrar via código", admin abre canal) · **P1** · NAO_INICIADO · depende: F17, F47
 59. [F66](<cabea-alho-fixar-arquivar-renomear-sair-transfer-f66.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · NAO_INICIADO
-60. [TC-59](<cabea-alho-fixar-arquivar-renomear-sair-transfer-tc59.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · NAO_INICIADO
+60. [TC-59](<cabea-alho-fixar-arquivar-renomear-sair-transfer-tc59.md>) — Cabeçalho: fixar, arquivar, renomear, sair, transferir, estatísticas · **P1** · ✅ JÁ PRONTO (28/11/2026)
 61. [CT-021](<rls-vendedor-va-sa-os-pra-prios-contatos-ct021.md>) — RLS: vendedor vê só os próprios contatos · **P1** · NAO_INICIADO
 62. [CT-111](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct111.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
 63. [CT-112](<documentos-pedido-ao-singu-dados-filtros-a-rea-p-ct112.md>) — Documentos "Pedido ao Singu" (dados/filtros; área provisória) · **P1** · NAO_INICIADO
-64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · NAO_INICIADO
-65. [U04](<selo-no-a-cone-de-e-mail-do-painel-u04.md>) — Selo no ícone de e-mail do painel · **P1** · NAO_INICIADO
-66. [A11Y-CRM-02](<abas-da-conversa-sem-nome-1536-px-a11ycrm02.md>) — Abas da conversa sem nome < 1536 px · **P1** · NAO_INICIADO
-67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · NAO_INICIADO
-68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · NAO_INICIADO
-69. [SEC-01](<mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md>) — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem) · **P1** · NAO_INICIADO
-70. [SEC-02](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · NAO_INICIADO
-71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · NAO_INICIADO
-72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · NAO_INICIADO
-73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · NAO_INICIADO
+64. [U03](<chip-e-mail-n-na-barra-de-abas-do-chat-u03.md>) — Chip "E-mail (n)" na barra de abas do chat · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
+65. [U04](<selo-no-a-cone-de-e-mail-do-painel-u04.md>) — Selo no ícone de e-mail do painel · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
+66. [A11Y-CRM-02](<abas-da-conversa-sem-nome-1536-px-a11ycrm02.md>) — Abas da conversa sem nome < 1536 px · **P1** · ✅ JÁ PRONTO (28/11/2026)
+67. [A11Y-CRM-03](<selects-sem-nome-nos-filtros-e-no-crm-360a-a11ycrm03.md>) — Selects sem nome nos filtros e no CRM 360° · **P1** · IMPLEMENTADO (29/11/2026)
+68. [A11Y-CRM-04](<bota-es-de-a-cone-do-crm-360a-a11ycrm04.md>) — Botões de ícone do CRM 360° · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
+69. [SEC-01](<mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md>) — Mensagem de entrada forjável (INSERT/UPDATE de messages sem fixar origem) · **P1** · ✅ JÁ PRONTO (28/11/2026)
+70. [SEC-02](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec02.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
+71. [SEC-03](<ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md>) — Oráculo de UUID em require_contact_edit_permission e can_delete_contacts · **P1** · ✅ JÁ PRONTO (28/11/2026)
+72. [RES-3](<segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md>) — Segurança: INSERT de tarefa com contact_id de qualquer contato · **P1** · ✅ JÁ PRONTO (28/11/2026)
+73. [Y16-01](<bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md>) — Botões Lista/Quadro/Agenda sem nome no celular · **P1** · ✅ JÁ PRONTO (conferido 29/11/2026)
 74. [PAR-078](<rebalanceamento-de-filas-e-escalonamento-de-sla-par078.md>) — Rebalanceamento de filas e escalonamento de SLA · **P1** · NAO_INICIADO
 75. [SLA-ESC](<escalonamento-automa-tico-de-sla-doc-cron-001-slaesc.md>) — Escalonamento automático de SLA (DOC-CRON-001) · **P1** · NAO_INICIADO
-76. [Y17-01](<bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md>) — Botões só de ícone sem nome (142 nós) · **P1** · NAO_INICIADO
-77. [Y17-02](<barras-de-progresso-sem-nome-38-na-s-y1702.md>) — Barras de progresso sem nome (38 nós) · **P1** · NAO_INICIADO
-78. [Y17-03](<rolagem-horizontal-no-celular-em-queues-comparis-y1703.md>) — Rolagem horizontal no celular em /queues/comparison · **P1** · NAO_INICIADO
-79. [Y17-04](<contraste-de-selos-60-na-s-y1704.md>) — Contraste de selos (60 nós) · **P1** · NAO_INICIADO
+76. [Y17-01](<bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md>) — Botões só de ícone sem nome (142 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
+77. [Y17-02](<barras-de-progresso-sem-nome-38-na-s-y1702.md>) — Barras de progresso sem nome (38 nós) · **P1** · ✅ JÁ PRONTO (28/11/2026)
+78. [Y17-03](<rolagem-horizontal-no-celular-em-queues-comparis-y1703.md>) — Rolagem horizontal no celular em /queues/comparison · **P1** · ✅ FEITO 29/11/2026
+79. [Y17-04](<contraste-de-selos-60-na-s-y1704.md>) — Contraste de selos (60 nós) · **P1** · ✅ FEITO 29/11/2026
 80. [E24](<service-role-fora-do-repo-e24.md>) — Service role fora do repo · **P1** · NAO_INICIADO
 81. [031](<sentry-front-edges-031.md>) — Sentry front + edges · **P1** · NAO_INICIADO
 82. [032](<sentry-front-edges-032.md>) — Sentry front + edges · **P1** · NAO_INICIADO
@@ -104,10 +104,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 98. [X062](<assinar-ma-dia-do-bucket-no-envio-x062.md>) — Assinar mídia do bucket no envio · **P1** · PARCIAL · depende: X061
 99. [X095](<envio-de-arquivo-no-lugar-da-url-x095.md>) — Envio de arquivo no lugar da URL · **P1** · PARCIAL · depende: X061
 100. [X100](<compilador-de-regras-v2-no-servidor-x100.md>) — Compilador de regras v2 no servidor · **P1** · PARCIAL · depende: X037, X040
-101. [X119](<rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md>) — Rascunho com segmentos, mídia, botões, dias · **P1** · PARCIAL · depende: X057, X061, X063
+101. [X119](<rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md>) — Rascunho com segmentos, mídia, botões, dias · **P1** · IMPLEMENTADO · depende: X057, X061, X063
 102. [X125](<origem-zapp-crm-360-resolvida-no-servidor-x125.md>) — Origem ZAPP / CRM 360 resolvida no servidor · **P1** · PARCIAL · depende: X036, X038
 103. [X126](<7-filtros-de-audia-ncia-x126.md>) — 7 filtros de audiência · **P1** · PARCIAL · depende: X037, X040
-104. [X127](<va-rios-segmentos-no-wizard-x127.md>) — Vários segmentos no wizard · **P1** · PARCIAL · depende: X057
+104. [X127](<va-rios-segmentos-no-wizard-x127.md>) — Vários segmentos no wizard · **P1** · IMPLEMENTADO (conferido 29/11/2026) · depende: X057
 105. [X141](<rpcs-paginadas-de-destinata-rios-e-linha-do-temp-x141.md>) — RPCs paginadas de destinatários e linha do tempo · **P1** · PARCIAL
 106. [X143](<rota-por-situaa-a-o-url-x143.md>) — Rota por situação + URL · **P1** · PARCIAL
 107. [X151](<aa-a-es-por-linha-conversa-reenviar-bloquear-x151.md>) — Ações por linha: conversa, reenviar, bloquear · **P1** · PARCIAL
@@ -187,14 +187,14 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 181. [X058](<fila-por-segmento-e-lista-paginada-x058.md>) — Fila por segmento e lista paginada · **P2** · NAO_INICIADO · depende: X057
 182. [X059](<campanha-recorrente-x059.md>) — Campanha recorrente · **P2** · NAO_INICIADO
 183. [X063](<modelo-de-mensagem-interativa-x063.md>) — Modelo de mensagem interativa · **P2** · NAO_INICIADO
-184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · NAO_INICIADO · depende: X063
+184. [X064](<envio-interativo-com-fallback-x064.md>) — Envio interativo com fallback · **P2** · IMPLEMENTADO · depende: X063
 185. [X068](<previsa-es-no-servidor-eta-risco-sobreposia-a-o-x068.md>) — Previsões no servidor (ETA, risco, sobreposição) · **P2** · NAO_INICIADO
 186. [X070](<tabela-de-motivos-de-supressa-o-x070.md>) — Tabela de motivos de supressão · **P2** · NAO_INICIADO
 187. [X074](<mapa-de-calor-top-segmentos-ranking-x074.md>) — Mapa de calor, top segmentos, ranking · **P2** · NAO_INICIADO · depende: X057
 188. [X086](<ma-tricas-de-template-x086.md>) — Métricas de template · **P2** · NAO_INICIADO · depende: X041
 189. [X109](<sub-abas-pra-via-e-contatos-e-sobreposia-a-o-x109.md>) — Sub-abas "Prévia e Contatos" e "Sobreposição" · **P2** · NAO_INICIADO · depende: X068
 190. [X110](<salvar-a-publicar-autosave-versa-es-x110.md>) — Salvar × Publicar, autosave, versões · **P2** · NAO_INICIADO · depende: X101
-191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · NAO_INICIADO · depende: X063, X064
+191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
 192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · NAO_INICIADO · depende: X058
 193. [X177](<importar-exportar-em-lote-rpc-x177.md>) — Importar/exportar em lote (RPC) · **P2** · NAO_INICIADO · depende: X176
 194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
@@ -291,7 +291,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 285. [X040](<rfm-calculado-localmente-x040.md>) — RFM calculado localmente · **P2** · PARCIAL · depende: X037, X039
 286. [X048](<estados-whatsapp-desconectado-crm-indispona-vel--x048.md>) — Estados WhatsApp desconectado / CRM indisponível / sem permissão · **P2** · PARCIAL
 287. [X051](<fluxo-a-nico-pausar-retomar-cancelar-nas-5-telas-x051.md>) — Fluxo único pausar/retomar/cancelar nas 5 telas · **P2** · PARCIAL
-288. [X052](<aba-e-campanha-na-url-x052.md>) — Aba e campanha na URL · **P2** · PARCIAL
+288. [X052](<aba-e-campanha-na-url-x052.md>) — Aba e campanha na URL · **P2** · JÁ PRONTO
 289. [X060](<dias-da-semana-e-na-o-perturbe-x060.md>) — Dias da semana e "não perturbe" · **P2** · PARCIAL · depende: X018
 290. [X065](<a-b-completo-com-vencedor-x065.md>) — A/B completo com vencedor · **P2** · PARCIAL
 291. [X066](<aprovaa-a-o-interna-de-template-x066.md>) — Aprovação interna de template · **P2** · PARCIAL · depende: X063
@@ -312,13 +312,13 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 306. [X101](<ciclo-de-vida-do-segmento-rascunho-versa-es-tags-x101.md>) — Ciclo de vida do segmento (rascunho, versões, tags) · **P2** · PARCIAL · depende: X100
 307. [X104](<modelo-v2-no-front-x104.md>) — Modelo v2 no front · **P2** · PARCIAL · depende: X100
 308. [X107](<cata-logo-filtros-dispona-veis-x107.md>) — Catálogo "Filtros disponíveis" · **P2** · PARCIAL · depende: X100
-309. [X121](<3-confirmaa-a-es-gravadas-quem-lana-ou-x121.md>) — 3 confirmações gravadas + quem lançou · **P2** · PARCIAL · depende: X120
-310. [X123](<restaurar-rascunho-inteiro-x123.md>) — Restaurar rascunho inteiro · **P2** · PARCIAL · depende: X119
+309. [X121](<3-confirmaa-a-es-gravadas-quem-lana-ou-x121.md>) — 3 confirmações gravadas + quem lançou · **P2** · IMPLEMENTADO · depende: X120
+310. [X123](<restaurar-rascunho-inteiro-x123.md>) — Restaurar rascunho inteiro · **P2** · IMPLEMENTADO · depende: X119
 311. [X131](<resumo-da-campanha-calculado-no-servidor-x131.md>) — Resumo da campanha calculado no servidor · **P2** · PARCIAL · depende: X068
 312. [X133](<passo-entrega-completo-x133.md>) — Passo Entrega completo · **P2** · PARCIAL · depende: X060
 313. [X136](<modal-confirmar-disparo-com-3-confirmaa-a-es-x136.md>) — Modal "Confirmar disparo" com 3 confirmações · **P2** · PARCIAL · depende: X121
 314. [X142](<progresso-por-segmento-e-pra-checagem-de-retomad-x142.md>) — Progresso por segmento e pré-checagem de retomada · **P2** · PARCIAL · depende: X057
-315. [X144](<hooks-das-rpcs-com-realtime-degradado-x144.md>) — Hooks das RPCs com realtime/degradado · **P2** · PARCIAL · depende: X140, X142
+315. [X144](<hooks-das-rpcs-com-realtime-degradado-x144.md>) — Hooks das RPCs com realtime/degradado · **P2** · ✅ JÁ PRONTO · depende: X140, X142
 316. [X146](<kpis-ao-vivo-com-comparativos-x146.md>) — KPIs ao vivo com comparativos · **P2** · PARCIAL · depende: X140
 317. [X147](<ritmo-previsto-e-ta-rmino-x147.md>) — Ritmo, previsto e término · **P2** · PARCIAL · depende: X068
 318. [X148](<saa-de-da-campanha-x148.md>) — "Saúde da campanha" · **P2** · PARCIAL
@@ -784,7 +784,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 778. [X124](<passo-1-nome-objetivo-com-a-cone-responsa-vel-x124.md>) — Passo 1: nome, objetivo com ícone, responsável · **P3** · PARCIAL
 779. [X128](<editor-a-nico-no-wizard-abas-4096-x128.md>) — Editor único no wizard (abas, 4096) · **P3** · PARCIAL · depende: X087
 780. [X132](<pra-via-em-moldura-de-celular-com-contato-real-x132.md>) — Prévia em moldura de celular com contato real · **P3** · PARCIAL
-781. [X145](<aba-monitor-no-ma-dulo-x145.md>) — Aba "Monitor" no módulo · **P3** · PARCIAL · depende: X143
+781. [X145](<aba-monitor-no-ma-dulo-x145.md>) — Aba "Monitor" no módulo · **P3** · JÁ PRONTO · depende: X143
 782. [X152](<linha-do-tempo-operacional-do-servidor-x152.md>) — Linha do tempo operacional do servidor · **P3** · PARCIAL · depende: X141
 783. [X178](<hook-a-nico-paginaa-a-o-servidor-x178.md>) — Hook único + paginação servidor · **P3** · PARCIAL · depende: X176
 784. [X184](<atividade-recente-x184.md>) — Atividade recente · **P3** · PARCIAL · depende: X071
