@@ -566,8 +566,8 @@
     },
     {
       "path": "supabase/functions/auto-close-conversations/index.ts",
-      "bytes": 8781,
-      "sha256": "bfc6a12f3e5f4a4f95e4749b2f5d32f6337014bc75d67a79c8e8ce14b9e4e5b5"
+      "bytes": 11364,
+      "sha256": "04b716556f9bb84dc3fb18507f2e9e8d80305a6249ac71bb6cbd795a84d52e48"
     },
     {
       "path": "supabase/functions/automation-suggest-reply/index.ts",
@@ -1555,7 +1555,7 @@
       "name": "auto-close-conversations",
       "entrypoint": "supabase/functions/auto-close-conversations/index.ts",
       "verify_jwt": true,
-      "source_sha256": "053d3132f169c61cd98cef60212da21a225f478ddb79e319efece9946f2652ae",
+      "source_sha256": "7e6f4fe35071461a5643317294995f3aaea3fdf61c883c803eabb1b1f2cb7fcb",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/hmac-validation.ts",
@@ -2952,5 +2952,5 @@
       ]
     }
   ],
-  "manifest_sha256": "cfcb81664e80cc4edc37fceb4fdb73d7ed574a3ccdf663f17f8f0be9586fa2e9"
+  "manifest_sha256": "9c8b80de5f7af231e5f281c74bd66886f13ed7321c603e586a801fb9fed4b79d"
 }
