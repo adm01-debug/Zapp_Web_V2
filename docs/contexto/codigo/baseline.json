@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df47c9155b701cfbc654fd9adc50a0e4ce9c9fbd",
+  "commit": "9a1ee76e73027cf6454256560b34d0f5f2ce53e8",
   "branch": "main",
-  "data_commit": "2026-11-29T22:23:28-03:00",
+  "data_commit": "2026-11-29T22:50:53-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9a1ee76e",
+    "data": "2026-11-29",
+    "assunto": "fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)"
+   },
+   {
+    "sha": "2f85ea93",
+    "data": "2026-11-29",
+    "assunto": "docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)"
+   },
    {
     "sha": "df47c915",
     "data": "2026-11-29",
@@ -121,19 +131,9 @@
     "sha": "1c90916b",
     "data": "2026-11-26",
     "assunto": "fix(talkx): trilha do envio de teste volta a ser legivel (grant select) (#3410)"
-   },
-   {
-    "sha": "c0a66203",
-    "data": "2026-11-26",
-    "assunto": "feat: tela da fila da dead-letter de webhooks com replay (#3424)"
-   },
-   {
-    "sha": "5bddef57",
-    "data": "2026-11-26",
-    "assunto": "fix(db): ledger de orçamento de IA fica visível (resumo agregado para admin) (#3419)"
    }
   ],
-  "arquivos_mudados_7d": 1890,
+  "arquivos_mudados_7d": 1904,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 702
+    "mudancas": 703
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14969,
+  "arquivos_total": 14982,
   "arquivos_codigo": 5277,
   "linhas_codigo": 977615,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 2889,
   "workflows": 26,
   "scripts": 458,
-  "docs_md": 3991
+  "docs_md": 4004
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {

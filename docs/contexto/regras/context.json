@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "df47c9155b701cfbc654fd9adc50a0e4ce9c9fbd",
+  "sha": "9a1ee76e73027cf6454256560b34d0f5f2ce53e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 01:25 UTC",
-  "files_total": 14816,
+  "generated_at": "2026-11-30 01:52 UTC",
+  "files_total": 14829,
   "code_files": 8342,
   "code_lines": 1259196
  },
@@ -436132,10 +436132,40 @@
   }
  },
  "git": {
-  "sha": "df47c9155b701cfbc654fd9adc50a0e4ce9c9fbd",
+  "sha": "9a1ee76e73027cf6454256560b34d0f5f2ce53e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9a1ee76",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)",
+    "files": [
+     "src/components/inbox/chat/ChatDialogs.tsx"
+    ]
+   },
+   {
+    "sha": "2f85ea9",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)",
+    "files": [
+     "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/02-multiplix.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/05-telefonia-teamchat.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/06-contatos-crm-email.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/07-tarefas-catalogo-go-filas.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/10-legado-fachadas.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/11-paridade-v3.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/12-planos-novos-produto.md",
+     "docs/audits/funcionalidades-pendentes-2026-11-28/README.md"
+    ]
+   },
    {
     "sha": "df47c91",
     "date": "2026-11-29",
@@ -436751,29 +436781,6 @@
      "src/pages/lazyViews.ts",
      "src/services/navigation.service.ts"
     ]
-   },
-   {
-    "sha": "1237141",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: restaura paridade de RLS entre producao e o replay das migrations (12 policies de admin) (#3401)",
-    "files": [
-     "supabase/migrations/20261126234500_paridade_policies_admin_prod.sql"
-    ]
-   },
-   {
-    "sha": "31dd9f0",
-    "date": "2026-11-26",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#3421)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "scripts/db-audit/grants-baseline.json",
-     "scripts/db-audit/known-violations.json",
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -436786,19 +436793,19 @@
     7
    ],
    [
-    "docs/DB-INVENTORY.md",
-    4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
     "ESTADO.md",
     3
    ],
    [
+    "docs/DB-INVENTORY.md",
+    3
+   ],
+   [
     "src/components/talkx/TalkXWizardDelivery.tsx",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -436846,16 +436853,16 @@
     2
    ],
    [
-    "scripts/db-audit/grants-baseline.json",
-    2
+    "src/components/inbox/chat/ChatDialogs.tsx",
+    1
    ],
    [
-    "supabase/schema-catalog.json",
-    2
+    "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
+    1
    ],
    [
-    "supabase/schema-manifest.json",
-    2
+    "docs/audits/funcionalidades-pendentes-2026-11-28/02-multiplix.md",
+    1
    ]
   ]
  }
