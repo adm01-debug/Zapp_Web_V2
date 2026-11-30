@@ -175,6 +175,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | public.conversation_closures | conversation_closures_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_events | conversation_events_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_memory | conversation_memory_contact_id_fkey | contact_id | CASCADE |
+| public.conversation_ownership | conversation_ownership_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_sla | conversation_sla_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_snoozes | conversation_snoozes_contact_id_fkey | contact_id | CASCADE |
 | public.conversation_tasks | conversation_tasks_contact_id_fkey | contact_id | SET NULL |
@@ -272,6 +273,8 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | on_contact_created_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_contact |
 | on_contact_queue_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_to_queue_agent |
 | queue_overflow_rewrite | AFTER | INSERT OR UPDATE | ROW | enabled | public.queue_overflow_rewrite |
+| talkx_contact_attr_mirror_ins | AFTER | INSERT | ROW | enabled | public.talkx_sync_contact_attribute_mirror |
+| talkx_contact_attr_mirror_upd | AFTER | UPDATE | ROW | enabled | public.talkx_sync_contact_attribute_mirror |
 | trg_audit_contact_address_change | AFTER | UPDATE | ROW | enabled | public.audit_contact_address_change |
 | trg_audit_contact_block_change | AFTER | UPDATE | ROW | enabled | public.audit_contact_block_change |
 | trg_audit_contact_deletion_change | AFTER | UPDATE | ROW | enabled | public.audit_contact_deletion_change |

@@ -214,6 +214,7 @@ Uso e tamanho em `stats.md`.
 | public.conversation_memory | conversation_memory_contact_id_key | btree | contact_id | sim | sim |  |
 | public.conversation_memory | conversation_memory_pkey | btree | id | sim | sim |  |
 | public.conversation_memory | idx_conversation_memory_updated_by | btree | updated_by | não | sim |  |
+| public.conversation_ownership | conversation_ownership_pkey | btree | contact_id, whatsapp_connection_id | sim | sim |  |
 | public.conversation_sla | conversation_sla_pkey | btree | id | sim | sim |  |
 | public.conversation_sla | idx_conversation_sla_contact_id | btree | contact_id | não | sim |  |
 | public.conversation_sla | idx_conversation_sla_sla_configuration_id | btree | sla_configuration_id | não | sim |  |
@@ -554,6 +555,7 @@ Uso e tamanho em `stats.md`.
 | public.scheduled_messages | idx_scheduled_messages_whatsapp_connection_id | btree | whatsapp_connection_id | não | sim |  |
 | public.scheduled_messages | scheduled_messages_pkey | btree | id | sim | sim |  |
 | public.scheduled_report_configs | idx_scheduled_report_configs_created_by | btree | created_by | não | sim |  |
+| public.scheduled_report_configs | idx_scheduled_report_configs_next_send | btree | next_send_at | não | sim | `is_active` |
 | public.scheduled_report_configs | scheduled_report_configs_pkey | btree | id | sim | sim |  |
 | public.scheduled_reports | scheduled_reports_pkey | btree | id | sim | sim |  |
 | public.search_events | idx_search_events_user_id | btree | user_id | não | sim |  |
@@ -641,10 +643,14 @@ Uso e tamanho em `stats.md`.
 | public.talkx_campaigns | idx_talkx_campaigns_worker_lease | btree | worker_lease_expires_at | não | sim | `(worker_id IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_creator_draft_creation_key_uidx | btree | created_by, draft_creation_key | sim | sim | `(draft_creation_key IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_pkey | btree | id | sim | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_company_idx | btree | company | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_last_purchase_idx | btree | last_purchase_at | não | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_owner_idx | btree | owner_id | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_pkey | btree | contact_id | sim | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_purchases_synced_idx | btree | purchases_synced_at | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_rfm_segment_idx | btree | rfm_segment | não | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_stage_idx | btree | relationship_stage | não | sim |  |
+| public.talkx_contact_attributes | talkx_contact_attributes_state_city_idx | btree | state, city | não | sim |  |
 | public.talkx_conversions | idx_talkx_conversions_camp | btree | campaign_id | não | sim |  |
 | public.talkx_conversions | idx_talkx_conversions_link_id | btree | link_id | não | sim |  |
 | public.talkx_conversions | idx_talkx_conversions_recipient_id | btree | recipient_id | não | sim |  |

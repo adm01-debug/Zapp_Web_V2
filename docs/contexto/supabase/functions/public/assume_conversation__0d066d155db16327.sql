@@ -82,6 +82,10 @@ BEGIN
     )
   );
 
+  -- IA-108 — registra a posse junto com a atribuição. Sem isso o bot L1 não
+  -- sabia que um humano assumiu e respondia por cima da conversa.
+  PERFORM public.hold_conversation(p_contact_id, 30);
+
   RETURN jsonb_build_object(
     'ok', true,
     'contact_id', p_contact_id,

@@ -76,6 +76,8 @@
 | public.conversation_events | to_queue_id | public.queues | id | NO ACTION | NO ACTION |
 | public.conversation_memory | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.conversation_memory | updated_by | public.profiles | id | SET NULL | NO ACTION |
+| public.conversation_ownership | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.conversation_ownership | owner_user_id | public.profiles | id | SET NULL | NO ACTION |
 | public.conversation_sla | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.conversation_sla | sla_configuration_id | public.sla_configurations | id | NO ACTION | NO ACTION |
 | public.conversation_snoozes | contact_id | public.contacts | id | CASCADE | NO ACTION |

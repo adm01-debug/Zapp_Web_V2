@@ -15,6 +15,8 @@ DECLARE
   v_audience_source text;
   v_audience_filters jsonb;
   v_segment_id uuid;
+  v_segment_ids uuid[];
+  v_segment_rows uuid[];
   v_template_id uuid;
   v_connection_id uuid;
   v_media_url text;
@@ -29,14 +31,16 @@ DECLARE
   v_send_interval_min integer;
   v_send_interval_max integer;
   v_business_hours_only boolean;
-  v_send_weekdays smallint[];
-  v_respect_dnd boolean;
   v_respect_suppression boolean;
   v_confirm_consent boolean;
+  v_legal_basis text;
+  v_consent_by uuid;
+  v_consent_at timestamptz;
   v_draft_step integer;
   v_owner uuid;
   v_template_version_id uuid;
   v_requested_status text;
+  v_interactive jsonb;
   v_max_per_minute smallint;
   v_pace record;
 BEGIN
@@ -80,16 +84,51 @@ BEGIN
   v_window_start := NULLIF(p_payload ->> 'send_window_start', '')::time;
   v_window_end := NULLIF(p_payload ->> 'send_window_end', '')::time;
   v_business_hours_only := COALESCE((p_payload ->> 'business_hours_only')::boolean, false);
-  -- N-118: dias de envio e opt-out do DND. Fora do contrato levanta
-  -- invalid_talkx_campaign_draft (22023); [] = irrestrito (NULL).
-  v_send_weekdays := public.validate_talkx_send_weekdays(p_payload -> 'send_weekdays', 'invalid_talkx_campaign_draft');
-  v_respect_dnd := COALESCE((p_payload ->> 'respect_dnd')::boolean, true);
   v_respect_suppression := COALESCE((p_payload ->> 'respect_suppression')::boolean, true);
   v_confirm_consent := COALESCE((p_payload ->> 'confirm_consent')::boolean, false);
   v_draft_step := COALESCE(NULLIF(p_payload ->> 'draft_step', '')::integer, 1);
   v_owner := NULLIF(p_payload ->> 'owner', '')::uuid;
   v_template_version_id := NULLIF(p_payload ->> 'template_version_id', '')::uuid;
   v_requested_status := NULLIF(p_payload ->> 'status', '');
+  -- X119: botoes/enquete da mensagem. `{}` e a forma "sem interativo".
+  IF p_payload ? 'interactive' THEN
+    IF jsonb_typeof(p_payload -> 'interactive') NOT IN ('object', 'null') THEN
+      RAISE EXCEPTION 'invalid_talkx_campaign_draft' USING ERRCODE = '22023';
+    END IF;
+    v_interactive := NULLIF(p_payload -> 'interactive', 'null'::jsonb);
+    IF v_interactive = '{}'::jsonb THEN
+      v_interactive := NULL;
+    END IF;
+  END IF;
+
+  -- X057b: lista ORDENADA de segmentos lida do MESMO payload. O primeiro vira
+  -- talkx_campaigns.segment_id, por compatibilidade com quem lê a coluna única.
+  IF jsonb_typeof(p_payload -> 'segment_ids') = 'array' THEN
+    BEGIN
+      SELECT COALESCE(array_agg(requested.value::uuid), ARRAY[]::uuid[])
+        INTO v_segment_ids
+        FROM jsonb_array_elements_text(p_payload -> 'segment_ids') AS requested(value);
+    EXCEPTION WHEN others THEN
+      RAISE EXCEPTION 'invalid_talkx_campaign_draft' USING ERRCODE = '22023';
+    END;
+    IF cardinality(v_segment_ids) > 0 THEN
+      -- Se o cliente legado enviar segment_id junto com segment_ids, a lista
+      -- ordenada vence para manter a coluna unica alinhada ao snapshot.
+      v_segment_id := v_segment_ids[1];
+    END IF;
+  END IF;
+
+  -- X032: base legal e carimbo do operador que confirmou. A confirmacao so e gravada
+  -- quando o operador marca o checkbox (confirm_consent); desmarcar limpa o carimbo.
+  -- O carimbo original e preservado mais abaixo (update), quando ja existia.
+  v_legal_basis := NULLIF(btrim(COALESCE(p_payload ->> 'legal_basis', '')), '');
+  IF v_confirm_consent THEN
+    v_consent_by := v_actor_profile_id;
+    v_consent_at := v_now;
+  ELSE
+    v_consent_by := NULL;
+    v_consent_at := NULL;
+  END IF;
 
   -- X018: ritmo derivado do perfil (clamp na faixa) em vez dos valores crus.
   SELECT * INTO v_pace FROM public.talkx_resolve_speed_pace(
@@ -127,6 +166,10 @@ BEGIN
      OR jsonb_typeof(v_audience_filters) <> 'object'
      OR (v_audience_source = 'segment' AND v_segment_id IS NULL)
      OR (v_audience_source <> 'segment' AND v_segment_id IS NOT NULL)
+     -- X057b: 1 a 10 segmentos, sem repetição (a repetição quebraria a PK e a
+     -- UNIQUE (campaign_id, position) de talkx_campaign_segments).
+     OR (v_segment_ids IS NOT NULL AND (cardinality(v_segment_ids) < 1 OR cardinality(v_segment_ids) > 10))
+     OR (v_segment_ids IS NOT NULL AND cardinality(v_segment_ids) <> (SELECT count(DISTINCT distintos.x) FROM unnest(v_segment_ids) AS distintos(x)))
      OR v_send_interval_min > v_send_interval_max
      OR v_typing_delay_min > v_typing_delay_max
      OR v_speed_profile NOT IN ('slow', 'moderate', 'fast')
@@ -136,10 +179,31 @@ BEGIN
      OR public.is_valid_talkx_schedule_timezone(v_schedule_timezone) IS NOT TRUE
      OR ((v_window_start IS NULL) <> (v_window_end IS NULL))
      OR (v_window_start IS NOT NULL AND v_window_start >= v_window_end)
+     OR (v_legal_basis IS NOT NULL AND v_legal_basis NOT IN ('consent', 'legitimate_interest', 'contract'))
      OR (v_draft_step < 1 OR v_draft_step > 4)
      OR (v_requested_status IS NOT NULL AND v_requested_status <> 'draft')
      OR (v_max_per_minute IS NOT NULL AND v_max_per_minute < 1) THEN
     RAISE EXCEPTION 'invalid_talkx_campaign_draft' USING ERRCODE = '22023';
+  END IF;
+
+  -- X057b: só segmento existente e `active` entra na lista (a lista explícita é
+  -- recusada; o segment_id avulso legado continua tolerado como antes).
+  IF v_segment_ids IS NOT NULL THEN
+    IF EXISTS (
+      SELECT 1
+        FROM unnest(v_segment_ids) AS pedido(segment_id)
+       WHERE NOT EXISTS (
+         SELECT 1
+           FROM public.talkx_segments AS segment
+          WHERE segment.id = pedido.segment_id
+            AND segment.status = 'active'
+       )
+    ) THEN
+      RAISE EXCEPTION 'invalid_talkx_campaign_draft' USING ERRCODE = '22023';
+    END IF;
+    v_segment_rows := v_segment_ids;
+  ELSIF v_segment_id IS NOT NULL THEN
+    v_segment_rows := ARRAY[v_segment_id];
   END IF;
 
   -- X018: max_per_minute acima do teto por minuto da conexão -> 22023.
@@ -170,25 +234,29 @@ BEGIN
       name, message_template, description, objective, audience_source,
       audience_filters, segment_id, template_id, whatsapp_connection_id,
       media_url, media_type, scheduled_at, schedule_timezone,
-      send_window_start, send_window_end, business_hours_only, send_weekdays, respect_dnd, speed_profile,
+      send_window_start, send_window_end, business_hours_only, speed_profile,
       typing_delay_min, typing_delay_max, send_interval_min, send_interval_max,
       max_per_minute,
-      respect_suppression, confirm_consent, draft_step, owner, template_version_id,
+      respect_suppression, confirm_consent, legal_basis, consent_confirmed_by, consent_confirmed_at,
+      draft_step, owner, template_version_id, interactive,
       status, created_by, draft_creation_key, revision, created_at, updated_at
     ) VALUES (
       v_name, v_message_template, v_description, v_objective, v_audience_source,
       v_audience_filters, v_segment_id, v_template_id, v_connection_id,
       v_media_url, v_media_type, v_scheduled_at, v_schedule_timezone,
-      v_window_start, v_window_end, v_business_hours_only, v_send_weekdays, v_respect_dnd, v_speed_profile,
+      v_window_start, v_window_end, v_business_hours_only, v_speed_profile,
       v_typing_delay_min, v_typing_delay_max, v_send_interval_min, v_send_interval_max,
       v_max_per_minute,
-      v_respect_suppression, v_confirm_consent, v_draft_step, v_owner, v_template_version_id,
+      v_respect_suppression, v_confirm_consent, v_legal_basis, v_consent_by, v_consent_at,
+      v_draft_step, v_owner, v_template_version_id, v_interactive,
       'draft', v_actor_profile_id, p_creation_key, 1, v_now, v_now
     )
     ON CONFLICT (created_by, draft_creation_key) WHERE draft_creation_key IS NOT NULL DO NOTHING
     RETURNING * INTO v_campaign;
 
     IF FOUND THEN
+      -- X057b: a lista ordenada acompanha a criacao, na mesma transacao.
+      PERFORM public.talkx_sync_campaign_segments(v_campaign.id, v_segment_rows);
       RETURN QUERY SELECT v_campaign.id, v_campaign.revision, false;
       RETURN;
     END IF;
@@ -210,6 +278,12 @@ BEGIN
        OR v_campaign.audience_source IS DISTINCT FROM v_audience_source
        OR v_campaign.audience_filters IS DISTINCT FROM v_audience_filters
        OR v_campaign.segment_id IS DISTINCT FROM v_segment_id
+       -- X057b: a lista inteira entra na comparacao de replay (so quando veio explícita).
+       OR (v_segment_ids IS NOT NULL AND (
+            SELECT COALESCE(array_agg(cs.segment_id ORDER BY cs.position), ARRAY[]::uuid[])
+              FROM public.talkx_campaign_segments cs
+             WHERE cs.campaign_id = v_campaign.id
+          ) IS DISTINCT FROM v_segment_ids)
        OR v_campaign.template_id IS DISTINCT FROM v_template_id
        OR v_campaign.whatsapp_connection_id IS DISTINCT FROM v_connection_id
        OR v_campaign.media_url IS DISTINCT FROM v_media_url
@@ -219,13 +293,14 @@ BEGIN
        OR v_campaign.send_window_start IS DISTINCT FROM v_window_start
        OR v_campaign.send_window_end IS DISTINCT FROM v_window_end
        OR v_campaign.business_hours_only IS DISTINCT FROM v_business_hours_only
-       OR v_campaign.send_weekdays IS DISTINCT FROM v_send_weekdays
-       OR v_campaign.respect_dnd IS DISTINCT FROM v_respect_dnd
        OR v_campaign.respect_suppression IS DISTINCT FROM v_respect_suppression
        OR v_campaign.confirm_consent IS DISTINCT FROM v_confirm_consent
+       OR v_campaign.legal_basis IS DISTINCT FROM v_legal_basis
+       OR (v_campaign.consent_confirmed_at IS NOT NULL) IS DISTINCT FROM v_confirm_consent
        OR v_campaign.draft_step IS DISTINCT FROM v_draft_step
        OR v_campaign.owner IS DISTINCT FROM v_owner
        OR v_campaign.template_version_id IS DISTINCT FROM v_template_version_id
+       OR (p_payload ? 'interactive' AND v_campaign.interactive IS DISTINCT FROM v_interactive)
        OR v_campaign.speed_profile IS DISTINCT FROM v_speed_profile
        OR v_campaign.typing_delay_min IS DISTINCT FROM v_typing_delay_min
        OR v_campaign.typing_delay_max IS DISTINCT FROM v_typing_delay_max
@@ -262,6 +337,12 @@ BEGIN
     RAISE EXCEPTION 'talkx_campaign_stale_revision' USING ERRCODE = '40001';
   END IF;
 
+  -- X032: nao "piscar" o carimbo — se ja havia confirmacao, mantem o autor/instante originais.
+  IF v_confirm_consent AND v_campaign.consent_confirmed_at IS NOT NULL THEN
+    v_consent_by := v_campaign.consent_confirmed_by;
+    v_consent_at := v_campaign.consent_confirmed_at;
+  END IF;
+
   UPDATE public.talkx_campaigns campaign
      SET name = v_name,
          message_template = v_message_template,
@@ -279,13 +360,15 @@ BEGIN
          send_window_start = v_window_start,
          send_window_end = v_window_end,
          business_hours_only = v_business_hours_only,
-         send_weekdays = v_send_weekdays,
-         respect_dnd = v_respect_dnd,
          respect_suppression = v_respect_suppression,
          confirm_consent = v_confirm_consent,
+         legal_basis = v_legal_basis,
+         consent_confirmed_by = v_consent_by,
+         consent_confirmed_at = v_consent_at,
          draft_step = v_draft_step,
          owner = v_owner,
          template_version_id = v_template_version_id,
+         interactive = CASE WHEN p_payload ? 'interactive' THEN v_interactive ELSE campaign.interactive END,
          speed_profile = v_speed_profile,
          typing_delay_min = v_typing_delay_min,
          typing_delay_max = v_typing_delay_max,
@@ -297,6 +380,9 @@ BEGIN
          updated_at = v_now
    WHERE campaign.id = v_campaign.id
    RETURNING * INTO v_campaign;
+
+  -- X057b: o rascunho foi gravado; a lista ordenada de segmentos entra na mesma transacao.
+  PERFORM public.talkx_sync_campaign_segments(v_campaign.id, v_segment_rows);
 
   RETURN QUERY SELECT v_campaign.id, v_campaign.revision, false;
 END;

@@ -10329,6 +10329,84 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "whatsapp_connection_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_kind",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_user_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "held_until",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -23861,6 +23939,58 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "DASH-084: ocorrência em curso (ex.: 2026-W48). Reivindicada antes do envio.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurrence_key",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "text"
+      },
+      {
+        "comment": "DASH-084: última ocorrência concluída. Reivindicar de novo devolve claimed = false.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_occurrence_key",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "claimed_at",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "DASH-084: fim do lease da execução em curso. Vencido, a ocorrência volta a ser elegível.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "claimed_until",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "scheduled_report_configs",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -27423,6 +27553,19 @@
         "type": "uuid"
       },
       {
+        "comment": "Talk X (X119): botoes OU enquete da mensagem da campanha. NULL = mensagem simples. Forma igual a talkx_templates.interactive.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "interactive",
+        "nullable": true,
+        "position": 79,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "jsonb"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -27561,6 +27704,136 @@
         "name": "updated_at",
         "nullable": false,
         "position": 11,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "X037 · empresa do contato, copiada de contacts.company (ver trigger em (2)).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "city",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "state",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_id",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "uuid"
+      },
+      {
+        "comment": "X037 · nome do vendedor responsável, copiado de profiles.name via contacts.assigned_to.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "seller_name",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "text"
+      },
+      {
+        "comment": "X037/X038 · estágio do relacionamento vindo do CRM 360; NULL enquanto o contato não foi sincronizado.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "relationship_stage",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "relationship_score",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "crm_sentiment",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "lead_source",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "talkx_contact_attributes",
+        "type": "text"
+      },
+      {
+        "comment": "X037/X038 · quando os campos de CRM desta linha foram atualizados pela última vez.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "crm_synced_at",
+        "nullable": true,
+        "position": 21,
         "schema": "public",
         "table": "talkx_contact_attributes",
         "type": "timestamp with time zone"
@@ -37979,6 +38252,79 @@
         ],
         "deferrable": false,
         "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "conversation_ownership_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "owner_kind"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (owner_kind = ANY (ARRAY['agent'::text, 'bot'::text]))",
+        "name": "conversation_ownership_owner_kind_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "owner_user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (owner_user_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "conversation_ownership_owner_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id",
+          "whatsapp_connection_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (contact_id, whatsapp_connection_id)",
+        "name": "conversation_ownership_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "conversation_ownership",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
         "name": "conversation_sla_contact_id_fkey",
         "on_delete": "CASCADE",
         "on_update": "NO ACTION",
@@ -45922,6 +46268,23 @@
       },
       {
         "columns": [
+          "interactive"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (talkx_interactive_is_valid(interactive))",
+        "name": "talkx_campaigns_interactive_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "talkx_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "launch_confirmed_by"
         ],
         "deferrable": false,
@@ -51131,8 +51494,13 @@
       {
         "args": "p_contact_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/chat/useConversationActions.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51143,7 +51511,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "7762edd919d29591",
+        "definition_sha": "a6ccd10ad027d1fe",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51914,9 +52282,13 @@
             {
               "file": "supabase/migrations/20261113171500_transfer_conversation_cas_sem_dono.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129161000_ia108_transfer_registra_posse.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -52014,9 +52386,13 @@
             {
               "file": "supabase/migrations/20261113171500_transfer_conversation_cas_sem_dono.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129161000_ia108_transfer_registra_posse.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -52436,9 +52812,13 @@
             {
               "file": "supabase/migrations/20261111160000_outbound_post_started.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -52449,7 +52829,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8f834f0c610edcd1",
+        "definition_sha": "88937bd84ce40833",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52459,6 +52839,45 @@
         "name": "claim_outbound_message",
         "owner": "postgres",
         "returns": "TABLE(message_id uuid, client_message_id uuid, contact_id uuid, agent_id uuid, content text, message_type text, media_url text, caption text, media_filename text, media_mimetype text, reply_to_id uuid, reply_external_id text, whatsapp_connection_id uuid, whatsapp_instance_name text, contact_phone text, claim_token uuid, claim_expires_at timestamp with time zone, delivery_attempt_count integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_config_id uuid, p_occurrence_key text, p_lease_seconds integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/send-scheduled-report/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129172000_dash084_execucao_idempotente.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-084: reivindica a ocorrencia do relatorio (lease). claimed=false quando ja enviada, em curso ou inativa.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "8a313c32a51fa7e2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "claim_scheduled_report",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -53210,8 +53629,13 @@
       {
         "args": "p_campaign_id uuid, p_expected_revision bigint, p_confirmations jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/components/talkx/useCampaignEditor.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53533,6 +53957,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_connection_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/chatbot-l1/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ae57ffccac05eb53",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "conversation_owner",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -54160,7 +54619,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1cdfa66c35cc4c34",
+        "definition_sha": "18aafd25cf88f704",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56037,9 +56496,7 @@
           ],
           "code_total_files": 8,
           "cron": [],
-          "db": [
-            "public.claim_outbound_message"
-          ],
+          "db": [],
           "triggers": [],
           "views": []
         },
@@ -57357,7 +57814,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 74,
+          "code_total_files": 77,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -57376,6 +57833,7 @@
             "public.get_connection_instance",
             "public.get_connection_qr_code",
             "public.guard_talkx_template_update",
+            "public.hold_conversation",
             "public.is_contact_visible_to_user",
             "public.mark_first_response",
             "public.mark_pause_investigated",
@@ -58347,9 +58805,13 @@
             {
               "file": "supabase/migrations/20261111160000_outbound_post_started.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -58362,7 +58824,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "158ec8595a017712",
+        "definition_sha": "153880310377685c",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -59128,6 +59590,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_contact_id uuid, p_minutes integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129162000_ia108_assumir_e_devolver_registram_posse.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.assume_conversation"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5a8d5e3ccd95480a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "hold_conversation",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -59763,7 +60262,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 422,
+          "code_total_files": 429,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -59778,6 +60277,7 @@
             "public.can_delete_contacts",
             "public.can_edit_contact",
             "public.can_insert_team_conversation_member",
+            "public.claim_scheduled_report",
             "public.confirm_talkx_campaign_launch",
             "public.contacts_stats_series",
             "public.conversation_event_assign_performed_by",
@@ -59876,6 +60376,7 @@
             "public.talkx_campaign_segment_progress",
             "public.talkx_campaign_variant_stats",
             "public.talkx_campaign_window_open",
+            "public.talkx_contact_attributes_batch",
             "public.talkx_delete_link",
             "public.talkx_engine_cron_runs",
             "public.talkx_monitor_panel",
@@ -60047,7 +60548,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 58,
+          "code_total_files": 61,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -60061,6 +60562,7 @@
             "public.get_conversation_tab_counts",
             "public.get_inbox_contact_summaries",
             "public.get_last_message_dates",
+            "public.hold_conversation",
             "public.inbox_unread_total",
             "public.inbox_wait_summary",
             "public.list_message_attempts",
@@ -60068,11 +60570,13 @@
             "public.prevent_call_contact_redirect",
             "public.prevent_conversation_task_field_forgery",
             "public.record_sla_alert",
+            "public.register_conversation_ownership",
             "public.remind_me_about_message",
             "public.reopen_conversation",
             "public.replace_talkx_draft_recipients",
             "public.report_message",
             "public.talkx_audience_query",
+            "public.talkx_contact_attributes_batch",
             "public.toggle_message_favorite",
             "public.unpin_message"
           ],
@@ -60554,9 +61058,13 @@
             {
               "file": "supabase/migrations/20261011003006_talkx_n102b_cast.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 19,
           "cron": [],
           "db": [
             "public.save_talkx_campaign_draft"
@@ -61329,9 +61837,13 @@
             {
               "file": "supabase/migrations/20261111160000_outbound_post_started.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261127200000_pd79_outbound_post_started.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61342,7 +61854,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "fb06b6db5161a143",
+        "definition_sha": "2dae698a6a53155c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -61754,6 +62266,41 @@
         "returns": "text",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_from timestamp with time zone, p_to timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/dashboard/ActivityHeatmap.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-035: contagem de mensagens por dia (fuso America/Sao_Paulo) — substitui a leitura de linhas cruas no heatmap.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a7b2dc020c765106",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "messages_daily_counts",
+        "owner": "postgres",
+        "returns": "TABLE(dia date, total bigint)",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "stable"
       },
@@ -62481,6 +63028,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_from timestamp with time zone, p_to timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/business/useNPSSurveys.ts",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-034: NPS agregado sobre TODAS as respostas (sem teto de linha). Período é [p_from, p_to).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c132ca1f0bea952a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "nps_metrics",
+        "owner": "postgres",
+        "returns": "TABLE(total_responses bigint, promoters bigint, passives bigint, detractors bigint, nps_score numeric, avg_score numeric)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_window_hours integer",
@@ -64276,6 +64858,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_contact_id uuid, p_connection_id uuid, p_minutes integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "43b5245651b7fe95",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "register_conversation_ownership",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid, p_responded_at timestamp with time zone, p_before_created_at timestamp with time zone",
         "callers": {
           "code": [
@@ -64392,6 +65004,73 @@
         "name": "reject_repeated_conversation_closure_without_reopen",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_connection_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "6e3cb266971ca51b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "release_conversation",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129162000_ia108_assumir_e_devolver_registram_posse.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.return_conversation_to_queue"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "4cc678e74f4b5ca5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "release_conversation_ownership",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -65702,8 +66381,13 @@
       {
         "args": "p_contact_id uuid, p_reason text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/chat/useConversationActions.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65714,7 +66398,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "1f61667f6951772d",
+        "definition_sha": "e8b1c22e9e9f241b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -66017,7 +66701,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "19618523c14c10b8",
+        "definition_sha": "b3cc29140a00f01d",
         "execute_api_roles": "authenticated",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67192,6 +67876,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_since timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/sla/useSLAMetrics.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DASH-022: 1a resposta agrupada por agente/fila do instante do fato (conversation_events), nao pelo assigned_to atual.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "701f47cf6c6c6352",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "sla_first_response_by_actor",
+        "owner": "postgres",
+        "returns": "TABLE(agent_id uuid, queue_id uuid, evaluated integer, on_time integer, breached integer, pending integer)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer",
         "callers": {
           "code": [
@@ -67900,6 +68619,45 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_rows jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/crm-integration/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129181000_x038_atributos_em_lotes.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "X038 · grava em lote os atributos comerciais vindos do CRM 360 na projeção; merge por campo, ignora linhas inválidas.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "baa678734ba32b3a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_apply_contact_attributes_batch",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_contact_id uuid, p_template_id uuid",
@@ -68661,6 +69419,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_campaign_id uuid, p_recipient_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Talk X (X130): devolve {interactive, reserve_text, has_cta} que a Edge talkx-send usa para montar o envio interativo e o fallback de texto.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "083873f7b21305cb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_campaign_send_payload",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_campaign_id uuid",
         "callers": {
           "code": [
@@ -68865,6 +69658,36 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_contact_ids uuid[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "X037 · lê a projeção comercial de vários contatos numa consulta; respeita a RLS da tabela.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e5c32a1ac0a679cb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "talkx_contact_attributes_batch",
+        "owner": "postgres",
+        "returns": "TABLE(contact_id uuid, company text, city text, state text, owner_id uuid, seller_name text, relationship_stage text, relationship_score integer, crm_sentiment text, lead_source text, last_purchase_at timestamp with time zone, orders_count integer, total_spent numeric, avg_ticket numeric, rfm_recency_days integer, rfm_frequency integer, rfm_monetary integer, rfm_segment text, updated_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "stable"
       },
@@ -69152,6 +69975,78 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_value jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Talk X (X119): talkx_validate_interactive sem excecao. Usada pelo CHECK talkx_campaigns_interactive_valid; false = interativo invalido.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "651bf116488ae58e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_interactive_is_valid",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_value jsonb, p_body text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.talkx_campaign_send_payload"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Talk X (X064/X130): texto que o cliente consegue ler quando o aparelho nao exibe botoes/enquete. Mesmo formato de talkxInteractiveReserveText no front.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "06f2c230913b3353",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_interactive_reserve_text",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_text text",
@@ -69556,9 +70451,13 @@
             {
               "file": "supabase/migrations/20261011003006_talkx_n102b_cast.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.save_talkx_campaign_draft",
@@ -70033,11 +70932,17 @@
             {
               "file": "supabase/migrations/20261009032420_x057b_rpc_segmentos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.save_talkx_campaign_draft"
+          ],
           "triggers": [],
           "views": []
         },
@@ -70056,6 +70961,81 @@
         "name": "talkx_sync_campaign_segments",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129180000_x037_projecao_atributos_crm.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contacts.talkx_contact_attr_mirror_ins",
+            "public.contacts.talkx_contact_attr_mirror_upd"
+          ],
+          "views": []
+        },
+        "comment": "X037 · mantém a projeção talkx_contact_attributes em dia com empresa/cidade/UF/vendedor do contato.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "908b0837588b4403",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_sync_contact_attribute_mirror",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129180000_x037_projecao_atributos_crm.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.profiles.talkx_seller_name_on_profile_upd"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e8a0007b80702248",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_sync_seller_name_on_profile",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -70260,6 +71240,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_value jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.talkx_interactive_is_valid"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Talk X (X119/X130): regra unica do interativo (botoes OU enquete), igual ao validateTalkxInteractive do front. Levanta 22023 com mensagem em pt-BR e devolve true quando valido (NULL/{} inclusive).",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "aad56842c235809b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_validate_interactive",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
@@ -70698,12 +71715,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "R2-INB-009 item 88 + PK-03 + P0-3/P1-3 + revisão #3037: ÚNICA versão. Transferência atômica (UPDATE contacts + INSERT conversation_events). Fila libera o contato e open->waiting; agente mantém a fila e waiting->open. Compare-and-set: p_expected_agent_id (dono esperado) ou p_expect_unassigned (esperava sem dono) -> 40001 se mudou. SECURITY DEFINER com can_edit_contact; service_role livre.",
+        "comment": "R2-INB-009 item 88 + PK-03 + P0-3/P1-3 + revisão #3037 + IA-108: ÚNICA versão. Transferência atômica (UPDATE contacts + INSERT conversation_events + posse em conversation_ownership). Fila libera o contato, devolve ao bot e open->waiting; agente mantém a fila, ganha a posse por 30 min e waiting->open. Compare-and-set: p_expected_agent_id (dono esperado) ou p_expect_unassigned (esperava sem dono) -> 40001 se mudou. SECURITY DEFINER com can_edit_contact; service_role livre.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "675b5eac94a20398",
+        "definition_sha": "69f36cec7d11de64",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72103,7 +73120,6 @@
           "code_total_files": 1,
           "cron": [],
           "db": [
-            "public.save_talkx_campaign_draft",
             "public.update_talkx_campaign_limits"
           ],
           "triggers": [],
@@ -75671,6 +76687,21 @@
         "predicate": null,
         "schema": "public",
         "table": "conversation_memory"
+      },
+      {
+        "columns": [
+          "contact_id",
+          "whatsapp_connection_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX conversation_ownership_pkey ON public.conversation_ownership USING btree (contact_id, whatsapp_connection_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "conversation_ownership_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "conversation_ownership"
       },
       {
         "columns": [
@@ -80504,6 +81535,20 @@
       },
       {
         "columns": [
+          "next_send_at"
+        ],
+        "definition": "CREATE INDEX idx_scheduled_report_configs_next_send ON public.scheduled_report_configs USING btree (next_send_at) WHERE is_active",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_scheduled_report_configs_next_send",
+        "predicate": "is_active",
+        "schema": "public",
+        "table": "scheduled_report_configs"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX scheduled_report_configs_pkey ON public.scheduled_report_configs USING btree (id)",
@@ -81741,6 +82786,20 @@
       },
       {
         "columns": [
+          "company"
+        ],
+        "definition": "CREATE INDEX talkx_contact_attributes_company_idx ON public.talkx_contact_attributes USING btree (company)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_contact_attributes_company_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_contact_attributes"
+      },
+      {
+        "columns": [
           "last_purchase_at"
         ],
         "definition": "CREATE INDEX talkx_contact_attributes_last_purchase_idx ON public.talkx_contact_attributes USING btree (last_purchase_at)",
@@ -81749,6 +82808,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "talkx_contact_attributes_last_purchase_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_contact_attributes"
+      },
+      {
+        "columns": [
+          "owner_id"
+        ],
+        "definition": "CREATE INDEX talkx_contact_attributes_owner_idx ON public.talkx_contact_attributes USING btree (owner_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_contact_attributes_owner_idx",
         "predicate": null,
         "schema": "public",
         "table": "talkx_contact_attributes"
@@ -81791,6 +82864,35 @@
         "is_valid": true,
         "method": "btree",
         "name": "talkx_contact_attributes_rfm_segment_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_contact_attributes"
+      },
+      {
+        "columns": [
+          "relationship_stage"
+        ],
+        "definition": "CREATE INDEX talkx_contact_attributes_stage_idx ON public.talkx_contact_attributes USING btree (relationship_stage)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_contact_attributes_stage_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_contact_attributes"
+      },
+      {
+        "columns": [
+          "state",
+          "city"
+        ],
+        "definition": "CREATE INDEX talkx_contact_attributes_state_city_idx ON public.talkx_contact_attributes USING btree (state, city)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_contact_attributes_state_city_idx",
         "predicate": null,
         "schema": "public",
         "table": "talkx_contact_attributes"
@@ -84210,6 +85312,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['owner_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.conversation_ownership.conversation_ownership_owner_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['message_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.conversation_tasks.conversation_tasks_message_id_fkey",
         "severity": "BAIXA"
@@ -84254,6 +85362,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.city_whitelist.Admins can manage city whitelist",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.conversation_ownership.conversation_ownership_select_staff",
         "severity": "BAIXA"
       },
       {
@@ -84476,6 +85590,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.avatars owner update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.talkx_media_delete_proprio_ou_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.talkx_media_insert_proprio_prefixo",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.talkx_media_select_proprio_ou_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.talkx_media_update_proprio_prefixo",
         "severity": "BAIXA"
       },
       {
@@ -91423,6 +92561,12 @@
         "version": "20261127180000"
       },
       {
+        "name": "pd79_outbound_post_started",
+        "statements": 15,
+        "statements_sha": "6fba9f78896ec1f0",
+        "version": "20261127200000"
+      },
+      {
         "name": "slaesc_escalonamento_automatico",
         "statements": 17,
         "statements_sha": "7bb309e9ea0b0d89",
@@ -91433,6 +92577,84 @@
         "statements": 7,
         "statements_sha": "9efdcce6774d242c",
         "version": "20261129130000"
+      },
+      {
+        "name": "dash034_nps_agregado_no_banco",
+        "statements": 5,
+        "statements_sha": "1c553a42ede75fa3",
+        "version": "20261129140000"
+      },
+      {
+        "name": "dash035_heatmap_agregado_no_banco",
+        "statements": 5,
+        "statements_sha": "d241c6615f7267fc",
+        "version": "20261129150000"
+      },
+      {
+        "name": "ia108_lease_de_posse_bot_atendente",
+        "statements": 14,
+        "statements_sha": "dd1fc253338f84ce",
+        "version": "20261129160000"
+      },
+      {
+        "name": "ia108_transfer_registra_posse",
+        "statements": 4,
+        "statements_sha": "2e969789471450fc",
+        "version": "20261129161000"
+      },
+      {
+        "name": "ia108_assumir_e_devolver_registram_posse",
+        "statements": 12,
+        "statements_sha": "be5d48f68d55f497",
+        "version": "20261129162000"
+      },
+      {
+        "name": "dash022_sla_autoria_do_fato",
+        "statements": 6,
+        "statements_sha": "301b8c50225fe7c6",
+        "version": "20261129170000"
+      },
+      {
+        "name": "dash024_estoque_x_fluxo",
+        "statements": 1,
+        "statements_sha": "0c99c80a4b8ae577",
+        "version": "20261129171000"
+      },
+      {
+        "name": "dash084_execucao_idempotente",
+        "statements": 11,
+        "statements_sha": "61ec0e4e3ebdb3c5",
+        "version": "20261129172000"
+      },
+      {
+        "name": "x061_bucket_talkx_media",
+        "statements": 2,
+        "statements_sha": "8e996d7ce9918acd",
+        "version": "20261129173000"
+      },
+      {
+        "name": "x037_projecao_atributos_crm",
+        "statements": 35,
+        "statements_sha": "468ce90b6820b96a",
+        "version": "20261129180000"
+      },
+      {
+        "name": "x038_atributos_em_lotes",
+        "statements": 5,
+        "statements_sha": "dcf548b20ec42916",
+        "version": "20261129181000"
+      },
+      {
+        "name": "x119_x130_campanha_interativa",
+        "statements": 17,
+        "statements_sha": "0af157eecbf76930",
+        "version": "20261129190000"
+      },
+      {
+        "name": "x119_rpc_rascunho_interativo",
+        "statements": 8,
+        "statements_sha": "e8c320a3a992c54b",
+        "version": "20261129190100"
       }
     ],
     "policies": [
@@ -92971,6 +94193,18 @@
         "schema": "public",
         "table": "conversation_memory",
         "using": "(is_contact_visible_to_user(contact_id, ( SELECT auth.uid() AS uid)) OR is_admin_or_supervisor(( SELECT auth.uid() AS uid)))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "conversation_ownership_select_staff",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "conversation_ownership",
+        "using": "is_admin_or_supervisor(auth.uid())",
         "with_check": null
       },
       {
@@ -98158,6 +99392,54 @@
         "with_check": "((bucket_id = 'avatars'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin(auth.uid())))"
       },
       {
+        "cmd": "DELETE",
+        "name": "talkx_media_delete_proprio_ou_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'talkx-media'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin_or_supervisor(auth.uid())))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "talkx_media_insert_proprio_prefixo",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "talkx_media_select_proprio_ou_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'talkx-media'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin_or_supervisor(auth.uid())))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "talkx_media_update_proprio_prefixo",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": "((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
         "cmd": "INSERT",
         "name": "team_chat_files_insert",
         "permissive": "PERMISSIVE",
@@ -98420,6 +99702,11 @@
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
           "table": "messages_2026_12_02"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_12_03"
         }
       ]
     },
@@ -99800,6 +101087,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "conversation_memory",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "IA-108: quem responde a conversa (atendente ou bot) e até quando. Posse vencida = livre.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "conversation_ownership",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -102454,6 +103756,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER talkx_contact_attr_mirror_ins AFTER INSERT ON contacts FOR EACH ROW EXECUTE FUNCTION talkx_sync_contact_attribute_mirror()",
+        "events": "INSERT",
+        "function": "public.talkx_sync_contact_attribute_mirror",
+        "level": "ROW",
+        "name": "talkx_contact_attr_mirror_ins",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contacts",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER talkx_contact_attr_mirror_upd AFTER UPDATE OF company, city, state, assigned_to, lead_origin ON contacts FOR EACH ROW EXECUTE FUNCTION talkx_sync_contact_attribute_mirror()",
+        "events": "UPDATE",
+        "function": "public.talkx_sync_contact_attribute_mirror",
+        "level": "ROW",
+        "name": "talkx_contact_attr_mirror_upd",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contacts",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_contact_address_change AFTER UPDATE OF address, address_number, neighborhood, city, state, postal_code, latitude, longitude ON contacts FOR EACH ROW EXECUTE FUNCTION audit_contact_address_change()",
         "events": "UPDATE",
         "function": "public.audit_contact_address_change",
@@ -103266,6 +104590,17 @@
         "status": "enabled",
         "table": "profiles",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER talkx_seller_name_on_profile_upd AFTER UPDATE OF name ON profiles FOR EACH ROW EXECUTE FUNCTION talkx_sync_seller_name_on_profile()",
+        "events": "UPDATE",
+        "function": "public.talkx_sync_seller_name_on_profile",
+        "level": "ROW",
+        "name": "talkx_seller_name_on_profile_upd",
+        "schema": "public",
+        "status": "enabled",
+        "table": "profiles",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_revoke_sessions_on_profile_deactivate AFTER UPDATE OF is_active ON profiles FOR EACH ROW EXECUTE FUNCTION trg_revoke_sessions_on_profile_deactivate()",

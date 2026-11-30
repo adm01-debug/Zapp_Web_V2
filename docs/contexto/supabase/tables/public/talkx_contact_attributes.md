@@ -49,6 +49,16 @@ talkx_contact_attributes_select [command=SELECT; roles=authenticated; PERMISSIVE
 | 9 | `rfm_segment` | `text` | sim |  |  |  |
 | 10 | `purchases_synced_at` | `timestamp with time zone` | sim |  |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `company` | `text` | sim |  |  | X037 · empresa do contato, copiada de contacts.company (ver trigger em (2)). |
+| 13 | `city` | `text` | sim |  |  |  |
+| 14 | `state` | `text` | sim |  |  |  |
+| 15 | `owner_id` | `uuid` | sim |  |  |  |
+| 16 | `seller_name` | `text` | sim |  |  | X037 · nome do vendedor responsável, copiado de profiles.name via contacts.assigned_to. |
+| 17 | `relationship_stage` | `text` | sim |  |  | X037/X038 · estágio do relacionamento vindo do CRM 360; NULL enquanto o contato não foi sincronizado. |
+| 18 | `relationship_score` | `integer` | sim |  |  |  |
+| 19 | `crm_sentiment` | `text` | sim |  |  |  |
+| 20 | `lead_source` | `text` | sim |  |  |  |
+| 21 | `crm_synced_at` | `timestamp with time zone` | sim |  |  | X037/X038 · quando os campos de CRM desta linha foram atualizados pela última vez. |
 
 
 ## Constraints
@@ -63,10 +73,14 @@ talkx_contact_attributes_select [command=SELECT; roles=authenticated; PERMISSIVE
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| talkx_contact_attributes_company_idx | btree | company | não | sim |  | `CREATE INDEX talkx_contact_attributes_company_idx ON public.talkx_contact_attributes USING btree (company)` |
 | talkx_contact_attributes_last_purchase_idx | btree | last_purchase_at | não | sim |  | `CREATE INDEX talkx_contact_attributes_last_purchase_idx ON public.talkx_contact_attributes USING btree (last_purchase_at)` |
+| talkx_contact_attributes_owner_idx | btree | owner_id | não | sim |  | `CREATE INDEX talkx_contact_attributes_owner_idx ON public.talkx_contact_attributes USING btree (owner_id)` |
 | talkx_contact_attributes_pkey | btree | contact_id | sim | sim |  | `CREATE UNIQUE INDEX talkx_contact_attributes_pkey ON public.talkx_contact_attributes USING btree (contact_id)` |
 | talkx_contact_attributes_purchases_synced_idx | btree | purchases_synced_at | não | sim |  | `CREATE INDEX talkx_contact_attributes_purchases_synced_idx ON public.talkx_contact_attributes USING btree (purchases_synced_at)` |
 | talkx_contact_attributes_rfm_segment_idx | btree | rfm_segment | não | sim |  | `CREATE INDEX talkx_contact_attributes_rfm_segment_idx ON public.talkx_contact_attributes USING btree (rfm_segment)` |
+| talkx_contact_attributes_stage_idx | btree | relationship_stage | não | sim |  | `CREATE INDEX talkx_contact_attributes_stage_idx ON public.talkx_contact_attributes USING btree (relationship_stage)` |
+| talkx_contact_attributes_state_city_idx | btree | state, city | não | sim |  | `CREATE INDEX talkx_contact_attributes_state_city_idx ON public.talkx_contact_attributes USING btree (state, city)` |
 
 
 ## Policies (RLS)

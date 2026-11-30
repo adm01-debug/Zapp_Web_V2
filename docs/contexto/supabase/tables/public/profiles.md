@@ -121,6 +121,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | public.conversation_events | conversation_events_performed_by_fkey | performed_by | NO ACTION |
 | public.conversation_events | conversation_events_to_agent_id_fkey | to_agent_id | NO ACTION |
 | public.conversation_memory | conversation_memory_updated_by_fkey | updated_by | SET NULL |
+| public.conversation_ownership | conversation_ownership_owner_user_id_fkey | owner_user_id | SET NULL |
 | public.conversation_snoozes | conversation_snoozes_snoozed_by_fkey | snoozed_by | CASCADE |
 | public.conversation_tasks | conversation_tasks_assigned_to_fkey | assigned_to | SET NULL |
 | public.conversation_tasks | conversation_tasks_created_by_fkey | created_by | SET NULL |
@@ -271,6 +272,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | on_profile_created_seed_goals | AFTER | INSERT | ROW | enabled | public.seed_default_goals_for_profile |
 | prevent_can_download_escalation | BEFORE | UPDATE | ROW | enabled | public.prevent_can_download_escalation |
 | prevent_privilege_escalation | BEFORE | UPDATE | ROW | enabled | public.prevent_profile_privilege_escalation |
+| talkx_seller_name_on_profile_upd | AFTER | UPDATE | ROW | enabled | public.talkx_sync_seller_name_on_profile |
 | trg_revoke_sessions_on_profile_deactivate | AFTER | UPDATE | ROW | enabled | public.trg_revoke_sessions_on_profile_deactivate |
 | update_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
