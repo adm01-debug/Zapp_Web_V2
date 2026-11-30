@@ -28,6 +28,26 @@ interface FavoriteContact {
   contact_id: string;
 }
 
+/**
+ * As RPCs de conversa levantam erros com código (`already_assigned`,
+ * `not_authorized`, ...) porque o chamador original era o app V3. Numa tela, o
+ * atendente precisa da frase — sem isso ele lê "P0001".
+ */
+const ASSUME_ERRORS: Record<string, string> = {
+  already_assigned: 'Outro atendente já assumiu esta conversa. Atualize a lista.',
+  not_authorized: 'Você não faz parte da fila desta conversa.',
+  conversation_not_active: 'Conversa arquivada não pode ser assumida.',
+  concurrent_assignment: 'Outro atendente assumiu no mesmo instante. Atualize a lista.',
+  contact_not_found: 'Conversa não encontrada.',
+  profile_not_found: 'Seu usuário não tem perfil de atendente.',
+  not_authenticated: 'Sessão expirada. Entre novamente.',
+};
+
+function assumeErrorMessage(message: string | undefined): string {
+  const codigo = (message ?? '').trim();
+  return ASSUME_ERRORS[codigo] ?? 'Não foi possível assumir a conversa. Tente novamente.';
+}
+
 export function useConversationActions() {
   const [pinnedIds, setPinnedIds] = useState<Set<string>>(new Set());
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
@@ -355,6 +375,39 @@ export function useConversationActions() {
 
   // Só conta como adiada a conversa cujo prazo ainda não venceu — ao passar o
   // vencimento (tick acima), some do conjunto e a conversa volta à lista.
+  /**
+   * "Assumir": coloca o usuário logado como responsável pela conversa.
+   *
+   * A RPC `assume_conversation` já existia desde outubro (autorização por fila,
+   * auditoria em audit_logs, compare-and-set) mas NENHUMA tela a chamava — o
+   * único jeito de pegar uma conversa era transferi-la para si. Ela também
+   * registra a posse (IA-108), então o bot para de responder.
+   */
+  const assumeConversation = useCallback(async (contactId: string) => {
+    const { error } = await supabase.rpc('assume_conversation', { p_contact_id: contactId });
+    if (error) {
+      toast.error(assumeErrorMessage(error.message));
+      throw error;
+    }
+    toast.success('Conversa assumida');
+  }, []);
+
+  /**
+   * "Devolver à fila": tira o responsável e devolve o contato para `waiting`.
+   * Também libera a posse (IA-108) — o bot volta a poder responder.
+   */
+  const returnToQueue = useCallback(async (contactId: string, reason?: string) => {
+    const { error } = await supabase.rpc('return_conversation_to_queue', {
+      p_contact_id: contactId,
+      ...(reason ? { p_reason: reason } : {}),
+    });
+    if (error) {
+      toast.error('Não foi possível devolver a conversa à fila. Tente novamente.');
+      throw error;
+    }
+    toast.success('Conversa devolvida à fila');
+  }, []);
+
   const snoozedIds = useMemo(
     () => new Set([...snoozes.entries()].filter(([, until]) => until > agora).map(([id]) => id)),
     [snoozes, agora],
@@ -379,6 +432,8 @@ export function useConversationActions() {
     archiveContact,
     reopenConversation,
     transferContact,
+    assumeConversation,
+    returnToQueue,
     profileId,
   };
 }

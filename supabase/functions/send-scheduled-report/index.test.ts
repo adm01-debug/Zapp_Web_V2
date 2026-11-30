@@ -4,7 +4,7 @@
 // rejeitado; admin/supervisor e cron válido admitidos; zero lookup de
 // relatório / Resend / efeito service-role após rejeição; usuário comum não
 // recebe reportData.
-import { handleScheduledReport, isTrustedRecipient, resolveTrustedDomains } from "./index.ts";
+import { handleScheduledReport, isTrustedRecipient, occurrenceKeyFor, resolveTrustedDomains } from "./index.ts";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -58,6 +58,9 @@ function serviceMock(opts: {
   updateError?: unknown;
   updateRows?: unknown[];
   slaRows?: unknown[];
+  /** DASH-084: resposta de `claim_scheduled_report`. Default = reivindicado. */
+  claim?: unknown;
+  claimError?: unknown;
 } = {}) {
   const fromCalls: string[] = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
@@ -113,7 +116,16 @@ function serviceMock(opts: {
       return qb;
     },
     // Vault do cron (DASH-083): devolve o segredo quando a Edge consulta a RPC.
-    rpc: (name: string) => { rpcCalls.push(name); return Promise.resolve({ data: "segredo", error: null }); },
+    rpc: (name: string) => {
+      rpcCalls.push(name);
+      if (name === "claim_scheduled_report") {
+        return Promise.resolve({
+          data: opts.claim ?? { claimed: true, occurrence_key: "ocorrencia" },
+          error: opts.claimError ?? null,
+        });
+      }
+      return Promise.resolve({ data: "segredo", error: null });
+    },
   };
   return { supabase, fromCalls, updates, rpcCalls };
 }
@@ -799,4 +811,140 @@ Deno.test("dash083: vault consultado só com header de cron presente e sem CRON_
     assert(res.status === 404, "auth ok (via vault) deve alcançar o lookup e achar a config ausente");
     assert(mock.rpcCalls.includes("get_scheduled_report_cron_secret"), "com header e sem env o vault deve ser consultado");
   });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DASH-084 — execução idempotente por ocorrência.
+//
+// Antes da correção o handler só avançava `last_sent_at`/`next_send_at` DEPOIS
+// de enviar: duas chamadas simultâneas (cron sobreposto, retry do gateway ou
+// "Enviar agora" junto do cron) mandavam o mesmo e-mail duas vezes. Aceite: a
+// configuração do dashboard é reivindicada ANTES do envio; quando o claim diz
+// que o ciclo já foi enviado/está em curso, nada é enviado e a resposta marca
+// `deduplicated`. A tabela legada `scheduled_reports` não muda de comportamento.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const fullConfig = (frequency: string) => ({
+  id: "cfg-1",
+  name: "Resumo",
+  report_type: "full",
+  frequency,
+  recipients: ["ti@promobrindes.com.br"],
+  is_active: true,
+  last_sent_at: null,
+  next_send_at: null,
+});
+
+Deno.test("dash084: config reivindicada → claim antes do envio e last_occurrence_key gravada", async () => {
+  const mock = serviceMock({ config: fullConfig("daily") });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+      const body = await res.json();
+      assert(body.status === "sent", `esperado sent: ${JSON.stringify(body)}`);
+      assert(resend.calls.length === 1, `1 envio esperado, recebido ${resend.calls.length}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(mock.rpcCalls.includes("claim_scheduled_report"), "o claim deve ser chamado antes do envio");
+  const update = mock.updates.find((u) => u.table === "scheduled_report_configs");
+  assert(update, "a config precisa ser atualizada");
+  assert(typeof update.payload.last_occurrence_key === "string" && update.payload.last_occurrence_key.startsWith("daily:"),
+    `last_occurrence_key esperado (daily:...), recebido ${JSON.stringify(update.payload.last_occurrence_key)}`);
+  assert(update.payload.claimed_until === null, "o lease deve ser liberado ao concluir");
+});
+
+Deno.test("dash084: ciclo já enviado → deduplicated, zero envio e zero avanço", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), claim: { claimed: false, reason: "already_sent" } });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 200, `esperado 200 (ciclo protegido), recebido ${res.status}`);
+      const body = await res.json();
+      assert(body.deduplicated === true, `deduplicated esperado: ${JSON.stringify(body)}`);
+      assert(body.reason === "already_sent", `reason esperado already_sent: ${JSON.stringify(body)}`);
+      assert(body.last_sent_advanced === false, "nada foi enviado, então nada avança");
+      assert(resend.calls.length === 0, `nenhum envio esperado, recebido ${resend.calls.length}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(mock.updates.length === 0, `nenhum UPDATE esperado: ${JSON.stringify(mock.updates)}`);
+});
+
+Deno.test("dash084: execução em curso (lease válido) → deduplicated e zero envio", async () => {
+  const mock = serviceMock({ config: fullConfig("weekly"), claim: { claimed: false, reason: "in_progress" } });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      const body = await res.json();
+      assert(body.deduplicated === true && body.reason === "in_progress",
+        `esperado in_progress: ${JSON.stringify(body)}`);
+      assert(resend.calls.length === 0, "nada pode sair enquanto outra execução tem o lease");
+    });
+  } finally {
+    resend.restore();
+  }
+});
+
+Deno.test("dash084: config inativa → 409 sem envio (ciclo encerrado, não erro do provedor)", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), claim: { claimed: false, reason: "inactive" } });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 409, `esperado 409, recebido ${res.status}`);
+      const body = await res.json();
+      assert(body.success === false && body.deduplicated === true, `esperado deduplicated: ${JSON.stringify(body)}`);
+      assert(resend.calls.length === 0, "config inativa não envia");
+    });
+  } finally {
+    resend.restore();
+  }
+});
+
+Deno.test("dash084: erro no claim → 500 fail closed, zero envio", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), claimError: { message: "boom" } });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      assert(res.status === 500, `esperado 500, recebido ${res.status}`);
+      assert(resend.calls.length === 0, "sem claim confirmado não se envia");
+    });
+  } finally {
+    resend.restore();
+  }
+});
+
+Deno.test("dash084: tabela legada scheduled_reports não usa claim (sem regressão)", async () => {
+  const mock = serviceMock({
+    report: { id: crypto.randomUUID(), report_type: "dashboard_summary", recipients: [], frequency: "daily" },
+  });
+  const res = await handleScheduledReport(
+    makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } }),
+    { supabase: mock.supabase, cronSecret: "segredo" },
+  );
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(!mock.rpcCalls.includes("claim_scheduled_report"), "o legado não passa pelo claim");
+});
+
+Deno.test("dash084: chave de ocorrência por frequência", () => {
+  const at = new Date("2026-11-29T12:00:00Z");
+  assert(occurrenceKeyFor("daily", at) === "daily:2026-11-29", occurrenceKeyFor("daily", at));
+  assert(occurrenceKeyFor("weekly", at) === "weekly:2026-S48", occurrenceKeyFor("weekly", at));
+  assert(occurrenceKeyFor("biweekly", at) === "biweekly:2026-S48", occurrenceKeyFor("biweekly", at));
+  assert(occurrenceKeyFor("monthly", at) === "monthly:2026-11", occurrenceKeyFor("monthly", at));
+  // Virada de ano: 2027-01-01 é sexta da semana ISO 53 de 2026.
+  assert(occurrenceKeyFor("weekly", new Date("2027-01-01T12:00:00Z")) === "weekly:2027-S53",
+    occurrenceKeyFor("weekly", new Date("2027-01-01T12:00:00Z")));
+  // custom é sob demanda: a chave muda a cada hora (nunca bloqueia o botão).
+  const customA = occurrenceKeyFor("custom", new Date("2026-11-29T12:00:00Z"));
+  const customB = occurrenceKeyFor("custom", new Date("2026-11-29T13:00:00Z"));
+  assert(customA !== customB, "custom não pode colidir entre horas");
 });

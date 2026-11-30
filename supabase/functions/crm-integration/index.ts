@@ -822,6 +822,48 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
           .select('contact_id,numero_e164').in('numero_e164', phones.flatMap((phone) => [phone, `+${phone}`])),
         callCompaniesBatch: (phones) => externalClient.rpc('get_companies_by_phones_batch', { p_phones: phones }),
       });
+    } else if (action === 'attributesBatch') {
+      // X038 · traz do CRM 360 os atributos comerciais (estágio, score, sentimento, origem)
+      // dos contatos vinculados e grava na projeção `talkx_contact_attributes` em lote.
+      if (isServiceRequest || isCronRequest || !Array.isArray(body.contactIds) || body.contactIds.length < 1 ||
+        body.contactIds.length > 100 || body.contactIds.some((id) => !isValidUUID(id))) {
+        return errorResponse('Contact batch is invalid', 400, req);
+      }
+      if (!await userHasPermission('view_contacts')) return errorResponse('Forbidden', 403, req);
+      const contactIds = [...new Set(body.contactIds as string[])];
+      const { data: links, error: linksError } = await canonicalUser.from('crm_contact_links')
+        .select('zapp_contact_id,external_contact_id').in('zapp_contact_id', contactIds);
+      if (linksError) throw new Error(`CRM_ATTR_LINKS:${linksError.code || 'unknown'}`);
+      const externalIds = [...new Set((links || []).map((l) => l.external_contact_id))].filter(Boolean);
+      if (externalIds.length === 0) {
+        data = { received: contactIds.length, linked: 0, updated: 0 };
+      } else {
+        const result = await withTimeout(externalClient.from('contacts')
+          .select('id,relationship_stage,relationship_score,sentiment,source')
+          .in('id', externalIds));
+        if (result.error) throw new Error(`CRM_ATTR_READ:${result.error.code || 'unknown'}`);
+        const byExternal = new Map<string, Record<string, unknown>>();
+        for (const row of (result.data || []) as Record<string, unknown>[]) {
+          byExternal.set(String(row.id), row);
+        }
+        const rows = (links || []).flatMap((link) => {
+          const origem = byExternal.get(link.external_contact_id);
+          if (!origem) return [];
+          const sentimento = sentimentForExternalCrm(origem.sentiment);
+          return [{
+            contact_id: link.zapp_contact_id,
+            relationship_stage: nonEmptyText(origem.relationship_stage),
+            relationship_score: typeof origem.relationship_score === 'number' ? origem.relationship_score : null,
+            crm_sentiment: sentimento,
+            lead_source: nonEmptyText(origem.source),
+          }];
+        });
+        const { data: updated, error: writeError } = rows.length > 0
+          ? await canonical.rpc('talkx_apply_contact_attributes_batch', { p_rows: rows })
+          : { data: 0, error: null };
+        if (writeError) throw new Error(`CRM_ATTR_WRITE:${writeError.code || 'unknown'}`);
+        data = { received: contactIds.length, linked: rows.length, updated: Number(updated ?? 0) };
+      }
     } else if (action === 'rpc') {
       const { data: isAdmin, error: adminError } = await canonical.rpc('is_admin_or_supervisor', { _user_id: userId });
       if (adminError || !isAdmin) return errorResponse('Forbidden', 403, req);

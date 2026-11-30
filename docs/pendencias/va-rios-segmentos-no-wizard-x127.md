@@ -1,6 +1,6 @@
 # X127 — Vários segmentos no wizard
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
@@ -17,6 +17,16 @@ Vários segmentos no wizard.
 - **Existe hoje** (evidência da auditoria): Seleção única
 - **Falta**: Multi
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## Implementado (conferido no codigo — o doc estava defasado)
+
+- `useCampaignEditor.ts:470` — `segmentIds` e lista (com migracao do rascunho antigo de segmento unico: `segment_id` vira `[segment_id]`).
+- `:473` — `toggleSegmentId`: adicionar/remover sem duplicar (`prev.includes`), a ordem escolhida e a ordem gravada.
+- `:730` — `selectedSegments`; `:752` — contagem da UNIAO (`countAudience(null, segmentIds)`), nao a soma dos segmentos.
+- `TalkXCampaignWizard.tsx:469,490` — chips de selecao multipla com `aria-pressed` e botao de remover por segmento.
+- `supabase/migrations/20261009032420_x057b_rpc_segmentos.sql:594` — a RPC grava a lista inteira em `talkx_campaign_segments` (duplicata barrada pelo indice unico).
+
+Falta nada de UI ou banco; o que estava pendente era o CTA, que entrou no X119.
 
 ## Camadas afetadas
 
