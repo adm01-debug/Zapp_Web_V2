@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee0e4ef4c33ae7ca490ee8eaff1326eafdefeae0` (2026-11-29T23:20:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ff1befa6f7153ac165da2695407978bf22958bec` (2026-11-30T10:30:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -406,15 +406,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97761 nós · 164184 arestas · 9105 comunidades · grafo do commit `ee0e4ef4`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), lucide-react (1415), react (1317), cn (1045), vitest (1022), TalkXSuppression.tsx (934), ExternalProductManagement.tsx (659), ref_node_fs (628), DashboardView.tsx (619), chat.ts (524), validation.ts (490), ref_https (455)
+- 97762 nós · 164185 arestas · 9109 comunidades · grafo do commit `ff1befa6`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1395), cn (1027), lucide-react (972), vitest (929), button.tsx (775), TalkXSuppression.tsx (629), validation.ts (578), ExternalProductManagement.tsx (513), DashboardView.tsx (498), ref_node_assert (481), ref_node_fs (476)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (32)
 - docs/DB-INVENTORY.md (28)
-- docs/talkx/ESTADOS.md (26)
+- docs/talkx/ESTADOS.md (25)
 - ESTADO.md (24)
 - supabase/schema-manifest.json (18)
 - src/integrations/supabase/types.ts (17)
@@ -496,7 +496,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `.github/PULL_REQUEST_TEMPLATE.md` (65 linhas)
-- `AGENTS.md` — AGENTS.md — Zapp Web V2 (108 linhas)
+- `AGENTS.md` — AGENTS.md — Zapp Web V2 (120 linhas)
 - `AUDIT-A-PROCESSAR-261031.md` — Auditoria ? _a-processar/ZAPP_WEB_V2_LOCAL/Zapp_Web_V2 (119 linhas)
 - `CHANGELOG.md` — Changelog (90 linhas)
 - `CLAUDE.md` (2 linhas)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `ff1befa6` docs(agentes): worktree só em ~/projetos/_worktrees (regra de onde fica o código) (#3467)
 - 2026-11-29 `ee0e4ef4` fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)
 - 2026-11-29 `a77d228e` chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)
 - 2026-11-29 `9a1ee76e` fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `c0c906b1` docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)
 - 2026-11-29 `992227ce` docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)
 - 2026-11-28 `7f0ca355` chore(contexto): main recebe o snapshot gerado (automatico) (#3434)
-- 2026-11-28 `e363c30b` chore(docs): F17, E09 e E83 verificados como prontos (#3444)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

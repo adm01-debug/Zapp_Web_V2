@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ee0e4ef4c33ae7ca490ee8eaff1326eafdefeae0",
+  "sha": "ff1befa6f7153ac165da2695407978bf22958bec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 02:25 UTC",
+  "generated_at": "2026-11-30 14:15 UTC",
   "files_total": 14829,
   "code_files": 8342,
   "code_lines": 1259226
@@ -436144,10 +436144,19 @@
   }
  },
  "git": {
-  "sha": "ee0e4ef4c33ae7ca490ee8eaff1326eafdefeae0",
+  "sha": "ff1befa6f7153ac165da2695407978bf22958bec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ff1befa",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees (regra de onde fica o código) (#3467)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "ee0e4ef",
     "date": "2026-11-29",
@@ -436765,19 +436774,6 @@
     "files": [
      "supabase/migrations/20261127170000_rpc_resumo_orcamento_ia.sql"
     ]
-   },
-   {
-    "sha": "809dc4b",
-    "date": "2026-11-26",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#3425)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "scripts/db-audit/grants-baseline.json",
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -436796,14 +436792,6 @@
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
     3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    2
    ],
    [
     "docs/pendencias/bota-es-de-a-cone-do-crm-360a-a11ycrm04.md",
@@ -436830,6 +436818,10 @@
     2
    ],
    [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
     "src/components/talkx/TalkXTemplateTestDialog.tsx",
     2
    ],
@@ -436848,6 +436840,10 @@
    [
     "src/hooks/integrations/useTalkXMonitorPanel.ts",
     2
+   ],
+   [
+    "AGENTS.md",
+    1
    ],
    [
     "src/components/inbox/MediaPreview.tsx",
