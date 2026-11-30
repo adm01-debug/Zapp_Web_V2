@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `317f98f2ef97161d121e180b79e26768307b1c93` (2026-11-29T22:05:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df47c9155b701cfbc654fd9adc50a0e4ce9c9fbd` (2026-11-29T22:23:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14969 |
 | arquivos_codigo | 5277 |
-| linhas_codigo | 977608 |
+| linhas_codigo | 977615 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,24 +406,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97576 nós · 163865 arestas · 9087 comunidades · grafo do commit `317f98f2`
+- 97576 nós · 163865 arestas · 9087 comunidades · grafo do commit `df47c915`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5504), lucide-react (1148), tooltip.tsx (1019), useAuth (994), vitest (858), TalkXSuppression.tsx (808), ref_node_fs (699), DashboardView.tsx (616), @tanstack/react-query (593), validation.ts (541), cn (525), ref_https (520)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (33)
-- docs/DB-INVENTORY.md (30)
+- supabase/deployment-manifest.json (32)
+- docs/DB-INVENTORY.md (29)
 - docs/talkx/ESTADOS.md (26)
-- ESTADO.md (25)
-- supabase/schema-manifest.json (20)
-- src/integrations/supabase/types.ts (19)
-- supabase/schema-catalog.json (18)
-- .github/workflows/db-guard.yml (14)
-- scripts/db-audit/grants-baseline.json (13)
-- .github/workflows/ci.yml (10)
+- ESTADO.md (24)
+- supabase/schema-manifest.json (19)
+- src/integrations/supabase/types.ts (18)
+- supabase/schema-catalog.json (17)
+- .github/workflows/db-guard.yml (13)
+- scripts/db-audit/grants-baseline.json (12)
 - docs/agentes/github-ci.md (10)
 - docs/pendencias/_ordem.md (10)
+- .github/workflows/ci.yml (9)
 - docs/ci/README.md (9)
 - scripts/ci/ci-docs-baseline.unit.mjs (8)
 - PENDENCIAS.md (7)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `df47c915` fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)
 - 2026-11-29 `317f98f2` feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)
 - 2026-11-29 `7b34b5ae` fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)
 - 2026-11-29 `3a12cbbf` fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `de83dab8` feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)
 - 2026-11-28 `e4f1c2cc` feat: Monitor le os numeros da RPC talkx_monitor_panel (X140) (#3437)
 - 2026-11-28 `9b8092cf` feat: Monitor do Talk X vira aba com rota propria (X145 + X052) (#3436)
-- 2026-11-28 `30bb8712` feat(journey): monta a aba Journey com filtros, timeline e estatisticas (#3435)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

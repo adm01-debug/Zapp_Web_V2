@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "317f98f2ef97161d121e180b79e26768307b1c93",
+  "commit": "df47c9155b701cfbc654fd9adc50a0e4ce9c9fbd",
   "branch": "main",
-  "data_commit": "2026-11-29T22:05:54-03:00",
+  "data_commit": "2026-11-29T22:23:28-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "df47c915",
+    "data": "2026-11-29",
+    "assunto": "fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)"
+   },
    {
     "sha": "317f98f2",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "5bddef57",
     "data": "2026-11-26",
     "assunto": "fix(db): ledger de orçamento de IA fica visível (resumo agregado para admin) (#3419)"
-   },
-   {
-    "sha": "809dc4b6",
-    "data": "2026-11-26",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#3425)"
    }
   ],
-  "arquivos_mudados_7d": 1887,
+  "arquivos_mudados_7d": 1890,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 718
+    "mudancas": 702
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 247
+    "mudancas": 239
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 158
+    "mudancas": 157
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 156
+    "mudancas": 155
    },
    {
     "pasta": "src/components/contacts",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
@@ -211,31 +211,27 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 19
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 18
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 14
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 17
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
@@ -244,6 +240,10 @@
    {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -270,14 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/db-audit/known-violations.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/inbox/chat/ChatPanelHeader.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/talkx/TalkXView.tsx",
     "mudancas": 6
    },
@@ -290,11 +282,19 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/evolution-api/index.ts",
-    "mudancas": 6
+    "arquivo": ".github/workflows/types-sync.yml",
+    "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/types-sync.yml",
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/db-audit/known-violations.json",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/e2e-isolated/images.lock.json",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14969,
   "arquivos_codigo": 5277,
-  "linhas_codigo": 977608,
+  "linhas_codigo": 977615,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -632,7 +632,7 @@
   },
   "scripts/ci": {
    "arquivos": 231,
-   "linhas": 50610
+   "linhas": 50617
   },
   "scripts/db": {
    "arquivos": 2,

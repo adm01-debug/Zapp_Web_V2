@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "317f98f2ef97161d121e180b79e26768307b1c93",
+  "sha": "df47c9155b701cfbc654fd9adc50a0e4ce9c9fbd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 01:07 UTC",
+  "generated_at": "2026-11-30 01:25 UTC",
   "files_total": 14816,
   "code_files": 8342,
-  "code_lines": 1259189
+  "code_lines": 1259196
  },
  "version": "1.3.2",
- "facts_hash": "7b5fd1b35da934c2",
+ "facts_hash": "d2b98df4446e1482",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77869,7 +77869,7 @@
   {
    "module": "scripts",
    "files": 508,
-   "lines": 107128,
+   "lines": 107135,
    "tables": [
     "a",
     "alem_do_limite",
@@ -303117,7 +303117,7 @@
   },
   "scripts/ci/e2e-isolated-legacy-workflow.unit.mjs": {
    "path": "scripts/ci/e2e-isolated-legacy-workflow.unit.mjs",
-   "lines": 164,
+   "lines": 169,
    "env": [
     "PATH",
     "RECORDED"
@@ -304478,7 +304478,7 @@
   },
   "scripts/ci/marcador-specs.unit.mjs": {
    "path": "scripts/ci/marcador-specs.unit.mjs",
-   "lines": 100
+   "lines": 102
   },
   "scripts/ci/matriz-oth013-validar.py": {
    "path": "scripts/ci/matriz-oth013-validar.py",
@@ -436132,10 +436132,22 @@
   }
  },
  "git": {
-  "sha": "317f98f2ef97161d121e180b79e26768307b1c93",
+  "sha": "df47c9155b701cfbc654fd9adc50a0e4ce9c9fbd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "df47c91",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)",
+    "files": [
+     ".github/workflows/e2e-logado.yml",
+     "scripts/ci/e2e-isolated-legacy-workflow.unit.mjs",
+     "scripts/ci/e2e-recovery.unit.mjs",
+     "scripts/ci/marcador-specs.unit.mjs"
+    ]
+   },
    {
     "sha": "317f98f",
     "date": "2026-11-29",
@@ -436762,19 +436774,6 @@
      "supabase/schema-catalog.json",
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "d91ac94",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(db): cron de retenção do copiloto nunca gravou (subquery + kind errado) (#3417)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "supabase/migrations/20261127140000_fix_retencao_copiloto.sql",
-     "supabase/migrations/20261127150000_recover_talkx_send_budget_internal.sql",
-     "supabase/schema-catalog.json",
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -436788,7 +436787,7 @@
    ],
    [
     "docs/DB-INVENTORY.md",
-    5
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -436800,14 +436799,6 @@
    ],
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
-    3
-   ],
-   [
-    "supabase/schema-catalog.json",
-    3
-   ],
-   [
-    "supabase/schema-manifest.json",
     3
    ],
    [
@@ -436856,6 +436847,14 @@
    ],
    [
     "scripts/db-audit/grants-baseline.json",
+    2
+   ],
+   [
+    "supabase/schema-catalog.json",
+    2
+   ],
+   [
+    "supabase/schema-manifest.json",
     2
    ]
   ]

@@ -1314,7 +1314,7 @@
   {
    "arquivo": "scripts/ci/e2e-isolated-legacy-workflow.unit.mjs",
    "tipo": "unit",
-   "linhas": 164,
+   "linhas": 169,
    "testa": [
     "scripts/ci/workflow-test-support.mjs",
     "scripts/e2e-isolated/runtime-contract.mjs"
@@ -1791,7 +1791,7 @@
   {
    "arquivo": "scripts/ci/marcador-specs.unit.mjs",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 102,
    "testa": [
     "scripts/ci/marcador-specs.mjs",
     "scripts/ci/workflow-test-support.mjs"
