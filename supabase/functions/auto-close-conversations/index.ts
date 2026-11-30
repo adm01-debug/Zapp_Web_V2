@@ -7,11 +7,18 @@
  *
  * Contrato de autorização (decisão de decomposição 2026-10-04):
  *   - Preflight CORS continua livre (`handleCors`).
- *   - A autorização acontece ANTES de qualquer parse/configuração, scan global e
- *     criação/uso do cliente service role.
- *   - Execução automática (cron): header dedicado `x-cron-secret` igual a `CRON_SECRET`
- *     (env), comparado em tempo constante. `CRON_SECRET` vazio/ausente NÃO habilita o
- *     caminho do cron (fail-closed).
+ *   - A autorização acontece ANTES de qualquer parse/configuração, scan global,
+ *     insert ou update. O cliente service role é criado antes do gate (como em
+ *     `send-scheduled-report`), mas só para o fallback de leitura do cron secret
+ *     dedicado no Vault abaixo — nenhum `.from()` roda antes de autorizar.
+ *   - Execução automática (cron): header dedicado `x-cron-secret` válido contra
+ *     `CRON_SECRET` (env, compartilhado do projeto) OU o segredo DEDICADO deste job
+ *     no Vault (`auto_close_conversations_cron_secret`, RPC SECURITY DEFINER
+ *     `get_auto_close_conversations_cron_secret`, PK-22) — ambos comparados em tempo
+ *     constante. O Vault é checado SEMPRE que há header, não só quando `CRON_SECRET`
+ *     está vazio, porque este job sempre manda o segredo do Vault, nunca o
+ *     `CRON_SECRET` compartilhado (ver nota em `authorizeCaller`). Nenhum dos dois
+ *     configurado/batendo NÃO habilita o caminho do cron (fail-closed).
  *   - Execução manual: JWT válido de admin/supervisor, verificado pela RPC canônica
  *     `is_admin_or_supervisor`.
  */
@@ -27,7 +34,7 @@ export const CRON_SECRET_ENV = "CRON_SECRET";
 /** Seam de teste: tudo que o handler precisa do mundo externo pode ser injetado. */
 export interface AutoCloseInjected {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  supabase?: any; // client service role (trabalho real, criado SÓ após autorizar)
+  supabase?: any; // client service role (criado antes do gate só p/ fallback do cron secret no Vault; scan/insert/update só após autorizar)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   authClient?: any; // client anon p/ verificar JWT + papel (getUser + rpc)
   cronSecret?: string; // valor de CRON_SECRET (teste)
@@ -55,6 +62,8 @@ async function authorizeCaller(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     authClient?: any;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    supabase?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     makeAuthClient: (authHeader: string) => any;
   },
 ): Promise<AuthzResult> {
@@ -62,8 +71,22 @@ async function authorizeCaller(
 
   // Caminho do cron: header dedicado presente (não-vazio) → compara em tempo constante.
   if (cronHeader) {
-    if (opts.cronSecret === "") return { ok: false, status: 401, message: "Unauthorized" };
-    if (timingSafeEqual(cronHeader, opts.cronSecret)) return { ok: true };
+    // 1) CRON_SECRET (env) compartilhado do projeto, quando configurado.
+    if (opts.cronSecret.length > 0 && timingSafeEqual(cronHeader, opts.cronSecret)) return { ok: true };
+
+    // 2) PK-22: segredo DEDICADO deste job no Vault (RPC SECURITY DEFINER). Checado
+    // SEMPRE que há header — não só quando `CRON_SECRET` (env) está vazio: esse job
+    // nunca manda o valor de `CRON_SECRET`, só o do Vault, então "cair" para o Vault
+    // apenas na ausência do env deixaria o cron 401 para sempre caso `CRON_SECRET`
+    // já esteja configurado para outro consumidor (defeito-irmão do DASH-083, achado
+    // em `send-scheduled-report`, replicado aqui de propósito). Só uma leitura de
+    // RPC, sem scan nem efeito, antes de decidir a autorização.
+    if (typeof opts.supabase?.rpc === "function") {
+      const { data, error } = await opts.supabase.rpc("get_auto_close_conversations_cron_secret");
+      const vaultSecret = error ? "" : typeof data === "string" ? data : "";
+      if (vaultSecret.length > 0 && timingSafeEqual(cronHeader, vaultSecret)) return { ok: true };
+    }
+
     return { ok: false, status: 401, message: "Unauthorized" };
   }
 
@@ -101,9 +124,15 @@ export async function handleAutoCloseConversations(
     const serviceKey = readEnv("SUPABASE_SERVICE_ROLE_KEY") ?? "";
     const cronSecret = injected?.cronSecret ?? readEnv(CRON_SECRET_ENV) ?? "";
 
-    // ── 0. AUTORIZAÇÃO — antes de qualquer cliente service role, parse ou scan ──
+    // ── 0. Cliente service role: criado ANTES do gate só para o fallback de
+    // leitura do cron secret dedicado no Vault (padrão send-scheduled-report) —
+    // nenhum scan, insert ou update roda aqui; isso só acontece depois de autorizar.
+    const supabase = (injected?.supabase ?? createClient(supabaseUrl, serviceKey)) as SupabaseClient;
+
+    // ── 1. AUTORIZAÇÃO — antes de qualquer parse, scan global, insert ou update ──
     const authz = await authorizeCaller(req, {
       cronSecret,
+      supabase,
       authClient: injected?.authClient,
       makeAuthClient: (authHeader: string) =>
         createClient(supabaseUrl, anonKey, {
@@ -114,9 +143,6 @@ export async function handleAutoCloseConversations(
     if (!authz.ok) {
       return errorResponse(authz.message, authz.status, req);
     }
-
-    // ── 1. Cliente service role só AGORA (a autorização já decidiu) ──
-    const supabase = (injected?.supabase ?? createClient(supabaseUrl, serviceKey)) as SupabaseClient;
 
     // Get auto-close config
     const { data: config, error: configError } = await supabase
@@ -142,7 +168,10 @@ export async function handleAutoCloseConversations(
       .from("contacts")
       .select("id, name, phone, assigned_to")
       .lt("updated_at", cutoffDate.toISOString())
-      .not("assigned_to", "is", null);
+      .not("assigned_to", "is", null)
+      .in("conversation_status", ["open", "waiting"])
+      .is("deleted_at", null)
+      .limit(200);
 
     if (staleError) {
       log.error("Error finding stale contacts", { error: staleError.message });
@@ -158,7 +187,28 @@ export async function handleAutoCloseConversations(
     const failures: string[] = [];
 
     for (const contact of staleContacts) {
-      // R2-API-028: cada escrita é conferida. `closed` só sobe quando as três
+      // PK-02: fecha pela RPC canônica — ela é quem atualiza
+      // `contacts.conversation_status` para 'resolved' (dentro da mesma
+      // transação do insert em `conversation_closures` e `conversation_events`).
+      // Se a RPC falhar, não manda despedida nem desatribui: a conversa
+      // continua aberta de verdade, sem o app achar que foi encerrada.
+      const { error: closureError } = await supabase.rpc("close_conversation_atomic", {
+        p_contact_id: contact.id,
+        p_client_request_id: crypto.randomUUID(),
+        p_close_reason: "inactivity",
+        p_outcome: "auto_closed",
+      });
+      if (closureError) {
+        failedCount++;
+        failures.push(`${contact.id}: closure: ${errorReason(closureError)}`);
+        log.error("Failed to auto-close conversation", {
+          contactId: contact.id,
+          errors: [`closure: ${errorReason(closureError)}`],
+        });
+        continue;
+      }
+
+      // R2-API-028: cada escrita é conferida. `closed` só sobe quando todas
       // concluem — antes o laço somava encerramento ignorando o `error`.
       const stepErrors: string[] = [];
 
@@ -171,14 +221,6 @@ export async function handleAutoCloseConversations(
         });
         if (messageError) stepErrors.push(`message: ${errorReason(messageError)}`);
       }
-
-      const { error: closureError } = await supabase.from("conversation_closures").insert({
-        contact_id: contact.id,
-        close_reason: "inactivity",
-        outcome: "auto_closed",
-        notes: `Auto-closed after ${config.inactivity_hours}h of inactivity`,
-      });
-      if (closureError) stepErrors.push(`closure: ${errorReason(closureError)}`);
 
       const { error: unassignError } = await supabase
         .from("contacts")
