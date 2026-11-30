@@ -168,8 +168,15 @@ jobs:
 
       # Mesma issue e marcador de causa. Só o resumo já redigido fornece IDs;
       # falha anterior à coleta ou na limpeza também mantém o alerta aberto.
+      # E83: `failure()` não cobre o job cancelado por `timeout-minutes` (a
+      # conclusão vira `cancelled`), então o estouro de tempo passava em silêncio
+      # e nenhuma issue era aberta. `cancelled()` cobre o timeout e também o
+      # cancelamento manual — nos dois casos a suíte logada não ficou verde.
       - name: 🚨 Abrir/comentar a issue da suite logada
-        if: failure() && steps.checkout.outcome == 'success'
+        if: >-
+          (failure() || cancelled()) &&
+          steps.checkout.outcome == 'success' &&
+          github.ref == 'refs/heads/main'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           TITULO: "[e2e-logado] Suíte logada quebrada na main"
