@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)",
    "chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)",
    "fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)",
    "docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)",
-   "fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)",
-   "feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)"
+   "fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

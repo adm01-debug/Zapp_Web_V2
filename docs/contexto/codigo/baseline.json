@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a77d228e3af092cadb0b86386a3b88ec81ad84a9",
+  "commit": "ee0e4ef4c33ae7ca490ee8eaff1326eafdefeae0",
   "branch": "main",
-  "data_commit": "2026-11-29T23:06:19-03:00",
+  "data_commit": "2026-11-29T23:20:20-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee0e4ef4",
+    "data": "2026-11-29",
+    "assunto": "fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)"
+   },
    {
     "sha": "a77d228e",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "196b1bae",
     "data": "2026-11-27",
     "assunto": "feat(talkx): tela para arquivar, duplicar, excluir e testar template (#3426)"
-   },
-   {
-    "sha": "c6865c72",
-    "data": "2026-11-27",
-    "assunto": "feat(admin): aba Tarefas agendadas passa a ver todos os 30 jobs do banco (#3422)"
    }
   ],
-  "arquivos_mudados_7d": 1905,
+  "arquivos_mudados_7d": 1907,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 703
+    "mudancas": 705
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14982,
   "arquivos_codigo": 5277,
-  "linhas_codigo": 977615,
+  "linhas_codigo": 977645,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2367,
-   "linhas": 402869
+   "linhas": 402899
   },
   "src/config": {
    "arquivos": 3,

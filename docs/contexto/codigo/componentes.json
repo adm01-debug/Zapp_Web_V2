@@ -7076,7 +7076,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -7088,7 +7088,7 @@
     "VideoPreview"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 294,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useDownloadPermission",

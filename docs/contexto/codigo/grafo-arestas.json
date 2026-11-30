@@ -3209,6 +3209,8 @@
   "src/components/inbox/MediaPreview.tsx": [
    "src/components/inbox/VideoFullscreen.tsx",
    "src/components/inbox/hoverActions.ts",
+   "src/components/inbox/media-gallery/MediaPreviewDialog.tsx",
+   "src/components/inbox/media-gallery/mediaUtils.ts",
    "src/components/ui/button.tsx",
    "src/hooks/communication/useMediaElementVolume.ts",
    "src/hooks/storage/useResolvedStorageUrl.ts",

@@ -7658,7 +7658,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 171,
    "testa": [
     "src/components/inbox/MediaPreview.tsx"
    ],

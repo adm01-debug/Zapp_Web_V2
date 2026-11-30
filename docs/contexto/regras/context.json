@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a77d228e3af092cadb0b86386a3b88ec81ad84a9",
+  "sha": "ee0e4ef4c33ae7ca490ee8eaff1326eafdefeae0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 02:21 UTC",
+  "generated_at": "2026-11-30 02:25 UTC",
   "files_total": 14829,
   "code_files": 8342,
-  "code_lines": 1259196
+  "code_lines": 1259226
  },
  "version": "1.3.2",
- "facts_hash": "d2b98df4446e1482",
+ "facts_hash": "226069c5d194b3c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78207,7 +78207,7 @@
   {
    "module": "src/components",
    "files": 2367,
-   "lines": 402869,
+   "lines": 402899,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -125262,6 +125262,12 @@
    {
     "file": "src/components/inbox/MediaPreview.tsx",
     "field": "type",
+    "value": "document",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/inbox/MediaPreview.tsx",
+    "field": "type",
     "value": "spring",
     "kind": "escreve"
    },
@@ -160731,15 +160737,15 @@
    },
    {
     "file": "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx",
-    "name": "Enter no cartão abre o documento em nova aba"
+    "name": "Enter no cartão abre o visualizador interno (não window.open)"
    },
    {
     "file": "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx",
-    "name": "Espaço abre o documento e o preventDefault evita rolar a conversa"
+    "name": "Espaço abre o visualizador interno e o preventDefault evita rolar a conversa"
    },
    {
     "file": "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx",
-    "name": "tecla no botão Baixar não abre o documento junto"
+    "name": "tecla no botão Baixar não abre o visualizador junto"
    },
    {
     "file": "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx",
@@ -261857,7 +261863,8 @@
       "compara:src/components/schedule/ScheduleCalendarView.tsx",
       "compara:src/components/team-chat/teamChatParts.tsx",
       "compara:src/hooks/chat/useChatSearch.ts",
-      "compara:supabase/functions/_shared/messaging/evolution-go.ts"
+      "compara:supabase/functions/_shared/messaging/evolution-go.ts",
+      "escreve:src/components/inbox/MediaPreview.tsx"
      ],
      "interactive": [
       "compara:src/components/inbox/ForwardMessageDialog.tsx",
@@ -326213,7 +326220,7 @@
   },
   "src/components/inbox/MediaPreview.tsx": {
    "path": "src/components/inbox/MediaPreview.tsx",
-   "lines": 269,
+   "lines": 294,
    "exports": [
     "function DocumentPreview",
     "const VideoPreview",
@@ -326225,6 +326232,11 @@
     "HTTP ${response.status}"
    ],
    "status_values": [
+    {
+     "field": "type",
+     "value": "document",
+     "kind": "escreve"
+    },
     {
      "field": "type",
      "value": "spring",
@@ -328790,14 +328802,14 @@
   },
   "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx": {
    "path": "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx",
-   "lines": 166,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "U2 — documento do balão abre pelo teclado",
     "o cartão é um botão com nome acessível e entra na ordem do Tab",
-    "Enter no cartão abre o documento em nova aba",
-    "Espaço abre o documento e o preventDefault evita rolar a conversa",
-    "tecla no botão Baixar não abre o documento junto",
+    "Enter no cartão abre o visualizador interno (não window.open)",
+    "Espaço abre o visualizador interno e o preventDefault evita rolar a conversa",
+    "tecla no botão Baixar não abre o visualizador junto",
     "U2 — vídeo do balão abre pelo teclado",
     "o quadro do vídeo é um botão e o Enter abre a tela cheia",
     "com erro de carregamento o quadro deixa de ser botão"
@@ -436132,10 +436144,20 @@
   }
  },
  "git": {
-  "sha": "a77d228e3af092cadb0b86386a3b88ec81ad84a9",
+  "sha": "ee0e4ef4c33ae7ca490ee8eaff1326eafdefeae0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ee0e4ef",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)",
+    "files": [
+     "src/components/inbox/MediaPreview.tsx",
+     "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx"
+    ]
+   },
    {
     "sha": "a77d228",
     "date": "2026-11-29",
@@ -436756,21 +436778,6 @@
      "supabase/schema-catalog.json",
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "f3061b6",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: painel mostra o orçamento de envio da campanha (talkx_campaign_pace destravado para admin) (#3406)",
-    "files": [
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXAnalytics.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignPaceCard.test.tsx",
-     "src/components/talkx/analytics/TalkXCampaignPaceCard.tsx",
-     "src/hooks/integrations/__tests__/useTalkXCampaignPace.test.ts",
-     "src/hooks/integrations/useTalkXCampaignPace.ts",
-     "supabase/migrations/20261127001500_talkx_campaign_pace_orcamento_interno.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -436780,7 +436787,7 @@
    ],
    [
     "docs/talkx/ESTADOS.md",
-    7
+    6
    ],
    [
     "ESTADO.md",
@@ -436843,15 +436850,15 @@
     2
    ],
    [
+    "src/components/inbox/MediaPreview.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/__tests__/MediaPreview.teclado.test.tsx",
+    1
+   ],
+   [
     "docs/PRONTO_PRODUCAO.md",
-    1
-   ],
-   [
-    "src/components/inbox/chat/ChatDialogs.tsx",
-    1
-   ],
-   [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
     1
    ]
   ]
