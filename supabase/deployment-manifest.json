@@ -871,8 +871,8 @@
     },
     {
       "path": "supabase/functions/send-scheduled-report/index.ts",
-      "bytes": 28740,
-      "sha256": "b1301554c6df3108aee749b2627310868a2e021aa9c5ba61244f69a6f440d4db"
+      "bytes": 29199,
+      "sha256": "f0172c6407bd745f2053e65497caffafc19842e2af455c7ad9e37f426c719519"
     },
     {
       "path": "supabase/functions/sentiment-alert/index.ts",
@@ -2634,7 +2634,7 @@
       "name": "send-scheduled-report",
       "entrypoint": "supabase/functions/send-scheduled-report/index.ts",
       "verify_jwt": false,
-      "source_sha256": "7b26d1069a3321bf5d0c77bee518ad7841ef50d8644153a0efda04da703bc1af",
+      "source_sha256": "fab2a3b7ee443f54f75b521c86abe3d4b3bad385ea63959c7f6d0f1fcf0befa3",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/email-font-stack.ts",
@@ -2952,5 +2952,5 @@
       ]
     }
   ],
-  "manifest_sha256": "cfcb81664e80cc4edc37fceb4fdb73d7ed574a3ccdf663f17f8f0be9586fa2e9"
+  "manifest_sha256": "5af14f2d690fc416a639bf9ecccae6d09e9552c8d8405643f952d77f2c854e97"
 }

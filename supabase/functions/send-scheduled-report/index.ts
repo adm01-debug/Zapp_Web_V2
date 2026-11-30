@@ -16,8 +16,10 @@ import { timingSafeEqual } from "../_shared/hmac-validation.ts";
  *   - preflight CORS continua livre;
  *   - autorização acontece ANTES de parsear `reportId` e ANTES de criar/usar o
  *     cliente service-role;
- *   - execução automática exige `CRON_SECRET` não vazio, enviado no header
- *     dedicado `x-cron-secret`, comparado em tempo constante;
+ *   - execução automática exige o header `x-cron-secret` igual ao `CRON_SECRET`
+ *     (env compartilhado) OU ao segredo dedicado do Vault
+ *     `scheduled_report_cron_secret` (o que o cron de `trigger_due_scheduled_report_configs`
+ *     realmente envia — DASH-083), comparado em tempo constante;
  *   - execução manual exige JWT válido cujo usuário seja admin/supervisor pela
  *     RPC canônica `is_admin_or_supervisor` (mesma do migrate-media-storage);
  *   - falha fechada quando a credencial interna está ausente/vazia ou quando a
@@ -148,24 +150,30 @@ export async function handleScheduledReport(
 
     // ── Autorização (ANTES de parsear o corpo e antes de qualquer from()) ──
     const cronHeader = req.headers.get("x-cron-secret");
-    let cronSecret: string | undefined;
+    let isCron: boolean;
     if (typeof deps.cronSecret !== "undefined") {
       // Override de teste: valor exato (vazio = fail-closed), sem rede nem Vault.
-      cronSecret = deps.cronSecret;
+      const testSecret = deps.cronSecret;
+      isCron = Boolean(cronHeader && testSecret && timingSafeEqual(cronHeader, testSecret));
+    } else if (!cronHeader) {
+      isCron = false;
     } else {
-      cronSecret = Deno.env.get("CRON_SECRET");
-      if (!cronSecret && cronHeader) {
-        // Última fonte: segredo dedicado do Vault (padrão multiplix-send /
-        // connection-health-check). Só consultado quando há header a conferir.
+      const envSecret = Deno.env.get("CRON_SECRET") || "";
+      let matched = Boolean(envSecret && timingSafeEqual(cronHeader, envSecret));
+      if (!matched) {
+        // DASH-083: CRON_SECRET é env compartilhado entre várias edges; o cron
+        // deste job (trigger_due_scheduled_report_configs) envia o segredo
+        // dedicado do Vault, não o CRON_SECRET. Sem conferir os dois, um
+        // CRON_SECRET definido para outra edge causa 401 permanente aqui.
         // Fail-closed: sem RPC, não autoriza.
         const { data, error } = typeof supabase?.rpc === "function"
           ? await supabase.rpc("get_scheduled_report_cron_secret")
           : { data: null, error: new Error("rpc unavailable") };
-        cronSecret = error ? "" : typeof data === "string" ? data : "";
+        const vaultSecret = error ? "" : typeof data === "string" ? data : "";
+        matched = Boolean(vaultSecret && timingSafeEqual(cronHeader, vaultSecret));
       }
+      isCron = matched;
     }
-    // Fail-closed: sem segredo interno não vazio, o header não autoriza nada.
-    const isCron = Boolean(cronHeader && cronSecret && timingSafeEqual(cronHeader, cronSecret));
 
     if (!isCron) {
       const authHeader = req.headers.get("Authorization") || "";
