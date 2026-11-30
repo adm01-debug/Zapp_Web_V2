@@ -12289,12 +12289,12 @@
   {
    "arquivo": "src/components/settings/media-library/__tests__/useMediaUpload.pasta-usuario.test.tsx",
    "tipo": "unit",
-   "linhas": 110,
+   "linhas": 177,
    "testa": [
     "src/components/settings/media-library/useMediaUpload.ts",
     "src/lib/storage_object_upload.ts"
    ],
-   "casos": 2
+   "casos": 6
   },
   {
    "arquivo": "src/components/settings/sla/__tests__/SLARuleFormDialog.zodResolver.test.tsx",

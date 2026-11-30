@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2130a3dc17fda86e22dac12038cc47007faa8e32",
+  "commit": "23a171f8e87f7cdd76312bab27426d3bc1d64af8",
   "branch": "main",
-  "data_commit": "2026-11-30T18:32:37-03:00",
+  "data_commit": "2026-11-30T19:11:16-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "23a171f8",
+    "data": "2026-11-30",
+    "assunto": "fix(media): classificação IA falha não é mais gravada como categoria real (IA-025/IA-132) (#3470)"
+   },
    {
     "sha": "2130a3dc",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "5618ef57",
     "data": "2026-11-27",
     "assunto": "test: recupera guardas TalkX X051 e inventario de repo (#3432)"
-   },
-   {
-    "sha": "b40c422b",
-    "data": "2026-11-26",
-    "assunto": "fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)"
    }
   ],
-  "arquivos_mudados_7d": 1889,
+  "arquivos_mudados_7d": 1891,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14982,
   "arquivos_codigo": 5277,
-  "linhas_codigo": 977662,
+  "linhas_codigo": 977739,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2367,
-   "linhas": 402899
+   "linhas": 402976
   },
   "src/config": {
    "arquivos": 3,

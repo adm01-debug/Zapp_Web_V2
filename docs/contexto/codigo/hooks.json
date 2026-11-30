@@ -1352,7 +1352,7 @@
    "hooks_exportados": [
     "useMediaUpload"
    ],
-   "linhas": 110,
+   "linhas": 120,
    "dominio": "components/settings",
    "tabelas": [],
    "rpcs": [],

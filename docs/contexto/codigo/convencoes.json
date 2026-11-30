@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(media): classificação IA falha não é mais gravada como categoria real (IA-025/IA-132) (#3470)",
    "fix(functions): send-scheduled-report não dá 401 permanente quando CRON_SECRET global diverge do segredo dedicado (DASH-083) (#3468)",
    "chore(docs): corrige audit de 28/11 — PAR-078 e SLA-ESC já concluídos em produção (#3469)",
    "docs(agentes): worktree só em ~/projetos/_worktrees (regra de onde fica o código) (#3467)",
-   "fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)",
-   "chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)"
+   "fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
