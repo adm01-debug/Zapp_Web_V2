@@ -210,7 +210,8 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
 
       {s.showGroupManagement && (
         <GroupManagementDialog key={conversation.id} open onOpenChange={s.setShowGroupManagement}
-          conversation={conversation} isGroupCreator={s.isGroupCreator} currentUserId={s.profile?.id ?? ''}
+          conversation={conversation} isGroupCreator={s.isGroupCreator} canManageMembers={s.canManageMembers}
+          currentUserId={s.profile?.id ?? ''}
           isRenamePending={s.renameConvMutation.isPending} isLeavePending={s.leaveMutation.isPending}
           onRename={name => s.renameConvMutation.mutate({ conversationId: conversation.id, name })}
           onRemoveMember={profileId => s.removeMemberMutation.mutate({ conversationId: conversation.id, profileId })}
