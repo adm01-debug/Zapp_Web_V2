@@ -12,6 +12,7 @@ import type { ChangeEvent } from 'react';
 import {
   markAiDraftOrigin,
   takeAiDraftOrigin,
+  discardAiDraftOriginUnlessText,
   __resetAiDraftOriginsForTests,
 } from '@/lib/aiDraftOrigin';
 
@@ -191,6 +192,18 @@ describe('useChatPanelHandlers — trilha da sugestão de IA até o envio (IA-08
     expect(feedbacks()).toHaveLength(1);
     expect(feedbacks()[0].payload.suggestion_text).toBe('Primeira sugestão');
     expect(takeAiDraftOrigin(CONTATO)?.text).toBe('Segunda sugestão');
+  });
+
+  it('sugestão trocada por template antes do envio não registra feedback', async () => {
+    const { result } = montar(vi.fn().mockResolvedValue(undefined));
+    markAiDraftOrigin(CONTATO, 'Olá, posso ajudar?', 'sugestao_ia');
+    act(() => result.current.setInputValue('Olá, posso ajudar?'));
+    // Caminho do ChatPanel (substituirRascunho) ao escolher template/resposta rápida.
+    discardAiDraftOriginUnlessText(CONTATO, 'Template: horário de atendimento 8h às 18h.');
+
+    await enviar(result, 'Template: horário de atendimento 8h às 18h.');
+
+    expect(feedbacks()).toHaveLength(0);
   });
 
   it('apagar o campo descarta a marca', async () => {

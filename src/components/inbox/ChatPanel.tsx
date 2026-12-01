@@ -35,7 +35,7 @@ import type { TransferTargetType } from './TransferDialog';
 import { fillQuickReplyVariables } from './template-utils';
 import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
-import { markAiDraftOrigin, clearAiDraftOrigin, type AiDraftSource } from '@/lib/aiDraftOrigin';
+import { markAiDraftOrigin, clearAiDraftOrigin, discardAiDraftOriginUnlessText, type AiDraftSource } from '@/lib/aiDraftOrigin';
 
 const WhisperMode = lazy(() => import('./WhisperMode').then(m => ({ default: m.WhisperMode })));
 const NextBestActionEngine = lazy(() => import('./NextBestActionEngine').then(m => ({ default: m.NextBestActionEngine })));
@@ -301,14 +301,20 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
     markAiDraftOrigin(contactIdAtual, text, source);
     handlers.setInputValue(text);
   }, [contactIdAtual, handlers]);
+  // Template, resposta rápida e base de conhecimento substituem o rascunho sem
+  // vir da IA: a marca antiga não pode ser comparada com esse texto no envio.
+  const substituirRascunho = useCallback((text: string) => {
+    discardAiDraftOriginUnlessText(contactIdAtual, text);
+    handlers.setInputValue(text);
+  }, [contactIdAtual, handlers]);
   useEffect(() => () => clearAiDraftOrigin(contactIdAtual), [contactIdAtual]);
 
   useEffect(() => {
     if (!pendingDraft) return;
-    handlers.setInputValue(pendingDraft);
+    substituirRascunho(pendingDraft);
     handlers.inputRef.current?.focus();
     onDraftConsumed?.();
-  }, [pendingDraft, onDraftConsumed, handlers]);
+  }, [pendingDraft, onDraftConsumed, handlers, substituirRascunho]);
 
   const canGenerateSummary = messages.length >= 10;
 
@@ -404,7 +410,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
 
   const handleQuickReply = (reply: { id: string; title: string; shortcut: string; content: string; category: string }) => {
     // {{nome}}, {{empresa}}, {{atendente}}... saem preenchidos com os dados desta conversa.
-    handlers.setInputValue(fillQuickReplyVariables(reply.content, conversation.contact, loggedAgent?.name)); closeDialog('quickReplies'); incrementUseCount(reply.id);
+    substituirRascunho(fillQuickReplyVariables(reply.content, conversation.contact, loggedAgent?.name)); closeDialog('quickReplies'); incrementUseCount(reply.id);
   };
 
   // Contrato do TransferDialog (item 88 / R2-INB-009): só agent|queue; a nota
@@ -550,7 +556,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
           onSendSticker={(url) => handleSendSticker(url, handlers.replyToMessage?.id ?? null)}
           onSendAudioMeme={(url) => handleSendAudioMeme(url, handlers.replyToMessage?.id ?? null)} onSendCustomEmoji={(url) => handleSendCustomEmoji(url, handlers.replyToMessage?.id ?? null)}
           signatureEnabled={signatureEnabled} signatureName={agentName} onToggleSignature={toggleSignature}
-          onOpenCatalog={() => openDialog('catalogDirect')} onSelectSuggestion={(text) => usarSugestaoIA(text, 'sugestao_ia')} onSelectTemplate={(text) => handlers.setInputValue(text)}
+          onOpenCatalog={() => openDialog('catalogDirect')} onSelectSuggestion={(text) => usarSugestaoIA(text, 'sugestao_ia')} onSelectTemplate={substituirRascunho}
           fileUploaderRef={fileUploaderRef} inputRef={handlers.inputRef}
           onOpenTransfer={() => openDialog('transferDialog')} />
 

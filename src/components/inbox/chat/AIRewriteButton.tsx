@@ -98,7 +98,11 @@ export function AIRewriteButton({ inputValue, onRewrite, contactName }: AIRewrit
   };
 
   const hasText = inputValue.trim().length > 0;
-  // Campo vazio (mensagem enviada ou apagada): não há o que desfazer nem comparar.
+  // Campo vazio (mensagem enviada ou apagada): o par desfazer/comparar pertence à
+  // mensagem que saiu e é descartado — senão volta na próxima mensagem digitada
+  // onde o botão continua montado (chat interno no desktop). Ajuste de estado no
+  // render, sem efeito (padrão do React para estado derivado de prop).
+  if (desfazer !== null && !hasText) setDesfazer(null);
   const mostrarControles = desfazer !== null && !isLoading && hasText;
 
   return (

@@ -9,7 +9,9 @@
  * (`restoreAiDraftOrigin`) para o retry ainda contar.
  *
  * Só fontes de IA marcam: ditado por voz, templates, respostas rápidas e base de
- * conhecimento não passam por aqui.
+ * conhecimento não marcam. Quando um desses SUBSTITUI o rascunho inteiro, o
+ * compositor chama `discardAiDraftOriginUnlessText` para a marca antiga não ser
+ * comparada com um texto que não veio da IA.
  */
 
 export type AiDraftSource = 'sugestao_ia' | 'ferramenta_ia' | 'radar' | 'aba_ia';
@@ -46,6 +48,17 @@ export function restoreAiDraftOrigin(contactId: string | null | undefined, origi
 export function clearAiDraftOrigin(contactId: string | null | undefined): void {
   if (!contactId) return;
   origens.delete(contactId);
+}
+
+/**
+ * Rascunho substituído por inteiro (template, resposta rápida, base de
+ * conhecimento): descarta a marca, salvo se o texto novo É a própria sugestão
+ * marcada (a aba IA marca antes de entregar o texto pelo mesmo caminho).
+ */
+export function discardAiDraftOriginUnlessText(contactId: string | null | undefined, text: string): void {
+  if (!contactId) return;
+  const origem = origens.get(contactId);
+  if (origem && origem.text !== text) origens.delete(contactId);
 }
 
 /** Só para testes: zera o estado do módulo entre casos. */

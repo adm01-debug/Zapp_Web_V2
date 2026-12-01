@@ -186,6 +186,11 @@ describe('AIRewriteButton — desfazer e comparar original × reescrita (IA-072)
     await reescrever('Texto A', 'Texto A reescrito');
     fireEvent.change(campo(), { target: { value: '' } });
     expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+    // Próxima mensagem digitada com o botão ainda montado: os controles da
+    // mensagem já enviada não voltam.
+    fireEvent.change(campo(), { target: { value: 'Mensagem nova' } });
+    expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+    expect(screen.queryByLabelText('Comparar com o original')).toBeNull();
   });
 
   it('comparar mostra as palavras removidas e as incluídas', async () => {

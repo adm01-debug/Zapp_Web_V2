@@ -4,6 +4,7 @@ import {
   takeAiDraftOrigin,
   restoreAiDraftOrigin,
   clearAiDraftOrigin,
+  discardAiDraftOriginUnlessText,
   __resetAiDraftOriginsForTests,
 } from '../aiDraftOrigin';
 
@@ -43,5 +44,17 @@ describe('aiDraftOrigin (IA-080)', () => {
     markAiDraftOrigin('c1', 'Olá', 'aba_ia');
     clearAiDraftOrigin('c1');
     expect(takeAiDraftOrigin('c1')).toBeNull();
+  });
+
+  it('substituir o rascunho por outro texto (template, resposta rápida) descarta a marca', () => {
+    markAiDraftOrigin('c1', 'Sugestão da IA', 'sugestao_ia');
+    discardAiDraftOriginUnlessText('c1', 'Texto do template');
+    expect(takeAiDraftOrigin('c1')).toBeNull();
+  });
+
+  it('substituir pelo próprio texto marcado (aba IA) mantém a marca', () => {
+    markAiDraftOrigin('c1', 'Sugestão da aba IA', 'aba_ia');
+    discardAiDraftOriginUnlessText('c1', 'Sugestão da aba IA');
+    expect(takeAiDraftOrigin('c1')?.source).toBe('aba_ia');
   });
 });
