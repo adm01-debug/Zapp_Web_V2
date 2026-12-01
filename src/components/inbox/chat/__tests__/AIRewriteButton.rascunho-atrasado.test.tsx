@@ -138,3 +138,76 @@ describe('AIRewriteButton — reescrita atrasada não substitui edição mais no
     expect(campo().value).toBe('Texto A reescrito');
   });
 });
+
+describe('AIRewriteButton — desfazer e comparar original × reescrita (IA-072)', () => {
+  beforeEach(() => {
+    invoke.mockReset();
+    toastSpy.warning.mockReset();
+    toastSpy.success.mockReset();
+    toastSpy.error.mockReset();
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  async function reescrever(original: string, reescrito: string) {
+    invoke.mockResolvedValueOnce({ data: { enhanced: reescrito }, error: null });
+    render(<Harness inicial={original} />);
+    await act(async () => {
+      escolherTom();
+    });
+    expect(campo().value).toBe(reescrito);
+  }
+
+  it('sem reescrita não mostra desfazer nem comparar', () => {
+    render(<Harness inicial="Texto A" />);
+    expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+    expect(screen.queryByLabelText('Comparar com o original')).toBeNull();
+  });
+
+  it('desfazer restaura o texto anterior à reescrita', async () => {
+    await reescrever('Texto A', 'Texto A reescrito');
+    fireEvent.click(screen.getByLabelText('Desfazer reescrita'));
+    expect(campo().value).toBe('Texto A');
+    expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+  });
+
+  it('edição depois da reescrita: desfazer preserva a edição e avisa', async () => {
+    await reescrever('Texto A', 'Texto A reescrito');
+    fireEvent.change(campo(), { target: { value: 'Texto editado' } });
+    fireEvent.click(screen.getByLabelText('Desfazer reescrita'));
+    expect(campo().value).toBe('Texto editado');
+    expect(toastSpy.warning).toHaveBeenCalledTimes(1);
+    expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+  });
+
+  it('campo esvaziado (mensagem enviada) some com o desfazer', async () => {
+    await reescrever('Texto A', 'Texto A reescrito');
+    fireEvent.change(campo(), { target: { value: '' } });
+    expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+    // Próxima mensagem digitada com o botão ainda montado: os controles da
+    // mensagem já enviada não voltam.
+    fireEvent.change(campo(), { target: { value: 'Mensagem nova' } });
+    expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+    expect(screen.queryByLabelText('Comparar com o original')).toBeNull();
+  });
+
+  it('comparar mostra as palavras removidas e as incluídas', async () => {
+    await reescrever('O pedido chega amanhã', 'O pedido chega hoje');
+    expect(screen.getByLabelText('Comparar com o original')).toBeTruthy();
+    const diff = screen.getByTestId('ai-text-diff');
+    expect(diff.querySelector('del')?.textContent).toBe('amanhã');
+    expect(diff.querySelector('ins')?.textContent).toBe('hoje');
+  });
+
+  it('falha da IA não oferece desfazer', async () => {
+    invoke.mockResolvedValueOnce({ data: null, error: new Error('falhou') });
+    render(<Harness inicial="Texto A" />);
+    await act(async () => {
+      escolherTom();
+    });
+    expect(campo().value).toBe('Texto A');
+    expect(screen.queryByLabelText('Desfazer reescrita')).toBeNull();
+  });
+});

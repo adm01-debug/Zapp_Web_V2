@@ -1,7 +1,9 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
 import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
+import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
+import { useTeamProfiles } from '@/hooks/crm/useTeamProfiles';
 
 export interface LeaderboardAgent {
   id: string;
@@ -134,7 +136,9 @@ export function useLeaderboard() {
         rank: row.rank, previousRank: previousRanks[row.profile_id] ?? row.rank,
         achievements: (achievementsByProfile[row.profile_id] || []).slice(0, 5),
         achievementsCount: row.achievements_count,
-        isOnline: row.is_online ?? false,
+        // DASH-060: `is_online` da RPC é `p.is_active` (conta ativa), não presença.
+        // A presença real é derivada abaixo, fora do fetch, a partir de agent_presence.
+        isOnline: false,
       })));
       // Snapshot pra PROXIMA leitura comparar contra este rank (nao contra ele mesmo).
       previousRanksRef.current = Object.fromEntries(rows.map(row => [row.profile_id, row.rank]));
@@ -172,5 +176,23 @@ export function useLeaderboard() {
     fetchLeaderboard(timeRange);
   }, [fetchLeaderboard, timeRange]);
 
-  return { agents, isLoading, isRefreshing, error, timeRange, setTimeRange, handleRefresh };
+  // DASH-060: presença real (agent_presence, por auth user id) cruzada com profile_id via
+  // get_team_profiles. Fica fora de fetchLeaderboard/useEffect para a mudança de presença
+  // não refazer a RPC nem reassinar o canal. Sem mapeamento ou sem presença = offline
+  // (falha segura: nunca "online" falso); 'away' não conta como online, igual aos KPIs.
+  const presence = useAgentPresenceMap();
+  const { data: teamProfiles } = useTeamProfiles();
+  const userIdByProfile = useMemo(
+    () => new Map((teamProfiles ?? []).map(p => [p.id, p.user_id] as const)),
+    [teamProfiles],
+  );
+  const agentsComPresenca = useMemo(
+    () => agents.map(a => {
+      const userId = userIdByProfile.get(a.profile_id);
+      return { ...a, isOnline: userId ? presence[userId] === 'online' : false };
+    }),
+    [agents, userIdByProfile, presence],
+  );
+
+  return { agents: agentsComPresenca, isLoading, isRefreshing, error, timeRange, setTimeRange, handleRefresh };
 }
