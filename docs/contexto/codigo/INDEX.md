@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dc8d2473f1b8c3453ae9175c951171d14f6f470e` (2026-12-01T09:58:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f10751a0bb11f0732fc75cd40183689757ae5f6` (2026-12-01T10:12:08Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4686), Markdown (4004), SQL (3092), JSON (1939), JavaScript (526), Shell (256), Python (125), YAML (43)
+- linguagens: TypeScript (4688), Markdown (4004), SQL (3092), JSON (1939), JavaScript (526), Shell (256), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15037 |
-| arquivos_codigo | 5333 |
-| linhas_codigo | 988189 |
+| arquivos_total | 15039 |
+| arquivos_codigo | 5335 |
+| linhas_codigo | 988806 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 226 |
 | migrations | 1185 |
 | cron_jobs | 31 |
-| testes | 2930 |
+| testes | 2932 |
 | workflows | 26 |
 | scripts | 458 |
 | docs_md | 4004 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (921), src/pages (31), src/features (2)
 - hooks: src/hooks (463), src/components (73), src/contexts (2)
 - servicos_logica: src/lib (160), src/services (21), src/utils (8)
-- testes: co-localizado (__tests__) (2189), outro (261), co-localizado (*.test) (209)
+- testes: co-localizado (__tests__) (2191), outro (261), co-localizado (*.test) (209)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (309), scripts/ci (43), scripts/e2e-isolated (41)
@@ -383,7 +383,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): ANTHROPIC_API_KEY, BITRIX_WEBHOOK_URL, CHATBOT_L1_WEBHOOK_SECRET, CRON_SECRET, ELEVENLABS_WEBHOOK_SECRET, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EVOLUTION_VPS_SUPABASE_ANON_KEY, EVOLUTION_VPS_SUPABASE_URL, EVOLUTION_WEBHOOK_ENFORCE, EVOLUTION_WEBHOOK_SECRET, GMAIL_CAS_JWT, GMAIL_CAS_POSTGREST_URL, GMAIL_OIDC_AUDIENCE, GMAIL_OIDC_EMAIL, GMAIL_OIDC_JWKS_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, GROQ_API_KEY, INTERNAL_ALERT_SECRET, MULTIPLIX_SCOPE_HMAC_SECRET, OPENAI_API_KEY, PREVIEW_EGRESS_SHARED_SECRET, RESEND_API_KEY, TALKX_CONVERT_SECRET, VITE_ENABLE_GMAIL_INTEGRATION, VITE_SENTRY_DSN, VITE_SENTRY_ENVIRONMENT, WEBHOOK_SECRET, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN
 
 ## Permissões / papéis
-- papéis no código: alert (136), status (124), admin (73), agent (65), user (40), supervisor (39), dialog (33), group (21), img (21), region (21), button (20), authenticated (18), tab (16), service_role (15), tablist (15), listbox (14), radiogroup (14), progressbar (12), menuitem (11), option (11), radio (11), anon (10), combobox (9), note (9), system (9), alertdialog (8), toolbar (7), list (6), tabpanel (6), log (5), menu (5), article (4), complementary (4), assistant (3), cliente (3), grid (3), leader (3), main (3), navigation (3), presentation (3), row (3), separator (3), slider (3), tooltip (3), RH (2), follower (2), form (2), fornecedor (2), gridcell (2), listitem (2), string (2), switch (2), A (1), B (1), ausente (1), banner (1), body (1), checkbox (1), customer (1), driver (1), edge (1), fundo (1), gateway (1), grand (1), html (1), intermediary (1), link (1), member (1), parent (1), positive (1), postgres (1), primary (1), public (1), search (1), special_agent (1), sup (1), target (1), textbox (1), texto (1), timer (1), unknown (1), untrusted (1)
+- papéis no código: alert (137), status (124), admin (73), agent (65), user (40), supervisor (39), dialog (33), group (23), img (21), region (21), button (20), authenticated (18), tab (16), service_role (15), tablist (15), listbox (14), radiogroup (14), progressbar (12), menuitem (11), option (11), radio (11), anon (10), combobox (9), note (9), system (9), alertdialog (8), toolbar (7), list (6), tabpanel (6), log (5), menu (5), article (4), complementary (4), assistant (3), cliente (3), grid (3), leader (3), main (3), navigation (3), presentation (3), row (3), separator (3), slider (3), tooltip (3), RH (2), follower (2), form (2), fornecedor (2), gridcell (2), listitem (2), string (2), switch (2), A (1), B (1), ausente (1), banner (1), body (1), checkbox (1), customer (1), driver (1), edge (1), fundo (1), gateway (1), grand (1), html (1), intermediary (1), link (1), member (1), parent (1), positive (1), postgres (1), primary (1), public (1), search (1), special_agent (1), sup (1), target (1), textbox (1), texto (1), timer (1), unknown (1), untrusted (1)
 - enums de papel: app_role: admin|supervisor|agent
 - guards: src/components/auth/ProtectedRoute.tsx, src/components/copilot/DiscountGuardrailBanner.tsx · rotas protegidas: 11 · públicas: /*, /2fa, /access-denied, /auth, /auth/callback, /forgot-password, /install, /reset-password, /verify-email
 - feature flags: FEATURE_FLAGS_QUERY_KEY, ENABLE_ANALYTICS, ENABLE_DEBUG, ENABLE_GAMIFICATION, ENABLE_GMAIL_INTEGRATION, ENABLE_IMAGE_TRANSFORMATION, FEATURE_AUDIT, FEATURE_CTA, FEATURE_GATES, FEATURE_REGISTRY, FEATURE_TILE, FEATURE_X, crm.integration, inbox.talk-me, nova-tela, video_call
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 98130 nós · 165225 arestas · 9107 comunidades · grafo do commit `dc8d2473`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5505), cn (1546), @tanstack/react-query (1237), TalkXSuppression.tsx (1162), vitest (892), react (848), DashboardView.tsx (677), ref_node_assert (494), ref_node_fs (413), validation.ts (363), FilesTab.tsx (358), chat.ts (358)
+- 98145 nós · 165278 arestas · 8988 comunidades · grafo do commit `6f10751a`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), lucide-react (1071), react (903), TalkXSuppression.tsx (859), vitest (793), chat.ts (742), ref_node_fs (716), validation.ts (680), ExternalProductManagement.tsx (612), useAuth (575), cn (533), ref_https (524)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -415,7 +415,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/deployment-manifest.json (36)
 - ESTADO.md (29)
 - docs/DB-INVENTORY.md (26)
-- docs/talkx/ESTADOS.md (24)
+- docs/talkx/ESTADOS.md (25)
 - docs/pendencias/_ordem.md (15)
 - src/integrations/supabase/types.ts (15)
 - supabase/schema-manifest.json (15)
@@ -426,7 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/agentes/github-ci.md (8)
 - docs/ci/README.md (7)
 - scripts/automation.config.json (7)
-- supabase/functions/send-scheduled-report/index.test.ts (7)
+- src/components/talkx/TalkXCampaignRunning.tsx (7)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `6f10751a` Talk X: dias da semana e "não perturbe" no wizard e no modal de limites, e busca no catálogo de filtros de segmento (#35
 - 2026-12-01 `dc8d2473` Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074,
 - 2026-12-01 `0d297a07` Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para a
 - 2026-12-01 `d5f3a728` IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e "hoje" separado de
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `36b659f8` chore(build): tirar canvg e html2canvas do bundle e remover placeholder.svg morto (-92,8 KB gzip) (#3505)
 - 2026-12-01 `676f3154` Análise de conversa busca no servidor o histórico do período (IA-062) (#3493)
 - 2026-12-01 `7f73185b` Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)
-- 2026-12-01 `728988a3` Inbox mostra o texto que o cliente tocou em resposta a botão/lista (L-02) (#3489)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

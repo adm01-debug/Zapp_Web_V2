@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dc8d2473f1b8c3453ae9175c951171d14f6f470e",
+  "sha": "6f10751a0bb11f0732fc75cd40183689757ae5f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 10:00 UTC",
-  "files_total": 14885,
-  "code_files": 8398,
-  "code_lines": 1269770
+  "generated_at": "2026-12-01 10:13 UTC",
+  "files_total": 14887,
+  "code_files": 8400,
+  "code_lines": 1270387
  },
  "version": "1.3.2",
- "facts_hash": "b94227a109d01c36",
+ "facts_hash": "7f6344a6bdc613c1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2569,
+   ".tsx": 2571,
    ".ts": 2112,
    ".mjs": 498,
    ".py": 125,
@@ -74701,7 +74701,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2390,
+  "components_count": 2392,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78226,8 +78226,8 @@
   },
   {
    "module": "src/components",
-   "files": 2388,
-   "lines": 406822,
+   "files": 2390,
+   "lines": 407439,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -95619,6 +95619,14 @@
    },
    {
     "file": "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
+    "msg": "Escolha ao menos um dia de envio."
+   },
+   {
+    "file": "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
     "msg": "Intervalo mínimo não pode ser maior que o máximo."
    },
    {
@@ -101622,6 +101630,10 @@
     "text": "não pode reabrir o wizard (a guarda avisa e devolve à lista)."
    },
    {
+    "file": "src/components/talkx/TalkXWizardDelivery.tsx",
+    "text": "X133: horário de não perturbe e limite diário vêm das Configurações do Talk X"
+   },
+   {
     "file": "src/components/talkx/talkxInteractive.ts",
     "text": "* X096 (V4) — regra da mensagem interativa do TEMPLATE, extraída para função pura."
    },
@@ -102011,7 +102023,7 @@
    },
    {
     "file": "src/components/talkx/tracking/talkxCampaignRules.ts",
-    "text": "`invalid_talkx_limits_field`. Limite por minuto, dias da semana e DND entram aqui"
+    "text": "aceita `send_weekdays` e `respect_dnd`); limite por minuto ainda não tem campo."
    },
    {
     "file": "src/components/talkx/tracking/talkxCampaignRules.ts",
@@ -180566,6 +180578,30 @@
     "name": "janela em branco vira null (o par precisa ser válido no servidor)"
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
+    "name": "abre com todos os dias marcados e DND ligado quando a campanha não restringe"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
+    "name": "todos os dias marcados enviam send_weekdays [] (sem restrição; JSON null a RPC recusa)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
+    "name": "desmarcar sábado e domingo envia send_weekdays [1..5]"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
+    "name": "desligar o "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
+    "name": "nenhum dia marcado é recusado: avisa e não salva (viraria "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
+    "name": "campanha com dias gravados abre com eles marcados e mantém o valor ao salvar"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXLinksManager.test.tsx",
     "name": "TalkXLinksManager (X118)"
    },
@@ -183286,6 +183322,42 @@
     "name": "pede o envio agendado avisando da data e salva com "
    },
    {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "TalkXWizardDelivery — dias de envio e não perturbe (X133)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "mostra os 7 dias marcados e "
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "desmarcar um dia chama setSendWeekdays sem ele; marcar devolve em ordem"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "nenhum dia marcado mostra o aviso"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "o interruptor de não perturbe chama setRespectDnd e mostra o horário global"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "sem configurações gravadas: avisa que não há horário e não inventa limite diário"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "carregando e erro das configurações têm texto próprio"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "a revisão inclui os dias escolhidos e o DND desligado no resumo do agendamento"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+    "name": "a revisão não acrescenta nada quando a campanha envia todos os dias e respeita o DND"
+   },
+   {
     "file": "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx",
     "name": "TalkXWizardReview — CTA do template na prévia (T09)"
    },
@@ -184379,6 +184451,22 @@
    },
    {
     "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "sem mudança de dias/DND a RPC de limites não é chamada (não queima revisão)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "mudar dias e DND grava pela RPC de limites com o ritmo do rascunho e adota a revisão devolvida"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "voltar para todos os dias envia send_weekdays [] (JSON null a RPC recusa)"
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+    "name": "nenhum dia marcado bloqueia o passo 3 e não grava "
+   },
+   {
+    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
     "name": "a campanha criada nao se perde quando a gravacao do A/B falha"
    },
    {
@@ -184632,22 +184720,6 @@
    {
     "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
     "name": "template sem versão corrente (current_version_id nulo/ausente) grava template_version_id nulo"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "abrir o wizard com um template inicial resolve a versão pelo current_version_id"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "mesma entrada produz a mesma prévia no wizard e no editor de template"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "o editor de template usa a mesma toolbar do editor compartilhado"
-   },
-   {
-    "file": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-    "name": "abrir um template e não alterar nada não marca alteração ao sair"
    },
    {
     "file": "src/components/talkx/__tests__/useCampaignRowActions.test.tsx",
@@ -185580,6 +185652,30 @@
    {
     "file": "src/components/talkx/segments/__tests__/SegmentSideList.test.tsx",
     "name": "erro do servidor não vira lista vazia: mostra o estado de erro e o motivo real"
+   },
+   {
+    "file": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+    "name": "TalkXSegmentBuilder · catálogo de filtros (X107)"
+   },
+   {
+    "file": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+    "name": "A: buscar "
+   },
+   {
+    "file": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+    "name": "B: ignora acento e maiúscula"
+   },
+   {
+    "file": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+    "name": "C: sem resultado mostra "
+   },
+   {
+    "file": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+    "name": "D: com a busca aplicada, clicar no filtro adiciona a condição ao grupo ativo"
+   },
+   {
+    "file": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+    "name": "E: Ctrl+Z com foco na busca não remove a condição recém-adicionada"
    },
    {
     "file": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.ia.test.tsx",
@@ -350864,7 +350960,7 @@
   },
   "src/components/talkx/TalkXWizardDelivery.tsx": {
    "path": "src/components/talkx/TalkXWizardDelivery.tsx",
-   "lines": 493,
+   "lines": 560,
    "exports": [
     "function TalkXWizardDelivery",
     "function TalkXWizardReview"
@@ -350908,6 +351004,9 @@
      "value": "approved",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "X133: horário de não perturbe e limite diário vêm das Configurações do Talk X"
    ]
   },
   "src/components/talkx/talkxAnalyticsFilters.ts": {
@@ -351303,7 +351402,7 @@
   },
   "src/components/talkx/useCampaignEditor.ts": {
    "path": "src/components/talkx/useCampaignEditor.ts",
-   "lines": 1333,
+   "lines": 1380,
    "exports": [
     "const VARIABLES",
     "const MORE_VARIABLES",
@@ -352075,7 +352174,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignActionsCard.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignActionsCard.test.tsx",
-   "lines": 227,
+   "lines": 232,
    "is_test": true,
    "tests": [
     "TalkXCampaignActionsCard · Configurações Atuais (X154)",
@@ -352437,9 +352536,10 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
-   "lines": 297,
+   "lines": 303,
    "is_test": true,
    "rule_comments": [
+    "X133 — o passo de entrega lê o horário de não perturbe e o limite diário das",
     "rastreáveis: ele lê a permissão (`useCRMAdminAccess`, que exige `AuthProvider`)",
     "* Estado mínimo (campos + setters) para os passos 1 a 4 renderizarem. */"
    ],
@@ -352645,7 +352745,7 @@
   },
   "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
-   "lines": 180,
+   "lines": 239,
    "is_test": true,
    "rule_comments": [
     "mínimo — o 10 digitado nunca chegava ao banco. Agora grava exatamente o"
@@ -352659,7 +352759,13 @@
     "mínimo maior que o máximo é recusado: avisa a mensagem certa e não salva nem diverge do digitado",
     "o payload leva só as chaves da lista branca da RPC (chave extra é recusada pelo servidor)",
     "limitsPayload nunca diverge do digitado: min > max não é mais ajustado em silêncio",
-    "janela em branco vira null (o par precisa ser válido no servidor)"
+    "janela em branco vira null (o par precisa ser válido no servidor)",
+    "abre com todos os dias marcados e DND ligado quando a campanha não restringe",
+    "todos os dias marcados enviam send_weekdays [] (sem restrição; JSON null a RPC recusa)",
+    "desmarcar sábado e domingo envia send_weekdays [1..5]",
+    "desligar o ",
+    "nenhum dia marcado é recusado: avisa e não salva (viraria ",
+    "campanha com dias gravados abre com eles marcados e mantém o valor ao salvar"
    ]
   },
   "src/components/talkx/__tests__/TalkXLinksManager.test.tsx": {
@@ -354093,8 +354199,11 @@
   },
   "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
-   "lines": 143,
+   "lines": 149,
    "is_test": true,
+   "rule_comments": [
+    "X133 — o passo de entrega lê o horário de não perturbe e o limite diário das"
+   ],
    "tests": [
     "TalkXView — ",
     "abre o passo pedido com ",
@@ -354231,9 +354340,10 @@
   },
   "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
-   "lines": 143,
+   "lines": 152,
    "is_test": true,
    "rule_comments": [
+    "X133 — o passo de entrega lê o horário de não perturbe e o limite diário das",
     "* `ed` mínimo para renderizar o passo de entrega. */"
    ],
    "tests": [
@@ -354259,6 +354369,29 @@
     "confirma o disparo no diálogo único, com o texto do mock e sem repetir as caixas dentro dele",
     "cancelar fecha a confirmação sem lançar",
     "pede o envio agendado avisando da data e salva com "
+   ]
+  },
+  "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx": {
+   "path": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+   "lines": 142,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "rule_comments": [
+    "X133 — passo Entrega: dias da semana, \"não perturbe\" e limite diário vigente.",
+    "O horário de não perturbe e o limite diário são GLOBAIS (talkx_settings); a"
+   ],
+   "tests": [
+    "TalkXWizardDelivery — dias de envio e não perturbe (X133)",
+    "mostra os 7 dias marcados e ",
+    "desmarcar um dia chama setSendWeekdays sem ele; marcar devolve em ordem",
+    "nenhum dia marcado mostra o aviso",
+    "o interruptor de não perturbe chama setRespectDnd e mostra o horário global",
+    "sem configurações gravadas: avisa que não há horário e não inventa limite diário",
+    "carregando e erro das configurações têm texto próprio",
+    "a revisão inclui os dias escolhidos e o DND desligado no resumo do agendamento",
+    "a revisão não acrescenta nada quando a campanha envia todos os dias e respeita o DND"
    ]
   },
   "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx": {
@@ -354737,7 +354870,7 @@
   },
   "src/components/talkx/__tests__/useCampaignEditor.test.tsx": {
    "path": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-   "lines": 1778,
+   "lines": 1865,
    "is_test": true,
    "errors": [
     "a consulta de audiência precisa expor queryFn",
@@ -354788,6 +354921,10 @@
     "grava a configuração A/B pela RPC própria, com a revisão do rascunho",
     "amostra mínima inválida é fechada na faixa que o banco aceita",
     "a configuração A/B é gravada ANTES do snapshot da audiência",
+    "sem mudança de dias/DND a RPC de limites não é chamada (não queima revisão)",
+    "mudar dias e DND grava pela RPC de limites com o ritmo do rascunho e adota a revisão devolvida",
+    "voltar para todos os dias envia send_weekdays [] (JSON null a RPC recusa)",
+    "nenhum dia marcado bloqueia o passo 3 e não grava ",
     "a campanha criada nao se perde quando a gravacao do A/B falha",
     "creates one draft and asks the server for the audience snapshot on later saves (X017)",
     "persist resolves the audience on the server: no talkx_blacklist query and no .in(",
@@ -354851,11 +354988,7 @@
     "tipo de mídia sem URL não libera o passo 2 (a RPC exige media_url e media_type juntos)",
     "mensagem só com texto continua liberando o passo 2",
     "aplicar um template grava a versão do conteúdo VIVO (current_version_id), não o histórico",
-    "template sem versão corrente (current_version_id nulo/ausente) grava template_version_id nulo",
-    "abrir o wizard com um template inicial resolve a versão pelo current_version_id",
-    "mesma entrada produz a mesma prévia no wizard e no editor de template",
-    "o editor de template usa a mesma toolbar do editor compartilhado",
-    "abrir um template e não alterar nada não marca alteração ao sair"
+    "template sem versão corrente (current_version_id nulo/ausente) grava template_version_id nulo"
    ]
   },
   "src/components/talkx/__tests__/useCampaignRowActions.test.tsx": {
@@ -356169,7 +356302,7 @@
   },
   "src/components/talkx/segments/TalkXSegmentBuilder.tsx": {
    "path": "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
-   "lines": 409,
+   "lines": 435,
    "exports": [
     "interface TalkXSegmentBuilderProps",
     "function TalkXSegmentBuilder"
@@ -356573,6 +356706,19 @@
     "erro do servidor não vira lista vazia: mostra o estado de erro e o motivo real"
    ]
   },
+  "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx": {
+   "path": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "TalkXSegmentBuilder · catálogo de filtros (X107)",
+    "A: buscar ",
+    "B: ignora acento e maiúscula",
+    "C: sem resultado mostra ",
+    "D: com a busca aplicada, clicar no filtro adiciona a condição ao grupo ativo",
+    "E: Ctrl+Z com foco na busca não remove a condição recém-adicionada"
+   ]
+  },
   "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.ia.test.tsx": {
    "path": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.ia.test.tsx",
    "lines": 111,
@@ -356701,12 +356847,14 @@
   },
   "src/components/talkx/tracking/TalkXLimitsDialog.tsx": {
    "path": "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
-   "lines": 136,
+   "lines": 182,
    "exports": [
     "interface TalkXLimitsDialogProps",
     "function TalkXLimitsDialog"
    ],
    "errors": [
+    " className=",
+    "Escolha ao menos um dia de envio.",
     "Intervalo mínimo não pode ser maior que o máximo.",
     "Intervalos devem ser inteiros entre ${LIMITS_MIN_S}s e ${LIMITS_MAX_S}s."
    ],
@@ -356950,9 +357098,12 @@
   },
   "src/components/talkx/tracking/talkxCampaignRules.ts": {
    "path": "src/components/talkx/tracking/talkxCampaignRules.ts",
-   "lines": 126,
+   "lines": 155,
    "exports": [
     "interface TalkXCampaignWithRules",
+    "const TALKX_WEEKDAYS",
+    "const ALL_WEEKDAYS",
+    "function normalizeSendWeekdays",
     "function formatSendDays",
     "function formatSendWindow",
     "interface TalkXLimitsDraft",
@@ -356965,7 +357116,7 @@
    ],
    "rule_comments": [
     "* Fica fora dos arquivos `.tsx` de propósito: eles exportam só componentes (a regra de",
-    "`invalid_talkx_limits_field`. Limite por minuto, dias da semana e DND entram aqui",
+    "aceita `send_weekdays` e `respect_dnd`); limite por minuto ainda não tem campo.",
     "mínimo não pode passar do máximo — nunca salvar um valor diferente do digitado",
     "sem avisar (bug da varredura de QA: antes o máximo era ajustado em silêncio"
    ]
@@ -440380,10 +440531,37 @@
   }
  },
  "git": {
-  "sha": "dc8d2473f1b8c3453ae9175c951171d14f6f470e",
+  "sha": "6f10751a0bb11f0732fc75cd40183689757ae5f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "6f10751",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Talk X: dias da semana e \"não perturbe\" no wizard e no modal de limites, e busca no catálogo de filtros de segmento (#3510)",
+    "files": [
+     "docs/pendencias/cata-logo-filtros-dispona-veis-x107.md",
+     "docs/pendencias/dias-da-semana-e-na-o-perturbe-x060.md",
+     "docs/pendencias/passo-entrega-completo-x133.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXCampaignRunning.tsx",
+     "src/components/talkx/TalkXWizardDelivery.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignActionsCard.test.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
+     "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
+     "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
+     "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
+     "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+     "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
+     "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
+     "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+     "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx",
+     "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
+     "src/components/talkx/tracking/talkxCampaignRules.ts",
+     "src/components/talkx/useCampaignEditor.ts"
+    ]
+   },
    {
     "sha": "dc8d247",
     "date": "2026-12-01",
@@ -440960,34 +441138,24 @@
      "src/components/dashboard/AIStatsWidget.tsx",
      "src/components/dashboard/__tests__/AIStatsWidget.test.tsx"
     ]
-   },
-   {
-    "sha": "684bf4e",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "Relatório agendado só é enviado se o criador ainda for admin/supervisor; \"Enviar agora\" mostra o estado real (DASH-085) (#3490)",
-    "files": [
-     "docs/pendencias/controle-de-entrega-acesso-dash085.md",
-     "src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx",
-     "src/hooks/dashboard/useScheduledReportConfigs.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/send-scheduled-report/index.test.ts",
-     "supabase/functions/send-scheduled-report/index.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/deployment-manifest.json",
-    9
-   ],
    [
     "ESTADO.md",
     8
    ],
    [
+    "supabase/deployment-manifest.json",
+    8
+   ],
+   [
     "docs/pendencias/_ordem.md",
     5
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    3
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -441006,7 +441174,7 @@
     3
    ],
    [
-    "docs/talkx/ESTADOS.md",
+    "src/components/talkx/TalkXCampaignRunning.tsx",
     2
    ],
    [
@@ -441015,14 +441183,6 @@
    ],
    [
     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/send-scheduled-report/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/send-scheduled-report/index.ts",
     2
    ],
    [
@@ -441055,6 +441215,10 @@
    ],
    [
     "supabase/functions/ai-conversation-analysis/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/classify-audio-meme/index.test.ts",
     2
    ]
   ]

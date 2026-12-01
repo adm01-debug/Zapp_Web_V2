@@ -11944,7 +11944,7 @@
     "TalkXSegmentBuilderProps"
    ],
    "export_default": null,
-   "linhas": 409,
+   "linhas": 435,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useAudienceEstimate",
@@ -12403,13 +12403,14 @@
     "TalkXWizardReview"
    ],
    "export_default": null,
-   "linhas": 493,
+   "linhas": 560,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useContactCustomFields",
     "useTalkXInsights",
     "useTalkXLaunchChecks",
-    "useTalkXLifecycle"
+    "useTalkXLifecycle",
+    "useTalkXSettings"
    ],
    "tabelas": [],
    "edges": [],
@@ -12517,7 +12518,7 @@
     "TalkXLimitsDialogProps"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 182,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],

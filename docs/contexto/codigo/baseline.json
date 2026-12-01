@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dc8d2473f1b8c3453ae9175c951171d14f6f470e",
+  "commit": "6f10751a0bb11f0732fc75cd40183689757ae5f6",
   "branch": "main",
-  "data_commit": "2026-12-01T09:58:47Z",
+  "data_commit": "2026-12-01T10:12:08Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f10751a",
+    "data": "2026-12-01",
+    "assunto": "Talk X: dias da semana e \"não perturbe\" no wizard e no modal de limites, e busca no catálogo de filtros de segmento (#35"
+   },
    {
     "sha": "dc8d2473",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "8c6d4a67",
     "data": "2026-12-01",
     "assunto": "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)"
-   },
-   {
-    "sha": "fb098c7e",
-    "data": "2026-12-01",
-    "assunto": "Metas do agente: \"Contatos Atendidos\" conta conversas respondidas e \"Taxa de Resolução\" conta encerramentos (#3484)"
    }
   ],
-  "arquivos_mudados_7d": 2145,
+  "arquivos_mudados_7d": 2157,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -160,12 +160,12 @@
     "mudancas": 429
    },
    {
-    "pasta": "analise-prs/resgate-261118-lote3/fix",
-    "mudancas": 424
+    "pasta": "src/components/talkx",
+    "mudancas": 429
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 415
+    "pasta": "analise-prs/resgate-261118-lote3/fix",
+    "mudancas": 424
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -254,6 +254,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/send-scheduled-report/index.test.ts",
     "mudancas": 7
    },
@@ -271,14 +279,6 @@
    },
    {
     "arquivo": "src/components/inbox/AIConversationAssistant.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15037,
-  "arquivos_codigo": 5333,
-  "linhas_codigo": 988189,
+  "arquivos_total": 15039,
+  "arquivos_codigo": 5335,
+  "linhas_codigo": 988806,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2930,
+  "testes": 2932,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -747,8 +747,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2388,
-   "linhas": 406822
+   "arquivos": 2390,
+   "linhas": 407439
   },
   "src/config": {
    "arquivos": 3,
@@ -882,7 +882,7 @@
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1333
+   "linhas": 1380
   },
   {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
@@ -955,7 +955,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 54,
-  "arquivos_acima_500_linhas": 116
+  "arquivos_acima_500_linhas": 117
  },
  "todos": [
   {

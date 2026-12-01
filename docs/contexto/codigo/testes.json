@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2930,
+ "total": 2932,
  "por_tipo": {
   "contrato": 120,
   "e2e": 78,
   "pytest": 3,
   "qa": 10,
-  "unit": 2627
+  "unit": 2629
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2189
+   "arquivos": 2191
   },
   {
    "padrao": "outro",
@@ -12812,7 +12812,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXCampaignActionsCard.test.tsx",
    "tipo": "unit",
-   "linhas": 227,
+   "linhas": 232,
    "testa": [
     "src/components/talkx/TalkXCampaignRunning.tsx",
     "src/components/talkx/tracking/TalkXCampaignActionsCard.tsx",
@@ -13000,7 +13000,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
    "tipo": "unit",
-   "linhas": 297,
+   "linhas": 303,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/hooks/integrations/useTalkX.ts",
@@ -13143,12 +13143,12 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXLimitsDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 180,
+   "linhas": 239,
    "testa": [
     "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
     "src/components/talkx/tracking/talkxCampaignRules.ts"
    ],
-   "casos": 8
+   "casos": 14
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXLinksManager.test.tsx",
@@ -13980,7 +13980,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 149,
    "testa": [
     "src/components/talkx/TalkXView.tsx",
     "src/components/talkx/useCampaignEditor.ts"
@@ -14039,7 +14039,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXWizardDelivery.ab.test.tsx",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 152,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx"
@@ -14055,6 +14055,16 @@
     "src/components/talkx/TalkXWizardDelivery.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/TalkXWizardDelivery.diasDnd.test.tsx",
+   "tipo": "unit",
+   "linhas": 142,
+   "testa": [
+    "src/components/talkx/TalkXCampaignWizard.tsx",
+    "src/components/talkx/TalkXWizardDelivery.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx",
@@ -14098,7 +14108,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
    "tipo": "unit",
-   "linhas": 1778,
+   "linhas": 1865,
    "testa": [
     "src/components/talkx/TalkXCampaignWizard.tsx",
     "src/components/talkx/TalkXTemplateEditor.tsx",
@@ -14109,7 +14119,7 @@
     "src/integrations/supabase/client.ts",
     "src/lib/supabaseHelpers.ts"
    ],
-   "casos": 88
+   "casos": 92
   },
   {
    "arquivo": "src/components/talkx/__tests__/useCampaignRowActions.test.tsx",
@@ -14378,6 +14388,17 @@
     "src/components/talkx/segments/SegmentSideList.tsx"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.catalogo.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
+    "src/components/talkx/segments/segmentBuilderReducer.ts",
+    "src/hooks/integrations/useTalkXSegments.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/talkx/segments/__tests__/TalkXSegmentBuilder.ia.test.tsx",
@@ -27494,7 +27515,7 @@
   "src/components/talkx/TalkXCampaignPaused.tsx": 1,
   "src/components/talkx/TalkXCampaignRunning.tsx": 10,
   "src/components/talkx/TalkXCampaignScheduled.tsx": 9,
-  "src/components/talkx/TalkXCampaignWizard.tsx": 13,
+  "src/components/talkx/TalkXCampaignWizard.tsx": 14,
   "src/components/talkx/TalkXContactSelector.tsx": 1,
   "src/components/talkx/TalkXHelp.tsx": 1,
   "src/components/talkx/TalkXInteractiveEditor.tsx": 1,
@@ -27511,7 +27532,7 @@
   "src/components/talkx/TalkXTemplateImportDialog.tsx": 1,
   "src/components/talkx/TalkXTemplates.tsx": 13,
   "src/components/talkx/TalkXView.tsx": 13,
-  "src/components/talkx/TalkXWizardDelivery.tsx": 8,
+  "src/components/talkx/TalkXWizardDelivery.tsx": 9,
   "src/components/talkx/__dev__/TalkXKit.tsx": 1,
   "src/components/talkx/analytics/AnalyticsFunnel.tsx": 1,
   "src/components/talkx/analytics/AnalyticsPerformanceChart.tsx": 1,
@@ -27550,8 +27571,8 @@
   "src/components/talkx/segments/SegmentAudienceTabs.tsx": 1,
   "src/components/talkx/segments/SegmentSideList.tsx": 1,
   "src/components/talkx/segments/SegmentTagsBlock.tsx": 1,
-  "src/components/talkx/segments/TalkXSegmentBuilder.tsx": 3,
-  "src/components/talkx/segments/segmentBuilderReducer.ts": 3,
+  "src/components/talkx/segments/TalkXSegmentBuilder.tsx": 4,
+  "src/components/talkx/segments/segmentBuilderReducer.ts": 4,
   "src/components/talkx/segments/segmentValidation.ts": 2,
   "src/components/talkx/segments/talkxSegmentsRoute.ts": 1,
   "src/components/talkx/talkxAnalyticsFilters.ts": 1,
@@ -27965,7 +27986,7 @@
   "src/hooks/integrations/useTalkXResumeChecklist.ts": 2,
   "src/hooks/integrations/useTalkXSegmentProgress.ts": 1,
   "src/hooks/integrations/useTalkXSegmentTags.ts": 1,
-  "src/hooks/integrations/useTalkXSegments.ts": 35,
+  "src/hooks/integrations/useTalkXSegments.ts": 36,
   "src/hooks/integrations/useTalkXServerResumePrecheck.ts": 1,
   "src/hooks/integrations/useTalkXServiceStatus.ts": 2,
   "src/hooks/integrations/useTalkXSuppression.ts": 2,

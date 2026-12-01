@@ -1418,7 +1418,7 @@
    "hooks_exportados": [
     "useCampaignEditor"
    ],
-   "linhas": 1333,
+   "linhas": 1380,
    "dominio": "components/talkx",
    "tabelas": [
     "profiles",
@@ -9929,7 +9929,7 @@
     "src/hooks/integrations/useTalkXCampaignSummary.ts",
     "src/hooks/talkx/talkxAiSuggestions.ts"
    ],
-   "coberto_por_testes": 35
+   "coberto_por_testes": 36
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegmentTags.ts",
@@ -10017,9 +10017,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/talkx/TalkXSettings.tsx"
+    "src/components/talkx/TalkXSettings.tsx",
+    "src/components/talkx/TalkXWizardDelivery.tsx"
    ],
    "coberto_por_testes": 0
   },
