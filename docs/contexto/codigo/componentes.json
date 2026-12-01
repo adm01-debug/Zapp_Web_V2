@@ -11033,7 +11033,7 @@
     "MessagesSettings"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 208,
    "dominio": "components/settings",
    "hooks_locais": [
     "useBusinessHours",

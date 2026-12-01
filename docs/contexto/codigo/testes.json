@@ -12112,11 +12112,11 @@
   {
    "arquivo": "src/components/settings/__tests__/MessagesSettings.test.tsx",
    "tipo": "unit",
-   "linhas": 284,
+   "linhas": 311,
    "testa": [
     "src/components/settings/MessagesSettings.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/settings/__tests__/ScheduleSettings.test.tsx",

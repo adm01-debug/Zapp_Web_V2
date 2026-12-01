@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "82baa7d49b1f41c57541166974728426eb8a3c7d",
+ "commit_do_grafo": "ef84708f574dbf2e5f89232dd514bc5a05747dd1",
  "grafo_atual": true,
  "nos": 97775,
- "arestas": 164214,
- "comunidades_total": 9018,
+ "arestas": 164215,
+ "comunidades_total": 9014,
  "relacoes": {
   "calls": 16640,
   "case_of": 12,
@@ -27,12 +27,12 @@
   "rationale_for": 48,
   "re_exports": 947,
   "reads_from": 2656,
-  "references": 13549,
+  "references": 13550,
   "triggers": 497
  },
  "origem": {
   "EXTRACTED": 152794,
-  "INFERRED": 11420
+  "INFERRED": 11421
  },
  "comunidades": [
   {
@@ -455,23 +455,6 @@
   },
   {
    "id": 25,
-   "nome": "evolution-webhook-messages.ts",
-   "nos": 260,
-   "callables": 181,
-   "arquivos": 40,
-   "exemplos_arquivos": [
-    "analise-prs/vereditos-96-caminhos/lote-6.md",
-    "docs/JORNADA_MENSAGEM_WHATSAPP.md",
-    "docs/TROUBLESHOOTING.md",
-    "docs/audits/funcionalidades-pendentes-2026-11-28/10-legado-fachadas.md",
-    "docs/telefonia/CAPACIDADES.md",
-    "supabase/functions/_shared/__tests__/avatar-storage-path.test.ts",
-    "supabase/functions/_shared/__tests__/evolution-call-events.test.ts",
-    "supabase/functions/_shared/__tests__/evolution-connection-lookup-failure.test.ts"
-   ]
-  },
-  {
-   "id": 26,
    "nome": "framer-motion",
    "nos": 258,
    "callables": 107,
@@ -488,7 +471,7 @@
    ]
   },
   {
-   "id": 27,
+   "id": 26,
    "nome": "gmail-helpers.ts",
    "nos": 245,
    "callables": 169,
@@ -505,7 +488,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 27,
    "nome": "ref_node_os",
    "nos": 244,
    "callables": 94,
@@ -522,7 +505,7 @@
    ]
   },
   {
-   "id": 29,
+   "id": 28,
    "nome": "ChatPanel.tsx",
    "nos": 243,
    "callables": 103,
@@ -536,6 +519,23 @@
     "docs/audits/adversarial-f1-f2-f3-2026-09-29/04-consumidores-incompletude.md",
     "docs/audits/adversarial-f1-f2-f3-onda2-2026-09-29/AUDITORIA-W5-PROD-BROWSER.md",
     "docs/design/INBOX_FIDELIDADE_STATUS.md"
+   ]
+  },
+  {
+   "id": 29,
+   "nome": "evolution-webhook-messages.ts",
+   "nos": 243,
+   "callables": 174,
+   "arquivos": 36,
+   "exemplos_arquivos": [
+    "analise-prs/vereditos-96-caminhos/lote-6.md",
+    "docs/JORNADA_MENSAGEM_WHATSAPP.md",
+    "docs/TROUBLESHOOTING.md",
+    "supabase/functions/_shared/__tests__/avatar-storage-path.test.ts",
+    "supabase/functions/_shared/__tests__/evolution-connection-lookup-failure.test.ts",
+    "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
+    "supabase/functions/_shared/__tests__/evolution-helpers-phone-status.test.ts",
+    "supabase/functions/_shared/__tests__/evolution-presence-group-typing.test.ts"
    ]
   },
   {
@@ -591,6 +591,23 @@
   },
   {
    "id": 33,
+   "nome": "process-recipient.ts",
+   "nos": 208,
+   "callables": 133,
+   "arquivos": 31,
+   "exemplos_arquivos": [
+    "docs/multiplix/AUDITORIA_IMPLEMENTACAO_MULTIPLIX_2026-09-29.md",
+    "docs/pendencias/envio-interativo-com-fallback-x064.md",
+    "docs/talkx/_arquivo/PLANO_TALKX_V3_100_ETAPAS_2026-09-29.md",
+    "docs/talkx/v4/etapas/F02-motor-seguro-para-o-primeiro-disparo.md",
+    "docs/talkx/v4/etapas/F06-capacidades-novas-do-motor-e-agregacoes.md",
+    "supabase/functions/_shared/__tests__/talkx-delivery-connection.test.ts",
+    "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts",
+    "supabase/functions/_shared/__tests__/talkx-v20-window-business-hours.test.ts"
+   ]
+  },
+  {
+   "id": 34,
    "nome": "lint-ratchet.mjs",
    "nos": 205,
    "callables": 109,
@@ -607,7 +624,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 35,
    "nome": "e2e-isolated-network-proof.unit.mjs",
    "nos": 202,
    "callables": 151,
@@ -624,7 +641,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 36,
    "nome": "ref_node_child_process",
    "nos": 195,
    "callables": 74,
@@ -641,7 +658,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 37,
    "nome": "authenticated",
    "nos": 190,
    "callables": 1,
@@ -658,7 +675,7 @@
    ]
   },
   {
-   "id": 37,
+   "id": 38,
    "nome": "ai-generate.ts",
    "nos": 190,
    "callables": 119,
@@ -675,7 +692,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 39,
    "nome": "useChatPanelHandlers.ts",
    "nos": 188,
    "callables": 124,
@@ -692,7 +709,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 40,
    "nome": "schemas.ts",
    "nos": 182,
    "callables": 79,
@@ -706,23 +723,6 @@
     "supabase/functions/_shared/__tests__/gmail-send-schema.test.ts",
     "supabase/functions/_shared/ai-conversation-pipeline.ts",
     "supabase/functions/_shared/ai-routing.ts"
-   ]
-  },
-  {
-   "id": 40,
-   "nome": "process-recipient.ts",
-   "nos": 176,
-   "callables": 109,
-   "arquivos": 33,
-   "exemplos_arquivos": [
-    "docs/multiplix/AUDITORIA_IMPLEMENTACAO_MULTIPLIX_2026-09-29.md",
-    "docs/talkx/_arquivo/PLANO_TALKX_V3_100_ETAPAS_2026-09-29.md",
-    "docs/talkx/v4/etapas/F02-motor-seguro-para-o-primeiro-disparo.md",
-    "supabase/functions/_shared/__tests__/talkx-delivery-connection.test.ts",
-    "supabase/functions/_shared/effect-reconcile.ts",
-    "supabase/functions/_shared/instance-pause-actions.ts",
-    "supabase/functions/_shared/messaging/__tests__/index.test.ts",
-    "supabase/functions/_shared/messaging/evolution-go.ts"
    ]
   },
   {
@@ -897,6 +897,23 @@
   },
   {
    "id": 51,
+   "nome": "message-delivery/index.ts",
+   "nos": 155,
+   "callables": 85,
+   "arquivos": 21,
+   "exemplos_arquivos": [
+    "analise-prs/resgate-261115/dossies/claude__feat-message-delivery-post-iniciado-261024-1719.md",
+    "analise-prs/resgate-261115/dossies/claude__feat-message-delivery-post-iniciado-261101-1330.md",
+    "analise-prs/resgate-261115/dossies/claude__feat-message-delivery-post-iniciado-261101-1937.md",
+    "analise-prs/resgate-261115/dossies/claude__feat-pausa-entrega-campanhas-261101-1400.md",
+    "analise-prs/resgate-261115/dossies/claude__fix-pd79-compat-pre-migration-261111.md",
+    "analise-prs/resgate-261115/dossies/pr-2496.md",
+    "analise-prs/resgate-261115/dossies/pr-3132.md",
+    "analise-prs/vereditos-96-caminhos/lote-3.md"
+   ]
+  },
+  {
+   "id": 52,
    "nome": "hooks/copilot/index.ts",
    "nos": 155,
    "callables": 89,
@@ -913,7 +930,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 53,
    "nome": ".build",
    "nos": 150,
    "callables": 10,
@@ -930,7 +947,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 54,
    "nome": "gerar.mjs",
    "nos": 148,
    "callables": 48,
@@ -942,7 +959,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 55,
    "nome": "ref_https",
    "nos": 145,
    "callables": 85,
@@ -959,7 +976,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 56,
    "nome": ".done",
    "nos": 143,
    "callables": 17,
@@ -976,7 +993,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 57,
    "nome": "components/copilot/index.ts",
    "nos": 141,
    "callables": 73,
@@ -993,7 +1010,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 58,
    "nome": "TestQueryWrapper",
    "nos": 135,
    "callables": 47,
@@ -1010,7 +1027,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "admin",
    "nos": 133,
    "callables": 4,
@@ -1027,7 +1044,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "useAuthForm.ts",
    "nos": 131,
    "callables": 56,
@@ -1044,7 +1061,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "nome": "motion.tsx",
    "nos": 128,
    "callables": 63,
@@ -1061,7 +1078,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "nome": "QuarantineMonitorProvider.r2-api-066.test.tsx",
    "nos": 124,
    "callables": 50,
@@ -1078,7 +1095,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 63,
    "nome": "useAdminData.ts",
    "nos": 122,
    "callables": 50,
@@ -1095,7 +1112,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 64,
    "nome": "VirtualizedRealtimeList.tsx",
    "nos": 122,
    "callables": 56,
@@ -1109,23 +1126,6 @@
     "src/components/inbox/__tests__/RealtimeContactUpdateE2E.test.tsx",
     "src/components/inbox/__tests__/SentimentIndicator.sentimento-canonico.test.tsx",
     "src/components/inbox/__tests__/VirtualizedRealtimeList.displayName.test.tsx"
-   ]
-  },
-  {
-   "id": 64,
-   "nome": "media.ts",
-   "nos": 122,
-   "callables": 80,
-   "arquivos": 16,
-   "exemplos_arquivos": [
-    "docs/multiplix/PLANO_FINALIZACAO_MULTIPLIX_100_ETAPAS_2026-09-29.md",
-    "supabase/functions/_shared/__tests__/dlq-backoff-compartilhado.test.ts",
-    "supabase/functions/_shared/__tests__/messaging-errors.test.ts",
-    "supabase/functions/_shared/evolution-helpers.ts",
-    "supabase/functions/_shared/messaging/__tests__/eligibility.test.ts",
-    "supabase/functions/_shared/messaging/__tests__/media.test.ts",
-    "supabase/functions/_shared/messaging/__tests__/personalize.test.ts",
-    "supabase/functions/_shared/messaging/__tests__/phone.test.ts"
    ]
   },
   {
@@ -1164,40 +1164,6 @@
   },
   {
    "id": 67,
-   "nome": "inspect.ts",
-   "nos": 119,
-   "callables": 91,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "docs/multiplix/PLANO_IMPLEMENTACAO_MULTIPLIX_200_ETAPAS_2026-09-26.md",
-    "docs/plans/PLANO_IMPLEMENTACAO_MULTIPLIX_200_ETAPAS_v1.1_2026-09-26.md",
-    "docs/plans/PLANO_MULTIPLIX_200_ETAPAS.md",
-    "supabase/functions/_shared/messaging/eligibility.ts",
-    "supabase/functions/_shared/messaging/personalize.ts",
-    "supabase/functions/_shared/multiplix-content.ts",
-    "supabase/functions/multiplix-dispatch/actions/__tests__/inspect.test.ts",
-    "supabase/functions/multiplix-dispatch/actions/inspect.ts"
-   ]
-  },
-  {
-   "id": 68,
-   "nome": "evolution-webhook-messages.chatbot-l1.test.ts",
-   "nos": 118,
-   "callables": 70,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "supabase/functions/_shared/__tests__/client-wallet-inbound.test.ts",
-    "supabase/functions/_shared/__tests__/evolution-go-conversas-fixes.test.ts",
-    "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
-    "supabase/functions/_shared/__tests__/evolution-webhook-messages.chatbot-l1.test.ts",
-    "supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts",
-    "supabase/functions/_shared/__tests__/talkx-webhook-receipts.test.ts",
-    "supabase/functions/_shared/__tests__/talkx-webhook-reply.test.ts",
-    "supabase/functions/_shared/evolution-go-adapter.ts"
-   ]
-  },
-  {
-   "id": 69,
    "nome": "CHANGELOG do snapshot Supabase",
    "nos": 117,
    "callables": 0,
@@ -1207,7 +1173,24 @@
    ]
   },
   {
-   "id": 70,
+   "id": 68,
+   "nome": "inspect.ts",
+   "nos": 117,
+   "callables": 89,
+   "arquivos": 8,
+   "exemplos_arquivos": [
+    "docs/multiplix/PLANO_IMPLEMENTACAO_MULTIPLIX_200_ETAPAS_2026-09-26.md",
+    "docs/plans/PLANO_IMPLEMENTACAO_MULTIPLIX_200_ETAPAS_v1.1_2026-09-26.md",
+    "docs/plans/PLANO_MULTIPLIX_200_ETAPAS.md",
+    "supabase/functions/_shared/messaging/eligibility.ts",
+    "supabase/functions/_shared/multiplix-content.ts",
+    "supabase/functions/multiplix-dispatch/actions/__tests__/inspect.test.ts",
+    "supabase/functions/multiplix-dispatch/actions/inspect.ts",
+    "tests/contracts/multiplix-dispatch.contract.test.ts"
+   ]
+  },
+  {
+   "id": 69,
    "nome": "webauthn/index.ts",
    "nos": 117,
    "callables": 84,
@@ -1221,6 +1204,23 @@
     "supabase/functions/_shared/request-policy.ts",
     "supabase/functions/_shared/schemas.ts",
     "supabase/functions/_shared/validation.ts"
+   ]
+  },
+  {
+   "id": 70,
+   "nome": "multiplix-send/index.ts",
+   "nos": 116,
+   "callables": 68,
+   "arquivos": 14,
+   "exemplos_arquivos": [
+    "docs/multiplix/PLANO_FINALIZACAO_MULTIPLIX_100_ETAPAS_2026-09-29.md",
+    "supabase/functions/_shared/__tests__/dlq-backoff-compartilhado.test.ts",
+    "supabase/functions/_shared/__tests__/messaging-errors.test.ts",
+    "supabase/functions/_shared/messaging/__tests__/index.test.ts",
+    "supabase/functions/_shared/messaging/errors.ts",
+    "supabase/functions/_shared/messaging/evolution-go.ts",
+    "supabase/functions/_shared/messaging/index.ts",
+    "supabase/functions/_shared/messaging/timing.ts"
    ]
   },
   {
@@ -1242,29 +1242,29 @@
   },
   {
    "id": 72,
-   "nome": "evoFetch",
-   "nos": 112,
-   "callables": 44,
-   "arquivos": 18,
-   "exemplos_arquivos": [
-    "docs/audits/AUDITORIA_PARIDADE_V3_DOC_16_2026-10-13_PARTE1_CONEXOES_CARTAO_QR.md",
-    "docs/audits/PLANO_MULTI_CONEXAO_EVOLUTION_GO_50_ETAPAS_2026-09-25.md",
-    "docs/audits/funcionalidades-pendentes-2026-10-11/05-tarefas-catalogo-mapa-go.md",
-    "docs/migration/GO_GAPS.md",
-    "docs/talkx/PARIDADE.md",
-    "src/components/contacts/__tests__/ContactListItemGrid.test.tsx",
-    "src/hooks/__tests__/useConnectionQueues.test.tsx",
-    "src/hooks/inbox/useConnectionQueues.ts"
-   ]
-  },
-  {
-   "id": 73,
    "nome": "Método de execução futura",
    "nos": 111,
    "callables": 0,
    "arquivos": 1,
    "exemplos_arquivos": [
     "docs/design/PLANO_TALK_ME_100_ETAPAS_2026-09-30.md"
+   ]
+  },
+  {
+   "id": 73,
+   "nome": "evolution-go.ts",
+   "nos": 110,
+   "callables": 74,
+   "arquivos": 16,
+   "exemplos_arquivos": [
+    "analise-prs/resgate-261115/dossies/claude__fix-conversas-go-perf-261113.md",
+    "docs/plans/PLANO_100_ETAPAS_PARIDADE_V1_V3_2026-09-01.md",
+    "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts",
+    "supabase/functions/_shared/__tests__/evolution-message-id.test.ts",
+    "supabase/functions/_shared/__tests__/evolution-send-instance-token.test.ts",
+    "supabase/functions/_shared/__tests__/messaging-evolution-go.test.ts",
+    "supabase/functions/_shared/evolution-go-routes.ts",
+    "supabase/functions/_shared/evolution-send.ts"
    ]
   },
   {
@@ -1298,23 +1298,6 @@
   },
   {
    "id": 76,
-   "nome": "message-delivery/index.ts",
-   "nos": 107,
-   "callables": 45,
-   "arquivos": 16,
-   "exemplos_arquivos": [
-    "analise-prs/resgate-261115/dossies/claude__feat-message-delivery-post-iniciado-261024-1719.md",
-    "analise-prs/resgate-261115/dossies/claude__feat-message-delivery-post-iniciado-261101-1330.md",
-    "analise-prs/resgate-261115/dossies/claude__feat-message-delivery-post-iniciado-261101-1937.md",
-    "analise-prs/resgate-261115/dossies/claude__feat-pausa-entrega-campanhas-261101-1400.md",
-    "analise-prs/resgate-261115/dossies/claude__fix-pd79-compat-pre-migration-261111.md",
-    "analise-prs/resgate-261115/dossies/claude__fix-pd79-resolve-somente-sending-261112-1005.md",
-    "analise-prs/resgate-261115/dossies/pr-3132.md",
-    "analise-prs/vereditos-96-caminhos/lote-3.md"
-   ]
-  },
-  {
-   "id": 77,
    "nome": "theme/presets.ts",
    "nos": 106,
    "callables": 48,
@@ -1331,7 +1314,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 77,
    "nome": "MediaPreview.tsx",
    "nos": 105,
    "callables": 58,
@@ -1348,7 +1331,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 78,
    "nome": "useFileUploadLogic.ts",
    "nos": 105,
    "callables": 58,
@@ -1362,6 +1345,23 @@
     "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
     "src/components/inbox/__tests__/useInteractiveMessage.ids-unicos.test.ts",
     "src/components/inbox/__tests__/useInteractiveMessage.test.ts"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "edge-deploy/manifest-lib.mjs",
+   "nos": 103,
+   "callables": 52,
+   "arquivos": 16,
+   "exemplos_arquivos": [
+    "analise-prs/resgate-261115/dossies/claude__fix-copilot-brinde-state-261101-1500.md",
+    "analise-prs/resgate-261115/dossies/pr-3093.md",
+    "analise-prs/resgate-261115/dossies/pr-3106.md",
+    "scripts/edge-deploy/collect-remote.mjs",
+    "scripts/edge-deploy/generate-manifest.mjs",
+    "scripts/edge-deploy/manifest-lib.mjs",
+    "scripts/edge-deploy/manifest.unit.mjs",
+    "scripts/edge-deploy/secrets-scope.mjs"
    ]
   }
  ],
@@ -2974,7 +2974,7 @@
   "analise-prs/resgate-261115/dossies/claude__feat-copiloto-ddl-261101-1330.md": "Dossiê — claude__feat-copiloto-ddl-261101-1330 (PR #2461)",
   "analise-prs/resgate-261115/dossies/claude__feat-copiloto-edge-fases8-10-261024-1700.md": "validation.ts",
   "analise-prs/resgate-261115/dossies/claude__feat-copiloto-edge-fns-fases8-15-261024-1615.md": "validation.ts",
-  "analise-prs/resgate-261115/dossies/claude__feat-copiloto-edges-261101-1330.md": "validation.ts",
+  "analise-prs/resgate-261115/dossies/claude__feat-copiloto-edges-261101-1330.md": "assistant-gateway/index.ts",
   "analise-prs/resgate-261115/dossies/claude__feat-copiloto-edges-fases8-10-261024-1545.md": "validation.ts",
   "analise-prs/resgate-261115/dossies/claude__feat-copiloto-fases13-15-ddl-261024-1530.md": "Dossiê — claude__feat-copiloto-fases13-15-ddl-261024-1530 (PR #2214)",
   "analise-prs/resgate-261115/dossies/claude__feat-copiloto-hooks-261101-1500.md": "Dossiê — claude__feat-copiloto-hooks-261101-1500 (PR #2473)",
@@ -3217,7 +3217,7 @@
   "analise-prs/resgate-261115/dossies/pr-206.md": "sqlTokens",
   "analise-prs/resgate-261115/dossies/pr-213.md": "resgate-261115/README.md",
   "analise-prs/resgate-261115/dossies/pr-2190.md": "Verificação adversarial",
-  "analise-prs/resgate-261115/dossies/pr-2361.md": "RadarPhase9Panel.tsx",
+  "analise-prs/resgate-261115/dossies/pr-2361.md": "assistant-gateway/index.ts",
   "analise-prs/resgate-261115/dossies/pr-2430.md": "Dossiê pr-2430 — feat(talkx): adiciona p_segment_id à talkx_campaign_recipients_page (N-131/N-095)",
   "analise-prs/resgate-261115/dossies/pr-2496.md": "UnconfirmedMessagesPanel",
   "analise-prs/resgate-261115/dossies/pr-2550.md": "TalkXSuppression.tsx",
@@ -4346,7 +4346,7 @@
   "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-11-26.md": "Preview",
   "docs/audits/PLANO_IA_200_ETAPAS_2026-09-29.md": "Bloco 01 — Escopo, evidências e regras de execução (001–010)",
   "docs/audits/PLANO_MELHORIAS_50_ETAPAS_2026-09-20.md": "system/index.ts",
-  "docs/audits/PLANO_MULTI_CONEXAO_EVOLUTION_GO_50_ETAPAS_2026-09-25.md": "useNewConversation",
+  "docs/audits/PLANO_MULTI_CONEXAO_EVOLUTION_GO_50_ETAPAS_2026-09-25.md": "evoFetch",
   "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md": "bitrix-api/index.ts",
   "docs/audits/PLANO_REMOCAO_ETIQUETAS_100_ETAPAS_2026-09-27.md": "react",
   "docs/audits/PLANO_TEAM_CHAT_FINALIZACAO_100_ETAPAS_2026-09-29.md": "react-router-dom",
@@ -4429,7 +4429,7 @@
   "docs/audits/funcionalidades-pendentes-2026-11-28/07-tarefas-catalogo-go-filas.md": "react",
   "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md": "ContactMediaItem",
   "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md": "validation.ts",
-  "docs/audits/funcionalidades-pendentes-2026-11-28/10-legado-fachadas.md": "evolution-webhook-messages.ts",
+  "docs/audits/funcionalidades-pendentes-2026-11-28/10-legado-fachadas.md": "talkxKeyMetrics.ts",
   "docs/audits/funcionalidades-pendentes-2026-11-28/11-paridade-v3.md": "SLAAlertHistoryPanel.tsx",
   "docs/audits/funcionalidades-pendentes-2026-11-28/12-planos-novos-produto.md": "Planos de produto criados depois de 11/10 (Copiloto RADAR, Assistente pessoal, Gateway SMS) — revalidação 28/11/2026",
   "docs/audits/funcionalidades-pendentes-2026-11-28/README.md": "funcionalidades-pendentes-2026-11-28/README.md",
@@ -6544,7 +6544,7 @@
   "docs/mapa/mapeamento-fase7.md": "SuggestionList",
   "docs/mapa/prints/README.md": "Prints da FASE 6 (Acessibilidade e mobile) — E65",
   "docs/migration/DECISIONS.md": "DECISIONS — Migração ZAPP WEB V2",
-  "docs/migration/GO_GAPS.md": "evoFetch",
+  "docs/migration/GO_GAPS.md": "evolution-api-proxy.ts",
   "docs/migration/HANDOFF.md": "md5",
   "docs/migration/MATRIZ_EDGE_TABELA.md": "Matriz edge function x tabela",
   "docs/migration/PARITY-REPORT.md": "PARITY REPORT — ZAPP WEB V2 (Gate 2)",
@@ -6560,7 +6560,7 @@
   "docs/migration/source-ddl/table_gmail_accounts.sql": "table_gmail_accounts.sql",
   "docs/migration/source-ddl/table_saved_filters.sql": "table_saved_filters.sql",
   "docs/multiplix/ARQUITETURA.md": "ViewRouter",
-  "docs/multiplix/AUDITORIA_IMPLEMENTACAO_MULTIPLIX_2026-09-29.md": "evolution-api-proxy.ts",
+  "docs/multiplix/AUDITORIA_IMPLEMENTACAO_MULTIPLIX_2026-09-29.md": "process-recipient.ts",
   "docs/multiplix/CANAL.md": "evolution-api-proxy.ts",
   "docs/multiplix/CHANGELOG_MULTIPLIX.md": "docs/README.md",
   "docs/multiplix/COMPONENTES.md": "Multiplix — Componentes e pontos de integração",
@@ -6615,7 +6615,7 @@
   "docs/pendencias/abrir-evida-ncia-sem-perder-a-conversa-ia143.md": "IA-143 — Abrir evidência sem perder a conversa",
   "docs/pendencias/abrir-no-crm-es30.md": "ES-30 — \"Abrir no CRM\"",
   "docs/pendencias/abster-se-sem-fundamento-ia089.md": "IA-089 — Abster-se sem fundamento",
-  "docs/pendencias/aceite-visual-17-17-com-o-dono-x198.md": "_ordem.md",
+  "docs/pendencias/aceite-visual-17-17-com-o-dono-x198.md": "X198 — Aceite visual 17/17 com o dono",
   "docs/pendencias/acessibilidade-axe-0-serious-critical-t76.md": "T76 — Acessibilidade (axe 0 serious/critical)",
   "docs/pendencias/acessibilidade-axe-0-serious-critical-t84.md": "T84 — Acessibilidade (axe 0 serious/critical)",
   "docs/pendencias/acessibilidade-das-9-abas-dash089.md": "DASH-089 — Acessibilidade das 9 abas",
@@ -6642,7 +6642,7 @@
   "docs/pendencias/ambiente-de-ensaio-com-dados-sinta-ticos-ia010.md": "IA-010 — Ambiente de ensaio com dados sintéticos",
   "docs/pendencias/ana-lises-sentimento-agregados-dash033.md": "DASH-033 — Análises/sentimento agregados",
   "docs/pendencias/anexar-ma-dia-por-upload-x129.md": "X129 — Anexar mídia por upload",
-  "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md": "F06 — Anexos: ler e apagar os próprios arquivos (storage)",
+  "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md": "_ordem.md",
   "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md": "R1 — Anexos: ler e apagar os próprios arquivos (storage)",
   "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md": "TC-12 — Anexos: ler e apagar os próprios arquivos (storage)",
   "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md": "IA-139 — Anexos no contexto da análise",
@@ -6969,7 +6969,7 @@
   "docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md": "X095 — Envio de arquivo no lugar da URL",
   "docs/pendencias/envio-de-mensagem-agendada-l01.md": "L-01 — Envio de mensagem agendada",
   "docs/pendencias/envio-de-teste-com-trilha-e-limite-x067.md": "X067 — Envio de teste com trilha e limite",
-  "docs/pendencias/envio-interativo-com-fallback-x064.md": "talkx-interactive-send.ts",
+  "docs/pendencias/envio-interativo-com-fallback-x064.md": "process-recipient.ts",
   "docs/pendencias/envio-pela-conexa-o-escolhida-com-ritmo-x019.md": "X019 — Envio pela conexão escolhida com ritmo",
   "docs/pendencias/envio-real-de-localizaa-a-o-confirmado-no-whatsa-e94.md": "E94 — Envio real de localização confirmado no WhatsApp",
   "docs/pendencias/envio-real-pelo-chat-ct18.md": "CT-18 — Envio real pelo chat",
@@ -7005,7 +7005,7 @@
   "docs/pendencias/exportaa-a-o-portabilidade-e-exclusa-o-a-pedido--lgpd2.md": "LGPD-2 — Exportação/portabilidade e exclusão a pedido do titular",
   "docs/pendencias/exportar-pdf-csv-x168.md": "X168 — Exportar PDF/CSV",
   "docs/pendencias/exportar-relata-rios-wizard-pdf-excel-csv-bota-o-l03.md": "L-03 — Exportar relatórios (wizard, PDF, Excel, CSV, botão rápido)",
-  "docs/pendencias/external-db-bridge-c15.md": "C-15 — external-db-bridge",
+  "docs/pendencias/external-db-bridge-c15.md": "_ordem.md",
   "docs/pendencias/extrair-fatos-como-propostas-ia092.md": "IA-092 — Extrair fatos como propostas",
   "docs/pendencias/falha-de-tts-a-media-pending-f69.md": "F69 — Falha de TTS → media_pending",
   "docs/pendencias/favoritar-fixar-mensagem-responder-depois-report-r2inb021.md": "R2-INB-021 — Favoritar/Fixar mensagem, Responder depois, Reportar, \"Adicionar tag\" no header, /note e /tag",
@@ -7078,7 +7078,7 @@
   "docs/pendencias/hardening-de-ssh-e-firewall-da-vps-hostinger-fec-mig16.md": "MIG-16 — Hardening de SSH e firewall da VPS Hostinger (fechar 32771/48592)",
   "docs/pendencias/haspermission-no-servidor-l9.md": "L9 — hasPermission no servidor",
   "docs/pendencias/heatmaps-agregados-no-banco-dash035.md": "DASH-035 — Heatmaps agregados no banco",
-  "docs/pendencias/hista-rico-de-envio-de-mensagem-c09.md": "_ordem.md",
+  "docs/pendencias/hista-rico-de-envio-de-mensagem-c09.md": "C-09 — \"Histórico de envio\" de mensagem",
   "docs/pendencias/hista-rico-journey-ligaa-a-es-e-e-mails-c07.md": "C-07 — Histórico (Journey): ligações e e-mails",
   "docs/pendencias/hista-rico-por-autoria-a-rls-dash014.md": "DASH-014 — Histórico por autoria × RLS",
   "docs/pendencias/hista-rico-sem-nova-geraa-a-o-ia069.md": "IA-069 — Histórico sem nova geração",
@@ -7175,7 +7175,7 @@
   "docs/pendencias/logs-de-segurana-a-alertas-de-acl-055.md": "055 — Logs de segurança/alertas de ACL",
   "docs/pendencias/lote-singu-com-campos-novos-ct023.md": "CT-023 — Lote Singu com campos novos",
   "docs/pendencias/lote-singu-com-campos-novos-ct024.md": "CT-024 — Lote Singu com campos novos",
-  "docs/pendencias/ma-tricas-de-satisfaa-a-o-l14.md": "L-14 — Métricas de satisfação",
+  "docs/pendencias/ma-tricas-de-satisfaa-a-o-l14.md": "_ordem.md",
   "docs/pendencias/ma-tricas-de-template-x086.md": "X086 — Métricas de template",
   "docs/pendencias/ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md": "schemas.ts",
   "docs/pendencias/mais-pedidos-volta-sozinho-quando-houver-dado-ct22.md": "CT-22 — \"Mais pedidos\" volta sozinho quando houver dado",
@@ -7429,7 +7429,7 @@
   "docs/pendencias/reprodua-a-o-streaming-e-confirmaa-a-o-de-a-udio-ia125.md": "IA-125 — Reprodução/streaming e confirmação de áudio enviado",
   "docs/pendencias/resa-duos-ta-cnicos-res4.md": "RES-4 — Resíduos técnicos",
   "docs/pendencias/resolua-a-o-por-fatos-operacionais-dash053.md": "DASH-053 — Resolução por fatos operacionais",
-  "docs/pendencias/resolver-em-lotes-de-1-000-f27.md": "F27 — Resolver em lotes de 1.000",
+  "docs/pendencias/resolver-em-lotes-de-1-000-f27.md": "_ordem.md",
   "docs/pendencias/resolver-identidades-com-cautela-ia098.md": "IA-098 — Resolver identidades com cautela",
   "docs/pendencias/responsivo-1280-sheet-390-px-t77.md": "T77 — Responsivo (<1280 Sheet, 390 px)",
   "docs/pendencias/resposta-vira-tarefa-evo3.md": "EVO-3 — Resposta vira tarefa",
@@ -7588,7 +7588,7 @@
   "docs/pendencias/total-de-alertas-a-lista-recente-dash068.md": "DASH-068 — Total de alertas ≠ lista recente",
   "docs/pendencias/total-plano-01.md": "PLANO — Total",
   "docs/pendencias/total-plano-02.md": "PLANO — Total",
-  "docs/pendencias/total-plano-03.md": "_ordem.md",
+  "docs/pendencias/total-plano-03.md": "PLANO — Total",
   "docs/pendencias/total-plano-04.md": "PLANO — Total",
   "docs/pendencias/total-plano-06.md": "PLANO — Total",
   "docs/pendencias/total-plano-07.md": "PLANO — Total",
@@ -7611,7 +7611,7 @@
   "docs/pendencias/va-rios-segmentos-por-campanha-x057.md": "X057 — Vários segmentos por campanha",
   "docs/pendencias/validaa-a-o-com-dados-reais-do-singu-ct114.md": "CT-114 — Validação com dados reais do Singu",
   "docs/pendencias/validade-temporal-da-mema-ria-ia097.md": "IA-097 — Validade temporal da memória",
-  "docs/pendencias/validar-citaa-a-es-ia087.md": "_ordem.md",
+  "docs/pendencias/validar-citaa-a-es-ia087.md": "IA-087 — Validar citações",
   "docs/pendencias/validar-configuraa-a-o-de-relata-rio-dash081.md": "DASH-081 — Validar configuração de relatório",
   "docs/pendencias/validar-para-metros-no-backend-dash019.md": "DASH-019 — Validar parâmetros no backend",
   "docs/pendencias/validar-toda-saa-da-de-modelo-ia025.md": "IA-025 — Validar toda saída de modelo",
@@ -7796,7 +7796,7 @@
   "docs/talkx/v4/inventario/README.md": "v4/inventario/README.md",
   "docs/team-chat/AUDITORIA_TEAM_CHAT_2026-09-29.md": "authenticated",
   "docs/team-chat/PLANO_IMPLEMENTACAO_TEAM_CHAT_100.md": "react-router-dom",
-  "docs/telefonia/CAPACIDADES.md": "evolution-webhook-messages.ts",
+  "docs/telefonia/CAPACIDADES.md": "notification-events.ts",
   "docs/telefonia/CONTRATO.md": "CallSessionProvider.tsx",
   "docs/telefonia/HOMOLOGACAO.md": "direction",
   "docs/tipografia/EXCECOES.md": "Exceções conscientes — tipografia (Design System/UI)",
@@ -9146,7 +9146,7 @@
   "src/components/contacts/__tests__/ContactGroupedList.typography.test.tsx": "vitest",
   "src/components/contacts/__tests__/ContactHealthIndicator.test.tsx": "vitest",
   "src/components/contacts/__tests__/ContactKanbanAggregates.test.tsx": "Achados U4: auditoria da V2 por si mesma (components/ui e consumidores), à luz do doc 13 da V3",
-  "src/components/contacts/__tests__/ContactListItemGrid.test.tsx": "email-navy.ts",
+  "src/components/contacts/__tests__/ContactListItemGrid.test.tsx": "evoFetch",
   "src/components/contacts/__tests__/ContactMapView.test.tsx": "mapboxToken.ts",
   "src/components/contacts/__tests__/ContactMergeDialog.test.tsx": "vitest",
   "src/components/contacts/__tests__/ContactMergePermission.test.tsx": "vitest",
@@ -11888,7 +11888,7 @@
   "src/hooks/integrations/useMetaCAPIData.ts": "client.ts",
   "src/hooks/integrations/useModuleCommandItems.ts": "MobileDrawerMenu.tsx",
   "src/hooks/integrations/useMultiplixAudience.ts": "audience.ts",
-  "src/hooks/integrations/useMultiplixDispatches.ts": "useMultiplixDispatches.ts",
+  "src/hooks/integrations/useMultiplixDispatches.ts": "useMultiplixDispatches.criacao.test.tsx",
   "src/hooks/integrations/useMultiplixReplies.ts": "useMultiplixReplies.ts",
   "src/hooks/integrations/usePersonalStickers.ts": "usePersonalStickers.uso.test.tsx",
   "src/hooks/integrations/useQuarantineForMessage.ts": "cn",
@@ -11992,7 +11992,7 @@
   "src/hooks/sla/__tests__/useSlaViolations.test.tsx": "useSlaViolations.ts",
   "src/hooks/sla/index.ts": "SLAAlertHistoryPanel.tsx",
   "src/hooks/sla/isValidUUID.ts": "SLAAlertHistoryPanel.tsx",
-  "src/hooks/sla/slaAlertPreferences.ts": "SLAAlertHistoryPanel.tsx",
+  "src/hooks/sla/slaAlertPreferences.ts": "react-router-dom",
   "src/hooks/sla/slaFirstResponse.ts": "fetchAllRows",
   "src/hooks/sla/useApplicableSLA.ts": "VirtualizedRealtimeList.tsx",
   "src/hooks/sla/useContactFirstResponseSLA.ts": "fetchAllRows",
@@ -12764,37 +12764,37 @@
   "supabase/functions/_shared/__tests__/ai-vocabulary.test.ts": "ai-response-contracts.ts",
   "supabase/functions/_shared/__tests__/avatar-storage-path.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/chatbot-l1-output.test.ts": "ai-response-contracts.ts",
-  "supabase/functions/_shared/__tests__/client-wallet-inbound.test.ts": "evolution-webhook-messages.chatbot-l1.test.ts",
+  "supabase/functions/_shared/__tests__/client-wallet-inbound.test.ts": "_shared/evolution-webhook-messages.test.ts",
   "supabase/functions/_shared/__tests__/consumo-pago-no-ledger.test.ts": "ref_https",
   "supabase/functions/_shared/__tests__/copilot-tick.injecao.test.ts": "copilot-tick.ts",
   "supabase/functions/_shared/__tests__/copilot-tick.test.ts": "copilot-tick.ts",
   "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts": "audience.ts",
   "supabase/functions/_shared/__tests__/cron-secret-authz-l5.test.ts": "connection-health-check/index.ts",
-  "supabase/functions/_shared/__tests__/dlq-backoff-compartilhado.test.ts": "media.ts",
+  "supabase/functions/_shared/__tests__/dlq-backoff-compartilhado.test.ts": "multiplix-send/index.ts",
   "supabase/functions/_shared/__tests__/edge-boot.test.ts": "connection-health-check/index.ts",
-  "supabase/functions/_shared/__tests__/effect-reconcile.test.ts": "effect-reconcile.ts",
+  "supabase/functions/_shared/__tests__/effect-reconcile.test.ts": "message-delivery/index.ts",
   "supabase/functions/_shared/__tests__/evolution-api-media-hosts.test.ts": "evolution-api-proxy.ts",
   "supabase/functions/_shared/__tests__/evolution-api-proxy-circuit-breaker.test.ts": "evolution-api-proxy.ts",
-  "supabase/functions/_shared/__tests__/evolution-call-events.test.ts": "evolution-webhook-messages.ts",
+  "supabase/functions/_shared/__tests__/evolution-call-events.test.ts": "notification-events.ts",
   "supabase/functions/_shared/__tests__/evolution-connection-lookup-failure.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-connection-state.test.ts": "connection-health-check/index.ts",
   "supabase/functions/_shared/__tests__/evolution-control-authz.test.ts": "evolution-api/index.ts",
-  "supabase/functions/_shared/__tests__/evolution-go-conversas-fixes.test.ts": "evolution-webhook-messages.chatbot-l1.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-go-conversas-fixes.test.ts": "_shared/evolution-webhook-messages.test.ts",
   "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts": "evolution-go.ts",
   "supabase/functions/_shared/__tests__/evolution-helpers-phone-status.test.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/__tests__/evolution-message-id.test.ts": "evoFetch",
+  "supabase/functions/_shared/__tests__/evolution-message-id.test.ts": "evolution-go.ts",
   "supabase/functions/_shared/__tests__/evolution-presence-group-typing.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-presence-status.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-presence-typing-private.test.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/__tests__/evolution-send-instance-token.test.ts": "evoFetch",
+  "supabase/functions/_shared/__tests__/evolution-send-instance-token.test.ts": "evolution-go.ts",
   "supabase/functions/_shared/__tests__/evolution-sync-actions.test.ts": "evoFetch",
   "supabase/functions/_shared/__tests__/evolution-typebot-events.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-alert-dedup.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-connection-risk.test.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/__tests__/evolution-webhook-event-coverage.test.ts": "FASE 4 — Economia de build (V076–V100) — **P1 custo**",
+  "supabase/functions/_shared/__tests__/evolution-webhook-event-coverage.test.ts": "evoFetch",
   "supabase/functions/_shared/__tests__/evolution-webhook-inbound-ingest.test.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/__tests__/evolution-webhook-messages.chatbot-l1.test.ts": "evolution-webhook-messages.chatbot-l1.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-webhook-messages.chatbot-l1.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts": "evolution-webhook-messages.ts",
@@ -12808,8 +12808,8 @@
   "supabase/functions/_shared/__tests__/gmail-mime.test.ts": "gmail-helpers.ts",
   "supabase/functions/_shared/__tests__/gmail-reauth-required.test.ts": "gmail-helpers.ts",
   "supabase/functions/_shared/__tests__/gmail-send-schema.test.ts": "schemas.ts",
-  "supabase/functions/_shared/__tests__/media-egress.test.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/__tests__/messaging-errors.test.ts": "media.ts",
+  "supabase/functions/_shared/__tests__/media-egress.test.ts": "evolution-api-proxy.ts",
+  "supabase/functions/_shared/__tests__/messaging-errors.test.ts": "multiplix-send/index.ts",
   "supabase/functions/_shared/__tests__/messaging-evolution-go.test.ts": "evolution-go.ts",
   "supabase/functions/_shared/__tests__/multiplix-eligibility.test.ts": "audience.ts",
   "supabase/functions/_shared/__tests__/postgrest-filters.test.ts": "ref_https",
@@ -12820,16 +12820,16 @@
   "supabase/functions/_shared/__tests__/require-auth-profile-active.test.ts": "ref_https",
   "supabase/functions/_shared/__tests__/secure-egress.test.ts": "fetch-link-preview/index.ts",
   "supabase/functions/_shared/__tests__/send-message-manual-resolution.test.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/__tests__/send-message-pending-status.test.ts": "send-message-pending-status.test.ts",
+  "supabase/functions/_shared/__tests__/send-message-pending-status.test.ts": "ViewContainer",
   "supabase/functions/_shared/__tests__/ssrf.test.ts": "fetch-link-preview/index.ts",
   "supabase/functions/_shared/__tests__/sts-upload.test.ts": "elevenlabs-sts/index.test.ts",
   "supabase/functions/_shared/__tests__/talkx-delivery-connection.test.ts": "process-recipient.ts",
-  "supabase/functions/_shared/__tests__/talkx-reply-window.test.ts": "talkx-window.ts",
-  "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts": "talkx-window.ts",
-  "supabase/functions/_shared/__tests__/talkx-v20-window-business-hours.test.ts": "talkx-window.ts",
-  "supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts": "evolution-webhook-messages.chatbot-l1.test.ts",
-  "supabase/functions/_shared/__tests__/talkx-webhook-receipts.test.ts": "evolution-webhook-messages.chatbot-l1.test.ts",
-  "supabase/functions/_shared/__tests__/talkx-webhook-reply.test.ts": "evolution-webhook-messages.chatbot-l1.test.ts",
+  "supabase/functions/_shared/__tests__/talkx-reply-window.test.ts": "FASE 1 — INTEGRIDADE DO MOTOR (V11–V20)",
+  "supabase/functions/_shared/__tests__/talkx-resume-policy.test.ts": "process-recipient.ts",
+  "supabase/functions/_shared/__tests__/talkx-v20-window-business-hours.test.ts": "process-recipient.ts",
+  "supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts": "_shared/evolution-webhook-messages.test.ts",
+  "supabase/functions/_shared/__tests__/talkx-webhook-receipts.test.ts": "_shared/evolution-webhook-messages.test.ts",
+  "supabase/functions/_shared/__tests__/talkx-webhook-reply.test.ts": "_shared/evolution-webhook-messages.test.ts",
   "supabase/functions/_shared/__tests__/validation-error-response-security-headers.test.ts": "ref_https",
   "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts": "ai-transcribe-audio/index.ts",
   "supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts": "ref_https",
@@ -12872,12 +12872,12 @@
   "supabase/functions/_shared/contract-kit.ts": "schemas.ts",
   "supabase/functions/_shared/contracts.ts": "schemas.ts",
   "supabase/functions/_shared/copilot-tick.ts": "copilot-tick.ts",
-  "supabase/functions/_shared/cors-origins.ts": "validation.ts",
+  "supabase/functions/_shared/cors-origins.ts": "assistant-gateway/index.ts",
   "supabase/functions/_shared/crm-integration-contract.ts": "audience.ts",
   "supabase/functions/_shared/cron-secret-auth.ts": "connection-health-check/index.ts",
   "supabase/functions/_shared/deno-types.ts": "validation.ts",
   "supabase/functions/_shared/edge-boot.ts": "connection-health-check/index.ts",
-  "supabase/functions/_shared/effect-reconcile.ts": "effect-reconcile.ts",
+  "supabase/functions/_shared/effect-reconcile.ts": "message-delivery/index.ts",
   "supabase/functions/_shared/email-font-stack.ts": "send-scheduled-report/index.ts",
   "supabase/functions/_shared/evolution-api-proxy.ts": "evolution-api-proxy.ts",
   "supabase/functions/_shared/evolution-control-authz.ts": "evolution-api/index.ts",
@@ -12886,13 +12886,13 @@
   "supabase/functions/_shared/evolution-go-token-sync.ts": "evolution-api/index.ts",
   "supabase/functions/_shared/evolution-helpers.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/evolution-instance-token.ts": "evolution-api/index.ts",
-  "supabase/functions/_shared/evolution-media.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/evolution-send.ts": "evoFetch",
+  "supabase/functions/_shared/evolution-media.ts": "evolution-api-proxy.ts",
+  "supabase/functions/_shared/evolution-send.ts": "evolution-go.ts",
   "supabase/functions/_shared/evolution-session-routes.ts": "evolution-api/index.ts",
   "supabase/functions/_shared/evolution-sync-actions.ts": "evoFetch",
   "supabase/functions/_shared/evolution-types.ts": ".upsert",
   "supabase/functions/_shared/evolution-webhook-handlers.ts": "evolution-webhook-messages.ts",
-  "supabase/functions/_shared/evolution-webhook-messages.test.ts": "evolution-webhook-messages.chatbot-l1.test.ts",
+  "supabase/functions/_shared/evolution-webhook-messages.test.ts": "_shared/evolution-webhook-messages.test.ts",
   "supabase/functions/_shared/evolution-webhook-messages.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/evolution-webhook-msg-handlers.ts": "evolution-webhook-messages.ts",
   "supabase/functions/_shared/gmail-helpers.ts": "gmail-helpers.ts",
@@ -12901,24 +12901,24 @@
   "supabase/functions/_shared/instance-pause-actions.ts": "process-recipient.ts",
   "supabase/functions/_shared/instance_pause.test.ts": "useGmailLabels.ts",
   "supabase/functions/_shared/instance_pause.ts": "message-delivery/index.ts",
-  "supabase/functions/_shared/media-egress.ts": "evolution-api-proxy.ts",
+  "supabase/functions/_shared/media-egress.ts": "migrate-media-storage/index.ts",
   "supabase/functions/_shared/messaging/__tests__/eligibility.test.ts": "media.ts",
-  "supabase/functions/_shared/messaging/__tests__/index.test.ts": "process-recipient.ts",
+  "supabase/functions/_shared/messaging/__tests__/index.test.ts": "multiplix-send/index.ts",
   "supabase/functions/_shared/messaging/__tests__/media.test.ts": "media.ts",
   "supabase/functions/_shared/messaging/__tests__/personalize.test.ts": "media.ts",
   "supabase/functions/_shared/messaging/__tests__/phone.test.ts": "media.ts",
   "supabase/functions/_shared/messaging/eligibility.ts": "media.ts",
-  "supabase/functions/_shared/messaging/errors.ts": "media.ts",
-  "supabase/functions/_shared/messaging/evolution-go.ts": "process-recipient.ts",
-  "supabase/functions/_shared/messaging/index.ts": "process-recipient.ts",
+  "supabase/functions/_shared/messaging/errors.ts": "multiplix-send/index.ts",
+  "supabase/functions/_shared/messaging/evolution-go.ts": "multiplix-send/index.ts",
+  "supabase/functions/_shared/messaging/index.ts": "multiplix-send/index.ts",
   "supabase/functions/_shared/messaging/media.ts": "media.ts",
   "supabase/functions/_shared/messaging/personalize.ts": "media.ts",
   "supabase/functions/_shared/messaging/phone.ts": "media.ts",
   "supabase/functions/_shared/messaging/timing.ts": "process-recipient.ts",
   "supabase/functions/_shared/messaging/types.ts": "media.ts",
-  "supabase/functions/_shared/multiplix-content.ts": "process-recipient.ts",
+  "supabase/functions/_shared/multiplix-content.ts": "inspect.ts",
   "supabase/functions/_shared/multiplix-eligibility.ts": "audience.ts",
-  "supabase/functions/_shared/notification-events.ts": "evolution-webhook-messages.ts",
+  "supabase/functions/_shared/notification-events.ts": "notification-events.ts",
   "supabase/functions/_shared/observability.test.ts": "observability.ts",
   "supabase/functions/_shared/observability.ts": "observability.ts",
   "supabase/functions/_shared/postgrest-filters.ts": "ref_https",
@@ -12936,15 +12936,15 @@
   "supabase/functions/_shared/request-policy.ts": "webauthn/index.ts",
   "supabase/functions/_shared/schemas.ts": "schemas.ts",
   "supabase/functions/_shared/secure-egress.ts": "fetch-link-preview/index.ts",
-  "supabase/functions/_shared/secure-random.ts": "process-recipient.ts",
+  "supabase/functions/_shared/secure-random.ts": "multiplix-send/index.ts",
   "supabase/functions/_shared/ssrf.ts": "fetch-link-preview/index.ts",
   "supabase/functions/_shared/sts-upload.ts": "elevenlabs-sts/index.test.ts",
   "supabase/functions/_shared/talkx-delivery-connection.ts": "process-recipient.ts",
-  "supabase/functions/_shared/talkx-interactive-send.ts": "talkx-interactive-send.ts",
-  "supabase/functions/_shared/talkx-reply.ts": "talkx-window.ts",
-  "supabase/functions/_shared/talkx-resume-policy.ts": "talkx-window.ts",
+  "supabase/functions/_shared/talkx-interactive-send.ts": "process-recipient.ts",
+  "supabase/functions/_shared/talkx-reply.ts": "FASE 1 — INTEGRIDADE DO MOTOR (V11–V20)",
+  "supabase/functions/_shared/talkx-resume-policy.ts": "process-recipient.ts",
   "supabase/functions/_shared/talkx-tracking-token.ts": "talkx-tracking-token.ts",
-  "supabase/functions/_shared/talkx-window.ts": "talkx-window.ts",
+  "supabase/functions/_shared/talkx-window.ts": "process-recipient.ts",
   "supabase/functions/_shared/validation.cors.test.ts": "validation.ts",
   "supabase/functions/_shared/validation.degraded.test.ts": "validation.ts",
   "supabase/functions/_shared/validation.logger.test.ts": "validation.ts",
@@ -13061,7 +13061,7 @@
   "supabase/functions/evolution-api/session-flavor-routes.test.ts": "evolution-api/index.ts",
   "supabase/functions/evolution-sync/index.test.ts": "evoFetch",
   "supabase/functions/evolution-sync/index.ts": "evoFetch",
-  "supabase/functions/evolution-webhook/index.test.ts": "evolution-webhook/index.test.ts",
+  "supabase/functions/evolution-webhook/index.test.ts": "evolution-webhook-messages.ts",
   "supabase/functions/evolution-webhook/index.ts": "evolution-webhook-messages.ts",
   "supabase/functions/external-db-bridge/filters-validation.test.ts": "external-db-bridge/index.ts",
   "supabase/functions/external-db-bridge/index.test.ts": "external-db-bridge/index.ts",
@@ -13098,7 +13098,7 @@
   "supabase/functions/invite-user/index.test.ts": "invite-user/index.test.ts",
   "supabase/functions/invite-user/index.ts": "validation.ts",
   "supabase/functions/message-delivery/index.test.ts": "message-delivery/index.ts",
-  "supabase/functions/message-delivery/index.ts": "Dossiê PR #2238",
+  "supabase/functions/message-delivery/index.ts": "message-delivery/index.ts",
   "supabase/functions/metrics/index.test.ts": "observability.ts",
   "supabase/functions/metrics/index.ts": "observability.ts",
   "supabase/functions/migrate-media-storage/__tests__/index.test.ts": "migrate-media-storage/index.ts",
@@ -13119,9 +13119,9 @@
   "supabase/functions/multiplix-dispatch/actions/lifecycle.ts": "audience.ts",
   "supabase/functions/multiplix-dispatch/actions/listing.ts": "audience.ts",
   "supabase/functions/multiplix-dispatch/index.ts": "audience.ts",
-  "supabase/functions/multiplix-send/index.test.ts": "multiplix-send/index.test.ts",
-  "supabase/functions/multiplix-send/index.ts": "process-recipient.ts",
-  "supabase/functions/multiplix-send/safe-db-error-code.test.ts": "process-recipient.ts",
+  "supabase/functions/multiplix-send/index.test.ts": "multiplix-send/index.ts",
+  "supabase/functions/multiplix-send/index.ts": "multiplix-send/index.ts",
+  "supabase/functions/multiplix-send/safe-db-error-code.test.ts": "multiplix-send/index.ts",
   "supabase/functions/multiplix-voices/index.test.ts": "multiplix-voices/index.test.ts",
   "supabase/functions/multiplix-voices/index.ts": "multiplix-voices/index.test.ts",
   "supabase/functions/promogifts-catalog/index.actions.test.ts": "promogifts-catalog/index.ts",
@@ -13172,10 +13172,10 @@
   "supabase/functions/talkx-send/t-afa5df1d-excecao-nao-perde-evento-agregado.test.ts": "process-recipient.ts",
   "supabase/functions/talkx-send/v20-daily-limit.test.ts": "process-recipient.ts",
   "supabase/functions/talkx-send/x019-connection-budget.test.ts": "process-recipient.ts",
-  "supabase/functions/talkx-send/x020-variavel-precedencia.test.ts": "process-recipient.ts",
+  "supabase/functions/talkx-send/x020-variavel-precedencia.test.ts": "media.ts",
   "supabase/functions/talkx-send/x033-delivery-log.test.ts": "process-recipient.ts",
   "supabase/functions/talkx-send/x065-precedencia-texto-proprio.test.ts": "process-recipient.ts",
-  "supabase/functions/talkx-send/x119-interactive-send.test.ts": "talkx-interactive-send.ts",
+  "supabase/functions/talkx-send/x119-interactive-send.test.ts": "process-recipient.ts",
   "supabase/functions/talkx-storage-purge/index.test.ts": "talkx-storage-purge/index.ts",
   "supabase/functions/talkx-storage-purge/index.ts": "talkx-storage-purge/index.ts",
   "supabase/functions/voice-agent/index.test.ts": "ref_https",
@@ -14564,7 +14564,7 @@
   "tests/contracts/etiquetas-remocao-residuos.contract.test.ts": "vitest",
   "tests/contracts/evolution-call-handler.contract.test.ts": "evolution-webhook-messages.ts",
   "tests/contracts/evolution-labels-edit.contract.test.ts": "evolution-webhook-messages.ts",
-  "tests/contracts/evolution-presence-status.contract.test.ts": "evolution-presence-status.contract.test.ts",
+  "tests/contracts/evolution-presence-status.contract.test.ts": "evolution-webhook-messages.ts",
   "tests/contracts/evolution-private-storage-url.test.ts": "evolution-api-proxy.ts",
   "tests/contracts/ia047-idempotencia-de-efeitos.contract.test.ts": "ia047-idempotencia-de-efeitos.contract.test.ts",
   "tests/contracts/ia051-correlacao-no-caminho-sincrono.test.ts": "ref_node_path",
@@ -14580,7 +14580,7 @@
   "tests/contracts/ia184-injecao-de-prompt.contract.test.ts": "schemas.ts",
   "tests/contracts/log-injection-sanitizacao.contract.test.ts": "ref_node_child_process",
   "tests/contracts/media-volume-surfaces.contract.test.ts": "vitest",
-  "tests/contracts/messaging-adapter.contract.test.ts": "media.ts",
+  "tests/contracts/messaging-adapter.contract.test.ts": "multiplix-send/index.ts",
   "tests/contracts/multiplix-audience.contract.test.ts": "ref_node_path",
   "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts": "multiplix-dispatch-audience-saved.contract.test.ts",
   "tests/contracts/multiplix-dispatch-domain-api.contract.test.ts": "multiplix-dispatch-domain-api.contract.test.ts",
@@ -14591,7 +14591,7 @@
   "tests/contracts/multiplix-handoff-f100.contract.test.ts": "ref_node_path",
   "tests/contracts/multiplix-permissoes-matrix.contract.test.ts": ".canAccess",
   "tests/contracts/no-campaigns-classicas.contract.test.ts": "ref_node_path",
-  "tests/contracts/notification-events.contract.test.ts": "evolution-webhook-messages.ts",
+  "tests/contracts/notification-events.contract.test.ts": "notification-events.ts",
   "tests/contracts/notification-permission-gesto.contract.test.ts": "vitest",
   "tests/contracts/notification-sound-persistence.contract.test.ts": "vitest",
   "tests/contracts/pdfjs-sob-demanda.contract.test.ts": "pdfjs-sob-demanda.contract.test.ts",
