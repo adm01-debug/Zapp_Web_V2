@@ -24,7 +24,7 @@
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1
 
-import { handleChatbotL1Request } from "./index.ts";
+import { buildKbSearchQuery, handleChatbotL1Request } from "./index.ts";
 
 // ── fixtures ────────────────────────────────────────────────────────────────
 
@@ -105,6 +105,12 @@ interface Cenario {
   artigos?: Linha[];
   /** IA-108: quem tem a posse da conversa ('agent' | 'bot' | null). */
   dono?: "agent" | "bot" | null;
+  /** IA-089: resultado da RPC search_knowledge_base (padrão: um artigo relevante). */
+  kbHits?: Linha[];
+  /** IA-089: a RPC search_knowledge_base falha (erro do PostgREST). */
+  kbErro?: boolean;
+  /** IA-089: troca a saída do modelo falso (JSON cru). */
+  saidaModelo?: string;
 }
 
 interface CenarioVivo {
@@ -148,6 +154,15 @@ async function hmacHex(payload: string, segredo: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const ARTIGO_PADRAO: Linha = {
+  id: "artigo-1",
+  title: "Prazo de entrega",
+  content: "Entregamos em 5 dias úteis",
+  category: "Logística",
+  tags: [],
+  rank: 0.8,
+};
+
 const SAIDA_DO_MODELO = JSON.stringify({
   handled: true,
   response: "Resposta do bot",
@@ -167,7 +182,7 @@ async function abrirCenario(cenario: Cenario): Promise<CenarioVivo> {
   const ia = Deno.serve({ port: 0, hostname: "127.0.0.1" }, async (req) => {
     prompts.push(await req.text());
     return new Response(JSON.stringify({
-      choices: [{ message: { content: SAIDA_DO_MODELO } }],
+      choices: [{ message: { content: cenario.saidaModelo ?? SAIDA_DO_MODELO } }],
       usage: { prompt_tokens: 10, completion_tokens: 5 },
     }), { headers: { "content-type": "application/json" } });
   });
@@ -223,7 +238,10 @@ async function abrirCenario(cenario: Cenario): Promise<CenarioVivo> {
 
     if (caminho.startsWith("rpc/")) {
       const fn = caminho.slice(4);
-      if (fn === "search_knowledge_base") return responde([]);
+      if (fn === "search_knowledge_base") {
+        if (cenario.kbErro) return responde({ message: "boom", code: "XX000" }, 500);
+        return responde(cenario.kbHits ?? [ARTIGO_PADRAO]);
+      }
       if (fn === "conversation_owner") return responde(cenario.dono ?? null);
       if (fn === "ai_budget_reserve") {
         return responde([{ id: "res-1", allowed: true, used_tokens: 0, limit_tokens: 200000 }]);
@@ -576,6 +594,171 @@ Deno.test("IA-108: posse vencida ou do próprio bot → o bot responde normalmen
     async (vivo) => {
       const { corpo } = await chamarChatbot(CONEXAO_A);
       igual(corpo.handled, true, "sem posse registrada, o bot atende");
+    },
+  );
+});
+
+// ── IA-089: abster-se sem fundamento ─────────────────────────────────────────
+
+Deno.test("IA-089: falha na busca da base → kb_unavailable, sem chamar a IA", async () => {
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbErro: true, artigos: [ARTIGO_PADRAO] },
+    async (vivo) => {
+      const { status, corpo } = await chamarChatbot(CONEXAO_A);
+
+      igual(status, 200, "resposta do handler");
+      igual(corpo.handled, false, "sem saber o que a base diz, o bot não responde");
+      igual(corpo.reason, "kb_unavailable", "falha da base é distinta de ausência de artigo");
+      igual(vivo.prompts.length, 0, "nenhuma chamada de IA com a base indisponível");
+      igual(consulta(vivo, "messages").length, 0, "nem buscar histórico");
+      igual(consulta(vivo, "knowledge_base_articles").length, 0, "sem fallback de artigos aleatórios");
+    },
+  );
+});
+
+Deno.test("IA-089: base sem artigo relevante + pergunta factual → abstém (no_grounding)", async () => {
+  await comCenario(
+    {
+      fluxos: [flow("flow-a", CONEXAO_A)],
+      mensagens: [],
+      kbHits: [],
+      // Artigo publicado SEM relação com a pergunta: antes entrava no prompt.
+      artigos: [{ title: "ARTIGO-ALEATORIO", content: "Horário da loja", category: "Geral", is_published: true }],
+      saidaModelo: JSON.stringify({
+        handled: true,
+        response: "Entregamos em 2 dias",
+        transfer_to_human: false,
+        confidence: 0.9,
+        detected_intent: "suporte",
+      }),
+    },
+    async (vivo) => {
+      const { status, corpo } = await chamarChatbot(CONEXAO_A);
+
+      igual(status, 200, "resposta do handler");
+      igual(corpo.handled, false, "sem fundamento o bot não responde fato");
+      igual(corpo.transfer_to_human, true, "transfere para humano");
+      igual(corpo.transfer_reason, "no_grounding", "motivo explícito de abstenção");
+      igual(corpo.reason, "no_kb_match", "ausência de artigo é distinta de falha");
+      igual(consulta(vivo, "knowledge_base_articles").length, 0, "não busca artigos aleatórios como fallback");
+      igual(vivo.prompts.length, 1, "o modelo ainda é consultado (saudação pode passar)");
+      afirma(vivo.prompts[0].includes("nenhum artigo relevante"), "o prompt declara a ausência de artigo");
+      afirma(!vivo.prompts[0].includes("ARTIGO-ALEATORIO"), "artigo sem relevância não entra no prompt");
+    },
+  );
+});
+
+Deno.test("IA-089: base sem artigo relevante + saudação → o bot responde", async () => {
+  for (const intencao of ["saudacao", "Saudação", "despedida", "agradecimento", "Confirmação"]) {
+    await comCenario(
+      {
+        fluxos: [flow("flow-a", CONEXAO_A)],
+        mensagens: [],
+        kbHits: [],
+        saidaModelo: JSON.stringify({
+          handled: true,
+          response: "Olá! Como posso ajudar?",
+          transfer_to_human: false,
+          confidence: 0.95,
+          matched_article: null,
+          detected_intent: intencao,
+        }),
+      },
+      async () => {
+        const { corpo } = await chamarChatbot(CONEXAO_A, "Oi, bom dia");
+        igual(corpo.handled, true, `saudação (${intencao}) não precisa de fundamento`);
+        igual(corpo.reason, undefined, "sem motivo de abstenção");
+      },
+    );
+  }
+});
+
+Deno.test("IA-089: base sem artigo + modelo cita artigo que não recebeu → abstém", async () => {
+  await comCenario(
+    {
+      fluxos: [flow("flow-a", CONEXAO_A)],
+      mensagens: [],
+      kbHits: [],
+      saidaModelo: JSON.stringify({
+        handled: true,
+        response: "Olá!",
+        transfer_to_human: false,
+        confidence: 0.95,
+        matched_article: "Artigo inventado",
+        detected_intent: "saudacao",
+      }),
+    },
+    async () => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.handled, false, "artigo citado sem ter sido recuperado é fundamento falso");
+      igual(corpo.transfer_reason, "no_grounding", "motivo explícito de abstenção");
+    },
+  );
+});
+
+Deno.test("IA-089: com artigo recuperado e matched_article omitido → o bot responde", async () => {
+  // Guarda de regressão: o campo é opcional no contrato e o modelo o omite.
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_PADRAO] },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A);
+      igual(corpo.handled, true, "com fundamento recuperado, a resposta segue");
+      igual(corpo.reason, undefined, "sem motivo de abstenção");
+      afirma(vivo.prompts[0].includes("Entregamos em 5 dias"), "o artigo recuperado entra no prompt");
+    },
+  );
+});
+
+Deno.test("IA-089: consulta da base usa termos significativos unidos por OR (não AND da frase inteira)", () => {
+  igual(
+    buildKbSearchQuery("Oi, qual o prazo de entrega para São Paulo?"),
+    "prazo or entrega or paulo",
+    "saudação, palavras de função e pontuação saem; o resto vira OR",
+  );
+  igual(buildKbSearchQuery("Oi, bom dia!"), "", "só saudação não gera consulta");
+  igual(buildKbSearchQuery("  "), "", "mensagem vazia não gera consulta");
+  igual(
+    buildKbSearchQuery('Entrega -expressa "grátis" OR entrega'),
+    "entrega or expressa or grátis",
+    "sem negação/aspas do websearch, sem operador do usuário, sem repetição, acento mantido",
+  );
+});
+
+Deno.test("IA-089: frase realista chega à RPC como OR dos termos e o artigo achado fundamenta a resposta", async () => {
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_PADRAO] },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A, "Oi, qual o prazo de entrega para São Paulo?");
+      const rpc = consulta(vivo, "rpc/search_knowledge_base");
+      igual(rpc.length, 1, "uma busca na base");
+      const args = JSON.parse(rpc[0].corpo);
+      igual(args.search_query, "prazo or entrega or paulo", "a RPC recebe a consulta em OR, não a mensagem crua");
+      igual(args.max_results, 5, "limite de artigos mantido");
+      igual(corpo.handled, true, "com artigo recuperado o bot responde");
+      igual(corpo.reason, undefined, "sem abstenção");
+    },
+  );
+});
+
+Deno.test("IA-089: mensagem só de saudação não chama a RPC (evita ILIKE '%%' casar a base toda)", async () => {
+  await comCenario(
+    {
+      fluxos: [flow("flow-a", CONEXAO_A)],
+      mensagens: [],
+      saidaModelo: JSON.stringify({
+        handled: true,
+        response: "Olá! Como posso ajudar?",
+        transfer_to_human: false,
+        confidence: 0.95,
+        matched_article: null,
+        detected_intent: "saudacao",
+      }),
+    },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A, "Oi, bom dia!");
+      igual(consulta(vivo, "rpc/search_knowledge_base").length, 0, "nada a buscar");
+      igual(corpo.handled, true, "saudação responde sem fundamento");
+      afirma(vivo.prompts[0].includes("nenhum artigo relevante"), "prompt declara base sem artigo");
     },
   );
 });

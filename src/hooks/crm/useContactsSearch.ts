@@ -190,15 +190,19 @@ export function useContactsSearch() {
   // ─── Permissão de exclusão por linha (RPC can_delete_contacts) ───────────
   // Mesma RPC-por-página do "último contato": o servidor responde com o MESMO
   // predicado que a exclusão usa (`can_edit_contact`), então a lista nunca
-  // oferece "Excluir" em contato que o banco vai recusar. Enquanto a resposta
-  // não chega (ou se a RPC falhar), `can_delete` fica indefinido e o item
-  // continua aparecendo -- o comportamento anterior.
+  // oferece "Excluir" em contato que o banco vai recusar. Contrato SEC-RLS-03:
+  // a RPC só devolve linha para contato que o usuário pode excluir, então
+  // id ausente numa resposta bem-sucedida = não pode excluir (`false`).
+  // `can_delete` só fica indefinido enquanto a resposta não chega ou se a RPC
+  // falhar -- aí o item continua aparecendo, como antes.
   const { data: canDeleteMap } = useQuery({
     queryKey: ['contacts-can-delete', contactIds],
     queryFn: async () => {
       const { data, error } = await ContactService.getDeletableContacts(contactIds);
       if (error) throw error;
-      const map: Record<string, boolean> = {};
+      const map: Record<string, boolean> = Object.fromEntries(
+        contactIds.map((id) => [id, false]),
+      );
       (data ?? []).forEach((row) => {
         map[row.contact_id] = row.can_delete;
       });

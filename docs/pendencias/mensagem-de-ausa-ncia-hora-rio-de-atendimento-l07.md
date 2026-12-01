@@ -1,6 +1,9 @@
 # L-07 — Mensagem de ausência / horário de atendimento
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+  - O envio fora do horário já existia: `sendAwayMessageIfNeeded` (supabase/functions/_shared/evolution-webhook-messages.ts:443, chamado em :1378) decide pela RPC `should_send_away_message` (migration 20261113170200, já aplicada) e registra em `record_away_message`.
+  - Esta PR corrige só a tela (src/components/settings/MessagesSettings.tsx), que dizia "Nenhum executor versionado envia esta mensagem": agora descreve as travas reais (fora do horário da aba Horário, 1x/24 h por contato, nunca com atendente, dia sem horário cadastrado não dispara).
+  - Fora: envio real NÃO VERIFICADO ponta a ponta — em produção nenhuma conexão tem a ausência ligada (triagem: `away_messages.is_enabled` = 0 linhas). Ligar numa conexão e testar com um número real fica com o dono.
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.2 Automação, chatbot e atendimento automático
 
