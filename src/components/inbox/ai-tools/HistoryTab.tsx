@@ -86,7 +86,7 @@ export function HistoryTab({ analyses, historyLoading, onLoadHistory }: HistoryT
                 {format(new Date(item.created_at), "dd 'de' MMM, HH:mm", { locale: ptBR })}
               </span>
               {item.department && departmentConfig[item.department] && (
-                <Badge variant="outline" className={`${departmentConfig[item.department].color} text-[9px] px-1.5 py-0`}>
+                <Badge variant="outline" className={`${departmentConfig[item.department].color} text-3xs px-1.5 py-0`}>
                   <span className="mr-0.5">{departmentConfig[item.department].emoji}</span>
                   {departmentConfig[item.department].label}
                 </Badge>

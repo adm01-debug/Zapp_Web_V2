@@ -1,6 +1,8 @@
 # IA-080 — Gerar → usar → aprovar → enviar
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3503
+  - Trilha gerar → usar → enviar: sugestões de IA inseridas no rascunho (aba IA, sugestões/objeções/universitários, Radar fases 8-15 e RadarLive) ficam marcadas por contato (`src/lib/aiDraftOrigin.ts`); o envio consome a marca antes de liberar o campo e, só depois do aceite do pipeline (`onSendMessage` resolvido), grava `copilot_feedback` com `feedback_type='edit_distance'` (igual/pouco/muito, texto sem assinatura). Falha no envio não grava e devolve a marca; sussurro, edição, campo apagado e troca de conversa descartam.
+  - Fora: ditado por voz, templates, base de conhecimento e o painel Radar fase 7 (callback mistura ditado/template com IA) não marcam; a reescrita de tom (AIRewriteButton) também não. Sem DDL (tabela e policy já existem). Ainda não há tela que mostre essa métrica.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

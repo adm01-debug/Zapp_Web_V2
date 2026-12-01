@@ -5,11 +5,12 @@ const log = getLogger('AIRewriteButton');
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Sparkles, Briefcase, MessageCircle, Target, Heart, Scissors, BookOpen, Loader2 } from 'lucide-react';
+import { Sparkles, Briefcase, MessageCircle, Target, Heart, Scissors, BookOpen, Loader2, Undo2, GitCompare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { mascararParaIA } from '@/hooks/copilot/useDataMasking';
+import { AITextDiffPreview } from './AITextDiffPreview';
 
 const tones = [
   { id: 'professional', label: 'Profissional', icon: Briefcase, description: 'Formal e corporativo' },
@@ -30,6 +31,10 @@ export function AIRewriteButton({ inputValue, onRewrite, contactName }: AIRewrit
   const [isLoading, setIsLoading] = useState(false);
   const [loadingTone, setLoadingTone] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  // Desfazer/comparar (IA-072): guarda o par (texto do clique, texto aplicado),
+  // no mesmo padrão do AIEnhanceButton. O desfazer só restaura se o campo ainda
+  // contém exatamente o texto aplicado pela reescrita (R2-INF-025).
+  const [desfazer, setDesfazer] = useState<{ original: string; aplicado: string } | null>(null);
 
   // Rascunho vivo: o campo continua editável enquanto a IA responde. O ref é
   // sincronizado a cada commit (como em useConnectionsManager) para a resposta
@@ -62,6 +67,7 @@ export function AIRewriteButton({ inputValue, onRewrite, contactName }: AIRewrit
           return;
         }
         onRewrite(data.enhanced);
+        setDesfazer({ original: textoDoClique, aplicado: data.enhanced });
         setIsOpen(false);
         toast.success('Mensagem reescrita com IA!');
       } else if (data?.error) {
@@ -69,6 +75,7 @@ export function AIRewriteButton({ inputValue, onRewrite, contactName }: AIRewrit
       }
     } catch (err) {
       log.error('AI rewrite error:', err);
+      setDesfazer(null);
       toast.error('Erro ao reescrever mensagem. Tente novamente.');
     } finally {
       setIsLoading(false);
@@ -76,9 +83,64 @@ export function AIRewriteButton({ inputValue, onRewrite, contactName }: AIRewrit
     }
   };
 
+  const handleUndo = () => {
+    if (!desfazer) return;
+    // O campo foi editado depois da reescrita: restaurar o original apagaria a
+    // edição nova, então o desfazer é descartado.
+    if (rascunhoAtual.current !== desfazer.aplicado) {
+      setDesfazer(null);
+      toast.warning('A mensagem foi editada. O desfazer foi descartado para não sobrescrever sua edição.');
+      return;
+    }
+    onRewrite(desfazer.original);
+    setDesfazer(null);
+    toast.success('Mensagem original restaurada');
+  };
+
   const hasText = inputValue.trim().length > 0;
+  // Campo vazio (mensagem enviada ou apagada): não há o que desfazer nem comparar.
+  const mostrarControles = desfazer !== null && !isLoading && hasText;
 
   return (
+    <div className="flex items-center gap-0.5">
+      {mostrarControles && (
+        <>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Desfazer reescrita"
+                className="w-8 h-8 shrink-0 text-warning hover:text-warning hover:bg-warning/10"
+                onClick={handleUndo}
+              >
+                <Undo2 className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="top">Desfazer reescrita</TooltipContent>
+          </Tooltip>
+          <Popover>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Comparar com o original"
+                    className="w-8 h-8 shrink-0 text-muted-foreground hover:text-foreground hover:bg-muted"
+                  >
+                    <GitCompare className="w-4 h-4" aria-hidden="true" />
+                  </Button>
+                </PopoverTrigger>
+              </TooltipTrigger>
+              <TooltipContent side="top">Comparar com o original</TooltipContent>
+            </Tooltip>
+            <PopoverContent className="w-80 p-3 bg-popover border-border" align="end" side="top">
+              <AITextDiffPreview original={desfazer.original} reescrito={desfazer.aplicado} />
+            </PopoverContent>
+          </Popover>
+        </>
+      )}
     <Tooltip>
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <TooltipTrigger asChild>
@@ -145,5 +207,6 @@ export function AIRewriteButton({ inputValue, onRewrite, contactName }: AIRewrit
       </PopoverContent>
       </Popover>
     </Tooltip>
+    </div>
   );
 }
