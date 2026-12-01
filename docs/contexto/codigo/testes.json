@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 2889,
+ "total": 2890,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2589
+  "unit": 2590
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 205
+   "arquivos": 206
   },
   {
    "padrao": "tests/",
@@ -24145,6 +24145,16 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/_shared/redact-pii.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "supabase/functions/_shared/redact-pii.ts",
+    "supabase/functions/_shared/validation.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/validation.cors.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -27983,6 +27993,7 @@
   "supabase/functions/_shared/providers/registry.ts": 1,
   "supabase/functions/_shared/providers/types.ts": 1,
   "supabase/functions/_shared/rate-limit-log.ts": 1,
+  "supabase/functions/_shared/redact-pii.ts": 1,
   "supabase/functions/_shared/request-policy.ts": 3,
   "supabase/functions/_shared/schemas.ts": 12,
   "supabase/functions/_shared/secure-egress.ts": 1,
@@ -27994,7 +28005,7 @@
   "supabase/functions/_shared/talkx-resume-policy.ts": 2,
   "supabase/functions/_shared/talkx-tracking-token.ts": 1,
   "supabase/functions/_shared/talkx-window.ts": 2,
-  "supabase/functions/_shared/validation.ts": 21,
+  "supabase/functions/_shared/validation.ts": 22,
   "supabase/functions/_shared/voice-copilot-authz.ts": 1,
   "supabase/functions/_shared/webhook-dead-letter.ts": 1,
   "supabase/functions/_shared/webhook-signature.ts": 2,

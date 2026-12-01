@@ -206,6 +206,8 @@
   "supabase/functions/_shared/providers/registry.ts",
   "supabase/functions/_shared/providers/types.ts",
   "supabase/functions/_shared/rate-limit-log.ts",
+  "supabase/functions/_shared/redact-pii.test.ts",
+  "supabase/functions/_shared/redact-pii.ts",
   "supabase/functions/_shared/request-policy.ts",
   "supabase/functions/_shared/schemas.ts",
   "supabase/functions/_shared/secure-egress.ts",
