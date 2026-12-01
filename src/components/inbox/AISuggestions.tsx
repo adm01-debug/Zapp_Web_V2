@@ -125,9 +125,12 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
       if (!isRequestCurrent(request)) return;
       if (error) throw error;
 
-      if (data?.suggestions) {
-        setSuggestions(data.suggestions);
+      // IA-079 — resposta vazia ou fora do formato é erro, não painel vazio.
+      // (O servidor já devolve 502 nesse caso; esta é a proteção do cliente.)
+      if (!Array.isArray(data?.suggestions) || data.suggestions.length === 0) {
+        throw new Error('A IA não devolveu sugestões. Tente novamente.');
       }
+      setSuggestions(data.suggestions);
     } catch (err) {
       if (!isRequestCurrent(request)) return;
       const error = err instanceof Error ? err : new Error('Unknown error');

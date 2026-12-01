@@ -163,6 +163,9 @@ const ARTIGO_PADRAO: Linha = {
   rank: 0.8,
 };
 
+/** Endpoint cadastrado do provedor (host vinculado ao OPENAI_API_KEY). */
+const ENDPOINT_PROVEDOR_IA = "https://api.openai.com/v1/chat/completions";
+
 const SAIDA_DO_MODELO = JSON.stringify({
   handled: true,
   response: "Resposta do bot",
@@ -187,6 +190,14 @@ async function abrirCenario(cenario: Cenario): Promise<CenarioVivo> {
     }), { headers: { "content-type": "application/json" } });
   });
   const urlIA = `http://127.0.0.1:${(ia.addr as Deno.NetAddr).port}/v1/chat`;
+  // IA-016/IA-017: o dispatch só aceita https público no host vinculado ao
+  // OPENAI_API_KEY. O provedor cadastrado aponta para esse host e o fetch do
+  // teste desvia só essas chamadas para o provedor falso local.
+  const fetchOriginal = globalThis.fetch;
+  globalThis.fetch = ((entrada: string | URL | Request, init?: RequestInit) => {
+    const alvo = typeof entrada === "string" ? entrada : entrada instanceof URL ? entrada.href : entrada.url;
+    return fetchOriginal(alvo.startsWith(ENDPOINT_PROVEDOR_IA) ? urlIA : entrada, init);
+  }) as typeof fetch;
 
   const tabelas: Record<string, Linha[]> = {
     chatbot_flows: cenario.fluxos,
@@ -203,7 +214,7 @@ async function abrirCenario(cenario: Cenario): Promise<CenarioVivo> {
       id: "prov-1",
       name: "Provedor Falso",
       provider_type: "openai_compatible",
-      api_endpoint: urlIA,
+      api_endpoint: ENDPOINT_PROVEDOR_IA,
       api_key_secret_name: "OPENAI_API_KEY",
       model: "modelo-falso",
       is_active: true,
@@ -277,6 +288,7 @@ async function abrirCenario(cenario: Cenario): Promise<CenarioVivo> {
     chamadas,
     prompts,
     encerrar: async () => {
+      globalThis.fetch = fetchOriginal;
       for (const [chave, valor] of anteriores) {
         if (valor === undefined) Deno.env.delete(chave); else Deno.env.set(chave, valor);
       }

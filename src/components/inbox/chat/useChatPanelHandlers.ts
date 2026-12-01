@@ -30,6 +30,8 @@ import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { CHAR_LIMIT } from './useChatInputLogic';
 import { sendQueue } from '@/hooks/chat/sendQueue';
 import { describeWhatsAppDisconnected } from '@/lib/whatsapp/sendConnection';
+import { useCopilotFeedback } from '@/hooks/copilot/useCopilotFeedback';
+import { takeAiDraftOrigin, restoreAiDraftOrigin, clearAiDraftOrigin } from '@/lib/aiDraftOrigin';
 
 /** Tipos de mensagem do chat com representação textual direta no transporte. */
 const TEXTUAL_FORWARD_TYPES: ReadonlySet<Message['type']> = new Set(['text', 'interactive']);
@@ -146,6 +148,9 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
 
   const [inputValue, setInputValue] = useState('');
   const [isSending, setIsSending] = useState(false);
+  // IA-080: mede, depois do aceite do envio, quanto o texto enviado difere da
+  // sugestão de IA que originou o rascunho (copilot_feedback.edit_distance).
+  const { recordEditDistance } = useCopilotFeedback({ conversationId, contactId });
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
   // Sussurro (nota interna) ligado no compositor: o próximo envio grava em
   // `whisper_messages` e NÃO sai para o canal. Desligado por padrão.
@@ -282,11 +287,14 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
     // `onSendMessage` — nem neste envio, nem no retry. O ramo retorna antes de
     // qualquer caminho de canal.
     if (isWhisperRef.current) {
+      // Nota interna não sai para o cliente: não conta como uso da sugestão de IA.
+      clearAiDraftOrigin(contactId);
       await enviarSussurroDoCompositor(corpoDoEnvio);
       return;
     }
 
     if (currentEditing) {
+      clearAiDraftOrigin(contactId);
       const externalId = currentEditing.external_id;
       const contactJid = contactPhone ? `${contactPhone}@s.whatsapp.net` : '';
       // R2-INB-014: sem instância, id externo ou JID NÃO existe edição a transportar — o
@@ -342,6 +350,9 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
     const originalText = corpoDoEnvio;
     const messageContent = payloadDoEnvio;
     const wasReply = replyToMessageRef.current;
+    // IA-080: a origem é consumida ANTES de liberar o campo — uma sugestão nova
+    // inserida durante o voo (PK-21) pertence ao próximo envio, não a este.
+    const origemIA = takeAiDraftOrigin(contactId);
     setInputValue(''); setReplyToMessage(null); handleTypingStop();
     if (wasReply) log.debug('Sending reply to:', wasReply.id);
 
@@ -356,6 +367,9 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
       await sendQueue.enqueue(conversationId, () =>
         onSendMessage(messageContent, wasReply?.id ?? null)
       );
+      // IA-080: só o aceite do pipeline registra o uso da sugestão. Compara com o
+      // texto sem assinatura (o que o atendente de fato editou).
+      if (origemIA && contactId) recordEditDistance(origemIA.text, originalText);
       // A animação/som de "enviado" é do ACEITE do transporte, nunca da digitação.
       undoToast({
         message: 'Mensagem enviada', icon: '📨', delay: 3000,
@@ -367,6 +381,7 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
       });
     } catch (err) {
       log.error('Failed to send message:', err);
+      if (origemIA) restoreAiDraftOrigin(contactId, origemIA);
       // O rascunho volta ao editor SEM perder nada: sem texto novo, volta o que
       // falhou; com texto novo digitado durante o voo, o que falhou volta ACIMA do
       // texto novo — nada some e o toast "Tente novamente" tem o que reenviar.
@@ -378,7 +393,7 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
         toast({ title: 'Erro ao enviar', description: 'Tente novamente.', variant: 'destructive' });
       }
     }
-  }, [conversationId, contactPhone, instanceName, editMessageApi, applySignature, onSendMessage, handleTypingStop, editingMessageRef, inputValueRef, isSendingRef, replyToMessageRef, isWhisperRef, enviarSussurroDoCompositor, recusarAcimaDoLimite]);
+  }, [conversationId, contactId, contactPhone, instanceName, editMessageApi, applySignature, onSendMessage, handleTypingStop, editingMessageRef, inputValueRef, isSendingRef, replyToMessageRef, isWhisperRef, enviarSussurroDoCompositor, recusarAcimaDoLimite, recordEditDistance]);
 
   const handleReplyToMessage = useCallback((message: Message) => { setReplyToMessage(message); inputRef.current?.focus(); }, []);
   // R2-INB-014: `writeText` pode rejeitar (permissão negada / contexto inseguro). Sem
@@ -478,9 +493,11 @@ export function useChatPanelHandlers(opts: UseChatPanelHandlersOptions) {
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
     setInputValue(value);
+    // Campo apagado pelo atendente: o próximo texto não vem mais da sugestão de IA.
+    if (value === '') clearAiDraftOrigin(contactId);
     if (value.startsWith('/')) { openDialog('slashCommands'); closeDialog('quickReplies'); } else { closeDialog('slashCommands'); }
     if (value.length > 0) handleTypingStart(); else handleTypingStop();
-  }, [openDialog, closeDialog, handleTypingStart, handleTypingStop]);
+  }, [contactId, openDialog, closeDialog, handleTypingStart, handleTypingStop]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent, slashCommandsOpen: boolean) => {
     if (slashCommandsOpen && (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
