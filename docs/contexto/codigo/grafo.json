@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2486,
- "arestas": 8575,
+ "arestas": 8574,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,18 +10,18 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 453
+   "importado_por": 452
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 426
-  },
-  {
-   "arquivo": "src/lib/logger.ts",
-   "importado_por": 233
+   "importado_por": 425
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
+   "importado_por": 232
+  },
+  {
+   "arquivo": "src/lib/logger.ts",
    "importado_por": 232
   },
   {
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/types/chat.ts",
-   "importado_por": 131
+   "importado_por": 128
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
@@ -137,12 +137,12 @@
    "importado_por": 45
   },
   {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 42
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 42
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 41
   },
   {
    "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
@@ -466,7 +466,6 @@
   "src/components/inbox/BusinessHoursBadge.tsx",
   "src/components/inbox/KeyboardShortcutsHelp.tsx",
   "src/components/inbox/LinkPreview.tsx",
-  "src/components/inbox/MessageContextActions.tsx",
   "src/components/inbox/MessagePreview.tsx",
   "src/components/inbox/SentimentIndicator.tsx",
   "src/components/inbox/TemplatesWithVariables.tsx",
@@ -635,14 +634,14 @@
    "importado_por": 7
   },
   {
+   "modulo": "components/catalog",
+   "depende_de": 13,
+   "importado_por": 12
+  },
+  {
    "modulo": "hooks/realtime",
    "depende_de": 10,
    "importado_por": 15
-  },
-  {
-   "modulo": "components/catalog",
-   "depende_de": 12,
-   "importado_por": 12
   },
   {
    "modulo": "hooks/communication",

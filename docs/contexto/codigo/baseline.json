@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7152a3f3f79de2d8f15d8090c9e1f98d0a332732",
+  "commit": "9e44804f1c277fbd79ad2b7e0ed6dea93e49deb0",
   "branch": "main",
-  "data_commit": "2026-12-01T01:22:12-03:00",
+  "data_commit": "2026-12-01T01:33:05-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9e44804f",
+    "data": "2026-12-01",
+    "assunto": "Esconder na Evolution GO as ações que sempre respondem \"não suportado\" (E43) (#3495)"
+   },
    {
     "sha": "7152a3f3",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "df47c915",
     "data": "2026-11-29",
     "assunto": "fix(ci): alerta da suite logada tambem dispara em timeout (E83) (#3442)"
-   },
-   {
-    "sha": "317f98f2",
-    "data": "2026-11-29",
-    "assunto": "feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)"
    }
   ],
-  "arquivos_mudados_7d": 1922,
+  "arquivos_mudados_7d": 1942,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 697
+    "mudancas": 699
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -262,6 +262,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/ci/eslint-baseline.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
     "mudancas": 6
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/ci/eslint-baseline.json",
     "mudancas": 5
    },
    {
@@ -316,14 +316,14 @@
  "contagens": {
   "arquivos_total": 14994,
   "arquivos_codigo": 5289,
-  "linhas_codigo": 979553,
+  "linhas_codigo": 979476,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 960,
-  "hooks": 546,
+  "componentes": 959,
+  "hooks": 547,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1185,
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2371,
-   "linhas": 403693
+   "arquivos": 2369,
+   "linhas": 403510
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1093,
-   "linhas": 177898
+   "arquivos": 1095,
+   "linhas": 178004
   },
   "src/i18n": {
    "arquivos": 2,
@@ -1382,7 +1382,6 @@
    "src/components/inbox/copilot/StageIndicator.tsx",
    "src/components/inbox/KeyboardShortcutsHelp.tsx",
    "src/components/inbox/LinkPreview.tsx",
-   "src/components/inbox/MessageContextActions.tsx",
    "src/components/inbox/MessagePreview.tsx",
    "src/components/inbox/SentimentIndicator.tsx",
    "src/components/inbox/tabs/ContactStatsStrip.tsx",

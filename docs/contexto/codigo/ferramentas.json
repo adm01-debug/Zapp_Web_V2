@@ -3064,15 +3064,15 @@
     "ocorrencias": 9
    },
    {
+    "papel": "note",
+    "ocorrencias": 9
+   },
+   {
     "papel": "system",
     "ocorrencias": 9
    },
    {
     "papel": "alertdialog",
-    "ocorrencias": 8
-   },
-   {
-    "papel": "note",
     "ocorrencias": 8
    },
    {

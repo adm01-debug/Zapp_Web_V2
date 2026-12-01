@@ -289,6 +289,7 @@
     "useInteractiveMessage",
     "useIsMobile",
     "useIsMutating",
+    "useIsUnsupported",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -866,6 +867,7 @@
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
+    "useIsUnsupported",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -1538,7 +1540,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1650
+   "arquivos_puxados": 1651
   },
   {
    "protegida": false,
@@ -4394,6 +4396,7 @@
     "useId",
     "useInstancePauseControls",
     "useInstancePauses",
+    "useIsUnsupported",
     "useLayoutContext",
     "useLayoutEffect",
     "useLocation",
@@ -4437,6 +4440,7 @@
     "useEvolutionMessaging",
     "useInstancePauseControls",
     "useInstancePauses",
+    "useIsUnsupported",
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useNotificationSettings",
@@ -4496,11 +4500,12 @@
     "alert",
     "group",
     "link",
+    "note",
     "presentation",
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "id": "contacts",
@@ -5574,6 +5579,7 @@
     "useEvolutionMessaging",
     "useGroupActions",
     "useGroupsManager",
+    "useIsUnsupported",
     "useLayoutContext",
     "useLocation",
     "useMotionGate",
@@ -5593,6 +5599,7 @@
     "useEvolutionMessaging",
     "useGroupActions",
     "useGroupsManager",
+    "useIsUnsupported",
     "useLayoutContext",
     "useReducedMotion",
     "useToast"
@@ -5615,7 +5622,7 @@
     "note",
     "presentation"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "id": "inbox",
@@ -9266,6 +9273,7 @@
     "useEvolutionGroups",
     "useEvolutionInstance",
     "useEvolutionMessaging",
+    "useIsUnsupported",
     "useMemo",
     "useMessageUpdateBatcher",
     "useNotificationLeader",
@@ -9296,6 +9304,7 @@
     "useEvolutionGroups",
     "useEvolutionInstance",
     "useEvolutionMessaging",
+    "useIsUnsupported",
     "useMessageUpdateBatcher",
     "useNotificationSettings",
     "useOfflineCache",
@@ -9339,7 +9348,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 75
+   "arquivos_puxados": 76
   },
   {
    "id": "wallet",

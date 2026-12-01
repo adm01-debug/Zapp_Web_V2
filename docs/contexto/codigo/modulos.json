@@ -1051,7 +1051,7 @@
    "modulo": "components/catalog",
    "arquivos": 24,
    "testes": 47,
-   "linhas": 8096,
+   "linhas": 8103,
    "itens_menu": [
     "Catálogo",
     "Templates WA"
@@ -1083,6 +1083,7 @@
     "useExternalCatalog",
     "useExternalProduct",
     "useIsMobile",
+    "useIsUnsupported",
     "useMessageUpdateBatcher",
     "useNavigationHistory",
     "useNotificationSettings",
@@ -1185,6 +1186,7 @@
     "components/ui",
     "hooks/auth",
     "hooks/connections",
+    "hooks/evolution",
     "hooks/integrations",
     "hooks/system",
     "hooks/ui",
@@ -1377,8 +1379,8 @@
   {
    "modulo": "components/connections",
    "arquivos": 15,
-   "testes": 25,
-   "linhas": 2210,
+   "testes": 26,
+   "linhas": 2226,
    "itens_menu": [
     "Conexões"
    ],
@@ -1402,6 +1404,7 @@
     "useEvolutionMessaging",
     "useInstancePauseControls",
     "useInstancePauses",
+    "useIsUnsupported",
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useNotificationSettings",
@@ -1466,6 +1469,7 @@
     "alert",
     "group",
     "link",
+    "note",
     "presentation",
     "status",
     "supervisor"
@@ -1494,6 +1498,7 @@
     "components/ui",
     "hooks/business",
     "hooks/connections",
+    "hooks/evolution",
     "hooks/inbox",
     "hooks/integrations",
     "hooks/system",
@@ -2738,7 +2743,7 @@
    "modulo": "components/groups",
    "arquivos": 3,
    "testes": 4,
-   "linhas": 572,
+   "linhas": 584,
    "itens_menu": [
     "Grupos"
    ],
@@ -2756,6 +2761,7 @@
     "useEvolutionMessaging",
     "useGroupActions",
     "useGroupsManager",
+    "useIsUnsupported",
     "useLayoutContext",
     "useReducedMotion",
     "useToast"
@@ -2798,6 +2804,7 @@
     "components/layout",
     "components/ui",
     "hooks/chat",
+    "hooks/evolution",
     "hooks/integrations",
     "lib"
    ],
@@ -2809,9 +2816,9 @@
   },
   {
    "modulo": "components/inbox",
-   "arquivos": 271,
-   "testes": 349,
-   "linhas": 47426,
+   "arquivos": 270,
+   "testes": 347,
+   "linhas": 47246,
    "itens_menu": [
     "Chat"
    ],
@@ -2819,7 +2826,7 @@
     "inbox"
    ],
    "rotas_http": [],
-   "componentes": 228,
+   "componentes": 227,
    "hooks_locais": [
     "useAddressAutocomplete",
     "useAdvanceDealStage",
@@ -3942,6 +3949,7 @@
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
+    "useIsUnsupported",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -6110,6 +6118,7 @@
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
+    "useIsUnsupported",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -11086,9 +11095,9 @@
   },
   {
    "modulo": "hooks/evolution",
-   "arquivos": 5,
-   "testes": 6,
-   "linhas": 455,
+   "arquivos": 6,
+   "testes": 7,
+   "linhas": 518,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11097,13 +11106,15 @@
     "useEvolutionApiCore",
     "useEvolutionGroups",
     "useEvolutionInstance",
-    "useEvolutionMessaging"
+    "useEvolutionMessaging",
+    "useIsUnsupported"
    ],
    "hooks_definidos": [
     "useEvolutionApiCore",
     "useEvolutionGroups",
     "useEvolutionInstance",
-    "useEvolutionMessaging"
+    "useEvolutionMessaging",
+    "useIsUnsupported"
    ],
    "edges": [],
    "tabelas": [],
@@ -11121,6 +11132,9 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/catalog",
+    "components/connections",
+    "components/groups",
     "hooks/integrations"
    ],
    "depende_de_modulos": [
@@ -11358,7 +11372,7 @@
    "modulo": "hooks/inbox",
    "arquivos": 21,
    "testes": 38,
-   "linhas": 3872,
+   "linhas": 3871,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13044,6 +13058,7 @@
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
+    "useIsUnsupported",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -15646,6 +15661,7 @@
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
+    "useIsUnsupported",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",
@@ -17076,6 +17092,7 @@
     "useInstancePauses",
     "useInteractiveMessage",
     "useIsMobile",
+    "useIsUnsupported",
     "useJourneyCalls",
     "useJourneyEmails",
     "useJourneyTimeline",

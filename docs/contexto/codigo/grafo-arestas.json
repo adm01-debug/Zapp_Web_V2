@@ -1168,6 +1168,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/connections/useConnectionOptions.ts",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/hooks/integrations/useWhatsAppTemplates.ts",
    "src/lib/evolutionNotSupported.ts"
@@ -1185,6 +1186,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useWhatsAppTemplates.ts",
    "src/hooks/system/useUserRole.ts",
    "src/lib/utils.ts"
@@ -1392,6 +1394,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/lib/evolutionNotSupported.ts"
   ],
@@ -1403,6 +1406,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/lib/logger.ts"
   ],
@@ -2813,6 +2817,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/chat/useGroupsManager.ts",
+   "src/hooks/evolution/useUnsupportedActions.ts",
    "src/hooks/integrations/useEvolutionApi.ts",
    "src/lib/evolutionNotSupported.ts"
   ],
@@ -2833,7 +2838,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/chat/useGroupsManager.ts"
+   "src/hooks/chat/useGroupsManager.ts",
+   "src/hooks/evolution/useUnsupportedActions.ts"
   ],
   "src/components/inbox/AIConversationAssistant.tsx": [
    "src/components/inbox/ai-tools/AnalysisTabs.tsx",
@@ -3240,15 +3246,6 @@
    "src/lib/mediaVolumeStore.ts",
    "src/lib/utils.ts",
    "src/lib/volumeLabels.ts"
-  ],
-  "src/components/inbox/MessageContextActions.tsx": [
-   "src/components/inbox/hoverActions.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/hooks/integrations/useEvolutionApi.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts",
-   "src/types/chat.ts"
   ],
   "src/components/inbox/MessagePreview.tsx": [
    "src/lib/utils.ts"

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 546,
+ "total": 547,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -7738,6 +7738,31 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/evolution/useUnsupportedActions.ts",
+   "hooks_exportados": [
+    "useIsUnsupported"
+   ],
+   "linhas": 63,
+   "dominio": "hooks/evolution",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useSyncExternalStore"
+   ],
+   "canais_realtime": [],
+   "usado_por": 6,
+   "usado_por_arquivos": [
+    "src/components/catalog/SendTemplateDialog.tsx",
+    "src/components/catalog/WhatsAppTemplatesManager.tsx",
+    "src/components/connections/InstancePresenceTab.tsx",
+    "src/components/connections/InstanceSettingsDialog.tsx",
+    "src/components/groups/GroupEvolutionDialogs.tsx",
+    "src/components/groups/GroupsView.tsx"
+   ],
+   "coberto_por_testes": 7
+  },
+  {
    "arquivo": "src/hooks/gamification/useAgentCelebrations.ts",
    "hooks_exportados": [
     "useAgentCelebrations"
@@ -8096,7 +8121,7 @@
    "hooks_exportados": [
     "useContactQuickActions"
    ],
-   "linhas": 81,
+   "linhas": 80,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -8660,7 +8685,7 @@
     "useEvolutionMessaging"
    ],
    "canais_realtime": [],
-   "usado_por": 17,
+   "usado_por": 16,
    "usado_por_arquivos": [
     "src/components/calls/OfferCallButton.tsx",
     "src/components/catalog/MetaTemplatesDialog.tsx",
@@ -8670,7 +8695,6 @@
     "src/components/groups/GroupEvolutionDialogs.tsx",
     "src/components/inbox/AdvancedMessageMenu.tsx",
     "src/components/inbox/ChatPanel.tsx",
-    "src/components/inbox/MessageContextActions.tsx",
     "src/components/inbox/chat/MessageHoverToolbar.tsx",
     "src/components/inbox/contact-details/StoryViewer.tsx",
     "src/components/inbox/contact-details/WhatsAppCatalogSection.tsx",

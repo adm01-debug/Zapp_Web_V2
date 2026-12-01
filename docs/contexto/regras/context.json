@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7152a3f3f79de2d8f15d8090c9e1f98d0a332732",
+  "sha": "9e44804f1c277fbd79ad2b7e0ed6dea93e49deb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 04:23 UTC",
+  "generated_at": "2026-12-01 04:34 UTC",
   "files_total": 14841,
   "code_files": 8354,
-  "code_lines": 1261134
+  "code_lines": 1261057
  },
  "version": "1.3.2",
- "facts_hash": "8a57f953aa4e8283",
+ "facts_hash": "2581f824fa5b08a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2546,
-   ".ts": 2091,
+   ".tsx": 2545,
+   ".ts": 2092,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74697,7 +74697,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2373,
+  "components_count": 2371,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76030,6 +76030,10 @@
    {
     "name": "useEvolutionMessaging",
     "file": "src/hooks/evolution/useEvolutionMessaging.ts"
+   },
+   {
+    "name": "useIsUnsupported",
+    "file": "src/hooks/evolution/useUnsupportedActions.ts"
    },
    {
     "name": "useAgentCelebrations",
@@ -78201,8 +78205,8 @@
   },
   {
    "module": "src/components",
-   "files": 2371,
-   "lines": 403693,
+   "files": 2369,
+   "lines": 403510,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78549,8 +78553,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1093,
-   "lines": 177898,
+   "files": 1095,
+   "lines": 178004,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -81473,8 +81477,12 @@
      "supabase/functions/webhook-diagnostic/index.ts",
      "supabase/functions/whatsapp-webhook/index.ts"
     ],
+    "ref": [
+     "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
+     "supabase/functions/_shared/evolution-webhook-messages.ts",
+     "supabase/functions/_shared/evolution-webhook-msg-handlers.ts"
+    ],
     "update": [
-     "src/components/inbox/MessageContextActions.tsx",
      "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
      "src/components/inbox/chat/MessageHoverToolbar.tsx",
      "src/components/inbox/chat/useChatPanelHandlers.ts",
@@ -81492,11 +81500,6 @@
      "supabase/functions/recover-corrupted-audios/index.ts",
      "supabase/functions/recover-message-media/index.ts",
      "supabase/functions/whatsapp-webhook/index.ts"
-    ],
-    "ref": [
-     "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
-     "supabase/functions/_shared/evolution-webhook-messages.ts",
-     "supabase/functions/_shared/evolution-webhook-msg-handlers.ts"
     ],
     "delete": [
      "src/components/monitoring/hooks/useMonitoringActions.ts",
@@ -94227,30 +94230,6 @@
    {
     "file": "src/components/inbox/MediaPreview.tsx",
     "msg": "HTTP ${response.status}"
-   },
-   {
-    "file": "src/components/inbox/MessageContextActions.tsx",
-    "msg": "Erro ao arquivar"
-   },
-   {
-    "file": "src/components/inbox/MessageContextActions.tsx",
-    "msg": "Erro ao bloquear contato"
-   },
-   {
-    "file": "src/components/inbox/MessageContextActions.tsx",
-    "msg": "Erro ao deletar mensagem"
-   },
-   {
-    "file": "src/components/inbox/MessageContextActions.tsx",
-    "msg": "Erro ao desbloquear contato"
-   },
-   {
-    "file": "src/components/inbox/MessageContextActions.tsx",
-    "msg": "Erro ao marcar como lida"
-   },
-   {
-    "file": "src/components/inbox/MessageContextActions.tsx",
-    "msg": "Erro ao marcar como não lida"
    },
    {
     "file": "src/components/inbox/ObjectionDetector.tsx",
@@ -119183,6 +119162,11 @@
     "value": "45"
    },
    {
+    "file": "src/hooks/evolution/useUnsupportedActions.ts",
+    "name": "CHAVE",
+    "value": "'zapp:evolution-acoes-nao-suportadas'"
+   },
+   {
     "file": "src/hooks/gamification/useAgentCelebrations.ts",
     "name": "CAMAS_BASE",
     "value": "'agente-celebracoes'"
@@ -125368,12 +125352,6 @@
     "file": "src/components/inbox/MediaPreview.tsx",
     "field": "type",
     "value": "sticker",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/inbox/MessageContextActions.tsx",
-    "field": "type",
-    "value": "text",
     "kind": "compara"
    },
    {
@@ -138696,7 +138674,7 @@
     "file": "src/components/connections/InstancePresenceTab.tsx",
     "name": "aplicar",
     "params": "",
-    "body": "setEnviando(true); try { await setPresence(instanceName, presenca); toast.success('Presença atualizada'); } catch (err) { if (isEvolutionNotSupported(err)) { toast.warning(mensagemNaoSuportado('A troca de presença')); return; } toast.error(err instanceof Error && err.message ? err.message : 'Não foi possível atualizar a presença'); } finally { setEnviando(false); }"
+    "body": "setEnviando(true); try { await setPresence(instanceName, presenca); toast.success('Presença atualizada'); } catch (err) { if (isEvolutionNotSupported(err)) { markUnsupported('set-presence'); toast.warning(mensagemNaoSuportado('A troca de presença')); return; } toast.error(err instanceof Error && err.message ? err.message : 'Não foi possível atualizar a presença'); } finally { setEnviando(false); }"
    },
    {
     "file": "src/components/connections/InstanceSettingsDialog.tsx",
@@ -138816,7 +138794,7 @@
     "file": "src/components/groups/GroupEvolutionDialogs.tsx",
     "name": "aplicar",
     "params": "",
-    "body": "if (!instanceName) { toast.error('Este grupo não tem conexão vinculada.'); return; } if (!duracao) { toast.error('Escolha a duração.'); return; } setAplicando(true); try { await toggleEphemeral(instanceName, groupJid, Number(duracao)); toast.success(duracao === '0' ? 'Mensagens temporárias desligadas' : 'Mensagens temporárias ativadas'); onOpenChange(false); } catch (err) { if (isEvolutionNotSupported(err)) { toast.warning(mensagemNaoSuportado('Mensagens temporárias')); return; } toast.error(men …"
+    "body": "if (!instanceName) { toast.error('Este grupo não tem conexão vinculada.'); return; } if (!duracao) { toast.error('Escolha a duração.'); return; } setAplicando(true); try { await toggleEphemeral(instanceName, groupJid, Number(duracao)); toast.success(duracao === '0' ? 'Mensagens temporárias desligadas' : 'Mensagens temporárias ativadas'); onOpenChange(false); } catch (err) { if (isEvolutionNotSupported(err)) { markUnsupported('toggle-ephemeral'); toast.warning(mensagemNaoSuportado('Mensagens temp …"
    },
    {
     "file": "src/components/inbox/ChatPanel.tsx",
@@ -151607,6 +151585,14 @@
     "name": "status %s: sem Enviar"
    },
    {
+    "file": "src/components/catalog/__tests__/WhatsAppTemplatesManager.adminGate.test.tsx",
+    "name": "botão Enviar na Evolution GO (E43)"
+   },
+   {
+    "file": "src/components/catalog/__tests__/WhatsAppTemplatesManager.adminGate.test.tsx",
+    "name": "depois do notSupported do send-template o Enviar some; o resto da linha fica"
+   },
+   {
     "file": "src/components/catalog/__tests__/WhatsAppTemplatesManager.confirmacaoExclusao.test.tsx",
     "name": "WhatsAppTemplatesManager — exclusão com confirmação"
    },
@@ -152929,6 +152915,18 @@
    {
     "file": "src/components/connections/__tests__/InstanceSettingsDialog.config-perfil.test.tsx",
     "name": "PL-06 (iris): tela de horário honesta e janela noturna"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstanceSettingsDialog.presenca-go.test.tsx",
+    "name": "InstanceSettingsDialog — aba Presença na Evolution GO"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstanceSettingsDialog.presenca-go.test.tsx",
+    "name": "mostra a aba enquanto a Edge não respondeu notSupported"
+   },
+   {
+    "file": "src/components/connections/__tests__/InstanceSettingsDialog.presenca-go.test.tsx",
+    "name": "esconde a aba depois do notSupported; as outras ficam"
    },
    {
     "file": "src/components/connections/__tests__/InstanceSettingsDialog.privacidade.test.tsx",
@@ -158464,7 +158462,15 @@
    },
    {
     "file": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
-    "name": "trocar o link depois do aviso volta a exigir a consulta"
+    "name": "depois do notSupported o "
+   },
+   {
+    "file": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
+    "name": "já marcado como não suportado: abre sem "
+   },
+   {
+    "file": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
+    "name": "erro comum na prévia não esconde o "
    },
    {
     "file": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
@@ -158485,6 +158491,10 @@
    {
     "file": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
     "name": "notSupported (Evolution GO) vira aviso em português, não erro com nome de rota"
+   },
+   {
+    "file": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
+    "name": "erro comum não marca a ação como não suportada"
    },
    {
     "file": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
@@ -158609,6 +158619,18 @@
    {
     "file": "src/components/groups/__tests__/GroupsView.test.tsx",
     "name": "menu de ações e 4 seletores têm aria-label nomeado; axe zerado"
+   },
+   {
+    "file": "src/components/groups/__tests__/GroupsView.test.tsx",
+    "name": "GroupsView — "
+   },
+   {
+    "file": "src/components/groups/__tests__/GroupsView.test.tsx",
+    "name": "grupo admin mostra o item enquanto a Edge não respondeu notSupported"
+   },
+   {
+    "file": "src/components/groups/__tests__/GroupsView.test.tsx",
+    "name": "depois do notSupported o item some da lista"
    },
    {
     "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
@@ -161091,30 +161113,6 @@
     "name": "E10: com dois players na tela o contexto só fecha quando o ÚLTIMO solta"
    },
    {
-    "file": "src/components/inbox/__tests__/MessageContextActions.aria.test.tsx",
-    "name": "MessageContextActions — menu de ações com nome acessível (A11Y-13)"
-   },
-   {
-    "file": "src/components/inbox/__tests__/MessageContextActions.aria.test.tsx",
-    "name": "nomeia o botão de mais ações da mensagem"
-   },
-   {
-    "file": "src/components/inbox/__tests__/MessageContextActions.r2inb014.test.tsx",
-    "name": "MessageContextActions — R2-INB-014 exclusão rejeitada pelo banco"
-   },
-   {
-    "file": "src/components/inbox/__tests__/MessageContextActions.r2inb014.test.tsx",
-    "name": "erro no update local → toast de erro, nenhum sucesso e nenhum callback"
-   },
-   {
-    "file": "src/components/inbox/__tests__/MessageContextActions.r2inb014.test.tsx",
-    "name": "sucesso no update local (error: null) → toast de sucesso e callback"
-   },
-   {
-    "file": "src/components/inbox/__tests__/MessageContextActions.r2inb014.test.tsx",
-    "name": "falha só da Evolution API mantém o fallback local quando o update local confirma"
-   },
-   {
     "file": "src/components/inbox/__tests__/MessageReactions.aria.test.tsx",
     "name": "QuickReactionBar — botão "
    },
@@ -163172,7 +163170,7 @@
    },
    {
     "file": "src/components/inbox/__tests__/hover-actions-a11y.test.tsx",
-    "name": "os 21 pontos do U1 passam pela constante"
+    "name": "os 20 pontos do U1 passam pela constante"
    },
    {
     "file": "src/components/inbox/__tests__/hover-actions-a11y.test.tsx",
@@ -163180,7 +163178,7 @@
    },
    {
     "file": "src/components/inbox/__tests__/hover-actions-a11y.test.tsx",
-    "name": "cobre os 21 pontos do levantamento, sem sobra"
+    "name": "cobre os 20 pontos do levantamento, sem sobra"
    },
    {
     "file": "src/components/inbox/__tests__/hover-actions-a11y.test.tsx",
@@ -202493,6 +202491,22 @@
    {
     "file": "src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts",
     "name": "toda ação enviada pelo hook existe no roteador da edge function"
+   },
+   {
+    "file": "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx",
+    "name": "useUnsupportedActions"
+   },
+   {
+    "file": "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx",
+    "name": "começa falso e vira verdadeiro só para a ação marcada, em todos os leitores"
+   },
+   {
+    "file": "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx",
+    "name": "guarda na sessão da aba e relê depois de recarregar"
+   },
+   {
+    "file": "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx",
+    "name": "valor corrompido ou desconhecido na sessão é ignorado"
    },
    {
     "file": "src/hooks/gamification/__tests__/gamificacaoSemEscritaNoCliente.test.ts",
@@ -261890,7 +261904,6 @@
      "text": [
       "compara:src/components/inbox/ForwardMessageDialog.tsx",
       "compara:src/components/inbox/InteractiveMessage.tsx",
-      "compara:src/components/inbox/MessageContextActions.tsx",
       "compara:src/components/inbox/chat/MessageHoverToolbar.tsx",
       "compara:src/components/inbox/chat/SendErrorBanner.tsx",
       "compara:src/components/inbox/chat/useChatPanelHandlers.ts",
@@ -316940,7 +316953,7 @@
   },
   "src/components/catalog/SendTemplateDialog.tsx": {
    "path": "src/components/catalog/SendTemplateDialog.tsx",
-   "lines": 126,
+   "lines": 130,
    "exports": [
     "function SendTemplateDialog"
    ],
@@ -316956,7 +316969,7 @@
   },
   "src/components/catalog/WhatsAppTemplatesManager.tsx": {
    "path": "src/components/catalog/WhatsAppTemplatesManager.tsx",
-   "lines": 268,
+   "lines": 271,
    "exports": [
     "function WhatsAppTemplatesManager"
    ],
@@ -318132,7 +318145,7 @@
   },
   "src/components/catalog/__tests__/SendTemplateDialog.test.tsx": {
    "path": "src/components/catalog/__tests__/SendTemplateDialog.test.tsx",
-   "lines": 133,
+   "lines": 140,
    "is_test": true,
    "doc": "Porta de entrada de `send-template` (wrapper sem tela; o #2054 apagou a rota por isso).",
    "tests": [
@@ -318163,7 +318176,7 @@
   },
   "src/components/catalog/__tests__/WhatsAppTemplatesManager.adminGate.test.tsx": {
    "path": "src/components/catalog/__tests__/WhatsAppTemplatesManager.adminGate.test.tsx",
-   "lines": 169,
+   "lines": 182,
    "is_test": true,
    "tests": [
     "gate de escrita de modelos de WhatsApp (RLS admin + supervisor)",
@@ -318173,7 +318186,9 @@
     "estado vazio: ",
     "botão Enviar (send-template) só para template aprovado no cadastro local",
     "aprovado: mostra Enviar, avisando que a aprovação é local",
-    "status %s: sem Enviar"
+    "status %s: sem Enviar",
+    "botão Enviar na Evolution GO (E43)",
+    "depois do notSupported do send-template o Enviar some; o resto da linha fica"
    ]
   },
   "src/components/catalog/__tests__/WhatsAppTemplatesManager.confirmacaoExclusao.test.tsx": {
@@ -319129,7 +319144,7 @@
   },
   "src/components/connections/InstancePresenceTab.tsx": {
    "path": "src/components/connections/InstancePresenceTab.tsx",
-   "lines": 62,
+   "lines": 74,
    "exports": [
     "function PresenceTabContent"
    ],
@@ -319137,13 +319152,13 @@
     {
      "name": "aplicar",
      "params": "",
-     "body": "setEnviando(true); try { await setPresence(instanceName, presenca); toast.success('Presença atualizada'); } catch (err) { if (isEvolutionNotSupported(err)) { toast.warning(mensagemNaoSuportado('A troca de presença')); return; } toast.error(err instanceof Error && err.message ? err.message : 'Não foi possível atualizar a presença'); } finally { setEnviando(false); }"
+     "body": "setEnviando(true); try { await setPresence(instanceName, presenca); toast.success('Presença atualizada'); } catch (err) { if (isEvolutionNotSupported(err)) { markUnsupported('set-presence'); toast.warning(mensagemNaoSuportado('A troca de presença')); return; } toast.error(err instanceof Error && err.message ? err.message : 'Não foi possível atualizar a presença'); } finally { setEnviando(false); }"
     }
    ]
   },
   "src/components/connections/InstanceSettingsDialog.tsx": {
    "path": "src/components/connections/InstanceSettingsDialog.tsx",
-   "lines": 249,
+   "lines": 253,
    "exports": [
     "function InstanceSettingsDialog"
    ],
@@ -319555,7 +319570,7 @@
   },
   "src/components/connections/__tests__/InstancePresenceTab.test.tsx": {
    "path": "src/components/connections/__tests__/InstancePresenceTab.test.tsx",
-   "lines": 39,
+   "lines": 45,
    "is_test": true,
    "doc": "Porta de entrada de `set-presence` (wrapper sem tela; o #2054 apagou a rota por isso).",
    "tests": [
@@ -319588,6 +319603,16 @@
     "não expõe mais a aba Etiquetas e mantém só Config, Perfil e Privacidade",
     "InstanceSettingsDialog — fora da minha área (registrado no cartão)",
     "PL-06 (iris): tela de horário honesta e janela noturna"
+   ]
+  },
+  "src/components/connections/__tests__/InstanceSettingsDialog.presenca-go.test.tsx": {
+   "path": "src/components/connections/__tests__/InstanceSettingsDialog.presenca-go.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "InstanceSettingsDialog — aba Presença na Evolution GO",
+    "mostra a aba enquanto a Edge não respondeu notSupported",
+    "esconde a aba depois do notSupported; as outras ficam"
    ]
   },
   "src/components/connections/__tests__/InstanceSettingsDialog.privacidade.test.tsx": {
@@ -325727,7 +325752,7 @@
   },
   "src/components/groups/GroupEvolutionDialogs.tsx": {
    "path": "src/components/groups/GroupEvolutionDialogs.tsx",
-   "lines": 200,
+   "lines": 209,
    "exports": [
     "function JoinGroupByInviteDialog",
     "function GroupEphemeralDialog"
@@ -325742,13 +325767,13 @@
     {
      "name": "aplicar",
      "params": "",
-     "body": "if (!instanceName) { toast.error('Este grupo não tem conexão vinculada.'); return; } if (!duracao) { toast.error('Escolha a duração.'); return; } setAplicando(true); try { await toggleEphemeral(instanceName, groupJid, Number(duracao)); toast.success(duracao === '0' ? 'Mensagens temporárias desligadas' : 'Mensagens temporárias ativadas'); onOpenChange(false); } catch (err) { if (isEvolutionNotSupported(err)) { toast.warning(mensagemNaoSuportado('Mensagens temporárias')); return; } toast.error(men …"
+     "body": "if (!instanceName) { toast.error('Este grupo não tem conexão vinculada.'); return; } if (!duracao) { toast.error('Escolha a duração.'); return; } setAplicando(true); try { await toggleEphemeral(instanceName, groupJid, Number(duracao)); toast.success(duracao === '0' ? 'Mensagens temporárias desligadas' : 'Mensagens temporárias ativadas'); onOpenChange(false); } catch (err) { if (isEvolutionNotSupported(err)) { markUnsupported('toggle-ephemeral'); toast.warning(mensagemNaoSuportado('Mensagens temp …"
     }
    ]
   },
   "src/components/groups/GroupsView.tsx": {
    "path": "src/components/groups/GroupsView.tsx",
-   "lines": 357,
+   "lines": 360,
    "exports": [
     "function GroupsView"
    ]
@@ -325770,7 +325795,7 @@
   },
   "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx": {
    "path": "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
-   "lines": 158,
+   "lines": 205,
    "is_test": true,
    "doc": "Portas de entrada de `invite-info`/`accept-invite` e `toggle-ephemeral` na tela de Grupos (os wrappers existiam sem tela, e o #2054 apagou as rotas por isso).",
    "tests": [
@@ -325780,12 +325805,15 @@
     "mostra a prévia do convite (invite-info) e só então entra (accept-invite)",
     "sem prévia na conexão (notSupported, Evolution GO) avisa em português e libera entrar sem prévia",
     "erro de verdade na prévia continua erro e não libera entrar",
-    "trocar o link depois do aviso volta a exigir a consulta",
+    "depois do notSupported o ",
+    "já marcado como não suportado: abre sem ",
+    "erro comum na prévia não esconde o ",
     "GroupEphemeralDialog",
     "nada vem pré-selecionado: Aplicar fica desabilitado até escolher a duração",
     "aplica a duração escolhida no grupo pela conexão dele",
     "desligar só quando escolhido explicitamente",
     "notSupported (Evolution GO) vira aviso em português, não erro com nome de rota",
+    "erro comum não marca a ação como não suportada",
     "grupo sem conexão vinculada não chama a Edge"
    ]
   },
@@ -325826,7 +325854,7 @@
   },
   "src/components/groups/__tests__/GroupsView.test.tsx": {
    "path": "src/components/groups/__tests__/GroupsView.test.tsx",
-   "lines": 268,
+   "lines": 297,
    "is_test": true,
    "tests": [
     "GroupsView",
@@ -325846,7 +325874,10 @@
     "envio em massa trata a recusa da fila (erro da RPC) como falha e mantém a tentativa",
     "mantém nos destinatários o grupo já selecionado ao usar ",
     "com A e B selecionados, o menu de A não converte o público em somente B",
-    "menu de ações e 4 seletores têm aria-label nomeado; axe zerado"
+    "menu de ações e 4 seletores têm aria-label nomeado; axe zerado",
+    "GroupsView — ",
+    "grupo admin mostra o item enquanto a Edge não respondeu notSupported",
+    "depois do notSupported o item some da lista"
    ]
   },
   "src/components/inbox/AIConversationAssistant.tsx": {
@@ -326826,39 +326857,6 @@
     {
      "name": "LOW_VOLUME_THRESHOLD",
      "value": "30"
-    }
-   ]
-  },
-  "src/components/inbox/MessageContextActions.tsx": {
-   "path": "src/components/inbox/MessageContextActions.tsx",
-   "lines": 180,
-   "exports": [
-    "function MessageContextActions"
-   ],
-   "tables": [
-    {
-     "table": "messages",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "messages": [
-     "id"
-    ]
-   },
-   "errors": [
-    "Erro ao arquivar",
-    "Erro ao bloquear contato",
-    "Erro ao deletar mensagem",
-    "Erro ao desbloquear contato",
-    "Erro ao marcar como lida",
-    "Erro ao marcar como não lida"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "compara"
     }
    ]
   },
@@ -329392,30 +329390,6 @@
     "E10: com dois players na tela o contexto só fecha quando o ÚLTIMO solta"
    ]
   },
-  "src/components/inbox/__tests__/MessageContextActions.aria.test.tsx": {
-   "path": "src/components/inbox/__tests__/MessageContextActions.aria.test.tsx",
-   "lines": 51,
-   "is_test": true,
-   "tests": [
-    "MessageContextActions — menu de ações com nome acessível (A11Y-13)",
-    "nomeia o botão de mais ações da mensagem"
-   ]
-  },
-  "src/components/inbox/__tests__/MessageContextActions.r2inb014.test.tsx": {
-   "path": "src/components/inbox/__tests__/MessageContextActions.r2inb014.test.tsx",
-   "lines": 148,
-   "is_test": true,
-   "rule_comments": [
-    "* R2-INB-014 / item 90 — o menu contextual não pode confirmar uma exclusão rejeitada.",
-    "- falha APENAS da Evolution API (deleteMessage rejeita) → o fallback local continua"
-   ],
-   "tests": [
-    "MessageContextActions — R2-INB-014 exclusão rejeitada pelo banco",
-    "erro no update local → toast de erro, nenhum sucesso e nenhum callback",
-    "sucesso no update local (error: null) → toast de sucesso e callback",
-    "falha só da Evolution API mantém o fallback local quando o update local confirma"
-   ]
-  },
   "src/components/inbox/__tests__/MessageReactions.aria.test.tsx": {
    "path": "src/components/inbox/__tests__/MessageReactions.aria.test.tsx",
    "lines": 66,
@@ -330794,9 +330768,9 @@
     "HOVER_REVEAL abre as quatro vias de visibilidade",
     "HOVER_REVEAL não mexe em tamanho: só revela",
     "HOVER_REVEAL_TAP soma os 40 px de toque e só sob (pointer: coarse)",
-    "os 21 pontos do U1 passam pela constante",
+    "os 20 pontos do U1 passam pela constante",
     "%s usa hoverActions nas %i camada(s)",
-    "cobre os 21 pontos do levantamento, sem sobra",
+    "cobre os 20 pontos do levantamento, sem sobra",
     "hoverActions — camada de ações do template na tela",
     "a camada visível no hover leva o padrão inteiro (teclado e toque)",
     "os botões da camada seguem no caminho do teclado, com nome acessível",
@@ -375668,6 +375642,25 @@
     "useEvolutionMessaging"
    ]
   },
+  "src/hooks/evolution/useUnsupportedActions.ts": {
+   "path": "src/hooks/evolution/useUnsupportedActions.ts",
+   "lines": 63,
+   "exports": [
+    "type AcaoEvolutionGo",
+    "function markUnsupported",
+    "function useIsUnsupported",
+    "function __resetUnsupportedForTests"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'zapp:evolution-acoes-nao-suportadas'"
+    }
+   ],
+   "hooks": [
+    "useIsUnsupported"
+   ]
+  },
   "src/hooks/evolution/__tests__/evolutionRouterGuard.ts": {
    "path": "src/hooks/evolution/__tests__/evolutionRouterGuard.ts",
    "lines": 36,
@@ -375816,6 +375809,23 @@
     "contrato com o roteador da edge function",
     "o próprio conjunto de ações do roteador é lido do fonte (dezenas de ações, todas em kebab-case)",
     "toda ação enviada pelo hook existe no roteador da edge function"
+   ]
+  },
+  "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx": {
+   "path": "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'zapp:evolution-acoes-nao-suportadas'"
+    }
+   ],
+   "tests": [
+    "useUnsupportedActions",
+    "começa falso e vira verdadeiro só para a ação marcada, em todos os leitores",
+    "guarda na sessão da aba e relê depois de recarregar",
+    "valor corrompido ou desconhecido na sessão é ignorado"
    ]
   },
   "src/hooks/feedback/feedbackTypes.ts": {
@@ -377120,7 +377130,7 @@
   },
   "src/hooks/inbox/useContactQuickActions.ts": {
    "path": "src/hooks/inbox/useContactQuickActions.ts",
-   "lines": 81,
+   "lines": 80,
    "exports": [
     "function useContactQuickActions"
    ],
@@ -436989,10 +436999,39 @@
   }
  },
  "git": {
-  "sha": "7152a3f3f79de2d8f15d8090c9e1f98d0a332732",
+  "sha": "9e44804f1c277fbd79ad2b7e0ed6dea93e49deb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9e44804",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Esconder na Evolution GO as ações que sempre respondem \"não suportado\" (E43) (#3495)",
+    "files": [
+     "docs/pendencias/remover-aa-a-es-que-a-go-na-o-tem-e43.md",
+     "scripts/ci/eslint-baseline.json",
+     "src/components/catalog/SendTemplateDialog.tsx",
+     "src/components/catalog/WhatsAppTemplatesManager.tsx",
+     "src/components/catalog/__tests__/SendTemplateDialog.test.tsx",
+     "src/components/catalog/__tests__/WhatsAppTemplatesManager.adminGate.test.tsx",
+     "src/components/connections/InstancePresenceTab.tsx",
+     "src/components/connections/InstanceSettingsDialog.tsx",
+     "src/components/connections/__tests__/InstancePresenceTab.test.tsx",
+     "src/components/connections/__tests__/InstanceSettingsDialog.presenca-go.test.tsx",
+     "src/components/groups/GroupEvolutionDialogs.tsx",
+     "src/components/groups/GroupsView.tsx",
+     "src/components/groups/__tests__/GroupEvolutionDialogs.test.tsx",
+     "src/components/groups/__tests__/GroupsView.test.tsx",
+     "src/components/inbox/MessageContextActions.tsx",
+     "src/components/inbox/__tests__/MessageContextActions.aria.test.tsx",
+     "src/components/inbox/__tests__/MessageContextActions.r2inb014.test.tsx",
+     "src/components/inbox/__tests__/hover-actions-a11y.test.tsx",
+     "src/hooks/evolution/__tests__/useUnsupportedActions.test.tsx",
+     "src/hooks/evolution/useUnsupportedActions.ts",
+     "src/hooks/inbox/useContactQuickActions.ts"
+    ]
+   },
    {
     "sha": "7152a3f",
     "date": "2026-12-01",
@@ -437473,45 +437512,6 @@
     "files": [
      "src/components/talkx/TalkXCampaignScheduled.tsx"
     ]
-   },
-   {
-    "sha": "ec035a2",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/abas-da-conversa-sem-nome-1536-px-a11ycrm02.md",
-     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-f06.md",
-     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-r1.md",
-     "docs/pendencias/anexos-ler-e-apagar-os-pra-prios-arquivos-storag-tc12.md",
-     "docs/pendencias/barras-de-progresso-sem-nome-38-na-s-y1702.md",
-     "docs/pendencias/bota-es-sa-a-cone-sem-nome-a11y04.md",
-     "docs/pendencias/bota-es-sa-de-a-cone-sem-nome-142-na-s-y1701.md",
-     "docs/pendencias/combobox-de-filtros-sem-nome-acessa-vel-a11y02.md",
-     "docs/pendencias/mensagem-de-entrada-forja-vel-insert-update-de-m-sec01.md",
-     "docs/pendencias/segurana-a-insert-de-tarefa-com-contact-id-de-qu-res3.md",
-     "src/__tests__/a11y/icon-button-names.test.ts",
-     "src/__tests__/a11y/icon-buttons-baseline.json",
-     "src/components/ai/ChurnPredictionDashboard.tsx",
-     "src/components/dashboard/AgentPerformancePanel.tsx",
-     "src/components/dashboard/DashboardWidgetRenderer.tsx",
-     "src/components/dashboard/GoalsDashboard.tsx",
-     "src/components/dashboard/SatisfactionAgentRanking.tsx",
-     "src/components/dashboard/SentimentAlertsDashboard.tsx",
-     "src/components/dashboard/SentimentTrendChart.tsx",
-     "src/components/dashboard/overview/DashboardCard.tsx",
-     "src/components/dashboard/overview/SystemHealthCard.tsx",
-     "src/components/gamification/AchievementDetailDialog.tsx",
-     "src/components/gamification/AchievementsStats.tsx",
-     "src/components/gamification/AchievementsSystem.tsx",
-     "src/components/gamification/MiniGameDialogs.tsx",
-     "src/components/inbox/ai-tools/SentimentTab.tsx",
-     "src/components/queues/SLAAgentTable.tsx",
-     "src/components/queues/SLAMetricCards.tsx",
-     "src/components/talkx/TalkXOverview.tsx",
-     "src/components/talkx/TalkXSegments.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -437521,7 +437521,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    4
+    3
    ],
    [
     "supabase/functions/send-scheduled-report/index.test.ts",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 960,
- "orfaos": 41,
+ "total": 959,
+ "orfaos": 40,
  "nomes_duplicados": {
   "AchievementBadge": [
    "src/components/gamification/AchievementBadge.tsx",
@@ -1672,7 +1672,7 @@
     "SendTemplateDialog"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 130,
    "dominio": "components/catalog",
    "hooks_locais": [
     "useConnectionOptions",
@@ -1689,9 +1689,10 @@
     "WhatsAppTemplatesManager"
    ],
    "export_default": null,
-   "linhas": 268,
+   "linhas": 271,
    "dominio": "components/catalog",
    "hooks_locais": [
+    "useIsUnsupported",
     "useReducedMotion",
     "useUserRole",
     "useWhatsAppTemplates"
@@ -2000,10 +2001,11 @@
     "PresenceTabContent"
    ],
    "export_default": null,
-   "linhas": 62,
+   "linhas": 74,
    "dominio": "components/connections",
    "hooks_locais": [
-    "useEvolutionApi"
+    "useEvolutionApi",
+    "useIsUnsupported"
    ],
    "tabelas": [],
    "edges": [],
@@ -2016,10 +2018,11 @@
     "InstanceSettingsDialog"
    ],
    "export_default": null,
-   "linhas": 249,
+   "linhas": 253,
    "dominio": "components/connections",
    "hooks_locais": [
-    "useEvolutionApi"
+    "useEvolutionApi",
+    "useIsUnsupported"
    ],
    "tabelas": [],
    "edges": [],
@@ -4726,10 +4729,11 @@
     "JoinGroupByInviteDialog"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 209,
    "dominio": "components/groups",
    "hooks_locais": [
-    "useEvolutionApi"
+    "useEvolutionApi",
+    "useIsUnsupported"
    ],
    "tabelas": [],
    "edges": [],
@@ -4742,10 +4746,11 @@
     "GroupsView"
    ],
    "export_default": null,
-   "linhas": 357,
+   "linhas": 360,
    "dominio": "components/groups",
    "hooks_locais": [
     "useGroupsManager",
+    "useIsUnsupported",
     "useReducedMotion"
    ],
    "tabelas": [],
@@ -7136,24 +7141,6 @@
    "edges": [],
    "usado_por": 3,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/inbox/MessageContextActions.tsx",
-   "exports": [
-    "MessageContextActions"
-   ],
-   "export_default": null,
-   "linhas": 180,
-   "dominio": "components/inbox",
-   "hooks_locais": [
-    "useEvolutionApi"
-   ],
-   "tabelas": [
-    "messages"
-   ],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/inbox/MessagePreview.tsx",
@@ -13980,7 +13967,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 422,
+   "usado_por": 421,
    "orfao": false
   },
   {
@@ -14206,7 +14193,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 41,
    "orfao": false
   },
   {
