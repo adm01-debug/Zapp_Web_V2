@@ -1,6 +1,9 @@
 # X133 — Passo Entrega completo
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3510
+  - Passo 3 do wizard ganhou dias da semana (chips + "Todos os dias") e o interruptor "Respeitar não perturbe" com o horário global de `talkx_settings.dnd_hours`; mostra o limite diário por conexão vigente. A revisão inclui dias/DND no resumo do agendamento.
+  - Como `save_talkx_campaign_draft` não conhece essas colunas, o editor grava só quando mudam, pela RPC de limites, repetindo o ritmo do rascunho (senão a RPC voltaria os sliders para a faixa do perfil) e adotando a revisão devolvida antes do snapshot.
+  - Fora: a RPC de rascunho continua sem os campos (exigiria migration); cada mudança de dias/DND gera um evento `limits_updated` na trilha da campanha.
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.11 Talk X — Fase 10 · Criar, revisar e agendar (X118–X139: 0 concluídos)
 
