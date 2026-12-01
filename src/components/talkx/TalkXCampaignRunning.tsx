@@ -24,6 +24,7 @@ import { supabase } from '@/lib/supabaseHelpers';
 import { talkXMessageSnapshotDisplay } from './talkxMessageSnapshot';
 import { panelSeriesToMinutes, averageRatePerMinute, estimateMinutesToFinish, type MinuteBucket } from './talkxRunningHistory';
 import { useTalkXMonitorPanel } from '@/hooks/integrations/useTalkXMonitorPanel';
+import { useTalkXCampaignMessagesPage } from '@/hooks/integrations/useTalkXCampaignMessagesPage';
 import { TalkXCampaignActionsCard } from './tracking/TalkXCampaignActionsCard';
 import { TalkXLimitsDialog } from './tracking/TalkXLimitsDialog';
 import { TalkXRecipientsTable } from './tracking/TalkXRecipientsTable';
@@ -284,35 +285,15 @@ function ListFilters({ search, onSearch, status, onStatus, options = RECIPIENT_S
 // A campanha pode ser alterada depois de iniciada. Por isso, esta tela só mostra
 // o snapshot individual gravado pelo worker; nunca reconstitui conteúdo usando o
 // template atual da campanha.
-type MessageRow = {
-  id: string;
-  status: string;
-  personalized_message: string | null;
-  sent_at: string | null;
-  delivered_at: string | null;
-  error_message: string | null;
-  contacts: { name: string; phone: string } | null;
-};
-
 function TabMessages({ campaignId }: { campaignId: string }) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
-  const { data: messages, isLoading, isFetching, isError, error, refetch } = useQuery({
-    queryKey: ['talkx-running-messages', campaignId],
-    queryFn: async () => {
-      const { data, error } = await fromTable('talkx_recipients')
-        .select('id, status, personalized_message, sent_at, delivered_at, error_message, contacts:contact_id(name, phone)')
-        .eq('campaign_id', campaignId)
-        .order('updated_at', { ascending: false })
-        .limit(100);
+  // X141: paginada por cursor no servidor (antes: só as 100 mais recentes).
+  const {
+    items: messages, isLoading, isFetching, isError, error, refetch,
+    hasMore, isLoadingMore, loadMore,
+  } = useTalkXCampaignMessagesPage(campaignId);
 
-      if (error) throw error;
-      return (data ?? []) as MessageRow[];
-    },
-    refetchInterval: 15_000,
-    staleTime: 10_000,
-  });
-
-  const snapshotCount = messages?.filter((message) => Boolean(message.personalized_message?.trim())).length ?? 0;
+  const snapshotCount = messages.filter((message) => Boolean(message.personalized_message?.trim())).length;
   const toggleExpanded = (id: string) => {
     setExpandedIds((current) => {
       const next = new Set(current);
@@ -330,7 +311,7 @@ function TabMessages({ campaignId }: { campaignId: string }) {
         entity="mensagens"
         onRetry={() => { void refetch(); }}
         skeleton={<div className="space-y-3 p-4">{Array.from({ length: 4 }).map((_, index) => <div key={index} className="h-24 bg-muted/40 rounded-xl animate-pulse" />)}</div>}
-        isEmpty={(messages?.length ?? 0) === 0}
+        isEmpty={messages.length === 0}
         empty={(
           <div className="p-8 text-center">
             <Send className="w-7 h-7 mx-auto text-muted-foreground mb-2" />
@@ -349,7 +330,7 @@ function TabMessages({ campaignId }: { campaignId: string }) {
           </span>
         </div>
         <div className="divide-y divide-border/40">
-          {messages?.map((message) => {
+          {messages.map((message) => {
             const materialized = message.personalized_message?.trim() ?? '';
             const canExpand = materialized.length > 360;
             const isExpanded = expandedIds.has(message.id);
@@ -380,7 +361,20 @@ function TabMessages({ campaignId }: { campaignId: string }) {
             );
           })}
         </div>
-        {(messages?.length ?? 0) >= 100 && <p className="border-t border-border/40 p-3 text-center text-2xs text-muted-foreground">Mostrando as 100 mensagens mais recentes.</p>}
+        <div className="border-t border-border/40 p-3 text-center">
+          {hasMore ? (
+            <button
+              type="button"
+              onClick={loadMore}
+              disabled={isLoadingMore}
+              className="text-2xs font-semibold text-primary hover:underline disabled:opacity-60 disabled:no-underline"
+            >
+              {isLoadingMore ? 'Carregando…' : 'Carregar mais'}
+            </button>
+          ) : (
+            <p className="text-2xs text-muted-foreground">{`Fim da lista · ${fmtInt(messages.length)} mensagens`}</p>
+          )}
+        </div>
       </TalkXQueryBoundary>
     </div>
   );

@@ -1,6 +1,8 @@
 # DASH-053 — Resolução por fatos operacionais
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3484
+  - "Taxa de Resolução" (painel e aviso de meta, mesma regra em `src/hooks/analytics/goalCounts.ts`) = encerramentos feitos pelo perfil no período (`conversation_closures.closed_by`, contagem no servidor) sobre as conversas atendidas no período (DASH-054), com teto de 100%. Contato antigo encerrado no período conta; erro na leitura deixa a taxa "sem dado" em vez de 0%.
+  - Fora: encerramentos antigos com `closed_by` nulo (antes da migration 20261113130300) e o auto-close (sem `closed_by`) não creditam ninguém; a RLS pode esconder encerramento de contato transferido depois. Numerador e denominador são grupos diferentes — o teto esconde o excesso; outra definição é decisão do dono (DASH-006).
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

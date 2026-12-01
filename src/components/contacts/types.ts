@@ -15,8 +15,9 @@ export interface Contact {
   last_message_at?: string | null;
   /**
    * Se o usuário pode excluir este contato — vem da RPC `can_delete_contacts`
-   * (mesmo predicado de permissão do banco). `undefined` = ainda não respondeu
-   * (ou a RPC falhou): o item "Excluir" permanece visível, como antes.
+   * (mesmo predicado de permissão do banco). Contato sem linha na resposta
+   * (SEC-RLS-03) = `false`. `undefined` = ainda não respondeu (ou a RPC
+   * falhou): o item "Excluir" permanece visível, como antes.
    */
   can_delete?: boolean;
 }
