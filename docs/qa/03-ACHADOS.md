@@ -2,6 +2,20 @@
 
 > Zapp Web V2 · auditoria somente-leitura · 2026-11-22/23 UTC · commit `d19cc8d0` · banco `tnnnlkbymytvtqngbbqh`
 
+> ## ⚠️ Validade deste relatório
+>
+> Os 114 achados descrevem o commit **`d19cc8d0`** (22/11/2026). A publicação só foi possível em
+> **01/12/2026**, quando a `main` já estava em **`6f10751a`** — **154 commits depois**.
+>
+> Ao publicar, reconferi dois achados e **os dois já estavam corrigidos na `main`**: **A-047** (o ESLint
+> passou a rodar no CI, no job `lint-ratchet`, e agora reprova dívida nova) e **A-114** (o `pre-push` deixou
+> de bloquear push alheio). Estão marcados como corrigidos, com a medição de 01/12 ao lado.
+>
+> **Os outros 112 achados NÃO foram reconferidos contra a `main` atual.** Antes de executar qualquer etapa do
+> plano, releia a evidência no código de hoje — é a regra 2 das instruções do executor, e ela existe
+> exatamente para este caso. Dois de dois achados reconferidos estavam obsoletos, o que é um aviso sobre o
+> ritmo deste repositório, não uma estimativa para os demais.
+
 ## Como ler
 
 - **Severidade** — **Crítica**: perda ou vazamento de dado, falha de segurança, fluxo principal quebrado ·
@@ -581,15 +595,20 @@ título de teste, arquivo ou mensagem de erro.
 **Impacto:** quem for consertar precisa baixar o artefato do run e decodificar o hash antes de começar. O
 único aviso de que os fluxos logados quebraram existe, dispara e não serve.
 
-### A-047 · ESLint não roda no CI; o único portão é um hook local que o fluxo por MCP não executa
-**Alta · confirmado · EXECUTADO**
-Em `ci.yml` as únicas menções a lint são `workflow-lint` (actionlint/shellcheck/zizmor, que olha YAML) e o
-teste de unidade de uma regra própria (`scripts/eslint/no-secret-compare.unit.mjs`). O `lint` do projeto é
-`node scripts/ci/lint-ratchet.mjs` (`package.json:19`) e **nenhum job o chama** — só `.husky/pre-push:2`,
-cujo comentário afirma "Mesmos gates do job 'Lint & TypeCheck' do CI", **job que não existe**. O baseline
-`scripts/ci/eslint-baseline.json` tem **542 ocorrências em 319 arquivos, todas `severity: 2` (erro)**.
-**Impacto:** erro de lint que indica bug de verdade (efeito que chama `setState`, dependência faltando em
-hook) entra na `main` sem nada reclamar, e as 542 já registradas nunca descem.
+### A-047 · ~~ESLint não roda no CI~~ — **JÁ CORRIGIDO NA `MAIN`** (reconferido em 2026-12-01)
+**Alta · confirmado · EXECUTADO** · *(o achado era verdadeiro em `d19cc8d0`; foi resolvido depois)*
+**Como estava em `d19cc8d0` (22/11):** em `ci.yml` as únicas menções a lint eram `workflow-lint`
+(actionlint/shellcheck/zizmor, que olha YAML) e o teste de unidade de uma regra própria
+(`scripts/eslint/no-secret-compare.unit.mjs`). O `lint` do projeto é `node scripts/ci/lint-ratchet.mjs`
+(`package.json:19`) e **nenhum job o chamava** — só `.husky/pre-push`, cujo comentário citava um job
+"Lint & TypeCheck" inexistente. Baseline com **542 ocorrências em 319 arquivos**.
+**Como está em `6f10751a` (01/12), medido:** existe o job **`lint-ratchet`** (`ci.yml:211`), que roda
+`node scripts/ci/lint-ratchet.mjs --base "${BASE_SHA:-HEAD^}"` (`:248`) e **está no `needs` do `ci-gate`**
+(`:458`) — ou seja, dívida nova de lint agora **reprova o PR**. O comentário em `:206-210` registra
+exatamente o motivo ("PR aberta pela web nao passa pelo hook de ninguem e entrava com divida nova de lint
+sem ninguem ver"). O baseline caiu para **538**, com 531 em uso e 7 já pagas.
+**O que permanece:** as ~531 ocorrências do baseline continuam lá — a campanha de redução (etapa 267) segue
+valendo. O portão, que era o problema, **existe**.
 
 ### A-048 · ~~Dependency Review e CodeQL vermelhos sem impedir merge~~ — REFUTADO
 **Baixa · confirmado · EXECUTADO** · *(refutado na verificação adversarial; mantido no relatório para registro)*
@@ -1196,8 +1215,15 @@ e protetivo — `mapboxCostGuard.ts:26-27`:
 é falso para qualquer `VITE_*` (exige novo build); e quem seguir o `.env.example` configura sete variáveis
 inúteis. Defeito de documentação e de higiene de configuração.
 
-### A-114 · O hook de pré-push está bloqueando todo push por uma violação que veio da `main`
-**Alta · confirmado · EXECUTADO** · *(encontrado durante a própria publicação desta auditoria)*
+### A-114 · ~~O hook de pré-push bloqueia todo push por uma violação da `main`~~ — **JÁ CORRIGIDO** (reconferido em 2026-12-01)
+**Alta · confirmado · EXECUTADO** · *(encontrado durante a primeira tentativa de publicação, em 23/11; resolvido desde então)*
+**Reconferência de 01/12:** o push desta auditoria passou. O ratchet agora reporta
+`baseline=538, atual=531, novas=0` e o `pre-push` termina com "OK: nenhuma nova divida de lint foi
+introduzida". O que resolveu foi o `--base` acrescentado ao ratchet (`ci.yml:248` e o mesmo caminho no hook):
+ele recorta o ESLint para os arquivos do range, então um commit que só adiciona documentação não é mais
+reprovado por uma violação de outra pessoa. A linha segue existindo em
+`src/components/contacts/ContactKanbanView.tsx:11`, agora como dívida aceita no baseline.
+**Registro do que era (23/11):**
 Ao publicar estes documentos — um commit que toca **apenas** `docs/qa/` e **nenhum** arquivo `.tsx` — o
 `.husky/pre-push` reprovou com:
 `src/components/contacts/ContactKanbanView.tsx:11:1 no-restricted-imports — Componentes e pages nao importam o client do Supabase`

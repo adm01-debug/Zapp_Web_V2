@@ -3,6 +3,14 @@
 > Auditoria de qualidade do Zapp Web V2 · 22 e 23 de novembro de 2026 · somente leitura, nada foi alterado
 > no sistema · commit auditado `d19cc8d0` · banco de produção `tnnnlkbymytvtqngbbqh`
 
+> ## Antes de ler: este retrato é de 22 de novembro
+>
+> A auditoria olhou o sistema no dia 22/11. A publicação só saiu em **01/12**, e nesse meio tempo entraram
+> **154 mudanças** no sistema. Ao publicar, reconferi dois dos problemas e **os dois já estavam resolvidos**:
+> o teste de qualidade de código passou a rodar no servidor (e agora barra PR com problema novo), e a trava
+> que impedia qualquer envio deixou de atrapalhar. Os outros 112 **não foram reconferidos**. O plano já manda
+> o executor reler a evidência antes de mexer em qualquer coisa — essa regra é o que protege você aqui.
+
 ## Em uma frase
 
 O sistema **não está quebrado** — ele recebe e envia mensagem todos os dias, o banco é mais bem protegido do
@@ -80,7 +88,12 @@ atendentes não conseguem trabalhar" (eram contas de teste) e outro que dizia qu
 estava com endereço errado (o trecho nunca é executado). Esses erros estão registrados no relatório, com a
 correção ao lado, de propósito: é o que impede a próxima auditoria de reabrir a mesma suspeita.
 
-## Um problema que apareceu na hora de publicar este relatório
+## Um problema que apareceu na hora de publicar — e que já foi resolvido
+
+**Resolvido.** Guardo o relato porque explica de onde veio o item A-114 e porque mostra o padrão que o plano
+ataca.
+
+
 
 Ao enviar estes documentos para o repositório — um commit que **só adiciona arquivos de texto** —, a trava
 local de qualidade recusou o envio, apontando um erro num arquivo de tela que eu não encostei. Fui conferir:
@@ -88,10 +101,10 @@ o erro entrou na versão principal pela própria entrega do redesenho de Contato
 então. Como o teste de qualidade de código **não roda** no servidor de integração, ninguém barrou na hora; a
 trava que existe fica no computador de quem envia e só reclama depois — com quem não teve nada a ver.
 
-Na prática: hoje **nenhum agente consegue publicar pelo caminho normal** até alguém corrigir aquele arquivo,
-e o caminho alternativo que funciona é justamente o que **não** passa pela trava. O guarda-corpo está punindo
-quem não errou e liberando quem errou. É o item A-114, e ele é a primeira coisa a resolver nas etapas 265 e
-267.
+Na primeira tentativa, **nenhum agente conseguia publicar pelo caminho normal**. Em 01/12 isso já estava
+consertado: a trava passou a olhar só os arquivos de quem está enviando, e o envio deste relatório passou
+limpo. O mesmo conserto resolveu o problema maior (A-047): o teste de qualidade agora roda no servidor e
+**barra PR com problema novo**, que era justamente o que faltava.
 
 ## O plano: 300 etapas, em oito ondas
 

@@ -3,6 +3,17 @@
 > Zapp Web V2 · derivado de `03-ACHADOS.md` · auditoria de 2026-11-22/23 UTC
 > Commit-base da auditoria: `d19cc8d0` (`main`).
 
+> ## ⚠️ Leia isto antes da etapa 001
+>
+> As 300 etapas foram escritas sobre o commit **`d19cc8d0`** (22/11/2026). A publicação saiu em
+> **01/12/2026**, com a `main` já em **`6f10751a`** — **154 commits depois**. Na publicação eu reconferi dois
+> achados e **os dois já estavam corrigidos**: A-047 e A-114 (etapas 265 e 266, agora reescritas como
+> conferência). Os outros não foram reconferidos.
+>
+> **Por isso a regra 2 abaixo não é formalidade: é a regra mais importante deste plano.** Releia a evidência
+> no código de hoje antes de mudar qualquer coisa. Se não corresponder, marque a etapa como obsoleta no
+> progresso e siga para a próxima independente — não adapte por conta própria.
+
 ## Instruções para o agente executor
 
 Você vai executar este plano sozinho. Quem o escreveu não está mais disponível, e esta conversa não existe
@@ -4611,49 +4622,42 @@ voltaria a ler a lista errada.
 **Como verificar:** `node --test scripts/ci/docs-estado-registry-convention.unit.mjs` passa, e as cinco edges
 saem do grupo E no `ESTADO.md`.
 
-## Etapa 265 — Colocar o ESLint no CI, em modo de aviso
-**Onda 8 · Alta · CI** · Achados: A-047, A-114
-**Problema hoje:** em `ci.yml` as únicas menções a lint são `workflow-lint` (actionlint/shellcheck/zizmor, que
-olha YAML) e um teste de unidade de regra própria (`scripts/eslint/no-secret-compare.unit.mjs`). O `lint` do
-projeto é `node scripts/ci/lint-ratchet.mjs` (`package.json:19`) e **nenhum job o chama** — só
-`.husky/pre-push:2`, que o fluxo de commit por MCP não executa. O baseline
-`scripts/ci/eslint-baseline.json` tem **542 ocorrências em 319 arquivos, todas `severity: 2`**.
-**Consequência já em curso (A-114):** a PR #3325 mergeou na `main` com uma violação em
-`src/components/contacts/ContactKanbanView.tsx:11` (importa o client do Supabase dentro de um componente).
-Como o CI não olha lint, ela passou; e o `.husky/pre-push`, que roda **depois** do merge, agora **reprova o
-push de qualquer pessoa**, inclusive de um commit que só adiciona documentação — foi o que aconteceu ao
-publicar esta auditoria. **Trate essa violação específica primeiro**, antes de mexer no CI: ela está
-bloqueando todo mundo.
-**Causa raiz:** o portão existe e não está no caminho.
-**Caminho recomendado:** acrescente um job `lint` ao `ci.yml` chamando `node scripts/ci/lint-ratchet.mjs`, e
-**não** o inclua no `needs` do `ci-gate` nesta etapa — primeiro observe por uma semana se o ratchet está
-calibrado (ele deve reprovar ocorrência **nova** e tolerar as 542 existentes). Tornar obrigatório é a etapa
-266.
-**Atalho tentador a evitar:** entrar direto como obrigatório — se o ratchet tiver qualquer desvio, a `main`
-trava para todos os agentes.
-**Arquivos:** `.github/workflows/ci.yml`.
-**Não tocar / armadilhas:** não altere o baseline nesta etapa; e corrija o comentário mentiroso de
-`.husky/pre-push:2`, que cita um job "Lint & TypeCheck" que não existe.
-**Depende de:** — · **Libera:** 266
-**Risco e reversão:** baixo (job informativo).
-**Aprovação humana antes do merge:** **sim** (mexe em CI).
-**Como verificar:** o job aparece verde nos PRs; e, numa branch com erro de lint novo proposital, fica vermelho.
+## Etapa 265 — Conferir o portão de lint do CI (já existe) e fechar o que sobrou
+**Onda 8 · Média · CI** · Achados: A-047, A-114
+**Problema hoje:** **esta etapa foi resolvida na `main` entre a auditoria e a publicação.** Medição de
+01/12/2026 em `6f10751a`: existe o job **`lint-ratchet`** (`.github/workflows/ci.yml:211`), que roda
+`node scripts/ci/lint-ratchet.mjs --base "${BASE_SHA:-HEAD^}"` (`:248`) e **está no `needs` do `ci-gate`**
+(`:458`) — dívida nova de lint reprova o PR. O `--base` também resolveu A-114: o `pre-push` deixou de
+reprovar commit que não tocou o arquivo violado.
+**Causa raiz:** era a ausência do job; não é mais.
+**Caminho recomendado:** **não reimplemente nada.** Esta etapa virou conferência: confirme os três pontos
+acima no `ci.yml` atual, confirme que `.husky/pre-push` usa o mesmo `--base` (se não usar, alinhe — é o único
+resíduo), e corrija o comentário de `.husky/pre-push`, que citava um job "Lint & TypeCheck" inexistente (se
+ainda citar). Registre no progresso que o portão já existia, com as linhas medidas. **Atalho tentador a
+evitar:** abrir PR acrescentando um job de lint — você criaria o segundo.
+**Arquivos:** `.husky/pre-push` (só o comentário e, se preciso, o `--base`).
+**Não tocar / armadilhas:** não mexa no job `lint-ratchet` nem no `ci-gate`; estão corretos.
+**Depende de:** — · **Libera:** 267
+**Risco e reversão:** baixo.
+**Aprovação humana antes do merge:** **sim** se tocar o hook ou o CI; não, se for só conferência.
+**Como verificar:** `grep -n 'lint-ratchet' .github/workflows/ci.yml` mostra o job e a entrada no `needs`; e
+um PR com erro de lint novo proposital fica vermelho.
 
-## Etapa 266 — Tornar o ESLint obrigatório
-**Onda 8 · Alta · CI** · Achados: A-047
-**Problema hoje:** enquanto não entrar no `ci-gate`, erro de lint que indica bug de verdade (efeito que chama
-`setState`, dependência faltando em hook) continua entrando na `main`.
-**Caminho recomendado:** depois de uma semana de job verde, acrescente `lint` ao `needs` do `ci-gate`
-(`.github/workflows/ci.yml:412`). O `ci-gate` é contexto obrigatório, então isso basta — **não** é preciso
-mexer na proteção de branch.
-**Atalho tentador a evitar:** acrescentar um contexto obrigatório novo na proteção de branch; o `ci-gate` já é
-o agregador e mexer na proteção exige outro tipo de cuidado.
-**Arquivos:** `.github/workflows/ci.yml`.
-**Não tocar / armadilhas:** avise o dono: a partir daqui, PR com lint novo não mergeia.
+## Etapa 266 — Confirmar que o lint obrigatório está mesmo bloqueando
+**Onda 8 · Baixa · CI** · Achados: A-047
+**Problema hoje:** **já resolvido na `main`** (ver etapa 265): `lint-ratchet` está no `needs` do `ci-gate`,
+e `ci-gate` é contexto obrigatório na proteção da `main`. Falta a prova de que bloqueia de fato.
+**Causa raiz:** —
+**Caminho recomendado:** prove: abra uma branch com uma violação de lint nova e proposital, abra PR e
+confirme que o `ci-gate` fica vermelho e o merge não é oferecido. Depois descarte a branch. É a única forma
+de saber que o portão fecha, e não só que existe. **Atalho tentador a evitar:** confiar no `needs` sem
+testar — foi assim que `codeql.yml:68` passou meses afirmando ser obrigatório sem ser.
+**Arquivos:** nenhum (branch descartável).
+**Não tocar / armadilhas:** não mergeie a branch de teste; apague-a.
 **Depende de:** 265 · **Libera:** 189, 211, 267
-**Risco e reversão:** reverter = tirar do `needs`.
-**Aprovação humana antes do merge:** **sim** (mexe em CI e passa a bloquear merge).
-**Como verificar:** PR com erro de lint novo não consegue mergear.
+**Risco e reversão:** nenhum.
+**Aprovação humana antes do merge:** não (nada é mergeado)
+**Como verificar:** o link do PR de teste, com `ci-gate` vermelho, colado no progresso.
 
 ## Etapa 267 — Reduzir o baseline de lint em lotes
 **Onda 8 · Média · Qualidade** · Achados: A-047, A-114
@@ -4661,10 +4665,11 @@ o agregador e mexer na proteção exige outro tipo de cuidado.
 inspecionada é da regra própria `local/no-secret-compare` ("use `timingSafeStringEqual`"), que é exatamente o
 tipo de erro que importa.
 **Causa raiz:** ratchet sem campanha de redução.
-**Caminho recomendado:** o **primeiro** item é a violação de A-114, que está bloqueando o push de todos:
-mova o acesso ao Supabase de `src/components/contacts/ContactKanbanView.tsx:11` para um hook em `src/hooks`
-ou um serviço em `src/services`, que é exactamente o que a mensagem da regra manda — e é o padrão do
-repositório (`src/services/contact.service.ts`). Depois disso, levante a distribuição por regra
+**Caminho recomendado:** a violação de A-114 **já não bloqueia ninguém** (o `--base` do ratchet resolveu
+isso), mas ela continua no baseline e vale como primeiro item por ser pequena e exemplar: mova o acesso ao
+Supabase de `src/components/contacts/ContactKanbanView.tsx:11` para um hook em `src/hooks` ou um serviço em
+`src/services`, que é exatamente o que a mensagem da regra manda — e é o padrão do repositório
+(`src/services/contact.service.ts`). Depois disso, levante a distribuição por regra
 (`python3 -c` sobre `scripts/ci/eslint-baseline.json`, campo `ruleId`) e ataque **por regra**, da mais
 perigosa para a mais cosmética — `local/no-secret-compare`, depois as de hook
 (`react-hooks/exhaustive-deps`), depois o resto. Um lote por PR, atualizando o baseline no mesmo commit.
