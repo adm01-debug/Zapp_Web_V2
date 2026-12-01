@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 543,
+ "total": 544,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -8463,6 +8463,29 @@
     "src/hooks/integrations/useCatalogSendHistory.ts"
    ],
    "coberto_por_testes": 5
+  },
+  {
+   "arquivo": "src/hooks/integrations/useCatalogSendCounts.ts",
+   "hooks_exportados": [
+    "useCatalogSendCounts"
+   ],
+   "linhas": 61,
+   "dominio": "hooks/integrations",
+   "tabelas": [
+    "catalog_send_stats"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/catalog/CatalogRail.tsx",
+    "src/components/catalog/ExternalProductManagement.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/integrations/useCatalogSendHistory.ts",

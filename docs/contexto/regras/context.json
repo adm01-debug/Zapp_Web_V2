@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a10683972446536787f4e9ab0f264c1122e35ca3",
+  "sha": "72a27b52f4eeeab697d9039b380f5ac4fa770b9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 00:41 UTC",
-  "files_total": 14830,
-  "code_files": 8343,
-  "code_lines": 1259231
+  "generated_at": "2026-12-01 01:10 UTC",
+  "files_total": 14832,
+  "code_files": 8345,
+  "code_lines": 1259353
  },
  "version": "1.3.2",
- "facts_hash": "d75499004c53661b",
+ "facts_hash": "623ac6662af88da6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2542,
-   ".ts": 2084,
+   ".tsx": 2543,
+   ".ts": 2085,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74694,7 +74694,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2368,
+  "components_count": 2369,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -76139,6 +76139,10 @@
    {
     "name": "useCatalogRecentSends",
     "file": "src/hooks/integrations/useCatalogRecentSends.ts"
+   },
+   {
+    "name": "useCatalogSendCounts",
+    "file": "src/hooks/integrations/useCatalogSendCounts.ts"
    },
    {
     "name": "useCatalogSendHistory",
@@ -78186,8 +78190,8 @@
   },
   {
    "module": "src/components",
-   "files": 2366,
-   "lines": 402778,
+   "files": 2367,
+   "lines": 402839,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78534,8 +78538,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1087,
-   "lines": 177114,
+   "files": 1088,
+   "lines": 177175,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -78553,6 +78557,7 @@
     "calls",
     "catalog_favorites",
     "catalog_send_events",
+    "catalog_send_stats",
     "chatbot_flows",
     "client_wallet_rules",
     "connection_alert_preferences",
@@ -80465,6 +80470,11 @@
     "select": [
      "src/hooks/integrations/useCatalogRecentSends.ts",
      "src/hooks/integrations/useCatalogSendHistory.ts"
+    ]
+   },
+   "catalog_send_stats": {
+    "select": [
+     "src/hooks/integrations/useCatalogSendCounts.ts"
     ]
    },
    "categories": {
@@ -82858,6 +82868,12 @@
     "status",
     "template",
     "variant_label"
+   ],
+   "catalog_send_stats": [
+    "chave",
+    "enviados",
+    "grao",
+    "parciais"
    ],
    "categories": [
     "deleted_at",
@@ -103306,6 +103322,10 @@
    {
     "file": "src/hooks/integrations/useCatalogRecentSends.ts",
     "text": "quando `failed === total`). Não é um envio e não pode inflar o"
+   },
+   {
+    "file": "src/hooks/integrations/useCatalogSendCounts.ts",
+    "text": "`parciais` — `failed` não chegou ao contato (mesma regra de \"Mais enviados\")."
    },
    {
     "file": "src/hooks/integrations/useCatalogSendHistory.ts",
@@ -140500,6 +140520,14 @@
     "line": "const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
+    "file": "src/hooks/integrations/useCatalogSendCounts.ts",
+    "line": "const dayMs = 24 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/hooks/integrations/useCatalogSendCounts.ts",
+    "line": "refetchInterval: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/integrations/useExternalCatalog.ts",
     "line": "gcTime: 10 * 60 * 1000,"
    },
@@ -149654,6 +149682,30 @@
    {
     "file": "src/components/catalog/__tests__/CT40_badgeTokens.test.tsx",
     "name": "as badges do Kit consomem o par "
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+    "name": "CT-49 — sumSendCounts (view catalog_send_stats, grão dia)"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+    "name": "soma enviados + parciais de hoje e dos últimos 7 dias (hoje incluso)"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+    "name": "sem linhas zera os dois contadores"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+    "name": "CT-49 — card "
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+    "name": "aparece com ao menos 1 envio na semana"
+   },
+   {
+    "file": "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+    "name": "some com zero envios na semana ou sem dados"
    },
    {
     "file": "src/components/catalog/__tests__/CT55_57_management.test.tsx",
@@ -316022,7 +316074,7 @@
   },
   "src/components/catalog/CatalogRail.tsx": {
    "path": "src/components/catalog/CatalogRail.tsx",
-   "lines": 455,
+   "lines": 470,
    "exports": [
     "const CATALOG_RAIL_COPY",
     "const CATALOG_RAIL_SYNC_ALERT_DAYS",
@@ -316132,7 +316184,7 @@
   },
   "src/components/catalog/ExternalProductManagement.tsx": {
    "path": "src/components/catalog/ExternalProductManagement.tsx",
-   "lines": 1228,
+   "lines": 1233,
    "exports": [
     "const ExternalProductManagement"
    ],
@@ -316862,6 +316914,19 @@
     "CT-40 — o violeta consolidado é o token das badges",
     "o tokens.css publica ",
     "as badges do Kit consomem o par "
+   ]
+  },
+  "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx": {
+   "path": "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "CT-49 — sumSendCounts (view catalog_send_stats, grão dia)",
+    "soma enviados + parciais de hoje e dos últimos 7 dias (hoje incluso)",
+    "sem linhas zera os dois contadores",
+    "CT-49 — card ",
+    "aparece com ao menos 1 envio na semana",
+    "some com zero envios na semana ou sem dados"
    ]
   },
   "src/components/catalog/__tests__/CT55_57_management.test.tsx": {
@@ -377842,6 +377907,40 @@
     "const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();"
    ]
   },
+  "src/hooks/integrations/useCatalogSendCounts.ts": {
+   "path": "src/hooks/integrations/useCatalogSendCounts.ts",
+   "lines": 61,
+   "exports": [
+    "interface CatalogSendCounts",
+    "function sumSendCounts",
+    "function useCatalogSendCounts"
+   ],
+   "tables": [
+    {
+     "table": "catalog_send_stats",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "catalog_send_stats": [
+     "chave",
+     "enviados",
+     "grao",
+     "parciais"
+    ]
+   },
+   "rule_comments": [
+    "`parciais` — `failed` não chegou ao contato (mesma regra de \"Mais enviados\")."
+   ],
+   "doc": "CT-49 — \"Envios hoje / 7 dias\" do rail do Catálogo, lendo a view `catalog_send_stats` (CT-48, grão `dia`, janela de 30 dias). A view é `security_invoker`: o agente vê só os próprios envios e admin/supervisor a equipe, como no resto do rail. Conta `enviados` + `parciais` — `failed` não chegou ao cont …",
+   "hooks": [
+    "useCatalogSendCounts"
+   ],
+   "temporal": [
+    "const dayMs = 24 * 60 * 60 * 1000;",
+    "refetchInterval: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/integrations/useCatalogSendHistory.ts": {
    "path": "src/hooks/integrations/useCatalogSendHistory.ts",
    "lines": 141,
@@ -436192,10 +436291,22 @@
   }
  },
  "git": {
-  "sha": "a10683972446536787f4e9ab0f264c1122e35ca3",
+  "sha": "72a27b52f4eeeab697d9039b380f5ac4fa770b9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "72a27b5",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "feat(catalogo): rail mostra envios de hoje e dos últimos 7 dias (CT-49) (#3475)",
+    "files": [
+     "src/components/catalog/CatalogRail.tsx",
+     "src/components/catalog/ExternalProductManagement.tsx",
+     "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
+     "src/hooks/integrations/useCatalogSendCounts.ts"
+    ]
+   },
    {
     "sha": "a106839",
     "date": "2026-11-30",
@@ -436790,18 +436901,6 @@
      "scripts/automation.config.json",
      "scripts/db-audit/talkx-kit-usage.test.mjs",
      "scripts/inventario/gerar-repo.unit.mjs"
-    ]
-   },
-   {
-    "sha": "b40c422",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(ci): separa falha de infraestrutura do aviso de apply pendente no guard de migrations (#3430)",
-    "files": [
-     "scripts/db-audit/check-migration-drift.mjs",
-     "scripts/db-audit/check-migration-drift.test.mjs",
-     "scripts/db-audit/lote-pendente.mjs",
-     "scripts/db-audit/lote-pendente.test.mjs"
     ]
    }
   ],

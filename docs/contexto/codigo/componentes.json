@@ -1469,7 +1469,7 @@
     "CatalogRailProps"
    ],
    "export_default": null,
-   "linhas": 455,
+   "linhas": 470,
    "dominio": "components/catalog",
    "hooks_locais": [],
    "tabelas": [],
@@ -1576,11 +1576,12 @@
     "ExternalProductManagement"
    ],
    "export_default": null,
-   "linhas": 1228,
+   "linhas": 1233,
    "dominio": "components/catalog",
    "hooks_locais": [
     "useCatalogFavorites",
     "useCatalogRecentSends",
+    "useCatalogSendCounts",
     "useCatalogSendHistory",
     "useCatalogStats",
     "useExternalCatalog",

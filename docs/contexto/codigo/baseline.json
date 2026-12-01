@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a10683972446536787f4e9ab0f264c1122e35ca3",
+  "commit": "72a27b52f4eeeab697d9039b380f5ac4fa770b9a",
   "branch": "main",
-  "data_commit": "2026-11-30T21:40:18-03:00",
+  "data_commit": "2026-11-30T22:09:25-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "72a27b52",
+    "data": "2026-11-30",
+    "assunto": "feat(catalogo): rail mostra envios de hoje e dos últimos 7 dias (CT-49) (#3475)"
+   },
    {
     "sha": "a1068397",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "f5373f7c",
     "data": "2026-11-28",
     "assunto": "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)"
-   },
-   {
-    "sha": "de83dab8",
-    "data": "2026-11-28",
-    "assunto": "feat: Monitor le destinatarios por cursor da RPC (X144) (#3438)"
    }
   ],
-  "arquivos_mudados_7d": 1883,
+  "arquivos_mudados_7d": 1886,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 705
+    "mudancas": 704
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14983,
-  "arquivos_codigo": 5278,
-  "linhas_codigo": 977650,
+  "arquivos_total": 14985,
+  "arquivos_codigo": 5280,
+  "linhas_codigo": 977772,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
   "componentes": 959,
-  "hooks": 543,
+  "hooks": 544,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2890,
+  "testes": 2891,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2366,
-   "linhas": 402778
+   "arquivos": 2367,
+   "linhas": 402839
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1087,
-   "linhas": 177114
+   "arquivos": 1088,
+   "linhas": 177175
   },
   "src/i18n": {
    "arquivos": 2,
@@ -886,7 +886,7 @@
   },
   {
    "arquivo": "src/components/catalog/ExternalProductManagement.tsx",
-   "linhas": 1228
+   "linhas": 1233
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",

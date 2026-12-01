@@ -1027,6 +1027,7 @@
    "src/components/talkx/talkxShared.ts",
    "src/components/ui/skeleton.tsx",
    "src/hooks/integrations/useCatalogRecentSends.ts",
+   "src/hooks/integrations/useCatalogSendCounts.ts",
    "src/hooks/integrations/useExternalCatalog.ts",
    "src/lib/chart-theme.ts"
   ],
@@ -1092,6 +1093,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/integrations/useCatalogContactPreset.ts",
    "src/hooks/integrations/useCatalogRecentSends.ts",
+   "src/hooks/integrations/useCatalogSendCounts.ts",
    "src/hooks/integrations/useCatalogSendHistory.ts",
    "src/hooks/integrations/useExternalCatalog.ts",
    "src/lib/calls/phone.ts",
@@ -9548,6 +9550,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useCatalogRecentSends.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/integrations/useCatalogSendCounts.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/integrations/useCatalogSendHistory.ts": [

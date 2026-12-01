@@ -94,6 +94,7 @@
     "useCatalogFavorites",
     "useCatalogQuickSearch",
     "useCatalogRecentSends",
+    "useCatalogSendCounts",
     "useCatalogSendHistory",
     "useCatalogSendReadiness",
     "useCatalogStats",
@@ -685,6 +686,7 @@
     "useCatalogFavorites",
     "useCatalogQuickSearch",
     "useCatalogRecentSends",
+    "useCatalogSendCounts",
     "useCatalogSendHistory",
     "useCatalogSendReadiness",
     "useCatalogStats",
@@ -1179,6 +1181,7 @@
     "calls",
     "catalog_favorites",
     "catalog_send_events",
+    "catalog_send_stats",
     "channel_connections",
     "channel_connections_safe",
     "channel_routing_rules",
@@ -1531,7 +1534,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1644
+   "arquivos_puxados": 1645
   },
   {
    "protegida": false,
@@ -4182,6 +4185,7 @@
     "useCatalogBootstrapQuery",
     "useCatalogFavorites",
     "useCatalogRecentSends",
+    "useCatalogSendCounts",
     "useCatalogSendHistory",
     "useCatalogSendReadiness",
     "useCatalogStats",
@@ -4228,6 +4232,7 @@
     "useAuth",
     "useCatalogFavorites",
     "useCatalogRecentSends",
+    "useCatalogSendCounts",
     "useCatalogSendHistory",
     "useCatalogSendReadiness",
     "useCatalogStats",
@@ -4259,6 +4264,7 @@
    "tabelas": [
     "catalog_favorites",
     "catalog_send_events",
+    "catalog_send_stats",
     "contacts",
     "messages",
     "profiles",
@@ -4293,7 +4299,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 136
+   "arquivos_puxados": 137
   },
   {
    "id": "chatbot",
