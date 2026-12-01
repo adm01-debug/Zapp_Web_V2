@@ -63,7 +63,7 @@ const chartConfig = {
 export function AIStatsWidget() {
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodOption>(7);
   const [visibleSentiments, setVisibleSentiments] = useState<Set<SentimentType>>(new Set(['positive', 'negative', 'neutral']));
-  const { data: stats, isLoading } = useAIStats(selectedPeriod);
+  const { data: stats, isLoading, isError, refetch } = useAIStats(selectedPeriod);
 
   const toggleSentiment = (sentiment: SentimentType) => {
     setVisibleSentiments(prev => {
@@ -78,6 +78,20 @@ export function AIStatsWidget() {
       <Card className="border-secondary/20 bg-card">
         <CardHeader className="pb-3"><Skeleton className="h-6 w-40" /></CardHeader>
         <CardContent><div className="grid grid-cols-2 gap-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20" />)}</div></CardContent>
+      </Card>
+    );
+  }
+
+  // DASH-033: leitura incompleta de `conversation_analyses` lança erro no hook. Sem dado
+  // nenhum, o card avisa a falha em vez de mostrar zeros como se fossem o total real.
+  if (isError && !stats) {
+    return (
+      <Card className="border-secondary/20 bg-card" data-testid="ai-stats-erro">
+        <CardContent className="flex flex-col items-center gap-3 py-10 text-muted-foreground">
+          <AlertTriangle className="w-8 h-8 opacity-40" />
+          <p className="text-sm font-medium text-center">Erro ao carregar as estatísticas de IA</p>
+          <Button variant="ghost" size="sm" className="h-7 text-xs text-primary" onClick={() => refetch()}>Tentar novamente</Button>
+        </CardContent>
       </Card>
     );
   }

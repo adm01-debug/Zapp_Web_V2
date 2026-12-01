@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 
 // IA-023: sentimento médio ausente é "sem dado" (—), nunca 0% nem 50%;
 // 0 continua sendo exibido como 0%.
@@ -84,5 +84,28 @@ describe('AIStatsWidget — total de alertas (DASH-068)', () => {
     h.stats.mockReturnValue({ data: baseStats, isLoading: false });
     render(<AIStatsWidget />);
     expect(screen.queryByText(/Alertas? Ativos?/)).toBeNull();
+  });
+});
+
+// DASH-033: leitura incompleta lança erro no hook; sem dado o widget avisa a falha
+// em vez de mostrar "0 análises" como se fosse o total real.
+describe('AIStatsWidget — falha na leitura (DASH-033)', () => {
+  beforeEach(() => h.stats.mockReset());
+
+  it('erro sem dado: mostra aviso e tentar novamente, sem zeros', () => {
+    const refetch = vi.fn();
+    h.stats.mockReturnValue({ data: undefined, isLoading: false, isError: true, refetch });
+    render(<AIStatsWidget />);
+    expect(screen.getByTestId('ai-stats-erro')).toBeInTheDocument();
+    expect(screen.queryByText('Análises de IA')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /tentar novamente/i }));
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('erro de refetch com dado anterior mantém os números já carregados', () => {
+    h.stats.mockReturnValue({ data: baseStats, isLoading: false, isError: true, refetch: vi.fn() });
+    render(<AIStatsWidget />);
+    expect(screen.queryByTestId('ai-stats-erro')).toBeNull();
+    expect(screen.getByText('Análises de IA')).toBeInTheDocument();
   });
 });

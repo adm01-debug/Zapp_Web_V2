@@ -16,13 +16,14 @@ const h = vi.hoisted(() => ({
   insights: vi.fn(),
   insightsArgs: [] as unknown[],
   recent: vi.fn(),
+  stats: vi.fn(),
 }));
 
 vi.mock('@/hooks/analytics/useRecentAnalyses', () => ({
   useAIInsights: (period: unknown) => { h.insightsArgs.push(period); return h.insights(); },
   useRecentAnalyses: () => h.recent(),
 }));
-vi.mock('@/hooks/analytics/useAIStats', () => ({ useAIStats: () => ({ data: undefined }) }));
+vi.mock('@/hooks/analytics/useAIStats', () => ({ useAIStats: () => h.stats() }));
 vi.mock('@/hooks/analytics/useActiveAIProvider', () => ({ useActiveAIProvider: () => ({ data: undefined }) }));
 vi.mock('@/hooks/system/useNavigationHistory', () => ({ navigateToView: vi.fn() }));
 
@@ -56,6 +57,8 @@ const VIEWS_REAIS = new Set([
 beforeEach(() => {
   h.insights.mockReset();
   h.recent.mockReset();
+  h.stats.mockReset();
+  h.stats.mockReturnValue({ data: undefined, isError: false, refetch: vi.fn() });
   h.insightsArgs.length = 0;
   h.insights.mockReturnValue({ data: { total: 0, negativePct: 0, topNegativeDepartment: null, avgSentimentScore: null } });
   h.recent.mockReturnValue({ data: [] });
@@ -150,5 +153,36 @@ describe('AIQuickAccess — nenhum cartão leva a 404', () => {
     render(<AIQuickAccess />);
     fireEvent.click(within(screen.getByTestId('ai-recent-card')).getByTestId('ver-todas'));
     expect(navigateToView).toHaveBeenCalledWith('sentiment');
+  });
+});
+
+// DASH-033: leitura incompleta de conversation_analyses lança erro nos hooks; a tela
+// avisa a falha em vez de mostrar 0 como se fosse o total real.
+describe('AIQuickAccess — falha na leitura das análises (DASH-033)', () => {
+  it('erro em useAIStats: cards mostram "—" e aviso, não 0; tentar de novo refaz a leitura', () => {
+    const refetch = vi.fn();
+    h.stats.mockReturnValue({ data: undefined, isError: true, refetch });
+    render(<AIQuickAccess />);
+
+    const analises = screen.getByTestId('ai-analyses-card');
+    expect(within(analises).getByText('—')).toBeTruthy();
+    expect(within(analises).queryByText('0')).toBeNull();
+    expect(within(screen.getByTestId('ai-alerts-card')).getByText('—')).toBeTruthy();
+
+    fireEvent.click(within(screen.getByTestId('ai-alerts-erro')).getByRole('button', { name: /tentar novamente/i }));
+    expect(refetch).toHaveBeenCalledTimes(1);
+    // O botão de tentar de novo não dispara a navegação do card de alertas.
+    expect(navigateToView).not.toHaveBeenCalled();
+  });
+
+  it('erro em useAIInsights: aviso de falha em vez de "Sem insights ainda"', () => {
+    const refetch = vi.fn();
+    h.insights.mockReturnValue({ data: undefined, isError: true, refetch });
+    render(<AIQuickAccess />);
+
+    const card = screen.getByTestId('ai-insights-erro');
+    expect(screen.queryByText('Sem insights ainda')).toBeNull();
+    fireEvent.click(within(card).getByRole('button', { name: /tentar novamente/i }));
+    expect(refetch).toHaveBeenCalledTimes(1);
   });
 });

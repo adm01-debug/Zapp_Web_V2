@@ -64,16 +64,31 @@ function TrendText({ trend, label }: { trend?: { direction: 'up' | 'down' | 'sta
   );
 }
 
+/** Aviso de falha dentro de um stat card; o clique não dispara a navegação do card. */
+function ErroCarregar({ onRetry, testid }: { onRetry: () => void; testid: string }) {
+  return (
+    <p className="text-xs text-dash-red mt-1" data-testid={testid}>
+      Erro ao carregar ·{' '}
+      <button type="button" className="underline hover:no-underline" onClick={(e) => { e.stopPropagation(); onRetry(); }}>
+        tentar novamente
+      </button>
+    </p>
+  );
+}
+
 export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string) => void }) {
   const handleFeatureClick = useAIFeatureNavigation();
-  const { data: aiStats } = useAIStats(30);
+  const { data: aiStats, isError: aiStatsErro, refetch: refetchAIStats } = useAIStats(30);
   const { data: provider } = useActiveAIProvider();
   const [insightPeriod, setInsightPeriod] = useState<InsightPeriod>('24h');
   // DASH-CONTROLS-001: os dois cards da linha final leem conversation_analyses —
   // a lista recente e os insights mudam quando o período selecionado muda.
   const { data: recentAnalyses = [] } = useRecentAnalyses(5);
-  const { data: insights } = useAIInsights(insightPeriod);
+  const { data: insights, isError: insightsErro, refetch: refetchInsights } = useAIInsights(insightPeriod);
 
+  // DASH-033: leitura incompleta vira erro no hook; sem dado, os cards mostram "—" e o
+  // aviso de falha, nunca 0 como se fosse o total real.
+  const aiStatsFalhou = aiStatsErro && !aiStats;
   const totalAnalyses = aiStats?.totalAnalyses ?? 0;
   const analysesTrend = aiStats?.trends.analyses;
   // DASH-068: `activeAlerts` é a lista truncada em 5 — o card mostra o total
@@ -115,8 +130,12 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] text-muted-foreground">Análises Disponíveis</p>
-            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{totalAnalyses.toLocaleString('pt-BR')}</p>
-            <p className="text-xs text-muted-foreground mt-1">Processamentos este mês</p>
+            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{aiStatsFalhou ? '—' : totalAnalyses.toLocaleString('pt-BR')}</p>
+            {aiStatsFalhou ? (
+              <ErroCarregar onRetry={() => refetchAIStats()} testid="ai-analyses-erro" />
+            ) : (
+              <p className="text-xs text-muted-foreground mt-1">Processamentos este mês</p>
+            )}
           </div>
           <div className="flex items-center gap-3 shrink-0 border-l border-border/60 pl-4">
             <TrendText trend={analysesTrend} label="vs. mês anterior" />
@@ -131,8 +150,12 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] text-muted-foreground">Alertas de Sentimento</p>
-            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{activeAlerts}</p>
-            <p className="text-xs text-muted-foreground mt-1">Conversas com sentimento negativo</p>
+            <p className="text-3xl font-bold text-foreground tabular-nums leading-none mt-1">{aiStatsFalhou ? '—' : activeAlerts}</p>
+            {aiStatsFalhou ? (
+              <ErroCarregar onRetry={() => refetchAIStats()} testid="ai-alerts-erro" />
+            ) : (
+              <p className="text-xs text-muted-foreground mt-1">Conversas com sentimento negativo</p>
+            )}
           </div>
           <div className="flex items-center gap-3 shrink-0 border-l border-border/60 pl-4">
             <TrendText trend={alertsTrend} label="vs. ontem" />
@@ -201,7 +224,13 @@ export function AIQuickAccess({ onNavigateTab }: { onNavigateTab?: (tab: string)
           <SectionHeader icon={Lightbulb} title="Insights de IA" subtitle="Principais insights do período" tileSize={44} size="lg"
             right={<CardSelect name="Período insights" value={insightPeriod} onValueChange={(v) => setInsightPeriod(v as InsightPeriod)} options={INSIGHT_PERIODS} testid="ai-insights-period" />}
           />
-          {!insights || insights.total === 0 ? (
+          {insightsErro && !insights ? (
+            <div className="py-10 flex flex-col items-center text-muted-foreground gap-2" data-testid="ai-insights-erro">
+              <Lightbulb className="w-9 h-9 opacity-30" />
+              <p className="text-sm font-medium text-foreground">Erro ao carregar os insights</p>
+              <button type="button" onClick={() => refetchInsights()} className="text-xs text-primary hover:underline">Tentar novamente</button>
+            </div>
+          ) : !insights || insights.total === 0 ? (
             <div className="py-10 flex flex-col items-center text-muted-foreground gap-2">
               <Lightbulb className="w-9 h-9 opacity-30" />
               <p className="text-sm font-medium text-foreground">Sem insights ainda</p>

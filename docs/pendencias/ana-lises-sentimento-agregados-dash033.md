@@ -2,7 +2,7 @@
 
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499
   - `useAIStats` (janela atual e anterior) e `useAIInsights` passam a ler `conversation_analyses` inteiro via `fetchAllRows` (páginas de 1000, ordem `created_at,id`): total, média, baldes e tendências deixam de travar em 1000.
-  - Leitura incompleta (erro numa página ou teto de 100 páginas) vira erro visível; erro na janela anterior também (antes virava "alta de 100%").
+  - Leitura incompleta (erro numa página ou teto de 100 páginas) faz a consulta falhar; erro na janela anterior também (antes virava "alta de 100%"). Na tela, sem dado carregado, `AIStatsWidget` troca os números por "Erro ao carregar as estatísticas de IA" e `AIQuickAccess` mostra "—" com "Erro ao carregar · tentar novamente" nos cards de análises e alertas e no card de insights — nunca 0 como se fosse o total. Falha num refetch, com dado anterior em cache, mantém os números já carregados.
   - Fora: trocar pelo RPC `ai_sentiment_summary` (já em produção) é decisão do dono — muda quem vê (só staff), a janela (dia civil SP) e o `anterior` NULL. Com muitos dados, o refetch de 60 s baixa N páginas por janela.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes

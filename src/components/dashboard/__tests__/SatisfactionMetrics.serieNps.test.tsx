@@ -168,4 +168,19 @@ describe('SatisfactionMetrics — série NPS no gráfico (DASH-063)', () => {
     expect(h.dados.find((p) => p.date === format(diaLocal(3), 'dd/MM'))?.NPS).toBeNull();
     expect(screen.getByTestId('sat-nps-truncado').textContent).toContain('500');
   });
+
+  it('leitura truncada que já cobre o período inteiro: nenhum dia cortado, sem aviso', () => {
+    montar({
+      csatHoje: 80,
+      truncado: true,
+      surveys: [
+        { score: 10, created_at: diaLocal(0).toISOString() },
+        { score: 0, created_at: diaLocal(3).toISOString() },
+        { score: 10, created_at: diaLocal(45).toISOString() },
+      ],
+    });
+
+    expect(h.dados.find((p) => p.date === format(diaLocal(3), 'dd/MM'))?.NPS).toBe(-100);
+    expect(screen.queryByTestId('sat-nps-truncado')).toBeNull();
+  });
 });

@@ -66,18 +66,22 @@ export function SatisfactionMetrics() {
   // dias locais da timeline de CSAT (início do dia de hoje − (período − 1)), chave 'dd/MM'.
   // A lista vem do mais novo ao mais antigo com teto de NPS_SURVEY_LIMIT: se truncou, o dia
   // da resposta mais antiga carregada (e os anteriores) pode estar incompleto e fica null.
-  const npsPorDia = useMemo(() => {
+  // `cortouDias` só é verdadeiro quando o corte tira algum dia da janela: se as respostas lidas
+  // já começam antes do início do período, o teto não deixou nenhum dia da série sem ponto.
+  const { porDia: npsPorDia, cortouDias: npsCortouDias } = useMemo(() => {
     const porDia = new Map<string, number>();
     const lista = npsSurveys ?? [];
-    if (lista.length === 0) return porDia;
+    if (lista.length === 0) return { porDia, cortouDias: false };
     const inicio = new Date();
     inicio.setHours(0, 0, 0, 0);
     inicio.setDate(inicio.getDate() - (periodDays - 1));
     let corte = inicio.getTime();
+    let cortouDias = false;
     if (npsTruncado) {
       const diaParcial = new Date(lista[lista.length - 1].created_at);
       diaParcial.setHours(0, 0, 0, 0);
       diaParcial.setDate(diaParcial.getDate() + 1);
+      cortouDias = diaParcial.getTime() > inicio.getTime();
       corte = Math.max(corte, diaParcial.getTime());
     }
     const baldes = new Map<string, { promotores: number; detratores: number; total: number }>();
@@ -92,7 +96,7 @@ export function SatisfactionMetrics() {
       baldes.set(chave, b);
     }
     for (const [chave, b] of baldes) porDia.set(chave, Math.round(((b.promotores - b.detratores) / b.total) * 100));
-    return porDia;
+    return { porDia, cortouDias };
   }, [npsSurveys, npsTruncado, periodDays]);
 
   const timelineData = (breakdown?.timeline ?? []).map(t => ({
@@ -219,7 +223,7 @@ export function SatisfactionMetrics() {
               <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-primary" />CSAT</span>
               {chartMode === 'both' && <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-dash-green" />NPS</span>}
             </div>
-            {mostrarNps && npsTruncado && (
+            {mostrarNps && npsCortouDias && (
               <p className="mt-2 text-center text-2xs text-muted-foreground" data-testid="sat-nps-truncado">
                 NPS diário baseado nas últimas {NPS_SURVEY_LIMIT} respostas; dias mais antigos ficam sem ponto.
               </p>
