@@ -47,7 +47,9 @@ function ColHead({ icon: Icon, label, align = 'left' }: { icon?: typeof MessageS
 
 export function AgentPerformancePanel({ onNavigateTab }: { onNavigateTab?: (tab: string) => void }) {
   const { agents, isLoading, timeRange, setTimeRange } = useLeaderboard();
-  const { data: slaData } = useSLAMetrics('week');
+  const { data: slaData, isError: slaIsError } = useSLAMetrics('week');
+  // DASH-088: falha da consulta de SLA ≠ agente sem amostra (os dois mostram "—").
+  const slaErro = slaIsError && !slaData;
   const [sortKey, setSortKey] = useState<SortKey>('resolved');
 
   // SLA real por agente — cruzamento confirmado no schema:
@@ -141,6 +143,7 @@ export function AgentPerformancePanel({ onNavigateTab }: { onNavigateTab?: (tab:
             </div>
           ) : (
             <div className="overflow-x-auto -mx-1">
+              {slaErro && <p data-testid="team-ranking-sla-erro" role="status" className="text-2xs text-dash-amber mb-1 px-1">SLA indisponível — não foi possível carregar as métricas de SLA.</p>}
               <table className="w-full text-[13px] border-separate border-spacing-y-1.5 px-1">
                 <thead>
                   <tr>
