@@ -2132,7 +2132,7 @@
    "hooks_exportados": [
     "useAIStats"
    ],
-   "linhas": 204,
+   "linhas": 217,
    "dominio": "hooks/analytics",
    "tabelas": [
     "conversation_analyses",
@@ -2152,7 +2152,7 @@
     "src/components/dashboard/AIStatsWidget.tsx",
     "src/hooks/analytics/index.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/analytics/useAIUsageDashboard.ts",
@@ -2446,7 +2446,7 @@
     "useAIInsights",
     "useRecentAnalyses"
    ],
-   "linhas": 103,
+   "linhas": 114,
    "dominio": "hooks/analytics",
    "tabelas": [
     "conversation_analyses"
@@ -6751,7 +6751,7 @@
    "canais_realtime": [
     "agent-presence-changes"
    ],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/layout/AppShell.tsx",
     "src/components/layout/SidebarUserPill.tsx",
@@ -6759,7 +6759,8 @@
     "src/hooks/business/useOnlineCapacity.ts",
     "src/hooks/business/useWarRoomData.ts",
     "src/hooks/crm/useAgents.ts",
-    "src/hooks/dashboard/useDashboardStats.ts"
+    "src/hooks/dashboard/useDashboardStats.ts",
+    "src/hooks/gamification/useLeaderboard.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -7359,12 +7360,13 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/agents/ConfigurePermissionsDialog.tsx",
     "src/components/talkx/TalkXView.tsx",
     "src/components/team-chat/NewConversationDialog.tsx",
     "src/hooks/crm/index.ts",
+    "src/hooks/gamification/useLeaderboard.ts",
     "src/hooks/team-chat/useTeamChatMembers.ts",
     "src/hooks/team-chat/useTeamMemberDetails.ts"
    ],
@@ -7838,7 +7840,7 @@
    "hooks_exportados": [
     "useLeaderboard"
    ],
-   "linhas": 177,
+   "linhas": 199,
    "dominio": "hooks/gamification",
    "tabelas": [
     "agent_achievements"
@@ -7848,10 +7850,13 @@
    ],
    "edges": [],
    "hooks_internos": [
+    "useAgentPresenceMap",
     "useCallback",
     "useEffect",
+    "useMemo",
     "useRef",
-    "useState"
+    "useState",
+    "useTeamProfiles"
    ],
    "canais_realtime": [],
    "usado_por": 6,

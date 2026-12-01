@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "efa252dc4e421d5375c06952e9b59f1965f87444",
+  "commit": "c3a6f1d4591c4d7f9814b8a5b71c52154e7af11e",
   "branch": "main",
-  "data_commit": "2026-12-01T09:07:43Z",
+  "data_commit": "2026-12-01T09:18:38Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "c3a6f1d4",
+    "data": "2026-12-01",
+    "assunto": "Dashboard: análises de IA sem teto de 1.000, presença real no ranking, série NPS no gráfico e fixtures de escala (DASH-0"
+   },
    {
     "sha": "efa252dc",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "ef84708f",
     "data": "2026-12-01",
     "assunto": "Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)"
-   },
-   {
-    "sha": "82baa7d4",
-    "data": "2026-11-30",
-    "assunto": "Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)"
    }
   ],
-  "arquivos_mudados_7d": 2091,
+  "arquivos_mudados_7d": 2102,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 162
+    "mudancas": 166
    },
    {
     "pasta": "src/hooks/integrations",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15021,
-  "arquivos_codigo": 5317,
-  "linhas_codigo": 985659,
+  "arquivos_total": 15023,
+  "arquivos_codigo": 5319,
+  "linhas_codigo": 986189,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2918,
+  "testes": 2920,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -747,8 +747,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2382,
-   "linhas": 405756
+   "arquivos": 2383,
+   "linhas": 406003
   },
   "src/config": {
    "arquivos": 3,
@@ -767,8 +767,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1098,
-   "linhas": 179025
+   "arquivos": 1099,
+   "linhas": 179308
   },
   "src/i18n": {
    "arquivos": 2,

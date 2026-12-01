@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `efa252dc4e421d5375c06952e9b59f1965f87444` (2026-12-01T09:07:43Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c3a6f1d4591c4d7f9814b8a5b71c52154e7af11e` (2026-12-01T09:18:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (4670), Markdown (4004), SQL (3092), JSON (1939), JavaScript (526), Shell (256), Python (125), YAML (43)
+- linguagens: TypeScript (4672), Markdown (4004), SQL (3092), JSON (1939), JavaScript (526), Shell (256), Python (125), YAML (43)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15021 |
-| arquivos_codigo | 5317 |
-| linhas_codigo | 985659 |
+| arquivos_total | 15023 |
+| arquivos_codigo | 5319 |
+| linhas_codigo | 986189 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 226 |
 | migrations | 1185 |
 | cron_jobs | 31 |
-| testes | 2918 |
+| testes | 2920 |
 | workflows | 26 |
 | scripts | 458 |
 | docs_md | 4004 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (920), src/pages (31), src/features (2)
 - hooks: src/hooks (462), src/components (73), src/contexts (2)
 - servicos_logica: src/lib (159), src/services (21), src/utils (8)
-- testes: co-localizado (__tests__) (2179), outro (261), co-localizado (*.test) (207)
+- testes: co-localizado (__tests__) (2181), outro (261), co-localizado (*.test) (207)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (309), scripts/ci (43), scripts/e2e-isolated (41)
@@ -82,7 +82,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/contacts | 1 | 1 | 53 | 61 | 6 | 16 |
 | components/copilot | 0 | 0 | 23 | 33 | 2 | 6 |
 | components/crm360 | 1 | 1 | 7 | 20 | 4 | 6 |
-| components/dashboard | 3 | 3 | 74 | 69 | 3 | 25 |
+| components/dashboard | 3 | 3 | 74 | 70 | 3 | 25 |
 | components/diagnostics | 1 | 1 | 2 | 2 | 1 | 4 |
 | components/docs | 1 | 1 | 2 | 0 | 0 | 0 |
 | components/effects | 0 | 0 | 5 | 3 | 0 | 0 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/crm | 0 | 0 | 29 | 49 | 4 | 18 |
 | hooks/dashboard | 0 | 0 | 10 | 25 | 3 | 7 |
 | hooks/evolution | 0 | 0 | 6 | 5 | 0 | 0 |
-| hooks/gamification | 0 | 0 | 6 | 13 | 2 | 6 |
+| hooks/gamification | 0 | 0 | 6 | 17 | 2 | 6 |
 | hooks/gmail | 0 | 0 | 5 | 2 | 0 | 2 |
 | hooks/inbox | 0 | 0 | 21 | 70 | 7 | 26 |
 | hooks/integrations | 0 | 0 | 72 | 120 | 14 | 33 |
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 98028 nós · 164961 arestas · 8777 comunidades · grafo do commit `efa252dc`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5503), lucide-react (1028), utils.ts (988), @tanstack/react-query (669), vitest (639), ref_node_fs (625), DashboardView.tsx (552), validation.ts (527), cn (486), ExternalProductManagement.tsx (481), useTeamChatPanel.ts (477), useRealtimeMessages.ts (469)
+- 98042 nós · 165013 arestas · 8889 comunidades · grafo do commit `c3a6f1d4`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5510), framer-motion (1018), vitest (914), TalkXSuppression.tsx (855), react (804), validation.ts (705), utils.ts (664), ref_node_assert (571), ExternalProductManagement.tsx (542), useAuth (530), ref_node_fs (494), cn (493)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `c3a6f1d4` Dashboard: análises de IA sem teto de 1.000, presença real no ranking, série NPS no gráfico e fixtures de escala (DASH-0
 - 2026-12-01 `efa252dc` IA: matriz de contrato dos provedores, cancelamento com resposta em voo e E2E do percurso de IA (IA-182/185/186) (#3509)
 - 2026-12-01 `9ca99b5d` Reescrita com desfazer e comparação, registro de uso da sugestão de IA após o envio e estados dos painéis de IA (IA-072,
 - 2026-12-01 `61d572d3` E2E do Dashboard: smoke com dados, 9 abas por papel e estado de erro (E46, DASH-094) (#3500)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `2fa4d676` Badge "Teams" da barra lateral conta não lidas com o Team Chat fechado (F83/SL-043/TC-76) (#3488)
 - 2026-12-01 `b5060e06` Chatbot L1 deixa de responder sem artigo relevante e separa falha da base de base vazia (IA-089) (#3486)
 - 2026-12-01 `c9a1e139` Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)
-- 2026-12-01 `352de8d5` Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

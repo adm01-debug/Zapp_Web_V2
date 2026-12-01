@@ -8382,6 +8382,7 @@
   "src/hooks/analytics/useAIStats.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/ai-values.ts",
+   "src/lib/fetchAllRows.ts",
    "src/lib/sentiment-classes.ts"
   ],
   "src/hooks/analytics/useAIUsageDashboard.ts": [
@@ -8447,6 +8448,7 @@
   "src/hooks/analytics/useRecentAnalyses.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/ai-values.ts",
+   "src/lib/fetchAllRows.ts",
    "src/lib/sentiment-classes.ts"
   ],
   "src/hooks/analytics/useRecentSentimentAlerts.ts": [
@@ -9386,6 +9388,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/gamification/useLeaderboard.ts": [
+   "src/hooks/crm/useAgentPresence.ts",
+   "src/hooks/crm/useTeamProfiles.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/realtimeTopic.ts"

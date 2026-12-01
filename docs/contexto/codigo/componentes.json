@@ -3221,7 +3221,7 @@
     "AIQuickAccess"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 291,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAIFeatureNavigation",
@@ -3934,7 +3934,7 @@
     "SatisfactionMetrics"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 327,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useNPSMetrics",

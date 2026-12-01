@@ -5001,6 +5001,7 @@
     "useSyncExternalStore",
     "useSystemHealthSignals",
     "useTeamAlertsPreference",
+    "useTeamProfiles",
     "useToast",
     "useTodayHourlyVolume",
     "useUserRole",
@@ -5066,6 +5067,7 @@
     "useSupabaseRealtime",
     "useSystemHealthSignals",
     "useTeamAlertsPreference",
+    "useTeamProfiles",
     "useToast",
     "useTodayHourlyVolume",
     "useUserRole",
@@ -5107,6 +5109,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "get_team_profiles",
     "is_admin_or_supervisor",
     "log_audit_event",
     "messages_daily_counts",
@@ -5139,7 +5142,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 206
+   "arquivos_puxados": 207
   },
   {
    "id": "diagnostics",

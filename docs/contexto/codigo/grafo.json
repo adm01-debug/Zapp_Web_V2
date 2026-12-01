@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2491,
- "arestas": 8599,
+ "arestas": 8603,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/hooks/integrations/useGmail.ts",
@@ -624,14 +624,14 @@
    "importado_por": 12
   },
   {
+   "modulo": "hooks/crm",
+   "depende_de": 10,
+   "importado_por": 19
+  },
+  {
    "modulo": "components/settings",
    "depende_de": 22,
    "importado_por": 6
-  },
-  {
-   "modulo": "hooks/crm",
-   "depende_de": 10,
-   "importado_por": 18
   },
   {
    "modulo": "hooks/inbox",

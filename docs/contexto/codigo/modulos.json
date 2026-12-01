@@ -1984,8 +1984,8 @@
   {
    "modulo": "components/dashboard",
    "arquivos": 74,
-   "testes": 53,
-   "linhas": 10039,
+   "testes": 54,
+   "linhas": 10093,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -2060,6 +2060,7 @@
     "useSupabaseRealtime",
     "useSystemHealthSignals",
     "useTeamAlertsPreference",
+    "useTeamProfiles",
     "useToast",
     "useTodayHourlyVolume",
     "useUserRole",
@@ -2115,6 +2116,7 @@
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
+    "get_team_profiles",
     "is_admin_or_supervisor",
     "log_audit_event",
     "messages_daily_counts",
@@ -4701,7 +4703,11 @@
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
-    "useLeaderboard"
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
+    "useLeaderboard",
+    "useMyPresenceStatus",
+    "useTeamProfiles"
    ],
    "hooks_definidos": [],
    "edges": [],
@@ -4709,10 +4715,13 @@
     "agent_achievements"
    ],
    "rpcs": [
-    "dashboard_leaderboard"
+    "dashboard_leaderboard",
+    "get_team_profiles"
    ],
    "buckets": [],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "agent-presence-changes"
+   ],
    "env": [
     "DEV"
    ],
@@ -9103,8 +9112,8 @@
   {
    "modulo": "hooks/analytics",
    "arquivos": 18,
-   "testes": 17,
-   "linhas": 3033,
+   "testes": 18,
+   "linhas": 3057,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10899,6 +10908,7 @@
     "hooks/business",
     "hooks/chat",
     "hooks/dashboard",
+    "hooks/gamification",
     "hooks/team-chat",
     "lib"
    ],
@@ -11202,16 +11212,19 @@
    "modulo": "hooks/gamification",
    "arquivos": 6,
    "testes": 3,
-   "linhas": 699,
+   "linhas": 721,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useAgentCelebrations",
+    "useAgentPresenceJoin",
+    "useAgentPresenceMap",
     "useAuth",
     "useLeaderboard",
     "useMessageUpdateBatcher",
+    "useMyPresenceStatus",
     "useNotificationSettings",
     "useOfflineCache",
     "usePublishIncomingAlertIdentity",
@@ -11220,6 +11233,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useTeamAlertsPreference",
+    "useTeamProfiles",
     "useToast"
    ],
    "hooks_definidos": [
@@ -11243,10 +11257,12 @@
     "dashboard_leaderboard",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
-    "get_inbox_contact_summaries"
+    "get_inbox_contact_summaries",
+    "get_team_profiles"
    ],
    "buckets": [],
    "canais_realtime": [
+    "agent-presence-changes",
     "chat-reactions:${messageId}"
    ],
    "env": [
@@ -11272,6 +11288,7 @@
    ],
    "depende_de_modulos": [
     "hooks/auth",
+    "hooks/crm",
     "integrations/supabase",
     "lib"
    ],
