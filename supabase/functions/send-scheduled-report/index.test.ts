@@ -61,6 +61,15 @@ function serviceMock(opts: {
   /** DASH-084: resposta de `claim_scheduled_report`. Default = reivindicado. */
   claim?: unknown;
   claimError?: unknown;
+  /**
+   * DASH-085: dono da config. `profiles.user_id` do perfil em `created_by` e os
+   * papéis privilegiados dele em `user_roles`. Default = dono admin (os casos
+   * antigos com configId seguem enviando).
+   */
+  ownerUserId?: string | null;
+  ownerProfileError?: unknown;
+  ownerRoles?: string[];
+  ownerRolesError?: unknown;
 } = {}) {
   const fromCalls: string[] = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
@@ -74,6 +83,25 @@ function serviceMock(opts: {
     gte: () => (opts.slaRows === undefined ? qb : Promise.resolve({ data: opts.slaRows, error: null })),
     eq: () => qb,
     order: () => qb,
+    in: () => qb,
+    // DASH-085: `user_roles ... .limit(1)` é o terminal da checagem do dono.
+    limit: () => {
+      if (currentTable === "user_roles") {
+        if (opts.ownerRolesError) return Promise.resolve({ data: null, error: opts.ownerRolesError });
+        const roles = opts.ownerRoles ?? ["admin"];
+        return Promise.resolve({ data: roles.map((role) => ({ role })), error: null });
+      }
+      return Promise.resolve({ data: [], error: null });
+    },
+    // DASH-085: perfil do dono (`profiles.id` → `user_id`).
+    maybeSingle: () => {
+      if (currentTable === "profiles") {
+        if (opts.ownerProfileError) return Promise.resolve({ data: null, error: opts.ownerProfileError });
+        const userId = opts.ownerUserId === undefined ? "user-dono" : opts.ownerUserId;
+        return Promise.resolve({ data: userId === null ? null : { user_id: userId }, error: null });
+      }
+      return Promise.resolve({ data: null, error: null });
+    },
     // Queries "livres" (messages/contacts/agent_stats/…) são awaited pelo
     // handler; o supabase-js real devolve uma promessa encadeável. Mock
     // thenable → lista vazia sem bloquear o encadeamento.
@@ -670,6 +698,7 @@ function configWith(overrides: Partial<Record<string, unknown>> = {}) {
     recipients: ["a@promobrindes.com.br"],
     is_active: true,
     next_send_at: null,
+    created_by: "perfil-dono",
     ...overrides,
   };
 }
@@ -842,6 +871,7 @@ const fullConfig = (frequency: string) => ({
   is_active: true,
   last_sent_at: null,
   next_send_at: null,
+  created_by: "perfil-dono",
 });
 
 Deno.test("dash084: config reivindicada → claim antes do envio e last_occurrence_key gravada", async () => {
@@ -956,4 +986,110 @@ Deno.test("dash084: chave de ocorrência por frequência", () => {
   const customA = occurrenceKeyFor("custom", new Date("2026-11-29T12:00:00Z"));
   const customB = occurrenceKeyFor("custom", new Date("2026-11-29T13:00:00Z"));
   assert(customA !== customB, "custom não pode colidir entre horas");
+});
+
+// ──────────────────────────────────────────────────────────────────────────────────
+// DASH-085 (P1) — o cron enviava a config sem revalidar o DONO. Quem criou pode
+// ter sido rebaixado; o envio seguia em nome dele. Aceite: dono ainda admin/
+// supervisor envia; sem dono, perfil ausente, erro ou sem papel → 403
+// `forbidden` sem claim, sem consulta de dados e sem Resend; no cron o ciclo é
+// pulado (só `next_send_at`) para não travar o LIMIT do tick.
+// ──────────────────────────────────────────────────────────────────────────────────
+
+const DATA_TABLES = ["messages", "contacts", "agent_stats", "conversation_analyses", "conversation_sla"];
+
+async function runOwnerDenied(
+  mock: ReturnType<typeof serviceMock>,
+  req: Request = cronConfigPost(),
+  deps: Record<string, unknown> = { cronSecret: "segredo" },
+) {
+  const resend = withResendStub([200]);
+  try {
+    return await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(req, { supabase: mock.supabase, ...deps });
+      const body = await res.json();
+      assert(res.status === 403, `esperado 403, recebido ${res.status}: ${JSON.stringify(body)}`);
+      assert(body.status === "forbidden" && body.success === false, `esperado forbidden: ${JSON.stringify(body)}`);
+      assert(body.last_sent_advanced === false, "nada foi enviado");
+      assert(!("reportData" in body), "negado não recebe reportData");
+      assert(resend.calls.length === 0, `nenhum envio esperado, recebido ${resend.calls.length}`);
+      assert(!mock.rpcCalls.includes("claim_scheduled_report"), "sem permissão não reivindica o ciclo");
+      const touched = mock.fromCalls.filter((t) => DATA_TABLES.includes(t));
+      assert(touched.length === 0, `nenhum dado do sistema pode ser lido: ${JSON.stringify(touched)}`);
+      return body;
+    });
+  } finally {
+    resend.restore();
+  }
+}
+
+Deno.test("dash085: cron com dono ainda admin → revalida o dono e envia", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: ["supervisor"] });
+  const resend = withResendStub([200]);
+  try {
+    await withResendKey("re_test", async () => {
+      const res = await handleScheduledReport(cronConfigPost(), { supabase: mock.supabase, cronSecret: "segredo" });
+      const body = await res.json();
+      assert(res.status === 200 && body.status === "sent", `esperado sent: ${res.status} ${JSON.stringify(body)}`);
+      assert(resend.calls.length === 1, `1 envio esperado, recebido ${resend.calls.length}`);
+    });
+  } finally {
+    resend.restore();
+  }
+  assert(mock.fromCalls.includes("profiles") && mock.fromCalls.includes("user_roles"),
+    `o dono deve ser conferido: ${JSON.stringify(mock.fromCalls)}`);
+  assert(mock.rpcCalls.includes("claim_scheduled_report"), "dono válido segue para o claim");
+});
+
+Deno.test("dash085: dono rebaixado (sem papel) → 403 e o cron pula o ciclo sem marcar envio", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
+  await runOwnerDenied(mock);
+  assert(mock.updates.length === 1, `um único UPDATE (pular ciclo) esperado: ${JSON.stringify(mock.updates)}`);
+  const payload = mock.updates[0].payload;
+  assert(typeof payload.next_send_at === "string", `next_send_at deve avançar: ${JSON.stringify(payload)}`);
+  assert(!("last_sent_at" in payload), "last_sent_at não pode ser gravado sem envio");
+  assert(!("last_occurrence_key" in payload), "a ocorrência não pode ser marcada sem envio");
+});
+
+Deno.test("dash085: created_by nulo → 403 sem consultar perfil", async () => {
+  const mock = serviceMock({ config: { ...fullConfig("weekly"), created_by: null } });
+  await runOwnerDenied(mock);
+  assert(!mock.fromCalls.includes("profiles"), "sem dono não há perfil a consultar");
+});
+
+Deno.test("dash085: perfil do dono inexistente → 403", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerUserId: null });
+  await runOwnerDenied(mock);
+  assert(!mock.fromCalls.includes("user_roles"), "sem perfil não consulta papel");
+});
+
+Deno.test("dash085: erro ao ler o perfil ou o papel → 403 (falha fechada)", async () => {
+  await runOwnerDenied(serviceMock({ config: fullConfig("daily"), ownerProfileError: { message: "boom" } }));
+  await runOwnerDenied(serviceMock({ config: fullConfig("daily"), ownerRolesError: { message: "boom" } }));
+});
+
+Deno.test("dash085: 'Enviar agora' de admin com dono rebaixado → 403 e NÃO mexe no agendamento", async () => {
+  const mock = serviceMock({ config: fullConfig("daily"), ownerRoles: [] });
+  const req = makePost({ headers: { Authorization: "Bearer jwt-admin" }, body: { configId: crypto.randomUUID() } });
+  await runOwnerDenied(mock, req, { authClient: authClientMock({ user: { id: "user-admin" }, privileged: true }) });
+  assert(mock.updates.length === 0, `manual não pula ciclo: ${JSON.stringify(mock.updates)}`);
+});
+
+Deno.test("dash085: cron com config custom negada → 403 sem gravar next_send_at", async () => {
+  const mock = serviceMock({ config: fullConfig("custom"), ownerRoles: [] });
+  await runOwnerDenied(mock);
+  assert(mock.updates.length === 0, `custom é sob demanda, nada a pular: ${JSON.stringify(mock.updates)}`);
+});
+
+Deno.test("dash085: tabela legada scheduled_reports não revalida dono (sem regressão)", async () => {
+  const mock = serviceMock({
+    report: { id: crypto.randomUUID(), report_type: "dashboard_summary", recipients: [], frequency: "daily" },
+    ownerRoles: [],
+  });
+  const res = await handleScheduledReport(
+    makePost({ headers: CRON_HEADERS, body: { reportId: crypto.randomUUID() } }),
+    { supabase: mock.supabase, cronSecret: "segredo" },
+  );
+  assert(res.status === 200, `esperado 200, recebido ${res.status}`);
+  assert(!mock.fromCalls.includes("profiles"), "o legado não consulta o dono");
 });
