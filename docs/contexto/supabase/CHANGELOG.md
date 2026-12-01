@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 07:23 UTC
+
+- **functions** alterado (1): `public.remove_team_member(p_conversation_id uuid, p_profile_id uuid)`
+
 ## 2026-12-01 06:31 UTC
 
 - **functions** alterado (1): `public.get_team_inbox()`
