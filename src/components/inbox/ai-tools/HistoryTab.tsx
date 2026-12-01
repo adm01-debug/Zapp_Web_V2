@@ -4,6 +4,7 @@ import { ptBR } from 'date-fns/locale';
 import { History, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { type AnalysisData, type AgentPerformance, statusConfig, sentimentConfig, departmentConfig } from './analysisConfigs';
+import { type AnalysisFreshnessSource, getAnalysisFreshness, staleLabel } from './analysisFreshness';
 
 interface HistoryItem {
   id: string;
@@ -25,15 +26,32 @@ interface HistoryItem {
   agent_performance?: unknown;
   churn_risk?: string | null;
   sales_opportunity?: string | null;
+  // IA-070 — recorte analisado (impressão digital) e instante da análise.
+  coverage?: unknown;
+  analyzed_at?: string | null;
 }
 
 interface HistoryTabProps {
   analyses: HistoryItem[];
   historyLoading: boolean;
   onLoadHistory: (item: AnalysisData) => void;
+  /** Mensagens visíveis: com elas cada item mostra se ficou desatualizado (IA-070). */
+  messages?: ReadonlyArray<{ created_at: string }>;
 }
 
-export function HistoryTab({ analyses, historyLoading, onLoadHistory }: HistoryTabProps) {
+/** IA-070 — rótulo por item quando chegaram mensagens depois da análise. */
+function StaleBadge({ item, messages }: { item: AnalysisFreshnessSource; messages?: ReadonlyArray<{ created_at: string }> }) {
+  if (!messages) return null;
+  const freshness = getAnalysisFreshness(item, messages);
+  if (!freshness.stale) return null;
+  return (
+    <Badge variant="outline" className="text-3xs border-warning/30 bg-warning/10 text-warning">
+      {staleLabel(freshness.newMessages)}
+    </Badge>
+  );
+}
+
+export function HistoryTab({ analyses, historyLoading, onLoadHistory, messages }: HistoryTabProps) {
   if (historyLoading) {
     return (
       <div className="flex items-center justify-center py-8">
@@ -104,6 +122,7 @@ export function HistoryTab({ analyses, historyLoading, onLoadHistory }: HistoryT
                 {statusConfig[item.status].label}
               </Badge>
             )}
+            <StaleBadge item={item} messages={messages} />
           </div>
         </motion.div>
       ))}
