@@ -2826,9 +2826,9 @@
   },
   {
    "modulo": "components/inbox",
-   "arquivos": 272,
-   "testes": 349,
-   "linhas": 47386,
+   "arquivos": 273,
+   "testes": 351,
+   "linhas": 47553,
    "itens_menu": [
     "Chat"
    ],
@@ -2836,7 +2836,7 @@
     "inbox"
    ],
    "rotas_http": [],
-   "componentes": 227,
+   "componentes": 228,
    "hooks_locais": [
     "useAddressAutocomplete",
     "useAdvanceDealStage",
@@ -14733,9 +14733,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 117,
+   "arquivos": 119,
    "testes": 0,
-   "linhas": 11007,
+   "linhas": 11146,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14977,7 +14977,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 115,
+   "testes": 117,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

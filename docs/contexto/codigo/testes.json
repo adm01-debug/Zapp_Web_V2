@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2911,
+ "total": 2916,
  "por_tipo": {
   "contrato": 119,
-  "e2e": 76,
+  "e2e": 77,
   "pytest": 3,
   "qa": 10,
-  "unit": 2611
+  "unit": 2615
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2175
+   "arquivos": 2179
   },
   {
    "padrao": "outro",
@@ -32,7 +32,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 76
+   "arquivos": 77
   }
  ],
  "arquivos": [
@@ -306,6 +306,13 @@
    "linhas": 149,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "e2e/dashboard-smoke.spec.ts",
+   "tipo": "e2e",
+   "linhas": 210,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "e2e/dialog-rodape-viewport.spec.ts",
@@ -7323,14 +7330,14 @@
   {
    "arquivo": "src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx",
    "tipo": "unit",
-   "linhas": 214,
+   "linhas": 249,
    "testa": [
     "src/components/inbox/AIConversationAssistant.tsx",
     "src/components/inbox/ConversationSummary.tsx",
     "src/components/inbox/ObjectionDetector.tsx",
     "src/components/inbox/UniversityHelp.tsx"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/components/inbox/__tests__/FileUploader.n-039.test.tsx",
@@ -8606,11 +8613,11 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 214,
    "testa": [
     "src/components/inbox/chat/AIRewriteButton.tsx"
    ],
-   "casos": 3
+   "casos": 9
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatDialogs.transcricao.test.tsx",
@@ -8804,6 +8811,15 @@
     "src/types/chat.ts"
    ],
    "casos": 23
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/components/inbox/chat/ChatToolPanels.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatWatermark.test.tsx",
@@ -9194,6 +9210,16 @@
     "src/types/chat.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+   "tipo": "unit",
+   "linhas": 234,
+   "testa": [
+    "src/components/inbox/chat/useChatPanelHandlers.ts",
+    "src/lib/aiDraftOrigin.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/components/inbox/chat/motion/__tests__/chat-motion.test.tsx",
@@ -21073,6 +21099,15 @@
    "casos": 26
   },
   {
+   "arquivo": "src/lib/__tests__/aiDraftOrigin.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/lib/aiDraftOrigin.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/__tests__/appRole.test.ts",
    "tipo": "unit",
    "linhas": 34,
@@ -21999,6 +22034,15 @@
    "linhas": 46,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/textDiff.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/textDiff.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/undoToast.test.ts",
@@ -27030,6 +27074,7 @@
   "src/components/inbox/chat/ChatQuickRepliesPopover.tsx": 1,
   "src/components/inbox/chat/ChatSearchBar.tsx": 3,
   "src/components/inbox/chat/ChatSearchResultsList.tsx": 1,
+  "src/components/inbox/chat/ChatToolPanels.tsx": 1,
   "src/components/inbox/chat/ChatWatermark.tsx": 1,
   "src/components/inbox/chat/ConversationDeliverySummary.tsx": 1,
   "src/components/inbox/chat/ConversationTabContent.tsx": 3,
@@ -27050,7 +27095,7 @@
   "src/components/inbox/chat/messageSendTimeline.ts": 2,
   "src/components/inbox/chat/motion/index.ts": 2,
   "src/components/inbox/chat/useChatInputLogic.ts": 2,
-  "src/components/inbox/chat/useChatPanelHandlers.ts": 13,
+  "src/components/inbox/chat/useChatPanelHandlers.ts": 14,
   "src/components/inbox/collaboration/HandoffDialog.tsx": 2,
   "src/components/inbox/collaboration/InternalNotesPanel.tsx": 3,
   "src/components/inbox/collaboration/MentionInput.tsx": 1,
@@ -27947,6 +27992,7 @@
   "src/lib/__fixtures__/mapbox/suggest-xbz.json": 3,
   "src/lib/ai-values.ts": 1,
   "src/lib/ai-vocabulary.ts": 6,
+  "src/lib/aiDraftOrigin.ts": 2,
   "src/lib/aiJobs/status.ts": 1,
   "src/lib/aiRequest/context.ts": 1,
   "src/lib/appRole.ts": 1,
@@ -28074,6 +28120,7 @@
   "src/lib/talkxCsv.ts": 1,
   "src/lib/teamChatDraftSession.ts": 1,
   "src/lib/teamChatRules.ts": 2,
+  "src/lib/textDiff.ts": 1,
   "src/lib/undoToast.ts": 2,
   "src/lib/urlSafety.ts": 2,
   "src/lib/utils.ts": 2,

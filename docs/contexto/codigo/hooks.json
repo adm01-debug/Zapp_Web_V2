@@ -664,7 +664,7 @@
    "hooks_exportados": [
     "useChatPanelHandlers"
    ],
-   "linhas": 760,
+   "linhas": 777,
    "dominio": "components/inbox",
    "tabelas": [
     "contacts",
@@ -675,6 +675,7 @@
    "hooks_internos": [
     "useCallback",
     "useConversationActions",
+    "useCopilotFeedback",
     "useEffect",
     "useLatest",
     "useMyWorkItems",
@@ -687,7 +688,7 @@
    "usado_por_arquivos": [
     "src/components/inbox/ChatPanel.tsx"
    ],
-   "coberto_por_testes": 13
+   "coberto_por_testes": 14
   },
   {
    "arquivo": "src/components/inbox/collaboration/ViewersIndicator.tsx",
@@ -5552,10 +5553,11 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/copilot/CopilotFeedback.tsx",
     "src/components/copilot/RadarPhase7Panel.tsx",
+    "src/components/inbox/chat/useChatPanelHandlers.ts",
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 1

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d9661cfc0` · branch `main` · 2026-12-01 08:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ca99b5d59` · branch `main` · 2026-12-01 08:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1380,6 +1380,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `activateGroup` | compara, escreve | `src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `active` | escreve | `src/hooks/auth/useAuth.tsx` |
 | `type` | `activity` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
+| `type` | `add` | compara, escreve | `src/components/inbox/chat/AITextDiffPreview.tsx`<br>`src/lib/textDiff.ts` |
 | `type` | `addGroup` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `addRule` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `add_tag` | escreve | `src/components/automations/automationConstants.ts` |
@@ -1438,6 +1439,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `date` | compara, escreve | `src/components/email/EmailChatThread.tsx` |
 | `type` | `deadline_request` | escreve | `supabase/functions/_shared/copilot-tick.ts` |
 | `type` | `deal` | escreve | `src/lib/journey/mappers.ts` |
+| `type` | `del` | compara, escreve | `src/components/inbox/chat/AITextDiffPreview.tsx`<br>`src/lib/textDiff.ts` |
 | `type` | `delay` | compara | `src/components/chatbot/ChatbotFlowEditor.tsx`<br>`src/components/chatbot/ChatbotNodeDialogs.tsx` |
 | `type` | `delete` | compara, escreve | `src/components/team-chat/useTeamChatPanel.ts`<br>`src/hooks/team-chat/useTeamMessages.ts` |
 | `type` | `department` | compara | `src/components/team-chat/useTeamChatPanel.ts`<br>`src/hooks/team-chat/useTeamChatMutations.ts`<br>`src/lib/teamChatRules.ts` |
@@ -1451,6 +1453,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `email_change` | compara | `src/pages/VerifyEmail.tsx` |
 | `type` | `emoji` | compara | `src/components/team-chat/teamChatParts.tsx` |
 | `type` | `empathetic` | compara | `src/components/inbox/AISuggestions.tsx` |
+| `type` | `equal` | escreve | `src/lib/textDiff.ts` |
 | `type` | `error` | compara, escreve | `src/components/contacts/ContactEmptyState.tsx`<br>`src/hooks/ui/useLoadingState.ts` |
 | `type` | `escalate` | escreve | `src/hooks/chat/useNextBestAction.ts` |
 | `type` | `event` | escreve | `src/lib/web-vitals.ts` |
@@ -1623,10 +1626,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `Unregistered` | compara | `src/hooks/sip/useSipConnection.ts` |
 | `state` | `active` | compara | `src/components/inbox/contact-details/StoryViewer.tsx` |
 | `state` | `after_due` | escreve | `src/hooks/tasks/useWorkItemDraft.ts`<br>`src/hooks/tasks/workItemPresets.ts` |
-| `state` | `ativa` | compara | `src/components/monitoring/MonitoringInstancePauses.tsx` |
-| `state` | `available` | compara | `supabase/functions/_shared/evolution-webhook-handlers.ts` |
-| `state` | `close` | compara | `supabase/functions/connection-health-check/index.ts`<br>`supabase/functions/evolution-api/index.ts` |
-| … +274 linhas — lista completa em `context.json` | | | |
+| … +277 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1932,7 +1932,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ResolvedTheme | light \| dark | `src/hooks/ui/useTheme.ts` |
 | VoiceAgentPhase | idle \| booting \| listening \| processing \| speaking \| error | `src/hooks/voice/types.ts` |
 | VoiceActionLevel | success \| info \| warning | `src/hooks/voice/voiceActionPlan.ts` |
-| … +172 linhas — lista completa em `context.json` | | |
+| … +173 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3997,7 +3997,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MAX_RECONCILE_PAGES` | `3` | `src/features/talk-me/useTalkMeQueue.ts` |
 | `REALTIME_DEBOUNCE_MS` | `350` | `src/features/talk-me/useTalkMeQueue.ts` |
 | `REALTIME_MAX_WAIT_MS` | `2` | `src/features/talk-me/useTalkMeQueue.ts` |
-| … +756 linhas — lista completa em `context.json` | | |
+| … +757 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4748,7 +4748,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +1921 linhas — lista completa em `context.json` | |
+| … +1922 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4823,7 +4823,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23746 testes em 2516 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23793 testes em 2521 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5127,7 +5127,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
-| … +2216 linhas — lista completa em `context.json` | | |
+| … +2221 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5548,6 +5548,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Telefone do cartão de contato: 8 a 15 dígitos — o MESMO limite que o | `src/components/inbox/AdvancedMessageMenu.tsx` |
 | (regra react-hooks/purity): alem de impuro, o sorteio acontecia a cada re-render — e o timer da | `src/components/inbox/AudioRecorder.tsx` |
 | reabrir o canal — uma consulta lenta (ou travada) a `profiles` não pode | `src/components/inbox/ChatPanel.tsx` |
+| vir da IA: a marca antiga não pode ser comparada com esse texto no envio. | `src/components/inbox/ChatPanel.tsx` |
 | contato, então o anexo agendado não pode ficar fora de `<contact_id>/...`. | `src/components/inbox/ChatPanel.tsx` |
 | isContentEditable: mesma situação em divs/spans editáveis — Esc deve | `src/components/inbox/ContactDetails.tsx` |
 | O teto acompanha a janela: a lista não pode engolir o painel da conversa. | `src/components/inbox/ConversationListSidebar.tsx` |
@@ -5647,5 +5648,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Catálogo e coleções do WhatsApp Business do CONTATO (`get-catalog` e | `src/components/inbox/contact-details/WhatsAppCatalogSection.tsx` |
 | Contato sem WhatsApp Business volta lista vazia; na Evolution GO, `notSupported`. | `src/components/inbox/contact-details/WhatsAppCatalogSection.tsx` |
 | apenas mais um valor conhecido: a chave de storage NÃO muda, então a | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| 2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais, | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| … +1936 linhas — lista completa em `context.json` | |
+| … +1937 linhas — lista completa em `context.json` | |

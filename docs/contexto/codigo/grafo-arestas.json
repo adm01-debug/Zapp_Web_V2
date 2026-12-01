@@ -2986,6 +2986,7 @@
    "src/hooks/ui/use-toast.ts",
    "src/hooks/ui/useAmbientColor.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/inbox/transferConversation.ts",
    "src/lib/logger.ts",
    "src/lib/storage_object_upload.ts",
@@ -3647,6 +3648,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/inbox/chat/AIRewriteButton.tsx": [
+   "src/components/inbox/chat/AITextDiffPreview.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/tooltip.tsx",
@@ -3654,6 +3656,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/inbox/chat/AITextDiffPreview.tsx": [
+   "src/lib/textDiff.ts"
   ],
   "src/components/inbox/chat/ChatAssignedBar.tsx": [
    "src/components/ui/avatar.tsx",
@@ -3709,6 +3714,7 @@
    "src/hooks/chat/useQuickReplies.ts",
    "src/hooks/inbox/useConnectionHealthBanner.ts",
    "src/hooks/ui/use-toast.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
@@ -4053,12 +4059,14 @@
    "src/hooks/chat/useForwardMedia.ts",
    "src/hooks/chat/useForwardMessage.ts",
    "src/hooks/chat/useWhisperMessagesMutation.ts",
+   "src/hooks/copilot/useCopilotFeedback.ts",
    "src/hooks/inbox/conversationArchive.ts",
    "src/hooks/system/useNavigationHistory.ts",
    "src/hooks/tasks/useMyWorkItems.ts",
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/ai-vocabulary.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/logger.ts",
    "src/lib/undoToast.ts",
    "src/lib/whatsapp/sendConnection.ts",
@@ -4570,6 +4578,7 @@
    "src/hooks/copilot/useLiveSuggestions.ts",
    "src/hooks/crm/useContactCrm360.ts",
    "src/lib/ai-vocabulary.ts",
+   "src/lib/aiDraftOrigin.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"

@@ -1544,7 +1544,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1655
+   "arquivos_puxados": 1658
   },
   {
    "protegida": false,
@@ -2806,7 +2806,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 491
+   "arquivos_puxados": 494
   },
   {
    "protegida": false,
@@ -6350,7 +6350,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 728
+   "arquivos_puxados": 731
   },
   {
    "id": "integrations",
@@ -7301,7 +7301,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 525
+   "arquivos_puxados": 528
   },
   {
    "id": "omnichannel",
@@ -8970,7 +8970,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 162
+   "arquivos_puxados": 164
   },
   {
    "id": "telemetry",

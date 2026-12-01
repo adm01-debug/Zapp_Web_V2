@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 217,
+ "total": 219,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 3,
-  "lib": 157,
+  "lib": 159,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -1089,6 +1089,36 @@
     "pages"
    ],
    "coberto_por_testes": 6,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/aiDraftOrigin.ts",
+   "camada": "lib",
+   "exports": [
+    "AiDraftOrigin",
+    "AiDraftSource",
+    "__resetAiDraftOriginsForTests",
+    "clearAiDraftOrigin",
+    "discardAiDraftOriginUnlessText",
+    "markAiDraftOrigin",
+    "restoreAiDraftOrigin",
+    "takeAiDraftOrigin"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -5464,6 +5494,31 @@
     "hooks/chat"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/textDiff.ts",
+   "camada": "lib",
+   "exports": [
+    "DiffPart",
+    "LIMITE_CELULAS",
+    "diffWords"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

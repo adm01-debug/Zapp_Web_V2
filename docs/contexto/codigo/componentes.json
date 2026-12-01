@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 959,
+ "total": 960,
  "orfaos": 38,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -5131,7 +5131,7 @@
     "AIRewriteButton"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 217,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -5139,6 +5139,20 @@
     "ai-enhance-message"
    ],
    "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/inbox/chat/AITextDiffPreview.tsx",
+   "exports": [
+    "AITextDiffPreview"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "dominio": "components/inbox",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -5203,7 +5217,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 394,
+   "linhas": 395,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
@@ -5348,7 +5362,7 @@
     "ChatToolPanels"
    ],
    "export_default": null,
-   "linhas": 76,
+   "linhas": 88,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -5895,7 +5909,7 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 568,
+   "linhas": 584,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",
@@ -7641,7 +7655,7 @@
     "AiTab"
    ],
    "export_default": null,
-   "linhas": 254,
+   "linhas": 261,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactLeadScore",
@@ -8339,7 +8353,7 @@
     "UniversityHelp"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 169,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useUniversityHelp"

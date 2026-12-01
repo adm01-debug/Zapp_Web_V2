@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d9661cfc020161bad4ca905a097942eddf5ff2f",
+  "sha": "9ca99b5d59739cc1b8fbf4141982528a9369e52e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 08:29 UTC",
-  "files_total": 14859,
-  "code_files": 8372,
-  "code_lines": 1265407
+  "generated_at": "2026-12-01 08:54 UTC",
+  "files_total": 14867,
+  "code_files": 8380,
+  "code_lines": 1266484
  },
  "version": "1.3.2",
- "facts_hash": "2e86181b37d69162",
+ "facts_hash": "10e9c9d4268f2e6c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2556,
-   ".ts": 2099,
+   ".tsx": 2559,
+   ".ts": 2104,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74700,7 +74700,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2381,
+  "components_count": 2384,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -77391,7 +77391,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1291,
+   "lines": 1292,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -77719,8 +77719,8 @@
   },
   {
    "module": "e2e",
-   "files": 79,
-   "lines": 18740,
+   "files": 80,
+   "lines": 18950,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -77799,6 +77799,7 @@
     "e2e/contacts-views.spec.ts",
     "e2e/conversation.spec.ts",
     "e2e/ct94-ui-429.spec.ts",
+    "e2e/dashboard-smoke.spec.ts",
     "e2e/dialog-rodape-viewport.spec.ts",
     "e2e/email-link-contato.spec.ts",
     "e2e/email-navy-visual.spec.ts",
@@ -78212,8 +78213,8 @@
   },
   {
    "module": "src/components",
-   "files": 2379,
-   "lines": 404978,
+   "files": 2382,
+   "lines": 405590,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78889,8 +78890,8 @@
   },
   {
    "module": "src/lib",
-   "files": 302,
-   "lines": 40641,
+   "files": 306,
+   "lines": 40895,
    "tables": [
     "contacts",
     "conversation_tasks",
@@ -78900,6 +78901,7 @@
    ],
    "exports": [
     "a11y.ts: announceStatus, announceAlert",
+    "aiDraftOrigin.ts: AiDraftSource, AiDraftOrigin, markAiDraftOrigin, takeAiDraftOrigin, restoreAiDraftOrigin, clearAiDraftOrigin",
     "appRole.ts: APP_ROLE_VALUES, isAppRole",
     "audioMemeCategories.ts: AudioMemeCategory, AUDIO_MEME_CATEGORIES, AUDIO_MEME_OUTROS, AUDIO_MEME_CATEGORY_IDS, audioMemeCategory, audioMemeCategoryEmojis",
     "audioPlayerState.ts: PersistedAudioState, AUDIO_STATE_TTL_MS, AUDIO_STATE_MAX_ENTRIES, readAudioState, saveAudioState, forgetAudioState",
@@ -78937,8 +78939,7 @@
     "emailThreadQuery.ts: EMAIL_THREAD_PAGE_SIZE, EmailThreadStateFilter, EmailThreadPeriodFilter, EmailThreadListFilters, EmailThreadListQuery, EmailThreadQueryDescriptor",
     "engagementScore.ts: engagementScore, engagementLevel",
     "errorReporter.ts: shouldReport, resetErrorReporterForTests, reportClientError",
-    "evolutionNotSupported.ts: isEvolutionNotSupported, mensagemNaoSuportado",
-    "externalProxy.ts: queryExternalProxy"
+    "evolutionNotSupported.ts: isEvolutionNotSupported, mensagemNaoSuportado"
    ],
    "docs": [
     "a11y.ts: Accessibility utility for screen reader announcements via ARIA live regions. Uses the live regions added in AppShell.tsx.",
@@ -78990,6 +78991,7 @@
     "src/lib/a11y.ts",
     "src/lib/ai-values.ts",
     "src/lib/ai-vocabulary.ts",
+    "src/lib/aiDraftOrigin.ts",
     "src/lib/appRole.ts",
     "src/lib/audioMemeCategories.ts",
     "src/lib/audioPlayerState.ts",
@@ -79065,8 +79067,7 @@
     "src/lib/postgrestFilters.ts",
     "src/lib/productName.ts",
     "src/lib/quarantineStore.ts",
-    "src/lib/queryClient.ts",
-    "src/lib/queryRetry.ts"
+    "src/lib/queryClient.ts"
    ]
   },
   {
@@ -89690,6 +89691,11 @@
     "values": "inactivity | duration | hidden"
    },
    {
+    "file": "src/lib/aiDraftOrigin.ts",
+    "name": "AiDraftSource",
+    "values": "sugestao_ia | ferramenta_ia | radar | aba_ia"
+   },
+   {
     "file": "src/lib/audit.ts",
     "name": "AuditAction",
     "values": "login | logout | message_sent | message_received | contact_created | contact_updated | connection_created | connection_deleted | call_started | call_ended | transfer | settings_changed | client_error | searchbox_session | searchbox_cost_guard | searchbox_budget_warning | searchbox_selected | location_sent | unauthorized_access"
@@ -94504,6 +94510,10 @@
    {
     "file": "src/components/inbox/chat/AIEnhanceButton.tsx",
     "msg": "Erro ao aprimorar mensagem"
+   },
+   {
+    "file": "src/components/inbox/chat/AIRewriteButton.tsx",
+    "msg": "A mensagem foi editada. O desfazer foi descartado para não sobrescrever sua edição."
    },
    {
     "file": "src/components/inbox/chat/AIRewriteButton.tsx",
@@ -100500,6 +100510,10 @@
    {
     "file": "src/components/inbox/ChatPanel.tsx",
     "text": "reabrir o canal — uma consulta lenta (ou travada) a `profiles` não pode"
+   },
+   {
+    "file": "src/components/inbox/ChatPanel.tsx",
+    "text": "vir da IA: a marca antiga não pode ser comparada com esse texto no envio."
    },
    {
     "file": "src/components/inbox/ChatPanel.tsx",
@@ -120670,6 +120684,11 @@
     "value": "10"
    },
    {
+    "file": "src/lib/textDiff.ts",
+    "name": "LIMITE_CELULAS",
+    "value": "250"
+   },
+   {
     "file": "src/lib/volumeLabels.ts",
     "name": "SOUND_VOLUME_LABEL",
     "value": "'Volume dos alertas'"
@@ -125965,6 +125984,18 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/inbox/chat/AITextDiffPreview.tsx",
+    "field": "type",
+    "value": "del",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/chat/AITextDiffPreview.tsx",
+    "field": "type",
+    "value": "add",
+    "kind": "compara"
    },
    {
     "file": "src/components/inbox/chat/ChatPanelHeader.tsx",
@@ -133897,6 +133928,42 @@
     "field": "type",
     "value": "group",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/textDiff.ts",
+    "field": "type",
+    "value": "equal",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/textDiff.ts",
+    "field": "type",
+    "value": "equal",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/textDiff.ts",
+    "field": "type",
+    "value": "add",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/textDiff.ts",
+    "field": "type",
+    "value": "del",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/textDiff.ts",
+    "field": "type",
+    "value": "del",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/textDiff.ts",
+    "field": "type",
+    "value": "add",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/web-vitals.ts",
@@ -143177,6 +143244,26 @@
    {
     "file": "e2e/ct94-ui-429.spec.ts",
     "name": "CT-94: o 429 da edge vira toast visível e desabilita "
+   },
+   {
+    "file": "e2e/dashboard-smoke.spec.ts",
+    "name": "Dashboard — smoke e abas por papel (E46 / DASH-094)"
+   },
+   {
+    "file": "e2e/dashboard-smoke.spec.ts",
+    "name": "admin: carrega com dados do KPI e percorre as 9 abas"
+   },
+   {
+    "file": "e2e/dashboard-smoke.spec.ts",
+    "name": "agente: só Visão Geral, Metas e Satisfação, todas abrem"
+   },
+   {
+    "file": "e2e/dashboard-smoke.spec.ts",
+    "name": "estado vazio: Relatórios sem relatório agendado"
+   },
+   {
+    "file": "e2e/dashboard-smoke.spec.ts",
+    "name": "estado de erro: contagens negadas mostram dash-error e "
    },
    {
     "file": "e2e/dialog-rodape-viewport.spec.ts",
@@ -163623,6 +163710,14 @@
     "name": "publica o erro como role=alert"
    },
    {
+    "file": "src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx",
+    "name": "Ctrl+Enter fora do painel (ex.: campo de notas) não dispara a geração"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx",
+    "name": "Ctrl+Enter com o foco no dialog ou dentro do painel dispara a geração"
+   },
+   {
     "file": "src/components/inbox/__tests__/hover-actions-a11y.test.tsx",
     "name": "hoverActions — o padrão único"
    },
@@ -164851,6 +164946,34 @@
     "name": "aplica normalmente depois de o rascunho voltar ao mesmo texto do clique"
    },
    {
+    "file": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+    "name": "AIRewriteButton — desfazer e comparar original × reescrita (IA-072)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+    "name": "sem reescrita não mostra desfazer nem comparar"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+    "name": "desfazer restaura o texto anterior à reescrita"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+    "name": "edição depois da reescrita: desfazer preserva a edição e avisa"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+    "name": "campo esvaziado (mensagem enviada) some com o desfazer"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+    "name": "comparar mostra as palavras removidas e as incluídas"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+    "name": "falha da IA não oferece desfazer"
+   },
+   {
     "file": "src/components/inbox/chat/__tests__/ChatDialogs.transcricao.test.tsx",
     "name": "G12 — transcrição em tempo real no campo de mensagem"
    },
@@ -165389,6 +165512,34 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatSearchBar.test.tsx",
     "name": "switching filter resets activeIndex to 0"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+    "name": "ChatToolPanels — carregamento e erro dentro do painel (IA-144)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+    "name": "enquanto o chunk carrega, o dialog já está aberto e anuncia "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+    "name": "erro no Resumo aparece dentro do dialog com o botão de fechar"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+    "name": "erro na Visão aparece dentro do dialog com o botão de fechar"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+    "name": "conteúdo carregado substitui o fallback"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+    "name": "Legibilidade das ferramentas de IA (IA-144)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+    "name": "nenhuma fonte de 9px (abaixo do menor token text-3xs) nos arquivos das ferramentas"
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatWatermark.test.tsx",
@@ -166625,6 +166776,50 @@
    {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.sussurro.test.tsx",
     "name": "lê o count com o RLS existente e reconsulta quando um sussurro novo é gravado"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "useChatPanelHandlers — trilha da sugestão de IA até o envio (IA-080)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "sugestão enviada sem edição registra 1 edit_distance "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "compara com o texto SEM a assinatura (o que o atendente editou)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "sugestão muito alterada registra "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "envio rejeitado pelo pipeline não registra nada e devolve a marca para o retry"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "marca de outro contato não é consumida"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "sem marca (texto digitado) não registra nada"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "sugestão nova inserida durante o voo pertence ao próximo envio"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "sugestão trocada por template antes do envio não registra feedback"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "apagar o campo descarta a marca"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+    "name": "sussurro (nota interna) não conta como envio da sugestão"
    },
    {
     "file": "src/components/inbox/chat/motion/__tests__/chat-motion.test.tsx",
@@ -212427,6 +212622,34 @@
     "name": "não ecoa a mensagem original de um erro que não é de acesso"
    },
    {
+    "file": "src/lib/__tests__/aiDraftOrigin.test.ts",
+    "name": "aiDraftOrigin (IA-080)"
+   },
+   {
+    "file": "src/lib/__tests__/aiDraftOrigin.test.ts",
+    "name": "take devolve a origem uma vez e apaga"
+   },
+   {
+    "file": "src/lib/__tests__/aiDraftOrigin.test.ts",
+    "name": "contato diferente não vê a origem"
+   },
+   {
+    "file": "src/lib/__tests__/aiDraftOrigin.test.ts",
+    "name": "restore não sobrescreve origem mais nova"
+   },
+   {
+    "file": "src/lib/__tests__/aiDraftOrigin.test.ts",
+    "name": "ignora contato vazio e texto em branco; clear descarta"
+   },
+   {
+    "file": "src/lib/__tests__/aiDraftOrigin.test.ts",
+    "name": "substituir o rascunho por outro texto (template, resposta rápida) descarta a marca"
+   },
+   {
+    "file": "src/lib/__tests__/aiDraftOrigin.test.ts",
+    "name": "substituir pelo próprio texto marcado (aba IA) mantém a marca"
+   },
+   {
     "file": "src/lib/__tests__/appRole.test.ts",
     "name": "isAppRole — boundary de papel do admin"
    },
@@ -216917,6 +217140,38 @@
    {
     "file": "src/lib/__tests__/testIntegrityGuard.test.ts",
     "name": "nenhum teste de Team Chat contem expect(true)"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "diffWords (IA-072)"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "textos iguais viram um único trecho equal"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "vazio × texto e texto × vazio"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "inclusão de palavra"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "remoção de palavra"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "troca de palavra marca a removida e a incluída"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "equal+del reconstrói o original e equal+add reconstrói a reescrita (espaços e quebras preservados)"
+   },
+   {
+    "file": "src/lib/__tests__/textDiff.test.ts",
+    "name": "acima do limite não monta a matriz: devolve a troca inteira"
    },
    {
     "file": "src/lib/__tests__/undoToast.test.ts",
@@ -263473,6 +263728,14 @@
       "compara:src/components/inbox/search/GlobalSearchResults.tsx",
       "escreve:src/components/inbox/useGlobalSearchData.ts"
      ],
+     "del": [
+      "compara:src/components/inbox/chat/AITextDiffPreview.tsx",
+      "escreve:src/lib/textDiff.ts"
+     ],
+     "add": [
+      "compara:src/components/inbox/chat/AITextDiffPreview.tsx",
+      "escreve:src/lib/textDiff.ts"
+     ],
      "unsupported": [
       "compara:src/components/inbox/chat/MessageBubble.tsx",
       "compara:src/components/inbox/chat/MessageBubbleUnsupported.tsx",
@@ -263962,6 +264225,9 @@
      ],
      "hour": [
       "compara:src/lib/localDay.ts"
+     ],
+     "equal": [
+      "escreve:src/lib/textDiff.ts"
      ],
      "event": [
       "escreve:src/lib/web-vitals.ts"
@@ -289693,7 +289959,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 413,
+   "lines": 414,
    "exports": [
     "default defineConfig"
    ],
@@ -300683,6 +300949,25 @@
    ],
    "tests": [
     "CT-94: o 429 da edge vira toast visível e desabilita "
+   ]
+  },
+  "e2e/dashboard-smoke.spec.ts": {
+   "path": "e2e/dashboard-smoke.spec.ts",
+   "lines": 210,
+   "is_test": true,
+   "temporal": [
+    "await expect(page.getByTestId('dash-kpis')).toBeVisible({ timeout: 30_000 });",
+    "await expect(page.getByTestId('dash-kpis')).toContainText(String(KPI.resolvedToday), { timeout: 15_000 });",
+    "await expect(page.getByTestId(alvo)).toBeVisible({ timeout: 60_000 });",
+    "await expect(page.getByText('Nenhum relatório agendado ainda')).toBeVisible({ timeout: 15_000 });",
+    "timeout: 15_000,"
+   ],
+   "tests": [
+    "Dashboard — smoke e abas por papel (E46 / DASH-094)",
+    "admin: carrega com dados do KPI e percorre as 9 abas",
+    "agente: só Visão Geral, Metas e Satisfação, todas abrem",
+    "estado vazio: Relatórios sem relatório agendado",
+    "estado de erro: contagens negadas mostram dash-error e "
    ]
   },
   "e2e/dialog-rodape-viewport.spec.ts": {
@@ -327258,7 +327543,7 @@
   },
   "src/components/inbox/ChatPanel.tsx": {
    "path": "src/components/inbox/ChatPanel.tsx",
-   "lines": 568,
+   "lines": 584,
    "exports": [
     "function ChatPanel"
    ],
@@ -327350,6 +327635,7 @@
    ],
    "rule_comments": [
     "reabrir o canal — uma consulta lenta (ou travada) a `profiles` não pode",
+    "vir da IA: a marca antiga não pode ser comparada com esse texto no envio.",
     "contato, então o anexo agendado não pode ficar fora de `<contact_id>/...`."
    ],
    "calc_fns": [
@@ -328522,7 +328808,7 @@
   },
   "src/components/inbox/UniversityHelp.tsx": {
    "path": "src/components/inbox/UniversityHelp.tsx",
-   "lines": 163,
+   "lines": 169,
    "exports": [
     "function UniversityHelp"
    ],
@@ -331887,7 +332173,7 @@
   },
   "src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx": {
    "path": "src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx",
-   "lines": 214,
+   "lines": 249,
    "is_test": true,
    "errors": [
     ");\n    expect(alert).toHaveTextContent(",
@@ -331908,7 +332194,9 @@
     "publica o erro como role=alert",
     "UniversityHelp — anúncio de carregamento e erro",
     "publica o estado de geração de resposta em uma região role=status",
-    "publica o erro como role=alert"
+    "publica o erro como role=alert",
+    "Ctrl+Enter fora do painel (ex.: campo de notas) não dispara a geração",
+    "Ctrl+Enter com o foco no dialog ou dentro do painel dispara a geração"
    ]
   },
   "src/components/inbox/__tests__/hover-actions-a11y.test.tsx": {
@@ -332642,7 +332930,7 @@
   },
   "src/components/inbox/chat/AIRewriteButton.tsx": {
    "path": "src/components/inbox/chat/AIRewriteButton.tsx",
-   "lines": 150,
+   "lines": 217,
    "exports": [
     "function AIRewriteButton"
    ],
@@ -332650,12 +332938,32 @@
     "ai-enhance-message"
    ],
    "errors": [
+    "A mensagem foi editada. O desfazer foi descartado para não sobrescrever sua edição.",
     "A mensagem mudou durante a reescrita. O resultado antigo foi descartado para preservar sua edição.",
     "Digite uma mensagem primeiro para reescrever com IA.",
     "Erro ao reescrever mensagem. Tente novamente."
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/inbox/chat/AITextDiffPreview.tsx": {
+   "path": "src/components/inbox/chat/AITextDiffPreview.tsx",
+   "lines": 41,
+   "exports": [
+    "function AITextDiffPreview"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "del",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "add",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/inbox/chat/ChatAssignedBar.tsx": {
@@ -332688,7 +332996,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 394,
+   "lines": 395,
    "exports": [
     "function ChatInputArea"
    ],
@@ -332811,7 +333119,7 @@
   },
   "src/components/inbox/chat/ChatToolPanels.tsx": {
    "path": "src/components/inbox/chat/ChatToolPanels.tsx",
-   "lines": 76,
+   "lines": 88,
    "exports": [
     "function ChatToolPanels"
    ]
@@ -333577,7 +333885,7 @@
   },
   "src/components/inbox/chat/useChatPanelHandlers.ts": {
    "path": "src/components/inbox/chat/useChatPanelHandlers.ts",
-   "lines": 760,
+   "lines": 777,
    "exports": [
     "function useChatPanelHandlers"
    ],
@@ -333705,7 +334013,7 @@
   },
   "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
-   "lines": 141,
+   "lines": 214,
    "is_test": true,
    "rule_comments": [
     "A resposta é da versão antiga: não pode sobrescrever a edição mais nova."
@@ -333714,7 +334022,14 @@
     "AIRewriteButton — reescrita atrasada não substitui edição mais nova do rascunho",
     "aplica a reescrita quando o rascunho não mudou durante a requisição",
     "edição durante a requisição preserva o texto novo e descarta o resultado atrasado",
-    "aplica normalmente depois de o rascunho voltar ao mesmo texto do clique"
+    "aplica normalmente depois de o rascunho voltar ao mesmo texto do clique",
+    "AIRewriteButton — desfazer e comparar original × reescrita (IA-072)",
+    "sem reescrita não mostra desfazer nem comparar",
+    "desfazer restaura o texto anterior à reescrita",
+    "edição depois da reescrita: desfazer preserva a edição e avisa",
+    "campo esvaziado (mensagem enviada) some com o desfazer",
+    "comparar mostra as palavras removidas e as incluídas",
+    "falha da IA não oferece desfazer"
    ]
   },
   "src/components/inbox/chat/__tests__/ChatDialogs.transcricao.test.tsx": {
@@ -334056,6 +334371,25 @@
     "audio filter shows only audio messages",
     "video filter shows only video messages",
     "switching filter resets activeIndex to 0"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "errors": [
+    "quebrou a visão",
+    "quebrou o resumo"
+   ],
+   "doc": "IA-144 — estados visuais uniformes nas ferramentas de IA da conversa. O painel (ToolPanel) abre na hora; o carregamento do chunk lazy aparece DENTRO dele como role=status, e um erro do conteúdo cai no SectionErrorBoundary também dentro do dialog, mantendo \"Fechar painel\" e o Esc disponíveis.",
+   "tests": [
+    "ChatToolPanels — carregamento e erro dentro do painel (IA-144)",
+    "enquanto o chunk carrega, o dialog já está aberto e anuncia ",
+    "erro no Resumo aparece dentro do dialog com o botão de fechar",
+    "erro na Visão aparece dentro do dialog com o botão de fechar",
+    "conteúdo carregado substitui o fallback",
+    "Legibilidade das ferramentas de IA (IA-144)",
+    "nenhuma fonte de 9px (abaixo do menor token text-3xs) nos arquivos das ferramentas"
    ]
   },
   "src/components/inbox/chat/__tests__/ChatWatermark.test.tsx": {
@@ -334813,6 +335147,42 @@
     "/whisper alterna o sussurro pelo mesmo caminho do Alt+W (L8)",
     "contador de sussurros (selo do cabeçalho)",
     "lê o count com o RLS existente e reconsulta quando um sussurro novo é gravado"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+   "lines": 234,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CONTATO",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "OUTRO_CONTATO",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    }
+   ],
+   "doc": "IA-080 — trilha gerar → usar → enviar de uma sugestão de IA. A sugestão inserida no rascunho fica marcada por contato. O envio consome a marca ANTES de liberar o campo e só registra `copilot_feedback` (feedback_type='edit_distance') depois do aceite do pipeline de envio. Falha no envio não registra …",
+   "calc_fns": [
+    {
+     "name": "feedbacks",
+     "params": "",
+     "body": "mocks.inserts.filter((i) => i.table === 'copilot_feedback');"
+    }
+   ],
+   "tests": [
+    "useChatPanelHandlers — trilha da sugestão de IA até o envio (IA-080)",
+    "sugestão enviada sem edição registra 1 edit_distance ",
+    "compara com o texto SEM a assinatura (o que o atendente editou)",
+    "sugestão muito alterada registra ",
+    "envio rejeitado pelo pipeline não registra nada e devolve a marca para o retry",
+    "marca de outro contato não é consumida",
+    "sem marca (texto digitado) não registra nada",
+    "sugestão nova inserida durante o voo pertence ao próximo envio",
+    "sugestão trocada por template antes do envio não registra feedback",
+    "apagar o campo descarta a marca",
+    "sussurro (nota interna) não conta como envio da sugestão"
    ]
   },
   "src/components/inbox/chat/motion/AnimatedNumber.tsx": {
@@ -338077,7 +338447,7 @@
   },
   "src/components/inbox/tabs/AiTab.tsx": {
    "path": "src/components/inbox/tabs/AiTab.tsx",
-   "lines": 254,
+   "lines": 261,
    "exports": [
     "function AiTab"
    ],
@@ -393322,6 +393692,26 @@
     "* Regra: qualquer mudança no vocabulário entra SÓ no canônico em"
    ]
   },
+  "src/lib/aiDraftOrigin.ts": {
+   "path": "src/lib/aiDraftOrigin.ts",
+   "lines": 68,
+   "exports": [
+    "type AiDraftSource",
+    "interface AiDraftOrigin",
+    "function markAiDraftOrigin",
+    "function takeAiDraftOrigin",
+    "function restoreAiDraftOrigin",
+    "function clearAiDraftOrigin",
+    "function discardAiDraftOriginUnlessText",
+    "function __resetAiDraftOriginsForTests"
+   ],
+   "enums": [
+    {
+     "name": "AiDraftSource",
+     "values": "sugestao_ia | ferramenta_ia | radar | aba_ia"
+    }
+   ]
+  },
   "src/lib/appRole.ts": {
    "path": "src/lib/appRole.ts",
    "lines": 19,
@@ -395791,6 +396181,54 @@
     }
    ]
   },
+  "src/lib/textDiff.ts": {
+   "path": "src/lib/textDiff.ts",
+   "lines": 71,
+   "exports": [
+    "type DiffPart",
+    "const LIMITE_CELULAS",
+    "function diffWords"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_CELULAS",
+     "value": "250"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "equal",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "equal",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "add",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "del",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "del",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "add",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Diff por palavras entre dois textos (IA-072: comparar original × reescrita). Tokeniza preservando espaços e quebras de linha, alinha os tokens por LCS e junta trechos vizinhos do mesmo tipo. Sem dependência externa. Garantias: juntar os trechos `equal` + `del` reconstrói `a`; juntar `equal` + `add` …"
+  },
   "src/lib/undoToast.ts": {
    "path": "src/lib/undoToast.ts",
    "lines": 85,
@@ -396032,6 +396470,20 @@
     "devolve texto genérico (não vazio) para erro desconhecido",
     "devolve texto genérico para null/undefined",
     "não ecoa a mensagem original de um erro que não é de acesso"
+   ]
+  },
+  "src/lib/__tests__/aiDraftOrigin.test.ts": {
+   "path": "src/lib/__tests__/aiDraftOrigin.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "aiDraftOrigin (IA-080)",
+    "take devolve a origem uma vez e apaga",
+    "contato diferente não vê a origem",
+    "restore não sobrescreve origem mais nova",
+    "ignora contato vazio e texto em branco; clear descarta",
+    "substituir o rascunho por outro texto (template, resposta rápida) descarta a marca",
+    "substituir pelo próprio texto marcado (aba IA) mantém a marca"
    ]
   },
   "src/lib/__tests__/appRole.test.ts": {
@@ -398162,6 +398614,21 @@
     "a varredura enxerga os arquivos de teste (nao passa por vacuidade)",
     "o detector reconhece o padrao proibido (nao passa cego)",
     "nenhum teste de Team Chat contem expect(true)"
+   ]
+  },
+  "src/lib/__tests__/textDiff.test.ts": {
+   "path": "src/lib/__tests__/textDiff.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "diffWords (IA-072)",
+    "textos iguais viram um único trecho equal",
+    "vazio × texto e texto × vazio",
+    "inclusão de palavra",
+    "remoção de palavra",
+    "troca de palavra marca a removida e a incluída",
+    "equal+del reconstrói o original e equal+add reconstrói a reescrita (espaços e quebras preservados)",
+    "acima do limite não monta a matriz: devolve a troca inteira"
    ]
   },
   "src/lib/__tests__/undoToast.test.ts": {
@@ -438698,10 +439165,53 @@
   }
  },
  "git": {
-  "sha": "4d9661cfc020161bad4ca905a097942eddf5ff2f",
+  "sha": "9ca99b5d59739cc1b8fbf4141982528a9369e52e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "9ca99b5",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Reescrita com desfazer e comparação, registro de uso da sugestão de IA após o envio e estados dos painéis de IA (IA-072, IA-080, IA-144) (#3503)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/comparar-original-a-reescrita-ia072.md",
+     "docs/pendencias/gerar-a-usar-a-aprovar-a-enviar-ia080.md",
+     "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-ia144.md",
+     "src/components/inbox/AIConversationAssistant.tsx",
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/UniversityHelp.tsx",
+     "src/components/inbox/__tests__/ferramentas-ia.anuncio-estado.test.tsx",
+     "src/components/inbox/ai-tools/AIResponseCard.tsx",
+     "src/components/inbox/ai-tools/HistoryTab.tsx",
+     "src/components/inbox/chat/AIRewriteButton.tsx",
+     "src/components/inbox/chat/AITextDiffPreview.tsx",
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/inbox/chat/ChatToolPanels.tsx",
+     "src/components/inbox/chat/__tests__/AIRewriteButton.rascunho-atrasado.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatToolPanels.test.tsx",
+     "src/components/inbox/chat/__tests__/useChatPanelHandlers.trilha-ia.test.tsx",
+     "src/components/inbox/chat/useChatPanelHandlers.ts",
+     "src/components/inbox/tabs/AiTab.tsx",
+     "src/lib/__tests__/aiDraftOrigin.test.ts",
+     "src/lib/__tests__/textDiff.test.ts",
+     "src/lib/aiDraftOrigin.ts",
+     "src/lib/textDiff.ts"
+    ]
+   },
+   {
+    "sha": "61d572d",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "E2E do Dashboard: smoke com dados, 9 abas por papel e estado de erro (E46, DASH-094) (#3500)",
+    "files": [
+     "docs/pendencias/e2e-das-9-abas-dash094.md",
+     "docs/pendencias/smoke-e2e-do-dashboard-e46.md",
+     "e2e/dashboard-smoke.spec.ts",
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "4d9661c",
     "date": "2026-12-01",
@@ -439177,26 +439687,6 @@
     "files": [
      "src/styles/components.css"
     ]
-   },
-   {
-    "sha": "0015c4d",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "chore(performance): remove Prefetcher.tsx (código morto) (#3472)",
-    "files": [
-     "src/components/performance/Prefetcher.tsx",
-     "src/components/performance/index.ts"
-    ]
-   },
-   {
-    "sha": "23a171f",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "fix(media): classificação IA falha não é mais gravada como categoria real (IA-025/IA-132) (#3470)",
-    "files": [
-     "src/components/settings/media-library/__tests__/useMediaUpload.pasta-usuario.test.tsx",
-     "src/components/settings/media-library/useMediaUpload.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -439206,7 +439696,15 @@
    ],
    [
     "ESTADO.md",
-    5
+    6
+   ],
+   [
+    "src/components/inbox/AIConversationAssistant.tsx",
+    3
+   ],
+   [
+    "src/components/inbox/ai-tools/HistoryTab.tsx",
+    2
    ],
    [
     "src/components/dashboard/AIStatsWidget.tsx",
@@ -439218,10 +439716,6 @@
    ],
    [
     "src/components/admin/SupervisorCopilot.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/AIConversationAssistant.tsx",
     2
    ],
    [
@@ -439257,27 +439751,23 @@
     2
    ],
    [
-    "docs/dashboard/README.md",
+    "docs/pendencias/comparar-original-a-reescrita-ia072.md",
     1
    ],
    [
-    "docs/pendencias/acessibilidade-das-9-abas-dash089.md",
+    "docs/pendencias/gerar-a-usar-a-aprovar-a-enviar-ia080.md",
     1
    ],
    [
-    "docs/pendencias/alertas-de-ia-por-interface-restrita-dash073.md",
+    "docs/pendencias/painel-a-modal-teclado-estados-visuais-legibilid-ia144.md",
     1
    ],
    [
-    "docs/pendencias/entradas-vazias-nan-na-previsa-o-dash079.md",
+    "src/components/inbox/ChatPanel.tsx",
     1
    ],
    [
-    "docs/pendencias/estados-de-widget-padronizados-dash088.md",
-    1
-   ],
-   [
-    "docs/pendencias/minimizar-dados-sensa-veis-dash020.md",
+    "src/components/inbox/UniversityHelp.tsx",
     1
    ]
   ]
