@@ -691,8 +691,8 @@
     },
     {
       "path": "supabase/functions/elevenlabs-webhook/index.ts",
-      "bytes": 7872,
-      "sha256": "7050ccdfecfc010c9aa56dccea140c65b776ce5d54697cd86572cdc4f0816609"
+      "bytes": 8242,
+      "sha256": "8998bcf197cae7388bb7e04e543ecc956879eae5ed43c59e4bbaf77306ef347d"
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
@@ -761,8 +761,8 @@
     },
     {
       "path": "supabase/functions/gmail-webhook/index.ts",
-      "bytes": 17259,
-      "sha256": "a2d0ac0a4482564427ec850ae5905d5992b6018f9904856adeb191e098363063"
+      "bytes": 17634,
+      "sha256": "5b7bf3a088befc44691ede63a02b25ffd00042f5a17dc98b854d79bed3c0b7bc"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -891,8 +891,8 @@
     },
     {
       "path": "supabase/functions/sync-call-records/index.ts",
-      "bytes": 10235,
-      "sha256": "8df3037183184ee0c9daf363edc2c66ca29d69d4c3ed32ab0f4298e1bebf1969"
+      "bytes": 10523,
+      "sha256": "6b2a3722068467de4ff17937fcfaa99f0c02304eb9ddc6925ed439bda8cf09d6"
     },
     {
       "path": "supabase/functions/talkx-ai/index.ts",
@@ -966,8 +966,8 @@
     },
     {
       "path": "supabase/functions/whatsapp-webhook/index.ts",
-      "bytes": 11677,
-      "sha256": "4862f858bfd09d68de29d895d852b81aa0ca50340070806732114627c12233f1"
+      "bytes": 12116,
+      "sha256": "81bd1030b69feb91454b9a752b40c0115000eaa0856f5cf3fdb06b1ac754c9c7"
     }
   ],
   "functions": [
@@ -2090,7 +2090,7 @@
       "name": "elevenlabs-webhook",
       "entrypoint": "supabase/functions/elevenlabs-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "bbbac21370fa0b6de75440bb36e6b0fdc95053d2cdb1ba21cb1f3671d6ac5921",
+      "source_sha256": "b7cb268460a01826fc3cb12025f7b42d85e4fd88aa4ba2ce4a8f8ca2135d2e6e",
       "source_files": [
         "supabase/functions/_shared/contracts.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2364,7 +2364,7 @@
       "name": "gmail-webhook",
       "entrypoint": "supabase/functions/gmail-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "21b6404ef4727b80800665fe18ae4afb82b32b0c48bf7bd5617e8c4614be3b56",
+      "source_sha256": "5673a91fb7e0d78189170e120f95b42be57b8c2f4cf69170dfc92c7ec59efe5f",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/gmail-helpers.ts",
@@ -2777,7 +2777,7 @@
       "name": "sync-call-records",
       "entrypoint": "supabase/functions/sync-call-records/index.ts",
       "verify_jwt": false,
-      "source_sha256": "84d9d6520ddfe16992ca2f35c2551369e76e79a760242cc7166095a5eb54d3cb",
+      "source_sha256": "a1fd3318c1e6859932b39f6be29addf5d50c70c9c1ecc9c9d68bfa3ce5db62c9",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3042,7 +3042,7 @@
       "name": "whatsapp-webhook",
       "entrypoint": "supabase/functions/whatsapp-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "6bbad5d8a9801aa56e94087614ebe812e1b64be892c9efe6088e94e9bd063ea5",
+      "source_sha256": "4a6fbbdf3d5f340342198eb9ab60139606c3b945abd019e95eb925cd3fad6fa6",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3061,5 +3061,5 @@
       ]
     }
   ],
-  "manifest_sha256": "66de55afbd5539b4ba58eba1b1460ac57ab395552ca08d4ba27e06b229a1d518"
+  "manifest_sha256": "e29be83ac6f9ea72a4f9143a56975dda1e0e7dbc23ba7ac255d2a3aa1c066953"
 }

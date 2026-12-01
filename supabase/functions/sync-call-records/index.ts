@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { handleCors, errorResponse, jsonResponse, requireEnv, Logger } from "../_shared/validation.ts";
+import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, enforceRateLimit, getClientIP } from "../_shared/validation.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 
 /**
@@ -150,6 +150,10 @@ export async function handleSyncCallRecords(req: Request) {
   if (preflight) return preflight;
 
   if (req.method !== "POST") return errorResponse("Method not allowed", 405, req);
+
+  // M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min).
+  const rl = await enforceRateLimit(`sync-call-records:${getClientIP(req)}`, 30, 60_000, { req });
+  if (!rl.allowed) return errorResponse("Too many requests", 429, req, 60);
 
   try {
     // Quem chama e o N8N: exige a service_role (segredo que ja existe, nenhum novo).
