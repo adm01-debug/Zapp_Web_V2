@@ -24,7 +24,7 @@
 //
 // Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1
 
-import { handleChatbotL1Request } from "./index.ts";
+import { buildKbSearchQuery, handleChatbotL1Request } from "./index.ts";
 
 // ── fixtures ────────────────────────────────────────────────────────────────
 
@@ -705,6 +705,60 @@ Deno.test("IA-089: com artigo recuperado e matched_article omitido → o bot res
       igual(corpo.handled, true, "com fundamento recuperado, a resposta segue");
       igual(corpo.reason, undefined, "sem motivo de abstenção");
       afirma(vivo.prompts[0].includes("Entregamos em 5 dias"), "o artigo recuperado entra no prompt");
+    },
+  );
+});
+
+Deno.test("IA-089: consulta da base usa termos significativos unidos por OR (não AND da frase inteira)", () => {
+  igual(
+    buildKbSearchQuery("Oi, qual o prazo de entrega para São Paulo?"),
+    "prazo or entrega or paulo",
+    "saudação, palavras de função e pontuação saem; o resto vira OR",
+  );
+  igual(buildKbSearchQuery("Oi, bom dia!"), "", "só saudação não gera consulta");
+  igual(buildKbSearchQuery("  "), "", "mensagem vazia não gera consulta");
+  igual(
+    buildKbSearchQuery('Entrega -expressa "grátis" OR entrega'),
+    "entrega or expressa or grátis",
+    "sem negação/aspas do websearch, sem operador do usuário, sem repetição, acento mantido",
+  );
+});
+
+Deno.test("IA-089: frase realista chega à RPC como OR dos termos e o artigo achado fundamenta a resposta", async () => {
+  await comCenario(
+    { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_PADRAO] },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A, "Oi, qual o prazo de entrega para São Paulo?");
+      const rpc = consulta(vivo, "rpc/search_knowledge_base");
+      igual(rpc.length, 1, "uma busca na base");
+      const args = JSON.parse(rpc[0].corpo);
+      igual(args.search_query, "prazo or entrega or paulo", "a RPC recebe a consulta em OR, não a mensagem crua");
+      igual(args.max_results, 5, "limite de artigos mantido");
+      igual(corpo.handled, true, "com artigo recuperado o bot responde");
+      igual(corpo.reason, undefined, "sem abstenção");
+    },
+  );
+});
+
+Deno.test("IA-089: mensagem só de saudação não chama a RPC (evita ILIKE '%%' casar a base toda)", async () => {
+  await comCenario(
+    {
+      fluxos: [flow("flow-a", CONEXAO_A)],
+      mensagens: [],
+      saidaModelo: JSON.stringify({
+        handled: true,
+        response: "Olá! Como posso ajudar?",
+        transfer_to_human: false,
+        confidence: 0.95,
+        matched_article: null,
+        detected_intent: "saudacao",
+      }),
+    },
+    async (vivo) => {
+      const { corpo } = await chamarChatbot(CONEXAO_A, "Oi, bom dia!");
+      igual(consulta(vivo, "rpc/search_knowledge_base").length, 0, "nada a buscar");
+      igual(corpo.handled, true, "saudação responde sem fundamento");
+      afirma(vivo.prompts[0].includes("nenhum artigo relevante"), "prompt declara base sem artigo");
     },
   );
 });
