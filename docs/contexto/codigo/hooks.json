@@ -7028,7 +7028,7 @@
    "hooks_exportados": [
     "useContactsSearch"
    ],
-   "linhas": 281,
+   "linhas": 285,
    "dominio": "hooks/crm",
    "tabelas": [],
    "rpcs": [],

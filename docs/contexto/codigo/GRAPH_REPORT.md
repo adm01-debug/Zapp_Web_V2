@@ -1,7 +1,7 @@
 # Graph Report - Zapp_Web_V2  (2026-12-01)
 
 ## Corpus Check
-- 13870 files · ~16,562,653 words
+- 13870 files · ~16,562,860 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 101 file(s) not represented in the graph (top: .tsv 40, .csv 13, .css 12)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ef84708f`
+- Built from commit: `342a899e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

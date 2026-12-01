@@ -1513,7 +1513,7 @@
    "modulo": "components/contacts",
    "arquivos": 53,
    "testes": 63,
-   "linhas": 10363,
+   "linhas": 10365,
    "itens_menu": [
     "Contatos"
    ],
@@ -10635,7 +10635,7 @@
    "modulo": "hooks/crm",
    "arquivos": 29,
    "testes": 22,
-   "linhas": 2524,
+   "linhas": 2528,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

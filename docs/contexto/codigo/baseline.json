@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef84708f574dbf2e5f89232dd514bc5a05747dd1",
+  "commit": "342a899e5138a5c94501e17123f35bb4c12bcacb",
   "branch": "main",
-  "data_commit": "2026-12-01T00:13:44-03:00",
+  "data_commit": "2026-12-01T00:23:14-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "342a899e",
+    "data": "2026-12-01",
+    "assunto": "Contatos: esconde \"Excluir\" e bloqueia \"Alterar tipo\" quando o banco não devolve permissão (SEC-RLS-03) (#3479)"
+   },
    {
     "sha": "ef84708f",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "ec035a26",
     "data": "2026-11-28",
     "assunto": "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)"
-   },
-   {
-    "sha": "c0c906b1",
-    "data": "2026-11-29",
-    "assunto": "docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)"
    }
   ],
-  "arquivos_mudados_7d": 1887,
+  "arquivos_mudados_7d": 1892,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 698
+    "mudancas": 690
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 418
+    "mudancas": 414
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 242
+    "mudancas": 240
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 162
+    "mudancas": 160
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 158
+    "mudancas": 156
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 150
+    "mudancas": 151
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/schema-manifest.json",
@@ -227,15 +227,11 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 10
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -246,20 +242,24 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 8
-   },
-   {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 7
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/ci/ci-docs-baseline.unit.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
@@ -271,10 +271,6 @@
    },
    {
     "arquivo": "src/components/talkx/TalkXWizardDelivery.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/copilot-live/index.test.ts",
     "mudancas": 6
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/inbox/copilot/RadarLive.tsx",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/security/SecurityView.tsx",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14986,
   "arquivos_codigo": 5281,
-  "linhas_codigo": 978223,
+  "linhas_codigo": 978239,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2367,
-   "linhas": 402911
+   "linhas": 402913
   },
   "src/config": {
    "arquivos": 3,
@@ -760,7 +760,7 @@
   },
   "src/hooks": {
    "arquivos": 1089,
-   "linhas": 177350
+   "linhas": 177364
   },
   "src/i18n": {
    "arquivos": 2,

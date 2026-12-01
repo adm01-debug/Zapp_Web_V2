@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef84708f574dbf2e5f89232dd514bc5a05747dd1` (2026-12-01T00:13:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `342a899e5138a5c94501e17123f35bb4c12bcacb` (2026-12-01T00:23:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14986 |
 | arquivos_codigo | 5281 |
-| linhas_codigo | 978223 |
+| linhas_codigo | 978239 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,27 +406,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97775 nós · 164215 arestas · 9014 comunidades · grafo do commit `ef84708f`
+- 97775 nós · 164215 arestas · 9014 comunidades · grafo do commit `342a899e`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5508), TalkXSuppression.tsx (1401), lucide-react (1158), cn (973), vitest (724), ref_node_fs (598), client.ts (597), DashboardView.tsx (584), useTeamChatPanel.ts (556), ExternalProductManagement.tsx (553), react (543), chat.ts (540)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (35)
+- supabase/deployment-manifest.json (34)
 - docs/DB-INVENTORY.md (28)
 - docs/talkx/ESTADOS.md (24)
-- ESTADO.md (23)
+- ESTADO.md (22)
 - supabase/schema-manifest.json (18)
 - src/integrations/supabase/types.ts (17)
 - supabase/schema-catalog.json (16)
-- .github/workflows/db-guard.yml (13)
+- .github/workflows/db-guard.yml (12)
 - scripts/db-audit/grants-baseline.json (11)
-- docs/agentes/github-ci.md (10)
 - docs/pendencias/_ordem.md (10)
 - .github/workflows/ci.yml (9)
-- docs/ci/README.md (9)
-- scripts/ci/ci-docs-baseline.unit.mjs (8)
-- PENDENCIAS.md (7)
+- docs/agentes/github-ci.md (9)
+- docs/ci/README.md (8)
+- scripts/automation.config.json (7)
+- scripts/ci/ci-docs-baseline.unit.mjs (7)
 
 ## Workflows
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 7,37 * * * *)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `342a899e` Contatos: esconde "Excluir" e bloqueia "Alterar tipo" quando o banco não devolve permissão (SEC-RLS-03) (#3479)
 - 2026-12-01 `ef84708f` Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)
 - 2026-11-30 `82baa7d4` Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)
 - 2026-11-30 `684bf4ed` Relatório agendado só é enviado se o criador ainda for admin/supervisor; "Enviar agora" mostra o estado real (DASH-085) 
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `6a0ee875` chore(docs): corrige audit de 28/11 — PAR-078 e SLA-ESC já concluídos em produção (#3469)
 - 2026-11-30 `ff1befa6` docs(agentes): worktree só em ~/projetos/_worktrees (regra de onde fica o código) (#3467)
 - 2026-11-29 `ee0e4ef4` fix(inbox): documento do chat abre no visualizador interno (ARQ-NP3) (#3457)
-- 2026-11-29 `a77d228e` chore(docs): fluxos 2/3/4 do WhatsApp reverificados como OK em 30/11 (#3454)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

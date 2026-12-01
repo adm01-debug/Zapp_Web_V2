@@ -18478,11 +18478,11 @@
   {
    "arquivo": "src/hooks/crm/__tests__/useContactsSearch.test.tsx",
    "tipo": "unit",
-   "linhas": 545,
+   "linhas": 555,
    "testa": [
     "src/hooks/crm/useContactsSearch.ts"
    ],
-   "casos": 25
+   "casos": 26
   },
   {
    "arquivo": "src/hooks/crm/__tests__/useEmailContactContext.test.tsx",
