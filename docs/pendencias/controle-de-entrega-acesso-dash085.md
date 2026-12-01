@@ -1,6 +1,9 @@
 # DASH-085 — Controle de entrega/acesso
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3490
+  - A edge `send-scheduled-report` revalida o dono da config (`created_by` → `profiles.user_id` → `user_roles` admin/supervisor) a cada envio, pelo cron e pelo "Enviar agora". Sem dono, perfil ausente, erro ou sem papel → 403 `forbidden`, sem claim, sem ler dados e sem e-mail; no cron o ciclo é pulado (só `next_send_at`) para não travar o tick.
+  - O "Enviar agora" distingue enviado, parcial (entregues/total), já enviado no ciclo e sem permissão; antes tudo virava "Relatório enviado".
+  - Fora: guardar o estado do último envio na tabela (pede coluna nova, DDL — decisão do dono). Em 01/12/2026 havia 0 configs ativas em produção, então ninguém deixa de receber.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
