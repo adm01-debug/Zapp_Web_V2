@@ -21,6 +21,7 @@ import {
   type NetworkPolicyDecision,
   type NetworkPolicyRpcClient,
 } from './request-policy.ts';
+import { redactDocumentosValue } from './redact-pii.ts';
 import {
   recordRateLimitDenial,
   scheduleRateLimitDenial,
@@ -85,7 +86,7 @@ export class Logger {
       ...ctx,
       ...this.bound,
     };
-    const serialized = JSON.stringify(entry);
+    const serialized = JSON.stringify(redactDocumentosValue(entry));
     if (level === 'error') console.error(serialized);
     else if (level === 'warn') console.warn(serialized);
     else console.log(serialized);
