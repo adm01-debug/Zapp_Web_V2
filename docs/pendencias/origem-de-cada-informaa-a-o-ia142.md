@@ -1,7 +1,7 @@
 # IA-142 — Origem de cada informação
 
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR 3504
-  - Selo padronizado `InfoOriginBadge` (`src/components/ui/info-origin-badge.tsx`): "Gerado por IA" / "Calculado por regra" / "Informado manualmente" / "Importado", com data e detalhe no tooltip (abre pelo teclado).
+  - Selo padronizado `InfoOriginBadge` (`src/components/ui/info-origin-badge.tsx`): "Gerado por IA" / "Calculado por regra" / "Informado manualmente" / "Importado", com data e detalhe no tooltip (abre pelo teclado); o gatilho é um `button` com `aria-label` (rótulo + data + detalhe), lido por leitor de tela.
   - Primeiro uso no "Previsão de Churn": cada linha mostra "Calculado por regra" (regra local ou heurística do servidor — `ai-churn-analysis` não chama modelo); o subtítulo deixou de dizer "análise preditiva".
   - Fora: título "Previsão de Churn" e botão "Análise IA" (texto de produto, decidir com o dono) e o selo nas demais telas com score.
 - **Prioridade**: P2

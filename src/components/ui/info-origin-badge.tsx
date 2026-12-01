@@ -7,11 +7,13 @@
  * simples ou score manual NÃO viram "previsão" por causa do rótulo.
  *
  * Traz o próprio `TooltipProvider` (não há provedor global; o Radix lança erro
- * sem ele). O gatilho é um `span` focável, para o detalhe abrir pelo teclado.
+ * sem ele). O gatilho é um `button` com o visual do Badge: focável pelo teclado
+ * e com `aria-label` lido pelos leitores de tela (em `span` sem papel o rótulo
+ * pode ser ignorado). Não usar dentro de outro botão/link.
  */
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { Badge } from '@/components/ui/badge';
+import { badgeVariants } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
@@ -49,15 +51,18 @@ export function InfoOriginBadge({ origin, at, detail, className }: InfoOriginBad
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span tabIndex={0} aria-label={ariaLabel} className="inline-flex shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <Badge
-              variant="outline"
-              data-origin={origin}
-              className={cn('text-3xs px-1 py-0 font-normal text-muted-foreground', className)}
-            >
-              {rotulo}
-            </Badge>
-          </span>
+          <button
+            type="button"
+            aria-label={ariaLabel}
+            data-origin={origin}
+            className={cn(
+              badgeVariants({ variant: 'outline' }),
+              'shrink-0 cursor-default text-3xs px-1 py-0 font-normal text-muted-foreground',
+              className,
+            )}
+          >
+            {rotulo}
+          </button>
         </TooltipTrigger>
         <TooltipContent className="max-w-[260px] text-xs">
           <p>{detail ?? rotulo}</p>

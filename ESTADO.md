@@ -34,7 +34,7 @@ partir do código e falha quando:
 |---|---|---|
 | `ai-auto-tag` | B | `supabase/functions/assistant-gateway/index.ts:48` |
 | `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:34` |
-| `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:126` |
+| `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:127` |
 | `ai-classify-tickets` | A | `src/components/ai/AutoTicketClassifier.tsx:146` |
 | `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:114` · `supabase/functions/assistant-gateway/index.ts:49` |
 | `ai-conversation-summary` | A | `src/components/inbox/ConversationSummary.tsx:92` · `supabase/functions/assistant-gateway/index.ts:39` |

@@ -24,6 +24,13 @@ describe('InfoOriginBadge', () => {
     expect(screen.getByLabelText('Calculado por regra — em 30/11/2026 às 15:04 — Regra local de inatividade')).toBeInTheDocument();
   });
 
+  it('gatilho é botão nomeado (aria-label lido) e sem div aninhada', () => {
+    const { container } = render(<InfoOriginBadge origin="gerado" detail="Resumo do modelo" />);
+    const gatilho = screen.getByRole('button', { name: 'Gerado por IA — Resumo do modelo' });
+    expect(gatilho).toHaveAttribute('type', 'button');
+    expect(container.querySelector('span > div, button div')).toBeNull();
+  });
+
   it('data inválida é omitida, sem quebrar', () => {
     render(<InfoOriginBadge origin="manual" at="não é data" />);
     expect(screen.getByLabelText('Informado manualmente')).toBeInTheDocument();

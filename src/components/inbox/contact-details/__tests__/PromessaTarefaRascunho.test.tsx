@@ -3,7 +3,7 @@
  *
  * O que fica provado: o insert leva `client_task_id` DETERMINÍSTICO da promessa
  * (mesma chave em toda montagem, independente do título editado), e o segundo
- * envio que bate no índice único (23505) vira "já foi criada" — sem toast de
+ * envio que bate no índice único (23505) vira "já existe" — sem toast de
  * erro e sem segunda tarefa.
  */
 import {
@@ -72,7 +72,7 @@ describe('PromessaTarefaRascunho (IA-094)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Criar' }));
 
     await waitFor(() =>
-      expect(h.toast.info).toHaveBeenCalledWith('A tarefa desta promessa já foi criada', { id: TAREFA_CRIADA_TOAST_ID }),
+      expect(h.toast.info).toHaveBeenCalledWith('Já existe uma tarefa desta promessa (pode ter sido cancelada)', { id: TAREFA_CRIADA_TOAST_ID }),
     );
     expect(h.toast.error).not.toHaveBeenCalled();
     expect(onClose).toHaveBeenCalled();

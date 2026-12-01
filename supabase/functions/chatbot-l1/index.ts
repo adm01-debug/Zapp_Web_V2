@@ -7,7 +7,7 @@ import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { ChatbotL1Output, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { normalizeSentiment, normalizeOperationalPriority } from "../_shared/ai-vocabulary.ts";
 import { parseJsonObject } from "../_shared/ai-json.ts";
-import { citationKey, citationTag, validateCitation, type InjectedArticle } from "../_shared/ai-citations.ts";
+import { citationKey, citationTag, isCitationAbsent, validateCitation, type InjectedArticle } from "../_shared/ai-citations.ts";
 
 // IA-089: intenções que dispensam fundamento na base. Comparação sem caixa e
 // sem acento; sinônimos comuns cobrem o modelo que foge do vocabulário pedido.
@@ -361,7 +361,7 @@ Responda em JSON:
     // (mudar handled/transferência por citação inválida é decisão de produto).
     const citedRaw = rawRecord.matched_article_id ?? null;
     const citation = validateCitation(citedRaw, injected);
-    const citationInvalid = citedRaw !== null && citation === null;
+    const citationInvalid = !isCitationAbsent(citedRaw) && citation === null;
     if (citationInvalid) {
       log.warn("citation_invalid", { cited: String(citedRaw).slice(0, 64) });
     }

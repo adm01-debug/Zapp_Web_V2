@@ -843,6 +843,19 @@ Deno.test("IA-087: citação de tipo errado não vira invalid_output", async () 
   );
 });
 
+Deno.test("IA-087: string vazia ou 'null' no lugar de null não é citação inválida", async () => {
+  for (const raw of ["", "null"]) {
+    await comCenario(
+      { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_COM_ID], saidaModelo: saidaCitando(raw) },
+      async () => {
+        const { corpo } = await chamarChatbot(CONEXAO_A);
+        igual(corpo.citation_invalid, false, `ausência escrita como ${JSON.stringify(raw)} não gera alarme`);
+        igual(corpo.matched_article_id, null, "sem citação");
+      },
+    );
+  }
+});
+
 Deno.test("IA-087: artigo sem updated_at entra como 'sem-versao' e sem citação não há flag", async () => {
   await comCenario(
     { fluxos: [flow("flow-a", CONEXAO_A)], mensagens: [], kbHits: [ARTIGO_COM_ID] },

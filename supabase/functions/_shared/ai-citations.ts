@@ -33,6 +33,17 @@ export function citationTag(article: InjectedArticle): string {
   return `[KB:${article.id} v:${article.version ?? "sem-versao"}]`;
 }
 
+/**
+ * O modelo "não citou": ausente, null, string vazia ou a string "null"/"none"
+ * (o JSON pede `null`, mas o modelo às vezes devolve o literal). Ausência não é
+ * citação inválida — só id/tipo que não bate com o injetado é.
+ */
+export function isCitationAbsent(raw: unknown): boolean {
+  if (raw === null || raw === undefined) return true;
+  if (typeof raw !== "string") return false;
+  return ["", "null", "none"].includes(citationKey(raw));
+}
+
 export function validateCitation(raw: unknown, injected: Map<string, InjectedArticle>): ValidCitation | null {
   if (typeof raw !== "string") return null;
   const key = citationKey(raw);

@@ -46,7 +46,7 @@ export function PromessaTarefaRascunho({ contactId, promessa, onClose }: Promess
       const clientTaskId = await promiseTaskKey(contactId, promessa);
       const id = await createAndGetId({ title, contactId, dueDate, clientTaskId });
       if (id === null) {
-        toast.info('A tarefa desta promessa já foi criada', { id: TAREFA_CRIADA_TOAST_ID });
+        toast.info('Já existe uma tarefa desta promessa (pode ter sido cancelada)', { id: TAREFA_CRIADA_TOAST_ID });
       }
       onClose();
     } catch {
