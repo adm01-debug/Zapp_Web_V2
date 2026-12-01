@@ -1,6 +1,9 @@
 # L-02 — Mensagens interativas (botões/listas)
 
-- **Estado**: DIVERGENTE
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3489
+  - Envio já estava publicado (`useChatPanelHandlers.ts` → `sendRichOutboundMessage` 'buttons'/'list'; `message-delivery` monta `/message/sendButtons` e `/message/sendList`).
+  - Resposta do cliente: `parseMessageContent` (`_shared/evolution-media.ts`) passou a ler `buttonsResponseMessage`, `templateButtonReplyMessage`, `listResponseMessage` e `interactiveResponseMessage` e grava o texto tocado (antes o inbox mostrava o id cru). O id aceita o casing do GO (`selectedButtonID`, `selectedRowID`, `paramsJSON`). O opt-out continua casado pelo id, nunca pelo rótulo, e a resposta interativa vinda do nosso aparelho (FROM_ME) segue descartada.
+  - Fora: ensaio real na Evolution GO (botões aparecem no aparelho? payload real de resposta confirma o casing — fixtures são sintéticas); o clique no botão dentro do inbox ainda só mostra toast.
 - **Prioridade**: P1
 - **Anexo**: 08 · **Seção**: 3.1 Inbox / Chat
 

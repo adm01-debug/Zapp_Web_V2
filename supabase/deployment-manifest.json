@@ -211,8 +211,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-media.ts",
-      "bytes": 12624,
-      "sha256": "637ffd4e8f7e4ee0e249336598e3fc6dbf2ae71aaa94bc8e7b30593186e4be99"
+      "bytes": 14300,
+      "sha256": "d21559dbb2c5b6c1d30da82e8d9051fc374f21bcf6c25dc57011bfe90aa72721"
     },
     {
       "path": "supabase/functions/_shared/evolution-send.ts",
@@ -241,8 +241,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 74092,
-      "sha256": "e1152df061997dc26746ffa1d81d25218a4dda20febc6ef0a72326cc5bcef954"
+      "bytes": 74667,
+      "sha256": "e37a062599c0c6bd92a9b50da1a977875aba72a720a49cfb9b1e141e4b44de7d"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -2154,7 +2154,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "858e699c0c13abd0f1d1484c4a984ce0df0b806cc8953d2715821a543177c7be",
+      "source_sha256": "0dc5e0052e3a9a5f74a3a07014a704ab0b3b9f68fdaa62d3c1e42184a8d7050e",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2627,7 +2627,7 @@
       "name": "recover-message-media",
       "entrypoint": "supabase/functions/recover-message-media/index.ts",
       "verify_jwt": true,
-      "source_sha256": "b7ab769e7eaa5f956651a649d78cf783bd80d73d99d655e5cb44fb1a04623416",
+      "source_sha256": "ed3d2501c1575769ef79a158db7eb720c6f47f1c8be5c1d67eaeae3599ee24af",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -3051,5 +3051,5 @@
       ]
     }
   ],
-  "manifest_sha256": "7cddc8c335d9f6d3e3e6daff00a876611dfb5547a8e277732498442c29a023b4"
+  "manifest_sha256": "dbf9020859e770851eb1a702be5a41d0d8700e76ae563875480242ef40026071"
 }
