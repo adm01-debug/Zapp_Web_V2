@@ -5,7 +5,8 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talkx/talkxShared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { TalkXMessageEditor } from '@/components/talkx/TalkXMessageEditor';
+import { MESSAGE_LIMIT } from '@/components/talkx/useCampaignEditor';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -60,6 +61,14 @@ const PLACEHOLDER_CHIPS = [
   { token: '{{empresa}}', label: 'Empresa', acao: 'inserir a empresa' },
   { token: '{{saudacao}}', label: 'Saudação', acao: 'inserir a saudação' },
 ];
+
+/**
+ * F76 — variáveis que o envio resolve sem depender do snapshot do disparo: os
+ * chips acima e as datas do `personalize` do kernel (`_shared/multiplix-content.ts`).
+ * Só alimenta o AVISO de variável desconhecida no editor; não bloqueia o envio,
+ * porque `variables_snapshot` pode trazer outras chaves válidas.
+ */
+const MULTIPLIX_KNOWN_VARIABLES = ['{{empresa}}', '{{saudacao}}', '{{data}}', '{{data_atual}}'] as const;
 
 const PAGE_SIZE = 50;
 // Maior pagina que o servidor aceita: `SearchParamsSchema.page_size` em
@@ -431,7 +440,8 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
-  const canSubmit = messageTemplate.trim().length > 0 && selected.size > 0 && tituloEfetivo.length > 0;
+  // F76: acima do teto do provedor (4096) o disparo não sai — o contador do editor mostra quanto passou.
+  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.trim().length <= MESSAGE_LIMIT && selected.size > 0 && tituloEfetivo.length > 0;
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
@@ -807,12 +817,14 @@ export default function MultiplixView() {
 
           <div className="flex flex-col gap-1 px-4 pb-4">
             <span className="text-xs text-muted-foreground">Mensagem</span>
-            <Textarea
-              aria-label="Mensagem"
+            <TalkXMessageEditor
+              ariaLabel="Mensagem"
               value={messageTemplate}
-              onChange={(e) => setMessageTemplate(e.target.value)}
+              onChange={setMessageTemplate}
               placeholder="Olá {{empresa}}, {{saudacao}}!"
               rows={7}
+              limit={MESSAGE_LIMIT}
+              knownVariables={MULTIPLIX_KNOWN_VARIABLES}
             />
             <div className="flex flex-wrap gap-2 pt-1">
               {PLACEHOLDER_CHIPS.map((chip) => (
