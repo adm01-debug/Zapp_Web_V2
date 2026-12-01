@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f7122998e` · branch `main` · 2026-12-01 12:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `299f629d59` · branch `main` · 2026-12-01 17:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1206,7 +1206,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cleanup_expired_challenges` | cleanup_expired_challenges: operacao restrita a service_role | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `cleanup_link_preview_cache` | cleanup_link_preview_cache: operacao restrita a service_role | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `clear_login_attempts` | clear_login_attempts: operacao nao autorizada para role=% email=% | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +757 linhas — lista completa em `context.json` | | |
+| … +758 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 

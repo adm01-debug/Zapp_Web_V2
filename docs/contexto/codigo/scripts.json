@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 458,
+ "total": 459,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2158,6 +2158,17 @@
    "arquivo": "scripts/db-audit/profiles-can-download-authorization.test.sh",
    "descricao": "R2-AUTH-027 (backlog #252): o dono de um perfil normal nao pode liberar o proprio flag administrativo profiles.can_download.",
    "linhas": 320,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/profiles-is-active-authorization.test.sh",
+   "descricao": "Contrato de autorizacao do ATIVAR/DESATIVAR perfil (profiles.is_active). Causa raiz (A-039): a policy permissiva de UPDATE \"Admins can update any profile\" usa",
+   "linhas": 313,
    "env": [],
    "npm_scripts": [],
    "workflows": [

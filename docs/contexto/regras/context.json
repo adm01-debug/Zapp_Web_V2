@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f7122998ea4083f75b2e88da3f6d36e46d0ed22",
+  "sha": "299f629d59e385ea823a16247790b4d597e82de9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 12:26 UTC",
-  "files_total": 14893,
-  "code_files": 8400,
-  "code_lines": 1270387
+  "generated_at": "2026-12-01 17:41 UTC",
+  "files_total": 14895,
+  "code_files": 8401,
+  "code_lines": 1270534
  },
  "version": "1.3.2",
- "facts_hash": "7f6344a6bdc613c1",
+ "facts_hash": "59de06155db37242",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3092,
+   ".sql": 3093,
    ".tsx": 2571,
    ".ts": 2112,
    ".mjs": 498,
@@ -27120,12 +27120,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF (OLD.role IS DISTINCT FROM NEW.role) OR (OLD.permissions IS DISTINCT FROM NEW.permissions) OR (OLD.access_level IS DISTINCT FROM NEW.access_level) THEN IF current_setting('app.internal_role_sync', true) = 'true' THEN RETURN NEW; END IF; IF NOT is_admin(auth.uid()) THEN RAISE EXCEPTION 'Only administrators can modify role, permissions, or access_level'; END IF; END IF; IF (OLD.can_download IS DISTINCT FROM NEW.can_download) OR (OLD.max_chats IS DISTINCT FROM NEW.max_chats) OR (OLD.session_invalidated_at IS DISTINCT FROM NEW.session_invalidated_at) OR (OLD.department IS DISTINCT FROM NEW.department) OR (OLD.department_id IS DISTINCT FROM NEW.department_id) THEN IF current_setting('app …",
+    "body": "DECLARE v_privilegio_mudou boolean := false; v_campos text[] := ARRAY[]::text[]; BEGIN IF (OLD.role IS DISTINCT FROM NEW.role) OR (OLD.permissions IS DISTINCT FROM NEW.permissions) OR (OLD.access_level IS DISTINCT FROM NEW.access_level) THEN IF current_setting('app.internal_role_sync', true) = 'true' THEN RETURN NEW; END IF; IF NOT is_admin(auth.uid()) THEN RAISE EXCEPTION 'Only administrators can modify role, permissions, or access_level'; END IF; v_privilegio_mudou := true; IF OLD.role IS DISTINCT FROM NEW.role THEN v_campos := array_append(v_campos, 'role'); END IF; IF OLD.permissions IS DISTINCT FROM NEW.permissions THEN v_campos := array_append(v_campos, 'permissions'); END IF; IF OLD.a …",
     "raises": [
      "Only administrators can modify role, permissions, or access_level",
+     "Only administrators can activate or deactivate a profile",
      "Only administrators or supervisors can modify can_download, max_chats, session_invalidated_at, department, or department_id"
     ],
     "tables": [
@@ -49351,6 +49352,7 @@
    "supabase/migrations/20261129181000_x038_atributos_em_lotes.sql",
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
+   "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -69212,16 +69214,6 @@
     "src": "supabase/migrations/20261015230338_voice_command_logs_lgpd.sql"
    },
    {
-    "function": "prevent_profile_privilege_escalation",
-    "msg": "Only administrators can modify role, permissions, or access_level",
-    "src": "supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql"
-   },
-   {
-    "function": "prevent_profile_privilege_escalation",
-    "msg": "Only administrators or supervisors can modify can_download, max_chats, session_invalidated_at, department, or department_id",
-    "src": "supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql"
-   },
-   {
     "function": "my_network_status",
     "msg": "my_network_status: acesso negado",
     "src": "supabase/migrations/20261016002012_my_network_status.sql"
@@ -70695,6 +70687,21 @@
     "function": "talkx_campaign_send_payload",
     "msg": "talkx_recipient_not_found",
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
+   },
+   {
+    "function": "prevent_profile_privilege_escalation",
+    "msg": "Only administrators can modify role, permissions, or access_level",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
+   },
+   {
+    "function": "prevent_profile_privilege_escalation",
+    "msg": "Only administrators can activate or deactivate a profile",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
+   },
+   {
+    "function": "prevent_profile_privilege_escalation",
+    "msg": "Only administrators or supervisors can modify can_download, max_chats, session_invalidated_at, department, or department_id",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
    },
    {
     "function": "espera_contem",
@@ -79892,8 +79899,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1185,
-   "lines": 120419,
+   "files": 1186,
+   "lines": 120566,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -247473,12 +247480,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF (OLD.role IS DISTINCT FROM NEW.role) OR (OLD.permissions IS DISTINCT FROM NEW.permissions) OR (OLD.access_level IS DISTINCT FROM NEW.access_level) THEN IF current_setting('app.internal_role_sync', true) = 'true' THEN RETURN NEW; END IF; IF NOT is_admin(auth.uid()) THEN RAISE EXCEPTION 'Only administrators can modify role, permissions, or access_level'; END IF; END IF; IF (OLD.can_download IS DISTINCT FROM NEW.can_download) OR (OLD.max_chats IS DISTINCT FROM NEW.max_chats) OR (OLD.session_invalidated_at IS DISTINCT FROM NEW.session_invalidated_at) OR (OLD.department IS DISTINCT FROM NEW.department) OR (OLD.department_id IS DISTINCT FROM NEW.department_id) THEN IF current_setting('app …",
+    "body": "DECLARE v_privilegio_mudou boolean := false; v_campos text[] := ARRAY[]::text[]; BEGIN IF (OLD.role IS DISTINCT FROM NEW.role) OR (OLD.permissions IS DISTINCT FROM NEW.permissions) OR (OLD.access_level IS DISTINCT FROM NEW.access_level) THEN IF current_setting('app.internal_role_sync', true) = 'true' THEN RETURN NEW; END IF; IF NOT is_admin(auth.uid()) THEN RAISE EXCEPTION 'Only administrators can modify role, permissions, or access_level'; END IF; v_privilegio_mudou := true; IF OLD.role IS DISTINCT FROM NEW.role THEN v_campos := array_append(v_campos, 'role'); END IF; IF OLD.permissions IS DISTINCT FROM NEW.permissions THEN v_campos := array_append(v_campos, 'permissions'); END IF; IF OLD.a …",
     "raises": [
      "Only administrators can modify role, permissions, or access_level",
+     "Only administrators can activate or deactivate a profile",
      "Only administrators or supervisors can modify can_download, max_chats, session_invalidated_at, department, or department_id"
     ],
     "tables": [
@@ -260936,16 +260944,6 @@
     "src": "supabase/migrations/20261015230338_voice_command_logs_lgpd.sql"
    },
    {
-    "function": "prevent_profile_privilege_escalation",
-    "msg": "Only administrators can modify role, permissions, or access_level",
-    "src": "supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql"
-   },
-   {
-    "function": "prevent_profile_privilege_escalation",
-    "msg": "Only administrators or supervisors can modify can_download, max_chats, session_invalidated_at, department, or department_id",
-    "src": "supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql"
-   },
-   {
     "function": "my_network_status",
     "msg": "my_network_status: acesso negado",
     "src": "supabase/migrations/20261016002012_my_network_status.sql"
@@ -262419,6 +262417,21 @@
     "function": "talkx_campaign_send_payload",
     "msg": "talkx_recipient_not_found",
     "src": "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql"
+   },
+   {
+    "function": "prevent_profile_privilege_escalation",
+    "msg": "Only administrators can modify role, permissions, or access_level",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
+   },
+   {
+    "function": "prevent_profile_privilege_escalation",
+    "msg": "Only administrators can activate or deactivate a profile",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
+   },
+   {
+    "function": "prevent_profile_privilege_escalation",
+    "msg": "Only administrators or supervisors can modify can_download, max_chats, session_invalidated_at, department, or department_id",
+    "src": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
    },
    {
     "function": "espera_contem",
@@ -271262,6 +271275,7 @@
    "supabase/migrations/20261129181000_x038_atributos_em_lotes.sql",
    "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
    "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
+   "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
    "supabase/tests/admin_inbox_silence.sql",
    "supabase/tests/admin_unlock_login_autorizacao.sql",
    "supabase/tests/agent_workload.sql",
@@ -436506,6 +436520,11 @@
    "lines": 461,
    "uses_service_role": true
   },
+  "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql": {
+   "path": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+   "lines": 147,
+   "uses_service_role": true
+  },
   "supabase/tests/admin_inbox_silence.sql": {
    "path": "supabase/tests/admin_inbox_silence.sql",
    "lines": 310,
@@ -440531,10 +440550,22 @@
   }
  },
  "git": {
-  "sha": "8f7122998ea4083f75b2e88da3f6d36e46d0ed22",
+  "sha": "299f629d59e385ea823a16247790b4d597e82de9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "299f629",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/automation.config.json",
+     "scripts/db-audit/profiles-is-active-authorization.test.sh",
+     "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
+    ]
+   },
    {
     "sha": "8f71229",
     "date": "2026-12-01",
@@ -441125,19 +441156,6 @@
      "docs/pendencias/aa-a-es-por-linha-conversa-reenviar-bloquear-x151.md",
      "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
      "src/components/talkx/tracking/TalkXRecipientRowActions.tsx"
-    ]
-   },
-   {
-    "sha": "342a899",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Contatos: esconde \"Excluir\" e bloqueia \"Alterar tipo\" quando o banco não devolve permissão (SEC-RLS-03) (#3479)",
-    "files": [
-     "docs/pendencias/ora-culo-de-uuid-em-require-contact-edit-permiss-sec03.md",
-     "src/components/contacts/contactPermissions.ts",
-     "src/components/contacts/types.ts",
-     "src/hooks/crm/__tests__/useContactsSearch.test.tsx",
-     "src/hooks/crm/useContactsSearch.ts"
     ]
    }
   ],

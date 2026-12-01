@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f7122998ea4083f75b2e88da3f6d36e46d0ed22",
+  "commit": "299f629d59e385ea823a16247790b4d597e82de9",
   "branch": "main",
-  "data_commit": "2026-12-01T08:50:43-03:00",
+  "data_commit": "2026-12-01T17:40:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "299f629d",
+    "data": "2026-12-01",
+    "assunto": "fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)"
+   },
    {
     "sha": "8f712299",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "9e44804f",
     "data": "2026-12-01",
     "assunto": "Esconder na Evolution GO as ações que sempre respondem \"não suportado\" (E43) (#3495)"
-   },
-   {
-    "sha": "7152a3f3",
-    "data": "2026-12-01",
-    "assunto": "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)"
    }
   ],
-  "arquivos_mudados_7d": 2161,
+  "arquivos_mudados_7d": 2134,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -246,11 +246,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 7
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15045,
+  "arquivos_total": 15047,
   "arquivos_codigo": 5335,
   "linhas_codigo": 988806,
   "rotas": 21,
@@ -326,11 +326,11 @@
   "hooks": 548,
   "edge_functions": 94,
   "tabelas": 226,
-  "migrations": 1185,
+  "migrations": 1186,
   "cron_jobs": 31,
   "testes": 2932,
   "workflows": 26,
-  "scripts": 458,
+  "scripts": 459,
   "docs_md": 4010
  },
  "por_pasta": {

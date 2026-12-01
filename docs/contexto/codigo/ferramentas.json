@@ -5,10 +5,10 @@
   "linguagens": [
    "TypeScript (4688)",
    "Markdown (4010)",
-   "SQL (3092)",
+   "SQL (3093)",
    "JSON (1939)",
    "JavaScript (526)",
-   "Shell (256)",
+   "Shell (257)",
    "Python (125)",
    "YAML (43)"
   ],
@@ -524,6 +524,7 @@
     "scripts/db-audit/notify-due-tasks-authorization.test.sh",
     "scripts/db-audit/pg-cron-escalonamento.test.sh",
     "scripts/db-audit/profiles-can-download-authorization.test.sh",
+    "scripts/db-audit/profiles-is-active-authorization.test.sh",
     "scripts/db-audit/profiles-role-escalation-guard.test.sh",
     "scripts/db-audit/psql-environment.integration.mjs",
     "scripts/db-audit/public-api-disable.test.sh",
