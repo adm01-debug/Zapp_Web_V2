@@ -1,6 +1,6 @@
 # IA-093 — Registro de compromissos
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3481
   - O registro estruturado já existia em `contact_notes` (category `promise`, `author_id`, `due_date`, `is_done`).
     Agora o card "Promessas feitas" da aba Notas (`src/components/inbox/tabs/NotesTab.tsx`, `PromiseItem`) mostra
     quem prometeu ("Por: <nome>") e o selo "Vencida" quando a promessa está aberta com prazo em dia anterior a hoje.
