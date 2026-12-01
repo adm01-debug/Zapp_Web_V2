@@ -1,6 +1,11 @@
 # IA-093 — Registro de compromissos
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+  - O registro estruturado já existia em `contact_notes` (category `promise`, `author_id`, `due_date`, `is_done`).
+    Agora o card "Promessas feitas" da aba Notas (`src/components/inbox/tabs/NotesTab.tsx`, `PromiseItem`) mostra
+    quem prometeu ("Por: <nome>") e o selo "Vencida" quando a promessa está aberta com prazo em dia anterior a hoje.
+  - Fora do escopo: a IA ainda não grava `promises_made`/`pending_items` (jsonb de `conversation_memory`) em
+    `contact_notes`; as promessas do registro continuam sendo lançadas pelo atendente.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
