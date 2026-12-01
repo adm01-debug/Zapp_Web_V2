@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5060e067ce0458a095b03e0a49499acfff13a0a",
+  "sha": "2fa4d67603aec33a6690099bd455e0477617a771",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 05:22 UTC",
+  "generated_at": "2026-12-01 05:31 UTC",
   "files_total": 14842,
   "code_files": 8355,
-  "code_lines": 1261668
+  "code_lines": 1261934
  },
  "version": "1.3.2",
- "facts_hash": "42fd7cdd0979893b",
+ "facts_hash": "a8a56ffb36c9787b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71198,12 +71198,13 @@
      "enqueue_outbound_message",
      "enqueue_rich_outbound_message",
      "get_inbox_contact_summaries",
+     "get_team_inbox",
      "inbox_unread_total",
      "log_audit_event",
      "record_sla_alert",
      "user_has_permission"
     ],
-    "deps_count": 178
+    "deps_count": 179
    },
    {
     "path": "/2fa",
@@ -78553,7 +78554,7 @@
   {
    "module": "src/hooks",
    "files": 1095,
-   "lines": 178004,
+   "lines": 178270,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -85469,7 +85470,8 @@
     "src/hooks/team-chat/useTeamMemberDetails.ts"
    ],
    "get_team_inbox": [
-    "src/hooks/team-chat/useTeamConversations.ts"
+    "src/hooks/team-chat/useTeamConversations.ts",
+    "src/hooks/team-chat/useTeamUnreadTotal.ts"
    ],
    "get_team_messages_page": [
     "src/hooks/team-chat/useTeamMessages.ts"
@@ -120068,6 +120070,11 @@
     "file": "src/hooks/team-chat/useTeamTyping.ts",
     "name": "TYPING_HIDE_MS",
     "value": "4000"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamUnreadTotal.ts",
+    "name": "DEBOUNCE_MS",
+    "value": "500"
    },
    {
     "file": "src/hooks/ui/ctrlKLocal.ts",
@@ -203816,7 +203823,7 @@
    },
    {
     "file": "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
-    "name": "expõe o total do Teams lido do cache do inbox, sem consulta nova"
+    "name": "expõe o total do Teams de useTeamUnreadTotal, repassando o enabled"
    },
    {
     "file": "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
@@ -210344,6 +210351,10 @@
    },
    {
     "file": "src/hooks/team-chat/__tests__/queryKeys.test.ts",
+    "name": "unreadTotal(profileId) é separada do inbox (badge Teams com o módulo fechado)"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/queryKeys.test.ts",
     "name": "messages/reactions/memberProfile/performance/participantStats"
    },
    {
@@ -210916,6 +210927,10 @@
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx",
+    "name": "F83: leitura gravada invalida o total do badge Teams; falha não invalida"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx",
     "name": "não marca leitura quando só existem mensagens próprias"
    },
    {
@@ -211008,23 +211023,35 @@
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
-    "name": "soma o unread_count das conversas em cache, sem consulta nova"
+    "name": "módulo fechado (nunca aberto): soma o unread_count da RPC get_team_inbox"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
-    "name": "não lê o localStorage do hook antigo (contador por conversa)"
+    "name": "módulo fechado com cache velho do inbox (sem observer): não congela, consulta a RPC"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
-    "name": "cache vazio vira 0 (módulo fechado, nada a somar)"
+    "name": "módulo aberto (inbox com observer): soma o cache, sem RPC e sem canal próprio"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
-    "name": "acompanha o cache: marcar como lida zera o badge"
+    "name": "fechar o módulo reconta na chave própria mesmo com cache fresco (staleTime 5 min)"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
-    "name": "conversa sem unread_count não quebra a soma"
+    "name": "sem profile ou desligado: 0, sem RPC e sem canal"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
+    "name": "realtime com o módulo fechado: rajada vira UMA recontagem após 500 ms"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
+    "name": "reconexão do canal reconta na hora, sem debounce"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
+    "name": "linha sem unread_count não quebra a soma"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useTransferConversationDepartment.test.tsx",
@@ -378243,7 +378270,7 @@
   },
   "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx": {
    "path": "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
-   "lines": 298,
+   "lines": 308,
    "is_test": true,
    "rule_comments": [
     "O limite de reconexão do useSupabaseRealtime é por identidade do callback:"
@@ -378271,7 +378298,7 @@
     "reconexão: a volta do canal revalida na hora",
     "desabilitado não consulta nem assina e fica sem selo",
     "assina os canais GLOBAIS compartilhados, não um canal exclusivo do selo",
-    "expõe o total do Teams lido do cache do inbox, sem consulta nova",
+    "expõe o total do Teams de useTeamUnreadTotal, repassando o enabled",
     "título da aba: ",
     "resposta atrasada depois do desmonte não quebra nem escreve no título"
    ]
@@ -389515,7 +389542,7 @@
   },
   "src/hooks/team-chat/queryKeys.ts": {
    "path": "src/hooks/team-chat/queryKeys.ts",
-   "lines": 72,
+   "lines": 78,
    "exports": [
     "const queryKeys"
    ]
@@ -390173,7 +390200,7 @@
   },
   "src/hooks/team-chat/useTeamMessages.ts": {
    "path": "src/hooks/team-chat/useTeamMessages.ts",
-   "lines": 198,
+   "lines": 201,
    "exports": [
     "type TeamMessageEvent",
     "function useTeamMessages"
@@ -390394,10 +390421,19 @@
   },
   "src/hooks/team-chat/useTeamUnreadTotal.ts": {
    "path": "src/hooks/team-chat/useTeamUnreadTotal.ts",
-   "lines": 40,
+   "lines": 133,
    "exports": [
     "const teamUnreadTotalQueryKey",
     "function useTeamUnreadTotal"
+   ],
+   "rpc": [
+    "get_team_inbox"
+   ],
+   "params": [
+    {
+     "name": "DEBOUNCE_MS",
+     "value": "500"
+    }
    ],
    "hooks": [
     "useTeamUnreadTotal"
@@ -390429,7 +390465,7 @@
   },
   "src/hooks/team-chat/__tests__/queryKeys.test.ts": {
    "path": "src/hooks/team-chat/__tests__/queryKeys.test.ts",
-   "lines": 112,
+   "lines": 116,
    "is_test": true,
    "calc_fns": [
     {
@@ -390441,6 +390477,7 @@
    "tests": [
     "queryKeys — valores preservados (regressão)",
     "inbox() é a raiz e inbox(profileId) carrega o perfil",
+    "unreadTotal(profileId) é separada do inbox (badge Teams com o módulo fechado)",
     "messages/reactions/memberProfile/performance/participantStats",
     "members() mantém o join dos ids de membro como último elemento",
     "departments.*",
@@ -390783,12 +390820,13 @@
   },
   "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx",
-   "lines": 205,
+   "lines": 236,
    "is_test": true,
    "tests": [
     "useTeamMessages — página e marcação de leitura por RPC (SL-016)",
     "lê a página pela RPC (limite 200) e entrega em ordem crescente com o remetente montado",
     "marca a conversa como lida com uma RPC só, sem escrever nas tabelas",
+    "F83: leitura gravada invalida o total do badge Teams; falha não invalida",
     "não marca leitura quando só existem mensagens próprias",
     "preenche o status das mensagens próprias com o estado real de leitura"
    ]
@@ -390853,22 +390891,22 @@
   },
   "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
-   "lines": 112,
+   "lines": 231,
    "is_test": true,
-   "errors": [
-    "o badge não pode tocar o Supabase (${prop}); o total vem do cache do inbox"
-   ],
-   "rule_comments": [
-    "`localStorage`), que nenhum consumidor importava e que contava apenas os",
-    "O badge não deve criar uma query sem queryFn: isso emitia erros repetidos"
+   "temporal": [
+    "await waitFor(() => expect(result.current).toBe(4), { timeout: 300 });",
+    "defaultOptions: { queries: { retry: false, staleTime: 5 * 60 * 1000, refetchOnMount: false } },"
    ],
    "tests": [
     "useTeamUnreadTotal (badge Teams)",
-    "soma o unread_count das conversas em cache, sem consulta nova",
-    "não lê o localStorage do hook antigo (contador por conversa)",
-    "cache vazio vira 0 (módulo fechado, nada a somar)",
-    "acompanha o cache: marcar como lida zera o badge",
-    "conversa sem unread_count não quebra a soma"
+    "módulo fechado (nunca aberto): soma o unread_count da RPC get_team_inbox",
+    "módulo fechado com cache velho do inbox (sem observer): não congela, consulta a RPC",
+    "módulo aberto (inbox com observer): soma o cache, sem RPC e sem canal próprio",
+    "fechar o módulo reconta na chave própria mesmo com cache fresco (staleTime 5 min)",
+    "sem profile ou desligado: 0, sem RPC e sem canal",
+    "realtime com o módulo fechado: rajada vira UMA recontagem após 500 ms",
+    "reconexão do canal reconta na hora, sem debounce",
+    "linha sem unread_count não quebra a soma"
    ]
   },
   "src/hooks/team-chat/__tests__/useTransferConversationDepartment.test.tsx": {
@@ -437187,10 +437225,30 @@
   }
  },
  "git": {
-  "sha": "b5060e067ce0458a095b03e0a49499acfff13a0a",
+  "sha": "2fa4d67603aec33a6690099bd455e0477617a771",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2fa4d67",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Badge \"Teams\" da barra lateral conta não lidas com o Team Chat fechado (F83/SL-043/TC-76) (#3488)",
+    "files": [
+     "docs/pendencias/badge-teams-na-barra-lateral-f83.md",
+     "docs/pendencias/badge-teams-na-barra-lateral-sl043.md",
+     "docs/pendencias/badge-teams-na-barra-lateral-tc76.md",
+     "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
+     "src/hooks/inbox/useInboxUnreadTotal.ts",
+     "src/hooks/team-chat/README.md",
+     "src/hooks/team-chat/__tests__/queryKeys.test.ts",
+     "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx",
+     "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
+     "src/hooks/team-chat/queryKeys.ts",
+     "src/hooks/team-chat/useTeamMessages.ts",
+     "src/hooks/team-chat/useTeamUnreadTotal.ts"
+    ]
+   },
    {
     "sha": "b5060e0",
     "date": "2026-12-01",
@@ -437560,173 +437618,23 @@
      "scripts/ci/e2e-recovery.unit.mjs",
      "scripts/ci/marcador-specs.unit.mjs"
     ]
-   },
-   {
-    "sha": "317f98f",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)",
-    "files": [
-     "ESTADO.md",
-     "docs/DB-INVENTORY.md",
-     "docs/pendencias/3-confirmaa-a-es-gravadas-quem-lana-ou-x121.md",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/anexar-ma-dia-por-upload-x129.md",
-     "docs/pendencias/atualizar-projea-a-o-pelo-crm-360-em-lotes-x038.md",
-     "docs/pendencias/autoria-e-fila-do-momento-do-fato-dash022.md",
-     "docs/pendencias/bloco-de-texto-com-contador-validaa-a-o-f76.md",
-     "docs/pendencias/bota-es-de-a-cone-do-crm-360a-a11ycrm04.md",
-     "docs/pendencias/bota-es-lista-quadro-agenda-sem-nome-no-celular-y1601.md",
-     "docs/pendencias/bota-es-na-campanha-x130.md",
-     "docs/pendencias/bucket-privado-talkx-media-x061.md",
-     "docs/pendencias/checagens-de-lana-amento-no-servidor-x120.md",
-     "docs/pendencias/disputa-bot-a-atendente-ia108.md",
-     "docs/pendencias/envio-interativo-com-fallback-x064.md",
-     "docs/pendencias/estoque-a-fluxo-dash024.md",
-     "docs/pendencias/execua-a-o-idempotente-dash084.md",
-     "docs/pendencias/gerenciador-de-links-rastrea-veis-no-editor-x118.md",
-     "docs/pendencias/heatmaps-agregados-no-banco-dash035.md",
-     "docs/pendencias/ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md",
-     "docs/pendencias/metas-agregadas-no-servidor-dash032.md",
-     "docs/pendencias/nps-sem-teto-de-500-dash034.md",
-     "docs/pendencias/previsa-o-heura-stica-95-35-dashcontrols001.md",
-     "docs/pendencias/previsa-o-sem-95-de-confiana-a-dash075.md",
-     "docs/pendencias/projea-a-o-talkx-contact-attributes-x037.md",
-     "docs/pendencias/proteger-na-meros-condia-a-es-ia073.md",
-     "docs/pendencias/rascunho-com-segmentos-ma-dia-bota-es-dias-x119.md",
-     "docs/pendencias/restaurar-rascunho-inteiro-x123.md",
-     "docs/pendencias/testes-de-injea-a-o-de-prompt-ia184.md",
-     "docs/pendencias/total-de-alertas-a-lista-recente-dash068.md",
-     "docs/pendencias/va-rios-segmentos-no-wizard-x127.md",
-     "docs/talkx/ESTADOS.md",
-     "replay-erros.tsv",
-     "scripts/ci/db-inventory-doc.unit.mjs",
-     "scripts/db-audit/dashboard-rls-authorization.test.sh",
-     "scripts/db/gen-db-inventory.mjs",
-     "src/components/contacts/ContactAdvancedFilters.tsx",
-     "src/components/dashboard/AIQuickAccess.tsx",
-     "src/components/dashboard/ActivityHeatmap.tsx",
-     "src/components/dashboard/DemandPrediction.tsx",
-     "src/components/dashboard/SatisfactionMetrics.tsx",
-     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-     "src/components/dashboard/__tests__/ActivityHeatmap.paginacao.test.tsx",
-     "src/components/dashboard/__tests__/SatisfactionMetrics.test.tsx",
-     "src/components/dashboard/__tests__/SatisfactionMetrics.truncamento.test.tsx",
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/__tests__/ChatPanel.drag-drop.test.tsx",
-     "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
-     "src/components/inbox/__tests__/ChatPanel.typing-presence.test.tsx",
-     "src/components/inbox/__tests__/ChatTransferContract.test.tsx",
-     "src/components/inbox/chat/ChatPanelHeader.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanel.entrega-conversa.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatPanelHeader.assumir.test.tsx",
-     "src/components/nps/NPSDashboard.tsx",
-     "src/components/nps/__tests__/NPSDashboard.erro.test.tsx",
-     "src/components/talkx/TalkXCampaignWizard.tsx",
-     "src/components/talkx/TalkXWizardDelivery.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignWizard.uploadMidia.test.tsx",
-     "src/components/talkx/__tests__/talkxInteractiveHydrate.test.ts",
-     "src/components/talkx/__tests__/useCampaignEditor.test.tsx",
-     "src/components/talkx/talkxInteractive.ts",
-     "src/components/talkx/useCampaignEditor.ts",
-     "src/hooks/__tests__/slaDenominadores.test.tsx",
-     "src/hooks/__tests__/useSLAMetrics.test.tsx",
-     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
-     "src/hooks/analytics/useAIStats.ts",
-     "src/hooks/business/__tests__/useNPSSurveys.falha.test.tsx",
-     "src/hooks/business/useNPSSurveys.ts",
-     "src/hooks/business/useOnlineCapacity.ts",
-     "src/hooks/chat/useConversationActions.ts",
-     "src/hooks/integrations/useTalkX.ts",
-     "src/hooks/sla/useSLAMetrics.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/__tests__/ChatPopup.messageBalloon.test.tsx",
-     "src/pages/__tests__/ChatPopup.pagination.test.tsx",
-     "src/pages/__tests__/ChatPopup.rolagem-mensagem-nova.test.tsx",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/ai-conversation-pipeline.ts",
-     "supabase/functions/_shared/preservar-numeros.ts",
-     "supabase/functions/_shared/talkx-interactive-send.ts",
-     "supabase/functions/ai-conversation-analysis/index.ts",
-     "supabase/functions/ai-enhance-message/index.ts",
-     "supabase/functions/chatbot-l1/index.test.ts",
-     "supabase/functions/chatbot-l1/index.ts",
-     "supabase/functions/crm-integration/index.test.ts",
-     "supabase/functions/crm-integration/index.ts",
-     "supabase/functions/send-scheduled-report/index.test.ts",
-     "supabase/functions/send-scheduled-report/index.ts",
-     "supabase/functions/talkx-send/process-recipient.ts",
-     "supabase/functions/talkx-send/x119-interactive-send.test.ts",
-     "supabase/migrations/20261129140000_dash034_nps_agregado_no_banco.sql",
-     "supabase/migrations/20261129150000_dash035_heatmap_agregado_no_banco.sql",
-     "supabase/migrations/20261129160000_ia108_lease_de_posse_bot_atendente.sql",
-     "supabase/migrations/20261129161000_ia108_transfer_registra_posse.sql",
-     "supabase/migrations/20261129162000_ia108_assumir_e_devolver_registram_posse.sql",
-     "supabase/migrations/20261129170000_dash022_sla_autoria_do_fato.sql",
-     "supabase/migrations/20261129171000_dash024_estoque_x_fluxo.sql",
-     "supabase/migrations/20261129172000_dash084_execucao_idempotente.sql",
-     "supabase/migrations/20261129173000_x061_bucket_talkx_media.sql",
-     "supabase/migrations/20261129180000_x037_projecao_atributos_crm.sql",
-     "supabase/migrations/20261129181000_x038_atributos_em_lotes.sql",
-     "supabase/migrations/20261129190000_x119_x130_campanha_interativa.sql",
-     "supabase/migrations/20261129190100_x119_rpc_rascunho_interativo.sql",
-     "tests/contracts/ia066-tempos-medidos.contract.test.ts",
-     "tests/contracts/ia073-numeros-preservados.contract.test.ts",
-     "tests/contracts/ia184-injecao-de-prompt.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    6
+    5
    ],
    [
     "docs/pendencias/_ordem.md",
-    3
+    2
    ],
    [
     "supabase/functions/send-scheduled-report/index.test.ts",
-    3
+    2
    ],
    [
     "supabase/functions/send-scheduled-report/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/chatbot-l1/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/chatbot-l1/index.ts",
-    2
-   ],
-   [
-    "ESTADO.md",
-    2
-   ],
-   [
-    "docs/pendencias/bloco-de-texto-com-contador-validaa-a-o-f76.md",
-    2
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
-    "docs/pendencias/total-de-alertas-a-lista-recente-dash068.md",
-    2
-   ],
-   [
-    "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-    2
-   ],
-   [
-    "docs/pendencias/ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md",
-    2
-   ],
-   [
-    "docs/pendencias/proteger-na-meros-condia-a-es-ia073.md",
     2
    ],
    [
@@ -437742,19 +437650,55 @@
     2
    ],
    [
+    "docs/pendencias/badge-teams-na-barra-lateral-f83.md",
+    1
+   ],
+   [
+    "docs/pendencias/badge-teams-na-barra-lateral-sl043.md",
+    1
+   ],
+   [
+    "docs/pendencias/badge-teams-na-barra-lateral-tc76.md",
+    1
+   ],
+   [
+    "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/inbox/useInboxUnreadTotal.ts",
+    1
+   ],
+   [
+    "src/hooks/team-chat/README.md",
+    1
+   ],
+   [
+    "src/hooks/team-chat/__tests__/queryKeys.test.ts",
+    1
+   ],
+   [
+    "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/team-chat/queryKeys.ts",
+    1
+   ],
+   [
+    "src/hooks/team-chat/useTeamMessages.ts",
+    1
+   ],
+   [
+    "src/hooks/team-chat/useTeamUnreadTotal.ts",
+    1
+   ],
+   [
     "docs/pendencias/abster-se-sem-fundamento-ia089.md",
-    1
-   ],
-   [
-    "docs/pendencias/fontes-gerenciais-do-supervisor-a5.md",
-    1
-   ],
-   [
-    "docs/pendencias/supervisor-com-ma-tricas-reais-ia117.md",
-    1
-   ],
-   [
-    "src/components/admin/SupervisorCopilot.tsx",
     1
    ]
   ]

@@ -11528,6 +11528,7 @@
     "get_conversation_tab_counts",
     "get_inbox_contact_summaries",
     "get_last_message_dates",
+    "get_team_inbox",
     "inbox_unread_total",
     "search_contacts",
     "set_conversations_status",
@@ -12378,6 +12379,7 @@
     "hooks/crm",
     "hooks/inbox",
     "hooks/system",
+    "hooks/team-chat",
     "pages",
     "services"
    ],
@@ -14115,7 +14117,7 @@
    "modulo": "hooks/team-chat",
    "arquivos": 22,
    "testes": 29,
-   "linhas": 2408,
+   "linhas": 2510,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14309,6 +14311,7 @@
     "config",
     "hooks/auth",
     "hooks/crm",
+    "hooks/realtime",
     "hooks/ui",
     "integrations/supabase",
     "lib"

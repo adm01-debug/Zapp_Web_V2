@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5060e067ce0458a095b03e0a49499acfff13a0a` (2026-12-01T02:18:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2fa4d67603aec33a6690099bd455e0477617a771` (2026-12-01T02:29:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14995 |
 | arquivos_codigo | 5290 |
-| linhas_codigo | 980087 |
+| linhas_codigo | 980353 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97850 nós · 164445 arestas · 9013 comunidades · grafo do commit `b5060e06`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), lucide-react (1498), TalkXSuppression.tsx (1462), cn (1399), react (1244), vitest (938), validation.ts (575), DashboardView.tsx (514), useMyWorkItems.ts (508), ref_https (507), ref_node_fs (507), ExternalProductManagement.tsx (440)
+- 97854 nós · 164465 arestas · 8912 comunidades · grafo do commit `2fa4d676`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5509), lucide-react (1640), react (1553), vitest (1539), tooltip.tsx (1167), ExternalProductManagement.tsx (852), ref_node_fs (719), cn (659), TalkXSuppression.tsx (562), ChatPanel.tsx (475), validation.ts (420), FilesTab.tsx (418)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `2fa4d676` Badge "Teams" da barra lateral conta não lidas com o Team Chat fechado (F83/SL-043/TC-76) (#3488)
 - 2026-12-01 `b5060e06` Chatbot L1 deixa de responder sem artigo relevante e separa falha da base de base vazia (IA-089) (#3486)
 - 2026-12-01 `c9a1e139` Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)
 - 2026-12-01 `352de8d5` Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `ef84708f` Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)
 - 2026-11-30 `82baa7d4` Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)
 - 2026-11-30 `684bf4ed` Relatório agendado só é enviado se o criador ainda for admin/supervisor; "Enviar agora" mostra o estado real (DASH-085) 
-- 2026-11-30 `2d503f4c` docs(pendencias): IA-066, IA-073 e SLAESC marcados como publicados (#3483)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -10494,7 +10494,7 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/features/talk-me/useTalkMeQueue.ts",
     "src/hooks/business/useQueues.ts",
@@ -10503,7 +10503,8 @@
     "src/hooks/crm/useContactEnrichedData.ts",
     "src/hooks/inbox/useInboxUnreadTotal.ts",
     "src/hooks/realtime/index.ts",
-    "src/hooks/realtime/useGlobalIncomingMessageAlerts.tsx"
+    "src/hooks/realtime/useGlobalIncomingMessageAlerts.tsx",
+    "src/hooks/team-chat/useTeamUnreadTotal.ts"
    ],
    "coberto_por_testes": 6
   },
@@ -12735,7 +12736,7 @@
    "hooks_exportados": [
     "useTeamMessages"
    ],
-   "linhas": 198,
+   "linhas": 201,
    "dominio": "hooks/team-chat",
    "tabelas": [],
    "rpcs": [
@@ -12878,15 +12879,20 @@
    "hooks_exportados": [
     "useTeamUnreadTotal"
    ],
-   "linhas": 40,
+   "linhas": 133,
    "dominio": "hooks/team-chat",
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "get_team_inbox"
+   ],
    "edges": [],
    "hooks_internos": [
     "useAuth",
     "useCallback",
+    "useEffect",
+    "useQuery",
     "useQueryClient",
+    "useRef",
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
@@ -12894,7 +12900,7 @@
    "usado_por_arquivos": [
     "src/hooks/inbox/useInboxUnreadTotal.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/ui/use-mobile.tsx",

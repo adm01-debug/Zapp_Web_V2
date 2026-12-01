@@ -19082,10 +19082,9 @@
   {
    "arquivo": "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
    "tipo": "unit",
-   "linhas": 298,
+   "linhas": 308,
    "testa": [
-    "src/hooks/inbox/useInboxUnreadTotal.ts",
-    "src/hooks/team-chat/useTeamUnreadTotal.ts"
+    "src/hooks/inbox/useInboxUnreadTotal.ts"
    ],
    "casos": 11
   },
@@ -20519,11 +20518,11 @@
   {
    "arquivo": "src/hooks/team-chat/__tests__/queryKeys.test.ts",
    "tipo": "unit",
-   "linhas": 112,
+   "linhas": 116,
    "testa": [
     "src/hooks/team-chat/queryKeys.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/rls-contract.test.ts",
@@ -20731,11 +20730,12 @@
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamMessages.test.tsx",
    "tipo": "unit",
-   "linhas": 205,
+   "linhas": 236,
    "testa": [
+    "src/hooks/team-chat/queryKeys.ts",
     "src/hooks/team-chat/useTeamMessages.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamPerformance.test.ts",
@@ -20767,11 +20767,12 @@
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTeamUnreadTotal.test.tsx",
    "tipo": "unit",
-   "linhas": 112,
+   "linhas": 231,
    "testa": [
+    "src/hooks/team-chat/queryKeys.ts",
     "src/hooks/team-chat/useTeamUnreadTotal.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/useTransferConversationDepartment.test.tsx",
@@ -27730,7 +27731,7 @@
   "src/hooks/tasks/workItemLabels.ts": 1,
   "src/hooks/tasks/workItemMachine.ts": 3,
   "src/hooks/tasks/workItemPresets.ts": 5,
-  "src/hooks/team-chat/queryKeys.ts": 6,
+  "src/hooks/team-chat/queryKeys.ts": 8,
   "src/hooks/team-chat/teamChatTypes.ts": 11,
   "src/hooks/team-chat/uploadTeamMedia.ts": 1,
   "src/hooks/team-chat/useActiveDepartments.ts": 1,
@@ -27746,7 +27747,7 @@
   "src/hooks/team-chat/useTeamPerformance.ts": 1,
   "src/hooks/team-chat/useTeamReadState.ts": 1,
   "src/hooks/team-chat/useTeamTyping.ts": 2,
-  "src/hooks/team-chat/useTeamUnreadTotal.ts": 2,
+  "src/hooks/team-chat/useTeamUnreadTotal.ts": 1,
   "src/hooks/ui/ctrlKLocal.ts": 1,
   "src/hooks/ui/use-mobile.tsx": 2,
   "src/hooks/ui/use-toast.ts": 13,

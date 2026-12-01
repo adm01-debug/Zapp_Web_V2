@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2486,
- "arestas": 8575,
+ "arestas": 8578,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 452
+   "importado_por": 453
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -634,14 +634,14 @@
    "importado_por": 7
   },
   {
+   "modulo": "hooks/realtime",
+   "depende_de": 10,
+   "importado_por": 16
+  },
+  {
    "modulo": "components/catalog",
    "depende_de": 13,
    "importado_por": 12
-  },
-  {
-   "modulo": "hooks/realtime",
-   "depende_de": 10,
-   "importado_por": 15
   },
   {
    "modulo": "hooks/communication",

@@ -10445,7 +10445,10 @@
   ],
   "src/hooks/team-chat/useTeamUnreadTotal.ts": [
    "src/hooks/auth/useAuth.tsx",
-   "src/hooks/team-chat/teamChatTypes.ts"
+   "src/hooks/realtime/useSupabaseRealtime.ts",
+   "src/hooks/team-chat/queryKeys.ts",
+   "src/hooks/team-chat/teamChatTypes.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/ui/index.ts": [
    "src/hooks/ui/use-mobile.tsx",
