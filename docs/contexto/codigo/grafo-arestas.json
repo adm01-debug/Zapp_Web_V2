@@ -6620,6 +6620,7 @@
    "src/components/ui/select.tsx",
    "src/hooks/integrations/useTalkX.ts",
    "src/hooks/integrations/useTalkXAbStats.ts",
+   "src/hooks/integrations/useTalkXCampaignMessagesPage.ts",
    "src/hooks/integrations/useTalkXMonitorPanel.ts",
    "src/hooks/integrations/useTalkXResumeChecklist.ts",
    "src/lib/chart-theme.ts",
@@ -9711,6 +9712,9 @@
   ],
   "src/hooks/integrations/useTalkXCampaignLogs.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/supabaseHelpers.ts"
+  ],
+  "src/hooks/integrations/useTalkXCampaignMessagesPage.ts": [
    "src/lib/supabaseHelpers.ts"
   ],
   "src/hooks/integrations/useTalkXCampaignPace.ts": [

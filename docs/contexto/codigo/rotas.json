@@ -512,6 +512,7 @@
     "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignLogs",
+    "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
@@ -1060,6 +1061,7 @@
     "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignLogs",
+    "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
@@ -1534,7 +1536,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1646
+   "arquivos_puxados": 1647
   },
   {
    "protegida": false,
@@ -8241,6 +8243,7 @@
     "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignLogs",
+    "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
@@ -8333,6 +8336,7 @@
     "useTalkXAbStats",
     "useTalkXAnalytics",
     "useTalkXCampaignLogs",
+    "useTalkXCampaignMessagesPage",
     "useTalkXCampaignPace",
     "useTalkXCampaignRevenue",
     "useTalkXCampaignSummary",
@@ -8480,7 +8484,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 288
+   "arquivos_puxados": 289
   },
   {
    "id": "talkx-kit",

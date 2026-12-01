@@ -11990,12 +11990,13 @@
     "TalkXCampaignRunning"
    ],
    "export_default": null,
-   "linhas": 957,
+   "linhas": 951,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useDecidirTalkXAbWinner",
     "useTalkX",
     "useTalkXAbStats",
+    "useTalkXCampaignMessagesPage",
     "useTalkXLifecycleWith",
     "useTalkXMonitorPanel",
     "useTalkXResumeChecklist"

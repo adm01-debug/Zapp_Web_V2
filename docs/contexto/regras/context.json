@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fb098c7edd2c2ff3b8833445552d3cdf0d3d4c7d",
+  "sha": "8c6d4a67dcc6cd42e78df10af31be777b48421f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 03:50 UTC",
-  "files_total": 14834,
-  "code_files": 8347,
-  "code_lines": 1259999
+  "generated_at": "2026-12-01 04:00 UTC",
+  "files_total": 14836,
+  "code_files": 8349,
+  "code_lines": 1260247
  },
  "version": "1.3.2",
- "facts_hash": "6e4958b2864e1733",
+ "facts_hash": "67455067ebad8cab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".sql": 3092,
    ".tsx": 2544,
-   ".ts": 2086,
+   ".ts": 2088,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -76356,6 +76356,10 @@
     "file": "src/hooks/integrations/useTalkXCampaignLogs.ts"
    },
    {
+    "name": "useTalkXCampaignMessagesPage",
+    "file": "src/hooks/integrations/useTalkXCampaignMessagesPage.ts"
+   },
+   {
     "name": "useTalkXCampaignPace",
     "file": "src/hooks/integrations/useTalkXCampaignPace.ts"
    },
@@ -78194,7 +78198,7 @@
   {
    "module": "src/components",
    "files": 2367,
-   "lines": 402952,
+   "lines": 402953,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78541,8 +78545,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1090,
-   "lines": 177504,
+   "files": 1092,
+   "lines": 177751,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -119390,6 +119394,11 @@
     "file": "src/hooks/integrations/useTalkXCampaignLogs.ts",
     "name": "TALKX_CAMPAIGN_LOG_PAGE_SIZE",
     "value": "100"
+   },
+   {
+    "file": "src/hooks/integrations/useTalkXCampaignMessagesPage.ts",
+    "name": "MESSAGES_PAGE_SIZE",
+    "value": "50"
    },
    {
     "file": "src/hooks/integrations/useTalkXCampaignTimeline.ts",
@@ -205554,6 +205563,42 @@
     "name": "resolve o nome dos destinatários da página carregada"
    },
    {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "fetchMessagesPage (X141)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "página cheia devolve o cursor updated_at|id da linha mais antiga, com microssegundos intactos"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "página incompleta encerra a lista (nextCursor nulo)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "com cursor, filtra no servidor pelo par updated_at|id"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "erro do Supabase é lançado, não vira lista vazia"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "achata as páginas sem repetir id"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "useTalkXCampaignMessagesPage (X141)"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "erro da consulta vira isError com a mensagem do servidor"
+   },
+   {
+    "file": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+    "name": "sem campanha não consulta"
+   },
+   {
     "file": "src/hooks/integrations/__tests__/useTalkXCampaignPace.test.ts",
     "name": "paceFromServer (X018)"
    },
@@ -260501,10 +260546,6 @@
    {
     "file": "src/components/talkx/TalkXCampaignPaused.tsx",
     "limit": "2000"
-   },
-   {
-    "file": "src/components/talkx/TalkXCampaignRunning.tsx",
-    "limit": "100"
    },
    {
     "file": "src/components/talkx/TalkXCampaignRunning.tsx",
@@ -347370,7 +347411,7 @@
   },
   "src/components/talkx/TalkXCampaignRunning.tsx": {
    "path": "src/components/talkx/TalkXCampaignRunning.tsx",
-   "lines": 957,
+   "lines": 951,
    "exports": [
     "function TalkXCampaignRunning"
    ],
@@ -347434,7 +347475,6 @@
    ],
    "doc": "TalkXCampaignRunning.tsx — E77: Tela \"Campanha em Andamento\"",
    "pagination": [
-    "100",
     "50"
    ]
   },
@@ -349577,11 +349617,11 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignRunning.states.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignRunning.states.test.tsx",
-   "lines": 344,
+   "lines": 351,
    "is_test": true,
    "rule_comments": [
     "* A regra da etapa: consulta que FALHA mostra o ERRO, nunca o vazio. Antes desta correção a",
-    "Resposta por `limit(n)`: 200 = destinatários, 100 = mensagens, 50 = logs, 2000 = histórico.",
+    "Resposta por `limit(n)`: 200 = destinatários, 50 = logs, 2000 = histórico.",
     "Cadeia thenable genérica: o componente só lê listas via .select().eq().order().limit(n)."
    ],
    "tests": [
@@ -379697,6 +379737,27 @@
    ],
    "uses_service_role": true
   },
+  "src/hooks/integrations/useTalkXCampaignMessagesPage.ts": {
+   "path": "src/hooks/integrations/useTalkXCampaignMessagesPage.ts",
+   "lines": 109,
+   "exports": [
+    "const MESSAGES_PAGE_SIZE",
+    "type TalkXCampaignMessageRow",
+    "interface TalkXCampaignMessagesPage",
+    "function fetchMessagesPage",
+    "function flattenMessagePages",
+    "function useTalkXCampaignMessagesPage"
+   ],
+   "params": [
+    {
+     "name": "MESSAGES_PAGE_SIZE",
+     "value": "50"
+    }
+   ],
+   "hooks": [
+    "useTalkXCampaignMessagesPage"
+   ]
+  },
   "src/hooks/integrations/useTalkXCampaignPace.ts": {
    "path": "src/hooks/integrations/useTalkXCampaignPace.ts",
    "lines": 192,
@@ -382255,6 +382316,23 @@
     "carrega a primeira página e ",
     "sem campanha selecionada não chama a RPC",
     "resolve o nome dos destinatários da página carregada"
+   ]
+  },
+  "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts": {
+   "path": "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+   "lines": 138,
+   "is_test": true,
+   "doc": "X141: a aba \"Mensagens\" da campanha em andamento pagina por cursor no servidor (`updated_at|id`), em vez de parar nas 100 linhas mais recentes.",
+   "tests": [
+    "fetchMessagesPage (X141)",
+    "página cheia devolve o cursor updated_at|id da linha mais antiga, com microssegundos intactos",
+    "página incompleta encerra a lista (nextCursor nulo)",
+    "com cursor, filtra no servidor pelo par updated_at|id",
+    "erro do Supabase é lançado, não vira lista vazia",
+    "achata as páginas sem repetir id",
+    "useTalkXCampaignMessagesPage (X141)",
+    "erro da consulta vira isError com a mensagem do servidor",
+    "sem campanha não consulta"
    ]
   },
   "src/hooks/integrations/__tests__/useTalkXCampaignPace.test.ts": {
@@ -436624,10 +436702,24 @@
   }
  },
  "git": {
-  "sha": "fb098c7edd2c2ff3b8833445552d3cdf0d3d4c7d",
+  "sha": "8c6d4a67dcc6cd42e78df10af31be777b48421f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8c6d4a6",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)",
+    "files": [
+     "docs/pendencias/rpcs-paginadas-de-destinata-rios-e-linha-do-temp-x141.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/talkx/TalkXCampaignRunning.tsx",
+     "src/components/talkx/__tests__/TalkXCampaignRunning.states.test.tsx",
+     "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
+     "src/hooks/integrations/useTalkXCampaignMessagesPage.ts"
+    ]
+   },
    {
     "sha": "fb098c7",
     "date": "2026-12-01",
@@ -437120,80 +437212,6 @@
     "files": [
      "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md"
     ]
-   },
-   {
-    "sha": "7f0ca35",
-    "date": "2026-11-28",
-    "author": "github-actions[bot]",
-    "subject": "chore(contexto): main recebe o snapshot gerado (automatico) (#3434)",
-    "files": [
-     "docs/contexto/00-INDEX.md",
-     "docs/contexto/codigo/GRAPH_REPORT.md",
-     "docs/contexto/codigo/INDEX.md",
-     "docs/contexto/codigo/banco.json",
-     "docs/contexto/codigo/baseline.json",
-     "docs/contexto/codigo/componentes.json",
-     "docs/contexto/codigo/convencoes.json",
-     "docs/contexto/codigo/edge-functions.json",
-     "docs/contexto/codigo/ferramentas.json",
-     "docs/contexto/codigo/grafo-arestas.json",
-     "docs/contexto/codigo/grafo-graphify.json",
-     "docs/contexto/codigo/grafo.json",
-     "docs/contexto/codigo/hooks.json",
-     "docs/contexto/codigo/logica.json",
-     "docs/contexto/codigo/manifest.json",
-     "docs/contexto/codigo/modulos.json",
-     "docs/contexto/codigo/rotas.json",
-     "docs/contexto/codigo/scripts.json",
-     "docs/contexto/codigo/testes.json",
-     "docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md",
-     "docs/contexto/regras/10-ACESSO-E-SEGURANCA.md",
-     "docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md",
-     "docs/contexto/regras/context.json",
-     "docs/contexto/regras/manifest.json",
-     "docs/contexto/supabase/CHANGELOG.md",
-     "docs/contexto/supabase/README.md",
-     "docs/contexto/supabase/functions.md",
-     "docs/contexto/supabase/functions/public/admin_list_cron_jobs__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/e2e_cleanup__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/e2e_cleanup_conversation_closures__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/guard_talkx_template_update__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/resolve_network_policy__6c1e2617d5c39e39.sql",
-     "docs/contexto/supabase/functions/public/run_copilot_retention__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/set_talkx_template_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/talkx_campaign_pace__bb5b5d5e016ff1cd.sql",
-     "docs/contexto/supabase/functions/public/talkx_connection_send_budget__fce2cc40d1afd926.sql",
-     "docs/contexto/supabase/indexes.md",
-     "docs/contexto/supabase/lints.md",
-     "docs/contexto/supabase/manifest.json",
-     "docs/contexto/supabase/migrations.md",
-     "docs/contexto/supabase/policies.md",
-     "docs/contexto/supabase/realtime.md",
-     "docs/contexto/supabase/relationships.md",
-     "docs/contexto/supabase/snapshot.json",
-     "docs/contexto/supabase/stats.json",
-     "docs/contexto/supabase/stats.md",
-     "docs/contexto/supabase/tables.md",
-     "docs/contexto/supabase/tables/public/ai_providers.md",
-     "docs/contexto/supabase/tables/public/campaign_contacts.md",
-     "docs/contexto/supabase/tables/public/campaigns.md",
-     "docs/contexto/supabase/tables/public/chatbot_flows.md",
-     "docs/contexto/supabase/tables/public/conversation_tasks.md",
-     "docs/contexto/supabase/tables/public/copilot_retention_aggregates.md",
-     "docs/contexto/supabase/tables/public/followup_sequences.md",
-     "docs/contexto/supabase/tables/public/followup_steps.md",
-     "docs/contexto/supabase/tables/public/geo_blocking_settings.md",
-     "docs/contexto/supabase/tables/public/messages.md",
-     "docs/contexto/supabase/tables/public/meta_capi_events.md",
-     "docs/contexto/supabase/tables/public/products.md",
-     "docs/contexto/supabase/tables/public/scheduled_reports.md",
-     "docs/contexto/supabase/tables/public/security_alerts.md",
-     "docs/contexto/supabase/tables/public/talkx_templates.md",
-     "docs/contexto/supabase/tables/public/webhook_failures.md",
-     "docs/contexto/supabase/tables/public/whatsapp_connections.md",
-     "docs/contexto/supabase/tables/public/whatsapp_templates.md",
-     "docs/contexto/supabase/triggers.md"
-    ]
    }
   ],
   "hot_files": [
@@ -437212,6 +437230,10 @@
    [
     "supabase/functions/send-scheduled-report/index.ts",
     3
+   ],
+   [
+    "docs/talkx/ESTADOS.md",
+    2
    ],
    [
     "docs/pendencias/total-de-alertas-a-lista-recente-dash068.md",
@@ -437271,10 +437293,6 @@
    ],
    [
     "src/components/talkx/TalkXWizardDelivery.tsx",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ]
   ]

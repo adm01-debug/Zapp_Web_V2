@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (459)",
+   "src/hooks (460)",
    "src/components (73)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2157)",
+   "co-localizado (__tests__) (2158)",
    "outro (261)",
    "co-localizado (*.test) (206)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)",
    "Metas do agente: \"Contatos Atendidos\" conta conversas respondidas e \"Taxa de Resolução\" conta encerramentos (#3484)",
    "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)",
    "Contatos: esconde \"Excluir\" e bloqueia \"Alterar tipo\" quando o banco não devolve permissão (SEC-RLS-03) (#3479)",
-   "Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)",
-   "Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)"
+   "Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
