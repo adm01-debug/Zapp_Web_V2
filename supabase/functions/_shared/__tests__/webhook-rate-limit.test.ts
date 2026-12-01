@@ -23,6 +23,7 @@ const ENV = {
   GMAIL_OIDC_EMAIL: "pubsub@stub.iam.gserviceaccount.com",
   WHATSAPP_APP_SECRET: "segredo-de-teste",
   BITRIX_WEBHOOK_URL: "https://bitrix.stub/rest/1/abc",
+  SYNC_CALLS_SHARED_SECRET: "segredo-dedicado-do-n8n-de-teste",
 };
 
 interface Chamada {
@@ -198,12 +199,34 @@ Deno.test("whatsapp-webhook: limiter liberando -> segue até o gate HMAC (401 se
 Deno.test("sync-call-records: limiter negando -> 429 mesmo com Bearer válido, sem chamar o Bitrix", async () => {
   await comLimiter(false, async (calls) => {
     const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.41", {
-      authorization: `Bearer ${ENV.SUPABASE_SERVICE_ROLE_KEY}`,
+      authorization: `Bearer ${ENV.SYNC_CALLS_SHARED_SECRET}`,
     }));
     await assert429(res);
     assertLimiterConsultado(calls, "sync-call-records", "198.51.100.41", 30);
     assert(!calls.some((c) => c.url.includes("bitrix.stub")), "o Bitrix não pode ser chamado");
     assertEquals(efeitos(calls).length, 0);
+  });
+});
+
+Deno.test("sync-call-records (A-056): a service_role NAO e mais senha de entrada -> 401", async () => {
+  await comLimiter(true, async (calls) => {
+    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.43", {
+      authorization: `Bearer ${ENV.SUPABASE_SERVICE_ROLE_KEY}`,
+    }));
+    assertEquals(res.status, 401);
+    await res.body?.cancel();
+    assert(!calls.some((c) => c.url.includes("bitrix.stub")), "o Bitrix nao pode ser chamado");
+    assertEquals(efeitos(calls).length, 0);
+  });
+});
+
+Deno.test("sync-call-records (A-056): o segredo dedicado passa do gate do Bearer", async () => {
+  await comLimiter(true, async () => {
+    const res = await handleSyncCallRecords(post("http://localhost/functions/v1/sync-call-records", "198.51.100.44", {
+      authorization: `Bearer ${ENV.SYNC_CALLS_SHARED_SECRET}`,
+    }));
+    assert(res.status !== 401, `esperava passar do gate, veio ${res.status}`);
+    await res.body?.cancel();
   });
 });
 

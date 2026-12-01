@@ -896,8 +896,8 @@
     },
     {
       "path": "supabase/functions/sync-call-records/index.ts",
-      "bytes": 10523,
-      "sha256": "6b2a3722068467de4ff17937fcfaa99f0c02304eb9ddc6925ed439bda8cf09d6"
+      "bytes": 11072,
+      "sha256": "f77298e70f396807366a86317b47dceff9542dd3d655a8cb19c7b8d43a4cb11d"
     },
     {
       "path": "supabase/functions/talkx-ai/index.ts",
@@ -2783,7 +2783,7 @@
       "name": "sync-call-records",
       "entrypoint": "supabase/functions/sync-call-records/index.ts",
       "verify_jwt": false,
-      "source_sha256": "a1fd3318c1e6859932b39f6be29addf5d50c70c9c1ecc9c9d68bfa3ce5db62c9",
+      "source_sha256": "3bbd984e2958b3236c727b19640a57faa78a3ff52a638a9c36ab8afc3126587e",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/cron-secret-auth.ts",
@@ -3067,5 +3067,5 @@
       ]
     }
   ],
-  "manifest_sha256": "4f1935f6549625193ddaa96b4e39b7d22ee1b4be45e134f3311252f84719f222"
+  "manifest_sha256": "3c24453e669f84545d4bf897f912b8f4cb8aa0b3bf92f8a02e15d071a0e15080"
 }
