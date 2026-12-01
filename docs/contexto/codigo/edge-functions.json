@@ -33,6 +33,7 @@
   "supabase/functions/_shared/__tests__/ai-context-atomic-persist.test.ts",
   "supabase/functions/_shared/__tests__/ai-context-revalidation.test.ts",
   "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
+  "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
   "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
   "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
   "supabase/functions/_shared/__tests__/ai-response-contracts.test.ts",

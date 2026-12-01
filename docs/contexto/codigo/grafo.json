@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2486,
- "arestas": 8578,
+ "arestas": 8579,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -149,11 +149,11 @@
    "importado_por": 40
   },
   {
-   "arquivo": "src/lib/supabaseHelpers.ts",
-   "importado_por": 39
+   "arquivo": "supabase/functions/_shared/ai-usage.ts",
+   "importado_por": 40
   },
   {
-   "arquivo": "supabase/functions/_shared/ai-usage.ts",
+   "arquivo": "src/lib/supabaseHelpers.ts",
    "importado_por": 39
   },
   {

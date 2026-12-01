@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2897,
+ "total": 2898,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2597
+  "unit": 2598
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2162
+   "arquivos": 2163
   },
   {
    "padrao": "outro",
@@ -23269,6 +23269,15 @@
    "casos": 16
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+   "tipo": "unit",
+   "linhas": 164,
+   "testa": [
+    "supabase/functions/_shared/ai-guards.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
    "tipo": "unit",
    "linhas": 378,
@@ -24102,11 +24111,11 @@
   {
    "arquivo": "supabase/functions/_shared/ai-usage.test.ts",
    "tipo": "unit",
-   "linhas": 1714,
+   "linhas": 1754,
    "testa": [
     "supabase/functions/_shared/ai-usage.ts"
    ],
-   "casos": 59
+   "casos": 63
   },
   {
    "arquivo": "supabase/functions/_shared/assistant-gateway.test.ts",
@@ -28011,7 +28020,7 @@
   "supabase/functions/_shared/ai-conversation-pipeline.ts": 3,
   "supabase/functions/_shared/ai-feature-flags.ts": 2,
   "supabase/functions/_shared/ai-generate.ts": 17,
-  "supabase/functions/_shared/ai-guards.ts": 1,
+  "supabase/functions/_shared/ai-guards.ts": 2,
   "supabase/functions/_shared/ai-image-input.ts": 2,
   "supabase/functions/_shared/ai-jobs.ts": 1,
   "supabase/functions/_shared/ai-json.ts": 1,

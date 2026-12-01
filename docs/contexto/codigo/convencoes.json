@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2162)",
+   "co-localizado (__tests__) (2163)",
    "outro (261)",
    "co-localizado (*.test) (206)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)",
    "Inbox mostra o texto que o cliente tocou em resposta a botão/lista (L-02) (#3489)",
    "Badge \"Teams\" da barra lateral conta não lidas com o Team Chat fechado (F83/SL-043/TC-76) (#3488)",
    "Chatbot L1 deixa de responder sem artigo relevante e separa falha da base de base vazia (IA-089) (#3486)",
-   "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)",
-   "Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)"
+   "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

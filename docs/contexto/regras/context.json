@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "728988a3058ee2e8cbecd2e9c32f7feb82b95bc5",
+  "sha": "7f73185bf40ca08977680df89302ae998f187fb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 05:48 UTC",
-  "files_total": 14843,
-  "code_files": 8356,
-  "code_lines": 1262160
+  "generated_at": "2026-12-01 06:04 UTC",
+  "files_total": 14844,
+  "code_files": 8357,
+  "code_lines": 1262411
  },
  "version": "1.3.2",
- "facts_hash": "98cc3059ddcc13cc",
+ "facts_hash": "4138fc08a8abd13f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".sql": 3092,
    ".tsx": 2546,
-   ".ts": 2093,
+   ".ts": 2094,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -79631,8 +79631,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 446,
-   "lines": 135230,
+   "files": 447,
+   "lines": 135481,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -84857,6 +84857,7 @@
     "scripts/e2e-isolated/tls-edge-probe.ts",
     "supabase/functions/_shared/__tests__/ai-auth-service-path.test.ts",
     "supabase/functions/_shared/__tests__/ai-auth.test.ts",
+    "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
     "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
     "supabase/functions/_shared/ai-auth.ts",
     "supabase/functions/_shared/ai-budget.ts",
@@ -84899,6 +84900,7 @@
    "SUPABASE_URL": [
     "scripts/ai-context/cenarios.mjs",
     "scripts/db-tests/run-all.mjs",
+    "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
     "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
     "supabase/functions/_shared/ai-budget.ts",
     "supabase/functions/_shared/ai-circuit.ts",
@@ -105947,6 +105949,14 @@
     "text": "2) Authoritative shared/atomic limit (edge_rate_limits via ai_rate_limit_hit)."
    },
    {
+    "file": "supabase/functions/_shared/ai-guards.ts",
+    "text": "(negada, rate limit, orçamento, circuito) e retry da fila (attempt > 1)."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-guards.ts",
+    "text": "A regra é a de `linhaConsomeQuota` (ai-usage.ts)."
+   },
+   {
     "file": "supabase/functions/_shared/ai-image-input.ts",
     "text": "4. LIMITE de `MAX_INLINE_IMAGE_BYTES` (4 MiB): conferido no `content-length` ANTES"
    },
@@ -106144,19 +106154,23 @@
    },
    {
     "file": "supabase/functions/_shared/ai-usage.ts",
+    "text": "Exportado para a guarda filtrar no servidor com a MESMA lista desta regra."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.ts",
+    "text": "* - status sem chamada ao provedor (negada, rate limit, orçamento, circuito) = 0;"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.ts",
+    "text": "* É a mesma regra que `enforceAiGuards` aplica como filtro no servidor"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.ts",
     "text": "* Tokens somados APENAS de linhas com medição. */"
    },
    {
     "file": "supabase/functions/_shared/ai-usage.ts",
     "text": "* A linha gravada aqui é honesta com a regra 3: o handler NÃO chamou provedor,"
-   },
-   {
-    "file": "supabase/functions/_shared/ai-usage.ts",
-    "text": "* Deve ser chamada UMA vez por resposta da ação admitida pela guarda — negada"
-   },
-   {
-    "file": "supabase/functions/_shared/ai-usage.ts",
-    "text": "pela guarda não gera linha (regra 4: bloqueado por guarda não tem chamada)."
    },
    {
     "file": "supabase/functions/_shared/ai-values.ts",
@@ -121225,6 +121239,11 @@
     "file": "supabase/functions/_shared/ai-usage.ts",
     "name": "CAUDA_MAXIMA",
     "value": "16"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.ts",
+    "name": "QUOTA_ATTEMPT_MAXIMO",
+    "value": "1"
    },
    {
     "file": "supabase/functions/_shared/copilot-tick.ts",
@@ -222291,6 +222310,22 @@
    },
    {
     "file": "supabase/functions/_shared/ai-usage.test.ts",
+    "name": "IA-054 quota: request_id (do cliente) NÃO agrupa — mesmo uuid em chamadas distintas conta N"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.test.ts",
+    "name": "IA-054 quota: retry da fila (attempt > 1) não consome; 1ª tentativa e chamada HTTP consomem"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.test.ts",
+    "name": "IA-054 quota: linha sem chamada ao provedor não consome cota"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.test.ts",
+    "name": "IA-054 quota: ação calculada sem medição CONTA (senão vira bypass)"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-usage.test.ts",
     "name": "IA-054 identidade da ação: o clique manda, o job é o plano B"
    },
    {
@@ -222968,6 +223003,26 @@
    {
     "file": "supabase/functions/_shared/__tests__/ai-feature-flags.test.ts",
     "name": "SL-010: bot é PAUSA — só false explícito pausa; ausência não pausa nada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    "name": "IA-054 guarda: mesmo request_id em chamadas distintas conta N ações (header do cliente não agrupa)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    "name": "IA-054 guarda: retry da fila (attempt > 1) não consome cota"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    "name": "IA-054 guarda: status sem chamada ao provedor não consomem cota"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    "name": "IA-054 guarda: contagem exata via HEAD, sem ler linhas (não depende de max_rows)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    "name": "IA-054 guarda: erro na consulta mantém fail-open (decisão pendente)"
    },
    {
     "file": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
@@ -268781,6 +268836,7 @@
    "supabase/functions/_shared/__tests__/ai-audio-authz.test.ts",
    "supabase/functions/_shared/__tests__/ai-auth-service-path.test.ts",
    "supabase/functions/_shared/__tests__/ai-auth.test.ts",
+   "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
    "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
    "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
    "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
@@ -406009,7 +406065,7 @@
   },
   "supabase/functions/_shared/ai-guards.ts": {
    "path": "supabase/functions/_shared/ai-guards.ts",
-   "lines": 252,
+   "lines": 262,
    "exports": [
     "type AiRateLimitScope",
     "interface AiGuardOptions",
@@ -406068,7 +406124,9 @@
     "* Cliente de service_role memoizado por isolate (mesmo padrão de _shared/validation.ts). */",
     "* Veredito autoritativo de rate limit para todos os escopos aplicáveis.",
     "consome limite. Desliga SÓ o `enabled = false` booleano explícito; chave",
-    "2) Authoritative shared/atomic limit (edge_rate_limits via ai_rate_limit_hit)."
+    "2) Authoritative shared/atomic limit (edge_rate_limits via ai_rate_limit_hit).",
+    "(negada, rate limit, orçamento, circuito) e retry da fila (attempt > 1).",
+    "A regra é a de `linhaConsomeQuota` (ai-usage.ts)."
    ],
    "temporal": [
     "const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
@@ -406743,7 +406801,7 @@
   },
   "supabase/functions/_shared/ai-usage.test.ts": {
    "path": "supabase/functions/_shared/ai-usage.test.ts",
-   "lines": 1714,
+   "lines": 1754,
    "is_test": true,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -406802,6 +406860,10 @@
     "IA-054 falha e cancelamento COM consumo cobram; negação sem chamada não",
     "IA-054 a mesma linha duas vezes conta UMA (reentrega de insert não dobra)",
     "IA-054 linha sem identidade de ação conta tentativa, nunca ação",
+    "IA-054 quota: request_id (do cliente) NÃO agrupa — mesmo uuid em chamadas distintas conta N",
+    "IA-054 quota: retry da fila (attempt > 1) não consome; 1ª tentativa e chamada HTTP consomem",
+    "IA-054 quota: linha sem chamada ao provedor não consome cota",
+    "IA-054 quota: ação calculada sem medição CONTA (senão vira bypass)",
     "IA-054 identidade da ação: o clique manda, o job é o plano B",
     "IA-054 reconciliação vazia não inventa número",
     "IA-055 §2 entrada e saída são cobradas pelo preço de cada ponta",
@@ -406841,7 +406903,7 @@
   },
   "supabase/functions/_shared/ai-usage.ts": {
    "path": "supabase/functions/_shared/ai-usage.ts",
-   "lines": 1420,
+   "lines": 1457,
    "exports": [
     "function extractTokenUsage",
     "function normalizeCorrelationId",
@@ -406867,6 +406929,9 @@
     "interface LinhaDeConsumo",
     "function contaParaQuota",
     "function identidadeDaAcao",
+    "const STATUS_FORA_DA_QUOTA",
+    "const QUOTA_ATTEMPT_MAXIMO",
+    "function linhaConsomeQuota",
     "interface ReconciliacaoDeConsumo",
     "function reconciliarConsumo",
     "function registrarAcaoCalculada",
@@ -406931,6 +406996,10 @@
     {
      "name": "CAUDA_MAXIMA",
      "value": "16"
+    },
+    {
+     "name": "QUOTA_ATTEMPT_MAXIMO",
+     "value": "1"
     }
    ],
    "status_values": [
@@ -406971,10 +407040,11 @@
     "erro. O chamador deve entregar a promessa a `logAiUsageDetached` (que usa",
     "parte. É a mesma regra já congelada em `_shared/ai-budget.ts`",
     "* A linha representa consumo REAL que deve entrar na conta? */",
+    "Exportado para a guarda filtrar no servidor com a MESMA lista desta regra.",
+    "* - status sem chamada ao provedor (negada, rate limit, orçamento, circuito) = 0;",
+    "* É a mesma regra que `enforceAiGuards` aplica como filtro no servidor",
     "* Tokens somados APENAS de linhas com medição. */",
-    "* A linha gravada aqui é honesta com a regra 3: o handler NÃO chamou provedor,",
-    "* Deve ser chamada UMA vez por resposta da ação admitida pela guarda — negada",
-    "pela guarda não gera linha (regra 4: bloqueado por guarda não tem chamada)."
+    "* A linha gravada aqui é honesta com a regra 3: o handler NÃO chamou provedor,"
    ],
    "doc": "Shared AI Usage Logger for Edge Functions. Logs token consumption per user to ai_usage_logs table.",
    "calc_fns": [
@@ -411253,6 +411323,41 @@
     "SL-010: ai.bot.<connectionId> é a chave de pausa da conexão",
     "SL-010: bot é PAUSA — só false explícito pausa; ausência não pausa nada"
    ]
+  },
+  "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+   "lines": 164,
+   "is_test": true,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "filtro de status inesperado: ${filtro}",
+    "filtro não suportado pelo stub (guarda mudou?): ${col}=${filtro}",
+    "operador inesperado: ${cond}",
+    "or em coluna inesperada: ${cond}",
+    "or inesperado: ${filtro}"
+   ],
+   "params": [
+    {
+     "name": "USER",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "rule_comments": [
+    "// Regra: contagem EXATA no servidor (HEAD + Prefer count=exact, sem baixar",
+    "header do cliente e NÃO agrupa: repetir o mesmo uuid não pode zerar a cota."
+   ],
+   "doc": "IA-054 — a cota diária da guarda conta AÇÕES, só com campos do servidor. Regra: contagem EXATA no servidor (HEAD + Prefer count=exact, sem baixar linhas — não depende de max_rows) das linhas do usuário no dia que (a) tiveram chamada ao provedor (exclui denied/skipped/rate_limited/budget_denied/ circ …",
+   "tests": [
+    "IA-054 guarda: mesmo request_id em chamadas distintas conta N ações (header do cliente não agrupa)",
+    "IA-054 guarda: retry da fila (attempt > 1) não consome cota",
+    "IA-054 guarda: status sem chamada ao provedor não consomem cota",
+    "IA-054 guarda: contagem exata via HEAD, sem ler linhas (não depende de max_rows)",
+    "IA-054 guarda: erro na consulta mantém fail-open (decisão pendente)"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
@@ -437296,10 +437401,24 @@
   }
  },
  "git": {
-  "sha": "728988a3058ee2e8cbecd2e9c32f7feb82b95bc5",
+  "sha": "7f73185bf40ca08977680df89302ae998f187fb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7f73185",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)",
+    "files": [
+     "docs/pendencias/quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+     "supabase/functions/_shared/ai-guards.ts",
+     "supabase/functions/_shared/ai-usage.test.ts",
+     "supabase/functions/_shared/ai-usage.ts"
+    ]
+   },
    {
     "sha": "728988a",
     "date": "2026-12-01",
@@ -437672,33 +437791,12 @@
     "files": [
      "src/components/inbox/chat/ChatDialogs.tsx"
     ]
-   },
-   {
-    "sha": "2f85ea9",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): revalida pendências de funcionalidades planejadas (#3452)",
-    "files": [
-     "docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/02-multiplix.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/03-ia.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/04-dashboard.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/05-telefonia-teamchat.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/06-contatos-crm-email.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/07-tarefas-catalogo-go-filas.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/09-infra-ci-banco-lgpd.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/10-legado-fachadas.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/11-paridade-v3.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/12-planos-novos-produto.md",
-     "docs/audits/funcionalidades-pendentes-2026-11-28/README.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    6
+    7
    ],
    [
     "ESTADO.md",
@@ -437717,16 +437815,24 @@
     2
    ],
    [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/07-tarefas-catalogo-go-filas.md",
-    2
+    "docs/pendencias/quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md",
+    1
    ],
    [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/08-inbox-arquivos-design.md",
-    2
+    "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
+    1
    ],
    [
-    "docs/audits/funcionalidades-pendentes-2026-11-28/README.md",
-    2
+    "supabase/functions/_shared/ai-guards.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/ai-usage.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/ai-usage.ts",
+    1
    ],
    [
     "docs/pendencias/mensagens-interativas-bota-es-listas-l02.md",
@@ -437766,14 +437872,6 @@
    ],
    [
     "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/inbox/useInboxUnreadTotal.ts",
-    1
-   ],
-   [
-    "src/hooks/team-chat/README.md",
     1
    ]
   ]

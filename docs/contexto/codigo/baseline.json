@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "728988a3058ee2e8cbecd2e9c32f7feb82b95bc5",
+  "commit": "7f73185bf40ca08977680df89302ae998f187fb1",
   "branch": "main",
-  "data_commit": "2026-12-01T02:47:33-03:00",
+  "data_commit": "2026-12-01T03:02:11-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7f73185b",
+    "data": "2026-12-01",
+    "assunto": "Cota diária de IA passa a contar ações, não linhas de log (IA-054) (#3491)"
+   },
    {
     "sha": "728988a3",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "2130a3dc",
     "data": "2026-11-30",
     "assunto": "fix(functions): send-scheduled-report não dá 401 permanente quando CRON_SECRET global diverge do segredo dedicado (DASH-"
-   },
-   {
-    "sha": "6a0ee875",
-    "data": "2026-11-30",
-    "assunto": "chore(docs): corrige audit de 28/11 — PAR-078 e SLA-ESC já concluídos em produção (#3469)"
    }
   ],
-  "arquivos_mudados_7d": 1971,
+  "arquivos_mudados_7d": 1976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 241
+    "mudancas": 245
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14996,
-  "arquivos_codigo": 5291,
-  "linhas_codigo": 980579,
+  "arquivos_total": 14997,
+  "arquivos_codigo": 5292,
+  "linhas_codigo": 980830,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2897,
+  "testes": 2898,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -815,8 +815,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 446,
-   "linhas": 135230
+   "arquivos": 447,
+   "linhas": 135481
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -870,7 +870,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/ai-usage.ts",
-   "linhas": 1420
+   "linhas": 1457
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
