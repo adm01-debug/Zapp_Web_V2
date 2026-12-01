@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `342a899e51` · branch `main` · 2026-12-01 03:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8df95fa823` · branch `main` · 2026-12-01 03:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4800,7 +4800,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23527 testes em 2497 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23528 testes em 2497 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4978,6 +4978,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/CloseConversationDialog.test.tsx` | 22 | CloseConversationDialog — ações válidas por estado · estado open: oferece Encerrar e Arquivar, não oferece Reabrir · estado waiting: oferece Encerrar e Reabrir, não oferece Arquivar · estado resolved: oferece Reabrir e Arquivar, não oferece Encerrar … |
 | `src/components/inbox/__tests__/StatusChips.test.tsx` | 22 | StatusChips · renderiza as contagens calculadas pelo filtro da Inbox, sem exigir a lista bruta · renders the 6 chips (no Spam — não existe no modelo) · maps  … |
 | `src/components/talkx/__tests__/TalkXHealthCard.test.tsx` | 22 | TalkXHealthCard — status atual (X148) · envio recente:  · envio parado:  · sem ajuda para abrir, o card não renderiza botão sem ação … |
+| `src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx` | 22 | TalkXRecipientRowActions · renderiza  · renderiza  · NÃO renderiza  … |
 | `src/components/tasks/__tests__/cardAcoes.test.tsx` | 22 | FASE C2 — 28: o Sheet aberto por DnD/kebab já vem em Aguardando com o motivo pedido · 28: precisaMotivoDeEspera barra Aguardando sem motivo e libera o resto · focusField=waiting_reason inicia em Aguardando e mostra o motivo · sem focusField, um item em todo NÃO mostra o motivo … |
 | `src/components/tasks/__tests__/taskComponents.test.tsx` | 22 | Tarefas — componentes dos três modos · B9: a Lista rotula as seções com acento (Amanhã, Próximas, Concluídas) · B12: Backspace NÃO apaga a tarefa, Delete apaga · etapa 15: o Quadro leva o índice de destino no onMove … |
 | `src/hooks/communication/__tests__/useCallEngineSink.test.ts` | 22 | useCallEngineSink — ponte para estado, timer e toast (T09) · status, mute e erro caem no setter/toast certos · onSession escreve a direção na REF (o sink é memoizado) e no estado · atendida liga o cronômetro e encerrada o para (nunca invertidos) … |
@@ -4995,7 +4996,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/calls/__tests__/calls-access.test.ts` | 21 | Telefonia — acesso e fronteiras (T07) · encontra a superfície de telefonia (o teste não passa por vacuidade) · nenhum arquivo da telefonia carrega a chave service_role · o hook de SIP não fala SIP direto: a fronteira é o adapter (invariante do T09) … |
 | `src/components/inbox/chat/__tests__/ConversationTabs.cp8.test.tsx` | 21 | CP8 · geometria das 8 abas · a barra mantém a altura do header do painel (53px) e não volta aos 48px do plano · a aba ativa mede 36px (h-9) — dentro do alvo 36±2 do E.2 · todas as 8 abas têm a mesma altura (nenhuma aba encolhe ao ser selecionada) … |
 | `src/components/inbox/tabs/__tests__/fileDisplay.card.test.ts` | 21 | formatCardDate (S22) — data curta do cartão · mesmo dia local vira  · dia anterior vira  · virada de dia 23:59 → 00:01: a mensagem das 23:59 vira  … |
-| `src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx` | 21 | TalkXRecipientRowActions · renderiza  · renderiza  · NÃO renderiza  … |
 | `src/components/ui/__tests__/command-palette.a11y.test.tsx` | 21 | CommandPalette — campo e lista anunciados (combobox/listbox) · não duplica option/id quando um acesso rápido também está nos recentes · o campo é combobox nomeado que aponta para a lista e para o item ativo · as setas mudam o aria-activedescendant e o aria-selected para o item seguinte … |
 | `src/hooks/__tests__/useApplicableSLA.test.ts` | 21 | SLA Resolution Hierarchy · returns system default when no rules or configs exist · returns global config fallback when no granular rules match · prioritizes contact-level rule over company-level … |
 | `src/hooks/business/__tests__/useClientWallet.test.tsx` | 21 | useClientWallet — carga das regras · ordena por prioridade decrescente e resolve agente e conexão por id · regra sem conexão não consulta a tabela de conexões para o join · erro de RLS na primeira leitura não derruba a tela: lista vazia e o resto carrega … |

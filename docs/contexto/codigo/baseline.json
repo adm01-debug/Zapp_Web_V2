@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "342a899e5138a5c94501e17123f35bb4c12bcacb",
+  "commit": "8df95fa823580727cda5012723673240b06bdb73",
   "branch": "main",
-  "data_commit": "2026-12-01T00:23:14-03:00",
+  "data_commit": "2026-12-01T00:38:11-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8df95fa8",
+    "data": "2026-12-01",
+    "assunto": "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)"
+   },
    {
     "sha": "342a899e",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "63f41409",
     "data": "2026-11-29",
     "assunto": "fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)"
-   },
-   {
-    "sha": "ec035a26",
-    "data": "2026-11-28",
-    "assunto": "fix(a11y): barras de progresso e botoes de icone com nome acessivel (A11Y-04, Y17-02) (#3446)"
    }
   ],
-  "arquivos_mudados_7d": 1892,
+  "arquivos_mudados_7d": 1895,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 414
+    "mudancas": 416
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/plans/PLANO_ASSISTENTE_PESSOAL_IA_2026-11-15.md",
     "mudancas": 6
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": ".github/workflows/types-sync.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 5
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 14986,
   "arquivos_codigo": 5281,
-  "linhas_codigo": 978239,
+  "linhas_codigo": 978277,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2367,
-   "linhas": 402913
+   "linhas": 402951
   },
   "src/config": {
    "arquivos": 3,

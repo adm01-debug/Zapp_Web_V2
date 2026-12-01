@@ -12543,7 +12543,7 @@
     "TalkXRecipientRowActions"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 273,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useUserRole"

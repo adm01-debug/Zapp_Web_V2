@@ -4340,9 +4340,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/catalog",
+    "components/talkx",
     "lib"
    ],
    "coberto_por_testes": 0,

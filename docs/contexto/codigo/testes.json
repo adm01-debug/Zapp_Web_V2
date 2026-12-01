@@ -13232,12 +13232,12 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
    "tipo": "unit",
-   "linhas": 256,
+   "linhas": 293,
    "testa": [
     "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
     "src/hooks/integrations/useTalkX.ts"
    ],
-   "casos": 20
+   "casos": 21
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXRecipientsTable.test.tsx",

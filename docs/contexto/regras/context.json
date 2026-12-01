@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "342a899e5138a5c94501e17123f35bb4c12bcacb",
+  "sha": "8df95fa823580727cda5012723673240b06bdb73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 03:24 UTC",
+  "generated_at": "2026-12-01 03:39 UTC",
   "files_total": 14833,
   "code_files": 8346,
-  "code_lines": 1259820
+  "code_lines": 1259858
  },
  "version": "1.3.2",
- "facts_hash": "463732fa1c04949b",
+ "facts_hash": "c21ffe6e423d9f42",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78192,7 +78192,7 @@
   {
    "module": "src/components",
    "files": 2367,
-   "lines": 402913,
+   "lines": 402951,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -180046,7 +180046,11 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
-    "name": "clicar "
+    "name": "leva o operador ao inbox e entrega o contato pelo evento open-contact-chat"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
+    "name": "sem contact_id não navega nem dispara evento"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
@@ -350344,7 +350348,7 @@
   },
   "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
-   "lines": 256,
+   "lines": 293,
    "is_test": true,
    "errors": [
     ", async () => {\n    rpcMock.mockResolvedValue({ data: { ok: false, reason: "
@@ -350358,7 +350362,8 @@
     "renderiza ",
     "clicar ",
     "clicar ",
-    "clicar ",
+    "leva o operador ao inbox e entrega o contato pelo evento open-contact-chat",
+    "sem contact_id não navega nem dispara evento",
     "ao confirmar bloqueio, chama talkx_block_recipient só com o id do destinatário e chama onActionDone UMA vez",
     "quem não é gestor (admin/supervisor) não vê o botão ",
     "recusa de papel do servidor vira mensagem clara, não código cru",
@@ -354021,7 +354026,7 @@
   },
   "src/components/talkx/tracking/TalkXRecipientRowActions.tsx": {
    "path": "src/components/talkx/tracking/TalkXRecipientRowActions.tsx",
-   "lines": 272,
+   "lines": 273,
    "exports": [
     "function TalkXRecipientRowActions"
    ],
@@ -436596,10 +436601,21 @@
   }
  },
  "git": {
-  "sha": "342a899e5138a5c94501e17123f35bb4c12bcacb",
+  "sha": "8df95fa823580727cda5012723673240b06bdb73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8df95fa",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)",
+    "files": [
+     "docs/pendencias/aa-a-es-por-linha-conversa-reenviar-bloquear-x151.md",
+     "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
+     "src/components/talkx/tracking/TalkXRecipientRowActions.tsx"
+    ]
+   },
    {
     "sha": "342a899",
     "date": "2026-12-01",
@@ -437148,34 +437164,6 @@
      "docs/pendencias/e2e-logado-verde-e09.md",
      "docs/pendencias/ritmo-e-teto-por-conexa-o-f17.md"
     ]
-   },
-   {
-    "sha": "f5373f7",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): revisao final consome as checagens de lancamento do servidor (X120) (#3441)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/cadeia-de-execua-a-o-dos-relata-rios-dash083.md",
-     "docs/pendencias/e2e-logado-na-main-sl006.md",
-     "docs/pendencias/envio-de-mensagem-agendada-l01.md",
-     "docs/pendencias/envio-pela-conexa-o-escolhida-com-ritmo-x019.md",
-     "docs/pendencias/limites-por-minuto-dia-conexa-o-x018.md",
-     "docs/pendencias/proxy-evolution-api-resolve-o-token-pela-insta-n-e16.md",
-     "docs/pendencias/qr-connect-status-logout-e-restart-com-o-token-c-e23.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXWizardDelivery.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignWizard.layout.test.tsx",
-     "src/components/talkx/__tests__/TalkXVariablesGrammar.test.tsx",
-     "src/components/talkx/__tests__/TalkXView.revisaoVolta.test.tsx",
-     "src/components/talkx/__tests__/TalkXView.route.test.tsx",
-     "src/components/talkx/__tests__/TalkXWizardDelivery.confirmacao.test.tsx",
-     "src/components/talkx/__tests__/TalkXWizardDelivery.recomendacoes-cta.test.tsx",
-     "src/components/talkx/__tests__/TalkXWizardReview.lifecycle.test.tsx",
-     "src/components/talkx/__tests__/TalkXWizardReview.resumo.test.tsx",
-     "src/hooks/integrations/__tests__/useTalkXLaunchChecks.test.tsx",
-     "src/hooks/integrations/useTalkXLaunchChecks.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -437185,7 +437173,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    5
+    4
    ],
    [
     "supabase/functions/send-scheduled-report/index.test.ts",
@@ -437193,10 +437181,6 @@
    ],
    [
     "supabase/functions/send-scheduled-report/index.ts",
-    3
-   ],
-   [
-    "src/components/talkx/TalkXWizardDelivery.tsx",
     3
    ],
    [
@@ -437248,15 +437232,19 @@
     2
    ],
    [
-    "docs/talkx/ESTADOS.md",
-    2
-   ],
-   [
     "src/components/contacts/ContactAdvancedFilters.tsx",
     2
    ],
    [
     "src/components/dashboard/DemandPrediction.tsx",
+    2
+   ],
+   [
+    "src/components/talkx/TalkXWizardDelivery.tsx",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ]
   ]

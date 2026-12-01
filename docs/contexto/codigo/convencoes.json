@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)",
    "Contatos: esconde \"Excluir\" e bloqueia \"Alterar tipo\" quando o banco não devolve permissão (SEC-RLS-03) (#3479)",
    "Tela de mensagem de ausência passa a descrever o envio automático real (L07) (#3478)",
    "Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)",
-   "Relatório agendado só é enviado se o criador ainda for admin/supervisor; \"Enviar agora\" mostra o estado real (DASH-085) (#3490)",
-   "docs(pendencias): IA-066, IA-073 e SLAESC marcados como publicados (#3483)"
+   "Relatório agendado só é enviado se o criador ainda for admin/supervisor; \"Enviar agora\" mostra o estado real (DASH-085) (#3490)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
