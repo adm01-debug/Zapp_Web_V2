@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c6d4a67dcc6cd42e78df10af31be777b48421f1",
+  "commit": "ac7bf687e21fbaeb8a9e0eb6bfe7934dc5d6b239",
   "branch": "main",
-  "data_commit": "2026-12-01T00:59:25-03:00",
+  "data_commit": "2026-12-01T01:12:20-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "ac7bf687",
+    "data": "2026-12-01",
+    "assunto": "Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)"
+   },
    {
     "sha": "8c6d4a67",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "7b34b5ae",
     "data": "2026-11-29",
     "assunto": "fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)"
-   },
-   {
-    "sha": "3a12cbbf",
-    "data": "2026-11-29",
-    "assunto": "fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)"
    }
   ],
-  "arquivos_mudados_7d": 1908,
+  "arquivos_mudados_7d": 1915,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 690
+    "mudancas": 697
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -262,10 +262,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/eslint-baseline.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/talkx/TalkXCampaignRunning.tsx",
     "mudancas": 6
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/eslint-baseline.json",
     "mudancas": 5
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14989,
-  "arquivos_codigo": 5284,
-  "linhas_codigo": 978666,
+  "arquivos_total": 14991,
+  "arquivos_codigo": 5286,
+  "linhas_codigo": 978995,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2893,
+  "testes": 2894,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2367,
-   "linhas": 402953
+   "arquivos": 2369,
+   "linhas": 403282
   },
   "src/config": {
    "arquivos": 3,

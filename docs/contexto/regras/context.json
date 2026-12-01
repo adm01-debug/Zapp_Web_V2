@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8c6d4a67dcc6cd42e78df10af31be777b48421f1",
+  "sha": "ac7bf687e21fbaeb8a9e0eb6bfe7934dc5d6b239",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 04:00 UTC",
-  "files_total": 14836,
-  "code_files": 8349,
-  "code_lines": 1260247
+  "generated_at": "2026-12-01 04:13 UTC",
+  "files_total": 14838,
+  "code_files": 8351,
+  "code_lines": 1260576
  },
  "version": "1.3.2",
- "facts_hash": "67455067ebad8cab",
+ "facts_hash": "e431ab244ba9e7c4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".sql": 3092,
    ".tsx": 2544,
-   ".ts": 2088,
+   ".ts": 2090,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74697,7 +74697,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2369,
+  "components_count": 2371,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78197,8 +78197,8 @@
   },
   {
    "module": "src/components",
-   "files": 2367,
-   "lines": 402953,
+   "files": 2369,
+   "lines": 403282,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -100731,6 +100731,10 @@
    },
    {
     "file": "src/components/inbox/collaboration/HandoffDialog.tsx",
+    "text": "não deve ler `conversation_memory` a cada abertura do painel. O hook sai"
+   },
+   {
+    "file": "src/components/inbox/collaboration/HandoffDialog.tsx",
     "text": "Falha real (ID inválido, permissão negada, nada gravado): o diálogo"
    },
    {
@@ -117669,6 +117673,11 @@
     "file": "src/components/inbox/chat/useChatPanelHandlers.ts",
     "name": "EDIT_WINDOW_MINUTES",
     "value": "15"
+   },
+   {
+    "file": "src/components/inbox/collaboration/handoffBriefing.ts",
+    "name": "HANDOFF_BRIEFING_MAX_ITEMS",
+    "value": "5"
    },
    {
     "file": "src/components/inbox/contact-details/AIInsightsWidget.tsx",
@@ -166235,6 +166244,38 @@
     "name": "com fila: mostra os online/ausente e esconde o offline"
    },
    {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "HandoffDialog — briefing automático (IA-100)"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "fechado: não lê a memória (id vazio para o hook)"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "aberto: lê a memória do contato"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "carregando: mostra o estado de carregando da memória"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "erro: role=alert e "
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "vazio: avisa que não há memória, sem checkbox, e transfere sem briefing"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "com memória: mostra o briefing e, marcado (padrão), envia como 3º argumento"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+    "name": "com memória e checkbox desmarcado: transfere sem briefing"
+   },
+   {
     "file": "src/components/inbox/collaboration/__tests__/InternalNotesPanel.mentionFallback.test.tsx",
     "name": "InternalNotesPanel — selo com a lista de nomes indisponível"
    },
@@ -166344,6 +166385,22 @@
    },
    {
     "file": "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
+    "name": "briefing automático (IA-100)"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
+    "name": "comentário + briefing: a nota leva os dois; a RPC recebe só o comentário"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
+    "name": "sem comentário e com briefing: grava a nota "
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
+    "name": "falha da nota com briefing: o log não leva o conteúdo (dado de cliente)"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
     "name": "transferência gravada mas insert da nota falha: sucesso parcial noteSaved=false"
    },
    {
@@ -166409,6 +166466,30 @@
    {
     "file": "src/components/inbox/collaboration/__tests__/ViewersIndicator.test.tsx",
     "name": "não mostra "
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+    "name": "buildHandoffBriefing"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+    "name": "sem memória ou memória vazia: null (nada a anexar)"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+    "name": "monta resumo, promessas, pendências e fatos, nessa ordem"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+    "name": "resumo cumulativo tem prioridade; sem ele usa o comercial"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+    "name": "omite seções vazias e inclui objeções quando são o único conteúdo"
+   },
+   {
+    "file": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+    "name": "corta cada lista no teto e informa quantos ficaram de fora"
    },
    {
     "file": "src/components/inbox/contact-details/__tests__/AIInsightsWidget.test.tsx",
@@ -326858,7 +326939,7 @@
   },
   "src/components/inbox/RealtimeCollaboration.tsx": {
    "path": "src/components/inbox/RealtimeCollaboration.tsx",
-   "lines": 137,
+   "lines": 142,
    "exports": [
     "function RealtimeCollaboration"
    ],
@@ -333649,7 +333730,7 @@
   },
   "src/components/inbox/collaboration/HandoffDialog.tsx": {
    "path": "src/components/inbox/collaboration/HandoffDialog.tsx",
-   "lines": 148,
+   "lines": 197,
    "exports": [
     "interface HandoffResult",
     "function HandoffDialog"
@@ -333672,6 +333753,7 @@
     }
    ],
    "rule_comments": [
+    "não deve ler `conversation_memory` a cada abertura do painel. O hook sai",
     "Falha real (ID inválido, permissão negada, nada gravado): o diálogo"
    ]
   },
@@ -333759,9 +333841,23 @@
     "useConversationViewers"
    ]
   },
+  "src/components/inbox/collaboration/handoffBriefing.ts": {
+   "path": "src/components/inbox/collaboration/handoffBriefing.ts",
+   "lines": 34,
+   "exports": [
+    "const HANDOFF_BRIEFING_MAX_ITEMS",
+    "function buildHandoffBriefing"
+   ],
+   "params": [
+    {
+     "name": "HANDOFF_BRIEFING_MAX_ITEMS",
+     "value": "5"
+    }
+   ]
+  },
   "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx": {
    "path": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
-   "lines": 181,
+   "lines": 291,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -333782,7 +333878,15 @@
     "marca o destino escolhido com aria-pressed e desmarca os demais",
     "HandoffDialog — filtro de destinos (igual ao TransferDialog)",
     "sem fila: só o próprio usuário aparece e o aviso explica o porquê",
-    "com fila: mostra os online/ausente e esconde o offline"
+    "com fila: mostra os online/ausente e esconde o offline",
+    "HandoffDialog — briefing automático (IA-100)",
+    "fechado: não lê a memória (id vazio para o hook)",
+    "aberto: lê a memória do contato",
+    "carregando: mostra o estado de carregando da memória",
+    "erro: role=alert e ",
+    "vazio: avisa que não há memória, sem checkbox, e transfere sem briefing",
+    "com memória: mostra o briefing e, marcado (padrão), envia como 3º argumento",
+    "com memória e checkbox desmarcado: transfere sem briefing"
    ]
   },
   "src/components/inbox/collaboration/__tests__/InternalNotesPanel.mentionFallback.test.tsx": {
@@ -333842,10 +333946,16 @@
   },
   "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx": {
    "path": "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
-   "lines": 223,
+   "lines": 286,
    "is_test": true,
    "errors": [
     "tabela inesperada no teste: ${table}"
+   ],
+   "params": [
+    {
+     "name": "BRIEFING",
+     "value": "'Briefing automático:\\nResumo: Cliente quer 500 canecas'"
+    }
    ],
    "tests": [
     "RealtimeCollaboration — handleHandoff pelo painel do contato",
@@ -333854,6 +333964,10 @@
     "RPC sem evento gravado (zero linhas): rejeita em vez de fingir sucesso",
     "sucesso sem comentário: RPCcom o agente de destino e noteSaved=true, sem tocar na nota",
     "sucesso com nota salva: grava ",
+    "briefing automático (IA-100)",
+    "comentário + briefing: a nota leva os dois; a RPC recebe só o comentário",
+    "sem comentário e com briefing: grava a nota ",
+    "falha da nota com briefing: o log não leva o conteúdo (dado de cliente)",
     "transferência gravada mas insert da nota falha: sucesso parcial noteSaved=false",
     "perfil do atendente não encontrado: sucesso parcial, sem insert de nota"
    ]
@@ -333886,6 +334000,20 @@
     "mostra a contagem de quem está visualizando",
     "mostra o aviso ",
     "não mostra "
+   ]
+  },
+  "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts": {
+   "path": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "doc": "IA-100 — briefing automático da passagem de atendimento: foto da memória da conversa anexada à nota de handoff.",
+   "tests": [
+    "buildHandoffBriefing",
+    "sem memória ou memória vazia: null (nada a anexar)",
+    "monta resumo, promessas, pendências e fatos, nessa ordem",
+    "resumo cumulativo tem prioridade; sem ele usa o comercial",
+    "omite seções vazias e inclui objeções quando são o único conteúdo",
+    "corta cada lista no teto e informa quantos ficaram de fora"
    ]
   },
   "src/components/inbox/contact-details/AIInsightsWidget.tsx": {
@@ -436702,10 +436830,26 @@
   }
  },
  "git": {
-  "sha": "8c6d4a67dcc6cd42e78df10af31be777b48421f1",
+  "sha": "ac7bf687e21fbaeb8a9e0eb6bfe7934dc5d6b239",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "ac7bf68",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)",
+    "files": [
+     "docs/pendencias/passagem-de-atendimento-com-evida-ncias-ia100.md",
+     "src/components/inbox/RealtimeCollaboration.tsx",
+     "src/components/inbox/collaboration/HandoffDialog.tsx",
+     "src/components/inbox/collaboration/InternalNotesPanel.tsx",
+     "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
+     "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
+     "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+     "src/components/inbox/collaboration/handoffBriefing.ts"
+    ]
+   },
    {
     "sha": "8c6d4a6",
     "date": "2026-12-01",
@@ -437202,15 +437346,6 @@
     "subject": "docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)",
     "files": [
      "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md"
-    ]
-   },
-   {
-    "sha": "992227c",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): auditoria técnica de 20 dimensões (nota 6,7) (#3443)",
-    "files": [
-     "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md"
     ]
    }
   ],

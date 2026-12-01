@@ -7115,12 +7115,14 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/inbox/collaboration/HandoffDialog.tsx",
+    "src/components/inbox/collaboration/handoffBriefing.ts",
     "src/components/inbox/contact-details/ConversationMemorySection.tsx",
     "src/hooks/crm/useSalvarConversationMemory.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/crm/useCRMAdminAccess.ts",

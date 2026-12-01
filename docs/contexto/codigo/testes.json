@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2893,
+ "total": 2894,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2593
+  "unit": 2594
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2158
+   "arquivos": 2159
   },
   {
    "padrao": "outro",
@@ -9161,13 +9161,24 @@
    "casos": 8
   },
   {
+   "arquivo": "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/components/inbox/collaboration/handoffBriefing.ts",
+    "src/hooks/crm/useConversationMemory.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 181,
+   "linhas": 291,
    "testa": [
-    "src/components/inbox/collaboration/HandoffDialog.tsx"
+    "src/components/inbox/collaboration/HandoffDialog.tsx",
+    "src/hooks/crm/useConversationMemory.ts"
    ],
-   "casos": 9
+   "casos": 16
   },
   {
    "arquivo": "src/components/inbox/collaboration/__tests__/InternalNotesPanel.mentionFallback.test.tsx",
@@ -9211,13 +9222,13 @@
   {
    "arquivo": "src/components/inbox/collaboration/__tests__/RealtimeCollaboration.handoff.test.tsx",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 286,
    "testa": [
     "src/components/inbox/RealtimeCollaboration.tsx",
     "src/components/inbox/collaboration/HandoffDialog.tsx",
     "src/hooks/chat/useConversationTabCounts.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/components/inbox/collaboration/__tests__/ViewersIndicator.presenca.test.tsx",
@@ -26869,6 +26880,7 @@
   "src/components/inbox/collaboration/InternalNotesPanel.tsx": 3,
   "src/components/inbox/collaboration/MentionInput.tsx": 1,
   "src/components/inbox/collaboration/ViewersIndicator.tsx": 3,
+  "src/components/inbox/collaboration/handoffBriefing.ts": 1,
   "src/components/inbox/contact-details/AIInsightsWidget.tsx": 1,
   "src/components/inbox/contact-details/CompactContactHeader.tsx": 1,
   "src/components/inbox/contact-details/Contact360Helpers.tsx": 2,
@@ -27499,6 +27511,7 @@
   "src/hooks/crm/useContactSummaryNote.ts": 1,
   "src/hooks/crm/useContactsKpi.ts": 4,
   "src/hooks/crm/useContactsSearch.ts": 2,
+  "src/hooks/crm/useConversationMemory.ts": 2,
   "src/hooks/crm/useEmailContactContext.ts": 2,
   "src/hooks/crm/useExternalCargos.ts": 1,
   "src/hooks/crm/useExternalContact360Batch.ts": 1,
@@ -28232,7 +28245,6 @@
    "src/hooks/copilot/useVouPensarDetector.ts",
    "src/hooks/copilot/useWhisperChannel.ts",
    "src/hooks/crm/useContactLeadRisk.ts",
-   "src/hooks/crm/useConversationMemory.ts",
    "src/hooks/crm/useCRMAdminAccess.ts",
    "src/hooks/crm/useExternalContact360.ts",
    "src/hooks/crm/useSalvarConversationMemory.ts",

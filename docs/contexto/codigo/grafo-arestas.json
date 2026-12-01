@@ -4052,13 +4052,16 @@
    "src/types/chat.ts"
   ],
   "src/components/inbox/collaboration/HandoffDialog.tsx": [
+   "src/components/inbox/collaboration/handoffBriefing.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/crm/useAgents.ts",
+   "src/hooks/crm/useConversationMemory.ts",
    "src/lib/utils.ts"
   ],
   "src/components/inbox/collaboration/InternalNotesPanel.tsx": [
@@ -4092,6 +4095,9 @@
    "src/hooks/chat/typingPresenceStore.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/components/inbox/collaboration/handoffBriefing.ts": [
+   "src/hooks/crm/useConversationMemory.ts"
   ],
   "src/components/inbox/contact-details/AIInsightsWidget.tsx": [
    "src/components/ui/skeleton.tsx",

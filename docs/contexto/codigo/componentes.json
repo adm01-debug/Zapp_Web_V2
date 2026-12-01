@@ -5920,11 +5920,12 @@
     "HandoffResult"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 197,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAgents",
-    "useAuth"
+    "useAuth",
+    "useConversationMemory"
    ],
    "tabelas": [],
    "edges": [],
@@ -7318,7 +7319,7 @@
     "ViewersIndicator"
    ],
    "export_default": null,
-   "linhas": 137,
+   "linhas": 142,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [
@@ -14032,7 +14033,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
