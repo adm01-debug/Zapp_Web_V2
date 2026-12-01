@@ -36,7 +36,7 @@ partir do código e falha quando:
 | `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:34` |
 | `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:126` |
 | `ai-classify-tickets` | A | `src/components/ai/AutoTicketClassifier.tsx:146` |
-| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:113` · `supabase/functions/assistant-gateway/index.ts:49` |
+| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:114` · `supabase/functions/assistant-gateway/index.ts:49` |
 | `ai-conversation-summary` | A | `src/components/inbox/ConversationSummary.tsx:92` · `supabase/functions/assistant-gateway/index.ts:39` |
 | `ai-deadline-calculator` | A | `src/hooks/copilot/useDeadlineCalculator.ts:86` |
 | `ai-enhance-message` | A | `src/components/inbox/chat/AIEnhanceButton.tsx:63` · `src/components/inbox/chat/AIRewriteButton.tsx:51` · `supabase/functions/assistant-gateway/index.ts:47` |
@@ -48,7 +48,7 @@ partir do código e falha quando:
 | `ai-objection-handler` | A | `src/hooks/copilot/useObjectionHandler.ts:126` |
 | `ai-price-anchor` | A | `src/hooks/copilot/usePriceAnchoring.ts:60` |
 | `ai-product-recommendation` | A | `src/hooks/copilot/useProductRecommendation.ts:57` |
-| `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:151` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:91` · `src/hooks/inbox/useObjectionDetector.ts:165` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:596` |
+| `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:163` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:91` · `src/hooks/inbox/useObjectionDetector.ts:165` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:596` |
 | `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:104` · `supabase/functions/assistant-gateway/index.ts:40` |
 | `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1535` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:103` |
