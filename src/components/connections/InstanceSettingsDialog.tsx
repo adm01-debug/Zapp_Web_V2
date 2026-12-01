@@ -10,6 +10,7 @@ import { AlertTriangle, Loader2, Radio, Settings, Shield, User } from 'lucide-re
 import { getLogger } from '@/lib/logger';
 import { SettingsTabContent, PrivacyTabContent } from './InstanceSettingsTabContent';
 import { PresenceTabContent } from './InstancePresenceTab';
+import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 const log = getLogger('InstanceSettingsDialog');
 
@@ -78,6 +79,9 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
   // valor local servindo de "configuração atual" — campo intocado fica fora do
   // payload e o provedor mantém o que já estava lá (merge no backend).
   const [privacy, setPrivacy] = useState<Record<string, string>>({});
+  // A Evolution GO não troca presença: depois do primeiro aviso a aba some
+  // (o conteúdo vira uma nota se a aba ainda estiver aberta).
+  const presencaIndisponivel = useIsUnsupported('set-presence');
 
   const loadSettings = useCallback(async () => {
     setErroConfig('');
@@ -199,7 +203,7 @@ export function InstanceSettingsDialog({ open, onOpenChange, instanceName, conne
             <TabsTrigger value="settings" className="shrink-0"><Settings className="w-4 h-4 mr-1" /> Config</TabsTrigger>
             <TabsTrigger value="profile" className="shrink-0"><User className="w-4 h-4 mr-1" /> Perfil</TabsTrigger>
             <TabsTrigger value="privacy" className="shrink-0"><Shield className="w-4 h-4 mr-1" /> Privacidade</TabsTrigger>
-            <TabsTrigger value="presence" className="shrink-0"><Radio className="w-4 h-4 mr-1" /> Presença</TabsTrigger>
+            {!presencaIndisponivel && <TabsTrigger value="presence" className="shrink-0"><Radio className="w-4 h-4 mr-1" /> Presença</TabsTrigger>}
           </TabsList>
 
           <TabsContent value="settings">

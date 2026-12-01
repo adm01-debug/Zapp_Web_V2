@@ -28,6 +28,7 @@ import { toast } from 'sonner';
 import { Textarea } from '@/components/ui/textarea';
 import { useGroupsManager, GROUP_CATEGORIES } from '@/hooks/chat/useGroupsManager';
 import { GroupEphemeralDialog, JoinGroupByInviteDialog } from './GroupEvolutionDialogs';
+import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 
 export function GroupsView() {
   const {
@@ -43,6 +44,8 @@ export function GroupsView() {
   const [isSending, setIsSending] = useState(false);
   const [isJoinOpen, setIsJoinOpen] = useState(false);
   const [ephemeralGroup, setEphemeralGroup] = useState<{ instanceName: string; groupJid: string; groupName: string } | null>(null);
+  // A Evolution GO não tem mensagens temporárias: depois do primeiro aviso o item some.
+  const temporariasIndisponivel = useIsUnsupported('toggle-ephemeral');
   const [newGroup, setNewGroup] = useState({
     name: '', group_id: '', description: '', whatsapp_connection_id: '', category: '',
   });
@@ -263,7 +266,7 @@ export function GroupsView() {
                           <DropdownMenuItem onClick={(e) => { e.stopPropagation(); void navigator.clipboard.writeText(group.group_id); toast.success('ID copiado!'); }}>
                             <LinkIcon className="w-4 h-4 mr-2" />Copiar ID
                           </DropdownMenuItem>
-                          {group.is_admin && (
+                          {group.is_admin && !temporariasIndisponivel && (
                             <DropdownMenuItem onClick={(e) => {
                               e.stopPropagation();
                               setEphemeralGroup({
