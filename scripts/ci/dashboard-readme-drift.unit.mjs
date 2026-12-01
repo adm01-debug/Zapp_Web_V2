@@ -79,12 +79,15 @@ test('relatórios agendados: README e migration dizem owner-only (E40)', () => {
   assert.match(ler(migration), /created_by/, 'migration owner-only perdeu o vínculo por created_by');
 });
 
-test('audit_logs: README não afirma que o dashboard parou de lê-lo direto', () => {
-  // A RPC dashboard_sentiment_alerts é SECURITY DEFINER, mas useAIStats.ts continua
-  // lendo audit_logs direto do client (action='sentiment_alert').
-  assert.doesNotMatch(readme, /não mais\s+lido direto pelo dashboard/, 'README volta a negar a leitura direta de audit_logs');
+test('audit_logs: README e useAIStats concordam que os alertas vêm da RPC (DASH-073)', () => {
+  // useAIStats.ts lê os alertas de sentimento pela RPC dashboard_sentiment_alerts
+  // (SECURITY DEFINER, guard is_admin_or_supervisor) — não mais audit_logs direto,
+  // cuja policy só-admin zerava os alertas do supervisor em silêncio.
+  assert.doesNotMatch(readme, /ainda lê `audit_logs` direto/, 'README volta a dizer que useAIStats lê audit_logs direto');
   assert.match(readme, /useAIStats/);
-  assert.match(ler('src/hooks/analytics/useAIStats.ts'), /\.from\('audit_logs'\)/, 'âncora no código mudou: useAIStats não lê mais audit_logs');
+  const hook = ler('src/hooks/analytics/useAIStats.ts');
+  assert.match(hook, /dashboard_sentiment_alerts/, 'âncora no código mudou: useAIStats não usa mais a RPC dashboard_sentiment_alerts');
+  assert.doesNotMatch(hook, /\.from\('audit_logs'\)/, 'useAIStats voltou a ler audit_logs direto do client');
 });
 
 test('DemandPrediction: README não cita o rótulo removido "Previsão IA"', () => {

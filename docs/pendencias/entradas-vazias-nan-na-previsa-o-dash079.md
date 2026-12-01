@@ -1,6 +1,8 @@
 # DASH-079 — Entradas vazias/NaN na previsão
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497
+  - Feito: `useDemandPrediction` lê a RPC agregada `dashboard_hourly_volume` (p_days 8, hoje descartado, média dos 7 dias anteriores) em vez do select cru de `messages` cortado em 1000 linhas; hora e rótulo no fuso do app (casam com o VolumeChart); `insights` devolve resumo neutro, sem NaN/±Infinity/TypeError, com entrada vazia ou ponto não finito. Teste: `src/hooks/business/__tests__/useDemandPrediction.test.tsx`.
+  - Efeito: para atendente comum a previsão passa a refletir a carteira dele (mesma regra de escopo da RPC já usada pelo VolumeChart); para staff o número sobe por não truncar mais.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

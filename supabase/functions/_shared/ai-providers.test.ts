@@ -179,3 +179,73 @@ Deno.test("IA-TIMEOUT-001 corpo que termina no orçamento: bytes idênticos e cl
     globalThis.clearTimeout = originalClear;
   }
 });
+
+// ---------------------------------------------------------------------------
+// IA-016 — política de destino no ponto do fetch dos adaptadores
+// ---------------------------------------------------------------------------
+
+/** Fetch espião: registra a chamada e devolve a resposta dada. */
+function stubFetchEspiao(resposta: () => Response): {
+  chamadas: Array<{ url: string; init?: RequestInit }>;
+  restaurar: () => void;
+} {
+  const original = globalThis.fetch;
+  const chamadas: Array<{ url: string; init?: RequestInit }> = [];
+  globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
+    chamadas.push({ url: String(input instanceof Request ? input.url : input), init });
+    return Promise.resolve(resposta());
+  }) as typeof fetch;
+  return { chamadas, restaurar: () => { globalThis.fetch = original; } };
+}
+
+const ADAPTADORES: Array<[string, (endpoint: string) => Promise<Response>]> = [
+  ["callOpenAICompatible", (endpoint) => callOpenAICompatible({ endpoint, apiKey: "k", messages: [] })],
+  ["callCustomWebhook", (endpoint) => callCustomWebhook({ endpoint, apiKey: "k", messages: [] })],
+];
+
+Deno.test("IA-016: adaptadores recusam destino fora da política ANTES de qualquer fetch", async () => {
+  const espiao = stubFetchEspiao(() => new Response("{}", { status: 200 }));
+  try {
+    for (const [nome, chamar] of ADAPTADORES) {
+      for (const endpoint of [
+        "http://provedor.test/v1",
+        "https://10.0.0.1/v1",
+        "https://[::1]/v1",
+        "https://provedor.test:8443/v1",
+        "https://x.internal/v1",
+        "https://user:pw@provedor.test/v1",
+        "https://semdominio/v1",
+      ]) {
+        let recusou = false;
+        try {
+          await chamar(endpoint);
+        } catch (erro) {
+          recusou = true;
+          assert(String(erro).includes("Endpoint de provedor de IA inválido"), `${nome} ${endpoint}: ${erro}`);
+        }
+        assert(recusou, `${nome} deveria recusar ${endpoint}`);
+      }
+    }
+    assertEquals(espiao.chamadas.length, 0, "nenhum fetch pode sair para destino recusado");
+  } finally {
+    espiao.restaurar();
+  }
+});
+
+Deno.test("IA-016: adaptadores mandam redirect manual e não seguem 3xx", async () => {
+  const espiao = stubFetchEspiao(() =>
+    new Response(null, { status: 302, headers: { location: "https://outro-host.test/roubar" } }));
+  try {
+    for (const [nome, chamar] of ADAPTADORES) {
+      const antes = espiao.chamadas.length;
+      const resposta = await chamar("https://provedor.test/v1/chat");
+      assertEquals(resposta.status, 302, nome);
+      assertEquals(resposta.ok, false, nome);
+      assertEquals(espiao.chamadas.length - antes, 1, `${nome} não pode seguir o redirect`);
+      assertEquals(espiao.chamadas.at(-1)!.init?.redirect, "manual", nome);
+      assertEquals(espiao.chamadas.at(-1)!.url, "https://provedor.test/v1/chat", nome);
+    }
+  } finally {
+    espiao.restaurar();
+  }
+});
