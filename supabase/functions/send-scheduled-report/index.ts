@@ -228,6 +228,41 @@ export async function handleScheduledReport(
       return errorResponse("Report not found", 404, req);
     }
 
+    // DASH-085 — revalida o DONO da config no momento do envio (cron e manual).
+    // Quem criou a config pode ter sido rebaixado ou removido depois; sem isso
+    // o cron seguiria enviando dados do sistema em nome de quem não pode mais.
+    // Falha fechada: sem dono, perfil ausente, erro ou sem papel → nega, sem
+    // claim, sem consulta de dados e sem Resend. A tabela legada fica como está.
+    if (usingConfig) {
+      const ownerCheck = await ownerStillPrivileged(supabase, report.created_by);
+      if (!ownerCheck.ok) {
+        log.error("Dono da config sem permissão de envio", { reason: ownerCheck.reason });
+        // Cron: pula o ciclo (avança só `next_send_at`, nunca `last_sent_at`)
+        // para a config negada não ficar vencida e ocupar o LIMIT do tick.
+        if (isCron && report.frequency !== "custom") {
+          const { error: skipError } = await supabase
+            .from(lookupTable)
+            .update({ next_send_at: calculateNextSend(report.frequency) })
+            .eq("id", recordId)
+            .select("id");
+          if (skipError) {
+            log.error("Falha ao pular o ciclo da config negada", { error: (skipError as Error).message });
+          }
+        }
+        log.done(403, { status: "forbidden", reason: ownerCheck.reason });
+        return jsonResponse({
+          success: false,
+          status: "forbidden",
+          delivered: 0,
+          failed: 0,
+          total: 0,
+          rejected: 0,
+          last_sent_advanced: false,
+          error: "O criador deste relatório não tem mais permissão de envio",
+        }, 403, req);
+      }
+    }
+
     // DASH-084 — ocorrência idempotente. A config do dashboard passa a ter uma
     // chave de ciclo e só a execução que a reivindica envia. A tabela legada
     // `scheduled_reports` não tem as colunas e mantém o comportamento anterior.
@@ -600,6 +635,39 @@ function isoWeekOf(date: Date): number {
 
 function pad2(value: number): string {
   return String(value).padStart(2, "0");
+}
+
+/**
+ * DASH-085 — o dono da config (`created_by` = `profiles.id`, NÃO o id de login)
+ * ainda é admin/supervisor? Resolve perfil → `user_id` e lê `user_roles` direto
+ * com o cliente service-role (sem depender de EXECUTE da RPC para esse papel).
+ * Qualquer erro ou ausência nega; o motivo não carrega id nem e-mail.
+ */
+export async function ownerStillPrivileged(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  createdBy: unknown,
+): Promise<{ ok: true } | { ok: false; reason: string }> {
+  if (typeof createdBy !== "string" || createdBy === "") return { ok: false, reason: "no_owner" };
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("user_id")
+    .eq("id", createdBy)
+    .maybeSingle();
+  if (profileError) return { ok: false, reason: "profile_error" };
+  const userId = (profile as { user_id?: unknown } | null)?.user_id;
+  if (typeof userId !== "string" || userId === "") return { ok: false, reason: "no_profile" };
+
+  const { data: roles, error: rolesError } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .in("role", ["admin", "supervisor"])
+    .limit(1);
+  if (rolesError) return { ok: false, reason: "role_error" };
+  if (!Array.isArray(roles) || roles.length === 0) return { ok: false, reason: "not_privileged" };
+  return { ok: true };
 }
 
 function calculateNextSend(frequency: string): string {
