@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 2916,
+ "total": 2918,
  "por_tipo": {
-  "contrato": 119,
-  "e2e": 77,
+  "contrato": 120,
+  "e2e": 78,
   "pytest": 3,
   "qa": 10,
   "unit": 2615
@@ -28,11 +28,11 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 100
+   "arquivos": 101
   },
   {
    "padrao": "e2e/",
-   "arquivos": 77
+   "arquivos": 78
   }
  ],
  "arquivos": [
@@ -486,6 +486,13 @@
    "linhas": 420,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "e2e/ia-percurso.spec.ts",
+   "tipo": "e2e",
+   "linhas": 216,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "e2e/inbox-contact-sidebar.spec.ts",
@@ -6911,11 +6918,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
    "tipo": "unit",
-   "linhas": 226,
+   "linhas": 272,
    "testa": [
     "src/components/inbox/AIConversationAssistant.tsx"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/components/inbox/__tests__/AISuggestions.aria.test.tsx",
@@ -6938,11 +6945,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/AISuggestions.ia048.test.tsx",
    "tipo": "unit",
-   "linhas": 124,
+   "linhas": 185,
    "testa": [
     "src/components/inbox/AISuggestions.tsx"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/components/inbox/__tests__/AISuggestions.lgpd.test.tsx",
@@ -7242,11 +7249,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/ConversationSummary.ia048.test.tsx",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 192,
    "testa": [
     "src/components/inbox/ConversationSummary.tsx"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/components/inbox/__tests__/ConversationSummary.test.tsx",
@@ -19219,11 +19226,11 @@
   {
    "arquivo": "src/hooks/inbox/__tests__/useObjectionDetector.ia048.test.tsx",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 141,
    "testa": [
     "src/hooks/inbox/useObjectionDetector.ts"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/inbox/__tests__/useObjectionDetector.n169.test.tsx",
@@ -25869,6 +25876,13 @@
     "supabase/functions/_shared/ai-json.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "tests/contracts/ai-provider-matrix.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 331,
+   "testa": [],
+   "casos": 10
   },
   {
    "arquivo": "tests/contracts/ai-quality-golden-set.contract.test.ts",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4668)",
+   "TypeScript (4670)",
    "Markdown (4004)",
    "SQL (3092)",
    "JSON (1939)",
@@ -1969,6 +1969,10 @@
     "arquivos": 7
    },
    {
+    "host": "projeto.teste.supabase.co",
+    "arquivos": 7
+   },
+   {
     "host": "x.supabase.co",
     "arquivos": 7
    },
@@ -1978,10 +1982,6 @@
    },
    {
     "host": "fixture.invalid",
-    "arquivos": 6
-   },
-   {
-    "host": "projeto.teste.supabase.co",
     "arquivos": 6
    },
    {
@@ -2238,6 +2238,10 @@
    },
    {
     "host": "projeto-interno.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "provedor.teste",
     "arquivos": 2
    },
    {
@@ -2689,10 +2693,6 @@
     "arquivos": 1
    },
    {
-    "host": "provedor.teste",
-    "arquivos": 1
-   },
-   {
     "host": "proxy.example.test",
     "arquivos": 1
    },
@@ -2810,6 +2810,10 @@
    },
    {
     "host": "webhook.test",
+    "arquivos": 1
+   },
+   {
+    "host": "webhook.teste",
     "arquivos": 1
    },
    {
@@ -2992,11 +2996,11 @@
     "ocorrencias": 65
    },
    {
-    "papel": "supervisor",
-    "ocorrencias": 39
+    "papel": "user",
+    "ocorrencias": 40
    },
    {
-    "papel": "user",
+    "papel": "supervisor",
     "ocorrencias": 39
    },
    {
@@ -3088,15 +3092,15 @@
     "ocorrencias": 6
    },
    {
+    "papel": "tabpanel",
+    "ocorrencias": 6
+   },
+   {
     "papel": "log",
     "ocorrencias": 5
    },
    {
     "papel": "menu",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "tabpanel",
     "ocorrencias": 5
    },
    {

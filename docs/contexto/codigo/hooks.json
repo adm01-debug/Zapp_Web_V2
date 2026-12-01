@@ -8307,7 +8307,7 @@
    "hooks_exportados": [
     "useObjectionDetector"
    ],
-   "linhas": 222,
+   "linhas": 228,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [],

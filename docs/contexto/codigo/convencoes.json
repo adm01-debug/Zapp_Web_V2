@@ -64,13 +64,13 @@
   }
  },
  "commits": {
-  "convencao": "conventional commits (observado)",
+  "convencao": "livre",
   "exemplos": [
+   "IA: matriz de contrato dos provedores, cancelamento com resposta em voo e E2E do percurso de IA (IA-182/185/186) (#3509)",
    "Reescrita com desfazer e comparação, registro de uso da sugestão de IA após o envio e estados dos painéis de IA (IA-072, IA-080, IA-144) (#3503)",
    "E2E do Dashboard: smoke com dados, 9 abas por papel e estado de erro (E46, DASH-094) (#3500)",
    "Dashboard: erro distinto de vazio, alertas de IA para supervisor, previsão sem corte/NaN e cabeçalho de seção acessível (#3497)",
-   "IA: análise recebe fila/canal/atendente reais, marca análise desatualizada, mostra erros das ferramentas e valida saída de voz (#3506)",
-   "Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e arquivo excluído revoga o artigo (IA-016/017/020/090) (#3502)"
+   "IA: análise recebe fila/canal/atendente reais, marca análise desatualizada, mostra erros das ferramentas e valida saída de voz (#3506)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
