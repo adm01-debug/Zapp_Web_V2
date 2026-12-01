@@ -5,7 +5,7 @@
  * `interactiveReply: true`) nos quatro formatos, em camelCase v2/Baileys e no
  * casing do pb.go do GO. Sem rótulo, o content fica vazio e o webhook cai para
  * o id (`extractInteractiveResponseId`), que também aceita o casing do GO.
- * Fixtures sintéticas: o payload real do GO não foi capturado.
+ * Fixtures sintéticas; o formato do GO segue o encoding/json do pb.go (oneof sem tag json).
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { parseMessageContent } from "../evolution-media.ts";
@@ -49,6 +49,28 @@ Deno.test("L-02: interactiveResponseMessage devolve body.text; id aceita paramsJ
   };
   assertEquals(parse(message).content, "Agendar visita");
   assertEquals(extractInteractiveResponseId(message), "agendar");
+});
+
+Deno.test("L-02: interactiveResponseMessage do GO (oneof aninhado) devolve body.text e o id", () => {
+  // encoding/json do whatsmeow: o oneof sem tag json sai com o nome do campo Go.
+  const message = {
+    interactiveResponseMessage: {
+      body: { text: "Agendar visita", format: 1 },
+      InteractiveResponseMessage: {
+        NativeFlowResponseMessage: { name: "quick_reply", paramsJSON: JSON.stringify({ id: "agendar_go" }), version: 3 },
+      },
+    },
+  };
+  assertEquals(parse(message).content, "Agendar visita");
+  assertEquals(parse(message).interactiveReply, true);
+  assertEquals(extractInteractiveResponseId(message), "agendar_go");
+  const semRotulo = {
+    interactiveResponseMessage: {
+      InteractiveResponseMessage: { NativeFlowResponseMessage: { paramsJSON: JSON.stringify({ id: "talkx_optout" }) } },
+    },
+  };
+  assertEquals(parse(semRotulo).content, "");
+  assertEquals(extractInteractiveResponseId(semRotulo), "talkx_optout");
 });
 
 Deno.test("L-02: sem rótulo o content fica vazio (o webhook usa o id)", () => {

@@ -194,7 +194,11 @@ export function extractInteractiveResponseId(
   if (listId) return listId;
   const interactive = message.interactiveResponseMessage;
   if (isRecord(interactive)) {
-    const native = interactive.nativeFlowResponseMessage;
+    // GO (encoding/json): o oneof não tem tag json, então vem aninhado em
+    // `InteractiveResponseMessage.NativeFlowResponseMessage` (WAWebProtobufsE2E.pb.go).
+    const goOneof = interactive.InteractiveResponseMessage;
+    const native = interactive.nativeFlowResponseMessage ??
+      (isRecord(goOneof) ? goOneof.NativeFlowResponseMessage ?? goOneof.nativeFlowResponseMessage : undefined);
     if (isRecord(native)) {
       const params = native.paramsJson ?? native.paramsJSON;
       if (typeof params === "string" && params) {
