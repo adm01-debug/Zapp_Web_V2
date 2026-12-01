@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1f84dd03f18478ca101d03de2437c21664e59cfa",
+  "sha": "fd40a66d7a8dbec20034c16efbddab447ab07434",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-11-30 23:49 UTC",
+  "generated_at": "2026-12-01 00:09 UTC",
   "files_total": 14828,
   "code_files": 8341,
-  "code_lines": 1259122
+  "code_lines": 1259139
  },
  "version": "1.3.2",
- "facts_hash": "7b35c32668a2ad17",
+ "facts_hash": "7442a1e47843f592",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -79612,7 +79612,7 @@
   {
    "module": "supabase/functions",
    "files": 443,
-   "lines": 134440,
+   "lines": 134457,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -230542,6 +230542,10 @@
    {
     "file": "supabase/functions/talkx-link/index.test.ts",
     "name": "POST assinatura no formato antigo depois da data-limite devolve 401"
+   },
+   {
+    "file": "supabase/functions/talkx-link/index.test.ts",
+    "name": "POST sem source usa um default aceito pela RPC (regressão: "
    },
    {
     "file": "supabase/functions/talkx-link/index.test.ts",
@@ -423850,7 +423854,7 @@
   },
   "supabase/functions/talkx-link/index.test.ts": {
    "path": "supabase/functions/talkx-link/index.test.ts",
-   "lines": 752,
+   "lines": 769,
    "is_test": true,
    "errors": [
     "varredura O(N) proibida: ${table}.eq(${col}) com lista — use point lookup por id"
@@ -423885,6 +423889,7 @@
     "POST v1: corpo e assinatura capturados não são aceitos com timestamp novo",
     "POST assinatura no formato antigo é aceita até a data-limite e registra aviso",
     "POST assinatura no formato antigo depois da data-limite devolve 401",
+    "POST sem source usa um default aceito pela RPC (regressão: ",
     "POST legado sem external_ref é aceito antes da data-limite",
     "POST v1 sem external_ref (ausente, vazio ou não-string) devolve 400 e não chama a RPC",
     "POST assinatura v1 com corpo adulterado (external_ref trocado) devolve 401",
@@ -436147,10 +436152,21 @@
   }
  },
  "git": {
-  "sha": "1f84dd03f18478ca101d03de2437c21664e59cfa",
+  "sha": "fd40a66d7a8dbec20034c16efbddab447ab07434",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "fd40a66",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): default de source da conversão não é mais rejeitado pela RPC (#3471)",
+    "files": [
+     "supabase/deployment-manifest.json",
+     "supabase/functions/talkx-link/index.test.ts",
+     "supabase/functions/talkx-link/index.ts"
+    ]
+   },
    {
     "sha": "1f84dd0",
     "date": "2026-11-30",
@@ -436745,15 +436761,6 @@
      "src/hooks/chat/journey/__tests__/useJourneyTimeline.test.tsx",
      "src/hooks/chat/journey/useJourneyTimeline.ts"
     ]
-   },
-   {
-    "sha": "f9097fe",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore(audit): reauditoria GitHub Actions 2026-11-26 (#3403)",
-    "files": [
-     "docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-11-26.md"
-    ]
    }
   ],
   "hot_files": [
@@ -436766,12 +436773,12 @@
     5
    ],
    [
-    "src/components/talkx/TalkXWizardDelivery.tsx",
+    "supabase/deployment-manifest.json",
     3
    ],
    [
-    "supabase/deployment-manifest.json",
-    2
+    "src/components/talkx/TalkXWizardDelivery.tsx",
+    3
    ],
    [
     "supabase/functions/send-scheduled-report/index.test.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1f84dd03f1` · branch `main` · 2026-11-30 23:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd40a66d7a` · branch `main` · 2026-12-01 00:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4799,7 +4799,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23493 testes em 2494 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23494 testes em 2494 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4870,6 +4870,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/copilot/__tests__/RadarPanel.test.tsx` | 35 | RadarPanel CV-051 · renderiza o painel com aria-label  · renderiza versão recolhida com botão de expandir · chama onToggleCollapsed ao clicar em recolher … |
 | `src/components/tasks/__tests__/primitivosCompartilhados.test.tsx` | 35 | TaskCheckbox — um checkbox circular para o módulo inteiro · é CIRCULAR (D16) e alterna pelo clique · guardado: aria-checked=true, nome  · desabilitado não dispara e sai do tab … |
 | `src/lib/__tests__/chartColors.test.ts` | 35 | chartColors · CHART_COLORS · has primary colors · has semantic colors … |
+| `supabase/functions/talkx-link/index.test.ts` | 35 | mergeUtm adiciona os UTM ao destino sem query · mergeUtm não sobrescreve parâmetro existente do destino · mergeUtm preserva URL sem link e URL inválida · GET registra clique e redireciona com UTM do link … |
 | `tests/contracts/ai-image-input.contract.test.ts` | 35 | toInlineImage — caminho autenticado do Storage · baixa o objeto %s com service role e monta a data URL byte a byte · normaliza o mime com parâmetros do content-type · codifica cada segmento do caminho sem quebrar a URL do objeto … |
 | `src/components/inbox/contact-details/__tests__/EditContactDialog.test.tsx` | 34 | EditContactDialog · renders dialog title · pre-fills contact name · pre-fills contact phone … |
 | `src/features/talk-me/__tests__/useTalkMeQueue.test.tsx` | 34 | useTalkMeQueue · não consulta as RPCs enquanto a feature flag está desabilitada · carrega apenas a fila autorizada, normaliza os dados e remove o contato após o aceite · bloqueia duplo clique local enquanto o primeiro aceite aguarda o servidor … |
@@ -4877,7 +4878,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/mapboxGeocode.test.ts` | 34 | reverseGeocodeAddress · consulta lng,lat em pt com o token e devolve o place_name · coordenadas praticamente iguais (~1 m) e chamadas simultâneas compartilham uma consulta · estoura o timeout, aborta a requisição e devolve null … |
 | `src/lib/__tests__/zappSchemas.test.ts` | 34 | zappSchemas · contatoSchema · validates valid contact · rejects missing nome … |
 | `src/lib/calls/__tests__/phone.test.ts` | 34 | normalizeE164BR · normaliza os 10 formatos de entrada para a mesma forma E.164 · mantém fixo de 10 dígitos (assinante começando em 2–5) · recompõe o nono dígito em vários DDDs … |
-| `supabase/functions/talkx-link/index.test.ts` | 34 | mergeUtm adiciona os UTM ao destino sem query · mergeUtm não sobrescreve parâmetro existente do destino · mergeUtm preserva URL sem link e URL inválida · GET registra clique e redireciona com UTM do link … |
 | `tests/contracts/ai-capabilities.contract.test.ts` | 34 | IA-036 — BASE_CAPABILITIES: cada tipo anuncia apenas o que garante · lovable_ai: texto + tools/json/streaming · openai_compatible: texto + tools/json/streaming · google_gemini: texto + tools/json/streaming … |
 | `src/components/catalog/__tests__/ExternalProductCatalog.test.tsx` | 33 | ExternalProductCatalog — CT-15 (primitivos da tela principal) · renderiza a grade com CatalogProductCard e a paginação do Talk X · mostra o estado vazio do Talk X quando não há produtos · mostra o estado de dados indisponíveis quando a edge falha (CATALOG_UPSTREAM_ERROR) … |
 | `src/components/inbox/__tests__/LocationPicker.test.tsx` | 33 | LocationPicker · não oferece localização em tempo real (o provedor só entrega localização pontual) · mantém  · envia só coordenadas, nome e endereço — sem o campo isLive — e fecha o diálogo … |

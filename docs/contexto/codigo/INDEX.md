@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1f84dd03f18478ca101d03de2437c21664e59cfa` (2026-11-30T20:48:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd40a66d7a8dbec20034c16efbddab447ab07434` (2026-11-30T21:08:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 14981 |
 | arquivos_codigo | 5276 |
-| linhas_codigo | 977541 |
+| linhas_codigo | 977558 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 56 |
@@ -406,16 +406,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 97750 nós · 164151 arestas · 8973 comunidades · grafo do commit `1f84dd03`
+- 97750 nós · 164151 arestas · 8973 comunidades · grafo do commit `fd40a66d`
 - comunidades maiores: Communities (9103 total, 3575 thin omitted) (5506), vitest (1556), react (1414), lucide-react (1276), DashboardView.tsx (738), tooltip.tsx (694), ExternalProductManagement.tsx (610), ChatInputArea.tsx (601), ref_node_fs (599), RealtimeInboxView.tsx (587), ContactDetailPanel.tsx (574), cn (468)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (33)
+- supabase/deployment-manifest.json (34)
 - docs/DB-INVENTORY.md (28)
 - docs/talkx/ESTADOS.md (25)
-- ESTADO.md (24)
+- ESTADO.md (23)
 - supabase/schema-manifest.json (18)
 - src/integrations/supabase/types.ts (17)
 - supabase/schema-catalog.json (16)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `fd40a66d` fix(talkx): default de source da conversão não é mais rejeitado pela RPC (#3471)
 - 2026-11-30 `1f84dd03` chore(catalogo): usa tokens de fonte em vez de px literais (#3473)
 - 2026-11-30 `0015c4db` chore(performance): remove Prefetcher.tsx (código morto) (#3472)
 - 2026-11-30 `23a171f8` fix(media): classificação IA falha não é mais gravada como categoria real (IA-025/IA-132) (#3470)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `317f98f2` feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)
 - 2026-11-29 `7b34b5ae` fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)
 - 2026-11-29 `3a12cbbf` fix(a11y): baseline deixa de listar o botao que a #3446 ja nomeou (#3447)
-- 2026-11-29 `2bda496c` fix(ui): previsao sem falso 95% e tabela/selos de comparacao de filas (DASH-075, DASH-CONTROLS-001, Y17-03, Y17-04) (#34
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

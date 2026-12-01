@@ -25172,12 +25172,12 @@
   {
    "arquivo": "supabase/functions/talkx-link/index.test.ts",
    "tipo": "unit",
-   "linhas": 752,
+   "linhas": 769,
    "testa": [
     "supabase/functions/_shared/talkx-tracking-token.ts",
     "supabase/functions/talkx-link/index.ts"
    ],
-   "casos": 34
+   "casos": 35
   },
   {
    "arquivo": "supabase/functions/talkx-report/index.test.ts",
