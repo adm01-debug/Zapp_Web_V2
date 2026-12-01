@@ -214,6 +214,7 @@ Deno.test("voice-agent: caminho feliz devolve a ação do provedor sanitizada", 
       action: "navigate",
       response: "Abrindo a caixa de entrada.",
       data: { route: "inbox", filters: { unread: true } },
+      state: "ok",
     });
     const provedor = chamadasAoProvedor(calls);
     assertEquals(provedor.length, 1);
@@ -230,7 +231,61 @@ Deno.test("voice-agent: ação/rota fora da lista viram 'answer' sem rota", asyn
     const handler = await handlerDaFuncao();
     const res = await handler(pedido({ transcript: "apague tudo" }));
     assertEquals(res.status, 200);
-    assertEquals(await res.json(), { action: "answer", response: "Feito.", data: {} });
+    // IA-025: ação fora do contrato é saída inválida declarada, não 'answer' silencioso.
+    assertEquals(await res.json(), { action: "answer", response: "Feito.", data: {}, state: "invalid_output" });
+  });
+});
+
+Deno.test("voice-agent: argumentos da ferramenta com JSON quebrado → invalid_output (IA-025)", async () => {
+  await cenario({
+    provedor: () =>
+      json({
+        model: "modelo-teste",
+        choices: [{ message: { tool_calls: [{ function: { name: "execute_voice_command", arguments: "{action: navigate" } }] } }],
+        usage: { prompt_tokens: 10, completion_tokens: 5 },
+      }),
+  }, async () => {
+    const handler = await handlerDaFuncao();
+    const res = await handler(pedido({ transcript: "abrir inbox" }));
+    assertEquals(res.status, 200);
+    assertEquals(await res.json(), {
+      action: "answer",
+      response: "Desculpe, não entendi o comando.",
+      data: {},
+      state: "invalid_output",
+    });
+  });
+});
+
+Deno.test("voice-agent: resposta longa continua aceita e cortada em 500 (IA-025)", async () => {
+  await cenario({
+    provedor: () => respostaComFerramenta({ action: "answer", response: "a".repeat(700) }),
+  }, async () => {
+    const handler = await handlerDaFuncao();
+    const res = await handler(pedido({ transcript: "explica" }));
+    const corpo = await res.json();
+    assertEquals(corpo.state, "ok");
+    assertEquals(corpo.response.length, 500);
+  });
+});
+
+Deno.test("voice-agent: texto puro sem ferramenta continua 'answer' ok (IA-025)", async () => {
+  await cenario({
+    provedor: () =>
+      json({
+        model: "modelo-teste",
+        choices: [{ message: { content: "O sistema tem filas de atendimento." } }],
+        usage: { prompt_tokens: 10, completion_tokens: 5 },
+      }),
+  }, async () => {
+    const handler = await handlerDaFuncao();
+    const res = await handler(pedido({ transcript: "o que tem no sistema" }));
+    assertEquals(await res.json(), {
+      action: "answer",
+      response: "O sistema tem filas de atendimento.",
+      data: {},
+      state: "ok",
+    });
   });
 });
 
