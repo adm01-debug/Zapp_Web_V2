@@ -7,7 +7,7 @@ import { ConversationAnalysisOutput, buildAiEnvelope, parseModelOutput } from ".
 import { parseJsonObject } from "../_shared/ai-json.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
-import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, loadContactProjectionVersion, loadContactPromptContext, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
+import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, loadContactProjectionVersion, loadContactPromptContext, loadPeriodMessages, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolvePeriodSince, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     const parsed = parseBody(AiConversationAnalysisSchema, await req.json());
     if (!parsed.success) return validationErrorResponse(parsed, req);
 
-    const { messages, contactName, contactId, periodDays } = parsed.data;
+    const { contactName, contactId, periodDays, periodStart } = parsed.data;
     // IA-048: identidade da requisição e versão do contexto declarada pelo cliente.
     const requestId = parsed.data.requestId ?? null;
     // `contextVersion` (nome semântico) ou `periodKey` (nome canônico do frontend):
@@ -41,6 +41,21 @@ Deno.serve(async (req) => {
 
     // Visibilidade do contato (IA-004): este client é service_role (bypassa RLS).
     const visibleContactId = await resolveVisibleContactId(req, contactId);
+
+    // IA-062: com contato visível e período em dias, o histórico do período vem
+    // do BANCO (cliente do usuário → RLS), não só do que a tela tinha carregado.
+    // Sem isso (qualquer data, personalizado, última interação), vale o corpo.
+    const messages = visibleContactId && typeof periodDays === 'number'
+      ? await loadPeriodMessages(await createAuthedClient(req), visibleContactId, resolvePeriodSince(periodDays, periodStart))
+      : (parsed.data.messages ?? []);
+    if (messages.length < 5) {
+      return jsonResponse(buildAiEnvelope({
+        capability: 'ai-conversation-analysis',
+        status: 'error',
+        error: `O período escolhido tem ${messages.length} mensagem(ns); a análise precisa de pelo menos 5. Escolha um período maior.`,
+        context: measureConversationContext(messages, periodDays),
+      }), 422, req);
+    }
 
     // IA-048: versão do contato no INÍCIO da requisição (antes de chamar o modelo).
     // `undefined` sinaliza "não foi possível medir" — a revalidação NÃO cancela no
