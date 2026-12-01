@@ -51,3 +51,38 @@ describe('AIStatsWidget — zero e ausência (IA-023)', () => {
     expect(screen.getByText('42%')).toBeInTheDocument();
   });
 });
+
+// DASH-068: o total de alertas vem da contagem exata (activeAlertsCount),
+// não do tamanho da lista truncada em 5.
+const makeAlerts = (n: number) =>
+  Array.from({ length: n }, (_, i) => ({
+    id: `a${i}`,
+    contactId: `c${i}`,
+    createdAt: '2026-12-01T00:00:00Z',
+    contact_name: `Cliente ${i}`,
+    sentiment_score: 10,
+  }));
+
+describe('AIStatsWidget — total de alertas (DASH-068)', () => {
+  beforeEach(() => h.stats.mockReset());
+
+  it('usa activeAlertsCount quando a lista vem truncada', () => {
+    h.stats.mockReturnValue({ data: { ...baseStats, activeAlerts: makeAlerts(5), activeAlertsCount: 42 }, isLoading: false });
+    render(<AIStatsWidget />);
+    expect(screen.getByText('42 Alertas Ativos')).toBeInTheDocument();
+    expect(screen.getByText('+39 mais alertas')).toBeInTheDocument();
+  });
+
+  it('contagem 0 (falhou) com lista não vazia cai no tamanho da lista', () => {
+    h.stats.mockReturnValue({ data: { ...baseStats, activeAlerts: makeAlerts(2), activeAlertsCount: 0 }, isLoading: false });
+    render(<AIStatsWidget />);
+    expect(screen.getByText('2 Alertas Ativos')).toBeInTheDocument();
+    expect(screen.queryByText(/mais alerta/)).toBeNull();
+  });
+
+  it('sem alertas, a caixa de alertas não aparece', () => {
+    h.stats.mockReturnValue({ data: baseStats, isLoading: false });
+    render(<AIStatsWidget />);
+    expect(screen.queryByText(/Alertas? Ativos?/)).toBeNull();
+  });
+});
