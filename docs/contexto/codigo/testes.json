@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2904,
+ "total": 2908,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2604
+  "unit": 2608
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2169
+   "arquivos": 2172
   },
   {
    "padrao": "outro",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 206
+   "arquivos": 207
   },
   {
    "padrao": "tests/",
@@ -3579,6 +3579,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/admin/__tests__/SupervisorCopilot.errors.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/components/admin/SupervisorCopilot.tsx",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
    "tipo": "unit",
    "linhas": 121,
@@ -6889,6 +6899,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/inbox/__tests__/AISuggestions.empty.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/inbox/AISuggestions.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/inbox/__tests__/AISuggestions.ia048.test.tsx",
    "tipo": "unit",
    "linhas": 124,
@@ -8525,6 +8544,16 @@
     "src/components/inbox/ai-tools/AIResponseCard.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/inbox/ai-tools/__tests__/analysisFreshness.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/inbox/ai-tools/HistoryTab.tsx",
+    "src/components/inbox/ai-tools/analysisFreshness.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/inbox/ai-tools/__tests__/HistoryTab.test.tsx",
@@ -24372,6 +24401,15 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/ai-conversation-analysis/contexto-operacional.test.ts",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "supabase/functions/_shared/ai-conversation-pipeline.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/ai-conversation-analysis/limite-por-usuario.test.ts",
    "tipo": "unit",
    "linhas": 157,
@@ -24511,11 +24549,11 @@
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/index.test.ts",
    "tipo": "unit",
-   "linhas": 919,
+   "linhas": 959,
    "testa": [
     "supabase/functions/ai-transcribe-audio/index.ts"
    ],
-   "casos": 25
+   "casos": 27
   },
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/openrouter-stt.test.ts",
@@ -24613,11 +24651,11 @@
   {
    "arquivo": "supabase/functions/classify-audio-meme/index.test.ts",
    "tipo": "unit",
-   "linhas": 262,
+   "linhas": 306,
    "testa": [
     "supabase/functions/classify-audio-meme/index.ts"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/classify-emoji/index.test.ts",
@@ -25515,11 +25553,11 @@
   {
    "arquivo": "supabase/functions/voice-agent/index.test.ts",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 300,
    "testa": [
     "supabase/functions/voice-agent/index.ts"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/voice-changer/index.test.ts",
@@ -25684,11 +25722,11 @@
   {
    "arquivo": "tests/contracts/ai-conversation-messages.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 114,
+   "linhas": 144,
    "testa": [
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "tests/contracts/ai-conversation-summary-contract.test.ts",
@@ -25784,12 +25822,12 @@
   {
    "arquivo": "tests/contracts/ai-response-contracts.behavior.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 179,
+   "linhas": 198,
    "testa": [
     "supabase/functions/_shared/ai-response-contracts.ts",
     "supabase/functions/_shared/ai-vocabulary.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "tests/contracts/ai-response-envelope.contract.test.ts",
@@ -26659,7 +26697,7 @@
   "src/components/admin/PublicApiDashboard.tsx": 1,
   "src/components/admin/SearchInsightsView.tsx": 1,
   "src/components/admin/SupervisaoView.tsx": 1,
-  "src/components/admin/SupervisorCopilot.tsx": 1,
+  "src/components/admin/SupervisorCopilot.tsx": 2,
   "src/components/admin/TrainingMode.tsx": 1,
   "src/components/admin/VisibilityGrantsManager.tsx": 1,
   "src/components/admin/VoipRamalField.tsx": 1,
@@ -26880,7 +26918,7 @@
   "src/components/groups/GroupsView.tsx": 4,
   "src/components/groups/groupEvolutionOptions.ts": 1,
   "src/components/inbox/AIConversationAssistant.tsx": 2,
-  "src/components/inbox/AISuggestions.tsx": 4,
+  "src/components/inbox/AISuggestions.tsx": 5,
   "src/components/inbox/AdvancedMessageMenu.tsx": 2,
   "src/components/inbox/AgentReassignmentPanel.tsx": 3,
   "src/components/inbox/AudioMemePicker.tsx": 1,
@@ -26942,13 +26980,14 @@
   "src/components/inbox/VoiceSelector.tsx": 2,
   "src/components/inbox/WhisperMode.tsx": 6,
   "src/components/inbox/ai-tools/AIResponseCard.tsx": 1,
-  "src/components/inbox/ai-tools/HistoryTab.tsx": 2,
+  "src/components/inbox/ai-tools/HistoryTab.tsx": 3,
   "src/components/inbox/ai-tools/ImageAnalysisPanel.tsx": 1,
   "src/components/inbox/ai-tools/PeriodFilterSelector.tsx": 2,
   "src/components/inbox/ai-tools/SentimentTab.tsx": 1,
   "src/components/inbox/ai-tools/ToolPanel.tsx": 2,
   "src/components/inbox/ai-tools/VisionIcon.tsx": 1,
   "src/components/inbox/ai-tools/analysisConfigs.ts": 1,
+  "src/components/inbox/ai-tools/analysisFreshness.ts": 1,
   "src/components/inbox/chat/AIEnhanceButton.tsx": 1,
   "src/components/inbox/chat/AIRewriteButton.tsx": 1,
   "src/components/inbox/chat/ChatDialogs.tsx": 2,
@@ -27864,7 +27903,7 @@
   "src/hooks/voice/types.ts": 2,
   "src/hooks/voice/voiceActionPlan.ts": 1,
   "src/i18n/index.ts": 1,
-  "src/integrations/supabase/client.ts": 43,
+  "src/integrations/supabase/client.ts": 44,
   "src/integrations/supabase/externalClient.ts": 1,
   "src/integrations/supabase/types.ts": 2,
   "src/lib/__fixtures__/mapbox/forward-avenida-paulista-1000.json": 2,
@@ -28080,7 +28119,7 @@
   "supabase/functions/_shared/ai-auth.ts": 2,
   "supabase/functions/_shared/ai-capabilities.ts": 2,
   "supabase/functions/_shared/ai-circuit.ts": 1,
-  "supabase/functions/_shared/ai-conversation-pipeline.ts": 4,
+  "supabase/functions/_shared/ai-conversation-pipeline.ts": 5,
   "supabase/functions/_shared/ai-feature-flags.ts": 2,
   "supabase/functions/_shared/ai-generate.ts": 18,
   "supabase/functions/_shared/ai-guards.ts": 2,

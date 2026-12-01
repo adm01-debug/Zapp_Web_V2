@@ -3691,7 +3691,7 @@
    "hooks_exportados": [
     "useConversationAnalyses"
    ],
-   "linhas": 137,
+   "linhas": 141,
    "dominio": "hooks/chat",
    "tabelas": [
     "conversation_analyses",

@@ -339,7 +339,7 @@
    "nome": "ai-conversation-analysis",
    "entrada": "supabase/functions/ai-conversation-analysis/index.ts",
    "arquivos": 1,
-   "linhas": 373,
+   "linhas": 386,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -367,7 +367,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "ai-conversation-summary",
@@ -776,7 +776,7 @@
    "nome": "ai-transcribe-audio",
    "entrada": "supabase/functions/ai-transcribe-audio/index.ts",
    "arquivos": 2,
-   "linhas": 1126,
+   "linhas": 1139,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -797,6 +797,7 @@
    "usa_shared": [
     "ai-audio-authz.ts",
     "ai-auth.ts",
+    "ai-response-contracts.ts",
     "ai-usage.ts",
     "media.ts",
     "schemas.ts",
@@ -1128,7 +1129,7 @@
    "nome": "classify-audio-meme",
    "entrada": "supabase/functions/classify-audio-meme/index.ts",
    "arquivos": 1,
-   "linhas": 272,
+   "linhas": 302,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -3223,7 +3224,7 @@
    "nome": "voice-agent",
    "entrada": "supabase/functions/voice-agent/index.ts",
    "arquivos": 1,
-   "linhas": 215,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -3235,6 +3236,7 @@
    "usa_shared": [
     "ai-auth.ts",
     "ai-generate.ts",
+    "ai-response-contracts.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [

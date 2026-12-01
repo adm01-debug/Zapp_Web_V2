@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a31a563c3e` · branch `main` · 2026-12-01 07:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4450cff6a6` · branch `main` · 2026-12-01 07:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `GlowToken` (TS) | primary \| success \| warning \| info \| muted |  | `src/components/inbox/tabs/journey/motion/presets.ts` |
 | `TimePeriod` (TS) | 1h \| 6h \| 12h \| 24h \| 7d |  | `src/components/monitoring/hooks/types.ts` |
 | `AlertSeverity` (TS) | critical \| warning |  | `src/components/monitoring/hooks/useConnectionIncidents.ts` |
-| … +402 linhas — lista completa em `context.json` | | | |
+| … +403 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -342,11 +342,12 @@
 | status | valor `confirmed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/effect-reconcile.ts`<br>`escreve:supabase/functions/_shared/effect-reconcile.ts` |
 | status | valor `unconfirmed` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/effect-reconcile.ts` |
 | status | valor `readself` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/evolution-go-adapter.ts` |
+| status | valor `low_confidence` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-audio-meme/index.ts`<br>`escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
 | status | valor `input_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
 | status | valor `provider_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
-| status | valor `low_confidence` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
 | status | valor `unexpected_error` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/classify-emoji/index.ts`<br>`escreve:supabase/functions/classify-sticker/index.ts` |
 | status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-api/index.ts` |
+| status | valor `invalid_output` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/voice-agent/index.ts` |
 | status | valor `opt_in` para `consent_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/adapters/evolutionAdapter.ts` |
 | status | valor `required` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/auth/ProtectedRoute.tsx` |
 | status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/crm360/CompanyFormDialog.tsx` |
@@ -533,6 +534,7 @@
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/supabaseHelpers.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/contact.service.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/test/mocks/tarefas.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/ai-conversation-pipeline.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/effect-reconcile.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/evolution-api-proxy.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/evolution-types.ts` |

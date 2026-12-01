@@ -291,8 +291,8 @@
   {
    "modulo": "components/admin",
    "arquivos": 29,
-   "testes": 42,
-   "linhas": 6217,
+   "testes": 43,
+   "linhas": 6242,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -2826,9 +2826,9 @@
   },
   {
    "modulo": "components/inbox",
-   "arquivos": 271,
-   "testes": 347,
-   "linhas": 47284,
+   "arquivos": 272,
+   "testes": 349,
+   "linhas": 47386,
    "itens_menu": [
     "Chat"
    ],
@@ -9785,7 +9785,7 @@
    "modulo": "hooks/chat",
    "arquivos": 54,
    "testes": 57,
-   "linhas": 9600,
+   "linhas": 9604,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

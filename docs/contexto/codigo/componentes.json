@@ -570,7 +570,7 @@
     "SupervisorCopilot"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 262,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -4812,7 +4812,7 @@
     "AnalysisTabs"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 97,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -4826,7 +4826,7 @@
     "HistoryTab"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 132,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
@@ -4960,7 +4960,7 @@
     "AIConversationAssistant"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 417,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAiRequestGeneration",
@@ -4982,7 +4982,7 @@
     "AISuggestions"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 303,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAiRequestGeneration",

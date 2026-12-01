@@ -2848,6 +2848,7 @@
    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
    "src/components/inbox/ai-tools/VisionIcon.tsx",
    "src/components/inbox/ai-tools/analysisConfigs.ts",
+   "src/components/inbox/ai-tools/analysisFreshness.ts",
    "src/components/inbox/ai-tools/periodCutoff.ts",
    "src/components/inbox/ai-tools/useAnalysisTts.ts",
    "src/components/ui/button.tsx",
@@ -3583,6 +3584,7 @@
   ],
   "src/components/inbox/ai-tools/HistoryTab.tsx": [
    "src/components/inbox/ai-tools/analysisConfigs.ts",
+   "src/components/inbox/ai-tools/analysisFreshness.ts",
    "src/components/ui/badge.tsx"
   ],
   "src/components/inbox/ai-tools/ImageAnalysisPanel.tsx": [
@@ -11790,6 +11792,7 @@
   "supabase/functions/ai-transcribe-audio/index.ts": [
    "supabase/functions/_shared/ai-audio-authz.ts",
    "supabase/functions/_shared/ai-auth.ts",
+   "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/messaging/media.ts",
    "supabase/functions/_shared/schemas.ts",
@@ -12229,6 +12232,7 @@
   "supabase/functions/voice-agent/index.ts": [
    "supabase/functions/_shared/ai-auth.ts",
    "supabase/functions/_shared/ai-generate.ts",
+   "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/voice-changer/index.ts": [
