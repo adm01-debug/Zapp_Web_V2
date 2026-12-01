@@ -118,3 +118,24 @@ for (const [nome, antiga] of VARIANTES) {
     assertEquals(rows[1].external_id, "EXT-NOVA", "linha nova confirmada");
   });
 }
+
+// L-02: resposta a botão/lista vinda do nosso aparelho continua descartada no
+// FROM_ME — com o rótulo agora legível, ela não pode herdar o external_id de um
+// texto do agente ainda em 'sending'.
+Deno.test("FROM_ME ignora resposta interativa (botão/lista) sem tocar na pendente", async () => {
+  const rows = cenario({ status: "failed", manually_resolved_at: null });
+  const { db, updates, inserts } = makeDb(rows);
+  await handleOutgoingWhatsAppMessage(
+    db,
+    instance(),
+    {
+      key: KEY,
+      message: { buttonsResponseMessage: { selectedButtonId: "opt_1", selectedDisplayText: "Quero comprar" } },
+      messageTimestamp: Math.floor(agora / 1000),
+    },
+    KEY,
+  );
+  assertEquals(updates.length, 0, "nenhuma linha recebe o external_id");
+  assertEquals(inserts.length, 0, "nenhuma linha nova");
+  assertEquals(rows[1].external_id, null, "a pendente segue aguardando a própria confirmação");
+});
