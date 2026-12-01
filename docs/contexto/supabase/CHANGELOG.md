@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 06:31 UTC
+
+- **functions** alterado (1): `public.get_team_inbox()`
+
 ## 2026-12-01 05:18 UTC
 
 - **functions** alterado (2): `public.warroom_agent_today(p_date date)`, `public.warroom_queue_stats()`
