@@ -1,6 +1,9 @@
 # X060 — Dias da semana e "não perturbe"
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3510
+  - Modal "Editar Limites" (Em Andamento) ganhou os 7 dias da semana e "Respeitar horário de não perturbe"; grava `send_weekdays`/`respect_dnd` pela RPC viva `update_talkx_campaign_limits` (todos os dias = `[]`; nenhum dia é bloqueado na tela).
+  - Leitura corrigida: card de ações e aba Configurações liam `send_days` (coluna inexistente) e agora leem `send_weekdays`; "Dias úteis" só para seg–sex exato.
+  - Fora: editar o horário `dnd_hours` em si (continua no editor genérico de Configurações do Talk X) e a tela Agendada (`TalkXCampaignScheduled`).
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.7 Talk X — Fase 6 · Capacidades novas do motor (X057–X076: 1 concluído, 19 pendentes)
 
