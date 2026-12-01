@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useTextToSpeech } from '@/hooks/communication/useTextToSpeech';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useSendTeamMessage, useDeleteTeamMessage, useEditTeamMessage, useToggleMuteConversation, TeamMessage, TeamConversation } from '@/hooks/chat/useTeamChat';
-import { useRenameConversation, useRemoveConversationMember, useLeaveConversation, useDeleteConversation } from '@/hooks/team-chat/useTeamChatMutations';
+import { useRenameConversation, useRemoveConversationMember, useLeaveConversation, useDeleteConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 // eslint-disable-next-line no-restricted-imports
@@ -114,6 +114,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const removeMemberMutation = useRemoveConversationMember();
   const leaveMutation = useLeaveConversation();
   const deleteConvMutation = useDeleteConversation();
+  const flagsMutation = useSetTeamMemberFlags();
   const reactions = useTeamMessageReactions(conversation.id);
 
   const { settings, isLoading: settingsLoading } = useUserSettings();
@@ -142,6 +143,12 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const isGroupCreator = useMemo(() => {
     return !!(profile?.id && conversation.created_by === profile.id);
   }, [profile, conversation.created_by]);
+
+  // A RPC transfer_team_conversation_ownership só aceita grupo e exige criador/
+  // dono ou admin/supervisor; o criador precisa dela para poder sair do grupo.
+  const canTransferOwnership = conversation.type === 'group' && (isGroupCreator || canTransfer);
+  const conversationPinned = !!conversation.pinned_by_me;
+  const conversationArchived = !!conversation.archived_by_me;
 
   const ttsOptions = useMemo(() => ({
     initialVoiceId: settingsLoading ? undefined : settings.tts_voice_id,
@@ -536,6 +543,9 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     canTransfer,
     canTransferDepartment,
     isGroupCreator,
+    canTransferOwnership,
+    conversationPinned,
+    conversationArchived,
     isFetchingOlder,
     hasOlderMessages,
     fetchOlderMessages,
@@ -585,6 +595,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     removeMemberMutation,
     leaveMutation,
     deleteConvMutation,
+    flagsMutation,
     tts,
     reactions,
   };

@@ -62,6 +62,11 @@ interface TeamChatHeaderProps {
   onTransfer?: () => void;
   onRenameGroup?: () => void;
   onLeaveGroup?: () => void;
+  /** Fixar/arquivar da membership do usuário; sem callback o item não aparece. */
+  pinned?: boolean;
+  archived?: boolean;
+  onTogglePin?: () => void;
+  onToggleArchive?: () => void;
 }
 
 export function TeamChatHeader({
@@ -88,6 +93,10 @@ export function TeamChatHeader({
   onTransfer,
   onRenameGroup,
   onLeaveGroup,
+  pinned,
+  archived,
+  onTogglePin,
+  onToggleArchive,
 }: TeamChatHeaderProps) {
   const isGroup = conversation.type === 'group';
   // O diálogo fica montado com o cabeçalho para sobreviver ao erro do banco
@@ -238,10 +247,10 @@ export function TeamChatHeader({
                 )}
               </DropdownMenuItem>
             )}
-            {canTransfer && onTransfer && (
+            {isGroup && canTransfer && onTransfer && (
               <DropdownMenuItem onClick={onTransfer}>
                 <ArrowLeftRight className="w-4 h-4 mr-2" />
-                Transferir departamento
+                Transferir propriedade
               </DropdownMenuItem>
             )}
             {canTransferDepartment && (
@@ -286,15 +295,19 @@ export function TeamChatHeader({
                 </button>
               ))}
             </div>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem disabled className="opacity-50">
-              <Pin className="w-4 h-4 mr-2" />
-              Fixar conversa
-            </DropdownMenuItem>
-            <DropdownMenuItem disabled className="opacity-50">
-              <Archive className="w-4 h-4 mr-2" />
-              Arquivar
-            </DropdownMenuItem>
+            {(onTogglePin || onToggleArchive) && <DropdownMenuSeparator />}
+            {onTogglePin && (
+              <DropdownMenuItem onClick={onTogglePin}>
+                <Pin className="w-4 h-4 mr-2" />
+                {pinned ? 'Desafixar conversa' : 'Fixar conversa'}
+              </DropdownMenuItem>
+            )}
+            {onToggleArchive && (
+              <DropdownMenuItem onClick={onToggleArchive}>
+                <Archive className="w-4 h-4 mr-2" />
+                {archived ? 'Desarquivar' : 'Arquivar'}
+              </DropdownMenuItem>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
