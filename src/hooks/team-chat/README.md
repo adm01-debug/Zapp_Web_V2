@@ -47,7 +47,7 @@ Storage.
 | `useCreateTeamConversation`        | `useTeamChatMutations.ts`    | rpc     | `create_team_group_conversation`       |
 | `useToggleMuteConversation`        | `useTeamChatMutations.ts`    | rpc     | `set_team_member_pref`                 |
 | `useRenameConversation`            | `useTeamChatMutations.ts`    | tabela  | `team_conversations`                   |
-| `useRemoveConversationMember`      | `useTeamChatMutations.ts`    | tabela  | `team_conversation_members`            |
+| `useRemoveConversationMember`      | `useTeamChatMutations.ts`    | rpc     | `remove_team_member`                   |
 | `useLeaveConversation`             | `useTeamChatMutations.ts`    | tabela  | `team_conversation_members`            |
 | `useTransferConversation`          | `useTeamChatMutations.ts`    | rpc     | `transfer_team_conversation_ownership` |
 | `useTransferConversationDepartment` | `useTeamChatMutations.ts`   | rpc     | `transfer_team_conversation_department` |

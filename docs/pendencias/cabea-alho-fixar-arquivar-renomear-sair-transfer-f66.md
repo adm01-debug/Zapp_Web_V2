@@ -3,6 +3,7 @@
 - **Estado**: IMPLEMENTADO (01/12/2026) — PR #3496
   - Fixar/Arquivar viraram ações reais no menu do cabeçalho (grava `is_pinned`/`is_archived` da própria membership; 0 linhas vira erro). A lista põe fixadas no topo e tira arquivadas de "Todos" (novo filtro "Arquivadas").
   - Renomear e Sair abrem o `GroupManagementDialog` (agora montado, com o membro identificado pelo `profile_id`); "Transferir propriedade" abre o `TransferConversationDialog` (só grupo, para criador ou admin/supervisor). Estatísticas/performance já estavam ligadas.
+  - "Remover membro" no `GroupManagementDialog` chama a RPC `remove_team_member` (SECURITY DEFINER: dono ou criador do grupo). O DELETE direto antigo esbarrava na policy `tcm_delete_own_or_admin` e o criador comum sempre recebia erro; cada exceção da RPC (`not_authorized`, `target_not_a_member`, `cannot_remove_owner`, `cannot_remove_self` etc.) tem toast próprio.
   - Fora: excluir grupo (não exposto), o badge de não lidas ainda conta conversas arquivadas, e o renomear segue sem checar 0 linhas. Sem ensaio em produção (sem migration: colunas, policy e GRANT já existem).
 - **Prioridade**: P1
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
