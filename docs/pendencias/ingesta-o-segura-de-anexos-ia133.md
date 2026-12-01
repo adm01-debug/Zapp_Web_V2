@@ -4,6 +4,8 @@
   - Guarda comum `supabase/functions/_shared/ai-attachment-guard.ts`: imagem para visão só sai se os BYTES forem PNG/JPEG/GIF/WEBP (SVG/`+xml` recusado como IMAGE_TYPE_INVALID; conteúdo que não confere → IMAGE_CONTENT_MISMATCH 415; mime trocado entre formatos aceitos usa o dos bytes). Áudio mp3/wav confere a assinatura (AUDIO_FORMAT_UNSUPPORTED).
   - `ai-kb-ingest`: teto de 10 MiB antes de ler e recusa de binário (PDF/ZIP/imagem/NUL) declarado como texto → `unsupported` com motivo.
   - Fora: HEIC/BMP/AVIF deixam de ir ao provedor de visão (degradam com erro tipado); a UI da Base de Conhecimento ainda não mostra o `reason`.
+  - Mudança de comportamento: áudio AAC/ADTS salvo como `.mp3`/`audio/mpeg` (bytes `ff f1`, ex.: `meme_mm_mm2_029` e `_030` do bucket `audio-memes`) passa a ser recusado com AUDIO_FORMAT_UNSUPPORTED; o `classify-audio-meme` classifica esses memes só por metadados (`classify-audio-meme/index.ts`). Aceitar ADTS exigiria formato próprio aceito pelo provedor.
+  - Data URL sem base64: cada `%XX` é decodificado como um byte (PNG/JPEG percent-encoded não vira IMAGE_CONTENT_MISMATCH).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

@@ -398,6 +398,18 @@ describe('toInlineImage — data URL já pronta (sem rede)', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('data URL percent-encoded: cada %XX é um byte (PNG com %89 não vira MISMATCH)', async () => {
+    const payload = Array.from(PNG_BYTES, (b) => `%${b.toString(16).padStart(2, '0').toUpperCase()}`).join('');
+    const dataUrl = `data:image/png,${payload}`;
+
+    const result = await toInlineImage(dataUrl);
+
+    expect(result.mime).toBe('image/png');
+    expect(result.bytes).toBe(PNG_BYTES.byteLength);
+    expect(result.dataUrl).toBe(dataUrl);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('data URL que não é imagem é recusada sem rede', async () => {
     const error = await errorFrom(toInlineImage('data:text/plain;base64,SGk='));
 

@@ -553,4 +553,13 @@ Deno.test("IA-133: arquivo com NUL nos primeiros bytes é binário; texto puro s
     assertEquals(body.status, "unsupported");
   });
   assertEquals(capturas.inserts, 0);
+
+  // Mesmo arquivo sem o NUL (texto puro, com acento) segue virando artigo.
+  const texto = new TextEncoder().encode("abc — prazo de 5 dias úteis");
+  const limpo = clienteFalso({ file: arquivo(), bytes: texto });
+  await comAmbiente(async () => {
+    const body = await corpo(await handleAiKbIngest(pedido(FILE_ID), { supabase: limpo.supabase }));
+    assertEquals(body.status, "completed");
+  });
+  assertEquals(limpo.capturas.inserts, 1);
 });

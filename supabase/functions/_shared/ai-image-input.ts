@@ -300,6 +300,29 @@ function base64ByteLength(payload: string): number {
 }
 
 /**
+ * Payload de data URL sem base64 → bytes crus (RFC 2397): cada `%XX` é UM byte.
+ * `decodeURIComponent` + `TextEncoder` transformaria `%89` em 2 bytes UTF-8 e uma
+ * PNG/JPEG legítima viraria IMAGE_CONTENT_MISMATCH. Caractere literal fora do
+ * ASCII entra como UTF-8 (é como o navegador o enviaria).
+ */
+function percentDecodeBytes(payload: string): Uint8Array {
+  const out: number[] = [];
+  const encoder = new TextEncoder();
+  for (let i = 0; i < payload.length; i++) {
+    const ch = payload[i];
+    if (ch === "%" && /^[0-9a-fA-F]{2}$/.test(payload.slice(i + 1, i + 3))) {
+      out.push(parseInt(payload.slice(i + 1, i + 3), 16));
+      i += 2;
+      continue;
+    }
+    const code = ch.charCodeAt(0);
+    if (code < 0x80) out.push(code);
+    else out.push(...encoder.encode(ch));
+  }
+  return Uint8Array.from(out);
+}
+
+/**
  * `data:` já pronto: não re-codifica e NÃO faz rede, mas ainda passa pelas mesmas
  * guardas (mime de imagem e limite de tamanho) — um data URL gigante quebra o payload
  * do provedor do mesmo jeito que um objeto gigante.
@@ -327,13 +350,9 @@ function inlineFromDataUrl(url: string, maxBytes: number): InlineImage {
     bytes = base64ByteLength(payload);
     head = base64Head(payload);
   } else {
-    try {
-      const decoded = new TextEncoder().encode(decodeURIComponent(payload));
-      bytes = decoded.length;
-      head = decoded.subarray(0, 16);
-    } catch {
-      throw new AiImageInputError("IMAGE_URL_INVALID", "data URL com payload ilegivel.");
-    }
+    const decoded = percentDecodeBytes(payload);
+    bytes = decoded.length;
+    head = decoded.subarray(0, 16);
   }
 
   if (bytes > maxBytes) throw tooLarge(bytes, maxBytes, null, null);
