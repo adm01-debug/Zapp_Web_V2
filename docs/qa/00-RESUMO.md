@@ -3,13 +3,29 @@
 > Auditoria de qualidade do Zapp Web V2 · 22 e 23 de novembro de 2026 · somente leitura, nada foi alterado
 > no sistema · commit auditado `d19cc8d0` · banco de produção `tnnnlkbymytvtqngbbqh`
 
-> ## Antes de ler: este retrato é de 22 de novembro
+> ## Antes de ler: o retrato é de 22 de novembro, mas foi todo reconferido em 1º de dezembro
 >
-> A auditoria olhou o sistema no dia 22/11. A publicação só saiu em **01/12**, e nesse meio tempo entraram
-> **154 mudanças** no sistema. Ao publicar, reconferi dois dos problemas e **os dois já estavam resolvidos**:
-> o teste de qualidade de código passou a rodar no servidor (e agora barra PR com problema novo), e a trava
-> que impedia qualquer envio deixou de atrapalhar. Os outros 112 **não foram reconferidos**. O plano já manda
-> o executor reler a evidência antes de mexer em qualquer coisa — essa regra é o que protege você aqui.
+> A auditoria olhou o sistema no dia 22/11. A publicação saiu em **01/12**, e nesse meio tempo entraram
+> **156 mudanças** no sistema. Em 01/12 **todos os 114 problemas foram reconferidos** no sistema de hoje, e
+> os que pareciam resolvidos passaram por uma segunda leitura feita para tentar derrubar essa conclusão (ela
+> derrubou uma das oito). Em números:
+>
+> - **94 continuam exatamente como descritos.**
+> - **11 mudaram de tamanho ou de lugar** — ainda são problemas, mas menores ou em outro ponto. Cinco deles
+>   caíram de gravidade.
+> - **4 acabaram**: o teste de qualidade de código passou a rodar no servidor e agora barra PR com problema
+>   novo; a trava que impedia qualquer envio deixou de atrapalhar; a aba "Jornada" do contato foi ligada
+>   (2.655 linhas que estavam construídas e desligadas agora rodam); e duas tarefas de CI fantasmas foram
+>   fechadas.
+> - **3 já não eram problema** e seguem assim.
+> - **1 ficou pela metade** (o módulo de campanhas do Talk X: o envio foi arrumado, o editor de template não).
+> - **1 não deu para verificar**: a limpeza de variáveis da Vercel, porque o acesso desta sessão não alcança
+>   o projeto que hospeda o site. Depende do senhor liberar.
+>
+> **O que isso muda para o senhor:** o plano continua valendo quase inteiro. Cinco das 300 etapas ficaram sem
+> sentido e estão marcadas para não serem executadas; outras 50 ganharam uma linha dizendo o que mudou; e uma
+> (a 012) foi reescrita porque a auditoria tinha errado o mecanismo do problema. Duas já estão em PR aberta
+> esperando sua resposta.
 
 ## Em uma frase
 

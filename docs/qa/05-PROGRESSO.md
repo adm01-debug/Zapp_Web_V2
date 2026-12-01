@@ -9,6 +9,12 @@
 >
 > Legenda: `APROVAÇÃO` = precisa de aprovação humana antes do merge (migration/DDL em produção, CI/workflows,
 > segredos, infraestrutura, deleção de dado, arquitetura ou custo).
+>
+> **Revalidação de 01/12/2026.** Os 114 achados foram reconferidos contra a `main` `8f712299`. **5 etapas
+> ficaram obsoletas e já estão marcadas `[~]` abaixo** (132, 133, 134, 186, 278); outras **50** ganharam, em
+> `04-PLANO.md`, uma linha `> **Revalidado em 01/12/2026:**` dizendo o que mudou — leia-a antes de começar a
+> etapa. A **012** teve o corpo reescrito (a auditoria errou o mecanismo) e, com a **013**, está em PR aberta
+> aguardando o dono ([#3526](https://github.com/adm01-debug/Zapp_Web_V2/pull/3526)); não as refaça.
 
 ## Achados novos encontrados durante a execução
 
@@ -17,7 +23,13 @@
 
 | data | arquivo:linha | o que é | virou etapa? |
 |---|---|---|---|
-| | | | |
+| 2026-12-01 | issue [#3328](https://github.com/adm01-debug/Zapp_Web_V2/issues/3328) · `.github/workflows/e2e-logado.yml` | Issue fechada em 24/11 com `state_reason=completed`, mas o `e2e-logado` continua vermelho na `main`: 5 runs seguidos em 01/12, todos `conclusion=failure`. Problema vivo com a tarefa fechada — sentido inverso de A-112. | não |
+| 2026-12-01 | `src/components/integrations/talkx/TalkXTemplateEditor.tsx:208-212` · coluna `talkx_templates.interactive` | A coluna existe no banco e **nenhum código escreve nela** (`useTalkXTemplates.ts` → 0 ocorrências; o `TemplateInput` montado não tem o campo). Coluna paga e morta. | parte da 242 |
+| 2026-12-01 | `scripts/ci/eslint-baseline.json` | O próprio run avisa: **7 ocorrências do baseline já não existem no código** (`baseline=538, atual=531`). Baseline inflado mantém o portão mais frouxo do que deveria. | parte da 267 |
+| 2026-12-01 | policy `Block sensitive field changes by non-admins` (`public.profiles`) | O `WITH CHECK` da policy RESTRICTIVE faz subselect em `public.profiles`. Produção só escapa da recursão porque o ramo `OR is_admin_or_supervisor(...)` curto-circuita e porque o caminho do próprio usuário passa pela RPC `update_own_profile` (SECURITY DEFINER). Tirar o `OR` sem tratar isso quebra o `UPDATE` com recursão — reproduzido em Postgres descartável em 01/12. | aviso na 012 |
+| 2026-12-01 | `src/components/talkx/__tests__/TalkXCampaignScheduled.start-guard.test.tsx:87` | **Teste com data-bomba, vermelho desde hoje 15:00 UTC e para sempre.** O fixture usa `scheduled_at: '2026-12-01T15:00:00.000Z'` (data fixa) e `TalkXCampaignScheduled.tsx:372` recusa agendamento com `getTime() <= Date.now()`. Medido nesta sessão: em `origin/main` puro → `1 failed \| 4 passed`; trocando só o fixture para 2027 → `5 passed (5)`. Reprova `unit-tests` e com isso o `CI Gate` de **qualquer** PR do repositório. Conserto: data relativa (`new Date(Date.now() + 864e5).toISOString()`) ou `vi.setSystemTime` fixo. | não — bloqueador novo, fora do escopo desta PR |
+| 2026-12-01 | job `🎭 E2E Tests (Playwright)` de `.github/workflows/ci.yml`, passo "Dependências de sistema do Playwright (cache quente)" | O job falha na instalação das dependências de sistema, antes de rodar teste: nenhum relatório é gerado (`No files were found with the provided path: playwright-report/`). Não bloqueia (o `CI Gate` não lista e2e — ver A-044), mas o check fica vermelho sem nunca ter testado nada. | não |
+| 2026-12-01 | linha `E2E_FIXTURE` em `whatsapp_connections` | Fixture com campos incoerentes: `status='disconnected'` e `health_status='connected'`. Quem validar o banner de saúde da conexão (A-005) vai se confundir. | não |
 
 ## Medições de referência (etapa 299)
 
@@ -186,9 +198,9 @@
 
 ## Onda 4 — Funcionalidades incompletas (132–171)
 
-- [ ] **132** — Comparar a aba "Jornada v2" com a que está no ar e levar a decisão ao dono — *Baixa · Interface* — A-082 · `APROVAÇÃO`
-- [ ] **133** — Montar a aba "Jornada v2" (se o dono aprovar) — *Baixa · Interface* — A-082
-- [ ] **134** — Remover a aba "Jornada v2" (se o dono recusar) — *Baixa · Interface* — A-082
+- [~] **132** — Comparar a aba "Jornada v2" com a que está no ar e levar a decisão ao dono — *Baixa · Interface* — A-082 · `APROVAÇÃO` · **obsoleta em 01/12 — a Jornada v2 já está no ar (`ConversationTabContent.tsx:198-200` monta o `JourneyTab` de 245 linhas); nada a comparar.**
+- [~] **133** — Montar a aba "Jornada v2" (se o dono aprovar) — *Baixa · Interface* — A-082 · **obsoleta em 01/12 — a aba já foi montada.**
+- [~] **134** — Remover a aba "Jornada v2" (se o dono recusar) — *Baixa · Interface* — A-082 · **obsoleta em 01/12 — a aba foi mantida e ligada; não se aplica.**
 - [ ] **135** — Teste de montagem da aba de jornada — *Baixa · Testes* — A-082
 - [ ] **136** — Decidir o destino dos códigos de recuperação de MFA — *Baixa · Segurança/Interface* — A-083 · `APROVAÇÃO`
 - [ ] **137** — Construir o lado servidor dos códigos de recuperação (se aprovado) — *Média · Banco + Backend* — A-083 · `APROVAÇÃO`
@@ -243,7 +255,7 @@
 - [ ] **183** — Fazer o webhook da Meta aceitar o lote e sinalizar o número desconhecido — *Média · Backend* — A-077
 - [ ] **184** — Dar teto de tentativas à enquete de QR Code — *Baixa · Hooks* — A-065
 - [ ] **185** — Pausar enquetes quando a aba não está visível — *Baixa · Hooks* — A-065, A-066
-- [ ] **186** — Dar nome único ao canal de tempo real das conexões — *Média · Hooks* — A-064
+- [~] **186** — Dar nome único ao canal de tempo real das conexões — *Média · Hooks* — A-064 · **obsoleta em 01/12 — o canal de tempo real das conexões já recebeu nome único.**
 - [ ] **187** — Dar nome único aos canais do chat interno — *Média · Hooks* — A-064
 - [ ] **188** — Dar nome único ao canal das sugestões do copiloto — *Média · Hooks* — A-064
 - [ ] **189** — Guarda contra nome de canal de tempo real literal e compartilhado — *Baixa · CI* — A-064
@@ -344,7 +356,7 @@
 - [ ] **275** — Guarda que detecta edge function sem chamador — *Baixa · CI* — A-091, A-108 · `APROVAÇÃO`
 - [ ] **276** — Corrigir os três comentários de workflow que afirmam fatos falsos — *Média · Documentação* — A-111 · `APROVAÇÃO`
 - [ ] **277** — Atualizar as regras escritas pelo dono onde a auditoria mediu outra coisa — *Baixa · Documentação* — A-110, A-059
-- [ ] **278** — Fechar as issues de CI já resolvidas — *Baixa · Operação* — A-112
+- [~] **278** — Fechar as issues de CI já resolvidas — *Baixa · Operação* — A-112 · **obsoleta em 01/12 — #2985 e #2967 fechadas em 24/11 (`state_reason=completed`).**
 - [ ] **279** — Limpar o `.env.example` das variáveis que o código não lê — *Baixa · Documentação* — A-113
 - [ ] **280** — Corrigir o comentário do teto de custo do Mapbox — *Baixa · Documentação* — A-113
 - [ ] **281** — Levar ao dono a decisão sobre monitoramento de erro em produção — *Alta · Observabilidade* — A-113 · `APROVAÇÃO`

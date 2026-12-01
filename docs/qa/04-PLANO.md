@@ -5,12 +5,21 @@
 
 > ## ⚠️ Leia isto antes da etapa 001
 >
-> As 300 etapas foram escritas sobre o commit **`d19cc8d0`** (22/11/2026). A publicação saiu em
-> **01/12/2026**, com a `main` já em **`6f10751a`** — **154 commits depois**. Na publicação eu reconferi dois
-> achados e **os dois já estavam corrigidos**: A-047 e A-114 (etapas 265 e 266, agora reescritas como
-> conferência). Os outros não foram reconferidos.
+> As 300 etapas foram escritas sobre o commit **`d19cc8d0`** (22/11/2026). Em **01/12/2026**, com a `main` em
+> **`8f712299`** — **156 commits depois** —, **os 114 achados foram todos reconferidos** contra o código e o
+> banco de hoje (ver o bloco de validade de `03-ACHADOS.md`). Resultado: 94 continuam valendo como descritos,
+> 11 mudaram de forma, 4 acabaram, 3 seguem refutados, 1 ficou pela metade e 1 não pôde ser verificado.
 >
-> **Por isso a regra 2 abaixo não é formalidade: é a regra mais importante deste plano.** Releia a evidência
+> **56 das 300 etapas foram tocadas.** 55 receberam uma linha `> **Revalidado em 01/12/2026:**` logo abaixo
+> do cabeçalho, dizendo o que mudou; dentre essas, **5 estão marcadas `ETAPA OBSOLETA`** (132, 133, 134, 186,
+> 278) — não as execute, marque `[~]` no progresso com o motivo. A **56ª é a etapa 012**, cujo corpo foi
+> **reescrito**: a auditoria errou o mecanismo (disse que a policy era permissiva; ela já é RESTRICTIVE desde
+> `20260405230710`). A 012 e a **013** já têm **PR aberta aguardando o dono** —
+> [#3526](https://github.com/adm01-debug/Zapp_Web_V2/pull/3526). Etapa sem essa linha é etapa cujo achado foi
+> reconferido e continua valendo tal como está escrito.
+>
+> **Mesmo assim, a regra 2 abaixo não é formalidade: é a regra mais importante deste plano.** A revalidação é
+> de 01/12 e este repositório recebe commits todos os dias; deslocamento de linha é comum. Releia a evidência
 > no código de hoje antes de mudar qualquer coisa. Se não corresponder, marque a etapa como obsoleta no
 > progresso e siga para a próxima independente — não adapte por conta própria.
 
@@ -272,6 +281,10 @@ exige decisão do dono sobre o que apagar junto (mensagens, mídia, gravações)
 
 ## Etapa 007 — Separar leitura de escrita na policy de `whatsapp_connections`
 **Onda 1 · Crítica · Banco** · Achados: A-009
+> **Revalidado em 01/12/2026:** a parte de **exclusão** já foi fechada (policy `DELETE` = `is_admin` + gate
+> estrito na Edge). Reduza esta etapa ao `UPDATE`, que o supervisor ainda tem inteiro sobre a tabela. Ver
+> A-009.
+
 **Problema hoje:** a policy concede `ALL` a `is_admin_or_supervisor(auth.uid())`
 (`supabase/migrations/20260319134839_…sql:13,20`). Existe **uma única** conexão conectada em produção
 ("Promo Brindes WhatsApp", `is_default = true`); qualquer um dos 3 supervisores pode apagá-la e parar o
@@ -296,6 +309,9 @@ token de supervisor → erro de permissão (teste num backend descartável, nunc
 
 ## Etapa 008 — Esconder criar/apagar conexão de quem não é admin
 **Onda 1 · Alta · Interface** · Achados: A-009
+> **Revalidado em 01/12/2026:** apagar conexão já está bloqueado no banco e na Edge. Sobram **criar** e o
+> botão de **desconectar** (ação `disconnect`, hoje liberada para admin e supervisor). Ver A-009.
+
 **Problema hoje:** `src/components/connections/ConnectionCard.tsx:178,212,232,265` oferece as ações de
 infraestrutura a supervisor.
 **Causa raiz:** interface espelhando a policy larga de 007.
@@ -327,6 +343,8 @@ permissão; com admin → devolve.
 
 ## Etapa 010 — Separar leitura de escrita em `queues`
 **Onda 1 · Alta · Banco** · Achados: A-010
+> **Revalidado em 01/12/2026:** inalterada — a policy `ALL` de `queues` segue idêntica. Ver A-010.
+
 **Problema hoje:** mesmo padrão `ALL` + `is_admin_or_supervisor` (`supabase/migrations/20260410103359_…sql:21`).
 Apagar uma fila tira a visibilidade de todos os contatos dela (hoje há **1 fila**, com 4 membros, e 317
 contatos sem atendente dependem dela).
@@ -345,6 +363,8 @@ erro.
 
 ## Etapa 011 — Separar leitura de escrita em `ip_whitelist`
 **Onda 1 · Alta · Banco** · Achados: A-010
+> **Revalidado em 01/12/2026:** inalterada — a policy `ALL` de `ip_whitelist` segue idêntica. Ver A-010.
+
 **Problema hoje:** supervisor pode esvaziar a lista de IPs liberados e trancar todo mundo fora.
 **Causa raiz:** idem 007.
 **Caminho recomendado:** `SELECT` para `is_admin_or_supervisor` (supervisor precisa investigar bloqueio),
@@ -363,19 +383,29 @@ permitido (em descartável).
 **Onda 1 · Crítica · Banco** · Achados: A-039
 **Problema hoje:** a policy chamada **"Admins can update any profile"** é `UPDATE` com
 `USING is_admin_or_supervisor(auth.uid())` e o mesmo em `WITH CHECK`. A policy "Block sensitive field changes
-by non-admins" é **permissiva** e tem o ramo `is_admin_or_supervisor(auth.uid()) OR (…)`; como policies
-permissivas são somadas, o ramo de supervisor já autoriza. Nada protege `is_active`. Um supervisor pode
+by non-admins" **é RESTRICTIVE** (desde a migration `20260405230710`), mas o primeiro ramo do seu `WITH CHECK`
+é `is_admin_or_supervisor((SELECT auth.uid())) OR (…)` — ou seja, ela **isenta o supervisor** da verificação
+de campo. E o gatilho `prevent_profile_privilege_escalation` vigia `role`/`permissions`/`access_level` e as 5
+colunas operacionais, mas **não menciona `is_active`**. Com as três barreiras passando, um supervisor pode
 desativar os 2 admins e, por `supabase/functions/auth-login/index.ts:347`, impedi-los de entrar.
-**Causa raiz:** o nome da policy diz admin e o conteúdo diz admin-ou-supervisor; e a guarda de campos
-sensíveis é permissiva em vez de restritiva.
-**Caminho recomendado:** duas mudanças na mesma migration. (a) Troque a checagem da policy de `UPDATE` ampla
-para `is_admin(auth.uid())` e renomeie-a para o que ela faz. (b) Transforme a guarda de campos sensíveis em
-**policy RESTRICTIVE** (`AS RESTRICTIVE`), que é somada por `AND` e não por `OR` — é a única forma de ela
-realmente bloquear. Antes de escrever, confirme quais telas de supervisor fazem `update` em `profiles` (há
-pelo menos `src/components/admin/useAdminData.ts`) e preserve o que for legítimo (por exemplo, supervisor
-editar o próprio perfil continua coberto por "Users can update own profile"). **Atalho tentador a evitar:**
-só renomear a policy — o nome não autoriza nada; e **não** confie na policy permissiva existente para
-bloquear: permissiva nunca bloqueia.
+**Causa raiz:** o nome da policy diz admin e o conteúdo diz admin-ou-supervisor; a guarda RESTRICTIVE tem um
+ramo que isenta o supervisor; e nenhum gatilho cobre `is_active`.
+**Caminho recomendado:** **já existe PR aberta para isto** —
+[adm01-debug/Zapp_Web_V2#3526](https://github.com/adm01-debug/Zapp_Web_V2/pull/3526), aguardando o dono
+(regra 8: DDL em produção). Ela usa o mecanismo que o repositório já escolheu para `can_download`
+(`20261012032331`): a migration `20261130160000_profiles_is_active_so_admin.sql` recria
+`prevent_profile_privilege_escalation` acrescentando um bloco que exige `is_admin` para `is_active`,
+preservando `app.internal_role_sync` e `auth.uid() IS NULL` (service_role das edges) e deixando os blocos
+(1) e (3) byte a byte como em `20261015232546`. Confira se a PR mergeou antes de escrever qualquer coisa.
+**Se for refazer por policy** em vez de gatilho, o conserto correto é tirar o ramo
+`OR is_admin_or_supervisor(...)` do `WITH CHECK` da policy RESTRICTIVE e estreitar a policy ampla para
+`is_admin(auth.uid())` — e aí cuidado com **recursão**: o `WITH CHECK` dessa policy faz subselect em
+`public.profiles`, e produção só escapa disso porque o caminho legítimo do próprio usuário passa pela RPC
+`update_own_profile` (SECURITY DEFINER) e porque o `OR` curto-circuita antes do subselect. Antes de escrever,
+confirme quais telas de supervisor fazem `update` em `profiles` (há pelo menos
+`src/components/admin/useAdminData.ts`) e preserve o que for legítimo. **Atalho tentador a evitar:** só
+renomear a policy — o nome não autoriza nada; e **não** repita o erro da auditoria de supor que a guarda é
+permissiva: ela já é RESTRICTIVE, o furo está no ramo que isenta o supervisor.
 **Arquivos:** nova migration; policies de `public.profiles`.
 **Não tocar / armadilhas:** não remova "Users can update own profile" nem "Users can insert their own profile
 safely" (essa última já impede o usuário de nascer admin). Verifique se o fluxo de convite
@@ -390,6 +420,12 @@ de admin, desativar um perfil comum → funciona.
 
 ## Etapa 013 — Registrar em auditoria toda mudança de `is_active` e de papel
 **Onda 1 · Alta · Banco** · Achados: A-039
+> **Revalidado em 01/12/2026:** **já coberta pela mesma PR aberta** —
+> [adm01-debug/Zapp_Web_V2#3526](https://github.com/adm01-debug/Zapp_Web_V2/pull/3526), aguardando o dono. A
+> migration grava linha em `audit_logs` por `log_audit_event`, com ator, alvo e valores antes/depois e **sem
+> dado pessoal**, dentro de bloco `EXCEPTION` para a trilha nunca derrubar a operação do admin. Cobre
+> `role`, `permissions`, `access_level` e `is_active`. Confira se mergeou antes de escrever. Ver A-039.
+
 **Problema hoje:** não há registro de quem desativou quem. `audit_logs` tem 89.363 linhas e nenhuma trilha
 específica para isso.
 **Causa raiz:** a mudança de privilégio não tem gatilho de auditoria próprio.
@@ -934,6 +970,10 @@ isso deixa qualquer um forjar linha de auditoria, o que é pior do que não ter 
 
 ## Etapa 041 — Fazer a policy de `department_audit_logs` decidir papel por `user_roles`
 **Onda 1 · Média · Banco** · Achados: A-059
+> **Revalidado em 01/12/2026:** o achado foi **refutado**: `profiles.role` é projeção mantida pelo gatilho
+> `sync_profile_role` e há **0 divergentes** em produção. Esta etapa deixa de ser correção e passa a ser
+> endurecimento opcional — leve ao dono antes de gastar DDL. Ver A-059.
+
 **Problema hoje:** a policy decide por `profiles.role` (coluna-sombra) em vez de `user_roles`
 (`supabase/migrations/20261107143000_…sql:31`). Medição: há **1** divergência entre as duas fontes, e ela é
 benigna (um perfil com `user_roles = agent,supervisor` e `profiles.role = supervisor`), mas promover ou
@@ -971,6 +1011,9 @@ limpeza; aqui corrija só `talkx_test_sends`.
 
 ## Etapa 043 — Levantar e documentar onde cada segredo de servidor está hoje
 **Onda 1 · Média · Infraestrutura** · Achados: A-055, A-056
+> **Revalidado em 01/12/2026:** inalterada. Ressalva nova: o inventário não pode ser fechado pelo lado da
+> Vercel nesta sessão (o conector não alcança o projeto `zapp_web_v2`). Ver A-055.
+
 **Problema hoje:** não existe um inventário de onde cada segredo vive. A auditoria encontrou 36 nomes lidos
 por `Deno.env.get` nas edges, a `service_role` dentro do N8N (A-056) e um workflow de limpeza da Vercel que,
 pela leitura, não tem permissão de escrever (A-055, **hipótese não verificada** — a conta Vercel desta
@@ -991,6 +1034,13 @@ com a lista de segredos de Actions.
 
 ## Etapa 044 — Confirmar o escopo do token de limpeza de variáveis da Vercel
 **Onda 1 · Alta · Infraestrutura** · Achados: A-055
+> **Revalidado em 01/12/2026:** continua necessária e o bloqueio está medido com precisão. O conector Vercel
+> desta sessão **está na equipe certa** (`juca` / slug `juca1` / `team_QyN41X0q8hrqhW80AwokbFLv`, a mesma do
+> projeto), mas **não vê o projeto**: `GET /v9/projects/zapp_web_v2` → **404 not_found**,
+> `GET /v10/projects/prj_J4wb…/env` → **404 not_found**, `list_projects` → **0 projetos**. Não é conta errada:
+> é **escopo de projeto não concedido ao conector**. Primeiro passo desta etapa: pedir ao dono acesso do
+> conector ao projeto `zapp_web_v2` (ou um token com esse acesso) — sem isso ela não fecha. Ver A-055.
+
 **Problema hoje:** `.github/workflows/vercel-env-cleanup.yml:54` entrega ao
 `scripts/ci/vercel-env-cleanup.mjs` um token que, pela leitura do workflow, não tem permissão de escrita.
 **Esta etapa existe porque a auditoria não conseguiu verificar:** a conta Vercel disponível não enxergava o
@@ -1024,6 +1074,10 @@ remover.
 
 ## Etapa 046 — Teste de regressão para as policies de papel corrigidas na onda 1
 **Onda 1 · Média · Testes** · Achados: A-008, A-009, A-010, A-011, A-039
+> **Revalidado em 01/12/2026:** ajuste os casos: `DELETE` em `whatsapp_connections` já está coberto (teste a
+> ação `disconnect` e o `UPDATE`), e **não** gaste caso em `approve-password-reset`, que já exige
+> `is_admin`. Ver A-009 e A-010.
+
 **Problema hoje:** as etapas 004, 007, 010, 011 e 012 mudam autorização no banco e nada impede que uma
 migration futura reabra.
 **Causa raiz:** não há teste que verifique quem pode o quê.
@@ -1757,6 +1811,11 @@ cobertura.
 
 ## Etapa 086 — Atualizar `docs/PRONTO_PRODUCAO.md` com o estado medido
 **Onda 2 · Média · Documentação** · Achados: A-109
+> **Revalidado em 01/12/2026:** o núcleo já foi feito pelo commit `a77d228e` (#3454): os fluxos 2, 3 e 4
+> estão marcados **OK (reverificado 30/11)** com prova colada. Sobram dois itens: a "Nota — E2E logado"
+> (`docs/PRONTO_PRODUCAO.md:26-29`) segue culpando o limite de 15 min/`CANCELLED` quando os runs falham com
+> `conclusion=failure`, e A-030 continua não citado. Ver A-109.
+
 **Problema hoje:** o documento (de 2026-11-01) marca os fluxos 2, 3 e 4 como **QUEBRADO**. Medição de
 2026-11-22 23:42 UTC: conexão `connected` com `retry_count = 0`; 54.071 mensagens de contato (última
 2026-11-21 16:06); 8.062 de atendente (última 2026-11-22 15:19); 8.636 nos últimos 7 dias. E os dois sinais
@@ -1842,6 +1901,10 @@ tela e no banco.
 
 ## Etapa 090 — Fazer o SLA gravar evento em `sla_alert_events`
 **Onda 3 · Alta · Banco** · Achados: A-025
+> **Revalidado em 01/12/2026:** **parcialmente feita sozinha:** `sla_alert_events` já existe e tem 85
+> linhas, e há escalonamento automático por cron em `sla_violations`. Reconfira o que falta gravar antes de
+> escrever código. Ver A-025.
+
 **Problema hoje:** as funções `record_sla_alert` e `resolve_sla_alert` existem no banco e **nunca são
 chamadas**; `sla_alert_events` tem **0 linhas**. O aviso morre no toast da aba aberta
 (`src/hooks/sla/useSLANotifications.ts:298`).
@@ -1861,6 +1924,8 @@ já tem (ou acrescente uma).
 
 ## Etapa 091 — Enviar push de SLA vermelho para atendente e supervisor
 **Onda 3 · Alta · Backend** · Achados: A-025
+> **Revalidado em 01/12/2026:** inalterada — zero push server-side hoje. Ver A-025.
+
 **Problema hoje:** a regra do dono manda push para atendente **e** supervisor quando o SLA entra no vermelho;
 hoje não há nenhum push.
 **Causa raiz:** o canal de notificação existe (`notifications`, usado por `connection-health-check`) e o SLA
@@ -1880,6 +1945,8 @@ e nenhuma na segunda avaliação do mesmo estouro.
 
 ## Etapa 092 — Enviar e-mail ao supervisor após 1 hora sem resposta
 **Onda 3 · Alta · Backend** · Achados: A-025
+> **Revalidado em 01/12/2026:** inalterada — zero e-mail hoje. Ver A-025.
+
 **Problema hoje:** a regra do dono prevê e-mail ao supervisor em 1 h; não existe.
 **Causa raiz:** idem 091.
 **Caminho recomendado:** no mesmo job da 091, quando o evento tiver mais de 1 hora útil sem resolução, chame
@@ -1894,6 +1961,8 @@ segundo.
 
 ## Etapa 093 — Avisar o admin quando a mesma fila tiver 3 ou mais conversas no vermelho
 **Onda 3 · Alta · Backend** · Achados: A-025
+> **Revalidado em 01/12/2026:** inalterada — zero alerta de fila hoje. Ver A-025.
+
 **Problema hoje:** a regra do dono é explícita: admin é avisado quando **a mesma fila** tem 3 ou mais
 conversas no vermelho ao mesmo tempo — "fila sem gente, não atendente lento". Não existe.
 **Causa raiz:** idem 091.
@@ -1909,6 +1978,8 @@ limite com o dono antes de ligar.
 
 ## Etapa 094 — Ligar a tela de preferências de alerta de SLA à tabela que já existe
 **Onda 3 · Média · Interface** · Achados: A-025
+> **Revalidado em 01/12/2026:** inalterada. Ver A-025.
+
 **Problema hoje:** a tabela de preferências criada em
 `supabase/migrations/20261011180337_sla_alert_events_and_preferences.sql:97` não tem quem escreva nem quem
 leia; `src/components/settings/sla/SLARuleFormDialog.tsx:267` não a usa.
@@ -2281,6 +2352,9 @@ mensagem da conexão certa é atualizada.
 
 ## Etapa 115 — Uniformizar a policy de `department_audit_logs` para ler `user_roles`
 **Onda 3 · Baixa · Banco** · Achados: A-041, A-059
+> **Revalidado em 01/12/2026:** mesma situação da etapa 041: o achado foi refutado (projeção sincronizada, 0
+> divergentes). Endurecimento opcional, não correção. Ver A-059.
+
 **Problema hoje:** a policy `dept_audit_select_own_dept` testa `p.role = ANY (ARRAY['admin','supervisor'])`
 lendo `profiles`. **Importante:** a verificação adversarial derrubou a tese de que isso é divergência — existe
 o gatilho `sync_profile_role` em `user_roles`, que projeta o papel mais alto em `profiles.role`
@@ -2302,6 +2376,10 @@ departamento responde igual antes e depois da mudança da policy.
 
 ## Etapa 116 — Documentar que `profiles.role` é projeção, não fonte
 **Onda 3 · Baixa · Documentação** · Achados: A-059
+> **Revalidado em 01/12/2026:** continua valendo e ficou mais útil, com a medição de hoje para colar na
+> documentação: 11 linhas em `user_roles`, 10 perfis, **0 divergentes** — e a armadilha a registrar é que a
+> chave é `profiles.user_id = user_roles.user_id`, **não** `profiles.id`. Ver A-059.
+
 **Problema hoje:** duas auditorias (a varredura automática e a primeira passada desta) concluíram, erradamente,
 que `profiles.role` era uma segunda fonte de verdade em divergência. O gatilho `sync_profile_role` não está
 documentado em lugar nenhum que um agente leia antes de mexer em papel.
@@ -2319,6 +2397,9 @@ Cite a ordem `admin > supervisor > agent`.
 
 ## Etapa 117 — Resolver o papel duplo da fixture `Devin E2E`
 **Onda 3 · Baixa · Dados** · Achados: A-007, A-059
+> **Revalidado em 01/12/2026:** inalterada — a fixture `Devin E2E` segue com `agent,supervisor` (medido em
+> 01/12). Ver A-007 e A-059.
+
 **Problema hoje:** a fixture `Devin E2E` tem **duas** linhas em `user_roles` (`agent` **e** `supervisor`). Não
 é inconsistência (a projeção em `profiles.role` dá `supervisor`, como esperado), mas é o único perfil com papel
 duplo e foi o que confundiu duas leituras seguidas.
@@ -2335,6 +2416,8 @@ sobrando. Esta etapa é consequência da 070.
 
 ## Etapa 118 — Verificar se `admin_set_role` acumula ou substitui papel
 **Onda 3 · Baixa · Banco** · Achados: A-059
+> **Revalidado em 01/12/2026:** inalterada — é uma verificação, e o refute de A-059 não a dispensa.
+
 **Problema hoje:** não se sabe se a promoção acrescenta papel sem remover o anterior — o caso de `Devin E2E`
 sugere que pode acumular, mas pode ter sido criação manual de fixture.
 **Causa raiz:** comportamento não verificado.
@@ -2545,6 +2628,9 @@ ação humana ou reabertura sem dono.
 
 ## Etapa 131 — Registrar nas regras geradas tudo que a onda 3 mudou
 **Onda 3 · Baixa · Documentação** · Achados: A-023, A-024, A-025, A-104, A-027
+> **Revalidado em 01/12/2026:** acrescente o que mudou sozinho entre 22/11 e 01/12 (`sla_alert_events`
+> populada, escalonamento por cron), não só o que a onda 3 mudar. Ver A-025.
+
 **Problema hoje:** as regras escritas pelo dono marcam SLA como "parcial", arquivamento aos 30 dias como
 "pendente de implementação" e o padrão de horário comercial como "pendente" — depois desta onda isso muda.
 **Causa raiz:** o documento é a fonte de verdade das regras e precisa acompanhar.
@@ -2568,6 +2654,11 @@ PR).
 
 ## Etapa 132 — Comparar a aba "Jornada v2" com a que está no ar e levar a decisão ao dono
 **Onda 4 · Baixa · Interface** · Achados: A-082
+> **Revalidado em 01/12/2026:** **ETAPA OBSOLETA — marque `[~]` e não execute.** a Jornada v2 **já está no
+> ar**: `ConversationTabs.tsx:28` oferece a aba e `ConversationTabContent.tsx:198-200` monta o `JourneyTab`
+> (245 linhas) sobre os 4 componentes de `src/components/inbox/tabs/journey/`. Não há o que comparar nem
+> decidir. Ver A-082.
+
 **Problema hoje:** `src/components/inbox/tabs/JourneyTab.tsx:18` — 1.758 linhas em 4 componentes, construídas e
 testadas, **nunca montadas**. A aba que roda é uma versão mais pobre.
 **Causa raiz:** trabalho concluído no componente e parado antes da montagem.
@@ -2584,6 +2675,8 @@ pode depender de coluna ou RPC que não existe, e aí a aba quebra para todos.
 
 ## Etapa 133 — Montar a aba "Jornada v2" (se o dono aprovar)
 **Onda 4 · Baixa · Interface** · Achados: A-082
+> **Revalidado em 01/12/2026:** **ETAPA OBSOLETA — marque `[~]` e não execute.** já foi montada. Ver A-082.
+
 **Problema hoje:** a versão melhor está no repositório sem ser usada.
 **Causa raiz:** idem.
 **Caminho recomendado:** monte com `lazy` + `Suspense`, como as outras vistas pesadas do repositório já são
@@ -2599,6 +2692,9 @@ componentes.
 
 ## Etapa 134 — Remover a aba "Jornada v2" (se o dono recusar)
 **Onda 4 · Baixa · Interface** · Achados: A-082
+> **Revalidado em 01/12/2026:** **ETAPA OBSOLETA — marque `[~]` e não execute.** não se aplica — a aba foi
+> mantida e ligada. Ver A-082.
+
 **Problema hoje:** 1.758 linhas de manutenção sem uso.
 **Caminho recomendado:** remova os 4 componentes e seus testes, numa PR só. Registre a decisão.
 **Arquivos:** `src/components/inbox/tabs/JourneyTab.tsx` e os 3 relacionados, com testes.
@@ -2610,6 +2706,9 @@ componentes.
 
 ## Etapa 135 — Teste de montagem da aba de jornada
 **Onda 4 · Baixa · Testes** · Achados: A-082
+> **Revalidado em 01/12/2026:** **continua valendo e ficou mais urgente:** a aba está em produção sem teste
+> de montagem. Ver A-082.
+
 **Problema hoje:** os componentes têm teste de unidade e nada verifica que estão **montados**.
 **Causa raiz:** falta teste de integração de montagem — a causa de toda esta onda.
 **Caminho recomendado:** teste que renderize o painel da conversa e afirme a presença da aba. Esse formato
@@ -2759,6 +2858,8 @@ arquivos trocados.
 
 ## Etapa 146 — Ligar "está digitando" no chat interno
 **Onda 4 · Baixa · Interface** · Achados: A-089, A-064
+> **Revalidado em 01/12/2026:** inalterada. Ver A-064.
+
 **Problema hoje:** `src/hooks/team-chat/useTeamTyping.ts:9` pronto e sem tela.
 **Caminho recomendado:** monte o indicador na conversa de equipe. **Atenção:** `useTeamTyping.ts:28` usa nome
 de canal fixo compartilhado — a etapa 190 corrige isso; faça a 190 **antes** ou junto, senão montar aqui
@@ -2772,6 +2873,8 @@ agrava A-064.
 
 ## Etapa 147 — Ligar a presença (quem está online) no chat interno
 **Onda 4 · Baixa · Interface** · Achados: A-089, A-064
+> **Revalidado em 01/12/2026:** inalterada. Ver A-064.
+
 **Problema hoje:** `src/hooks/team-chat/useTeamPresence.ts:6` pronto e sem tela.
 **Caminho recomendado:** igual à 146, com a mesma dependência da etapa 190. Há cron
 `expire-stale-agent-presence` ativo, então a expiração do lado do banco já existe.
@@ -2988,6 +3091,11 @@ seguinte passa.
 
 ## Etapa 161 — Remover o módulo de pagamentos
 **Onda 4 · Baixa · Interface** · Achados: A-095
+> **Revalidado em 01/12/2026:** o escopo caiu de 4 arquivos para **2**: `ContactPurchasesPanel.tsx`,
+> `ContactPurchaseHistory.tsx` e `useContactPurchases.ts` já não existem, e as tabelas
+> `payment_links`/`contact_purchases` já saíram de produção. Sobram `PaymentLinksView.tsx` e o stub
+> `usePaymentLinks.ts:48-52`, hoje sem rota nem view que os monte. Ver A-095.
+
 **Problema hoje:** `src/hooks/payments/usePaymentLinks.ts:48` é um stub que lança erro;
 `src/components/inbox/ContactPurchasesPanel.tsx`, `src/components/contacts/ContactPurchaseHistory.tsx` e
 `src/hooks/crm/useContactPurchases.ts` seguem no repositório. As tabelas `payment_links` e `contact_purchases`
@@ -3005,6 +3113,10 @@ aba de vendas do inbox e os testes. Uma PR só, com typecheck entre as remoçõe
 
 ## Etapa 162 — Remover as células de tarefa não usadas
 **Onda 4 · Baixa · Interface** · Achados: A-096
+> **Revalidado em 01/12/2026:** continua valendo; o arquivo tem **248** linhas, não 264. Contexto novo: o
+> `TasksListMode` já existe e está em produção, mas renderiza `WorkItemCard` — não usa nenhuma das 4
+> células. Ver A-096.
+
 **Problema hoje:** `src/components/tasks/list/taskRowCells.tsx:17` — 264 linhas que nenhuma tela usa, com TODO
 apontando para um arquivo que nunca foi criado.
 **Caminho recomendado:** confirme por `grep` que nada importa o arquivo (fora de testes) e remova-o com o
@@ -3377,6 +3489,9 @@ visível — não pause pelo diálogo.
 
 ## Etapa 186 — Dar nome único ao canal de tempo real das conexões
 **Onda 5 · Média · Hooks** · Achados: A-064
+> **Revalidado em 01/12/2026:** **ETAPA OBSOLETA — marque `[~]` e não execute.** este canal **já foi
+> corrigido** (era o de maior alcance, com 3 consumidores). Ver A-064.
+
 **Problema hoje:** `src/hooks/inbox/useConnectionsManager.ts:120` usa o nome fixo
 `'whatsapp-connections-changes'` e tem **3 consumidores** (`ConnectionsView.tsx:44`,
 `ScheduleSettings.tsx:54`, `MessagesSettings.tsx:27`). O primeiro a desmontar chama `removeChannel` e derruba
@@ -3394,6 +3509,8 @@ evitar:** contar referências à mão num módulo — é o caminho mais curto pa
 
 ## Etapa 187 — Dar nome único aos canais do chat interno
 **Onda 5 · Média · Hooks** · Achados: A-064
+> **Revalidado em 01/12/2026:** inalterada — os três canais de team-chat seguem com nome fixo. Ver A-064.
+
 **Problema hoje:** `src/hooks/team-chat/useTeamTyping.ts:28`, `useTeamPresence.ts:15` e
 `useTeamReadState.ts:105` usam o mesmo padrão de nome fixo.
 **Caminho recomendado:** igual à 186. Faça **antes** das etapas 146 e 147, que montam esses hooks na tela —
@@ -3409,6 +3526,9 @@ locais** — use sala fixa + identificador de instância na inscrição, não no
 
 ## Etapa 188 — Dar nome único ao canal das sugestões do copiloto
 **Onda 5 · Média · Hooks** · Achados: A-064
+> **Revalidado em 01/12/2026:** inalterada — `useLiveSuggestions.ts:121` segue com nome fixo, e é o cenário
+> de impacto do achado (fechar a aba de IA derruba o RADAR do compositor). Ver A-064.
+
 **Problema hoje:** `src/hooks/copilot/useLiveSuggestions.ts:121` tem o mesmo defeito. Efeito observado: o
 atendente fecha a aba de IA do painel e o RADAR do compositor **para de receber sugestões em silêncio** — sem
 erro, parece que a IA não tem nada a dizer. Só volta recarregando a página.
@@ -3422,6 +3542,8 @@ erro, parece que a IA não tem nada a dizer. Só volta recarregando a página.
 
 ## Etapa 189 — Guarda contra nome de canal de tempo real literal e compartilhado
 **Onda 5 · Baixa · CI** · Achados: A-064
+> **Revalidado em 01/12/2026:** inalterada. Ver A-064.
+
 **Problema hoje:** o defeito apareceu em 6 hooks; nada impede o sétimo.
 **Caminho recomendado:** regra de lint própria (o repositório já tem `scripts/eslint/` com regra local) que
 reprove `supabase.channel('<literal>')` sem parte dinâmica. Comece como aviso, para não reprovar a `main` antes
@@ -3436,6 +3558,9 @@ das etapas 186–188.
 
 ## Etapa 190 — Varrer os canais de tempo real que não são encerrados
 **Onda 5 · Média · Hooks** · Achados: A-064
+> **Revalidado em 01/12/2026:** inalterada, com um canal a menos para varrer (o de conexões já foi). Ver
+> A-064.
+
 **Problema hoje:** além do nome compartilhado, pode haver inscrição sem `removeChannel` no cleanup.
 **Caminho recomendado:** `grep -rn "supabase.channel(" src/` e, para cada ocorrência, confirme que existe
 `removeChannel` no retorno do `useEffect`. Liste no progresso o que estava faltando e corrija em lotes de até 5
@@ -3712,6 +3837,8 @@ mensagem no banco. Use o harness de backend descartável, não produção.
 
 ## Etapa 207 — Teste de desmontagem para os canais de tempo real corrigidos
 **Onda 5 · Baixa · Testes** · Achados: A-064
+> **Revalidado em 01/12/2026:** inalterada. Ver A-064.
+
 **Caminho recomendado:** um teste por hook corrigido nas etapas 186–188 e 190: monta dois consumidores,
 desmonta um, afirma que o outro continua inscrito.
 **Arquivos:** testes novos.
@@ -4006,6 +4133,9 @@ com o prazo.
 
 ## Etapa 224 — Tirar `analise-prs/` do repositório
 **Onda 6 · Média · Infraestrutura** · Achados: A-049
+> **Revalidado em 01/12/2026:** continua valendo pelo custo (45 MB versionados inflando clone e cache); o
+> commit `51918129` já tirou 1.029 arquivos. Ver A-049.
+
 **Problema hoje:** `analise-prs/` tem **3.663 arquivos e 65 MB** versionados — código de outras branches
 commitado no repositório. Infla clone, cache de CI e a varredura do CodeQL, onde **9 dos 10 alertas altos
 abertos** vêm de lá.
@@ -4027,6 +4157,9 @@ com outros agentes trabalhando nele quebra todas as branches abertas.
 
 ## Etapa 225 — Excluir `analise-prs/` da varredura do CodeQL
 **Onda 6 · Média · CI** · Achados: A-049
+> **Revalidado em 01/12/2026:** continua valendo como configuração, mas **deixou de ser urgente**: hoje o
+> único alerta CodeQL aberto é o de produção — o soterramento descrito no achado acabou. Ver A-049.
+
 **Problema hoje:** `.github/codeql/codeql-config.yml:9` não exclui a pasta; quem abre a aba de segurança vê
 uma pilha de alertas de arquivo que não roda e desiste — o alerta real de um script de CI fica no meio do
 ruído.
@@ -4043,6 +4176,9 @@ de `scripts/` continua lá.
 
 ## Etapa 226 — Resolver o alerta real de segurança do CodeQL e revisar a frequência
 **Onda 6 · Média · Segurança** · Achados: A-049, A-051
+> **Revalidado em 01/12/2026:** o alerta real já é o único aberto; a parte "desenterrar o alerta real" está
+> resolvida. Reduza à resolução do alerta e à frequência. Ver A-049.
+
 **Problema hoje:** há um alerta alto num script de CI, aberto há mais de uma semana, escondido pelo ruído.
 **Caminho recomendado:** com a 225 feita, abra o alerta restante
 (`github_list_code_scanning_alerts`), leia o trecho e corrija a causa. Se for falso positivo, marque como tal
@@ -4075,6 +4211,10 @@ workflow checa. Se não checar, isso é um item para a onda 8 (etapa 271). Entre
 
 ## Etapa 228 — Remover as cinco tabelas residuais de migration
 **Onda 6 · Baixa · Banco** · Achados: A-073
+> **Revalidado em 01/12/2026:** **deixou de ser um `DROP` trivial:** `_zapp_fn_before` acumulou **354
+> linhas** (é a tabela sem PK e com RLS ligada sem policy) e há 13 linhas nas outras três. Inspecione o
+> conteúdo e descubra quem escreve em `_zapp_fn_before` antes de apagar. Ver A-073.
+
 **Problema hoje:** `_zapp_fn_before` (sem chave primária, RLS ligada sem policy), `_zapp_mig133_log`,
 `_rb_message_reactions_contato_20261007001008`, `_rb_message_reactions_one_per_agent_20261107121000` e
 `team_chat_media_acl_r2_db_020_rb` — **todas com 0 linhas**. São ruído permanente nos lints e no inventário, e
@@ -4286,6 +4426,12 @@ próprio de erro** — não a trate como defeito.
 
 ## Etapa 242 — Corrigir os três ramos no módulo de campanhas (Talk X)
 **Onda 7 · Baixa · Interface** · Achados: A-003, A-085
+> **Revalidado em 01/12/2026:** **escopo reduzido.** Já fecharam: bucket `talkx-media` (criado em 30/11, com
+> 4 policies em `storage.objects`), as colunas `interactive`/`media_url` e o upload real no wizard. Sobram
+> três: (1) `TalkXTemplateEditor.tsx:682` ainda é URL digitada, sem upload; (2)
+> `talkx_templates.interactive` existe no banco e nenhum código escreve nela — coluna morta; (3) cabeçalhos
+> obsoletos em `TalkXMediaDropzone`. Ver A-085.
+
 **Problema hoje:** o que a 237 apontar em `src/components/talkx/` (105 arquivos).
 **Caminho recomendado:** igual à 238. O Talk X tem kit de estados próprio
 (`src/components/talkx/kit/`) — use-o em vez do genérico, para não criar um terceiro padrão.
@@ -4600,6 +4746,11 @@ referência de cada um (carregando, erro com ação, vazio explicativo), e marqu
 
 ## Etapa 264 — Corrigir os cinco falsos positivos de "edge órfã" no `ESTADO.md`
 **Onda 8 · Alta · Documentação** · Achados: A-108
+> **Revalidado em 01/12/2026:** são **3** falsos positivos, não 5: `gmail-send` e `gmail-sync` saíram das
+> órfãs pelo commit `06d10c80` (#3365). Valem `copilot-live`, `talkx-scheduler` e `talkx-storage-purge`
+> (`ESTADO.md:67/119/121` e `:141/153/154`). As linhas citadas no achado (140,143,144,154,155) **não
+> correspondem mais** ao arquivo. Ver A-108.
+
 **Problema hoje:** `ESTADO.md:140,143,144,154,155` marca como órfãs cinco edges que **têm chamador** — entre
 elas **`gmail-send` e `gmail-sync`**, que sustentam a caixa de e-mail inteira (**3.427 e-mails e 2.460
 conversas** medidos em produção). `ESTADO.md` é o inventário que o dono e os agentes usam para decidir o que é
@@ -4624,6 +4775,10 @@ saem do grupo E no `ESTADO.md`.
 
 ## Etapa 265 — Conferir o portão de lint do CI (já existe) e fechar o que sobrou
 **Onda 8 · Média · CI** · Achados: A-047, A-114
+> **Revalidado em 01/12/2026:** o portão **já existe e bloqueia**: job `🧵 Lint ratchet` (`ci.yml:211`) no
+> `needs` do `ci-gate` (`:458`), reprovando em `:473` sem exceção para rascunho. Reduza esta etapa ao que
+> sobrou. Ver A-047 e A-114.
+
 **Problema hoje:** **esta etapa foi resolvida na `main` entre a auditoria e a publicação.** Medição de
 01/12/2026 em `6f10751a`: existe o job **`lint-ratchet`** (`.github/workflows/ci.yml:211`), que roda
 `node scripts/ci/lint-ratchet.mjs --base "${BASE_SHA:-HEAD^}"` (`:248`) e **está no `needs` do `ci-gate`**
@@ -4645,6 +4800,10 @@ um PR com erro de lint novo proposital fica vermelho.
 
 ## Etapa 266 — Confirmar que o lint obrigatório está mesmo bloqueando
 **Onda 8 · Baixa · CI** · Achados: A-047
+> **Revalidado em 01/12/2026:** continua necessária e **não foi possível medir nesta sessão**:
+> `branches/main/protection` responde 403 ao token disponível e `rules/branches/main` volta `[]`. Precisa de
+> token com acesso a settings ou do dono. Ver A-047.
+
 **Problema hoje:** **já resolvido na `main`** (ver etapa 265): `lint-ratchet` está no `needs` do `ci-gate`,
 e `ci-gate` é contexto obrigatório na proteção da `main`. Falta a prova de que bloqueia de fato.
 **Causa raiz:** —
@@ -4661,6 +4820,10 @@ testar — foi assim que `codeql.yml:68` passou meses afirmando ser obrigatório
 
 ## Etapa 267 — Reduzir o baseline de lint em lotes
 **Onda 8 · Média · Qualidade** · Achados: A-047, A-114
+> **Revalidado em 01/12/2026:** **continua valendo** — medido em 01/12: `baseline=538, atual=531, novas=0`.
+> Acrescente ao escopo as **7 ocorrências do baseline que já não existem no código** (o próprio run avisa),
+> que mantêm o baseline inflado. Ver A-047.
+
 **Problema hoje:** **542 ocorrências em 319 arquivos**, todas de severidade de erro, nunca descem. A amostra
 inspecionada é da regra própria `local/no-secret-compare` ("use `timingSafeStringEqual`"), que é exatamente o
 tipo de erro que importa.
@@ -4685,6 +4848,11 @@ comportamento de verdade.
 
 ## Etapa 268 — Levar ao dono a decisão sobre o perímetro de checks obrigatórios
 **Onda 8 · Média · Operação** · Achados: A-044
+> **Revalidado em 01/12/2026:** atualize o número antes de levar ao dono: o perímetro **já é 4 checks**, não
+> 3 — entrou `Replay local das migrations`, e o `ci-gate` ganhou `lint-ratchet` no `needs`. A decisão de
+> fundo não muda (Playwright e mutação do mapa seguem informativos; a suíte logada só roda pós-merge). Ver
+> A-044.
+
 **Problema hoje:** a proteção da `main` exige **três** contextos — `🏗️ Build`, `🔎 TypeCheck` e
 `✅ CI Gate (required check)` — com `strict: true`, `enforce_admins: true`, histórico linear, sem force-push e
 **sem revisão obrigatória**. O `ci-gate` agrega typecheck, testes de unidade, scripts Node, contratos de edge,
@@ -4704,6 +4872,8 @@ até 45 min, o logado roda depois do merge. Opções: (a) manter; (b) incluir o 
 
 ## Etapa 269 — Fazer o E2E público bloquear merge (se o dono aprovar)
 **Onda 8 · Média · CI** · Achados: A-044
+> **Revalidado em 01/12/2026:** inalterada. Ver A-044.
+
 **Problema hoje:** o job `e2e` roda em todo PR, com 45 min de limite, e não está no `needs` do `ci-gate` — uma
 quebra de tela pega pelo Playwright aparece vermelha e o merge segue.
 **Caminho recomendado:** acrescente `e2e` ao `needs` do `ci-gate`. Antes, meça a duração média dos últimos 20
@@ -4767,6 +4937,9 @@ um teste de unidade que importe os dois módulos.
 
 ## Etapa 273 — Guarda que detecta componente nunca montado
 **Onda 8 · Média · CI** · Achados: A-082, A-083, A-084, A-093, A-094, A-098
+> **Revalidado em 01/12/2026:** continua valendo — a guarda não existe; o caso que a motivou (Jornada v2)
+> foi resolvido à mão. Ver A-082.
+
 **Problema hoje:** a onda 4 inteira existe porque **nada** no processo reprova componente construído e nunca
 montado — o `ci-gate` não olha isso e não há revisão humana obrigatória
 (`required_approving_review_count = 0`). A varredura encontrou 44 candidatos em `src/`, 29 confirmados.
@@ -4798,6 +4971,8 @@ nenhum usado**; quatro hooks do chat interno prontos e sem tela.
 
 ## Etapa 275 — Guarda que detecta edge function sem chamador
 **Onda 8 · Baixa · CI** · Achados: A-091, A-108
+> **Revalidado em 01/12/2026:** inalterada. Ver A-108.
+
 **Problema hoje:** a guarda que existe (`docs-estado-registry-convention.unit.mjs`) tem a intenção certa e
 **erra cinco casos** (A-108). Corrigida na etapa 264, ela passa a ser exatamente esta verificação.
 **Caminho recomendado:** depois da 264, confirme que a guarda cobre as quatro formas de chamada
@@ -4831,6 +5006,9 @@ arquivo que vai sair.
 
 ## Etapa 277 — Atualizar as regras escritas pelo dono onde a auditoria mediu outra coisa
 **Onda 8 · Baixa · Documentação** · Achados: A-110, A-059
+> **Revalidado em 01/12/2026:** acrescente a correção do próprio A-059 às regras: `profiles.role` é projeção
+> do gatilho `sync_profile_role`, com 0 divergentes medidos — não é segunda fonte de verdade. Ver A-059.
+
 **Problema hoje:** `docs/contexto/regras/manual/regras.md:19,22,29` afirma que `special_agent` ainda está no
 enum `app_role` e que há PR pendente para removê-lo. **Medição: o enum tem exatamente
 `['admin','supervisor','agent']`** — a migration já foi aplicada. A contagem de usuários do documento também
@@ -4850,6 +5028,12 @@ certo; não edite o resto de `docs/contexto/`.
 
 ## Etapa 278 — Fechar as issues de CI já resolvidas
 **Onda 8 · Baixa · Operação** · Achados: A-112
+> **Revalidado em 01/12/2026:** **ETAPA OBSOLETA — marque `[~]` e não execute.** as duas issues citadas
+> foram fechadas em 24/11 (#2985 e #2967, ambas `state_reason=completed`). **Achado novo, de sentido
+> inverso, para o lugar de "Achados novos":** a #3328 está fechada desde 24/11 com `state_reason=completed`,
+> mas o `e2e-logado` continua vermelho na `main` (5 runs seguidos em 01/12, todos `failure`) — issue fechada
+> com problema vivo. Ver A-112.
+
 **Problema hoje:** a issue #2985 ("[types-sync] Falha ao propor sincronizacao", de 2026-11-12) aponta `TS2345`
 em `TalkXRecipientRowActions.tsx:144` porque `talkx_block_recipient` não estaria nos tipos. Medição: a função
 **existe** no banco, **está** em `src/integrations/supabase/types.ts` e
@@ -5022,6 +5206,8 @@ casa **não muda acesso nenhum** — mas confirme isso em descartável antes, co
 
 ## Etapa 288 — Fazer a geração de contexto registrar frescor por fonte
 **Onda 8 · Média · Documentação/automação** · Achados: A-107, A-109
+> **Revalidado em 01/12/2026:** inalterada. Ver A-109.
+
 **Problema hoje:** o `00-INDEX.md` mostra "parcial" e a idade da coleta, mas foi possível duas seções
 (`storage.md`, `cron.md`) mentirem por tempo indeterminado sem ninguém notar. Os outros documentos de estado
 (`ESTADO.md`, `docs/PRONTO_PRODUCAO.md`, `regras/manual/regras.md`) também envelheceram em silêncio.
@@ -5089,6 +5275,9 @@ resumo diário da etapa 284.
 
 ## Etapa 292 — Conferir o inventário de segredos contra o que está em uso
 **Onda 8 · Baixa · Infraestrutura** · Achados: A-055, A-056
+> **Revalidado em 01/12/2026:** inalterada, com a mesma ressalva da etapa 044: o lado Vercel não fecha sem
+> acesso à conta que hospeda o projeto. Ver A-055.
+
 **Problema hoje:** a etapa 043 produz o inventário; nada garante que ele continue certo.
 **Caminho recomendado:** guarda que compara os nomes lidos por `Deno.env.get` nas edges (36 nomes medidos nesta
 auditoria) com os segredos configurados, e reprova quando o código ler um segredo que não existe — falha que
@@ -5117,6 +5306,9 @@ próprio arquivo) e provavelmente está entre as exceções; o resto precisa de 
 
 ## Etapa 294 — Reduzir a dívida de `any` implícito
 **Onda 8 · Baixa · Qualidade** · Achados: A-047
+> **Revalidado em 01/12/2026:** inalterada — este é o ratchet de `any` implícito, não o de lint; o portão
+> criado em #3377 não o cobre. Ver A-047.
+
 **Problema hoje:** existe `scripts/ci/implicit-any-ratchet.mjs` e `tsconfig.strict.json` — ou seja, há campanha
 de tipagem em andamento. Esta auditoria **não** mediu o tamanho da dívida.
 **Caminho recomendado:** rode `bun run implicit-any-check`, registre o número e ataque por lotes nos arquivos
@@ -5145,6 +5337,8 @@ esperar). Se o `session-start.sh` gera em segundo plano, diga quanto tempo leva.
 
 ## Etapa 296 — Fechar a dívida de `TODO`/`FIXME` em caminho de produção
 **Onda 8 · Baixa · Qualidade** · Achados: A-096, A-091
+> **Revalidado em 01/12/2026:** inalterada. Ver A-096.
+
 **Problema hoje:** a varredura encontrou `TODO` apontando para arquivo que nunca foi criado
 (`src/components/tasks/list/taskRowCells.tsx:17`) e um `TODO` dentro de `sweep_stuck_outbound_messages`
 ("cartão na PR #3037: ligar o dispatch de agendadas à message-delivery") — este último é uma lacuna real de
@@ -5164,6 +5358,8 @@ hoje `scheduled_messages` enfileira e nada chama a entrega, e o sweeper as exclu
 
 ## Etapa 297 — Investigar as mensagens agendadas que ninguém entrega
 **Onda 8 · Alta · Backend** · Achados: A-030, A-096
+> **Revalidado em 01/12/2026:** inalterada. Ver A-096.
+
 **Problema hoje:** o corpo de `sweep_stuck_outbound_messages` exclui de propósito as mensagens de
 `scheduled_messages` da varredura, com o comentário: "Agendadas (`scheduled_messages.message_id`) ficam FORA:
 hoje o servidor enfileira mas **não chama a entrega**; marcá-las 'failed' aos 10 min seria errado. TODO (cartão
@@ -5186,6 +5382,8 @@ sai** — e isso é um fluxo de produto quebrado, com etapa própria a abrir no 
 
 ## Etapa 298 — Revisar as dependências fixadas sem intervalo
 **Onda 8 · Baixa · Infraestrutura** · Achados: A-048
+> **Revalidado em 01/12/2026:** inalterada — independe do refute de A-048. Ver A-048.
+
 **Problema hoje:** `package.json` fixa `sip.js: "0.21.2"`, `@paper-design/shaders: "0.0.82"`,
 `vitest-axe: "0.1.0"`, `yaml: "2.9.1"` e `@vitest/coverage-v8: "4.1.12"` sem `^` — nenhuma correção de
 segurança entra automaticamente nelas. Há ainda `overrides` para `postcss`, `ws` e
