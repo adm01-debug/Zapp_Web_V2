@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61ad1a481e` · branch `main` · 2026-12-01 19:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3904f1e5b` · branch `main` · 2026-12-01 19:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4823,7 +4823,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23939 testes em 2537 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23950 testes em 2538 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5127,7 +5127,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
-| … +2237 linhas — lista completa em `context.json` | | |
+| … +2238 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5648,4 +5648,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | prazo (`na`) é NEUTRO: o kit não tem tom neutro e está fora do escopo deste | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | * Linha de apoio: duração consumida contra o prazo; sem desfecho, o prazo; sem nada, o instante. */ | `src/components/inbox/contact-details/SlaTimelineSection.tsx` |
 | * Catálogo e coleções do WhatsApp Business do CONTATO (`get-catalog` e | `src/components/inbox/contact-details/WhatsAppCatalogSection.tsx` |
-| … +1948 linhas — lista completa em `context.json` | |
+| … +1954 linhas — lista completa em `context.json` | |

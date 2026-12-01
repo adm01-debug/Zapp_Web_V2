@@ -115,6 +115,7 @@
   "supabase/functions/_shared/__tests__/webhook-auth-shadow.test.ts",
   "supabase/functions/_shared/__tests__/webhook-dead-letter.test.ts",
   "supabase/functions/_shared/__tests__/webhook-edit-reaction-connection-scope.test.ts",
+  "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature.test.ts",
   "supabase/functions/_shared/ai-audio-authz.ts",
@@ -1733,7 +1734,7 @@
    "nome": "elevenlabs-webhook",
    "entrada": "supabase/functions/elevenlabs-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 178,
+   "linhas": 183,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -2204,7 +2205,7 @@
    "nome": "gmail-webhook",
    "entrada": "supabase/functions/gmail-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 391,
+   "linhas": 396,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2949,7 +2950,7 @@
    "nome": "sync-call-records",
    "entrada": "supabase/functions/sync-call-records/index.ts",
    "arquivos": 1,
-   "linhas": 242,
+   "linhas": 253,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -3431,7 +3432,7 @@
    "nome": "whatsapp-webhook",
    "entrada": "supabase/functions/whatsapp-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 274,
+   "linhas": 280,
    "verify_jwt": false,
    "metodos": [
     "GET",

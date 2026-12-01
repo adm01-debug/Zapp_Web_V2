@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2932,
+ "total": 2933,
  "por_tipo": {
   "contrato": 120,
   "e2e": 78,
   "pytest": 3,
   "qa": 10,
-  "unit": 2629
+  "unit": 2630
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2191
+   "arquivos": 2192
   },
   {
    "padrao": "outro",
@@ -24343,6 +24343,19 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+   "tipo": "unit",
+   "linhas": 241,
+   "testa": [
+    "supabase/functions/_shared/validation.ts",
+    "supabase/functions/elevenlabs-webhook/index.ts",
+    "supabase/functions/gmail-webhook/index.ts",
+    "supabase/functions/sync-call-records/index.ts",
+    "supabase/functions/whatsapp-webhook/index.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
    "tipo": "unit",
    "linhas": 44,
@@ -28430,7 +28443,7 @@
   "supabase/functions/_shared/talkx-resume-policy.ts": 2,
   "supabase/functions/_shared/talkx-tracking-token.ts": 1,
   "supabase/functions/_shared/talkx-window.ts": 2,
-  "supabase/functions/_shared/validation.ts": 22,
+  "supabase/functions/_shared/validation.ts": 23,
   "supabase/functions/_shared/voice-copilot-authz.ts": 1,
   "supabase/functions/_shared/webhook-dead-letter.ts": 1,
   "supabase/functions/_shared/webhook-signature.ts": 2,
@@ -28476,7 +28489,7 @@
   "supabase/functions/elevenlabs-sfx/request.ts": 1,
   "supabase/functions/elevenlabs-sts/index.ts": 1,
   "supabase/functions/elevenlabs-voice-design/index.ts": 1,
-  "supabase/functions/elevenlabs-webhook/index.ts": 1,
+  "supabase/functions/elevenlabs-webhook/index.ts": 2,
   "supabase/functions/evolution-api/index.ts": 4,
   "supabase/functions/evolution-sync/index.ts": 1,
   "supabase/functions/evolution-webhook/index.ts": 4,
@@ -28490,7 +28503,7 @@
   "supabase/functions/gmail-oauth/index.ts": 1,
   "supabase/functions/gmail-send/index.ts": 2,
   "supabase/functions/gmail-sync/index.ts": 4,
-  "supabase/functions/gmail-webhook/index.ts": 4,
+  "supabase/functions/gmail-webhook/index.ts": 5,
   "supabase/functions/health/index.ts": 1,
   "supabase/functions/invite-user/index.ts": 1,
   "supabase/functions/message-delivery/index.ts": 1,
@@ -28516,7 +28529,7 @@
   "supabase/functions/send-scheduled-report/index.ts": 1,
   "supabase/functions/sentiment-alert/index.ts": 1,
   "supabase/functions/status/index.ts": 1,
-  "supabase/functions/sync-call-records/index.ts": 1,
+  "supabase/functions/sync-call-records/index.ts": 2,
   "supabase/functions/talkx-ai/index.ts": 1,
   "supabase/functions/talkx-link/index.ts": 1,
   "supabase/functions/talkx-report/index.ts": 1,
@@ -28532,7 +28545,7 @@
   "supabase/functions/webauthn/verify.ts": 1,
   "supabase/functions/webhook-diagnostic/index.ts": 4,
   "supabase/functions/webhook-replay/index.ts": 1,
-  "supabase/functions/whatsapp-webhook/index.ts": 2
+  "supabase/functions/whatsapp-webhook/index.ts": 3
  },
  "sem_teste": {
   "telas": [

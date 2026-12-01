@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4688)",
-   "Markdown (4010)",
+   "TypeScript (4689)",
+   "Markdown (4011)",
    "SQL (3093)",
    "JSON (1939)",
    "JavaScript (526)",
@@ -1517,7 +1517,7 @@
   },
   {
    "pasta": "docs/design",
-   "arquivos_md": 64
+   "arquivos_md": 65
   },
   {
    "pasta": "docs/plans",
@@ -1854,11 +1854,11 @@
   ],
   "hosts_externos": [
    {
-    "host": "edge.invalid",
-    "arquivos": 37
+    "host": "stub.supabase.co",
+    "arquivos": 38
    },
    {
-    "host": "stub.supabase.co",
+    "host": "edge.invalid",
     "arquivos": 37
    },
    {
@@ -2395,6 +2395,10 @@
    },
    {
     "host": "banco-local.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "bitrix.stub",
     "arquivos": 1
    },
    {

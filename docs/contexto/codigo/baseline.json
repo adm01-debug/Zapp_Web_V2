@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "61ad1a481e7032e60a81251e18adfb8da6a67fde",
+  "commit": "f3904f1e5b42c93557df16f7ed17d75467910f53",
   "branch": "main",
-  "data_commit": "2026-12-01T19:11:39Z",
+  "data_commit": "2026-12-01T19:22:04Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3904f1e",
+    "data": "2026-12-01",
+    "assunto": "Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.int"
+   },
    {
     "sha": "61ad1a48",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "c9a1e139",
     "data": "2026-12-01",
     "assunto": "Copiloto do Supervisor passa a receber SLA, backlog e desempenho por agente reais (A5, IA-117) (#3485)"
-   },
-   {
-    "sha": "352de8d5",
-    "data": "2026-12-01",
-    "assunto": "Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)"
    }
   ],
-  "arquivos_mudados_7d": 2134,
+  "arquivos_mudados_7d": 2142,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 257
+    "mudancas": 258
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15047,
-  "arquivos_codigo": 5335,
-  "linhas_codigo": 988814,
+  "arquivos_total": 15049,
+  "arquivos_codigo": 5336,
+  "linhas_codigo": 989082,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,10 +328,10 @@
   "tabelas": 226,
   "migrations": 1186,
   "cron_jobs": 31,
-  "testes": 2932,
+  "testes": 2933,
   "workflows": 26,
   "scripts": 459,
-  "docs_md": 4010
+  "docs_md": 4011
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -823,8 +823,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 453,
-   "linhas": 137055
+   "arquivos": 454,
+   "linhas": 137323
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1194,7 +1194,7 @@
   },
   {
    "arquivo": "supabase/functions/elevenlabs-webhook/index.ts",
-   "linha": 109,
+   "linha": 114,
    "tipo": "TODO",
    "texto": ""
   },

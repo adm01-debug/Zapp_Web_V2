@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "61ad1a481e7032e60a81251e18adfb8da6a67fde",
+  "sha": "f3904f1e5b42c93557df16f7ed17d75467910f53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 19:15 UTC",
-  "files_total": 14895,
-  "code_files": 8401,
-  "code_lines": 1270542
+  "generated_at": "2026-12-01 19:23 UTC",
+  "files_total": 14897,
+  "code_files": 8402,
+  "code_lines": 1270810
  },
  "version": "1.3.2",
- "facts_hash": "9b7694f424b715a3",
+ "facts_hash": "347aa165837438d3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".sql": 3093,
    ".tsx": 2571,
-   ".ts": 2112,
+   ".ts": 2113,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -79659,8 +79659,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 453,
-   "lines": 137055,
+   "files": 454,
+   "lines": 137323,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -107709,6 +107709,10 @@
     "text": "* Regra agora:"
    },
    {
+    "file": "supabase/functions/elevenlabs-webhook/index.ts",
+    "text": "M-E30: limite por IP ANTES de ler o corpo e verificar a assinatura — rajada"
+   },
+   {
     "file": "supabase/functions/evolution-api/index.ts",
     "text": "no formato único de validação — 422 + VALIDATION_ERROR, ver docs/contracts.md"
    },
@@ -107859,6 +107863,10 @@
    {
     "file": "supabase/functions/gmail-webhook/index.ts",
     "text": "HISTORY_MAX_PAGES paginas e o de mensagens percorre cada id novo; sem prazo,"
+   },
+   {
+    "file": "supabase/functions/gmail-webhook/index.ts",
+    "text": "M-E30: limite por IP ANTES do OIDC (que busca o JWKS do Google). Folgado"
    },
    {
     "file": "supabase/functions/gmail-webhook/index.ts",
@@ -108398,6 +108406,14 @@
    },
    {
     "file": "supabase/functions/sync-call-records/index.ts",
+    "text": "M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min)."
+   },
+   {
+    "file": "supabase/functions/sync-call-records/index.ts",
+    "text": "e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role"
+   },
+   {
+    "file": "supabase/functions/sync-call-records/index.ts",
     "text": "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
    },
    {
@@ -108623,6 +108639,14 @@
    {
     "file": "supabase/functions/webhook-diagnostic/index.ts",
     "text": "escrever nada. O resultado mede o caminho real — rate-limit, gate de"
+   },
+   {
+    "file": "supabase/functions/whatsapp-webhook/index.ts",
+    "text": "M-E30: limite por IP ANTES de ler o corpo e do HMAC. Folgado (600/min)"
+   },
+   {
+    "file": "supabase/functions/whatsapp-webhook/index.ts",
+    "text": "429 ela reenvia. O GET de verificação acima fica sem limite."
    },
    {
     "file": "supabase/functions/whatsapp-webhook/index.ts",
@@ -227133,6 +227157,50 @@
     "name": "#187: remoção de reação da conexão A apaga só a reação da mensagem de A"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "elevenlabs-webhook: limiter negando -> 429 antes de verificar a assinatura"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "elevenlabs-webhook: limiter liberando -> segue até o gate da assinatura (401)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "gmail-webhook: limiter negando -> 429 antes do OIDC (nenhum JWKS buscado)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "gmail-webhook: limiter liberando -> segue até o gate OIDC (401 sem Bearer)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "whatsapp-webhook: limiter negando -> 429 no POST antes do HMAC e do banco"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "whatsapp-webhook: GET de verificação da Meta não passa pelo limiter"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "whatsapp-webhook: limiter liberando -> segue até o gate HMAC (401 sem assinatura)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "sync-call-records: limiter negando -> 429 mesmo com Bearer válido, sem chamar o Bitrix"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "sync-call-records (A-056): a service_role NAO e mais senha de entrada -> 401"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "sync-call-records (A-056): o segredo dedicado passa do gate do Bearer"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "name": "sync-call-records: limiter liberando -> segue até o gate do Bearer (401 sem token)"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
     "name": "IA-013: chave repetida no header é recusada (nada de "
    },
@@ -270672,6 +270740,7 @@
    "supabase/functions/_shared/__tests__/talkx-reply-window.test.ts",
    "supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts",
    "supabase/functions/_shared/__tests__/webhook-dead-letter.test.ts",
+   "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
    "supabase/functions/_shared/ai-audio-authz.ts",
    "supabase/functions/_shared/ai-audio-input.ts",
    "supabase/functions/_shared/ai-auth.ts",
@@ -415956,6 +416025,34 @@
     "1"
    ]
   },
+  "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+   "lines": 241,
+   "is_test": true,
+   "errors": [
+    "não pode tocar o banco"
+   ],
+   "rule_comments": [
+    "M-E30 — limite por IP nos webhooks públicos (verify_jwt=false).",
+    "// Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+    "whatsapp-webhook — 600/min no POST; GET de verificação da Meta sem limite"
+   ],
+   "doc": "M-E30 — limite por IP nos webhooks públicos (verify_jwt=false). elevenlabs-webhook, gmail-webhook, whatsapp-webhook (POST) e sync-call-records passam por `enforceRateLimit` ANTES de ler o corpo, verificar assinatura/OIDC ou tocar banco/provedor. Estes testes chamam os handlers REAIS com o limiter pe …",
+   "tests": [
+    "elevenlabs-webhook: limiter negando -> 429 antes de verificar a assinatura",
+    "elevenlabs-webhook: limiter liberando -> segue até o gate da assinatura (401)",
+    "gmail-webhook: limiter negando -> 429 antes do OIDC (nenhum JWKS buscado)",
+    "gmail-webhook: limiter liberando -> segue até o gate OIDC (401 sem Bearer)",
+    "whatsapp-webhook: limiter negando -> 429 no POST antes do HMAC e do banco",
+    "whatsapp-webhook: GET de verificação da Meta não passa pelo limiter",
+    "whatsapp-webhook: limiter liberando -> segue até o gate HMAC (401 sem assinatura)",
+    "sync-call-records: limiter negando -> 429 mesmo com Bearer válido, sem chamar o Bitrix",
+    "sync-call-records (A-056): a service_role NAO e mais senha de entrada -> 401",
+    "sync-call-records (A-056): o segredo dedicado passa do gate do Bearer",
+    "sync-call-records: limiter liberando -> segue até o gate do Bearer (401 sem token)"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts": {
    "path": "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
    "lines": 44,
@@ -421666,7 +421763,7 @@
   },
   "supabase/functions/elevenlabs-webhook/index.ts": {
    "path": "supabase/functions/elevenlabs-webhook/index.ts",
-   "lines": 178,
+   "lines": 183,
    "exports": [
     "interface ElevenLabsWebhookDeps",
     "function handleElevenLabsWebhook"
@@ -421688,7 +421785,8 @@
     }
    ],
    "rule_comments": [
-    "* Regra agora:"
+    "* Regra agora:",
+    "M-E30: limite por IP ANTES de ler o corpo e verificar a assinatura — rajada"
    ],
    "webhook_events": [
     "music.completed",
@@ -423692,7 +423790,7 @@
   },
   "supabase/functions/gmail-webhook/index.ts": {
    "path": "supabase/functions/gmail-webhook/index.ts",
-   "lines": 391,
+   "lines": 396,
    "exports": [
     "function handleGmailWebhook"
    ],
@@ -423792,6 +423890,7 @@
    "rule_comments": [
     "* S08-003: toda chamada a Gmail API aqui tem prazo. O laco de history vai a",
     "HISTORY_MAX_PAGES paginas e o de mensagens percorre cada id novo; sem prazo,",
+    "M-E30: limite por IP ANTES do OIDC (que busca o JWKS do Google). Folgado",
     "Token revogado não pode virar \"Failed to refresh token\" genérico: a conta",
     "S08-003: prazo POR PAGINA. O laco vai a HISTORY_MAX_PAGES paginas; sem",
     "prazo uma pagina presa pendura a entrega do Pub/Sub inteira.",
@@ -427955,7 +428054,7 @@
   },
   "supabase/functions/sync-call-records/index.ts": {
    "path": "supabase/functions/sync-call-records/index.ts",
-   "lines": 242,
+   "lines": 253,
    "exports": [
     "function janelaDoCasamento",
     "function identidadeDoNumero",
@@ -427995,6 +428094,8 @@
     "- **Identidade com DDD**, nao apenas os ultimos 9 digitos: um numero de outro DDD nao",
     "nacional plausivel (10 ou 11 digitos). Mantem o **DDD** — casar apenas pelos ultimos digitos",
     "nao pode subir um servidor na porta 8000.)",
+    "M-E30: limite por IP antes de comparar o Bearer (o N8N chama a cada 5 min).",
+    "e por isso nao pode ficar guardada numa ferramenta de terceiro. A service_role",
     "S08-005: o N8N chama isto a cada 5 min; sem prazo um Bitrix lento"
    ],
    "temporal": [
@@ -430626,7 +430727,7 @@
   },
   "supabase/functions/whatsapp-webhook/index.ts": {
    "path": "supabase/functions/whatsapp-webhook/index.ts",
-   "lines": 274,
+   "lines": 280,
    "exports": [
     "function handleWhatsappWebhook"
    ],
@@ -430697,6 +430798,8 @@
     }
    ],
    "rule_comments": [
+    "M-E30: limite por IP ANTES de ler o corpo e do HMAC. Folgado (600/min)",
+    "429 ela reenvia. O GET de verificação acima fica sem limite.",
     "sem linha ou com vinculo nulo o evento NAO pode ser atribuido —",
     "(um `sent` tardio nao pode rebaixar um `read`)."
    ],
@@ -440550,10 +440653,27 @@
   }
  },
  "git": {
-  "sha": "61ad1a481e7032e60a81251e18adfb8da6a67fde",
+  "sha": "f3904f1e5b42c93557df16f7ed17d75467910f53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f3904f1",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Webhooks públicos (ElevenLabs, Gmail, WhatsApp, sync-call-records) passam a ter rate limit por IP + mapa da flag crm.integration (#3521)",
+    "files": [
+     "docs/design/evidence/sidebar-3-secoes/flag-impacto.md",
+     "docs/pendencias/impacto-de-ligar-a-flag-sb93.md",
+     "docs/pendencias/rate-limit-nas-edges-expostas-me30.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
+     "supabase/functions/elevenlabs-webhook/index.ts",
+     "supabase/functions/gmail-webhook/index.ts",
+     "supabase/functions/sync-call-records/index.ts",
+     "supabase/functions/whatsapp-webhook/index.ts"
+    ]
+   },
    {
     "sha": "61ad1a4",
     "date": "2026-12-01",
@@ -441135,38 +441255,20 @@
      "src/components/inbox/collaboration/__tests__/handoffBriefing.test.ts",
      "src/components/inbox/collaboration/handoffBriefing.ts"
     ]
-   },
-   {
-    "sha": "8c6d4a6",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)",
-    "files": [
-     "docs/pendencias/rpcs-paginadas-de-destinata-rios-e-linha-do-temp-x141.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/talkx/TalkXCampaignRunning.tsx",
-     "src/components/talkx/__tests__/TalkXCampaignRunning.states.test.tsx",
-     "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
-     "src/hooks/integrations/useTalkXCampaignMessagesPage.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    9
+   ],
    [
     "ESTADO.md",
     8
    ],
    [
-    "supabase/deployment-manifest.json",
-    8
-   ],
-   [
     "docs/pendencias/_ordem.md",
     4
-   ],
-   [
-    "docs/talkx/ESTADOS.md",
-    3
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -441201,7 +441303,7 @@
     2
    ],
    [
-    "src/components/talkx/TalkXCampaignRunning.tsx",
+    "docs/talkx/ESTADOS.md",
     2
    ],
    [
@@ -441230,6 +441332,10 @@
    ],
    [
     "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/ai-tools/HistoryTab.tsx",
     2
    ]
   ]
