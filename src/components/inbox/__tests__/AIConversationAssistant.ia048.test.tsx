@@ -175,3 +175,51 @@ describe('AIConversationAssistant — descarte e efeito no servidor (IA-048)', (
     expect(checkAlertMock).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('AIConversationAssistant — histórico do período no servidor (IA-062)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    refetchMock.mockResolvedValue(undefined);
+    invokeMock.mockResolvedValue({ data: envelope, error: null });
+  });
+
+  it('período em dias com contato: não manda o array da tela, manda o corte e libera com menos de 5 na tela', async () => {
+    render(
+      <AIConversationAssistant
+        messages={messages.slice(0, 2)}
+        contactId="contact-A"
+        contactName="contact-A"
+        isOpen
+        onClose={vi.fn()}
+      />,
+    );
+
+    const botao = screen.getByRole('button', { name: /Analisar \(histórico do período\)/ });
+    expect(botao).not.toBeDisabled();
+    expect(screen.queryByText(/Mínimo de 5 mensagens/)).not.toBeInTheDocument();
+
+    fireEvent.click(botao);
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    const body = invokeMock.mock.calls[0][1].body;
+    expect(body).not.toHaveProperty('messages');
+    expect(body.periodDays).toBe(7);
+    expect(body.contactId).toBe('contact-A');
+    const corte = new Date(body.periodStart);
+    expect(corte.getHours()).toBe(0);
+    expect(Date.now() - corte.getTime()).toBeGreaterThanOrEqual(7 * 24 * 60 * 60 * 1000);
+  });
+
+  it('"qualquer data" continua mandando as mensagens da tela, sem corte', async () => {
+    renderAssistant('contact-A');
+    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro de data' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /Analisar \(6 msgs\)/ }));
+    await waitFor(() => expect(invokeMock).toHaveBeenCalledTimes(1));
+
+    const body = invokeMock.mock.calls[0][1].body;
+    expect(body.messages).toHaveLength(6);
+    expect(body).not.toHaveProperty('periodStart');
+    expect(body.periodDays).toBeNull();
+  });
+});

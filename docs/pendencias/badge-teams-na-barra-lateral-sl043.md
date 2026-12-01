@@ -1,6 +1,9 @@
 # SL-043 — Badge "Teams" na barra lateral
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3488
+  - O badge "Teams" agora conta com o módulo fechado: `useTeamUnreadTotal` usa a RPC `get_team_inbox` em chave própria (`queryKeys.unreadTotal`) e realtime em `team_messages` e `team_conversation_members` (debounce de 500 ms, recontagem na reconexão). Com o Team Chat aberto continua somando o inbox em cache, sem consulta extra.
+  - Ao fechar o Team Chat a chave própria recebe na hora a soma do inbox e é invalidada, então a RPC reconta (inclui mensagens que chegaram com o módulo aberto em conversas não abertas); o mark-read também invalida o total. O cache do inbox sem observer não é lido. Mesmo item que F83 e TC-76, fechados na mesma PR.
+  - Fora: comportamento em produção não foi conferido no navegador (só testes unitários, com o staleTime de 5 min do app); na troca aberto→fechado pode aparecer por um instante o total antigo antes da soma do inbox; cada aba logada passa a manter 2 canais realtime a mais enquanto o Team Chat está fechado.
 - **Prioridade**: P1
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 
