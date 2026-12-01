@@ -56,7 +56,13 @@ vi.mock('@/integrations/supabase/client', () => {
     };
     return b;
   };
-  return { supabase: { from: (table: string) => builder(table) } };
+  // DASH-073: alertas vêm da RPC dashboard_sentiment_alerts (fora do escopo deste teste).
+  return {
+    supabase: {
+      from: (table: string) => builder(table),
+      rpc: () => Promise.resolve({ data: [], error: null }),
+    },
+  };
 });
 
 import { useAIStats } from '@/hooks/analytics/useAIStats';
