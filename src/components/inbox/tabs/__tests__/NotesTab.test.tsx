@@ -110,7 +110,7 @@ describe('NotesTab', () => {
       expect(screen.getByText('Por: Ana')).toBeInTheDocument();
     });
 
-    it('sem autor carregado (nota otimista) mostra "Você"', () => {
+    it("author ausente mostra 'Você' (fallback)", () => {
       renderTab([base]);
       expect(screen.getByText('Por: Você')).toBeInTheDocument();
     });
