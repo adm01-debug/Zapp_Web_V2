@@ -119,12 +119,18 @@ export const AiEnhanceMessageSchema = z.object({
 });
 
 export const AiConversationAnalysisSchema = withConversationBudget(z.object({
-  messages: z.array(MessageSchema).min(5, "Conversation must have at least 5 messages").max(200),
+  /** IA-062: opcional quando vierem `contactId` + `periodDays` — aí o servidor
+   *  busca o histórico do período no banco (RLS) em vez de usar só o que estava
+   *  carregado na tela. Sem os dois, continua obrigatório (mínimo de 5). */
+  messages: z.array(MessageSchema).max(200).optional(),
   contactName: z.string().max(200).optional(),
   contactId: z.string().uuid().optional().nullable(),
   /** Recorte pedido pelo usuário na UI (PeriodFilterSelector) — antes era
    *  descartado e o modelo analisava sem saber a janela de tempo. */
   periodDays: z.number().int().min(1).max(365).optional(),
+  /** IA-062: início do recorte calculado pelo cliente (meia-noite local), para o
+   *  servidor cortar no mesmo instante que a tela. Ausente → agora - periodDays. */
+  periodStart: z.string().datetime({ offset: true }).optional(),
   /** IA-048: identidade da requisição, ecoada no envelope para o cliente
    *  descartar resposta superada. Opcional (compatibilidade com cliente antigo). */
   requestId: z.string().uuid("requestId must be a valid UUID").optional(),
@@ -135,6 +141,15 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
    *  rename dos dois lados. Token opaco é permitido (não é data). */
   contextVersion: z.string().max(200).optional(),
   periodKey: z.string().max(200).optional(),
+}).superRefine((p, ctx) => {
+  const serverPeriod = Boolean(p.contactId) && typeof p.periodDays === 'number';
+  if (!serverPeriod && (p.messages?.length ?? 0) < 5) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['messages'],
+      message: "Conversation must have at least 5 messages",
+    });
+  }
 }));
 
 export const AiAutoTagSchema = z.object({
