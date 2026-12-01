@@ -15,6 +15,7 @@ import { ContactDeliveryPanel } from './contact-details/ContactDeliveryPanel';
 import { ConversationMemorySection } from './contact-details/ConversationMemorySection';
 import { AtendimentoSection } from './contact-details/AtendimentoSection';
 import { SlaTimelineSection } from './contact-details/SlaTimelineSection';
+import { ContactCustomFieldsSection } from './contact-details/ContactCustomFieldsSection';
 import { useContactEnrichedData } from '@/hooks/crm/useContactEnrichedData';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
@@ -158,6 +159,9 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
                 main desde 12/10, mas nenhuma tela. Recolhida por padrão, como as
                 vizinhas: a leitura só acontece quando o atendente abre a seção. */}
             <SlaTimelineSection contactId={contact.id} index={8} />
+            {/* Campos personalizados: tabela e hook já existiam, faltava a tela de edição.
+                Recolhida por padrão: a leitura só acontece quando a seção abre. */}
+            <ContactCustomFieldsSection contactId={contact.id} index={9} />
           </Accordion>
         </div>
       </div>
