@@ -207,6 +207,12 @@ Se não houver objeções, retorne []`,
     if (isRequestCurrent(request)) setRewritingIdx(null);
   }, [contactName, isRequestCurrent, objections, selectedTone, snapshotRequest]);
 
+  useEffect(() => {
+    // IA-185 — desmontar (fechar o painel) descarta resposta em voo: sem toast nem
+    // estado de uma análise que não está mais na tela.
+    return () => { invalidateRequests(); };
+  }, [invalidateRequests]);
+
   const handleSelect = useCallback((text: string, onSelectSuggestion?: (text: string) => void) => {
     onSelectSuggestion?.(text);
     toast.success('Resposta inserida no chat!');

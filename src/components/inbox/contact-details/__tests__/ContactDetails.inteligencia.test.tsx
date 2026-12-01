@@ -111,7 +111,7 @@ describe('ContactDetails — seção Inteligência comercial (12/10/2026)', () =
     // então o conteúdo já vem renderizado.
     expect(screen.getByTestId('sidebar-section-intelligence')).toBeInTheDocument();
     expect(screen.getByText('Inteligência comercial')).toBeInTheDocument();
-    expect(screen.getByTestId('intelligence-churn')).toHaveTextContent('Alto · 82%');
+    expect(screen.getByTestId('intelligence-churn')).toHaveTextContent('Alto · índice 82/100');
     expect(screen.getByTestId('intelligence-best-times')).toHaveTextContent('9h');
   });
 

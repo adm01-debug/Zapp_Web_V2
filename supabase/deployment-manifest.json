@@ -12,6 +12,7 @@
     "verify_jwt_true": 78,
     "verify_jwt_false": 16
   },
+  "orphan_allowlist": ["sicoob-bridge", "sicoob-bridge-reply"],
   "source_files": [
     {
       "path": "supabase/functions/_shared/ai-audio-authz.ts",
@@ -880,8 +881,8 @@
     },
     {
       "path": "supabase/functions/send-scheduled-report/index.ts",
-      "bytes": 32221,
-      "sha256": "482163ad90c16c23b3de7d436be3020426ace87cb646fd6ed672252b0b171686"
+      "bytes": 32693,
+      "sha256": "1781135c96c4d811aa32f7890fa4b361be15346df437a2d9c9922915d9b228c5"
     },
     {
       "path": "supabase/functions/sentiment-alert/index.ts",
@@ -2729,7 +2730,7 @@
       "name": "send-scheduled-report",
       "entrypoint": "supabase/functions/send-scheduled-report/index.ts",
       "verify_jwt": false,
-      "source_sha256": "44324a9bb9f23a97848492a31deec0814b8f084d62f14bccdfcaf87bfad5b11b",
+      "source_sha256": "2e43261e2ea5e18507d96411ab8901930d4052bc6f51df7dfcf1c9eb5c2b7c4c",
       "source_files": [
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/email-font-stack.ts",
@@ -3066,5 +3067,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8d90a2bbc558afec2b27454045541f1a422c12d7bd4d2b4c9b58f14d26735d25"
+  "manifest_sha256": "0ef984367650f63b6b21eb6b875b70f3b7fc4e46bf1dbe3957320fa370b9244e"
 }

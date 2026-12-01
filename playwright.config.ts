@@ -57,11 +57,12 @@ export default defineConfig({
   },
   projects: [
     {
-      // Casos Chromium deslogados: auth.spec.ts e tarefas-quadro.spec.ts.
+      // Casos Chromium deslogados: auth.spec.ts, tarefas-quadro.spec.ts e
+      // dashboard-smoke.spec.ts (E46/DASH-094, sessão falsa + backend mockado).
       // Tarefas usa sessão falsa e a guarda R1 exige coletor sem storageState
-      // nem setup. Ambos continuam executáveis no CI público sem credenciais.
+      // nem setup. Todos continuam executáveis no CI público sem credenciais.
       name: 'chromium',
-      testMatch: [/auth\.spec\.ts/, /tarefas-quadro\.spec\.ts/],
+      testMatch: [/auth\.spec\.ts/, /tarefas-quadro\.spec\.ts/, /dashboard-smoke\.spec\.ts/],
       use: { ...devices['Desktop Chrome'] },
     },
     {
@@ -131,7 +132,7 @@ export default defineConfig({
       // As specs do módulo MAPA (E71-E74) ficam de fora: usam sessão FALSA e não
       // podem depender do login real — ver o projeto `chromium-mapa` abaixo.
       name: 'chromium-authenticated',
-      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts/,
+      testIgnore: /auth\.spec\.ts|auth\.setup\.ts|conversation\.spec\.ts|messaging\.spec\.ts|location-picker\.spec\.ts|contact-address\.spec\.ts|contact-map-pin\.spec\.ts|contacts-snapshots\.spec\.ts|a11y-contraste\.spec\.ts|a11y-toque-44px\.spec\.ts|talkx-launch\.spec\.ts|talkx-visual\.spec\.ts|telefonia\.spec\.ts|tarefas-quadro\.spec\.ts|tarefas-linha-de-base\.spec\.ts|multiplix-responsivo\.spec\.ts|dashboard-smoke\.spec\.ts/,
       retries: RETRIES_LOGADOS,
       dependencies: ['setup'],
       use: {
