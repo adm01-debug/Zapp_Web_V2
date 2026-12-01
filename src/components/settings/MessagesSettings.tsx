@@ -15,7 +15,10 @@ import { useConnectionsManager } from '@/hooks/inbox/useConnectionsManager';
  * #273-B (R2-AUTH-049) — a aba Mensagens edita o contrato VERSIONADO da conexão,
  * não a linha pessoal `user_settings`.
  *  - Mensagem de Ausência: `away_messages` por conexão (whatsapp_connection_id,
- *    content, is_enabled), pelo hook `useBusinessHours(connectionId)`.
+ *    content, is_enabled), pelo hook `useBusinessHours(connectionId)`. Quem envia
+ *    é o webhook (`sendAwayMessageIfNeeded` em
+ *    supabase/functions/_shared/evolution-webhook-messages.ts), que decide pelas
+ *    RPCs `should_send_away_message` e `record_away_message`.
  *  - Boas-Vindas e Encerramento: nenhum executor versionado lê ou envia esses
  *    campos; aparecem como integração pendente e não são mais gravados aqui.
  *
@@ -38,8 +41,10 @@ export function MessagesSettings() {
         <CardHeader>
           <CardTitle>Mensagem de Ausência</CardTitle>
           <CardDescription>
-            Fica gravada no contrato da conexão escolhida (tabela away_messages). Nenhum executor
-            versionado envia esta mensagem automaticamente hoje.
+            Quando ativa, o WhatsApp da conexão responde com esta mensagem a quem escrever fora do
+            horário de atendimento cadastrado na aba Horário: no máximo 1 vez a cada 24 h por
+            contato e nunca quando o contato já tem atendente. Dia sem horário cadastrado não
+            dispara a mensagem.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -138,7 +143,7 @@ function AwayMessageForm({ connectionId, awayMessage, isSaving, onSave }: AwayMe
         <div className="space-y-1">
           <Label htmlFor="away-enabled">Mensagem ativa</Label>
           <p className="text-xs text-muted-foreground">
-            Marcada, a mensagem fica habilitada no contrato da conexão.
+            Marcada, a mensagem sai para quem escrever fora do horário de atendimento.
           </p>
         </div>
         <Switch
