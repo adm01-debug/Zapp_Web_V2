@@ -97,6 +97,11 @@ export function AIStatsWidget() {
     { label: 'Negativo', value: stats?.negativeSentiment || 0, color: 'bg-destructive' },
   ];
   const total = sentimentData.reduce((acc, s) => acc + s.value, 0) || 1;
+  // DASH-068: total vem da contagem exata (activeAlertsCount); a lista é cortada em 5.
+  // Math.max protege contra contagem que falhou (vira 0) ou defasada em relação à lista.
+  const alertsList = stats?.activeAlerts ?? [];
+  const alertsTotal = Math.max(stats?.activeAlertsCount ?? 0, alertsList.length);
+  const alertsHidden = Math.max(alertsTotal - Math.min(3, alertsList.length), 0);
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.5 }}>
@@ -141,17 +146,17 @@ export function AIStatsWidget() {
             ))}
           </div>
 
-          {stats?.activeAlerts && stats.activeAlerts.length > 0 && (
+          {stats && alertsTotal > 0 && (
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mb-4 p-3 rounded-xl bg-destructive/10 border border-destructive/30">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div className="relative"><Bell className="w-4 h-4 text-destructive" /><span className="absolute -top-1 -right-1 w-2 h-2 bg-destructive rounded-full animate-pulse" /></div>
-                  <span className="text-sm font-medium text-destructive">{stats.activeAlerts.length} Alerta{stats.activeAlerts.length > 1 ? 's' : ''} Ativo{stats.activeAlerts.length > 1 ? 's' : ''}</span>
+                  <span className="text-sm font-medium text-destructive">{alertsTotal} Alerta{alertsTotal > 1 ? 's' : ''} Ativo{alertsTotal > 1 ? 's' : ''}</span>
                 </div>
                 <span className="text-3xs text-muted-foreground">Últimas 24h</span>
               </div>
               <div className="space-y-1">
-                {stats.activeAlerts.slice(0, 3).map((alert) => (
+                {alertsList.slice(0, 3).map((alert) => (
                   <div key={alert.id} className="flex items-center justify-between text-xs">
                     <span className="text-foreground truncate max-w-[150px]">{alert.contact_name || 'Cliente'}</span>
                     <div className="flex items-center gap-2">
@@ -160,7 +165,7 @@ export function AIStatsWidget() {
                     </div>
                   </div>
                 ))}
-                {stats.activeAlerts.length > 3 && <p className="text-3xs text-muted-foreground text-center pt-1">+{stats.activeAlerts.length - 3} mais alertas</p>}
+                {alertsHidden > 0 && <p className="text-3xs text-muted-foreground text-center pt-1">+{alertsHidden} mais alerta{alertsHidden > 1 ? 's' : ''}</p>}
               </div>
             </motion.div>
           )}

@@ -11,6 +11,7 @@ import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
 import type { WhatsAppTemplate } from '@/hooks/integrations/useWhatsAppTemplates';
 import { montarTemplateEvolution } from './sendTemplatePayload';
 import { isEvolutionNotSupported, mensagemNaoSuportado } from '@/lib/evolutionNotSupported';
+import { markUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 import { sortTemplateVariables } from '@/hooks/integrations/useWhatsAppTemplates';
 
 /**
@@ -21,7 +22,8 @@ import { sortTemplateVariables } from '@/hooks/integrations/useWhatsAppTemplates
  *
  * Só funciona com template APROVADO pela Meta numa conexão WhatsApp Business
  * (Cloud API). Na Evolution GO a rota não existe: a Edge responde
- * `notSupported` e vira um aviso em português (nunca sucesso). O gate da
+ * `notSupported` e vira um aviso em português (nunca sucesso); o diálogo
+ * fecha e o botão Enviar da lista some (`useUnsupportedActions`). O gate da
  * Edge confere se o número é um contato visível para quem envia.
  */
 
@@ -62,7 +64,9 @@ function SendTemplateForm({ template, onOpenChange }: {
       onOpenChange(false);
     } catch (err) {
       if (isEvolutionNotSupported(err)) {
+        markUnsupported('send-template');
         toast.warning(mensagemNaoSuportado('O envio de template'));
+        onOpenChange(false);
         return;
       }
       toast.error(err instanceof Error && err.message ? err.message : 'Não foi possível enviar o template');

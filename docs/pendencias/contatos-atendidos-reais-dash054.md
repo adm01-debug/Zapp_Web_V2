@@ -1,6 +1,8 @@
 # DASH-054 — Contatos atendidos reais
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3484
+  - A meta "Contatos Atendidos" (painel `useGoalsDashboard` e aviso `useGoalNotifications`, regra única em `src/hooks/analytics/goalCounts.ts`) passou a contar conversas respondidas no período (`answeredTodayCount` da RPC `dashboard_kpi`, o mesmo número do KPI do Dashboard), não contatos criados no período. Cliente antigo que volta conta.
+  - Limites da RPC já existente (sem DDL): atribui pelo `assigned_to` ATUAL do contato (não por quem respondeu) e conta conversas, não contatos distintos; conversa iniciada ontem e respondida hoje não conta hoje. Mudar isso exige RPC nova e a definição canônica do DASH-006.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

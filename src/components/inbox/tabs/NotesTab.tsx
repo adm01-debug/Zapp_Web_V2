@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { format } from 'date-fns';
+import { format, startOfDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
   Sparkles, FileText, Lightbulb, XCircle, Handshake, Clock, BarChart3, Trash2, CheckSquare, AlertTriangle, RefreshCw, type LucideIcon,
@@ -182,16 +182,31 @@ function noteDueLabel(dueDate: string): string {
   return date ? format(date, 'dd/MM/yyyy', { locale: ptBR }) : '';
 }
 
+/**
+ * Promessa vencida = aberta e com prazo num dia ANTERIOR a hoje. O prazo de hoje ainda não
+ * venceu. Compara por dia de calendário (mesma leitura de `noteDueLabel`), não pelo instante:
+ * a data-sem-hora gravada como meia-noite UTC pareceria vencida um dia antes em UTC-3.
+ */
+function isPromiseOverdue(note: Pick<ContactNote, 'is_done' | 'due_date'>, now: Date = new Date()): boolean {
+  if (note.is_done || !note.due_date) return false;
+  const due = parseDayKey(calendarDayKey(note.due_date));
+  return !!due && due < startOfDay(now);
+}
+
 function PromiseItem({ note, onToggle, onDelete, canDelete, deleteLabel }: { note: ContactNote; onToggle: (note: ContactNote) => void; onDelete: (id: string) => void; canDelete: boolean; deleteLabel: string }) {
   return (
     <div className="flex items-start gap-2">
       <input type="checkbox" checked={note.is_done} onChange={() => onToggle(note)} aria-label={note.is_done ? 'Desmarcar promessa como concluída' : 'Marcar promessa como concluída'} className="mt-0.5 shrink-0" />
       <div className="min-w-0 flex-1">
         <p className={cn('text-sm text-foreground', note.is_done && 'line-through text-muted-foreground')}>{note.content}</p>
-        <div className="flex items-center justify-between mt-1">
-          {note.due_date ? (
-            <p className="text-xs text-muted-foreground">{noteDueLabel(note.due_date)}</p>
-          ) : <span />}
+        <div className="flex items-center justify-between gap-2 mt-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
+            {note.due_date && <><span>{noteDueLabel(note.due_date)}</span><span aria-hidden="true">·</span></>}
+            <span>Por: {note.author?.name ?? 'Você'}</span>
+            {isPromiseOverdue(note) && (
+              <span className="h-5 px-2 inline-flex items-center rounded-full bg-destructive/15 text-destructive border border-destructive/30 text-2xs font-semibold">Vencida</span>
+            )}
+          </div>
           {canDelete && (
             <button type="button" aria-label={deleteLabel} onClick={() => onDelete(note.id)} className={`${HOVER_REVEAL_TAP} text-destructive shrink-0`}>
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />

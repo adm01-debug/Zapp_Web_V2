@@ -22,6 +22,7 @@ vi.mock('@/integrations/supabase/client', () => {
 
 import { SendTemplateDialog } from '../SendTemplateDialog';
 import { montarTemplateEvolution } from '../sendTemplatePayload';
+import { __resetUnsupportedForTests } from '@/hooks/evolution/useUnsupportedActions';
 import { extractTemplateVariables, sortTemplateVariables, type WhatsAppTemplate } from '@/hooks/integrations/useWhatsAppTemplates';
 
 const template = {
@@ -32,6 +33,8 @@ const template = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  sessionStorage.clear();
+  __resetUnsupportedForTests();
   db.result = { data: [{ id: 'c1', name: 'Principal', instance_id: 'PRINCIPAL' }], error: null };
 });
 
@@ -119,7 +122,8 @@ describe('SendTemplateDialog', () => {
 
   it('notSupported (Evolution GO) vira aviso em português, sem nome de rota', async () => {
     api.sendTemplateMessage.mockRejectedValue(Object.assign(new Error('send-template não é suportado na Evolution GO.'), { notSupported: true }));
-    render(<SendTemplateDialog template={template} onOpenChange={vi.fn()} />);
+    const onOpenChange = vi.fn();
+    render(<SendTemplateDialog template={template} onOpenChange={onOpenChange} />);
     fireEvent.change(screen.getByLabelText(/número do contato/i), { target: { value: '5511999999999' } });
     fireEvent.change(screen.getByLabelText(/variável/i), { target: { value: 'Ana' } });
     await waitFor(() => expect(screen.getByRole('combobox', { name: /conexão/i })).toHaveTextContent('Principal'));
@@ -128,5 +132,8 @@ describe('SendTemplateDialog', () => {
     await waitFor(() => expect(toastMock.warning).toHaveBeenCalledWith('O envio de template não está disponível nesta conexão do WhatsApp (Evolution GO).'));
     expect(toastMock.error).not.toHaveBeenCalled();
     expect(toastMock.success).not.toHaveBeenCalled();
+    // Marca a ação (o botão Enviar some da lista) e fecha o diálogo.
+    expect(JSON.parse(sessionStorage.getItem('zapp:evolution-acoes-nao-suportadas') ?? '[]')).toEqual(['send-template']);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });
