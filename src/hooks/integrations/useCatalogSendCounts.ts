@@ -51,5 +51,10 @@ export function useCatalogSendCounts() {
       return sumSendCounts((data || []) as DiaRow[], Date.now());
     },
     staleTime: 60 * 1000,
+    // O cliente global desliga refetch em foco/remontagem; contador de envios
+    // precisa refletir envios de outros agentes e a virada do dia.
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
+    refetchInterval: 5 * 60 * 1000,
   });
 }
