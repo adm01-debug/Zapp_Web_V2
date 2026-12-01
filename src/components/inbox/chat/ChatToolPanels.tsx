@@ -30,7 +30,7 @@ export function ChatToolPanels({ activeTool, onSetActiveTool, messages, contactI
         <Suspense fallback={null}>
           <ToolPanel isOpen onClose={() => onSetActiveTool('aiAssistant')} icon={<VisionIcon className="w-4 h-4 text-primary" />} title="Visão" subtitle="Análise Profunda">
             <AIConversationAssistant
-              messages={messages.map(m => ({ id: m.id, sender: m.sender, content: m.content, type: m.type, mediaUrl: m.mediaUrl, created_at: m.timestamp.toISOString() }))}
+              messages={messages.map(m => ({ id: m.id, sender: m.sender, content: m.content, type: m.type, mediaUrl: m.mediaUrl, created_at: m.timestamp.toISOString(), transcription: m.transcription, caption: m.caption, mediaFilename: m.media_filename }))}
               contactId={contactId} contactName={contactName} isOpen={activeTool === 'aiAssistant'} onClose={() => onSetActiveTool('aiAssistant')}
             />
           </ToolPanel>

@@ -1,6 +1,9 @@
 # IA-133 — Ingestão segura de anexos
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3501
+  - Guarda comum `supabase/functions/_shared/ai-attachment-guard.ts`: imagem para visão só sai se os BYTES forem PNG/JPEG/GIF/WEBP (SVG/`+xml` recusado como IMAGE_TYPE_INVALID; conteúdo que não confere → IMAGE_CONTENT_MISMATCH 415; mime trocado entre formatos aceitos usa o dos bytes). Áudio mp3/wav confere a assinatura (AUDIO_FORMAT_UNSUPPORTED).
+  - `ai-kb-ingest`: teto de 10 MiB antes de ler e recusa de binário (PDF/ZIP/imagem/NUL) declarado como texto → `unsupported` com motivo.
+  - Fora: HEIC/BMP/AVIF deixam de ir ao provedor de visão (degradam com erro tipado); a UI da Base de Conhecimento ainda não mostra o `reason`.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

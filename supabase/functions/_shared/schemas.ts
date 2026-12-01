@@ -309,11 +309,15 @@ export const ElevenLabsVoiceDesignCreateSchema = z.object({
 });
 
 // ─── Transcription schemas ───────────────────────────────────
-const ALLOWED_LANGUAGES = ['por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'] as const;
+/** IA-121 — idiomas anunciados da transcrição (ISO-639-3). Exportado para o
+ *  teste de contrato percorrer cada um até o provedor. */
+export const ALLOWED_LANGUAGES = ['por', 'eng', 'spa', 'fra', 'deu', 'ita', 'jpn', 'kor', 'zho', 'ara', 'hin', 'rus'] as const;
 export const TranscribeAudioSchema = z.object({
-  audioUrl: z.string().url("Invalid audio URL").max(2048),
+  audioUrl: z.string().url("URL do áudio inválida").max(2048),
   messageId: z.string().max(100).optional(),
-  languageCode: z.enum(ALLOWED_LANGUAGES).optional().default('por'),
+  languageCode: z.enum(ALLOWED_LANGUAGES, {
+    errorMap: () => ({ message: `Idioma não suportado: use um de ${ALLOWED_LANGUAGES.join(', ')}` }),
+  }).optional().default('por'),
   enableDiarization: z.boolean().optional().default(false),
   tagAudioEvents: z.boolean().optional().default(true),
 });

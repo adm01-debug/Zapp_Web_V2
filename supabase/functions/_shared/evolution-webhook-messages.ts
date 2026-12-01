@@ -1517,7 +1517,22 @@ export async function handleAudioTranscription(supabase: EvolutionDbClient, _con
     .select('value').eq('key', 'auto_transcription_enabled').maybeSingle();
   if (globalSetting?.value === 'false') return;
 
-  await supabase.from('messages').update({ transcription_status: 'processing' }).eq('id', messageId);
+  // IA-124 — trava atômica antes de pagar o provedor. Só reivindica a mensagem
+  // que ainda não tem texto e não está em andamento: 'pending' (DEFAULT da coluna),
+  // NULL ou 'failed'. Um evento 'updated' ou uma reentrega concorrente enquanto a
+  // 1ª transcrição está em 'processing' (ou já 'completed') devolve 0 linhas e
+  // NÃO chama a Edge de novo. Erro na trava também não chama: sem trava, sem gasto.
+  const { data: claimed, error: claimErr } = await supabase.from('messages')
+    .update({ transcription_status: 'processing' })
+    .eq('id', messageId)
+    .is('transcription', null)
+    .or('transcription_status.is.null,transcription_status.in.(pending,failed)')
+    .select('id');
+  if (claimErr) {
+    console.warn('[evolution-webhook] trava da transcrição falhou; Edge não chamada', { messageId, error: claimErr.message });
+    return;
+  }
+  if (!Array.isArray(claimed) || claimed.length === 0) return;
 
   try {
     const response = await fetch(`${supabaseUrl}/functions/v1/ai-transcribe-audio`, {

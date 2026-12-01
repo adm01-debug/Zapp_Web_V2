@@ -20,6 +20,7 @@ import {
   extractKbText,
   isKbTextExtractable,
   kbExtension,
+  MAX_KB_FILE_BYTES,
   resolveKbStorageObject,
 } from "../_shared/ai-kb-ingest.ts";
 
@@ -506,4 +507,50 @@ Deno.test("R2-API-054: resolução de objeto do storage usa lista de PERMITIDOS"
     resolveKbStorageObject(`${SUPABASE_URL}/storage/v1/object/public/whatsapp-media/kb/../fora.md`, SUPABASE_URL),
     { bucket: "whatsapp-media", objectPath: "fora.md" },
   );
+});
+
+// ─── IA-133 — ingestão segura: teto de tamanho e bytes que não são texto ────
+
+Deno.test("IA-133: arquivo acima do teto fica 'unsupported' com motivo e NÃO vira artigo", async () => {
+  const estado: Estado = { file: arquivo(), bytes: new Uint8Array(MAX_KB_FILE_BYTES + 1).fill(0x61) };
+  const { supabase, capturas } = clienteFalso(estado);
+
+  await comAmbiente(async () => {
+    const resp = await handleAiKbIngest(pedido(FILE_ID), { supabase });
+    assertEquals(resp.status, 200);
+    const body = await corpo(resp);
+    assertEquals(body.status, "unsupported");
+    assertEquals(body.articleId, null);
+    assert(String(body.reason).includes(`limite de ${MAX_KB_FILE_BYTES} bytes`), String(body.reason));
+  });
+
+  assertEquals(capturas.inserts, 0);
+  assertEquals(capturas.statuses, ["processing", "unsupported"]);
+});
+
+Deno.test("IA-133: binário (PDF) renomeado como .md fica 'unsupported' sem extrair", async () => {
+  const pdf = new TextEncoder().encode("%PDF-1.7\n1 0 obj << >> endobj");
+  const estado: Estado = { file: arquivo(), bytes: pdf };
+  const { supabase, capturas } = clienteFalso(estado);
+
+  await comAmbiente(async () => {
+    const resp = await handleAiKbIngest(pedido(FILE_ID), { supabase });
+    const body = await corpo(resp);
+    assertEquals(body.status, "unsupported");
+    assert(String(body.reason).startsWith("conteudo binario"), String(body.reason));
+  });
+
+  assertEquals(capturas.inserts, 0);
+});
+
+Deno.test("IA-133: arquivo com NUL nos primeiros bytes é binário; texto puro segue virando artigo", async () => {
+  const comNul = new Uint8Array([0x61, 0x62, 0x00, 0x63]);
+  const estado: Estado = { file: arquivo(), bytes: comNul };
+  const { supabase, capturas } = clienteFalso(estado);
+
+  await comAmbiente(async () => {
+    const body = await corpo(await handleAiKbIngest(pedido(FILE_ID), { supabase }));
+    assertEquals(body.status, "unsupported");
+  });
+  assertEquals(capturas.inserts, 0);
 });

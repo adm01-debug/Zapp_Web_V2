@@ -14,8 +14,10 @@ import {
   extractKbText,
   isKbTextExtractable,
   kbExtension,
+  MAX_KB_FILE_BYTES,
   resolveKbStorageObject,
 } from "../_shared/ai-kb-ingest.ts";
+import { looksBinary } from "../_shared/ai-attachment-guard.ts";
 
 /**
  * ai-kb-ingest (R2-API-054 / item 227) — pipeline de ingestão da Base de
@@ -208,7 +210,25 @@ export async function handleAiKbIngest(
         throw new Error(`falha ao baixar o objeto: ${downloadError ? errorMessage(downloadError) : "sem conteudo"}`);
       }
 
-      const extraction = extractKbText(new Uint8Array(await blob.arrayBuffer()), ext);
+      // IA-133 — teto de tamanho antes de ler os bytes e conferência de que o
+      // arquivo declarado como texto não é binário (PDF/ZIP/imagem renomeados).
+      const unsupported = async (reason: string) => {
+        await markStatus("unsupported");
+        return jsonResponse({ status: "unsupported", articleId: null, extractedChars: 0, reason }, 200, req);
+      };
+      if (blob.size > MAX_KB_FILE_BYTES) {
+        log.warn("arquivo acima do teto de extracao", { fileId, bytes: blob.size });
+        return await unsupported(
+          `arquivo de ${blob.size} bytes excede o limite de ${MAX_KB_FILE_BYTES} bytes para extracao`,
+        );
+      }
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      if (looksBinary(bytes)) {
+        log.warn("conteudo binario em arquivo de texto", { fileId, ext });
+        return await unsupported(`conteudo binario em arquivo declarado como .${ext}`);
+      }
+
+      const extraction = extractKbText(bytes, ext);
       if (!extraction.ok) {
         await markStatus("unsupported");
         return jsonResponse(

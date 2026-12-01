@@ -28,6 +28,7 @@ import { type AnalysisData, type AnalysisMessage, type AiEnvelope, aiEnvelopeErr
 import { normalizeScore } from '@/lib/ai-values';
 import { buildPeriodKey, useAiRequestGeneration } from '@/lib/aiRequest/context';
 import { mascararParaIA } from '@/hooks/copilot/useDataMasking';
+import { conteudosParaIA } from './ai-tools/conteudoParaIA';
 import { ImageAnalysisPanel } from './ai-tools/ImageAnalysisPanel';
 
 interface AIConversationAssistantProps {
@@ -106,12 +107,15 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
     try {
       const payload = await withRetry(
         async () => {
+          // IA-139 — transcrição/legenda/nome do anexo entram no contexto,
+          // mascarados como o texto e dentro do orçamento agregado do contrato.
+          const conteudos = conteudosParaIA(filteredMessages);
           const { data, error } = await supabase.functions.invoke('ai-conversation-analysis', {
             body: {
-              messages: filteredMessages.map((message) => ({
+              messages: filteredMessages.map((message, i) => ({
                 id: message.id,
                 sender: message.sender,
-                content: mascararParaIA(message.content),
+                content: conteudos[i],
                 type: message.type || 'text',
                 created_at: message.created_at,
               })),
