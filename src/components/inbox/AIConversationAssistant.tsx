@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { motion } from 'framer-motion';
 import { log } from '@/lib/logger';
 import { PeriodFilterSelector, usePeriodFilter, getPeriodDays } from './ai-tools/PeriodFilterSelector';
+import { getPeriodCutoff } from './ai-tools/periodCutoff';
 import {
   Loader2,
   AlertCircle,
@@ -67,7 +68,10 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
     handleDismissAutoplayWarning,
   } = useAnalysisTts();
 
-  const canAnalyze = filteredMessages.length >= 5;
+  // IA-062: período em dias com contato → o servidor busca o histórico do
+  // período no banco; o que está carregado na tela deixa de ser o limite.
+  const serverPeriod = Boolean(contactId) && getPeriodDays(analysisPeriod) !== null;
+  const canAnalyze = serverPeriod || filteredMessages.length >= 5;
 
   // IA-048 — identidade da requisição: contato + período ESCOLHIDO. Não inclui
   // `messages`/`filteredMessages` de propósito; mensagens que chegam por tempo
@@ -109,16 +113,22 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
         async () => {
           // IA-139 — transcrição/legenda/nome do anexo entram no contexto,
           // mascarados como o texto e dentro do orçamento agregado do contrato.
-          const conteudos = conteudosParaIA(filteredMessages);
+          // Só vale quando a tela manda as mensagens: no recorte por período
+          // (IA-062) quem lê o histórico é o servidor, que ainda não enriquece.
+          const conteudos = serverPeriod ? [] : conteudosParaIA(filteredMessages);
           const { data, error } = await supabase.functions.invoke('ai-conversation-analysis', {
             body: {
-              messages: filteredMessages.map((message, i) => ({
-                id: message.id,
-                sender: message.sender,
-                content: conteudos[i],
-                type: message.type || 'text',
-                created_at: message.created_at,
-              })),
+              ...(serverPeriod
+                ? { periodStart: getPeriodCutoff(analysisPeriod)?.toISOString() }
+                : {
+                  messages: filteredMessages.map((message, i) => ({
+                    id: message.id,
+                    sender: message.sender,
+                    content: conteudos[i],
+                    type: message.type || 'text',
+                    created_at: message.created_at,
+                  })),
+                }),
               contactName,
               contactId,
               periodDays: getPeriodDays(analysisPeriod),
@@ -198,7 +208,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
     } finally {
       if (isMountedRef.current && isRequestCurrent(request)) setIsLoading(false);
     }
-  }, [analysisPeriod, analyses, beginRequest, canAnalyze, checkAndTriggerAlert, contactId, contactName, filteredMessages, isRequestCurrent, refetch]);
+  }, [analysisPeriod, analyses, beginRequest, canAnalyze, checkAndTriggerAlert, contactId, contactName, filteredMessages, isRequestCurrent, refetch, serverPeriod]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -261,7 +271,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
           className="gap-2 rounded-xl bg-primary px-6 text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90"
         >
           {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-          {isLoading ? 'Analisando...' : `Analisar (${filteredMessages.length} msgs)`}
+          {isLoading ? 'Analisando...' : serverPeriod ? 'Analisar (histórico do período)' : `Analisar (${filteredMessages.length} msgs)`}
         </Button>
         {canAnalyze && !isLoading && !analysis && (
           <p className="text-[9px] text-muted-foreground">Resumo · Sentimento · Pontos-chave · Histórico</p>
@@ -311,7 +321,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
         <div role="status" aria-live="polite" aria-atomic="true" className="space-y-3">
           <div className="flex items-center gap-2 px-1">
             <Loader2 className="w-4 h-4 text-primary animate-spin" />
-            <span className="text-xs font-medium text-muted-foreground">Analisando {filteredMessages.length} mensagens...</span>
+            <span className="text-xs font-medium text-muted-foreground">{serverPeriod ? 'Analisando o histórico do período...' : `Analisando ${filteredMessages.length} mensagens...`}</span>
           </div>
           <div className="space-y-3 animate-pulse">
             <div className="h-24 rounded-xl bg-muted/40 border border-border/20" />
