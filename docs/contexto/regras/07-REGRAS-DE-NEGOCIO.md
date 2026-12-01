@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4450cff6a6` · branch `main` · 2026-12-01 07:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d9661cfc0` · branch `main` · 2026-12-01 08:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2920,7 +2920,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **generatePredictionFromHistory(messageHistory: { hour: number; count: number }[])** — `src/hooks/business/useDemandPrediction.ts`
   ```
-  const now = new Date(); const data: PredictionPoint[] = []; const hourlyAvg = new Map<number, number>(); messageHistory.forEach(({ hour, count }) => hourlyAvg.set(hour, count)); for (let i = -4; i <= 0; i++) { const time = new Date(now.getTime() + i * 60 * 60 * 1000); const hourCount = hourlyAvg.get(time.getHours()) || 0; data.push({ time: time.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), actual: hourCount, predicted: hourCount, lower: hourCount, upper: hourCount, isPredi …
+  const now = new Date(); const data: PredictionPoint[] = []; const hourlyAvg = new Map<number, number>(); messageHistory.forEach(({ hour, count }) => hourlyAvg.set(hour, count)); for (let i = -4; i <= 0; i++) { const time = new Date(now.getTime() + i * 60 * 60 * 1000); const hourCount = hourlyAvg.get(appHour(time)) || 0; data.push({ time: rotuloHora(time), actual: hourCount, predicted: hourCount, lower: hourCount, upper: hourCount, isPrediction: false, }); } for (let i = 1; i <= 4; i++) { const t …
   ```
 - **generateEmptyDailyData(range: DateRange)** — `src/hooks/business/useQueueAnalytics.ts`
   ```
@@ -4110,7 +4110,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/auth/useMFA.ts` |
 | `const since = new Date(windowEnd.getTime() - days * 24 * 60 * 60 * 1000);` | `src/hooks/business/useAbandonmentRate.ts` |
 | `export const SESSION_SILENCE_MS = 4 * 60 * 60 * 1000;` | `src/hooks/business/useAbandonmentRate.ts` |
-| `.gte('created_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());` | `src/hooks/business/useDemandPrediction.ts` |
 | `const time = new Date(now.getTime() + i * 60 * 60 * 1000);` | `src/hooks/business/useDemandPrediction.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/business/useDemandPrediction.ts` |
 | `const dayEnd = nextBucket ? startOfDay(nextBucket) : addDays(startOfDay(range.to), 1);` | `src/hooks/business/useQueueAnalytics.ts` |
@@ -4303,7 +4302,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `-- Rollback: IF p_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261006222007_talkx_conversion_defaults_webhook.sql` |
 | `IF v_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261006222007_talkx_conversion_defaults_webhook.sql` |
 | `v_window := interval '60 seconds';` | `supabase/migrations/20261007000311_catalogo_rate_limit_politica_confiavel.sql` |
-| … +103 linhas — lista completa em `context.json` | |
+| `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
+| … +102 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4346,7 +4346,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 60 | `src/components/team-chat/useTeamChatPanel.ts` |
 | 1000 | `src/hooks/admin/useSupervisorQueue.ts` |
 | 500 | `src/hooks/admin/useSupervisorQueue.ts` |
-| 5 | `src/hooks/analytics/useAIStats.ts` |
 | 1 | `src/hooks/analytics/useActiveAIProvider.ts` |
 | 500 | `src/hooks/analytics/usePerformanceSnapshots.ts` |
 | 5000 | `src/hooks/analytics/useRealtimeDashboard.ts` |
@@ -4720,7 +4719,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não deve carregar lista nem gravar dados | `scripts/ci/command-palette-contacts.unit.mjs` |
 | Artifact-id sem arquivo correspondente | `scripts/ci/contexto-publicacao.unit.mjs` |
 | Download simulado falhou: ${failDownload} | `scripts/ci/contexto-publicacao.unit.mjs` |
-| ).   assert.doesNotMatch(readme, /não mais\s+lido direto pelo dashboard/,  | `scripts/ci/dashboard-readme-drift.unit.mjs` |
 | I/O não permitido | `scripts/ci/e2e-auth-diagnostics.unit.mjs` |
 | credential-canary password-canary | `scripts/ci/e2e-auth-isolation.unit.mjs` |
 | leitura proibida: ${key} | `scripts/ci/e2e-auth-isolation.unit.mjs` |
@@ -4749,6 +4747,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
+| private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
 | … +1921 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -4824,7 +4823,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23721 testes em 2513 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23746 testes em 2516 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4944,12 +4943,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/gmail/__tests__/GmailInboxView.test.tsx` | 28 | GmailInboxView · exibe estado  · renderiza a lista de threads do inbox quando há conta ativa · pasta inicial (Inbox) consulta o rótulo INBOX e não filtra em memória … |
 | `src/components/layout/__tests__/Sidebar.test.tsx` | 28 | Sidebar — nav primária e grupos compartilham uma única área de rolagem · Multiplix continua entre Contatos e Catálogo, e todos os três estão dentro do mesmo container com scroll · staff SEM a permissão nomeada não vê Multiplix na nav primária (papel não basta — F25) · agente COM a permissão nomeada vê Multiplix na nav primária (F25) … |
 | `src/components/ui/__tests__/VolumeDial.test.tsx` | 28 | VolumeDial — papel, nome e valores acessíveis · expõe role=slider focável com min/max/now/valuetext · usa valueLabel no centro e no texto falado quando informado · não tem violação de acessibilidade … |
+| `src/hooks/analytics/__tests__/useAIStats.test.tsx` | 28 | calculateTrend — variação entre janelas · (%s -> %s) = %s/change %s/%% %s · variação abaixo de 1% é reportada como estável, sem número inventado · anterior zero com atual positivo é alta de 100% (não divisão por zero) … |
 | `src/hooks/crm/__tests__/useContactsSearch.test.tsx` | 28 | useContactsSearch — parâmetros enviados ao banco · primeira carga manda os parâmetros default e NÃO manda include_legacy · trocar de aba vira contact_type_filter e volta para a página 0 · useContactsSearch — paginação e contagem … |
 | `src/hooks/system/__tests__/useGeoBlocking.test.ts` | 28 | useGeoBlocking — leitura dos dados · carrega settings e as duas listas, com ordem decrescente por created_at · lista vazia (data null) não quebra e vira lista vazia · exceção de rede na primeira leitura avisa e encerra o carregamento … |
 | `supabase/functions/revoke-auth-sessions/index.test.ts` | 28 | global self: usuário comum pode revogar as próprias sessões sem ser admin · global de terceiro por usuário comum é recusado (403) · global de terceiro por admin é permitido (revoga por user_id) · local exige target_session_id … |
 | `tests/contracts/ia131-audio-meme-conteudo.contract.test.ts` | 28 | (1) ai-audio-input: download AUTENTICADO e limites · baixa o objeto no endpoint autenticado e devolve base64 + formato mp3 · identidade de serviço usa a service role EXPLÍCITA (fluxo interno) · sem storageIdentity falha FECHADO, sem nenhuma rede … |
 | `src/components/catalog/__tests__/useSendProduct.test.tsx` | 27 | useSendToContact — CT-04: caption na primeira foto, texto só sem foto · 3 fotos viram 3 mensagens (não 4), só a primeira com o texto como caption · sem foto, o texto vai como mensagem de texto (1 mensagem) · 1 foto usa o mesmo caminho de 1 mensagem (sem texto solto) … |
-| `src/hooks/analytics/__tests__/useAIStats.test.tsx` | 27 | calculateTrend — variação entre janelas · (%s -> %s) = %s/change %s/%% %s · variação abaixo de 1% é reportada como estável, sem número inventado · anterior zero com atual positivo é alta de 100% (não divisão por zero) … |
 | `src/hooks/gamification/__tests__/useLeaderboard.test.tsx` | 27 | useLeaderboard — leitura do servidor · pede o ranking à RPC com o período corrente e o teto da equipe inteira · refaz a consulta com o período escolhido na tela · mapeia a linha da RPC para o modelo da tela … |
 | `src/lib/__tests__/scenario-simulation.test.ts` | 27 | Simulação: computeChurnRisk (500 contatos aleatórios) · score sempre dentro de [0, 100] · riskLevel sempre coerente com o score · reasons nunca vazio e payload sempre completo … |
 | `src/lib/journey/__tests__/model.test.ts` | 27 | KIND_TO_CATEGORY · cobre todos os tipos finos e só eles · CATEGORY_META · cobre todas as categorias e só elas … |
@@ -5128,7 +5127,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
-| … +2213 linhas — lista completa em `context.json` | | |
+| … +2216 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5527,6 +5526,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Reforça a regra CV-064: sugestão vai para o rascunho, o vendedor decide o envio. | `src/components/copilot/TransparencyLabel.tsx` |
 | CV-081-090 — Fase 9: catálogo, prazo, orçamento | `src/components/copilot/index.ts` |
 | Enquanto a permissão de supervisor é checada, mostra um esqueleto do | `src/components/crm360/CRM360ExplorerView.tsx` |
+| cache não pode aparecer como "Nenhuma análise", "Nenhum modelo" ou "0". | `src/components/dashboard/AIQuickAccess.tsx` |
+| dado em cache não pode virar "0 análises / 0 alertas". Refetch que falha | `src/components/dashboard/AIStatsWidget.tsx` |
 | Mesma regra para o tempo de resposta: só entra na média quem teve 1ª resposta medida. | `src/components/dashboard/AgentPerformancePanel.tsx` |
 | * Alvo de cada desafio = regra do jogo (o que a tela NÃO pode inventar é o | `src/components/dashboard/DashboardWidgetRenderer.tsx` |
 | * R2-SLA-001 — "no prazo" no dia: o denominador é a conversa avaliada; a pendente NÃO é sucesso. */ | `src/components/dashboard/SLAMetricsDashboard.tsx` |
@@ -5647,6 +5648,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Contato sem WhatsApp Business volta lista vazia; na Evolution GO, `notSupported`. | `src/components/inbox/contact-details/WhatsAppCatalogSection.tsx` |
 | apenas mais um valor conhecido: a chave de storage NÃO muda, então a | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | 2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais, | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| interações, canais e redes) entrou em 2026-11-17, pela mesma regra de | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| * `sla-timeline` (Linha do tempo de SLA) entrou em 2026-11-25 pela mesma regra de | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| … +1934 linhas — lista completa em `context.json` | |
+| … +1936 linhas — lista completa em `context.json` | |

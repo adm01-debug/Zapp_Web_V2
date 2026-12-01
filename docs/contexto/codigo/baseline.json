@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4450cff6a6b466b0fde78a7dc55ca5485e66005e",
+  "commit": "4d9661cfc020161bad4ca905a097942eddf5ff2f",
   "branch": "main",
-  "data_commit": "2026-12-01T04:45:04-03:00",
+  "data_commit": "2026-12-01T05:28:07-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d9661cf",
+    "data": "2026-12-01",
+    "assunto": "Dashboard: erro distinto de vazio, alertas de IA para supervisor, previsão sem corte/NaN e cabeçalho de seção acessível "
+   },
    {
     "sha": "4450cff6",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "72a27b52",
     "data": "2026-11-30",
     "assunto": "feat(catalogo): rail mostra envios de hoje e dos últimos 7 dias (CT-49) (#3475)"
-   },
-   {
-    "sha": "a1068397",
-    "data": "2026-11-30",
-    "assunto": "fix(edge): logger das edges mascara CPF, CNPJ e cartão (IA-059) (#3474)"
    }
   ],
-  "arquivos_mudados_7d": 2042,
+  "arquivos_mudados_7d": 2059,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,11 +173,15 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 258
+    "mudancas": 257
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
     "mudancas": 232
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 162
    },
    {
     "pasta": "src/hooks/integrations",
@@ -185,11 +189,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 156
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 151
+    "mudancas": 157
    },
    {
     "pasta": "src/components/contacts",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15008,
-  "arquivos_codigo": 5304,
-  "linhas_codigo": 983270,
+  "arquivos_total": 15011,
+  "arquivos_codigo": 5307,
+  "linhas_codigo": 983826,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2908,
+  "testes": 2911,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -632,7 +632,7 @@
   },
   "scripts/ci": {
    "arquivos": 231,
-   "linhas": 50617
+   "linhas": 50620
   },
   "scripts/db": {
    "arquivos": 2,
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2377,
-   "linhas": 404639
+   "arquivos": 2379,
+   "linhas": 404978
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1097,
-   "linhas": 178768
+   "arquivos": 1098,
+   "linhas": 178982
   },
   "src/i18n": {
    "arquivos": 2,

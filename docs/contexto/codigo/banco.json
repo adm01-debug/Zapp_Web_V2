@@ -4402,7 +4402,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "_shared",
     "approve-password-reset",
@@ -16745,7 +16745,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 45,
+   "usada_no_front": 44,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",
@@ -33023,6 +33023,11 @@
    "usada_em": 1
   },
   {
+   "nome": "dashboard_hourly_volume",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "dashboard_kpi",
    "definida": true,
    "usada_em": 2
@@ -33035,7 +33040,7 @@
   {
    "nome": "dashboard_sentiment_alerts",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "delete_contact",

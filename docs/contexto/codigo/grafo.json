@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2488,
- "arestas": 8591,
+ "arestas": 8592,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -109,6 +109,10 @@
    "importado_por": 50
   },
   {
+   "arquivo": "src/lib/localDay.ts",
+   "importado_por": 49
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 48
   },
@@ -122,10 +126,6 @@
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
-   "importado_por": 47
-  },
-  {
-   "arquivo": "src/lib/localDay.ts",
    "importado_por": 47
   },
   {

@@ -3204,7 +3204,7 @@
     "AgentPerformancePanel"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 296,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useLeaderboard",
@@ -3221,7 +3221,7 @@
     "AIQuickAccess"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 289,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAIFeatureNavigation",
@@ -3241,7 +3241,7 @@
     "AIStatsWidget"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 241,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAIStats"
@@ -3309,7 +3309,7 @@
     "WidgetSection"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 98,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -3337,7 +3337,7 @@
     "DashboardView"
    ],
    "export_default": null,
-   "linhas": 374,
+   "linhas": 375,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDashboardData",
@@ -3872,7 +3872,7 @@
     "TeamHighlightCard"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 91,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useReducedMotion"
@@ -3906,7 +3906,7 @@
     "ProgressiveDisclosureDashboard"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 134,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],

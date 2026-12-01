@@ -3762,13 +3762,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_modulos": [
     "components/contacts",
     "components/dashboard",
     "components/inbox",
     "components/reports",
     "hooks/analytics",
+    "hooks/business",
     "hooks/chat",
     "hooks/dashboard",
     "hooks/inbox",
@@ -3778,7 +3779,7 @@
     "lib/journey",
     "pages/admin-telemetria"
    ],
-   "coberto_por_testes": 15,
+   "coberto_por_testes": 16,
    "orfao": false
   },
   {

@@ -2131,14 +2131,15 @@
    "hooks_exportados": [
     "useAIStats"
    ],
-   "linhas": 182,
+   "linhas": 204,
    "dominio": "hooks/analytics",
    "tabelas": [
-    "audit_logs",
     "conversation_analyses",
     "messages"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "dashboard_sentiment_alerts"
+   ],
    "edges": [],
    "hooks_internos": [
     "useQuery"
@@ -2231,7 +2232,7 @@
     "src/components/dashboard/overview/GamificationSection.tsx",
     "src/hooks/analytics/index.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/analytics/useGoalNotifications.ts",
@@ -2964,12 +2965,12 @@
    "hooks_exportados": [
     "useDemandPrediction"
    ],
-   "linhas": 91,
+   "linhas": 119,
    "dominio": "hooks/business",
-   "tabelas": [
-    "messages"
+   "tabelas": [],
+   "rpcs": [
+    "dashboard_hourly_volume"
    ],
-   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useQuery"
@@ -2981,7 +2982,7 @@
     "src/components/dashboard/overview/VolumeChart.tsx",
     "src/hooks/business/index.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/business/useNPSSurveys.ts",
@@ -10897,7 +10898,7 @@
    "hooks_exportados": [
     "useSLAMetrics"
    ],
-   "linhas": 203,
+   "linhas": 205,
    "dominio": "hooks/sla",
    "tabelas": [
     "conversation_sla",
@@ -11690,7 +11691,7 @@
     "src/lib/openContactChat.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/system/useNetworkStatus.ts",

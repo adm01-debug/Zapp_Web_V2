@@ -8559,7 +8559,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/business/useDemandPrediction.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/localDay.ts"
   ],
   "src/hooks/business/useNPSSurveys.ts": [
    "src/integrations/supabase/client.ts",
