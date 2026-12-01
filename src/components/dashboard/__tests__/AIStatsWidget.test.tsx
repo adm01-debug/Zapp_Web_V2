@@ -87,8 +87,8 @@ describe('AIStatsWidget — total de alertas (DASH-068)', () => {
   });
 });
 
-// DASH-073/DASH-088: erro de useAIStats (ex.: RPC dashboard_sentiment_alerts)
-// sem dado em cache vira estado de erro, não zeros.
+// DASH-073/DASH-088/DASH-033: erro de useAIStats (RPC dashboard_sentiment_alerts ou
+// leitura incompleta de conversation_analyses) sem dado em cache vira erro, não zeros.
 describe('AIStatsWidget — erro ≠ vazio (DASH-088)', () => {
   beforeEach(() => h.stats.mockReset());
 

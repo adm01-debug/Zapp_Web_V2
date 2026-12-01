@@ -4,6 +4,7 @@ import { format, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { aggregateScores } from '@/lib/ai-values';
 import { classifySentiment } from '@/lib/sentiment-classes';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 
 export type PeriodOption = 7 | 14 | 30;
 
@@ -86,18 +87,30 @@ export function useAIStats(selectedPeriod: PeriodOption) {
       const periodStart = subDays(now, selectedPeriod);
       const previousPeriodStart = subDays(now, selectedPeriod * 2);
 
-      const { data: currentAnalyses, error } = await supabase
-        .from('conversation_analyses')
-        .select('sentiment, sentiment_score, created_at')
-        .gte('created_at', periodStart.toISOString())
-        .order('created_at', { ascending: true });
-      if (error) throw error;
+      // DASH-033: um select sem range para no teto de linhas do PostgREST (1000) e o total,
+      // a média e as tendências travavam nesse teto. As duas janelas são lidas por inteiro,
+      // com desempate por `id` para nenhuma linha repetir ou sumir entre páginas; leitura
+      // incompleta vira erro visível, nunca um número parcial apresentado como total.
+      const lerJanela = async (inicio: Date, fim?: Date): Promise<AnaliseRow[]> => {
+        const resultado = await fetchAllRows<AnaliseRow>((from, to) => {
+          let consulta = supabase
+            .from('conversation_analyses')
+            .select('sentiment, sentiment_score, created_at')
+            .gte('created_at', inicio.toISOString());
+          if (fim) consulta = consulta.lt('created_at', fim.toISOString());
+          return consulta
+            .order('created_at', { ascending: true })
+            .order('id', { ascending: true })
+            .range(from, to);
+        });
+        if (resultado.incomplete) {
+          throw resultado.error ?? new Error('Leitura de análises incompleta: limite de páginas atingido');
+        }
+        return resultado.rows;
+      };
 
-      const { data: previousAnalyses } = await supabase
-        .from('conversation_analyses')
-        .select('sentiment, sentiment_score, created_at')
-        .gte('created_at', previousPeriodStart.toISOString())
-        .lt('created_at', periodStart.toISOString());
+      const currentAnalyses = await lerJanela(periodStart);
+      const previousAnalyses = await lerJanela(previousPeriodStart, periodStart);
 
       const totalAnalyses = currentAnalyses?.length || 0;
       // Média que EXCLUI ausente/inválido em vez de tratá-lo como 0 (IA-023):
