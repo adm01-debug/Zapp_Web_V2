@@ -9,7 +9,8 @@ import type { ReactNode } from 'react';
  *
  * A aba Mensagens gravava welcome_message/away_message/closing_message na linha
  * PESSOAL `user_settings`, que nenhum executor versionado lê. O contrato
- * versionado da mensagem de ausência é `away_messages` POR CONEXÃO.
+ * versionado da mensagem de ausência é `away_messages` POR CONEXÃO, e quem a
+ * envia é o webhook (`sendAwayMessageIfNeeded`).
  *
  * Os primitivos do Radix são trocados por <select>/<option> nativos que
  * repassam o evento do usuário para o `onValueChange` REAL do componente
@@ -272,12 +273,38 @@ describe('MessagesSettings — boas-vindas e encerramento como integração pend
     expect(screen.queryByLabelText('Mensagem de Encerramento')).not.toBeInTheDocument();
   });
 
-  it('nenhum texto da aba promete envio automático', async () => {
+  it('boas-vindas e encerramento não prometem envio automático', async () => {
     await abrirComAusenciaCarregada();
 
     const texto = document.body.textContent ?? '';
     expect(texto).not.toMatch(/Enviada automaticamente/i);
     expect(texto).not.toMatch(/Enviada ao finalizar/i);
-    expect(texto).not.toMatch(/Enviada fora do horário/i);
+  });
+});
+
+describe('MessagesSettings — texto da ausência fiel ao executor do webhook', () => {
+  beforeEach(() => {
+    h.upserts = [];
+    h.updates = [];
+    h.consultasAway = [];
+    h.erroNoUpsert = null;
+    h.toast.mockClear();
+  });
+
+  // O envio existe: sendAwayMessageIfNeeded (supabase/functions/_shared/
+  // evolution-webhook-messages.ts) + RPC should_send_away_message. A tela não
+  // pode mais dizer que nada envia, e precisa citar as travas reais do motor.
+  it('descreve envio fora do horário, limite de 24 h, exceção com atendente e pré-requisito do horário', async () => {
+    await abrirComAusenciaCarregada();
+
+    expect(
+      screen.queryByText(/Nenhum executor versionado envia esta mensagem automaticamente/i),
+    ).toBeNull();
+
+    const texto = document.body.textContent ?? '';
+    expect(texto).toMatch(/fora do\s+horário de atendimento cadastrado na aba Horário/i);
+    expect(texto).toMatch(/no máximo 1 vez a cada 24 h por\s+contato/i);
+    expect(texto).toMatch(/nunca quando o contato já tem atendente/i);
+    expect(texto).toMatch(/Dia sem horário cadastrado não\s+dispara a mensagem/i);
   });
 });

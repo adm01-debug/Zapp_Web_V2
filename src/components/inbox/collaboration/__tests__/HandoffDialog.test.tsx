@@ -36,19 +36,53 @@ const agentsState = vi.hoisted(() => ({
 vi.mock('@/hooks/crm/useAgents', () => ({ useAgents: () => agentsState }));
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ user: { id: 'me' } }) }));
 
+// IA-100: o diálogo lê a memória da conversa para o briefing automático. O
+// hook é mockado (o teste não mocka o supabase); `calls` guarda o contactId
+// recebido para provar que a leitura só ocorre com o diálogo aberto.
+const memoryState = vi.hoisted(() => ({
+  memory: null as unknown,
+  status: 'empty' as 'loading' | 'ok' | 'empty' | 'error',
+  recarregar: vi.fn(),
+  calls: [] as string[],
+}));
+vi.mock('@/hooks/crm/useConversationMemory', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/crm/useConversationMemory')>()),
+  useConversationMemory: (contactId: string) => {
+    memoryState.calls.push(contactId);
+    return {
+      memory: memoryState.memory,
+      status: memoryState.status,
+      loading: memoryState.status === 'loading',
+      rowId: null,
+      recarregar: memoryState.recarregar,
+    };
+  },
+}));
+
+const MEMORY_OK = {
+  facts: ['Empresa de eventos'],
+  objectionsHandled: [],
+  promisesMade: ['Enviar orçamento até sexta'],
+  pendingItems: ['Confirmar cor'],
+  commercialSummary: null,
+  cumulativeSummary: 'Cliente quer 500 canecas',
+  updatedAt: null,
+};
+
 const ONLINE_SELF: MockAgent = { id: 'agent-1', user_id: 'me', name: 'Fulano', avatar_url: null, status: 'online' };
 const ONLINE_OTHER: MockAgent = { id: 'agent-2', user_id: 'other', name: 'Beltrano', avatar_url: null, status: 'online' };
 const OFFLINE_OTHER: MockAgent = { id: 'agent-3', user_id: 'other2', name: 'Sicrano', avatar_url: null, status: 'offline' };
 
 function renderDialog(
-  onHandoff: (agentId: string, comment: string) => Promise<{ noteSaved: boolean }>,
-  queueId: string | null = 'queue-1'
+  onHandoff: (agentId: string, comment: string, briefing?: string) => Promise<{ noteSaved: boolean }>,
+  queueId: string | null = 'queue-1',
+  open = true
 ) {
   const qc = new QueryClient();
   const onOpenChange = vi.fn();
   render(
     <QueryClientProvider client={qc}>
-      <HandoffDialog open onOpenChange={onOpenChange} contactId="c1" queueId={queueId} onHandoff={onHandoff} />
+      <HandoffDialog open={open} onOpenChange={onOpenChange} contactId="c1" queueId={queueId} onHandoff={onHandoff} />
     </QueryClientProvider>
   );
   return { onOpenChange };
@@ -68,6 +102,10 @@ beforeEach(() => {
   toastMock.success.mockClear();
   toastMock.error.mockClear();
   toastMock.warning.mockClear();
+  memoryState.memory = null;
+  memoryState.status = 'empty';
+  memoryState.recarregar.mockClear();
+  memoryState.calls.length = 0;
 });
 
 describe('HandoffDialog — aviso por resultado (sem falso "transferida")', () => {
@@ -176,5 +214,77 @@ describe('HandoffDialog — filtro de destinos (igual ao TransferDialog)', () =>
     expect(screen.getByRole('button', { name: /Fulano/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Beltrano/ })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Sicrano/ })).toBeNull();
+  });
+});
+
+describe('HandoffDialog — briefing automático (IA-100)', () => {
+  it('fechado: não lê a memória (id vazio para o hook)', () => {
+    renderDialog(vi.fn().mockResolvedValue({ noteSaved: true }), 'queue-1', false);
+    expect(memoryState.calls.length).toBeGreaterThan(0);
+    expect(memoryState.calls.every((id) => id === '')).toBe(true);
+  });
+
+  it('aberto: lê a memória do contato', () => {
+    renderDialog(vi.fn().mockResolvedValue({ noteSaved: true }));
+    expect(memoryState.calls).toContain('c1');
+  });
+
+  it('carregando: mostra o estado de carregando da memória', () => {
+    memoryState.status = 'loading';
+    renderDialog(vi.fn().mockResolvedValue({ noteSaved: true }));
+    expect(screen.getByText('Carregando memória da conversa…')).toBeTruthy();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+  });
+
+  it('erro: role=alert e "Tentar novamente" relê a memória', () => {
+    memoryState.status = 'error';
+    renderDialog(vi.fn().mockResolvedValue({ noteSaved: true }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Não foi possível carregar a memória da conversa');
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
+    expect(memoryState.recarregar).toHaveBeenCalledTimes(1);
+  });
+
+  it('vazio: avisa que não há memória, sem checkbox, e transfere sem briefing', async () => {
+    const onHandoff = vi.fn().mockResolvedValue({ noteSaved: true });
+    renderDialog(onHandoff);
+    expect(screen.getByText('Sem memória registrada para este contato.')).toBeTruthy();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+
+    await selectAgentAndSubmit();
+    await waitFor(() => expect(onHandoff).toHaveBeenCalled());
+    expect(onHandoff.mock.calls[0]).toEqual(['agent-1', '']);
+  });
+
+  it('com memória: mostra o briefing e, marcado (padrão), envia como 3º argumento', async () => {
+    memoryState.status = 'ok';
+    memoryState.memory = MEMORY_OK;
+    const onHandoff = vi.fn().mockResolvedValue({ noteSaved: true });
+    renderDialog(onHandoff);
+
+    const preview = screen.getByTestId('handoff-briefing');
+    expect(preview).toHaveTextContent('Resumo: Cliente quer 500 canecas');
+    expect(preview).toHaveTextContent('Enviar orçamento até sexta');
+    expect(preview).toHaveTextContent('Confirmar cor');
+    const checkbox = screen.getByRole('checkbox', { name: 'Anexar briefing à nota' });
+    expect(checkbox.getAttribute('aria-checked')).toBe('true');
+
+    await selectAgentAndSubmit();
+    await waitFor(() => expect(onHandoff).toHaveBeenCalled());
+    const [agentId, comment, briefing] = onHandoff.mock.calls[0];
+    expect([agentId, comment]).toEqual(['agent-1', '']);
+    expect(briefing).toContain('Briefing automático:');
+    expect(briefing).toContain('Promessas:\n- Enviar orçamento até sexta');
+  });
+
+  it('com memória e checkbox desmarcado: transfere sem briefing', async () => {
+    memoryState.status = 'ok';
+    memoryState.memory = MEMORY_OK;
+    const onHandoff = vi.fn().mockResolvedValue({ noteSaved: true });
+    renderDialog(onHandoff);
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Anexar briefing à nota' }));
+    await selectAgentAndSubmit();
+    await waitFor(() => expect(onHandoff).toHaveBeenCalled());
+    expect(onHandoff.mock.calls[0]).toEqual(['agent-1', '']);
   });
 });
