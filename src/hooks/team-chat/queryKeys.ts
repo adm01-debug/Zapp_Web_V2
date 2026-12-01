@@ -22,6 +22,12 @@ export const queryKeys = {
     profileId === undefined || profileId === null
       ? ['team-conversations']
       : ['team-conversations', profileId],
+  /**
+   * F83: total de não lidas do badge "Teams" com o módulo fechado (RPC
+   * `get_team_inbox` somada). Chave separada do inbox de propósito: registrar
+   * query na chave do inbox sem a queryFn dele gera "No queryFn was passed".
+   */
+  unreadTotal: (profileId: string): QueryKey => ['team-unread-total', profileId],
   messages: (conversationId: string | null): QueryKey => ['team-messages', conversationId],
   /**
    * Estado de leitura agregado (view `team_message_read_state`). A raiz

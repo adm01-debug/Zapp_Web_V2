@@ -1,34 +1,52 @@
 import React from 'react';
-import { renderHook, waitFor } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * F83 — Badge "Teams" (total de não lidas da sidebar).
+ * F83 / SL-043 / TC-76 — Badge "Teams" (total de não lidas da sidebar).
  *
- * A lacuna: existia só `useTeamUnreadCount` (contador por conversa gravado em
- * `localStorage`), que nenhum consumidor importava e que contava apenas os
- * INSERTs vistos no canal aberto — não servia de total do módulo. O total tem
- * de sair da lista do inbox JÁ em cache, sem consulta nova e sem localStorage.
+ * A lacuna: o total vinha SÓ do cache do inbox, que só existe com o Team Chat
+ * aberto. Com o módulo fechado o badge mostrava 0 (nunca aberto) ou congelava no
+ * número de quando saiu (cache no gcTime, sem refetch nem canal). Agora:
+ *  - módulo aberto (inbox com observer) → soma o cache, sem consulta nova;
+ *  - módulo fechado → RPC `get_team_inbox` em chave própria + realtime leve;
+ *  - sem sessão/desligado → 0, sem RPC nem canal.
  */
+interface RealtimeConfigMock {
+  channelName: string;
+  table: string;
+  enabled?: boolean;
+  onInsert?: (p: unknown) => void;
+  onUpdate?: (p: unknown) => void;
+  onDelete?: (p: unknown) => void;
+  onAll?: (p: unknown) => void;
+  onReconnect?: () => void;
+}
+
 const f = vi.hoisted(() => ({
-  supabaseCalls: [] as string[],
+  rpc: vi.fn(),
+  realtime: new Map<string, RealtimeConfigMock>(),
+  profile: { id: 'profile-1' } as { id: string } | null,
 }));
 
 vi.mock('@/hooks/auth/useAuth', () => ({
-  useAuth: () => ({ profile: { id: 'profile-1' } }),
+  useAuth: () => ({ profile: f.profile }),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: new Proxy({}, {
-    get: (_target, prop: string) => (..._args: unknown[]) => {
-      f.supabaseCalls.push(prop);
-      throw new Error(`o badge não pode tocar o Supabase (${prop}); o total vem do cache do inbox`);
-    },
-  }),
+  supabase: { rpc: (...args: unknown[]) => f.rpc(...args) },
+}));
+
+vi.mock('@/hooks/realtime/useSupabaseRealtime', () => ({
+  useSupabaseRealtime: (config: RealtimeConfigMock) => {
+    if (config.enabled === false) f.realtime.delete(config.table);
+    else f.realtime.set(config.table, config);
+  },
 }));
 
 import { useTeamUnreadTotal, teamUnreadTotalQueryKey } from '@/hooks/team-chat/useTeamUnreadTotal';
+import { queryKeys } from '@/hooks/team-chat/queryKeys';
 
 function createWrapper() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -38,71 +56,152 @@ function createWrapper() {
   return { queryClient, wrapper };
 }
 
-describe('useTeamUnreadTotal (badge Teams)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    f.supabaseCalls.length = 0;
-    localStorage.clear();
-  });
+function mockInbox(rows: Array<{ unread_count?: number | null }>) {
+  f.rpc.mockResolvedValue({ data: rows, error: null });
+}
 
-  it('soma o unread_count das conversas em cache, sem consulta nova', async () => {
+/** Simula o TeamChatView montado: um observer na query do inbox (sem fetch). */
+function useInboxAberto() {
+  return useQuery({
+    queryKey: queryKeys.inbox('profile-1'),
+    queryFn: async () => [],
+    enabled: false,
+  });
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  f.realtime.clear();
+  f.profile = { id: 'profile-1' };
+  mockInbox([]);
+});
+
+describe('useTeamUnreadTotal (badge Teams)', () => {
+  it('módulo fechado (nunca aberto): soma o unread_count da RPC get_team_inbox', async () => {
+    mockInbox([{ unread_count: 3 }, { unread_count: 0 }, { unread_count: 5 }]);
     const { queryClient, wrapper } = createWrapper();
-    queryClient.setQueryData(teamUnreadTotalQueryKey('profile-1'), [
-      { id: 'c1', unread_count: 3 },
-      { id: 'c2', unread_count: 0 },
-      { id: 'c3', unread_count: 5 },
-    ]);
 
     const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
 
     await waitFor(() => expect(result.current).toBe(8));
-    expect(f.supabaseCalls).toEqual([]);
-    expect(queryClient.getQueryState(teamUnreadTotalQueryKey('profile-1'))?.fetchStatus)
-      .toBe('idle');
+    expect(f.rpc.mock.calls).toEqual([['get_team_inbox']]);
+    // chave própria: o inbox continua sem entrada (sem "No queryFn was passed")
+    expect(queryClient.getQueryState(teamUnreadTotalQueryKey('profile-1'))).toBeUndefined();
+    expect(queryClient.getQueryData(queryKeys.unreadTotal('profile-1'))).toBe(8);
   });
 
-  it('não lê o localStorage do hook antigo (contador por conversa)', async () => {
-    // valor que o useTeamUnreadCount deixaria gravado
-    localStorage.setItem('team-chat-unread-c1', '99');
+  it('módulo fechado com cache velho do inbox (sem observer): não congela, consulta a RPC', async () => {
+    mockInbox([{ unread_count: 1 }]);
     const { queryClient, wrapper } = createWrapper();
-    queryClient.setQueryData(teamUnreadTotalQueryKey('profile-1'), [{ id: 'c1', unread_count: 2 }]);
+    queryClient.setQueryData(queryKeys.inbox('profile-1'), [{ id: 'c1', unread_count: 9 }]);
 
     const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
+
+    await waitFor(() => expect(result.current).toBe(1));
+    expect(f.rpc).toHaveBeenCalledWith('get_team_inbox');
+  });
+
+  it('módulo aberto (inbox com observer): soma o cache, sem RPC e sem canal próprio', async () => {
+    const { queryClient, wrapper } = createWrapper();
+    queryClient.setQueryData(queryKeys.inbox('profile-1'), [
+      { id: 'c1', unread_count: 4 },
+      { id: 'c2', unread_count: 1 },
+    ]);
+
+    // TeamChatView montado (outro componente) antes do badge ler
+    renderHook(() => useInboxAberto(), { wrapper });
+    const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
+
+    await waitFor(() => expect(result.current).toBe(5));
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.realtime.size).toBe(0);
+
+    // é o que o refetch do inbox faz depois de ler
+    act(() => {
+      queryClient.setQueryData(queryKeys.inbox('profile-1'), [
+        { id: 'c1', unread_count: 0 },
+        { id: 'c2', unread_count: 0 },
+      ]);
+    });
+    await waitFor(() => expect(result.current).toBe(0));
+    expect(f.rpc).not.toHaveBeenCalled();
+  });
+
+  it('fechar o módulo passa para a RPC própria', async () => {
+    mockInbox([{ unread_count: 2 }]);
+    const { queryClient, wrapper } = createWrapper();
+    queryClient.setQueryData(queryKeys.inbox('profile-1'), [{ id: 'c1', unread_count: 7 }]);
+
+    // o TeamChatView é outro componente: montar/desmontar o observer do inbox
+    const teamChat = renderHook(() => useInboxAberto(), { wrapper });
+    const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
+
+    await waitFor(() => expect(result.current).toBe(7));
+    expect(f.rpc).not.toHaveBeenCalled();
+
+    teamChat.unmount();
 
     await waitFor(() => expect(result.current).toBe(2));
+    expect(f.rpc.mock.calls).toEqual([['get_team_inbox']]);
   });
 
-  it('cache vazio vira 0 (módulo fechado, nada a somar)', async () => {
-    const { queryClient, wrapper } = createWrapper();
+  it('sem profile ou desligado: 0, sem RPC e sem canal', async () => {
+    const { wrapper } = createWrapper();
+    const desligado = renderHook(() => useTeamUnreadTotal(false), { wrapper });
+    expect(desligado.result.current).toBe(0);
 
+    f.profile = null;
+    const semPerfil = renderHook(() => useTeamUnreadTotal(), { wrapper: createWrapper().wrapper });
+    expect(semPerfil.result.current).toBe(0);
+
+    await new Promise((r) => setTimeout(r, 20));
+    expect(f.rpc).not.toHaveBeenCalled();
+    expect(f.realtime.size).toBe(0);
+  });
+
+  it('realtime com o módulo fechado: rajada vira UMA recontagem após 500 ms', async () => {
+    mockInbox([{ unread_count: 1 }]);
+    const { wrapper } = createWrapper();
     const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
+    await waitFor(() => expect(result.current).toBe(1));
 
-    await waitFor(() => expect(result.current).toBe(0));
-    // O badge não deve criar uma query sem queryFn: isso emitia erros repetidos
-    // quando outros componentes invalidavam o inbox antes de ele abrir.
-    expect(queryClient.getQueryState(teamUnreadTotalQueryKey('profile-1'))).toBeUndefined();
-  });
-
-  it('acompanha o cache: marcar como lida zera o badge', async () => {
-    const { queryClient, wrapper } = createWrapper();
-    const key = teamUnreadTotalQueryKey('profile-1');
-    queryClient.setQueryData(key, [{ id: 'c1', unread_count: 4 }, { id: 'c2', unread_count: 1 }]);
-
-    const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
-    await waitFor(() => expect(result.current).toBe(5));
-
-    // é o que o refetch/invalidação do inbox faz depois de ler
-    queryClient.setQueryData(key, [{ id: 'c1', unread_count: 0 }, { id: 'c2', unread_count: 0 }]);
-
-    await waitFor(() => expect(result.current).toBe(0));
-  });
-
-  it('conversa sem unread_count não quebra a soma', async () => {
-    const { queryClient, wrapper } = createWrapper();
-    queryClient.setQueryData(teamUnreadTotalQueryKey('profile-1'), [
-      { id: 'c1', unread_count: 2 },
-      { id: 'c2' },
+    expect([...f.realtime.values()].map((c) => [c.table, c.channelName]).sort()).toEqual([
+      ['team_conversation_members', 'team-unread-total-members'],
+      ['team_messages', 'team-unread-total-messages'],
     ]);
+
+    mockInbox([{ unread_count: 3 }]);
+    act(() => {
+      f.realtime.get('team_messages')?.onInsert?.({});
+      f.realtime.get('team_messages')?.onInsert?.({});
+      // mark-read: UPDATE de last_read_at na membership
+      f.realtime.get('team_conversation_members')?.onAll?.({});
+    });
+    // debounce: nada sai antes da janela de 500 ms
+    await new Promise((r) => setTimeout(r, 300));
+    expect(f.rpc).toHaveBeenCalledTimes(1);
+
+    await waitFor(() => expect(result.current).toBe(3));
+    // três eventos, UMA recontagem
+    await new Promise((r) => setTimeout(r, 600));
+    expect(f.rpc).toHaveBeenCalledTimes(2);
+  });
+
+  it('reconexão do canal reconta na hora, sem debounce', async () => {
+    mockInbox([{ unread_count: 1 }]);
+    const { wrapper } = createWrapper();
+    const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
+    await waitFor(() => expect(result.current).toBe(1));
+
+    mockInbox([{ unread_count: 4 }]);
+    act(() => { f.realtime.get('team_messages')?.onReconnect?.(); });
+
+    await waitFor(() => expect(result.current).toBe(4), { timeout: 300 });
+  });
+
+  it('linha sem unread_count não quebra a soma', async () => {
+    mockInbox([{ unread_count: 2 }, {}, { unread_count: null }]);
+    const { wrapper } = createWrapper();
 
     const { result } = renderHook(() => useTeamUnreadTotal(), { wrapper });
 
