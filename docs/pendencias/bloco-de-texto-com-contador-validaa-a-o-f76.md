@@ -1,6 +1,6 @@
 # F76 — Bloco de texto com contador/validação
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR <a abrir>
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3482
   - A mensagem do Multiplix (`src/components/multiplix/MultiplixView.tsx`, região 02) trocou o `<Textarea>` cru pelo
     `TalkXMessageEditor`: contador `usados/4096`, aviso "N acima do limite" e aviso de variável desconhecida ao digitar
     (conhecidas: `{{empresa}}`, `{{saudacao}}`, `{{data}}`, `{{data_atual}}`). Acima de 4096 os dois botões do rodapé travam.
