@@ -10794,6 +10794,21 @@
       "reason": "Script pré-existente no main, fora do escopo do harness de automação local; segue acionado manualmente pelo fluxo atual."
     },
     {
+      "id": "a039-profiles-is-active-admin-only",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/profiles-is-active-authorization.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/profiles-is-active-authorization.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-69607ed8c3836b85",
       "kind": "legacy",
       "files": [
