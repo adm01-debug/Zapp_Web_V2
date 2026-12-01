@@ -37,7 +37,7 @@ async function handlerDaFuncao(): Promise<Handler> {
 const SUPABASE = "https://stub.supabase.co";
 const SERVICE_KEY = "service-role-sintetica-1234567890";
 const USER_ID = "11111111-2222-4333-8444-555555555555";
-const PROVEDOR = "https://provedor-ia.test/v1/chat/completions";
+const PROVEDOR = "https://api.openai.com/v1/chat/completions";
 const SEGREDO_PROVEDOR = "OPENAI_API_KEY";
 
 const PROVEDOR_PADRAO = {

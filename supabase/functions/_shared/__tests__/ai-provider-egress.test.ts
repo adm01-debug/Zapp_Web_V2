@@ -1,9 +1,11 @@
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   AI_PROVIDER_SECRET_ALLOWLIST,
+  AI_PROVIDER_SECRET_HOSTS,
   assertAiProviderEndpoint,
   validateAiProviderEndpoint,
   validateAiProviderEndpointResolved,
+  validateAiProviderSecretBinding,
   validateAiProviderSecretName,
   validatedAiFetch,
 } from "../ai-provider-egress.ts";
@@ -373,5 +375,44 @@ Deno.test("IA-EGRESS-001: assertAiProviderEndpoint aceita os endpoints públicos
   for (const endpoint of PROVIDER_ENDPOINTS) {
     const url = assertAiProviderEndpoint(endpoint);
     assertEquals(url.hostname, new URL(endpoint).hostname);
+  }
+});
+
+// ── IA-017: vínculo credencial ↔ host ──────────────────────────────────────────
+
+Deno.test("IA-017: todo secret da allowlist tem host vinculado (e só eles)", () => {
+  assertEquals(
+    Object.keys(AI_PROVIDER_SECRET_HOSTS).sort(),
+    [...AI_PROVIDER_SECRET_ALLOWLIST].sort(),
+  );
+});
+
+Deno.test("IA-017: chave só passa no host do próprio provedor (endpoints de produção)", () => {
+  for (const [nome, endpoint] of [
+    ["GLM_API_KEY", "https://api.z.ai/api/coding/paas/v4/chat/completions"],
+    ["OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"],
+    ["DEEPSEEK_API_KEY", "https://api.deepseek.com/v1/chat/completions"],
+    ["LOVABLE_API_KEY", "https://ai.gateway.lovable.dev/v1/chat/completions"],
+    ["OPENAI_API_KEY", "https://API.OPENAI.COM./v1/chat/completions"], // caixa e ponto final normalizados
+  ]) {
+    const r = validateAiProviderSecretBinding(nome, endpoint);
+    assertEquals(r.ok, true, `${nome} → ${endpoint}`);
+  }
+});
+
+Deno.test("IA-017: chave para outro host, subdomínio, sufixo ou http é recusada", () => {
+  for (const [nome, endpoint] of [
+    ["OPENAI_API_KEY", "https://evil.example.com/v1/chat/completions"],
+    ["OPENAI_API_KEY", "https://api.openai.com.evil.com/v1"],
+    ["OPENAI_API_KEY", "https://x.api.openai.com/v1"],
+    ["OPENAI_API_KEY", "http://api.openai.com/v1"],
+    ["OPENAI_API_KEY", "https://api.deepseek.com/v1"], // host de OUTRO provedor
+    ["OPENAI_API_KEY", "não é url"],
+    ["SUPABASE_SERVICE_ROLE_KEY", "https://api.openai.com/v1"], // fora da allowlist
+    ["", "https://api.openai.com/v1"],
+  ]) {
+    const r = validateAiProviderSecretBinding(nome, endpoint);
+    assertEquals(r.ok, false, `${nome} → ${endpoint}`);
+    if (!r.ok) assert(!r.reason.includes(endpoint), "o motivo não pode repetir a URL");
   }
 });
