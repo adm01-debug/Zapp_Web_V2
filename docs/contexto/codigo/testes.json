@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2896,
+ "total": 2897,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2596
+  "unit": 2597
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2161
+   "arquivos": 2162
   },
   {
    "padrao": "outro",
@@ -23511,6 +23511,16 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "supabase/functions/_shared/evolution-media.ts",
+    "supabase/functions/_shared/evolution-webhook-messages.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-message-id.test.ts",
    "tipo": "unit",
    "linhas": 66,
@@ -23876,13 +23886,13 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/send-message-pending-status.test.ts",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 142,
    "testa": [
     "supabase/functions/_shared/evolution-types.ts",
     "supabase/functions/_shared/evolution-webhook-messages.ts",
     "supabase/functions/_shared/evolution-webhook-msg-handlers.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/ssrf.test.ts",
@@ -23942,13 +23952,13 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts",
    "tipo": "unit",
-   "linhas": 511,
+   "linhas": 576,
    "testa": [
     "supabase/functions/_shared/evolution-go-adapter.ts",
     "supabase/functions/_shared/evolution-types.ts",
     "supabase/functions/_shared/evolution-webhook-messages.ts"
    ],
-   "casos": 12
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/talkx-webhook-receipts.test.ts",
@@ -28029,13 +28039,13 @@
   "supabase/functions/_shared/evolution-go-token-sync.ts": 1,
   "supabase/functions/_shared/evolution-helpers.ts": 17,
   "supabase/functions/_shared/evolution-instance-token.ts": 6,
-  "supabase/functions/_shared/evolution-media.ts": 1,
+  "supabase/functions/_shared/evolution-media.ts": 2,
   "supabase/functions/_shared/evolution-send.ts": 4,
   "supabase/functions/_shared/evolution-session-routes.ts": 1,
   "supabase/functions/_shared/evolution-sync-actions.ts": 2,
   "supabase/functions/_shared/evolution-types.ts": 27,
   "supabase/functions/_shared/evolution-webhook-handlers.ts": 11,
-  "supabase/functions/_shared/evolution-webhook-messages.ts": 10,
+  "supabase/functions/_shared/evolution-webhook-messages.ts": 11,
   "supabase/functions/_shared/evolution-webhook-msg-handlers.ts": 7,
   "supabase/functions/_shared/gmail-helpers.ts": 6,
   "supabase/functions/_shared/gmail-mime.ts": 1,

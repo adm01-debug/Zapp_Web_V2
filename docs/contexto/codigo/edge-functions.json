@@ -58,6 +58,7 @@
   "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
   "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts",
   "supabase/functions/_shared/__tests__/evolution-helpers-phone-status.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
   "supabase/functions/_shared/__tests__/evolution-message-id.test.ts",
   "supabase/functions/_shared/__tests__/evolution-presence-group-typing.test.ts",
   "supabase/functions/_shared/__tests__/evolution-presence-status.test.ts",
