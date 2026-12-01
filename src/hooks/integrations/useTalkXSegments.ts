@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueries, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { fromTable } from '@/lib/supabaseHelpers';
 import { useAuth } from '@/hooks/auth/useAuth';
@@ -407,6 +407,157 @@ export function useAudienceEstimate(rules: SegmentRules | null | undefined, enab
     enabled,
     staleTime: 15_000,
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* X109 — sub-abas "Prévia e Contatos" e "Sobreposição" do segmento     */
+/* ------------------------------------------------------------------ */
+
+export interface AudiencePage {
+  rows: AudienceContact[];
+  hasMore: boolean;
+  nextAfter: string | null;
+  /** Segmento só com condições "em breve": o público não é conhecido (não é "toda a base"). */
+  notComputable: boolean;
+}
+
+/**
+ * Uma página (keyset) do público elegível, com as MESMAS regras que o "Público
+ * estimado" conta (splitRules → só condições completas). O telefone já chega
+ * mascarado pelo servidor.
+ */
+export async function fetchAudiencePage(rules: SegmentRules | null | undefined, limit: number, after: string | null): Promise<AudiencePage> {
+  const { complete, comingSoonCount } = splitRules(rules);
+  if (complete.groups.length === 0 && comingSoonCount > 0) {
+    return { rows: [], hasMore: false, nextAfter: null, notComputable: true };
+  }
+  assertNoPonteOnlyFields(complete);
+  const rpc = supabase.rpc.bind(supabase) as unknown as TalkXAudienceRpc;
+  const { data, error } = await rpc('talkx_resolve_audience', {
+    p_rules: audienceRulesPayload(complete),
+    p_segment_ids: null,
+    p_mode: 'page',
+    p_limit: Math.min(AUDIENCE_RPC_PAGE_LIMIT, Math.max(1, Math.floor(limit))),
+    p_after: after,
+  });
+  if (error) throw new Error(error.message);
+  const page = (data ?? {}) as { rows?: AudienceContact[]; has_more?: boolean; next_after?: string | null };
+  const rows = Array.isArray(page.rows) ? page.rows : [];
+  const nextAfter = page.next_after ?? null;
+  return { rows, hasMore: !!page.has_more && rows.length > 0 && !!nextAfter, nextAfter, notComputable: false };
+}
+
+/** Paginação Anterior/Próxima sobre fetchAudiencePage; a pilha de cursores zera quando as regras mudam. */
+export function useAudiencePage(rules: SegmentRules | null | undefined, pageSize = 25, enabled = true) {
+  const rulesSig = JSON.stringify(rules ?? null);
+  const [cursor, setCursor] = useState<{ forRules: string; stack: (string | null)[] }>({ forRules: rulesSig, stack: [null] });
+  const stack = cursor.forRules === rulesSig ? cursor.stack : [null];
+  const after = stack[stack.length - 1];
+  const query = useQuery({
+    queryKey: ['talkx-audience-page', rulesSig, pageSize, after],
+    queryFn: () => fetchAudiencePage(rules, pageSize, after),
+    enabled,
+    staleTime: 15_000,
+  });
+  const data = query.data;
+  return {
+    data,
+    isLoading: query.isLoading,
+    isFetching: query.isFetching,
+    isError: query.isError,
+    error: query.error as Error | null,
+    refetch: () => { void query.refetch(); },
+    page: stack.length,
+    canPrev: stack.length > 1,
+    canNext: !!data?.hasMore && !!data.nextAfter,
+    next: () => {
+      if (!data?.hasMore || !data.nextAfter) return;
+      setCursor({ forRules: rulesSig, stack: [...stack, data.nextAfter] });
+    },
+    prev: () => {
+      if (stack.length <= 1) return;
+      setCursor({ forRules: rulesSig, stack: stack.slice(0, -1) });
+    },
+  };
+}
+
+/** Teto de segmentos comparados de uma vez: cada um custa 2 contagens na base inteira. */
+export const SEGMENT_OVERLAP_MAX = 10;
+
+export type SegmentOverlapRow =
+  | { segment: TalkXSegment; status: 'skipped'; reason: string }
+  | { segment: TalkXSegment; status: 'loading' }
+  | { segment: TalkXSegment; status: 'error'; error: string }
+  | { segment: TalkXSegment; status: 'ok'; otherCount: number; intersection: number; pctOfBase: number };
+
+/**
+ * Regras que a sobreposição pode contar no servidor. Monta SEMPRE no cliente
+ * (splitRules), nunca por p_segment_ids: o servidor leria as regras salvas cruas
+ * (campo "em breve" entra na conta, ponteOnly e regra incompleta dão erro) e o
+ * número deixaria de bater com o "Público estimado".
+ */
+function overlapRulesOf(seg: TalkXSegment): { rules: SegmentRules } | { skip: string } {
+  const usesPonte = (seg.rules?.groups ?? []).some((g) => g.rules.some((r) => RULE_FIELDS.find((f) => f.value === r.field)?.ponteOnly));
+  if (usesPonte) return { skip: 'usa setor/UF do CRM, que a contagem direta não resolve' };
+  const { complete, comingSoonCount } = splitRules(seg.rules);
+  if (complete.groups.length === 0 && comingSoonCount > 0) return { skip: 'só tem condições "em breve" — público desconhecido' };
+  return { rules: complete };
+}
+
+/** A ∪ B no motor (grupos com OU). Segmento sem condição é a base inteira, então a união também é. */
+function unionRules(a: SegmentRules, b: SegmentRules): SegmentRules {
+  if (a.groups.length === 0 || b.groups.length === 0) return { groups: [] };
+  return { groups: [...a.groups, ...b.groups] };
+}
+
+/**
+ * |A ∩ B| = |A| + |B| − |A ∪ B|, com as três contagens na RPC talkx_resolve_audience
+ * (modo count). Só consulta com `enabled` (aba aberta): são 1 + 2N varreduras da base.
+ */
+export function useSegmentOverlap(base: TalkXSegment, others: TalkXSegment[], enabled: boolean) {
+  const baseRules = overlapRulesOf(base);
+  const compared = others.slice(0, SEGMENT_OVERLAP_MAX);
+  const plans = compared.map((segment) => ({ segment, plan: overlapRulesOf(segment) }));
+  const baseOk = 'rules' in baseRules;
+  const queries = useQueries({
+    queries: [
+      {
+        queryKey: ['talkx-audience-overlap-count', JSON.stringify(baseOk ? baseRules.rules : null)],
+        queryFn: () => countAudience(baseOk ? baseRules.rules : null),
+        enabled: enabled && baseOk,
+        staleTime: 30_000,
+      },
+      ...plans.flatMap(({ plan }) => {
+        const otherRules = 'rules' in plan ? plan.rules : null;
+        const run = enabled && baseOk && !!otherRules;
+        const union = baseOk && otherRules ? unionRules(baseRules.rules, otherRules) : null;
+        return [
+          { queryKey: ['talkx-audience-overlap-count', JSON.stringify(otherRules)], queryFn: () => countAudience(otherRules), enabled: run, staleTime: 30_000 },
+          { queryKey: ['talkx-audience-overlap-count', JSON.stringify(union)], queryFn: () => countAudience(union), enabled: run, staleTime: 30_000 },
+        ];
+      }),
+    ],
+  });
+  const baseQuery = queries[0];
+  const rows: SegmentOverlapRow[] = plans.map(({ segment, plan }, i) => {
+    if ('skip' in plan) return { segment, status: 'skipped', reason: plan.skip };
+    const other = queries[1 + i * 2];
+    const union = queries[2 + i * 2];
+    const failed = [baseQuery, other, union].find((q) => q.isError);
+    if (failed) return { segment, status: 'error', error: (failed.error as Error | null)?.message ?? 'Falha ao contar o público' };
+    if (baseQuery.data == null || other.data == null || union.data == null) return { segment, status: 'loading' };
+    const intersection = Math.max(0, baseQuery.data + other.data - union.data);
+    const pctOfBase = baseQuery.data > 0 ? (intersection / baseQuery.data) * 100 : 0;
+    return { segment, status: 'ok', otherCount: other.data, intersection, pctOfBase };
+  });
+  return {
+    baseSkipReason: 'skip' in baseRules ? baseRules.skip : null,
+    baseCount: baseQuery.data ?? null,
+    baseError: baseQuery.isError ? ((baseQuery.error as Error | null)?.message ?? 'Falha ao contar o público') : null,
+    rows,
+    truncated: others.length > SEGMENT_OVERLAP_MAX,
+    refetch: () => { queries.forEach((q) => { if (q.isError) void q.refetch(); }); },
+  };
 }
 
 /* ------------------------------------------------------------------ */

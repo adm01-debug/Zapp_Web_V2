@@ -1,6 +1,9 @@
 # X109 — Sub-abas "Prévia e Contatos" e "Sobreposição"
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3512
+  - O painel de detalhes do segmento (`TalkXSegments.tsx`) ganha `SegmentAudienceTabs`: "Prévia e Contatos" (25 por página, Anterior/Próxima pelo cursor da RPC `talkx_resolve_audience` modo page, telefone mascarado no servidor) e "Sobreposição" (|A∩B| = A + B − A∪B, 3 contagens por par, só com a aba aberta, no máximo 10 segmentos). A amostra de 5 contatos continua no painel.
+  - As regras vão montadas no cliente (as mesmas do "Público estimado"), nunca por `p_segment_ids`; segmento com setor/UF do CRM ou só com condições "em breve" aparece como "não calculável".
+  - Fora: o construtor (`TalkXSegmentBuilder.tsx`) continua só com a amostra de 5; a sobreposição não compara mais que 10 segmentos.
 - **Prioridade**: P2
 - **Anexo**: 01 · **Seção**: 3.10 Talk X — Fase 9 · Segmentos (X099–X117: 1 concluído, 18 pendentes)
 
