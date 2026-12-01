@@ -7179,8 +7179,8 @@
   {
    "modulo": "components/settings",
    "arquivos": 45,
-   "testes": 46,
-   "linhas": 7950,
+   "testes": 47,
+   "linhas": 8004,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -11410,8 +11410,8 @@
   {
    "modulo": "hooks/inbox",
    "arquivos": 21,
-   "testes": 38,
-   "linhas": 3877,
+   "testes": 39,
+   "linhas": 3895,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

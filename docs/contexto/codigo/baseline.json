@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5f3a7288af69920931bac8011d63803985f87ed",
+  "commit": "0d297a0730deb0eacd8ee4fd0921cc0b97399e4c",
   "branch": "main",
-  "data_commit": "2026-12-01T09:30:46Z",
+  "data_commit": "2026-12-01T09:48:41Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d297a07",
+    "data": "2026-12-01",
+    "assunto": "Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para a"
+   },
    {
     "sha": "d5f3a728",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "8df95fa8",
     "data": "2026-12-01",
     "assunto": "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)"
-   },
-   {
-    "sha": "342a899e",
-    "data": "2026-12-01",
-    "assunto": "Contatos: esconde \"Excluir\" e bloqueia \"Alterar tipo\" quando o banco não devolve permissão (SEC-RLS-03) (#3479)"
    }
   ],
-  "arquivos_mudados_7d": 2117,
+  "arquivos_mudados_7d": 2129,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 256
+    "mudancas": 257
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -222,12 +222,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 13
+    "arquivo": "supabase/schema-catalog.json",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15027,
-  "arquivos_codigo": 5323,
-  "linhas_codigo": 986589,
+  "arquivos_total": 15032,
+  "arquivos_codigo": 5328,
+  "linhas_codigo": 987292,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2923,
+  "testes": 2927,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -747,8 +747,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2385,
-   "linhas": 406267
+   "arquivos": 2386,
+   "linhas": 406442
   },
   "src/config": {
    "arquivos": 3,
@@ -767,8 +767,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1099,
-   "linhas": 179308
+   "arquivos": 1100,
+   "linhas": 179442
   },
   "src/i18n": {
    "arquivos": 2,
@@ -823,8 +823,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 450,
-   "linhas": 136661
+   "arquivos": 453,
+   "linhas": 137055
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -942,7 +942,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1004
+   "linhas": 1006
   },
   {
    "arquivo": "supabase/functions/ai-proxy/index.ts",
@@ -950,7 +950,7 @@
   }
  ],
  "qualidade": {
-  "any": 399,
+  "any": 400,
   "console_log": 505,
   "ts_ignore": 0,
   "eslint_disable": 1,

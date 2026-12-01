@@ -8312,7 +8312,7 @@
    "hooks_exportados": [
     "useObjectionDetector"
    ],
-   "linhas": 228,
+   "linhas": 246,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -8334,7 +8334,7 @@
     "src/components/inbox/ObjectionDetector.tsx",
     "src/hooks/inbox/index.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/inbox/useRealtimeInbox.ts",
@@ -12230,7 +12230,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "usado_por_arquivos": [
     "src/components/CommandPalette.tsx",
     "src/components/admin/AdminUsersTable.tsx",

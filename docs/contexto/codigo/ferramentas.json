@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4676)",
+   "TypeScript (4681)",
    "Markdown (4004)",
    "SQL (3092)",
    "JSON (1939)",
@@ -1870,7 +1870,7 @@
    },
    {
     "host": "edge.test",
-    "arquivos": 21
+    "arquivos": 22
    },
    {
     "host": "example.invalid",
@@ -1901,6 +1901,10 @@
     "arquivos": 12
    },
    {
+    "host": "local.test",
+    "arquivos": 12
+   },
+   {
     "host": "signed.test",
     "arquivos": 12
    },
@@ -1914,10 +1918,6 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 11
-   },
-   {
-    "host": "local.test",
     "arquivos": 11
    },
    {
@@ -2981,7 +2981,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 135
+    "ocorrencias": 136
    },
    {
     "papel": "status",

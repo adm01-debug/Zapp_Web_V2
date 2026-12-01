@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2492,
- "arestas": 8605,
+ "nos": 2493,
+ "arestas": 8607,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
-   "importado_por": 51
+   "importado_por": 52
   },
   {
    "arquivo": "src/lib/localDay.ts",
@@ -162,7 +162,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/ai-generate.ts",
-   "importado_por": 37
+   "importado_por": 38
   }
  ],
  "ciclos": {

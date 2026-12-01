@@ -136,6 +136,8 @@
   "supabase/functions/_shared/ai-provider-egress.ts",
   "supabase/functions/_shared/ai-providers.test.ts",
   "supabase/functions/_shared/ai-providers.ts",
+  "supabase/functions/_shared/ai-queue-policy.test.ts",
+  "supabase/functions/_shared/ai-queue-policy.ts",
   "supabase/functions/_shared/ai-response-contracts.ts",
   "supabase/functions/_shared/ai-routing.ts",
   "supabase/functions/_shared/ai-usage-outbox-eventos.test.ts",
@@ -237,7 +239,7 @@
    "nome": "ai-auto-tag",
    "entrada": "supabase/functions/ai-auto-tag/index.ts",
    "arquivos": 1,
-   "linhas": 367,
+   "linhas": 421,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -247,7 +249,8 @@
     "profiles",
     "queue_members",
     "queues",
-    "user_roles"
+    "user_roles",
+    "whatsapp_connection_queues"
    ],
    "rpcs": [
     "is_admin_or_supervisor",
@@ -261,6 +264,7 @@
     "ai-generate.ts",
     "ai-guards.ts",
     "ai-json.ts",
+    "ai-queue-policy.ts",
     "ai-response-contracts.ts",
     "ai-usage.ts",
     "ai-values.ts",
@@ -272,7 +276,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "ai-churn-analysis",

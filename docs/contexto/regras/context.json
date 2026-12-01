@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5f3a7288af69920931bac8011d63803985f87ed",
+  "sha": "0d297a0730deb0eacd8ee4fd0921cc0b97399e4c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 09:32 UTC",
-  "files_total": 14875,
-  "code_files": 8388,
-  "code_lines": 1268170
+  "generated_at": "2026-12-01 09:49 UTC",
+  "files_total": 14880,
+  "code_files": 8393,
+  "code_lines": 1268873
  },
  "version": "1.3.2",
- "facts_hash": "ddafe3d7efbb992e",
+ "facts_hash": "7e0f78a5ec241453",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2563,
-   ".ts": 2108,
+   ".tsx": 2565,
+   ".ts": 2111,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -71461,7 +71461,8 @@
      "profiles",
      "queue_members",
      "queues",
-     "user_roles"
+     "user_roles",
+     "whatsapp_connection_queues"
     ],
     "env": [],
     "external": [],
@@ -74700,7 +74701,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2387,
+  "components_count": 2388,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78213,8 +78214,8 @@
   },
   {
    "module": "src/components",
-   "files": 2385,
-   "lines": 406267,
+   "files": 2386,
+   "lines": 406442,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78561,8 +78562,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1099,
-   "lines": 179308,
+   "files": 1100,
+   "lines": 179442,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -79639,8 +79640,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 450,
-   "lines": 136661,
+   "files": 453,
+   "lines": 137055,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -79735,6 +79736,7 @@
     "webauthn_challenges",
     "webhook_failures",
     "webhook_rate_limits",
+    "whatsapp_connection_queues",
     "whatsapp_connections"
    ],
    "exports": [
@@ -79754,6 +79756,7 @@
     "ai-kb-ingest.ts: KB_INGEST_BUCKET, KB_FILE_PROCESSING_STATUSES, KbFileProcessingStatus, KB_TEXT_EXTENSIONS, KB_MAX_TEXT_CHARS, kbExtension",
     "ai-provider-egress.ts: AI_PROVIDER_SECRET_ALLOWLIST, AI_PROVIDER_SECRET_HOSTS, assertAiProviderEndpoint, AiEndpointValidation, AiResolvedEndpointValidation, AiSecretNameValidation",
     "ai-providers.ts: LOVABLE_AI_ENDPOINT, callLovableAI, callOpenAICompatible, callCustomWebhook, AiFailureClass, MAX_TOTAL_ATTEMPTS",
+    "ai-queue-policy.ts: QueueDecisionReason, QueueDecision, QueueSuggestionInput, isQueueUuid, evaluateQueueSuggestion",
     "ai-response-contracts.ts: DEPARTMENT_VALUES, CONVERSATION_STATUS_VALUES, CHURN_RISK_VALUES, AgentPerformanceSchema, ConversationAnalysisOutput, ConversationSummaryOutput",
     "ai-routing.ts: AiPurpose, AI_PURPOSES, AiProviderRow, RoutedProvider, AiRoutingErrorCode, AiRoutingError",
     "ai-usage.ts: extractTokenUsage, normalizeCorrelationId, normalizeAttempt, normalizeModality, AI_REQUEST_ID_HEADER, extractAiRequestId",
@@ -79776,16 +79779,15 @@
     "evolution-control-authz.ts: EvolutionActionKind, CONTROL_ACTIONS, SEND_ACTIONS, MESSAGE_AUTHOR_ACTIONS, READ_ACTIONS, classifyEvolutionAction",
     "evolution-go-adapter.ts: splitGoJid, inferGoReceiptFromMe, isGoPayload, translateGoPayload",
     "evolution-go-routes.ts: GoRoute, translateV2ToGo",
-    "evolution-go-token-sync.ts: SafeFetchResult, safeFetch, readJsonSafe, goErrorText, GoTokenLookupFailure, GoTokenLookup",
-    "evolution-helpers.ts: WebhookPayload, isRecord, normalizeEventName, toEventRecords, maskJidForLog, normalizePhone"
+    "evolution-go-token-sync.ts: SafeFetchResult, safeFetch, readJsonSafe, goErrorText, GoTokenLookupFailure, GoTokenLookup"
    ],
    "docs": [
     "ai-circuit.test.ts: IA-050 — circuit breaker por provedor de IA no despacho central. Defeito provado na auditoria (IA-CIRCUIT-001): `generateWithRouting` retentava e devolvia erro explícito, mas NUNCA suspendia um provedor que só falha — cada request novo voltava a bater no provedor caído (fetch real + espera + custo). …",
     "ai-generate.test.ts: Testes da canonicalização de `_shared/ai-generate.ts` (achado Sonar typescript:S2871). `canonicalize` NÃO é exportada. A única porta exportada que a exercita é `deriveAiIdempotencyKey` — que monta o payload `{ messages, maxTokens }`, passa por `serializeCanonico` (→ `canonicalize`) e resume a forma …",
     "ai-json.ts: Extração de objeto JSON da saída crua de modelos de IA. Por que não regex: o padrão `/\\{[\\s\\S]*\\}/` é um quantificador aninhado que o Sonar marca como backtracking super-linear (typescript:S8786). `indexOf` + `lastIndexOf` produzem exatamente o mesmo recorte — do PRIMEIRO `{` ao ÚLTIMO `}` (o regex …",
     "ai-providers.test.ts: IA-TIMEOUT-001 — o prazo do provedor tem de cobrir a leitura do corpo. Defeito original: o timer do AbortController era desarmado no `finally` logo que o `fetch` resolvia — ou seja, quando chegavam os HEADERS. Um corpo travado depois de headers rápidos pendurava a chamada para sempre (a sonda .tmp/s …",
-    "ai-routing.ts: Roteamento determinístico de provedores de IA (módulo puro). Por que este módulo existe: - o proxy antigo fazia `limit(1)` sem `ORDER BY`, então com dois padrões conflitantes o provedor escolhido era arbitrário; - a ausência de padrão não virava indisponibilidade explícita (caía em fallback); - o mo …",
-    "ai-usage-outbox-eventos.test.ts: SL-195c2 — IA: a Edge grava o evento de IA não confirmado em `public.outbox_events` (contrato do pai `t_c33d0cbc`) e assina as estatísticas com HMAC-SHA256. Defeito coberto: quando o insert em `ai_usage_logs` não se confirma, `registrarFalhaDeLog` só enfileirava a linha em `ai_usage_outbox` — o even …"
+    "ai-queue-policy.test.ts: IA-102 — política única da fila sugerida pela IA (função pura).",
+    "ai-routing.ts: Roteamento determinístico de provedores de IA (módulo puro). Por que este módulo existe: - o proxy antigo fazia `limit(1)` sem `ORDER BY`, então com dois padrões conflitantes o provedor escolhido era arbitrário; - a ausência de padrão não virava indisponibilidade explícita (caía em fallback); - o mo …"
    ],
    "deps": [
     "https:",
@@ -79813,6 +79815,8 @@
     "supabase/functions/_shared/ai-provider-egress.ts",
     "supabase/functions/_shared/ai-providers.test.ts",
     "supabase/functions/_shared/ai-providers.ts",
+    "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "supabase/functions/_shared/ai-queue-policy.ts",
     "supabase/functions/_shared/ai-response-contracts.ts",
     "supabase/functions/_shared/ai-routing.ts",
     "supabase/functions/_shared/ai-usage-outbox-eventos.test.ts",
@@ -79871,9 +79875,7 @@
     "supabase/functions/_shared/request-policy.ts",
     "supabase/functions/_shared/schemas.ts",
     "supabase/functions/_shared/secure-egress.ts",
-    "supabase/functions/_shared/secure-random.ts",
-    "supabase/functions/_shared/ssrf.ts",
-    "supabase/functions/_shared/sts-upload.ts"
+    "supabase/functions/_shared/secure-random.ts"
    ]
   },
   {
@@ -82608,7 +82610,8 @@
    },
    "whatsapp_connection_queues": {
     "select": [
-     "src/hooks/inbox/useConnectionQueues.ts"
+     "src/hooks/inbox/useConnectionQueues.ts",
+     "supabase/functions/ai-auto-tag/index.ts"
     ],
     "insert": [
      "src/hooks/inbox/useConnectionQueues.ts"
@@ -83521,7 +83524,8 @@
     "description",
     "id",
     "is_active",
-    "name"
+    "name",
+    "paused"
    ],
    "rate_limit_configs": [
     "id"
@@ -87320,7 +87324,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "AiAutoTagSchema",
     "kind": "object",
-    "body": "{ contactId: z.string().uuid().optional().nullable(), messages: z.array(MessageSchema).max(100).optional(), }",
+    "body": "{ contactId: z.string().uuid().optional().nullable(), messages: z.array(MessageSchema).max(100).optional(), /** IA-102 — simulação: decide etiquetas/fila sem gravar nada. */ dryRun: z.boolean().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -90184,6 +90188,11 @@
     "file": "supabase/functions/_shared/ai-providers.ts",
     "name": "AiFailureClass",
     "values": "transient | permanent | state_unknown"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.ts",
+    "name": "QueueDecisionReason",
+    "values": "ok | no_suggestion | invalid_uuid | not_in_allowed_list | no_permission | connection_lookup_failed | connection_not_linked"
    },
    {
     "file": "supabase/functions/_shared/ai-response-contracts.ts",
@@ -95167,6 +95176,10 @@
    {
     "file": "src/components/security/RateLimitRealtimeAlerts.tsx",
     "msg": "Não foi possível dispensar o alerta. Tente novamente."
+   },
+   {
+    "file": "src/components/settings/AIProvidersManager.tsx",
+    "msg": ">\n          <CardContent className="
    },
    {
     "file": "src/components/settings/AppearanceSettings.tsx",
@@ -101349,6 +101362,10 @@
     "text": "* Id curto: o banco guarda o uuid, mas a tela não pode vazar 36 caracteres por linha. */"
    },
    {
+    "file": "src/components/settings/AIProvidersManager.tsx",
+    "text": "Falha ao ler user_roles não é \"sem permissão\" (PE-96): mostra o erro e deixa tentar de novo."
+   },
+   {
     "file": "src/components/settings/AutomationSettings.tsx",
     "text": "for DIFERENTE de 'false'. A leitura do switch segue a mesma regra, senao a"
    },
@@ -103435,6 +103452,10 @@
    {
     "file": "src/hooks/inbox/useObjectionDetector.ts",
     "text": "(que na tela vira \"Nenhuma objeção!\"), apenas o erro é sinalizado."
+   },
+   {
+    "file": "src/hooks/inbox/useObjectionDetector.ts",
+    "text": "* IA-077: uma fala = uma linha. Quebra de linha no texto do cliente não pode forjar um \"Atendente:\" no diálogo. */"
    },
    {
     "file": "src/hooks/inbox/useRealtimeInbox.ts",
@@ -106207,6 +106228,10 @@
    {
     "file": "supabase/functions/_shared/ai-providers.ts",
     "text": "acontece — assim um estouro de prazo nunca vira 3 ou 4 estouros em fila."
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.ts",
+    "text": "(conexão sem vínculo = sem restrição, mesma regra de"
    },
    {
     "file": "supabase/functions/_shared/ai-response-contracts.ts",
@@ -176829,6 +176854,26 @@
     "name": "volume 0/negativo não é aceito pelo painel, mas não estoura o elemento"
    },
    {
+    "file": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+    "name": "AIProvidersManager — matriz de papéis (IA-149)"
+   },
+   {
+    "file": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+    "name": "admin: vê o CRUD de provedores e o painel de saúde"
+   },
+   {
+    "file": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+    "name": "supervisor: não vê o CRUD nem dispara a consulta de provedores, mas vê a saúde"
+   },
+   {
+    "file": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+    "name": "papel carregando: não mostra o aviso de restrição nem o CRUD"
+   },
+   {
+    "file": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+    "name": "erro ao ler papéis: mostra erro com "
+   },
+   {
     "file": "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx",
     "name": "N-156 — selectores de aparência têm nome acessível"
    },
@@ -204865,6 +204910,34 @@
     "name": "desmontar com a análise em voo que FALHA também não dispara toast de erro"
    },
    {
+    "file": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+    "name": "useObjectionDetector — diálogo completo e ordenado (IA-077)"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+    "name": "envia as duas partes, em ordem cronológica, sem linha vazia"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+    "name": "o prompt de sistema manda ignorar objeção já respondida e superada"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+    "name": "o contador da tela continua contando só mensagens do cliente"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+    "name": "só mensagens do atendente: não chama a IA e avisa"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+    "name": "sem mensagens com horário: usa as últimas do cliente rotuladas"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+    "name": "quebra de linha no texto do cliente não forja fala do atendente"
+   },
+   {
     "file": "src/hooks/inbox/__tests__/useObjectionDetector.n169.test.tsx",
     "name": "useObjectionDetector — falha da IA ≠ "
    },
@@ -223261,6 +223334,38 @@
     "name": "IA-016: adaptadores mandam redirect manual e não seguem 3xx"
    },
    {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "sem sugestão (null, vazio ou não string) não aplica"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "texto que não é UUID não aplica"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "fila fora da lista (inativa, pausada ou inventada) não aplica, mesmo para admin"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "sem permissão de rotear não aplica"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "falha ao ler o vínculo da conexão não aplica (fail-closed)"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "conexão com vínculos: fila fora deles não aplica"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "conexão com vínculos: fila vinculada aplica"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-queue-policy.test.ts",
+    "name": "conexão sem vínculo (lista vazia ou null) não restringe"
+   },
+   {
     "file": "supabase/functions/_shared/ai-usage-outbox-eventos.test.ts",
     "name": "SL-195c2 evento de IA não confirmado é gravado em outbox_events com assinatura HMAC válida"
    },
@@ -227015,6 +227120,34 @@
    {
     "file": "supabase/functions/ai-auto-tag/index.test.ts",
     "name": "R2-API-033: falha ao substituir etiquetas responde 502 e não finge sucesso"
+   },
+   {
+    "file": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+    "name": "a lista de filas do prompt exclui fila pausada (filtro paused=false)"
+   },
+   {
+    "file": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+    "name": "fila fora da lista (pausada/inativa) não é gravada nem para admin"
+   },
+   {
+    "file": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+    "name": "fila fora do vínculo da conexão do contato não é gravada"
+   },
+   {
+    "file": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+    "name": "fila ativa, vinculada e com permissão é gravada"
+   },
+   {
+    "file": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+    "name": "conexão sem vínculos não restringe"
+   },
+   {
+    "file": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+    "name": "dryRun: devolve a decisão e não grava etiquetas, contato nem notificação"
+   },
+   {
+    "file": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+    "name": "sem dryRun, conversa urgente notifica (controle do teste acima)"
    },
    {
     "file": "supabase/functions/ai-churn-analysis/churn-risk.test.ts",
@@ -270171,6 +270304,7 @@
    "supabase/functions/_shared/ai-image-input.ts",
    "supabase/functions/_shared/ai-jobs.ts",
    "supabase/functions/_shared/ai-provider-egress.ts",
+   "supabase/functions/_shared/ai-queue-policy.ts",
    "supabase/functions/_shared/ai-usage-outbox-eventos.test.ts",
    "supabase/functions/_shared/ai-usage.test.ts",
    "supabase/functions/_shared/ai-usage.ts",
@@ -270189,6 +270323,7 @@
    "supabase/functions/_shared/webhook-dead-letter.ts",
    "supabase/functions/ai-auto-tag/index.test.ts",
    "supabase/functions/ai-auto-tag/index.ts",
+   "supabase/functions/ai-auto-tag/queue-routing.test.ts",
    "supabase/functions/ai-churn-analysis/index.test.ts",
    "supabase/functions/ai-churn-analysis/index.ts",
    "supabase/functions/ai-classify-tickets/index.test.ts",
@@ -347175,9 +347310,15 @@
   },
   "src/components/settings/AIProvidersManager.tsx": {
    "path": "src/components/settings/AIProvidersManager.tsx",
-   "lines": 99,
+   "lines": 153,
    "exports": [
     "function AIProvidersManager"
+   ],
+   "errors": [
+    ">\n          <CardContent className="
+   ],
+   "rule_comments": [
+    "Falha ao ler user_roles não é \"sem permissão\" (PE-96): mostra o erro e deixa tentar de novo."
    ]
   },
   "src/components/settings/AppearanceSettings.tsx": {
@@ -347673,6 +347814,24 @@
    ],
    "percents": [
     "<motion.div key={preset.id} initial={motionInitial} animate=\"visible\" variants={fadeUp} custom={2.5 + i * 0.05}>"
+   ]
+  },
+  "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx": {
+   "path": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+   "lines": 110,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "`ai_providers`; a tela passa a seguir a mesma regra: admin configura,"
+   ],
+   "tests": [
+    "AIProvidersManager — matriz de papéis (IA-149)",
+    "admin: vê o CRUD de provedores e o painel de saúde",
+    "supervisor: não vê o CRUD nem dispara a consulta de provedores, mas vê a saúde",
+    "papel carregando: não mostra o aviso de restrição nem o CRUD",
+    "erro ao ler papéis: mostra erro com "
    ]
   },
   "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx": {
@@ -348530,7 +348689,7 @@
   },
   "src/components/settings/ai-providers/__tests__/remocao-provedor-fallback.test.tsx": {
    "path": "src/components/settings/ai-providers/__tests__/remocao-provedor-fallback.test.tsx",
-   "lines": 224,
+   "lines": 229,
    "is_test": true,
    "tests": [
     "R2-API-046 — confirmação de remoção não promete fallback inexistente",
@@ -348551,7 +348710,7 @@
   },
   "src/components/settings/ai-providers/__tests__/useAIProviders.select.test.tsx": {
    "path": "src/components/settings/ai-providers/__tests__/useAIProviders.select.test.tsx",
-   "lines": 50,
+   "lines": 56,
    "is_test": true,
    "tests": [
     "N-216 — select não inclui api_key_secret_name",
@@ -379504,7 +379663,7 @@
   },
   "src/hooks/inbox/useObjectionDetector.ts": {
    "path": "src/hooks/inbox/useObjectionDetector.ts",
-   "lines": 228,
+   "lines": 246,
    "exports": [
     "function useObjectionDetector"
    ],
@@ -379541,7 +379700,8 @@
     }
    ],
    "rule_comments": [
-    "(que na tela vira \"Nenhuma objeção!\"), apenas o erro é sinalizado."
+    "(que na tela vira \"Nenhuma objeção!\"), apenas o erro é sinalizado.",
+    "* IA-077: uma fala = uma linha. Quebra de linha no texto do cliente não pode forjar um \"Atendente:\" no diálogo. */"
    ],
    "hooks": [
     "useObjectionDetector"
@@ -380217,6 +380377,20 @@
     "rewriteSingle DESCARTA reescrita em voo quando o contato muda",
     "desmontar com a análise em voo NÃO dispara toast de sucesso",
     "desmontar com a análise em voo que FALHA também não dispara toast de erro"
+   ]
+  },
+  "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx": {
+   "path": "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "useObjectionDetector — diálogo completo e ordenado (IA-077)",
+    "envia as duas partes, em ordem cronológica, sem linha vazia",
+    "o prompt de sistema manda ignorar objeção já respondida e superada",
+    "o contador da tela continua contando só mensagens do cliente",
+    "só mensagens do atendente: não chama a IA e avisa",
+    "sem mensagens com horário: usa as últimas do cliente rotuladas",
+    "quebra de linha no texto do cliente não forja fala do atendente"
    ]
   },
   "src/hooks/inbox/__tests__/useObjectionDetector.n169.test.tsx": {
@@ -408503,6 +408677,53 @@
     "enqueue("
    ]
   },
+  "supabase/functions/_shared/ai-queue-policy.test.ts": {
+   "path": "supabase/functions/_shared/ai-queue-policy.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "params": [
+    {
+     "name": "FILA_A",
+     "value": "\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\""
+    },
+    {
+     "name": "FILA_B",
+     "value": "\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\""
+    }
+   ],
+   "doc": "IA-102 — política única da fila sugerida pela IA (função pura).",
+   "tests": [
+    "sem sugestão (null, vazio ou não string) não aplica",
+    "texto que não é UUID não aplica",
+    "fila fora da lista (inativa, pausada ou inventada) não aplica, mesmo para admin",
+    "sem permissão de rotear não aplica",
+    "falha ao ler o vínculo da conexão não aplica (fail-closed)",
+    "conexão com vínculos: fila fora deles não aplica",
+    "conexão com vínculos: fila vinculada aplica",
+    "conexão sem vínculo (lista vazia ou null) não restringe"
+   ]
+  },
+  "supabase/functions/_shared/ai-queue-policy.ts": {
+   "path": "supabase/functions/_shared/ai-queue-policy.ts",
+   "lines": 70,
+   "exports": [
+    "type QueueDecisionReason",
+    "interface QueueDecision",
+    "interface QueueSuggestionInput",
+    "function isQueueUuid",
+    "function evaluateQueueSuggestion"
+   ],
+   "enums": [
+    {
+     "name": "QueueDecisionReason",
+     "values": "ok | no_suggestion | invalid_uuid | not_in_allowed_list | no_permission | connection_lookup_failed | connection_not_linked"
+    }
+   ],
+   "rule_comments": [
+    "(conexão sem vínculo = sem restrição, mesma regra de"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/ai-response-contracts.ts": {
    "path": "supabase/functions/_shared/ai-response-contracts.ts",
    "lines": 373,
@@ -412269,7 +412490,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1004,
+   "lines": 1006,
    "exports": [
     "const UUIDSchema",
     "const EmailSchema",
@@ -412371,7 +412592,7 @@
     {
      "name": "AiAutoTagSchema",
      "kind": "object",
-     "body": "{ contactId: z.string().uuid().optional().nullable(), messages: z.array(MessageSchema).max(100).optional(), }",
+     "body": "{ contactId: z.string().uuid().optional().nullable(), messages: z.array(MessageSchema).max(100).optional(), /** IA-102 — simulação: decide etiquetas/fila sem gravar nada. */ dryRun: z.boolean().optional(), }",
      "refines": [],
      "chain": []
     },
@@ -415690,7 +415911,7 @@
   },
   "supabase/functions/ai-auto-tag/index.ts": {
    "path": "supabase/functions/ai-auto-tag/index.ts",
-   "lines": 367,
+   "lines": 421,
    "exports": [
     "interface AiAutoTagDeps",
     "function handleAiAutoTag"
@@ -415718,6 +415939,14 @@
     },
     {
      "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connection_queues",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
      "op": "update"
     },
     {
@@ -415731,7 +415960,8 @@
    ],
    "table_cols": {
     "contacts": [
-     "id"
+     "id",
+     "whatsapp_connection_id"
     ],
     "messages": [
      "contact_id",
@@ -415743,7 +415973,8 @@
      "description",
      "id",
      "is_active",
-     "name"
+     "name",
+     "paused"
     ],
     "profiles": [
      "id",
@@ -415754,6 +415985,10 @@
      "is_active",
      "profile_id",
      "queue_id"
+    ],
+    "whatsapp_connection_queues": [
+     "queue_id",
+     "whatsapp_connection_id"
     ],
     "user_roles": [
      "role",
@@ -415821,6 +416056,43 @@
    "pagination": [
     "20",
     "5"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/ai-auto-tag/queue-routing.test.ts": {
+   "path": "supabase/functions/ai-auto-tag/queue-routing.test.ts",
+   "lines": 196,
+   "is_test": true,
+   "params": [
+    {
+     "name": "FILA_ATIVA",
+     "value": "\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\""
+    },
+    {
+     "name": "FILA_OUTRA",
+     "value": "\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\""
+    },
+    {
+     "name": "FILA_PAUSADA",
+     "value": "\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\""
+    }
+   ],
+   "doc": "IA-102 — roteamento determinístico da fila sugerida pela IA no handler REAL. Antes: o service_role gravava `contacts.queue_id` com a fila sugerida sempre que o usuário era admin/supervisor ou membro da fila — sem conferir se a fila estava pausada, se era uma das oferecidas ao prompt ou se estava vin …",
+   "calc_fns": [
+    {
+     "name": "generateCom",
+     "params": "suggested: string | null, extra: Record<string, unknown> = {}",
+     "body": "return (_p: GenerateParams): Promise<GenerateResult> => Promise.resolve({ ok: true, response: new Response(\"{}\", { status: 200 }), data: { choices: [{ message: { content: JSON.stringify({ tags: [{ name: \"vendas\", confidence: 0.9 }], sentiment: \"negative\", priority: \"urgent\", suggested_queue_id: suggested, ...extra, }), }, }], }, providerId: null, providerName: null, model: null, durationMs: 0, status: \"ok\", });"
+    }
+   ],
+   "tests": [
+    "a lista de filas do prompt exclui fila pausada (filtro paused=false)",
+    "fila fora da lista (pausada/inativa) não é gravada nem para admin",
+    "fila fora do vínculo da conexão do contato não é gravada",
+    "fila ativa, vinculada e com permissão é gravada",
+    "conexão sem vínculos não restringe",
+    "dryRun: devolve a decisão e não grava etiquetas, contato nem notificação",
+    "sem dryRun, conversa urgente notifica (controle do teste acima)"
    ],
    "uses_service_role": true
   },
@@ -439635,10 +439907,35 @@
   }
  },
  "git": {
-  "sha": "d5f3a7288af69920931bac8011d63803985f87ed",
+  "sha": "0d297a0730deb0eacd8ee4fd0921cc0b97399e4c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0d297a0",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para admin (IA-077/102/149) (#3508)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/objea-a-es-no-dia-logo-completo-ia077.md",
+     "docs/pendencias/roteamento-determina-stico-ia102.md",
+     "docs/pendencias/separar-administraa-a-o-e-operaa-a-o-ia149.md",
+     "src/components/settings/AIProvidersManager.tsx",
+     "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
+     "src/components/settings/ai-providers/__tests__/remocao-provedor-fallback.test.tsx",
+     "src/components/settings/ai-providers/__tests__/useAIProviders.select.test.tsx",
+     "src/hooks/inbox/__tests__/useObjectionDetector.ia077.test.tsx",
+     "src/hooks/inbox/useObjectionDetector.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/ai-queue-policy.test.ts",
+     "supabase/functions/_shared/ai-queue-policy.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/ai-auto-tag/index.ts",
+     "supabase/functions/ai-auto-tag/queue-routing.test.ts"
+    ]
+   },
    {
     "sha": "d5f3a72",
     "date": "2026-12-01",
@@ -440188,31 +440485,23 @@
      "docs/pendencias/ma-tricas-de-tempo-calculadas-por-ca-digo-ia066.md",
      "docs/pendencias/proteger-na-meros-condia-a-es-ia073.md"
     ]
-   },
-   {
-    "sha": "72a27b5",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "feat(catalogo): rail mostra envios de hoje e dos últimos 7 dias (CT-49) (#3475)",
-    "files": [
-     "src/components/catalog/CatalogRail.tsx",
-     "src/components/catalog/ExternalProductManagement.tsx",
-     "src/components/catalog/__tests__/CT49_railEnviosHoje7Dias.test.tsx",
-     "src/hooks/integrations/useCatalogSendCounts.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    8
+    9
    ],
    [
     "ESTADO.md",
-    7
+    8
    ],
    [
     "docs/pendencias/_ordem.md",
+    4
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
     3
    ],
    [
@@ -440226,6 +440515,10 @@
    [
     "src/components/inbox/AIConversationAssistant.tsx",
     3
+   ],
+   [
+    "src/hooks/inbox/useObjectionDetector.ts",
+    2
    ],
    [
     "src/components/admin/__tests__/SupervisorCopilot.test.tsx",
@@ -440268,19 +440561,11 @@
     2
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
-    2
-   ],
-   [
     "supabase/functions/ai-conversation-analysis/index.ts",
     2
    ],
    [
     "supabase/functions/classify-audio-meme/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/voice-agent/index.test.ts",
     2
    ]
   ]

@@ -10744,10 +10744,11 @@
     "AIProvidersManager"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 153,
    "dominio": "components/settings",
    "hooks_locais": [
-    "useAIProviders"
+    "useAIProviders",
+    "useUserRole"
    ],
    "tabelas": [],
    "edges": [],

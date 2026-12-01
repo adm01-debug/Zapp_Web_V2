@@ -6154,7 +6154,8 @@
    "src/components/settings/ai-providers/useAIProviders.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx"
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/system/useUserRole.ts"
   ],
   "src/components/settings/AppearanceSettings.tsx": [
    "src/components/settings/AvatarUpload.tsx",
@@ -11655,6 +11656,7 @@
    "supabase/functions/_shared/ai-generate.ts",
    "supabase/functions/_shared/ai-guards.ts",
    "supabase/functions/_shared/ai-json.ts",
+   "supabase/functions/_shared/ai-queue-policy.ts",
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/ai-values.ts",

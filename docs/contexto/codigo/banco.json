@@ -31865,7 +31865,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "ai-auto-tag"
+   ],
    "triggers": [
     "audit_connection_queues_config"
    ],
