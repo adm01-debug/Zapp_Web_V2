@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 
 // IA-023: sentimento médio ausente é "sem dado" (—), nunca 0% nem 50%;
 // 0 continua sendo exibido como 0%.
@@ -84,5 +84,28 @@ describe('AIStatsWidget — total de alertas (DASH-068)', () => {
     h.stats.mockReturnValue({ data: baseStats, isLoading: false });
     render(<AIStatsWidget />);
     expect(screen.queryByText(/Alertas? Ativos?/)).toBeNull();
+  });
+});
+
+// DASH-073/DASH-088: erro de useAIStats (ex.: RPC dashboard_sentiment_alerts)
+// sem dado em cache vira estado de erro, não zeros.
+describe('AIStatsWidget — erro ≠ vazio (DASH-088)', () => {
+  beforeEach(() => h.stats.mockReset());
+
+  it('falha sem dado mostra erro e "Tentar de novo" chama refetch', () => {
+    const refetch = vi.fn();
+    h.stats.mockReturnValue({ data: undefined, isLoading: false, isError: true, refetch });
+    render(<AIStatsWidget />);
+    expect(screen.getByTestId('ai-stats-erro')).toHaveAttribute('role', 'alert');
+    expect(screen.queryByText('Análises de IA')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('refetch que falha com dado em cache mantém os números', () => {
+    h.stats.mockReturnValue({ data: baseStats, isLoading: false, isError: true, refetch: vi.fn() });
+    render(<AIStatsWidget />);
+    expect(screen.queryByTestId('ai-stats-erro')).toBeNull();
+    expect(screen.getByText('Análises de IA')).toBeInTheDocument();
   });
 });
