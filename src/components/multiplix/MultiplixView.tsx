@@ -6,7 +6,6 @@ import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talk
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TalkXMessageEditor } from '@/components/talkx/TalkXMessageEditor';
-import { MESSAGE_LIMIT } from '@/components/talkx/useCampaignEditor';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -69,6 +68,15 @@ const PLACEHOLDER_CHIPS = [
  * porque `variables_snapshot` pode trazer outras chaves válidas.
  */
 const MULTIPLIX_KNOWN_VARIABLES = ['{{empresa}}', '{{saudacao}}', '{{data}}', '{{data_atual}}'] as const;
+
+/**
+ * F76 — teto da mensagem do Multiplix = o que o backend do Multiplix aceita:
+ * `message_template` `.max(65_536)` em `supabase/functions/multiplix-dispatch/index.ts`,
+ * `length(p_template) > 65536` na RPC `multiplix_create_draft` e
+ * `MAX_TEXT_CHARS = 65_536` em `supabase/functions/_shared/messaging/evolution-go.ts`.
+ * Não é o 4096 do Talk X (`MESSAGE_LIMIT` em `talkx/useCampaignEditor.ts`).
+ */
+const MULTIPLIX_MESSAGE_MAX_CHARS = 65_536;
 
 const PAGE_SIZE = 50;
 // Maior pagina que o servidor aceita: `SearchParamsSchema.page_size` em
@@ -440,8 +448,10 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
-  // F76: acima do teto do provedor (4096) o disparo não sai — o contador do editor mostra quanto passou.
-  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.trim().length <= MESSAGE_LIMIT && selected.size > 0 && tituloEfetivo.length > 0;
+  // F76: acima de MULTIPLIX_MESSAGE_MAX_CHARS o disparo não sai. Conta o texto
+  // SEM trim — a mesma base do contador do editor (`value.length`), para o botão
+  // nunca travar com o contador dentro do limite (nem o contrário).
+  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= MULTIPLIX_MESSAGE_MAX_CHARS && selected.size > 0 && tituloEfetivo.length > 0;
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
@@ -823,7 +833,7 @@ export default function MultiplixView() {
               onChange={setMessageTemplate}
               placeholder="Olá {{empresa}}, {{saudacao}}!"
               rows={7}
-              limit={MESSAGE_LIMIT}
+              limit={MULTIPLIX_MESSAGE_MAX_CHARS}
               knownVariables={MULTIPLIX_KNOWN_VARIABLES}
             />
             <div className="flex flex-wrap gap-2 pt-1">

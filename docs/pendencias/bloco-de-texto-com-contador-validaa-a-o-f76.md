@@ -1,13 +1,19 @@
 # F76 — Bloco de texto com contador/validação
 
-- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3482
+- **Estado**: PARCIAL (01/12/2026) — PR #3482. Falta o contador × `max_chars` da conexão (F60).
   - A mensagem do Multiplix (`src/components/multiplix/MultiplixView.tsx`, região 02) trocou o `<Textarea>` cru pelo
-    `TalkXMessageEditor`: contador `usados/4096`, aviso "N acima do limite" e aviso de variável desconhecida ao digitar
-    (conhecidas: `{{empresa}}`, `{{saudacao}}`, `{{data}}`, `{{data_atual}}`). Acima de 4096 os dois botões do rodapé travam.
+    `TalkXMessageEditor`: contador `usados/65536`, aviso "N acima do limite" e aviso de variável desconhecida ao digitar
+    (conhecidas: `{{empresa}}`, `{{saudacao}}`, `{{data}}`, `{{data_atual}}`).
+  - Teto = `MULTIPLIX_MESSAGE_MAX_CHARS = 65_536`, o que o backend do Multiplix aceita de verdade:
+    `message_template` `.max(65_536)` em `supabase/functions/multiplix-dispatch/index.ts`, `length(p_template) > 65536`
+    na RPC `multiplix_create_draft` e `MAX_TEXT_CHARS = 65_536` em `supabase/functions/_shared/messaging/evolution-go.ts`.
+    O 4096 é do Talk X (`MESSAGE_LIMIT`) e continua só lá.
+  - Acima de 65.536 os dois botões do rodapé travam. Botão e contador contam o mesmo texto (sem trim), então nunca
+    divergem.
   - Variável desconhecida só AVISA, não bloqueia: `variables_snapshot` pode trazer chaves válidas. Chips continuam iguais.
-  - Fora: `max_chars` por conexão. O compositor não escolhe conexão (o worker usa a primeira conectada,
-    `supabase/functions/multiplix-send/index.ts:331-339`); conexão com teto menor que 4096 continua recusada só no envio.
-    Depende de um seletor de conexão no compositor (decisão de produto).
+  - Falta (F60): contador × `max_chars` da conexão. O compositor não escolhe conexão (o worker usa a primeira conectada,
+    `supabase/functions/multiplix-send/index.ts:331-339`); conexão com teto menor que 65.536 continua recusada só no
+    envio. Depende de um seletor de conexão no compositor (decisão de produto).
 - **Prioridade**: P1
 - **Anexo**: 01 · **Seção**: 3.19 Multiplix — plano de finalização (F01–F100)
 

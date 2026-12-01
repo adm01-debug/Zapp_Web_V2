@@ -1,7 +1,9 @@
 /**
- * F76 — a mensagem do Multiplix usa o editor com contador × teto do provedor
- * (4096) e aviso de variável desconhecida AO DIGITAR. Vermelho antes: era um
- * `<Textarea>` cru e o placeholder errado só aparecia no envio.
+ * F76 — a mensagem do Multiplix usa o editor com contador × teto do backend do
+ * Multiplix (65.536: edge `multiplix-dispatch`, RPC `multiplix_create_draft` e
+ * adaptador Evolution GO) e aviso de variável desconhecida AO DIGITAR. Vermelho
+ * antes: era um `<Textarea>` cru e o placeholder errado só aparecia no envio.
+ * O 4096 é do Talk X e não vale aqui.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
@@ -113,16 +115,30 @@ describe('MultiplixView — contador e validação da mensagem (F76)', () => {
     expect(screen.queryByText(/Variáveis desconhecidas/)).not.toBeInTheDocument();
   });
 
-  it('mostra o contador e bloqueia salvar acima de 4096 caracteres', async () => {
+  it('mostra o contador e bloqueia salvar acima de 65536 caracteres (não 4096)', async () => {
     render(<MultiplixView />);
     await selecionarEmpresaA();
 
-    escrever('x'.repeat(4096));
-    expect(screen.getByText('4096/4096')).toBeInTheDocument();
+    escrever('x'.repeat(4097));
+    expect(screen.getByText('4097/65536')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeEnabled();
 
-    escrever('x'.repeat(4097));
-    expect(screen.getByText('4097/4096 · 1 acima do limite')).toBeInTheDocument();
+    escrever('x'.repeat(65_536));
+    expect(screen.getByText('65536/65536')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeEnabled();
+
+    escrever('x'.repeat(65_537));
+    expect(screen.getByText('65537/65536 · 1 acima do limite')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^salvar e iniciar agora$/i })).toBeDisabled();
+  });
+
+  it('botão e contador usam a mesma base (sem trim): espaço final conta nos dois', async () => {
+    render(<MultiplixView />);
+    await selecionarEmpresaA();
+
+    escrever(`${'x'.repeat(65_536)} `);
+    expect(screen.getByText('65537/65536 · 1 acima do limite')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^salvar rascunho$/i })).toBeDisabled();
     expect(screen.getByRole('button', { name: /^salvar e iniciar agora$/i })).toBeDisabled();
   });
