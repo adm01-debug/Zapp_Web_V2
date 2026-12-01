@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f73185bf4` · branch `main` · 2026-12-01 06:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `676f3154bf` · branch `main` · 2026-12-01 06:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3767,6 +3767,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MIN_SEARCH_EVENT_TERM_LENGTH` | `3` | `src/components/inbox/useGlobalSearchData.ts` |
 | `DAY_MS` | `24` | `src/components/inbox/ai-tools/PeriodFilterSelector.tsx` |
 | `SESSION_GAP_MS` | `4` | `src/components/inbox/ai-tools/PeriodFilterSelector.tsx` |
+| `DAY_MS` | `24` | `src/components/inbox/ai-tools/periodCutoff.ts` |
 | `BOTTOM_FOLLOW_THRESHOLD_PX` | `100` | `src/components/inbox/chat/ChatMessagesArea.tsx` |
 | `SELO_ENVIADA_MS` | `1000` | `src/components/inbox/chat/ChatMessagesArea.tsx` |
 | `DEFAULT_FIRST_RESPONSE_MINUTES` | `5` | `src/components/inbox/chat/ChatPanelHeader.tsx` |
@@ -3976,8 +3977,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `REALTIME_DEBOUNCE_MS` | `350` | `src/features/talk-me/useTalkMeQueue.ts` |
 | `REALTIME_MAX_WAIT_MS` | `2` | `src/features/talk-me/useTalkMeQueue.ts` |
 | `ELIGIBILITY_RECONCILE_INTERVAL_MS` | `60` | `src/features/talk-me/useTalkMeQueue.ts` |
-| `RESOLVED_CONFLICT_MESSAGE` | `'Este atendimento já foi resolvido'` | `src/features/talk-me/useTalkMeQueue.ts` |
-| … +751 linhas — lista completa em `context.json` | | |
+| … +755 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4031,6 +4031,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `setTimeout(() => setCopied(false), 2000);` | `src/components/inbox/ai-tools/AIResponseCard.tsx` |
 | `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/components/inbox/ai-tools/PeriodFilterSelector.tsx` |
 | `const SESSION_GAP_MS = 4 * 60 * 60 * 1000;` | `src/components/inbox/ai-tools/PeriodFilterSelector.tsx` |
+| `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/components/inbox/ai-tools/periodCutoff.ts` |
 | `{ label: 'Em 1 hora', at: () => new Date(Date.now() + 60 * 60 * 1000) },` | `src/components/inbox/chat/MessageActionMenuItems.tsx` |
 | `export const PRESENCE_ONLINE_WINDOW_MS = 2 * 60 * 1000;` | `src/components/inbox/chat/contactPresence.ts` |
 | `{ enableHighAccuracy: true, timeout: 10000 }` | `src/components/inbox/location-picker/useLocationPicker.ts` |
@@ -4180,6 +4181,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/services/contact.service.ts` |
 | `export const PENDING_ACTION_TTL_MS = 2 * 60 * 1000;` | `src/services/outbound-message.service.ts` |
 | `if (!options?.requireInteraction) { setTimeout(() => notification.close(), 5000); }` | `src/utils/notificationSounds.ts` |
+| `const DAY_MS = 24 * 60 * 60 * 1000;` | `supabase/functions/_shared/ai-conversation-pipeline.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/_shared/ai-guards.ts` |
 | `const TOKEN_CACHE_TTL_MS = 5 * 60 * 1000;` | `supabase/functions/_shared/evolution-instance-token.ts` |
 | `const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/_shared/evolution-webhook-messages.ts` |
@@ -4281,9 +4283,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `-- Rollback: IF p_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261006222007_talkx_conversion_defaults_webhook.sql` |
 | `IF v_occurred_at > now() + interval '1 hour' THEN` | `supabase/migrations/20261006222007_talkx_conversion_defaults_webhook.sql` |
 | `v_window := interval '60 seconds';` | `supabase/migrations/20261007000311_catalogo_rate_limit_politica_confiavel.sql` |
-| `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
-| `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261009031223_talkx_multiplix_consumo_compartilhado.sql` |
-| … +101 linhas — lista completa em `context.json` | |
+| … +103 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4729,7 +4729,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
-| … +1912 linhas — lista completa em `context.json` | |
+| … +1913 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4804,7 +4804,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23631 testes em 2503 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23640 testes em 2504 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5108,7 +5108,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/contacts/__tests__/useContainerColumns.test.ts` | 17 | resolveContainerColumns — regra do design nos 4 limites · largura >= 1200 usa a preferência do usuário · largura >= 900 nunca passa de 3, mesmo com preferência 4 · largura >= 560 devolve 2 (sem preferência que valha aqui) … |
 | `src/hooks/ui/__tests__/use-toast.test.tsx` | 17 | toast() + useToast() · registra o toast e o hook o enxerga aberto · devolve um id por chamada (não reaproveita id) · respeita o limite de um toast na tela: o novo substitui o antigo … |
 | `src/lib/__tests__/serverLogin.test.ts` | 17 | serverLogin · chama a edge auth-login com apikey/bearer anon e devolve os tokens · nao forca regiao na invocacao: usa roteamento padrao do Supabase · 401 devolve a recusa com o estado do lock … |
-| … +2203 linhas — lista completa em `context.json` | | |
+| … +2204 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5522,6 +5522,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Os mini-games NÃO creditam XP: o cliente não pode creditar XP (PB-18/D4) e | `src/components/gamification/miniGamesData.ts` |
 | HTML sanitizado é a fonte visual da verdade quando existe (mesma regra do | `src/components/gmail/EmailThreadView.tsx` |
 | Consulta fracassada nao e thread vazia: o array padrao vazio nao pode | `src/components/gmail/EmailThreadView.tsx` |
+| período no banco; o que está carregado na tela deixa de ser o limite. | `src/components/inbox/AIConversationAssistant.tsx` |
 | Geração falhou: o chip não pode continuar marcado como se o tom tivesse | `src/components/inbox/AISuggestions.tsx` |
 | * Telefone do cartão de contato: 8 a 15 dígitos — o MESMO limite que o | `src/components/inbox/AdvancedMessageMenu.tsx` |
 | (regra react-hooks/purity): alem de impuro, o sorteio acontecia a cada re-render — e o timer da | `src/components/inbox/AudioRecorder.tsx` |
@@ -5628,5 +5629,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 2026-10-16 e segue a MESMA regra de `intelligence`: valor conhecido a mais, | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | interações, canais e redes) entrou em 2026-11-17, pela mesma regra de | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
 | * `sla-timeline` (Linha do tempo de SLA) entrou em 2026-11-25 pela mesma regra de | `src/components/inbox/contact-details/sidebar/sidebarSections.ts` |
-| CV-040: cartão sem fontes nunca deve existir — avisa no desenvolvimento */} | `src/components/inbox/copilot/InsightCard.tsx` |
-| … +1929 linhas — lista completa em `context.json` | |
+| … +1932 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f73185bf40ca08977680df89302ae998f187fb1",
+  "commit": "676f3154bfddab6210e9883c340875b015f75a64",
   "branch": "main",
-  "data_commit": "2026-12-01T03:02:11-03:00",
+  "data_commit": "2026-12-01T03:17:13-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "676f3154",
+    "data": "2026-12-01",
+    "assunto": "Análise de conversa busca no servidor o histórico do período (IA-062) (#3493)"
+   },
    {
     "sha": "7f73185b",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "23a171f8",
     "data": "2026-11-30",
     "assunto": "fix(media): classificação IA falha não é mais gravada como categoria real (IA-025/IA-132) (#3470)"
-   },
-   {
-    "sha": "2130a3dc",
-    "data": "2026-11-30",
-    "assunto": "fix(functions): send-scheduled-report não dá 401 permanente quando CRON_SECRET global diverge do segredo dedicado (DASH-"
    }
   ],
-  "arquivos_mudados_7d": 1976,
+  "arquivos_mudados_7d": 1982,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 701
+    "mudancas": 705
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 245
+    "mudancas": 248
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/hermes",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 26
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": "ESTADO.md",
     "mudancas": 25
    },
    {
-    "arquivo": "ESTADO.md",
-    "mudancas": 24
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 25
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14997,
-  "arquivos_codigo": 5292,
-  "linhas_codigo": 980830,
+  "arquivos_total": 14999,
+  "arquivos_codigo": 5294,
+  "linhas_codigo": 981127,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -328,7 +328,7 @@
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2898,
+  "testes": 2899,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2370,
-   "linhas": 403870
+   "arquivos": 2371,
+   "linhas": 403941
   },
   "src/config": {
    "arquivos": 3,
@@ -815,8 +815,8 @@
    "linhas": 1708
   },
   "supabase/functions": {
-   "arquivos": 447,
-   "linhas": 135481
+   "arquivos": 448,
+   "linhas": 135707
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1461,7 +1461,7 @@
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
-  "ciclos_de_import": 11,
+  "ciclos_de_import": 12,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/cenarios.mjs:102",
    "scripts/ci/edge-coverage-authz.unit.mjs:398",

@@ -4874,12 +4874,12 @@
     "PeriodMessage"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 315,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -4960,7 +4960,7 @@
     "AIConversationAssistant"
    ],
    "export_default": null,
-   "linhas": 391,
+   "linhas": 399,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAiRequestGeneration",

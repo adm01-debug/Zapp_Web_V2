@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f73185bf40ca08977680df89302ae998f187fb1",
+  "sha": "676f3154bfddab6210e9883c340875b015f75a64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 06:04 UTC",
-  "files_total": 14844,
-  "code_files": 8357,
-  "code_lines": 1262411
+  "generated_at": "2026-12-01 06:18 UTC",
+  "files_total": 14846,
+  "code_files": 8359,
+  "code_lines": 1262708
  },
  "version": "1.3.2",
- "facts_hash": "4138fc08a8abd13f",
+ "facts_hash": "119e1e22442131f8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -369,7 +369,7 @@
   "languages": {
    ".sql": 3092,
    ".tsx": 2546,
-   ".ts": 2094,
+   ".ts": 2096,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -71535,6 +71535,7 @@
      "contacts",
      "conversation_analyses",
      "feature_flags",
+     "messages",
      "profiles"
     ],
     "env": [],
@@ -71559,6 +71560,7 @@
      "contacts",
      "conversation_analyses",
      "feature_flags",
+     "messages",
      "profiles"
     ],
     "env": [],
@@ -74697,7 +74699,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2372,
+  "components_count": 2373,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -78205,8 +78207,8 @@
   },
   {
    "module": "src/components",
-   "files": 2370,
-   "lines": 403870,
+   "files": 2371,
+   "lines": 403941,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -79631,8 +79633,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 447,
-   "lines": 135481,
+   "files": 448,
+   "lines": 135707,
    "tables": [
     "agent_stats",
     "ai_conversation_tags",
@@ -79736,7 +79738,7 @@
     "ai-budget.ts: BudgetFallbackReason, BudgetReservationReason, BudgetReserveParams, BudgetReservation, reserveBudget, settleBudget",
     "ai-capabilities.ts: AiModality, AiFeature, AiCapabilityErrorCode, AiCapabilityError, AiCapabilities, MODALITIES",
     "ai-circuit.ts: AI_CIRCUIT_FAILURE_THRESHOLD, AI_CIRCUIT_WINDOW_MS, AI_CIRCUIT_COOLDOWN_MS, AI_CIRCUIT_PROBE_KEY_PREFIX, AiCircuitState, AiCircuitConfig",
-    "ai-conversation-pipeline.ts: ConversationTurn, resolveVisibleContactId, ConversationTimingMetrics, computeConversationTiming, buildConversationText, neutralizarTurno",
+    "ai-conversation-pipeline.ts: ConversationTurn, resolveVisibleContactId, resolvePeriodSince, loadPeriodMessages, ConversationTimingMetrics, computeConversationTiming",
     "ai-feature-flags.ts: AiCapability, AI_CAPABILITY_FLAG_PREFIX, AI_CAPABILITY_BY_FUNCTION, aiCapabilityFlagKey, capabilityFlagKeyForFunction, CapabilityFlagReader",
     "ai-generate.ts: resolveDefaultTimeoutMs, AI_TIMEOUT_ERROR_CODE, AI_BUDGET_ERROR_CODE, AI_CIRCUIT_OPEN_ERROR_CODE, AI_CIRCUIT_OPEN_STATUS, AI_REQUEST_ERROR_STATUS",
     "ai-guards.ts: AiRateLimitScope, AiGuardOptions, aiRateLimitScopeKey, sharedRateLimit, AiRateLimitDecision, AiRateLimitTarget",
@@ -81453,6 +81455,7 @@
      "src/services/message-unread.service.ts",
      "src/services/realtime.service.ts",
      "supabase/functions/_shared/ai-audio-authz.ts",
+     "supabase/functions/_shared/ai-conversation-pipeline.ts",
      "supabase/functions/_shared/copilot-tick.ts",
      "supabase/functions/_shared/effect-reconcile.ts",
      "supabase/functions/_shared/evolution-helpers.ts",
@@ -97609,6 +97612,10 @@
     "msg": "AI gateway error: ${response.status}"
    },
    {
+    "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "msg": "Falha ao ler o histórico do período: ${error.message}"
+   },
+   {
     "file": "supabase/functions/_shared/ai-generate.ts",
     "msg": "AMBIGUOUS_PROVIDER"
    },
@@ -100391,6 +100398,10 @@
    {
     "file": "src/components/gmail/EmailThreadView.tsx",
     "text": "Consulta fracassada nao e thread vazia: o array padrao vazio nao pode"
+   },
+   {
+    "file": "src/components/inbox/AIConversationAssistant.tsx",
+    "text": "período no banco; o que está carregado na tela deixa de ser o limite."
    },
    {
     "file": "src/components/inbox/AISuggestions.tsx",
@@ -105838,6 +105849,10 @@
    },
    {
     "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "text": "carregado. O `client` deve ser o autenticado do usuário (`createAuthedClient`):"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
     "text": "limit); o que muda é a PROJEÇÃO de colunas que cada prompt aproveita — por"
    },
    {
@@ -106647,6 +106662,10 @@
    {
     "file": "supabase/functions/_shared/schemas.ts",
     "text": "* Shared Zod schemas for Edge Function input validation."
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "text": "carregado na tela. Sem os dois, continua obrigatório (mínimo de 5). */"
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
@@ -117666,6 +117685,11 @@
     "value": "4"
    },
    {
+    "file": "src/components/inbox/ai-tools/periodCutoff.ts",
+    "name": "DAY_MS",
+    "value": "24"
+   },
+   {
     "file": "src/components/inbox/chat/ChatMessagesArea.tsx",
     "name": "BOTTOM_FOLLOW_THRESHOLD_PX",
     "value": "100"
@@ -121074,6 +121098,21 @@
     "file": "supabase/functions/_shared/ai-circuit.ts",
     "name": "AI_CIRCUIT_COOLDOWN_MS",
     "value": "60"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "name": "DAY_MS",
+    "value": "24"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "name": "PERIOD_PAGE_SIZE",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "name": "MAX_PERIOD_LOOKBACK_DAYS",
+    "value": "366"
    },
    {
     "file": "supabase/functions/_shared/ai-generate.ts",
@@ -136340,6 +136379,12 @@
    },
    {
     "file": "supabase/functions/ai-conversation-analysis/index.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ai-conversation-analysis/index.ts",
     "field": "type",
     "value": "string",
     "kind": "escreve"
@@ -140321,6 +140366,10 @@
     "line": "const SESSION_GAP_MS = 4 * 60 * 60 * 1000;"
    },
    {
+    "file": "src/components/inbox/ai-tools/periodCutoff.ts",
+    "line": "const DAY_MS = 24 * 60 * 60 * 1000;"
+   },
+   {
     "file": "src/components/inbox/chat/MessageActionMenuItems.tsx",
     "line": "{ label: 'Em 1 hora', at: () => new Date(Date.now() + 60 * 60 * 1000) },"
    },
@@ -140915,6 +140964,10 @@
    {
     "file": "src/utils/notificationSounds.ts",
     "line": "if (!options?.requireInteraction) { setTimeout(() => notification.close(), 5000); }"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "line": "const DAY_MS = 24 * 60 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/_shared/ai-guards.ts",
@@ -158723,6 +158776,14 @@
    {
     "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
     "name": "NÃO descarta por mensagem viva: mais mensagens no mesmo contato mantêm a análise"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+    "name": "AIConversationAssistant — histórico do período no servidor (IA-062)"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+    "name": "período em dias com contato: não manda o array da tela, manda o corte e libera com menos de 5 na tela"
    },
    {
     "file": "src/components/inbox/__tests__/AISuggestions.aria.test.tsx",
@@ -223023,6 +223084,34 @@
    {
     "file": "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
     "name": "IA-054 guarda: erro na consulta mantém fail-open (decisão pendente)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "name": "pagina de 100 em 100 até o teto de 200 e devolve em ordem cronológica"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "name": "consulta filtra contato, corte, apagadas e remetente, do mais novo ao mais antigo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "name": "trunca cada mensagem e descarta as mais ANTIGAS acima do teto agregado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "name": "mascara CPF e cartão antes de devolver"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "name": "erro do banco é lançado, nunca vira lista vazia"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "name": "resolvePeriodSince usa o corte do cliente e cai para agora - dias quando inválido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    "name": "schema: sem messages é aceito só com contactId + periodDays"
    },
    {
     "file": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
@@ -326161,7 +326250,7 @@
   },
   "src/components/inbox/AIConversationAssistant.tsx": {
    "path": "src/components/inbox/AIConversationAssistant.tsx",
-   "lines": 391,
+   "lines": 399,
    "exports": [
     "function AIConversationAssistant"
    ],
@@ -326189,6 +326278,9 @@
      "value": "image",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "período no banco; o que está carregado na tela deixa de ser o limite."
    ],
    "percents": [
     "// Nota ausente/inválida fica `null` — a UI omite em vez de mostrar 50% (IA-023)."
@@ -328280,13 +328372,18 @@
   },
   "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx": {
    "path": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
-   "lines": 178,
+   "lines": 226,
    "is_test": true,
+   "temporal": [
+    "expect(Date.now() - corte.getTime()).toBeGreaterThanOrEqual(7 * 24 * 60 * 60 * 1000);"
+   ],
    "tests": [
     "AIConversationAssistant — descarte e efeito no servidor (IA-048)",
     "aplica a análise e dispara o alerta quando o contexto é o do clique",
     "DESCARTA a análise em voo ao trocar de contato e NÃO dispara checkAndTriggerAlert",
-    "NÃO descarta por mensagem viva: mais mensagens no mesmo contato mantêm a análise"
+    "NÃO descarta por mensagem viva: mais mensagens no mesmo contato mantêm a análise",
+    "AIConversationAssistant — histórico do período no servidor (IA-062)",
+    "período em dias com contato: não manda o array da tela, manda o corte e libera com menos de 5 na tela"
    ]
   },
   "src/components/inbox/__tests__/AISuggestions.aria.test.tsx": {
@@ -331507,7 +331604,7 @@
   },
   "src/components/inbox/ai-tools/PeriodFilterSelector.tsx": {
    "path": "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
-   "lines": 317,
+   "lines": 315,
    "exports": [
     "type AnalysisPeriod",
     "interface PeriodMessage",
@@ -331602,6 +331699,22 @@
     "const departmentConfig",
     "const churnConfig",
     "const performanceLabels"
+   ]
+  },
+  "src/components/inbox/ai-tools/periodCutoff.ts": {
+   "path": "src/components/inbox/ai-tools/periodCutoff.ts",
+   "lines": 17,
+   "exports": [
+    "function getPeriodCutoff"
+   ],
+   "params": [
+    {
+     "name": "DAY_MS",
+     "value": "24"
+    }
+   ],
+   "temporal": [
+    "const DAY_MS = 24 * 60 * 60 * 1000;"
    ]
   },
   "src/components/inbox/ai-tools/useAnalysisTts.ts": {
@@ -405638,10 +405751,12 @@
   },
   "supabase/functions/_shared/ai-conversation-pipeline.ts": {
    "path": "supabase/functions/_shared/ai-conversation-pipeline.ts",
-   "lines": 714,
+   "lines": 786,
    "exports": [
     "interface ConversationTurn",
     "function resolveVisibleContactId",
+    "function resolvePeriodSince",
+    "function loadPeriodMessages",
     "interface ConversationTimingMetrics",
     "function computeConversationTiming",
     "function buildConversationText",
@@ -405682,6 +405797,10 @@
      "op": "select"
     },
     {
+     "table": "messages",
+     "op": "select"
+    },
+    {
      "table": "contacts",
      "op": "select"
     },
@@ -405699,13 +405818,36 @@
      "ai_projection_updated_at",
      "id"
     ],
+    "messages": [
+     "contact_id",
+     "content",
+     "created_at",
+     "id",
+     "message_type",
+     "sender"
+    ],
     "conversation_analyses": [
      "contact_id"
     ]
    },
    "errors": [
     "${request.functionName}: ",
-    "AI gateway error: ${response.status}"
+    "AI gateway error: ${response.status}",
+    "Falha ao ler o histórico do período: ${error.message}"
+   ],
+   "params": [
+    {
+     "name": "DAY_MS",
+     "value": "24"
+    },
+    {
+     "name": "PERIOD_PAGE_SIZE",
+     "value": "100"
+    },
+    {
+     "name": "MAX_PERIOD_LOOKBACK_DAYS",
+     "value": "366"
+    }
    ],
    "transition_maps": [
     {
@@ -405797,6 +405939,7 @@
    ],
    "rule_comments": [
     "código novo (limite 3%) exatamente nesses trechos; este módulo é a cópia",
+    "carregado. O `client` deve ser o autenticado do usuário (`createAuthedClient`):",
     "limit); o que muda é a PROJEÇÃO de colunas que cada prompt aproveita — por",
     "o handler deve responder o envelope `status:'cancelled'` canônico, nunca um"
    ],
@@ -405816,6 +405959,9 @@
      "params": "target: Record<string, unknown>, field: string, match: { value: string | null }, conversions: Array<{ field: string; fro",
      "body": "if (!match.value || match.value === target[field]) return; conversions.push({ field, from: target[field], to: match.value }); target[field] = match.value;"
     }
+   ],
+   "temporal": [
+    "const DAY_MS = 24 * 60 * 60 * 1000;"
    ],
    "percents": [
     "* da resposta eram byte a byte iguais. O SonarCloud mediu 4,6% de duplicação em"
@@ -410238,7 +410384,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 950,
+   "lines": 965,
    "exports": [
     "const UUIDSchema",
     "const EmailSchema",
@@ -410580,6 +410726,7 @@
    ],
    "rule_comments": [
     "* Shared Zod schemas for Edge Function input validation.",
+    "carregado na tela. Sem os dois, continua obrigatório (mínimo de 5). */",
     "─── Rate Limit Alert ────────────────────────────────────────",
     "injecao de path (/, ?, #, espaco) na validacao, uma vez, pra todos eles.",
     "* Cada regra abaixo é um caso de teste — nenhuma delas cancela \"no escuro\":",
@@ -411358,6 +411505,31 @@
     "IA-054 guarda: erro na consulta mantém fail-open (decisão pendente)"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/__tests__/ai-period-messages.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+   "lines": 124,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CONTATO",
+     "value": "\"33333333-3333-4333-8333-333333333333\""
+    },
+    {
+     "name": "DESDE",
+     "value": "\"2026-11-01T03:00:00.000Z\""
+    }
+   ],
+   "doc": "IA-062 — histórico do período buscado no servidor. Antes a análise \"dos últimos 30 dias\" via só as mensagens carregadas na tela. Estes testes provam a leitura no banco (paginação, teto, ordem, tetos de contexto, mascaramento, erro propagado) e o contrato do schema (corpo sem `messages` só quando o s …",
+   "tests": [
+    "pagina de 100 em 100 até o teto de 200 e devolve em ordem cronológica",
+    "consulta filtra contato, corte, apagadas e remetente, do mais novo ao mais antigo",
+    "trunca cada mensagem e descarta as mais ANTIGAS acima do teto agregado",
+    "mascara CPF e cartão antes de devolver",
+    "erro do banco é lançado, nunca vira lista vazia",
+    "resolvePeriodSince usa o corte do cliente e cai para agora - dias quando inválido",
+    "schema: sem messages é aceito só com contactId + periodDays"
+   ]
   },
   "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts": {
    "path": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
@@ -413929,11 +414101,16 @@
   },
   "supabase/functions/ai-conversation-analysis/index.ts": {
    "path": "supabase/functions/ai-conversation-analysis/index.ts",
-   "lines": 358,
+   "lines": 373,
    "rpc": [
     "persist_conversation_analysis"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
     {
      "field": "type",
      "value": "string",
@@ -437401,10 +437578,29 @@
   }
  },
  "git": {
-  "sha": "7f73185bf40ca08977680df89302ae998f187fb1",
+  "sha": "676f3154bfddab6210e9883c340875b015f75a64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "676f315",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Análise de conversa busca no servidor o histórico do período (IA-062) (#3493)",
+    "files": [
+     "ESTADO.md",
+     "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
+     "src/components/inbox/AIConversationAssistant.tsx",
+     "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+     "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
+     "src/components/inbox/ai-tools/periodCutoff.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+     "supabase/functions/_shared/ai-conversation-pipeline.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/ai-conversation-analysis/index.ts"
+    ]
+   },
    {
     "sha": "7f73185",
     "date": "2026-12-01",
@@ -437782,25 +437978,16 @@
     "files": [
      "docs/PRONTO_PRODUCAO.md"
     ]
-   },
-   {
-    "sha": "9a1ee76",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): encaminhar mensagem do chat não oferece grupo (ARQ-NP4) (#3456)",
-    "files": [
-     "src/components/inbox/chat/ChatDialogs.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    7
+    8
    ],
    [
     "ESTADO.md",
-    2
+    3
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -437813,6 +438000,42 @@
    [
     "supabase/functions/send-scheduled-report/index.ts",
     2
+   ],
+   [
+    "docs/pendencias/buscar-hista-rico-do-pera-odo-no-servidor-ia062.md",
+    1
+   ],
+   [
+    "src/components/inbox/AIConversationAssistant.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
+    1
+   ],
+   [
+    "src/components/inbox/ai-tools/periodCutoff.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-conversation-analysis/index.ts",
+    1
    ],
    [
     "docs/pendencias/quota-por-aa-a-o-na-o-por-linha-de-log-ia054.md",
@@ -437836,42 +438059,6 @@
    ],
    [
     "docs/pendencias/mensagens-interativas-bota-es-listas-l02.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/send-message-pending-status.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/talkx-webhook-optout.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/evolution-media.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/evolution-webhook-messages.ts",
-    1
-   ],
-   [
-    "docs/pendencias/badge-teams-na-barra-lateral-f83.md",
-    1
-   ],
-   [
-    "docs/pendencias/badge-teams-na-barra-lateral-sl043.md",
-    1
-   ],
-   [
-    "docs/pendencias/badge-teams-na-barra-lateral-tc76.md",
-    1
-   ],
-   [
-    "src/hooks/inbox/__tests__/useInboxUnreadTotal.test.tsx",
     1
    ]
   ]

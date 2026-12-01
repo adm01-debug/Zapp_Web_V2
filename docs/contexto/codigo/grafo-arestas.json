@@ -2848,6 +2848,7 @@
    "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
    "src/components/inbox/ai-tools/VisionIcon.tsx",
    "src/components/inbox/ai-tools/analysisConfigs.ts",
+   "src/components/inbox/ai-tools/periodCutoff.ts",
    "src/components/inbox/ai-tools/useAnalysisTts.ts",
    "src/components/ui/button.tsx",
    "src/hooks/chat/useConversationAnalyses.ts",
@@ -3595,6 +3596,7 @@
    "src/components/ui/tooltip.tsx"
   ],
   "src/components/inbox/ai-tools/PeriodFilterSelector.tsx": [
+   "src/components/inbox/ai-tools/periodCutoff.ts",
    "src/components/ui/calendar.tsx",
    "src/components/ui/popover.tsx",
    "src/lib/utils.ts"
@@ -3623,6 +3625,9 @@
   ],
   "src/components/inbox/ai-tools/analysisConfigs.ts": [
    "src/lib/invokeEdge.ts"
+  ],
+  "src/components/inbox/ai-tools/periodCutoff.ts": [
+   "src/components/inbox/ai-tools/PeriodFilterSelector.tsx"
   ],
   "src/components/inbox/ai-tools/useAnalysisTts.ts": [
    "src/hooks/voice/playTtsAudio.ts",
@@ -11413,6 +11418,7 @@
    "supabase/functions/_shared/ai-response-contracts.ts",
    "supabase/functions/_shared/ai-routing.ts",
    "supabase/functions/_shared/ai-values.ts",
+   "supabase/functions/_shared/redact-pii.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],

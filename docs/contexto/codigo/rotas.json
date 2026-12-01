@@ -1540,7 +1540,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1651
+   "arquivos_puxados": 1652
   },
   {
    "protegida": false,
@@ -2802,7 +2802,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 489
+   "arquivos_puxados": 490
   },
   {
    "protegida": false,
@@ -6345,7 +6345,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 726
+   "arquivos_puxados": 727
   },
   {
    "id": "integrations",
@@ -7296,7 +7296,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 523
+   "arquivos_puxados": 524
   },
   {
    "id": "omnichannel",

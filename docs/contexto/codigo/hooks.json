@@ -537,7 +537,7 @@
    "hooks_exportados": [
     "usePeriodFilter"
    ],
-   "linhas": 317,
+   "linhas": 315,
    "dominio": "components/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -548,12 +548,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_arquivos": [
     "src/components/inbox/AIConversationAssistant.tsx",
     "src/components/inbox/ConversationSummary.tsx",
     "src/components/inbox/ObjectionDetector.tsx",
     "src/components/inbox/UniversityHelp.tsx",
+    "src/components/inbox/ai-tools/periodCutoff.ts",
     "src/components/inbox/tabs/FilesToolbar.tsx",
     "src/components/inbox/tabs/journey/JourneyFilters.tsx",
     "src/hooks/chat/useFilesViewState.ts",

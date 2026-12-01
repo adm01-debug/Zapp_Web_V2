@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 2898,
+ "total": 2899,
  "por_tipo": {
   "contrato": 119,
   "e2e": 76,
   "pytest": 3,
   "qa": 10,
-  "unit": 2598
+  "unit": 2599
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2163
+   "arquivos": 2164
   },
   {
    "padrao": "outro",
@@ -6873,11 +6873,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
    "tipo": "unit",
-   "linhas": 178,
+   "linhas": 226,
    "testa": [
     "src/components/inbox/AIConversationAssistant.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/inbox/__tests__/AISuggestions.aria.test.tsx",
@@ -23278,6 +23278,16 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/ai-period-messages.test.ts",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "supabase/functions/_shared/ai-conversation-pipeline.ts",
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/ai-provider-egress.test.ts",
    "tipo": "unit",
    "linhas": 378,
@@ -28017,7 +28027,7 @@
   "supabase/functions/_shared/ai-auth.ts": 2,
   "supabase/functions/_shared/ai-capabilities.ts": 2,
   "supabase/functions/_shared/ai-circuit.ts": 1,
-  "supabase/functions/_shared/ai-conversation-pipeline.ts": 3,
+  "supabase/functions/_shared/ai-conversation-pipeline.ts": 4,
   "supabase/functions/_shared/ai-feature-flags.ts": 2,
   "supabase/functions/_shared/ai-generate.ts": 17,
   "supabase/functions/_shared/ai-guards.ts": 2,
@@ -28082,7 +28092,7 @@
   "supabase/functions/_shared/rate-limit-log.ts": 1,
   "supabase/functions/_shared/redact-pii.ts": 1,
   "supabase/functions/_shared/request-policy.ts": 3,
-  "supabase/functions/_shared/schemas.ts": 12,
+  "supabase/functions/_shared/schemas.ts": 13,
   "supabase/functions/_shared/secure-egress.ts": 1,
   "supabase/functions/_shared/ssrf.ts": 1,
   "supabase/functions/_shared/sts-upload.ts": 2,

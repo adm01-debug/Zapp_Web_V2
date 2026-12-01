@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2486,
- "arestas": 8579,
+ "nos": 2487,
+ "arestas": 8583,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "importado_por": 56
+   "importado_por": 57
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 11,
+  "total": 12,
   "maiores": [
    {
     "tamanho": 8,
@@ -231,6 +231,13 @@
     "arquivos": [
      "src/components/crm360/crm360TabsConfig.ts",
      "src/components/crm360/crm360TabsData.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/components/inbox/ai-tools/PeriodFilterSelector.tsx",
+     "src/components/inbox/ai-tools/periodCutoff.ts"
     ]
    },
    {
