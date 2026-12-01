@@ -198,16 +198,11 @@ async function cenario<T>(rotas: Rotas, fn: (calls: Chamada[]) => Promise<T>): P
       );
     }
     if (url.includes("/rest/v1/ai_usage_logs")) {
-      // enforceAiGuards (ai-guards.ts): IA-054 lê as LINHAS e conta ações
-      // distintas — 500 request_ids distintos = cota padrão (500/dia) estourada.
+      // enforceAiGuards (ai-guards.ts): select(..., { count: "exact", head: true })
+      // lê a contagem via header Content-Range, não do corpo (HEAD sem corpo).
       return Promise.resolve(
         rotas.cotaDiariaExcedida
-          ? json(Array.from({ length: 500 }, (_, i) => ({
-            id: `log-${i}`,
-            status: "success",
-            request_id: `req-${i}`,
-            job_id: null,
-          })))
+          ? new Response(null, { status: 200, headers: { "content-range": "0-0/500" } })
           : json({}, 201),
       );
     }

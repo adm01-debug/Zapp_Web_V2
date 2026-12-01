@@ -1108,37 +1108,34 @@ export function identidadeDaAcao(linha: LinhaDeConsumo): string | null {
 export const STATUS_FORA_DA_QUOTA: readonly string[] = [...STATUS_SEM_CHAMADA];
 
 /**
- * IA-054 — a linha consome quota? A quota conta AÇÃO, não cobrança: qualquer
- * linha que chegou (ou poderia ter chegado) ao provedor conta, com ou sem
- * tokens medidos. Por isso NÃO usa `contaParaQuota().cobra` — uma ação
- * calculada (`registrarAcaoCalculada`, usage_unknown) ou um stream sem medição
- * deixariam de consumir quota e virariam bypass.
+ * IA-054 — maior `attempt` que ainda conta como AÇÃO na quota. `attempt` só é
+ * gravado pelo servidor (`ai_jobs.attempt_count`, que o `claim_ai_jobs`
+ * incrementa: 1ª execução = 1); `attempt > 1` é retry da fila da MESMA ação.
+ * Linha sem `attempt` (chamada direta por HTTP) conta.
  */
-export function linhaContaComoAcao(linha: Pick<LinhaDeConsumo, "status">): boolean {
-  return !STATUS_SEM_CHAMADA.has((linha.status ?? "").toLowerCase());
-}
+export const QUOTA_ATTEMPT_MAXIMO = 1;
 
 /**
- * IA-054 — quantas AÇÕES distintas as linhas representam, para a quota diária.
+ * IA-054 — a linha consome quota? A quota conta AÇÃO, não cobrança, e usa SÓ
+ * campos gerados pelo servidor — nunca `request_id` (vem do header do cliente:
+ * repetir o mesmo uuid faria o dia inteiro valer 1 ação).
  *
- * - tentativa, retry e fallback com o mesmo `request_id`/`job_id` = 1 ação;
- * - linha sem chamada ao provedor (negada, rate limit, orçamento, circuito) = 0;
- * - linha sem identidade de ação = 1 por linha (sem como agrupar: conservador);
- * - a mesma linha (`id`) repetida conta uma vez.
+ * - status sem chamada ao provedor (negada, rate limit, orçamento, circuito) = 0;
+ * - retry da fila (`attempt > 1`) = 0 — a 1ª tentativa já contou a ação;
+ * - todo o resto = 1 por linha, com ou sem tokens medidos. NÃO usa
+ *   `contaParaQuota().cobra`: ação calculada (`registrarAcaoCalculada`,
+ *   usage_unknown) ou stream sem medição virariam bypass.
+ *
+ * Fallback: o `ai-proxy` grava UMA linha por pedido (status `fallback` = quem
+ * atendeu); não existe linha separada do salto, então ela conta como a ação.
+ *
+ * É a mesma regra que `enforceAiGuards` aplica como filtro no servidor
+ * (contagem exata, sem baixar linhas); esta função existe para testá-la.
  */
-export function contarAcoesParaQuota(linhas: LinhaDeConsumo[]): number {
-  const vistas = new Set<string>();
-  const acoes = new Set<string>();
-  let semIdentidade = 0;
-  for (const linha of linhas) {
-    if (vistas.has(linha.id)) continue;
-    vistas.add(linha.id);
-    if (!linhaContaComoAcao(linha)) continue;
-    const acao = identidadeDaAcao(linha);
-    if (acao === null) semIdentidade += 1;
-    else acoes.add(acao);
-  }
-  return acoes.size + semIdentidade;
+export function linhaConsomeQuota(linha: Pick<LinhaDeConsumo, "status" | "attempt">): boolean {
+  if (STATUS_SEM_CHAMADA.has((linha.status ?? "").toLowerCase())) return false;
+  const tentativa = linha.attempt ?? null;
+  return tentativa === null || tentativa <= QUOTA_ATTEMPT_MAXIMO;
 }
 
 /** Totais reconciliados de um conjunto de linhas de consumo. */

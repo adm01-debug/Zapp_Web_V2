@@ -36,11 +36,10 @@ import {
   chaveDeLog,
   classificarStatusDoErroDeLog,
   contaParaQuota,
-  contarAcoesParaQuota,
   extractAiRequestId,
   extrairUsageDoStream,
   identidadeDaAcao,
-  linhaContaComoAcao,
+  linhaConsomeQuota,
   logAiUsage,
   logAiUsageDetached,
   medirStream,
@@ -50,6 +49,7 @@ import {
   reconciliarConsumo,
   registrarConsumoDeDiagnostico,
   reprocessarLogEssencial,
+  QUOTA_ATTEMPT_MAXIMO,
   STATUS_FORA_DA_QUOTA,
   tarifaAplicavel,
   type LinhaDeConsumo,
@@ -836,59 +836,41 @@ Deno.test("IA-054 linha sem identidade de ação conta tentativa, nunca ação",
   assertEquals(r.tentativas, 1);
 });
 
-Deno.test("IA-054 quota: tentativa, retry e fallback do mesmo request_id são UMA ação", () => {
-  const n = contarAcoesParaQuota([
-    linha({ id: "t1", requestId: "req-1", status: "error", inputTokens: 5, outputTokens: 0 }),
-    linha({ id: "t2", requestId: "req-1", status: "error", inputTokens: null, outputTokens: null }),
-    linha({ id: "t3", requestId: "req-1", status: "fallback", inputTokens: 10, outputTokens: 4 }),
-  ]);
-  assertEquals(n, 1, "3 linhas da mesma ação não podem queimar 3 da cota");
-  assertEquals(
-    contarAcoesParaQuota([
-      linha({ id: "j1", jobId: "job-9" }),
-      linha({ id: "j2", jobId: "job-9" }),
-    ]),
-    1,
-    "sem request_id, o job agrupa as tentativas",
+Deno.test("IA-054 quota: request_id (do cliente) NÃO agrupa — mesmo uuid em chamadas distintas conta N", () => {
+  const mesmoUuid = [1, 2, 3].map((i) =>
+    linha({ id: "r" + i, requestId: "req-repetido", status: "success", attempt: null })
   );
+  assertEquals(mesmoUuid.filter(linhaConsomeQuota).length, 3, "repetir o header não pode zerar a cota");
+});
+
+Deno.test("IA-054 quota: retry da fila (attempt > 1) não consome; 1ª tentativa e chamada HTTP consomem", () => {
+  assertEquals(QUOTA_ATTEMPT_MAXIMO, 1, "claim_ai_jobs incrementa: 1ª execução = attempt 1");
+  assertEquals(linhaConsomeQuota({ status: "error", attempt: 1 }), true);
+  assertEquals(linhaConsomeQuota({ status: "success", attempt: null }), true);
+  assertEquals(linhaConsomeQuota({ status: "success", attempt: 2 }), false);
+  assertEquals(linhaConsomeQuota({ status: "error", attempt: 3 }), false);
+  // Fallback do ai-proxy é UMA linha por pedido (quem atendeu): é a ação.
+  assertEquals(linhaConsomeQuota({ status: "fallback", attempt: null }), true);
 });
 
 Deno.test("IA-054 quota: linha sem chamada ao provedor não consome cota", () => {
-  const negadas = ["denied", "rate_limited", "budget_denied", "circuit_open", "skipped", "DENIED"].map(
-    (status, i) => linha({ id: "n" + i, requestId: "req-n" + i, status }),
-  );
-  assertEquals(contarAcoesParaQuota(negadas), 0);
+  for (const status of ["denied", "rate_limited", "budget_denied", "circuit_open", "skipped", "DENIED"]) {
+    assertEquals(linhaConsomeQuota({ status, attempt: 1 }), false, status);
+  }
   for (const status of ["denied", "rate_limited", "budget_denied", "circuit_open", "skipped"]) {
     assert(STATUS_FORA_DA_QUOTA.includes(status), `filtro do servidor deve excluir '${status}'`);
   }
-  assert(!STATUS_FORA_DA_QUOTA.includes("error"), "falha chamou o provedor: conta");
+  for (const status of ["error", "request_error", "success", "fallback", "cancelled"]) {
+    assert(!STATUS_FORA_DA_QUOTA.includes(status), `'${status}' chamou o provedor: conta`);
+  }
 });
 
-Deno.test("IA-054 quota: falha com tokens e ação calculada sem medição CONTAM", () => {
-  assertEquals(
-    contarAcoesParaQuota([linha({ id: "e", requestId: "req-e", status: "error", inputTokens: 7, outputTokens: 3 })]),
-    1,
-  );
+Deno.test("IA-054 quota: ação calculada sem medição CONTA (senão vira bypass)", () => {
   // Linha de `registrarAcaoCalculada` / stream sem medição: success, tokens NULL,
-  // usage_unknown. Não cobra tokens, mas é AÇÃO — senão a quota vira bypass.
+  // usage_unknown. Não cobra tokens, mas é AÇÃO.
   const calculada = linha({ id: "c", requestId: "req-c", status: "success", usageUnknown: true });
   assertEquals(contaParaQuota(calculada).cobra, false, "pré-condição: não cobra");
-  assertEquals(linhaContaComoAcao(calculada), true);
-  assertEquals(contarAcoesParaQuota([calculada]), 1, "ação calculada consome cota");
-});
-
-Deno.test("IA-054 quota: sem identidade conta 1 por linha; id repetido conta uma vez", () => {
-  assertEquals(
-    contarAcoesParaQuota([
-      linha({ id: "s1", requestId: null, jobId: null }),
-      linha({ id: "s2", requestId: null, jobId: null }),
-    ]),
-    2,
-    "sem como agrupar: cada linha é uma ação (comportamento anterior preservado)",
-  );
-  const uma = linha({ id: "d1", requestId: null, jobId: null });
-  assertEquals(contarAcoesParaQuota([uma, { ...uma }]), 1, "reentrega de insert não dobra a cota");
-  assertEquals(contarAcoesParaQuota([]), 0);
+  assertEquals(linhaConsomeQuota(calculada), true);
 });
 
 Deno.test("IA-054 identidade da ação: o clique manda, o job é o plano B", () => {
