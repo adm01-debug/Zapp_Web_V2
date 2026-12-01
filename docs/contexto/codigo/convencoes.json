@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "docs(qa): auditoria completa do sistema e plano de correcao em 300 etapas (#3523)",
    "Talk X: dias da semana e \"não perturbe\" no wizard e no modal de limites, e busca no catálogo de filtros de segmento (#3510)",
    "Talk X: mapa de envios pela RPC agregada, régua visual com telas 13/14 e sub-abas Prévia/Sobreposição no segmento (X074, X004, X109) (#3512)",
    "Objeções analisadas no diálogo completo, fila sugerida pela IA validada antes de gravar e config de provedores só para admin (IA-077/102/149) (#3508)",
-   "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de \"24h\" no copiloto (IA-068/006/113/118) (#3507)",
-   "Dashboard: análises de IA sem teto de 1.000, presença real no ranking, série NPS no gráfico e fixtures de escala (DASH-033/060/063/093) (#3499)"
+   "IA: satisfação marcada como estimada, churn como índice 0–100 por regra com a origem de cada linha, e \"hoje\" separado de \"24h\" no copiloto (IA-068/006/113/118) (#3507)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

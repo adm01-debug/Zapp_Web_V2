@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "6f10751a0bb11f0732fc75cd40183689757ae5f6",
+  "sha": "7152451613d35897d453635180d4e9805406bf9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 10:13 UTC",
-  "files_total": 14887,
+  "generated_at": "2026-12-01 11:20 UTC",
+  "files_total": 14893,
   "code_files": 8400,
   "code_lines": 1270387
  },
@@ -440531,10 +440531,24 @@
   }
  },
  "git": {
-  "sha": "6f10751a0bb11f0732fc75cd40183689757ae5f6",
+  "sha": "7152451613d35897d453635180d4e9805406bf9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7152451",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs(qa): auditoria completa do sistema e plano de correcao em 300 etapas (#3523)",
+    "files": [
+     "docs/qa/00-RESUMO.md",
+     "docs/qa/01-INVENTARIO.md",
+     "docs/qa/02-CENARIOS.md",
+     "docs/qa/03-ACHADOS.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "6f10751",
     "date": "2026-12-01",
@@ -441127,17 +441141,6 @@
      "src/components/settings/MessagesSettings.tsx",
      "src/components/settings/__tests__/MessagesSettings.test.tsx"
     ]
-   },
-   {
-    "sha": "82baa7d",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "Widget de IA do dashboard mostra o total real de alertas ativos (DASH-068) (#3477)",
-    "files": [
-     "docs/pendencias/total-de-alertas-a-lista-recente-dash068.md",
-     "src/components/dashboard/AIStatsWidget.tsx",
-     "src/components/dashboard/__tests__/AIStatsWidget.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -441166,10 +441169,6 @@
     3
    ],
    [
-    "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
-    3
-   ],
-   [
     "src/components/inbox/AIConversationAssistant.tsx",
     3
    ],
@@ -441190,6 +441189,10 @@
     2
    ],
    [
+    "src/components/dashboard/__tests__/AIStatsWidget.test.tsx",
+    2
+   ],
+   [
     "src/hooks/analytics/__tests__/useAIStats.test.tsx",
     2
    ],
@@ -441206,10 +441209,6 @@
     2
    ],
    [
-    "src/components/dashboard/AIStatsWidget.tsx",
-    2
-   ],
-   [
     "supabase/functions/_shared/ai-conversation-pipeline.ts",
     2
    ],
@@ -441219,6 +441218,10 @@
    ],
    [
     "supabase/functions/classify-audio-meme/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/voice-agent/index.test.ts",
     2
    ]
   ]

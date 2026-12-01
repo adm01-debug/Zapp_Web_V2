@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f10751a0bb11f0732fc75cd40183689757ae5f6",
+  "commit": "7152451613d35897d453635180d4e9805406bf9f",
   "branch": "main",
-  "data_commit": "2026-12-01T10:12:08Z",
+  "data_commit": "2026-12-01T10:53:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "71524516",
+    "data": "2026-12-01",
+    "assunto": "docs(qa): auditoria completa do sistema e plano de correcao em 300 etapas (#3523)"
+   },
    {
     "sha": "6f10751a",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "ac7bf687",
     "data": "2026-12-01",
     "assunto": "Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)"
-   },
-   {
-    "sha": "8c6d4a67",
-    "data": "2026-12-01",
-    "assunto": "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)"
    }
   ],
-  "arquivos_mudados_7d": 2157,
+  "arquivos_mudados_7d": 2160,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15039,
+  "arquivos_total": 15045,
   "arquivos_codigo": 5335,
   "linhas_codigo": 988806,
   "rotas": 21,
@@ -331,7 +331,7 @@
   "testes": 2932,
   "workflows": 26,
   "scripts": 458,
-  "docs_md": 4004
+  "docs_md": 4010
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
