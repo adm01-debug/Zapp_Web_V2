@@ -63,7 +63,7 @@ const chartConfig = {
 export function AIStatsWidget() {
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodOption>(7);
   const [visibleSentiments, setVisibleSentiments] = useState<Set<SentimentType>>(new Set(['positive', 'negative', 'neutral']));
-  const { data: stats, isLoading } = useAIStats(selectedPeriod);
+  const { data: stats, isLoading, isError, refetch } = useAIStats(selectedPeriod);
 
   const toggleSentiment = (sentiment: SentimentType) => {
     setVisibleSentiments(prev => {
@@ -78,6 +78,26 @@ export function AIStatsWidget() {
       <Card className="border-secondary/20 bg-card">
         <CardHeader className="pb-3"><Skeleton className="h-6 w-40" /></CardHeader>
         <CardContent><div className="grid grid-cols-2 gap-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20" />)}</div></CardContent>
+      </Card>
+    );
+  }
+
+  // DASH-073/DASH-088: erro da query (ex.: RPC dashboard_sentiment_alerts) sem
+  // dado em cache não pode virar "0 análises / 0 alertas". Refetch que falha
+  // mantém o dado anterior, então só cai aqui quando não há nada para mostrar.
+  if (isError && stats === undefined) {
+    return (
+      <Card className="border-secondary/20 bg-card">
+        <CardHeader className="pb-3">
+          <CardTitle className="font-display text-lg text-foreground">Inteligência Artificial</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div data-testid="ai-stats-erro" role="alert" className="py-6 flex flex-col items-center gap-2 text-muted-foreground">
+            <AlertTriangle className="w-5 h-5 text-destructive" aria-hidden="true" />
+            <p className="text-sm">Não foi possível carregar as estatísticas de IA.</p>
+            <Button variant="outline" size="sm" className="h-7 text-xs" onClick={() => { void refetch(); }}>Tentar de novo</Button>
+          </div>
+        </CardContent>
       </Card>
     );
   }
