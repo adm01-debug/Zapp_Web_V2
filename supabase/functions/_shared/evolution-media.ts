@@ -182,6 +182,36 @@ export interface ParsedMessage {
   content: string;
   messageType: string;
   mediaUrl: string | null;
+  /** Resposta do cliente a botão/lista (L-02). */
+  interactiveReply?: boolean;
+}
+
+/**
+ * Texto que o cliente tocou numa resposta de botão/lista. Cobre o camelCase do
+ * v2/Baileys e o casing do pb.go no GO (oneof `Response.SelectedDisplayText`).
+ * Devolve '' quando o payload só traz o id.
+ */
+function interactiveReplyText(message: Record<string, unknown>): string {
+  const read = (node: unknown, ...keys: string[]): string => {
+    if (!isRecord(node)) return '';
+    for (const key of keys) {
+      const value = node[key];
+      if (typeof value === 'string' && value.trim()) return value;
+    }
+    return '';
+  };
+  const buttons = message.buttonsResponseMessage;
+  if (isRecord(buttons)) {
+    return read(buttons, 'selectedDisplayText') ||
+      read(buttons.Response, 'SelectedDisplayText', 'selectedDisplayText') ||
+      read(buttons.response, 'selectedDisplayText');
+  }
+  if (isRecord(message.templateButtonReplyMessage)) {
+    return read(message.templateButtonReplyMessage, 'selectedDisplayText');
+  }
+  if (isRecord(message.listResponseMessage)) return read(message.listResponseMessage, 'title');
+  const interactive = message.interactiveResponseMessage;
+  return isRecord(interactive) ? read(interactive.body, 'text') : '';
 }
 
 export function parseMessageContent(message: Record<string, unknown> | undefined, data: Record<string, unknown>): ParsedMessage {
@@ -264,6 +294,13 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
   } else if (message.pollCreationMessage) {
     messageType = 'poll';
     content = (message.pollCreationMessage as Record<string, unknown>).name as string || '[Enquete]';
+  } else if (
+    message.buttonsResponseMessage || message.templateButtonReplyMessage ||
+    message.listResponseMessage || message.interactiveResponseMessage
+  ) {
+    // L-02: resposta do cliente a botão/lista vira o texto que ele tocou.
+    // Sem rótulo, fica vazio e o webhook cai para o id selecionado.
+    return { content: interactiveReplyText(message), messageType: 'text', mediaUrl: null, interactiveReply: true };
   }
 
   return { content, messageType, mediaUrl };

@@ -13,9 +13,8 @@ import type { ConversationContact } from '@/types/chat';
  * único ponto — `src/services/contact-bulk.service.ts` continua gravando a
  * coluna (fora do escopo deste cartão, registrado no cartão).
  *
- * - `block` → bloqueio REAL na Evolution (`update-block-status`, mesmo fluxo de
- *   MessageContextActions), com Desfazer que desbloqueia de verdade. Sem
- *   instância resolvível nenhuma chamada acontece.
+ * - `block` → bloqueio REAL na Evolution (`update-block-status`), com Desfazer
+ *   que desbloqueia de verdade. Sem instância resolvível nenhuma chamada acontece.
  * - VIP saiu das ações rápidas: o marcador era a tag 'VIP' na tabela de
  *   contatos. A coluna dedicada (`is_vip`) ainda NÃO existe no schema
  *   (reconhecimento de 13/10), então não há onde persistir. O selo do cabeçalho

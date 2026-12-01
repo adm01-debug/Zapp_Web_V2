@@ -15,6 +15,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { checkRateLimit, errorResponse, requireEnv } from "./validation.ts";
 import { enforceAiCapability } from "./ai-feature-flags.ts";
+import { QUOTA_ATTEMPT_MAXIMO, STATUS_FORA_DA_QUOTA } from "./ai-usage.ts";
 
 /** Escopos do plano de IA-043. Cada escopo tem seu próprio contador compartilhado. */
 export type AiRateLimitScope = "user" | "org" | "service" | "provider";
@@ -224,7 +225,13 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
     return errorResponse(`Limite de IA por usuário excedido (${decision.limit}/min). Tente novamente em instantes.`, 429, req);
   }
 
-  // 3) Daily quota via ai_usage_logs (service role)
+  // 3) Daily quota via ai_usage_logs (service role). IA-054: conta AÇÕES com
+  //    contagem exata no servidor (HEAD, sem baixar linhas — não depende de
+  //    max_rows), usando SÓ campos gravados pelo servidor. NÃO agrupa por
+  //    request_id: ele vem do header do cliente e repetir o mesmo uuid faria o
+  //    dia inteiro valer 1 ação. Fora da conta: status sem chamada ao provedor
+  //    (negada, rate limit, orçamento, circuito) e retry da fila (attempt > 1).
+  //    A regra é a de `linhaConsomeQuota` (ai-usage.ts).
   const quota = opts.dailyQuota ?? DEFAULT_DAILY_QUOTA;
   try {
     const supabase = await getServiceClient();
@@ -234,9 +241,12 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
       .select("id", { count: "exact", head: true })
       .eq("user_id", userId)
       .eq("function_name", functionName)
-      .gte("created_at", since);
+      .gte("created_at", since)
+      .not("status", "in", `(${STATUS_FORA_DA_QUOTA.join(",")})`)
+      .or(`attempt.is.null,attempt.lte.${QUOTA_ATTEMPT_MAXIMO}`);
     if (error) {
-      // Fail open on infra error (do not block users)
+      // Fail open on infra error (do not block users). IA-054: decisão de
+      // produto (fail-open x fail-closed) segue pendente; comportamento mantido.
       return null;
     }
     if ((count ?? 0) >= quota) {
@@ -244,7 +254,7 @@ export async function enforceAiGuards(opts: AiGuardOptions): Promise<Response | 
       return errorResponse(`Cota diária de IA excedida (${quota}/dia). Tente novamente mais tarde.`, 429, req);
     }
   } catch (_e) {
-    // Fail open
+    // Fail open (IA-054: decisão pendente, ver acima)
     return null;
   }
   return null;

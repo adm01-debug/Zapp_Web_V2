@@ -55,7 +55,9 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
   // interna é checada à parte porque o painel lê `contact_notes`: se só ela
   // falhar, o retorno `{ noteSaved: false }` faz o diálogo avisar o sucesso
   // parcial em vez de esconder a perda.
-  const handleHandoff = async (agentId: string, comment: string): Promise<HandoffResult> => {
+  // O `briefing` (IA-100, foto da memória da conversa) vai só para a nota
+  // interna, nunca para o `note` da RPC: o evento de transferência fica igual.
+  const handleHandoff = async (agentId: string, comment: string, briefing?: string): Promise<HandoffResult> => {
     if (!UUID_RE.test(contactId)) {
       throw new Error('ID de contato inválido para transferência.');
     }
@@ -89,7 +91,8 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
     void queryClient.invalidateQueries({ queryKey: ['internal-notes', contactId] });
 
     let noteSaved = true;
-    if (trimmedComment) {
+    const trimmedBriefing = briefing?.trim() ?? '';
+    if (trimmedComment || trimmedBriefing) {
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
         .select('id')
@@ -104,7 +107,9 @@ export function RealtimeCollaboration({ contactId, className }: RealtimeCollabor
         const { error } = await supabase.from('contact_notes').insert({
           contact_id: contactId,
           author_id: profile.id,
-          content: `Transferido: ${trimmedComment}`,
+          content: [trimmedComment ? `Transferido: ${trimmedComment}` : 'Transferido.', trimmedBriefing]
+            .filter(Boolean)
+            .join('\n\n'),
         });
         noteError = error ?? null;
       }

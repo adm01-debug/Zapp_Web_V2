@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => {
   let gate: Promise<void> = Promise.resolve();
   return {
     counts: { messages: 2, contacts: 3, resolved: 1 },
-    dateFilters: [] as Array<{ table: string; from?: string; resolved?: boolean }>,
+    dateFilters: [] as Array<{ table: string; from?: string }>,
     resetGate: () => {
       release = null;
       gate = new Promise<void>((resolve) => { release = () => resolve(); });
@@ -27,28 +27,23 @@ const mocks = vi.hoisted(() => {
 vi.mock('@/integrations/supabase/client', () => {
   const builder = (table: string) => {
     let from: string | undefined;
-    let resolvedOnly = false;
 
     const result = () => {
       if (table === 'profiles') return { data: { id: 'profile-1', name: 'Ana' }, error: null };
       if (table === 'goals_configurations') return { data: [], error: null };
       if (table === 'messages') return { count: mocks.counts.messages, error: null };
-      if (table === 'contacts') {
-        return { count: resolvedOnly ? mocks.counts.resolved : mocks.counts.contacts, error: null };
-      }
+      // DASH-053: a taxa conta os encerramentos do perfil (`conversation_closures`).
+      if (table === 'conversation_closures') return { count: mocks.counts.resolved, error: null };
       return { data: null, error: null };
     };
 
     const record = () => {
-      mocks.dateFilters.push({ table, from, resolved: resolvedOnly });
+      mocks.dateFilters.push({ table, from });
     };
 
     const b = {} as Record<string, unknown>;
     b.select = () => b;
-    b.eq = (col: string, val: unknown) => {
-      if (col === 'conversation_status' && val === 'resolved') resolvedOnly = true;
-      return b;
-    };
+    b.eq = () => b;
     b.gte = (col: string, val: string) => {
       if (col === 'created_at') from = val;
       return b;
@@ -63,7 +58,13 @@ vi.mock('@/integrations/supabase/client', () => {
     ) => mocks.waitGate().then(() => { record(); return result(); }).then(onfulfilled, onrejected);
     return b;
   };
-  return { supabase: { from: (table: string) => builder(table) } };
+  return {
+    supabase: {
+      from: (table: string) => builder(table),
+      // DASH-054: contatos atendidos = `answeredTodayCount` da RPC dashboard_kpi.
+      rpc: () => mocks.waitGate().then(() => ({ data: { answeredTodayCount: mocks.counts.contacts }, error: null })),
+    },
+  };
 });
 
 vi.mock('@/hooks/auth/useAuth', () => ({

@@ -1,6 +1,9 @@
 # IA-009 — Kill switch (desligar IA no servidor)
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3494
+  Nova aba admin "Desligar IA" (`src/components/admin/AiKillSwitchTab.tsx` + `src/hooks/admin/useAiKillSwitch.ts`): lista as chaves `ai.capability.*` e `ai.provider.*` existentes e uma linha `ai.bot.<conexão>` por conexão, com estado, autor e horário da última alteração; ligar/desligar pede confirmação, grava por upsert (`key`, `enabled`, `updated_by`), registra `settings_changed` na auditoria e invalida o cache do `useFeatureFlag`.
+  Semântica igual à do servidor: conexão sem linha = ativa; `chatbot_l1` só aparece se a linha existir (a ausência vale desligado no servidor e a tela não cria essa chave). Aba visível só para admin (RLS só deixa admin gravar).
+  Fora: não há botão de apagar chave (apagar volta para "ligado por ausência"); efeito em produção não verificado com clique real.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

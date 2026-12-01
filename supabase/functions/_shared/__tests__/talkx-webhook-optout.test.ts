@@ -340,6 +340,71 @@ Deno.test("X030: resposta de botão com id 'talkx_optout' (X064) aciona o opt-ou
   }
 });
 
+Deno.test("L-02: botão comum com rótulo 'Sair' grava o rótulo e não suprime o contato", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    const supabase = fakeSupabase(chamadas, {
+      keywords: SEED,
+      recentSend: [{ id: "recip-1" }],
+      suppressions: ["supp-l02"],
+      autoreply: "MENSAGEM DO SETTING (fixture)",
+      instanceToken: "token-inst-1",
+    });
+
+    const { data, key } = traduzir(goButton("opt_1", "3EB0BTN-L02"));
+    await handleIncomingMessage(supabase, "inst-go-l02-a", data, key, "http://localhost:54321", "svc");
+
+    const ingest = chamadas.filter((c) => c.nome === "ingest_inbound_message");
+    assertEquals(ingest.length, 1);
+    assertEquals(ingest[0].args.p_content, "Sair", "o inbox mostra o texto que o cliente tocou");
+    assertEquals(ingest[0].args.p_message_type, "text");
+    assertEquals(
+      chamadas.some((c) => c.nome === "talkx_suppress_contact"),
+      false,
+      "o rótulo do botão não é casado com as palavras de opt-out",
+    );
+    assertEquals(fetchCalls.length, 0);
+  } finally {
+    restaurarFetch();
+    resetOptOutKeywordCache();
+  }
+});
+
+Deno.test("L-02: botão talkx_optout no casing do GO (selectedButtonID) aciona o opt-out", async () => {
+  resetOptOutKeywordCache();
+  instalarFetchFalso();
+  try {
+    prepararAmbiente();
+    const chamadas: Chamada[] = [];
+    const supabase = fakeSupabase(chamadas, {
+      keywords: SEED,
+      recentSend: [{ id: "recip-1" }],
+      suppressions: ["supp-go"],
+      autoreply: "MENSAGEM DO SETTING (fixture)",
+      instanceToken: "token-inst-1",
+    });
+
+    const payload = goIncoming("", "3EB0BTN-GOID");
+    (payload.data as Record<string, unknown>).Message = {
+      buttonsResponseMessage: { selectedButtonID: "talkx_optout", Response: { SelectedDisplayText: "Não quero mais" } },
+    };
+    const { data, key } = traduzir(payload);
+    await handleIncomingMessage(supabase, "inst-go-l02-b", data, key, "http://localhost:54321", "svc");
+
+    const ingest = chamadas.filter((c) => c.nome === "ingest_inbound_message");
+    assertEquals(ingest[0].args.p_content, "Não quero mais");
+    const supressoes = chamadas.filter((c) => c.nome === "talkx_suppress_contact");
+    assertEquals(supressoes.length, 1);
+    assertEquals(supressoes[0].args.p_reason, "Opt-out via mensagem: talkx_optout");
+  } finally {
+    restaurarFetch();
+    resetOptOutKeywordCache();
+  }
+});
+
 Deno.test("X030: talkx_optout enviado por fromMe não aciona opt-out", async () => {
   resetOptOutKeywordCache();
   instalarFetchFalso();
