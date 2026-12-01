@@ -5,7 +5,8 @@
  * deslogado `chromium`, sem `setup` e sem credencial. Prova, na tela real montada pelo
  * Vite:
  *  - o Dashboard carrega com dados (KPI "Resolvidas Hoje" vem da RPC `dashboard_kpi`);
- *  - admin vê e abre as 9 abas sem a seção cair no fallback do SectionErrorBoundary;
+ *  - admin vê e abre as 9 abas sem seção no fallback do SectionErrorBoundary (conferido depois
+ *    que as requisições da aba terminam, no DOM e no `[SectionError]` do console);
  *  - agente vê só Visão Geral, Metas e Satisfação (gating de DashboardView.tsx);
  *  - estado vazio (Relatórios sem nenhum relatório agendado);
  *  - estado de erro (`dashboard_contact_counts` negada → "Tentar de novo" recupera).
@@ -16,7 +17,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 import { bloquearRedeReal, json, mockAppShell, type Registro } from './fixtures/mapa-mocks';
-import { installFakeSession } from './fixtures/talkx-demo';
+import { FAKE_USER_ID, installFakeSession } from './fixtures/talkx-demo';
 
 const ABAS_STAFF = [
   'Visão Geral', 'Analytics', 'Metas', 'Inteligência Artificial', 'Métricas SLA',
@@ -40,12 +41,37 @@ const KPI = {
 };
 const CONTAGENS = { total: 42, open: 7, pending: 3, myActive: 2, queues: [] };
 
-type Contexto = { registro: Registro; errosPagina: string[]; contagensFalham: { valor: boolean } };
+type Contexto = {
+  registro: Registro;
+  errosPagina: string[];
+  /** `[SectionError]` do SectionErrorBoundary: com React 19 o erro capturado não vira `pageerror`. */
+  errosSecao: string[];
+  contagensFalham: { valor: boolean };
+  rede: { pendentes: number; ultimaAtividade: number };
+};
 
 async function prepararDashboard(page: Page, role: 'admin' | 'agent', contagensFalham = false): Promise<Contexto> {
   const registro: Registro = { writesApp: [], mapbox: [], redeBarrada: [] };
-  const ctx: Contexto = { registro, errosPagina: [], contagensFalham: { valor: contagensFalham } };
+  const ctx: Contexto = {
+    registro,
+    errosPagina: [],
+    errosSecao: [],
+    contagensFalham: { valor: contagensFalham },
+    rede: { pendentes: 0, ultimaAtividade: Date.now() },
+  };
   page.on('pageerror', (erro) => ctx.errosPagina.push(erro.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' && msg.text().includes('[SectionError]')) ctx.errosSecao.push(msg.text());
+  });
+  // Contador de requisições em voo: `abrirAba` só confere o fallback depois que as queries
+  // (e os chunks lazy) da aba responderam, senão a checagem passa com as seções ainda em loading.
+  const marcar = (delta: number) => {
+    ctx.rede.pendentes += delta;
+    ctx.rede.ultimaAtividade = Date.now();
+  };
+  page.on('request', () => marcar(1));
+  page.on('requestfinished', () => marcar(-1));
+  page.on('requestfailed', () => marcar(-1));
 
   await bloquearRedeReal(page, registro);
   await page.routeWebSocket(/supabase\.co/, (ws) => ws.close());
@@ -66,6 +92,12 @@ async function prepararDashboard(page: Page, role: 'admin' | 'agent', contagensF
     return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'content-range': '*/0' }, body: '[]' });
   });
   await installFakeSession(page);
+  // O OnboardingChecklist flutua sobre o canto direito do dashboard (AppShell.tsx, `absolute
+  // top-4 right-4 z-20`) e intercepta o clique nas abas da direita (Satisfação…). Dispensado
+  // pela mesma chave que o botão "dispensar" grava (useOnboardingChecklist.ts).
+  await page.addInitScript((id) => {
+    localStorage.setItem(`checklist_dismissed_${id}`, 'true');
+  }, FAKE_USER_ID);
   return ctx;
 }
 
@@ -81,17 +113,33 @@ async function gotoPronto(page: Page, alvo: string): Promise<void> {
   await expect(page.getByTestId(alvo)).toBeVisible({ timeout: 60_000 });
 }
 
-/** Clica na aba e confere: selecionada, painel visível e nenhuma seção no fallback de erro. */
-async function abrirAba(page: Page, nome: string): Promise<void> {
+/** Espera a rede ficar parada por `quietoMs` (nenhuma requisição em voo nesse intervalo). */
+async function esperarRedeQuieta(ctx: Contexto, quietoMs = 500): Promise<void> {
+  await expect
+    .poll(() => ctx.rede.pendentes === 0 && Date.now() - ctx.rede.ultimaAtividade >= quietoMs, {
+      message: 'requisições da aba não terminaram',
+      timeout: 15_000,
+    })
+    .toBe(true);
+}
+
+/**
+ * Clica na aba e confere: selecionada, painel visível e — depois que as queries da aba
+ * responderam — nenhuma seção no fallback do SectionErrorBoundary nem `[SectionError]` no console.
+ */
+async function abrirAba(page: Page, ctx: Contexto, nome: string): Promise<void> {
   const aba = page.getByTestId('dash-tabs').getByRole('tab', { name: nome, exact: true });
   await aba.click();
   await expect(aba).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel')).toBeVisible();
+  await esperarRedeQuieta(ctx);
   await expect(page.getByText(/^Erro em "/)).toHaveCount(0);
+  expect(ctx.errosSecao, `seção caiu no fallback na aba ${nome}`).toEqual([]);
 }
 
 function semFalhas(ctx: Contexto): void {
   expect(ctx.errosPagina, 'erro não tratado na página').toEqual([]);
+  expect(ctx.errosSecao, 'seção caiu no fallback do SectionErrorBoundary').toEqual([]);
   expect(ctx.registro.redeBarrada, 'requisição sem mock escapou para a rede real').toEqual([]);
 }
 
@@ -111,7 +159,7 @@ test.describe('Dashboard — smoke e abas por papel (E46 / DASH-094)', () => {
     await expect(abas).toHaveText(ABAS_STAFF);
 
     for (const nome of [...ABAS_STAFF.slice(1), ABAS_STAFF[0]]) {
-      await abrirAba(page, nome);
+      await abrirAba(page, ctx, nome);
     }
     await expect(page.getByTestId('dash-kpis')).toBeVisible();
     semFalhas(ctx);
@@ -131,7 +179,7 @@ test.describe('Dashboard — smoke e abas por papel (E46 / DASH-094)', () => {
     }
 
     for (const nome of [...ABAS_AGENTE.slice(1), ABAS_AGENTE[0]]) {
-      await abrirAba(page, nome);
+      await abrirAba(page, ctx, nome);
     }
     semFalhas(ctx);
   });
@@ -140,7 +188,7 @@ test.describe('Dashboard — smoke e abas por papel (E46 / DASH-094)', () => {
     const ctx = await prepararDashboard(page, 'admin');
     await gotoPronto(page, 'dash-tabs');
 
-    await abrirAba(page, 'Relatórios');
+    await abrirAba(page, ctx, 'Relatórios');
     await expect(page.getByText('Nenhum relatório agendado ainda')).toBeVisible({ timeout: 15_000 });
     semFalhas(ctx);
   });
