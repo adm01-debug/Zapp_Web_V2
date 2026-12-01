@@ -10,7 +10,10 @@ import { parseJsonObject } from "../_shared/ai-json.ts";
 
 // IA-089: intenções que dispensam fundamento na base. Comparação sem caixa e
 // sem acento; sinônimos comuns cobrem o modelo que foge do vocabulário pedido.
-const SMALL_TALK_INTENTS = new Set(['saudacao', 'despedida', 'cumprimento', 'greeting', 'farewell']);
+const SMALL_TALK_INTENTS = new Set([
+  'saudacao', 'despedida', 'cumprimento', 'agradecimento', 'confirmacao',
+  'greeting', 'farewell', 'thanks', 'acknowledgement',
+]);
 
 function isSmallTalkIntent(intent: string | null | undefined): boolean {
   if (!intent) return false;
@@ -266,7 +269,7 @@ Responda em JSON:
   "transfer_reason": null,
   "confidence": 0.95,
   "matched_article": "título do artigo usado ou null",
-  "detected_intent": "categoria da intenção: use exatamente 'saudacao' ou 'despedida' para cumprimentos e despedidas; senão suporte, vendas, reclamacao, etc",
+  "detected_intent": "categoria da intenção: use exatamente 'saudacao', 'despedida', 'agradecimento' ou 'confirmacao' para cumprimentos, despedidas, agradecimentos e confirmações curtas (ex.: 'ok, obrigado'); senão suporte, vendas, reclamacao, etc",
   "detected_sentiment": "positivo|neutro|negativo|critico"
 }`;
 

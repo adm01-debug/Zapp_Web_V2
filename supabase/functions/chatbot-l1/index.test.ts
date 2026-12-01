@@ -649,7 +649,7 @@ Deno.test("IA-089: base sem artigo relevante + pergunta factual → abstém (no_
 });
 
 Deno.test("IA-089: base sem artigo relevante + saudação → o bot responde", async () => {
-  for (const intencao of ["saudacao", "Saudação", "despedida"]) {
+  for (const intencao of ["saudacao", "Saudação", "despedida", "agradecimento", "Confirmação"]) {
     await comCenario(
       {
         fluxos: [flow("flow-a", CONEXAO_A)],

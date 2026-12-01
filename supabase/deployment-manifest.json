@@ -591,8 +591,8 @@
     },
     {
       "path": "supabase/functions/chatbot-l1/index.ts",
-      "bytes": 18970,
-      "sha256": "fb7cf24e329b38d102d79c5ce05ec0a41158494e4b3fc60ad3c9ef5fe444ba4e"
+      "bytes": 19131,
+      "sha256": "2e4c6f03c698a4e4e0a27e27d59dc06c6fba6c904e56c612fb22d174fc820b4a"
     },
     {
       "path": "supabase/functions/classify-audio-meme/index.ts",
@@ -1663,7 +1663,7 @@
       "name": "chatbot-l1",
       "entrypoint": "supabase/functions/chatbot-l1/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ad2de81e57360c7092385d07b18eaa1f1843b765dde415f79d9dd5d9a37bb874",
+      "source_sha256": "4f8791cf47519f6f4163b46ad834376c67543003f03e2404cab2caca1c6f7400",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -3051,5 +3051,5 @@
       ]
     }
   ],
-  "manifest_sha256": "212b6339a03267428776ba9b7a93844c88d043cba568bf0c99f80d4db601c765"
+  "manifest_sha256": "48a7d5a7ac09a1cea02d02742db8081940d168a9dfd7c5571419338e5fa937d3"
 }
