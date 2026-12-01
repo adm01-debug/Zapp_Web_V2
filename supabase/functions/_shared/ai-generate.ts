@@ -93,11 +93,15 @@ import {
   callLovableAI,
   callOpenAICompatible,
   classifyFailure,
+  LOVABLE_AI_ENDPOINT,
   withRetry,
 } from "./ai-providers.ts";
 import { extractTokenUsage, logAiUsage } from "./ai-usage.ts";
 import { releaseBudget, reserveBudget, settleBudget } from "./ai-budget.ts";
-import { validateAiProviderSecretName } from "./ai-provider-egress.ts";
+import {
+  validateAiProviderEndpoint,
+  validateAiProviderSecretBinding,
+} from "./ai-provider-egress.ts";
 import { admitAiProviderCall } from "./ai-circuit.ts";
 import { isAiProviderEnabled } from "./ai-feature-flags.ts";
 
@@ -544,8 +548,21 @@ async function loadProviders(): Promise<{ rows: AiProviderRow[]; loadError: stri
   }
 }
 
+/**
+ * Endpoint do provedor validado (IA-016) ou falha de configuração ANTES do fetch:
+ * só https público, sem credencial embutida, IP literal, porta não padrão ou
+ * hostname interno. A mensagem não repete a URL.
+ */
+function requireEndpoint(raw: string, label: string): string {
+  const result = validateAiProviderEndpoint(raw);
+  if (!result.ok) {
+    throw new ProviderConfigError(`Endpoint inválido para o provedor ${label}: ${result.reason}.`);
+  }
+  return raw;
+}
+
 /** Segredo do provedor ou falha de configuração (nunca chamar sem chave). */
-function requireSecret(secretName: string | null, label: string): string {
+function requireSecret(secretName: string | null, label: string, endpoint: string): string {
   if (!secretName) {
     throw new ProviderConfigError(`api_key_secret_name nao configurado para o provedor ${label}.`);
   }
@@ -553,7 +570,8 @@ function requireSecret(secretName: string | null, label: string): string {
   // na ALLOWLIST explícita de credenciais de provedor — `SUPABASE_SERVICE_ROLE_KEY`
   // e qualquer outro secret (de infraestrutura ou não enumerado) não pode virar
   // credencial de provedor e sair pelo endpoint.
-  const secretValidation = validateAiProviderSecretName(secretName);
+  // IA-017: além do nome, a chave só sai para o host do próprio provedor.
+  const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
   if (!secretValidation.ok) {
     throw new ProviderConfigError(`Nome de secret inválido para o provedor ${label}: ${secretValidation.reason}.`);
   }
@@ -588,7 +606,7 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
 
   switch (provider.provider_type) {
     case "lovable_ai": {
-      const apiKey = requireSecret("LOVABLE_API_KEY", label);
+      const apiKey = requireSecret("LOVABLE_API_KEY", label, LOVABLE_AI_ENDPOINT);
       // Só o que o adaptador monta: ele não aceita `config`, então temperature/extraBody
       // não têm por onde viajar neste ramo.
       return () =>
@@ -606,7 +624,8 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
       if (!provider.api_endpoint) {
         throw new ProviderConfigError(`Endpoint da API nao configurado para o provedor ${label}.`);
       }
-      const apiKey = requireSecret(provider.api_key_secret_name, label);
+      const endpoint = requireEndpoint(provider.api_endpoint, label);
+      const apiKey = requireSecret(provider.api_key_secret_name, label, endpoint);
       const raw = asPlainObject(provider.config);
       // Ordem: allowlist do config do provedor, depois o extraBody do chamador filtrado;
       // `headers` e `temperature` explícitos vencem (config não pode sobrescrever).
@@ -616,7 +635,6 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
         headers: filterHeaders(raw["headers"]),
       };
       if (args.temperature !== null) config["temperature"] = args.temperature;
-      const endpoint = provider.api_endpoint;
       return () =>
         callOpenAICompatible({
           endpoint,
@@ -633,14 +651,15 @@ function buildDispatch(args: DispatchArgs): () => Promise<Response> {
       if (!provider.api_endpoint) {
         throw new ProviderConfigError(`Endpoint nao configurado para o provedor ${label}.`);
       }
-      const endpoint = provider.api_endpoint;
+      const endpoint = requireEndpoint(provider.api_endpoint, label);
       const secretName = provider.api_key_secret_name;
       // IA-EGRESS-001: o webhook também recebe a chave por cabeçalho. O NOME vem do
       // banco (configurável) e só passa se estiver na allowlist de credenciais de
       // provedor — sem isso, um nome de secret de infraestrutura sairia daqui.
       let apiKey: string | undefined;
       if (secretName) {
-        const secretValidation = validateAiProviderSecretName(secretName);
+        // IA-017: a chave só vai ao webhook se o host dele for o do provedor da chave.
+        const secretValidation = validateAiProviderSecretBinding(secretName, endpoint);
         if (!secretValidation.ok) {
           throw new ProviderConfigError(`Nome de secret inválido para o provedor ${label}: ${secretValidation.reason}.`);
         }
