@@ -9,19 +9,16 @@ import { endOfDay, parseISO, startOfDay } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useTalkXMonitor } from '@/hooks/integrations/useTalkXMonitor';
 import { useTalkXRecipientsPage } from '@/hooks/integrations/useTalkXRecipientsPage';
-import { motion } from 'framer-motion';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as ReTooltip, ResponsiveContainer } from 'recharts';
 import { CHART_TICK_FONT_SIZE, CHART_TOOLTIP_FONT_SIZE } from '@/lib/chart-theme';
 import { Progress } from '@/components/ui/progress';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Pill, InitialsAvatar } from '@/components/dashboard/overview/DashboardCard';
 import { cn } from '@/lib/utils';
 import type { TalkXCampaign, TalkXRecipient } from '@/hooks/integrations/useTalkX';
 import { useTalkXLifecycle, TalkXLifecycleDialog } from './useTalkXLifecycle';
 import { useTalkXEvents } from '@/hooks/integrations/useTalkXEvents';
 import { useTalkXLiveChannel } from '@/hooks/integrations/useTalkXLiveChannel';
 import { useTalkXConnectionStatus } from '@/hooks/integrations/useTalkXConnectionStatus';
-import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, RECIPIENT_STATUS, fmtInt, pct, fmtDateTime, fmtAgo } from './talkxShared';
+import { IconTile, RailCard, MetaRow, StatusPill, CAMPAIGN_STATUS, fmtInt, pct, fmtDateTime, fmtAgo } from './talkxShared';
 import { TalkXLiveKpiRow, type TalkXLiveKpiPanel } from './tracking/TalkXLiveKpiRow';
 import { TalkXServerResumePrecheck } from './tracking/TalkXServerResumePrecheck';
 import { useTalkXServerResumePrecheck } from '@/hooks/integrations/useTalkXServerResumePrecheck';
@@ -31,6 +28,7 @@ import { TalkXHealthCard } from './tracking/TalkXHealthCard';
 import { TalkXEngineAlertsCard } from './tracking/TalkXEngineAlertsCard';
 import { campaignPauseReason, talkxStallWindowMs } from './tracking/talkxHealth';
 import { TalkXRecipientRowActions } from './tracking/TalkXRecipientRowActions';
+import { TalkXRecipientsTable } from './tracking/TalkXRecipientsTable';
 interface Props {
   campaignId: string;
   onBack?: () => void;
@@ -67,6 +65,8 @@ export function TalkXLiveMonitor({
   // X145: quando o cabeçalho da aba Monitor manda o filtro, ele é a fonte; sem ele o
   // select do card de destinatários continua sendo o dono do estado.
   const [localStatusFilter, setLocalStatusFilter] = useState('all');
+  // X150: busca por nome/telefone da aba Destinatários (vai à RPC paginada).
+  const [recipientSearch, setRecipientSearch] = useState('');
   const statusFilter = statusFilterProp ?? localStatusFilter;
   const setStatusFilter = onStatusFilterChange ?? setLocalStatusFilter;
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -102,15 +102,10 @@ export function TalkXLiveMonitor({
     campaignId,
     status: statusFilter === 'all' ? null : statusFilter,
     segmentId,
+    search: recipientSearch,
     refetchInterval: liveChannel.live ? false : (liveChannel.tablePollMs ?? REFETCH),
   });
-  const {
-    rows: recipients,
-    isLoading: recipientsLoading,
-    isError: recipientsError,
-    error: recipientsErrorObj,
-    refetch: refetchRecipients,
-  } = recipientsPage;
+  const { refetch: refetchRecipients } = recipientsPage;
 
   // Elapsed timer — Date.now() runs in effect/callback, never in render body
   useEffect(() => {
@@ -323,42 +318,34 @@ export function TalkXLiveMonitor({
       )}
 
       {tab==='recipients' && (
-        <section className="rounded-2xl bg-card border border-border/70 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border/50">
-            <p className="text-sm font-bold text-foreground">Destinatários</p>
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger aria-label="Filtrar status" className="h-8 w-auto bg-input/40 border-border/70 text-xs min-w-[130px]"><SelectValue placeholder="Todos"/></SelectTrigger>
-              <SelectContent><SelectItem value="all">Todos</SelectItem>{Object.entries(RECIPIENT_STATUS).map(([v,m]) => <SelectItem key={v} value={v}>{m.label}</SelectItem>)}</SelectContent>
-            </Select>
-          </div>
-          <TalkXQueryBoundary
-            query={{ isLoading: recipientsLoading, isError: recipientsError, error: recipientsErrorObj }}
-            entity="listas de destinatários"
-            onRetry={() => refetchRecipients()}
-            skeleton={<div className="p-4"><TalkXSkeletonRows rows={5} /></div>}
-            isEmpty={recipients.length === 0}
-            empty={<div className="py-4"><TalkXEmptyState icon={Inbox} title="Nenhum destinatário encontrado" description="Ajuste o filtro de status ou aguarde os primeiros envios." /></div>}
-          >
-            <div className="max-h-[480px] overflow-auto divide-y divide-border/40">
-              {recipients.map((r,i) => {
-                const sm = RECIPIENT_STATUS[r.status]??RECIPIENT_STATUS.pending;
-                return (
-                  <motion.div key={r.id} initial={{opacity:0,x:-8}} animate={{opacity:1,x:0}} transition={{delay:Math.min(i*.02,.4)}} className="flex items-center gap-3 px-4 py-3 hover:bg-muted/20">
-                    <InitialsAvatar name={r.contacts?.name||'?'} src={r.contacts?.avatar_url} size={32}/>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-medium text-foreground truncate">{r.contacts?.name||'Desconhecido'}</p>
-                      {r.personalized_message && <p className="text-2xs text-foreground-secondary truncate">{r.personalized_message}</p>}
-                      {r.error_message && <p className="text-2xs text-dash-red truncate">{r.error_message}</p>}
-                    </div>
-                    <Pill label={sm.label} tone={sm.tone}/>
-                    {r.sent_at && <span className="text-3xs text-muted-foreground shrink-0">{fmtAgo(r.sent_at)}</span>}
-                    <TalkXRecipientRowActions recipient={r} onActionDone={() => { void qc.invalidateQueries({ queryKey: ['talkx-recipients-monitor', campaignId, statusFilter] }); }} />
-                  </motion.div>
-                );
-              })}
-            </div>
-          </TalkXQueryBoundary>
-        </section>
+        // X150: a mesma tabela da campanha em andamento (busca, filtro, "Carregar mais"),
+        // alimentada pela paginação aberta acima — o canal ao vivo e o "Atualizar"
+        // continuam valendo. Depois de reenviar/bloquear, a lista é refeita pela raiz
+        // da chave do hook (`talkx-recipients-page`).
+        <TalkXRecipientsTable
+          campaignId={campaignId}
+          source={recipientsPage}
+          status={statusFilter}
+          onStatusChange={setStatusFilter}
+          search={recipientSearch}
+          onSearchChange={setRecipientSearch}
+          showKpis={false}
+          showAvatar
+          statusAriaLabel="Filtrar status"
+          renderContactExtra={(r) => (
+            <>
+              {r.personalized_message && <p className="text-2xs text-foreground-secondary truncate">{r.personalized_message}</p>}
+              {r.error_message && <p className="text-2xs text-dash-red truncate">{r.error_message}</p>}
+              {r.sent_at && <p className="text-3xs text-muted-foreground">{fmtAgo(r.sent_at)}</p>}
+            </>
+          )}
+          renderRowActions={(r) => (
+            <TalkXRecipientRowActions
+              recipient={r}
+              onActionDone={() => { void qc.invalidateQueries({ queryKey: ['talkx-recipients-page', campaignId] }); }}
+            />
+          )}
+        />
       )}
 
       {tab==='timeline' && (
