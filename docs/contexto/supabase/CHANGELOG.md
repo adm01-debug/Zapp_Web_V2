@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 09:26 UTC
+
+- **functions** alterado (2): `public.dashboard_hourly_volume(p_days integer, p_queue uuid, p_agent uuid)`, `public.dashboard_sentiment_alerts(p_since timestamp with time zone)`
+
 ## 2026-12-01 07:23 UTC
 
 - **functions** alterado (1): `public.remove_team_member(p_conversation_id uuid, p_profile_id uuid)`

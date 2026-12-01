@@ -54674,11 +54674,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/business/useDemandPrediction.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260925172511_dashboard_fase4_filters_e31_e32_e33.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54878,11 +54882,15 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/analytics/useAIStats.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260925230700_revoke_anon_execute_dashboard_sentiment_alerts.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
