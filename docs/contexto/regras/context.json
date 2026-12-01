@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "62e47abc2ef89d9ca4b9a2375d3a86e9f0e18233",
+  "sha": "61ad1a481e7032e60a81251e18adfb8da6a67fde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 18:34 UTC",
+  "generated_at": "2026-12-01 19:15 UTC",
   "files_total": 14895,
   "code_files": 8401,
   "code_lines": 1270542
@@ -440550,10 +440550,23 @@
   }
  },
  "git": {
-  "sha": "62e47abc2ef89d9ca4b9a2375d3a86e9f0e18233",
+  "sha": "61ad1a481e7032e60a81251e18adfb8da6a67fde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "61ad1a4",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)",
+    "files": [
+     "docs/qa/00-RESUMO.md",
+     "docs/qa/01-INVENTARIO.md",
+     "docs/qa/03-ACHADOS.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "62e47ab",
     "date": "2026-12-01",
@@ -441136,25 +441149,6 @@
      "src/hooks/integrations/__tests__/useTalkXCampaignMessagesPage.test.ts",
      "src/hooks/integrations/useTalkXCampaignMessagesPage.ts"
     ]
-   },
-   {
-    "sha": "fb098c7",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Metas do agente: \"Contatos Atendidos\" conta conversas respondidas e \"Taxa de Resolução\" conta encerramentos (#3484)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/contatos-atendidos-reais-dash054.md",
-     "docs/pendencias/resolua-a-o-por-fatos-operacionais-dash053.md",
-     "src/components/dashboard/GoalsConfigDialog.tsx",
-     "src/components/dashboard/__tests__/GoalsDashboard.test.tsx",
-     "src/hooks/__tests__/useGoalNotifications.goal-types.test.ts",
-     "src/hooks/analytics/__tests__/useGoalNotifications.idempotencia.test.tsx",
-     "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
-     "src/hooks/analytics/goalCounts.ts",
-     "src/hooks/analytics/useGoalNotifications.ts",
-     "src/hooks/analytics/useGoalsDashboard.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -441168,7 +441162,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    5
+    4
    ],
    [
     "docs/talkx/ESTADOS.md",
@@ -441185,6 +441179,26 @@
    [
     "src/components/inbox/AIConversationAssistant.tsx",
     3
+   ],
+   [
+    "docs/qa/00-RESUMO.md",
+    2
+   ],
+   [
+    "docs/qa/01-INVENTARIO.md",
+    2
+   ],
+   [
+    "docs/qa/03-ACHADOS.md",
+    2
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    2
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    2
    ],
    [
     "src/components/talkx/TalkXCampaignRunning.tsx",
@@ -441216,26 +441230,6 @@
    ],
    [
     "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/ai-tools/HistoryTab.tsx",
-    2
-   ],
-   [
-    "supabase/functions/_shared/ai-conversation-pipeline.ts",
-    2
-   ],
-   [
-    "supabase/functions/ai-conversation-analysis/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/classify-audio-meme/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/voice-agent/index.test.ts",
     2
    ]
   ]

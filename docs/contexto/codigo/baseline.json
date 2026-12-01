@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62e47abc2ef89d9ca4b9a2375d3a86e9f0e18233",
+  "commit": "61ad1a481e7032e60a81251e18adfb8da6a67fde",
   "branch": "main",
-  "data_commit": "2026-12-01T18:32:46Z",
+  "data_commit": "2026-12-01T19:11:39Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "61ad1a48",
+    "data": "2026-12-01",
+    "assunto": "docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)"
+   },
    {
     "sha": "62e47abc",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "352de8d5",
     "data": "2026-12-01",
     "assunto": "Multiplix: mensagem com contador de caracteres e aviso de variável desconhecida (F76) (#3482)"
-   },
-   {
-    "sha": "ba72de50",
-    "data": "2026-12-01",
-    "assunto": "Card de promessas mostra quem prometeu e selo \"Vencida\" (#3481)"
    }
   ],
   "arquivos_mudados_7d": 2134,
@@ -234,12 +234,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 9
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/types-sync.yml",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "playwright.config.ts",
     "mudancas": 5
    }
   ],

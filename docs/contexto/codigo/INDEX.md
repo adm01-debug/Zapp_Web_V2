@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62e47abc2ef89d9ca4b9a2375d3a86e9f0e18233` (2026-12-01T18:32:46Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `61ad1a481e7032e60a81251e18adfb8da6a67fde` (2026-12-01T19:11:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 98661 nós · 165918 arestas · 9061 comunidades · grafo do commit `62e47abc`
-- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), react (1222), lucide-react (1176), cn (1173), vitest (827), ExternalProductManagement.tsx (727), DashboardView.tsx (711), ref_node_fs (698), e2e-isolated-runtime.unit.mjs (414), useTalkXSegments.ts (369), errorResponse (347), TalkXOverview.tsx (338)
+- 98661 nós · 165927 arestas · 9104 comunidades · grafo do commit `61ad1a48`
+- comunidades maiores: Communities (9103 total, 3575 thin omitted) (5507), cn (1340), react (1262), lucide-react (1164), vitest (793), ref_node_fs (693), DashboardView.tsx (642), ExternalProductManagement.tsx (622), TeamMessageItem.tsx (451), e2e-isolated-runtime.unit.mjs (435), validation.ts (391), AiTab.tsx (380)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), requireEnv() (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -421,8 +421,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/schema-manifest.json (15)
 - supabase/schema-catalog.json (14)
 - .github/workflows/db-guard.yml (11)
-- .github/workflows/ci.yml (9)
 - scripts/db-audit/grants-baseline.json (9)
+- .github/workflows/ci.yml (8)
 - docs/agentes/github-ci.md (8)
 - scripts/automation.config.json (8)
 - docs/ci/README.md (7)
@@ -549,6 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `61ad1a48` docs(qa): revalidar os 114 achados da auditoria contra a main de hoje e marcar as etapas obsoletas do plano (#3527)
 - 2026-12-01 `62e47abc` fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)
 - 2026-12-01 `299f629d` fix(db): ativar/desativar perfil passa a exigir admin e deixa trilha (A-039) (#3526)
 - 2026-12-01 `8f712299` fix(deps): cross-spawn 7.1.2 também no bun.lock (#3524)
@@ -563,7 +564,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `61d572d3` E2E do Dashboard: smoke com dados, 9 abas por papel e estado de erro (E46, DASH-094) (#3500)
 - 2026-12-01 `4d9661cf` Dashboard: erro distinto de vazio, alertas de IA para supervisor, previsão sem corte/NaN e cabeçalho de seção acessível 
 - 2026-12-01 `4450cff6` IA: análise recebe fila/canal/atendente reais, marca análise desatualizada, mostra erros das ferramentas e valida saída 
-- 2026-12-01 `a31a563c` Chave de IA só vai ao host do próprio provedor, destino validado antes do fetch, cache limpo na troca de usuário/papel e
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
