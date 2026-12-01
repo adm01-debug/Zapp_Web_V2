@@ -278,7 +278,7 @@ export async function handleTalkxLink(req: Request, deps: TalkxLinkDeps): Promis
       p_campaign_id:  rec.campaign_id,
       p_external_ref: externalRefForRpc,
       p_value:        (typeof value === "number" ? value : null),
-      p_source:       source ?? "webhook",
+      p_source:       source ?? "api",
       p_currency:     currency ?? null,
       p_link_id:      link_id ?? null,
       p_recipient_id: recipient_id,
