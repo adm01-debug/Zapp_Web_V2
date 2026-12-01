@@ -1,6 +1,9 @@
 # IA-089 — Abster-se sem fundamento
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3486
+  - `chatbot-l1` separa falha da busca na base (`handled:false`, `reason:'kb_unavailable'`, sem chamar a IA) de base sem artigo relevante (`reason:'no_kb_match'`, `transfer_reason:'no_grounding'`).
+  - Removido o fallback que injetava 5 artigos publicados quaisquer como "mais relevantes"; sem artigo, só saudação/despedida (`detected_intent`) é respondida, e citar artigo não recuperado também abstém.
+  - Provado por `supabase/functions/chatbot-l1/index.test.ts` (casos IA-089). Fora: UI não exibe o motivo (nenhum front lê `reason` do chatbot-l1) e o volume de respostas automáticas deve cair onde a busca não acha artigo — medir pelos logs.
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
