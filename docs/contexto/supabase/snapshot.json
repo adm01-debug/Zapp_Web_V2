@@ -60118,7 +60118,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 37,
+          "code_total_files": 38,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -60282,7 +60282,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 429,
+          "code_total_files": 430,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -61492,11 +61492,17 @@
             {
               "file": "supabase/migrations/20261015211601_auditoria_config_operacional.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.prevent_profile_privilege_escalation"
+          ],
           "triggers": [],
           "views": []
         },
@@ -63657,9 +63663,13 @@
             {
               "file": "supabase/migrations/20260318121449_24b7aa75-6b70-4eb0-80e0-ba5b9bcc0220.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130160000_profiles_is_active_so_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -63669,10 +63679,10 @@
         },
         "comment": null,
         "config": [
-          "search_path=public, pg_temp"
+          "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e3094ccd28723405",
+        "definition_sha": "782d64d22f80f0de",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -92692,6 +92702,12 @@
         "statements": 8,
         "statements_sha": "e8c320a3a992c54b",
         "version": "20261129190100"
+      },
+      {
+        "name": "profiles_is_active_so_admin",
+        "statements": 2,
+        "statements_sha": "3a46e6d5009cd594",
+        "version": "20261130160000"
       }
     ],
     "policies": [

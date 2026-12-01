@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 18:22 UTC
+
+- **functions** alterado (4): `public.is_admin(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.log_audit_event(p_action text, p_entity_type text, p_entity_id text, p_details jsonb, p_user_agent text)`, `public.prevent_profile_privilege_escalation()`
+- **migrations** adicionado (1): `20261130160000_profiles_is_active_so_admin`
+
 ## 2026-12-01 10:18 UTC
 
 - **functions** alterado (1): `public.talkx_campaign_heatmap(p_campaign_id uuid)`
