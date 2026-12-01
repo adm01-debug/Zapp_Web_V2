@@ -1,6 +1,7 @@
 import { Trophy, Medal } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { DashboardCard, SectionHeader, CardSelect } from './DashboardCard';
+import { OwnPeriodBadge } from './OwnPeriodBadge';
 import { getInitials, getAvatarColor } from '@/lib/avatar-colors';
 import type { LeaderboardAgent } from '@/hooks/gamification/useLeaderboard';
 import { cn } from '@/lib/utils';
@@ -30,6 +31,7 @@ export function TeamHighlightCard({ agents, timeRange, onTimeRangeChange, slaRat
       <SectionHeader
         icon={Trophy}
         title="Equipe em Destaque"
+        badge={<OwnPeriodBadge label="SLA: hoje" detail="Não segue o filtro do topo: o ranking usa o seletor deste cartão e a coluna de SLA é sempre de hoje." />}
         tileSize={44}
         right={(
           <CardSelect

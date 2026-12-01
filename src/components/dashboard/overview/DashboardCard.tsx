@@ -64,9 +64,11 @@ interface SectionHeaderProps {
   tileColor?: keyof typeof sectionTileColor;
   /** Ícone em cor sólida sem tile (mockup "Destaque do dia" ★ amarelo). */
   iconClassName?: string;
+  /** Selo ao lado do título (ex.: `OwnPeriodBadge`), na mesma linha — não muda a altura do cabeçalho. */
+  badge?: ReactNode;
 }
 
-export function SectionHeader({ icon: Icon, title, subtitle, tileSize, right, size = 'md', tileColor = 'blue', iconClassName }: SectionHeaderProps) {
+export function SectionHeader({ icon: Icon, title, subtitle, tileSize, right, size = 'md', tileColor = 'blue', iconClassName, badge }: SectionHeaderProps) {
   const lg = size === 'lg';
   return (
     <div className={cn('flex items-center gap-3', lg ? 'mb-4' : 'mb-2')}>
@@ -86,7 +88,14 @@ export function SectionHeader({ icon: Icon, title, subtitle, tileSize, right, si
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className={cn('font-bold text-foreground truncate', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
+        {badge ? (
+          <div className="flex items-center gap-1.5 min-w-0">
+            <p className={cn('font-bold text-foreground truncate', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
+            {badge}
+          </div>
+        ) : (
+          <p className={cn('font-bold text-foreground truncate', lg ? 'text-lg tracking-[-0.01em]' : 'text-[15px]')}>{title}</p>
+        )}
         {subtitle && <p className={cn('text-foreground-secondary truncate', lg ? 'text-[13px] mt-0.5' : 'text-xs')}>{subtitle}</p>}
       </div>
       {right}

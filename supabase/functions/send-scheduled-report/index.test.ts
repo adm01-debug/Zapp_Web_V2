@@ -4,7 +4,7 @@
 // rejeitado; admin/supervisor e cron válido admitidos; zero lookup de
 // relatório / Resend / efeito service-role após rejeição; usuário comum não
 // recebe reportData.
-import { handleScheduledReport, isTrustedRecipient, occurrenceKeyFor, resolveTrustedDomains } from "./index.ts";
+import { handleScheduledReport, isTrustedRecipient, nextScheduledSend, occurrenceKeyFor, resolveTrustedDomains } from "./index.ts";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -786,7 +786,8 @@ Deno.test("dash083: config biweekly avança +14 dias (08:00)", async () => {
       // 00:00 UTC (14 + 8/24 − 0/24). O limite antigo (>= 13.4) falhava
       // deterministicamente para runs entre ~22h24 e 00h00 UTC.
       assert(diffDays >= 13.3 && diffDays <= 14.6, `biweekly deve avançar ~14 dias, veio ${diffDays}`);
-      assert(new Date(next).getHours() === 8, `biweekly deve cair às 08:00, veio ${new Date(next).getHours()}`);
+      // DASH-082: 08:00 de Brasília = 11:00Z (antes era 08:00 no fuso do runtime = 05:00 de Brasília).
+      assert(new Date(next).getUTCHours() === 11, `biweekly deve cair às 08:00 de Brasília (11Z), veio ${new Date(next).toISOString()}`);
     });
   } finally {
     resend.restore();
@@ -1092,4 +1093,39 @@ Deno.test("dash085: tabela legada scheduled_reports não revalida dono (sem regr
   );
   assert(res.status === 200, `esperado 200, recebido ${res.status}`);
   assert(!mock.fromCalls.includes("profiles"), "o legado não consulta o dono");
+});
+
+// DASH-082 — calendário real: 08:00 de Brasília (11:00Z), dias contados no calendário de SP.
+// Os mesmos casos estão em src/lib/__tests__/scheduledReportSchedule.test.ts (cópia do front).
+Deno.test("dash082: daily às 23:30 de SP (02:30Z do dia seguinte) vai para o dia seguinte de SP às 11:00Z", () => {
+  const next = nextScheduledSend("daily", new Date("2026-03-11T02:30:00Z")); // 10/03 23:30 SP
+  assert(next === "2026-03-11T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: weekly num domingo 22h de SP (segunda em UTC) cai na segunda seguinte de SP, não 7 dias depois", () => {
+  const next = nextScheduledSend("weekly", new Date("2026-03-16T01:00:00Z")); // dom 15/03 22:00 SP
+  assert(next === "2026-03-16T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: weekly agendado numa segunda vai para a segunda seguinte", () => {
+  const next = nextScheduledSend("weekly", new Date("2026-03-16T12:00:00Z")); // seg 16/03 09:00 SP
+  assert(next === "2026-03-23T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: biweekly +14 dias de SP às 11:00Z", () => {
+  const next = nextScheduledSend("biweekly", new Date("2026-03-11T02:30:00Z")); // 10/03 SP
+  assert(next === "2026-03-24T11:00:00.000Z", String(next));
+});
+
+Deno.test("dash082: monthly às 22h de SP do último dia → dia 1 do mês seguinte de SP às 11:00Z", () => {
+  const next = nextScheduledSend("monthly", new Date("2026-04-01T01:00:00Z")); // 31/03 22:00 SP
+  assert(next === "2026-04-01T11:00:00.000Z", String(next));
+  const dez = nextScheduledSend("monthly", new Date("2026-12-15T15:00:00Z"));
+  assert(dez === "2027-01-01T11:00:00.000Z", String(dez));
+});
+
+Deno.test("dash082: custom → null; frequência desconhecida → o instante atual", () => {
+  const agora = new Date("2026-03-10T15:00:00Z");
+  assert(nextScheduledSend("custom", agora) === null, "custom é sob demanda");
+  assert(nextScheduledSend("a_cada_minuto", agora) === agora.toISOString(), "desconhecida fica no instante atual");
 });

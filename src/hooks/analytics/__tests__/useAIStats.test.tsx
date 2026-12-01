@@ -362,9 +362,9 @@ describe('useAIStats — série por dia', () => {
     expect(serie[0].date).not.toBe(serie[1].date);
   });
 
-  it.fails('o rótulo do dia é o dia local da análise (não o dia anterior)', async () => {
-    // `new Date(chave)` lê `yyyy-MM-dd` como meia-noite UTC: em UTC-3 o rótulo sai
-    // com o dia ANTERIOR (defeito que src/lib/localDay.ts documenta e corrige).
+  it('o rótulo do dia é o dia local da análise (não o dia anterior)', async () => {
+    // Antes `new Date(chave)` lia `yyyy-MM-dd` como meia-noite UTC e, em UTC-3, o rótulo saía
+    // com o dia ANTERIOR; agora o rótulo vem direto da chave (appDayKeyLabel, DASH-008).
     const { result } = await esperarStats(7);
     const serie = result.current.data?.sentimentTrend ?? [];
 

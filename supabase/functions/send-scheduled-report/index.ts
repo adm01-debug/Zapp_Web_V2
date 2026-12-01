@@ -242,7 +242,7 @@ export async function handleScheduledReport(
         if (isCron && report.frequency !== "custom") {
           const { error: skipError } = await supabase
             .from(lookupTable)
-            .update({ next_send_at: calculateNextSend(report.frequency) })
+            .update({ next_send_at: nextScheduledSend(String(report.frequency ?? "")) })
             .eq("id", recordId)
             .select("id");
           if (skipError) {
@@ -501,7 +501,7 @@ export async function handleScheduledReport(
 
     // DASH-083: custom é sob demanda (botão "Enviar agora") — nunca avança o
     // `next_send_at`; o cron volta a elegê-lo por `next_send_at IS NULL`.
-    const nextSendAt = report.frequency === "custom" ? null : calculateNextSend(report.frequency);
+    const nextSendAt = report.frequency === "custom" ? null : nextScheduledSend(String(report.frequency ?? ""), now);
     const { data: updatedRows, error: scheduleError } = await supabase
       .from(lookupTable)
       .update({
@@ -670,15 +670,70 @@ export async function ownerStillPrivileged(
   return { ok: true };
 }
 
-function calculateNextSend(frequency: string): string {
-  const next = new Date();
+/** Fuso do calendário dos relatórios: a UI promete "às 8h" de Brasília (DASH-082). */
+const REPORT_TIMEZONE = "America/Sao_Paulo";
+const REPORT_HOUR = 8;
+
+/** Dia de calendário (`yyyy-MM-dd`) de um instante em `REPORT_TIMEZONE`. */
+function reportDayKey(at: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: REPORT_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(at);
+}
+
+/** Desloca uma chave `yyyy-MM-dd` em dias, por aritmética de calendário (UTC, sem horas). */
+function shiftDayKey(key: string, delta: number): string {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d) + delta * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** Instante em que o relógio de `REPORT_TIMEZONE` marca `hour`:00 no dia `key`. */
+function reportWallTimeToInstant(key: string, hour: number): Date {
+  const [y, m, d] = key.split("-").map(Number);
+  const guess = Date.UTC(y, m - 1, d, hour);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: REPORT_TIMEZONE,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).formatToParts(new Date(guess));
+  const v = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? "0");
+  const asUtc = Date.UTC(v("year"), v("month") - 1, v("day"), v("hour") % 24, v("minute"), v("second"));
+  // asUtc - guess = deslocamento do fuso naquele instante (ex.: -3h em SP).
+  return new Date(guess - (asUtc - guess));
+}
+
+/**
+ * DASH-082 — próximo envio às 08:00 de Brasília. Antes era `setHours(8)` no fuso do runtime
+ * (UTC nas edges): do 2º envio em diante o relatório saía às 05:00 de Brasília. Os dias são
+ * contados no calendário de SP, para que entre 21h e 24h de Brasília o "amanhã"/a "próxima
+ * segunda" não pulem um dia. CÓPIA em src/lib/scheduledReportSchedule.ts (mesmos casos de teste).
+ * `custom` → null (sob demanda); frequência desconhecida → o instante atual.
+ */
+export function nextScheduledSend(frequency: string, now: Date = new Date()): string | null {
+  if (frequency === "custom") return null;
+  const today = reportDayKey(now);
+  const dow = new Date(`${today}T00:00:00.000Z`).getUTCDay();
+  let target: string;
   switch (frequency) {
-    case "daily": next.setDate(next.getDate() + 1); next.setHours(8, 0, 0, 0); break;
-    case "weekly": next.setDate(next.getDate() + ((1 + 7 - next.getDay()) % 7 || 7)); next.setHours(8, 0, 0, 0); break;
-    case "biweekly": next.setDate(next.getDate() + 14); next.setHours(8, 0, 0, 0); break;
-    case "monthly": next.setMonth(next.getMonth() + 1, 1); next.setHours(8, 0, 0, 0); break;
+    case "daily": target = shiftDayKey(today, 1); break;
+    case "weekly": target = shiftDayKey(today, (1 + 7 - dow) % 7 || 7); break;
+    case "biweekly": target = shiftDayKey(today, 14); break;
+    case "monthly": {
+      const [y, m] = today.split("-").map(Number);
+      target = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
+      break;
+    }
+    default: return now.toISOString();
   }
-  return next.toISOString();
+  return reportWallTimeToInstant(target, REPORT_HOUR).toISOString();
 }
 
 function buildReportEmail(data: Record<string, unknown>): string {

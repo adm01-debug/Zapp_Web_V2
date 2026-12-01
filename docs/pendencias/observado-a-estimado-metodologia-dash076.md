@@ -1,6 +1,9 @@
 # DASH-076 — Observado × estimado; metodologia
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3498 (só front; a RPC `dashboard_hourly_volume` já existia, não precisou de banco)
+  - `useDemandPrediction` lê a RPC agregada (sem o corte de 1000 linhas) e `buildDemandSeries` separa observado de hoje × estimado (média da mesma hora nos 7 dias anteriores), faixa mín–máx empírica e backtest (MAE/MAPE nas últimas horas completas), tudo no fuso de SP.
+  - `DemandPrediction` troca "Dados Reais"/±20% por "Observado (hoje)", "Estimado (média 7 dias, mesma hora)", "Faixa (mín–máx 7 dias)", mostra o erro medido e a metodologia, com estados de carregando/erro/vazio.
+  - Fora: para agente não-staff a RPC trava no próprio agente (número muda em relação ao antigo); a linha de capacidade do gráfico continua sem aparecer (`currentCapacity` em vez de `capacidade`, problema antigo).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 
@@ -20,7 +23,7 @@ Observado × estimado; metodologia.
 
 ## Camadas afetadas
 
-banco
+front (sem banco: a RPC `dashboard_hourly_volume` já existe em produção)
 
 ## Regras de negócio aplicáveis
 
