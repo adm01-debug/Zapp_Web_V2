@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
 import { NotesTab } from '../NotesTab';
@@ -94,6 +94,48 @@ describe('NotesTab', () => {
     renderTab([promise]);
 
     expect(screen.getByText('30/09/2026')).toBeTruthy();
+  });
+
+  describe('promessa: quem prometeu e situação (IA-093)', () => {
+    const base: ContactNote = { id: 'p1', contact_id: 'c1', author_id: 'me', content: 'Enviar amostra', category: 'promise', is_done: false, due_date: null, created_at: '2026-09-03T10:00:00Z', updated_at: '2026-09-03T10:00:00Z' };
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 9, 15, 12, 0));
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('mostra quem prometeu', () => {
+      renderTab([{ ...base, author: { id: 'me', name: 'Ana', avatar_url: null } }]);
+      expect(screen.getByText('Por: Ana')).toBeInTheDocument();
+    });
+
+    it("author ausente mostra 'Você' (fallback)", () => {
+      renderTab([base]);
+      expect(screen.getByText('Por: Você')).toBeInTheDocument();
+    });
+
+    it('promessa aberta com prazo passado mostra "Vencida" sem misturar com a data', () => {
+      renderTab([{ ...base, due_date: '2026-10-10T00:00:00.000Z' }]);
+      expect(screen.getByText('Vencida')).toBeInTheDocument();
+      expect(screen.getByText('10/10/2026')).toBeInTheDocument();
+    });
+
+    it('promessa concluída com prazo passado não mostra "Vencida"', () => {
+      renderTab([{ ...base, is_done: true, due_date: '2026-10-10T00:00:00.000Z' }]);
+      expect(screen.queryByText('Vencida')).not.toBeInTheDocument();
+    });
+
+    it('prazo hoje (data sem hora) ainda não está vencido', () => {
+      renderTab([{ ...base, due_date: '2026-10-15T00:00:00.000Z' }]);
+      expect(screen.getByText('15/10/2026')).toBeInTheDocument();
+      expect(screen.queryByText('Vencida')).not.toBeInTheDocument();
+    });
+
+    it('promessa sem prazo não mostra "Vencida"', () => {
+      renderTab([base]);
+      expect(screen.queryByText('Vencida')).not.toBeInTheDocument();
+    });
   });
 
   it('sem tarefas abertas mostra o resumo honesto (sem lista duplicada)', () => {

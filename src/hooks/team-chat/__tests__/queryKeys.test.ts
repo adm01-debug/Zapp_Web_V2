@@ -24,6 +24,10 @@ describe('queryKeys — valores preservados (regressão)', () => {
     expect(queryKeys.inbox('profile-1')).toEqual(['team-conversations', 'profile-1']);
   });
 
+  it('unreadTotal(profileId) é separada do inbox (badge Teams com o módulo fechado)', () => {
+    expect(queryKeys.unreadTotal('profile-1')).toEqual(['team-unread-total', 'profile-1']);
+  });
+
   it('messages/reactions/memberProfile/performance/participantStats', () => {
     expect(queryKeys.messages('conv-1')).toEqual(['team-messages', 'conv-1']);
     expect(queryKeys.messages(null)).toEqual(['team-messages', null]);

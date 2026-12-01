@@ -5,7 +5,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { ModuleHeader, StatusPill, fmtInt, fmtDateTime } from '@/components/talkx/talkxShared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { TalkXMessageEditor } from '@/components/talkx/TalkXMessageEditor';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -60,6 +60,23 @@ const PLACEHOLDER_CHIPS = [
   { token: '{{empresa}}', label: 'Empresa', acao: 'inserir a empresa' },
   { token: '{{saudacao}}', label: 'Saudação', acao: 'inserir a saudação' },
 ];
+
+/**
+ * F76 — variáveis que o envio resolve sem depender do snapshot do disparo: os
+ * chips acima e as datas do `personalize` do kernel (`_shared/multiplix-content.ts`).
+ * Só alimenta o AVISO de variável desconhecida no editor; não bloqueia o envio,
+ * porque `variables_snapshot` pode trazer outras chaves válidas.
+ */
+const MULTIPLIX_KNOWN_VARIABLES = ['{{empresa}}', '{{saudacao}}', '{{data}}', '{{data_atual}}'] as const;
+
+/**
+ * F76 — teto da mensagem do Multiplix = o que o backend do Multiplix aceita:
+ * `message_template` `.max(65_536)` em `supabase/functions/multiplix-dispatch/index.ts`,
+ * `length(p_template) > 65536` na RPC `multiplix_create_draft` e
+ * `MAX_TEXT_CHARS = 65_536` em `supabase/functions/_shared/messaging/evolution-go.ts`.
+ * Não é o 4096 do Talk X (`MESSAGE_LIMIT` em `talkx/useCampaignEditor.ts`).
+ */
+const MULTIPLIX_MESSAGE_MAX_CHARS = 65_536;
 
 const PAGE_SIZE = 50;
 // Maior pagina que o servidor aceita: `SearchParamsSchema.page_size` em
@@ -431,7 +448,10 @@ export default function MultiplixView() {
   // F78 (TL-010): a exigencia de titulo continua sobre o titulo EFETIVO
   // (digitado ou sugestao) — a edge exige `name` nao vazio.
   const tituloEfetivo = name.trim() || suggestedName;
-  const canSubmit = messageTemplate.trim().length > 0 && selected.size > 0 && tituloEfetivo.length > 0;
+  // F76: acima de MULTIPLIX_MESSAGE_MAX_CHARS o disparo não sai. Conta o texto
+  // SEM trim — a mesma base do contador do editor (`value.length`), para o botão
+  // nunca travar com o contador dentro do limite (nem o contrário).
+  const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= MULTIPLIX_MESSAGE_MAX_CHARS && selected.size > 0 && tituloEfetivo.length > 0;
 
   // F08: manda os company_ids; a edge re-resolve sob o JWT e cria na transacao.
   const submit = async (startNow: boolean, confirmOverLimit = false) => {
@@ -807,12 +827,14 @@ export default function MultiplixView() {
 
           <div className="flex flex-col gap-1 px-4 pb-4">
             <span className="text-xs text-muted-foreground">Mensagem</span>
-            <Textarea
-              aria-label="Mensagem"
+            <TalkXMessageEditor
+              ariaLabel="Mensagem"
               value={messageTemplate}
-              onChange={(e) => setMessageTemplate(e.target.value)}
+              onChange={setMessageTemplate}
               placeholder="Olá {{empresa}}, {{saudacao}}!"
               rows={7}
+              limit={MULTIPLIX_MESSAGE_MAX_CHARS}
+              knownVariables={MULTIPLIX_KNOWN_VARIABLES}
             />
             <div className="flex flex-wrap gap-2 pt-1">
               {PLACEHOLDER_CHIPS.map((chip) => (

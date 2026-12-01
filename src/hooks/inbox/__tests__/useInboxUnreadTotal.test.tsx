@@ -22,8 +22,8 @@
  *  - desabilitado não consulta nem assina;
  *  - os canais são os GLOBAIS compartilhados (`global-messages-realtime` e
  *    `global-contacts-realtime`): a aba mantém uma assinatura por tabela;
- *  - o total do Teams é exposto pelo MESMO hook via `useTeamUnreadTotal` (lido do
- *    cache do inbox, sem consulta nova);
+ *  - o total do Teams é exposto pelo MESMO hook via `useTeamUnreadTotal`, que
+ *    recebe o mesmo `enabled` (a fonte do Teams é testada no teste dele);
  *  - o título da aba ganha o prefixo "(n)" com não lidas e volta ao normal
  *    quando zera.
  */
@@ -46,6 +46,16 @@ interface RealtimeConfigMock {
 const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
   realtime: [] as RealtimeConfigMock[],
+  teams: { total: 0, enabled: [] as unknown[] },
+}));
+
+// A fonte do Teams (cache do inbox ou RPC própria + canais) é coberta em
+// `team-chat/__tests__/useTeamUnreadTotal.test.tsx`; aqui interessa o repasse.
+vi.mock('@/hooks/team-chat/useTeamUnreadTotal', () => ({
+  useTeamUnreadTotal: (enabled?: boolean) => {
+    mocks.teams.enabled.push(enabled);
+    return enabled === false ? 0 : mocks.teams.total;
+  },
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -69,7 +79,6 @@ vi.mock('@/hooks/auth/useAuth', () => ({
 }));
 
 import { useInboxUnreadTotal } from '../useInboxUnreadTotal';
-import { teamUnreadTotalQueryKey } from '@/hooks/team-chat/useTeamUnreadTotal';
 
 /** Dispara um evento no canal compartilhado da tabela. */
 function emitir(table: string, eventType: 'INSERT' | 'UPDATE' | 'DELETE' = 'INSERT', payload: Record<string, unknown> = {}) {
@@ -111,6 +120,8 @@ function esconderAba() {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.realtime = [];
+  mocks.teams.total = 0;
+  mocks.teams.enabled = [];
   document.title = 'Zapp Web';
   mockTotal(0);
 });
@@ -230,6 +241,9 @@ describe('useInboxUnreadTotal — selo do Chat, título da aba e total do Teams'
     expect(result.current.isLoading).toBe(false);
     expect(mocks.rpc).not.toHaveBeenCalled();
     expect(mocks.realtime).toHaveLength(0);
+    // sem sessão o Teams também fica desligado (get_team_inbox exige login)
+    expect(result.current.teams).toBe(0);
+    expect(new Set(mocks.teams.enabled)).toEqual(new Set([false]));
   });
 
   it('assina os canais GLOBAIS compartilhados, não um canal exclusivo do selo', async () => {
@@ -242,19 +256,15 @@ describe('useInboxUnreadTotal — selo do Chat, título da aba e total do Teams'
     ]);
   });
 
-  it('expõe o total do Teams lido do cache do inbox, sem consulta nova', async () => {
-    const { queryClient, wrapper } = createWrapper();
-    queryClient.setQueryData(teamUnreadTotalQueryKey('profile-1'), [
-      { id: 'c1', unread_count: 3 },
-      { id: 'c2', unread_count: 5 },
-    ]);
+  it('expõe o total do Teams de useTeamUnreadTotal, repassando o enabled', async () => {
+    mocks.teams.total = 8;
     mockTotal(2);
 
-    const { result } = renderHook(() => useInboxUnreadTotal(), { wrapper });
+    const { result } = renderHook(() => useInboxUnreadTotal(), { wrapper: createWrapper().wrapper });
 
     await waitFor(() => expect(result.current.count).toBe(2));
     expect(result.current.teams).toBe(8);
-    // uma consulta só: a RPC do Chat. O Teams vem do cache do inbox.
+    expect(new Set(mocks.teams.enabled)).toEqual(new Set([true]));
     expect(mocks.rpc.mock.calls).toEqual([['inbox_unread_total']]);
   });
 
