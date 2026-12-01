@@ -210,7 +210,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 204. [IA-094](<compromisso-aprovado-a-tarefa-ia094.md>) — Compromisso aprovado → tarefa · **P2** · NAO_INICIADO · depende: IA-093
 205. [IA-096](<mema-ria-por-atendimento-assunto-ia096.md>) — Memória por atendimento/assunto · **P2** · NAO_INICIADO
 206. [IA-103](<escalonamento-e-retorno-ia103.md>) — Escalonamento e retorno · **P2** · NAO_INICIADO
-207. [IA-113](<score-a-probabilidade-ia113.md>) — Score × probabilidade · **P2** · NAO_INICIADO
+207. [IA-113](<score-a-probabilidade-ia113.md>) — Score × probabilidade · **P2** · IMPLEMENTADO (01/12/2026)
 208. [IA-151](<conversa-a-briefing-comercial-ia151.md>) — Conversa → briefing comercial · **P2** · NAO_INICIADO
 209. [IA-186](<e2e-do-percurso-de-ia-ia186.md>) — E2E do percurso de IA · **P2** · NAO_INICIADO · depende: IA-010
 210. [IA-190](<decisa-o-ta-cnica-de-liberaa-a-o-ia190.md>) — Decisão técnica de liberação · **P2** · NAO_INICIADO
@@ -338,7 +338,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 332. [F90](<e2e-no-e2e-logado-yml-f90.md>) — E2E no e2e-logado.yml · **P2** · PARCIAL
 333. [TL-001](<e2e-wizard-advances-to-step-2-vermelho-tl001.md>) — E2E "wizard advances to step 2" vermelho · **P2** · PARCIAL
 334. [TL-180](<e95-va-nculo-pendentes-sugesta-es-de-conversa-o-tl180.md>) — E95 vínculo/pendentes/sugestões de conversão · **P2** · PARCIAL · depende: X036
-335. [IA-006](<natureza-do-indicador-visa-vel-na-tela-ia006.md>) — Natureza do indicador visível na tela · **P2** · PARCIAL
+335. [IA-006](<natureza-do-indicador-visa-vel-na-tela-ia006.md>) — Natureza do indicador visível na tela · **P2** · PARCIAL (falta renomear botão/toasts "Análise IA")
 336. [IA-012](<identidades-de-servia-o-pra-prias-ia012.md>) — Identidades de serviço próprias · **P2** · PARCIAL
 337. [IA-016](<restringir-destinos-de-rede-ia016.md>) — Restringir destinos de rede · **P2** · PARCIAL
 338. [IA-017](<allowlist-de-segredos-por-provedor-ia017.md>) — Allowlist de segredos por provedor · **P2** · PARCIAL
@@ -351,10 +351,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 345. [IA-063](<conversas-200-mensagens-ia063.md>) — Conversas > 200 mensagens · **P2** · PARCIAL · depende: IA-062
 346. [IA-065](<delimitar-contexto-profissional-ia065.md>) — Delimitar contexto profissional · **P2** · PARCIAL
 347. [IA-067](<conclusa-es-ligadas-a-s-mensagens-ia067.md>) — Conclusões ligadas às mensagens · **P2** · PARCIAL
-348. [IA-068](<estimativa-a-medida-ia068.md>) — Estimativa × medida · **P2** · PARCIAL
+348. [IA-068](<estimativa-a-medida-ia068.md>) — Estimativa × medida · **P2** · IMPLEMENTADO (01/12/2026)
 349. [IA-070](<detectar-ana-lise-desatualizada-ia070.md>) — Detectar análise desatualizada · **P2** · PARCIAL
 350. [IA-072](<comparar-original-a-reescrita-ia072.md>) — Comparar original × reescrita · **P2** · PARCIAL
-351. [IA-077](<objea-a-es-no-dia-logo-completo-ia077.md>) — Objeções no diálogo completo · **P2** · PARCIAL · depende: IA-062
+351. [IA-077](<objea-a-es-no-dia-logo-completo-ia077.md>) — Objeções no diálogo completo · **P2** · IMPLEMENTADO (01/12/2026) · depende: IA-062
 352. [IA-079](<erros-silenciosos-das-ferramentas-ia079.md>) — Erros silenciosos das ferramentas · **P2** · PARCIAL
 353. [IA-080](<gerar-a-usar-a-aprovar-a-enviar-ia080.md>) — Gerar → usar → aprovar → enviar · **P2** · PARCIAL
 354. [IA-081](<recuperaa-a-o-de-conhecimento-compartilhada-ia081.md>) — Recuperação de conhecimento compartilhada · **P2** · PARCIAL
@@ -362,10 +362,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 356. [IA-091](<mema-ria-humana-preservada-com-origem-ia091.md>) — Memória humana preservada com origem · **P2** · PARCIAL
 357. [IA-098](<resolver-identidades-com-cautela-ia098.md>) — Resolver identidades com cautela · **P2** · PARCIAL
 358. [IA-101](<governar-etiquetas-ia101.md>) — Governar etiquetas · **P2** · PARCIAL
-359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · PARCIAL
+359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · IMPLEMENTADO (01/12/2026)
 360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · PARCIAL
 361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · PARCIAL
-362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · PARCIAL
+362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · PARCIAL (falta expediente e useSLAMetrics/useAIStats)
 363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · PARCIAL
 364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · PARCIAL
 365. [IA-126](<confirmaa-a-o-de-a-udio-enviado-ia126.md>) — Confirmação de áudio enviado · **P2** · PARCIAL
@@ -376,7 +376,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 370. [145](<painel-a-modal-teclado-estados-visuais-legibilid-145.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
 371. [146](<painel-a-modal-teclado-estados-visuais-legibilid-146.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
 372. [147](<painel-a-modal-teclado-estados-visuais-legibilid-147.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · PARCIAL
-373. [IA-149](<separar-administraa-a-o-e-operaa-a-o-ia149.md>) — Separar administração e operação · **P2** · PARCIAL
+373. [IA-149](<separar-administraa-a-o-e-operaa-a-o-ia149.md>) — Separar administração e operação · **P2** · IMPLEMENTADO (01/12/2026)
 374. [IA-152](<recomendar-produtos-com-restria-a-es-reais-ia152.md>) — Recomendar produtos com restrições reais · **P2** · PARCIAL
 375. [IA-181](<testes-reais-contratos-de-provedor-isolamento-co-ia181.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL
 376. [182](<testes-reais-contratos-de-provedor-isolamento-co-182.md>) — Testes reais, contratos de provedor, isolamento, concorrência · **P2** · PARCIAL

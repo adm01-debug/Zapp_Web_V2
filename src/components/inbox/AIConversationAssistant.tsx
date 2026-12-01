@@ -275,7 +275,7 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
           {isLoading ? 'Analisando...' : serverPeriod ? 'Analisar (histórico do período)' : `Analisar (${filteredMessages.length} msgs)`}
         </Button>
         {canAnalyze && !isLoading && !analysis && (
-          <p className="text-[9px] text-muted-foreground">Resumo · Sentimento · Pontos-chave · Histórico</p>
+          <p className="text-3xs text-muted-foreground">Resumo · Sentimento · Pontos-chave · Histórico</p>
         )}
       </div>
 

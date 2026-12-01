@@ -12,11 +12,17 @@ import React from 'react';
 
 const selectArg = vi.hoisted(() => ({ value: '' }));
 
+// IA-149: a configuração de provedores só monta para admin.
+vi.mock('@/hooks/system/useUserRole', () => ({
+  useUserRole: () => ({ isAdmin: true, isSupervisor: true, loading: false }),
+}));
+
 vi.mock('@/integrations/supabase/client', () => {
   const cadeia = (tabela: string) => {
     const builder: Record<string, unknown> = {};
     builder.select = (cols: string) => {
-      selectArg.value = cols;
+      // Só o select de ai_providers importa (o painel de saúde lê outra tabela).
+      if (tabela === 'ai_providers') selectArg.value = cols;
       return builder;
     };
     builder.eq = () => builder;

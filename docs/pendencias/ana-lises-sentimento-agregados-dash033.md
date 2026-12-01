@@ -1,6 +1,9 @@
 # DASH-033 — Análises/sentimento agregados
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3499
+  - `useAIStats` (janela atual e anterior) e `useAIInsights` passam a ler `conversation_analyses` inteiro via `fetchAllRows` (páginas de 1000, ordem `created_at,id`): total, média, baldes e tendências deixam de travar em 1000.
+  - Leitura incompleta (erro numa página ou teto de 100 páginas) faz a consulta falhar; erro na janela anterior também (antes virava "alta de 100%"). Na tela, sem dado carregado, vale o estado de erro do DASH-088 (#3497): `AIStatsWidget` troca os números por "Não foi possível carregar as estatísticas de IA." com "Tentar de novo" e `AIQuickAccess` mostra "—" com "Tentar de novo" nos cards de análises e alertas e no card de insights — nunca 0 como se fosse o total. Falha num refetch, com dado anterior em cache, mantém os números já carregados.
+  - Fora: trocar pelo RPC `ai_sentiment_summary` (já em produção) é decisão do dono — muda quem vê (só staff), a janela (dia civil SP) e o `anterior` NULL. Com muitos dados, o refetch de 60 s baixa N páginas por janela.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

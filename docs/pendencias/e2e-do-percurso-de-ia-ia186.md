@@ -1,6 +1,9 @@
 # IA-186 — E2E do percurso de IA
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3509
+  - `e2e/ia-percurso.spec.ts`: abre a conversa, pede sugestão no menu "Mais" do compositor, aplica, envia (confere `p_content` do `enqueue_outbound_message` e o `messageId` do `message-delivery`), roda a análise no painel "Visão" e confere o item na aba Histórico; mais 2 casos de falha (429 e 500) que avisam e não preenchem nem enviam.
+  - Sessão falsa + backend mockado + rede real barrada (conferida no `afterEach`); rodado localmente 6/6 com `--project=chromium-authenticated --no-deps --repeat-each=2`.
+  - Fora: a versão contra o backend real de IA continua dependendo de IA-010 (ambiente de ensaio, com o dono).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 

@@ -1,6 +1,9 @@
 # IA-149 — Separar administração e operação
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR 3508
+  - Feito: na aba "Gestão IA" o CRUD de provedores (`AIProvidersManager.tsx`) só monta para admin — mesma regra da RLS de `ai_providers`; o supervisor vê um aviso e continua com o painel de saúde (operação). A consulta de provedores nem roda para quem não é admin.
+  - Matriz de papéis em `src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx` (admin, supervisor, carregando); agente sem a aba segue coberto em `SettingsView.test.tsx`.
+  - Fora: `useActiveAIProvider` em outras telas ainda lê `ai_providers` e volta vazio para não-admin (anterior a este item).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
