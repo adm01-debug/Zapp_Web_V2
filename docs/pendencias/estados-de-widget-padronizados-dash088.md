@@ -1,6 +1,8 @@
 # DASH-088 — Estados de widget padronizados
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497
+  - Feito: `useSLAMetrics` passa a expor `isError`/`error`/`refetch`. `AIQuickAccess` separa erro de vazio nos 5 cards (modelo, análises, alertas, recentes, insights) com "Tentar de novo" ligado ao `refetch` — o erro só aparece sem dado em cache. Equipe em Destaque e Ranking de Performance mostram o aviso "SLA indisponível" quando a consulta de SLA falha (o "—" de falta de amostra continua).
+  - Mantido: `SLADashboard`/`SLAMetricsDashboard` seguem deduzindo erro de `!data` (o queryFn sempre devolve objeto; trocar por `isError` derrubaria o painel num refetch falho com dado válido).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

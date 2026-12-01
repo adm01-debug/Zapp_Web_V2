@@ -1,6 +1,8 @@
 # DASH-073 — Alertas de IA por interface restrita
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (01/12/2026) — PR #3497
+  - Feito: `useAIStats` troca as duas leituras diretas de `audit_logs` (policy só-admin: o supervisor via 0 em silêncio) pela RPC `dashboard_sentiment_alerts(p_since)` já em produção; erro da RPC deixa a query em erro (não vira "0 alertas"); lista = 5 primeiros, total = linhas da RPC. Testes reescritos em `useAIStats.test.tsx`.
+  - Efeito aceito: falha da RPC derruba o widget de IA inteiro (como já acontece com erro em `conversation_analyses`); o `AIQuickAccess` agora mostra estado de erro nesse caso (DASH-088). Volume da RPC (sem LIMIT, 24 h) não verificado em produção.
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.4 Plano Dashboard 100 etapas (vigente) — itens pendentes
 

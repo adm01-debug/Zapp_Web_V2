@@ -125,7 +125,7 @@ export function DashboardView() {
   // Instância única de useSLAMetrics('today') — só Equipe em Destaque consome
   // (etapa 68); "Agora" usa slaBreachedToday de useDashboardKpi (fallback já
   // documentado no ledger, useApplicableSLA/useSLACalculation são por-contato).
-  const { data: slaMetrics } = useSLAMetrics('today');
+  const { data: slaMetrics, isError: slaMetricsError } = useSLAMetrics('today');
   const slaRateByAgent = new Map((slaMetrics?.byAgent ?? []).map((a) => [a.agentId, a.overallRate]));
   const queryClient = useQueryClient();
   // Instância ÚNICA da personalização da Visão Geral: o painel "Personalizar"
@@ -284,6 +284,7 @@ export function DashboardView() {
                   timeRange={timeRange}
                   onTimeRangeChange={setTimeRange}
                   slaRateByAgent={slaRateByAgent}
+                  slaError={slaMetricsError && !slaMetrics}
                 />
               </SectionErrorBoundary>
             )}
