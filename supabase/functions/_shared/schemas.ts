@@ -155,6 +155,8 @@ export const AiConversationAnalysisSchema = withConversationBudget(z.object({
 export const AiAutoTagSchema = z.object({
   contactId: z.string().uuid().optional().nullable(),
   messages: z.array(MessageSchema).max(100).optional(),
+  /** IA-102 — simulação: decide etiquetas/fila sem gravar nada. */
+  dryRun: z.boolean().optional(),
 });
 
 export const AiChurnAnalysisSchema = z.object({
