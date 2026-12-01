@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac7bf687e21fbaeb8a9e0eb6bfe7934dc5d6b239",
+  "commit": "7152a3f3f79de2d8f15d8090c9e1f98d0a332732",
   "branch": "main",
-  "data_commit": "2026-12-01T01:12:20-03:00",
+  "data_commit": "2026-12-01T01:22:12-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7152a3f3",
+    "data": "2026-12-01",
+    "assunto": "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)"
+   },
    {
     "sha": "ac7bf687",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "317f98f2",
     "data": "2026-11-29",
     "assunto": "feat: NPS e heatmap agregados no banco (DASH-034, DASH-035) (#3450)"
-   },
-   {
-    "sha": "7b34b5ae",
-    "data": "2026-11-29",
-    "assunto": "fix(db): restaura a migration da PD-79 (carimbo do POST ao provedor) (#3433)"
    }
   ],
-  "arquivos_mudados_7d": 1915,
+  "arquivos_mudados_7d": 1922,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 162
+    "mudancas": 160
    },
    {
     "pasta": "src/hooks/integrations",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14991,
-  "arquivos_codigo": 5286,
-  "linhas_codigo": 978995,
+  "arquivos_total": 14994,
+  "arquivos_codigo": 5289,
+  "linhas_codigo": 979553,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
   "itens_menu": 62,
   "modulos": 149,
-  "componentes": 959,
-  "hooks": 545,
+  "componentes": 960,
+  "hooks": 546,
   "edge_functions": 94,
   "tabelas": 226,
   "migrations": 1185,
   "cron_jobs": 31,
-  "testes": 2894,
+  "testes": 2895,
   "workflows": 26,
   "scripts": 458,
   "docs_md": 4004
@@ -739,8 +739,8 @@
    "linhas": 638
   },
   "src/components": {
-   "arquivos": 2369,
-   "linhas": 403282
+   "arquivos": 2371,
+   "linhas": 403693
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1092,
-   "linhas": 177751
+   "arquivos": 1093,
+   "linhas": 177898
   },
   "src/i18n": {
    "arquivos": 2,

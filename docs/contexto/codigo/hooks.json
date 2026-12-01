@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 545,
+ "total": 546,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -1964,6 +1964,33 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/admin/useAiKillSwitch.ts",
+   "hooks_exportados": [
+    "useAiKillSwitch"
+   ],
+   "linhas": 147,
+   "dominio": "hooks/admin",
+   "tabelas": [
+    "feature_flags",
+    "whatsapp_connections"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useQuery",
+    "useQueryClient",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/AiKillSwitchTab.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/admin/useSearchInsights.ts",
    "hooks_exportados": [
     "useSearchInsights"
@@ -2606,7 +2633,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -11387,10 +11414,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/inbox/RealtimeInboxView.tsx",
     "src/components/inbox/contact-details/ContactActionButtons.tsx",
+    "src/hooks/admin/useAiKillSwitch.ts",
     "src/hooks/contacts/useContactsV2Flags.ts",
     "src/hooks/system/index.ts",
     "src/hooks/system/useCRMIntegrationEnabled.ts"

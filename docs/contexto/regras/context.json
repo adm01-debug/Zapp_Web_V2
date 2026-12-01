@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac7bf687e21fbaeb8a9e0eb6bfe7934dc5d6b239",
+  "sha": "7152a3f3f79de2d8f15d8090c9e1f98d0a332732",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 04:13 UTC",
-  "files_total": 14838,
-  "code_files": 8351,
-  "code_lines": 1260576
+  "generated_at": "2026-12-01 04:23 UTC",
+  "files_total": 14841,
+  "code_files": 8354,
+  "code_lines": 1261134
  },
  "version": "1.3.2",
- "facts_hash": "e431ab244ba9e7c4",
+ "facts_hash": "8a57f953aa4e8283",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,8 +368,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3092,
-   ".tsx": 2544,
-   ".ts": 2090,
+   ".tsx": 2546,
+   ".ts": 2091,
    ".mjs": 498,
    ".py": 125,
    ".cjs": 19,
@@ -74697,7 +74697,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2371,
+  "components_count": 2373,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -75038,6 +75038,10 @@
    {
     "name": "useTalkMeQueue",
     "file": "src/features/talk-me/useTalkMeQueue.ts"
+   },
+   {
+    "name": "useAiKillSwitch",
+    "file": "src/hooks/admin/useAiKillSwitch.ts"
    },
    {
     "name": "useSearchInsights",
@@ -78197,8 +78201,8 @@
   },
   {
    "module": "src/components",
-   "files": 2369,
-   "lines": 403282,
+   "files": 2371,
+   "lines": 403693,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -78269,6 +78273,7 @@
     "AdminCRMDashboard.tsx: AdminCRMDashboard",
     "AdminUsersTable.tsx: AdminUsersTable",
     "AdminView.tsx: AdminView",
+    "AiKillSwitchTab.tsx: AiKillSwitchTab",
     "CopilotRetentionPanel.tsx: CopilotRetentionPanel",
     "CrisisRoom.tsx: CrisisRoom",
     "CronJobsTab.tsx: CronJobsTab",
@@ -78295,8 +78300,7 @@
     "InviteAgentDialog.tsx: InviteAgentDialog",
     "inviteErrors.ts: readInviteFailure, describeInviteError",
     "AutoTicketClassifier.tsx: AutoTicketClassifier",
-    "ChurnPredictionDashboard.tsx: ChurnPredictionDashboard",
-    "churnRisk.ts: ChurnContact, ChurnRisk, getRiskLevel, computeChurnRisk"
+    "ChurnPredictionDashboard.tsx: ChurnPredictionDashboard"
    ],
    "docs": [
     "ErrorBoundary.tsx: @deprecated Import directly from '@/components/errors/ErrorBoundary' instead. This file is a compatibility shim. The canonical ErrorBoundary lives at src/components/errors/ErrorBoundary.tsx. Any new code should import from there. Re-exporting everything so existing imports of '@/components/ErrorBoun …",
@@ -78377,6 +78381,7 @@
     "src/components/admin/AdminCRMDashboard.tsx",
     "src/components/admin/AdminUsersTable.tsx",
     "src/components/admin/AdminView.tsx",
+    "src/components/admin/AiKillSwitchTab.tsx",
     "src/components/admin/CopilotRetentionPanel.tsx",
     "src/components/admin/CrisisRoom.tsx",
     "src/components/admin/CronJobsTab.tsx",
@@ -78412,6 +78417,7 @@
     "src/components/admin/__tests__/AdminView.section-error-boundary.test.tsx",
     "src/components/admin/__tests__/AdminView.servicosGoogle.test.tsx",
     "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
+    "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
     "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
     "src/components/admin/__tests__/CrisisRoom.metricas.test.tsx",
     "src/components/admin/__tests__/CronJobsTab.tarefas.test.tsx",
@@ -78431,9 +78437,7 @@
     "src/components/admin/__tests__/adminDownloadPermission.test.ts",
     "src/components/admin/__tests__/useAdminData.erros-auditoria.test.ts",
     "src/components/admin/__tests__/useAdminData.select.test.ts",
-    "src/components/admin/__tests__/useAdminDataColumns.test.ts",
-    "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
-    "src/components/admin/__tests__/useAdminDataRamal.test.ts"
+    "src/components/admin/__tests__/useAdminDataColumns.test.ts"
    ]
   },
   {
@@ -78545,8 +78549,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1092,
-   "lines": 177751,
+   "files": 1093,
+   "lines": 177898,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -78663,6 +78667,7 @@
     "alertBehaviorTestKit.ts: playNotificationSound, showBrowserNotification, requestNotificationPermission, toast, sonnerToast, invoke",
     "slaAlertPreferencesMock.ts: slaAlertPreferencesCfg, resetSlaAlertPreferences, slaAlertPreferencesMock",
     "slaDenominadorFixture.ts: SlaFixtureRow, R2SLA001, slaFixtureDenominadores, slaFixtureComRespostaNoPrazo, slaFixtureSoPendentes",
+    "useAiKillSwitch.ts: PREFIXO_CAPACIDADE, PREFIXO_PROVEDOR, PREFIXO_BOT, ChaveIa, ConexaoBot, CHAVE_KILL_SWITCH_IA",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useAgentPendingCounts.ts: AgentPendingCounts, AGENT_PENDING_COUNTS_KEY, useAgentPendingCounts",
@@ -78698,8 +78703,7 @@
     "useBusinessHours.ts: BusinessHour, AwayMessage, useBusinessHours",
     "useBusinessHoursCheck.ts: getSaoPauloDayOfWeek, useBusinessHoursCheck",
     "useCSAT.ts: CSATSurvey, CSATStats, useCSAT, CSATAgentBreakdown, CSATQueueBreakdown, CSATTimelinePoint",
-    "useClientWallet.ts: useClientWallet",
-    "useCrisisRoomMetrics.ts: CRISIS_ROOM_REFETCH_INTERVAL_MS, CRISIS_ROOM_RPC, CRISIS_ROOM_QUERY_KEY, CrisisRoomSnapshot, CrisisMetricKey, CrisisSeverity"
+    "useClientWallet.ts: useClientWallet"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -81152,10 +81156,14 @@
    },
    "feature_flags": {
     "select": [
+     "src/hooks/admin/useAiKillSwitch.ts",
      "src/hooks/system/useFeatureFlag.ts",
      "supabase/functions/_shared/ai-feature-flags.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
      "supabase/functions/crm-integration/index.ts"
+    ],
+    "upsert": [
+     "src/hooks/admin/useAiKillSwitch.ts"
     ]
    },
    "fixture_table": {
@@ -82611,6 +82619,7 @@
      "src/components/onboarding/checklistSteps.ts",
      "src/components/settings/CSATAutoConfig.tsx",
      "src/components/talkx/useCampaignEditor.ts",
+     "src/hooks/admin/useAiKillSwitch.ts",
      "src/hooks/business/useClientWallet.ts",
      "src/hooks/calls/useCallChannels.ts",
      "src/hooks/chat/useGroupsManager.ts",
@@ -83198,7 +83207,8 @@
     "description",
     "enabled",
     "key",
-    "updated_at"
+    "updated_at",
+    "updated_by"
    ],
    "followup_sequences": [
     "id"
@@ -88756,6 +88766,11 @@
     "values": "B | R | I | N | D | E"
    },
    {
+    "file": "src/hooks/admin/useAiKillSwitch.ts",
+    "name": "CHAVE_KILL_SWITCH_IA",
+    "values": "'admin-ai-kill-switch'"
+   },
+   {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
     "name": "OPEN_CONVERSATION_STATUSES",
     "values": "'open', 'waiting', 'pending'"
@@ -93423,6 +93438,10 @@
    },
    {
     "file": "src/components/admin/AdminView.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/AiKillSwitchTab.tsx",
     "msg": " className="
    },
    {
@@ -102344,6 +102363,10 @@
    {
     "file": "src/features/talk-me/TalkMeMedia.tsx",
     "text": "O rótulo genérico continua seguro quando a URL não pode ser interpretada."
+   },
+   {
+    "file": "src/hooks/admin/useAiKillSwitch.ts",
+    "text": "APENAS as linhas que existem: a ausência de `ai.capability.chatbot_l1` vale"
    },
    {
     "file": "src/hooks/admin/useSupervisorQueue.ts",
@@ -146545,7 +146568,7 @@
    },
    {
     "file": "src/components/admin/__tests__/AdminView.a11y.test.tsx",
-    "name": "expõe tablist nomeado, 4 abas (Usuários, Auditoria, CRM 360° e, só para admin, Tarefas agendadas) e painel rotulado pela aba ativa"
+    "name": "expõe tablist nomeado, 5 abas (Usuários, Auditoria, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa"
    },
    {
     "file": "src/components/admin/__tests__/AdminView.a11y.test.tsx",
@@ -146698,6 +146721,54 @@
    {
     "file": "src/components/admin/__tests__/AdminView.tarefas-agendadas.test.tsx",
     "name": "atendente não vê a aba nem a área de administração"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "AiKillSwitchTab — IA-009"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "anuncia o carregamento"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "lê só as chaves ai.* e agrupa capacidades, provedores e conexões"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "mostra autor e horário de quem alterou; semente aparece como valor padrão"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "não oferece chatbot_l1 quando a linha não existe (ausência = desligado no servidor)"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "desligar pede confirmação e grava enabled=false com autor, auditoria e só key/enabled/updated_by"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "cancelar a confirmação não grava nada"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "conexão sem linha aparece ativa e pausar cria ai.bot.<id> com enabled=false"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "conexão com enabled=false aparece pausada e pode ser reativada"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "falha ao gravar avisa e não registra auditoria"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "erro de leitura mostra mensagem sem detalhe do banco e botão de tentar de novo"
+   },
+   {
+    "file": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+    "name": "estados vazios por grupo"
    },
    {
     "file": "src/components/admin/__tests__/CrisisRoom.canais.test.tsx",
@@ -312417,7 +312488,7 @@
   },
   "src/components/admin/AdminView.tsx": {
    "path": "src/components/admin/AdminView.tsx",
-   "lines": 511,
+   "lines": 518,
    "exports": [
     "function AdminView"
    ],
@@ -312481,6 +312552,16 @@
     "grupos principais da navegação). A permissão `google_calendar` era oferecida aqui e",
     "supervisor não deve nem ver a aba (evita abrir uma tela que só daria acesso negado).",
     "`profiles.access_level` está DEPRECATED: o campo é registro, não permissão. */}"
+   ]
+  },
+  "src/components/admin/AiKillSwitchTab.tsx": {
+   "path": "src/components/admin/AiKillSwitchTab.tsx",
+   "lines": 232,
+   "exports": [
+    "function AiKillSwitchTab"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/admin/CopilotRetentionPanel.tsx": {
@@ -313420,7 +313501,7 @@
     "axe não acusa controle sem nome no diálogo de adição",
     "interruptores dos serviços Google têm nome acessível",
     "AdminView — abas acessíveis e busca no lugar certo (N-064)",
-    "expõe tablist nomeado, 4 abas (Usuários, Auditoria, CRM 360° e, só para admin, Tarefas agendadas) e painel rotulado pela aba ativa",
+    "expõe tablist nomeado, 5 abas (Usuários, Auditoria, CRM 360° e, só para admin, Tarefas agendadas e Desligar IA) e painel rotulado pela aba ativa",
     "só a aba ativa fica alcançável pelo Tab (tabIndex móvel)",
     "seta para a direita foca e seleciona a aba seguinte",
     "seta para a esquerda na auditoria volta para Usuários (Home vai para a primeira)",
@@ -313521,6 +313602,31 @@
     "admin vê a aba e, ao abrir, a tela lê a agenda pela RPC",
     "supervisor (não admin) não vê a aba",
     "atendente não vê a aba nem a área de administração"
+   ]
+  },
+  "src/components/admin/__tests__/AiKillSwitchTab.test.tsx": {
+   "path": "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+   "lines": 172,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "Mock no LIMITE (cliente Supabase): a aba e o hook reais rodam; só as respostas"
+   ],
+   "tests": [
+    "AiKillSwitchTab — IA-009",
+    "anuncia o carregamento",
+    "lê só as chaves ai.* e agrupa capacidades, provedores e conexões",
+    "mostra autor e horário de quem alterou; semente aparece como valor padrão",
+    "não oferece chatbot_l1 quando a linha não existe (ausência = desligado no servidor)",
+    "desligar pede confirmação e grava enabled=false com autor, auditoria e só key/enabled/updated_by",
+    "cancelar a confirmação não grava nada",
+    "conexão sem linha aparece ativa e pausar cria ai.bot.<id> com enabled=false",
+    "conexão com enabled=false aparece pausada e pode ser reativada",
+    "falha ao gravar avisa e não registra auditoria",
+    "erro de leitura mostra mensagem sem detalhe do banco e botão de tentar de novo",
+    "estados vazios por grupo"
    ]
   },
   "src/components/admin/__tests__/CrisisRoom.canais.test.tsx": {
@@ -363847,6 +363953,59 @@
     "* Uma respondida DENTRO do prazo + uma pendente: prova que \"no prazo\" continua contando. */"
    ],
    "doc": "Fixture do achado R2-SLA-001 (#458) — a MESMA lista de `conversation_sla` entregue aos dois consumidores: o painel (`useSLAMetrics`) e o histórico (`useSLAHistory`). Um registro respondido FORA do prazo (tem `first_response_at` e `first_response_breached`) e nove PENDENTES (sem resposta e sem violaç …"
+  },
+  "src/hooks/admin/useAiKillSwitch.ts": {
+   "path": "src/hooks/admin/useAiKillSwitch.ts",
+   "lines": 147,
+   "exports": [
+    "const PREFIXO_CAPACIDADE",
+    "const PREFIXO_PROVEDOR",
+    "const PREFIXO_BOT",
+    "interface ChaveIa",
+    "interface ConexaoBot",
+    "const CHAVE_KILL_SWITCH_IA",
+    "function chaveDoBot",
+    "function useAiKillSwitch"
+   ],
+   "tables": [
+    {
+     "table": "feature_flags",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "feature_flags",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "feature_flags": [
+     "description",
+     "enabled",
+     "key",
+     "updated_at",
+     "updated_by"
+    ],
+    "whatsapp_connections": [
+     "id",
+     "name"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CHAVE_KILL_SWITCH_IA",
+     "values": "'admin-ai-kill-switch'"
+    }
+   ],
+   "rule_comments": [
+    "APENAS as linhas que existem: a ausência de `ai.capability.chatbot_l1` vale"
+   ],
+   "hooks": [
+    "useAiKillSwitch"
+   ]
   },
   "src/hooks/admin/useSearchInsights.ts": {
    "path": "src/hooks/admin/useSearchInsights.ts",
@@ -436830,10 +436989,25 @@
   }
  },
  "git": {
-  "sha": "ac7bf687e21fbaeb8a9e0eb6bfe7934dc5d6b239",
+  "sha": "7152a3f3f79de2d8f15d8090c9e1f98d0a332732",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7152a3f",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)",
+    "files": [
+     "docs/pendencias/kill-switch-desligar-ia-no-servidor-ia009.md",
+     "src/components/admin/AdminView.tsx",
+     "src/components/admin/AiKillSwitchTab.tsx",
+     "src/components/admin/__tests__/AdminView.a11y.test.tsx",
+     "src/components/admin/__tests__/AiKillSwitchTab.test.tsx",
+     "src/components/admin/useAdminData.ts",
+     "src/hooks/admin/useAiKillSwitch.ts"
+    ]
+   },
    {
     "sha": "ac7bf68",
     "date": "2026-12-01",
@@ -437337,15 +437511,6 @@
      "src/components/queues/SLAMetricCards.tsx",
      "src/components/talkx/TalkXOverview.tsx",
      "src/components/talkx/TalkXSegments.tsx"
-    ]
-   },
-   {
-    "sha": "c0c906b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): mapa de dependências e plano de remoção do Bitrix24 (#3445)",
-    "files": [
-     "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md"
     ]
    }
   ],

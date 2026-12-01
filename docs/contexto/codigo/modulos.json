@@ -290,9 +290,9 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 28,
-   "testes": 41,
-   "linhas": 5916,
+   "arquivos": 29,
+   "testes": 42,
+   "linhas": 6155,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -311,11 +311,12 @@
     "supervisao"
    ],
    "rotas_http": [],
-   "componentes": 25,
+   "componentes": 26,
    "hooks_locais": [
     "useAIBudgetSummary",
     "useAIUsageDashboard",
     "useAdminData",
+    "useAiKillSwitch",
     "useAppBootstrap",
     "useAuth",
     "useCRMIntegrationEnabled",
@@ -3727,6 +3728,7 @@
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
+    "useAiKillSwitch",
     "useAiRequestGeneration",
     "useAmbientColor",
     "useAnalysisTts",
@@ -5929,6 +5931,7 @@
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
+    "useAiKillSwitch",
     "useAiRequestGeneration",
     "useAmbientColor",
     "useAnalysisTts",
@@ -8935,43 +8938,75 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 2,
-   "linhas": 377,
+   "linhas": 524,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
+    "useAiKillSwitch",
+    "useAuth",
+    "useFeatureFlag",
+    "useFeatureFlags",
+    "useMessageUpdateBatcher",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
     "useSearchInsights",
-    "useSupervisorQueue"
+    "useSupervisorQueue",
+    "useTeamAlertsPreference",
+    "useToast"
    ],
    "hooks_definidos": [
+    "useAiKillSwitch",
     "useSearchInsights",
     "useSupervisorQueue"
    ],
-   "edges": [],
+   "edges": [
+    "auth-login",
+    "detect-new-device"
+   ],
    "tabelas": [
     "contacts",
+    "feature_flags",
+    "messages",
     "profiles",
-    "queues"
+    "queues",
+    "user_settings",
+    "whatsapp_connections"
    ],
    "rpcs": [
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "log_audit_event",
     "search_insights"
    ],
    "buckets": [],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "chat-reactions:${messageId}"
+   ],
    "env": [
     "DEV"
    ],
-   "flags": [],
+   "flags": [
+    "FEATURE_FLAGS_QUERY_KEY"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
     "tabelas": [
      "contacts",
+     "feature_flags",
      "profiles",
-     "queues"
+     "queues",
+     "whatsapp_connections"
     ],
     "rpcs": [
      "search_insights"
@@ -8981,11 +9016,14 @@
     "components/admin"
    ],
    "depende_de_modulos": [
+    "hooks/auth",
+    "hooks/system",
     "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
-    "@tanstack/react-query"
+    "@tanstack/react-query",
+    "sonner"
    ]
   },
   {
@@ -9402,6 +9440,7 @@
     "components/settings",
     "components/talkx",
     "components/team-chat",
+    "hooks/admin",
     "hooks/analytics",
     "hooks/assistant",
     "hooks/calls",
@@ -12780,6 +12819,7 @@
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
+    "useAiKillSwitch",
     "useAiRequestGeneration",
     "useAmbientColor",
     "useAnalysisTts",
@@ -13833,6 +13873,7 @@
     "components/team-chat",
     "components/ui",
     "features/talk-me",
+    "hooks/admin",
     "hooks/analytics",
     "hooks/auth",
     "hooks/business",
@@ -15386,6 +15427,7 @@
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
+    "useAiKillSwitch",
     "useAiRequestGeneration",
     "useAmbientColor",
     "useAnalysisTts",
@@ -16812,6 +16854,7 @@
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
+    "useAiKillSwitch",
     "useAiRequestGeneration",
     "useAmbientColor",
     "useAnalysisTts",

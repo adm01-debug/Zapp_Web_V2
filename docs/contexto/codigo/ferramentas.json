@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (4639)",
+   "TypeScript (4642)",
    "Markdown (4004)",
    "SQL (3092)",
    "JSON (1939)",
@@ -2973,11 +2973,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 132
+    "ocorrencias": 133
    },
    {
     "papel": "status",
-    "ocorrencias": 120
+    "ocorrencias": 121
    },
    {
     "papel": "admin",
@@ -3641,6 +3641,10 @@
   "total": 16,
   "flags": [
    {
+    "flag": "FEATURE_FLAGS_QUERY_KEY",
+    "arquivos": 2
+   },
+   {
     "flag": "ENABLE_ANALYTICS",
     "arquivos": 1
    },
@@ -3666,10 +3670,6 @@
    },
    {
     "flag": "FEATURE_CTA",
-    "arquivos": 1
-   },
-   {
-    "flag": "FEATURE_FLAGS_QUERY_KEY",
     "arquivos": 1
    },
    {

@@ -13905,7 +13905,7 @@
      "key"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "_shared",
     "crm-integration"
@@ -32141,7 +32141,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 24,
+   "usada_no_front": 25,
    "usada_em_edges": [
     "_shared",
     "batch-fetch-avatars",

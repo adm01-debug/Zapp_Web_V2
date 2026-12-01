@@ -52,6 +52,7 @@
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
+    "useAiKillSwitch",
     "useAiRequestGeneration",
     "useAmbientColor",
     "useAnalysisTts",
@@ -647,6 +648,7 @@
     "useAgents",
     "useAgentsLite",
     "useAiJudge",
+    "useAiKillSwitch",
     "useAiRequestGeneration",
     "useAmbientColor",
     "useAnalysisTts",
@@ -1536,7 +1538,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1648
+   "arquivos_puxados": 1650
   },
   {
    "protegida": false,
@@ -3827,6 +3829,7 @@
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
     "useAdminData",
+    "useAiKillSwitch",
     "useAppBootstrap",
     "useAuth",
     "useCRMIntegrationEnabled",
@@ -3865,6 +3868,7 @@
    ],
    "hooks_locais": [
     "useAdminData",
+    "useAiKillSwitch",
     "useAppBootstrap",
     "useAuth",
     "useCRMIntegrationEnabled",
@@ -3897,7 +3901,8 @@
     "messages",
     "profiles",
     "user_roles",
-    "user_settings"
+    "user_settings",
+    "whatsapp_connections"
    ],
    "rpcs": [
     "admin_set_role",
@@ -3935,7 +3940,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 100
   },
   {
    "id": "agents",

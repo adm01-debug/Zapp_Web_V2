@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 959,
+ "total": 960,
  "orfaos": 41,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -288,7 +288,7 @@
     "AdminView"
    ],
    "export_default": null,
-   "linhas": 511,
+   "linhas": 518,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAdminData",
@@ -309,6 +309,22 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useAIBudgetSummary"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/AiKillSwitchTab.tsx",
+   "exports": [
+    "AiKillSwitchTab"
+   ],
+   "export_default": null,
+   "linhas": 232,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAiKillSwitch"
    ],
    "tabelas": [],
    "edges": [],
@@ -13877,7 +13893,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -13927,7 +13943,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 229,
+   "usado_por": 230,
    "orfao": false
   },
   {
@@ -13964,7 +13980,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 421,
+   "usado_por": 422,
    "orfao": false
   },
   {
@@ -13999,7 +14015,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 206,
+   "usado_por": 207,
    "orfao": false
   },
   {
@@ -14936,7 +14952,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -15381,7 +15397,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "orfao": false
   },
   {

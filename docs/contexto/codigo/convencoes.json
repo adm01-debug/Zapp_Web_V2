@@ -7,12 +7,12 @@
    "src/pages (22)"
   ],
   "componentes": [
-   "src/components (919)",
+   "src/components (920)",
    "src/pages (31)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (460)",
+   "src/hooks (461)",
    "src/components (73)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (8)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2159)",
+   "co-localizado (__tests__) (2160)",
    "outro (261)",
    "co-localizado (*.test) (206)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 74,
  "extensao_componentes": [
-  ".tsx (959)"
+  ".tsx (960)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Aba admin \"Desligar IA\": liga/desliga capacidades, provedores e robô por conexão (IA-009) (#3494)",
    "Transferência pelo painel do contato anexa briefing automático da memória da conversa (IA-100) (#3492)",
    "Talk X: aba Mensagens da campanha em andamento pagina por cursor (sem teto de 100) (#3487)",
    "Metas do agente: \"Contatos Atendidos\" conta conversas respondidas e \"Taxa de Resolução\" conta encerramentos (#3484)",
-   "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)",
-   "Contatos: esconde \"Excluir\" e bloqueia \"Alterar tipo\" quando o banco não devolve permissão (SEC-RLS-03) (#3479)"
+   "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -462,6 +462,7 @@
    "src/components/admin/AdminAuditTable.tsx",
    "src/components/admin/AdminCRMDashboard.tsx",
    "src/components/admin/AdminUsersTable.tsx",
+   "src/components/admin/AiKillSwitchTab.tsx",
    "src/components/admin/CronJobsTab.tsx",
    "src/components/admin/VoipRamalField.tsx",
    "src/components/admin/useAdminData.ts",
@@ -479,6 +480,14 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/system/useUserRole.ts"
+  ],
+  "src/components/admin/AiKillSwitchTab.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/admin/useAiKillSwitch.ts"
   ],
   "src/components/admin/CopilotRetentionPanel.tsx": [
    "src/components/ui/alert.tsx",
@@ -8313,6 +8322,13 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/talkme/telemetry.ts"
+  ],
+  "src/hooks/admin/useAiKillSwitch.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/system/useFeatureFlag.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/audit.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/admin/useSearchInsights.ts": [
    "src/integrations/supabase/client.ts"
