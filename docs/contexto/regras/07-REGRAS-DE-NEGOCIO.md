@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8df95fa823` · branch `main` · 2026-12-01 03:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb098c7edd` · branch `main` · 2026-12-01 03:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2886,6 +2886,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (!name.trim()) { toast.error('Dê um nome para a voz'); return; } setGenerating(true); try { const { data: { session } } = await supabase.auth.getSession(); const response = await fetch( `${SUPABASE_URL}/functions/v1/elevenlabs-voice-design`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || SUPABASE_ANON_KEY}`, }, body: JSON.stringify({ action: 'generate', name, description: `${description}. Gender: ${ …
   ```
+- **taxaDeResolucao(encerramentos: number, atendidos: number)** — `src/hooks/analytics/goalCounts.ts`
+  ```
+  if (!atendidos) return null; return Math.min(100, Math.round((encerramentos / atendidos) * 100));
+  ```
 - **taxaDevolucao(devolvido: number, reservado: number)** — `src/hooks/analytics/useAIBudgetSummary.ts`
   ```
   if (!reservado) return null; return (devolvido / reservado) * 100;
@@ -3619,6 +3623,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ duration: 3 + i * 0.3, repeat: Infinity, ease: 'easeInOut' }}` | `src/components/voice/VoiceOrb.tsx` |
 | `transition={{ delay: prefersReduced ? 0 : i * 0.06 }}` | `src/components/voice/VoiceSuggestions.tsx` |
 | `// 0/0 não é 0%: sem atendimento no período não há taxa. Marca a` | `src/hooks/analytics/useGoalNotifications.ts` |
+| `// perfil sobre as conversas atendidas no período, com teto de 100%.` | `src/hooks/analytics/useGoalNotifications.ts` |
+| `// Encerramentos sem leitura (erro) não viram 0%: a taxa fica sem dado e sai da média.` | `src/hooks/analytics/useGoalsDashboard.ts` |
 | `// Inclui o perfil: as contagens só habilitam depois dele, então sem isto a tela mostraria 0% antes dos dados.` | `src/hooks/analytics/useGoalsDashboard.ts` |
 | `* (50/75/100 % do limite para "quanto menor melhor"; 25/50/75 % do mínimo para a taxa de` | `src/hooks/analytics/useQueueGoalAlerts.ts` |
 | `// Marca TODAS as faixas já cruzadas: um salto de 40 % para 100 % anuncia só a faixa mais` | `src/hooks/analytics/useQueueGoalAlerts.ts` |
@@ -4800,7 +4806,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (23528 testes em 2497 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (23533 testes em 2497 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4860,6 +4866,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/chat/__tests__/useScheduledReports.test.tsx` | 38 | useScheduledReports — leitura · carrega os relatórios do mais recente para o mais antigo · erro de leitura (RLS/rede) avisa o usuário e encerra o carregamento · useScheduledReports — destinatários … |
 | `supabase/functions/_shared/__tests__/evolution-go-routes.test.ts` | 38 | sendText mapeia para /send/text com auth de instância · sendText traduz mentionsEveryOne e mentioned apenas quando presentes · sendMedia mapeia media→url e mediatype→type · sendWhatsAppAudio força type ptt e aceita audio ou media … |
 | `src/components/talkx/__tests__/TalkX.test.tsx` | 37 | useTalkX · initializes with empty campaigns · has null selectedCampaignId by default · setSelectedCampaignId updates state … |
+| `src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx` | 37 | useGoalsDashboard — funções de cor (limites) · progresso %i%% usa %s · fundo do progresso %i%% usa %s · oferece exatamente os três períodos do produto … |
 | `src/lib/__tests__/mediaVolumeStore.test.ts` | 37 | mediaVolumeStore · default e leitura · nasce com 80 e sem mute (E01) · mantém a identidade do snapshot quando nada muda (exigência do useSyncExternalStore) … |
 | `src/services/__tests__/evolution.service.test.ts` | 37 | getEvolutionInstances · traduz a view segura: instance_name vem de  · devolve lista vazia quando a view volta vazia ou null (nunca undefined) · propaga o erro de leitura (RLS 42501) em vez de devolver lista vazia … |
 | `supabase/functions/auth-login/index.test.ts` | 37 | negação por IP (403) responde ANTES de body/credenciais/efeitos · negação por país (403) não chama autenticação nem grava tentativa · erro de decisão responde 503 (indecidível, sem vazar regras) · bloqueio por país registra log_login_block com IP, país, motivo e user-agent … |
@@ -4883,7 +4890,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/catalog/__tests__/ExternalProductCatalog.test.tsx` | 33 | ExternalProductCatalog — CT-15 (primitivos da tela principal) · renderiza a grade com CatalogProductCard e a paginação do Talk X · mostra o estado vazio do Talk X quando não há produtos · mostra o estado de dados indisponíveis quando a edge falha (CATALOG_UPSTREAM_ERROR) … |
 | `src/components/inbox/__tests__/LocationPicker.test.tsx` | 33 | LocationPicker · não oferece localização em tempo real (o provedor só entrega localização pontual) · mantém  · envia só coordenadas, nome e endereço — sem o campo isLive — e fecha o diálogo … |
 | `src/components/mfa/__tests__/MFABackupCodes.test.tsx` | 33 | MFABackupCodes · Rendering · renders title and description · renders exactly 10 backup codes by default … |
-| `src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx` | 33 | useGoalsDashboard — funções de cor (limites) · progresso %i%% usa %s · fundo do progresso %i%% usa %s · oferece exatamente os três períodos do produto … |
 | `src/lib/calls/__tests__/session.test.ts` | 33 | session — estado inicial · devolve um objeto novo, ocioso e sem sessão · session — transições válidas (Apêndice C) · ${caso.de} + ${caso.evento.type} → ${caso.para} … |
 | `supabase/functions/multiplix-audience/index.test.ts` | 33 | F08: só destinatário classificado como eligible entra no disparo · F08: linha sem company_id não vira destinatário · F08: sem classificação explícita o destinatário entra como eligible · F08: campos que não existem no contrato não passam para a RPC … |
 | `src/components/onboarding/__tests__/OnboardingTour.test.tsx` | 32 | TourProvider · provides default inactive state · starts tour with steps · navigates forward through steps … |

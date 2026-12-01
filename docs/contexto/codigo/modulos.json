@@ -2070,6 +2070,7 @@
     "audit_logs",
     "contacts",
     "conversation_analyses",
+    "conversation_closures",
     "conversation_events",
     "conversation_sla",
     "conversation_tasks",
@@ -5226,6 +5227,7 @@
     "catalog_send_events",
     "connection_alert_preferences",
     "contacts",
+    "conversation_closures",
     "conversation_sla",
     "conversation_tasks",
     "goals_configurations",
@@ -5240,6 +5242,7 @@
     "user_settings"
    ],
    "rpcs": [
+    "dashboard_kpi",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
@@ -9032,9 +9035,9 @@
   },
   {
    "modulo": "hooks/analytics",
-   "arquivos": 17,
+   "arquivos": 18,
    "testes": 17,
-   "linhas": 2971,
+   "linhas": 3011,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9139,6 +9142,7 @@
     "audit_logs",
     "contacts",
     "conversation_analyses",
+    "conversation_closures",
     "conversation_sla",
     "goals_configurations",
     "messages",
@@ -9176,6 +9180,7 @@
      "audit_logs",
      "contacts",
      "conversation_analyses",
+     "conversation_closures",
      "conversation_sla",
      "goals_configurations",
      "messages",
@@ -9183,7 +9188,9 @@
      "performance_snapshots",
      "profiles"
     ],
-    "rpcs": []
+    "rpcs": [
+     "dashboard_kpi"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/admin",

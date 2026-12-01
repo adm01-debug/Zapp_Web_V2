@@ -8323,6 +8323,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/fetchAllRows.ts"
   ],
+  "src/hooks/analytics/goalCounts.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/analytics/index.ts": [
    "src/hooks/analytics/useAIStats.ts",
    "src/hooks/analytics/useAIUsageDashboard.ts",
@@ -8355,6 +8358,7 @@
    "src/lib/localDay.ts"
   ],
   "src/hooks/analytics/useGoalNotifications.ts": [
+   "src/hooks/analytics/goalCounts.ts",
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/system/useNotificationSettings.ts",
    "src/integrations/supabase/client.ts",
@@ -8364,6 +8368,7 @@
    "src/utils/notificationSounds.ts"
   ],
   "src/hooks/analytics/useGoalsDashboard.ts": [
+   "src/hooks/analytics/goalCounts.ts",
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/localDay.ts"

@@ -1534,7 +1534,7 @@
     "unknown",
     "user"
    ],
-   "arquivos_puxados": 1645
+   "arquivos_puxados": 1646
   },
   {
    "protegida": false,
@@ -5063,6 +5063,7 @@
     "audit_logs",
     "contacts",
     "conversation_analyses",
+    "conversation_closures",
     "conversation_events",
     "conversation_sla",
     "conversation_tasks",
@@ -5121,7 +5122,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 205
+   "arquivos_puxados": 206
   },
   {
    "id": "diagnostics",

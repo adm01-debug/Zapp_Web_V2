@@ -2209,11 +2209,10 @@
    "hooks_exportados": [
     "useGoalNotifications"
    ],
-   "linhas": 382,
+   "linhas": 374,
    "dominio": "hooks/analytics",
    "tabelas": [
     "agent_stats",
-    "contacts",
     "conversation_sla",
     "goals_configurations",
     "messages",
@@ -2241,10 +2240,9 @@
    "hooks_exportados": [
     "useGoalsDashboard"
    ],
-   "linhas": 221,
+   "linhas": 216,
    "dominio": "hooks/analytics",
    "tabelas": [
-    "contacts",
     "goals_configurations",
     "messages",
     "profiles"

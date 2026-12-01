@@ -6068,7 +6068,7 @@
   {
    "arquivo": "src/components/dashboard/__tests__/GoalsDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 168,
+   "linhas": 169,
    "testa": [
     "src/components/dashboard/GoalsDashboard.tsx",
     "src/lib/localDay.ts"
@@ -16257,12 +16257,12 @@
   {
    "arquivo": "src/hooks/__tests__/useGoalNotifications.goal-types.test.ts",
    "tipo": "unit",
-   "linhas": 249,
+   "linhas": 274,
    "testa": [
     "src/hooks/analytics/useGoalNotifications.ts",
     "src/lib/logger.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useGoalNotifications.test.ts",
@@ -17142,7 +17142,7 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useGoalNotifications.idempotencia.test.tsx",
    "tipo": "unit",
-   "linhas": 244,
+   "linhas": 246,
    "testa": [
     "src/hooks/analytics/useGoalNotifications.ts",
     "src/lib/logger.ts"
@@ -17152,12 +17152,12 @@
   {
    "arquivo": "src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 537,
+   "linhas": 610,
    "testa": [
     "src/hooks/analytics/useGoalsDashboard.ts",
     "src/lib/localDay.ts"
    ],
-   "casos": 29
+   "casos": 33
   },
   {
    "arquivo": "src/hooks/analytics/__tests__/usePerformanceSnapshots.limpeza.test.tsx",

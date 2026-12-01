@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8df95fa823580727cda5012723673240b06bdb73",
+  "commit": "fb098c7edd2c2ff3b8833445552d3cdf0d3d4c7d",
   "branch": "main",
-  "data_commit": "2026-12-01T00:38:11-03:00",
+  "data_commit": "2026-12-01T00:49:34-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb098c7e",
+    "data": "2026-12-01",
+    "assunto": "Metas do agente: \"Contatos Atendidos\" conta conversas respondidas e \"Taxa de Resolução\" conta encerramentos (#3484)"
+   },
    {
     "sha": "8df95fa8",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "2bda496c",
     "data": "2026-11-29",
     "assunto": "fix(ui): previsao sem falso 95% e tabela/selos de comparacao de filas (DASH-075, DASH-CONTROLS-001, Y17-03, Y17-04) (#34"
-   },
-   {
-    "sha": "63f41409",
-    "data": "2026-11-29",
-    "assunto": "fix(talkx): dia de fora do calendario mantem o contraste AA (#3449)"
    }
   ],
-  "arquivos_mudados_7d": 1895,
+  "arquivos_mudados_7d": 1905,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,15 +181,15 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 160
+    "mudancas": 162
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 156
    },
    {
     "pasta": "src/hooks/integrations",
     "mudancas": 156
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 155
    },
    {
     "pasta": "src/components/contacts",
@@ -227,15 +227,15 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
     "mudancas": 11
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 10
+    "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 14986,
-  "arquivos_codigo": 5281,
-  "linhas_codigo": 978277,
+  "arquivos_total": 14987,
+  "arquivos_codigo": 5282,
+  "linhas_codigo": 978418,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -740,7 +740,7 @@
   },
   "src/components": {
    "arquivos": 2367,
-   "linhas": 402951
+   "linhas": 402952
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1089,
-   "linhas": 177364
+   "arquivos": 1090,
+   "linhas": 177504
   },
   "src/i18n": {
    "arquivos": 2,
