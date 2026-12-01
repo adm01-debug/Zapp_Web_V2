@@ -10,7 +10,9 @@ import { DashboardKpiCard, type KpiDelta } from '@/components/dashboard/overview
 import { cn } from '@/lib/utils';
 import { useTalkXSegments, emptyRules, RULE_FIELDS, RULE_OPS, useAudienceEstimate, countAudience, DEFAULT_SEGMENT_LIBRARY_FILTERS, SEGMENT_LIBRARY_PAGE_SIZE_DEFAULT, SEGMENT_LIBRARY_OWNER_NONE, parseSegmentLibraryFilters, readSegmentLibraryPageSize, readSegmentLibraryPageSizeFromUrl, saveSegmentLibraryPageSize, syncSegmentLibraryUrl, clearSegmentLibraryUrl, type SegmentRule, type SegmentLibraryFilters, type TalkXSegment, type TalkXSegmentLibraryStats, type TalkXSegmentLibraryMonth, type TalkXSegmentBulkAction, type TalkXSegmentBulkResult } from '@/hooks/integrations/useTalkXSegments';
 import { RailCard, MetaRow, TalkXEmptyState, TalkXSkeletonRows, FilterBarV2, TalkXPagination, Th, Td, KpiCardSkeleton, TalkXConfirmDialog, TalkXBulkBar, fmtInt, fmtDateTime, fmtAgo } from './talkxShared';
-import { TalkXQueryBoundary } from './kit/states';
+import { TalkXCrmUnavailableState, TalkXQueryBoundary } from './kit/states';
+import { ServiceStatusSheet } from './kit/ServiceStatusSheet';
+import { useTalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatus';
 import { TalkXSegmentBuilder } from './segments/TalkXSegmentBuilder';
 import { SegmentTagsBlock } from './segments/SegmentTagsBlock';
 import { SegmentSideList } from './segments/SegmentSideList';
@@ -36,6 +38,11 @@ export function TalkXSegments({ onUseCampaign }: Props) {
     selectedIds = [], toggleSelect = () => {}, selectAll = () => {}, clearSelection = () => {}, runBulkAction = async () => [], isBulkRunning = false,
     refreshEstimates = { mutate: (_: TalkXSegment[]) => {} },
   } = useTalkXSegments();
+  // X048 — sinal do CRM 360 para os segmentos de origem CRM 360°. Só `false`
+  // (o CRM não respondeu) mostra o aviso; checando ou sem sinal (`null`) não acusa.
+  const serviceStatus = useTalkXServiceStatus({ crm: true });
+  const crmUnavailable = serviceStatus.crm?.available === false;
+  const [serviceStatusOpen, setServiceStatusOpen] = useState(false);
   const [bulkResult, setBulkResult] = useState<TalkXSegmentBulkResult[] | null>(null);
   const [bulkTag, setBulkTag] = useState('');
   // X115 — o recorte da biblioteca (busca, origem, status, proprietário e página) vive
@@ -457,6 +464,18 @@ export function TalkXSegments({ onUseCampaign }: Props) {
         >
           {libraryStats ? <LibraryKpis stats={libraryStats} /> : <LibraryKpiSkeleton />}
         </TalkXQueryBoundary>
+
+        {/* X048 — aviso, não bloqueio: a lista vem das tabelas locais e continua
+            utilizável; só os segmentos CRM 360° podem estar desatualizados. */}
+        {crmUnavailable && (
+          <div data-testid="talkx-segments-crm-unavailable">
+            <TalkXCrmUnavailableState
+              description="Segmentos de origem CRM 360° podem estar desatualizados até o CRM voltar."
+              onViewStatus={() => setServiceStatusOpen(true)}
+            />
+            <ServiceStatusSheet open={serviceStatusOpen} onOpenChange={setServiceStatusOpen} status={serviceStatus} />
+          </div>
+        )}
 
         <FilterBarV2
           search={search} onSearch={setSearch} placeholder="Buscar segmentos…"
