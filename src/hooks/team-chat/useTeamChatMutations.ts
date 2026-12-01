@@ -214,6 +214,38 @@ export function useLeaveConversation() {
   });
 }
 
+/**
+ * Fixar/arquivar são preferências da PRÓPRIA membership (policy
+ * tcm_update_own_prefs + GRANT UPDATE (is_pinned, is_archived)). Só vai no
+ * UPDATE o campo enviado; 0 linhas (RLS) vira erro, como no leave.
+ */
+export function useSetTeamMemberFlags() {
+  const { profile } = useAuth();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId, is_pinned, is_archived }: {
+      conversationId: string;
+      is_pinned?: boolean;
+      is_archived?: boolean;
+    }) => {
+      if (!profile) throw new Error('Not authenticated');
+      const patch: { is_pinned?: boolean; is_archived?: boolean } = {};
+      if (is_pinned !== undefined) patch.is_pinned = is_pinned;
+      if (is_archived !== undefined) patch.is_archived = is_archived;
+      const { data, error } = await supabase
+        .from('team_conversation_members')
+        .update(patch)
+        .eq('conversation_id', conversationId)
+        .eq('profile_id', profile.id)
+        .select('id');
+      if (error) throw error;
+      if (!data || data.length === 0) throw new Error('membership_update_blocked');
+    },
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: queryKeys.inbox() }); },
+    onError: () => { toast({ title: 'Erro ao atualizar a conversa', variant: 'destructive' }); },
+  });
+}
+
 export function useTransferConversation() {
   const queryClient = useQueryClient();
   return useMutation({
