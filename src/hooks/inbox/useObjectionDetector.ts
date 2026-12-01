@@ -69,12 +69,12 @@ export function useObjectionDetector(
   // para não listar objeção que o atendente já respondeu e o cliente superou.
   // `clientMessages` continua sendo o gate/contador da tela.
   const dialogue = useMemo(() => {
-    if (!hasPeriodMessages) return lastMessages.map(t => `Cliente: ${t}`);
+    if (!hasPeriodMessages) return lastMessages.map(t => `Cliente: ${umaLinha(t)}`);
     const tempo = (iso: string) => new Date(iso).getTime() || 0;
     return [...periodFilter.filteredMessages]
       .filter(m => m.content && m.content.trim().length > 0)
       .sort((a, b) => tempo(a.created_at) - tempo(b.created_at))
-      .map(m => `${m.sender === 'agent' ? 'Atendente' : 'Cliente'}: ${m.content}`);
+      .map(m => `${m.sender === 'agent' ? 'Atendente' : 'Cliente'}: ${umaLinha(m.content)}`);
   }, [hasPeriodMessages, periodFilter.filteredMessages, lastMessages]);
 
   useEffect(() => {
@@ -231,4 +231,9 @@ Se não houver objeções, retorne []`,
     periodFilter,
     analyze, rewriteSingle, handleSelect, handleCopy, resetAnalysis,
   };
+}
+
+/** IA-077: uma fala = uma linha. Quebra de linha no texto do cliente não pode forjar um "Atendente:" no diálogo. */
+function umaLinha(texto: string): string {
+  return texto.replace(/\s+/g, ' ').trim();
 }

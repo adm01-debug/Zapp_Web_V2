@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 /**
  * IA-149 — matriz de papéis da aba "Gestão IA". O banco já é só-admin para
@@ -8,7 +8,10 @@ import { render, screen } from '@testing-library/react';
  * (coberto em SettingsView.test.tsx).
  */
 
-const roleState = vi.hoisted(() => ({ isAdmin: false, isSupervisor: false, loading: false }));
+const refetchSpy = vi.hoisted(() => vi.fn());
+const roleState = vi.hoisted(() => ({
+  isAdmin: false, isSupervisor: false, loading: false, rolesLoadError: false, refetch: refetchSpy,
+}));
 const useAIProvidersSpy = vi.hoisted(() => vi.fn());
 
 vi.mock('@/hooks/system/useUserRole', () => ({
@@ -52,7 +55,9 @@ describe('AIProvidersManager — matriz de papéis (IA-149)', () => {
     roleState.isAdmin = false;
     roleState.isSupervisor = false;
     roleState.loading = false;
+    roleState.rolesLoadError = false;
     useAIProvidersSpy.mockClear();
+    refetchSpy.mockClear();
   });
 
   it('admin: vê o CRUD de provedores e o painel de saúde', () => {
@@ -86,5 +91,19 @@ describe('AIProvidersManager — matriz de papéis (IA-149)', () => {
     expect(screen.queryByText('Configuração de provedores restrita a administradores')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Novo Provedor/ })).not.toBeInTheDocument();
     expect(useAIProvidersSpy).not.toHaveBeenCalled();
+  });
+
+  it('erro ao ler papéis: mostra erro com "tentar de novo", não o aviso de restrição nem o CRUD', () => {
+    roleState.rolesLoadError = true;
+    render(<AIProvidersManager />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Não foi possível verificar suas permissões');
+    expect(screen.queryByText('Configuração de provedores restrita a administradores')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Novo Provedor/ })).not.toBeInTheDocument();
+    expect(useAIProvidersSpy).not.toHaveBeenCalled();
+    expect(screen.getByTestId('stub-health-panel')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Tentar de novo/ }));
+    expect(refetchSpy).toHaveBeenCalledTimes(1);
   });
 });
