@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "299f629d59e385ea823a16247790b4d597e82de9",
+  "commit": "62e47abc2ef89d9ca4b9a2375d3a86e9f0e18233",
   "branch": "main",
-  "data_commit": "2026-12-01T17:40:17Z",
+  "data_commit": "2026-12-01T18:32:46Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "62e47abc",
+    "data": "2026-12-01",
+    "assunto": "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)"
+   },
    {
     "sha": "299f629d",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "ba72de50",
     "data": "2026-12-01",
     "assunto": "Card de promessas mostra quem prometeu e selo \"Vencida\" (#3481)"
-   },
-   {
-    "sha": "9e44804f",
-    "data": "2026-12-01",
-    "assunto": "Esconder na Evolution GO as ações que sempre respondem \"não suportado\" (E43) (#3495)"
    }
   ],
   "arquivos_mudados_7d": 2134,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 427
+    "mudancas": 428
    },
    {
     "pasta": "analise-prs/resgate-261118-lote3/fix",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15047,
   "arquivos_codigo": 5335,
-  "linhas_codigo": 988806,
+  "linhas_codigo": 988814,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 56,
@@ -748,7 +748,7 @@
   },
   "src/components": {
    "arquivos": 2390,
-   "linhas": 407439
+   "linhas": 407447
   },
   "src/config": {
    "arquivos": 3,

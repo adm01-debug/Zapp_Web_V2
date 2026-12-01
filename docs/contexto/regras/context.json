@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "299f629d59e385ea823a16247790b4d597e82de9",
+  "sha": "62e47abc2ef89d9ca4b9a2375d3a86e9f0e18233",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-01 17:41 UTC",
+  "generated_at": "2026-12-01 18:34 UTC",
   "files_total": 14895,
   "code_files": 8401,
-  "code_lines": 1270534
+  "code_lines": 1270542
  },
  "version": "1.3.2",
- "facts_hash": "59de06155db37242",
+ "facts_hash": "9b7694f424b715a3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78234,7 +78234,7 @@
   {
    "module": "src/components",
    "files": 2390,
-   "lines": 407439,
+   "lines": 407447,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -352464,7 +352464,7 @@
   },
   "src/components/talkx/__tests__/TalkXCampaignScheduled.start-guard.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXCampaignScheduled.start-guard.test.tsx",
-   "lines": 181,
+   "lines": 189,
    "is_test": true,
    "tests": [
     "Agendada — ",
@@ -440550,10 +440550,19 @@
   }
  },
  "git": {
-  "sha": "299f629d59e385ea823a16247790b4d597e82de9",
+  "sha": "62e47abc2ef89d9ca4b9a2375d3a86e9f0e18233",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "62e47ab",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(talkx): teste de agendamento deixa de usar data fixa e para de vencer (#3528)",
+    "files": [
+     "src/components/talkx/__tests__/TalkXCampaignScheduled.start-guard.test.tsx"
+    ]
+   },
    {
     "sha": "299f629",
     "date": "2026-12-01",
@@ -441145,17 +441154,6 @@
      "src/hooks/analytics/goalCounts.ts",
      "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/analytics/useGoalsDashboard.ts"
-    ]
-   },
-   {
-    "sha": "8df95fa",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "Talk X: \"Abrir conversa\" na linha do destinatário leva ao inbox (X151) (#3480)",
-    "files": [
-     "docs/pendencias/aa-a-es-por-linha-conversa-reenviar-bloquear-x151.md",
-     "src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx",
-     "src/components/talkx/tracking/TalkXRecipientRowActions.tsx"
     ]
    }
   ],

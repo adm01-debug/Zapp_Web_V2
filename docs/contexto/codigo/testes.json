@@ -12962,7 +12962,7 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXCampaignScheduled.start-guard.test.tsx",
    "tipo": "unit",
-   "linhas": 181,
+   "linhas": 189,
    "testa": [
     "src/components/talkx/TalkXCampaignScheduled.tsx"
    ],
